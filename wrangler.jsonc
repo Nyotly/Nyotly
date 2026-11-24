@@ -1,0 +1,10 @@
+{
+  "name": "nyotly",
+  "compatibility_date": "2026-11-23",
+  "observability": { "enabled": true },
+  "assets": { "directory": "public" },
+  "routes": [
+    { "pattern": "nyotly.com", "custom_domain": true },
+    { "pattern": "www.nyotly.com", "custom_domain": true }
+  ]
+}
