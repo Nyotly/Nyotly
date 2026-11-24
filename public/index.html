@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYOTLY — Digital Invitations &amp; Celebrations</title>
+<meta name="description" content="NYOTLY is launching soon. Beautiful digital invitations and celebrations, made simple.">
+<meta property="og:title" content="NYOTLY — Launching soon">
+<meta property="og:description" content="Digital Invitations & Celebrations. जहाँ आमंत्रण बने उत्सव">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nyotly.com">
+<meta name="theme-color" content="#FFF6EC">
+<style>
+:root{--saffron:#FF9933;--coral:#FF6B5B;--purple:#7B3FE4;--gold:#E8B84A;--ink:#2A1650;--bg:#FFF6EC}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);
+ display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;overflow-x:hidden;position:relative}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(80px);opacity:.45;z-index:0}
+body::before{width:420px;height:420px;background:var(--saffron);top:-120px;left:-120px}
+body::after{width:480px;height:480px;background:var(--purple);bottom:-160px;right:-140px;opacity:.3}
+main{position:relative;z-index:1;max-width:640px}
+.brand{font-size:clamp(2.6rem,10vw,4.6rem);font-weight:800;letter-spacing:.12em;
+ background:linear-gradient(90deg,var(--saffron),var(--coral),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{margin-top:6px;font-size:1.1rem;color:var(--ink);opacity:.8}
+.hi{margin-top:4px;font-size:1.1rem;color:var(--purple)}
+.pill{display:inline-block;margin:36px 0 20px;padding:10px 24px;border-radius:999px;font-weight:700;color:#fff;
+ background:linear-gradient(90deg,var(--saffron),var(--coral));box-shadow:0 8px 24px rgba(255,107,91,.35);animation:float 3s ease-in-out infinite}
+p.lead{font-size:1.05rem;line-height:1.6;opacity:.85}
+.line{width:72px;height:4px;border-radius:4px;margin:28px auto 0;background:linear-gradient(90deg,var(--gold),var(--coral))}
+footer{margin-top:28px;font-size:.85rem;opacity:.6}
+@keyframes float{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.pill{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1 class="brand">NYOTLY</h1>
+  <div class="tag">Digital Invitations &amp; Celebrations</div>
+  <div class="hi" lang="hi">जहाँ आमंत्रण बने उत्सव</div>
+  <div class="pill">Launching soon</div>
+  <p class="lead">Fill in a simple form and get a beautiful, animated invitation for your wedding, puja, birthday or any celebration — ready to share on WhatsApp.</p>
+  <div class="line"></div>
+  <footer>&copy; 2026 NYOTLY · nyotly.com</footer>
+</main>
+</body>
+</html>
