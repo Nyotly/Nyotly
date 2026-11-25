@@ -1,28 +1,71 @@
 <a class="skip" href="#main">Skip to content</a>
-<a class="announce" href="/invitations" aria-label="Now live: create beautiful digital invitations for every occasion — explore designs">
+<!-- ① Announcement bar — edit the messages here (each <span class="ann-item"> is one message; the list repeats once for the seamless loop) -->
+<a class="announce" href="/invitations" aria-label="Make every celebration unforgettable — explore invitation designs">
   <span class="ann-viewport" aria-hidden="true"><span class="ann-track">
-    <span class="ann-item"><svg class="ann-ico" viewBox="0 0 24 24"><path d="M3.5 10v4h3l7 4.5v-13l-7 4.5zM16.5 9.5c1 .8 1.5 1.6 1.5 2.5s-.5 1.7-1.5 2.5M19 7c1.7 1.4 2.5 3 2.5 5s-.8 3.6-2.5 5"/></svg><b>Now Live!</b> Create Beautiful Digital Invitations for Every Occasion</span>
-    <span class="ann-item"><svg class="ann-ico" viewBox="0 0 24 24"><path d="M3.5 10v4h3l7 4.5v-13l-7 4.5zM16.5 9.5c1 .8 1.5 1.6 1.5 2.5s-.5 1.7-1.5 2.5M19 7c1.7 1.4 2.5 3 2.5 5s-.8 3.6-2.5 5"/></svg><b>Now Live!</b> Create Beautiful Digital Invitations for Every Occasion</span>
+    <span class="ann-item"><svg class="ann-spark" viewBox="0 0 24 24"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6zM19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg>Make every celebration unforgettable</span><i class="ann-dia"></i>
+    <span class="ann-item"><svg class="ann-spark" viewBox="0 0 24 24"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6zM19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg>Interactive invitations from ₹499</span><i class="ann-dia"></i>
+    <span class="ann-item"><svg class="ann-spark" viewBox="0 0 24 24"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6zM19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg>Make every celebration unforgettable</span><i class="ann-dia"></i>
+    <span class="ann-item"><svg class="ann-spark" viewBox="0 0 24 24"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6zM19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg>Interactive invitations from ₹499</span><i class="ann-dia"></i>
   </span></span>
-  <svg class="ann-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
 </a>
-<header class="hdr" id="hdr">
-  <div class="brand">
-    <img class="brand-fl brand-fl-l" src="/img/home/flourish.svg" alt="" width="120" height="160">
-    <a href="/" class="brand-logo" aria-label="NYOTLY home"><img src="/logo-t.webp" alt="NYOTLY" width="756" height="240" fetchpriority="high"></a>
-    <img class="brand-fl brand-fl-r" src="/img/home/flourish.svg" alt="" width="120" height="160">
-    <img class="brand-div" src="/img/home/divider.svg" alt="" width="240" height="16">
-    <p class="brand-tag">Digital invitations for every celebration</p>
+<!-- ② Brand header: search · logo + tagline · menu -->
+<header class="hdr hdr4" id="hdr">
+  <div class="hdr4-in">
+    <div class="hdr4-side hdr4-l">
+      <button type="button" class="hdr4-icon hdr-search" aria-label="Search invitation designs" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+      <nav class="hdr-nav hdr4-nav" aria-label="Main">
+        <a href="/invitations" data-nav="invitations">Invitations</a>
+        <a href="/occasions" data-nav="occasions">Occasions</a>
+        <a href="/pricing" data-nav="pricing">Pricing</a>
+      </nav>
+    </div>
+    <a href="/" class="hdr4-brand" aria-label="NYOTLY home">
+      <img src="/logo-t.webp" alt="NYOTLY" width="756" height="240" fetchpriority="high">
+      <span class="hdr4-tag">Where Invitations Become Celebrations.</span>
+    </a>
+    <div class="hdr4-side hdr4-r">
+      <nav class="hdr-nav hdr4-nav" aria-label="More">
+        <a href="/#how" data-nav="how">How It Works</a>
+        <a href="/hub" data-nav="hub">My Hub</a>
+      </nav>
+      <a href="/invitations" class="btn btn-wine btn-sm hdr4-cta">Create Invitation</a>
+      <button type="button" class="hdr4-icon hdr-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg></button>
+    </div>
   </div>
-  <nav class="hdr-nav" aria-label="Main">
-    <a href="/invitations" data-nav="invitations">Invitations</a>
-    <a href="/occasions" data-nav="occasions">Occasions</a>
-    <a href="/#how" data-nav="how">How It Works</a>
-    <a href="/pricing" data-nav="pricing">Pricing</a>
-    <a href="/hub" data-nav="hub">My Hub</a>
-    <a href="/invitations" class="btn btn-wine btn-sm">Create Invitation</a>
-  </nav>
 </header>
+<!-- ③ Promotional bar — edit label, link text and href here -->
+<a class="promo" href="/invitations">
+  <svg class="promo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9 6 9-6M3 7v11h18V7M3 7l9-4 9 4"/></svg>
+  <span class="promo-label">Explore beautiful invitations</span>
+  <span class="promo-sep" aria-hidden="true"></span>
+  <span class="promo-link">View designs <span aria-hidden="true">→</span></span>
+</a>
+<!-- menu drawer -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-scrim" data-close></div>
+  <nav class="drawer-panel" aria-label="Menu">
+    <div class="drawer-head"><img src="/logo-t.webp" alt="NYOTLY" width="756" height="240"><button type="button" class="drawer-x" data-close aria-label="Close menu">✕</button></div>
+    <a href="/">Home</a>
+    <a href="/invitations">Invitation designs</a>
+    <a href="/occasions">Occasions</a>
+    <a href="/#how">How it works</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/hub">My Hub</a>
+    <a href="/help">FAQs &amp; help</a>
+    <a href="/contact">Contact us</a>
+    <a href="/invitations" class="btn btn-wine">Create Invitation</a>
+  </nav>
+</div>
+<!-- search -->
+<dialog class="srch" id="site-search" aria-label="Search invitation designs">
+  <form class="srch-form" action="/invitations" method="get" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+    <label class="sr-only" for="site-q">Search designs and occasions</label>
+    <input id="site-q" name="q" type="search" placeholder="Search designs, e.g. wedding, haldi, birthday" autocomplete="off" enterkeyhint="search">
+    <button type="button" class="srch-x" data-close aria-label="Close search">✕</button>
+  </form>
+  <p class="srch-tips">Popular: <a href="/invitations?occasion=wedding">Wedding</a> · <a href="/invitations?q=birthday">Birthday</a> · <a href="/invitations?q=housewarming">Housewarming</a> · <a href="/invitations?q=puja">Puja</a></p>
+</dialog>
 <div class="hdr-mini" id="hdr-mini" aria-hidden="true">
   <a href="/" tabindex="-1"><img src="/logo-t.webp" alt="" width="756" height="240"></a>
 </div>
