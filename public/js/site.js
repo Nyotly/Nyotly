@@ -30,8 +30,11 @@ export function toast(msg) {
 }
 
 /* Header shadow */
-const hdr = document.getElementById('hdr');
-if (hdr) { const f = () => hdr.classList.toggle('scrolled', scrollY > 8); addEventListener('scroll', f, { passive: true }); f(); }
+const hdr = document.getElementById('hdr'), mini = document.getElementById('hdr-mini');
+if (hdr && mini) {
+  const f = () => { const show = hdr.getBoundingClientRect().bottom < 0; mini.classList.toggle('show', show); };
+  addEventListener('scroll', f, { passive: true }); f();
+}
 
 /* Drawer */
 const drawer = document.getElementById('drawer'), menuBtn = document.querySelector('.hdr-menu');
@@ -50,7 +53,7 @@ if (drawer && menuBtn) {
 const page = document.body.dataset.page;
 const bnKey = { home: 'home', invitations: 'explore', design: 'explore', hub: 'hub' }[page];
 if (bnKey) document.querySelector(`.bnav [data-bn="${bnKey}"]`)?.setAttribute('aria-current', 'page');
-const navKey = { invitations: 'invitations', design: 'invitations', pricing: 'pricing' }[page];
+const navKey = { invitations: 'invitations', design: 'invitations', pricing: 'pricing', hub: 'hub', occasions: 'occasions' }[page];
 if (navKey) document.querySelector(`.hdr-nav [data-nav="${navKey}"]`)?.setAttribute('aria-current', 'page');
 
 /* Favourites badge */

@@ -32,10 +32,25 @@
 
 <!-- 01 · Hero -->
 <section class="hero" aria-labelledby="hero-title">
+  <div class="ribbon" aria-hidden="true">
+    <svg class="ribbon-svg" viewBox="0 0 800 90" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8D233D"/><stop offset=".55" stop-color="#650D25"/><stop offset="1" stop-color="#4A0919"/></linearGradient>
+        <linearGradient id="rbt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E1029"/><stop offset="1" stop-color="#3E0614"/></linearGradient>
+        <linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#8A6224"/><stop offset=".5" stop-color="#F1D79A"/><stop offset="1" stop-color="#8A6224"/></linearGradient>
+      </defs>
+      <path d="M0 22h90l-8 30 8 30H0l26-30z" fill="url(#rbt)"/><path d="M800 22H710l8 30-8 30h90l-26-30z" fill="url(#rbt)"/>
+      <path d="M84 30l20-8v52l-20 8z" fill="#2E0510"/><path d="M716 30l-20-8v52l20 8z" fill="#2E0510"/>
+      <rect x="100" y="8" width="600" height="66" rx="4" fill="url(#rb)"/>
+      <path d="M100 14h600M100 68h600" stroke="url(#rg)" stroke-width="2.5"/>
+    </svg>
+    <p class="ribbon-text"><span>Invite</span><i>◆</i><span>Share</span><i>◆</i><span>Celebrate</span></p>
+    <span class="ribbon-shine"></span>
+  </div>
+
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Digital invitations for every celebration</p>
-      <h1 id="hero-title" class="hero-title">Where Invitations Become Celebrations.</h1>
+      <h1 id="hero-title" class="hero-title"><span>Where Invitations</span> <span>Become Celebrations.</span></h1>
       <img class="divider" src="/img/home/divider.svg" alt="" width="240" height="16">
       <p class="hero-text">Create beautiful, interactive digital invitations for weddings, birthdays, family functions and more.</p>
       <div class="hero-ctas">
@@ -44,33 +59,37 @@
       </div>
     </div>
 
-    <div class="hv" id="hv" data-state="idle">
-      <div class="hv-glow" aria-hidden="true"></div>
-      <div class="hv-tilt" id="hv-tilt">
-        <div class="hv-float">
-          <button type="button" class="hv-env" id="hv-env" aria-label="Open the sample invitation" aria-describedby="hv-hint">
-            <span class="hv-back" aria-hidden="true"></span>
-            <span class="hv-card" aria-hidden="true">
-              <span class="hv-card-k">You’re</span>
-              <span class="hv-card-t">Invited</span>
-              <span class="hv-card-orn"></span>
-              <span class="hv-card-n">Aarav &amp; Meera</span>
-              <span class="hv-card-d">20 · 02 · 2027 · Jaipur</span>
-            </span>
-            <span class="hv-front" aria-hidden="true"></span>
-            <span class="hv-flap" aria-hidden="true"><span class="hv-flap-out"></span><span class="hv-flap-in"></span></span>
-            <span class="hv-seal" aria-hidden="true"><img src="/seal.webp" alt="" width="240" height="240"></span>
-          </button>
+    <div class="scene">
+      <div class="scene-bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <img class="scene-silk" src="/img/home/silk.svg" alt="" width="800" height="360">
+      <div class="hv" id="hv" data-state="idle">
+        <div class="hv-glow" aria-hidden="true"></div>
+        <div class="hv-tilt" id="hv-tilt">
+          <div class="hv-float">
+            <button type="button" class="hv-env" id="hv-env" aria-label="Open the sample invitation" aria-describedby="hv-hint">
+              <span class="hv-back" aria-hidden="true"></span>
+              <span class="hv-card" aria-hidden="true">
+                <span class="hv-card-k">You’re</span>
+                <span class="hv-card-t">Invited</span>
+                <span class="hv-card-orn"></span>
+                <span class="hv-card-n">Aarav &amp; Meera</span>
+                <span class="hv-card-d">20 · 02 · 2027 · Jaipur</span>
+              </span>
+              <span class="hv-front" aria-hidden="true"></span>
+              <span class="hv-flap" aria-hidden="true"><span class="hv-flap-out"></span><span class="hv-flap-in"></span></span>
+              <span class="hv-seal" aria-hidden="true"><img src="/seal.webp" alt="" width="240" height="240"></span>
+            </button>
+          </div>
         </div>
+        <p class="hv-hint" id="hv-hint"><span class="pulse" aria-hidden="true"></span>Tap the seal to open</p>
+        <div class="hv-after" id="hv-after" hidden>
+          <a class="btn btn-wine btn-sm" href="/preview/royal-burgundy-wedding-001?open">View invitation →</a>
+          <button type="button" class="btn-text" id="hv-replay">↺ Replay</button>
+        </div>
+        <p class="sr-only" aria-live="polite" id="hv-live"></p>
       </div>
-      <img class="hv-fl hv-fl-l" src="/img/home/florals-left.svg" alt="" width="320" height="400">
-      <img class="hv-fl hv-fl-r" src="/img/home/florals-right.svg" alt="" width="320" height="400">
-      <p class="hv-hint" id="hv-hint"><span class="pulse" aria-hidden="true"></span>Tap the seal to open</p>
-      <div class="hv-after" id="hv-after" hidden>
-        <a class="btn btn-wine btn-sm" href="/preview/royal-burgundy-wedding-001?open">View invitation →</a>
-        <button type="button" class="btn-text" id="hv-replay">↺ Replay</button>
-      </div>
-      <p class="sr-only" aria-live="polite" id="hv-live"></p>
+      <img class="scene-flowers" src="/img/home/gypsophila.svg" alt="" width="260" height="300">
+      <div class="scene-lantern" aria-hidden="true"><span class="flame"></span><img src="/img/home/lantern.svg" alt="" width="128" height="170"></div>
     </div>
   </div>
 

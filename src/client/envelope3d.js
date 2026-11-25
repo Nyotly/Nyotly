@@ -148,7 +148,7 @@ export async function createEnvelope3D(host, opts = {}) {
   // floating florals (the site's own floral artwork)
   const flowers = [];
   const floralSet = [['/img/home/florals-left.svg', -1.75, -1.05, .35, 1.7], ['/img/home/florals-right.svg', 1.8, -1.0, .3, 1.6]]
-    .filter(f => (opts.florals || 'both') === 'both' || (opts.florals === 'right' && f[1] > 0));
+    .filter(f => (opts.florals || 'both') === 'both' || (opts.florals === 'right' && f[1] > 0)).filter(() => opts.florals !== 'none');
   for (const [src, x, y, z, s] of floralSet) {
     const t = await loadImageTexture(src, 640); if (!t) continue;
     const m = new Mesh(new PlaneGeometry(s, s * 1.25), new MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));

@@ -75,7 +75,7 @@ if (hv && forced !== 'lite' && (forced === '3d' || capable())) {
       const host = document.createElement('div'); host.className = 'hv3d'; hv.prepend(host);
       const after = document.getElementById('hv-after'), live = document.getElementById('hv-live');
       const api = await createEnvelope3D(host, {
-        lite: mobile, fitWidth: 3 * 1.55, florals: mobile ? 'right' : 'both', pointerTarget: hv,
+        lite: mobile, fitWidth: 3 * 1.55, florals: 'none', pointerTarget: hv,
         onOpenStart: () => { hv.dataset.state = 'opening'; },
         onOpened: () => { hv.dataset.state = 'opened'; after.hidden = false; live.textContent = 'Invitation opened: You’re invited — Aarav and Meera, 20 February 2027, Jaipur.'; }
       });
