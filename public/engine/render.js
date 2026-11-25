@@ -116,6 +116,8 @@ const sections = {
   },
 
   venue(c, ctx) {
+    const locs = (c.locations || []).filter(l => l.name || l.address);
+    if (locs.length) return venueTabs(c, locs, ctx);
     if (!c.name && !c.address) return null;
     const q = encodeURIComponent([c.name, c.address].filter(Boolean).join(', '));
     const maps = c.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${q}`;
@@ -134,6 +136,7 @@ const sections = {
   gallery(c, ctx) {
     const items = (c.items || []).map(it => ({ ...it, res: ctx.image(it.photo) })).filter(it => it.res);
     if (!items.length) return null;
+    if (ctx.config.gallery?.variant === 'arc') return galleryArc(c, items);
     const grid = h('div', { class: 'gal-grid' }, items.map((it, i) => h('button', { type: 'button', class: 'gal-item', 'aria-label': `Open photo ${i + 1}${it.caption ? ': ' + it.caption : ''}`, onclick: () => openLightbox(items, i) },
       img(it.res, '(min-width: 900px) 30vw, 46vw', null, it.caption || it.res.alt))));
     return h('section', { class: 'sec sec-gallery' }, secHead(c.title), grid);
@@ -150,6 +153,43 @@ const sections = {
   },
 
   rsvp(c, ctx) { return ctx.rsvp ? ctx.rsvp(c, ctx) : null; },
+
+  // Formal invitation card: blessing, hosts' request, names (Video A “path → card”).
+  invite(c, ctx) {
+    const cv = ctx.content.cover;
+    return h('section', { class: 'sec sec-invite' },
+      h('div', { class: 'invite-card' },
+        archFrame(),
+        h('div', { class: 'invite-in' },
+          c.blessing ? h('p', { class: 'invite-blessing', lang: 'hi', text: c.blessing }) : null,
+          c.hosts ? h('p', { class: 'invite-hosts', text: c.hosts }) : null,
+          c.request ? h('p', { class: 'invite-request', text: c.request }) : null,
+          h('p', { class: 'invite-names' }, h('span', { text: cv.partnerA }), h('span', { class: 'amp', text: c.connector || '&' }), h('span', { text: cv.partnerB })),
+          ornament(),
+          c.message ? h('p', { class: 'invite-msg', text: c.message }) : null)));
+  },
+
+  // Couple / hosts introduction with two portraits and a short story.
+  couple(c, ctx) {
+    const cv = ctx.content.cover;
+    const person = (name, photo, bio) => h('figure', { class: 'cp-person' },
+      h('div', { class: 'cp-portrait' }, img(ctx.image(photo), '(min-width: 700px) 260px, 40vw', null, name) || h('span', { class: 'cp-initial', text: (name || '?').slice(0, 1) })),
+      h('figcaption', {}, h('b', { text: name }), bio ? h('span', { text: bio }) : null));
+    return h('section', { class: 'sec sec-couple' }, secHead(c.title),
+      h('div', { class: 'cp-pair' }, person(cv.partnerA, c.photoA, c.bioA), h('span', { class: 'cp-amp', 'aria-hidden': 'true', text: '&' }), person(cv.partnerB, c.photoB, c.bioB)),
+      c.story ? h('div', { class: 'cp-story' }, c.story.split(/\n+/).map(t => h('p', { class: 'line', text: t }))) : null);
+  },
+
+  // “Things to know” for guests.
+  info(c) {
+    const items = (c.items || []).filter(i => i.title || i.text);
+    if (!items.length) return null;
+    return h('section', { class: 'sec sec-info' }, secHead(c.title),
+      c.intro ? h('p', { class: 'info-intro', text: c.intro }) : null,
+      h('ul', { class: 'info-list' }, items.map(i => h('li', { class: 'info-item' },
+        h('span', { class: 'info-ico', 'aria-hidden': 'true' }, infoIcon(i.icon)),
+        h('b', { text: i.title }), i.text ? h('span', { text: i.text }) : null))));
+  },
 
   closing(c, ctx) {
     const url = ctx.shareUrl;
@@ -173,6 +213,56 @@ const sections = {
       h('a', { class: 'made-with', href: '/' }, 'Created with ', h('b', { text: 'NYOTLY' })));
   }
 };
+
+const ICONS = {
+  dress: 'M9 3l3 2 3-2 2 4-3 2v12H10V9L7 7z', weather: 'M12 3v2M5.6 5.6l1.4 1.4M3 12h2M17 12h4M12 8a4 4 0 0 1 3.9 4.9A3.5 3.5 0 0 1 15.5 20H8a4 4 0 0 1-.6-8A4 4 0 0 1 12 8z',
+  parking: 'M5 3h14v18H5zM10 17V7h3a3 3 0 0 1 0 6h-3', stay: 'M3 18V8M3 14h18v4M21 18v-4a3 3 0 0 0-3-3h-7v3M7 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  gift: 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0', food: 'M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 3 3 3v9',
+  transport: 'M5 16V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9M5 16h14v2H5zM7 20v-2M17 20v-2M5 11h14M8 14h.01M16 14h.01', contact: 'M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
+  info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5'
+};
+function infoIcon(k) { return svgEl(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[k] || ICONS.info}"/></svg>`); }
+
+function venueTabs(c, locs, ctx) {
+  const mapFrame = h('iframe', { class: 'vn-map', title: 'Map', loading: 'lazy', referrerpolicy: 'no-referrer-when-downgrade', allowfullscreen: true });
+  const card = h('div', { class: 'vn-card' });
+  const tabs = h('div', { class: 'vn-tabs', role: 'tablist', 'aria-label': 'Venues' });
+  const show = i => {
+    const l = locs[i], q = encodeURIComponent([l.name, l.address].filter(Boolean).join(', '));
+    [...tabs.children].forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
+    if (c.showMap !== false) mapFrame.src = `https://maps.google.com/maps?q=${q}&z=15&output=embed`;
+    card.replaceChildren(
+      l.label ? h('p', { class: 'vn-label', text: l.label }) : null,
+      h('h3', { class: 'venue-name', text: l.name }),
+      l.address ? h('p', { class: 'venue-addr', text: l.address }) : null,
+      h('div', { class: 'venue-actions' },
+        h('a', { class: 'btn btn-gold', href: l.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${q}`, target: '_blank', rel: 'noopener noreferrer' }, 'Open in Maps'),
+        h('a', { class: 'btn btn-line', href: `https://www.google.com/maps/dir/?api=1&destination=${q}`, target: '_blank', rel: 'noopener noreferrer' }, 'Directions')));
+  };
+  locs.forEach((l, i) => tabs.append(h('button', { type: 'button', role: 'tab', class: 'vn-tab', onclick: () => show(i),
+    onkeydown: e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + locs.length) % locs.length; show(j); tabs.children[j].focus(); } } }, l.label || l.name)));
+  show(0);
+  return h('section', { class: 'sec sec-venue sec-venue-tabs' }, secHead(c.title),
+    locs.length > 1 ? tabs : null,
+    h('div', { class: 'vn-wrap' }, c.showMap !== false ? h('div', { class: 'vn-map-box' }, mapFrame) : null, card),
+    c.note ? h('p', { class: 'venue-note', text: c.note }) : null);
+}
+
+// Gallery as photos arranged on an arc around a title, then one feature photo (Video A).
+function galleryArc(c, items) {
+  const [feature, ...rest] = items;
+  const ring = rest.slice(0, 8);
+  return h('section', { class: 'sec sec-gallery sec-gallery-arc' },
+    h('div', { class: 'arc-stage' },
+      h('h2', { class: 'sec-title arc-title', text: c.title }),
+      ring.map((it, i) => {
+        const a = Math.PI * (1.08 + i * (0.84 / Math.max(1, ring.length - 1)));   // spread along the upper arc
+        return h('button', { type: 'button', class: 'arc-photo', style: `--x:${(Math.cos(a) * 39 + 50).toFixed(1)}%;--y:${(Math.sin(a) * 40 + 60).toFixed(1)}%;--r:${((i % 2 ? 1 : -1) * (4 + i * 1.5)).toFixed(1)}deg;--i:${i}`,
+          'aria-label': `Open photo${it.caption ? ': ' + it.caption : ''}`, onclick: () => openLightbox(items, i + 1) }, img(it.res, '160px', null, it.caption || it.res.alt));
+      })),
+    feature ? h('figure', { class: 'arc-feature' }, h('button', { type: 'button', 'aria-label': 'Open photo', onclick: () => openLightbox(items, 0) }, img(feature.res, '100vw', null, feature.caption || feature.res.alt)),
+      feature.caption ? h('figcaption', { text: feature.caption }) : null) : null);
+}
 
 /* Lightbox (shared) */
 function openLightbox(items, start) {
@@ -202,19 +292,36 @@ function openLightbox(items, start) {
  * opts: { config, content, image?, rsvp?, shareUrl?, isDemo? }
  * Returns { el, destroy }.
  */
+/* Illustrated scene: layered artwork (depth for parallax) + the sections that sit on it.
+   Presets are played by the story engine (/js/dist/story.js); without it the scene is a static backdrop. */
+function buildScene(sc, config, eager) {
+  const base = `/engine/templates/${config.id}/assets/`;
+  const art = h('div', { class: 'scene-art', 'aria-hidden': 'true' },
+    (sc.layers || []).map((l, i) => h('img', { class: `layer ${l.className || ''}`, 'data-depth': String(l.depth ?? i), alt: '', decoding: 'async',
+      src: `${base}${l.src}-m.webp`, srcset: `${base}${l.src}-m.webp 1000w, ${base}${l.src}.webp 2400w`, sizes: l.sizes || '100vw',
+      loading: eager ? 'eager' : 'lazy', fetchpriority: eager && i < 3 ? 'high' : null })),
+    sc.glow ? h('div', { class: 'scene-glow' }) : null);
+  return h('div', { class: `scene scene-${sc.id} mode-${sc.mode || 'backdrop'}`, 'data-preset': sc.preset || 'static' }, art, h('div', { class: 'scene-content' }));
+}
+
 export function renderInvitation(opts) {
   const { config, content } = opts;
   const ctx = { ...opts, image: opts.image || defaultImageResolver(config), cleanups: [] };
-  const root = h('article', { class: 'inv', 'data-template': config.id });
+  const root = h('article', { class: config.layout === 'story' ? 'inv inv-story' : 'inv', 'data-template': config.id });
   if (opts.isDemo) root.append(h('p', { class: 'demo-badge', text: 'Demo invitation · sample content' }));
   let anchored = false;
-  config.sectionOrder.forEach(key => {
+  const sceneOf = key => (config.scenes || []).find(sc => sc.sections?.includes(key));
+  const built = new Map();
+  config.sectionOrder.forEach((key, idx) => {
     const c = content[key];
     if (!c || (key !== 'cover' && c.show === false)) return;
     const el = sections[key] && sections[key](c, ctx);
     if (!el) return;
     if (key !== 'cover' && !anchored) { el.id = 'after-cover'; anchored = true; }
-    root.append(el);
+    const sc = sceneOf(key);
+    if (!sc) { root.append(el); return; }
+    if (!built.has(sc.id)) { const w = buildScene(sc, config, idx === 0); built.set(sc.id, w); root.append(w); }
+    built.get(sc.id).querySelector('.scene-content').append(el);
   });
   return { el: root, destroy: () => ctx.cleanups.forEach(f => f()) };
 }

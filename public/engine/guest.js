@@ -5,6 +5,7 @@ import { getTemplate } from './templates/registry.js';
 import { renderInvitation, longDate, h } from './render.js';
 import { rsvpSection } from './rsvp.js';
 import { mountEnvelope } from './envelope.js';
+import { mountDoor } from './openings/door.js';
 import { eventInstant } from './schema.js';
 import { createMusic, mountMusicControls } from './music.js';
 
@@ -76,7 +77,14 @@ async function main() {
   document.readyState === 'complete' ? warm() : addEventListener('load', warm, { once: true });
 
   const skipEnvelope = new URLSearchParams(location.search).has('open');
-  if (!skipEnvelope) await mountEnvelope({ config, music, names: [c.partnerA, c.partnerB], dateText: when ? longDate(when) : '' });
+  // Story layout: scroll-driven scenes (loaded lazily; reduced motion keeps static backdrops)
+  if (config.layout === 'story' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('story-js');
+    import('/js/dist/story.js').then(m => m.playStory(view.el, config)).catch(() => document.documentElement.classList.remove('story-js'));
+  }
+  const opening = { door: mountDoor, envelope: mountEnvelope }[config.opening?.type || 'envelope'] || mountEnvelope;
+  if (!skipEnvelope) await opening({ config, music, names: [c.partnerA, c.partnerB], dateText: when ? longDate(when) : '' });
+  document.dispatchEvent(new CustomEvent('nyotly:opened'));
   mountMusicControls(music);
   view.el.querySelector('.cover-names')?.setAttribute('tabindex', '-1');
   view.el.querySelector('.cover-names')?.focus({ preventScroll: true });

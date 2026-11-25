@@ -28,7 +28,7 @@ const SECURITY_HEADERS: Record<string, string> = {
   'X-Frame-Options': 'DENY',
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
-  'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob: https://zawgipgklbbeequvgwxw.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://zawgipgklbbeequvgwxw.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+  'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob: https://zawgipgklbbeequvgwxw.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://zawgipgklbbeequvgwxw.supabase.co; frame-src https://maps.google.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
 };
 function withHeaders(res: Response, extra: Record<string, string> = {}): Response {
   const r = new Response(res.body, res);
@@ -129,6 +129,18 @@ async function servePage(env: Env, req: Request, asset: string, extra: Record<st
   return withHeaders(res, { 'Cache-Control': 'no-cache', ...extra });
 }
 
+/* Let the browser fetch the opening's artwork and theme while the scripts load (faster first screen). */
+function openingPreloads(templateId: string): string {
+  const c = getTemplate(templateId) as any;
+  if (!c) return '';
+  const base = `/engine/templates/${c.id}/assets/`;
+  const img = (n: string) => `<link rel="preload" as="image" href="${base}${n}-m.webp" imagesrcset="${base}${n}-m.webp 1000w, ${base}${n}.webp 2400w" imagesizes="100vw" fetchpriority="high">`;
+  const o = c.opening || {};
+  const imgs = o.type === 'door' ? [o.frame, o.left, o.right].filter((n: unknown) => typeof n === 'string' && /^[a-z0-9-]+$/.test(n)).map(img) : [];
+  const css = c.theme?.stylesheet ? `<link rel="preload" as="style" href="${c.theme.stylesheet}">` : '';
+  return css + imgs.join('');
+}
+
 async function guestPage(env: Env, req: Request, slug: string): Promise<Response> {
   if (!SLUG_RE.test(slug)) return servePage(env, req, 'invite');
   const page = await servePage(env, req, 'invite');
@@ -143,6 +155,7 @@ async function guestPage(env: Env, req: Request, slug: string): Promise<Response
     .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', title); } })
     .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', `You're invited to celebrate with ${cover.partnerA} & ${cover.partnerB}. Tap to open your invitation.`); } })
     .on('main#app', { element(e) { e.before(`<script type="application/json" id="inv-data">${payload}</script>`, { html: true }); } })
+    .on('head', { element(e) { const h = openingPreloads(inv!.template_id); if (h) e.append(h, { html: true }); } })
     .transform(page);
 }
 
