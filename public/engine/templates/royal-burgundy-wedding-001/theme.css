@@ -118,3 +118,63 @@ body[data-theme="royal-burgundy-wedding-001"]{background:var(--grain),var(--embo
 
 [data-theme] .lightbox{background:transparent;color:#F3E6CF;font-family:var(--ui-font)}
 [data-theme] .lb-nav,[data-theme] .lb-close{background:rgba(255,255,255,.12);color:#fff}
+
+/* ═════ Quality pass (flagship benchmark) ═════
+   Script is reserved for the couple's names and signatures; headings are editorial serif with small-caps eyebrows.
+   One continuous ivory paper (no banding), gold line-art rose ornaments, quieter buttons, frameless countdown,
+   matted gallery with a feature photo. */
+[data-theme="royal-burgundy-wedding-001"]{--ph:#EFE4D3;--rose-orn:url("/engine/templates/royal-burgundy-wedding-001/assets/rose-ornament.svg")}
+[data-theme] .sec:nth-of-type(even):not(.sec-closing){background:none}
+[data-theme] .inv{background:var(--grain),radial-gradient(120% 40% at 50% 0,#FFFDF8,transparent 60%),linear-gradient(180deg,var(--paper),var(--ivory));background-size:200px,auto,auto}
+[data-theme] .sec{padding-top:clamp(64px,15vw,96px);padding-bottom:clamp(64px,15vw,96px)}
+[data-theme] .sec+.sec:not(.sec-closing)::before{content:"";position:absolute;top:0;left:50%;width:min(180px,46%);height:60px;transform:translate(-50%,-50%);
+  background:var(--gold);-webkit-mask:var(--rose-orn) center/contain no-repeat;mask:var(--rose-orn) center/contain no-repeat;opacity:.75}
+[data-theme] .sec-title{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,8.6vw,2.8rem);line-height:1.12;letter-spacing:.005em;color:var(--burg)}
+[data-theme] .sec-head{margin-bottom:34px}
+[data-theme] .sec-head .orn{width:min(150px,40%);opacity:.8}
+.eyebrow{font-size:.68rem;letter-spacing:.26em}
+
+/* cover: rose crown above the names, generous rhythm */
+[data-theme] .cover-content::before{content:"";width:min(210px,62%);height:70px;margin:0 auto 2px;background:var(--gold);-webkit-mask:var(--rose-orn) center/contain no-repeat;mask:var(--rose-orn) center/contain no-repeat}
+[data-theme] .cover-heading{font-family:var(--ui-font);font-style:normal;font-size:.66rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+[data-theme] .cover-names .amp{font-family:var(--serif);font-style:italic;font-size:.34em;margin:.15em 0}
+[data-theme] .cover-date{font-weight:500;font-size:1.3rem}
+[data-theme] .cover .cal-links,[data-theme] .sec-cover .cal-links{color:var(--burg);margin-top:18px}
+
+/* countdown: frameless numerals with hairline dividers */
+[data-theme] .cd-grid{gap:0;max-width:400px}
+[data-theme] .cd-cell{background:none;box-shadow:none;border-radius:0;padding:4px 2px;position:relative}
+[data-theme] .cd-cell+.cd-cell::before{content:"";position:absolute;left:0;top:14%;bottom:24%;width:1px;background:linear-gradient(transparent,rgba(183,138,66,.7),transparent)}
+[data-theme] .cd-cell b{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,11vw,3.3rem);color:var(--burg)}
+
+/* timeline */
+[data-theme] .ev-date{display:flex;align-items:center;gap:12px;justify-content:center}
+[data-theme] .ev-date::before,[data-theme] .ev-date::after{content:"";flex:0 1 48px;height:1px;background:rgba(183,138,66,.55)}
+[data-theme] .ev-time time{font-family:var(--ui-font);font-size:.8rem;font-weight:700;letter-spacing:.12em;color:var(--gold)}
+[data-theme] .ev-body h3{font-weight:500;font-size:1.45rem;line-height:1.2}
+[data-theme] .ev-body .cal-links{color:var(--burg);opacity:.85}
+
+/* venue */
+[data-theme] .venue-name{font-weight:500;font-size:1.6rem}
+
+/* gallery: feature photo + matted pairs */
+[data-theme] .gal-grid{columns:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+[data-theme] .gal-item{margin:0;padding:6px;background:#FFFDF8;border-radius:4px;aspect-ratio:4/5;box-shadow:0 1px 0 rgba(183,138,66,.35),0 14px 28px -18px rgba(36,21,47,.55)}
+[data-theme] .gal-item:first-child{grid-column:1/-1;aspect-ratio:3/2}
+[data-theme] .gal-item img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+
+/* quieter, more refined buttons */
+[data-theme] .btn{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;min-height:48px;padding:0 24px}
+[data-theme] .btn-gold{background:var(--burg);color:var(--gold-pale);box-shadow:0 10px 22px -14px rgba(58,6,20,.8),inset 0 0 0 1px rgba(242,184,75,.35)}
+[data-theme] .btn-line{box-shadow:inset 0 0 0 1px rgba(183,138,66,.8);color:var(--burg)}
+[data-theme] .sec-closing .btn-gold{background:linear-gradient(180deg,#F5D488,#D9A84E);color:var(--plum)}
+[data-theme] .sec-closing .btn-line{color:var(--gold-pale);box-shadow:inset 0 0 0 1px rgba(242,184,75,.6)}
+
+/* family + closing */
+[data-theme] .fam-col p{font-size:1.18rem;line-height:1.5}
+[data-theme] .closing-title{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,8.6vw,2.8rem);color:#F6E3B0}
+[data-theme] .closing-sig{font-size:2.4rem}
+[data-theme] .sec-closing::before{content:"";display:block;width:min(210px,60%);height:70px;margin:0 auto 18px;background:var(--gold-light);-webkit-mask:var(--rose-orn) center/contain no-repeat;mask:var(--rose-orn) center/contain no-repeat;opacity:.9}
+[data-theme] .gal-item:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:3/2}
+[data-theme] .sec-cover .cover-content{padding:0 4%}
+[data-theme] .cover-heading{max-width:24ch;text-wrap:balance;line-height:1.7}

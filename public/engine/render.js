@@ -43,7 +43,10 @@ export function defaultImageResolver(config) {
 
 function img(res, sizes, cls, alt) {
   if (!res) return null;
-  return h('img', { class: cls, src: res.src, srcset: res.srcset || null, sizes, alt: alt ?? res.alt ?? '', width: res.w || null, height: res.h || null, loading: 'lazy', decoding: 'async' });
+  const el = h('img', { class: ['img-fade', cls].filter(Boolean).join(' '), src: res.src, srcset: res.srcset || null, sizes, alt: alt ?? res.alt ?? '', width: res.w || null, height: res.h || null, loading: 'lazy', decoding: 'async' });
+  const done = () => el.classList.add('is-loaded');
+  if (el.complete && el.naturalWidth) done(); else { el.addEventListener('load', done, { once: true }); el.addEventListener('error', done, { once: true }); }
+  return el;
 }
 
 const ornament = () => svgEl(`<svg class="orn" viewBox="0 0 240 24" aria-hidden="true"><path d="M8 12h86M146 12h86" stroke="currentColor" stroke-width=".8"/><path d="M120 3l6 9-6 9-6-9z" fill="currentColor"/><circle cx="102" cy="12" r="2" fill="currentColor"/><circle cx="138" cy="12" r="2" fill="currentColor"/><path d="M94 12c4-6 8-6 8 0M146 12c-4-6-8-6-8 0" fill="none" stroke="currentColor" stroke-width=".8"/></svg>`);
@@ -51,6 +54,36 @@ const archFrame = () => svgEl(`<svg class="cover-arch" viewBox="0 0 400 640" pre
   <path d="M20 630V250C20 150 90 70 160 44c18-7 30-18 40-34 10 16 22 27 40 34 70 26 140 106 140 206v380" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
   <path d="M34 630V256c0-92 64-166 130-190 16-6 27-16 36-29 9 13 20 23 36 29 66 24 130 98 130 190v374" fill="none" stroke="currentColor" stroke-width=".7" opacity=".6" vector-effect="non-scaling-stroke"/></svg>`);
 const rose = () => svgEl(`<svg class="rose" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11" fill="currentColor"/><path d="M24 15c5 2 6 8 1 10-4 2-8-2-5-6M18 22c-1 6 4 10 9 8" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.4"/><path d="M24 35c-3 5-9 7-14 6 2-5 7-8 12-8M24 35c3 5 9 7 14 6-2-5-7-8-12-8" fill="#5E7A55"/></svg>`);
+
+/* Names stay inside the design however long they are: long names get a smaller size class. */
+export function nameSpan(name, extra) {
+  const n = String(name || '').trim(), len = [...n].length, longest = Math.max(0, ...n.split(/\s+/).map(w => [...w].length));
+  const fit = len > 22 || longest > 15 ? 'nm-xxl' : len > 15 || longest > 12 ? 'nm-xl' : len > 10 || longest > 9 ? 'nm-l' : '';
+  return h('span', { class: [fit, extra].filter(Boolean).join(' ') || null, style: `--w:${Math.max(4, longest)}`, text: n });
+}
+
+/* Add to calendar: Google Calendar link + .ics file (Apple Calendar, Outlook, Android). */
+const icsDate = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const icsText = t => String(t || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
+export function calendarLinks({ title, start, end, location, details }, compact) {
+  if (!start) return null;
+  const stop = end && end > start ? end : new Date(start.getTime() + 3 * 3600e3);
+  const g = compact ? '' : `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${icsDate(start)}/${icsDate(stop)}${location ? '&location=' + encodeURIComponent(location) : ''}${details ? '&details=' + encodeURIComponent(details) : ''}`;
+  const ics = () => {
+    const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NYOTLY//Invitation//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+      `UID:${icsDate(start)}-${Math.random().toString(36).slice(2)}@nyotly.com`, `DTSTAMP:${icsDate(new Date())}`, `DTSTART:${icsDate(start)}`, `DTEND:${icsDate(stop)}`,
+      `SUMMARY:${icsText(title)}`, location ? `LOCATION:${icsText(location)}` : '', details ? `DESCRIPTION:${icsText(details)}` : '', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
+    const url = URL.createObjectURL(new Blob([body], { type: 'text/calendar;charset=utf-8' }));
+    const a = h('a', { href: url, download: `${title.replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').toLowerCase() || 'event'}.ics` });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+  };
+  if (compact) return h('p', { class: 'cal-links cal-compact' },
+    h('button', { type: 'button', class: 'cal-link', onclick: ics, 'aria-label': `Add ${title} to your calendar` }, '+ Add to calendar'));
+  return h('p', { class: 'cal-links' },
+    h('a', { class: 'cal-link', href: g, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Add ${title} to Google Calendar` }, 'Google Calendar'),
+    h('span', { class: 'cal-sep', 'aria-hidden': 'true', text: '·' }),
+    h('button', { type: 'button', class: 'cal-link', onclick: ics, 'aria-label': `Download ${title} as a calendar file (Apple, Outlook)` }, 'Apple / Outlook'));
+}
 
 function secHead(title, eyebrow) {
   return h('header', { class: 'sec-head' }, eyebrow ? h('p', { class: 'eyebrow', text: eyebrow }) : null, h('h2', { class: 'sec-title', text: title }), ornament());
@@ -64,12 +97,13 @@ const sections = {
         archFrame(),
         h('div', { class: 'cover-content' },
           c.heading ? h('p', { class: 'cover-heading', text: c.heading }) : null,
-          h('h1', { class: 'cover-names' }, h('span', { text: c.partnerA }), h('span', { class: 'amp', text: '&' }), h('span', { text: c.partnerB })),
+          h('h1', { class: 'cover-names' }, nameSpan(c.partnerA), h('span', { class: 'amp', text: '&' }), nameSpan(c.partnerB)),
           ornament(),
           c.message ? h('p', { class: 'cover-msg', text: c.message }) : null,
           when ? h('p', { class: 'cover-date' }, h('time', { datetime: when.toISOString(), text: longDate(when) })) : null,
           when ? h('p', { class: 'cover-time', text: timeOf(when) }) : null,
-          c.city ? h('p', { class: 'cover-city', text: c.city }) : null
+          c.city ? h('p', { class: 'cover-city', text: c.city }) : null,
+          ctx.config.calendar !== false && when ? calendarLinks({ title: `${c.partnerA} & ${c.partnerB}${c.calendarTitle ? ' · ' + c.calendarTitle : ''}`, start: when, location: c.city, details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }) : null
         )
       ),
       h('a', { class: 'scroll-cue', href: '#after-cover' }, h('span', { text: 'Scroll down' }), h('i', { 'aria-hidden': 'true' }))
@@ -109,6 +143,7 @@ const sections = {
             h('h3', { text: e.name }),
             e.venue ? h('p', { class: 'ev-venue', text: e.venue }) : null,
             e.description ? h('p', { class: 'ev-desc', text: e.description }) : null,
+            ctx.config.calendar !== false ? calendarLinks({ title: `${e.name} · ${ctx.content.cover.partnerA} & ${ctx.content.cover.partnerB}`, start: e.at, end: e.endAt, location: e.venue, details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }, true) : null,
             img(ctx.image(e.photo), '(min-width: 700px) 300px, 60vw', 'ev-photo', e.name))
         )))
       ))
@@ -164,7 +199,7 @@ const sections = {
           c.blessing ? h('p', { class: 'invite-blessing', lang: 'hi', text: c.blessing }) : null,
           c.hosts ? h('p', { class: 'invite-hosts', text: c.hosts }) : null,
           c.request ? h('p', { class: 'invite-request', text: c.request }) : null,
-          h('p', { class: 'invite-names' }, h('span', { text: cv.partnerA }), h('span', { class: 'amp', text: c.connector || '&' }), h('span', { text: cv.partnerB })),
+          h('p', { class: 'invite-names' }, nameSpan(cv.partnerA), h('span', { class: 'amp', text: c.connector || '&' }), nameSpan(cv.partnerB)),
           ornament(),
           c.message ? h('p', { class: 'invite-msg', text: c.message }) : null)));
   },
@@ -318,6 +353,10 @@ export function renderInvitation(opts) {
     const el = sections[key] && sections[key](c, ctx);
     if (!el) return;
     if (key !== 'cover' && !anchored) { el.id = 'after-cover'; anchored = true; }
+    const eyebrow = config.eyebrows?.[key];
+    const head = el.querySelector('.sec-head');
+    if (eyebrow && head && !head.querySelector('.eyebrow')) head.prepend(h('p', { class: 'eyebrow', text: eyebrow }));
+    el.dataset.section = key;
     const sc = sceneOf(key);
     if (!sc) { root.append(el); return; }
     if (!built.has(sc.id)) { const w = buildScene(sc, config, idx === 0); built.set(sc.id, w); root.append(w); }
