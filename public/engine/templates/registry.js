@@ -1,5 +1,6 @@
 // All templates known to the engine. Adding a design = add a folder + one line here.
 import royalBurgundy from './royal-burgundy-wedding-001/config.js';
+import templeDawn from './temple-dawn-wedding-001/config.js';
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -10,7 +11,8 @@ function withEngineFeatures(config) {
 }
 
 export const templates = {
-  [royalBurgundy.id]: withEngineFeatures(royalBurgundy)
+  [royalBurgundy.id]: withEngineFeatures(royalBurgundy),
+  [templeDawn.id]: withEngineFeatures(templeDawn)
 };
 
 export function getTemplate(id) {
