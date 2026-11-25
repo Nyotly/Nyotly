@@ -179,3 +179,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .env.is-3d>.env-inside,.env.is-3d>.env-card,.env.is-3d>.env-sides,.env.is-3d>.env-bottom-wrap,.env.is-3d>.env-florals,.env.is-3d>.env-edges,.env.is-3d>.env-top-wrap,.env.is-3d>.env-rays,.env.is-3d>.env-flash{opacity:0;transition:opacity .7s ease}
 .env.is-3d .env-seal img,.env.is-3d .env-seal-shine{opacity:0}
 .env.is-3d .env-seal{filter:none;animation:none}
+
+/* Background music controls (engine standard) */
+.music-ctl{position:fixed;z-index:80;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;
+  padding:5px 6px 5px 14px;border-radius:999px;background:rgba(36,21,47,.82);color:#F6E7C6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 10px 26px -12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(228,201,142,.35);font:600 .8rem/1 var(--ui-font,system-ui,sans-serif);animation:musicIn .5s ease both}
+@keyframes musicIn{from{opacity:0;transform:translateY(10px)}}
+.music-title{max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-btn{width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#F6E7C6}
+.music-btn svg{width:18px;height:18px;fill:currentColor}
+.music-btn:focus-visible{outline:2px solid #E4C98E;outline-offset:2px}
+.music-eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+.music-eq i{width:3px;height:30%;background:#E4C98E;border-radius:2px}
+.music-ctl[data-state="playing"]:not(.is-muted) .music-eq i{animation:eq 1s ease-in-out infinite}
+.music-eq i:nth-child(2){animation-delay:-.4s!important}.music-eq i:nth-child(3){animation-delay:-.7s!important}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+.music-ctl[data-state="blocked"]{background:rgba(101,13,37,.9)}
+@media (prefers-reduced-motion:reduce){.music-eq i{animation:none!important}}

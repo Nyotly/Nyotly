@@ -67,14 +67,16 @@ export function mountEnvelope(opts) {
   const mobile = innerWidth < 700;
   const k = mobile ? env.mobileScale || 1 : 1;
   const T = Object.fromEntries(Object.entries(env.timing).map(([n, v]) => [n, Math.round(v * k)]));
-  const audio = { on: soundPref.get(), ctx: null };
+  const music = opts.music && opts.music.enabled ? opts.music : null;
+  const audio = { on: music ? music.wanted : soundPref.get(), ctx: null };
+  const label = () => music ? (audio.on ? '♪ Music on' : '♪ Music off') : (audio.on ? '♪ Sound on' : '♪ Sound off');
 
   const tpl = document.createElement('template');
   const stat = m => { tpl.innerHTML = m; return tpl.content.firstElementChild.cloneNode(true); }; // static markup only
 
   const seal = h('button', { type: 'button', class: 'env-seal', 'aria-label': 'Open the invitation' },
     h('img', { src: env.seal, alt: '', width: '240', height: '240', decoding: 'async', fetchpriority: 'high' }), h('span', { class: 'env-seal-shine', 'aria-hidden': 'true' }));
-  const soundBtn = h('button', { type: 'button', class: 'env-ctrl env-sound', 'aria-pressed': String(audio.on), 'aria-label': audio.on ? 'Sound on' : 'Sound off' }, audio.on ? '♪ Sound on' : '♪ Sound off');
+  const soundBtn = h('button', { type: 'button', class: 'env-ctrl env-sound', 'aria-pressed': String(audio.on), 'aria-label': music ? 'Play music when opening' : 'Opening sound' }, label());
   const skip = h('button', { type: 'button', class: 'env-ctrl env-skip' }, 'Skip');
 
   const card = h('div', { class: 'env-card', 'aria-hidden': 'true' },
@@ -103,10 +105,10 @@ export function mountEnvelope(opts) {
   requestAnimationFrame(() => seal.focus({ preventScroll: true }));
 
   soundBtn.addEventListener('click', () => {
-    audio.on = !audio.on; soundPref.set(audio.on);
+    audio.on = !audio.on;
+    if (music) music.setWanted(audio.on); else soundPref.set(audio.on);
     soundBtn.setAttribute('aria-pressed', String(audio.on));
-    soundBtn.setAttribute('aria-label', audio.on ? 'Sound on' : 'Sound off');
-    soundBtn.textContent = audio.on ? '♪ Sound on' : '♪ Sound off';
+    soundBtn.textContent = label();
     if (audio.on) { try { (audio.ctx ||= new (window.AudioContext || window.webkitAudioContext)()).resume(); } catch {} }
   });
 
@@ -140,6 +142,7 @@ export function mountEnvelope(opts) {
     };
     const open = () => {
       if (started) return; started = true;
+      music?.start();                       // same user gesture → allowed by every browser
       skip.textContent = 'Skip';
       if (reduce()) { finish(true); return; }
       if (audio.on) playOpenSound(audio);
@@ -154,7 +157,7 @@ export function mountEnvelope(opts) {
     };
     seal.addEventListener('click', open);
     overlay.addEventListener('click', e => { if (!started && !e.target.closest('.env-ctrls')) open(); });
-    skip.addEventListener('click', e => { e.stopPropagation(); started = true; finish(true); });
+    skip.addEventListener('click', e => { e.stopPropagation(); if (!started) music?.start(); started = true; finish(true); });
     overlay.addEventListener('keydown', e => { if (e.key === 'Escape') { started = true; finish(true); } });
   });
 }

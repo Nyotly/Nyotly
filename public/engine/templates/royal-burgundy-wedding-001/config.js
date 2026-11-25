@@ -45,6 +45,9 @@ export const config = {
     mobileScale: 0.85
   },
 
+  // Background music (engine standard). 'mood' picks from the NYOTLY library; owners can change the track.
+  music: { mood: 'romantic', volume: .35, fadeInMs: 2500 },
+
   // Order of sections on the invitation page. Cover is always first and always shown.
   sectionOrder: ['cover', 'countdown', 'events', 'venue', 'gallery', 'family', 'rsvp', 'closing'],
 

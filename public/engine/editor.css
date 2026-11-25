@@ -114,3 +114,4 @@
   .ed-brand h1{font-size:1.25rem}
   .ed-tabs{top:62px}
 }
+.ed-field select{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:16px;color:var(--plum)}

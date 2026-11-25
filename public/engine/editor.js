@@ -6,6 +6,7 @@ import { getTemplate } from './templates/registry.js';
 import { validateContent } from './schema.js';
 import { renderInvitation, defaultImageResolver, h } from './render.js';
 import { rsvpSection } from './rsvp.js';
+import { resolveTrack, trackFiles } from './music/library.js';
 
 const app = document.getElementById('ed-app');
 let token = new URLSearchParams(location.hash.slice(1)).get('t') || '';
@@ -129,6 +130,28 @@ function fieldWidget(f, path) {
       input = h('input', { id, type: 'checkbox', role: 'switch' }); input.checked = !!val;
       input.addEventListener('change', () => { setAt(S.draft, path, input.checked); touch(); changed(); });
       wrap.append(h('label', { class: 'ed-switch', for: id }, input, h('span', { class: 'ed-switch-ui', 'aria-hidden': 'true' }), h('span', { text: f.label })), errBox);
+      return wrap;
+    }
+    case 'select': {
+      input = h('select', { id }, (f.options || []).map(([v, l]) => h('option', { value: v, text: l })));
+      input.value = val ?? f.default ?? '';
+      input.addEventListener('change', () => { setAt(S.draft, path, input.value); touch(); changed(); });
+      wrap.append(label, input);
+      if (path === 'music.track') {
+        // let the owner listen before choosing (plays only on this button press)
+        const btn = h('button', { type: 'button', class: 'ed-btn ed-btn-quiet' }, '▶ Preview track');
+        let a = null;
+        btn.addEventListener('click', () => {
+          if (a && !a.paused) { a.pause(); btn.textContent = '▶ Preview track'; return; }
+          const id = input.value === 'auto' ? resolveTrack(S.config, { music: { track: 'auto' } }) : input.value;
+          const f = trackFiles(id); a?.pause();
+          a = new Audio(document.createElement('audio').canPlayType('audio/webm; codecs="opus"') ? f.webm : f.m4a); a.volume = .5;
+          a.play().then(() => { btn.textContent = '❚❚ Stop preview'; }).catch(() => toast('Could not play the preview.', 'bad'));
+          a.onended = () => { btn.textContent = '▶ Preview track'; };
+        });
+        wrap.append(h('div', { class: 'ed-row' }, btn));
+      }
+      wrap.append(help, errBox);
       return wrap;
     }
     case 'number':

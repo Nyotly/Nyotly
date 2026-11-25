@@ -6,6 +6,7 @@ import { renderInvitation, longDate, h } from './render.js';
 import { rsvpSection } from './rsvp.js';
 import { mountEnvelope } from './envelope.js';
 import { eventInstant } from './schema.js';
+import { createMusic, mountMusicControls } from './music.js';
 
 const app = document.getElementById('app');
 
@@ -69,8 +70,14 @@ async function main() {
     view.el.querySelectorAll('.sec').forEach(s => io.observe(s));
   }
 
+  // Background music: standard for every template; starts only from the guest's tap.
+  const music = createMusic(config, content);
+  const warm = () => (window.requestIdleCallback || setTimeout)(() => music.prepare(), { timeout: 2500 });
+  document.readyState === 'complete' ? warm() : addEventListener('load', warm, { once: true });
+
   const skipEnvelope = new URLSearchParams(location.search).has('open');
-  if (!skipEnvelope) await mountEnvelope({ config, names: [c.partnerA, c.partnerB], dateText: when ? longDate(when) : '' });
+  if (!skipEnvelope) await mountEnvelope({ config, music, names: [c.partnerA, c.partnerB], dateText: when ? longDate(when) : '' });
+  mountMusicControls(music);
   view.el.querySelector('.cover-names')?.setAttribute('tabindex', '-1');
   view.el.querySelector('.cover-names')?.focus({ preventScroll: true });
 }

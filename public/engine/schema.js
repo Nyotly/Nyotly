@@ -52,6 +52,11 @@ function checkField(f, raw, path, out) {
     }
     case 'toggle':
       return raw === undefined ? !!f.default : raw === true;
+    case 'select': {
+      const ok = (f.options || []).some(([v]) => v === raw);
+      if (raw !== undefined && raw !== '' && !ok) err(`${f.label}: please choose one of the options.`);
+      return ok ? raw : (f.default ?? (f.options?.[0]?.[0] ?? ''));
+    }
     case 'number': {
       const n = Number(raw);
       if (!Number.isInteger(n) || n < f.min || n > f.max) { err(`${f.label} must be a whole number from ${f.min} to ${f.max}.`); return f.default ?? f.min; }
@@ -101,7 +106,7 @@ export function validateContent(schema, input) {
 /** Build an empty-but-valid content object (used for new invitations). */
 export function emptyContent(schema) {
   const fill = fields => Object.fromEntries(fields.map(f => [f.key,
-    f.type === 'list' ? [] : f.type === 'toggle' ? !!f.default : f.type === 'number' ? (f.default ?? f.min) : (f.default ?? '')]));
+    f.type === 'list' ? [] : f.type === 'select' ? (f.default ?? '') : f.type === 'toggle' ? !!f.default : f.type === 'number' ? (f.default ?? f.min) : (f.default ?? '')]));
   return Object.fromEntries(schema.sections.map(s => [s.key, { ...fill(s.fields), ...(s.toggleable ? { show: true } : {}) }]));
 }
 
