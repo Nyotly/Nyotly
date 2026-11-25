@@ -1,6 +1,6 @@
 // NYOTLY homepage
 import { h, reduceMotion, observeReveal } from './site.js';
-import { designs, occasionLabel } from '/engine/catalogue.js';
+import { designs, occasionLabel, productName } from '/engine/catalogue.js';
 
 /* ── Living Envelope (hero) ── */
 const hv = document.getElementById('hv');
@@ -48,7 +48,7 @@ designs.filter(d => d.status === 'available').forEach(d => feat.append(
       h('p', { class: 'eyebrow', text: `${occasionLabel(d.occasion)} · ${d.style}` }),
       h('h3', { text: d.name }),
       h('p', { class: 'feat-sum', text: d.summary }),
-      h('p', { class: 'feat-fmt' }, h('b', { text: 'Format: ' }), d.formats.join(', ')),
+      h('p', { class: 'feat-fmt' }, h('b', { text: 'Product: ' }), productName(d.product)),
       h('div', { class: 'cta-row' }, h('a', { class: 'btn btn-wine', href: d.detailUrl }, 'View Design'), h('a', { class: 'btn btn-outline', href: d.previewUrl }, 'Live demo ↗'))))));
 
 /* ── Occasion cards follow the catalogue's featured categories (admin-managed) ── */

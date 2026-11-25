@@ -1,7 +1,7 @@
 // /occasions — catalogue browsing, search, occasion/tradition pages and the Cultural Wedding Finder.
 // Data comes from the server (database-driven, edge-cached), embedded in the page.
 import { h, icon, observeReveal } from './site.js';
-import { designs as engineDesigns } from '/engine/catalogue.js';
+import { designs as engineDesigns, productName } from '/engine/catalogue.js';
 
 const C = JSON.parse(document.getElementById('catalogue-data')?.textContent || 'null');
 const app = document.getElementById('occ-app');
@@ -36,7 +36,7 @@ function designsBlock(list, emptyTitle, emptyBody) {
   if (!list.length) return h('div', { class: 'occ-empty' }, h('h3', { text: emptyTitle }), h('p', { text: emptyBody }), h('a', { class: 'btn btn-outline btn-sm', href: '/invitations' }, 'Browse all designs'));
   return h('div', { class: 'occ-designs' }, list.map(d => h('a', { class: 'occ-design', href: d.detailUrl },
     h('img', { src: `${d.cover}-400.webp`, alt: '', width: '400', height: '500', loading: 'lazy' }),
-    h('span', {}, h('b', { text: d.name }), h('small', { text: `${d.style} · ${d.formats.join(', ')}` })))));
+    h('span', {}, h('b', { text: d.name }), h('small', { text: `${d.style} · ${productName(d.product)}` })))));
 }
 const UPCOMING = 'Designs for this occasion are being created. Meanwhile, browse our live designs — every invitation can be personalised for your celebration.';
 

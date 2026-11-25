@@ -27,6 +27,12 @@ const db = async (path, init = {}) => {
   return body;
 };
 
+// Never create a paid invitation for a design that is not purchasable (draft/inactive template or inactive product).
+if (!args.demo) {
+  const ok = await db('rpc/template_is_purchasable', { method: 'POST', body: JSON.stringify({ p_template_id: config.id }) });
+  if (ok !== true) { console.error(`Template ${config.id} is not purchasable (check template status and product status in admin).`); process.exit(1); }
+}
+
 const { value, errors } = validateContent(config.schema, config.demo);
 if (errors.length) { console.error('Template demo content is invalid:', errors); process.exit(1); }
 

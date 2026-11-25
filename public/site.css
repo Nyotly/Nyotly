@@ -813,3 +813,7 @@ body{overflow-x:clip}
 .wf-summary{font-weight:700;color:var(--burg)}
 .wf-result .occ-designs,.wf-result .occ-empty{width:100%}
 @media (max-width:640px){.wf-filters{grid-template-columns:1fr}.cat-grid{grid-template-columns:1fr 1fr;gap:10px}.cat-txt b{font-size:1.05rem}}
+/* five launch occasion cards */
+.occ-cards-5{grid-template-columns:repeat(5,1fr);max-width:1180px}
+@media (max-width:899px){.occ-cards-5{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.occ-cards-5{grid-template-columns:1fr 1fr}.occ-cards-5 .occ-card:last-child{grid-column:1/-1;aspect-ratio:2/1}}

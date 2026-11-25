@@ -56,25 +56,52 @@ function loginView(msg) {
 /* ───────── data ───────── */
 let D;
 async function loadAll() {
-  const [cats, occs, links, aliases, trads, otrad, fns] = await Promise.all([
+  const [products, tpls, cats, occs, links, aliases, trads, otrad, fns] = await Promise.all([
+    rest('products?select=*&order=sort'), rest('templates?select=id,name,status,product_id,sort,occasion&order=sort'),
     rest('occasion_categories?select=*&order=sort'), rest('occasions?select=*&order=sort'), rest('occasion_category_links?select=*'),
     rest('occasion_aliases?select=*'), rest('traditions?select=*&order=sort'), rest('occasion_traditions?select=*'), rest('occasion_functions?select=*&order=sort')]);
-  D = { cats, occs, links, aliases, trads, otrad, fns, cat: id => cats.find(c => c.id === id), occ: id => occs.find(o => o.id === id), trad: id => trads.find(t => t.id === id) };
+  D = { products, tpls, cats, occs, links, aliases, trads, otrad, fns, cat: id => cats.find(c => c.id === id), occ: id => occs.find(o => o.id === id), trad: id => trads.find(t => t.id === id) };
 }
 
 /* ───────── views ───────── */
-let tab = 'categories';
+let tab = 'products';
 async function shell() {
   who.replaceChildren($('span', { class: 'ed-status saved', text: session.email || 'Admin' }), $('button', { class: 'ed-btn ed-btn-quiet', onclick: () => signOut('Signed out.') }, 'Sign out'));
   try { await loadAll(); } catch (e) { main.replaceChildren($('p', { class: 'ed-muted', text: 'Could not load the catalogue: ' + e.message })); return; }
-  const tabs = [['categories', 'Categories'], ['occasions', 'Occasions'], ['traditions', 'Traditions'], ['functions', 'Wedding functions'], ['review', `Needs review (${D.otrad.filter(x => x.status === 'needs_review').length})`]];
+  const tabs = [['products', 'Products'], ['templates', 'Templates'], ['categories', 'Categories'], ['occasions', 'Occasions'], ['traditions', 'Traditions'], ['functions', 'Wedding functions'], ['review', `Needs review (${D.otrad.filter(x => x.status === 'needs_review').length})`]];
   const panel = $('section', { class: 'ed-panel' });
   main.replaceChildren($('nav', { class: 'ed-tabs', role: 'tablist' }, tabs.map(([k, l]) => $('button', { type: 'button', role: 'tab', 'aria-selected': String(k === tab), onclick: () => { tab = k; shell(); } }, l))),
     $('p', { class: 'ed-help', text: 'Changes save immediately. The public website updates within about 5 minutes.' }), panel);
-  ({ categories: viewCats, occasions: viewOccs, traditions: viewTrads, functions: viewFns, review: viewReview })[tab](panel);
+  ({ products: viewProducts, templates: viewTemplates, categories: viewCats, occasions: viewOccs, traditions: viewTrads, functions: viewFns, review: viewReview })[tab](panel);
 }
 async function act(fn, ok) { try { await fn(); toast(ok); await shell(); } catch (e) { toast(e.message, true); } }
 const toggle = (label, on, change) => $('label', { class: 'ed-switch' }, $('input', { type: 'checkbox', checked: on, role: 'switch', onchange: e => change(e.target.checked) }), $('span', { class: 'ed-switch-ui', 'aria-hidden': 'true' }), $('span', { text: label }));
+
+function viewProducts(p) {
+  p.append($('h2', { class: 'ed-h2', text: 'Products' }), $('p', { class: 'ed-muted', text: 'Switching a product off hides it everywhere on the website (pages, homepage sections, search, sitemap) and makes its designs non-purchasable. Nothing is deleted — switch it back on at any time.' }));
+  for (const x of D.products) p.append($('article', { class: `ed-item adm-row adm-line${x.status === 'active' ? '' : ' adm-off'}` },
+    $('div', { class: 'adm-grow' }, $('b', { text: x.name }), $('small', { class: 'ed-muted', text: `${x.id} · ${x.description || ''}` })),
+    toggle(x.status === 'active' ? 'Active' : 'Inactive', x.status === 'active', v => {
+      if (!v && D.products.filter(y => y.status === 'active').length === 1) { toast('At least one product must stay active.', true); shell(); return; }
+      if (v && !confirm(`Make “${x.name}” live? Its pages and homepage section will become public. Only do this when the product is ready.`)) { shell(); return; }
+      act(() => write(`products?id=eq.${x.id}`, 'PATCH', { status: v ? 'active' : 'inactive' }), v ? 'Product activated' : 'Product deactivated');
+    })));
+}
+
+function viewTemplates(p) {
+  p.append($('h2', { class: 'ed-h2', text: 'Templates' }), $('p', { class: 'ed-muted', text: 'Published templates of an active product appear on the website in this order. Draft = being built; Inactive = hidden (existing customer invitations keep working).' }));
+  const list = [...D.tpls].sort((a, b) => a.sort - b.sort);
+  list.forEach((t, i) => {
+    const swap = j => list[j] && act(async () => { await write(`templates?id=eq.${t.id}`, 'PATCH', { sort: list[j].sort === t.sort ? t.sort + (j > i ? 1 : -1) : list[j].sort }); await write(`templates?id=eq.${list[j].id}`, 'PATCH', { sort: t.sort }); }, 'Order updated');
+    const st = $('select', { onchange: e => act(() => write(`templates?id=eq.${t.id}`, 'PATCH', { status: e.target.value }), 'Template status updated') },
+      [['draft', 'Draft'], ['published', 'Published'], ['inactive', 'Inactive']].map(([v, l]) => $('option', { value: v, text: l, selected: t.status === v })));
+    const pr = $('select', { onchange: e => act(() => write(`templates?id=eq.${t.id}`, 'PATCH', { product_id: e.target.value }), 'Product updated') },
+      D.products.map(x => $('option', { value: x.id, text: x.name + (x.status === 'active' ? '' : ' (inactive)'), selected: t.product_id === x.id })));
+    p.append($('article', { class: 'ed-item adm-row adm-line' }, $('div', { class: 'adm-grow' }, $('b', { text: t.name }), $('small', { class: 'ed-muted', text: `${t.id} · ${t.occasion}` })),
+      st, pr, $('button', { class: 'ed-icon', 'aria-label': 'Move up', onclick: () => swap(i - 1) }, '↑'), $('button', { class: 'ed-icon', 'aria-label': 'Move down', onclick: () => swap(i + 1) }, '↓')));
+  });
+  p.append($('p', { class: 'ed-help', text: 'New templates are added by the development team (code + design files); they then appear here as Draft until you publish them.' }));
+}
 
 function viewCats(p) {
   const tops = D.cats.filter(c => !c.parent_id);

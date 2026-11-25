@@ -1,11 +1,13 @@
 // /invitations — browse, filter and search designs
 import { h, observeReveal } from './site.js';
 import { designCard } from './cards.js';
-import { designs, occasions, occasionLabel, formats } from '/engine/catalogue.js';
+import { designs, occasions, occasionLabel, activeProducts, productName } from '/engine/catalogue.js';
 
 const params = new URLSearchParams(location.search);
 const q = document.getElementById('q'), grid = document.getElementById('grid'), count = document.getElementById('count');
-let fmt = formats[params.get('format')] ? params.get('format') : null;
+// ?format= kept for links; only active products are accepted (the server redirects inactive ones)
+const FMT = { website: 'interactive-website', card: 'digital-card', video: 'video', print: 'print' };
+let fmt = activeProducts.some(p => p.id === FMT[params.get('format')]) ? params.get('format') : null;
 let occ = occasions.some(o => o.key === params.get('occasion')) ? params.get('occasion') : 'all';
 q.value = params.get('q') || '';
 if (params.has('search')) q.focus();
@@ -26,17 +28,17 @@ function sync() {
 }
 function render() {
   const term = q.value.trim().toLowerCase();
-  const list = designs.filter(d => (occ === 'all' || d.occasion === occ) && (!fmt || (d.status === 'available' && d.formats.includes(formats[fmt]))) &&
+  const list = designs.filter(d => (occ === 'all' || d.occasion === occ) && (!fmt || d.product === FMT[fmt]) &&
     (!term || [d.name, d.style, d.summary, occasionLabel(d.occasion)].join(' ').toLowerCase().includes(term)))
     .sort((a, b) => (a.status === 'available' ? 0 : 1) - (b.status === 'available' ? 0 : 1));
-  const fmtName = fmt ? { website: 'Interactive Invitation Websites', video: 'Video Invitations', card: 'Digital Invitation Cards', print: 'Print Invitations' }[fmt] : null;
+  const fmtName = fmt ? productName(FMT[fmt]) + 's' : null;
   document.getElementById('cat-title').textContent = fmtName || (occ === 'all' ? 'All Invitations' : `${occasionLabel(occ)} Invitations`);
   document.title = `${occ === 'all' ? 'All Invitation Designs' : occasionLabel(occ) + ' Invitation Designs'} · NYOTLY`;
   const live = list.filter(d => d.status === 'available').length;
-  count.textContent = list.length ? `${live} live design${live === 1 ? '' : 's'}${list.length > live ? ` · ${list.length - live} coming soon` : ''}` : '';
+  count.textContent = list.length ? `${live} live design${live === 1 ? '' : 's'}${list.length > live ? ` · ${list.length - live} planned` : ''}` : '';
   grid.replaceChildren(...(list.length ? list.map(d => designCard(d)) : [h('div', { class: 'empty' },
-    h('h2', { text: term ? 'No designs match your search' : fmt && fmt !== 'website' ? `${fmtName} are coming soon` : `${occasionLabel(occ)} designs are on their way` }),
-    h('p', { text: term ? 'Try another word, or browse all designs.' : fmt && fmt !== 'website' ? 'We’re building this format now. Meanwhile, explore our interactive invitation websites — they include animations, music, schedules, maps and RSVP.' : 'Our designers are crafting this collection now. Meanwhile, explore our live designs.' }),
+    h('h2', { text: term ? 'No designs match your search' : `${occasionLabel(occ)} designs are on their way` }),
+    h('p', { text: term ? 'Try another word, or browse all designs.' : 'Our designers are crafting this collection now. Meanwhile, explore our live designs.' }),
     h('a', { class: 'btn btn-wine', href: '/invitations', onclick: e => { e.preventDefault(); occ = 'all'; fmt = null; q.value = ''; sync(); renderFilters(); render(); } }, 'Browse all designs'))]));
 }
 renderFilters(); render(); observeReveal();

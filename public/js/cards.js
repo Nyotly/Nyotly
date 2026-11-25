@@ -12,7 +12,7 @@ export function designCard(d, { eager = false } = {}) {
   const card = h('article', { class: 'dcard' },
     h('div', { class: 'dcard-img' },
       h('img', { src: `${d.cover}-400.webp`, srcset: `${d.cover}-400.webp 400w, ${d.cover}.webp 800w`, sizes: '(max-width:640px) 44vw, 300px', alt: `${d.name} — ${occasionLabel(d.occasion)} invitation design`, width: '400', height: '500', loading: eager ? 'eager' : 'lazy', decoding: 'async' }),
-      h('span', { class: `dcard-badge${available ? '' : ' soon'}`, text: available ? 'Live demo' : 'Coming soon' }),
+      h('span', { class: `dcard-badge${available ? '' : ' soon'}`, text: available ? 'Live demo' : 'Planned design' }),
       fav),
     h('div', { class: 'dcard-body' },
       h('h3', { text: d.name }),
@@ -21,7 +21,7 @@ export function designCard(d, { eager = false } = {}) {
       h('div', { class: 'dcard-actions' },
         available
           ? [h('a', { class: 'btn btn-outline', href: d.previewUrl }, 'Preview'), h('a', { class: 'btn btn-wine', href: d.detailUrl }, 'View Details')]
-          : h('span', { class: 'btn btn-outline', 'aria-disabled': 'true' }, 'In the studio'))));
+          : h('span', { class: 'btn btn-outline', 'aria-disabled': 'true' }, 'Planned'))));
   if (tiltOK) {
     card.addEventListener('pointermove', e => {
       const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;

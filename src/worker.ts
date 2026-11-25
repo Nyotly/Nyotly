@@ -3,7 +3,7 @@
 // everything dynamic. The Supabase secret key lives only here (Worker secret).
 import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
-import { getCatalogue, resolve, seo, sitemapXml } from './catalogue';
+import { getCatalogue, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
 
 export interface Env {
   ASSETS: Fetcher;
@@ -317,10 +317,18 @@ async function partial(env: Env, origin: string, name: string): Promise<string> 
 }
 async function withPartials(env: Env, req: Request, res: Response): Promise<Response> {
   if (!(res.headers.get('Content-Type') || '').includes('text/html')) return res;
+  // Central product switch: anything marked data-product="<id>" is removed unless that product is active.
+  let active: Set<string> | null = null, data = '';
+  if (env.SUPABASE_SECRET_KEY) {
+    try { const c = await getCatalogue(env); active = new Set(c.products.filter(p => p.status === 'active').map(p => p.id)); data = JSON.stringify(siteData(c)).replace(/</g, '\\u003c'); } catch { /* fall back below */ }
+  }
+  if (!active) active = new Set(['interactive-website']); // safe default: only the launch product
   const origin = new URL(req.url).origin;
   const html = Object.fromEntries(await Promise.all(Object.entries(PARTIALS).map(async ([tag, file]) => [tag, await partial(env, origin, file)])));
   let rw = new HTMLRewriter();
   for (const tag of Object.keys(PARTIALS)) rw = rw.on(tag, { element(e) { e.replace(html[tag], { html: true }); } });
+  rw = rw.on('[data-product]', { element(e) { const p = e.getAttribute('data-product') || ''; if (!active!.has(p)) e.remove(); } });
+  if (data) rw = rw.on('head', { element(e) { e.append(`<script type="application/json" id="nyotly-site-data">${data}</script>`, { html: true }); } });
   return rw.transform(res);
 }
 
@@ -365,6 +373,11 @@ export default {
       if (parts[0] === 'media' && parts[1] && req.method === 'GET') return await publicMedia(env, req, parts[1]);
       if (parts[0] === 'i' && parts[1] && parts.length === 2) return await guestPage(env, req, parts[1].toLowerCase());
       if (parts[0] === 'preview' && parts[1] && parts.length === 2) return await servePage(env, req, 'invite');
+      if (parts[0] === 'invitations' && parts.length === 1 && url.searchParams.has('format') && env.SUPABASE_SECRET_KEY) {
+        const pid = FORMAT_TO_PRODUCT[url.searchParams.get('format') || ''];
+        const c = await getCatalogue(env, ctx);
+        if (!pid || !c.products.some(p => p.id === pid && p.status === 'active')) { url.searchParams.delete('format'); return Response.redirect(url.toString(), 302); }
+      }
       if (parts[0] === 'invitations' && parts[1] && parts.length === 2) return await withPartials(env, req, await servePage(env, req, 'design'));
       if (parts[0] === 'partials') return err(404, 'Not found');
       if (parts[0] === 'occasions' && env.SUPABASE_SECRET_KEY) return await occasionsPage(env, req, ctx, parts.slice(1));

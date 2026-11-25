@@ -5,7 +5,6 @@ import { occasions, designs, occasionLabel } from '/engine/catalogue.js';
 /* ── Invitation Finder (optional) ── */
 const steps = [
   { name: 'occasion', q: 'What are you celebrating?', opts: occasions.map(o => [o.key, o.key === 'other' ? 'Something else' : o.label]) },
-  { name: 'format', q: 'How will you share it?', opts: [['website', 'Interactive invitation link'], ['card', 'Image for WhatsApp'], ['pdf', 'Printable PDF'], ['any', 'Not sure yet']] },
   { name: 'style', q: 'Which style feels like you?', opts: [['Royal', 'Royal'], ['Traditional', 'Traditional'], ['Floral', 'Floral'], ['Minimal', 'Minimal'], ['Cinematic', 'Cinematic'], ['any', 'Surprise me']] },
   { name: 'must', q: 'Anything you’d love to include?', opts: [['rsvp', 'Guest RSVP'], ['gallery', 'Photo gallery'], ['schedule', 'Multiple functions'], ['music', 'Music'], ['any', 'Keep it simple']] }
 ];
@@ -26,7 +25,7 @@ function render() {
   bar.style.width = `${(step + 1) / steps.length * 100}%`; label.textContent = `Step ${step + 1} of ${steps.length}`;
 }
 function finish() {
-  const occ = val(0), style = val(2);
+  const occ = val(steps.findIndex(s => s.name === 'occasion')), style = val(steps.findIndex(s => s.name === 'style'));
   const avail = designs.filter(d => d.status === 'available');
   let matches = avail.filter(d => (occ === 'other' || d.occasion === occ) && (style === 'any' || d.style === style));
   if (!matches.length) matches = avail.filter(d => occ === 'other' || d.occasion === occ);

@@ -116,12 +116,12 @@ page('legal.html', 'legal', 'Privacy, Terms & Refunds · NYOTLY', 'How NYOTLY ha
   <h2 id="refunds">Refund Policy</h2>
   <p>Our refund policy will be published here before online payments open.</p>
 </section>''')
-page('finder.html', 'finder', 'Invitation Finder · NYOTLY', 'Answer four quick questions and find invitation designs for your celebration.', '''
-<section class="page-hero"><div class="wrap"><h1>Invitation Finder</h1><p>Answer four quick questions and we’ll suggest designs. Completely optional — you can always <a href="/invitations">browse every design</a>.</p></div></section>
+page('finder.html', 'finder', 'Invitation Finder · NYOTLY', 'Answer three quick questions and find invitation designs for your celebration.', '''
+<section class="page-hero"><div class="wrap"><h1>Invitation Finder</h1><p>Answer three quick questions and we’ll suggest designs. Completely optional — you can always <a href="/invitations">browse every design</a>.</p></div></section>
 <section class="wrap" style="padding-bottom:64px">
   <form class="finder" id="finder-form" novalidate>
     <div class="progress" aria-hidden="true"><span id="finder-bar"></span></div>
-    <p class="finder-step-label" id="finder-label">Step 1 of 4</p>
+    <p class="finder-step-label" id="finder-label">Step 1 of 3</p>
     <div id="finder-steps"></div>
     <div class="finder-result" id="finder-result" hidden tabindex="-1"></div>
     <div class="finder-actions" id="finder-actions">
