@@ -1,0 +1,101 @@
+// Occasion catalogue: read from Supabase (server key), assembled once and cached at the edge.
+import type { Env } from './worker';
+
+export interface Cat { slug: string; name: string; description: string | null; icon: string | null; image: string | null; parent: string | null; sort: number; featured: boolean }
+export interface Occ { slug: string; name: string; description: string | null; kind: string; primary: string | null; categories: string[]; aliases: string[]; traditions: string[]; supportsAge: boolean; sort: number }
+export interface Trad { slug: string; name: string; description: string | null; group: string; parent: string | null; languages: string[]; sort: number }
+export interface Catalogue { categories: Cat[]; occasions: Occ[]; traditions: Trad[]; functions: Record<string, string[]>; templateOccasions: Record<string, string[]>; templateTraditions: Record<string, string[]>; generatedAt: string }
+
+const TTL = 300; // seconds; admin edits appear within 5 minutes
+
+async function get<T>(env: Env, path: string): Promise<T[]> {
+  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, { headers: { apikey: env.SUPABASE_SECRET_KEY, Authorization: `Bearer ${env.SUPABASE_SECRET_KEY}` } });
+  if (!r.ok) throw new Error(`catalogue ${r.status}`);
+  return r.json();
+}
+
+async function build(env: Env): Promise<Catalogue> {
+  const [cats, occs, links, aliases, trads, otrad, fns, tocc, ttrad] = await Promise.all([
+    get<any>(env, 'occasion_categories?is_active=eq.true&select=id,slug,name,description,icon,image_url,parent_id,sort,is_featured&order=sort'),
+    get<any>(env, 'occasions?is_active=eq.true&select=id,slug,name,description,kind,primary_category_id,supports_age,sort&order=sort'),
+    get<any>(env, 'occasion_category_links?select=occasion_id,category_id,sort&order=sort'),
+    get<any>(env, 'occasion_aliases?select=occasion_id,alias'),
+    get<any>(env, 'traditions?is_active=eq.true&select=id,slug,name,description,group_name,parent_id,languages,sort&order=sort'),
+    get<any>(env, 'occasion_traditions?status=eq.confirmed&select=occasion_id,tradition_id'),
+    get<any>(env, 'occasion_functions?select=parent_occasion_id,function_occasion_id,sort&order=sort'),
+    get<any>(env, 'template_occasions?select=template_id,occasion_id'),
+    get<any>(env, 'template_traditions?select=template_id,tradition_id')
+  ]);
+  const cBy = new Map(cats.map((c: any) => [c.id, c])), oBy = new Map(occs.map((o: any) => [o.id, o])), tBy = new Map(trads.map((t: any) => [t.id, t]));
+  const group = <T>(rows: any[], key: string, val: (r: any) => T | undefined) => {
+    const m = new Map<string, T[]>(); for (const r of rows) { const v = val(r); if (v === undefined) continue; (m.get(r[key]) || m.set(r[key], []).get(r[key])!).push(v); } return m;
+  };
+  const catsOf = group<string>(links, 'occasion_id', r => (cBy.get(r.category_id) as any)?.slug);
+  const aliasOf = group<string>(aliases, 'occasion_id', r => r.alias);
+  const tradOf = group<string>(otrad, 'occasion_id', r => (tBy.get(r.tradition_id) as any)?.slug);
+  const functions: Record<string, string[]> = {};
+  for (const f of fns) { const p = oBy.get(f.parent_occasion_id) as any, c = oBy.get(f.function_occasion_id) as any; if (p && c) (functions[p.slug] ||= []).push(c.slug); }
+  const templateOccasions: Record<string, string[]> = {}, templateTraditions: Record<string, string[]> = {};
+  for (const r of tocc) { const o = oBy.get(r.occasion_id) as any; if (o) (templateOccasions[r.template_id] ||= []).push(o.slug); }
+  for (const r of ttrad) { const t = tBy.get(r.tradition_id) as any; if (t) (templateTraditions[r.template_id] ||= []).push(t.slug); }
+  return {
+    categories: cats.filter((c: any) => !c.parent_id || cBy.has(c.parent_id)).map((c: any) => ({ slug: c.slug, name: c.name, description: c.description, icon: c.icon, image: c.image_url, parent: c.parent_id ? (cBy.get(c.parent_id) as any).slug : null, sort: c.sort, featured: c.is_featured })),
+    occasions: occs.filter((o: any) => (catsOf.get(o.id) || []).length).map((o: any) => ({ slug: o.slug, name: o.name, description: o.description, kind: o.kind, primary: o.primary_category_id ? (cBy.get(o.primary_category_id) as any)?.slug ?? null : null, categories: catsOf.get(o.id) || [], aliases: aliasOf.get(o.id) || [], traditions: tradOf.get(o.id) || [], supportsAge: o.supports_age, sort: o.sort })),
+    traditions: trads.map((t: any) => ({ slug: t.slug, name: t.name, description: t.description, group: t.group_name, parent: t.parent_id ? (tBy.get(t.parent_id) as any)?.slug ?? null : null, languages: t.languages || [], sort: t.sort })),
+    functions, templateOccasions, templateTraditions, generatedAt: new Date().toISOString()
+  };
+}
+
+export async function getCatalogue(env: Env, ctx?: ExecutionContext): Promise<Catalogue> {
+  const cache = (caches as any).default as Cache, key = new Request('https://cache.nyotly.internal/catalogue/v1');
+  const hit = await cache.match(key);
+  if (hit) return hit.json();
+  const data = await build(env);
+  const res = new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${TTL}` } });
+  const put = cache.put(key, res);
+  ctx ? ctx.waitUntil(put) : await put;
+  return data;
+}
+
+/* ───────── routing for /occasions/* ───────── */
+export type Route =
+  | { kind: 'index' }
+  | { kind: 'category'; cat: Cat }
+  | { kind: 'occasion'; cat: Cat; occ: Occ }
+  | { kind: 'tradition'; cat: Cat; trad: Trad }
+  | { kind: 'missing' };
+
+export function resolve(c: Catalogue, parts: string[]): Route {
+  if (!parts.length) return { kind: 'index' };
+  const cat = c.categories.find(x => x.slug === parts[0]);
+  if (!cat) return { kind: 'missing' };
+  if (parts.length === 1) return { kind: 'category', cat };
+  if (parts.length !== 2) return { kind: 'missing' };
+  if (cat.slug === 'wedding') { const trad = c.traditions.find(t => t.slug === parts[1]); if (trad) return { kind: 'tradition', cat, trad }; }
+  const occ = c.occasions.find(o => o.slug === parts[1] && o.categories.includes(cat.slug));
+  return occ ? { kind: 'occasion', cat, occ } : { kind: 'missing' };
+}
+
+const clip = (s: string, n = 155) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
+export function seo(c: Catalogue, r: Route): { title: string; description: string; canonical: string; h1: string } {
+  const base = 'https://nyotly.com/occasions';
+  switch (r.kind) {
+    case 'index': return { title: 'All Occasions · Digital Invitations for Every Celebration · NYOTLY', description: 'Explore digital invitations for weddings, birthdays, festivals, pujas, baby celebrations, corporate events and more — Indian and international occasions.', canonical: base, h1: 'Every Occasion' };
+    case 'category': return { title: `${r.cat.name} Invitations · NYOTLY`, description: clip(r.cat.description || `Digital invitations for ${r.cat.name.toLowerCase()}.`), canonical: `${base}/${r.cat.slug}`, h1: r.cat.name };
+    case 'occasion': {
+      const canonicalCat = r.occ.primary && r.occ.categories.includes(r.occ.primary) ? r.occ.primary : r.cat.slug;
+      const aka = r.occ.aliases.length ? ` Also known as ${r.occ.aliases.slice(0, 3).join(', ')}.` : '';
+      return { title: `${r.occ.name} Invitation · Digital & Interactive · NYOTLY`, description: clip(r.occ.description || `Create a beautiful digital ${r.occ.name} invitation with NYOTLY — personalise, share one link and collect RSVPs.${aka}`), canonical: `${base}/${canonicalCat}/${r.occ.slug}`, h1: `${r.occ.name} Invitations` };
+    }
+    case 'tradition': return { title: `${r.trad.name} Wedding Invitations · NYOTLY`, description: clip(r.trad.description || `Digital wedding invitations for ${r.trad.name} weddings — every function, beautifully presented.`), canonical: `${base}/wedding/${r.trad.slug}`, h1: `${r.trad.name} Wedding Invitations` };
+    default: return { title: 'Occasion not found · NYOTLY', description: 'This occasion page does not exist.', canonical: base, h1: 'Occasion not found' };
+  }
+}
+
+export function sitemapXml(c: Catalogue): string {
+  const urls = ['', 'invitations', 'invitations/royal-burgundy-wedding-001', 'preview/royal-burgundy-wedding-001', 'occasions', 'finder', 'pricing', 'about', 'help', 'legal', 'hub'].map(u => `https://nyotly.com/${u}`);
+  for (const cat of c.categories) urls.push(`https://nyotly.com/occasions/${cat.slug}`);
+  for (const o of c.occasions) urls.push(`https://nyotly.com/occasions/${o.primary && o.categories.includes(o.primary) ? o.primary : o.categories[0]}/${o.slug}`);
+  for (const t of c.traditions) urls.push(`https://nyotly.com/occasions/wedding/${t.slug}`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(urls)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
+}

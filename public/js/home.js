@@ -51,6 +51,21 @@ designs.filter(d => d.status === 'available').forEach(d => feat.append(
       h('p', { class: 'feat-fmt' }, h('b', { text: 'Format: ' }), d.formats.join(', ')),
       h('div', { class: 'cta-row' }, h('a', { class: 'btn btn-wine', href: d.detailUrl }, 'View Design'), h('a', { class: 'btn btn-outline', href: d.previewUrl }, 'Live demo ↗'))))));
 
+/* ── Occasion cards follow the catalogue's featured categories (admin-managed) ── */
+(window.requestIdleCallback || setTimeout)(async () => {
+  try {
+    const c = await (await fetch('/api/catalogue')).json();
+    const feat = c.categories.filter(x => x.featured && !x.parent).sort((a, b) => a.sort - b.sort);
+    const box = document.querySelector('.occ-cards'); if (!box || !feat.length) return;
+    const current = [...box.querySelectorAll('a')].map(a => a.getAttribute('href'));
+    const want = feat.map(x => `/occasions/${x.slug}`);
+    if ([...current].sort().join() === [...want].sort().join()) return; // same set → keep the approved homepage order
+    box.replaceChildren(...feat.map(x => h('a', { class: 'occ-card', href: `/occasions/${x.slug}` },
+      x.image ? h('img', { src: x.image, alt: '', width: '300', height: '300', loading: 'lazy' }) : h('span', { class: 'cat-ico' }),
+      h('span', { text: x.name }))));
+  } catch { /* keep the built-in cards */ }
+}, { timeout: 3000 });
+
 observeReveal();
 
 /* Motion layer (GSAP scroll choreography + 3D hero). Skipped entirely for reduced motion. */

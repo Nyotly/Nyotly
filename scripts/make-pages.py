@@ -130,4 +130,12 @@ page('finder.html', 'finder', 'Invitation Finder · NYOTLY', 'Answer four quick 
     </div>
   </form>
 </section>''', 'finder')
+page('occasions.html', 'occasions', 'All Occasions · NYOTLY', 'Explore digital invitations for every occasion.', '''
+<section class="page-hero occ-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb" id="occ-crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/occasions">Occasions</a></nav>
+  <h1 id="occ-h1">Every Occasion</h1>
+  <p id="occ-sub">Find the perfect invitation for every special moment.</p>
+  <label class="search occ-search"><span class="sr-only">Search occasions</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.4-4.4"/></svg><input id="occ-q" type="search" placeholder="Search occasions, festivals, traditions — e.g. Griha Pravesh, Mehndi, Eid" autocomplete="off"></label>
+</div></section>
+<section class="wrap occ-main" id="occ-app" aria-live="polite"></section>''', 'occasions', canonical='https://nyotly.com/occasions')
 print('pages written')

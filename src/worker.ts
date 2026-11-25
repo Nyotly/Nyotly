@@ -3,6 +3,7 @@
 // everything dynamic. The Supabase secret key lives only here (Worker secret).
 import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
+import { getCatalogue, resolve, seo, sitemapXml } from './catalogue';
 
 export interface Env {
   ASSETS: Fetcher;
@@ -27,7 +28,7 @@ const SECURITY_HEADERS: Record<string, string> = {
   'X-Frame-Options': 'DENY',
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
-  'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+  'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob: https://zawgipgklbbeequvgwxw.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://zawgipgklbbeequvgwxw.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
 };
 function withHeaders(res: Response, extra: Record<string, string> = {}): Response {
   const r = new Response(res.body, res);
@@ -323,8 +324,29 @@ async function withPartials(env: Env, req: Request, res: Response): Promise<Resp
   return rw.transform(res);
 }
 
+const escAttr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, parts: string[]): Promise<Response> {
+  const cat = await getCatalogue(env, ctx);
+  const route = resolve(cat, parts.map(p => p.toLowerCase()));
+  const meta = seo(cat, route);
+  const page = await withPartials(env, req, await servePage(env, req, 'occasions'));
+  const payload = JSON.stringify(cat).replace(/</g, '\\u003c');
+  const out = new HTMLRewriter()
+    .on('title', { element(e) { e.setInnerContent(meta.title); } })
+    .on('meta[name="description"]', { element(e) { e.setAttribute('content', meta.description); } })
+    .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', meta.title); } })
+    .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', meta.description); } })
+    .on('link[rel="canonical"]', { element(e) { e.setAttribute('href', meta.canonical); } })
+    .on('h1#occ-h1', { element(e) { e.setInnerContent(meta.h1); } })
+    .on('main#main', { element(e) { e.before(`<script type="application/json" id="catalogue-data">${payload}</script>`, { html: true }); } })
+    .transform(page);
+  const res = new Response(out.body, { status: route.kind === 'missing' ? 404 : 200, headers: out.headers });
+  res.headers.set('Cache-Control', 'public, max-age=60');
+  return res;
+}
+
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     // Canonical host + HTTPS
     if (url.hostname === 'www.nyotly.com' || (url.protocol === 'http:' && url.hostname === 'nyotly.com')) {
@@ -337,6 +359,7 @@ export default {
         if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY) return err(503, 'Service is being configured. Please try again soon.');
         if (parts[1] === 'i' && parts[2]) return await apiPublic(env, req, parts[2].toLowerCase(), parts[3]);
         if (parts[1] === 'manage') return await apiManage(env, req, parts.slice(2));
+        if (parts[1] === 'catalogue' && req.method === 'GET') return json(await getCatalogue(env, ctx), 200, { 'Cache-Control': 'public, max-age=60' });
         return err(404, 'Not found');
       }
       if (parts[0] === 'media' && parts[1] && req.method === 'GET') return await publicMedia(env, req, parts[1]);
@@ -344,6 +367,9 @@ export default {
       if (parts[0] === 'preview' && parts[1] && parts.length === 2) return await servePage(env, req, 'invite');
       if (parts[0] === 'invitations' && parts[1] && parts.length === 2) return await withPartials(env, req, await servePage(env, req, 'design'));
       if (parts[0] === 'partials') return err(404, 'Not found');
+      if (parts[0] === 'occasions' && env.SUPABASE_SECRET_KEY) return await occasionsPage(env, req, ctx, parts.slice(1));
+      if (parts[0] === 'admin' && parts.length === 1) return withHeaders(await servePage(env, req, 'admin'), { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' });
+      if (url.pathname === '/sitemap.xml' && env.SUPABASE_SECRET_KEY) return withHeaders(new Response(sitemapXml(await getCatalogue(env, ctx)), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } }));
     } catch (e) {
       console.error('request failed', (e as Error).message); // never log tokens, bodies or personal data
       return err(500, 'Something went wrong. Please try again.');

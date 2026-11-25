@@ -163,3 +163,5 @@ vite.config.ts.timestamp-*
 
 # build output
 public/js/dist/
+
+__pycache__/

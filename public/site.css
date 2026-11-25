@@ -764,3 +764,52 @@ body{overflow-x:clip}
 .card-fan img:last-child{left:6%;top:24%;transform:rotate(-5deg)}
 .fmt-cards-sec .fmt-media{padding:10px 0}
 @media (max-width:899px){ .feat-img{max-width:260px} }
+
+/* ═════════ Occasion catalogue ═════════ */
+.occ-search{margin-top:18px}
+.occ-main{padding:22px var(--gutter) 70px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.cat-card{position:relative;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow);text-decoration:none;transition:transform .35s var(--ease)}
+.cat-card:hover{transform:translateY(-4px)}
+.cat-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.cat-ico{display:grid;place-items:center;aspect-ratio:16/10;background:linear-gradient(160deg,var(--wine),var(--burg))}
+.cat-ico .ico{width:54px;height:54px;color:var(--champ);stroke-width:1.1}
+.cat-txt{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px}
+.cat-txt b{font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.1;color:var(--burg)}
+.cat-txt small{color:var(--muted);font-size:.82rem}
+.occ-block{margin-top:30px}
+.occ-h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3vw,2rem);color:var(--burg);margin-bottom:12px}
+.occ-h2 a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(183,138,66,.5)}
+.chips-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.occ-chip{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#fff;color:var(--char);text-decoration:none;font-weight:600;font-size:.9rem;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,background-color .2s}
+.occ-chip:hover{box-shadow:inset 0 0 0 1.5px var(--gold);background:#FFFCF6}
+.occ-facts{display:grid;gap:6px;padding:16px 18px;border-radius:16px;background:#fff;box-shadow:var(--shadow);max-width:760px}
+.occ-facts a{color:var(--wine)}
+.occ-note{color:var(--muted)}
+.occ-empty{padding:22px;border-radius:16px;background:#fff;box-shadow:var(--shadow);max-width:640px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.occ-empty h3{font-family:var(--serif);font-weight:400;font-size:1.4rem;color:var(--burg)}
+.occ-empty p{color:var(--muted)}
+.occ-designs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.occ-design{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow);text-decoration:none}
+.occ-design img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.occ-design span{display:flex;flex-direction:column;padding:10px 12px}
+.occ-design b{font-family:var(--serif);font-weight:400;font-size:1.2rem;color:var(--burg)}
+.occ-design small{color:var(--muted);font-size:.8rem}
+.search-list{display:grid;gap:8px;max-width:760px}
+.search-list a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:12px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);text-decoration:none}
+.search-list b{font-weight:700;color:var(--burg)}
+.search-list em{color:var(--muted);font-size:.88rem}
+.search-list small{flex-basis:100%;color:var(--muted);font-size:.8rem}
+/* wedding finder */
+.wf{margin-top:8px;padding:clamp(16px,3vw,28px);border-radius:24px;background:#fff;box-shadow:var(--shadow)}
+.wf-head .eyebrow{margin-bottom:4px}
+.wf-filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.wf-sel{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.wf-sel select{min-height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:16px;color:var(--char)}
+.wf-group{border:0;padding:0;margin:12px 0 0}
+.wf-group legend{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;padding:0}
+.chip-sub span{background:#fff;font-weight:500;font-size:.86rem}
+.wf-result{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.wf-summary{font-weight:700;color:var(--burg)}
+.wf-result .occ-designs,.wf-result .occ-empty{width:100%}
+@media (max-width:640px){.wf-filters{grid-template-columns:1fr}.cat-grid{grid-template-columns:1fr 1fr;gap:10px}.cat-txt b{font-size:1.05rem}}
