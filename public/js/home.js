@@ -96,3 +96,6 @@ form.addEventListener('submit', e => {
 backBtn.addEventListener('click', () => { if (step > 0) { step--; render(); } });
 render();
 observeReveal();
+
+/* Motion layer (GSAP scroll choreography + 3D hero). Skipped entirely for reduced motion. */
+if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});

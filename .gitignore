@@ -162,4 +162,4 @@ vite.config.ts.timestamp-*
 !.dev.vars.example
 
 # build output
-public/lab/envelope3d.js
+public/js/dist/

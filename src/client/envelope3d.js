@@ -159,7 +159,9 @@ export async function createEnvelope3D(host, opts = {}) {
 
   // floating florals (the site's own floral artwork)
   const flowers = [];
-  for (const [src, x, y, z, s] of [['/img/home/florals-left.svg', -1.75, -1.05, .35, 1.7], ['/img/home/florals-right.svg', 1.8, -1.0, .3, 1.6]]) {
+  const floralSet = [['/img/home/florals-left.svg', -1.75, -1.05, .35, 1.7], ['/img/home/florals-right.svg', 1.8, -1.0, .3, 1.6]]
+    .filter(f => (opts.florals || 'both') === 'both' || (opts.florals === 'right' && f[1] > 0));
+  for (const [src, x, y, z, s] of floralSet) {
     const t = await loadImageTexture(src, 640); if (!t) continue;
     const m = new Mesh(new PlaneGeometry(s, s * 1.25), new MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
     m.position.set(x, y, z); m.userData.base = { x, y }; env.add(m); flowers.push(m);
@@ -170,8 +172,10 @@ export async function createEnvelope3D(host, opts = {}) {
   const resize = () => {
     w = host.clientWidth || 1; h = host.clientHeight || 1;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    // keep the envelope + rising card in frame on narrow screens
-    camera.position.z = Math.max(7.4, 7.4 * (1.15 / Math.min(camera.aspect, 1.15)));
+    // keep the envelope + rising card in frame; fitWidth = scene units visible edge to edge
+    camera.position.z = opts.fitWidth
+      ? opts.fitWidth / (2 * Math.tan(MathUtils.degToRad(camera.fov / 2)) * camera.aspect)
+      : Math.max(7.4, 7.4 * (1.15 / Math.min(camera.aspect, 1.15)));
     camera.updateProjectionMatrix(); if (!tl) camera.lookAt(0, 0, 0); invalidate();
   };
   const ro = new ResizeObserver(resize); ro.observe(host);
@@ -214,7 +218,8 @@ export async function createEnvelope3D(host, opts = {}) {
   // pointer / touch tilt
   const onMove = e => { lastInput = performance.now(); const r = host.getBoundingClientRect(); target.set(((e.clientX - r.left) / r.width - .5) * 2, ((e.clientY - r.top) / r.height - .5) * 2); invalidate(1500); };
   const onLeave = () => { target.set(0, 0); invalidate(1500); };
-  host.addEventListener('pointermove', onMove); host.addEventListener('pointerleave', onLeave);
+  const pt = opts.pointerTarget || host;
+  pt.addEventListener('pointermove', onMove); pt.addEventListener('pointerleave', onLeave);
 
   // tap on the envelope opens it
   const ray = new Raycaster(), ndc = new Vector2();
@@ -224,7 +229,7 @@ export async function createEnvelope3D(host, opts = {}) {
     ray.setFromCamera(ndc, camera);
     if (ray.intersectObjects([pocket, flapOut, seal, back], false).length) open();
   };
-  host.addEventListener('click', onTap);
+  if (!opts.pointerTarget) host.addEventListener('click', onTap);
 
   /* ───────── opening timeline ───────── */
   let tl = null;
@@ -263,7 +268,8 @@ export async function createEnvelope3D(host, opts = {}) {
   resize(); renderer.compile(scene, camera); invalidate(4000);
   return {
     open, reset,
-    destroy() { cancelAnimationFrame(raf); clearInterval(keepAlive); io.disconnect(); ro.disconnect(); document.removeEventListener('visibilitychange', onVis); renderer.dispose(); pmrem.dispose(); renderer.domElement.remove(); },
+    get isOpen() { return !!tl; },
+    destroy() { pt.removeEventListener('pointermove', onMove); pt.removeEventListener('pointerleave', onLeave); cancelAnimationFrame(raf); clearInterval(keepAlive); io.disconnect(); ro.disconnect(); document.removeEventListener('visibilitychange', onVis); renderer.dispose(); pmrem.dispose(); renderer.domElement.remove(); },
     stats: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, textures: renderer.info.memory.textures })
   };
 }

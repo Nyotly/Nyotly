@@ -469,3 +469,23 @@ body{overflow-x:clip}
   .card-rail{grid-auto-columns:calc((min(100vw,var(--wrap)) - 2*var(--gutter) - 3*22px)/4);overflow:visible}
 }
 @media (max-width:860px){ .detail-media{max-width:300px;margin:0 auto} .detail-media img{max-height:56vh;object-fit:cover} }
+
+/* ───────── Motion layer ───────── */
+/* 3D hero: canvas sits over the CSS envelope, never blocks clicks on the text beside it */
+.hv{--pt:.5}
+.hv3d{position:absolute;left:50%;top:calc(var(--h)*(var(--pt) - .7));width:calc(var(--w)*1.55);height:calc(var(--h)*2.4);transform:translateX(-50%);pointer-events:none;z-index:5}
+.hv3d canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .9s ease}
+.hv.is-3d .hv3d canvas{opacity:1}
+.hv.is-3d .hv-tilt,.hv.is-3d .hv-fl,.hv.is-3d .hv-glow{opacity:0;transition:opacity .6s ease}
+.hv.is-3d .hv-env{filter:none}
+.hv.is-3d .hv-hint,.hv.is-3d .hv-after{z-index:9}
+@media (max-width:640px){.hv{--pt:.42}}
+/* how-it-works line draws in */
+.steps::before{transform:scaleX(var(--line,1));transform-origin:left center}
+@media (max-width:640px){.steps::before{transform-origin:left center}}
+/* design cards: depth on pointer (desktop) */
+.dcard{transform-style:preserve-3d;will-change:transform}
+.dcard.tilting{transition:transform .12s linear,box-shadow .4s var(--ease)}
+.dcard .dcard-img img{transform:translateZ(0)}
+.dcard.tilting .dcard-img img{transform:scale(1.06) translate(calc(var(--px,0)*-8px),calc(var(--py,0)*-8px))}
+.phone{will-change:transform}

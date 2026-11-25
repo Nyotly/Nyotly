@@ -40,7 +40,7 @@ else {
     await start();
     const t0 = performance.now();
     try {
-      const { createEnvelope3D } = await import('/lab/envelope3d.js');
+      const { createEnvelope3D } = await import('/js/dist/envelope3d.js');
       api = await createEnvelope3D(stage, { lite: cap.mobile, onOpenStart: () => { openBtn.hidden = true; }, onOpened: showAfter });
       stage.classList.add('is-3d');
       const ms = Math.round(performance.now() - t0);
