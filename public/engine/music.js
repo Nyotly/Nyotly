@@ -114,6 +114,12 @@ export function mountMusicControls(music) {
   play.addEventListener('click', () => (music.state === 'playing' ? music.pause() : music.resume()));
   mute.addEventListener('click', () => music.toggleMute());
   music.on(sync); sync();
+  // Show the track name briefly, then shrink to two small icon buttons so it never covers the invitation.
+  let compactTimer = 0;
+  const compactSoon = (ms = 4000) => { clearTimeout(compactTimer); compactTimer = setTimeout(() => { if (music.state !== 'blocked') bar.classList.add('is-compact'); }, ms); };
+  music.on(() => { if (music.state === 'blocked') bar.classList.remove('is-compact'); else compactSoon(); });
+  bar.addEventListener('focusin', () => { bar.classList.remove('is-compact'); compactSoon(5000); });
+  compactSoon();
   document.body.append(bar);
   return bar;
 }

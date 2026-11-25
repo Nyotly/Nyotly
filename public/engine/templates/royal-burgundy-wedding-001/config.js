@@ -50,6 +50,7 @@ export const config = {
 
   // Order of sections on the invitation page. Cover is always first and always shown.
   sectionOrder: ['cover', 'countdown', 'events', 'venue', 'gallery', 'family', 'rsvp', 'closing'],
+  eyebrows: { countdown: 'Save the date', events: 'The celebrations', venue: 'Where we celebrate', gallery: 'Moments', family: 'With love', rsvp: 'RSVP' },
 
   // Built-in artwork customers may use (served from ./assets/<name>.webp and <name>-800.webp).
   assets: {

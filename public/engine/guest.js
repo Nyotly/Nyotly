@@ -69,6 +69,8 @@ async function main() {
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('js-reveal');
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    // children enter one after another (timeline items, photos, countdown cells…)
+    if (config.layout !== 'story') view.el.querySelectorAll('.sec').forEach(s => s.querySelectorAll('.ev, .gal-item, .cd-cell, .info-item, .fam-col, .cp-person, .vn-tab').forEach((el, i) => { el.classList.add('stg'); el.style.setProperty('--i', String(Math.min(i, 8))); }));
     view.el.querySelectorAll('.sec').forEach(s => io.observe(s));
   }
 

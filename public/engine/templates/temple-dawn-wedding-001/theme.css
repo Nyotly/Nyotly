@@ -142,3 +142,6 @@ body[data-theme="temple-dawn-wedding-001"]{background:var(--ivory)}
 [data-theme="temple-dawn-wedding-001"] .btn-text{color:inherit}
 [data-theme="temple-dawn-wedding-001"] .lightbox{background:transparent;color:#FFF3DA;font-family:var(--ui-font)}
 [data-theme="temple-dawn-wedding-001"] .lb-nav,[data-theme="temple-dawn-wedding-001"] .lb-close{background:rgba(255,255,255,.14);color:#fff}
+/* long personalised text stays legible over the artwork */
+[data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-content{position:relative;isolation:isolate}
+[data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-content::before{content:"";position:absolute;inset:-18% -12%;z-index:-1;background:radial-gradient(closest-side,rgba(255,246,228,.82),rgba(255,246,228,.5) 55%,rgba(255,246,228,0));pointer-events:none}
