@@ -17,7 +17,7 @@ export function designCard(d, { eager = false } = {}) {
     h('div', { class: 'dcard-body' },
       h('h3', { text: d.name }),
       h('p', { class: 'dcard-meta', text: `${occasionLabel(d.occasion)} · ${d.style}` }),
-      d.price ? h('p', { class: 'dcard-price', text: `From ₹${d.price}` }) : null,
+      d.price ? h('p', { class: 'dcard-price', text: `₹${d.price}` }) : null,
       h('div', { class: 'dcard-actions' },
         available
           ? [h('a', { class: 'btn btn-outline', href: d.previewUrl }, 'Preview'), h('a', { class: 'btn btn-wine', href: d.detailUrl }, 'View Details')]
