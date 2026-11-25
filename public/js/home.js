@@ -1,6 +1,6 @@
 // NYOTLY homepage
 import { h, reduceMotion, observeReveal } from './site.js';
-import { designs, occasionLabel, productName } from '/engine/catalogue.js';
+import { designs, occasionLabel, productName, occasions as occasionsList } from '/engine/catalogue.js';
 
 /* ── Living Envelope (hero) ── */
 if (document.getElementById('hv')) {
@@ -90,4 +90,95 @@ if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});
   if (reduceMotion.matches || !('IntersectionObserver' in window)) { fx.classList.add('is-in'); return; }
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) fx.classList.add('is-in'); fx.classList.toggle('is-off', !e.isIntersecting); }, { threshold: .25 });
   io.observe(fx);
+})();
+
+/* ── Floating Invitation Gallery (occasions) ──
+   CSS 3D transforms only (no WebGL): each card gets an offset from the active card (−2…2) and the
+   browser animates transform/opacity on the GPU. Swipe, click, arrow keys and tabs all call go(). */
+(() => {
+  const sec = document.querySelector('.fg-sec'); if (!sec) return;
+  const stage = sec.querySelector('#fg-stage'), items = [...sec.querySelectorAll('.fg-item')], tabs = [...sec.querySelectorAll('.fg-tab')];
+  const $k = sec.querySelector('#fg-kicker'), $q = sec.querySelector('#fg-quote'), $n = sec.querySelector('#fg-count'), $cta = sec.querySelector('#fg-cta'), info = sec.querySelector('.fg-info');
+  const N = items.length, still = reduceMotion.matches;
+  // real counts: published designs of an active product, per occasion category
+  const catOf = key => occasionsList.find(o => o.key === key)?.category;
+  const count = cat => designs.filter(d => d.status === 'available' && catOf(d.occasion) === cat).length;
+  const data = items.map(li => { const n = count(li.dataset.cat); return { ...li.dataset, n,
+    href: n ? `/invitations?occasion=${li.dataset.key}` : `/occasions/${li.dataset.cat}` }; });
+  items.forEach((li, i) => li.querySelector('.fg-card').href = data[i].href);
+
+  let active = 0, drag = 0, auto = 0, interacted = false;
+  const wrap = d => ((d % N) + N + Math.floor(N / 2)) % N - Math.floor(N / 2);   // shortest offset, −2…2
+  function layout() {
+    const w = stage.clientWidth, mobile = w < 640;
+    const spread = mobile ? Math.min(w * .36, 170) : Math.min(w * .21, 260);
+    items.forEach((li, i) => {
+      const p = wrap(i - active), a = Math.abs(p), sign = Math.sign(p);
+      const x = p * spread * (a > 1 ? .86 : 1) + drag;
+      li.style.setProperty('--x', `${x}px`);
+      li.style.setProperty('--z', `${-a * (mobile ? 120 : 190)}px`);
+      li.style.setProperty('--ry', `${-sign * Math.min(a, 1.6) * (mobile ? 16 : 22)}deg`);
+      li.style.setProperty('--rz', `${sign * a * 1.6}deg`);
+      li.style.setProperty('--s', String(1 - a * (mobile ? .14 : .12)));
+      li.style.setProperty('--o', a > 2 ? '0' : a === 2 ? (mobile ? '0' : '.55') : a === 1 ? '.9' : '1');
+      li.style.zIndex = String(10 - a);
+      li.classList.toggle('is-active', p === 0);
+      li.setAttribute('aria-hidden', String(a > 1 && mobile));
+      li.querySelector('.fg-card').tabIndex = p === 0 ? 0 : -1;
+    });
+  }
+  function show(i, fromUser) {
+    active = (i + N) % N; if (fromUser) stopAuto();
+    const d = data[active];
+    sec.style.setProperty('--fg-accent', d.accent);
+    tabs.forEach((t, j) => t.setAttribute('aria-selected', String(j === active)));
+    const bar = sec.querySelector('.fg-bar'), t = tabs[active];
+    if (bar && t) { bar.style.width = `${t.offsetWidth}px`; bar.style.transform = `translateX(${t.offsetLeft}px)`; }
+    const nav = t?.parentElement; if (nav && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: t.offsetLeft - nav.clientWidth / 2 + t.offsetWidth / 2, behavior: still ? 'auto' : 'smooth' });
+    info.classList.add('is-swap');
+    setTimeout(() => {
+      $k.innerHTML = d.title; $q.textContent = `“${d.quote}”`;
+      $n.textContent = d.n ? `${d.n} invitation design${d.n === 1 ? '' : 's'}` : 'New designs arriving soon';
+      $cta.href = d.href; $cta.firstChild.textContent = d.n ? 'Explore collection ' : 'Explore the occasion ';
+      info.classList.remove('is-swap');
+    }, still ? 0 : 180);
+    layout();
+  }
+  // clicks: an inactive card comes to the centre; the active card opens its collection
+  items.forEach((li, i) => li.querySelector('.fg-card').addEventListener('click', e => { if (moved) { e.preventDefault(); return; } if (i !== active) { e.preventDefault(); show(i, true); } }));
+  tabs.forEach(t => t.addEventListener('click', () => show(+t.dataset.go, true)));
+  tabs.forEach((t, j) => t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const k = (j + (e.key === 'ArrowRight' ? 1 : -1) + N) % N; show(k, true); tabs[k].focus(); } }));
+  stage.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); show(active + 1, true); } else if (e.key === 'ArrowLeft') { e.preventDefault(); show(active - 1, true); } });
+  // swipe / drag with snapping (vertical page scroll stays native: touch-action: pan-y)
+  let x0 = null, moved = false, t0 = 0;
+  stage.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button !== 0) return; x0 = e.clientX; t0 = performance.now(); moved = false; });
+  stage.addEventListener('pointermove', e => {
+    if (x0 == null) return; const dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) < 8) return;
+    if (!moved) { moved = true; stage.classList.add('is-drag'); stage.setPointerCapture?.(e.pointerId); stopAuto(); }
+    drag = dx * .55; layout();
+  });
+  const end = e => {
+    if (x0 == null) return; const dx = (e.clientX ?? x0) - x0, v = Math.abs(dx) / Math.max(1, performance.now() - t0);
+    x0 = null; stage.classList.remove('is-drag'); drag = 0;
+    if (moved && (Math.abs(dx) > 50 || v > .5)) show(active + (dx < 0 ? 1 : -1), true); else layout();
+    setTimeout(() => { moved = false; }, 0);
+  };
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  // desktop: subtle perspective tilt toward the pointer + hover preview of neighbours
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !still) {
+    stage.addEventListener('pointermove', e => {
+      if (x0 != null) return; const r = stage.getBoundingClientRect();
+      sec.style.setProperty('--tx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); sec.style.setProperty('--ty', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+    stage.addEventListener('pointerleave', () => { sec.style.setProperty('--tx', 0); sec.style.setProperty('--ty', 0); });
+  }
+  // gentle auto-advance until the visitor interacts; only while visible
+  function stopAuto() { interacted = true; clearInterval(auto); }
+  const startAuto = () => { clearInterval(auto); if (!interacted && !still) auto = setInterval(() => show(active + 1), 6500); };
+  stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') clearInterval(auto); });
+  stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') startAuto(); });
+  new IntersectionObserver(([e]) => { sec.classList.toggle('is-vis', e.isIntersecting); if (e.isIntersecting) { sec.classList.add('is-in'); startAuto(); } else clearInterval(auto); }, { threshold: .3 }).observe(stage);
+  addEventListener('resize', () => { layout(); show(active); }, { passive: true });
+  show(0);
 })();
