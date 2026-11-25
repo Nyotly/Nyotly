@@ -79,10 +79,14 @@ function uvFromBounds(geo, x0, y0, w, h) {
 }
 
 /* ───────── scene ───────── */
+// give the browser a chance to handle taps/scroll between heavy setup steps
+const breathe = () => new Promise(r => (window.scheduler?.yield ? scheduler.yield().then(r) : setTimeout(r, 0)));
 export async function createEnvelope3D(host, opts = {}) {
   const lite = !!opts.lite;                       // mobile-tier quality
   if (lite) { CW = 768; CH = Math.round(768 * H / W); }
+  await breathe();
   const lining = liningTexture();
+  await breathe();
   const renderer = new WebGLRenderer({ antialias: !lite, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, lite ? 1.5 : 2));
   renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = .82;
@@ -92,6 +96,7 @@ export async function createEnvelope3D(host, opts = {}) {
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
+  await breathe();
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = .38;
   const camera = new PerspectiveCamera(30, 1, .1, 50); camera.position.set(0, .15, 8.2); camera.lookAt(0, 0, 0);
 
@@ -115,12 +120,14 @@ export async function createEnvelope3D(host, opts = {}) {
 
   // card
   const cardW = W * .9, cardH = H * .86;
+  await breathe();
   const card = new Mesh(new PlaneGeometry(cardW, cardH), new MeshStandardMaterial({ map: await cardTexture(opts.names || 'Aarav & Meera', opts.date || '20 · 02 · 2027 · JAIPUR'), roughness: .7 }));
   card.position.set(0, -.02, .006); card.castShadow = true; float.add(card);
 
   // pocket (front) with V notch
   const ps = new Shape(); ps.moveTo(-W / 2, H / 2); ps.lineTo(0, H / 2 - V * H); ps.lineTo(W / 2, H / 2); ps.lineTo(W / 2, -H / 2); ps.lineTo(-W / 2, -H / 2); ps.closePath();
   const pocketRims = strokeLines([[[0, 0], [.5, V], [1, 0]], [[.004, 0], [.004, .996], [.996, .996], [.996, 0]]]);
+  await breathe();
   const pocketMat = new MeshStandardMaterial({ ...paperSet(pocketRims), metalness: 1, roughness: 1, bumpScale: 1.2, color: '#ffffff' });
   const pocket = new Mesh(uvFromBounds(new ShapeGeometry(ps), -W / 2, -H / 2, W, H), pocketMat);
   pocket.position.z = .014; pocket.castShadow = true; pocket.receiveShadow = true; float.add(pocket);
@@ -129,6 +136,7 @@ export async function createEnvelope3D(host, opts = {}) {
   const fs = new Shape(); fs.moveTo(-W / 2, 0); fs.lineTo(W / 2, 0); fs.lineTo(0, -FLAP * H); fs.closePath();
   const flapGeo = uvFromBounds(new ShapeGeometry(fs), -W / 2, -H, W, H);
   const flapRims = strokeLines([[[0, 0], [.5, FLAP], [1, 0]], [[0, .004], [1, .004]]]);
+  await breathe();
   const flapOut = new Mesh(flapGeo, new MeshStandardMaterial({ ...paperSet(flapRims), metalness: 1, roughness: 1, bumpScale: 1.2, side: FrontSide }));
   const flapIn = new Mesh(flapGeo, new MeshStandardMaterial({ map: lining, roughness: .8, side: BackSide }));
   flapOut.castShadow = true;
@@ -265,7 +273,10 @@ export async function createEnvelope3D(host, opts = {}) {
     burst.material.opacity = 0; lastInput = performance.now(); invalidate(3000);
   }
 
-  resize(); renderer.compile(scene, camera); invalidate(4000);
+  await breathe();
+  resize();
+  try { await renderer.compileAsync(scene, camera); } catch { renderer.compile(scene, camera); }
+  await breathe(); invalidate(4000);
   return {
     open, reset,
     get isOpen() { return !!tl; },
