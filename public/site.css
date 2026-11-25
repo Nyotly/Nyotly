@@ -1324,3 +1324,19 @@ body{overflow-x:clip}
 .fg-float::after{content:"";position:absolute;inset:0;background:rgba(41,20,24,.14);opacity:1;transition:opacity .8s ease;pointer-events:none}
 .fg-item.is-active .fg-float::after{opacity:0}
 @media (hover:hover) and (pointer:fine){.fg-item:not(.is-active):hover .fg-float::after{opacity:0}}
+
+/* Feature strip, compact: icons + two-line headings only, one row everywhere */
+.fx{padding:clamp(18px,2.4vw,28px) clamp(10px,3vw,40px) clamp(38px,4.4vw,50px)}
+.fx-item{gap:clamp(6px,1vw,12px);padding:2px 6px}
+.fx-t{width:min-content;max-width:none;font-size:clamp(1rem,2.6vw,2rem);line-height:1.04;text-align:center;font-weight:400}
+.fx-ico{width:clamp(52px,8.4vw,100px);margin-bottom:0}
+.fx-col+.fx-col::before{top:12%;bottom:12%}
+.fx-col+.fx-col::after{top:50%;margin-top:-4px}
+.fx-waves{height:clamp(24px,4vw,44px);bottom:clamp(6px,1vw,12px)}
+.fx-seal img{filter:drop-shadow(0 6px 8px rgba(60,10,20,.45))}
+@media (max-width:700px){
+  .fx{padding:14px 2px 32px}
+  .fx-t{font-size:clamp(.95rem,4.3vw,1.12rem)}
+  .fx-ico{width:clamp(48px,13.5vw,58px)}
+  .fx-col+.fx-col::after{margin-top:-3px}
+}
