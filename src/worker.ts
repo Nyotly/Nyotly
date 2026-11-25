@@ -304,6 +304,25 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
   return err(404, 'Not found');
 }
 
+// ───────── shared site chrome ─────────
+const PARTIALS: Record<string, string> = { 'site-header': 'header', 'site-footer': 'footer', 'site-bottom-nav': 'bottomnav' };
+const partialCache = new Map<string, string>();
+async function partial(env: Env, origin: string, name: string): Promise<string> {
+  if (partialCache.has(name)) return partialCache.get(name)!;
+  const r = await env.ASSETS.fetch(new Request(`${origin}/partials/${name}`));
+  const html = r.ok ? await r.text() : '';
+  if (r.ok) partialCache.set(name, html);
+  return html;
+}
+async function withPartials(env: Env, req: Request, res: Response): Promise<Response> {
+  if (!(res.headers.get('Content-Type') || '').includes('text/html')) return res;
+  const origin = new URL(req.url).origin;
+  const html = Object.fromEntries(await Promise.all(Object.entries(PARTIALS).map(async ([tag, file]) => [tag, await partial(env, origin, file)])));
+  let rw = new HTMLRewriter();
+  for (const tag of Object.keys(PARTIALS)) rw = rw.on(tag, { element(e) { e.replace(html[tag], { html: true }); } });
+  return rw.transform(res);
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
@@ -323,10 +342,12 @@ export default {
       if (parts[0] === 'media' && parts[1] && req.method === 'GET') return await publicMedia(env, req, parts[1]);
       if (parts[0] === 'i' && parts[1] && parts.length === 2) return await guestPage(env, req, parts[1].toLowerCase());
       if (parts[0] === 'preview' && parts[1] && parts.length === 2) return await servePage(env, req, 'invite');
+      if (parts[0] === 'invitations' && parts[1] && parts.length === 2) return await withPartials(env, req, await servePage(env, req, 'design'));
+      if (parts[0] === 'partials') return err(404, 'Not found');
     } catch (e) {
       console.error('request failed', (e as Error).message); // never log tokens, bodies or personal data
       return err(500, 'Something went wrong. Please try again.');
     }
-    return env.ASSETS.fetch(req);
+    return withPartials(env, req, await env.ASSETS.fetch(req));
   }
 } satisfies ExportedHandler<Env>;

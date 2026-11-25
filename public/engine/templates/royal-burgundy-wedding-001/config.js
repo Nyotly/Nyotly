@@ -19,6 +19,16 @@ export const config = {
   version: 1,
   timezoneOffset: '+05:30',
 
+  // How this design appears on the website catalogue.
+  catalogue: {
+    style: 'Royal',
+    cover: '/img/designs/royal-wedding',
+    summary: 'A deep burgundy envelope with a gold wax seal opens in golden light to reveal your wedding invitation.',
+    formats: ['Invitation website'],
+    features: ['Animated envelope opening', 'Live countdown', 'Multi-function schedule', 'Venue with Google Maps', 'Photo gallery', 'Guest RSVP', 'Family & blessings', 'Edit any time after purchase'],
+    price: null // set when pricing is approved
+  },
+
   theme: {
     stylesheet: '/engine/templates/royal-burgundy-wedding-001/theme.css',
     fonts: 'https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap',

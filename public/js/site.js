@@ -1,0 +1,68 @@
+// NYOTLY — shared behaviour for all marketing pages (no dependencies).
+import { favourites } from '/engine/catalogue.js';
+
+document.documentElement.classList.add('js');
+export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+export function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v; else if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return el;
+}
+export function icon(d, cls = 'ico') {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('class', cls); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); s.append(p); return s;
+}
+export const HEART = 'M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z';
+
+let toastTimer;
+export function toast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) { t = h('div', { class: 'toast', id: 'toast', role: 'status', 'aria-live': 'polite' }); document.body.append(t); }
+  t.textContent = msg; t.hidden = false; t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2400);
+}
+
+/* Header shadow */
+const hdr = document.getElementById('hdr');
+if (hdr) { const f = () => hdr.classList.toggle('scrolled', scrollY > 8); addEventListener('scroll', f, { passive: true }); f(); }
+
+/* Drawer */
+const drawer = document.getElementById('drawer'), menuBtn = document.querySelector('.hdr-menu');
+if (drawer && menuBtn) {
+  const set = open => {
+    drawer.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) drawer.querySelector('.drawer-x').focus(); else menuBtn.focus({ preventScroll: true });
+  };
+  menuBtn.addEventListener('click', () => set(true));
+  drawer.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target.closest('a')) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) set(false); });
+}
+
+/* Current page in navs */
+const page = document.body.dataset.page;
+const bnKey = { home: 'home', invitations: 'explore', design: 'explore', hub: 'hub' }[page];
+if (bnKey) document.querySelector(`.bnav [data-bn="${bnKey}"]`)?.setAttribute('aria-current', 'page');
+const navKey = { invitations: 'invitations', design: 'invitations', pricing: 'pricing' }[page];
+if (navKey) document.querySelector(`.hdr-nav [data-nav="${navKey}"]`)?.setAttribute('aria-current', 'page');
+
+/* Favourites badge */
+const favBadge = document.querySelector('[data-fav-count]');
+const syncFavs = () => { if (!favBadge) return; const n = favourites.list().length; favBadge.textContent = String(n); favBadge.hidden = !n; };
+addEventListener('nyotly:favs', syncFavs); syncFavs();
+
+/* Reveal on scroll */
+export function observeReveal(root = document) {
+  const els = root.querySelectorAll('.reveal:not(.in)');
+  if (!('IntersectionObserver' in window) || reduceMotion.matches) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  els.forEach((e, i) => { e.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(e); });
+}
+observeReveal();
