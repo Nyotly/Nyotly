@@ -1,0 +1,147 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   NYOTLY Motion System — shared tokens + CSS-only effects.
+   Use: add data-motion="<effect>" to an element and load /motion/motion.js (JS effects
+   and pointer/viewport hooks). CSS effects work without JS; JS only enhances.
+   Global switches on <html>:  data-motion-level="full|lite|off"  (set automatically).
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{
+  /* timing */
+  --m-instant:120ms; --m-quick:240ms; --m-base:420ms; --m-slow:800ms; --m-cinematic:1400ms; --m-ambient:12s;
+  /* easing */
+  --m-ease:cubic-bezier(.22,.8,.24,1);       /* default: soft settle */
+  --m-ease-io:cubic-bezier(.65,0,.35,1);     /* symmetric transitions */
+  --m-ease-spring:cubic-bezier(.34,1.56,.64,1); /* playful overshoot (clay, comic) */
+  --m-ease-snap:cubic-bezier(.2,0,0,1);       /* split-flap, brutal */
+  /* stagger */
+  --m-stagger:60ms;
+  /* palette (brand) */
+  --m-burg:#650D25; --m-wine:#8D233D; --m-gold:#B78A42; --m-champ:#E4C98E; --m-ivory:#F7F1E7; --m-char:#29202A;
+}
+@property --m-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --m-p{syntax:'<percentage>';inherits:false;initial-value:0%}
+
+/* motion off / reduced: effects keep their final, static look */
+html[data-motion-level="off"] [data-motion],html[data-motion-level="off"] [data-motion] *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){[data-motion],[data-motion] *{animation:none!important;transition-duration:.01ms!important}}
+/* effects pause when off-screen (motion.js toggles .m-off) */
+[data-motion].m-off,[data-motion].m-off *{animation-play-state:paused!important}
+
+/* ── 2 · Liquid morph ── organic blob + liquid fill for buttons/section transitions */
+[data-motion="liquid"]{border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;animation:mLiquid 9s var(--m-ease-io) infinite alternate}
+@keyframes mLiquid{33%{border-radius:58% 42% 36% 64% / 55% 36% 64% 45%}66%{border-radius:38% 62% 52% 48% / 36% 58% 42% 64%}100%{border-radius:50% 50% 34% 66% / 56% 68% 32% 44%}}
+.m-liquid-btn{position:relative;overflow:hidden;isolation:isolate}
+.m-liquid-btn::before{content:"";position:absolute;left:50%;top:100%;width:220%;aspect-ratio:1;border-radius:42% 46%;background:var(--m-liquid,var(--m-wine));transform:translate(-50%,0) rotate(0);transition:top var(--m-slow) var(--m-ease),transform 2.4s linear;z-index:-1}
+.m-liquid-btn:hover::before,.m-liquid-btn:focus-visible::before{top:-60%;transform:translate(-50%,0) rotate(180deg)}
+
+/* ── 3 · Holographic ── foil sheen that follows the pointer (motion.js sets --mx/--my) */
+[data-motion="holo"]{position:relative;isolation:isolate;overflow:hidden}
+[data-motion="holo"]::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.55;border-radius:inherit;
+  background:linear-gradient(calc(115deg + var(--mx,0) * 40deg),transparent 20%,rgba(255,214,170,.55) 36%,rgba(214,198,255,.5) 46%,rgba(170,240,255,.45) 54%,rgba(255,236,190,.55) 64%,transparent 80%);
+  background-size:220% 220%;background-position:calc(50% + var(--mx,0) * 60%) calc(50% + var(--my,0) * 60%);transition:background-position .2s linear}
+html:not([data-pointer="fine"]) [data-motion="holo"]::after{animation:mHolo 6s ease-in-out infinite}
+@keyframes mHolo{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* ── 4 · Neon glow ── restrained champagne/wine glow (night functions: sangeet, cocktail) */
+[data-motion="neon"]{color:#FFF3DC;text-shadow:0 0 2px #fff,0 0 8px var(--m-neon,#F2B84B),0 0 18px var(--m-neon,#F2B84B),0 0 36px color-mix(in srgb,var(--m-neon,#F2B84B) 60%,transparent);animation:mNeon 4s ease-in-out infinite}
+@keyframes mNeon{0%,100%{opacity:1}46%{opacity:1}47%{opacity:.72}48%{opacity:1}50%{opacity:.86}51%{opacity:1}}
+
+/* ── 5 · Wireframe 3D ── rotating line-drawn invitation (product structure, editor preview) */
+.m-wire{width:120px;aspect-ratio:3/4;position:relative;transform-style:preserve-3d;animation:mWire 10s linear infinite}
+.m-wire i{position:absolute;inset:0;border:1.5px solid var(--m-gold);border-radius:6px;background:linear-gradient(var(--m-gold),var(--m-gold)) 50% 50%/1px 100% no-repeat}
+.m-wire i:nth-child(1){transform:translateZ(14px)}.m-wire i:nth-child(2){transform:translateZ(-14px)}
+.m-wire i:nth-child(3){transform:rotateY(90deg) translateZ(14px);width:28px;left:calc(50% - 14px)}.m-wire i:nth-child(4){transform:rotateX(90deg);height:28px;top:calc(50% - 14px)}
+@keyframes mWire{to{transform:rotateX(-18deg) rotateY(360deg)}}
+
+/* ── 6 · Glassmorphism ── floating controls only (music, filters, overlays) */
+.m-glass{background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.14));-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.45);box-shadow:0 20px 40px -22px rgba(41,32,42,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+html[data-motion-level="lite"] .m-glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,251,243,.92)}
+
+/* ── 7 · Kinetic typography ── motion.js splits text into .m-ch spans */
+[data-motion="kinetic"] .m-ch{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(4px);transition:opacity var(--m-slow) var(--m-ease),transform var(--m-slow) var(--m-ease),filter var(--m-slow) var(--m-ease);transition-delay:calc(var(--i) * 34ms)}
+[data-motion="kinetic"].m-in .m-ch{opacity:1;transform:none;filter:none}
+[data-motion="kinetic"] .m-sp{display:inline-block;width:.28em}
+
+/* ── 8 · Isometric ── stacked layers that lift on hover (how-it-works, occasion discovery) */
+.m-iso{transform:rotateX(55deg) rotateZ(-45deg);transform-style:preserve-3d;position:relative;width:110px;height:110px}
+.m-iso>span{position:absolute;inset:0;border-radius:12px;box-shadow:0 1px 0 rgba(0,0,0,.08),-8px 8px 0 -1px rgba(101,13,37,.16);transition:transform var(--m-base) var(--m-ease)}
+.m-iso>span:nth-child(1){background:var(--m-champ)}.m-iso>span:nth-child(2){background:#FFFCF6;transform:translateZ(14px)}.m-iso>span:nth-child(3){background:var(--m-wine);transform:translateZ(28px) scale(.62)}
+.m-iso:hover>span:nth-child(2){transform:translateZ(26px)}.m-iso:hover>span:nth-child(3){transform:translateZ(54px) scale(.62)}
+
+/* ── 9 · Clay 3D ── soft, squishy buttons/cards (baby & kids templates) */
+.m-clay{border-radius:28px;background:var(--m-clay,#F7C9D6);box-shadow:inset -8px -10px 18px rgba(0,0,0,.08),inset 8px 10px 16px rgba(255,255,255,.65),0 18px 30px -16px rgba(120,60,80,.45);transition:transform var(--m-quick) var(--m-ease-spring)}
+.m-clay:hover{transform:translateY(-3px) scale(1.02)}.m-clay:active{transform:scale(.95)}
+
+/* ── 11 · Gradient mesh ── slow ambient background (section backdrops) */
+[data-motion="mesh"]{background:
+  radial-gradient(40% 50% at calc(20% + var(--m-p) * .3) 30%,rgba(228,201,142,.55),transparent 70%),
+  radial-gradient(45% 55% at calc(80% - var(--m-p) * .3) 70%,rgba(141,35,61,.22),transparent 70%),
+  radial-gradient(50% 60% at 50% calc(100% - var(--m-p) * .4),rgba(246,227,223,.8),transparent 70%),var(--m-ivory);
+  animation:mMesh var(--m-ambient) ease-in-out infinite alternate}
+@keyframes mMesh{to{--m-p:100%}}
+
+/* ── 12 · Comic book ── halftone + ink outline + POP (kids birthdays only) */
+.m-comic{position:relative;font-family:"Bangers","Fredoka",system-ui,sans-serif;font-weight:800;letter-spacing:.02em;color:#FFE14D;-webkit-text-stroke:2px #1d1d1d;paint-order:stroke fill;text-shadow:4px 4px 0 #1d1d1d}
+.m-burst{display:grid;place-items:center;width:120px;aspect-ratio:1;background:#FF5A5F;clip-path:polygon(50% 0,61% 22%,85% 9%,78% 34%,100% 41%,80% 56%,94% 78%,68% 74%,62% 100%,48% 80%,30% 98%,28% 73%,4% 78%,18% 56%,0 40%,23% 33%,14% 9%,39% 21%);animation:mPop 1.8s var(--m-ease-spring) infinite}
+@keyframes mPop{0%,70%,100%{transform:scale(1) rotate(-6deg)}80%{transform:scale(1.12) rotate(4deg)}}
+
+/* ── 14 · Retro VHS ── scanlines + chromatic shift (retro-themed parties only) */
+.m-vhs{position:relative;color:#fff;text-shadow:-2px 0 rgba(255,40,90,.8),2px 0 rgba(40,220,255,.8);animation:mVhs 3s steps(1) infinite}
+.m-vhs-screen{background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px),linear-gradient(160deg,#2B1840,#120A20)}
+@keyframes mVhs{0%,92%,100%{transform:none}93%{transform:translateX(-3px) skewX(-6deg)}95%{transform:translateX(2px)}97%{transform:translateX(-1px) skewX(4deg)}}
+
+/* ── 15 · Halftone ── dot screen that breathes over a photo or colour (birthday, editorial) */
+[data-motion="halftone"]{position:relative;overflow:hidden}
+[data-motion="halftone"]::after{content:"";position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+  background:radial-gradient(circle,var(--m-dot,var(--m-wine)) 32%,transparent 34%) 0 0/12px 12px;transform:rotate(15deg);
+  -webkit-mask:radial-gradient(circle at var(--hx,30%) var(--hy,40%),#000 0,transparent 62%);mask:radial-gradient(circle at var(--hx,30%) var(--hy,40%),#000 0,transparent 62%);animation:mHalf 7s ease-in-out infinite alternate}
+@keyframes mHalf{to{--hx:70%;--hy:60%}}
+@property --hx{syntax:'<percentage>';inherits:false;initial-value:30%}
+@property --hy{syntax:'<percentage>';inherits:false;initial-value:40%}
+
+/* ── 16 · Bauhaus ── geometric composition (modern / corporate / minimal templates) */
+.m-bauhaus{position:relative;width:150px;height:150px}
+.m-bauhaus i{position:absolute;display:block}
+.m-bauhaus i:nth-child(1){width:70px;height:70px;border-radius:50%;background:var(--m-wine);left:10px;top:12px;animation:mB1 6s var(--m-ease-io) infinite}
+.m-bauhaus i:nth-child(2){width:60px;height:60px;background:var(--m-gold);right:12px;top:30px;animation:mB2 6s var(--m-ease-io) infinite}
+.m-bauhaus i:nth-child(3){width:0;height:0;border-left:42px solid transparent;border-right:42px solid transparent;border-bottom:72px solid var(--m-char);left:36px;bottom:6px;animation:mB3 6s var(--m-ease-io) infinite}
+@keyframes mB1{50%{transform:translate(50px,40px)}}@keyframes mB2{50%{transform:rotate(90deg) translate(-30px,0)}}@keyframes mB3{50%{transform:translate(-20px,-30px) rotate(-30deg)}}
+
+/* ── 17 · Pixel art ── 8-bit sprite via box-shadow grid (gaming/kids themes only) */
+.m-pixel{width:8px;height:8px;color:var(--m-wine);animation:mPix 1.2s steps(2) infinite;
+  box-shadow:8px 0,16px 0,40px 0,48px 0, 0 8px,8px 8px,16px 8px,24px 8px,32px 8px,40px 8px,48px 8px,56px 8px, 0 16px,8px 16px,16px 16px,24px 16px,32px 16px,40px 16px,48px 16px,56px 16px, 8px 24px,16px 24px,24px 24px,32px 24px,40px 24px,48px 24px, 16px 32px,24px 32px,32px 32px,40px 32px, 24px 40px,32px 40px}
+@keyframes mPix{50%{transform:translateY(-6px)}}
+
+/* ── 18 · Blueprint ── grid + self-drawing plan lines (housewarming, how-it's-built) */
+.m-blueprint{background:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px) 0 0/16px 16px,#1E3A5F;color:#DCEBFF}
+.m-draw path,.m-draw rect,.m-draw line,.m-draw circle{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);animation:mDraw 3.2s var(--m-ease) forwards}
+.m-draw.m-loop path,.m-draw.m-loop rect,.m-draw.m-loop line,.m-draw.m-loop circle{animation:mDrawLoop 6s var(--m-ease) infinite}
+@keyframes mDraw{to{stroke-dashoffset:0}}@keyframes mDrawLoop{0%{stroke-dashoffset:var(--len,600)}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:calc(var(--len,600) * -1)}}
+
+/* ── 19 · Art Deco ── gold sunburst fan + stepped frame (heritage / royal templates) */
+.m-deco{position:relative;background:radial-gradient(circle at 50% 100%,transparent 0 28%,rgba(183,138,66,.0) 28%),repeating-conic-gradient(from 270deg at 50% 100%,rgba(228,201,142,.85) 0 2deg,transparent 2deg 9deg),#1E1214;
+  -webkit-mask:radial-gradient(circle at 50% 100%,#000 0 72%,transparent 72.5%);mask:radial-gradient(circle at 50% 100%,#000 0 72%,transparent 72.5%);
+  animation:mDeco 1.6s var(--m-ease) both}
+@keyframes mDeco{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.m-deco-frame{position:relative;border:2px solid var(--m-gold);outline:1px solid var(--m-gold);outline-offset:-8px}
+.m-deco-frame::before,.m-deco-frame::after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--m-gold)}
+.m-deco-frame::before{top:-7px;left:-7px;border-right:0;border-bottom:0}.m-deco-frame::after{bottom:-7px;right:-7px;border-left:0;border-top:0}
+
+/* ── 20 · Neo-brutalism ── hard outlines + offset shadow (modern/corporate only) */
+.m-brutal{background:#FFE14D;color:#111;border:2.5px solid #111;box-shadow:6px 6px 0 #111;border-radius:6px;font-weight:800;transition:transform var(--m-instant) var(--m-ease-snap),box-shadow var(--m-instant) var(--m-ease-snap)}
+.m-brutal:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #111}.m-brutal:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #111}
+
+/* ── 13 · Split-flap (styles; motion.js builds the cards) ── */
+.m-flap{display:inline-flex;gap:3px;font:700 1.6rem/1 var(--m-mono,"Manrope",system-ui,sans-serif);font-variant-numeric:tabular-nums}
+.m-flap>span{position:relative;display:inline-grid;place-items:center;width:1.15em;height:1.6em;border-radius:5px;background:linear-gradient(#2E1A20 50%,#24131A 50%);color:#FFF1D6;box-shadow:0 6px 12px -6px rgba(0,0,0,.5);perspective:200px;overflow:hidden}
+.m-flap>span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
+.m-flap>span.m-flip{animation:mFlip var(--m-base) var(--m-ease-snap)}
+@keyframes mFlip{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+
+/* shared entrance helpers (data-motion-in) */
+[data-motion-in]{opacity:0;transform:translateY(16px);transition:opacity var(--m-slow) var(--m-ease),transform var(--m-slow) var(--m-ease);transition-delay:calc(var(--i,0) * var(--m-stagger))}
+[data-motion-in].m-in{opacity:1;transform:none}
+[data-motion-in="fade"]{transform:none}[data-motion-in="scale"]{transform:scale(.94)}[data-motion-in="scale"].m-in{transform:none}
+html[data-motion-level="off"] [data-motion-in]{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-motion-in]{opacity:1;transform:none}}
+.m-draw.m-paused *{animation-play-state:paused!important}
