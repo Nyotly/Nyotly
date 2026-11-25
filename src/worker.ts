@@ -1,0 +1,332 @@
+// NYOTLY — Cloudflare Worker (server side of the Invitation Engine).
+// Static files in /public are served by Workers Assets; this script handles
+// everything dynamic. The Supabase secret key lives only here (Worker secret).
+import { validateContent } from '../public/engine/schema.js';
+import { getTemplate } from '../public/engine/templates/registry.js';
+
+export interface Env {
+  ASSETS: Fetcher;
+  SUPABASE_URL: string;
+  SUPABASE_SECRET_KEY: string;
+  RATE_SALT: string;
+}
+
+type Json = Record<string, unknown>;
+const BUCKET = 'invitation-media';
+const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{1,58}[a-z0-9])$/;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
+const MAX_UPLOAD = 8 * 1024 * 1024;
+const MAX_THUMB = 2 * 1024 * 1024;
+const MAX_MEDIA_PER_INVITATION = 40;
+
+// ───────── helpers ─────────
+const SECURITY_HEADERS: Record<string, string> = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'DENY',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+};
+function withHeaders(res: Response, extra: Record<string, string> = {}): Response {
+  const r = new Response(res.body, res);
+  for (const [k, v] of Object.entries({ ...SECURITY_HEADERS, ...extra })) r.headers.set(k, v);
+  return r;
+}
+const json = (data: unknown, status = 200, extra: Record<string, string> = {}) =>
+  withHeaders(new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }), extra);
+const err = (status: number, message: string, extra: Json = {}) => json({ error: message, ...extra }, status);
+
+async function sha256Hex(s: string): Promise<string> {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function newToken(): string {
+  const b = crypto.getRandomValues(new Uint8Array(32));
+  return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+// ───────── Supabase (server-only) ─────────
+async function sb(env: Env, path: string, init: RequestInit = {}, prefer?: string): Promise<Response> {
+  const headers = new Headers(init.headers);
+  headers.set('apikey', env.SUPABASE_SECRET_KEY);
+  headers.set('Authorization', `Bearer ${env.SUPABASE_SECRET_KEY}`);
+  if (!headers.has('Content-Type') && init.body && typeof init.body === 'string') headers.set('Content-Type', 'application/json');
+  if (prefer) headers.set('Prefer', prefer);
+  return fetch(`${env.SUPABASE_URL}${path}`, { ...init, headers });
+}
+async function rows<T = Json>(env: Env, path: string): Promise<T[]> {
+  const r = await sb(env, `/rest/v1/${path}`);
+  if (!r.ok) throw new Error(`db ${r.status}`);
+  return r.json();
+}
+async function rpc<T = unknown>(env: Env, fn: string, args: Json): Promise<{ ok: boolean; data?: T; error?: string }> {
+  const r = await sb(env, `/rest/v1/rpc/${fn}`, { method: 'POST', body: JSON.stringify(args) });
+  const body = await r.json().catch(() => null) as any;
+  if (!r.ok) return { ok: false, error: body?.message || `rpc ${r.status}` };
+  return { ok: true, data: body as T };
+}
+async function rateLimit(env: Env, scope: string, id: string, limit: number, windowSec: number): Promise<boolean> {
+  const key = `${scope}:${(await sha256Hex(env.RATE_SALT + '|' + id)).slice(0, 32)}`;
+  const r = await rpc<boolean>(env, 'hit_rate_limit', { p_key: key, p_limit: limit, p_window_seconds: windowSec });
+  return r.ok ? r.data === true : true; // fail open on limiter errors, never lock guests out
+}
+const clientIp = (req: Request) => req.headers.get('CF-Connecting-IP') || 'unknown';
+
+interface Invitation { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string }
+async function loadInvitationBySlug(env: Env, slug: string): Promise<Invitation | null> {
+  const r = await rows<Invitation>(env, `invitations?slug=eq.${slug}&status=eq.active&select=id,template_id,slug,is_demo,published_version,status&limit=1`);
+  return r[0] || null;
+}
+async function loadInvitationById(env: Env, id: string): Promise<Invitation | null> {
+  const r = await rows<Invitation>(env, `invitations?id=eq.${id}&select=id,template_id,slug,is_demo,published_version,status&limit=1`);
+  return r[0] || null;
+}
+async function loadContent(env: Env, inv: Invitation): Promise<Json | null> {
+  if (!inv.published_version) return null;
+  const r = await rows<{ content: Json }>(env, `invitation_versions?invitation_id=eq.${inv.id}&version=eq.${inv.published_version}&select=content&limit=1`);
+  return r[0]?.content || null;
+}
+
+// ───────── owner auth ─────────
+async function ownerFromRequest(env: Env, req: Request): Promise<{ inv: Invitation; tokenId: string } | Response> {
+  const auth = req.headers.get('Authorization') || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+  const deny = async () => {
+    const allowed = await rateLimit(env, 'owner-fail', clientIp(req), 20, 600);
+    return allowed ? err(401, 'This management link is not valid. It may have been replaced.') : err(429, 'Too many attempts. Please wait a few minutes.');
+  };
+  if (!TOKEN_RE.test(token)) return deny();
+  const hash = await sha256Hex(token);
+  const t = await rows<{ id: string; invitation_id: string }>(env, `owner_tokens?token_hash=eq.${hash}&revoked_at=is.null&select=id,invitation_id&limit=1`);
+  if (!t[0]) return deny();
+  const inv = await loadInvitationById(env, t[0].invitation_id);
+  if (!inv || inv.status !== 'active') return err(403, 'This invitation is not available for editing.');
+  return { inv, tokenId: t[0].id };
+}
+
+// ───────── media helpers ─────────
+function sniffImage(b: Uint8Array): string | null {
+  if (b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
+  if (b.length > 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return 'image/png';
+  if (b.length > 12 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return 'image/webp';
+  return null;
+}
+const extOf = (mime: string) => ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as Record<string, string>)[mime];
+
+async function streamObject(env: Env, path: string, mime: string, cacheControl: string): Promise<Response> {
+  const r = await sb(env, `/storage/v1/object/authenticated/${BUCKET}/${path}`);
+  if (!r.ok) return err(404, 'Not found');
+  return withHeaders(new Response(r.body, { headers: { 'Content-Type': mime, 'Cache-Control': cacheControl } }), { 'Content-Security-Policy': "default-src 'none'", 'Cross-Origin-Resource-Policy': 'same-origin' });
+}
+
+// ───────── route handlers ─────────
+async function servePage(env: Env, req: Request, asset: string, extra: Record<string, string> = {}): Promise<Response> {
+  const url = new URL(req.url);
+  const res = await env.ASSETS.fetch(new Request(`${url.origin}/${asset}`, { headers: req.headers }));
+  return withHeaders(res, { 'Cache-Control': 'no-cache', ...extra });
+}
+
+async function guestPage(env: Env, req: Request, slug: string): Promise<Response> {
+  if (!SLUG_RE.test(slug)) return servePage(env, req, 'invite');
+  const page = await servePage(env, req, 'invite');
+  let inv: Invitation | null = null, content: Json | null = null;
+  try { inv = await loadInvitationBySlug(env, slug); if (inv) content = await loadContent(env, inv); } catch { /* page shows its own error */ }
+  if (!inv || !content) return page;
+  const cover = (content.cover || {}) as Json;
+  const title = `${cover.partnerA} & ${cover.partnerB} · Wedding invitation`;
+  const payload = JSON.stringify({ templateId: inv.template_id, isDemo: inv.is_demo, content }).replace(/</g, '\\u003c');
+  return new HTMLRewriter()
+    .on('title', { element(e) { e.setInnerContent(title); } })
+    .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', title); } })
+    .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', `You're invited to celebrate with ${cover.partnerA} & ${cover.partnerB}. Tap to open your invitation.`); } })
+    .on('main#app', { element(e) { e.before(`<script type="application/json" id="inv-data">${payload}</script>`, { html: true }); } })
+    .transform(page);
+}
+
+async function apiPublic(env: Env, req: Request, slug: string, action: string | undefined): Promise<Response> {
+  if (!SLUG_RE.test(slug)) return err(404, 'Invitation not found');
+  const inv = await loadInvitationBySlug(env, slug);
+  const content = inv && await loadContent(env, inv);
+  if (!inv || !content) return err(404, 'Invitation not found');
+
+  if (!action && req.method === 'GET') return json({ templateId: inv.template_id, isDemo: inv.is_demo, content });
+
+  if (action === 'rsvp' && req.method === 'POST') {
+    if ((Number(req.headers.get('Content-Length')) || 0) > 4096) return err(413, 'Response is too long.');
+    if (!(await rateLimit(env, 'rsvp-ip', `${clientIp(req)}|${inv.id}`, 8, 600))) return err(429, 'Too many responses from this device. Please try again later.');
+    if (!(await rateLimit(env, 'rsvp-inv', inv.id, 400, 3600))) return err(429, 'This invitation is receiving a lot of responses. Please try again shortly.');
+    const rs = (content.rsvp || {}) as Json;
+    if (rs.show === false) return err(403, 'RSVP is not enabled for this invitation.');
+    if (typeof rs.deadline === 'string' && rs.deadline && Date.now() > Date.parse(`${rs.deadline}T23:59:59+05:30`)) return err(403, 'RSVP has closed for this invitation.');
+    let b: any;
+    try { b = await req.json(); } catch { return err(400, 'Invalid response.'); }
+    const name = typeof b?.name === 'string' ? b.name.replace(/[\u0000-\u001F\u007F]/g, '').trim() : '';
+    const message = typeof b?.message === 'string' ? b.message.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '').trim() : '';
+    if (!name || name.length > 80) return err(422, 'Please enter your name (up to 80 characters).');
+    if (message.length > 500) return err(422, 'Your message is too long (500 characters max).');
+    if (typeof b?.attending !== 'boolean') return err(422, 'Please choose whether you can attend.');
+    if (typeof b?.clientKey !== 'string' || !UUID_RE.test(b.clientKey)) return err(400, 'Invalid response.');
+    const max = rs.allowGuestCount ? Math.min(20, Number(rs.maxGuests) || 5) : 1;
+    const guests = b.attending ? Number(b.guests) : 0;
+    if (b.attending && (!Number.isInteger(guests) || guests < 1 || guests > max)) return err(422, `Number of guests must be between 1 and ${max}.`);
+    const r = await sb(env, '/rest/v1/rsvps?on_conflict=invitation_id,client_key', {
+      method: 'POST',
+      body: JSON.stringify({ invitation_id: inv.id, guest_name: name, attending: b.attending, guest_count: guests, message: message || null, client_key: b.clientKey })
+    }, 'resolution=ignore-duplicates,return=minimal');
+    if (!r.ok) return err(500, 'We could not save your response. Please try again.');
+    return json({ ok: true });
+  }
+  return err(405, 'Method not allowed');
+}
+
+async function publicMedia(env: Env, req: Request, id: string): Promise<Response> {
+  if (!UUID_RE.test(id)) return err(404, 'Not found');
+  const cache = (caches as any).default as Cache;
+  const hit = await cache.match(req);
+  if (hit) return hit;
+  const m = await rows<{ path: string; thumb_path: string | null; mime: string; invitation_id: string }>(env, `media?id=eq.${id}&deleted_at=is.null&select=path,thumb_path,mime,invitation_id&limit=1`);
+  if (!m[0]) return err(404, 'Not found');
+  const inv = await loadInvitationById(env, m[0].invitation_id);
+  const content = inv && inv.status === 'active' ? await loadContent(env, inv) : null;
+  // Only media that is part of the PUBLISHED invitation is public. Drafts/unused uploads stay private.
+  if (!content || !JSON.stringify(content).includes(`media:${id}`)) return err(404, 'Not found');
+  const thumb = new URL(req.url).searchParams.get('s') === 't' && m[0].thumb_path;
+  const res = await streamObject(env, thumb ? m[0].thumb_path! : m[0].path, thumb ? 'image/webp' : m[0].mime, 'public, max-age=3600');
+  if (res.ok) await cache.put(req, res.clone());
+  return res;
+}
+
+async function apiManage(env: Env, req: Request, sub: string[]): Promise<Response> {
+  const auth = await ownerFromRequest(env, req);
+  if (auth instanceof Response) return auth;
+  const { inv } = auth;
+  const config = getTemplate(inv.template_id) as any;
+  if (!config) return err(500, 'Template missing');
+  const origin = new URL(req.url).origin;
+  const [what, id] = sub;
+
+  // GET /api/manage → everything the editor needs
+  if (!what && req.method === 'GET') {
+    const content = await loadContent(env, inv);
+    const media = await rows(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&select=id,width,height,bytes,created_at&order=created_at.desc&limit=${MAX_MEDIA_PER_INVITATION}`);
+    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, guestUrl: `${origin}/i/${inv.slug}`, content, media });
+  }
+
+  // PUT /api/manage/content → validate, then publish a new version
+  if (what === 'content' && req.method === 'PUT') {
+    if ((Number(req.headers.get('Content-Length')) || 0) > 150_000) return err(413, 'Too much content.');
+    let b: any;
+    try { b = await req.json(); } catch { return err(400, 'Invalid data.'); }
+    if (!Number.isInteger(b?.baseVersion)) return err(400, 'Invalid data.');
+    const { value, errors, imageRefs } = validateContent(config.schema, b.content);
+    if (errors.length) return err(422, 'Please fix the highlighted fields.', { errors });
+    const mediaIds = imageRefs.filter((r: string) => r.startsWith('media:')).map((r: string) => r.slice(6));
+    for (const r of imageRefs) if (r.startsWith('asset:') && !config.assets[r.slice(6)]) return err(422, 'An image is not available.');
+    if (mediaIds.length) {
+      const owned = await rows<{ id: string }>(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&id=in.(${mediaIds.join(',')})&select=id`);
+      if (owned.length !== new Set(mediaIds).size) return err(422, 'One of the photos is no longer available. Please re-upload it.');
+    }
+    const res = await rpc<number>(env, 'publish_invitation_version', { p_invitation_id: inv.id, p_content: value, p_base_version: b.baseVersion });
+    if (!res.ok) return res.error?.includes('version_conflict')
+      ? err(409, 'This invitation was saved from another device. Reload to get the latest version before saving.')
+      : err(500, 'Could not save. Please try again.');
+    return json({ ok: true, version: res.data, content: value });
+  }
+
+  // media
+  if (what === 'media') {
+    if (req.method === 'GET' && id && UUID_RE.test(id)) {
+      const m = await rows<{ path: string; thumb_path: string | null; mime: string }>(env, `media?id=eq.${id}&invitation_id=eq.${inv.id}&deleted_at=is.null&select=path,thumb_path,mime&limit=1`);
+      if (!m[0]) return err(404, 'Not found');
+      const thumb = new URL(req.url).searchParams.get('s') === 't' && m[0].thumb_path;
+      return streamObject(env, thumb ? m[0].thumb_path! : m[0].path, thumb ? 'image/webp' : m[0].mime, 'private, no-store');
+    }
+    if (req.method === 'POST' && !id) {
+      if (!(await rateLimit(env, 'upload', inv.id, 60, 3600))) return err(429, 'Too many uploads. Please try again in an hour.');
+      const count = await rows(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&select=id`);
+      if (count.length >= MAX_MEDIA_PER_INVITATION) return err(422, `You can keep up to ${MAX_MEDIA_PER_INVITATION} photos. Remove one first.`);
+      if ((Number(req.headers.get('Content-Length')) || 0) > MAX_UPLOAD + MAX_THUMB + 20_000) return err(413, 'Photo is too large (8 MB max).');
+      let form: FormData;
+      try { form = await req.formData(); } catch { return err(400, 'Invalid upload.'); }
+      const file = form.get('file'), thumbF = form.get('thumb');
+      if (!(file instanceof File)) return err(400, 'No photo received.');
+      if (file.size > MAX_UPLOAD) return err(413, 'Photo is too large (8 MB max).');
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const mime = sniffImage(bytes);
+      if (!mime) return err(415, 'Please upload a JPG, PNG or WebP photo.');
+      let thumbBytes: Uint8Array | null = null;
+      if (thumbF instanceof File) {
+        if (thumbF.size > MAX_THUMB) return err(413, 'Preview image too large.');
+        thumbBytes = new Uint8Array(await thumbF.arrayBuffer());
+        if (sniffImage(thumbBytes) !== 'image/webp') thumbBytes = null;
+      }
+      const w = Number(form.get('width')), h = Number(form.get('height'));
+      const mediaId = crypto.randomUUID();
+      const path = `${inv.id}/${mediaId}.${extOf(mime)}`;
+      const thumbPath = thumbBytes ? `${inv.id}/${mediaId}-800.webp` : null;
+      const up = await sb(env, `/storage/v1/object/${BUCKET}/${path}`, { method: 'POST', body: bytes, headers: { 'Content-Type': mime, 'x-upsert': 'false' } });
+      if (!up.ok) return err(500, 'Upload failed. Please try again.');
+      if (thumbBytes && thumbPath) await sb(env, `/storage/v1/object/${BUCKET}/${thumbPath}`, { method: 'POST', body: thumbBytes, headers: { 'Content-Type': 'image/webp', 'x-upsert': 'false' } });
+      const ins = await sb(env, '/rest/v1/media', { method: 'POST', body: JSON.stringify({
+        id: mediaId, invitation_id: inv.id, path, thumb_path: thumbPath, mime, bytes: bytes.length,
+        width: Number.isInteger(w) && w > 0 && w <= 10000 ? w : null, height: Number.isInteger(h) && h > 0 && h <= 10000 ? h : null }) }, 'return=minimal');
+      if (!ins.ok) return err(500, 'Upload failed. Please try again.');
+      return json({ ok: true, id: mediaId, ref: `media:${mediaId}` }, 201);
+    }
+    if (req.method === 'DELETE' && id && UUID_RE.test(id)) {
+      const content = await loadContent(env, inv);
+      if (content && JSON.stringify(content).includes(`media:${id}`)) return err(409, 'This photo is in your published invitation. Remove it from the invitation and save first.');
+      const m = await rows<{ path: string; thumb_path: string | null }>(env, `media?id=eq.${id}&invitation_id=eq.${inv.id}&deleted_at=is.null&select=path,thumb_path&limit=1`);
+      if (!m[0]) return err(404, 'Not found');
+      await sb(env, `/rest/v1/media?id=eq.${id}&invitation_id=eq.${inv.id}`, { method: 'PATCH', body: JSON.stringify({ deleted_at: new Date().toISOString() }) }, 'return=minimal');
+      await sb(env, `/storage/v1/object/${BUCKET}`, { method: 'DELETE', body: JSON.stringify({ prefixes: [m[0].path, m[0].thumb_path].filter(Boolean) }) });
+      return json({ ok: true });
+    }
+  }
+
+  // GET /api/manage/rsvps
+  if (what === 'rsvps' && req.method === 'GET') {
+    const list = await rows<any>(env, `rsvps?invitation_id=eq.${inv.id}&select=guest_name,attending,guest_count,message,created_at&order=created_at.desc&limit=1000`);
+    const attending = list.filter(r => r.attending);
+    return json({ total: list.length, attending: attending.length, declined: list.length - attending.length, headcount: attending.reduce((s, r) => s + r.guest_count, 0), responses: list });
+  }
+
+  // POST /api/manage/rotate → replace the owner link
+  if (what === 'rotate' && req.method === 'POST') {
+    const token = newToken();
+    const res = await rpc(env, 'rotate_owner_token', { p_invitation_id: inv.id, p_new_hash: await sha256Hex(token) });
+    if (!res.ok) return err(500, 'Could not create a new link. Please try again.');
+    return json({ ok: true, manageUrl: `${origin}/manage#t=${token}` });
+  }
+
+  return err(404, 'Not found');
+}
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    const url = new URL(req.url);
+    // Canonical host + HTTPS
+    if (url.hostname === 'www.nyotly.com' || (url.protocol === 'http:' && url.hostname === 'nyotly.com')) {
+      url.hostname = 'nyotly.com'; url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
+    const parts = url.pathname.split('/').filter(Boolean);
+    try {
+      if (parts[0] === 'api') {
+        if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY) return err(503, 'Service is being configured. Please try again soon.');
+        if (parts[1] === 'i' && parts[2]) return await apiPublic(env, req, parts[2].toLowerCase(), parts[3]);
+        if (parts[1] === 'manage') return await apiManage(env, req, parts.slice(2));
+        return err(404, 'Not found');
+      }
+      if (parts[0] === 'media' && parts[1] && req.method === 'GET') return await publicMedia(env, req, parts[1]);
+      if (parts[0] === 'i' && parts[1] && parts.length === 2) return await guestPage(env, req, parts[1].toLowerCase());
+      if (parts[0] === 'preview' && parts[1] && parts.length === 2) return await servePage(env, req, 'invite');
+    } catch (e) {
+      console.error('request failed', (e as Error).message); // never log tokens, bodies or personal data
+      return err(500, 'Something went wrong. Please try again.');
+    }
+    return env.ASSETS.fetch(req);
+  }
+} satisfies ExportedHandler<Env>;

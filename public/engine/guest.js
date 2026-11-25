@@ -1,0 +1,78 @@
+// NYOTLY Invitation Engine — GuestInvitationPage.
+// /i/<slug>            → live, published invitation (read-only for guests)
+// /preview/<template>  → template preview with demo content (nothing is saved)
+import { getTemplate } from './templates/registry.js';
+import { renderInvitation, longDate, h } from './render.js';
+import { rsvpSection } from './rsvp.js';
+import { mountEnvelope } from './envelope.js';
+import { eventInstant } from './schema.js';
+
+const app = document.getElementById('app');
+
+function fail(title, text) {
+  app.replaceChildren(h('div', { class: 'boot' }, h('div', {},
+    h('img', { class: 'boot-seal', src: '/seal.webp', alt: '', width: '72', height: '72', style: 'animation:none' }),
+    h('h1', { text: title }), h('p', { text }), h('p', {}, h('a', { href: '/' }, 'Go to NYOTLY')))));
+}
+
+function loadCss(href) {
+  return new Promise(res => {
+    if (document.querySelector(`link[href="${href}"]`)) return res();
+    const l = h('link', { rel: 'stylesheet', href }); l.onload = l.onerror = () => res(); document.head.append(l);
+  });
+}
+
+async function main() {
+  const parts = location.pathname.split('/').filter(Boolean);
+  let config, content, slug = null, isDemo = true, mode;
+  if (parts[0] === 'preview') {
+    config = getTemplate(parts[1] || '');
+    if (!config) return fail('Design not found', 'This invitation design does not exist.');
+    content = config.demo; mode = 'preview';
+  } else if (parts[0] === 'i' && parts[1]) {
+    slug = parts[1].toLowerCase();
+    const inline = document.getElementById('inv-data');
+    if (inline) {
+      try {
+        const data = JSON.parse(inline.textContent);
+        config = getTemplate(data.templateId); content = data.content; isDemo = data.isDemo; mode = 'live';
+      } catch { /* fall back to the API */ }
+    }
+    let r;
+    if (!config) try { r = await fetch(`/api/i/${encodeURIComponent(slug)}`, { headers: { Accept: 'application/json' } }); }
+    catch { return fail('Connection problem', 'Please check your internet connection and try again.'); }
+    if (!config) {
+    if (r.status === 404) return fail('Invitation not found', 'Please check the link you were sent.');
+    if (!r.ok) return fail('Something went wrong', 'Please try again in a moment.');
+    const data = await r.json();
+    config = getTemplate(data.templateId);
+    if (!config) return fail('Design unavailable', 'Please try again later.');
+    content = data.content; isDemo = data.isDemo; mode = 'live';
+    }
+  } else return fail('Invitation not found', 'Please check the link you were sent.');
+
+  document.body.dataset.theme = config.id;
+  await Promise.all([loadCss(config.theme.stylesheet), loadCss(config.theme.fonts)]);
+
+  const c = content.cover;
+  document.title = `${c.partnerA} & ${c.partnerB} · Wedding invitation`;
+  const when = eventInstant(c.date, c.time, config.timezoneOffset);
+
+  const shareUrl = slug ? `${location.origin}/i/${slug}` : location.href;
+  const view = renderInvitation({ config, content, isDemo, shareUrl, rsvp: rsvpSection({ slug, mode }) });
+  app.replaceChildren(view.el);
+
+  // Reveal sections as they scroll in
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    view.el.querySelectorAll('.sec').forEach(s => io.observe(s));
+  }
+
+  const skipEnvelope = new URLSearchParams(location.search).has('open');
+  if (!skipEnvelope) await mountEnvelope({ config, names: [c.partnerA, c.partnerB], dateText: when ? longDate(when) : '' });
+  view.el.querySelector('.cover-names')?.setAttribute('tabindex', '-1');
+  view.el.querySelector('.cover-names')?.focus({ preventScroll: true });
+}
+
+main().catch(() => fail('Something went wrong', 'Please refresh the page.'));

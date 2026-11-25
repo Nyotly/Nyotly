@@ -1,8 +1,21 @@
 {
   "name": "nyotly",
-  "compatibility_date": "2026-11-23",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-09",
   "observability": { "enabled": true },
-  "assets": { "directory": "public" },
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    // The Worker runs first so it can enforce HTTPS, redirect www → nyotly.com,
+    // and serve invitation routes. Static files are still served by Assets.
+    "run_worker_first": true
+  },
+  "vars": {
+    "SUPABASE_URL": "https://zawgipgklbbeequvgwxw.supabase.co"
+  },
+  // Secrets (set with `wrangler secret put`, never committed):
+  //   SUPABASE_SECRET_KEY  — Supabase server key
+  //   RATE_SALT            — random string used to anonymise IPs for rate limits
   "routes": [
     { "pattern": "nyotly.com", "custom_domain": true },
     { "pattern": "www.nyotly.com", "custom_domain": true }

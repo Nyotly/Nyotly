@@ -1,0 +1,220 @@
+// NYOTLY Invitation Engine — TemplateRenderer + InvitationSections.
+// Builds the invitation DOM from (template config, content). Customer text is
+// only ever inserted with textContent, never innerHTML.
+import { eventInstant } from './schema.js';
+
+export function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) el.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return el;
+}
+const svgNS = 'http://www.w3.org/2000/svg';
+function svgEl(markup) { const t = document.createElement('template'); t.innerHTML = markup.trim(); return t.content.firstElementChild; } // static, trusted markup only
+
+const TZ = 'Asia/Kolkata';
+export const fmtDate = (d, opts) => new Intl.DateTimeFormat('en-IN', { timeZone: TZ, ...opts }).format(d);
+export const longDate = d => fmtDate(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+export const timeOf = d => fmtDate(d, { hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', ' ').toUpperCase();
+
+/** Resolve an image reference to {src, srcset, alt, w, h}. */
+export function defaultImageResolver(config) {
+  const base = `/engine/templates/${config.id}/assets/`;
+  return ref => {
+    if (!ref) return null;
+    if (ref.startsWith('asset:')) {
+      const name = ref.slice(6), a = config.assets[name];
+      if (!a) return null;
+      return { src: `${base}${name}.webp`, srcset: `${base}${name}-800.webp 800w, ${base}${name}.webp 1600w`, alt: a.alt, w: a.w, h: a.h };
+    }
+    if (ref.startsWith('media:')) {
+      const id = ref.slice(6);
+      return { src: `/media/${id}`, srcset: `/media/${id}?s=t 800w, /media/${id} 2000w`, alt: '' };
+    }
+    return null;
+  };
+}
+
+function img(res, sizes, cls, alt) {
+  if (!res) return null;
+  return h('img', { class: cls, src: res.src, srcset: res.srcset || null, sizes, alt: alt ?? res.alt ?? '', width: res.w || null, height: res.h || null, loading: 'lazy', decoding: 'async' });
+}
+
+const ornament = () => svgEl(`<svg class="orn" viewBox="0 0 240 24" aria-hidden="true"><path d="M8 12h86M146 12h86" stroke="currentColor" stroke-width=".8"/><path d="M120 3l6 9-6 9-6-9z" fill="currentColor"/><circle cx="102" cy="12" r="2" fill="currentColor"/><circle cx="138" cy="12" r="2" fill="currentColor"/><path d="M94 12c4-6 8-6 8 0M146 12c-4-6-8-6-8 0" fill="none" stroke="currentColor" stroke-width=".8"/></svg>`);
+const archFrame = () => svgEl(`<svg class="cover-arch" viewBox="0 0 400 640" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M20 630V250C20 150 90 70 160 44c18-7 30-18 40-34 10 16 22 27 40 34 70 26 140 106 140 206v380" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+  <path d="M34 630V256c0-92 64-166 130-190 16-6 27-16 36-29 9 13 20 23 36 29 66 24 130 98 130 190v374" fill="none" stroke="currentColor" stroke-width=".7" opacity=".6" vector-effect="non-scaling-stroke"/></svg>`);
+const rose = () => svgEl(`<svg class="rose" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11" fill="currentColor"/><path d="M24 15c5 2 6 8 1 10-4 2-8-2-5-6M18 22c-1 6 4 10 9 8" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.4"/><path d="M24 35c-3 5-9 7-14 6 2-5 7-8 12-8M24 35c3 5 9 7 14 6-2-5-7-8-12-8" fill="#5E7A55"/></svg>`);
+
+function secHead(title, eyebrow) {
+  return h('header', { class: 'sec-head' }, eyebrow ? h('p', { class: 'eyebrow', text: eyebrow }) : null, h('h2', { class: 'sec-title', text: title }), ornament());
+}
+
+const sections = {
+  cover(c, ctx) {
+    const when = eventInstant(c.date, c.time, ctx.config.timezoneOffset);
+    return h('section', { class: 'sec sec-cover', id: 'cover' },
+      h('div', { class: 'cover-inner' },
+        archFrame(),
+        h('div', { class: 'cover-content' },
+          c.heading ? h('p', { class: 'cover-heading', text: c.heading }) : null,
+          h('h1', { class: 'cover-names' }, h('span', { text: c.partnerA }), h('span', { class: 'amp', text: '&' }), h('span', { text: c.partnerB })),
+          ornament(),
+          c.message ? h('p', { class: 'cover-msg', text: c.message }) : null,
+          when ? h('p', { class: 'cover-date' }, h('time', { datetime: when.toISOString(), text: longDate(when) })) : null,
+          when ? h('p', { class: 'cover-time', text: timeOf(when) }) : null,
+          c.city ? h('p', { class: 'cover-city', text: c.city }) : null
+        )
+      ),
+      h('a', { class: 'scroll-cue', href: '#after-cover' }, h('span', { text: 'Scroll down' }), h('i', { 'aria-hidden': 'true' }))
+    );
+  },
+
+  countdown(c, ctx) {
+    const target = eventInstant(ctx.content.cover.date, ctx.content.cover.time, ctx.config.timezoneOffset);
+    if (!target) return null;
+    const cells = ['Days', 'Hours', 'Minutes', 'Seconds'].map(l => { const b = h('b', { text: '--' }); return { b, el: h('div', { class: 'cd-cell' }, b, h('span', { text: l })) }; });
+    const box = h('div', { class: 'cd-grid', role: 'timer', 'aria-live': 'off' }, cells.map(x => x.el));
+    const done = h('p', { class: 'cd-done', hidden: true });
+    const tick = () => {
+      const ms = target - Date.now();
+      if (ms <= 0) { box.hidden = true; done.hidden = false; done.textContent = Date.now() - target < 864e5 ? 'Today is the day!' : `Celebrated on ${longDate(target)}`; return false; }
+      const s = Math.floor(ms / 1000);
+      [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((v, i) => { cells[i].b.textContent = String(v).padStart(2, '0'); });
+      return true;
+    };
+    if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); ctx.cleanups.push(() => clearInterval(t)); }
+    return h('section', { class: 'sec sec-countdown' }, secHead(c.title), box, done);
+  },
+
+  events(c, ctx) {
+    const items = (c.items || []).map(e => ({ ...e, at: eventInstant(e.date, e.start, ctx.config.timezoneOffset), endAt: e.end ? eventInstant(e.date, e.end, ctx.config.timezoneOffset) : null }))
+      .filter(e => e.at).sort((a, b) => a.at - b.at);
+    if (!items.length) return null;
+    const days = []; let cur = null;
+    for (const e of items) { const key = e.date; if (!cur || cur.key !== key) { cur = { key, at: e.at, items: [] }; days.push(cur); } cur.items.push(e); }
+    return h('section', { class: 'sec sec-events' }, secHead(c.title),
+      days.map(d => h('div', { class: 'ev-day' },
+        h('p', { class: 'ev-date', text: fmtDate(d.at, { weekday: 'long', day: 'numeric', month: 'long' }) }),
+        h('ol', { class: 'ev-list' }, d.items.map(e => h('li', { class: 'ev' },
+          h('div', { class: 'ev-time' }, h('time', { datetime: e.at.toISOString(), text: timeOf(e.at) }), e.endAt ? h('small', { text: `to ${timeOf(e.endAt)}` }) : null),
+          h('div', { class: 'ev-mark' }, rose()),
+          h('div', { class: 'ev-body' },
+            h('h3', { text: e.name }),
+            e.venue ? h('p', { class: 'ev-venue', text: e.venue }) : null,
+            e.description ? h('p', { class: 'ev-desc', text: e.description }) : null,
+            img(ctx.image(e.photo), '(min-width: 700px) 300px, 60vw', 'ev-photo', e.name))
+        )))
+      ))
+    );
+  },
+
+  venue(c, ctx) {
+    if (!c.name && !c.address) return null;
+    const q = encodeURIComponent([c.name, c.address].filter(Boolean).join(', '));
+    const maps = c.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${q}`;
+    const dir = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+    return h('section', { class: 'sec sec-venue' }, secHead(c.title),
+      c.photo ? h('figure', { class: 'venue-photo' }, img(ctx.image(c.photo), '(min-width: 700px) 560px, 88vw', null)) : null,
+      h('h3', { class: 'venue-name', text: c.name }),
+      c.address ? h('p', { class: 'venue-addr', text: c.address }) : null,
+      h('div', { class: 'venue-actions' },
+        h('a', { class: 'btn btn-gold', href: maps, target: '_blank', rel: 'noopener noreferrer' }, 'Open in Maps'),
+        h('a', { class: 'btn btn-line', href: dir, target: '_blank', rel: 'noopener noreferrer' }, 'Get directions')),
+      c.note ? h('p', { class: 'venue-note', text: c.note }) : null
+    );
+  },
+
+  gallery(c, ctx) {
+    const items = (c.items || []).map(it => ({ ...it, res: ctx.image(it.photo) })).filter(it => it.res);
+    if (!items.length) return null;
+    const grid = h('div', { class: 'gal-grid' }, items.map((it, i) => h('button', { type: 'button', class: 'gal-item', 'aria-label': `Open photo ${i + 1}${it.caption ? ': ' + it.caption : ''}`, onclick: () => openLightbox(items, i) },
+      img(it.res, '(min-width: 900px) 30vw, 46vw', null, it.caption || it.res.alt))));
+    return h('section', { class: 'sec sec-gallery' }, secHead(c.title), grid);
+  },
+
+  family(c) {
+    if (!c.brideFamily && !c.groomFamily && !c.message) return null;
+    const col = (t, txt) => txt ? h('div', { class: 'fam-col' }, h('h3', { text: t }), h('p', { text: txt })) : null;
+    return h('section', { class: 'sec sec-family' },
+      c.blessing ? h('p', { class: 'blessing', lang: 'hi', text: c.blessing }) : null,
+      secHead(c.title),
+      h('div', { class: 'fam-grid' }, col(c.brideTitle, c.brideFamily), col(c.groomTitle, c.groomFamily)),
+      c.message ? h('p', { class: 'fam-msg', text: c.message }) : null);
+  },
+
+  rsvp(c, ctx) { return ctx.rsvp ? ctx.rsvp(c, ctx) : null; },
+
+  closing(c, ctx) {
+    const url = ctx.shareUrl;
+    const text = `${ctx.content.cover.partnerA} & ${ctx.content.cover.partnerB} — you're invited!`;
+    const status = h('p', { class: 'share-status', 'aria-live': 'polite' });
+    const share = async () => {
+      try {
+        if (navigator.share) { await navigator.share({ title: text, url }); return; }
+        await navigator.clipboard.writeText(url); status.textContent = 'Link copied.';
+      } catch (e) { if (e && e.name !== 'AbortError') status.textContent = url; }
+    };
+    return h('section', { class: 'sec sec-closing' },
+      h('h2', { class: 'closing-title', text: c.title }),
+      c.message ? h('p', { class: 'closing-msg', text: c.message }) : null,
+      c.signature ? h('p', { class: 'closing-sig', text: c.signature }) : null,
+      ornament(),
+      url ? h('div', { class: 'share-row' },
+        h('button', { type: 'button', class: 'btn btn-gold', onclick: share }, 'Share invitation'),
+        h('a', { class: 'btn btn-line', href: `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, target: '_blank', rel: 'noopener noreferrer' }, 'Share on WhatsApp')) : null,
+      status,
+      h('a', { class: 'made-with', href: '/' }, 'Created with ', h('b', { text: 'NYOTLY' })));
+  }
+};
+
+/* Lightbox (shared) */
+function openLightbox(items, start) {
+  let i = start;
+  const image = h('img', { class: 'lb-img', alt: '' });
+  const cap = h('p', { class: 'lb-cap' });
+  const count = h('span', { class: 'lb-count' });
+  const show = () => { const it = items[i]; image.src = it.res.src; image.alt = it.caption || it.res.alt || ''; cap.textContent = it.caption || ''; count.textContent = `${i + 1} / ${items.length}`; };
+  const go = d => { i = (i + d + items.length) % items.length; show(); };
+  const dlg = h('dialog', { class: 'lightbox', 'aria-label': 'Photo viewer' },
+    h('button', { type: 'button', class: 'lb-close', 'aria-label': 'Close', onclick: () => dlg.close() }, '×'),
+    h('button', { type: 'button', class: 'lb-nav lb-prev', 'aria-label': 'Previous photo', onclick: () => go(-1) }, '‹'),
+    h('figure', {}, image, cap),
+    h('button', { type: 'button', class: 'lb-nav lb-next', 'aria-label': 'Next photo', onclick: () => go(1) }, '›'),
+    count);
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+  let x0 = null;
+  dlg.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  dlg.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => dlg.remove());
+  document.body.append(dlg); show(); dlg.showModal();
+}
+
+/**
+ * Render an invitation.
+ * opts: { config, content, image?, rsvp?, shareUrl?, isDemo? }
+ * Returns { el, destroy }.
+ */
+export function renderInvitation(opts) {
+  const { config, content } = opts;
+  const ctx = { ...opts, image: opts.image || defaultImageResolver(config), cleanups: [] };
+  const root = h('article', { class: 'inv', 'data-template': config.id });
+  if (opts.isDemo) root.append(h('p', { class: 'demo-badge', text: 'Demo invitation · sample content' }));
+  let anchored = false;
+  config.sectionOrder.forEach(key => {
+    const c = content[key];
+    if (!c || (key !== 'cover' && c.show === false)) return;
+    const el = sections[key] && sections[key](c, ctx);
+    if (!el) return;
+    if (key !== 'cover' && !anchored) { el.id = 'after-cover'; anchored = true; }
+    root.append(el);
+  });
+  return { el: root, destroy: () => ctx.cleanups.forEach(f => f()) };
+}

@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local development (never commit .dev.vars).
+SUPABASE_SECRET_KEY=sb_secret_replace_me
+RATE_SALT=any-long-random-string
