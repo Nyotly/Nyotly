@@ -306,7 +306,7 @@ async function openPreview() {
   await Promise.all(refs.map(r => mediaUrl(r.slice(6), false)));
   const base = defaultImageResolver(S.config);
   const image = ref => ref?.startsWith('media:') ? (blobCache.get(ref.slice(6)) ? { src: blobCache.get(ref.slice(6)), alt: '' } : null) : base(ref);
-  if (!document.querySelector(`link[href="${S.config.theme.stylesheet}"]`)) {
+  if (!document.querySelector(`link[rel="stylesheet"][href="${S.config.theme.stylesheet}"]`)) {
     document.head.append(h('link', { rel: 'stylesheet', href: S.config.theme.fonts }), h('link', { rel: 'stylesheet', href: S.config.theme.stylesheet }));
   }
   const view = renderInvitation({ config: S.config, content: clone(S.draft), isDemo: false, image, shareUrl: null, rsvp: rsvpSection({ slug: S.slug, mode: 'preview' }) });

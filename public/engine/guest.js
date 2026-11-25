@@ -20,7 +20,7 @@ function fail(title, text) {
 
 function loadCss(href) {
   return new Promise(res => {
-    if (document.querySelector(`link[href="${href}"]`)) return res();
+    if (document.querySelector(`link[rel="stylesheet"][href="${href}"]`)) return res();   // a rel=preload hint for the same file is not a loaded stylesheet
     const l = h('link', { rel: 'stylesheet', href }); l.onload = l.onerror = () => res(); document.head.append(l);
   });
 }
