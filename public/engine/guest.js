@@ -6,6 +6,7 @@ import { renderInvitation, longDate, h } from './render.js';
 import { rsvpSection } from './rsvp.js';
 import { mountEnvelope } from './envelope.js';
 import { mountDoor } from './openings/door.js';
+import { mountGlitter } from './openings/glitter.js';
 import { eventInstant } from './schema.js';
 import { createMusic, mountMusicControls } from './music.js';
 
@@ -82,7 +83,7 @@ async function main() {
     document.documentElement.classList.add('story-js');
     import('/js/dist/story.js').then(m => m.playStory(view.el, config)).catch(() => document.documentElement.classList.remove('story-js'));
   }
-  const opening = { door: mountDoor, envelope: mountEnvelope }[config.opening?.type || 'envelope'] || mountEnvelope;
+  const opening = { door: mountDoor, glitter: mountGlitter, envelope: mountEnvelope }[config.opening?.type || 'envelope'] || mountEnvelope;
   if (!skipEnvelope) await opening({ config, music, names: [c.partnerA, c.partnerB], dateText: when ? longDate(when) : '' });
   document.dispatchEvent(new CustomEvent('nyotly:opened'));
   mountMusicControls(music);

@@ -84,4 +84,13 @@ Style: painterly illustrations (warm saffron, ivory, garden greens, rose pink), 
 | Faster first screen: opening artwork + theme preloaded by the Worker | `src/worker.ts` (`openingPreloads`) |
 | Template + 26 original artwork layers + demo portraits | `public/engine/templates/temple-dawn-wedding-001/`, `scripts/art/mandir_bagh.py` |
 
-Not built yet: glitter/curtain opening (Video B), stroke-by-stroke script name writing, microphone “blow”.
+## Implementation status (Rangmanch, `velvet-stage-wedding-001`)
+
+| Built | Where |
+|---|---|
+| Glitter & curtain opening: guest wipes the glitter with a finger (or taps / Enter / Space / Skip / Esc); after ~36% is wiped the rest dissolves, velvet curtains part, spotlights come on and the names are written on, then the invitation fades in. Colours, curtain, stage and texts come from `config.opening`. | `public/engine/openings/glitter.js`, `engine.css` (`.gl-*`) |
+| Template with velvet stage cover, invitation card, timeline, couple, gallery, venue tabs, RSVP, things to know, countdown, curtain-call closing | `public/engine/templates/velvet-stage-wedding-001/` |
+
+Differences from Video B (honest): names are revealed with a left-to-right “writing” wipe, not a true pen-stroke animation;
+“blow on the glitter” (microphone) is not offered — the site blocks microphone access by policy and asking guests for a
+microphone permission would feel intrusive; no dancing couple illustration on the stage yet.
