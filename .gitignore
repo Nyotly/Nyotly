@@ -160,3 +160,6 @@ vite.config.ts.timestamp-*
 .wrangler
 .dev.vars*
 !.dev.vars.example
+
+# build output
+public/lab/envelope3d.js

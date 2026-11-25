@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D Living Envelope — Prototype · NYOTLY</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F1E7">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/seal.webp">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .lab-hero{position:relative;overflow:clip;padding:clamp(20px,4vw,48px) 0 24px;background:radial-gradient(60% 70% at 50% 45%,rgba(228,201,142,.5),transparent 70%),linear-gradient(180deg,#FBF5EC,var(--ivory))}
+  .lab-head{text-align:center;max-width:640px;margin:0 auto}
+  .lab-head h1{font-family:var(--serif);font-weight:400;color:var(--burg);font-size:clamp(2rem,5vw,3.4rem);line-height:1.05}
+  .lab-head p{color:var(--muted);margin-top:8px}
+  .stage3d{position:relative;height:clamp(420px,68vh,720px);margin-top:8px;touch-action:pan-y}
+  .stage3d canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s ease;cursor:pointer}
+  .stage3d.is-3d canvas{opacity:1}
+  .stage3d .hv{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);--w:min(62vw,440px);transition:opacity .6s ease}
+  .stage3d.is-3d .hv{opacity:0;pointer-events:none}
+  .lab-ui{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px;min-height:96px}
+  .lab-badge{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:.78rem;font-weight:600;color:var(--muted)}
+  .lab-badge b{color:var(--burg)}
+  .lab-modes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .lab-modes a{font-size:.82rem;font-weight:600;padding:8px 14px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);text-decoration:none}
+  .lab-modes a[aria-current]{background:var(--burg);color:#fff;box-shadow:none}
+  .lab-note{max-width:640px;margin:22px auto 60px;color:var(--muted);font-size:.92rem;text-align:center}
+</style>
+</head>
+<body data-page="lab">
+<site-header></site-header>
+<main id="main">
+<section class="lab-hero">
+  <div class="wrap lab-head">
+    <p class="eyebrow">Prototype · for review</p>
+    <h1>The 3D Living Envelope</h1>
+    <p>Move your mouse or finger over the envelope, then tap the seal.</p>
+  </div>
+  <div class="stage3d" id="stage">
+    <!-- Lightweight CSS envelope: shown first, and kept on low-end devices / reduced motion -->
+    <div class="hv" id="hv" data-state="idle">
+      <div class="hv-glow" aria-hidden="true"></div>
+      <div class="hv-tilt" id="hv-tilt"><div class="hv-float">
+        <button type="button" class="hv-env" id="hv-env" aria-label="Open the sample invitation">
+          <span class="hv-back" aria-hidden="true"></span>
+          <span class="hv-card" aria-hidden="true"><span class="hv-card-k">You’re</span><span class="hv-card-t">Invited</span><span class="hv-card-orn"></span><span class="hv-card-n">Aarav &amp; Meera</span><span class="hv-card-d">20 · 02 · 2027 · Jaipur</span></span>
+          <span class="hv-front" aria-hidden="true"></span>
+          <span class="hv-flap" aria-hidden="true"><span class="hv-flap-out"></span><span class="hv-flap-in"></span></span>
+          <span class="hv-seal" aria-hidden="true"><img src="/seal.webp" alt="" width="240" height="240"></span>
+        </button>
+      </div></div>
+      <img class="hv-fl hv-fl-l" src="/img/home/florals-left.svg" alt="" width="320" height="400">
+      <img class="hv-fl hv-fl-r" src="/img/home/florals-right.svg" alt="" width="320" height="400">
+      <p class="hv-hint" hidden></p>
+      <div class="hv-after" id="hv-after" hidden></div>
+      <p class="sr-only" id="hv-live"></p>
+      <button id="hv-replay" hidden></button>
+    </div>
+  </div>
+  <div class="lab-ui">
+    <button type="button" class="btn btn-wine" id="open-btn">Open the invitation</button>
+    <div id="after" hidden class="cta-row"><a class="btn btn-wine btn-sm" href="/preview/royal-burgundy-wedding-001?open">View invitation →</a><button type="button" class="btn btn-outline btn-sm" id="replay">↺ Replay</button></div>
+    <p class="lab-badge" id="badge" aria-live="polite">Loading…</p>
+    <nav class="lab-modes" aria-label="Rendering mode"><a href="?mode=auto">Auto</a><a href="?mode=3d">Force 3D</a><a href="?mode=lite">Lightweight (CSS)</a></nav>
+  </div>
+  <p class="lab-note">Auto mode uses real 3D on capable phones and computers, and the lightweight CSS envelope on low-memory devices, with “Reduce motion” turned on, or with Data Saver. The 3D scene loads only after the page has finished loading, and stops drawing when it is off-screen.</p>
+</section>
+</main>
+<site-footer></site-footer>
+<site-bottom-nav></site-bottom-nav>
+<script type="module" src="/js/lab-envelope.js"></script>
+</body>
+</html>
