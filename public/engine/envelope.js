@@ -44,6 +44,19 @@ const florals = `<svg class="env-florals" viewBox="0 0 400 800" preserveAspectRa
   <use href="#fl" transform="translate(330 250) scale(1.2) rotate(10)"/><use href="#fl" transform="translate(360 480) scale(.95) rotate(25)"/><use href="#fl" transform="translate(305 660) scale(1.15) rotate(-12)"/>
   <use href="#fl" transform="translate(200 740) scale(1)"/></g></svg>`;
 
+function wants3d() {
+  const mode = new URLSearchParams(location.search).get('mode');
+  if (mode === 'lite') return false;
+  if (mode === '3d') return true;
+  if (reduce() || navigator.connection?.saveData) return false;
+  if ((navigator.deviceMemory || 8) < 4 || (navigator.hardwareConcurrency || 8) < 4) return false;
+  try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
+}
+const afterLoad = () => new Promise(r => {
+  const go = () => (window.requestIdleCallback || setTimeout)(r, { timeout: 600 });
+  document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
+});
+
 /**
  * Mount the envelope over the page. Resolves when the invitation is revealed.
  * opts: { config, names: [a, b], dateText }
@@ -97,6 +110,23 @@ export function mountEnvelope(opts) {
     if (audio.on) { try { (audio.ctx ||= new (window.AudioContext || window.webkitAudioContext)()).resume(); } catch {} }
   });
 
+  // Optional real-time 3D version (templates opt in with envelope.render3d). The CSS envelope above
+  // is shown immediately and stays as the fallback; the 3D scene fades in only when ready.
+  let api3d = null, gone = false;
+  if (env.render3d && wants3d()) {
+    const host = h('div', { class: 'env-3d', 'aria-hidden': 'true' });
+    overlay.prepend(host);
+    afterLoad().then(() => import('/js/dist/invite3d.js')).then(m => m.createInvite3D(host, {
+      lite: mobile || matchMedia('(pointer: coarse)').matches, seal: env.seal, debugCapture: new URLSearchParams(location.search).has('capture'), timing: T, pointerTarget: overlay,
+      names: `${opts.names[0]} & ${opts.names[1]}`, dateText: opts.dateText || '',
+      sealRadius: () => { const r = seal.getBoundingClientRect(); return (r.width / 2) / innerHeight * 2; },
+      sealY: () => { const r = seal.getBoundingClientRect(); return 1 - 2 * (r.top + r.height / 2) / innerHeight; }
+    })).then(api => {
+      if (gone || overlay.dataset.stage !== 'idle') { api.destroy(); return; }
+      api3d = api; overlay.classList.add('is-3d');
+    }).catch(() => { /* keep the CSS envelope */ });
+  }
+
   return new Promise(resolve => {
     let started = false, timers = [];
     const at = (ms, fn) => timers.push(setTimeout(fn, ms));
@@ -106,13 +136,14 @@ export function mountEnvelope(opts) {
       stage('done');
       overlay.style.setProperty('--t-fade', (fast ? 220 : T.fade) + 'ms');
       document.documentElement.classList.remove('env-lock');
-      setTimeout(() => { overlay.remove(); resolve(); }, fast ? 240 : T.fade + 40);
+      setTimeout(() => { gone = true; api3d?.destroy(); overlay.remove(); resolve(); }, fast ? 240 : T.fade + 40);
     };
     const open = () => {
       if (started) return; started = true;
       skip.textContent = 'Skip';
       if (reduce()) { finish(true); return; }
       if (audio.on) playOpenSound(audio);
+      if (api3d) { stage('seal'); api3d.open().then(() => finish(false)); return; }
       let t = 0;
       stage('seal');
       at(t += T.seal, () => { stage('glow'); });

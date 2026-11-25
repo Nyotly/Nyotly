@@ -171,3 +171,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .js-reveal .sec.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js-reveal .sec:not(.sec-cover){opacity:1;transform:none;transition:none}.scroll-cue i{animation:none}}
 .cover-names:focus{outline:none}
+
+/* 3D envelope layer (templates with envelope.render3d) */
+.env-3d{position:absolute;inset:0;z-index:7;pointer-events:none}
+.env-3d canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s ease}
+.env.is-3d .env-3d canvas{opacity:1}
+.env.is-3d>.env-inside,.env.is-3d>.env-card,.env.is-3d>.env-sides,.env.is-3d>.env-bottom-wrap,.env.is-3d>.env-florals,.env.is-3d>.env-edges,.env.is-3d>.env-top-wrap,.env.is-3d>.env-rays,.env.is-3d>.env-flash{opacity:0;transition:opacity .7s ease}
+.env.is-3d .env-seal img,.env.is-3d .env-seal-shine{opacity:0}
+.env.is-3d .env-seal{filter:none;animation:none}

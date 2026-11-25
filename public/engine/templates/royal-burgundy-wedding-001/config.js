@@ -37,6 +37,7 @@ export const config = {
 
   envelope: {
     style: 'full-screen-four-flap',
+    render3d: true, // real-time 3D opening on capable devices (CSS version is the fallback)
     seal: '/seal.webp',
     prompt: 'Tap the seal to open',
     // Milliseconds. Mobile uses mobileScale. Reduced motion skips straight to the reveal.
