@@ -12,13 +12,14 @@ document.querySelectorAll('.reveal').forEach(el => { el.classList.remove('reveal
 const ease = 'power3.out';
 
 // section headings: eyebrow, then heading
-gsap.utils.toArray('.sec .eyebrow, .sec .h2, .cta-final .h2').forEach(el => {
+gsap.utils.toArray('.sec .eyebrow, .sec .h2, .sec .lead, .fmt-copy > *, .cta-final .h2').forEach(el => {
   gsap.from(el, { y: 28, opacity: 0, duration: .9, ease, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
 });
 // occasion tiles: soft pop in a wave
-ScrollTrigger.batch('.occ', { start: 'top 92%', once: true, onEnter: els => gsap.from(els, { y: 26, scale: .92, opacity: 0, duration: .7, ease: 'back.out(1.6)', stagger: .06 }) });
+ScrollTrigger.batch('.magic-btn', { start: 'top 95%', once: true, onEnter: els => gsap.from(els, { y: 18, opacity: 0, duration: .6, ease: 'back.out(1.8)', stagger: .08 }) });
+ScrollTrigger.batch('.occ-card', { start: 'top 92%', once: true, onEnter: els => gsap.from(els, { y: 26, scale: .92, opacity: 0, duration: .7, ease: 'back.out(1.6)', stagger: .06 }) });
 // featured cards: rise and tilt into place
-ScrollTrigger.batch('#featured .dcard', { start: 'top 92%', once: true, onEnter: els => gsap.from(els, { y: 60, rotateX: 14, transformPerspective: 900, transformOrigin: '50% 100%', opacity: 0, duration: 1, ease, stagger: .1 }) });
+ScrollTrigger.batch('.feat-card', { start: 'top 92%', once: true, onEnter: els => gsap.from(els, { y: 60, rotateX: 14, transformPerspective: 900, transformOrigin: '50% 100%', opacity: 0, duration: 1, ease, stagger: .1 }) });
 // how it works: the dotted line draws, then each step lights up
 const steps = document.querySelector('.steps');
 if (steps) {
@@ -28,9 +29,14 @@ if (steps) {
       .from('.step h3, .step p, .step-n', { y: 14, opacity: 0, duration: .6, ease, stagger: .05 }, '<.2');
 }
 // why-NYOTLY cards
-ScrollTrigger.batch('.why-grid li', { start: 'top 92%', once: true, onEnter: els => gsap.from(els, { y: 34, opacity: 0, duration: .8, ease, stagger: .07 }) });
+ScrollTrigger.batch('.why4 li', { start: 'top 92%', once: true, onEnter: els => gsap.from(els, { y: 34, opacity: 0, duration: .8, ease, stagger: .07 }) });
 // burgundy experience list
-gsap.from('.exp-list li', { x: -24, opacity: 0, duration: .7, ease, stagger: .09, scrollTrigger: { trigger: '.exp-list', start: 'top 82%', once: true } });
+gsap.from('.exp-chips li', { y: 16, opacity: 0, duration: .5, ease, stagger: .06, scrollTrigger: { trigger: '.exp-chips', start: 'top 88%', once: true } });
+// format previews drift in from their side
+gsap.utils.toArray('.fmt-sec .fmt-media').forEach(m => {
+  const fromLeft = !m.closest('.fmt-rev');
+  gsap.from(m, { x: fromLeft ? -40 : 40, opacity: 0, rotate: fromLeft ? -2 : 2, duration: 1, ease, scrollTrigger: { trigger: m, start: 'top 85%', once: true } });
+});
 
 /* ───────── 2. 3D smartphone showcase (CSS 3D, scrubbed by scroll) ───────── */
 const phones = document.querySelector('.phones');

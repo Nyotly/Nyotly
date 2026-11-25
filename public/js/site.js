@@ -29,6 +29,12 @@ export function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2400);
 }
 
+/* Site settings (fill in to enable): WhatsApp support number with country code, digits only */
+export const SITE = { whatsapp: '' };
+if (SITE.whatsapp) document.querySelectorAll('[data-wa]').forEach(a => {
+  a.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hi NYOTLY, I have a question about invitations.')}`; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false;
+});
+
 /* Header shadow */
 const hdr = document.getElementById('hdr'), mini = document.getElementById('hdr-mini');
 if (hdr && mini) {
@@ -51,7 +57,7 @@ if (drawer && menuBtn) {
 
 /* Current page in navs */
 const page = document.body.dataset.page;
-const bnKey = { home: 'home', invitations: 'explore', design: 'explore', hub: 'hub' }[page];
+const bnKey = { home: 'home', invitations: 'explore', design: 'explore', hub: 'hub', finder: 'finder' }[page];
 if (bnKey) document.querySelector(`.bnav [data-bn="${bnKey}"]`)?.setAttribute('aria-current', 'page');
 const navKey = { invitations: 'invitations', design: 'invitations', pricing: 'pricing', hub: 'hub', occasions: 'occasions' }[page];
 if (navKey) document.querySelector(`.hdr-nav [data-nav="${navKey}"]`)?.setAttribute('aria-current', 'page');
