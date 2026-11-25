@@ -3,7 +3,7 @@
 // Used for demos and manual fulfilment until online payments are switched on.
 //
 //   SUPABASE_URL=… SUPABASE_SECRET_KEY=… node scripts/create-invitation.mjs \
-//     --template royal-burgundy-wedding-001 --slug aarav-weds-meera [--demo] [--site https://nyotly.com]
+//     --template royal-burgundy-wedding-001 --slug amit-weds-janaki [--demo] [--site https://nyotly.com]
 //
 // The owner token is shown ONCE. Only its SHA-256 hash is stored.
 import { createHash, randomBytes } from 'node:crypto';

@@ -1118,3 +1118,24 @@ body{overflow-x:clip}
   .hx-seal{left:40%;width:40%}
 }
 @media (max-width:700px){.hx-visual{margin-right:calc(-.4 * var(--gutter))}}
+
+/* ═════════ Mobile hero, compact proportions (≈20% shorter) ═════════ */
+@media (max-width:700px){
+  .hdr4-in{padding:4px 0 6px}
+  .hdr4-brand{padding-bottom:4px}
+  .hero.hx{padding:clamp(12px,1.8svh,18px) 0 clamp(4px,1svh,10px)}
+  .hx-grid{grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);column-gap:8px}
+  .hx-eyebrow{margin-bottom:6px}
+  .hx-title{font-size:clamp(2.1rem,9.9vw,2.6rem);line-height:.98;margin-bottom:10px}
+  .hx-text{font-size:clamp(.88rem,3.75vw,.98rem);line-height:1.42}
+  .hx-ctas{gap:7px;margin-top:12px}
+  .hx-btn{min-height:44px}
+  .hx-stage{height:clamp(236px,31svh,286px)}
+  .hx-phone{height:92%;width:auto;aspect-ratio:9/19.5;right:4%;top:1%}
+  .hx-env{left:2%;top:26%;width:66%}
+  .hx-leaves{width:44%}
+  .hx-fl-l{width:50%;bottom:-2%}
+  .hx-fl-r{width:44%;bottom:0}
+  .hx-caption{margin-top:4px}
+}
+@media (max-width:700px){.hx-stage{height:clamp(258px,33.5svh,300px)}}

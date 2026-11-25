@@ -76,6 +76,8 @@ async function rateLimit(env: Env, scope: string, id: string, limit: number, win
 const clientIp = (req: Request) => req.headers.get('CF-Connecting-IP') || 'unknown';
 
 interface Invitation { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string; payment_status: string }
+/** Renamed invitation links keep working (old slug → new slug). */
+const SLUG_REDIRECTS: Record<string, string> = { 'aarav-weds-meera': 'amit-weds-janaki' };
 const INV_COLS = 'id,template_id,slug,is_demo,published_version,status,payment_status';
 const isLive = (inv: Invitation) => inv.payment_status !== 'unpaid';   // unpaid drafts are private to their owner
 async function loadInvitationBySlug(env: Env, slug: string): Promise<Invitation | null> {
@@ -429,6 +431,7 @@ export default {
         return err(404, 'Not found');
       }
       if (parts[0] === 'media' && parts[1] && req.method === 'GET') return await publicMedia(env, req, parts[1]);
+      if (parts[0] === 'i' && parts[1] && SLUG_REDIRECTS[parts[1].toLowerCase()]) return Response.redirect(`${url.origin}/i/${SLUG_REDIRECTS[parts[1].toLowerCase()]}${url.search}`, 301);
       if (parts[0] === 'i' && parts[1] && parts.length === 2) return await guestPage(env, req, parts[1].toLowerCase());
       if (parts[0] === 'preview' && parts[1] && parts.length === 2) return await servePage(env, req, 'invite');
       if (parts[0] === 'invitations' && parts.length === 1 && url.searchParams.has('format') && env.SUPABASE_SECRET_KEY) {

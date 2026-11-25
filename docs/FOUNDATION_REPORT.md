@@ -138,7 +138,7 @@ Prices are approximate and should be confirmed at sign-up. ₹ figures use rough
 
 In plain words:
 
-- An **event** is one celebration (e.g. "Aarav & Meera's wedding"). It belongs to one **owner**, the host, who may be an anonymous browser.
+- An **event** is one celebration (e.g. "Amit & Janaki's wedding"). It belongs to one **owner**, the host, who may be an anonymous browser.
 - An event has **functions** (Haldi, Sangeet, Wedding…), each with its own date, time and venue.
 - An event uses one **template** (the design) and one **theme** (Royal, Minimal…). Event details are stored **separately** from the design, so switching theme never loses anything.
 - An event has **assets** (photos), **guests**, **guest links** (secret personalised links), **RSVPs**, **wishes** and **updates**.

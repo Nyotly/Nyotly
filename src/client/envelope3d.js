@@ -101,7 +101,7 @@ export async function createEnvelope3D(host, opts = {}) {
   // card
   const cardW = W * .9, cardH = H * .86;
   await breathe();
-  const card = new Mesh(new PlaneGeometry(cardW, cardH), new MeshStandardMaterial({ map: await cardTexture(opts.names || 'Aarav & Meera', opts.date || '20 · 02 · 2027 · JAIPUR'), roughness: .7 }));
+  const card = new Mesh(new PlaneGeometry(cardW, cardH), new MeshStandardMaterial({ map: await cardTexture(opts.names || 'Amit & Janaki', opts.date || '20 · 02 · 2027 · JAIPUR'), roughness: .7 }));
   card.position.set(0, -.02, .006); card.castShadow = true; float.add(card);
 
   // pocket (front) with V notch

@@ -18,7 +18,7 @@ function openEnvelope() {
   clearTimeout(timer);
   timer = setTimeout(() => {
     hv.dataset.state = 'opened'; after.hidden = false;
-    live.textContent = 'Invitation opened: You’re invited — Aarav and Meera, 20 February 2027, Jaipur.';
+    live.textContent = 'Invitation opened: You’re invited — Amit and Janaki, 20 February 2027, Jaipur.';
   }, openMs());
 }
 function reset(replay) {
