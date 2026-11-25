@@ -27,7 +27,7 @@ export const config = {
     summary: 'Turn a brass key, open a carved door and walk into a dawn temple garden — an illustrated, scroll-told wedding journey.',
     formats: ['Invitation website'],
     features: ['Key & door opening', 'Scroll-told illustrated scenes', 'Invitation card with blessing', 'Function timeline', 'Meet the couple', 'Photo gallery', 'Venues with map & tabs', 'Guest RSVP', 'Things to know', 'Live countdown', 'Background music'],
-    price: null
+    price: 499
   },
 
   theme: {

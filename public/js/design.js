@@ -24,6 +24,7 @@ if (!d) {
       h('p', { class: 'summary', text: d.summary }),
       d.features ? h('ul', { class: 'feat-list' }, d.features.map(f => h('li', { text: f }))) : null,
       h('p', { class: 'dcard-meta', text: productName(d.product) }),
+      available && d.price ? h('p', { class: 'detail-price' }, h('b', { text: `₹${d.price}` }), ' per invitation · inclusive of applicable taxes · ', h('a', { href: '/pricing', text: 'what’s included' })) : null,
       h('div', { class: 'cta-row' },
         available ? h('a', { class: 'btn btn-wine', href: d.previewUrl }, 'Watch the live demo ↗') : null,
         fav),

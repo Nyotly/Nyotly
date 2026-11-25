@@ -26,7 +26,7 @@ export const config = {
     summary: 'Wipe away the glitter, watch velvet curtains part and your names appear in the spotlight.',
     formats: ['Invitation website'],
     features: ['Glitter & curtain opening', 'Names written on stage', 'Invitation card with blessing', 'Function timeline', 'Meet the couple', 'Photo gallery', 'Venues with map & tabs', 'Guest RSVP', 'Things to know', 'Live countdown', 'Background music'],
-    price: null
+    price: 499
   },
 
   theme: {

@@ -26,7 +26,7 @@ export const config = {
     summary: 'A deep burgundy envelope with a gold wax seal opens in golden light to reveal your wedding invitation.',
     formats: ['Invitation website'],
     features: ['Animated envelope opening', 'Live countdown', 'Multi-function schedule', 'Venue with Google Maps', 'Photo gallery', 'Guest RSVP', 'Family & blessings', 'Edit any time after purchase'],
-    price: null // set when pricing is approved
+    price: 499 // set when pricing is approved
   },
 
   theme: {

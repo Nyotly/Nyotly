@@ -106,7 +106,8 @@ export function siteData(c: Catalogue) {
 export const FORMAT_TO_PRODUCT: Record<string, string> = { website: 'interactive-website', card: 'digital-card', video: 'video', print: 'print' };
 
 export function sitemapXml(c: Catalogue): string {
-  const urls = ['', 'invitations', 'invitations/royal-burgundy-wedding-001', 'preview/royal-burgundy-wedding-001', 'occasions', 'finder', 'pricing', 'about', 'help', 'legal', 'hub'].map(u => `https://nyotly.com/${u}`);
+  const urls = ['', 'invitations', 'occasions', 'finder', 'pricing', 'about', 'help', 'contact', 'terms', 'privacy', 'refund-policy', 'delivery-policy', 'hub'].map(u => `https://nyotly.com/${u}`);
+  for (const t of c.templates) if (t.status === 'published') urls.push(`https://nyotly.com/invitations/${t.id}`, `https://nyotly.com/preview/${t.id}`);
   for (const cat of c.categories) urls.push(`https://nyotly.com/occasions/${cat.slug}`);
   for (const o of c.occasions) urls.push(`https://nyotly.com/occasions/${o.primary && o.categories.includes(o.primary) ? o.primary : o.categories[0]}/${o.slug}`);
   for (const t of c.traditions) urls.push(`https://nyotly.com/occasions/wedding/${t.slug}`);

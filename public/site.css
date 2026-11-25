@@ -817,3 +817,28 @@ body{overflow-x:clip}
 .occ-cards-5{grid-template-columns:repeat(5,1fr);max-width:1180px}
 @media (max-width:899px){.occ-cards-5{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.occ-cards-5{grid-template-columns:1fr 1fr}.occ-cards-5 .occ-card:last-child{grid-column:1/-1;aspect-ratio:2/1}}
+
+/* Policy pages */
+.legal-date{font-size:.85rem;color:var(--muted,#6E5A62);margin-top:6px}
+.legal-toc{background:#fff;border-radius:16px;padding:14px 18px;box-shadow:inset 0 0 0 1px rgba(183,138,66,.35);margin:8px 0 10px}
+.legal-toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px;font-size:.92rem}
+.legal-toc li{margin:0 0 6px;break-inside:avoid}
+.legal h2{scroll-margin-top:90px}
+.legal-more{margin-top:40px;font-size:.92rem}
+@media (max-width:560px){.legal-toc ol{columns:1}}
+.policy-list{list-style:none!important;padding:0!important;display:grid;gap:12px}
+.policy-list a{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:16px;background:#fff;box-shadow:var(--shadow);text-decoration:none;color:inherit}
+.policy-list b{color:var(--burg);font-size:1.05rem}
+.policy-list span{color:var(--muted,#6E5A62);font-size:.92rem}
+.contact-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:8px 0 10px}
+.contact-card{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+.contact-card h2{margin:0 0 6px!important;font-size:1.4rem!important}
+.contact-card p{margin:0 0 4px;word-break:break-word}
+.muted{color:var(--muted,#6E5A62);font-size:.9rem}
+.price-card{background:#fff;border-radius:22px;padding:26px 24px;box-shadow:var(--shadow),inset 0 0 0 1px rgba(183,138,66,.45);margin:6px 0 10px}
+.price-kicker{font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#B78A42);margin:0}
+.price-amount{font-family:var(--serif);font-size:3.4rem;line-height:1.1;color:var(--burg);margin:6px 0 0!important}
+.price-amount span{font-family:var(--ui,inherit);font-size:1rem;color:var(--muted,#6E5A62)}
+.price-note{font-size:.88rem;color:var(--muted,#6E5A62)}
+.detail-price{margin:6px 0 2px;font-size:.95rem;color:var(--muted,#6E5A62)}
+.detail-price b{font-family:var(--serif);font-size:2rem;font-weight:400;color:var(--burg);margin-right:4px}
