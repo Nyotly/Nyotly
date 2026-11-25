@@ -20,3 +20,15 @@ form.addEventListener('submit', e => {
   if (u.origin !== location.origin || u.pathname !== '/manage' || !/^[A-Za-z0-9_-]{43}$/.test(t || '')) { msg.textContent = 'That doesn’t look like a NYOTLY private editing link.'; return; }
   input.value = ''; location.href = `/manage#t=${t}`;
 });
+
+/* Invitations created or opened on this device (kept only in this browser) */
+(() => {
+  const box = document.getElementById('my-invites'); if (!box) return;
+  let list = []; try { list = JSON.parse(localStorage.getItem('nyotly-my-invitations') || '[]'); } catch {}
+  if (!list.length) { box.hidden = true; return; }
+  box.replaceChildren(...list.map(x => h('article', { class: 'my-invite' },
+    h('div', {}, h('b', { text: x.name || x.slug }), h('small', { text: `${x.design || ''}${x.paid ? ' · Published' : ' · Draft'}` })),
+    h('div', { class: 'my-invite-actions' },
+      h('a', { class: 'btn btn-wine', href: x.manage }, 'Edit'),
+      x.paid ? h('a', { class: 'btn btn-outline', href: x.guest }, 'Open') : null))));
+})();

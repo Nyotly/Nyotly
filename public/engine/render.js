@@ -1,6 +1,7 @@
 // NYOTLY Invitation Engine — TemplateRenderer + InvitationSections.
 // Builds the invitation DOM from (template config, content). Customer text is
 // only ever inserted with textContent, never innerHTML.
+import { toneFor } from './fields.js';
 import { eventInstant } from './schema.js';
 
 export function h(tag, attrs = {}, ...kids) {
@@ -85,6 +86,82 @@ export function calendarLinks({ title, start, end, location, details }, compact)
     h('button', { type: 'button', class: 'cal-link', onclick: ics, 'aria-label': `Download ${title} as a calendar file (Apple, Outlook)` }, 'Apple / Outlook'));
 }
 
+
+/* ───── Timer (shared by the countdown section and each event card) ─────
+   styles: classic | flip | rings | minimal. One interval per timer; stops at zero; cleaned up on destroy. */
+export function timer(target, style = 'classic', ctx, opts = {}) {
+  const units = opts.short ? [['d', 'Days', 864e5], ['h', 'Hours', 36e5], ['m', 'Min', 6e4]] : [['d', 'Days', 864e5], ['h', 'Hours', 36e5], ['m', 'Minutes', 6e4], ['s', 'Seconds', 1e3]];
+  const max = { d: 365, h: 24, m: 60, s: 60 };
+  const R = 26, C = 2 * Math.PI * R;
+  const cells = units.map(([k, label]) => {
+    const b = h('b', { text: '--' });
+    let el, ring = null;
+    if (style === 'rings') {
+      ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      const svgRoot = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svgRoot.setAttribute('viewBox', '0 0 64 64'); svgRoot.setAttribute('aria-hidden', 'true'); svgRoot.classList.add('cd-ring');
+      const track = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      for (const c2 of [track, ring]) { c2.setAttribute('cx', '32'); c2.setAttribute('cy', '32'); c2.setAttribute('r', String(R)); }
+      track.setAttribute('class', 'cd-ring-track'); ring.setAttribute('class', 'cd-ring-fill');
+      ring.setAttribute('stroke-dasharray', `${C} ${C}`); ring.setAttribute('stroke-dashoffset', String(C));
+      svgRoot.append(track, ring);
+      el = h('div', { class: 'cd-cell' }, h('div', { class: 'cd-ring-box' }, svgRoot, b), h('span', { text: label }));
+    } else if (style === 'minimal') {
+      el = h('span', { class: 'cd-cell' }, b, h('span', { text: label.toLowerCase() }));
+    } else {
+      el = h('div', { class: 'cd-cell' }, style === 'flip' ? h('span', { class: 'cd-card' }, b) : b, h('span', { text: label }));
+    }
+    return { k, b, el, ring, last: null };
+  });
+  const box = h('div', { class: `cd-grid cd-${style}${opts.short ? ' cd-short' : ''}`, role: 'timer', 'aria-live': 'off', 'aria-label': `Time remaining until ${longDate(target)}` }, cells.map(x => x.el));
+  const done = h('p', { class: 'cd-done', hidden: true });
+  const wrap = h('div', { class: 'cd-wrap' }, box, done);
+  const tick = () => {
+    const ms = target - Date.now();
+    if (ms <= 0) { box.hidden = true; done.hidden = false; done.textContent = Date.now() - target < 864e5 ? 'Today is the day!' : `Celebrated on ${longDate(target)}`; return false; }
+    const s = Math.floor(ms / 1000), v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
+    for (const c3 of cells) {
+      const val = v[c3.k]; if (val === c3.last) continue; c3.last = val;
+      c3.b.textContent = String(val).padStart(2, '0');
+      if (c3.ring) c3.ring.setAttribute('stroke-dashoffset', String(C * (1 - Math.min(1, val / max[c3.k]))));
+      if (style === 'flip' && c3.el.isConnected) { c3.el.classList.remove('flip'); void c3.el.offsetWidth; c3.el.classList.add('flip'); }
+    }
+    return true;
+  };
+  if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, opts.short ? 15000 : 1000); ctx?.cleanups?.push(() => clearInterval(t)); }
+  return wrap;
+}
+
+/* ───── Events: one designed card per function ───── */
+function eventSpotlight(c, items, ctx) {
+  const cover = ctx.content.cover;
+  const timerStyle = c.timer || 'minimal';
+  return h('section', { class: 'sec sec-events sec-events-spotlight' }, secHead(c.title),
+    h('div', { class: 'evs-list' }, items.map(e => {
+      const style = ['classic', 'photo', 'arch', 'minimal'].includes(e.style) ? e.style : 'classic';
+      const tone = toneFor(e.name, e.tone);
+      const res = ctx.image(e.photo);
+      const q = encodeURIComponent([e.venue].filter(Boolean).join(', '));
+      const maps = e.mapsUrl || (e.venue ? `https://www.google.com/maps/search/?api=1&query=${q}` : null);
+      const when = `${fmtDate(e.at, { weekday: 'long', day: 'numeric', month: 'long' })}`;
+      const time = `${timeOf(e.at)}${e.endAt ? ' – ' + timeOf(e.endAt) : ''}`;
+      const media = res ? h('div', { class: 'evs-media' }, img(res, '(min-width: 700px) 600px, 92vw', null, e.name)) : (style === 'photo' || style === 'arch' ? h('div', { class: 'evs-media evs-media-empty', 'aria-hidden': 'true' }) : null);
+      return h('article', { class: `evs evs-${style} tone-${tone}${res ? ' has-photo' : ''}` },
+        media,
+        h('div', { class: 'evs-body' },
+          h('p', { class: 'evs-when', text: when }),
+          h('h3', { class: 'evs-name', text: e.name }),
+          h('p', { class: 'evs-time' }, h('time', { datetime: e.at.toISOString(), text: time })),
+          e.venue ? h('p', { class: 'evs-venue', text: e.venue }) : null,
+          e.dressCode ? h('p', { class: 'evs-dress' }, h('span', { text: 'Dress code' }), ' ', h('b', { text: e.dressCode })) : null,
+          e.description ? h('p', { class: 'evs-desc', text: e.description }) : null,
+          timerStyle !== 'none' && e.at > Date.now() ? timer(e.at, timerStyle, ctx, { short: true }) : null,
+          h('div', { class: 'evs-actions' },
+            maps ? h('a', { class: 'evs-link', href: maps, target: '_blank', rel: 'noopener noreferrer' }, 'Directions') : null,
+            ctx.config.calendar !== false ? calendarLinks({ title: `${e.name} · ${cover.partnerA} & ${cover.partnerB}`, start: e.at, end: e.endAt, location: e.venue, details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }, true) : null)));
+    })));
+}
+
 function secHead(title, eyebrow) {
   return h('header', { class: 'sec-head' }, eyebrow ? h('p', { class: 'eyebrow', text: eyebrow }) : null, h('h2', { class: 'sec-title', text: title }), ornament());
 }
@@ -113,24 +190,14 @@ const sections = {
   countdown(c, ctx) {
     const target = eventInstant(ctx.content.cover.date, ctx.content.cover.time, ctx.config.timezoneOffset);
     if (!target) return null;
-    const cells = ['Days', 'Hours', 'Minutes', 'Seconds'].map(l => { const b = h('b', { text: '--' }); return { b, el: h('div', { class: 'cd-cell' }, b, h('span', { text: l })) }; });
-    const box = h('div', { class: 'cd-grid', role: 'timer', 'aria-live': 'off' }, cells.map(x => x.el));
-    const done = h('p', { class: 'cd-done', hidden: true });
-    const tick = () => {
-      const ms = target - Date.now();
-      if (ms <= 0) { box.hidden = true; done.hidden = false; done.textContent = Date.now() - target < 864e5 ? 'Today is the day!' : `Celebrated on ${longDate(target)}`; return false; }
-      const s = Math.floor(ms / 1000);
-      [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((v, i) => { cells[i].b.textContent = String(v).padStart(2, '0'); });
-      return true;
-    };
-    if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); ctx.cleanups.push(() => clearInterval(t)); }
-    return h('section', { class: 'sec sec-countdown' }, secHead(c.title), box, done);
+    return h('section', { class: 'sec sec-countdown' }, secHead(c.title), timer(target, c.style || ctx.config.countdownStyle || 'classic', ctx));
   },
 
   events(c, ctx) {
     const items = (c.items || []).map(e => ({ ...e, at: eventInstant(e.date, e.start, ctx.config.timezoneOffset), endAt: e.end ? eventInstant(e.date, e.end, ctx.config.timezoneOffset) : null }))
       .filter(e => e.at).sort((a, b) => a.at - b.at);
     if (!items.length) return null;
+    if ((c.layout || ctx.config.eventsLayout || 'timeline') === 'spotlight') return eventSpotlight(c, items, ctx);
     const days = []; let cur = null;
     for (const e of items) { const key = e.date; if (!cur || cur.key !== key) { cur = { key, at: e.at, items: [] }; days.push(cur); } cur.items.push(e); }
     return h('section', { class: 'sec sec-events' }, secHead(c.title),
@@ -226,6 +293,36 @@ const sections = {
         h('b', { text: i.title }), i.text ? h('span', { text: i.text }) : null))));
   },
 
+  contacts(c) {
+    const items = (c.items || []).filter(x => x.name && x.phone);
+    if (!items.length) return null;
+    const tel = p => p.replace(/[^\d+]/g, ''), wa = p => { const d = p.replace(/\D/g, ''); return d.length === 10 ? '91' + d : d; };
+    return h('section', { class: 'sec sec-contacts' }, secHead(c.title),
+      h('ul', { class: 'ct-list' }, items.map(x => h('li', { class: 'ct' },
+        h('div', { class: 'ct-who' }, h('b', { text: x.name }), x.role ? h('span', { text: x.role }) : null),
+        h('div', { class: 'ct-actions' },
+          h('a', { class: 'ct-btn', href: `tel:${tel(x.phone)}`, 'aria-label': `Call ${x.name}` }, 'Call'),
+          x.whatsapp !== false ? h('a', { class: 'ct-btn ct-wa', href: `https://wa.me/${wa(x.phone)}`, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `WhatsApp ${x.name}` }, 'WhatsApp') : null)))));
+  },
+
+  faq(c) {
+    const items = (c.items || []).filter(x => x.q);
+    if (!items.length) return null;
+    return h('section', { class: 'sec sec-faq' }, secHead(c.title),
+      h('div', { class: 'faq-list' }, items.map(x => h('details', { class: 'faq' }, h('summary', { text: x.q }), x.a ? h('p', { text: x.a }) : null))));
+  },
+
+  custom(c, ctx) {
+    const items = (c.items || []).filter(x => x.title || x.text);
+    if (!items.length) return null;
+    const safe = u => { try { return new URL(u).protocol === 'https:' ? u : null; } catch { return null; } };
+    return h('div', { class: 'sec-custom-group' }, items.map(x => h('section', { class: 'sec sec-custom' },
+      secHead(x.title),
+      img(ctx.image(x.photo), '(min-width: 700px) 560px, 90vw', 'custom-photo', x.title),
+      x.text ? h('div', { class: 'custom-text' }, x.text.split(/\n+/).map(t => h('p', { text: t }))) : null,
+      x.linkUrl && safe(x.linkUrl) ? h('a', { class: 'btn btn-line', href: safe(x.linkUrl), target: '_blank', rel: 'noopener noreferrer' }, x.linkLabel || 'Open link') : null)));
+  },
+
   closing(c, ctx) {
     const url = ctx.shareUrl;
     const text = `${ctx.content.cover.partnerA} & ${ctx.content.cover.partnerB} — you're invited!`;
@@ -254,7 +351,11 @@ const ICONS = {
   parking: 'M5 3h14v18H5zM10 17V7h3a3 3 0 0 1 0 6h-3', stay: 'M3 18V8M3 14h18v4M21 18v-4a3 3 0 0 0-3-3h-7v3M7 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
   gift: 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0', food: 'M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 3 3 3v9',
   transport: 'M5 16V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9M5 16h14v2H5zM7 20v-2M17 20v-2M5 11h14M8 14h.01M16 14h.01', contact: 'M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
-  info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5'
+  info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5',
+  kids: 'M12 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8 22v-6l-2-1 2-6h8l2 6-2 1v6M10 22v-4h4v4',
+  camera: 'M4 8h4l2-3h4l2 3h4v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
+  clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+  accessible: 'M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 9h12M12 9v5M12 14l-3 7M12 14l3 7'
 };
 function infoIcon(k) { return svgEl(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[k] || ICONS.info}"/></svg>`); }
 

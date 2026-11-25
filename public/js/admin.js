@@ -56,23 +56,23 @@ function loginView(msg) {
 /* ───────── data ───────── */
 let D;
 async function loadAll() {
-  const [products, tpls, cats, occs, links, aliases, trads, otrad, fns] = await Promise.all([
+  const [products, tpls, cats, occs, links, aliases, trads, otrad, fns, invs] = await Promise.all([
     rest('products?select=*&order=sort'), rest('templates?select=id,name,status,product_id,sort,occasion&order=sort'),
     rest('occasion_categories?select=*&order=sort'), rest('occasions?select=*&order=sort'), rest('occasion_category_links?select=*'),
-    rest('occasion_aliases?select=*'), rest('traditions?select=*&order=sort'), rest('occasion_traditions?select=*'), rest('occasion_functions?select=*&order=sort')]);
-  D = { products, tpls, cats, occs, links, aliases, trads, otrad, fns, cat: id => cats.find(c => c.id === id), occ: id => occs.find(o => o.id === id), trad: id => trads.find(t => t.id === id) };
+    rest('occasion_aliases?select=*'), rest('traditions?select=*&order=sort'), rest('occasion_traditions?select=*'), rest('occasion_functions?select=*&order=sort'), rest('invitations?select=id,slug,template_id,is_demo,payment_status,paid_at,created_at,updated_at&order=created_at.desc&limit=200').catch(() => [])]);
+  D = { products, tpls, cats, occs, links, aliases, trads, otrad, fns, invs, cat: id => cats.find(c => c.id === id), occ: id => occs.find(o => o.id === id), trad: id => trads.find(t => t.id === id) };
 }
 
 /* ───────── views ───────── */
-let tab = 'products';
+let tab = 'invitations';
 async function shell() {
   who.replaceChildren($('span', { class: 'ed-status saved', text: session.email || 'Admin' }), $('button', { class: 'ed-btn ed-btn-quiet', onclick: () => signOut('Signed out.') }, 'Sign out'));
   try { await loadAll(); } catch (e) { main.replaceChildren($('p', { class: 'ed-muted', text: 'Could not load the catalogue: ' + e.message })); return; }
-  const tabs = [['products', 'Products'], ['templates', 'Templates'], ['categories', 'Categories'], ['occasions', 'Occasions'], ['traditions', 'Traditions'], ['functions', 'Wedding functions'], ['review', `Needs review (${D.otrad.filter(x => x.status === 'needs_review').length})`]];
+  const tabs = [['invitations', `Invitations (${(D.invs || []).filter(x => x.payment_status === 'unpaid').length} drafts)`], ['products', 'Products'], ['templates', 'Templates'], ['categories', 'Categories'], ['occasions', 'Occasions'], ['traditions', 'Traditions'], ['functions', 'Wedding functions'], ['review', `Needs review (${D.otrad.filter(x => x.status === 'needs_review').length})`]];
   const panel = $('section', { class: 'ed-panel' });
   main.replaceChildren($('nav', { class: 'ed-tabs', role: 'tablist' }, tabs.map(([k, l]) => $('button', { type: 'button', role: 'tab', 'aria-selected': String(k === tab), onclick: () => { tab = k; shell(); } }, l))),
     $('p', { class: 'ed-help', text: 'Changes save immediately. The public website updates within about 5 minutes.' }), panel);
-  ({ products: viewProducts, templates: viewTemplates, categories: viewCats, occasions: viewOccs, traditions: viewTrads, functions: viewFns, review: viewReview })[tab](panel);
+  ({ invitations: viewInvites, products: viewProducts, templates: viewTemplates, categories: viewCats, occasions: viewOccs, traditions: viewTrads, functions: viewFns, review: viewReview })[tab](panel);
 }
 async function act(fn, ok) { try { await fn(); toast(ok); await shell(); } catch (e) { toast(e.message, true); } }
 const toggle = (label, on, change) => $('label', { class: 'ed-switch' }, $('input', { type: 'checkbox', checked: on, role: 'switch', onchange: e => change(e.target.checked) }), $('span', { class: 'ed-switch-ui', 'aria-hidden': 'true' }), $('span', { text: label }));
@@ -234,3 +234,26 @@ function viewReview(p) {
     await shell();
   } catch { signOut('Please sign in again.'); }
 })();
+
+function viewInvites(p) {
+  p.append($('h2', { class: 'ed-h2', text: 'Invitations' }),
+    $('p', { class: 'ed-muted', text: 'Customers create invitations themselves from a design page. Drafts are private until published. Until online payment is live: after a customer has paid you, find their invitation link here and press “Mark as paid” — their guest link goes live immediately.' }));
+  const q = $('input', { type: 'search', placeholder: 'Search by link, e.g. janaki-weds-amit', class: 'adm-search', oninput: () => draw() });
+  const filter = $('select', { onchange: () => draw() }, [['all', 'All'], ['unpaid', 'Drafts (unpaid)'], ['paid', 'Paid'], ['complimentary', 'Complimentary / demo']].map(([v, l]) => $('option', { value: v, text: l })));
+  const list = $('div');
+  p.append($('div', { class: 'adm-row' }, q, filter), list);
+  const tplName = id => D.tpls.find(t => t.id === id)?.name || id;
+  const draw = () => {
+    const term = q.value.trim().toLowerCase();
+    const rows = (D.invs || []).filter(x => (filter.value === 'all' || x.payment_status === filter.value) && (!term || x.slug.includes(term)));
+    list.replaceChildren(...(rows.length ? rows.map(x => $('article', { class: `ed-item adm-row adm-line${x.payment_status === 'unpaid' ? ' adm-off' : ''}` },
+      $('div', { class: 'adm-grow' }, $('b', { text: `nyotly.com/i/${x.slug}` }),
+        $('small', { class: 'ed-muted', text: `${tplName(x.template_id)} · created ${new Date(x.created_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })} · ${({ unpaid: 'Draft (unpaid)', paid: 'Paid' + (x.paid_at ? ' ' + new Date(x.paid_at).toLocaleDateString('en-IN') : ''), complimentary: 'Complimentary' })[x.payment_status]}` })),
+      x.payment_status === 'unpaid'
+        ? $('button', { class: 'ed-btn', onclick: () => { if (confirm(`Mark nyotly.com/i/${x.slug} as PAID? Its guest link goes live immediately.`)) act(() => write(`invitations?id=eq.${x.id}`, 'PATCH', { payment_status: 'paid', paid_at: new Date().toISOString() }), 'Invitation published'); } }, 'Mark as paid')
+        : x.is_demo ? null : $('button', { class: 'ed-btn ed-btn-quiet', onclick: () => { if (confirm(`Move nyotly.com/i/${x.slug} back to draft? Guests will no longer be able to open it.`)) act(() => write(`invitations?id=eq.${x.id}`, 'PATCH', { payment_status: 'unpaid' }), 'Moved back to draft'); } }, 'Back to draft'),
+      x.payment_status !== 'unpaid' ? $('a', { class: 'ed-btn ed-btn-quiet', href: `/i/${x.slug}`, target: '_blank', rel: 'noopener' }, 'Open') : null))
+      : [$('p', { class: 'ed-muted', text: 'No invitations match.' })]));
+  };
+  draw();
+}

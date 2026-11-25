@@ -1,3 +1,4 @@
+import { countdownStyle, eventDesignFields, eventLayoutFields, sections as shared, ICON_OPTIONS as SHARED_ICONS } from '../../fields.js';
 // Template: Mandir Bagh (temple-dawn-wedding-001)
 // Scroll-story wedding invitation: carved-door opening → dawn temple → invitation card → peacock garden
 // (schedule) → mandap (the couple) → gallery → venues & RSVP → things to know → countdown → lotus-pond finale.
@@ -9,7 +10,9 @@ const ev = [
   { key: 'start', label: 'Start time', type: 'time', required: true },
   { key: 'end', label: 'End time (optional)', type: 'time' },
   { key: 'venue', label: 'Venue', type: 'text', max: 120 },
-  { key: 'description', label: 'Description', type: 'textarea', max: 300 }
+  { key: 'description', label: 'Description', type: 'textarea', max: 300 },
+  { key: 'photo', label: 'Photo (optional)', type: 'image' },
+  ...eventDesignFields
 ];
 const ICON_OPTIONS = [['dress', 'Dress code'], ['weather', 'Weather'], ['parking', 'Parking'], ['stay', 'Stay'], ['transport', 'Travel'], ['food', 'Food'], ['gift', 'Gifts'], ['contact', 'Contact'], ['info', 'Other']];
 
@@ -62,7 +65,7 @@ export const config = {
     { id: 'pond', preset: 'settle', mode: 'finale', sections: ['closing'], layers: [{ src: 'pond', depth: 0 }] }
   ],
 
-  sectionOrder: ['cover', 'invite', 'events', 'couple', 'gallery', 'venue', 'rsvp', 'info', 'family', 'countdown', 'closing'],
+  sectionOrder: ['cover', 'invite', 'events', 'couple', 'gallery', 'venue', 'rsvp', 'info', 'family', 'contacts', 'faq', 'custom', 'countdown', 'closing'],
 
   assets: {
     'gallery-1': { alt: 'Marigold garlands and brass lamps', w: 1600, h: 2000 },
@@ -95,6 +98,7 @@ export const config = {
       ]},
       { key: 'events', label: 'Wedding events', toggleable: true, fields: [
         { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'Wedding Celebration Timeline' },
+        ...eventLayoutFields('timeline'),
         { key: 'items', label: 'Functions', type: 'list', maxItems: 10, itemLabel: 'Function', itemFields: ev }
       ]},
       { key: 'couple', label: 'Meet the couple', toggleable: true, fields: [
@@ -123,6 +127,9 @@ export const config = {
         ]},
         { key: 'note', label: 'Note for guests', type: 'textarea', max: 200 }
       ]},
+      shared.contacts(),
+      shared.faq(),
+      shared.custom(),
       { key: 'rsvp', label: 'RSVP settings', toggleable: true, fields: [
         { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'Kindly respond' },
         { key: 'note', label: 'Note', type: 'textarea', max: 200 },
@@ -134,7 +141,7 @@ export const config = {
         { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'Things to know' },
         { key: 'intro', label: 'Introduction', type: 'textarea', max: 240 },
         { key: 'items', label: 'Details', type: 'list', maxItems: 8, itemLabel: 'Detail', itemFields: [
-          { key: 'icon', label: 'Icon', type: 'select', default: 'info', options: ICON_OPTIONS },
+          { key: 'icon', label: 'Icon', type: 'select', default: 'info', options: SHARED_ICONS },
           { key: 'title', label: 'Title', type: 'text', max: 40, required: true },
           { key: 'text', label: 'Text', type: 'textarea', max: 200 }
         ]}
@@ -148,7 +155,8 @@ export const config = {
         { key: 'message', label: 'Family message', type: 'textarea', max: 300 }
       ]},
       { key: 'countdown', label: 'Countdown', toggleable: true, fields: [
-        { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'The countdown begins' }
+        { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'The countdown begins' },
+        countdownStyle('classic')
       ]},
       { key: 'closing', label: 'Closing message', toggleable: true, fields: [
         { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'We can’t wait to celebrate with you' },
@@ -179,6 +187,9 @@ export const config = {
       { label: 'Wedding', name: 'Assi Ghat (demo venue)', address: 'Assi Ghat, Varanasi, Uttar Pradesh', mapsUrl: '' },
       { label: 'Reception', name: 'Varanasi city centre (demo venue)', address: 'Godowlia, Varanasi, Uttar Pradesh', mapsUrl: '' }
     ], note: 'All venues in this demo are illustrative.' },
+    contacts: { show: false, title: 'For any help', items: [] },
+    faq: { show: false, title: 'Questions & answers', items: [] },
+    custom: { show: false, items: [] },
     rsvp: { show: true, title: 'Kindly respond', note: 'Please let us know if you can join us.', deadline: '2027-01-31', allowGuestCount: true, maxGuests: 5 },
     info: { show: true, title: 'Things to know', intro: 'A few thoughtful details to help you enjoy every moment of the celebrations.', items: [
       { icon: 'dress', title: 'Dress code', text: 'Festive Indian — pastels for Haldi, colour for Sangeet.' },

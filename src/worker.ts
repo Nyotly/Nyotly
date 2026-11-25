@@ -75,13 +75,15 @@ async function rateLimit(env: Env, scope: string, id: string, limit: number, win
 }
 const clientIp = (req: Request) => req.headers.get('CF-Connecting-IP') || 'unknown';
 
-interface Invitation { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string }
+interface Invitation { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string; payment_status: string }
+const INV_COLS = 'id,template_id,slug,is_demo,published_version,status,payment_status';
+const isLive = (inv: Invitation) => inv.payment_status !== 'unpaid';   // unpaid drafts are private to their owner
 async function loadInvitationBySlug(env: Env, slug: string): Promise<Invitation | null> {
-  const r = await rows<Invitation>(env, `invitations?slug=eq.${slug}&status=eq.active&select=id,template_id,slug,is_demo,published_version,status&limit=1`);
+  const r = await rows<Invitation>(env, `invitations?slug=eq.${slug}&status=eq.active&select=${INV_COLS}&limit=1`);
   return r[0] || null;
 }
 async function loadInvitationById(env: Env, id: string): Promise<Invitation | null> {
-  const r = await rows<Invitation>(env, `invitations?id=eq.${id}&select=id,template_id,slug,is_demo,published_version,status&limit=1`);
+  const r = await rows<Invitation>(env, `invitations?id=eq.${id}&select=${INV_COLS}&limit=1`);
   return r[0] || null;
 }
 async function loadContent(env: Env, inv: Invitation): Promise<Json | null> {
@@ -146,7 +148,7 @@ async function guestPage(env: Env, req: Request, slug: string): Promise<Response
   const page = await servePage(env, req, 'invite');
   let inv: Invitation | null = null, content: Json | null = null;
   try { inv = await loadInvitationBySlug(env, slug); if (inv) content = await loadContent(env, inv); } catch { /* page shows its own error */ }
-  if (!inv || !content) return page;
+  if (!inv || !content || !isLive(inv)) return page;
   const cover = (content.cover || {}) as Json;
   const title = `${cover.partnerA} & ${cover.partnerB} · Wedding invitation`;
   const payload = JSON.stringify({ templateId: inv.template_id, isDemo: inv.is_demo, content }).replace(/</g, '\\u003c');
@@ -164,6 +166,7 @@ async function apiPublic(env: Env, req: Request, slug: string, action: string | 
   const inv = await loadInvitationBySlug(env, slug);
   const content = inv && await loadContent(env, inv);
   if (!inv || !content) return err(404, 'Invitation not found');
+  if (!isLive(inv)) return err(403, 'This invitation has not been published yet.', { code: 'not_published' });
 
   if (!action && req.method === 'GET') return json({ templateId: inv.template_id, isDemo: inv.is_demo, content });
 
@@ -205,11 +208,52 @@ async function publicMedia(env: Env, req: Request, id: string): Promise<Response
   const inv = await loadInvitationById(env, m[0].invitation_id);
   const content = inv && inv.status === 'active' ? await loadContent(env, inv) : null;
   // Only media that is part of the PUBLISHED invitation is public. Drafts/unused uploads stay private.
-  if (!content || !JSON.stringify(content).includes(`media:${id}`)) return err(404, 'Not found');
+  if (!content || !isLive(inv!) || !JSON.stringify(content).includes(`media:${id}`)) return err(404, 'Not found');
   const thumb = new URL(req.url).searchParams.get('s') === 't' && m[0].thumb_path;
   const res = await streamObject(env, thumb ? m[0].thumb_path! : m[0].path, thumb ? 'image/webp' : m[0].mime, 'public, max-age=3600');
   if (res.ok) await cache.put(req, res.clone());
   return res;
+}
+
+// ───────── self-service creation ─────────
+// POST /api/create { templateId, partnerA, partnerB, date } → a private draft invitation + its owner link.
+// Drafts are invisible to guests until paid (payment_status = 'unpaid').
+const slugPart = (x: string) => x.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 20);
+async function apiCreate(env: Env, req: Request): Promise<Response> {
+  if (req.method !== 'POST') return err(405, 'Method not allowed');
+  if ((Number(req.headers.get('Content-Length')) || 0) > 2048) return err(413, 'Too much data.');
+  if (!(await rateLimit(env, 'create-ip', clientIp(req), 6, 3600))) return err(429, 'You have created several invitations recently. Please try again in an hour.');
+  if (!(await rateLimit(env, 'create-all', 'global', 300, 3600))) return err(429, 'We are very busy right now. Please try again shortly.');
+  let b: any; try { b = await req.json(); } catch { return err(400, 'Invalid data.'); }
+  const config = getTemplate(String(b.templateId || '')) as any;
+  if (!config) return err(404, 'Design not found.');
+  const ok = await rpc<boolean>(env, 'template_is_purchasable', { p_template_id: config.id });
+  if (!ok.ok || ok.data !== true) return err(403, 'This design is not available yet.');
+  const clean = (v: unknown, max: number) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
+  const a = clean(b.partnerA, 30), c2 = clean(b.partnerB, 30), date = clean(b.date, 10);
+  if (!a || !c2) return err(422, 'Please enter both names.');
+  if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return err(422, 'Please choose a valid date.');
+  const content = JSON.parse(JSON.stringify(config.demo));
+  content.cover = { ...content.cover, partnerA: a, partnerB: c2, ...(date ? { date } : {}) };
+  if (content.closing?.signature !== undefined) content.closing.signature = `${a} & ${c2}`;
+  const { value, errors } = validateContent(config.schema, content) as unknown as { value: Json; errors: unknown[] };
+  if (errors.length) return err(422, 'Please check the details.', { fields: errors.slice(0, 5) });
+  const joiner = config.occasion === 'wedding' ? 'weds' : 'and';
+  const base = [slugPart(a), joiner, slugPart(c2)].filter(Boolean).join('-').replace(/^-+|-+$/g, '') || 'invitation';
+  let inv: any = null;
+  for (let i = 0; i < 4 && !inv; i++) {
+    const slug = `${base}-${[...crypto.getRandomValues(new Uint8Array(3))].map(x => (x % 36).toString(36)).join('')}`.slice(0, 60);
+    const r = await sb(env, '/rest/v1/invitations', { method: 'POST', body: JSON.stringify({ template_id: config.id, slug, is_demo: false, payment_status: 'unpaid' }) }, 'return=representation');
+    if (r.ok) inv = ((await r.json()) as any[])[0]; else if (r.status !== 409) return err(500, 'Could not create the invitation. Please try again.');
+  }
+  if (!inv) return err(500, 'Could not create the invitation. Please try again.');
+  const pub = await rpc(env, 'publish_invitation_version', { p_invitation_id: inv.id, p_content: value, p_base_version: 0 });
+  if (!pub.ok) return err(500, 'Could not create the invitation. Please try again.');
+  const token = newToken();
+  const t = await sb(env, '/rest/v1/owner_tokens', { method: 'POST', body: JSON.stringify({ invitation_id: inv.id, token_hash: await sha256Hex(token) }) });
+  if (!t.ok) return err(500, 'Could not create the invitation. Please try again.');
+  const origin = new URL(req.url).origin;
+  return json({ slug: inv.slug, ownerUrl: `${origin}/manage#t=${token}`, guestUrl: `${origin}/i/${inv.slug}`, name: `${a} & ${c2}`, design: config.name }, 201);
 }
 
 async function apiManage(env: Env, req: Request, sub: string[]): Promise<Response> {
@@ -225,7 +269,7 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
   if (!what && req.method === 'GET') {
     const content = await loadContent(env, inv);
     const media = await rows(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&select=id,width,height,bytes,created_at&order=created_at.desc&limit=${MAX_MEDIA_PER_INVITATION}`);
-    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, guestUrl: `${origin}/i/${inv.slug}`, content, media });
+    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price: config.catalogue?.price ?? null, guestUrl: `${origin}/i/${inv.slug}`, content, media });
   }
 
   // PUT /api/manage/content → validate, then publish a new version
@@ -380,6 +424,7 @@ export default {
         if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY) return err(503, 'Service is being configured. Please try again soon.');
         if (parts[1] === 'i' && parts[2]) return await apiPublic(env, req, parts[2].toLowerCase(), parts[3]);
         if (parts[1] === 'manage') return await apiManage(env, req, parts.slice(2));
+        if (parts[1] === 'create' && parts.length === 2) return await apiCreate(env, req);
         if (parts[1] === 'catalogue' && req.method === 'GET') return json(await getCatalogue(env, ctx), 200, { 'Cache-Control': 'public, max-age=60' });
         return err(404, 'Not found');
       }

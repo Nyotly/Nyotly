@@ -178,3 +178,34 @@ body[data-theme="royal-burgundy-wedding-001"]{background:var(--grain),var(--embo
 [data-theme] .gal-item:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:3/2}
 [data-theme] .sec-cover .cover-content{padding:0 4%}
 [data-theme] .cover-heading{max-width:24ch;text-wrap:balance;line-height:1.7}
+
+/* readable body text: upright Mukta (also covers Hindi), warm deep-wine ink, comfortable size */
+[data-theme="royal-burgundy-wedding-001"]{--body-font:"Mukta","Manrope",system-ui,sans-serif;--accent:#650D25;--accent-soft:#F6E9E4;--accent-ink:#3A0614;--body-ink:#4A1424}
+[data-theme] :is(.cover-msg,.ev-desc,.evs-desc,.venue-addr,.fam-col p,.rsvp-note,.cp-story .line){font-style:normal;font-size:1.08rem;line-height:1.7;color:var(--body-ink)}
+[data-theme] :is(.ev-venue,.venue-note,.fam-msg,.rsvp-hint){font-style:normal;font-size:1rem;line-height:1.6;color:#6A4450}
+[data-theme] .closing-msg{font-style:normal;font-size:1.08rem;line-height:1.7}
+[data-theme] .cover-msg{max-width:30ch}
+
+/* shared sections in the Royal look */
+[data-theme="royal-burgundy-wedding-001"]{--card-bg:#FFFDF8}
+[data-theme] .invite-card{background:#FFFDF8;border-radius:220px 220px 14px 14px/150px 150px 14px 14px;box-shadow:0 0 0 7px #FFFDF8,0 0 0 8px rgba(183,138,66,.7),0 30px 60px -30px rgba(58,6,20,.45)}
+[data-theme] .invite-card .cover-arch{color:var(--gold);inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
+[data-theme] .invite-blessing{font-family:"Tiro Devanagari Hindi",serif;color:var(--gold);font-size:1.15rem}
+[data-theme] .invite-hosts{font-family:var(--body-font);font-weight:600;color:var(--body-ink)}
+[data-theme] .invite-request{font-family:var(--body-font);color:#6A4450;font-size:1rem}
+[data-theme] .invite-names{font-family:var(--script);font-size:clamp(2.8rem,12vw,3.6rem);color:var(--burg)}
+[data-theme] .invite-names .amp{font-family:var(--serif);font-style:italic;font-size:.36em;color:var(--gold);margin:.2em 0}
+[data-theme] .cp-portrait{box-shadow:0 0 0 5px #FFFDF8,0 0 0 6px rgba(183,138,66,.7),0 20px 30px -20px rgba(58,6,20,.6);background:var(--ph)}
+[data-theme] .cp-person figcaption b{font-family:var(--script);font-weight:400;font-size:2.1rem;color:var(--burg)}
+[data-theme] .cp-person figcaption span{font-size:.92rem;line-height:1.45;color:#6A4450}
+[data-theme] .cp-amp{font-family:var(--serif);font-style:italic;font-size:1.8rem;color:var(--gold)}
+[data-theme] .info-item{background:#FFFDF8;box-shadow:0 0 0 1px rgba(183,138,66,.35)}
+[data-theme] .info-ico{background:#F6E9E4;color:var(--burg)}
+[data-theme] .info-item b{font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burg)}
+[data-theme] .info-item span{font-size:1rem;line-height:1.5;color:var(--body-ink)}
+[data-theme] .ct-who b{font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--burg)}
+[data-theme] .ct-who span{color:#6A4450}
+[data-theme] .ct-btn{color:var(--burg)}
+[data-theme] .ct-wa{color:#fff}
+[data-theme] .faq summary{font-family:var(--serif);font-size:1.2rem;color:var(--burg)}
+[data-theme] .faq p,[data-theme] .custom-text p{color:var(--body-ink);font-size:1.05rem}
