@@ -55,6 +55,14 @@ if (drawer && menuBtn) {
   addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) set(false); });
 }
 
+/* Search */
+const srch = document.getElementById('site-search'), srchBtn = document.querySelector('.hdr-search');
+if (srch && srchBtn) {
+  srchBtn.addEventListener('click', () => { srch.showModal(); srch.querySelector('input').focus(); });
+  srch.addEventListener('click', e => { if (e.target === srch || e.target.closest('[data-close]')) srch.close(); });
+  srch.querySelector('form').addEventListener('submit', e => { if (!srch.querySelector('input').value.trim()) e.preventDefault(); });
+}
+
 /* Current page in navs */
 const page = document.body.dataset.page;
 const bnKey = { home: 'home', invitations: 'explore', design: 'explore', hub: 'hub', finder: 'finder' }[page];
