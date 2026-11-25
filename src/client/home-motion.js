@@ -59,7 +59,7 @@ if (phones) {
 gsap.utils.toArray('.corner').forEach((c, i) => {
   gsap.to(c, { yPercent: 18, rotate: i % 2 ? -6 : 6, ease: 'none', scrollTrigger: { trigger: c.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1 } });
 });
-gsap.to('.hero .hv', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
+if (document.querySelector('.hero .hv')) gsap.to('.hero .hv', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
 gsap.to('.cta-final .h2', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.cta-final', start: 'top bottom', end: 'bottom top', scrub: 1 } });
 
 /* ───────── 4. 3D Living Envelope in the hero ───────── */

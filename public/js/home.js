@@ -3,6 +3,7 @@ import { h, reduceMotion, observeReveal } from './site.js';
 import { designs, occasionLabel, productName } from '/engine/catalogue.js';
 
 /* ── Living Envelope (hero) ── */
+if (document.getElementById('hv')) {
 const hv = document.getElementById('hv');
 const env = document.getElementById('hv-env');
 const tilt = document.getElementById('hv-tilt');
@@ -38,6 +39,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
   hv.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
 }
 
+} // end hero envelope
+
 /* ── Featured: real, available templates only (new templates appear automatically) ── */
 const feat = document.getElementById('featured');
 designs.filter(d => d.status === 'available').forEach(d => feat.append(
@@ -70,3 +73,13 @@ observeReveal();
 
 /* Motion layer (GSAP scroll choreography + 3D hero). Skipped entirely for reduced motion. */
 if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});
+
+/* ── Hero phone: shows the real sample invitation — opening → cover → events ── */
+(() => {
+  const shots = [...document.querySelectorAll('.hx-shot')]; if (shots.length < 2 || reduceMotion.matches) return;
+  let i = 0, t = 0, visible = true;
+  const next = () => { shots[i].classList.remove('is-on'); i = (i + 1) % shots.length; shots[i].classList.add('is-on'); };
+  const run = () => { clearInterval(t); if (visible && !document.hidden) t = setInterval(next, 3400); };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(shots[0].closest('.hx-phone'));
+  document.addEventListener('visibilitychange', run);
+})();
