@@ -72,8 +72,8 @@ export const config = {
   schema: {
     sections: [
       { key: 'cover', label: 'Main details', fields: [
-        { key: 'partnerA', label: 'First name', type: 'text', max: 30, required: true, placeholder: 'Aarav' },
-        { key: 'partnerB', label: 'Second name', type: 'text', max: 30, required: true, placeholder: 'Meera' },
+        { key: 'partnerA', label: 'First name', type: 'text', max: 30, required: true, placeholder: 'Amit' },
+        { key: 'partnerB', label: 'Second name', type: 'text', max: 30, required: true, placeholder: 'Janaki' },
         { key: 'heading', label: 'Opening line', type: 'text', max: 80, default: 'Together with their families' },
         { key: 'message', label: 'Invitation message', type: 'textarea', max: 300 },
         { key: 'date', label: 'Wedding date', type: 'date', required: true },
@@ -137,7 +137,7 @@ export const config = {
   // Fictional sample. Shown in previews and the public demo; always labelled as a demo.
   demo: {
     cover: {
-      partnerA: 'Aarav', partnerB: 'Meera', heading: 'Together with their families',
+      partnerA: 'Amit', partnerB: 'Janaki', heading: 'Together with their families',
       message: 'With the blessings of our families, we invite you to celebrate the beginning of our forever.',
       date: '2027-02-20', time: '17:00', city: 'Jaipur, Rajasthan'
     },
@@ -184,7 +184,7 @@ export const config = {
       { q: 'Is there a gift registry?', a: 'Your presence is the greatest gift. Blessings only, please.' } ]},
     custom: { show: false, items: [] },
     rsvp: { show: true, title: 'Kindly respond', note: 'Please let us know if you can join us.', deadline: '2027-02-05', allowGuestCount: true, maxGuests: 5 },
-    closing: { show: true, title: 'We hope to see you there', message: 'Thank you for being part of our story.', signature: 'Aarav & Meera' }
+    closing: { show: true, title: 'We hope to see you there', message: 'Thank you for being part of our story.', signature: 'Amit & Janaki' }
   }
 };
 

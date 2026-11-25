@@ -83,7 +83,7 @@ if (hv && forced !== 'lite' && (forced === '3d' || capable())) {
       const api = await createEnvelope3D(host, {
         lite: mobile, fitWidth: 3 * 1.55, florals: 'none', pointerTarget: hv,
         onOpenStart: () => { hv.dataset.state = 'opening'; },
-        onOpened: () => { hv.dataset.state = 'opened'; after.hidden = false; live.textContent = 'Invitation opened: You’re invited — Aarav and Meera, 20 February 2027, Jaipur.'; }
+        onOpened: () => { hv.dataset.state = 'opened'; after.hidden = false; live.textContent = 'Invitation opened: You’re invited — Amit and Janaki, 20 February 2027, Jaipur.'; }
       });
       hv.classList.add('is-3d');
       window.__hero3d = api;
