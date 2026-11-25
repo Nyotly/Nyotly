@@ -83,3 +83,11 @@ if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(shots[0].closest('.hx-phone'));
   document.addEventListener('visibilitychange', run);
 })();
+
+/* ── Feature panel: reveal, icon glow, border shimmer when it enters the viewport ── */
+(() => {
+  const fx = document.getElementById('fx'); if (!fx) return;
+  if (reduceMotion.matches || !('IntersectionObserver' in window)) { fx.classList.add('is-in'); return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) fx.classList.add('is-in'); fx.classList.toggle('is-off', !e.isIntersecting); }, { threshold: .25 });
+  io.observe(fx);
+})();
