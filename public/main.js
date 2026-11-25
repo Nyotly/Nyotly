@@ -1,4 +1,5 @@
-/* NYOTLY homepage interactions — no dependencies. */
+/* NYOTLY homepage interactions — no dependencies.
+   Set data-whatsapp="91XXXXXXXXXX" on <body> to show WhatsApp support. */
 (() => {
   const root = document.documentElement;
   root.classList.remove('no-js'); root.classList.add('js');
@@ -9,19 +10,15 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch {} }
   };
 
-  /* Navigation: blur on scroll, mobile menu */
+  /* Header: border/blur on scroll; back-to-top; bottom-nav highlight */
   const nav = document.getElementById('nav');
-  const sticky = document.getElementById('sticky-cta');
-  const hero = document.querySelector('.hero');
+  const toTop = document.getElementById('to-top');
   const onScroll = () => {
     nav.classList.toggle('scrolled', scrollY > 12);
-    if (sticky && hero) {
-      const past = hero.getBoundingClientRect().bottom < 0;
-      const closing = document.getElementById('create').getBoundingClientRect().top < innerHeight;
-      sticky.classList.toggle('show', past && !closing);
-    }
+    toTop.classList.toggle('show', scrollY > innerHeight * 1.2);
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  toTop.addEventListener('click', () => { scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); document.querySelector('.nav-logo').focus({ preventScroll: true }); });
 
   const toggle = document.querySelector('.nav-toggle');
   const menu = document.getElementById('mobile-menu');
@@ -148,4 +145,131 @@
     sound.on = !sound.on; sound.sync(); store.set('nyotly-sound', sound.on ? 'on' : 'off');
     if (sound.on) { try { (sound.ctx ||= new (window.AudioContext || window.webkitAudioContext)()).resume(); } catch {} }
   });
+
+  /* Toast + "coming soon" links */
+  const toast = document.getElementById('toast');
+  let toastTimer = 0;
+  const showToast = msg => {
+    toast.textContent = msg; toast.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-soon]');
+    if (!a) return;
+    e.preventDefault();
+    showToast('Opening 1st December — almost there!');
+  });
+
+  /* WhatsApp support (hidden until a number is configured) */
+  const wa = (document.body.dataset.whatsapp || '').replace(/\D/g, '');
+  if (wa) {
+    const href = `https://wa.me/${wa}?text=${encodeURIComponent('Hi NYOTLY, I have a question about invitations.')}`;
+    document.querySelectorAll('[data-wa]').forEach(el => {
+      el.href = href; el.target = '_blank'; el.rel = 'noopener'; el.hidden = false;
+    });
+    document.body.classList.add('has-wa');
+  }
+
+  /* Bottom navigation: highlight the section in view */
+  const bnLinks = [...document.querySelectorAll('.bn[href^="#"]')];
+  const sections = bnLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    const seen = new Map();
+    const bio = new IntersectionObserver(entries => {
+      entries.forEach(en => seen.set(en.target, en.isIntersecting ? en.intersectionRatio : 0));
+      let best = null, max = 0;
+      seen.forEach((r, el) => { if (r > max) { max = r; best = el; } });
+      if (!best) return;
+      bnLinks.forEach(a => {
+        const on = document.querySelector(a.getAttribute('href')) === best;
+        on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+      });
+    }, { threshold: [0, .25, .5, .75] });
+    sections.forEach(el => bio.observe(el));
+  }
+
+  /* Invitation Finder */
+  const form = document.getElementById('finder-form');
+  if (form) {
+    const steps = [...form.querySelectorAll('.finder-step')];
+    const names = ['occasion', 'vibe', 'format'];
+    const next = document.getElementById('finder-next');
+    const back = document.getElementById('finder-back');
+    const actions = document.getElementById('finder-actions');
+    const bar = document.getElementById('finder-bar');
+    const label = document.getElementById('finder-step-label');
+    const result = document.getElementById('finder-result');
+    const palettes = {
+      Royal: ['linear-gradient(170deg,#7A1530,#3E0716)', '#F3D9A4'],
+      Traditional: ['radial-gradient(circle at 50% 30%,#C9792F,#7A2E0E)', '#FBE7BE'],
+      Minimal: ['#F7F3EE', '#24152F'],
+      Modern: ['linear-gradient(170deg,#24152F,#3B2350)', '#F2B84B'],
+      Playful: ['linear-gradient(170deg,#F7C9B8,#E8735A)', '#FFFFFF'],
+      Luxury: ['linear-gradient(170deg,#1B1023,#000)', '#D9B26A'],
+      Festive: ['linear-gradient(170deg,#E8735A,#A4471B)', '#FFF3D6']
+    };
+    let step = 0;
+    const value = i => (form.querySelector(`input[name="${names[i]}"]:checked`) || {}).value;
+    const render = () => {
+      steps.forEach((f, i) => { f.hidden = i !== step; });
+      back.hidden = step === 0;
+      next.disabled = !value(step);
+      next.textContent = step === steps.length - 1 ? 'Show my match' : 'Continue';
+      bar.style.width = ((step + 1) / steps.length * 100) + '%';
+      label.textContent = `Step ${step + 1} of ${steps.length}`;
+    };
+    const finish = () => {
+      const [o, v, f] = names.map((_, i) => value(i));
+      const occ = o === 'Something else' ? 'celebration' : o.toLowerCase();
+      const fmt = { 'Digital card': 'digital cards', 'Invitation website': 'invitation websites', 'Printable PDF': 'printable invitations', 'Not sure yet': 'invitations' }[f];
+      document.getElementById('result-title').textContent = `${v} ${occ} ${fmt}`;
+      document.getElementById('rc-occ').textContent = o === 'Something else' ? 'Your' : o;
+      document.getElementById('rc-vibe').textContent = o === 'Something else' ? 'Celebration' : v;
+      const card = document.getElementById('result-card');
+      card.style.background = palettes[v][0]; card.style.color = palettes[v][1];
+      steps.forEach(fs => { fs.hidden = true; });
+      actions.hidden = true; label.textContent = 'Your match'; bar.style.width = '100%';
+      result.hidden = false; result.focus({ preventScroll: true });
+      store.set('nyotly-finder', JSON.stringify({ o, v, f }));
+    };
+    form.addEventListener('change', render);
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!value(step)) return;
+      if (step < steps.length - 1) { step++; render(); steps[step].querySelector('input').focus({ preventScroll: true }); }
+      else finish();
+    });
+    back.addEventListener('click', () => { if (step > 0) { step--; render(); } });
+    document.getElementById('finder-restart').addEventListener('click', () => {
+      form.reset(); step = 0; result.hidden = true; actions.hidden = false; render();
+      steps[0].querySelector('input').focus({ preventScroll: true });
+    });
+    // Occasion tiles pre-select the Finder
+    const map = { 'Religious Ceremonies': 'Puja', 'Corporate Events': 'Something else' };
+    document.querySelectorAll('[data-occ]').forEach(t => t.addEventListener('click', () => {
+      const want = map[t.dataset.occ] || t.dataset.occ;
+      const input = form.querySelector(`input[name="occasion"][value="${want}"]`) || form.querySelector('input[name="occasion"][value="Something else"]');
+      form.reset(); result.hidden = true; actions.hidden = false; input.checked = true; step = 1; render();
+    }));
+    render();
+  }
+
+  /* Experience: live countdown + sample RSVP */
+  const cd = document.getElementById('countdown');
+  if (cd) {
+    const target = new Date('2027-02-20T18:30:00+05:30').getTime();
+    const pad = n => String(Math.max(0, n)).padStart(2, '0');
+    const tick = () => {
+      const ms = Math.max(0, target - Date.now());
+      cd.querySelector('[data-u="d"]').textContent = pad(Math.floor(ms / 864e5));
+      cd.querySelector('[data-u="h"]').textContent = pad(Math.floor(ms / 36e5) % 24);
+      cd.querySelector('[data-u="m"]').textContent = pad(Math.floor(ms / 6e4) % 60);
+    };
+    tick(); setInterval(tick, 30000);
+  }
+  const rsvpMsg = document.getElementById('rsvp-msg');
+  document.querySelectorAll('.rsvp-b').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.rsvp-b').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    rsvpMsg.textContent = b.dataset.rsvp === 'yes' ? 'Wonderful! The hosts would see your RSVP instantly.' : 'Thank you — the hosts would be notified kindly.';
+  }));
 })();

@@ -19,33 +19,36 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body data-whatsapp="">
 
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- 01 · Navigation -->
+<!-- Global header -->
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a href="/" class="nav-logo" aria-label="NYOTLY home"><img src="/logo-t.webp" alt="NYOTLY" width="720" height="216"></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#occasions">Occasions</a>
       <a href="#formats">Explore</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#finder">Invitation Finder</a>
       <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
+      <a href="/pricing" data-soon>Pricing</a>
     </nav>
     <div class="nav-actions">
-      <a href="#" class="nav-mine">My Invitations</a>
-      <a href="#create" class="btn btn-primary btn-sm">Create Invitation</a>
+      <a href="/hub" class="nav-mine" data-soon>My Hub</a>
+      <a href="#create" class="btn btn-primary btn-sm nav-cta">Create Invitation</a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <a href="#occasions">Occasions</a>
     <a href="#formats">Explore</a>
+    <a href="#occasions">Occasions</a>
+    <a href="#finder">Invitation Finder</a>
     <a href="#how">How it works</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#">My Invitations</a>
-    <a href="#create" class="btn btn-primary">Create Invitation</a>
+    <a href="/pricing" data-soon>Pricing</a>
+    <a href="/about" data-soon>About</a>
+    <a href="/help" data-soon>FAQs &amp; Help</a>
+    <a href="/contact" data-soon>Contact</a>
   </div>
 </header>
 
@@ -59,7 +62,7 @@
       <p class="lead enter">Create a personalised invitation that makes every guest feel special. From the first reveal to the celebration itself.</p>
       <div class="hero-ctas enter">
         <a href="#create" class="btn btn-primary">Create Your Invitation</a>
-        <a href="#collections" class="link-arrow">Explore Designs <span aria-hidden="true">→</span></a>
+        <a href="#featured" class="link-arrow">Explore Designs <span aria-hidden="true">→</span></a>
       </div>
     </div>
 
@@ -106,7 +109,7 @@
   </div>
 </section>
 
-<!-- 03 · Discover by occasion -->
+<!-- 02 · Discover by occasion -->
 <section class="section" id="occasions">
   <div class="wrap">
     <div class="sec-head">
@@ -114,22 +117,22 @@
         <p class="eyebrow reveal">Discover by occasion</p>
         <h2 class="h2 reveal">For every moment <em>worth gathering for.</em></h2>
       </div>
-      <a href="#" class="link-arrow reveal">Explore all occasions <span aria-hidden="true">→</span></a>
+      <a href="/occasions" data-soon class="link-arrow reveal">Explore all occasions <span aria-hidden="true">→</span></a>
     </div>
   </div>
   <div class="occ-rail" role="list">
-    <a role="listitem" href="#" class="occ reveal" style="--a:#880F2C;--b:#C9A24A"><span class="occ-ico">💍</span><span class="occ-name">Wedding</span><span class="occ-meta">Ceremonies &amp; functions</span></a>
-    <a role="listitem" href="#" class="occ reveal" style="--a:#E8735A;--b:#F4C27A"><span class="occ-ico">🎂</span><span class="occ-name">Birthday</span><span class="occ-meta">First to fiftieth</span></a>
-    <a role="listitem" href="#" class="occ reveal" style="--a:#A0173A;--b:#E8735A"><span class="occ-ico">💫</span><span class="occ-name">Engagement</span><span class="occ-meta">Ring ceremony &amp; roka</span></a>
-    <a role="listitem" href="#" class="occ reveal" style="--a:#59061A;--b:#C9A24A"><span class="occ-ico">🥂</span><span class="occ-name">Anniversary</span><span class="occ-meta">Years worth celebrating</span></a>
-    <a role="listitem" href="#" class="occ reveal" style="--a:#7E9C8A;--b:#E9D8B4"><span class="occ-ico">🍼</span><span class="occ-name">Baby Shower</span><span class="occ-meta">Godh bharai &amp; welcomes</span></a>
-    <a role="listitem" href="#" class="occ reveal" style="--a:#B5651D;--b:#F2C14E"><span class="occ-ico">🏡</span><span class="occ-name">Housewarming</span><span class="occ-meta">Griha Pravesh</span></a>
-    <a role="listitem" href="#" class="occ reveal" style="--a:#C2410C;--b:#FBBF24"><span class="occ-ico">🪔</span><span class="occ-name">Religious Ceremonies</span><span class="occ-meta">Pujas &amp; kathas</span></a>
-    <a role="listitem" href="#" class="occ reveal" style="--a:#2F3A4A;--b:#C9A24A"><span class="occ-ico">🏢</span><span class="occ-name">Corporate Events</span><span class="occ-meta">Launches &amp; galas</span></a>
+    <a role="listitem" href="#finder" data-occ="Wedding" class="occ reveal" style="--a:#650D25;--b:#B78A42"><span class="occ-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M9 9.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM15 9.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM10 6l2-2.5L14 6l-2 2z"/></svg></span><span class="occ-name">Wedding</span><span class="occ-meta">Ceremonies &amp; functions</span></a>
+    <a role="listitem" href="#finder" data-occ="Birthday" class="occ reveal" style="--a:#C8553D;--b:#F2B84B"><span class="occ-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M4 12h16v8H4zM4 15.5c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1.2 4 .5M12 12V8.5M12 6.5c.9-.9.9-2 0-3-.9 1-.9 2.1 0 3z"/></svg></span><span class="occ-name">Birthday</span><span class="occ-meta">First to fiftieth</span></a>
+    <a role="listitem" href="#finder" data-occ="Engagement" class="occ reveal" style="--a:#8A1A3C;--b:#E8735A"><span class="occ-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 9.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM9.5 5.5 12 8.5l2.5-3-1-1.8h-3z"/></svg></span><span class="occ-name">Engagement</span><span class="occ-meta">Ring ceremony &amp; roka</span></a>
+    <a role="listitem" href="#finder" data-occ="Puja" class="occ reveal" style="--a:#A4471B;--b:#F2B84B"><span class="occ-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M3.5 14h17c0 3-3.8 5.5-8.5 5.5S3.5 17 3.5 14zM12 11.5c-1.5-1.3-1.5-3.2 0-5.5 1.5 2.3 1.5 4.2 0 5.5z"/></svg></span><span class="occ-name">Puja</span><span class="occ-meta">Pujas, kathas &amp; rituals</span></a>
+    <a role="listitem" href="#finder" data-occ="Anniversary" class="occ reveal" style="--a:#3B2350;--b:#B78A42"><span class="occ-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M6 3.5h4l-.4 4.6a1.6 1.6 0 0 1-3.2 0zM8 9.7V19M6 19h4M14 3.5h4l-.4 4.6a1.6 1.6 0 0 1-3.2 0zM16 9.7V19M14 19h4"/></svg></span><span class="occ-name">Anniversary</span><span class="occ-meta">Years worth celebrating</span></a>
+    <a role="listitem" href="#finder" data-occ="Baby Shower" class="occ reveal" style="--a:#6F8C7C;--b:#E9D8B4"><span class="occ-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M9 3.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12.2 11.2l5.8 5.8M19.5 17a1.6 1.6 0 1 1-2.2 2.2 1.6 1.6 0 0 1 2.2-2.2z"/></svg></span><span class="occ-name">Baby Shower</span><span class="occ-meta">Godh bharai &amp; welcomes</span></a>
+    <a role="listitem" href="#finder" data-occ="Housewarming" class="occ reveal" style="--a:#7A4A2A;--b:#F2B84B"><span class="occ-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></svg></span><span class="occ-name">Housewarming</span><span class="occ-meta">Griha Pravesh</span></a>
+    <a role="listitem" href="#finder" data-occ="Corporate Events" class="occ reveal" style="--a:#24152F;--b:#B78A42"><span class="occ-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M3.5 8h17v11.5h-17zM9 8V5.5h6V8M3.5 13h17"/></svg></span><span class="occ-name">Corporate Events</span><span class="occ-meta">Launches &amp; galas</span></a>
   </div>
 </section>
 
-<!-- 04 · Formats -->
+<!-- 03 · Formats -->
 <section class="section section-alt" id="formats">
   <div class="wrap">
     <p class="eyebrow reveal">Invitation formats</p>
@@ -141,47 +144,96 @@
         <p>Shareable invitation images sized for WhatsApp and social.</p>
       </article>
       <article class="fmt reveal">
+        <div class="fmt-vis fmt-web" aria-hidden="true"><span class="bar"></span><span class="blk"></span><span class="blk short"></span></div>
+        <h3>Invitation websites</h3>
+        <p>A personal event page with schedule, directions and RSVP.</p>
+      </article>
+      <article class="fmt reveal">
+        <div class="fmt-vis fmt-print" aria-hidden="true"><span></span><span></span></div>
+        <h3>Printable PDF</h3>
+        <p>Print-ready designs for those who love paper.</p>
+      </article>
+      <article class="fmt reveal">
         <div class="fmt-vis fmt-video" aria-hidden="true"><span class="play"></span></div>
         <h3>Video invitations</h3>
         <p>Animated invitations with graceful motion and music.</p>
         <span class="soon">Coming later</span>
       </article>
-      <article class="fmt reveal">
-        <div class="fmt-vis fmt-print" aria-hidden="true"><span></span><span></span></div>
-        <h3>Printable invitations</h3>
-        <p>Print-ready PDF designs for those who love paper.</p>
-      </article>
-      <article class="fmt reveal">
-        <div class="fmt-vis fmt-web" aria-hidden="true"><span class="bar"></span><span class="blk"></span><span class="blk short"></span></div>
-        <h3>Invitation websites</h3>
-        <p>A personal event page with schedule, directions and RSVP.</p>
-      </article>
     </div>
   </div>
 </section>
 
-<!-- 05 · How it works -->
-<section class="section" id="how">
-  <div class="wrap">
-    <p class="eyebrow reveal">The NYOTLY experience</p>
-    <h2 class="h2 reveal">Beautiful, <em>without a designer.</em></h2>
-    <ol class="steps">
-      <li class="step reveal"><span class="step-n">01</span><h3>Choose a design</h3><p>Browse invitations crafted for your occasion and pick the one that feels right.</p></li>
-      <li class="step reveal"><span class="step-n">02</span><h3>Add your event details</h3><p>Fill a short, guided form — names, dates, venues, functions and photos. We do the layout.</p></li>
-      <li class="step reveal"><span class="step-n">03</span><h3>Preview, purchase &amp; share</h3><p>See exactly how it looks, then share on WhatsApp or anywhere with one link.</p></li>
-    </ol>
+<!-- 04 · Invitation Finder -->
+<section class="section" id="finder">
+  <div class="wrap finder-wrap">
+    <div class="finder-intro">
+      <p class="eyebrow reveal">Invitation Finder</p>
+      <h2 class="h2 reveal">Not sure where to begin? <em>Let’s find it together.</em></h2>
+      <p class="lead reveal">Three quick questions. No sign-up.</p>
+    </div>
+    <form class="finder reveal" id="finder-form" novalidate>
+      <div class="progress" aria-hidden="true"><span class="progress-bar" id="finder-bar"></span></div>
+      <p class="finder-step-label" id="finder-step-label">Step 1 of 3</p>
+      <fieldset class="finder-step" data-step="1">
+        <legend>What are you celebrating?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="occasion" value="Wedding"><span>Wedding</span></label>
+          <label class="chip"><input type="radio" name="occasion" value="Engagement"><span>Engagement</span></label>
+          <label class="chip"><input type="radio" name="occasion" value="Birthday"><span>Birthday</span></label>
+          <label class="chip"><input type="radio" name="occasion" value="Puja"><span>Puja</span></label>
+          <label class="chip"><input type="radio" name="occasion" value="Baby Shower"><span>Baby Shower</span></label>
+          <label class="chip"><input type="radio" name="occasion" value="Housewarming"><span>Housewarming</span></label>
+          <label class="chip"><input type="radio" name="occasion" value="Anniversary"><span>Anniversary</span></label>
+          <label class="chip"><input type="radio" name="occasion" value="Something else"><span>Something else</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="finder-step" data-step="2" hidden>
+        <legend>What feeling should it have?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="vibe" value="Royal"><span>Royal</span></label>
+          <label class="chip"><input type="radio" name="vibe" value="Traditional"><span>Traditional</span></label>
+          <label class="chip"><input type="radio" name="vibe" value="Minimal"><span>Minimal</span></label>
+          <label class="chip"><input type="radio" name="vibe" value="Modern"><span>Modern</span></label>
+          <label class="chip"><input type="radio" name="vibe" value="Playful"><span>Playful</span></label>
+          <label class="chip"><input type="radio" name="vibe" value="Luxury"><span>Luxury</span></label>
+          <label class="chip"><input type="radio" name="vibe" value="Festive"><span>Festive</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="finder-step" data-step="3" hidden>
+        <legend>How will you share it?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="format" value="Digital card"><span>Digital card</span></label>
+          <label class="chip"><input type="radio" name="format" value="Invitation website"><span>Invitation website</span></label>
+          <label class="chip"><input type="radio" name="format" value="Printable PDF"><span>Printable PDF</span></label>
+          <label class="chip"><input type="radio" name="format" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+      </fieldset>
+      <div class="finder-result" id="finder-result" hidden tabindex="-1">
+        <div class="result-card" id="result-card" aria-hidden="true"><b id="rc-occ">Wedding</b><i id="rc-vibe">Royal</i></div>
+        <div class="result-copy">
+          <p class="eyebrow">Your starting point</p>
+          <h3 id="result-title">Royal wedding invitations</h3>
+          <p id="result-text">We’ll show you matching designs when the collection opens on 1st December.</p>
+          <button type="button" class="btn-text" id="finder-restart">↺ Start over</button>
+        </div>
+      </div>
+      <div class="finder-actions" id="finder-actions">
+        <button type="button" class="btn btn-ghost-dark btn-sm" id="finder-back" hidden>Back</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="finder-next" disabled>Continue</button>
+      </div>
+    </form>
   </div>
 </section>
 
-<!-- 06 · Featured collections -->
-<section class="section section-dark" id="collections">
+<!-- 05 · Featured invitations -->
+<section class="section section-dark" id="featured">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="eyebrow eyebrow-light reveal">Featured collections</p>
+        <p class="eyebrow eyebrow-light reveal">Featured invitations</p>
         <h2 class="h2 reveal">Curated, <em>not cluttered.</em></h2>
       </div>
-      <p class="sec-note reveal">Collections open on launch day.</p>
+      <p class="sec-note reveal">Design previews. Collections open 1st December.</p>
     </div>
   </div>
   <div class="col-rail">
@@ -193,63 +245,64 @@
   </div>
 </section>
 
-<!-- 07 · Preview of what's possible -->
-<section class="section" id="preview">
+<!-- 06 · How NYOTLY works -->
+<section class="section" id="how">
+  <div class="wrap">
+    <p class="eyebrow reveal">How NYOTLY works</p>
+    <h2 class="h2 reveal">Beautiful, <em>without a designer.</em></h2>
+    <ol class="steps steps-4">
+      <li class="step reveal"><span class="step-n">01</span><h3>Choose</h3><p>Pick a design made for your occasion.</p></li>
+      <li class="step reveal"><span class="step-n">02</span><h3>Personalise</h3><p>Fill a short, guided form — names, dates, venues and photos. We do the layout.</p></li>
+      <li class="step reveal"><span class="step-n">03</span><h3>Preview</h3><p>See exactly how it looks before you pay anything.</p></li>
+      <li class="step reveal"><span class="step-n">04</span><h3>Share</h3><p>Send one link on WhatsApp, or download a card or PDF.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 07 · Experience an invitation -->
+<section class="section section-alt" id="experience">
   <div class="wrap preview">
     <div class="preview-copy">
-      <p class="eyebrow reveal">More than a card</p>
+      <p class="eyebrow reveal">Experience an invitation</p>
       <h2 class="h2 reveal">Your celebration, <em>with its own home.</em></h2>
-      <p class="lead reveal">Every invitation can become a personal event page your guests open from one link.</p>
+      <p class="lead reveal">This is what your guests open from one link. Try it — tap the RSVP.</p>
       <ul class="ticks reveal">
-        <li>Countdown and event details</li>
-        <li>Schedule for every function</li>
+        <li>A personal greeting for each family</li>
+        <li>Live countdown and every function’s schedule</li>
         <li>Directions and add-to-calendar</li>
         <li>RSVP — no guest login needed</li>
-        <li>A personal greeting for each family</li>
       </ul>
     </div>
-    <div class="phone reveal" aria-label="Sample event page">
+    <div class="phone reveal">
       <div class="phone-in">
         <div class="ep-hero">
           <span class="ep-greet">Dear Sharma Family,</span>
           <span class="ep-names">Aarav <i>&amp;</i> Meera</span>
-          <span class="ep-date">14 · 02</span>
-          <div class="ep-count"><span><b>42</b>days</span><span><b>08</b>hrs</span><span><b>15</b>min</span></div>
+          <span class="ep-date">20 · 02 · 2027</span>
+          <div class="ep-count" id="countdown" aria-label="Countdown to the sample wedding"><span><b data-u="d">--</b>days</span><span><b data-u="h">--</b>hrs</span><span><b data-u="m">--</b>min</span></div>
         </div>
         <div class="ep-sec">
           <span class="ep-h">Schedule</span>
-          <div class="ep-row"><span class="dot" style="--c:#F2C14E"></span><span><b>Haldi</b><small>12 Feb · 10:00 AM</small></span></div>
-          <div class="ep-row"><span class="dot" style="--c:#E8735A"></span><span><b>Sangeet</b><small>13 Feb · 7:00 PM</small></span></div>
-          <div class="ep-row"><span class="dot" style="--c:#880F2C"></span><span><b>Wedding</b><small>14 Feb · 6:30 PM</small></span></div>
+          <div class="ep-row"><span class="dot" style="--c:#F2B84B"></span><span><b>Haldi</b><small>18 Feb · 10:00 AM</small></span></div>
+          <div class="ep-row"><span class="dot" style="--c:#E8735A"></span><span><b>Sangeet</b><small>19 Feb · 7:00 PM</small></span></div>
+          <div class="ep-row"><span class="dot" style="--c:#650D25"></span><span><b>Wedding</b><small>20 Feb · 6:30 PM</small></span></div>
         </div>
         <div class="ep-sec">
           <span class="ep-h">Venue</span>
-          <div class="ep-map"><span class="pin"></span></div>
-          <small class="ep-venue">The Lotus Courtyard, Jaipur</small>
+          <div class="ep-map" aria-hidden="true"><span class="pin"></span></div>
+          <small class="ep-venue">Jaipur, Rajasthan</small>
         </div>
-        <div class="ep-rsvp"><span>Will you join us?</span><div><b class="yes">Joyfully yes</b><b>Sadly no</b></div></div>
+        <div class="ep-rsvp">
+          <span id="rsvp-q">Will you join us?</span>
+          <div role="group" aria-labelledby="rsvp-q">
+            <button type="button" class="rsvp-b" data-rsvp="yes" aria-pressed="false">Joyfully yes</button>
+            <button type="button" class="rsvp-b" data-rsvp="no" aria-pressed="false">Sadly no</button>
+          </div>
+          <p class="rsvp-msg" id="rsvp-msg" aria-live="polite"></p>
+        </div>
       </div>
-      <p class="sample-tag sample-tag-center">Sample event page</p>
+      <p class="sample-tag sample-tag-center">Sample event page — nothing is sent</p>
     </div>
-  </div>
-</section>
-
-<!-- Pricing intro -->
-<section class="section section-alt" id="pricing">
-  <div class="wrap pricing">
-    <p class="eyebrow reveal">Simple pricing</p>
-    <h2 class="h2 reveal">Start free. <em>Upgrade for the big day.</em></h2>
-    <div class="plans">
-      <div class="plan reveal">
-        <h3>Free</h3>
-        <p>Beautiful basic invitations, shareable anywhere, with a small NYOTLY mark.</p>
-      </div>
-      <div class="plan plan-pro reveal">
-        <h3>Pro <span>per event</span></h3>
-        <p>Premium designs, no watermark, your own link, personal guest greetings and RSVP tracking.</p>
-      </div>
-    </div>
-    <p class="sec-note reveal">Final prices announced at launch.</p>
   </div>
 </section>
 
@@ -258,29 +311,52 @@
   <div class="wrap closing-in">
     <h2 class="display reveal">Your celebration starts <em>with an invitation.</em></h2>
     <p class="lead reveal">Find a design that feels like your occasion.</p>
-    <a href="#" class="btn btn-gold reveal">Create Your Invitation <span aria-hidden="true">↗</span></a>
+    <a href="/create" data-soon class="btn btn-gold reveal">Create Your Invitation <span aria-hidden="true">↗</span></a>
     <p class="launch reveal">Opening 1st December</p>
   </div>
 </section>
 
 </main>
 
+<!-- Global footer -->
 <footer class="footer">
-  <div class="wrap foot-in">
-    <div class="foot-brand">
-      <img src="/logo-t.webp" alt="NYOTLY" width="720" height="216">
-      <p lang="hi">जहाँ आमंत्रण बने उत्सव</p>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="/" class="foot-mark" aria-label="NYOTLY home"><img src="/seal.webp" alt="" width="56" height="56"><span>NYOTLY</span></a>
+        <p>Digital invitations &amp; celebrations.</p>
+        <p lang="hi" class="foot-hi">जहाँ आमंत्रण बने उत्सव</p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div><h4>Explore</h4><a href="#occasions">Occasions</a><a href="#formats">Formats</a><a href="#finder">Invitation Finder</a><a href="#featured">Featured invitations</a></div>
+        <div><h4>Your NYOTLY</h4><a href="/create" data-soon>Create invitation</a><a href="/hub" data-soon>My Hub</a><a href="/hub/orders" data-soon>Find my order</a><a href="/hub/favourites" data-soon>Favourites</a></div>
+        <div><h4>Information</h4><a href="#how">How it works</a><a href="/pricing" data-soon>Pricing</a><a href="/about" data-soon>About</a><a href="/help" data-soon>FAQs</a><a href="/contact" data-soon>Contact</a></div>
+        <div><h4>Stay connected</h4><a href="#" class="wa-link" data-wa hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5zM9 8.5c.3-.6.6-.6 1-.6.3 0 .6 1.3.8 1.8.1.4-.6 1-.6 1.2.4 1 1.6 2.2 2.8 2.7.3 0 .8-.8 1.1-.8.5.1 1.6.7 1.7 1 .1.5-.5 1.4-1.3 1.6-1.6.3-5.3-2.5-5.8-4.6-.2-.9 0-1.7.3-2.1z"/></svg> WhatsApp us</a><a href="/contact" data-soon>Contact form</a><p class="foot-small">Launching 1st December 2026</p></div>
+      </nav>
     </div>
-    <nav class="foot-cols" aria-label="Footer">
-      <div><h4>Explore</h4><a href="#occasions">Occasions</a><a href="#formats">Formats</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></div>
-      <div><h4>Company</h4><a href="#">About</a><a href="#">Contact</a><a href="#">FAQs</a></div>
-      <div><h4>Legal</h4><a href="#">Terms</a><a href="#">Privacy</a></div>
-    </nav>
+    <div class="foot-base">
+      <span>© 2026 NYOTLY</span>
+      <nav aria-label="Legal"><a href="/privacy" data-soon>Privacy</a><a href="/terms" data-soon>Terms</a><a href="/refunds" data-soon>Refund policy</a></nav>
+    </div>
   </div>
-  <div class="wrap foot-base">© 2026 NYOTLY · nyotly.com</div>
 </footer>
 
-<div class="sticky-cta" id="sticky-cta"><a href="#create" class="btn btn-primary">Create Your Invitation</a></div>
+<!-- Floating WhatsApp (shown once a number is configured) -->
+<a href="#" class="wa-float" id="wa-float" data-wa hidden aria-label="Chat with NYOTLY on WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5zM9 8.5c.3-.6.6-.6 1-.6.3 0 .6 1.3.8 1.8.1.4-.6 1-.6 1.2.4 1 1.6 2.2 2.8 2.7.3 0 .8-.8 1.1-.8.5.1 1.6.7 1.7 1 .1.5-.5 1.4-1.3 1.6-1.6.3-5.3-2.5-5.8-4.6-.2-.9 0-1.7.3-2.1z"/></svg></a>
+
+<!-- Back to top (desktop) -->
+<button type="button" class="to-top" id="to-top" aria-label="Back to top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<!-- Mobile bottom navigation -->
+<nav class="bottom-nav" aria-label="Quick">
+  <a href="#main" class="bn" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M3.5 10.5 12 3.5l8.5 7V20a.5.5 0 0 1-.5.5h-5v-6h-6v6H4a.5.5 0 0 1-.5-.5z"/></svg><span>Home</span></a>
+  <a href="#formats" class="bn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></a>
+  <a href="#create" class="bn bn-create"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zM12 8v8M8 12h8"/></svg><span>Create</span></a>
+  <a href="#finder" class="bn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.4-4.4"/></svg><span>Finder</span></a>
+  <a href="/hub" class="bn" data-soon><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 20.5c1.4-3.6 4.4-5.5 8-5.5s6.6 1.9 8 5.5"/></svg><span>My Hub</span></a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="/main.js" defer></script>
 </body>
