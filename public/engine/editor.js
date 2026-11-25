@@ -182,7 +182,7 @@ function fieldWidget(f, path) {
       sync(); return wrap;
     }
     default:
-      input = h('input', { id, type: { date: 'date', time: 'time', url: 'url' }[f.type] || 'text', maxlength: f.max ? String(f.max) : null, placeholder: f.placeholder || null, autocomplete: 'off', inputmode: f.type === 'url' ? 'url' : null });
+      input = h('input', { id, type: { date: 'date', time: 'time', url: 'url', link: 'url', phone: 'tel' }[f.type] || 'text', maxlength: f.max ? String(f.max) : null, placeholder: f.placeholder || null, autocomplete: 'off', inputmode: { url: 'url', link: 'url', phone: 'tel' }[f.type] || null });
       input.value = val ?? '';
   }
   input.addEventListener('input', () => { setAt(S.draft, path, input.value); changed(); });
@@ -270,6 +270,8 @@ async function responsesPanel() {
 function securityPanel() {
   const out = h('div', { class: 'ed-linkbox', hidden: true });
   return [h('h2', { class: 'ed-h2', text: 'Links & security' }),
+    !S.paid ? h('div', { class: 'ed-card' }, h('h3', { text: 'Guest link' }), h('p', { class: 'ed-muted', text: 'Your guest link becomes active as soon as the invitation is published. Until then nobody else can open it.' }),
+      h('code', { class: 'ed-url', text: S.guestUrl }), h('div', { class: 'ed-row' }, h('button', { type: 'button', class: 'ed-btn ed-publish', onclick: openPublish }, 'Publish & share'))) :
     h('div', { class: 'ed-card' }, h('h3', { text: 'Guest link (public)' }), h('p', { class: 'ed-muted', text: 'Share this with your guests. They can view the invitation and RSVP, but cannot edit anything.' }),
       h('code', { class: 'ed-url', text: S.guestUrl }), h('div', { class: 'ed-row' },
         h('button', { type: 'button', class: 'ed-btn', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy guest link'),
@@ -282,6 +284,7 @@ function securityPanel() {
         if (!r.ok) { toast(j.error || 'Could not create a new link.', 'bad'); return; }
         token = new URLSearchParams(new URL(j.manageUrl).hash.slice(1)).get('t');
         history.replaceState(null, '', '/manage' + new URL(j.manageUrl).hash); // keep this tab working with the new token
+        try { const key = 'nyotly-my-invitations', l = JSON.parse(localStorage.getItem(key) || '[]'); l.forEach(x => { if (x.slug === S.slug) x.manage = '/manage' + new URL(j.manageUrl).hash; }); localStorage.setItem(key, JSON.stringify(l)); } catch {}
         out.replaceChildren(h('p', { text: 'Your new private link — copy and keep it safe:' }), h('code', { class: 'ed-url', text: j.manageUrl }),
           h('button', { type: 'button', class: 'ed-btn', onclick: () => copy(j.manageUrl, 'New private link copied.') }, 'Copy new link'));
         out.hidden = false; toast('New private link created. The old one no longer works.');
@@ -298,6 +301,35 @@ function renderPanel() {
   if (S.tab === 'responses') responsesPanel().then(p => S.panel.replaceChildren(...p));
   S.tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === S.tab)));
   refreshErrors();
+}
+
+/* ───────── publish (payment) ───────── */
+const SUPPORT = 'nyotlyofficial@gmail.com';
+function openPublish() {
+  if (isDirty()) { toast('Please save your changes first.', 'bad'); return; }
+  const subject = `Publish my invitation (${S.slug})`;
+  const body = `Hello NYOTLY,\n\nI would like to publish my invitation.\nDesign: ${S.config.name}\nInvitation: ${S.guestUrl}\n\nThank you.`;
+  const dlg = h('dialog', { class: 'ed-dialog', 'aria-label': 'Publish your invitation' },
+    h('h2', { class: 'ed-h2', text: 'Publish & share' }),
+    S.price ? h('p', { class: 'ed-price' }, h('b', { text: `₹${S.price}` }), ' one-time · inclusive of applicable taxes') : null,
+    h('ul', { class: 'ed-list' }, h('li', { text: 'Your guest link goes live — share it on WhatsApp and anywhere else.' }), h('li', { text: 'Keep editing any time; guests see changes after you save.' }), h('li', { text: 'RSVPs, music, maps and countdowns all switch on for guests.' })),
+    h('div', { class: 'ed-note' }, h('b', { text: 'Online payment is opening very soon. ' }), 'To publish today, email us your invitation link — we’ll send a secure payment request and activate your invitation within a few hours. Never share your private editing link with anyone, including us.'),
+    h('div', { class: 'ed-row' },
+      h('a', { class: 'ed-btn', href: `mailto:${SUPPORT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` }, 'Email us to publish'),
+      h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => copy(S.guestUrl, 'Invitation link copied — paste it in your email.') }, 'Copy invitation link'),
+      h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => dlg.close() }, 'Close')));
+  dlg.addEventListener('close', () => dlg.remove());
+  document.body.append(dlg); dlg.showModal();
+}
+
+/* Remember invitations on this device so the owner can find them again from My Hub (stored only here). */
+function rememberInvite(d, config) {
+  if (d.isDemo) return;
+  try {
+    const key = 'nyotly-my-invitations', list = JSON.parse(localStorage.getItem(key) || '[]').filter(x => x.slug !== d.slug);
+    list.unshift({ slug: d.slug, name: `${d.content?.cover?.partnerA || ''} & ${d.content?.cover?.partnerB || ''}`, design: config.name, manage: '/manage' + location.hash, guest: d.guestUrl, paid: d.paymentStatus !== 'unpaid', at: Date.now() });
+    localStorage.setItem(key, JSON.stringify(list.slice(0, 20)));
+  } catch { /* private mode: nothing stored */ }
 }
 
 /* ───────── preview ───────── */
@@ -358,9 +390,10 @@ async function main() {
   const config = getTemplate(d.templateId);
   if (!config) return fatal('Design unavailable', 'Please contact NYOTLY support.');
   const base = validateContent(config.schema, d.content || {}).value;
-  S = { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
+  S = { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, paid: d.paymentStatus !== 'unpaid', price: d.price, isDemo: d.isDemo, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
         touched: new Set(), showAllErrors: false, saving: false, backupKey: `nyotly-draft-${d.slug}` };
 
+  rememberInvite(d, config);
   const backup = store.get(S.backupKey);
   const c = base.cover;
   S.statusEl = h('span', { class: 'ed-status saved', role: 'status', 'aria-live': 'polite', text: 'All changes saved' });
@@ -375,11 +408,15 @@ async function main() {
   app.replaceChildren(
     h('header', { class: 'ed-top' },
       h('div', { class: 'ed-brand' }, h('img', { src: '/icon-192.png', alt: '', width: '36', height: '36' }),
-        h('div', {}, h('p', { class: 'ed-kicker', text: d.isDemo ? 'Demo invitation · Royal Burgundy' : `${config.name} · design locked` }), h('h1', { text: `${c.partnerA} & ${c.partnerB}` }))),
+        h('div', {}, h('p', { class: 'ed-kicker', text: d.isDemo ? `Demo invitation · ${config.name}` : S.paid ? `${config.name} · design locked` : `${config.name} · draft (only you can see it)` }), h('h1', { text: `${c.partnerA} & ${c.partnerB}` }))),
       h('div', { class: 'ed-actions' }, S.statusEl,
         h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: openPreview }, 'Preview'),
-        h('button', { type: 'button', class: 'ed-btn ed-btn-quiet ed-hide-sm', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy guest link'),
+        S.paid ? h('button', { type: 'button', class: 'ed-btn ed-btn-quiet ed-hide-sm', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy guest link')
+          : h('button', { type: 'button', class: 'ed-btn ed-publish ed-hide-sm', onclick: openPublish }, S.price ? `Publish · ₹${S.price}` : 'Publish'),
         saveTop)),
+    !S.paid ? h('div', { class: 'ed-banner ed-draft', role: 'region', 'aria-label': 'Draft invitation' },
+      h('span', {}, h('b', { text: 'Draft · only you can see this invitation. ' }), 'Edit everything and use Preview. Guests can open it once it is published', S.price ? ` (₹${S.price}).` : '.'),
+      h('button', { type: 'button', class: 'ed-btn', onclick: openPublish }, 'Publish & share')) : null,
     backup && backup.baseVersion === S.version && JSON.stringify(backup.draft) !== JSON.stringify(base)
       ? h('div', { class: 'ed-banner', role: 'region', 'aria-label': 'Unsaved draft found' }, h('span', { text: 'You have unsaved changes from an earlier visit.' }),
           h('button', { type: 'button', class: 'ed-btn', onclick: e => { S.draft = validateContent(config.schema, backup.draft).value; e.target.closest('.ed-banner').remove(); changed(true); toast('Unsaved changes restored. Save to publish them.'); } }, 'Restore'),
@@ -389,7 +426,8 @@ async function main() {
     h('main', { class: 'ed-main' }, S.panel),
     h('footer', { class: 'ed-bottom' },
       h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: openPreview }, 'Preview'),
-      h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy link'),
+      S.paid ? h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy link')
+        : h('button', { type: 'button', class: 'ed-btn ed-publish', onclick: openPublish }, 'Publish'),
       saveBottom));
 
   addEventListener('beforeunload', e => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });

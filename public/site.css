@@ -842,3 +842,19 @@ body{overflow-x:clip}
 .price-note{font-size:.88rem;color:var(--muted,#6E5A62)}
 .detail-price{margin:6px 0 2px;font-size:.95rem;color:var(--muted,#6E5A62)}
 .detail-price b{font-family:var(--serif);font-size:2rem;font-weight:400;color:var(--burg);margin-right:4px}
+/* create-invitation dialog */
+.cr-dialog{width:min(92vw,440px);border:0;border-radius:22px;padding:0;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.cr-dialog::backdrop{background:rgba(20,8,12,.55)}
+.cr-form{display:flex;flex-direction:column;gap:14px;padding:24px 22px}
+.cr-form h2{margin:0;font-family:var(--serif);font-weight:400;font-size:1.8rem;color:var(--burg)}
+.cr-sub,.cr-fine{margin:0;color:var(--muted,#6E5A62);font-size:.92rem}
+.cr-field{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+.cr-field input{min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid rgba(36,21,47,.2);font:inherit;font-size:16px;background:#fff}
+.cr-status{margin:0;min-height:1.2em;font-size:.92rem;color:var(--burg)}
+.cr-actions{display:flex;gap:10px;flex-wrap:wrap}
+.my-invites{display:grid;gap:10px;margin:6px 0 14px}
+.my-invite{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+.my-invite b{display:block;font-size:1.05rem;color:var(--burg)}
+.my-invite small{color:var(--muted,#6E5A62)}
+.my-invite-actions{display:flex;gap:8px;flex-shrink:0}
+.my-invite .btn{min-height:42px;padding:0 16px}

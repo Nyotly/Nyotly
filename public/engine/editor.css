@@ -115,3 +115,13 @@
   .ed-tabs{top:62px}
 }
 .ed-field select{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:16px;color:var(--plum)}
+/* draft + publish */
+.ed-draft{background:#FFF1D6;color:#5A3A08;font-weight:500}
+.ed-draft b{font-weight:700}
+.ed-publish{background:#650D25;color:#FFF3DA}
+.ed-dialog{width:min(92vw,460px);border:0;border-radius:20px;padding:24px 22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.ed-dialog::backdrop{background:rgba(20,8,12,.55)}
+.ed-price{margin:4px 0 10px;font-size:.95rem;color:#6B5A5E}
+.ed-price b{font-size:1.9rem;color:#650D25;margin-right:4px}
+.ed-list{margin:0 0 14px;padding-left:20px;line-height:1.6}
+.ed-note{padding:12px 14px;border-radius:12px;background:#F7F1E7;font-size:.92rem;line-height:1.55;margin-bottom:14px}

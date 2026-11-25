@@ -36,7 +36,7 @@ if (!args.demo) {
 const { value, errors } = validateContent(config.schema, config.demo);
 if (errors.length) { console.error('Template demo content is invalid:', errors); process.exit(1); }
 
-const [inv] = await db('invitations', { method: 'POST', body: JSON.stringify({ template_id: config.id, slug, is_demo: !!args.demo }) });
+const [inv] = await db('invitations', { method: 'POST', body: JSON.stringify({ template_id: config.id, slug, is_demo: !!args.demo, payment_status: args.demo ? 'complimentary' : 'paid' }) });
 await db('rpc/publish_invitation_version', { method: 'POST', body: JSON.stringify({ p_invitation_id: inv.id, p_content: value, p_base_version: 0 }) });
 const token = randomBytes(32).toString('base64url');
 await db('owner_tokens', { method: 'POST', body: JSON.stringify({ invitation_id: inv.id, token_hash: createHash('sha256').update(token).digest('hex') }) });

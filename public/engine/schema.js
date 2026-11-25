@@ -50,6 +50,18 @@ function checkField(f, raw, path, out) {
       else if (v && !isSafeMapsUrl(v)) err(`${f.label} must be a Google Maps link (https://maps.app.goo.gl/… or https://www.google.com/maps/…).`);
       return v;
     }
+    case 'link': {   // any secure web link (custom sections, live stream, registry…)
+      const v = cleanText(raw);
+      if (v.length > 500) err(`${f.label} is too long.`);
+      else if (v) { let u = null; try { u = new URL(v); } catch {} if (!u || u.protocol !== 'https:') err(`${f.label} must be a secure link starting with https://`); }
+      return v;
+    }
+    case 'phone': {
+      const v = cleanText(raw).slice(0, 20);
+      const digits = v.replace(/\D/g, '');
+      if (v && (!/^[+\d][\d\s-]*$/.test(v) || digits.length < 7 || digits.length > 15)) err(`${f.label} must be a phone number, e.g. +91 98765 43210.`);
+      return v;
+    }
     case 'toggle':
       return raw === undefined ? !!f.default : raw === true;
     case 'select': {

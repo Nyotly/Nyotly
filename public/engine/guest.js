@@ -46,6 +46,7 @@ async function main() {
     catch { return fail('Connection problem', 'Please check your internet connection and try again.'); }
     if (!config) {
     if (r.status === 404) return fail('Invitation not found', 'Please check the link you were sent.');
+    if (r.status === 403) return fail('This invitation is almost ready', 'The hosts are still preparing it. Please check back soon — the same link will work once it is published.');
     if (!r.ok) return fail('Something went wrong', 'Please try again in a moment.');
     const data = await r.json();
     config = getTemplate(data.templateId);
@@ -70,7 +71,7 @@ async function main() {
     document.documentElement.classList.add('js-reveal');
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
     // children enter one after another (timeline items, photos, countdown cells…)
-    if (config.layout !== 'story') view.el.querySelectorAll('.sec').forEach(s => s.querySelectorAll('.ev, .gal-item, .cd-cell, .info-item, .fam-col, .cp-person, .vn-tab').forEach((el, i) => { el.classList.add('stg'); el.style.setProperty('--i', String(Math.min(i, 8))); }));
+    if (config.layout !== 'story') view.el.querySelectorAll('.sec').forEach(s => s.querySelectorAll('.ev, .evs, .gal-item, .cd-cell, .info-item, .fam-col, .cp-person, .vn-tab').forEach((el, i) => { el.classList.add('stg'); el.style.setProperty('--i', String(Math.min(i, 8))); }));
     view.el.querySelectorAll('.sec').forEach(s => io.observe(s));
   }
 
