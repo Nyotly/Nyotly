@@ -363,7 +363,7 @@ const sections = {
     if (!items.length) return null;
     return h('section', { class: 'sec sec-info' }, secHead(c.title),
       c.intro ? h('p', { class: 'info-intro', text: c.intro }) : null,
-      h('ul', { class: 'info-list' }, items.map(i => h('li', { class: 'info-item' },
+      h('ul', { class: 'info-list' }, items.map(i => h('li', { class: 'info-item', 'data-icon': i.icon || 'info' },
         h('span', { class: 'info-ico', 'aria-hidden': 'true' }, infoIcon(i.icon)),
         h('b', { text: i.title }), i.text ? h('span', { text: i.text }) : null))));
   },
