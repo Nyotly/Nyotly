@@ -1,6 +1,7 @@
 // /occasions — catalogue browsing, search, occasion/tradition pages and the Cultural Wedding Finder.
 // Data comes from the server (database-driven, edge-cached), embedded in the page.
 import { h, icon, observeReveal } from './site.js';
+import { namesPanel } from './names.js';
 import { designs as engineDesigns, productName } from '/engine/catalogue.js';
 
 const C = JSON.parse(document.getElementById('catalogue-data')?.textContent || 'null');
@@ -86,7 +87,7 @@ function viewCategory(cat) {
   sub.textContent = cat.description || '';
   const kids = childrenOf(cat.slug);
   const blocks = [];
-  if (cat.slug === 'wedding') blocks.push(namesPanel(), weddingFinder());
+  if (cat.slug === 'wedding') blocks.push(namesPanel(liveDesigns.filter(d => d.occasion === 'wedding')), weddingFinder());
   const own = inCat(cat.slug).filter(o => o.kind !== 'umbrella');
   if (own.length) blocks.push(h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: cat.slug === 'wedding' ? 'Wedding occasions & functions' : 'Occasions' }), h('div', { class: 'chips-wrap' }, own.map(o => chip(o, cat.slug)))));
   kids.forEach(k => blocks.push(h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2' }, h('a', { href: `/occasions/${k.slug}`, text: k.name })), h('div', { class: 'chips-wrap' }, inCat(k.slug).map(o => chip(o, k.slug))))));
@@ -126,48 +127,6 @@ function viewTradition(t) {
       linked.length ? h('div', { class: 'chips-wrap' }, linked.map(o => chip(o, 'wedding'))) : h('p', { class: 'occ-note', text: 'Function details for this tradition are being curated. All general wedding functions are available.' })),
     h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: 'Invitation designs' }), designsBlock(ds, `${t.name} wedding designs are on their way`, UPCOMING)),
     h('p', { class: 'more-link' }, h('a', { class: 'link-arrow', href: `/occasions/wedding?t=${t.slug}#wedding-finder` }, 'Open in the Wedding Finder →')));
-}
-
-/* ───────── "See every design with your names" — each live design renders the visitor's names, live ───────── */
-function namesPanel() {
-  const list = liveDesigns.filter(d => d.occasion === 'wedding');
-  if (!list.length) return '';
-  const a = h('input', { id: 'nm-a', type: 'text', autocomplete: 'off', autocapitalize: 'words', maxlength: '30', placeholder: 'Janaki', enterkeyhint: 'next' });
-  const b = h('input', { id: 'nm-b', type: 'text', autocomplete: 'off', autocapitalize: 'words', maxlength: '30', placeholder: 'Amit', enterkeyhint: 'done' });
-  const cards = list.map(d => {
-    const screen = h('span', { class: 'nm-screen' }, h('img', { src: `${d.phone}-400.webp`, alt: '', width: '400', height: '866', loading: 'lazy', decoding: 'async', onerror: e => { e.target.src = `${d.cover}-400.webp`; } }));
-    const card = h('li', { class: 'nm-card' }, h('a', { href: d.detailUrl, 'aria-label': `${d.name} — explore this design` }, h('span', { class: 'cm-phone nm-phone' }, screen)),
-      h('p', { class: 'nm-name' }, h('b', { text: d.name }), h('small', { text: d.style })),
-      h('a', { class: 'nm-try', href: d.previewUrl }, 'Open live demo →'));
-    return { d, card, screen, frame: null };
-  });
-  const names = () => ({ a: a.value.trim() || 'Janaki', b: b.value.trim() || 'Amit' });   // an empty box keeps its example name
-  let t = 0;
-  function update() {
-    if (!a.value.trim() && !b.value.trim()) return; const n = names();
-    cards.forEach(c => {
-      c.card.querySelector('.nm-try').href = `${c.d.previewUrl}?a=${encodeURIComponent(n.a)}&b=${encodeURIComponent(n.b)}`;
-      if (!c.frame) {   // first keystroke: swap the picture for the real invitation, already showing the names
-        c.frame = h('iframe', { src: `${c.d.previewUrl}?open&still&a=${encodeURIComponent(n.a)}&b=${encodeURIComponent(n.b)}`, title: `${c.d.name} with your names`, tabindex: '-1', loading: 'eager', 'aria-hidden': 'true' });
-        c.frame.addEventListener('load', () => { c.screen.classList.add('is-live'); post(c); });
-        c.screen.append(c.frame); fit(c.screen);
-      } else post(c);
-    });
-  }
-  const fit = el => { const k = () => el.style.setProperty('--k', (el.clientWidth / 390).toFixed(4)); k(); if ('ResizeObserver' in window) new ResizeObserver(k).observe(el); };
-  const post = c => { try { c.frame.contentWindow.postMessage({ type: 'nyotly:names', ...names() }, location.origin); } catch {} };
-  [a, b].forEach(i => i.addEventListener('input', () => { clearTimeout(t); t = setTimeout(update, 140); }));
-  a.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); b.focus(); } });
-  b.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); b.blur(); } });
-  return h('section', { class: 'nm', id: 'your-names', 'aria-labelledby': 'nm-title' },
-    h('div', { class: 'nm-box' },
-      h('h2', { class: 'nm-title', id: 'nm-title' }, h('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: 'M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6zM19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8zM5 15l.6 1.4L7 17l-1.4.6L5 19l-.6-1.4L3 17l1.4-.6z' })), 'See every design with your names'),
-      h('div', { class: 'nm-fields' },
-        h('label', { class: 'nm-f', for: 'nm-a' }, h('span', { text: 'Bride’s name' }), a),
-        h('span', { class: 'nm-amp', 'aria-hidden': 'true', text: '&' }),
-        h('label', { class: 'nm-f', for: 'nm-b' }, h('span', { text: 'Groom’s name' }), b)),
-      h('p', { class: 'nm-help', text: 'Every design redraws with your names as you type. Hindi and other scripts work too. Nothing is saved.' })),
-    h('ul', { class: 'nm-row' }, cards.map(c => c.card)));
 }
 
 /* ───────── Cultural Wedding Finder ───────── */

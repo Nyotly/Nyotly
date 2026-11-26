@@ -1840,3 +1840,4 @@ section[hidden]{display:none!important}
 .nm-name small{font:600 .62rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .nm-try{display:inline-block;margin-top:8px;font:700 .72rem/1 var(--sans);letter-spacing:.08em;color:var(--burg);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px}
 @media (max-width:420px){.nm-fields{grid-template-columns:1fr auto 1fr;gap:6px}.nm-f input{height:48px;padding:0 10px;font-size:1rem}.nm-amp{font-size:1.5rem}}
+.nm-card>a.nm-try{display:inline-block}

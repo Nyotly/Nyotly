@@ -1,6 +1,7 @@
 // /invitations — browse, filter and search designs
 import { h, observeReveal } from './site.js';
 import { designCard } from './cards.js';
+import { namesPanel } from './names.js';
 import { designs, occasions, occasionLabel, activeProducts, productName } from '/engine/catalogue.js';
 
 const params = new URLSearchParams(location.search);
@@ -45,7 +46,11 @@ function sync() {
   const p = new URLSearchParams(); if (occ !== 'all') p.set('occasion', occ); if (fmt) p.set('format', fmt); if (q.value.trim()) p.set('q', q.value.trim());
   history.replaceState(null, '', '/invitations' + (p.toString() ? '?' + p : ''));
 }
+let names = null;
 function render() {
+  // Wedding selected: show 'See every design with your names' above the designs
+  if (occ === 'wedding' && !names) { names = namesPanel(designs.filter(d => d.status === 'available' && d.occasion === 'wedding')); if (names) grid.before(names); }
+  if (names) names.hidden = occ !== 'wedding';
   const term = q.value.trim().toLowerCase();
   const list = designs.filter(d => (occ === 'all' || d.occasion === occ) && (!fmt || d.product === FMT[fmt]) &&
     (!term || [d.name, d.style, d.summary, occasionLabel(d.occasion)].join(' ').toLowerCase().includes(term)))
