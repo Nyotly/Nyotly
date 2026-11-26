@@ -74,9 +74,9 @@ html[data-motion-level="lite"] .m-glass{-webkit-backdrop-filter:none;backdrop-fi
 
 /* ── 11 · Gradient mesh ── slow ambient background (section backdrops) */
 [data-motion="mesh"]{background:
-  radial-gradient(40% 50% at calc(20% + var(--m-p) * .3) 30%,rgba(228,201,142,.55),transparent 70%),
-  radial-gradient(45% 55% at calc(80% - var(--m-p) * .3) 70%,rgba(141,35,61,.22),transparent 70%),
-  radial-gradient(50% 60% at 50% calc(100% - var(--m-p) * .4),rgba(246,227,223,.8),transparent 70%),var(--m-ivory);
+  radial-gradient(40% 50% at calc(20% + var(--m-p) * .3) 30%,var(--mesh-a,rgba(228,201,142,.55)),transparent 70%),
+  radial-gradient(45% 55% at calc(80% - var(--m-p) * .3) 70%,var(--mesh-b,rgba(141,35,61,.22)),transparent 70%),
+  radial-gradient(50% 60% at 50% calc(100% - var(--m-p) * .4),var(--mesh-c,rgba(246,227,223,.8)),transparent 70%),var(--mesh-bg,var(--m-ivory));
   animation:mMesh var(--m-ambient) ease-in-out infinite alternate}
 @keyframes mMesh{to{--m-p:100%}}
 
@@ -146,3 +146,5 @@ html[data-motion-level="off"] [data-motion-in]{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){[data-motion-in]{opacity:1;transform:none}}
 .m-draw.m-paused *{animation-play-state:paused!important}
 .m-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.m-w{display:inline-block;white-space:nowrap}
+[data-motion="kinetic"] .m-sp{display:inline;width:auto}

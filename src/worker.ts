@@ -28,8 +28,10 @@ const SECURITY_HEADERS: Record<string, string> = {
   'X-Frame-Options': 'DENY',
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
-  'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob: https://zawgipgklbbeequvgwxw.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://zawgipgklbbeequvgwxw.supabase.co; frame-src https://maps.google.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+  'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob: https://zawgipgklbbeequvgwxw.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://zawgipgklbbeequvgwxw.supabase.co; frame-src 'self' https://maps.google.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
 };
+/** Invitation pages may be framed by NYOTLY's own pages (homepage live demo) — never by other sites. */
+const FRAMEABLE: Record<string, string> = { 'X-Frame-Options': 'SAMEORIGIN', 'Content-Security-Policy': SECURITY_HEADERS['Content-Security-Policy'].replace("frame-ancestors 'none'", "frame-ancestors 'self'") };
 function withHeaders(res: Response, extra: Record<string, string> = {}): Response {
   const r = new Response(res.body, res);
   for (const [k, v] of Object.entries({ ...SECURITY_HEADERS, ...extra })) r.headers.set(k, v);
@@ -146,8 +148,8 @@ function openingPreloads(templateId: string): string {
 }
 
 async function guestPage(env: Env, req: Request, slug: string): Promise<Response> {
-  if (!SLUG_RE.test(slug)) return servePage(env, req, 'invite');
-  const page = await servePage(env, req, 'invite');
+  if (!SLUG_RE.test(slug)) return servePage(env, req, 'invite', FRAMEABLE);
+  const page = await servePage(env, req, 'invite', FRAMEABLE);
   let inv: Invitation | null = null, content: Json | null = null;
   try { inv = await loadInvitationBySlug(env, slug); if (inv) content = await loadContent(env, inv); } catch { /* page shows its own error */ }
   if (!inv || !content || !isLive(inv)) return page;
@@ -433,7 +435,7 @@ export default {
       if (parts[0] === 'media' && parts[1] && req.method === 'GET') return await publicMedia(env, req, parts[1]);
       if (parts[0] === 'i' && parts[1] && SLUG_REDIRECTS[parts[1].toLowerCase()]) return Response.redirect(`${url.origin}/i/${SLUG_REDIRECTS[parts[1].toLowerCase()]}${url.search}`, 301);
       if (parts[0] === 'i' && parts[1] && parts.length === 2) return await guestPage(env, req, parts[1].toLowerCase());
-      if (parts[0] === 'preview' && parts[1] && parts.length === 2) return await servePage(env, req, 'invite');
+      if (parts[0] === 'preview' && parts[1] && parts.length === 2) return await servePage(env, req, 'invite', FRAMEABLE);
       if (parts[0] === 'invitations' && parts.length === 1 && url.searchParams.has('format') && env.SUPABASE_SECRET_KEY) {
         const pid = FORMAT_TO_PRODUCT[url.searchParams.get('format') || ''];
         const c = await getCatalogue(env, ctx);

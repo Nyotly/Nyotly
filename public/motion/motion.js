@@ -30,6 +30,13 @@ export const PRESETS = {
   home:        { reveal: 'draw', heading: 'kinetic', ambient: 'blueprint', accent: 'iso', countdown: 'flip', transition: 'fade' },                       // housewarming / griha pravesh
   playful:     { reveal: 'particles', heading: 'kinetic', ambient: 'halftone', accent: 'comic', countdown: 'flip', transition: 'pop' },                 // kids' themed parties
   modern:      { reveal: 'fade', heading: 'kinetic', ambient: 'bauhaus', accent: 'brutal', countdown: 'flip', transition: 'fade' },                    // corporate / minimal
+  // homepage sections (per-section motion identity)
+  exhibition:  { heading: 'kinetic', ambient: 'mesh' },
+  stage:       { heading: 'kinetic', ambient: 'mesh', dust: 'particles' },
+  blueprint:   { heading: 'kinetic' },
+  editorial:   { heading: 'kinetic' },
+  desk:        { heading: 'kinetic' },
+  finale:      { heading: 'kinetic', ambient: 'mesh', dust: 'particles' },
   site:        { reveal: 'particles', heading: 'kinetic', ambient: 'mesh', accent: 'holo', glass: true, transition: 'liquid' }                          // NYOTLY website
 };
 
@@ -84,8 +91,16 @@ const EFFECTS = {
     if (!el.dataset.mSplit) {
       el.dataset.mSplit = '1'; const text = el.textContent;
       const sr = document.createElement('span'); sr.className = 'm-sr'; sr.textContent = text;   // what screen readers read
-      let i = 0; el.replaceChildren(sr, ...[...text].map(ch => { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true');
-        if (ch === ' ') { s.className = 'm-sp'; s.textContent = ' '; } else { s.className = 'm-ch'; s.textContent = ch; s.style.setProperty('--i', i++); } return s; }));
+      // characters are grouped per word so lines only break between words
+      let i = 0; const parts = [];
+      text.split(/(\s+)/).forEach(tok => {
+        if (!tok) return;
+        if (/^\s+$/.test(tok)) { const sp = document.createElement('span'); sp.className = 'm-sp'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = ' '; parts.push(sp); return; }
+        const w = document.createElement('span'); w.className = 'm-w'; w.setAttribute('aria-hidden', 'true');
+        for (const ch of tok) { const c = document.createElement('span'); c.className = 'm-ch'; c.textContent = ch; c.style.setProperty('--i', i++); w.append(c); }
+        parts.push(w);
+      });
+      el.replaceChildren(sr, ...parts);
     }
     return { start() { el.classList.add('m-in'); } };
   },
