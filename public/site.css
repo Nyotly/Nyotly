@@ -1740,12 +1740,13 @@ section[hidden]{display:none!important}
 
 /* 06 · How it works — eyebrow as light letter tiles; no empty band above */
 .bp-sec{padding-top:clamp(22px,3vw,40px)}
-.bp-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;letter-spacing:0;margin-bottom:18px}
-.bp-tiles .m-flap{font:700 clamp(.95rem,2.6vw,1.15rem)/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;gap:4px}
-.bp-tiles .m-flap>span{width:1.55em;height:1.85em;border-radius:6px;background:linear-gradient(180deg,#FFFDF8 0 50%,#F7EEDF 50% 100%);color:var(--burg);
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;letter-spacing:0;margin-bottom:18px}
+.tiles .m-flap{font:700 clamp(.95rem,2.6vw,1.15rem)/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;gap:4px}
+.tiles .m-flap>span{width:1.55em;height:1.85em;border-radius:6px;background:linear-gradient(180deg,#FFFDF8 0 50%,#F7EEDF 50% 100%);color:var(--burg);
   border:1px solid rgba(183,138,66,.35);box-shadow:0 1px 0 #fff inset,0 6px 12px -8px rgba(74,9,25,.35)}
-.bp-tiles .m-flap>span::after{background:rgba(183,138,66,.22)}
-@media (max-width:380px){.bp-tiles{gap:7px}.bp-tiles .m-flap{gap:3px}}
+.tiles .m-flap>span::after{background:rgba(183,138,66,.22)}
+@media (max-width:380px){.tiles{gap:7px}.tiles .m-flap{gap:3px}}
+@media (min-width:860px){.fq-side .tiles{justify-content:flex-start}}
 .ex-sec{padding-top:clamp(18px,3vw,36px)}
 
 /* 07 · Why NYOTLY — text only (card visual hidden) */
@@ -1778,5 +1779,5 @@ section[hidden]{display:none!important}
   .ft2-col a{min-height:28px;font-size:.8rem}
   .ft2-small{font-size:.72rem}
   .ft2-base{margin-top:10px;padding-top:8px;font-size:.7rem}
-  .ft2{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  .ft2{padding-bottom:14px}
 }

@@ -9,7 +9,7 @@ BUSINESS = {
     'legal_name': '',            # e.g. "Firstname Lastname (sole proprietor), trading as NYOTLY" — shown when filled in
     'address': '',               # registered / business address — shown when filled in
     'phone': '',                 # support phone — shown when filled in
-    'email': 'nyotlyofficial@gmail.com',
+    'email': 'support@nyotly.com',
     'grievance_officer': '',     # name of the person responsible for complaints — shown when filled in
     'jurisdiction': '',          # city whose courts have jurisdiction, e.g. "Mumbai" — shown when filled in
     'price': 499,

@@ -304,7 +304,7 @@ function renderPanel() {
 }
 
 /* ───────── publish (payment) ───────── */
-const SUPPORT = 'nyotlyofficial@gmail.com';
+const SUPPORT = 'support@nyotly.com';
 function openPublish() {
   if (isDirty()) { toast('Please save your changes first.', 'bad'); return; }
   const subject = `Publish my invitation (${S.slug})`;
