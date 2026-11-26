@@ -35,9 +35,8 @@ body[data-theme="mithila-wedding-001"]{background:var(--ivory)}
 
 /* ───── Cover: the painted Madhubani frame (sun, peacocks, fish, lotus) holds the names ───── */
 [data-theme="mithila-wedding-001"] .sec-cover{padding:clamp(64px,10svh,84px) 0 64px;background:linear-gradient(180deg,#FFF1DC,var(--ivory))}
-[data-theme="mithila-wedding-001"] .cover-inner{max-width:min(94vw,470px);aspect-ratio:447/838;max-height:calc(100svh - 120px);width:auto;padding:0;margin:0 auto;
+[data-theme="mithila-wedding-001"] .cover-inner{width:min(94vw,470px);max-width:none;aspect-ratio:447/838;height:auto;padding:0;margin:0 auto;flex:none;
   background:url(/library/mithila-wedding/main-artwork/mithila-wedding-cover-v1.webp) center/100% 100% no-repeat;filter:drop-shadow(0 22px 30px rgba(120,40,20,.22));display:flex;align-items:center}
-@media (max-aspect-ratio:447/838){[data-theme="mithila-wedding-001"] .cover-inner{width:94vw;max-height:none}}
 [data-theme="mithila-wedding-001"] .cover-arch{display:none}
 [data-theme="mithila-wedding-001"] .cover-content{width:100%;padding:24% 16% 22%;gap:6px}
 [data-theme="mithila-wedding-001"] .cover-heading{font-family:var(--ui-font);font-size:clamp(.56rem,2.4vw,.7rem);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--leaf-deep);margin:0}
