@@ -1,5 +1,6 @@
 // NYOTLY homepage
 import { h, reduceMotion, observeReveal } from './site.js';
+import { Motion } from '/motion/motion.js';
 import { designs, occasionLabel, productName, occasions as occasionsList } from '/engine/catalogue.js';
 
 /* ── Living Envelope (hero) ── */
@@ -128,7 +129,9 @@ if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});
     });
   }
   function show(i, fromUser) {
+    const changed = ((i + N) % N) !== active;
     active = (i + N) % N; if (fromUser) stopAuto();
+    if (fromUser && changed) setTimeout(() => { const r = items[active].querySelector('.fg-float').getBoundingClientRect(); if (r.width) Motion.burst(r.left + r.width / 2, r.top + r.height * .45, { count: 26 }); }, 650);
     const d = data[active];
     sec.style.setProperty('--fg-accent', d.accent);
     tabs.forEach((t, j) => t.setAttribute('aria-selected', String(j === active)));
@@ -182,3 +185,6 @@ if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});
   addEventListener('resize', () => { layout(); show(active); }, { passive: true });
   show(0);
 })();
+
+/* Motion system: hero headline, ambient light and gold dust (respects reduced motion & low-end phones) */
+Motion.init(document);

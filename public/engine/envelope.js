@@ -1,3 +1,4 @@
+import { Motion } from '/motion/motion.js';
 // NYOTLY Invitation Engine — EnvelopeExperience (full-screen, four-flap).
 // Sequence: seal releases → golden glow → top flap opens → card rises →
 // light floods the screen → invitation revealed. Timing comes from template config.
@@ -146,6 +147,7 @@ export function mountEnvelope(opts) {
       skip.textContent = 'Skip';
       if (reduce()) { finish(true); return; }
       if (audio.on) playOpenSound(audio);
+      { const r = seal.getBoundingClientRect(); Motion.burst(r.left + r.width / 2, r.top + r.height / 2, { count: 46 }); }   // gold dust as the seal breaks
       if (api3d) { stage('seal'); api3d.open().then(() => finish(false)); return; }
       let t = 0;
       stage('seal');

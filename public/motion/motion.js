@@ -82,8 +82,9 @@ const EFFECTS = {
   // 7 · Kinetic typography — split into characters, reveal when visible
   kinetic(el) {
     if (!el.dataset.mSplit) {
-      el.dataset.mSplit = '1'; const text = el.textContent; el.setAttribute('aria-label', text);
-      let i = 0; el.replaceChildren(...[...text].map(ch => { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true');
+      el.dataset.mSplit = '1'; const text = el.textContent;
+      const sr = document.createElement('span'); sr.className = 'm-sr'; sr.textContent = text;   // what screen readers read
+      let i = 0; el.replaceChildren(sr, ...[...text].map(ch => { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true');
         if (ch === ' ') { s.className = 'm-sp'; s.textContent = ' '; } else { s.className = 'm-ch'; s.textContent = ch; s.style.setProperty('--i', i++); } return s; }));
     }
     return { start() { el.classList.add('m-in'); } };
@@ -141,15 +142,17 @@ export const Motion = {
     return this;
   },
   get(el) { return live.get(el); },
+  ensure() { if (!html.dataset.motionLevel) setLevel(detectLevel()); else Motion.level = html.dataset.motionLevel; return Motion.level; },
   /** One-off particle burst anywhere (reveals, seal break, RSVP success). */
   burst(x, y, opts = {}) {
-    if (Motion.level === 'off') return;
+    if (Motion.ensure() === 'off') return;
     let layer = document.getElementById('m-burst-layer');
     if (!layer) { layer = document.createElement('div'); layer.id = 'm-burst-layer'; Object.assign(layer.style, { position: 'fixed', inset: '0', pointerEvents: 'none', zIndex: '9999' }); layer.dataset.motionAmbient = 'false'; document.body.append(layer); live.set(layer, EFFECTS.particles(layer, { ambient: 'false', colors: opts.colors })); }
     const api = live.get(layer); api.resize(); api.burst(x, y, opts.count || 40);
   },
   /** Split-flap text: each character flips to its target. */
   flap(el, text) {
+    Motion.ensure();
     const chars = [...String(text)]; const pool = ' 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ·';
     if (!el.classList.contains('m-flap')) { el.classList.add('m-flap'); el.setAttribute('aria-label', text); }
     while (el.children.length < chars.length) { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); s.textContent = ' '; el.append(s); }
@@ -159,7 +162,7 @@ export const Motion = {
       if (Motion.level === 'off') { s.textContent = target; return; }
       let steps = 3 + ((i * 7) % 5);
       const tick = () => { s.classList.remove('m-flip'); void s.offsetWidth; s.classList.add('m-flip');
-        s.textContent = steps-- > 0 && pool.includes(target) ? pool[(Math.random() * pool.length) | 0] : target; if (steps >= 0) setTimeout(tick, 90); };
+        const set = /\d/.test(target) ? '0123456789' : pool; s.textContent = steps-- > 0 && pool.includes(target) ? set[(Math.random() * set.length) | 0] : target; if (steps >= 0) setTimeout(tick, 90); };
       setTimeout(tick, i * 45);
     });
   },

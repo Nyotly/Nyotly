@@ -1,3 +1,4 @@
+import { Motion } from '/motion/motion.js';
 // NYOTLY Invitation Engine — TemplateRenderer + InvitationSections.
 // Builds the invitation DOM from (template config, content). Customer text is
 // only ever inserted with textContent, never innerHTML.
@@ -106,6 +107,10 @@ export function timer(target, style = 'classic', ctx, opts = {}) {
       ring.setAttribute('stroke-dasharray', `${C} ${C}`); ring.setAttribute('stroke-dashoffset', String(C));
       svgRoot.append(track, ring);
       el = h('div', { class: 'cd-cell' }, h('div', { class: 'cd-ring-box' }, svgRoot, b), h('span', { text: label }));
+    } else if (style === 'flap') {
+      const f = h('span', { class: 'm-flap cd-flap', 'aria-hidden': 'true' });
+      el = h('div', { class: 'cd-cell' }, f, h('span', { text: label }));
+      return { k, b: f, el, ring: null, last: null, flap: true };
     } else if (style === 'minimal') {
       el = h('span', { class: 'cd-cell' }, b, h('span', { text: label.toLowerCase() }));
     } else {
@@ -122,7 +127,7 @@ export function timer(target, style = 'classic', ctx, opts = {}) {
     const s = Math.floor(ms / 1000), v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
     for (const c3 of cells) {
       const val = v[c3.k]; if (val === c3.last) continue; c3.last = val;
-      c3.b.textContent = String(val).padStart(2, '0');
+      if (c3.flap) Motion.flap(c3.b, String(val).padStart(2, '0')); else c3.b.textContent = String(val).padStart(2, '0');
       if (c3.ring) c3.ring.setAttribute('stroke-dashoffset', String(C * (1 - Math.min(1, val / max[c3.k]))));
       if (style === 'flip' && c3.el.isConnected) { c3.el.classList.remove('flip'); void c3.el.offsetWidth; c3.el.classList.add('flip'); }
     }

@@ -1340,3 +1340,20 @@ body{overflow-x:clip}
   .fx-ico{width:clamp(48px,13.5vw,58px)}
   .fx-col+.fx-col::after{margin-top:-3px}
 }
+
+/* ═════════ Motion system applied (homepage) ═════════ */
+.hero.hx{position:relative;isolation:isolate}
+.hx-mesh{position:absolute;inset:0;z-index:-2;opacity:.75;pointer-events:none}
+.hx-dust{position:absolute!important;inset:0;z-index:-1;pointer-events:none}
+.hx-title .m-ch{transition-delay:calc(var(--i) * 30ms + .15s)}
+.hx-l2 .m-ch{transition-delay:calc(var(--i) * 30ms + .6s)}
+.hx-copy>.hx-title{animation:none}
+/* gallery: foil on the active card only */
+.fg-holo{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .8s ease;--mx:var(--tx,0);--my:var(--ty,0)}
+.fg-item.is-active .fg-holo{opacity:1}
+.fg-holo::after{content:"";position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.7;
+  background:linear-gradient(calc(115deg + var(--mx) * 50deg),transparent 25%,rgba(255,214,170,.7) 40%,rgba(214,198,255,.6) 50%,rgba(170,240,255,.55) 58%,transparent 75%);
+  background-size:240% 240%;background-position:calc(50% + var(--mx) * 70%) calc(50% + var(--my) * 70%)}
+html:not([data-pointer="fine"]) .fg-holo::after{animation:mHolo 7s ease-in-out infinite}
+html[data-motion-level="off"] .fg-holo{display:none}
+@media (prefers-reduced-motion:reduce){.fg-holo{display:none}}
