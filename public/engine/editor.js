@@ -397,6 +397,8 @@ async function save() {
 
 /* ───────── boot ───────── */
 async function main() {
+  const hp = new URLSearchParams(location.hash.slice(1));
+  if (document.body.dataset.mode === 'builder' && hp.get('new')) return newInvitation(hp);
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return fatal('This link is incomplete', 'Please open the full private link from your order confirmation.');
   let r;
   try { r = await api(''); } catch { return fatal('Connection problem', 'Please check your internet connection and try again.'); }
@@ -463,6 +465,7 @@ function setSave(state, msg) {
   S.statusEl.textContent = msg || txt; S.statusEl.className = `bd-save is-${state}`;
 }
 function scheduleDraftSave() {
+  if (S.isNew) { setSave('pending', 'Not saved yet'); return; }
   if (S.saveState === 'conflict') return;
   if (JSON.stringify(S.draft) === S.savedJson) { if (!inFlight) setSave('saved'); return; }
   setSave('pending'); store.set(S.backupKey, { rev: S.rev, draft: S.draft, at: Date.now() });   // local safety copy until the server confirms
@@ -470,6 +473,7 @@ function scheduleDraftSave() {
 }
 async function flushDraft() {
   clearTimeout(draftTimer);
+  if (S.isNew) return;
   if (S.saveState === 'conflict') return;
   if (inFlight) { again = true; return; }
   const snapshot = JSON.stringify(S.draft);
@@ -502,7 +506,7 @@ const stepErrors = st => { const ps = pathsOf(st); return (S.validation?.errors 
 function goStep(i, focus = true) {
   S.step = Math.max(0, Math.min(S.steps.length - 1, i)); S.showAllErrors = false; S.touched = new Set();
   store.set(`nyotly-step-${S.slug}`, S.steps[S.step].id);
-  history.replaceState(null, '', `#t=${token}&s=${S.steps[S.step].id}`);
+  if (!S.isNew) history.replaceState(null, '', `#t=${token}&s=${S.steps[S.step].id}`);
   renderStep(); scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   if (focus) S.panel.querySelector('h1')?.focus({ preventScroll: true });
 }
@@ -562,12 +566,13 @@ function builderMain(d) {
   S.progress = h('div', { class: 'bd-progress' });
   S.panel = h('div', { class: 'bd-form ed-panel', tabindex: '-1' });
   S.live = h('div', { class: 'bd-live inv-host', 'data-theme': S.config.id, 'aria-label': 'Live preview' });
-  S.back = h('button', { type: 'button', class: 'bd-nav-back', onclick: () => S.step === 0 ? (location.href = '/hub') : goStep(S.step - 1) });
+  S.back = h('button', { type: 'button', class: 'bd-nav-back', onclick: () => S.step === 0 ? (S.isNew && history.length > 1 ? history.back() : (location.href = S.isNew ? '/invitations' : '/hub')) : goStep(S.step - 1) });
   S.next = h('button', { type: 'button', class: 'bd-nav-next', onclick: () => {
     const st = S.steps[S.step]; if (st.review) return finish();
     S.validation = validateContent(S.config.schema, S.draft);
     const errs = stepErrors(st);
     if (errs.length) { S.showAllErrors = true; refreshErrors(); toast(errs.length === 1 ? errs[0].message : `Please complete the ${errs.length} highlighted details.`, 'bad'); S.panel.querySelector('.has-err')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); S.panel.querySelector('.has-err input, .has-err textarea, .has-err select')?.focus({ preventScroll: true }); return; }
+    if (S.isNew) return createFromStep1();
     flushDraft(); goStep(S.step + 1);
   } });
   const backup = store.get(S.backupKey);
@@ -592,6 +597,37 @@ function builderMain(d) {
   document.addEventListener('focusin', e => { if (e.target.matches('input, textarea, select')) setTimeout(() => e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 260); });
   S.validation = validateContent(S.config.schema, S.draft);
   renderStep(); renderLive();
+}
+
+/* Buy → /build#new=<design>: step 1 runs before anything exists; Next creates the private draft invitation, then continues. */
+function newInvitation(hp) {
+  const config = getTemplate(hp.get('new') || '');
+  if (!config) return fatal('Design not found', 'Please choose a design from the collection.');
+  const clean = v => String(v || '').replace(/[<>]/g, '').trim().slice(0, 30);
+  const base = validateContent(config.schema, { cover: { partnerA: clean(hp.get('a')), partnerB: clean(hp.get('b')) } }).value;
+  S = { config, slug: 'new', version: 0, paid: false, price: config.catalogue?.price ?? null, isDemo: false, isNew: true, base, draft: clone(base), media: [],
+        touched: new Set(), showAllErrors: false, saving: false, rev: 0 };
+  token = '';
+  builderMain({ slug: `new-${config.id}`, draft: null });
+  S.statusEl.textContent = 'Not saved yet'; S.statusEl.className = 'bd-save is-pending';
+  S.next.textContent = 'Next';
+}
+async function createFromStep1() {
+  const c = S.draft.cover || {};
+  S.next.disabled = true; S.next.textContent = 'Creating…';
+  try {
+    const r = await fetch('/api/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ templateId: S.config.id, partnerA: c.partnerA, partnerB: c.partnerB || '', date: c.date || '' }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Could not create the invitation. Please try again.');
+    token = new URLSearchParams(new URL(j.ownerUrl).hash.slice(1)).get('t');
+    // carry over everything entered on step 1 (time, city, heading…) into the new private draft
+    const d = await (await api('')).json();
+    const content = d.content; const step = S.steps[0];
+    for (const it of step.items) { if (it.kind === 'field') { content[it.sec.key] ||= {}; content[it.sec.key][it.f.key] = S.draft[it.sec.key]?.[it.f.key]; } else content[it.sec.key] = clone(S.draft[it.sec.key]); }
+    await api('/draft', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content, baseRev: d.draftRev || 0 }) });
+    store.del(`nyotly-step-${d.slug}`);
+    location.replace(`/build#t=${token}&s=${S.steps[1]?.id || S.steps[0].id}`); location.reload();
+  } catch (e) { toast(e.message, 'bad'); S.next.disabled = false; S.next.textContent = 'Next'; }
 }
 
 main().catch(() => fatal('Something went wrong', 'Please refresh the page.'));
