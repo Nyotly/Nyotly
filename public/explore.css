@@ -51,3 +51,7 @@
 .xa-list-title{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,5vw,2.4rem);color:var(--burg)}
 @media (prefers-reduced-motion:reduce){.xa-f{animation:none}.xa-frame,.xa-ring{transition:none}}
 .xa-d2 .xa-soon{top:3px;right:3px;padding:2px 5px;font-size:.48rem;letter-spacing:.08em}
+
+/* Explore: reserve space for the gallery wall and occasion circles (added by script) so nothing below moves */
+.xa-wall{min-height:calc(clamp(86px,24vw,230px) * 1.3833 + 10px)}
+.xa-circles{min-height:calc(clamp(78px,21vw,112px) + 44px)}
