@@ -1882,3 +1882,9 @@ section[hidden]{display:none!important}
 .occ-seo li{margin:.35em 0}
 .about-facts{padding-bottom:48px}.about-facts dt{font-weight:700;margin-top:1em;color:var(--burg)}.about-facts dd{margin:.2em 0 0}
 .nf-links{list-style:none;padding:0;display:grid;gap:8px;margin:18px 0}
+/* Brand taglines: English primary (spaced capitals), Hindi secondary */
+.ft2-tag{font-family:var(--sans);font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--burg)}
+.ft2-tag-hi{margin:4px 0 0;font-family:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif;font-size:1rem;color:var(--gold)}
+@media (max-width:640px){.ft2-tag-hi{grid-column:1;margin:2px 0 0;font-size:.9rem}}
+.brand-tag{margin:6px 0 0;font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--burg)}
+.brand-tag-hi{margin:6px 0 0;font-family:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif;font-size:1.15rem;color:var(--gold)}

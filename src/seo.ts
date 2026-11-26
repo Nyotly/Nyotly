@@ -25,7 +25,7 @@ export function liveDesigns(c: Catalogue): Design[] {
 }
 
 /* ───────── shared structured data ───────── */
-export const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'NYOTLY', url: SITE, logo: `${SITE}/icon-512.png`, slogan: 'Where Invitations Become Celebrations.',
+export const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'NYOTLY', url: SITE, logo: `${SITE}/icon-512.png`, slogan: 'Where Invitations Become Celebrations',
   email: 'support@nyotly.com', contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@nyotly.com', availableLanguage: ['English', 'Hindi'], areaServed: 'IN' },
   sameAs: ['https://www.instagram.com/nyotly/'] };
 export const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'NYOTLY', url: SITE, inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#org` } };
@@ -113,6 +113,8 @@ ${COMMON('housewarming')}
 export function llmsTxt(c: Catalogue): string {
   const ds = liveDesigns(c);
   return `# NYOTLY
+
+> Where Invitations Become Celebrations · जहाँ आमंत्रण बने उत्सव
 
 > NYOTLY (nyotly.com) makes interactive digital invitation websites for Indian celebrations. Each invitation is a personal web page shared as one link (for example on WhatsApp), with an animated opening, event schedule, venue maps, countdown, photo gallery, music that plays only when a guest taps, and RSVP.
 
