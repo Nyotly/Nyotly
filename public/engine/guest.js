@@ -2,7 +2,7 @@
 // /i/<slug>            → live, published invitation (read-only for guests)
 // /preview/<template>  → template preview with demo content (nothing is saved)
 import { getTemplate } from './templates/registry.js';
-import { renderInvitation, longDate, h } from './render.js';
+import { renderInvitation, longDate, h, nameSpan } from './render.js';
 import { rsvpSection } from './rsvp.js';
 import { mountEnvelope } from './envelope.js';
 import { mountDoor } from './openings/door.js';
@@ -32,6 +32,10 @@ async function main() {
     config = getTemplate(parts[1] || '');
     if (!config) return fail('Design not found', 'This invitation design does not exist.');
     content = config.demo; mode = 'preview';
+    // "See every design with your names": a preview can show a visitor's names (from the link, or live from the NYOTLY page
+    // that frames it). Nothing is saved — this only changes what this browser tab shows.
+    const qs = new URLSearchParams(location.search), clean = v => String(v || '').replace(/[<>]/g, '').trim().slice(0, 30);
+    if (clean(qs.get('a')) || clean(qs.get('b'))) content = { ...content, cover: { ...content.cover, partnerA: clean(qs.get('a')) || content.cover.partnerA, partnerB: clean(qs.get('b')) || content.cover.partnerB } };
   } else if (parts[0] === 'i' && parts[1]) {
     slug = parts[1].toLowerCase();
     const inline = document.getElementById('inv-data');
@@ -92,6 +96,13 @@ async function main() {
   mountMusicControls(music);
   // when shown inside the NYOTLY homepage demo, the page can pause the music when the visitor scrolls away
   addEventListener('message', e => { if (e.origin === location.origin && e.data === 'nyotly:pause' && music.state === 'playing') music.pause(); });
+  if (mode === 'preview') addEventListener('message', e => {
+    if (e.origin !== location.origin || e.data?.type !== 'nyotly:names') return;
+    const clean = v => String(v || '').replace(/[<>]/g, '').trim().slice(0, 30);
+    const nm = { a: clean(e.data.a) || config.demo.cover.partnerA, b: clean(e.data.b) || config.demo.cover.partnerB };
+    document.querySelectorAll('[data-nm]').forEach(el => el.replaceWith(nameSpan(nm[el.dataset.nm], el.dataset.nmX || null, el.dataset.nm)));
+    document.title = `${nm.a} & ${nm.b} · Wedding invitation`;
+  });
   view.el.querySelector('.cover-names')?.setAttribute('tabindex', '-1');
   view.el.querySelector('.cover-names')?.focus({ preventScroll: true });
 }

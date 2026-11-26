@@ -58,10 +58,10 @@ const archFrame = () => svgEl(`<svg class="cover-arch" viewBox="0 0 400 640" pre
 const rose = () => svgEl(`<svg class="rose" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11" fill="currentColor"/><path d="M24 15c5 2 6 8 1 10-4 2-8-2-5-6M18 22c-1 6 4 10 9 8" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.4"/><path d="M24 35c-3 5-9 7-14 6 2-5 7-8 12-8M24 35c3 5 9 7 14 6-2-5-7-8-12-8" fill="#5E7A55"/></svg>`);
 
 /* Names stay inside the design however long they are: long names get a smaller size class. */
-export function nameSpan(name, extra) {
+export function nameSpan(name, extra, who) {
   const n = String(name || '').trim(), len = [...n].length, longest = Math.max(0, ...n.split(/\s+/).map(w => [...w].length));
   const fit = len > 22 || longest > 15 ? 'nm-xxl' : len > 15 || longest > 12 ? 'nm-xl' : len > 10 || longest > 9 ? 'nm-l' : '';
-  return h('span', { class: [fit, extra].filter(Boolean).join(' ') || null, style: `--w:${Math.max(4, longest)}`, text: n });
+  return h('span', { class: [fit, extra].filter(Boolean).join(' ') || null, style: `--w:${Math.max(4, longest)}`, text: n, 'data-nm': who || null, 'data-nm-x': who && extra ? extra : null });
 }
 
 /* Add to calendar: Google Calendar link + .ics file (Apple Calendar, Outlook, Android). */
@@ -179,7 +179,7 @@ const sections = {
         archFrame(),
         h('div', { class: 'cover-content' },
           c.heading ? h('p', { class: 'cover-heading', text: c.heading }) : null,
-          h('h1', { class: 'cover-names' }, nameSpan(c.partnerA), h('span', { class: 'amp', text: '&' }), nameSpan(c.partnerB)),
+          h('h1', { class: 'cover-names' }, nameSpan(c.partnerA, null, 'a'), h('span', { class: 'amp', text: '&' }), nameSpan(c.partnerB, null, 'b')),
           ornament(),
           c.message ? h('p', { class: 'cover-msg', text: c.message }) : null,
           when ? h('p', { class: 'cover-date' }, h('time', { datetime: when.toISOString(), text: longDate(when) })) : null,
@@ -271,7 +271,7 @@ const sections = {
           c.blessing ? h('p', { class: 'invite-blessing', lang: 'hi', text: c.blessing }) : null,
           c.hosts ? h('p', { class: 'invite-hosts', text: c.hosts }) : null,
           c.request ? h('p', { class: 'invite-request', text: c.request }) : null,
-          h('p', { class: 'invite-names' }, nameSpan(cv.partnerA), h('span', { class: 'amp', text: c.connector || '&' }), nameSpan(cv.partnerB)),
+          h('p', { class: 'invite-names' }, nameSpan(cv.partnerA, null, 'a'), h('span', { class: 'amp', text: c.connector || '&' }), nameSpan(cv.partnerB, null, 'b')),
           ornament(),
           c.message ? h('p', { class: 'invite-msg', text: c.message }) : null)));
   },
