@@ -2,28 +2,28 @@
 # (they must stay crawlable for search engines to see that). Internal endpoints are disallowed.
 
 User-agent: Googlebot
-Allow: /
 Disallow: /api/
 Disallow: /lab/
+Allow: /
 
 User-agent: Bingbot
-Allow: /
 Disallow: /api/
 Disallow: /lab/
+Allow: /
 
 User-agent: OAI-SearchBot
-Allow: /
 Disallow: /api/
 Disallow: /lab/
+Allow: /
 
 User-agent: GPTBot
-Allow: /
 Disallow: /api/
 Disallow: /lab/
+Allow: /
 
 User-agent: *
-Allow: /
 Disallow: /api/
 Disallow: /lab/
+Allow: /
 
 Sitemap: https://nyotly.com/sitemap.xml
