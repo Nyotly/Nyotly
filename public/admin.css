@@ -17,3 +17,15 @@
 .adm-grid4{display:grid;grid-template-columns:1.2fr .8fr 1fr 1.4fr;gap:8px}
 .ed-card h3{margin:0}
 @media (max-width:700px){.adm-grid4{grid-template-columns:1fr 1fr}.adm-sub{margin-left:12px}}
+/* Design library */
+.lib-bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lib-bar input{flex:1;min-width:180px}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
+.lib-item{margin:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.lib-item a{display:grid;place-items:center;aspect-ratio:1;background:#F6F1E8}
+.lib-item.is-alpha a{background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/16px 16px}
+.lib-item img{max-width:92%;max-height:92%;object-fit:contain}
+.lib-item figcaption{display:flex;flex-direction:column;gap:2px;padding:8px 10px;font-size:.78rem}
+.lib-item small{color:#6b6168}
+.lib-st{align-self:flex-start;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:#eee}
+.lib-approved{background:#E4F3E8;color:#1F6B3A}.lib-draft{background:#FFF3D6;color:#7A5200}.lib-archived{background:#eee;color:#666}

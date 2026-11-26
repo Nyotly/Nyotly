@@ -17,7 +17,7 @@ const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xx
  * mode 'preview' → form works but nothing is sent
  */
 export function rsvpSection({ slug, mode }) {
-  return (c) => {
+  return (c, ctx) => {
     const deadline = c.deadline ? eventInstant(c.deadline, '23:59') : null;
     const closed = deadline && Date.now() > deadline;
     const prior = mode === 'live' ? store.get(keyFor(slug)) : null;
@@ -29,6 +29,27 @@ export function rsvpSection({ slug, mode }) {
     const count = h('input', { type: 'number', id: 'rsvp-count', name: 'guests', min: '1', max: String(c.maxGuests || 5), value: '1', inputmode: 'numeric' });
     const countRow = c.allowGuestCount ? h('div', { class: 'field', id: 'rsvp-count-row' }, h('label', { for: 'rsvp-count', text: `Number of guests (including you, up to ${c.maxGuests || 5})` }), count) : null;
     const msg = h('textarea', { id: 'rsvp-msg', name: 'message', maxlength: '500', rows: '3' });
+    // optional questions switched on by the host (Wedding library: askEvents / askDiet / askAccessibility / askStay / askTransport)
+    const fns = c.askEvents ? (ctx?.content?.events?.show !== false ? (ctx?.content?.events?.items || []) : []).filter(e => e.name).slice(0, 12) : [];
+    const fnBoxes = fns.map((e, i) => h('input', { type: 'checkbox', id: `rsvp-fn-${i}`, value: e.name, checked: true }));
+    const txt = (id, label, ph) => { const el = h('input', { id, type: 'text', maxlength: '200', placeholder: ph || '' }); return [el, h('div', { class: 'field' }, h('label', { for: id, text: label }), el)]; };
+    const yn = (id, label) => { const el = h('input', { type: 'checkbox', id }); return [el, h('label', { class: 'opt opt-check' }, el, h('span', { text: label }))]; };
+    const [diet, dietRow] = c.askDiet ? txt('rsvp-diet', 'Dietary needs or allergies (optional)', 'e.g. Jain, no onion-garlic, nut allergy') : [null, null];
+    const [access, accessRow] = c.askAccessibility ? txt('rsvp-access', 'Accessibility needs (optional)', 'e.g. wheelchair access') : [null, null];
+    const [stay, stayRow] = c.askStay ? yn('rsvp-stay', 'I would like help with accommodation') : [null, null];
+    const [travel, travelRow] = c.askTransport ? yn('rsvp-travel', 'I would like help with transport') : [null, null];
+    const extras = h('div', { class: 'rsvp-extras' },
+      fns.length ? h('fieldset', { class: 'field choice' }, h('legend', { text: 'Which functions will you attend?' }), fns.map((e, i) => h('label', { class: 'opt opt-check' }, fnBoxes[i], h('span', { text: e.name })))) : null,
+      dietRow, accessRow, stayRow || travelRow ? h('div', { class: 'field choice' }, stayRow, travelRow) : null);
+    const details = () => {
+      const d = {};
+      if (fns.length) d.functions = fnBoxes.filter(b => b.checked).map(b => b.value);
+      if (diet?.value.trim()) d.diet = diet.value.trim();
+      if (access?.value.trim()) d.accessibility = access.value.trim();
+      if (stay?.checked) d.stay = true;
+      if (travel?.checked) d.transport = true;
+      return Object.keys(d).length ? d : undefined;
+    };
     const submit = h('button', { type: 'submit', class: 'btn btn-burgundy' }, mode === 'preview' ? 'Submit (preview)' : 'Send my response');
 
     const form = h('form', { class: 'rsvp-form', novalidate: true },
@@ -37,10 +58,11 @@ export function rsvpSection({ slug, mode }) {
         h('label', { class: 'opt' }, yes, h('span', { text: 'Joyfully accepts' })),
         h('label', { class: 'opt' }, no, h('span', { text: 'Regretfully declines' }))),
       countRow,
+      extras,
       h('div', { class: 'field' }, h('label', { for: 'rsvp-msg', text: 'Message for the couple (optional)' }), msg),
       submit, status);
 
-    const syncCount = () => { if (countRow) countRow.hidden = !yes.checked; };
+    const syncCount = () => { if (countRow) countRow.hidden = !yes.checked; extras.hidden = !yes.checked || !extras.childElementCount; };
     form.addEventListener('change', syncCount); syncCount();
 
     let busy = false;
@@ -58,7 +80,7 @@ export function rsvpSection({ slug, mode }) {
       try {
         const r = await fetch(`/api/i/${encodeURIComponent(slug)}/rsvp`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: n, attending: yes.checked, guests, message: msg.value.trim(), clientKey })
+          body: JSON.stringify({ name: n, attending: yes.checked, guests, message: msg.value.trim(), clientKey, details: yes.checked ? details() : undefined })
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.');

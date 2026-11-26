@@ -68,11 +68,11 @@ let tab = 'invitations';
 async function shell() {
   who.replaceChildren($('span', { class: 'ed-status saved', text: session.email || 'Admin' }), $('button', { class: 'ed-btn ed-btn-quiet', onclick: () => signOut('Signed out.') }, 'Sign out'));
   try { await loadAll(); } catch (e) { main.replaceChildren($('p', { class: 'ed-muted', text: 'Could not load the catalogue: ' + e.message })); return; }
-  const tabs = [['invitations', `Invitations (${(D.invs || []).filter(x => x.payment_status === 'unpaid').length} drafts)`], ['products', 'Products'], ['templates', 'Templates'], ['categories', 'Categories'], ['occasions', 'Occasions'], ['traditions', 'Traditions'], ['functions', 'Wedding functions'], ['review', `Needs review (${D.otrad.filter(x => x.status === 'needs_review').length})`]];
+  const tabs = [['invitations', `Invitations (${(D.invs || []).filter(x => x.payment_status === 'unpaid').length} drafts)`], ['products', 'Products'], ['templates', 'Templates'], ['library', 'Design library'], ['categories', 'Categories'], ['occasions', 'Occasions'], ['traditions', 'Traditions'], ['functions', 'Wedding functions'], ['review', `Needs review (${D.otrad.filter(x => x.status === 'needs_review').length})`]];
   const panel = $('section', { class: 'ed-panel' });
   main.replaceChildren($('nav', { class: 'ed-tabs', role: 'tablist' }, tabs.map(([k, l]) => $('button', { type: 'button', role: 'tab', 'aria-selected': String(k === tab), onclick: () => { tab = k; shell(); } }, l))),
     $('p', { class: 'ed-help', text: 'Changes save immediately. The public website updates within about 5 minutes.' }), panel);
-  ({ invitations: viewInvites, products: viewProducts, templates: viewTemplates, categories: viewCats, occasions: viewOccs, traditions: viewTrads, functions: viewFns, review: viewReview })[tab](panel);
+  ({ invitations: viewInvites, products: viewProducts, templates: viewTemplates, library: viewLibrary, categories: viewCats, occasions: viewOccs, traditions: viewTrads, functions: viewFns, review: viewReview })[tab](panel);
 }
 async function act(fn, ok) { try { await fn(); toast(ok); await shell(); } catch (e) { toast(e.message, true); } }
 const toggle = (label, on, change) => $('label', { class: 'ed-switch' }, $('input', { type: 'checkbox', checked: on, role: 'switch', onchange: e => change(e.target.checked) }), $('span', { class: 'ed-switch-ui', 'aria-hidden': 'true' }), $('span', { text: label }));
@@ -86,6 +86,32 @@ function viewProducts(p) {
       if (v && !confirm(`Make “${x.name}” live? Its pages and homepage section will become public. Only do this when the product is ready.`)) { shell(); return; }
       act(() => write(`products?id=eq.${x.id}`, 'PATCH', { status: v ? 'active' : 'inactive' }), v ? 'Product activated' : 'Product deactivated');
     })));
+}
+
+/* Design library — artwork kept for reuse across designs (read-only here; masters live in the repository's design-library/) */
+const LIBRARIES = [['mithila-wedding', 'Mithila Wedding — Madhubani Heritage']];
+async function viewLibrary(p) {
+  p.append($('h2', { class: 'ed-h2', text: 'Design library' }), $('p', { class: 'ed-muted', text: 'Reusable artwork for invitation designs. Designs keep their own versioned copy, so replacing artwork here never changes a published invitation. Status and replacements are managed with the development team (new versions are added as -v2).' }));
+  for (const [key, title] of LIBRARIES) {
+    let cat; try { cat = await (await fetch(`/library/${key}/catalogue.json`, { cache: 'no-store' })).json(); } catch { p.append($('p', { class: 'ed-muted', text: `${title}: could not load the catalogue.` })); continue; }
+    const groups = [...new Set(cat.assets.map(a => a.category))];
+    let q = '', grp = 'all', st = 'all';
+    const grid = $('div', { class: 'lib-grid' }), count = $('p', { class: 'ed-muted' });
+    const draw = () => {
+      const list = cat.assets.filter(a => (grp === 'all' || a.category === grp) && (st === 'all' || a.approval_status === st || (st === 'regen' && a.needs_regeneration)) && (!q || `${a.name} ${a.usage}`.toLowerCase().includes(q)));
+      count.textContent = `${list.length} of ${cat.assets.length} assets`;
+      grid.replaceChildren(...list.map(a => $('figure', { class: `lib-item${a.transparent ? ' is-alpha' : ''}` },
+        $('a', { href: a.delivery[0], target: '_blank', rel: 'noopener', title: 'Open full size' }, $('img', { src: a.delivery[a.delivery.length - 1], alt: a.name, loading: 'lazy' })),
+        $('figcaption', {}, $('b', { text: a.name.replace(/^mithila-/, '') }), $('small', { text: `${a.width}×${a.height} · ${a.transparent ? 'transparent' : 'opaque'} · v${a.version}` }),
+          $('small', { text: a.usage }), $('span', { class: `lib-st lib-${a.approval_status}`, text: a.approval_status + (a.needs_regeneration ? ' · regenerate' : '') })))));
+    };
+    const sel = (opts, on) => $('select', { onchange: e => { on(e.target.value); draw(); } }, opts.map(([v, l]) => $('option', { value: v, text: l })));
+    p.append($('section', { class: 'ed-item' }, $('h3', { text: title }),
+      $('div', { class: 'lib-bar' }, $('input', { type: 'search', placeholder: 'Search artwork…', oninput: e => { q = e.target.value.trim().toLowerCase(); draw(); } }),
+        sel([['all', 'All categories'], ...groups.map(g => [g, g])], v => { grp = v; }), sel([['all', 'Any status'], ['approved', 'Approved'], ['draft', 'Draft'], ['archived', 'Archived'], ['regen', 'Needs regeneration']], v => { st = v; })),
+      count, grid));
+    draw();
+  }
 }
 
 function viewTemplates(p) {

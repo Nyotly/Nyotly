@@ -103,14 +103,14 @@ export const config = {
         { title: 'Matkor', text: 'Women of the family bring sacred earth and sing to invite blessings.' },
         { title: 'Chaturthi', text: 'Four days of rituals after the wedding that welcome the couple home.' }
       ] },
-    family: { show: true, title: 'With the blessings of', blessing: '॥ आशीर्वाद ॥', brideTitle: 'The bride’s family', brideFamily: 'Smt. & Shri Jha (demo)\nGrandparents: Smt. & Shri Jha (demo)', groomTitle: 'The groom’s family', groomFamily: 'Smt. & Shri Mishra (demo)\nGrandparents: Smt. & Shri Mishra (demo)', message: '' },
+    family: { show: true, title: 'With the blessings of', brideTitle: 'The bride’s family', brideFamily: 'Smt. & Shri Jha (demo)\nGrandparents: Smt. & Shri Jha (demo)', groomTitle: 'The groom’s family', groomFamily: 'Smt. & Shri Mishra (demo)\nGrandparents: Smt. & Shri Mishra (demo)', message: '' },
     countdown: { show: true, title: 'The auspicious day draws near', style: 'classic' },
     events: { show: true, title: 'Wedding Celebrations', layout: 'spotlight', timer: 'minimal', items: [
       { name: 'Tilak', date: '2027-02-22', start: '11:00', end: '', venue: 'Bride’s home, Madhubani (demo)', description: 'The bride’s family welcomes the groom with tilak and blessings.', photo: 'asset:ev-tilak', style: 'classic', tone: 'auto', dressCode: 'Traditional — dhoti or kurta, sari' },
       { name: 'Haldi', date: '2027-02-24', start: '10:00', end: '', venue: 'Courtyard (demo)', description: 'Turmeric, songs and marigolds.', photo: 'asset:ev-haldi', style: 'classic', tone: 'haldi', dressCode: 'Yellow' },
-      { name: 'Mehendi', date: '2027-02-24', start: '16:00', end: '', venue: 'Garden terrace (demo)', description: 'Henna, Maithili folk songs and chai.', photo: 'asset:mehendi', style: 'photo', tone: 'mehendi', dressCode: 'Shades of green' },
+      { name: 'Mehendi', date: '2027-02-24', start: '16:00', end: '', venue: 'Garden terrace (demo)', description: 'Henna, Maithili folk songs and chai.', photo: 'asset:mehendi', style: 'arch', tone: 'mehendi', dressCode: 'Shades of green' },
       { name: 'Matkor', date: '2027-02-25', start: '17:00', end: '', venue: 'Village pond (demo)', description: 'Sacred earth, the kalash and songs of the women of the family.', photo: 'asset:ev-matkor', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Vivah', date: '2027-02-26', start: '19:00', end: '', venue: 'Mandap, Madhubani (demo)', description: 'Kanyadaan and the sacred pheras around the fire.', photo: 'asset:havan', style: 'photo', tone: 'wedding', dressCode: 'Red, gold and ivory' },
+      { name: 'Vivah', date: '2027-02-26', start: '19:00', end: '', venue: 'Mandap, Madhubani (demo)', description: 'Kanyadaan and the sacred pheras around the fire.', photo: 'asset:havan', style: 'arch', tone: 'wedding', dressCode: 'Red, gold and ivory' },
       { name: 'Kohbar', date: '2027-02-27', start: '10:00', end: '', venue: 'Bride’s home (demo)', description: 'The couple’s first rituals in the painted Kohbar room.', photo: 'asset:ev-kohbar', style: 'classic', tone: 'auto', dressCode: '' },
       { name: 'Reception', date: '2027-03-01', start: '19:30', end: '', venue: 'Darbhanga (demo)', description: 'Dinner, music and celebration with everyone.', photo: 'asset:ev-reception', style: 'classic', tone: 'auto', dressCode: 'Festive' }
     ]},
@@ -134,7 +134,7 @@ export const config = {
       { icon: 'parking', title: 'Parking', text: 'Free parking beside each venue.' } ]},
     contacts: { show: false, title: 'For any help', items: [] },
     faq: { show: false, title: 'Questions & Answers', items: [] },
-    rsvp: { show: true, title: 'Kindly Respond', note: 'Please let us know if you can join us.', deadline: '2027-02-10', allowGuestCount: true, maxGuests: 6, askDiet: true },
+    rsvp: { show: true, title: 'Kindly Respond', note: 'Please let us know if you can join us.', deadline: '2027-02-10', allowGuestCount: true, maxGuests: 6, askEvents: true, askDiet: true, askStay: true, askTransport: true },
     closing: { show: true, title: 'With Love & Blessings', monogram: 'J & A', message: 'Thank you for being part of our story.',
       blessings: 'May the sun and moon of the Kohbar bless this union forever.', coupleMessage: 'We can’t wait to celebrate with you.', signature: 'Janaki & Amit' }
   }

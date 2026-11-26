@@ -40,7 +40,7 @@ SHEETS = {
 # ── assets: (id, sheet, category, box, mode, usage, notes) ──
 #   mode: 'alpha' = genuine transparency, cleaned · 'cutout' = clean white background removed · 'opaque' = kept as a full image
 A = []
-def add(name, sheet, cat, box, mode, usage, status='approved', note=''): A.append(dict(name=name, sheet=sheet, cat=cat, box=box, mode=mode, usage=usage, status=status, note=note))
+def add(name, sheet, cat, box, mode, usage, status='approved', note='', erase=()): A.append(dict(name=name, sheet=sheet, cat=cat, box=box, mode=mode, usage=usage, status=status, note=note, erase=erase))
 LOW = 'Extracted from a combined sheet — below the 2400px standard; regenerate at high resolution.'
 # Main Artwork
 add('mithila-wedding-entrance', 'main', 'main-artwork', (12, 20, 467, 858), 'opaque', 'Opening scene: Kohbar doors with toran and diyas', 'draft', 'Opening needs ~1170×2532 portrait. ' + LOW)
@@ -69,7 +69,7 @@ add('mithila-rsvp-background', 'backs', 'section-backgrounds', (778, 522, 1522, 
 # Borders & frames
 add('mithila-wedding-border', 'frames', 'borders-frames', (20, 24, 720, 992), 'alpha', 'Rectangular Madhubani frame (open centre)')
 add('mithila-corner', 'frames', 'borders-frames', (768, 20, 1184, 306), 'alpha', 'Corner ornament (top-left; mirror for other corners)')
-add('mithila-wedding-divider', 'frames', 'borders-frames', (796, 316, 1464, 448), 'alpha', 'Horizontal lotus divider')
+add('mithila-wedding-divider', 'frames', 'borders-frames', (796, 316, 1464, 448), 'alpha', 'Horizontal lotus divider', note='A stray fragment of the corner ornament (top-left, 32×44px) is erased during extraction.', erase=[(0, 0, 32, 44)])
 add('mithila-arch', 'frames', 'borders-frames', (744, 464, 1504, 996), 'alpha', 'Ornamental wedding arch with peacocks and fish')
 # Rituals (near-opaque artwork on paper — kept as vignettes)
 add('mithila-havan-pheras', 'rituals', 'rituals', (0, 0, 753, 503), 'opaque', 'Havan and pheras — Vivah')
@@ -167,6 +167,9 @@ IVORY = (255, 245, 229)
 for a in A:
     sheet = Image.open(ORIG / SHEETS[a['sheet']][1])
     im = sheet.crop(a['box'])
+    if a.get('erase'):
+        im = im.convert('RGBA')
+        for e in a['erase']: im.paste((0, 0, 0, 0), e)
     if a['mode'] == 'alpha': im = trim(clean_alpha(im.convert('RGBA')))
     elif a['mode'] == 'cutout': im = trim(flood_cutout(im.convert('RGB'), lambda p: p[0] > 228 and p[1] > 226 and p[2] > 215))
     elif a['mode'] == 'paper-cutout':
@@ -202,3 +205,8 @@ out = dict(library='NYOTLY Design Library', occasion=OCC, theme=THEME, theme_key
            originals=originals, assets=records)
 (MASTER / 'catalogue.json').write_text(json.dumps(out, indent=2, ensure_ascii=False))
 print(f'{len(records)} assets · {sum(r["transparent"] for r in records)} transparent · {sum(r["needs_regeneration"] for r in records)} below standard')
+
+# public, read-only catalogue for the admin Design Library view (no master/source paths — delivery URLs only)
+PUBLIC_KEYS = ('id', 'name', 'occasion', 'theme', 'category', 'category_key', 'delivery', 'width', 'height', 'aspect_ratio', 'transparent', 'usage', 'approval_status', 'needs_regeneration', 'notes', 'version')
+(PUB / 'catalogue.json').write_text(json.dumps(dict(theme=THEME, theme_key='mithila-wedding', occasion=OCC, assets=[{k: r[k] for k in PUBLIC_KEYS} for r in records]), ensure_ascii=False))
+print('public catalogue written')

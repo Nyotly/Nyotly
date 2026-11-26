@@ -192,9 +192,21 @@ async function apiPublic(env: Env, req: Request, slug: string, action: string | 
     const max = rs.allowGuestCount ? Math.min(20, Number(rs.maxGuests) || 5) : 1;
     const guests = b.attending ? Number(b.guests) : 0;
     if (b.attending && (!Number.isInteger(guests) || guests < 1 || guests > max)) return err(422, `Number of guests must be between 1 and ${max}.`);
+    // optional extra answers — only the questions the host switched on are kept, all text bounded
+    const clean = (v: unknown, n = 200) => typeof v === 'string' ? v.replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, n) : '';
+    const dIn = b.attending && b.details && typeof b.details === 'object' && !Array.isArray(b.details) ? b.details : null;
+    const details: Json = {};
+    if (dIn) {
+      const evNames = new Set((((content.events || {}) as Json).items as any[] || []).map((e: any) => e?.name).filter(Boolean));
+      if (rs.askEvents && Array.isArray(dIn.functions)) details.functions = dIn.functions.filter((x: unknown) => typeof x === 'string' && evNames.has(x)).slice(0, 12);
+      if (rs.askDiet && clean(dIn.diet)) details.diet = clean(dIn.diet);
+      if (rs.askAccessibility && clean(dIn.accessibility)) details.accessibility = clean(dIn.accessibility);
+      if (rs.askStay && dIn.stay === true) details.stay = true;
+      if (rs.askTransport && dIn.transport === true) details.transport = true;
+    }
     const r = await sb(env, '/rest/v1/rsvps?on_conflict=invitation_id,client_key', {
       method: 'POST',
-      body: JSON.stringify({ invitation_id: inv.id, guest_name: name, attending: b.attending, guest_count: guests, message: message || null, client_key: b.clientKey })
+      body: JSON.stringify({ invitation_id: inv.id, guest_name: name, attending: b.attending, guest_count: guests, message: message || null, client_key: b.clientKey, details: Object.keys(details).length ? details : null })
     }, 'resolution=ignore-duplicates,return=minimal');
     if (!r.ok) return err(500, 'We could not save your response. Please try again.');
     return json({ ok: true });
@@ -350,7 +362,7 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
 
   // GET /api/manage/rsvps
   if (what === 'rsvps' && req.method === 'GET') {
-    const list = await rows<any>(env, `rsvps?invitation_id=eq.${inv.id}&select=guest_name,attending,guest_count,message,created_at&order=created_at.desc&limit=1000`);
+    const list = await rows<any>(env, `rsvps?invitation_id=eq.${inv.id}&select=guest_name,attending,guest_count,message,details,created_at&order=created_at.desc&limit=1000`);
     const attending = list.filter(r => r.attending);
     return json({ total: list.length, attending: attending.length, declined: list.length - attending.length, headcount: attending.reduce((s, r) => s + r.guest_count, 0), responses: list });
   }

@@ -252,7 +252,8 @@ async function responsesPanel() {
     if (!r.ok || !j) { box.lastChild.textContent = 'Could not load responses.'; return; }
     const csv = () => {
       const esc = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
-      const lines = [['Name', 'Attending', 'Guests', 'Message', 'Received'], ...j.responses.map(x => [x.guest_name, x.attending ? 'Yes' : 'No', x.guest_count, x.message || '', new Date(x.created_at).toLocaleString('en-IN')])];
+      const dx = d => d || {};
+      const lines = [['Name', 'Attending', 'Guests', 'Functions', 'Dietary', 'Accessibility', 'Needs stay', 'Needs transport', 'Message', 'Received'], ...j.responses.map(x => [x.guest_name, x.attending ? 'Yes' : 'No', x.guest_count, (dx(x.details).functions || []).join('; '), dx(x.details).diet || '', dx(x.details).accessibility || '', dx(x.details).stay ? 'Yes' : '', dx(x.details).transport ? 'Yes' : '', x.message || '', new Date(x.created_at).toLocaleString('en-IN')])];
       const blob = new Blob(['﻿' + lines.map(l => l.map(esc).join(',')).join('\r\n')], { type: 'text/csv' });
       const a = h('a', { href: URL.createObjectURL(blob), download: `rsvps-${S.slug}.csv` }); document.body.append(a); a.click(); a.remove();
     };
@@ -264,6 +265,7 @@ async function responsesPanel() {
       j.total ? h('button', { type: 'button', class: 'ed-btn', onclick: csv }, 'Download as spreadsheet (CSV)') : h('p', { class: 'ed-muted', text: 'No responses yet. Share your guest link to start receiving RSVPs.' }),
       h('ul', { class: 'ed-rsvps' }, j.responses.map(x => h('li', {},
         h('div', {}, h('b', { text: x.guest_name }), h('span', { class: x.attending ? 'yes' : 'no', text: x.attending ? ` · Attending (${x.guest_count})` : ' · Declined' })),
+        x.details ? h('p', { class: 'ed-muted', text: [x.details.functions?.length ? 'Functions: ' + x.details.functions.join(', ') : '', x.details.diet ? 'Dietary: ' + x.details.diet : '', x.details.accessibility ? 'Accessibility: ' + x.details.accessibility : '', x.details.stay ? 'Needs stay' : '', x.details.transport ? 'Needs transport' : ''].filter(Boolean).join(' · ') }) : null,
         x.message ? h('p', { text: x.message }) : null,
         h('small', { text: new Date(x.created_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) })))));
   })();
