@@ -1888,3 +1888,20 @@ section[hidden]{display:none!important}
 @media (max-width:640px){.ft2-tag-hi{grid-column:1;margin:2px 0 0;font-size:.9rem}}
 .brand-tag{margin:6px 0 0;font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--burg)}
 .brand-tag-hi{margin:6px 0 0;font-family:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif;font-size:1.15rem;color:var(--gold)}
+
+/* ═════ Premium refresh · Step 1 — one slim header ═════ */
+.announce{min-height:30px;padding-top:0;padding-bottom:0;font-size:.66rem}
+.announce .ann-text{letter-spacing:.2em}
+.hdr.hdr4{position:sticky;top:0;z-index:60;background:rgba(251,247,240,.9);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  box-shadow:0 1px 0 rgba(183,138,66,.28)}
+.hdr4-in,.hdr4-in[class]{min-height:60px;padding:0}
+.hdr4-brand,.hdr4-brand[class]{padding-bottom:0;gap:0}
+.hdr4-brand::after{content:none}
+.hdr4-brand img,.hdr4-brand[class] img{height:32px}
+@media (min-width:1000px){
+  .hdr4-in,.hdr4-in[class]{min-height:72px}
+  .hdr4-brand img,.hdr4-brand[class] img{height:38px}
+  .hdr.hdr4 .hdr4-nav a{font-size:.86rem;letter-spacing:.01em}
+}
+.page-hero .brand-tag-hi{color:var(--gold)}
+[id]{scroll-margin-top:84px}
