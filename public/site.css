@@ -1787,3 +1787,27 @@ section[hidden]{display:none!important}
 .ft2-social a:hover{transform:translateY(-2px)}
 .ft2-social a:focus-visible{outline:2px solid var(--burg);outline-offset:3px}
 .ft2-social img{display:block;width:100%;height:100%}
+
+/* Collection cards as floating phones (real invitation screens) */
+.cm-view{padding:22px 0 30px}
+.cm-item{flex:0 0 clamp(150px,40vw,220px)}
+.cm-card{animation:cmFloat 5.6s ease-in-out infinite}
+.cm-item:nth-child(3n+2) .cm-card{animation-delay:-1.9s}
+.cm-item:nth-child(3n) .cm-card{animation-delay:-3.7s}
+@keyframes cmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.cm-phone{display:block;position:relative;aspect-ratio:390/844;padding:5px;border-radius:28px;background:linear-gradient(160deg,#FFFDF8,#EFE3CF);
+  box-shadow:0 0 0 1px rgba(183,138,66,.45),0 1px 0 #fff inset,0 24px 36px -20px rgba(74,9,25,.5),0 8px 14px -10px rgba(74,9,25,.3);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.cm-phone::before{content:"";position:absolute;z-index:2;top:11px;left:50%;width:30%;height:9px;border-radius:9px;background:rgba(20,8,12,.82);transform:translateX(-50%)}
+.cm-card .cm-phone img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:top;border-radius:23px;box-shadow:none;transition:none}
+.cm-card .cm-phone img.is-cover{object-position:center}
+.cm-card:hover img,.cm-card:focus-visible img{transform:none;box-shadow:none}
+.cm-card:hover .cm-phone,.cm-card:focus-visible .cm-phone{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(183,138,66,.6),0 32px 44px -22px rgba(74,9,25,.55)}
+.cm-card:focus-visible img{outline:none}.cm-card:focus-visible .cm-phone{outline:2px solid var(--gold);outline-offset:3px}
+.cm-arrow{top:calc(22px + clamp(150px,40vw,220px) * 2.164 / 2)}
+@media (prefers-reduced-motion:reduce){.cm-card{animation:none}}
+
+/* Tighter rhythm between homepage sections — no empty bands */
+.ex-sec{padding-bottom:clamp(24px,3vw,44px)}
+.bp-sec{padding-bottom:clamp(24px,3vw,44px)}
+.an-sec{padding:clamp(22px,3vw,40px) 0 clamp(24px,3vw,44px)}
+.fq-sec{padding-bottom:clamp(28px,4vw,56px)}

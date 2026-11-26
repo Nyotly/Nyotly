@@ -202,7 +202,8 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
   const view = sec.querySelector('.cm-view'), track = sec.querySelector('.cm-track');
   const card = (d, clone) => h('li', { class: 'cm-item', 'aria-hidden': clone ? 'true' : null },
     h('a', { class: 'cm-card', href: d.detailUrl, tabindex: clone ? '-1' : null, 'aria-label': `${d.name} — ${occasionLabel(d.occasion)} invitation` },
-      h('img', { src: `${d.cover}-400.webp`, srcset: `${d.cover}-400.webp 400w, ${d.cover}.webp 800w`, sizes: '(min-width: 900px) 260px, 44vw', alt: '', width: '400', height: '500', loading: 'lazy', decoding: 'async', draggable: 'false' }),
+      h('span', { class: 'cm-phone' }, h('img', { src: `/img/designs/${d.id}-phone-400.webp`, srcset: `/img/designs/${d.id}-phone-400.webp 400w, /img/designs/${d.id}-phone-800.webp 800w`, sizes: '(min-width: 900px) 220px, 40vw', alt: '', width: '400', height: '866', loading: 'lazy', decoding: 'async', draggable: 'false',
+        onerror: e => { const i = e.target; if (!i.dataset.fb) { i.dataset.fb = 1; i.removeAttribute('srcset'); i.src = `${d.cover}-400.webp`; i.classList.add('is-cover'); } } })),   // real phone screen; falls back to the design cover
       h('span', { class: 'cm-cap' }, h('span', { class: 'cm-name', text: d.name }), h('span', { class: 'cm-occ', text: occasionLabel(d.occasion) }))));
   track.append(...list.map(d => card(d, false)));
   const SPEED = 22;                       // px per second — deliberately slow
@@ -223,7 +224,7 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
     if (from === to) return; anim = { from, to, t0, dur }; hold = performance.now() + 2500;
   }
   function tick(now) {
-    const dt = Math.min(64, now - (last || now)); last = now;
+    const dt = Math.min(250, now - (last || now)); last = now;
     if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur); x = anim.from + (anim.to - anim.from) * ease(t); if (t === 1) anim = null; }
     else if (!drag && onScreen && !sec.matches(':hover') && !view.contains(document.activeElement) && now > hold && !reduceMotion.matches && !document.hidden) x += SPEED * dt / 1000;
     wrap(); paint(); requestAnimationFrame(tick);
