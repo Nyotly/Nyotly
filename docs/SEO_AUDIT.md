@@ -73,3 +73,37 @@ Search-volume tools are not available from this environment, so volumes are **no
 1. **GPTBot** (OpenAI model training) — allow or block? (OAI-SearchBot for ChatGPT Search will be allowed either way.)
 2. **Who operates NYOTLY** — legal/business name and city to state on About and in `Organization` data (only if you want it public).
 3. **Guides** — I will draft the 7 guides for your review; nothing is published until you approve the text.
+
+---
+
+# Implementation results (Phases 2–12) — 26 Nov 2026, verified on the live site
+
+## Before → after
+| Check | Before | After |
+|---|---|---|
+| Design (product) pages in raw HTML | generic title, no H1/canonical/price | unique title, H1, description, features, ₹ price, image, Preview + Buy links, canonical |
+| Explore / occasion pages in raw HTML | ~150 words, designs added by JS | design cards with links in HTML; wedding/birthday/housewarming have ~250 words of original content |
+| Sitemap | 164 URLs, ~140 thin/private | 23 canonical, indexable URLs; regenerated from the live catalogue on every request (cached 5 min) |
+| Private pages (`/i/`, `/preview/`, `/build`, `/manage`, `/hub`) | robots Disallow only (or nothing) | `X-Robots-Tag: noindex` (crawlable so the tag is seen) and never in the sitemap |
+| Thin pages (120+ sub-occasions, puja, baby until designs exist) | indexable | `noindex, follow`; automatically indexable once a category has live designs and content |
+| Structured data | Organization, FAQPage (home) | + WebSite (home), Product/Offer INR InStock + BreadcrumbList (designs), BreadcrumbList + ItemList (Explore), BreadcrumbList (occasions). No ratings/reviews. |
+| Redirects | 307/302 | 301 for `/index.html`, `*.html`, trailing slash, retired `?format=` |
+| 404 | blank | helpful page, status 404, noindex |
+| robots.txt | `*` only, `/i/` disallowed | explicit Googlebot, Bingbot, OAI-SearchBot, GPTBot (allowed); `/api/`, `/lab/` disallowed |
+| llms.txt | none | generated from the live catalogue: what NYOTLY is, price, how it works, support, every live design |
+| CLS (mobile lab, 4G, 4× CPU) | Explore 0.55 · design 0.75 · wedding 0.51 | Explore 0.045 · design 0.022 · wedding 0.052 |
+| LCP (same lab) | home 2.63 s · design 2.94 s · wedding 2.88 s | home 2.68 s · design 2.62 s · wedding 2.48 s · Explore 1.28 s |
+
+## Validation (live): 59/59
+All 23 sitemap URLs: 200, indexable, self-canonical, exactly one H1, unique titles and descriptions; Product JSON-LD complete with the visible ₹ price; breadcrumbs valid; 37 internal links in server HTML resolve; 8 private/thin URL types noindexed and absent from the sitemap; robots allows Googlebot, Bingbot, OAI-SearchBot and GPTBot to fetch pages, CSS, JS and images, and blocks `/api/`; llms.txt served; redirects 301; unknown pages and unknown designs 404. Existing features re-tested: Explore (21/21), names on cards (12/12), guided builder end-to-end (12/12), homepage links (41/41), Mithila edge cases (20/20).
+
+## Files
+`src/seo.ts` (new), `src/worker.ts`, `src/catalogue.ts`, `public/robots.txt`, `public/404.html` (new), `public/index.html`, `public/about.html`, `public/finder.html`, `public/js/design.js`, `public/site.css`, `public/explore.css`, `docs/SEO_AUDIT.md`, `docs/SEARCH_ENGINE_SETUP.md` (new), `docs/guides/DRAFTS.md` (new, not published). No database changes, no new libraries.
+
+## Remaining
+1. Search Console / Bing verification needs the owner (DNS TXT record) — steps in `docs/SEARCH_ENGINE_SETUP.md`.
+2. Guides: 7 drafts awaiting approval; publish as `/guides/*` with Article data once approved.
+3. Homepage LCP ~2.7 s on throttled 4G (lab) — around the 2.5 s target; the hero artwork could be lightened further without visible loss.
+4. Share images are the design covers (WebP). Most platforms accept WebP; a 1200×630 JPG per design would be safest for every app.
+5. Keyword volumes not measured (no tool access here) — confirm with Search Console data after 4–8 weeks.
+6. Puja and baby category pages stay out of search until they have real designs.
