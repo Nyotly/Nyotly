@@ -272,7 +272,7 @@ async function apiCreate(env: Env, req: Request): Promise<Response> {
   const t = await sb(env, '/rest/v1/owner_tokens', { method: 'POST', body: JSON.stringify({ invitation_id: inv.id, token_hash: await sha256Hex(token) }) });
   if (!t.ok) return err(500, 'Could not create the invitation. Please try again.');
   const origin = new URL(req.url).origin;
-  return json({ slug: inv.slug, ownerUrl: `${origin}/manage#t=${token}`, guestUrl: `${origin}/i/${inv.slug}`, name: `${a} & ${c2}`, design: config.name }, 201);
+  return json({ slug: inv.slug, ownerUrl: `${origin}/manage#t=${token}`, guestUrl: `${origin}/i/${inv.slug}`, name: [a, c2].filter(Boolean).join(" & "), design: config.name }, 201);
 }
 
 async function apiManage(env: Env, req: Request, sub: string[]): Promise<Response> {
