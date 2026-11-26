@@ -42,19 +42,6 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
 
 } // end hero envelope
 
-/* ── Featured: real, available templates only (new templates appear automatically) ── */
-const feat = document.getElementById('featured');
-designs.filter(d => d.status === 'available').forEach(d => feat.append(
-  h('article', { class: 'feat-card' },
-    h('a', { class: 'feat-img', href: d.detailUrl, 'aria-label': `View ${d.name}` },
-      h('img', { src: `${d.cover}.webp`, srcset: `${d.cover}-400.webp 400w, ${d.cover}.webp 800w`, sizes: '(min-width:900px) 360px, 80vw', alt: `${d.name} invitation design`, width: '800', height: '1000', loading: 'lazy' })),
-    h('div', { class: 'feat-body' },
-      h('p', { class: 'eyebrow', text: `${occasionLabel(d.occasion)} · ${d.style}` }),
-      h('h3', { text: d.name }),
-      h('p', { class: 'feat-sum', text: d.summary }),
-      h('p', { class: 'feat-fmt' }, h('b', { text: 'Product: ' }), productName(d.product)),
-      h('div', { class: 'cta-row' }, h('a', { class: 'btn btn-wine', href: d.detailUrl }, 'View Design'), h('a', { class: 'btn btn-outline', href: d.previewUrl }, 'Live demo ↗'))))));
-
 /* ── Occasion cards follow the catalogue's featured categories (admin-managed) ── */
 (window.requestIdleCallback || setTimeout)(async () => {
   try {
@@ -188,3 +175,116 @@ if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});
 
 /* Motion system: hero headline, ambient light and gold dust (respects reduced motion & low-end phones) */
 Motion.init(document);
+
+/* ═════════ Sections 4–9 ═════════ */
+const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = new IntersectionObserver(es => es.forEach(e => fn(e.isIntersecting, e)), opts); io.observe(el); return io; };
+
+/* 04 · The Exhibition — real published designs only; new templates appear automatically */
+(() => {
+  const sec = document.querySelector('.ex-sec'); if (!sec) return;
+  const list = designs.filter(d => d.status === 'available');
+  const ACCENT = { 'royal-burgundy-wedding-001': '#8D233D', 'temple-dawn-wedding-001': '#E07A2E', 'velvet-stage-wedding-001': '#B3122E' };
+  const idx = sec.querySelector('.ex-index'), imgs = sec.querySelector('.ex-imgs'), info = sec.querySelector('.ex-info'), stage = sec.querySelector('.ex-stage');
+  if (!list.length) { sec.hidden = true; return; }
+  const tabs = list.map((d, i) => h('li', {}, h('button', { type: 'button', role: 'tab', class: 'ex-tab', 'aria-selected': 'false', onclick: () => show(i, true), onmouseenter: () => fine && show(i, true) },
+    h('span', { class: 'ex-tn', text: String(i + 1).padStart(2, '0') }), h('span', { class: 'ex-tname', text: d.name }), h('span', { class: 'ex-tocc', text: occasionLabel(d.occasion) }))));
+  idx.append(...tabs);
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let cur = -1;
+  function show(i, user) {
+    i = (i + list.length) % list.length; if (i === cur) return; const d = list[i]; cur = i;
+    tabs.forEach((t, j) => t.firstChild.setAttribute('aria-selected', String(j === i)));
+    sec.style.setProperty('--ex-accent', ACCENT[d.id] || '#8D233D');
+    const im = h('img', { class: 'ex-img', src: `${d.cover}.webp`, srcset: `${d.cover}-400.webp 400w, ${d.cover}.webp 800w`, sizes: '(min-width: 900px) 380px, 70vw', alt: `${d.name} invitation design`, width: '800', height: '1000', loading: user ? 'eager' : 'lazy', decoding: 'async' });
+    imgs.append(im); requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add('is-on')));
+    setTimeout(() => [...imgs.children].slice(0, -1).forEach(x => x.remove()), reduceMotion.matches ? 0 : 1100);
+    info.classList.add('is-swap');
+    setTimeout(() => {
+      info.replaceChildren(
+        h('p', { class: 'ex-meta', text: `${occasionLabel(d.occasion)} · ${d.style}` }),
+        h('h3', { class: 'ex-name', text: d.name }),
+        h('p', { class: 'ex-desc', text: d.summary }),
+        d.features ? h('ul', { class: 'ex-feats' }, d.features.slice(0, 4).map(f => h('li', { text: f }))) : null,
+        h('div', { class: 'ex-btns' }, h('a', { class: 'ex-b ex-b1', href: d.previewUrl }, 'View live demo'), h('a', { class: 'ex-b ex-b2', href: d.detailUrl }, 'Explore design →')));
+      info.classList.remove('is-swap');
+    }, reduceMotion.matches || !user ? 0 : 220);
+  }
+  show(0);
+  // honest note about occasions without published designs yet
+  const catOf = key => occasionsList.find(o => o.key === key)?.category;
+  const have = new Set(list.map(d => catOf(d.occasion)));
+  const waiting = occasionsList.filter(o => !have.has(o.category)).map(o => o.label);
+  sec.querySelector('.ex-soon').textContent = waiting.length ? `New ${waiting.join(', ')} collections are being designed now.` : '';
+  // swipe + keys on the stage
+  let x0 = null;
+  stage.addEventListener('pointerdown', e => { x0 = e.clientX; stage.setPointerCapture?.(e.pointerId); });
+  stage.addEventListener('pointercancel', () => { x0 = null; });
+  stage.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1), true); });
+  stage.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1, true); } if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1, true); } });
+  if (fine) stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); stage.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); stage.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+  IO(sec, v => sec.classList.toggle('is-in', v || sec.classList.contains('is-in')), { threshold: .15 });
+})();
+
+/* 05 · The Stage — loads the REAL invitation into the phone on tap; music pauses when it scrolls away */
+(() => {
+  const btn = document.getElementById('st-open'), screen = document.getElementById('st-screen'); if (!btn || !screen) return;
+  const hint = document.getElementById('st-hint'), idle = screen.querySelector('.st-idle'); let frame = null;
+  const fit = () => { if (frame) frame.style.setProperty('--k', (screen.clientWidth / 390).toFixed(4)); };
+  btn.addEventListener('click', e => {
+    const r = btn.getBoundingClientRect(); Motion.burst(r.left + r.width / 2, r.top + r.height / 3, { count: 34 });
+    frame = h('iframe', { class: 'st-frame', src: '/i/amit-weds-janaki', title: 'Live sample invitation for Amit and Janaki', loading: 'eager' });
+    screen.append(frame); fit(); idle.classList.add('is-gone'); hint.hidden = false;
+    frame.addEventListener('load', () => { idle.remove(); try { frame.contentWindow.focus(); } catch {} }, { once: true });
+  });
+  document.getElementById('st-reset').addEventListener('click', () => { if (!frame) return; frame.remove(); frame = null; hint.hidden = true; screen.append(idle); idle.classList.remove('is-gone'); btn.focus(); });
+  addEventListener('resize', fit, { passive: true });
+  IO(screen, v => { if (!v && frame) try { frame.contentWindow.postMessage('nyotly:pause', location.origin); } catch {} }, { threshold: 0 });
+})();
+
+/* 06 · The Blueprint — gold line draws with scroll; steps reveal; typed editor; split-flap link */
+(() => {
+  const sec = document.querySelector('.bp-sec'); if (!sec) return;
+  const ink = sec.querySelector('.bp-ink'), L = ink.getTotalLength ? ink.getTotalLength() : 400;
+  ink.style.strokeDasharray = `${L}`; ink.style.strokeDashoffset = reduceMotion.matches ? '0' : `${L}`;
+  if (!reduceMotion.matches) {
+    let raf = 0; const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+      const r = sec.querySelector('.bp').getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .7 - r.top) / r.height));
+      ink.style.strokeDashoffset = String(L * (1 - p)); }); };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
+  sec.querySelectorAll('.bp-step').forEach(st => IO(st, v => { if (!v || st.classList.contains('is-in')) return; st.classList.add('is-in');
+    if (st.dataset.step === '2') { const t = st.querySelector('.ed-m-type'), full = t.dataset.type; if (reduceMotion.matches) { t.textContent = full; return; } let i = 0; const tick = () => { t.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(tick, 70); }; setTimeout(tick, 500); }
+    if (st.dataset.step === '3') Motion.flap(document.getElementById('bp-flap'), 'AMIT-WEDS-JANAKI');
+  }, { threshold: .35 }));
+  const copy = document.getElementById('bp-copy');
+  copy?.addEventListener('click', async () => { const url = `${location.origin}/i/amit-weds-janaki`; try { await navigator.clipboard.writeText(url); copy.textContent = 'Copied ✓ — paste it anywhere'; } catch { copy.textContent = url; } setTimeout(() => { copy.textContent = 'Copy the demo link'; }, 3000); });
+})();
+
+/* 07 · The Anatomy — hovering/tapping a feature brings its screen forward */
+(() => {
+  const fan = document.getElementById('an-fan'); if (!fan) return;
+  const shots = [...fan.querySelectorAll('.an-shot')], items = [...document.querySelectorAll('.an-item')];
+  const front = k => { shots.forEach(s => s.classList.toggle('is-front', s.dataset.shot === k)); items.forEach(i => i.classList.toggle('is-on', i.dataset.shot === k)); };
+  items.forEach(i => { i.addEventListener('mouseenter', () => front(i.dataset.shot)); i.addEventListener('focus', () => front(i.dataset.shot)); i.addEventListener('click', () => front(i.dataset.shot)); });
+  IO(document.querySelector('.an-sec'), v => v && document.querySelector('.an-sec').classList.add('is-in'), { threshold: .2 });
+})();
+
+/* 08 · FAQ — one open at a time; gold indicator glides to the open question */
+(() => {
+  const list = document.getElementById('fq-list'); if (!list) return;
+  const ind = list.querySelector('.fq-ind'), items = [...list.querySelectorAll('.fq')];
+  const place = () => { const o = items.find(d => d.open); if (!o) { ind.style.opacity = '0'; return; } ind.style.opacity = '1'; ind.style.transform = `translateY(${o.offsetTop}px)`; ind.style.height = `${o.offsetHeight}px`; };
+  items.forEach(d => d.addEventListener('toggle', () => { if (d.open) items.forEach(x => { if (x !== d) x.open = false; }); requestAnimationFrame(place); }));
+  addEventListener('resize', place, { passive: true }); place();
+})();
+
+/* 09 · The Seal — the seal stamps down with a burst of gold when the scene comes into view */
+(() => {
+  const sec = document.querySelector('.fin-sec'); if (!sec) return;
+  IO(sec, v => { if (!v || sec.classList.contains('is-in')) return; sec.classList.add('is-in');
+    setTimeout(() => { const s = sec.querySelector('.fin-seal').getBoundingClientRect(); if (s.width) Motion.burst(s.left + s.width / 2, s.top + s.height / 2, { count: 44 }); }, reduceMotion.matches ? 0 : 900);
+  }, { threshold: .35 });
+})();
+
+/* Per-section motion identities (presets from the shared Motion system) */
+document.querySelectorAll('[data-motion-preset]').forEach(s => Motion.applyPreset(s, s.dataset.motionPreset));

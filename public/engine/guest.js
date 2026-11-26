@@ -90,6 +90,8 @@ async function main() {
   if (!skipEnvelope) await opening({ config, music, names: [c.partnerA, c.partnerB], dateText: when ? longDate(when) : '' });
   document.dispatchEvent(new CustomEvent('nyotly:opened'));
   mountMusicControls(music);
+  // when shown inside the NYOTLY homepage demo, the page can pause the music when the visitor scrolls away
+  addEventListener('message', e => { if (e.origin === location.origin && e.data === 'nyotly:pause' && music.state === 'playing') music.pause(); });
   view.el.querySelector('.cover-names')?.setAttribute('tabindex', '-1');
   view.el.querySelector('.cover-names')?.focus({ preventScroll: true });
 }
