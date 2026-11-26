@@ -1,5 +1,6 @@
 // Occasion catalogue: read from Supabase (server key), assembled once and cached at the edge.
 import type { Env } from './worker';
+import { liveDesigns, OCCASION_CONTENT, SITE } from './seo';
 
 export interface Cat { slug: string; name: string; description: string | null; icon: string | null; image: string | null; parent: string | null; sort: number; featured: boolean }
 export interface Occ { slug: string; name: string; description: string | null; kind: string; primary: string | null; categories: string[]; aliases: string[]; traditions: string[]; supportsAge: boolean; sort: number }
@@ -105,11 +106,11 @@ export function siteData(c: Catalogue) {
 /** Legacy ?format= keys used by older links → product ids. */
 export const FORMAT_TO_PRODUCT: Record<string, string> = { website: 'interactive-website', card: 'digital-card', video: 'video', print: 'print' };
 
+/** Only canonical, indexable public pages: main pages, live design pages, occasion categories that have live designs. */
 export function sitemapXml(c: Catalogue): string {
-  const urls = ['', 'invitations', 'occasions', 'finder', 'pricing', 'about', 'help', 'contact', 'terms', 'privacy', 'refund-policy', 'delivery-policy', 'hub'].map(u => `https://nyotly.com/${u}`);
-  for (const t of c.templates) if (t.status === 'published') urls.push(`https://nyotly.com/invitations/${t.id}`, `https://nyotly.com/preview/${t.id}`);
-  for (const cat of c.categories) urls.push(`https://nyotly.com/occasions/${cat.slug}`);
-  for (const o of c.occasions) urls.push(`https://nyotly.com/occasions/${o.primary && o.categories.includes(o.primary) ? o.primary : o.categories[0]}/${o.slug}`);
-  for (const t of c.traditions) urls.push(`https://nyotly.com/occasions/wedding/${t.slug}`);
+  const ds = liveDesigns(c);
+  const urls = ['', 'invitations', 'occasions', 'finder', 'pricing', 'about', 'help', 'contact', 'terms', 'privacy', 'refund-policy', 'delivery-policy'].map(u => `${SITE}/${u}`.replace(/\/$/, '/'));
+  for (const d of ds) urls.push(d.url);
+  for (const k of new Set(ds.map(d => d.category))) if (OCCASION_CONTENT[k]) urls.push(`${SITE}/occasions/${k}`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(urls)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 }

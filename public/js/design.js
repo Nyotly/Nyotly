@@ -8,7 +8,7 @@ const d = getDesign(id);
 const root = document.getElementById('detail');
 if (!d) {
   document.title = 'Design not found · NYOTLY';
-  root.append(h('div', { class: 'empty' }, h('h2', { text: 'We couldn’t find that design' }), h('p', { text: 'It may have moved. Browse all our designs instead.' }), h('a', { class: 'btn btn-wine', href: '/invitations' }, 'Browse designs')));
+  root.replaceChildren(h('div', { class: 'empty' }, h('h2', { text: 'We couldn’t find that design' }), h('p', { text: 'It may have moved. Browse all our designs instead.' }), h('a', { class: 'btn btn-wine', href: '/invitations' }, 'Browse designs')));
 } else {
   recent.add(d.id);
   document.title = `${d.name} — ${occasionLabel(d.occasion)} Invitation · NYOTLY`;
@@ -17,7 +17,7 @@ if (!d) {
   const fav = h('button', { type: 'button', class: 'btn btn-outline', 'aria-pressed': String(favourites.has(d.id)) }, icon(HEART), h('span', { text: favourites.has(d.id) ? 'Saved' : 'Save' }));
   fav.addEventListener('click', () => { const on = favourites.toggle(d.id); fav.setAttribute('aria-pressed', String(on)); fav.querySelector('span').textContent = on ? 'Saved' : 'Save'; toast(on ? 'Saved to favourites' : 'Removed from favourites'); });
   const available = d.status === 'available';
-  root.append(h('div', { class: 'detail' },
+  root.replaceChildren(h('div', { class: 'detail' },
     h('div', { class: 'detail-media' }, h('img', { src: `${d.cover}.webp`, alt: `${d.name} invitation design`, width: '800', height: '1000', fetchpriority: 'high' })),
     h('div', { class: 'detail-copy' },
       h('p', { class: 'meta', text: `${occasionLabel(d.occasion)} · ${d.style}${available ? '' : ' · Planned design'}` }),

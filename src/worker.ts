@@ -4,12 +4,16 @@
 import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
 import { getCatalogue, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
+import { liveDesigns, designMeta, designHTML, designLD, cardHTML, OCCASION_CONTENT, llmsTxt, graph, ORG, WEBSITE, breadcrumbs, esc, SITE } from './seo';
 
 export interface Env {
   ASSETS: Fetcher;
   SUPABASE_URL: string;
   SUPABASE_SECRET_KEY: string;
   RATE_SALT: string;
+  GOOGLE_SITE_VERIFICATION?: string;   // Search Console HTML-tag token (optional, set as a plain var)
+  BING_SITE_VERIFICATION?: string;     // Bing Webmaster msvalidate.01 token (optional)
+  INDEXNOW_KEY?: string;               // IndexNow key (optional); served at /<key>.txt
 }
 
 type Json = Record<string, unknown>;
@@ -448,10 +452,53 @@ async function withPartials(env: Env, req: Request, res: Response): Promise<Resp
   for (const tag of Object.keys(PARTIALS)) rw = rw.on(tag, { element(e) { e.replace(html[tag], { html: true }); } });
   rw = rw.on('[data-product]', { element(e) { const p = e.getAttribute('data-product') || ''; if (!active!.has(p)) e.remove(); } });
   if (data) rw = rw.on('head', { element(e) { e.append(`<script type="application/json" id="nyotly-site-data">${data}</script>`, { html: true }); } });
+  const verify = [env.GOOGLE_SITE_VERIFICATION && `<meta name="google-site-verification" content="${escAttr(env.GOOGLE_SITE_VERIFICATION)}">`, env.BING_SITE_VERIFICATION && `<meta name="msvalidate.01" content="${escAttr(env.BING_SITE_VERIFICATION)}">`].filter(Boolean).join('');
+  if (verify && new URL(req.url).pathname === '/') rw = rw.on('head', { element(e) { e.append(verify, { html: true }); } });
   return rw.transform(res);
 }
 
 const escAttr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+/* ───────── server-rendered SEO pages ───────── */
+function metaRewriter(m: { title: string; description: string; canonical: string; image?: string }) {
+  return new HTMLRewriter()
+    .on('title', { element(e) { e.setInnerContent(m.title); } })
+    .on('meta[name="description"]', { element(e) { e.setAttribute('content', m.description); } })
+    .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', m.title); } })
+    .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', m.description); } })
+    .on('meta[property="og:url"]', { element(e) { e.setAttribute('content', m.canonical); } })
+    .on('meta[property="og:image"]', { element(e) { if (m.image) e.setAttribute('content', m.image); } })
+    .on('link[rel="canonical"]', { element(e) { e.setAttribute('href', m.canonical); } })
+    .on('head', { element(e) { e.append(`<link rel="canonical" href="${escAttr(m.canonical)}" data-ssr>`, { html: true }); } });
+}
+/** Removes a duplicate canonical when the static page already had one (we append ours, then drop the extra). */
+const dedupeCanonical = (res: Response) => { let seen = false; return new HTMLRewriter().on('link[rel="canonical"]', { element(e) { if (seen) e.remove(); seen = true; } }).transform(res); };
+
+async function designPage(env: Env, req: Request, ctx: ExecutionContext, id: string): Promise<Response> {
+  const d = env.SUPABASE_SECRET_KEY ? liveDesigns(await getCatalogue(env, ctx)).find(x => x.id === id) : null;
+  const page = await withPartials(env, req, await servePage(env, req, 'design'));
+  if (!d) { const nf = await withPartials(env, req, await servePage(env, req, '404')); return new Response(nf.body, { status: 404, headers: nf.headers }); }
+  const m = designMeta(d);
+  const out = dedupeCanonical(metaRewriter(m)
+    .on('section#detail', { element(e) { e.setInnerContent(designHTML(d), { html: true }); } })
+    .on('nav.crumbs', { element(e) { e.append(`<span aria-hidden="true">/</span><a href="/occasions/${esc(d.category)}">${esc(d.occasionLabel)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(d.name)}</span>`, { html: true }); } })
+    .on('head', { element(e) { e.append(designLD(d) + `<meta property="og:image:alt" content="${escAttr(d.name + ' invitation design')}">`, { html: true }); } })
+    .transform(page));
+  const r = new Response(out.body, out); r.headers.set('Cache-Control', 'public, max-age=60'); return r;
+}
+
+async function invitationsPage(env: Env, req: Request, ctx: ExecutionContext): Promise<Response> {
+  const ds = liveDesigns(await getCatalogue(env, ctx));
+  const page = await withPartials(env, req, await env.ASSETS.fetch(new Request(new URL('/invitations', req.url).toString(), { headers: req.headers })));
+  const occs = [...new Set(ds.map(d => d.occasionLabel))];
+  const m = { title: 'Digital Invitation Designs for Weddings, Birthdays & Griha Pravesh · NYOTLY', description: `Browse ${ds.length} interactive invitation website designs for ${occs.join(', ').toLowerCase()}. Preview any design free; ₹${ds[0]?.price || 499} per invitation.`, canonical: `${SITE}/invitations` };
+  const out = dedupeCanonical(metaRewriter(m)
+    .on('#grid', { element(e) { e.setInnerContent(ds.map(cardHTML).join(''), { html: true }); } })
+    .on('#count', { element(e) { e.setInnerContent(`${ds.length} live designs`); } })
+    .on('head', { element(e) { e.append(graph(ORG, breadcrumbs([['Home', '/'], ['Invitations', '/invitations']]), { '@type': 'ItemList', name: 'NYOTLY invitation designs', itemListElement: ds.map((d, i) => ({ '@type': 'ListItem', position: i + 1, url: d.url, name: d.name })) }), { html: true }); } })
+    .transform(page));
+  const r = new Response(out.body, out); r.headers.set('Cache-Control', 'public, max-age=60'); return r;
+}
+
 async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, parts: string[]): Promise<Response> {
   const cat = await getCatalogue(env, ctx);
   const route = resolve(cat, parts.map(p => p.toLowerCase()));
@@ -467,8 +514,28 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
     .on('h1#occ-h1', { element(e) { e.setInnerContent(meta.h1); } })
     .on('main#main', { element(e) { e.before(`<script type="application/json" id="catalogue-data">${payload}</script>`, { html: true }); } })
     .transform(page);
-  const res = new Response(out.body, { status: route.kind === 'missing' ? 404 : 200, headers: out.headers });
+  // Landing content only where there is something real to show: a top category with live designs.
+  const ds = liveDesigns(cat);
+  const top = route.kind === 'category' && !(route as any).cat.parent ? (route as any).cat.slug as string : null;
+  const mine = top ? ds.filter(d => d.category === top) : [];
+  const content = top && mine.length ? OCCASION_CONTENT[top] : null;
+  const indexable = route.kind === 'index' || !!content;
+  let rw = new HTMLRewriter();
+  if (content) {
+    rw = rw.on('title', { element(e) { e.setInnerContent(content.title); } })
+      .on('meta[name="description"]', { element(e) { e.setAttribute('content', content.description); } })
+      .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', content.title); } })
+      .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', content.description); } })
+      .on('meta[property="og:image"]', { element(e) { e.setAttribute('content', `${SITE}${mine[0].cover}.webp`); } })
+      .on('h1#occ-h1', { element(e) { e.setInnerContent(content.h1); } })
+      .on('section#occ-app', { element(e) {
+        e.setInnerContent(`<section class="occ-block"><h2 class="occ-h2">Invitation designs</h2><div class="grid-cards occ-ssr">${mine.map(cardHTML).join('')}</div></section>`, { html: true });
+        e.after(`<section class="wrap occ-seo prose">${content.body}<p class="occ-seo-links">See also: <a href="/invitations">all designs</a> · <a href="/pricing">pricing</a> · <a href="/help">how it works &amp; FAQs</a></p></section>`, { html: true }); } })
+      .on('head', { element(e) { e.append(graph(ORG, breadcrumbs([['Home', '/'], ['Occasions', '/occasions'], [content.h1, meta.canonical]])), { html: true }); } });
+  }
+  const res = new Response(rw.transform(new Response(out.body, out)).body, { status: route.kind === 'missing' ? 404 : 200, headers: out.headers });
   res.headers.set('Cache-Control', 'public, max-age=60');
+  if (!indexable) res.headers.set('X-Robots-Tag', 'noindex, follow');   // thin pages stay crawlable for links but out of search until they have designs and content
   return res;
 }
 
@@ -480,7 +547,11 @@ export default {
       url.hostname = 'nyotly.com'; url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }
+    // One URL per page: no trailing slash, no .html (permanent redirects)
+    if (url.pathname.length > 1 && url.pathname.endsWith('/')) { url.pathname = url.pathname.replace(/\/+$/, '') || '/'; return Response.redirect(url.toString(), 301); }
+    if (/\.html$/.test(url.pathname) && !url.pathname.startsWith('/lab/')) { url.pathname = url.pathname === '/index.html' ? '/' : url.pathname.replace(/\.html$/, ''); return Response.redirect(url.toString(), 301); }
     const parts = url.pathname.split('/').filter(Boolean);
+    if (env.INDEXNOW_KEY && url.pathname === `/${env.INDEXNOW_KEY}.txt`) return new Response(env.INDEXNOW_KEY, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     try {
       if (parts[0] === 'api') {
         if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY) return err(503, 'Service is being configured. Please try again soon.');
@@ -492,14 +563,17 @@ export default {
       }
       if (parts[0] === 'media' && parts[1] && req.method === 'GET') return await publicMedia(env, req, parts[1]);
       if (parts[0] === 'i' && parts[1] && SLUG_REDIRECTS[parts[1].toLowerCase()]) return Response.redirect(`${url.origin}/i/${SLUG_REDIRECTS[parts[1].toLowerCase()]}${url.search}`, 301);
-      if (parts[0] === 'i' && parts[1] && parts.length === 2) return await guestPage(env, req, parts[1].toLowerCase());
-      if (parts[0] === 'preview' && parts[1] && parts.length === 2) return await servePage(env, req, 'invite', FRAMEABLE);
+      if (parts[0] === 'i' && parts[1] && parts.length === 2) return withHeaders(await guestPage(env, req, parts[1].toLowerCase()), { 'X-Robots-Tag': 'noindex, nofollow, noimageindex' });
+      if (parts[0] === 'preview' && parts[1] && parts.length === 2) return await servePage(env, req, 'invite', { ...FRAMEABLE, 'X-Robots-Tag': 'noindex, follow' });
       if (parts[0] === 'invitations' && parts.length === 1 && url.searchParams.has('format') && env.SUPABASE_SECRET_KEY) {
         const pid = FORMAT_TO_PRODUCT[url.searchParams.get('format') || ''];
         const c = await getCatalogue(env, ctx);
-        if (!pid || !c.products.some(p => p.id === pid && p.status === 'active')) { url.searchParams.delete('format'); return Response.redirect(url.toString(), 302); }
+        if (!pid || !c.products.some(p => p.id === pid && p.status === 'active')) { url.searchParams.delete('format'); return Response.redirect(url.toString(), 301); }
       }
-      if (parts[0] === 'invitations' && parts[1] && parts.length === 2) return await withPartials(env, req, await servePage(env, req, 'design'));
+      if (parts[0] === 'invitations' && parts[1] && parts.length === 2) return await designPage(env, req, ctx, parts[1].toLowerCase());
+      if (parts[0] === 'invitations' && parts.length === 1 && env.SUPABASE_SECRET_KEY) return await invitationsPage(env, req, ctx);
+      if (url.pathname === '/llms.txt' && env.SUPABASE_SECRET_KEY) return withHeaders(new Response(llmsTxt(await getCatalogue(env, ctx)), { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' } }));
+      if (['build', 'manage', 'hub'].includes(parts[0] || '') && parts.length === 1) return withHeaders(await withPartials(env, req, await env.ASSETS.fetch(req)), { 'X-Robots-Tag': 'noindex, nofollow' });
       if (parts[0] === 'partials') return err(404, 'Not found');
       if (parts[0] === 'occasions' && env.SUPABASE_SECRET_KEY) return await occasionsPage(env, req, ctx, parts.slice(1));
       if (parts[0] === 'admin' && parts.length === 1) return withHeaders(await servePage(env, req, 'admin'), { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' });
@@ -508,6 +582,11 @@ export default {
       console.error('request failed', (e as Error).message); // never log tokens, bodies or personal data
       return err(500, 'Something went wrong. Please try again.');
     }
-    return withPartials(env, req, await env.ASSETS.fetch(req));
+    const res = await env.ASSETS.fetch(req);
+    if (res.status === 404 && req.method === 'GET' && !/\.[a-z0-9]{2,5}$/i.test(url.pathname)) {   // a helpful page, still status 404
+      const page = await withPartials(env, req, await servePage(env, req, '404'));
+      return new Response(page.body, { status: 404, headers: page.headers });
+    }
+    return withPartials(env, req, res);
   }
 } satisfies ExportedHandler<Env>;

@@ -1,0 +1,138 @@
+// NYOTLY SEO: server-rendered content for crawlers (and a faster, stable first paint for people), structured data, llms.txt.
+// Everything here is generated from the live catalogue (database: what is published) + the design definitions (code).
+// Facts only: real names, real prices (INR), real features. No reviews, ratings or claims are generated.
+import { getTemplate } from '../public/engine/templates/registry.js';
+import type { Catalogue } from './catalogue';
+
+export const SITE = 'https://nyotly.com';
+const LABEL: Record<string, string> = { wedding: 'Wedding', birthday: 'Birthday', housewarming: 'Housewarming', puja: 'Puja & Ceremonies', 'baby-shower': 'Baby Celebration' };
+const CATEGORY_OF: Record<string, string> = { wedding: 'wedding', birthday: 'birthday', housewarming: 'housewarming', puja: 'puja', 'baby-shower': 'baby' };
+export const esc = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const ld = (o: unknown) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+
+export interface Design { id: string; name: string; occasion: string; category: string; occasionLabel: string; style: string; summary: string; features: string[]; price: number; cover: string; phone: string; url: string; previewUrl: string; buyUrl: string }
+
+/** Published designs of an active product that exist in code, in admin order. */
+export function liveDesigns(c: Catalogue): Design[] {
+  const active = new Set(c.products.filter(p => p.status === 'active').map(p => p.id));
+  return c.templates.filter(t => t.status === 'published' && active.has(t.product)).sort((a, b) => a.sort - b.sort).map(t => {
+    const cfg = getTemplate(t.id) as any; if (!cfg) return null;
+    const k = cfg.catalogue || {};
+    return { id: t.id, name: cfg.name, occasion: cfg.occasion, category: CATEGORY_OF[cfg.occasion] || cfg.occasion, occasionLabel: LABEL[cfg.occasion] || 'Celebration', style: k.style || '',
+      summary: k.summary || '', features: k.features || [], price: k.price || 499, cover: k.cover, phone: `/img/designs/${t.id}-phone`,
+      url: `${SITE}/invitations/${t.id}`, previewUrl: `/preview/${t.id}`, buyUrl: `/build#new=${t.id}` } as Design;
+  }).filter(Boolean) as Design[];
+}
+
+/* ───────── shared structured data ───────── */
+export const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'NYOTLY', url: SITE, logo: `${SITE}/icon-512.png`, slogan: 'Where Invitations Become Celebrations.',
+  email: 'support@nyotly.com', contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@nyotly.com', availableLanguage: ['English', 'Hindi'], areaServed: 'IN' },
+  sameAs: ['https://www.instagram.com/nyotly/'] };
+export const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'NYOTLY', url: SITE, inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#org` } };
+export const breadcrumbs = (items: [string, string][]) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url.startsWith('http') ? url : SITE + url })) });
+export const graph = (...nodes: unknown[]) => ld({ '@context': 'https://schema.org', '@graph': nodes });
+
+/* ───────── design (product) page ───────── */
+export function designMeta(d: Design) {
+  const title = `${d.name} — ${d.occasionLabel} Invitation Website · ₹${d.price} · NYOTLY`;
+  const description = `${d.summary} ${d.style ? d.style + ' style. ' : ''}Personalise it, preview it free, and share one link with your guests. ₹${d.price} per invitation.`.replace(/\s+/g, ' ').trim().slice(0, 300);
+  return { title, description, canonical: d.url, image: `${SITE}${d.cover}.webp` };
+}
+export function designHTML(d: Design): string {
+  return `<div class="detail">
+  <div class="detail-media"><img src="${esc(d.cover)}.webp" alt="${esc(`${d.name} — ${d.occasionLabel.toLowerCase()} invitation design`)}" width="800" height="1000" fetchpriority="high"></div>
+  <div class="detail-copy">
+    <p class="meta">${esc(d.occasionLabel)} · ${esc(d.style)}</p>
+    <h1>${esc(d.name)}</h1>
+    <p class="summary">${esc(d.summary)}</p>
+    ${d.features.length ? `<ul class="feat-list">${d.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+    <p class="dcard-meta">Interactive Invitation Website</p>
+    <p class="detail-price"><b>₹${d.price}</b> per invitation · inclusive of applicable taxes · <a href="/pricing">what’s included</a></p>
+    <div class="cta-row"><a class="btn btn-wine" href="${esc(d.buyUrl)}">Buy ₹${d.price}</a><a class="btn btn-outline" href="${esc(d.previewUrl)}">Preview</a></div>
+    <div class="notice"><b>Free to create and edit. </b>Make your invitation now and preview it as much as you like. Pay ₹${d.price} only when you publish it for your guests.</div>
+  </div>
+</div>`;
+}
+export function designLD(d: Design) {
+  const crumbs = breadcrumbs([['Home', '/'], ['Invitations', '/invitations'], [d.occasionLabel, `/occasions/${d.category}`], [d.name, d.url]]);
+  const product = { '@type': 'Product', '@id': `${d.url}#product`, name: `${d.name} — ${d.occasionLabel} Invitation Website`, description: d.summary, image: [`${SITE}${d.cover}.webp`, `${SITE}${d.phone}-800.webp`],
+    brand: { '@type': 'Brand', name: 'NYOTLY' }, category: `${d.occasionLabel} invitation`, sku: d.id, url: d.url,
+    offers: { '@type': 'Offer', url: d.url, price: String(d.price), priceCurrency: 'INR', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@id': `${SITE}/#org` } } };
+  return graph(ORG, crumbs, product);
+}
+
+/* ───────── design card (Explore grid, occasion pages) ───────── */
+export function cardHTML(d: Design): string {
+  return `<article class="dcard dcard-phone" data-id="${esc(d.id)}"><div class="dcard-img"><a class="dcard-ph" href="${esc(d.previewUrl)}" tabindex="-1" aria-hidden="true"><span class="cm-phone dcard-screen"><img src="${esc(d.phone)}-400.webp" alt="${esc(`${d.name} — ${d.occasionLabel} invitation design`)}" width="400" height="866" loading="lazy" decoding="async"></span></a></div>
+<div class="dcard-body"><h3><a href="/invitations/${esc(d.id)}">${esc(d.name)}</a></h3><p class="dcard-meta">${esc(d.occasionLabel)} · ${esc(d.style)}</p>
+<div class="dcard-actions"><a class="btn btn-outline" href="${esc(d.previewUrl)}">Preview</a><a class="btn btn-wine" href="${esc(d.buyUrl)}">Buy ₹${d.price}</a></div></div></article>`;
+}
+
+/* ───────── occasion landing pages: original content for categories that have live designs ───────── */
+const COMMON = (occ: string) => `<h3>Everything in one link</h3><p>Every NYOTLY ${occ} invitation is a small website made for one celebration. Guests open it on their phone, see the date, the programme, the venue with one-tap Google Maps directions and a live countdown, add each function to their calendar, and reply through RSVP — you see every response and the headcount.</p>`;
+export const OCCASION_CONTENT: Record<string, { title: string; description: string; h1: string; body: string }> = {
+  wedding: {
+    title: 'Digital Wedding Invitation Website · Indian Designs with RSVP & Music · NYOTLY',
+    description: 'Create a digital wedding invitation website for your Indian wedding: Haldi to Reception on one link, RSVP, Google Maps, countdown and music. Preview free, ₹499 per invitation.',
+    h1: 'Digital Wedding Invitations',
+    body: `<h2>A wedding invitation your guests can open, explore and reply to</h2>
+<p>A NYOTLY wedding invitation is an interactive website for your wedding. It opens with an animated envelope, carved temple doors or a stage curtain, then walks guests through your names, the wedding date and every function — Tilak, Haldi, Mehendi, Sangeet, Vivah, Reception or any ceremony your family follows.</p>
+${COMMON('wedding')}
+<h3>Made for Indian weddings</h3>
+<ul><li>Any number of functions, each with its own date, time, venue, dress code and countdown</li><li>Names in English, Hindi or any script, and blessings such as ॥ श्री गणेशाय नमः ॥</li><li>Family details, your story, ancestral village, gotra and mool if you wish to include them</li><li>Photo gallery, background music that plays only when a guest taps, and an RSVP that can ask about functions, food preferences and travel</li></ul>
+<h3>How it works</h3>
+<ol><li>Choose a design and press Buy — a guided builder asks for your names, dates, functions and venues, one step at a time.</li><li>Preview the real invitation as often as you like. Creating and editing is free.</li><li>Publish for ₹499 and share one link on WhatsApp, SMS or email. You can keep editing after publishing.</li></ol>`
+  },
+  birthday: {
+    title: 'Digital Birthday Invitation Website · Online Birthday Invitation Maker · NYOTLY',
+    description: 'Make an online birthday invitation website with the party programme, venue map, countdown and RSVP — shared as one link. Preview free, ₹499 per invitation.',
+    h1: 'Digital Birthday Invitations',
+    body: `<h2>A birthday invitation that feels like the party has already started</h2>
+<p>A NYOTLY birthday invitation is a small website for one celebration — a first birthday, a milestone like 30 or 60, or a surprise dinner. It opens with an animation, shows the birthday star’s name, the date and time, and the plan for the evening.</p>
+${COMMON('birthday')}
+<h3>What you can add</h3>
+<ul><li>The programme — welcome drinks, cake cutting, dinner, games — with times</li><li>Venue with Google Maps, parking and dress code</li><li>Photos, a message from the hosts, and music guests can play</li><li>RSVP with guest count and food preferences</li></ul>
+<h3>How it works</h3>
+<ol><li>Choose a birthday design and press Buy; the builder asks for the name, date and venue step by step.</li><li>Preview free while you edit.</li><li>Publish for ₹499 and share the link on WhatsApp.</li></ol>`
+  },
+  housewarming: {
+    title: 'Griha Pravesh & Housewarming Invitation Online · Digital Invitation Website · NYOTLY',
+    description: 'Create a Griha Pravesh or housewarming invitation online with the puja muhurat, programme, new-home address on Google Maps and RSVP. Preview free, ₹499 per invitation.',
+    h1: 'Griha Pravesh & Housewarming Invitations',
+    body: `<h2>Invite family to bless your new home</h2>
+<p>A NYOTLY housewarming invitation is an interactive website for your Griha Pravesh or housewarming. It carries the family name, the puja date and muhurat, and the programme of the day — Ganesh puja, kalash sthapana, havan, prasad and lunch.</p>
+${COMMON('housewarming')}
+<h3>Useful for a new home</h3>
+<ul><li>The new address with Google Maps, landmark and parking — so guests find a home they have never visited</li><li>Blessing lines in Hindi, such as ॥ श्री गणेशाय नमः ॥</li><li>Timings for each part of the puja, plus food notes such as a satvik lunch</li><li>RSVP with headcount</li></ul>
+<h3>How it works</h3>
+<ol><li>Choose a housewarming design and press Buy; the builder asks for the family name, muhurat and address.</li><li>Preview free while you edit.</li><li>Publish for ₹499 and share one link.</li></ol>`
+  }
+};
+
+/* ───────── llms.txt (a plain-language summary for AI tools; the pages remain the source of truth) ───────── */
+export function llmsTxt(c: Catalogue): string {
+  const ds = liveDesigns(c);
+  return `# NYOTLY
+
+> NYOTLY (nyotly.com) makes interactive digital invitation websites for Indian celebrations. Each invitation is a personal web page shared as one link (for example on WhatsApp), with an animated opening, event schedule, venue maps, countdown, photo gallery, music that plays only when a guest taps, and RSVP.
+
+## Facts
+- Product: Interactive Invitation Website. Price: ₹${ds[0]?.price || 499} per invitation (INR, inclusive of applicable taxes). Creating, editing and previewing are free; payment is needed only to publish.
+- Occasions with live designs: ${[...new Set(ds.map(d => d.occasionLabel))].join(', ')}.
+- How it works: choose a design → a guided builder asks for names, dates, functions and venues step by step → preview → publish and share one link. Owners can keep editing after publishing; no account is needed (a private editing link is used).
+- After purchase: a published invitation link for guests and a private link for the owner to edit and see RSVP responses.
+- Support: support@nyotly.com · WhatsApp +91 70707 28989.
+
+## Designs
+${ds.map(d => `- [${d.name}](${d.url}): ${d.occasionLabel}, ${d.style}. ${d.summary} ₹${d.price}.`).join('\n')}
+
+## Pages
+- [All designs](${SITE}/invitations)
+${[...new Set(ds.map(d => d.category))].filter(k => OCCASION_CONTENT[k]).map(k => `- [${OCCASION_CONTENT[k].h1}](${SITE}/occasions/${k})`).join('\n')}
+- [Pricing](${SITE}/pricing)
+- [How it works & FAQs](${SITE}/help)
+- [About NYOTLY](${SITE}/about)
+- [Contact](${SITE}/contact)
+- [Terms](${SITE}/terms) · [Privacy](${SITE}/privacy) · [Refunds](${SITE}/refund-policy) · [Delivery](${SITE}/delivery-policy)
+`;
+}

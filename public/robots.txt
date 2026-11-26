@@ -1,6 +1,29 @@
-User-agent: *
-Disallow: /manage
+# NYOTLY — crawl rules. Private invitation, preview and editing pages are kept out of search with "noindex" headers
+# (they must stay crawlable for search engines to see that). Internal endpoints are disallowed.
+
+User-agent: Googlebot
+Allow: /
 Disallow: /api/
-Disallow: /i/
 Disallow: /lab/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /lab/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /lab/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /lab/
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /lab/
+
 Sitemap: https://nyotly.com/sitemap.xml

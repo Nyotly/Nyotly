@@ -1873,3 +1873,12 @@ section[hidden]{display:none!important}
 .dcard-screen.is-live iframe{opacity:1}.dcard-screen.is-live img{opacity:0}
 .dcard-screen{clip-path:inset(0 round 28px)}
 .dcard-screen iframe{border-radius:0;clip-path:inset(0 round 23px)}
+
+/* Occasion landing pages: original guide content below the designs */
+.occ-seo{padding-top:clamp(28px,5vw,56px);padding-bottom:clamp(28px,5vw,56px);max-width:760px}
+.occ-seo h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,6vw,2.4rem);color:var(--burg);line-height:1.15}
+.occ-seo h3{margin-top:1.4em}
+.occ-seo ol{list-style:decimal;padding-left:1.4em}.occ-seo ul{list-style:disc;padding-left:1.3em}
+.occ-seo li{margin:.35em 0}
+.about-facts{padding-bottom:48px}.about-facts dt{font-weight:700;margin-top:1em;color:var(--burg)}.about-facts dd{margin:.2em 0 0}
+.nf-links{list-style:none;padding:0;display:grid;gap:8px;margin:18px 0}
