@@ -86,14 +86,17 @@ async function main() {
 
   const skipEnvelope = new URLSearchParams(location.search).has('open');
   // Story layout: scroll-driven scenes (loaded lazily; reduced motion keeps static backdrops)
-  if (config.layout === 'story' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // ?still (used by the 'your names' thumbnails): no scroll-driven story, so the cover is always what shows first
+  const still = mode === 'preview' && new URLSearchParams(location.search).has('still');
+  if (still) view.el.querySelector('.demo-badge')?.remove();
+  if (config.layout === 'story' && !still && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('story-js');
     import('/js/dist/story.js').then(m => m.playStory(view.el, config)).catch(() => document.documentElement.classList.remove('story-js'));
   }
   const opening = { door: mountDoor, glitter: mountGlitter, envelope: mountEnvelope }[config.opening?.type || 'envelope'] || mountEnvelope;
   if (!skipEnvelope) await opening({ config, music, names: [c.partnerA, c.partnerB], dateText: when ? longDate(when) : '' });
   document.dispatchEvent(new CustomEvent('nyotly:opened'));
-  mountMusicControls(music);
+  if (!still) mountMusicControls(music);
   // when shown inside the NYOTLY homepage demo, the page can pause the music when the visitor scrolls away
   addEventListener('message', e => { if (e.origin === location.origin && e.data === 'nyotly:pause' && music.state === 'playing') music.pause(); });
   if (mode === 'preview') addEventListener('message', e => {

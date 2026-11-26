@@ -132,8 +132,8 @@ function viewTradition(t) {
 function namesPanel() {
   const list = liveDesigns.filter(d => d.occasion === 'wedding');
   if (!list.length) return '';
-  const a = h('input', { id: 'nm-a', type: 'text', autocomplete: 'off', autocapitalize: 'words', maxlength: '30', placeholder: 'Ananya', enterkeyhint: 'next' });
-  const b = h('input', { id: 'nm-b', type: 'text', autocomplete: 'off', autocapitalize: 'words', maxlength: '30', placeholder: 'Vihaan', enterkeyhint: 'done' });
+  const a = h('input', { id: 'nm-a', type: 'text', autocomplete: 'off', autocapitalize: 'words', maxlength: '30', placeholder: 'Janaki', enterkeyhint: 'next' });
+  const b = h('input', { id: 'nm-b', type: 'text', autocomplete: 'off', autocapitalize: 'words', maxlength: '30', placeholder: 'Amit', enterkeyhint: 'done' });
   const cards = list.map(d => {
     const screen = h('span', { class: 'nm-screen' }, h('img', { src: `${d.phone}-400.webp`, alt: '', width: '400', height: '866', loading: 'lazy', decoding: 'async', onerror: e => { e.target.src = `${d.cover}-400.webp`; } }));
     const card = h('li', { class: 'nm-card' }, h('a', { href: d.detailUrl, 'aria-label': `${d.name} — explore this design` }, h('span', { class: 'cm-phone nm-phone' }, screen)),
@@ -141,14 +141,14 @@ function namesPanel() {
       h('a', { class: 'nm-try', href: d.previewUrl }, 'Open live demo →'));
     return { d, card, screen, frame: null };
   });
-  const names = () => ({ a: a.value.trim(), b: b.value.trim() });
+  const names = () => ({ a: a.value.trim() || 'Janaki', b: b.value.trim() || 'Amit' });   // an empty box keeps its example name
   let t = 0;
   function update() {
-    const n = names(); if (!n.a && !n.b) return;
+    if (!a.value.trim() && !b.value.trim()) return; const n = names();
     cards.forEach(c => {
       c.card.querySelector('.nm-try').href = `${c.d.previewUrl}?a=${encodeURIComponent(n.a)}&b=${encodeURIComponent(n.b)}`;
       if (!c.frame) {   // first keystroke: swap the picture for the real invitation, already showing the names
-        c.frame = h('iframe', { src: `${c.d.previewUrl}?open&a=${encodeURIComponent(n.a)}&b=${encodeURIComponent(n.b)}`, title: `${c.d.name} with your names`, tabindex: '-1', loading: 'eager', 'aria-hidden': 'true' });
+        c.frame = h('iframe', { src: `${c.d.previewUrl}?open&still&a=${encodeURIComponent(n.a)}&b=${encodeURIComponent(n.b)}`, title: `${c.d.name} with your names`, tabindex: '-1', loading: 'eager', 'aria-hidden': 'true' });
         c.frame.addEventListener('load', () => { c.screen.classList.add('is-live'); post(c); });
         c.screen.append(c.frame); fit(c.screen);
       } else post(c);
