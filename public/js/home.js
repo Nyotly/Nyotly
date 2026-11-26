@@ -48,7 +48,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
   const rail = row.parentElement;
   const SHORT = { wedding: 'Wedding', birthday: 'Birthday', housewarming: 'House\u00ADwarming', puja: 'Puja & Ceremonies', baby: 'Baby & Children' };
   const MOTIFS = new Set(['wedding', 'birthday', 'housewarming', 'puja', 'baby']);
-  const PHOTOS = { wedding: '/img/occasions/thumb/wedding', birthday: '/img/occasions/thumb/birthday', housewarming: '/img/occasions/thumb/housewarming', puja: '/img/occasions/thumb/puja', baby: '/img/occasions/thumb/baby' };   // occasions with a photographic thumbnail (others use illustrated motifs)
+  const PHOTOS = {};   // optional photographic thumbnails per occasion slug (files in /img/occasions/thumb/); illustrated motifs are used otherwise   // occasions with a photographic thumbnail (others use illustrated motifs)
   const hint = () => {   // soft fade at the edges only when there is something to scroll to
     const more = row.scrollWidth > row.clientWidth + 2;
     rail.classList.toggle('oc-more-r', more && row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
