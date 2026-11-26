@@ -131,3 +131,4 @@
   .fd-q.is-in,.fd-card,.fd-res-title,.fd-chip{animation:none}
 }
 .fd-ph .cm-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:23px}
+.fd-btn-buy{color:#fff;border:0;background:linear-gradient(180deg,#8D233D,#650D25);box-shadow:0 10px 20px -12px rgba(101,13,37,.7)}

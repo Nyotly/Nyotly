@@ -3,6 +3,7 @@
 import { h, reduceMotion } from './site.js';
 import { Motion } from '/motion/motion.js';
 import { occasions, designs, occasionLabel } from '/engine/catalogue.js';
+import { openCreate } from './create.js';
 
 const live = designs.filter(d => d.status === 'available');
 const planned = designs.filter(d => d.status === 'planned');
@@ -194,7 +195,7 @@ function reveal() {
         h('span', { class: 'fd-badge' + (isPerfect ? ' is-perfect' : ''), text: noneForOcc ? 'Live design' : isPerfect ? (i === 0 ? '★ Best match' : 'Perfect match') : `${pct}% match` }),
         h('h2', { text: d.name }), h('p', { class: 'fd-meta', text: `${occasionLabel(d.occasion)} · ${d.style}` }),
         r.hit.length || r.miss.length ? h('ul', { class: 'fd-why' }, ...r.hit.map(s => h('li', { class: 'ok', text: s.chip(A[s.key]) })), ...r.miss.map(s => h('li', { class: 'no', text: s.chip(A[s.key]) }))) : h('p', { class: 'fd-sum', text: d.summary }),
-        h('div', { class: 'fd-card-btns' }, h('a', { class: 'fd-btn fd-btn-gold', href: d.previewUrl }, 'View live demo'), h('a', { class: 'fd-btn fd-btn-ghost', href: d.detailUrl }, 'Explore design →'))));
+        h('div', { class: 'fd-card-btns' }, h('a', { class: 'fd-btn fd-btn-ghost', href: d.previewUrl }, 'Preview'), h('button', { type: 'button', class: 'fd-btn fd-btn-buy', onclick: () => openCreate(d) }, `Buy ₹${d.price || 499}`))));
   }));
   tilesIn($('fd-res-eyebrow'), 'YOUR MATCHES');
   scrollTo({ top: 0 }); res.focus({ preventScroll: true });

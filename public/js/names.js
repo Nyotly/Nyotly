@@ -1,6 +1,7 @@
 // "See every design with your names" — shared by the wedding page and Explore (Wedding).
 // Each live design renders the visitor's names in a still preview; nothing is saved.
 import { h } from './site.js';
+import { openCreate } from './create.js';
 
 /* ───────── "See every design with your names" — each live design renders the visitor's names, live ───────── */
 export function namesPanel(list) {
@@ -11,7 +12,7 @@ export function namesPanel(list) {
     const screen = h('span', { class: 'nm-screen' }, h('img', { src: `${d.phone}-400.webp`, alt: '', width: '400', height: '866', loading: 'lazy', decoding: 'async', onerror: e => { e.target.src = `${d.cover}-400.webp`; } }));
     const card = h('li', { class: 'nm-card' }, h('a', { href: d.detailUrl, 'aria-label': `${d.name} — explore this design` }, h('span', { class: 'cm-phone nm-phone' }, screen)),
       h('p', { class: 'nm-name' }, h('b', { text: d.name }), h('small', { text: d.style })),
-      h('a', { class: 'nm-try', href: d.previewUrl }, 'Open live demo →'));
+      h('div', { class: 'nm-btns' }, h('a', { class: 'nm-try', href: d.previewUrl }, 'Preview'), h('button', { type: 'button', class: 'nm-buy', onclick: () => openCreate(d, { a: a.value.trim(), b: b.value.trim() }) }, `Buy ₹${d.price || 499}`)));
     return { d, card, screen, frame: null };
   });
   const names = () => ({ a: a.value.trim() || 'Janaki', b: b.value.trim() || 'Amit' });   // an empty box keeps its example name
