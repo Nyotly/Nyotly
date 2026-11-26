@@ -42,20 +42,34 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
 
 } // end hero envelope
 
-/* ── Occasion cards follow the catalogue's featured categories (admin-managed) ── */
-(window.requestIdleCallback || setTimeout)(async () => {
-  try {
-    const c = await (await fetch('/api/catalogue')).json();
-    const feat = c.categories.filter(x => x.featured && !x.parent).sort((a, b) => a.sort - b.sort);
-    const box = document.querySelector('.occ-cards'); if (!box || !feat.length) return;
-    const current = [...box.querySelectorAll('a')].map(a => a.getAttribute('href'));
-    const want = feat.map(x => `/occasions/${x.slug}`);
-    if ([...current].sort().join() === [...want].sort().join()) return; // same set → keep the approved homepage order
-    box.replaceChildren(...feat.map(x => h('a', { class: 'occ-card', href: `/occasions/${x.slug}` },
-      x.image ? h('img', { src: x.image, alt: '', width: '300', height: '300', loading: 'lazy' }) : h('span', { class: 'cat-ico' }),
-      h('span', { text: x.name }))));
-  } catch { /* keep the built-in cards */ }
-}, { timeout: 3000 });
+/* ── Discover by occasion: one row built from the live category list; new occasions extend the same row ── */
+(() => {
+  const row = document.getElementById('oc-row'); if (!row) return;
+  const rail = row.parentElement;
+  const SHORT = { wedding: 'Wedding', birthday: 'Birthday', housewarming: 'House\u00ADwarming', puja: 'Puja & Ceremonies', baby: 'Baby & Children' };
+  const MOTIFS = new Set(['wedding', 'birthday', 'housewarming', 'puja', 'baby']);
+  const PHOTOS = { wedding: '/img/occasions/thumb/wedding', birthday: '/img/occasions/thumb/birthday', housewarming: '/img/occasions/thumb/housewarming', puja: '/img/occasions/thumb/puja', baby: '/img/occasions/thumb/baby' };   // occasions with a photographic thumbnail (others use illustrated motifs)
+  const hint = () => {   // soft fade at the edges only when there is something to scroll to
+    const more = row.scrollWidth > row.clientWidth + 2;
+    rail.classList.toggle('oc-more-r', more && row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
+    rail.classList.toggle('oc-more-l', more && row.scrollLeft > 4);
+    row.tabIndex = more ? 0 : -1;
+  };
+  row.addEventListener('scroll', hint, { passive: true });
+  new ResizeObserver(hint).observe(row); new MutationObserver(hint).observe(row, { childList: true }); hint();
+  (window.requestIdleCallback || setTimeout)(async () => {
+    try {
+      const c = await (await fetch('/api/catalogue')).json();
+      const cats = c.categories.filter(x => x.featured && !x.parent).sort((a, b) => a.sort - b.sort);
+      const want = cats.map(x => x.slug), have = [...row.querySelectorAll('.oc-card')].map(a => a.dataset.slug);
+      if (!cats.length || want.join() === have.join()) return;      // same occasions, same order → keep the static row (no layout shift)
+      row.replaceChildren(...cats.map(x => h('li', { class: 'oc-item' }, h('a', { class: 'oc-card', href: `/occasions/${x.slug}`, 'data-slug': x.slug },
+        PHOTOS[x.slug] ? h('span', { class: 'oc-arch oc-photo' }, h('img', { src: `${PHOTOS[x.slug]}-192.webp`, srcset: `${PHOTOS[x.slug]}-192.webp 192w, ${PHOTOS[x.slug]}-384.webp 384w`, sizes: '(min-width: 860px) 150px, 18vw', alt: '', width: '192', height: '192', loading: 'lazy', decoding: 'async' }))
+          : h('span', { class: 'oc-arch' }, h('img', { src: MOTIFS.has(x.slug) ? `/img/occasions/motif/${x.slug}.svg` : (x.image || '/img/occasions/motif/wedding.svg'), alt: '', width: '96', height: '96', loading: 'lazy', decoding: 'async' })),
+        h('span', { class: 'oc-name', text: SHORT[x.slug] || x.name })))));
+    } catch { /* keep the built-in row */ }
+  }, { timeout: 3000 });
+})();
 
 observeReveal();
 
