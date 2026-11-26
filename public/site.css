@@ -1905,3 +1905,32 @@ section[hidden]{display:none!important}
 }
 .page-hero .brand-tag-hi{color:var(--gold)}
 [id]{scroll-margin-top:84px}
+
+/* ═════ Premium refresh · Step 2 — two fonts, two button styles, no teal ═════
+   Fonts: Instrument Serif (headings, design names) + Manrope (everything else).
+   Buttons: primary = solid burgundy · secondary = ivory with a thin gold outline. Same height, shape and lettering everywhere. */
+:root{--script:var(--serif);--btn-h:50px;--btn-r:999px}
+.hv-card-k,.hv-card-t,.vcap span,.fin-card i,.nm-amp{font-family:var(--serif);font-style:italic}
+/* section labels: simple small spaced capitals (no flip tiles) */
+.ex-eyebrow,.bp-eyebrow,.an-eyebrow,.fq-eyebrow,.xa-eyebrow,.hb-eyebrow,.fd-res-eyebrow{display:block;margin:0 0 12px;font:700 .72rem/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.fq-eyebrow{text-align:inherit}
+
+/* one shape for every button */
+.btn,.hx-btn,.ex-b,.fin-btn,.ex-cta,.oc-all a,.st-cta,.nm-buy,.xa-search button{font-family:var(--sans)!important;font-weight:700;font-size:.92rem;letter-spacing:.01em;text-transform:none;
+  min-height:var(--btn-h);padding:0 26px;border-radius:var(--btn-r);border:0;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s ease;filter:none}
+.btn-sm{min-height:44px;padding:0 20px;font-size:.88rem}
+/* primary: solid burgundy */
+.btn-wine,.btn-gold,.hx-primary,.ex-b1,.fin-primary,.nm-buy,.xa-search button{background:var(--burg)!important;color:#fff!important;box-shadow:0 8px 20px -12px rgba(101,13,37,.65)!important}
+.btn-wine:hover,.btn-gold:hover,.hx-primary:hover,.ex-b1:hover,.fin-primary:hover,.nm-buy:hover,.xa-search button:hover{background:#7A1230!important;transform:translateY(-1px)}
+/* secondary: ivory, thin gold outline, burgundy text */
+.btn-outline,.hx-secondary,.ex-b2,.st-cta{background:#FFFCF7!important;color:var(--burg)!important;box-shadow:inset 0 0 0 1px var(--gold)!important}
+.btn-outline:hover,.hx-secondary:hover,.ex-b2:hover,.st-cta:hover{background:#fff!important;box-shadow:inset 0 0 0 1px var(--burg)!important;transform:translateY(-1px)}
+.fin-ghost{background:transparent!important;color:#F6E3B0!important;box-shadow:inset 0 0 0 1px rgba(246,227,176,.7)!important}
+.btn:active,.hx-btn:active,.ex-b:active,.fin-btn:active{transform:scale(.98)}
+.btn:focus-visible,.hx-btn:focus-visible,.ex-b:focus-visible,.fin-btn:focus-visible{outline:2px solid var(--gold)!important;outline-offset:3px}
+/* hero: the two actions side by side */
+.hx-ctas{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:10px;align-items:center;max-width:none!important}
+.hx-btn{width:auto!important;flex:0 1 auto!important;height:var(--btn-h)!important;min-height:0!important;padding:0 24px!important;white-space:nowrap}
+.hx-arrow{transition:transform .2s var(--ease)}
+/* text links that acted as buttons stay links */
+.ex-cta,.oc-all a{min-height:44px;padding:0 4px;border-radius:0;background:none!important;box-shadow:none!important;color:var(--burg)!important;border-bottom:1px solid var(--gold)!important;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}

@@ -132,3 +132,8 @@
 }
 .fd-ph .cm-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:23px}
 .fd-btn-buy{color:#fff;border:0;background:linear-gradient(180deg,#8D233D,#650D25);box-shadow:0 10px 20px -12px rgba(101,13,37,.7)}
+/* refresh step 2 */
+.fd-num.m-flap{font-family:var(--sans,Manrope),system-ui,sans-serif}
+.fd-btn{font-family:var(--sans,Manrope),system-ui,sans-serif;font-size:.9rem;letter-spacing:.01em;text-transform:none;border-radius:999px;min-height:46px}
+.fd-btn-gold,.fd-btn-buy{background:#650D25;color:#fff;border:0;box-shadow:0 8px 20px -12px rgba(101,13,37,.65)}
+.fd-btn-ghost{background:#FFFCF7;color:#650D25;box-shadow:inset 0 0 0 1px #B78A42}

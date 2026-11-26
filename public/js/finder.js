@@ -197,7 +197,7 @@ function reveal() {
         r.hit.length || r.miss.length ? h('ul', { class: 'fd-why' }, ...r.hit.map(s => h('li', { class: 'ok', text: s.chip(A[s.key]) })), ...r.miss.map(s => h('li', { class: 'no', text: s.chip(A[s.key]) }))) : h('p', { class: 'fd-sum', text: d.summary }),
         h('div', { class: 'fd-card-btns' }, h('a', { class: 'fd-btn fd-btn-ghost', href: d.previewUrl }, 'Preview'), h('button', { type: 'button', class: 'fd-btn fd-btn-buy', onclick: () => openCreate(d) }, `Buy ₹${d.price || 499}`))));
   }));
-  tilesIn($('fd-res-eyebrow'), 'YOUR MATCHES');
+  $('fd-res-eyebrow').textContent = 'Your matches';
   scrollTo({ top: 0 }); res.focus({ preventScroll: true });
   if (!fast()) setTimeout(() => { const t = title.getBoundingClientRect(); Motion.burst(t.left + t.width / 2, t.top + t.height / 2, { count: 60 }); }, 350);
 }

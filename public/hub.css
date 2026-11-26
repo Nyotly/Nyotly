@@ -100,3 +100,8 @@
 .hb-link-body{min-width:0}
 .hb-link-form button{white-space:nowrap}
 @media (max-width:420px){.hb-link{grid-template-columns:1fr}.hb-link-ico{display:none}}
+/* refresh step 2 */
+.hb-btn{font-size:.85rem;letter-spacing:.01em;border-radius:999px;min-height:42px}
+.hb-gold{background:#650D25;color:#fff;box-shadow:0 8px 18px -12px rgba(101,13,37,.65)}
+.hb-ghost{background:#FFFCF7;color:#650D25;box-shadow:inset 0 0 0 1px #B78A42}
+.hb-link-form button{background:#650D25}
