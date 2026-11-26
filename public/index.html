@@ -193,14 +193,10 @@
     <h2 class="ex-title" id="ex-title" data-motion-slot="heading">A Little Something Extraordinary.</h2>
     <p class="ex-sub">Explore beautifully crafted invitations, each with its own personality and unforgettable experience.</p>
   </div>
-  <div class="wrap ex">
-    <ol class="ex-index" role="tablist" aria-label="Invitation designs"></ol>
-    <div class="ex-stage" tabindex="0" aria-label="Design preview — swipe or use the arrow keys">
-      <span class="ex-spot" aria-hidden="true"></span>
-      <figure class="ex-frame"><span class="ex-imgs"></span><span class="ex-foil" aria-hidden="true"></span></figure>
-      <span class="ex-plinth" aria-hidden="true"></span>
-    </div>
-    <div class="ex-info" aria-live="polite"></div>
+  <div class="cm" aria-roledescription="carousel" aria-label="Invitation designs">
+    <button type="button" class="cm-arrow cm-prev" aria-label="Previous designs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="cm-view"><ul class="cm-track"></ul></div>
+    <button type="button" class="cm-arrow cm-next" aria-label="Next designs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <p class="wrap ex-soon"></p>
   <p class="ex-all"><a class="ex-cta" href="/invitations">Explore all invitations <span aria-hidden="true">→</span></a></p>

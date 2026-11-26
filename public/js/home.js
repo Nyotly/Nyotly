@@ -193,50 +193,61 @@ Motion.init(document);
 /* ═════════ Sections 4–9 ═════════ */
 const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = new IntersectionObserver(es => es.forEach(e => fn(e.isIntersecting, e)), opts); io.observe(el); return io; };
 
-/* 04 · The Exhibition — real published designs only; new templates appear automatically */
+/* 04 · The NYOTLY Collection — a slow, endless row of the real published designs, with arrows.
+   Drifts gently on its own; arrows step one card; swipe/drag works; pauses on hover, touch, focus and off-screen. */
 (() => {
   const sec = document.querySelector('.ex-sec'); if (!sec) return;
   const list = designs.filter(d => d.status === 'available');
-  const ACCENT = { 'royal-burgundy-wedding-001': '#8D233D', 'temple-dawn-wedding-001': '#E07A2E', 'velvet-stage-wedding-001': '#B3122E' };
-  const idx = sec.querySelector('.ex-index'), imgs = sec.querySelector('.ex-imgs'), info = sec.querySelector('.ex-info'), stage = sec.querySelector('.ex-stage');
   if (!list.length) { sec.hidden = true; return; }
-  const tabs = list.map((d, i) => h('li', {}, h('button', { type: 'button', role: 'tab', class: 'ex-tab', 'aria-selected': 'false', onclick: () => show(i, true), onmouseenter: () => fine && show(i, true) },
-    h('span', { class: 'ex-tn', text: String(i + 1).padStart(2, '0') }), h('span', { class: 'ex-tname', text: d.name }), h('span', { class: 'ex-tocc', text: occasionLabel(d.occasion) }))));
-  idx.append(...tabs);
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  let cur = -1;
-  function show(i, user) {
-    i = (i + list.length) % list.length; if (i === cur) return; const d = list[i]; cur = i;
-    tabs.forEach((t, j) => t.firstChild.setAttribute('aria-selected', String(j === i)));
-    sec.style.setProperty('--ex-accent', ACCENT[d.id] || '#8D233D');
-    const im = h('img', { class: 'ex-img', src: `${d.cover}.webp`, srcset: `${d.cover}-400.webp 400w, ${d.cover}.webp 800w`, sizes: '(min-width: 900px) 380px, 70vw', alt: `${d.name} invitation design`, width: '800', height: '1000', loading: user ? 'eager' : 'lazy', decoding: 'async' });
-    imgs.append(im); requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add('is-on')));
-    setTimeout(() => [...imgs.children].slice(0, -1).forEach(x => x.remove()), reduceMotion.matches ? 0 : 1100);
-    info.classList.add('is-swap');
-    setTimeout(() => {
-      info.replaceChildren(
-        h('p', { class: 'ex-meta', text: `${occasionLabel(d.occasion)} · ${d.style}` }),
-        h('h3', { class: 'ex-name', text: d.name }),
-        h('p', { class: 'ex-desc', text: d.summary }),
-        d.features ? h('ul', { class: 'ex-feats' }, d.features.slice(0, 4).map(f => h('li', { text: f }))) : null,
-        h('div', { class: 'ex-btns' }, h('a', { class: 'ex-b ex-b1', href: d.previewUrl }, 'View live demo'), h('a', { class: 'ex-b ex-b2', href: d.detailUrl }, 'Explore design →')));
-      info.classList.remove('is-swap');
-    }, reduceMotion.matches || !user ? 0 : 220);
+  const view = sec.querySelector('.cm-view'), track = sec.querySelector('.cm-track');
+  const card = (d, clone) => h('li', { class: 'cm-item', 'aria-hidden': clone ? 'true' : null },
+    h('a', { class: 'cm-card', href: d.detailUrl, tabindex: clone ? '-1' : null, 'aria-label': `${d.name} — ${occasionLabel(d.occasion)} invitation` },
+      h('img', { src: `${d.cover}-400.webp`, srcset: `${d.cover}-400.webp 400w, ${d.cover}.webp 800w`, sizes: '(min-width: 900px) 260px, 44vw', alt: '', width: '400', height: '500', loading: 'lazy', decoding: 'async', draggable: 'false' }),
+      h('span', { class: 'cm-cap' }, h('span', { class: 'cm-name', text: d.name }), h('span', { class: 'cm-occ', text: occasionLabel(d.occasion) }))));
+  track.append(...list.map(d => card(d, false)));
+  const SPEED = 22;                       // px per second — deliberately slow
+  let setW = 0, step = 0, x = 0, last = 0, onScreen = false, hold = 0, anim = null, drag = null;
+  function measure() {
+    [...track.querySelectorAll('[aria-hidden="true"]')].forEach(n => n.remove());
+    const items = [...track.children]; const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    step = items[0].getBoundingClientRect().width + gap; setW = step * items.length;
+    const copies = Math.ceil((view.clientWidth + setW) / setW);   // enough copies to loop seamlessly
+    for (let c = 0; c < copies; c++) track.append(...list.map(d => card(d, true)));
+    x = ((x % setW) + setW) % setW; paint();
   }
-  show(0);
+  const paint = () => { track.style.transform = `translate3d(${-x}px,0,0)`; };
+  const wrap = () => { if (x >= setW) x -= setW; if (x < 0) x += setW; };
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function go(dir) {                      // arrows: glide exactly one card
+    const from = x; let to = (dir > 0 ? Math.floor(x / step + 1e-4) + 1 : Math.ceil(x / step - 1e-4) - 1) * step; if (Math.abs(to - x) < step * .35) to += dir * step; const t0 = performance.now(), dur = reduceMotion.matches ? 1 : 700;
+    if (from === to) return; anim = { from, to, t0, dur }; hold = performance.now() + 2500;
+  }
+  function tick(now) {
+    const dt = Math.min(64, now - (last || now)); last = now;
+    if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur); x = anim.from + (anim.to - anim.from) * ease(t); if (t === 1) anim = null; }
+    else if (!drag && onScreen && !sec.matches(':hover') && !view.contains(document.activeElement) && now > hold && !reduceMotion.matches && !document.hidden) x += SPEED * dt / 1000;
+    wrap(); paint(); requestAnimationFrame(tick);
+  }
+  sec.querySelector('.cm-prev').addEventListener('click', () => go(-1));
+  sec.querySelector('.cm-next').addEventListener('click', () => go(1));
+  view.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  // swipe / drag (a real drag doesn't open the card)
+  view.addEventListener('pointerdown', e => { if (e.button) return; anim = null; drag = { x0: e.clientX, y0: e.clientY, start: x, moved: false, id: e.pointerId }; });
+  view.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x0;
+    if (!drag.moved && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - drag.y0)) { drag.moved = true; view.setPointerCapture?.(drag.id); }
+    if (drag.moved) { x = drag.start - dx; wrap(); } });
+  const end = () => { if (!drag) return; if (drag.moved) { hold = performance.now() + 2500; view.addEventListener('click', ev => ev.preventDefault(), { capture: true, once: true }); } drag = null; };
+  view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+  view.addEventListener('touchstart', () => { hold = performance.now() + 4000; }, { passive: true });
+  IO(sec, v => { onScreen = v; sec.classList.toggle('is-in', v || sec.classList.contains('is-in')); }, { threshold: .1 });
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(measure, 150); });
+  const start = () => { measure(); requestAnimationFrame(tick); };
+  track.querySelector('img').complete ? start() : requestAnimationFrame(start);
   // honest note about occasions without published designs yet
   const catOf = key => occasionsList.find(o => o.key === key)?.category;
   const have = new Set(list.map(d => catOf(d.occasion)));
   const waiting = occasionsList.filter(o => !have.has(o.category)).map(o => o.label);
   sec.querySelector('.ex-soon').textContent = waiting.length ? `New ${waiting.join(', ')} collections are being designed now.` : '';
-  // swipe + keys on the stage
-  let x0 = null;
-  stage.addEventListener('pointerdown', e => { x0 = e.clientX; stage.setPointerCapture?.(e.pointerId); });
-  stage.addEventListener('pointercancel', () => { x0 = null; });
-  stage.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1), true); });
-  stage.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1, true); } if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1, true); } });
-  if (fine) stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); stage.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); stage.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
-  IO(sec, v => sec.classList.toggle('is-in', v || sec.classList.contains('is-in')), { threshold: .15 });
 })();
 
 /* 05 · The Stage — loads the REAL invitation into the phone on tap; music pauses when it scrolls away */
