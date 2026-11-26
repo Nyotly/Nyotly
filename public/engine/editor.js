@@ -3,7 +3,7 @@
 // never send to the server, and is passed to the API only in an Authorization header.
 // Manual save: edits stay a local draft until "Save changes" publishes a new version.
 import { getTemplate } from './templates/registry.js';
-import { validateContent } from './schema.js';
+import { validateContent, newId } from './schema.js';
 import { renderInvitation, defaultImageResolver, h } from './render.js';
 import { rsvpSection } from './rsvp.js';
 import { resolveTrack, trackFiles } from './music/library.js';
@@ -113,6 +113,7 @@ function refreshErrors() {
 /* ───────── field widgets ───────── */
 let uid = 0;
 function fieldWidget(f, path) {
+  if (f.type === 'id') return null;   // internal identifier, never shown
   const id = `f${++uid}`;
   const val = getAt(S.draft, path);
   const wrap = h('div', { class: `ed-field ed-${f.type}`, 'data-path': path });
@@ -205,7 +206,7 @@ function listWidget(f, path) {
         h('button', { type: 'button', class: 'ed-icon ed-danger', 'aria-label': `Remove ${f.itemLabel} ${i + 1}`, onclick: () => { if (confirm(`Remove ${f.itemLabel.toLowerCase()} ${i + 1}?`)) { getAt(S.draft, path).splice(i, 1); changed(true); } } }, '✕')),
       f.itemFields.map(sf => fieldWidget(sf, `${path}.${i}.${sf.key}`))));
   });
-  const blank = () => Object.fromEntries(f.itemFields.map(sf => [sf.key, sf.type === 'toggle' ? false : '']));
+  const blank = () => Object.fromEntries(f.itemFields.map(sf => [sf.key, sf.type === 'id' ? newId() : sf.type === 'toggle' ? !!sf.default : sf.type === 'select' ? (sf.default ?? sf.options?.[0]?.[0] ?? '') : '']));
   box.append(h('button', { type: 'button', class: 'ed-btn ed-add', disabled: items.length >= f.maxItems,
     onclick: () => { getAt(S.draft, path).push(blank()); changed(true); requestAnimationFrame(() => box.querySelector('.ed-item:last-of-type input')?.focus()); } },
     items.length >= f.maxItems ? `Maximum ${f.maxItems} reached` : `+ Add ${f.itemLabel.toLowerCase()}`),
@@ -238,7 +239,9 @@ function sectionPanel(sec) {
     parts.push(h('label', { class: 'ed-switch ed-show', for: id }, cb, h('span', { class: 'ed-switch-ui', 'aria-hidden': 'true' }), h('span', { text: 'Show this section on the invitation' })));
     if (!cb.checked) { parts.push(h('p', { class: 'ed-muted', text: 'This section is hidden from guests. Turn it on to edit and show it.' })); return parts; }
   }
-  for (const f of sec.fields) parts.push(f.type === 'list' ? h('div', { class: 'ed-field' }, h('span', { class: 'ed-label', text: f.label }), listWidget(f, `${sec.key}.${f.key}`)) : fieldWidget(f, `${sec.key}.${f.key}`));
+  let grp = null;
+  for (const f of sec.fields) { if (f.group && f.group !== grp) { grp = f.group; parts.push(h('h3', { class: 'ed-group', text: f.group })); }
+    parts.push(f.type === 'list' ? h('div', { class: 'ed-field' }, h('span', { class: 'ed-label', text: f.label }), listWidget(f, `${sec.key}.${f.key}`)) : fieldWidget(f, `${sec.key}.${f.key}`)); }
   return parts;
 }
 

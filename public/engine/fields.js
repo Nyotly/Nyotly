@@ -36,7 +36,7 @@ export function toneFor(name, tone) {
 
 /* ───── Shared optional sections (every design can offer them; each can be switched off) ───── */
 export const ICON_OPTIONS = [['dress', 'Dress code'], ['parking', 'Parking'], ['stay', 'Stay / hotel'], ['transport', 'Travel'], ['weather', 'Weather'], ['food', 'Food'],
-  ['kids', 'Children'], ['camera', 'Photos / unplugged'], ['clock', 'Timing'], ['accessible', 'Accessibility'], ['gift', 'Gifts'], ['contact', 'Contact'], ['info', 'Other']];
+  ['kids', 'Children'], ['camera', 'Photos / unplugged'], ['clock', 'Timing'], ['accessible', 'Accessibility'], ['gift', 'Gifts'], ['diet', 'Food & allergies'], ['medical', 'Medical help'], ['essentials', 'Nearby essentials'], ['etiquette', 'Guest etiquette'], ['contact', 'Contact'], ['info', 'Other']];
 
 export const sections = {
   invite: (label = 'Invitation card') => ({ key: 'invite', label, toggleable: true, fields: [
