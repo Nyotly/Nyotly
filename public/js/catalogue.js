@@ -13,13 +13,32 @@ q.value = params.get('q') || '';
 if (params.has('search')) q.focus();
 
 const filters = document.getElementById('filters');
+const MOTIF = { wedding: 'wedding', birthday: 'birthday', housewarming: 'housewarming', puja: 'puja', baby: 'baby' };
 function renderFilters() {
-  filters.replaceChildren(...[['all', 'All'], ...occasions.filter(o => o.key !== 'other').map(o => [o.key, o.label])].map(([k, l]) =>
-    h('a', { href: k === 'all' ? '/invitations' : `/invitations?occasion=${k}`, 'aria-current': k === occ ? 'page' : null, 'data-k': k }, l)));
+  filters.replaceChildren(...[['all', 'All', null], ...occasions.filter(o => o.key !== 'other').map(o => [o.key, o.label.replace(' & Rituals', '').replace(' Celebration', ''), o.category])].map(([k, l, cat]) =>
+    h('a', { href: k === 'all' ? '/invitations' : `/invitations?occasion=${k}`, 'aria-current': k === occ ? 'page' : null, 'data-k': k, class: 'xa-c' },
+      h('span', { class: 'xa-ring' }, h('img', { src: k === 'all' ? '/seal.webp' : `/img/occasions/motif/${MOTIF[cat] || 'wedding'}.svg`, alt: '', width: '96', height: '96', loading: 'lazy', decoding: 'async', class: k === 'all' ? 'is-seal' : '' })),
+      h('span', { class: 'xa-cl', text: l }))));
 }
+/* Gallery wall: the top five designs — live ones first, then designs being made (clearly labelled) */
+(() => {
+  const wall = document.getElementById('xa-wall'); if (!wall) return;
+  const top = [...designs.filter(d => d.status === 'available'), ...designs.filter(d => d.status !== 'available')].slice(0, 5);
+  const order = top.length === 5 ? [3, 1, 0, 2, 4] : top.length === 4 ? [1, 0, 2, 3] : top.length === 3 ? [1, 0, 2] : top.map((_, i) => i);
+  const mid = order.indexOf(0);
+  wall.replaceChildren(...order.map((idx, pos) => {
+    const d = top[idx], live = d.status === 'available', dist = Math.abs(pos - mid);
+    const img = live ? `${d.phone}-400.webp` : `${d.cover}-400.webp`;
+    return h('li', { class: `xa-f xa-d${dist}`, style: `--k:${pos}` },
+      h('a', { href: live ? d.detailUrl : `/invitations?occasion=${d.occasion}`, 'aria-label': `${d.name} — ${occasionLabel(d.occasion)}${live ? '' : ' (coming soon)'}` },
+        h('span', { class: 'xa-frame' + (dist === 0 ? ' is-gold' : '') }, h('img', { src: img, alt: '', width: '400', height: live ? '866' : '500', loading: 'eager', decoding: 'async', onerror: e => { e.target.src = `${d.cover}-400.webp`; } })),
+        live ? null : h('span', { class: 'xa-soon', text: 'Soon' })));
+  }));
+})();
+document.getElementById('xa-search')?.addEventListener('submit', e => { e.preventDefault(); clearTimeout(t); sync(); render(); document.getElementById('xa-list').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 filters.addEventListener('click', e => {
   const a = e.target.closest('a[data-k]'); if (!a) return;
-  e.preventDefault(); occ = a.dataset.k; fmt = null; sync(); render(); renderFilters();
+  e.preventDefault(); occ = a.dataset.k; fmt = null; sync(); render(); renderFilters(); filters.querySelector('[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
 });
 let t; q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { sync(); render(); }, 150); });
 function sync() {

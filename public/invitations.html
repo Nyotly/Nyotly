@@ -18,20 +18,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/explore.css">
 </head>
 <body data-page="invitations">
 <site-header></site-header>
 <main id="main">
 
-<section class="page-hero"><div class="wrap">
-  <h1 id="cat-title">All Invitations</h1>
-  <p id="cat-sub">Premium, interactive invitation designs. Preview any live design for free.</p>
-  <div class="toolbar">
-    <label class="search"><span class="sr-only">Search designs</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.4-4.4"/></svg><input id="q" type="search" placeholder="Search designs, occasions, styles" autocomplete="off"></label>
-    <nav class="filters" id="filters" aria-label="Filter by occasion"></nav>
+<section class="xa" aria-labelledby="xa-title">
+  <div class="wrap xa-head">
+    <p class="xa-eyebrow">The NYOTLY Atelier</p>
+    <h1 class="xa-title" id="xa-title">Find the Invitation That <em>Feels Like Yours.</em></h1>
+    <form class="xa-search" id="xa-search" role="search">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.4-4.4"/></svg>
+      <label class="sr-only" for="q">Search designs</label>
+      <input id="q" type="search" placeholder="Search royal, temple, curtain, wedding…" autocomplete="off" enterkeyhint="search">
+      <button type="submit">Search</button>
+    </form>
   </div>
-</div></section>
-<section class="wrap"><p class="result-count" id="count" aria-live="polite"></p><div class="grid-cards" id="grid"></div></section>
+  <ul class="xa-wall" id="xa-wall" aria-label="Featured invitations"></ul>
+  <nav class="xa-circles" id="filters" aria-label="Browse by occasion"></nav>
+</section>
+<section class="wrap xa-list" id="xa-list">
+  <h2 class="xa-list-title" id="cat-title">All Invitations</h2>
+  <p class="result-count" id="count" aria-live="polite"></p>
+  <div class="grid-cards" id="grid"></div>
+</section>
 </main>
 <site-footer></site-footer>
 <site-bottom-nav></site-bottom-nav>
