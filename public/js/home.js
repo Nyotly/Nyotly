@@ -241,7 +241,7 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
 
 /* 05 · The Stage — loads the REAL invitation into the phone on tap; music pauses when it scrolls away */
 (() => {
-  const btn = document.getElementById('st-open'), screen = document.getElementById('st-screen'); if (!btn || !screen) return;
+  const btn = document.getElementById('st-open'), screen = document.getElementById('st-screen'); if (!btn || !screen || btn.closest('[hidden]')) return;
   const hint = document.getElementById('st-hint'), idle = screen.querySelector('.st-idle'); let frame = null;
   const fit = () => { if (frame) frame.style.setProperty('--k', (screen.clientWidth / 390).toFixed(4)); };
   btn.addEventListener('click', e => {
@@ -301,4 +301,4 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
 })();
 
 /* Per-section motion identities (presets from the shared Motion system) */
-document.querySelectorAll('[data-motion-preset]').forEach(s => Motion.applyPreset(s, s.dataset.motionPreset));
+document.querySelectorAll('[data-motion-preset]:not([hidden])').forEach(s => Motion.applyPreset(s, s.dataset.motionPreset));
