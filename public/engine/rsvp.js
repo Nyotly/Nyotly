@@ -1,3 +1,4 @@
+import { Motion } from '/motion/motion.js';
 // NYOTLY Invitation Engine — RSVPModule.
 import { h, longDate } from './render.js';
 import { eventInstant } from './schema.js';
@@ -75,6 +76,7 @@ export function rsvpSection({ slug, mode }) {
         h('p', { text: preview ? 'Preview only — this response was not saved.' : attending ? 'We can’t wait to celebrate with you.' : 'You will be missed.' }),
         h('button', { type: 'button', class: 'btn-text', onclick: () => { clientKey = uuid(); form.reset(); syncCount(); thanks.hidden = true; form.hidden = false; status.textContent = ''; name.focus(); } }, 'Respond for another guest'));
       form.hidden = true; thanks.hidden = false; thanks.focus?.();
+      if (attending) requestAnimationFrame(() => { const r = thanks.getBoundingClientRect(); Motion.burst(r.left + r.width / 2, r.top + 30, { count: 40 }); });
     }
 
     const seal = h('button', { type: 'button', class: 'rsvp-seal', 'aria-expanded': 'false', 'aria-controls': 'rsvp-panel' }, h('span', { text: 'RSVP' }));

@@ -1,6 +1,6 @@
 // Shared editor fields that every template can reuse (keeps options consistent across designs).
 
-export const TIMER_STYLES = [['classic', 'Classic numbers'], ['flip', 'Flip cards'], ['rings', 'Progress rings'], ['minimal', 'Minimal line']];
+export const TIMER_STYLES = [['classic', 'Classic numbers'], ['flip', 'Flip cards'], ['rings', 'Progress rings'], ['minimal', 'Minimal line'], ['flap', 'Split-flap (airport board)']];
 
 /** Countdown section: choose how the timer looks. */
 export const countdownStyleField = { key: 'style', label: 'Timer style', type: 'select', default: 'classic', options: TIMER_STYLES };

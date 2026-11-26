@@ -53,7 +53,7 @@ export const config = {
 
   // Order of sections on the invitation page. Cover is always first and always shown.
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'couple', 'venue', 'gallery', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
-  eventsLayout: 'spotlight', countdownStyle: 'flip',
+  eventsLayout: 'spotlight', countdownStyle: 'flap',
   eyebrows: { countdown: 'Save the date', events: 'The celebrations', couple: 'The couple', venue: 'Where we celebrate', gallery: 'Moments', info: 'For our guests', family: 'With love', contacts: 'Need anything?', faq: 'Good to know', rsvp: 'RSVP' },
 
   // Built-in artwork customers may use (served from ./assets/<name>.webp and <name>-800.webp).
@@ -83,7 +83,7 @@ export const config = {
       shared.invite(),
       { key: 'countdown', label: 'Countdown', toggleable: true, fields: [
         { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'The celebration begins in' },
-        countdownStyle('flip')
+        countdownStyle('flap')
       ]},
       { key: 'events', label: 'Wedding events', toggleable: true, fields: [
         { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'Schedule of events' },
@@ -141,7 +141,7 @@ export const config = {
       message: 'With the blessings of our families, we invite you to celebrate the beginning of our forever.',
       date: '2027-02-20', time: '17:00', city: 'Jaipur, Rajasthan'
     },
-    countdown: { show: true, title: 'The celebration begins in', style: 'flip' },
+    countdown: { show: true, title: 'The celebration begins in', style: 'flap' },
     events: { show: true, title: 'The celebrations', layout: 'spotlight', timer: 'minimal', items: [
       { name: 'Mehendi', date: '2027-02-19', start: '16:00', end: '19:00', venue: 'Demo venue, Jaipur', description: 'An afternoon of henna, music and marigolds.', photo: 'asset:gallery-1', style: 'photo', tone: 'auto', dressCode: 'Shades of green', mapsUrl: '' },
       { name: 'Sangeet', date: '2027-02-19', start: '20:00', end: '', venue: 'Demo venue, Jaipur', description: 'An evening of song and dance with both families.', photo: 'asset:gallery-5', style: 'arch', tone: 'auto', dressCode: 'Indo-western glam', mapsUrl: '' },

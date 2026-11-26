@@ -145,3 +145,4 @@ html[data-motion-level="lite"] .m-glass{-webkit-backdrop-filter:none;backdrop-fi
 html[data-motion-level="off"] [data-motion-in]{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){[data-motion-in]{opacity:1;transform:none}}
 .m-draw.m-paused *{animation-play-state:paused!important}
+.m-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
