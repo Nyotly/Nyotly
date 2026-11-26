@@ -100,65 +100,23 @@
   </div>
 </section>
 
-<!-- 06 · Explore by occasion -->
-<section class="fg-sec" id="occasions" aria-labelledby="fg-title">
-  <div class="fg-light" aria-hidden="true"></div>
-  <div class="wrap fg-head">
-    <p class="fg-eyebrow"><span class="fg-rule" aria-hidden="true"></span>Discover your celebration<span class="fg-rule" aria-hidden="true"></span></p>
-    <h2 class="fg-title" id="fg-title">Every Moment Has Its Magic.</h2>
-    <p class="fg-sub">From grand celebrations to beautiful little moments, discover an invitation that tells your story.</p>
+<!-- 06 · Discover by occasion — “Occasion Constellation” (one row; scrolls sideways when more occasions are enabled) -->
+<section class="oc-sec" id="occasions" aria-labelledby="oc-title">
+  <div class="wrap oc-head">
+    <p class="oc-eyebrow"><span class="oc-rule" aria-hidden="true"></span>Discover your celebration<span class="oc-rule" aria-hidden="true"></span></p>
+    <h2 class="oc-title" id="oc-title">What Are We Celebrating?</h2>
+    <p class="oc-sub">Find the perfect invitation for your special moment.</p>
   </div>
-  <div class="fg-stage" id="fg-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Invitation collections — use the arrow keys or swipe to explore">
-    <ul class="fg-track">
-        <li class="fg-item" data-i="0" data-cat="wedding" data-key="wedding" data-title="The Wedding Collection" data-quote="Celebrate your forever." data-accent="#8D233D">
-          <a class="fg-card" href="/occasions/wedding" aria-label="Wedding: The Wedding Collection">
-            <span class="fg-tilt"><span class="fg-float">
-              <img src="/img/occasions/invite-wedding-400.webp" srcset="/img/occasions/invite-wedding-400.webp 400w, /img/occasions/invite-wedding.webp 660w" sizes="(min-width: 900px) 330px, 62vw" alt="Sample wedding invitation design" width="400" height="587" decoding="async">
-              <span class="fg-sheen" aria-hidden="true"></span><span class="fg-holo" aria-hidden="true"></span>
-            </span></span>
-          </a>
-        </li>
-        <li class="fg-item" data-i="1" data-cat="birthday" data-key="birthday" data-title="The Birthday Collection" data-quote="Make every year magical." data-accent="#6B3FA0">
-          <a class="fg-card" href="/occasions/birthday" aria-label="Birthday: The Birthday Collection">
-            <span class="fg-tilt"><span class="fg-float">
-              <img src="/img/occasions/invite-birthday-400.webp" srcset="/img/occasions/invite-birthday-400.webp 400w, /img/occasions/invite-birthday.webp 660w" sizes="(min-width: 900px) 330px, 62vw" alt="Sample birthday invitation design" width="400" height="587" decoding="async">
-              <span class="fg-sheen" aria-hidden="true"></span><span class="fg-holo" aria-hidden="true"></span>
-            </span></span>
-          </a>
-        </li>
-        <li class="fg-item" data-i="2" data-cat="housewarming" data-key="housewarming" data-title="The New Beginnings Collection" data-quote="Bless your new home with joy." data-accent="#C98B0E">
-          <a class="fg-card" href="/occasions/housewarming" aria-label="Housewarming: The New Beginnings Collection">
-            <span class="fg-tilt"><span class="fg-float">
-              <img src="/img/occasions/invite-housewarming-400.webp" srcset="/img/occasions/invite-housewarming-400.webp 400w, /img/occasions/invite-housewarming.webp 660w" sizes="(min-width: 900px) 330px, 62vw" alt="Sample housewarming invitation design" width="400" height="587" loading="lazy" decoding="async">
-              <span class="fg-sheen" aria-hidden="true"></span><span class="fg-holo" aria-hidden="true"></span>
-            </span></span>
-          </a>
-        </li>
-        <li class="fg-item" data-i="3" data-cat="puja" data-key="puja" data-title="The Puja &amp; Rituals Collection" data-quote="Celebrate with devotion." data-accent="#D2601A">
-          <a class="fg-card" href="/occasions/puja" aria-label="Puja: The Puja &amp; Rituals Collection">
-            <span class="fg-tilt"><span class="fg-float">
-              <img src="/img/occasions/invite-puja-400.webp" srcset="/img/occasions/invite-puja-400.webp 400w, /img/occasions/invite-puja.webp 660w" sizes="(min-width: 900px) 330px, 62vw" alt="Sample puja invitation design" width="400" height="587" loading="lazy" decoding="async">
-              <span class="fg-sheen" aria-hidden="true"></span><span class="fg-holo" aria-hidden="true"></span>
-            </span></span>
-          </a>
-        </li>
-        <li class="fg-item" data-i="4" data-cat="baby" data-key="baby-shower" data-title="The Little Ones Collection" data-quote="Welcome life’s sweetest joys." data-accent="#C2557A">
-          <a class="fg-card" href="/occasions/baby" aria-label="Baby: The Little Ones Collection">
-            <span class="fg-tilt"><span class="fg-float">
-              <img src="/img/occasions/invite-baby-400.webp" srcset="/img/occasions/invite-baby-400.webp 400w, /img/occasions/invite-baby.webp 660w" sizes="(min-width: 900px) 330px, 62vw" alt="Sample baby invitation design" width="400" height="587" loading="lazy" decoding="async">
-              <span class="fg-sheen" aria-hidden="true"></span><span class="fg-holo" aria-hidden="true"></span>
-            </span></span>
-          </a>
-        </li>
+  <div class="oc-rail">
+    <ul class="oc-row" id="oc-row" aria-label="Occasions">
+        <li class="oc-item"><a class="oc-card" href="/occasions/wedding" data-slug="wedding"><span class="oc-arch oc-photo"><img src="/img/occasions/thumb/wedding-192.webp" srcset="/img/occasions/thumb/wedding-192.webp 192w, /img/occasions/thumb/wedding-384.webp 384w" sizes="(min-width: 860px) 150px, 18vw" alt="" width="192" height="192" loading="lazy" decoding="async"></span><span class="oc-name">Wedding</span></a></li>
+        <li class="oc-item"><a class="oc-card" href="/occasions/birthday" data-slug="birthday"><span class="oc-arch oc-photo"><img src="/img/occasions/thumb/birthday-192.webp" srcset="/img/occasions/thumb/birthday-192.webp 192w, /img/occasions/thumb/birthday-384.webp 384w" sizes="(min-width: 860px) 150px, 18vw" alt="" width="192" height="192" loading="lazy" decoding="async"></span><span class="oc-name">Birthday</span></a></li>
+        <li class="oc-item"><a class="oc-card" href="/occasions/housewarming" data-slug="housewarming"><span class="oc-arch oc-photo"><img src="/img/occasions/thumb/housewarming-192.webp" srcset="/img/occasions/thumb/housewarming-192.webp 192w, /img/occasions/thumb/housewarming-384.webp 384w" sizes="(min-width: 860px) 150px, 18vw" alt="" width="192" height="192" loading="lazy" decoding="async"></span><span class="oc-name">House&shy;warming</span></a></li>
+        <li class="oc-item"><a class="oc-card" href="/occasions/puja" data-slug="puja"><span class="oc-arch oc-photo"><img src="/img/occasions/thumb/puja-192.webp" srcset="/img/occasions/thumb/puja-192.webp 192w, /img/occasions/thumb/puja-384.webp 384w" sizes="(min-width: 860px) 150px, 18vw" alt="" width="192" height="192" loading="lazy" decoding="async"></span><span class="oc-name">Puja &amp; Ceremonies</span></a></li>
+        <li class="oc-item"><a class="oc-card" href="/occasions/baby" data-slug="baby"><span class="oc-arch oc-photo"><img src="/img/occasions/thumb/baby-192.webp" srcset="/img/occasions/thumb/baby-192.webp 192w, /img/occasions/thumb/baby-384.webp 384w" sizes="(min-width: 860px) 150px, 18vw" alt="" width="192" height="192" loading="lazy" decoding="async"></span><span class="oc-name">Baby &amp; Children</span></a></li>
     </ul>
   </div>
-  <div class="fg-info" aria-live="polite">
-    <p class="fg-kicker" id="fg-kicker">The Wedding Collection</p>
-    <p class="fg-quote" id="fg-quote">“Celebrate your forever.”</p>
-    <p class="fg-count" id="fg-count">&nbsp;</p>
-    <a class="fg-cta" id="fg-cta" href="/occasions/wedding">Explore collection <span aria-hidden="true">→</span></a>
-  </div>
-  <div class="fg-nav" role="tablist" aria-label="Occasions"><button type="button" class="fg-tab" role="tab" aria-selected="true" data-go="0"><span>01</span>Wedding</button><button type="button" class="fg-tab" role="tab" aria-selected="false" data-go="1"><span>02</span>Birthday</button><button type="button" class="fg-tab" role="tab" aria-selected="false" data-go="2"><span>03</span>Housewarming</button><button type="button" class="fg-tab" role="tab" aria-selected="false" data-go="3"><span>04</span>Puja</button><button type="button" class="fg-tab" role="tab" aria-selected="false" data-go="4"><span>05</span>Baby</button><span class="fg-bar" aria-hidden="true"></span></div>
+  <p class="oc-all"><a href="/occasions">Explore all occasions <span aria-hidden="true">→</span></a></p>
 </section>
 
 <!-- 07 · Video invitations (image left) -->
