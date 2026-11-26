@@ -14,7 +14,7 @@ export function designCard(d, { eager = false } = {}) {
     ? h('img', { src: `${d.phone}-400.webp`, srcset: `${d.phone}-400.webp 400w, ${d.phone}-800.webp 800w`, sizes: '(max-width:640px) 44vw, 260px', alt: `${d.name} — ${occasionLabel(d.occasion)} invitation design`, width: '400', height: '866', loading: eager ? 'eager' : 'lazy', decoding: 'async',
         onerror: e => { e.target.removeAttribute('srcset'); e.target.src = `${d.cover}-400.webp`; e.target.classList.add('is-cover'); } })
     : h('img', { src: `${d.cover}-400.webp`, alt: `${d.name} — ${occasionLabel(d.occasion)} invitation design (coming soon)`, width: '400', height: '500', loading: 'lazy', decoding: 'async', class: 'is-cover' });
-  const card = h('article', { class: `dcard dcard-phone${available ? '' : ' is-soon'}` },
+  const card = h('article', { class: `dcard dcard-phone${available ? '' : ' is-soon'}`, 'data-id': d.id },
     h('div', { class: 'dcard-img' },
       h('a', { class: 'dcard-ph', href: available ? d.previewUrl : `/invitations?occasion=${d.occasion}`, tabindex: '-1', 'aria-hidden': 'true' }, h('span', { class: 'cm-phone dcard-screen' }, img)),
       available ? null : h('span', { class: 'dcard-badge soon', text: 'Coming soon' }),
@@ -25,7 +25,7 @@ export function designCard(d, { eager = false } = {}) {
       h('div', { class: 'dcard-actions' },
         available
           ? [h('a', { class: 'btn btn-outline', href: d.previewUrl, 'aria-label': `Preview ${d.name}` }, 'Preview'),
-             h('button', { type: 'button', class: 'btn btn-wine', 'aria-label': `Buy ${d.name} for ₹${d.price || 499}`, onclick: () => openCreate(d) }, `Buy ₹${d.price || 499}`)]
+             h('button', { type: 'button', class: 'btn btn-wine', 'aria-label': `Buy ${d.name} for ₹${d.price || 499}`, onclick: () => openCreate(d, document.getElementById('your-names')?.typed?.() || {}) }, `Buy ₹${d.price || 499}`)]
           : h('span', { class: 'btn btn-outline', 'aria-disabled': 'true' }, 'Coming soon'))));
   if (tiltOK) {
     card.addEventListener('pointermove', e => {

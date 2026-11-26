@@ -1866,3 +1866,10 @@ section[hidden]{display:none!important}
 .nm-buy:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .dcard-phone .fav{width:34px;height:34px;top:14px;right:14px}
 .dcard-phone .fav svg{width:17px;height:17px}
+/* Explore (Wedding): names write straight onto the design cards */
+.nm-inline{margin-bottom:clamp(18px,3vw,28px)}
+.dcard-screen{position:relative;overflow:hidden;border-radius:28px}
+.dcard-screen iframe{position:absolute;left:5px;top:5px;width:390px;height:844px;border:0;transform:scale(var(--k,.4));transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .4s ease;border-radius:23px}
+.dcard-screen.is-live iframe{opacity:1}.dcard-screen.is-live img{opacity:0}
+.dcard-screen{clip-path:inset(0 round 28px)}
+.dcard-screen iframe{border-radius:0;clip-path:inset(0 round 23px)}

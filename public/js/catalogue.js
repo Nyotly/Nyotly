@@ -49,7 +49,7 @@ function sync() {
 let names = null;
 function render() {
   // Wedding selected: show 'See every design with your names' above the designs
-  if (occ === 'wedding' && !names) { names = namesPanel(designs.filter(d => d.status === 'available' && d.occasion === 'wedding')); if (names) grid.before(names); }
+  if (occ === 'wedding' && !names) { names = namesPanel(designs.filter(d => d.status === 'available' && d.occasion === 'wedding'), { screenFor: d => grid.querySelector(`.dcard[data-id="${d.id}"] .dcard-screen`) }); if (names) grid.before(names); }
   if (names) names.hidden = occ !== 'wedding';
   const term = q.value.trim().toLowerCase();
   const list = designs.filter(d => (occ === 'all' || d.occasion === occ) && (!fmt || d.product === FMT[fmt]) &&
@@ -64,5 +64,6 @@ function render() {
     h('h2', { text: term ? 'No designs match your search' : `${occasionLabel(occ)} designs are on their way` }),
     h('p', { text: term ? 'Try another word, or browse all designs.' : 'Our designers are crafting this collection now. Meanwhile, explore our live designs.' }),
     h('a', { class: 'btn btn-wine', href: '/invitations', onclick: e => { e.preventDefault(); occ = 'all'; fmt = null; q.value = ''; sync(); renderFilters(); render(); } }, 'Browse all designs'))]));
+  if (names && occ === 'wedding') names.refresh();   // names typed earlier appear on the freshly drawn cards
 }
 renderFilters(); render(); observeReveal();
