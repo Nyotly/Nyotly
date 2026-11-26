@@ -167,6 +167,11 @@ function eventSpotlight(c, items, ctx) {
     })));
 }
 
+const para = (txt, cls) => txt ? h('div', { class: cls }, String(txt).split(/\n+/).map(t => h('p', { text: t }))) : null;
+const tel = p => String(p || '').replace(/[^\d+]/g, '');
+const safeLink = u => { try { return new URL(u).protocol === 'https:' ? u : null; } catch { return null; } };
+const kv = (label, val) => val ? h('div', { class: 'kv' }, h('dt', { text: label }), h('dd', { text: val })) : null;
+
 function secHead(title, eyebrow) {
   return h('header', { class: 'sec-head' }, eyebrow ? h('p', { class: 'eyebrow', text: eyebrow }) : null, h('h2', { class: 'sec-title', text: title }), ornament());
 }
@@ -249,13 +254,20 @@ const sections = {
     return h('section', { class: 'sec sec-gallery' }, secHead(c.title), grid);
   },
 
-  family(c) {
-    if (!c.brideFamily && !c.groomFamily && !c.message) return null;
+  family(c, ctx) {
+    const members = (c.members || []).filter(m => m.name);
+    if (!c.brideFamily && !c.groomFamily && !c.message && !c.intro && !members.length && !c.hosts) return null;
     const col = (t, txt) => txt ? h('div', { class: 'fam-col' }, h('h3', { text: t }), h('p', { text: txt })) : null;
+    const side = k => members.filter(m => m.side === k);
+    const memberList = (title, list) => list.length ? h('div', { class: 'fam-members' }, title ? h('h3', { text: title }) : null,
+      h('ul', {}, list.map(m => h('li', { class: 'fam-m' }, img(ctx.image(m.photo), '96px', 'fam-photo', m.name), h('b', { text: m.name }), m.relation ? h('span', { text: m.relation }) : null)))) : null;
     return h('section', { class: 'sec sec-family' },
       c.blessing ? h('p', { class: 'blessing', lang: 'hi', text: c.blessing }) : null,
       secHead(c.title),
+      para(c.intro, 'fam-intro'),
       h('div', { class: 'fam-grid' }, col(c.brideTitle, c.brideFamily), col(c.groomTitle, c.groomFamily)),
+      memberList(c.brideTitle, side('bride')), memberList(c.groomTitle, side('groom')), memberList(null, side('both')),
+      c.hosts ? h('p', { class: 'fam-hosts' }, h('span', { text: 'Hosted by ' }), h('b', { text: c.hosts })) : null,
       c.message ? h('p', { class: 'fam-msg', text: c.message }) : null);
   },
 
@@ -269,6 +281,8 @@ const sections = {
         archFrame(),
         h('div', { class: 'invite-in' },
           c.blessing ? h('p', { class: 'invite-blessing', lang: 'hi', text: c.blessing }) : null,
+          c.greeting ? h('p', { class: 'invite-greeting', text: c.greeting }) : null,
+          c.verse ? h('p', { class: 'invite-verse', text: c.verse }) : null,
           c.hosts ? h('p', { class: 'invite-hosts', text: c.hosts }) : null,
           c.request ? h('p', { class: 'invite-request', text: c.request }) : null,
           h('p', { class: 'invite-names' }, nameSpan(cv.partnerA), h('span', { class: 'amp', text: c.connector || '&' }), nameSpan(cv.partnerB)),
@@ -279,12 +293,68 @@ const sections = {
   // Couple / hosts introduction with two portraits and a short story.
   couple(c, ctx) {
     const cv = ctx.content.cover;
-    const person = (name, photo, bio) => h('figure', { class: 'cp-person' },
-      h('div', { class: 'cp-portrait' }, img(ctx.image(photo), '(min-width: 700px) 260px, 40vw', null, name) || h('span', { class: 'cp-initial', text: (name || '?').slice(0, 1) })),
-      h('figcaption', {}, h('b', { text: name }), bio ? h('span', { text: bio }) : null));
+    const person = (k, first) => {
+      const name = c['name' + k] || first;
+      const facts = [['Education', c['edu' + k]], ['Profession', c['work' + k]], ['Loves', c['hobbies' + k]], ['Speaks', c['langs' + k]]].filter(x => x[1]);
+      return h('figure', { class: 'cp-person' },
+        h('div', { class: 'cp-portrait' }, img(ctx.image(c['photo' + k]), '(min-width: 700px) 260px, 40vw', null, name) || h('span', { class: 'cp-initial', text: (name || '?').slice(0, 1) })),
+        h('figcaption', {}, h('b', { text: name }), c['bio' + k] ? h('span', { text: c['bio' + k] }) : null,
+          facts.length ? h('dl', { class: 'cp-facts' }, facts.map(([l, v]) => kv(l, v))) : null,
+          c['message' + k] ? h('q', { class: 'cp-msg', text: c['message' + k] }) : null));
+    };
     return h('section', { class: 'sec sec-couple' }, secHead(c.title),
-      h('div', { class: 'cp-pair' }, person(cv.partnerA, c.photoA, c.bioA), h('span', { class: 'cp-amp', 'aria-hidden': 'true', text: '&' }), person(cv.partnerB, c.photoB, c.bioB)),
+      h('div', { class: 'cp-pair' }, person('A', cv.partnerA), h('span', { class: 'cp-amp', 'aria-hidden': 'true', text: '&' }), person('B', cv.partnerB)),
       c.story ? h('div', { class: 'cp-story' }, c.story.split(/\n+/).map(t => h('p', { class: 'line', text: t }))) : null);
+  },
+
+  // 3 · Our Story — first meeting, milestones (a gentle timeline), proposal, engagement
+  story(c, ctx) {
+    const ms = (c.milestones || []).filter(m => m.title);
+    if (!c.intro && !c.firstMet && !ms.length && !c.proposal && !c.engagement && !c.coupleMessage) return null;
+    const block = (title, txt) => txt ? h('div', { class: 'st-block' }, h('h3', { text: title }), para(txt, 'st-text')) : null;
+    const video = safeLink(c.video);
+    return h('section', { class: 'sec sec-story' }, secHead(c.title),
+      para(c.intro, 'st-intro'),
+      block('How we met', c.firstMet), block('First impressions', c.firstImpression),
+      ms.length ? h('ol', { class: 'st-line' }, ms.map(m => h('li', { class: 'st-ms' }, img(ctx.image(m.photo), '(min-width: 700px) 280px, 70vw', 'st-photo', m.title),
+        h('div', {}, m.when ? h('p', { class: 'st-when', text: m.when }) : null, h('h3', { text: m.title }), para(m.text, 'st-text'))))) : null,
+      block('The proposal', c.proposal), block('The engagement', c.engagement),
+      video ? h('p', { class: 'st-video' }, h('a', { class: 'btn btn-line', href: video, target: '_blank', rel: 'noopener noreferrer' }, 'Watch our video')) : null,
+      c.coupleMessage ? h('blockquote', { class: 'st-quote', text: c.coupleMessage }) : null);
+  },
+
+  // 4 · Our Roots — ancestral places, gotra, heritage, traditions
+  roots(c) {
+    const sides = (c.sides || []).filter(x => x.label), trads = (c.traditions || []).filter(x => x.title);
+    if (!sides.length && !trads.length && !c.intro) return null;
+    const place = x => [x.village, x.hometown, x.district, x.state, x.country].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(', ');
+    return h('section', { class: 'sec sec-roots' }, secHead(c.title), para(c.intro, 'rt-intro'),
+      sides.length ? h('div', { class: 'rt-grid' }, sides.map(x => h('article', { class: 'rt-side' }, h('h3', { text: x.label }),
+        place(x) ? h('p', { class: 'rt-place', text: place(x) }) : null,
+        h('dl', { class: 'rt-facts' }, kv('Ancestral village', x.village), kv('Gotra', x.gotra), kv('Matrigotra', x.matrigotra), kv('Mool', x.mool)),
+        para(x.heritage, 'rt-text')))) : null,
+      trads.length ? h('div', { class: 'rt-trads' }, h('h3', { text: 'Our traditions' }), h('ul', {}, trads.map(x => h('li', {}, h('b', { text: x.title }), x.text ? h('span', { text: x.text }) : null)))) : null);
+  },
+
+  // 10 · Guest Hospitality & Stay — hotels, pickups, shuttles, hospitality contacts
+  stay(c) {
+    const hotels = (c.hotels || []).filter(x => x.name), shuttles = (c.shuttles || []).filter(x => x.route), people = (c.contacts || []).filter(x => x.name && x.phone);
+    if (!hotels.length && !c.pickup && !shuttles.length && !people.length && !c.intro) return null;
+    const maps = x => x.mapsUrl || (x.address || x.name ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([x.name, x.address].filter(Boolean).join(', '))}` : null);
+    return h('section', { class: 'sec sec-stay' }, secHead(c.title), para(c.intro, 'sy-intro'),
+      hotels.length ? h('div', { class: 'sy-hotels' }, hotels.map(x => h('article', { class: 'sy-hotel' },
+        h('h3', { text: x.name }), x.address ? h('p', { class: 'sy-addr', text: x.address }) : null,
+        h('dl', { class: 'sy-facts' }, kv('Rooms', x.rooms), kv('Check-in', x.checkIn ? timeOf(new Date(`2000-01-01T${x.checkIn}:00`)) : ''), kv('Check-out', x.checkOut ? timeOf(new Date(`2000-01-01T${x.checkOut}:00`)) : '')),
+        x.note ? h('p', { class: 'sy-note', text: x.note }) : null,
+        h('div', { class: 'sy-actions' },
+          maps(x) ? h('a', { class: 'ct-btn', href: maps(x), target: '_blank', rel: 'noopener noreferrer' }, 'Directions') : null,
+          safeLink(x.bookingUrl) ? h('a', { class: 'ct-btn', href: safeLink(x.bookingUrl), target: '_blank', rel: 'noopener noreferrer' }, 'Book') : null,
+          x.phone ? h('a', { class: 'ct-btn', href: `tel:${tel(x.phone)}` }, 'Call') : null)))) : null,
+      c.pickup ? h('div', { class: 'sy-block' }, h('h3', { text: 'Pickup & drop' }), para(c.pickup, 'sy-text')) : null,
+      shuttles.length ? h('div', { class: 'sy-block' }, h('h3', { text: 'Shuttles' }), h('ul', { class: 'sy-shuttles' }, shuttles.map(x => h('li', {}, h('b', { text: x.route }), x.times ? h('span', { text: x.times }) : null)))) : null,
+      people.length ? h('div', { class: 'sy-block' }, h('h3', { text: 'Hospitality desk' }), h('ul', { class: 'ct-list' }, people.map(x => h('li', { class: 'ct' },
+        h('div', { class: 'ct-who' }, h('b', { text: x.name }), x.role ? h('span', { text: x.role }) : null),
+        h('div', { class: 'ct-actions' }, h('a', { class: 'ct-btn', href: `tel:${tel(x.phone)}`, 'aria-label': `Call ${x.name}` }, 'Call')))))) : null);
   },
 
   // “Things to know” for guests.
@@ -298,23 +368,33 @@ const sections = {
         h('b', { text: i.title }), i.text ? h('span', { text: i.text }) : null))));
   },
 
-  contacts(c) {
+  contacts(c, ctx) {
     const items = (c.items || []).filter(x => x.name && x.phone);
-    if (!items.length) return null;
+    const form = c.enquiry && ctx?.enquiry ? ctx.enquiry(c) : null;
+    if (!items.length && !form) return null;
     const tel = p => p.replace(/[^\d+]/g, ''), wa = p => { const d = p.replace(/\D/g, ''); return d.length === 10 ? '91' + d : d; };
-    return h('section', { class: 'sec sec-contacts' }, secHead(c.title),
+    return h('section', { class: 'sec sec-contacts' }, secHead(c.title), para(c.intro, 'ct-intro'),
       h('ul', { class: 'ct-list' }, items.map(x => h('li', { class: 'ct' },
         h('div', { class: 'ct-who' }, h('b', { text: x.name }), x.role ? h('span', { text: x.role }) : null),
         h('div', { class: 'ct-actions' },
           h('a', { class: 'ct-btn', href: `tel:${tel(x.phone)}`, 'aria-label': `Call ${x.name}` }, 'Call'),
-          x.whatsapp !== false ? h('a', { class: 'ct-btn ct-wa', href: `https://wa.me/${wa(x.phone)}`, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `WhatsApp ${x.name}` }, 'WhatsApp') : null)))));
+          x.whatsapp !== false ? h('a', { class: 'ct-btn ct-wa', href: `https://wa.me/${wa(x.phone)}`, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `WhatsApp ${x.name}` }, 'WhatsApp') : null)))), form);
   },
 
   faq(c) {
     const items = (c.items || []).filter(x => x.q);
     if (!items.length) return null;
-    return h('section', { class: 'sec sec-faq' }, secHead(c.title),
-      h('div', { class: 'faq-list' }, items.map(x => h('details', { class: 'faq' }, h('summary', { text: x.q }), x.a ? h('p', { text: x.a }) : null))));
+    const cats = [...new Set(items.map(x => x.category).filter(Boolean))];
+    const entry = x => h('details', { class: 'faq', 'data-text': `${x.q} ${x.a || ''}`.toLowerCase() }, h('summary', { text: x.q }), x.a ? h('p', { text: x.a }) : null);
+    const groups = cats.length ? [...cats.map(cat => h('div', { class: 'faq-group' }, h('h3', { text: cat }), items.filter(x => x.category === cat).map(entry))),
+      ...items.filter(x => !x.category).map(entry)] : items.map(entry);
+    const list = h('div', { class: 'faq-list' }, groups);
+    const none = h('p', { class: 'faq-none', hidden: true, text: 'No matching questions.' });
+    const search = c.search ? h('input', { type: 'search', class: 'faq-search', placeholder: 'Search questions', 'aria-label': 'Search questions', oninput: e => {
+      const q = e.target.value.trim().toLowerCase(); let n = 0;
+      list.querySelectorAll('.faq').forEach(d => { const hit = !q || d.dataset.text.includes(q); d.hidden = !hit; if (hit) n++; });
+      list.querySelectorAll('.faq-group').forEach(g2 => { g2.hidden = ![...g2.querySelectorAll('.faq')].some(d => !d.hidden); }); none.hidden = n > 0; } }) : null;
+    return h('section', { class: 'sec sec-faq' }, secHead(c.title), search, list, none);
   },
 
   custom(c, ctx) {
@@ -339,11 +419,14 @@ const sections = {
       } catch (e) { if (e && e.name !== 'AbortError') status.textContent = url; }
     };
     return h('section', { class: 'sec sec-closing' },
+      c.monogram ? h('p', { class: 'closing-mono', 'aria-hidden': 'true', text: c.monogram }) : null,
       h('h2', { class: 'closing-title', text: c.title }),
       c.message ? h('p', { class: 'closing-msg', text: c.message }) : null,
+      c.blessings ? h('p', { class: 'closing-bless', text: c.blessings }) : null,
+      c.coupleMessage ? h('p', { class: 'closing-couple', text: c.coupleMessage }) : null,
       c.signature ? h('p', { class: 'closing-sig', text: c.signature }) : null,
       ornament(),
-      url ? h('div', { class: 'share-row' },
+      url && c.share !== false ? h('div', { class: 'share-row' },
         h('button', { type: 'button', class: 'btn btn-gold', onclick: share }, 'Share invitation'),
         h('a', { class: 'btn btn-line', href: `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, target: '_blank', rel: 'noopener noreferrer' }, 'Share on WhatsApp')) : null,
       status,
@@ -357,6 +440,10 @@ const ICONS = {
   gift: 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0', food: 'M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 3 3 3v9',
   transport: 'M5 16V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9M5 16h14v2H5zM7 20v-2M17 20v-2M5 11h14M8 14h.01M16 14h.01', contact: 'M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
   info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5',
+  diet: 'M5 3v8a3 3 0 0 0 6 0V3M8 3v18M17 3c-2 0-3 3-3 7s1 4 3 4v7',
+  medical: 'M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z',
+  essentials: 'M5 8h14l-1.5 12h-11zM9 8a3 3 0 0 1 6 0',
+  etiquette: 'M7 11V6a1.5 1.5 0 0 1 3 0v5M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V6a1.5 1.5 0 0 1 3 0v6c0 4-2.5 8-6 8s-5-2-6.5-5L3 12a1.4 1.4 0 0 1 2.3-1.6L7 13',
   kids: 'M12 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8 22v-6l-2-1 2-6h8l2 6-2 1v6M10 22v-4h4v4',
   camera: 'M4 8h4l2-3h4l2 3h4v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
   clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',

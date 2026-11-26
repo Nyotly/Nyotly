@@ -1,3 +1,4 @@
+import { weddingSchema } from '../../library/wedding.js';
 import { countdownStyle, eventDesignFields, eventLayoutFields, sections as shared, ICON_OPTIONS as SHARED_ICONS } from '../../fields.js';
 // Template: Rangmanch (velvet-stage-wedding-001)
 // Glitter & curtain opening: the guest wipes away red glitter, velvet curtains part, spotlights find the
@@ -49,7 +50,7 @@ export const config = {
 
   music: { mood: 'romantic', volume: .35, fadeInMs: 2500 },
 
-  sectionOrder: ['cover', 'invite', 'events', 'couple', 'gallery', 'venue', 'rsvp', 'info', 'family', 'contacts', 'faq', 'custom', 'countdown', 'closing'],
+  sectionOrder: ['cover', 'invite', 'events', 'couple', 'story', 'roots', 'gallery', 'venue', 'stay', 'rsvp', 'info', 'family', 'contacts', 'faq', 'custom', 'countdown', 'closing'],
 
   assets: {
     'gallery-1': { alt: 'Marigold garlands and brass lamps', w: 1600, h: 2000 },
@@ -62,93 +63,8 @@ export const config = {
     'portrait-b': { alt: 'Illustrated portrait of the bride (demo)', w: 800, h: 1000 }
   },
 
-  schema: {
-    sections: [
-      { key: 'cover', label: 'Main details', fields: [
-        { key: 'partnerA', label: 'First name', type: 'text', max: 30, required: true },
-        { key: 'partnerB', label: 'Second name', type: 'text', max: 30, required: true },
-        { key: 'heading', label: 'Line above the names', type: 'text', max: 80, default: 'Together with their families' },
-        { key: 'message', label: 'Line below the names', type: 'textarea', max: 200 },
-        { key: 'date', label: 'Wedding date', type: 'date', required: true },
-        { key: 'time', label: 'Wedding time', type: 'time', required: true },
-        { key: 'city', label: 'City', type: 'text', max: 60 }
-      ]},
-      { key: 'invite', label: 'Invitation card', toggleable: true, fields: [
-        { key: 'blessing', label: 'Blessing (optional)', type: 'text', max: 80, placeholder: '॥ श्री गणेशाय नमः ॥' },
-        { key: 'hosts', label: 'Hosts', type: 'text', max: 140, placeholder: 'Mr. & Mrs. Sharma' },
-        { key: 'request', label: 'Request line', type: 'textarea', max: 240 },
-        { key: 'connector', label: 'Word between the names', type: 'text', max: 12, default: 'weds' },
-        { key: 'message', label: 'Message', type: 'textarea', max: 300 }
-      ]},
-      { key: 'events', label: 'Wedding events', toggleable: true, fields: [
-        { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'Wedding Celebration Timeline' },
-        ...eventLayoutFields('timeline'),
-        { key: 'items', label: 'Functions', type: 'list', maxItems: 10, itemLabel: 'Function', itemFields: ev }
-      ]},
-      { key: 'couple', label: 'Meet the couple', toggleable: true, fields: [
-        { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'Meet the Bride & Groom' },
-        { key: 'photoA', label: 'Photo — first name', type: 'image' },
-        { key: 'bioA', label: 'About — first name', type: 'text', max: 120 },
-        { key: 'photoB', label: 'Photo — second name', type: 'image' },
-        { key: 'bioB', label: 'About — second name', type: 'text', max: 120 },
-        { key: 'story', label: 'Your story', type: 'textarea', max: 600 }
-      ]},
-      { key: 'gallery', label: 'Gallery', toggleable: true, fields: [
-        { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'Almost time to celebrate' },
-        { key: 'items', label: 'Photos (the first one is shown large)', type: 'list', maxItems: 9, itemLabel: 'Photo', itemFields: [
-          { key: 'photo', label: 'Photo', type: 'image', required: true },
-          { key: 'caption', label: 'Caption', type: 'text', max: 80 }
-        ]}
-      ]},
-      { key: 'venue', label: 'Venues', toggleable: true, fields: [
-        { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'Looking forward to seeing you' },
-        { key: 'showMap', label: 'Show a map', type: 'toggle', default: true },
-        { key: 'locations', label: 'Venues', type: 'list', maxItems: 6, itemLabel: 'Venue', itemFields: [
-          { key: 'label', label: 'Tab name (e.g. Haldi, Wedding)', type: 'text', max: 30 },
-          { key: 'name', label: 'Venue name', type: 'text', max: 100, required: true },
-          { key: 'address', label: 'Address', type: 'textarea', max: 250 },
-          { key: 'mapsUrl', label: 'Google Maps link (optional)', type: 'url' }
-        ]},
-        { key: 'note', label: 'Note for guests', type: 'textarea', max: 200 }
-      ]},
-      shared.contacts(),
-      shared.faq(),
-      shared.custom(),
-      { key: 'rsvp', label: 'RSVP settings', toggleable: true, fields: [
-        { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'Kindly respond' },
-        { key: 'note', label: 'Note', type: 'textarea', max: 200 },
-        { key: 'deadline', label: 'Respond by (optional)', type: 'date' },
-        { key: 'allowGuestCount', label: 'Ask how many guests are coming', type: 'toggle', default: true },
-        { key: 'maxGuests', label: 'Maximum guests per reply', type: 'number', min: 1, max: 20, default: 5 }
-      ]},
-      { key: 'info', label: 'Things to know', toggleable: true, fields: [
-        { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'Things to know' },
-        { key: 'intro', label: 'Introduction', type: 'textarea', max: 240 },
-        { key: 'items', label: 'Details', type: 'list', maxItems: 8, itemLabel: 'Detail', itemFields: [
-          { key: 'icon', label: 'Icon', type: 'select', default: 'info', options: SHARED_ICONS },
-          { key: 'title', label: 'Title', type: 'text', max: 40, required: true },
-          { key: 'text', label: 'Text', type: 'textarea', max: 200 }
-        ]}
-      ]},
-      { key: 'family', label: 'Family details', toggleable: true, fields: [
-        { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'With the blessings of' },
-        { key: 'brideTitle', label: "Bride's family heading", type: 'text', max: 60, default: "Bride's family" },
-        { key: 'brideFamily', label: "Bride's family", type: 'textarea', max: 300 },
-        { key: 'groomTitle', label: "Groom's family heading", type: 'text', max: 60, default: "Groom's family" },
-        { key: 'groomFamily', label: "Groom's family", type: 'textarea', max: 300 },
-        { key: 'message', label: 'Family message', type: 'textarea', max: 300 }
-      ]},
-      { key: 'countdown', label: 'Countdown', toggleable: true, fields: [
-        { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'The countdown begins' },
-        countdownStyle('classic')
-      ]},
-      { key: 'closing', label: 'Closing message', toggleable: true, fields: [
-        { key: 'title', label: 'Heading', type: 'text', max: 60, default: 'We can’t wait to celebrate with you' },
-        { key: 'message', label: 'Message', type: 'textarea', max: 300 },
-        { key: 'signature', label: 'Signed', type: 'text', max: 80 }
-      ]}
-    ]
-  },
+  // Content fields come from the shared Wedding library; this design only sets its default headings.
+  schema: weddingSchema({ defaults: {"cover.heading": "Together with their families", "invite.connector": "weds", "events.title": "Wedding Celebration Timeline", "events.layout": "timeline", "events.timer": "minimal", "couple.title": "Meet the Bride & Groom", "gallery.title": "Almost time to celebrate", "venue.title": "Looking forward to seeing you", "venue.showMap": true, "contacts.title": "For any help", "faq.title": "Questions & answers", "rsvp.title": "Kindly respond", "rsvp.allowGuestCount": true, "rsvp.maxGuests": 5, "info.title": "Things to know", "family.title": "With the blessings of", "family.brideTitle": "Bride's family", "family.groomTitle": "Groom's family", "countdown.title": "The countdown begins", "countdown.style": "classic", "closing.title": "We can’t wait to celebrate with you", "music.enabled": true, "music.track": "auto"} }),
 
   demo: {
     cover: { partnerA: 'Kabir', partnerB: 'Anaya', heading: 'Together with their families', message: 'invite you to celebrate their wedding', date: '2027-03-20', time: '19:00', city: 'Jaipur, Rajasthan' },

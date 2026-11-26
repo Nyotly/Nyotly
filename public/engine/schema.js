@@ -5,6 +5,9 @@
 const MAPS_HOSTS = ['google.com', 'www.google.com', 'maps.google.com', 'maps.app.goo.gl', 'goo.gl', 'g.co'];
 const IMAGE_REF = /^(media:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|asset:[a-z0-9-]{1,40})$/;
 
+/** Short random id (a–z, 0–9) for list items. */
+export function newId() { const a = crypto.getRandomValues(new Uint8Array(10)); return [...a].map(x => (x % 36).toString(36)).join(''); }
+
 /** Remove control characters (keep newlines in textareas) and trim. */
 function cleanText(v, multiline) {
   if (typeof v !== 'string') return '';
@@ -62,6 +65,8 @@ function checkField(f, raw, path, out) {
       if (v && (!/^[+\d][\d\s-]*$/.test(v) || digits.length < 7 || digits.length > 15)) err(`${f.label} must be a phone number, e.g. +91 98765 43210.`);
       return v;
     }
+    case 'id':   // stable identifier for list items (e.g. functions → function-wise RSVP); generated when missing
+      return typeof raw === 'string' && /^[a-z0-9]{6,16}$/.test(raw) ? raw : newId();
     case 'toggle':
       return raw === undefined ? !!f.default : raw === true;
     case 'select': {
