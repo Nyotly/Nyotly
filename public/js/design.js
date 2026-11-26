@@ -13,7 +13,7 @@ if (!d) {
   recent.add(d.id);
   document.title = `${d.name} — ${occasionLabel(d.occasion)} Invitation · NYOTLY`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', d.summary);
-  document.querySelector('.crumbs').append(h('span', { 'aria-hidden': 'true', text: '/' }), h('span', { 'aria-current': 'page', text: d.name }));
+  if (!document.querySelector('.crumbs [aria-current]')) document.querySelector('.crumbs').append(h('span', { 'aria-hidden': 'true', text: '/' }), h('span', { 'aria-current': 'page', text: d.name }));
   const fav = h('button', { type: 'button', class: 'btn btn-outline', 'aria-pressed': String(favourites.has(d.id)) }, icon(HEART), h('span', { text: favourites.has(d.id) ? 'Saved' : 'Save' }));
   fav.addEventListener('click', () => { const on = favourites.toggle(d.id); fav.setAttribute('aria-pressed', String(on)); fav.querySelector('span').textContent = on ? 'Saved' : 'Save'; toast(on ? 'Saved to favourites' : 'Removed from favourites'); });
   const available = d.status === 'available';
