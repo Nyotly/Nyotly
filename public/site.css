@@ -1747,3 +1747,36 @@ section[hidden]{display:none!important}
 .bp-tiles .m-flap>span::after{background:rgba(183,138,66,.22)}
 @media (max-width:380px){.bp-tiles{gap:7px}.bp-tiles .m-flap{gap:3px}}
 .ex-sec{padding-top:clamp(18px,3vw,36px)}
+
+/* 07 · Why NYOTLY — text only (card visual hidden) */
+.an-specimen[hidden]{display:none!important}
+.an:not(:has(.an-specimen:not([hidden]))){grid-template-columns:minmax(0,1fr);max-width:760px}
+.an:not(:has(.an-specimen:not([hidden]))) .an-item{cursor:default}
+/* 08 · FAQ — no empty band above, heading on one line on phones */
+.fq-sec{padding-top:clamp(22px,3vw,44px)}
+@media (max-width:859px){.fq-title{white-space:nowrap;font-size:min(clamp(2.3rem,5vw,3.9rem),8.2vw)}}
+/* 09 · Finale — no envelope, two-line heading, slimmer buttons */
+.fin-env[hidden]{display:none!important}
+.fin-title{max-width:none;white-space:nowrap;font-size:min(clamp(2.4rem,5.8vw,4.6rem),8.4vw)}
+.fin-btn{min-height:44px;padding:0 24px;font-size:.74rem}
+.fin-sec{padding-top:clamp(48px,7vw,96px)}
+
+/* Footer — compact on phones (about a third of the old height) */
+@media (max-width:640px){
+  .ft2{padding-top:22px}
+  .ft2-grid{grid-template-columns:1fr;gap:12px}
+  .ft2-brand{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
+  .ft2-logo img{height:32px}
+  .ft2-tag{grid-column:1;margin:4px 0 0;font-size:.9rem}
+  .ft2-desc{display:none}
+  .ft2-social{grid-column:2;grid-row:1/span 2;margin:0}
+  .ft2-social a{width:36px;height:36px}.ft2-social svg{width:17px;height:17px}
+  .ft2-grid{gap:6px}
+  .ft2-brand{margin-bottom:6px}
+  .ft2-col{flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 12px}
+  .ft2-col h2{flex:0 0 auto;margin:0;font-size:.58rem;letter-spacing:.16em;min-width:5.6em}
+  .ft2-col a{min-height:28px;font-size:.8rem}
+  .ft2-small{font-size:.72rem}
+  .ft2-base{margin-top:10px;padding-top:8px;font-size:.7rem}
+  .ft2{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+}
