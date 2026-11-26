@@ -89,7 +89,7 @@ function viewProducts(p) {
 }
 
 /* Design library — artwork kept for reuse across designs (read-only here; masters live in the repository's design-library/) */
-const LIBRARIES = [['mithila-wedding', 'Mithila Wedding — Madhubani Heritage']];
+const LIBRARIES = [['mithila-wedding', 'Mithila Wedding — Madhubani Heritage'], ['ivory-floral-wedding', 'Luxury Ivory Floral Wedding']];
 async function viewLibrary(p) {
   p.append($('h2', { class: 'ed-h2', text: 'Design library' }), $('p', { class: 'ed-muted', text: 'Reusable artwork for invitation designs. Designs keep their own versioned copy, so replacing artwork here never changes a published invitation. Status and replacements are managed with the development team (new versions are added as -v2).' }));
   for (const [key, title] of LIBRARIES) {

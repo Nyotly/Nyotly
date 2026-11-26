@@ -179,6 +179,38 @@ function secHead(title, eyebrow) {
   return h('header', { class: 'sec-head' }, eyebrow ? h('p', { class: 'eyebrow', text: eyebrow }) : null, h('h2', { class: 'sec-title', text: title }), ornament());
 }
 
+/** "Scratch to reveal the date": day · month · year under gold foil. Works with finger, mouse and keyboard; motion-free fallback. */
+function scratchDate(at, o) {
+  const parts = [[fmtDate(at, { day: 'numeric' }), 'Day'], [fmtDate(at, { month: 'long' }), 'Month'], [fmtDate(at, { year: 'numeric' }), 'Year']];
+  const status = h('p', { class: 'sd-status', 'aria-live': 'polite', text: 'Scratch the gold to reveal the date' });
+  const cells = parts.map(([v, k]) => {
+    const cv = h('canvas', { class: 'sd-foil', 'aria-hidden': 'true' });
+    const cell = h('button', { type: 'button', class: 'sd-cell', 'aria-label': `Reveal the ${k.toLowerCase()}` }, h('b', { text: v }), h('small', { text: k }), cv);
+    let ctx2, done = false, last = null, painted = 0;
+    const reveal = () => { if (done) return; done = true; cell.classList.add('is-open'); cell.setAttribute('aria-label', `${k}: ${v}`); if (cells.every(c => c.classList.contains('is-open'))) status.textContent = `Save the date — ${parts.map(p => p[0]).join(' ')}`; };
+    const setup = () => {
+      const r = cell.getBoundingClientRect(); if (!r.width) return;
+      const dpr = Math.min(2, devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr; ctx2 = cv.getContext('2d'); ctx2.scale(dpr, dpr);
+      const im = new Image(); im.onload = () => { ctx2.drawImage(im, 0, 0, r.width, r.height); ctx2.fillStyle = 'rgba(255,255,255,.18)'; ctx2.font = '600 11px system-ui'; ctx2.textAlign = 'center'; ctx2.fillText('✦', r.width / 2, r.height / 2 + 4); }; im.src = o.foil;
+      ctx2.fillStyle = '#D6A94A'; ctx2.fillRect(0, 0, r.width, r.height);
+    };
+    const scratch = e => {
+      if (!ctx2 || done) return; const r = cv.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top;
+      ctx2.globalCompositeOperation = 'destination-out'; ctx2.lineWidth = 26; ctx2.lineCap = 'round';
+      ctx2.beginPath(); ctx2.moveTo(last ? last[0] : x, last ? last[1] : y); ctx2.lineTo(x, y); ctx2.stroke(); last = [x, y];
+      if (++painted % 6 === 0) { const d = ctx2.getImageData(0, 0, cv.width, cv.height).data; let clear = 0; for (let i = 3; i < d.length; i += 16) if (d[i] === 0) clear++; if (clear / (d.length / 16) > .45) reveal(); }
+    };
+    cv.addEventListener('pointerdown', e => { cv.setPointerCapture?.(e.pointerId); last = null; scratch(e); });
+    cv.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') scratch(e); });
+    cv.addEventListener('pointerup', () => { last = null; });
+    cell.addEventListener('click', e => { if (e.detail === 0) reveal(); });   // keyboard: Enter/Space reveals
+    requestAnimationFrame(() => requestAnimationFrame(setup));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) cell.addEventListener('click', reveal);
+    return cell;
+  });
+  return h('div', { class: 'sd' }, h('div', { class: 'sd-row' }, cells), status);
+}
+
 const sections = {
   cover(c, ctx) {
     const when = eventInstant(c.date, c.time, ctx.config.timezoneOffset);
@@ -204,7 +236,7 @@ const sections = {
   countdown(c, ctx) {
     const target = eventInstant(ctx.content.cover.date, ctx.content.cover.time, ctx.config.timezoneOffset);
     if (!target) return null;
-    return h('section', { class: 'sec sec-countdown' }, secHead(c.title), timer(target, c.style || ctx.config.countdownStyle || 'classic', ctx));
+    return h('section', { class: 'sec sec-countdown' }, secHead(c.title), ctx.config.scratchDate ? scratchDate(target, ctx.config.scratchDate) : null, timer(target, c.style || ctx.config.countdownStyle || 'classic', ctx));
   },
 
   events(c, ctx) {
