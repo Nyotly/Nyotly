@@ -29,7 +29,7 @@ function openCreate(d, prefill = {}) {
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || 'Could not create the invitation. Please try again.');
       status.textContent = 'Done! Opening your editor…';
-      location.href = new URL(j.ownerUrl).pathname + new URL(j.ownerUrl).hash;   // the editor remembers it on this device (My Hub)
+      location.href = '/build' + new URL(j.ownerUrl).hash;   // the guided builder; it remembers the invitation on this device (My Hub)
     } catch (err) { status.textContent = err.message; btn.disabled = false; }
   });
   dlg.addEventListener('close', () => dlg.remove());

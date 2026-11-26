@@ -4,7 +4,8 @@
 // Manual save: edits stay a local draft until "Save changes" publishes a new version.
 import { getTemplate } from './templates/registry.js';
 import { validateContent, newId } from './schema.js';
-import { renderInvitation, defaultImageResolver, h } from './render.js';
+import { renderInvitation, defaultImageResolver, h, namesText } from './render.js';
+import { stepsFor, pathsOf } from './builder/steps.js';
 import { rsvpSection } from './rsvp.js';
 import { resolveTrack, trackFiles } from './music/library.js';
 
@@ -88,6 +89,7 @@ const isDirty = () => JSON.stringify(S.draft) !== JSON.stringify(S.base);
 let backupTimer;
 function changed(rerender) {
   S.validation = validateContent(S.config.schema, S.draft);
+  if (S.mode === 'builder') { scheduleDraftSave(); scheduleLivePreview(); if (rerender) renderStep(); else refreshErrors(); return; }
   const dirty = isDirty();
   S.statusEl.textContent = dirty ? 'Unsaved changes' : 'All changes saved';
   S.statusEl.className = `ed-status ${dirty ? 'dirty' : 'saved'}`;
@@ -152,7 +154,7 @@ function fieldWidget(f, path) {
         });
         wrap.append(h('div', { class: 'ed-row' }, btn));
       }
-      wrap.append(help, errBox);
+      wrap.append(...[help, errBox].filter(Boolean));
       return wrap;
     }
     case 'number':
@@ -160,7 +162,7 @@ function fieldWidget(f, path) {
       input.value = val ?? f.default ?? f.min;
       input.addEventListener('input', () => { setAt(S.draft, path, input.value === '' ? NaN : Number(input.value)); changed(); });
       input.addEventListener('blur', () => { touch(); refreshErrors(); });
-      wrap.append(label, input, help, errBox); return wrap;
+      wrap.append(...[label, input, help, errBox].filter(Boolean)); return wrap;
     case 'image': {
       const preview = h('img', { class: 'ed-thumb', alt: '' });
       const empty = h('span', { class: 'ed-thumb-empty', text: 'No photo' });
@@ -179,7 +181,7 @@ function fieldWidget(f, path) {
       const chooser = h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => openLibrary(ref => { setAt(S.draft, path, ref); touch(); sync(); changed(); }) }, 'Choose existing');
       wrap.append(h('span', { class: 'ed-label', text: f.label }),
         h('div', { class: 'ed-image' }, h('div', { class: 'ed-thumb-box' }, preview, empty),
-          h('div', { class: 'ed-image-actions' }, h('label', { class: 'ed-btn', for: id }, 'Upload photo'), fileIn, chooser, removeBtn, busy)), help, errBox);
+          h('div', { class: 'ed-image-actions' }, h('label', { class: 'ed-btn', for: id }, 'Upload photo'), fileIn, chooser, removeBtn, busy)), ...[help, errBox].filter(Boolean));
       sync(); return wrap;
     }
     default:
@@ -188,7 +190,7 @@ function fieldWidget(f, path) {
   }
   input.addEventListener('input', () => { setAt(S.draft, path, input.value); changed(); });
   input.addEventListener('blur', () => { touch(); refreshErrors(); });
-  wrap.append(label, input, help, errBox);
+  wrap.append(...[label, input, help, errBox].filter(Boolean));
   return wrap;
 }
 
@@ -302,7 +304,8 @@ async function copy(text, msg) {
 }
 
 function renderPanel() {
-  S.panel.replaceChildren(...(S.tab === 'responses' ? [] : S.tab === 'security' ? securityPanel() : sectionPanel(S.config.schema.sections.find(s => s.key === S.tab))));
+  if (S.mode === 'builder') return renderStep();
+  S.panel.replaceChildren(...(S.tab === 'responses' ? [] : S.tab === 'security' ? securityPanel() : sectionPanel(S.config.schema.sections.find(s => s.key === S.tab))).filter(Boolean));
   if (S.tab === 'responses') responsesPanel().then(p => S.panel.replaceChildren(...p));
   S.tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === S.tab)));
   refreshErrors();
@@ -332,24 +335,33 @@ function rememberInvite(d, config) {
   if (d.isDemo) return;
   try {
     const key = 'nyotly-my-invitations', list = JSON.parse(localStorage.getItem(key) || '[]').filter(x => x.slug !== d.slug);
-    list.unshift({ slug: d.slug, name: [d.content?.cover?.partnerA, d.content?.cover?.partnerB].filter(Boolean).join(' & '), design: config.name, manage: '/manage' + location.hash, guest: d.guestUrl, paid: d.paymentStatus !== 'unpaid', at: Date.now() });
+    list.unshift({ slug: d.slug, name: [d.content?.cover?.partnerA, d.content?.cover?.partnerB].filter(Boolean).join(' & '), design: config.name, manage: (location.pathname === '/build' ? '/build' : '/manage') + location.hash, guest: d.guestUrl, paid: d.paymentStatus !== 'unpaid', at: Date.now() });
     localStorage.setItem(key, JSON.stringify(list.slice(0, 20)));
   } catch { /* private mode: nothing stored */ }
 }
 
 /* ───────── preview ───────── */
-async function openPreview() {
+/** Preview content: what the owner entered; empty names show their field label in brackets — nothing is invented. */
+function previewContent() {
+  const c = clone(S.draft); const cov = S.config.schema.sections.find(x => x.key === 'cover');
+  for (const k of ['partnerA', 'partnerB']) { const f = cov?.fields.find(x => x.key === k); if (f?.required && !String(c.cover?.[k] || '').trim()) c.cover[k] = `[${f.label}]`; }
+  return c;
+}
+async function previewImages() {
   const refs = JSON.stringify(S.draft).match(/media:[0-9a-f-]{36}/g) || [];
   await Promise.all(refs.map(r => mediaUrl(r.slice(6), false)));
   const base = defaultImageResolver(S.config);
-  const image = ref => ref?.startsWith('media:') ? (blobCache.get(ref.slice(6)) ? { src: blobCache.get(ref.slice(6)), alt: '' } : null) : base(ref);
   if (!document.querySelector(`link[rel="stylesheet"][href="${S.config.theme.stylesheet}"]`)) {
     document.head.append(h('link', { rel: 'stylesheet', href: S.config.theme.fonts }), h('link', { rel: 'stylesheet', href: S.config.theme.stylesheet }));
   }
-  const view = renderInvitation({ config: S.config, content: clone(S.draft), isDemo: false, image, shareUrl: null, rsvp: rsvpSection({ slug: S.slug, mode: 'preview' }) });
+  return ref => ref?.startsWith('media:') ? (blobCache.get(ref.slice(6)) ? { src: blobCache.get(ref.slice(6)), alt: '' } : null) : base(ref);
+}
+async function openPreview() {
+  const image = await previewImages();
+  const view = renderInvitation({ config: S.config, content: previewContent(), isDemo: false, image, shareUrl: null, rsvp: rsvpSection({ slug: S.slug, mode: 'preview' }) });
   const dlg = h('dialog', { class: 'ed-preview', 'data-theme': S.config.id, 'aria-label': 'Invitation preview' },
-    h('div', { class: 'ed-preview-bar' }, h('span', { text: isDirty() ? 'Preview — includes unsaved changes' : 'Preview' }),
-      h('button', { type: 'button', class: 'ed-btn ed-btn-light', onclick: () => dlg.close() }, 'Close preview')),
+    h('div', { class: 'ed-preview-bar' }, h('span', { text: S.mode === 'builder' ? 'Preview — everything entered so far' : isDirty() ? 'Preview — includes unsaved changes' : 'Preview' }),
+      h('button', { type: 'button', class: 'ed-btn ed-btn-light', onclick: () => dlg.close() }, S.mode === 'builder' ? 'Back to editing' : 'Close preview')),
     view.el);
   dlg.addEventListener('close', () => { view.destroy(); dlg.remove(); });
   document.body.append(dlg); dlg.showModal();
@@ -370,13 +382,13 @@ async function save() {
   }
   S.saving = true; S.saveBtns.forEach(b => { b.disabled = true; b.textContent = 'Saving…'; });
   try {
-    const r = await api('/content', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: S.draft, baseVersion: S.version }) });
+    const r = await api('/content', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: S.draft, baseVersion: S.version, draftRev: S.rev }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) {
       if (j.errors) { S.showAllErrors = true; S.validation = { errors: j.errors }; refreshErrors(); }
       throw new Error(j.error || 'Could not save. Please try again.');
     }
-    S.version = j.version; S.base = clone(j.content); S.draft = clone(j.content);
+    S.version = j.version; S.base = clone(j.content); S.draft = clone(j.content); if (j.draftRev != null) S.rev = j.draftRev;
     store.del(S.backupKey);
     toast('Saved. Guests now see the updated invitation.', 'good');
   } catch (e) { toast(e.message, 'bad'); }
@@ -398,7 +410,10 @@ async function main() {
   S = { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, paid: d.paymentStatus !== 'unpaid', price: d.price, isDemo: d.isDemo, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
         touched: new Set(), showAllErrors: false, saving: false, backupKey: `nyotly-draft-${d.slug}` };
 
+  S.rev = d.draftRev || 0;
+  if (d.draft) S.draft = validateContent(config.schema, d.draft).value;   // unpublished work from the guided builder
   rememberInvite(d, config);
+  if (document.body.dataset.mode === 'builder') return builderMain(d);
   const backup = store.get(S.backupKey);
   const c = base.cover;
   S.statusEl = h('span', { class: 'ed-status saved', role: 'status', 'aria-live': 'polite', text: 'All changes saved' });
@@ -410,10 +425,10 @@ async function main() {
       h('button', { type: 'button', role: 'tab', 'data-tab': k, 'data-sec': k, onclick: () => { S.tab = k; renderPanel(); S.panel.focus({ preventScroll: true }); scrollTo({ top: 0 }); } }, l)));
   S.panel = h('section', { class: 'ed-panel', tabindex: '-1', 'aria-live': 'off' });
 
-  app.replaceChildren(
+  app.replaceChildren(...[
     h('header', { class: 'ed-top' },
       h('div', { class: 'ed-brand' }, h('img', { src: '/icon-192.png', alt: '', width: '36', height: '36' }),
-        h('div', {}, h('p', { class: 'ed-kicker', text: d.isDemo ? `Demo invitation · ${config.name}` : S.paid ? `${config.name} · design locked` : `${config.name} · draft (only you can see it)` }), h('h1', { text: `${c.partnerA} & ${c.partnerB}` }))),
+        h('div', {}, h('p', { class: 'ed-kicker', text: d.isDemo ? `Demo invitation · ${config.name}` : S.paid ? `${config.name} · design locked` : `${config.name} · draft (only you can see it)` }), h('h1', { text: namesText(c) }))),
       h('div', { class: 'ed-actions' }, S.statusEl,
         h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: openPreview }, 'Preview'),
         S.paid ? h('button', { type: 'button', class: 'ed-btn ed-btn-quiet ed-hide-sm', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy guest link')
@@ -433,10 +448,150 @@ async function main() {
       h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: openPreview }, 'Preview'),
       S.paid ? h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy link')
         : h('button', { type: 'button', class: 'ed-btn ed-publish', onclick: openPublish }, 'Publish'),
-      saveBottom));
+      saveBottom)].filter(Boolean));
 
   addEventListener('beforeunload', e => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
   addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save(); } });
   renderPanel(); changed();
+  if (d.draft && isDirty()) toast('You have unpublished changes from the guided builder. Save to publish them.');
 }
+/* ═════════ Guided builder (/build#t=…) — one step at a time, auto-saved private draft, live preview ═════════ */
+let draftTimer = 0, inFlight = false, again = false, previewTimer = 0;
+function setSave(state, msg) {
+  S.saveState = state;
+  const txt = { pending: 'Unsaved changes…', saving: 'Saving…', saved: 'Saved', error: 'Unable to save — retrying', conflict: 'Changed elsewhere — reload', offline: 'Offline — will save when back online' }[state];
+  S.statusEl.textContent = msg || txt; S.statusEl.className = `bd-save is-${state}`;
+}
+function scheduleDraftSave() {
+  if (S.saveState === 'conflict') return;
+  if (JSON.stringify(S.draft) === S.savedJson) { if (!inFlight) setSave('saved'); return; }
+  setSave('pending'); store.set(S.backupKey, { rev: S.rev, draft: S.draft, at: Date.now() });   // local safety copy until the server confirms
+  clearTimeout(draftTimer); draftTimer = setTimeout(flushDraft, 1200);
+}
+async function flushDraft() {
+  clearTimeout(draftTimer);
+  if (S.saveState === 'conflict') return;
+  if (inFlight) { again = true; return; }
+  const snapshot = JSON.stringify(S.draft);
+  if (snapshot === S.savedJson) { setSave('saved'); return; }
+  if (!navigator.onLine) { setSave('offline'); return; }
+  inFlight = true; setSave('saving');
+  try {
+    const r = await api('/draft', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: JSON.parse(snapshot), baseRev: S.rev }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 409) { setSave('conflict'); toast(j.error || 'This invitation was changed on another device. Please reload.', 'bad'); return; }
+    if (!r.ok) throw new Error(j.error);
+    S.rev = j.rev; S.savedJson = snapshot;   // only what the server confirmed counts as saved
+    if (JSON.stringify(S.draft) === snapshot) { setSave('saved'); store.del(S.backupKey); } else setSave('pending');
+  } catch { setSave('error'); draftTimer = setTimeout(flushDraft, 5000); }
+  finally { inFlight = false; if (again || (S.saveState === 'pending' && JSON.stringify(S.draft) !== S.savedJson)) { again = false; draftTimer = setTimeout(flushDraft, 400); } }
+}
+addEventListener('online', () => { if (S?.mode === 'builder' && S.saveState === 'offline') flushDraft(); });
+
+function scheduleLivePreview() { clearTimeout(previewTimer); previewTimer = setTimeout(renderLive, 450); }
+async function renderLive() {
+  if (!S.live || !S.live.isConnected || getComputedStyle(S.live).display === 'none') return;
+  const image = await previewImages();
+  const y = S.live.scrollTop;
+  S.liveView?.destroy?.();
+  S.liveView = renderInvitation({ config: S.config, content: previewContent(), isDemo: false, image, shareUrl: null, rsvp: rsvpSection({ slug: S.slug, mode: 'preview' }) });
+  S.live.replaceChildren(S.liveView.el); S.live.scrollTop = y;
+}
+
+const stepErrors = st => { const ps = pathsOf(st); return (S.validation?.errors || []).filter(e => ps.some(p => e.path === p || e.path.startsWith(p.endsWith('.') ? p : p + '.'))); };
+function goStep(i, focus = true) {
+  S.step = Math.max(0, Math.min(S.steps.length - 1, i)); S.showAllErrors = false; S.touched = new Set();
+  store.set(`nyotly-step-${S.slug}`, S.steps[S.step].id);
+  history.replaceState(null, '', `#t=${token}&s=${S.steps[S.step].id}`);
+  renderStep(); scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  if (focus) S.panel.querySelector('h1')?.focus({ preventScroll: true });
+}
+function stepItem(it) {
+  if (it.kind === 'section') return sectionPanel(it.sec).slice(1);   // keeps the section's on/off switch and fields
+  const f = it.f, path = `${it.sec.key}.${f.key}`;
+  const el = f.type === 'list' ? h('div', { class: 'ed-field' }, h('span', { class: 'ed-label', text: f.label }), listWidget(f, path)) : fieldWidget(f, path);
+  const lab = el?.querySelector(':scope > label, :scope > .ed-label');
+  if (lab && f.type !== 'toggle') lab.append(h('span', { class: f.required ? 'bd-req' : 'bd-opt', text: f.required ? 'Required' : 'Optional' }));
+  return el;
+}
+function reviewStep() {
+  const rows = S.steps.filter(st => !st.review).map((st, i) => {
+    const n = stepErrors(st).length;
+    return h('li', { class: n ? 'is-bad' : 'is-ok' }, h('span', { class: 'bd-tick', 'aria-hidden': 'true', text: n ? '!' : '✓' }),
+      h('div', {}, h('b', { text: st.title }), h('small', { text: n ? `${n} detail${n > 1 ? 's' : ''} still needed` : 'Complete' })),
+      h('button', { type: 'button', class: 'bd-link', onclick: () => { goStep(i); if (n) { S.showAllErrors = true; refreshErrors(); } } }, n ? 'Fix' : 'Edit'));
+  });
+  const missing = (S.validation?.errors || []).length;
+  return [h('ul', { class: 'bd-review' }, rows),
+    h('button', { type: 'button', class: 'bd-wide', onclick: openPreview }, 'Preview the complete invitation'),
+    h('p', { class: 'bd-note', text: missing ? 'Fill in the details marked above, then save your invitation.' :
+      S.paid ? 'Everything looks good. “Publish changes” updates the invitation your guests see.' : 'Everything looks good. Save your invitation, then publish it when you are ready to share it with guests.' })];
+}
+function renderStep() {
+  const st = S.steps[S.step], n = S.steps.length;
+  S.progress.replaceChildren(h('p', { class: 'bd-count', text: `Step ${S.step + 1} of ${n}` }), h('h1', { tabindex: '-1', text: st.title }),
+    h('span', { class: 'bd-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${((S.step + 1) / n) * 100}%` })));
+  S.panel.replaceChildren(...[st.help ? h('p', { class: 'bd-help', text: st.help }) : null, ...(st.review ? reviewStep() : st.items.flatMap(it => [stepItem(it)].flat()))].filter(Boolean));
+  S.back.textContent = S.step === 0 ? 'Exit' : 'Back';
+  S.next.textContent = st.review ? (S.paid ? 'Publish changes' : 'Save invitation') : 'Next';
+  S.next.classList.toggle('is-final', !!st.review);
+  refreshErrors();
+}
+async function finish() {
+  await flushDraft();
+  S.validation = validateContent(S.config.schema, S.draft);
+  const bad = S.steps.findIndex(st => !st.review && stepErrors(st).length);
+  if (bad >= 0) { toast(`Please complete “${S.steps[bad].title}” first.`, 'bad'); goStep(bad); S.showAllErrors = true; refreshErrors(); return; }
+  S.next.disabled = true; S.next.textContent = 'Saving…';
+  try {
+    const r = await api('/content', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: S.draft, baseVersion: S.version, draftRev: S.rev }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Could not save. Please try again.');
+    S.version = j.version; S.base = clone(j.content); S.draft = clone(j.content); S.savedJson = JSON.stringify(S.draft); if (j.draftRev != null) S.rev = j.draftRev;
+    store.del(S.backupKey); setSave('saved', S.paid ? 'Published' : 'Saved');
+    if (S.paid) toast('Published. Guests now see the updated invitation.', 'good'); else openPublish();
+  } catch (e) { toast(e.message, 'bad'); }
+  finally { S.next.disabled = false; renderStep(); }
+}
+function builderMain(d) {
+  S.mode = 'builder'; S.steps = stepsFor(S.config); S.tabs = h('div'); S.savedJson = JSON.stringify(S.draft); S.saveState = 'saved';
+  S.backupKey = `nyotly-build-${d.slug}`;
+  const want = new URLSearchParams(location.hash.slice(1)).get('s') || store.get(`nyotly-step-${d.slug}`);
+  S.step = Math.max(0, S.steps.findIndex(st => st.id === want));
+  S.statusEl = h('span', { class: 'bd-save is-saved', role: 'status', 'aria-live': 'polite', text: d.draft ? 'Draft restored' : 'Saved' });
+  S.progress = h('div', { class: 'bd-progress' });
+  S.panel = h('div', { class: 'bd-form ed-panel', tabindex: '-1' });
+  S.live = h('div', { class: 'bd-live inv-host', 'data-theme': S.config.id, 'aria-label': 'Live preview' });
+  S.back = h('button', { type: 'button', class: 'bd-nav-back', onclick: () => S.step === 0 ? (location.href = '/hub') : goStep(S.step - 1) });
+  S.next = h('button', { type: 'button', class: 'bd-nav-next', onclick: () => {
+    const st = S.steps[S.step]; if (st.review) return finish();
+    S.validation = validateContent(S.config.schema, S.draft);
+    const errs = stepErrors(st);
+    if (errs.length) { S.showAllErrors = true; refreshErrors(); toast(errs.length === 1 ? errs[0].message : `Please complete the ${errs.length} highlighted details.`, 'bad'); S.panel.querySelector('.has-err')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); S.panel.querySelector('.has-err input, .has-err textarea, .has-err select')?.focus({ preventScroll: true }); return; }
+    flushDraft(); goStep(S.step + 1);
+  } });
+  const backup = store.get(S.backupKey);
+  app.replaceChildren(...[
+    h('header', { class: 'bd-top' },
+      h('a', { class: 'bd-brand', href: '/hub', 'aria-label': 'NYOTLY — My Hub' }, h('img', { src: '/logo-t.webp', alt: 'NYOTLY', width: '126', height: '40' })),
+      h('p', { class: 'bd-design', text: `${S.config.name}${S.paid ? '' : ' · draft'}` }), S.statusEl),
+    backup && backup.rev === S.rev && JSON.stringify(backup.draft) !== S.savedJson
+      ? h('div', { class: 'bd-banner', role: 'region', 'aria-label': 'Unsaved changes found' }, h('span', { text: 'Some changes from your last visit were not saved yet.' }),
+          h('button', { type: 'button', onclick: e => { S.draft = validateContent(S.config.schema, backup.draft).value; e.target.closest('.bd-banner').remove(); changed(true); } }, 'Restore them'),
+          h('button', { type: 'button', class: 'bd-link', onclick: e => { store.del(S.backupKey); e.target.closest('.bd-banner').remove(); } }, 'Discard'))
+      : null,
+    h('div', { class: 'bd-layout' },
+      h('main', { class: 'bd-main' }, S.progress, S.panel,
+        h('p', { class: 'bd-more' }, 'Need more options? ', h('a', { href: `/manage#t=${token}` }, 'Open the full editor'))),
+      h('aside', { class: 'bd-side', 'aria-label': 'Live preview' }, h('p', { class: 'bd-side-k', text: 'Live preview' }), h('div', { class: 'bd-phone' }, S.live))),
+    h('nav', { class: 'bd-nav', 'aria-label': 'Builder navigation' }, S.back,
+      h('button', { type: 'button', class: 'bd-nav-prev', onclick: async () => { await flushDraft(); openPreview(); } }, 'Preview'), S.next)].filter(Boolean));
+  document.body.dataset.theme = '';
+  addEventListener('beforeunload', e => { if (JSON.stringify(S.draft) !== S.savedJson) { flushDraft(); e.preventDefault(); e.returnValue = ''; } });
+  // keep the focused field above the keyboard and the navigation bar
+  document.addEventListener('focusin', e => { if (e.target.matches('input, textarea, select')) setTimeout(() => e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 260); });
+  S.validation = validateContent(S.config.schema, S.draft);
+  renderStep(); renderLive();
+}
+
 main().catch(() => fatal('Something went wrong', 'Please refresh the page.'));

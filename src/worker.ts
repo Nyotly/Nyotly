@@ -234,6 +234,28 @@ async function publicMedia(env: Env, req: Request, id: string): Promise<Response
 }
 
 // ───────── self-service creation ─────────
+
+/** A new invitation starts from the design's settings and wording only — never the demo couple's names, dates, venues or events. */
+const KEEP_TEXT = new Set(['title', 'heading', 'blessing', 'verse', 'connector', 'greeting', 'request', 'subtitle']);
+function cleanStart(config: any, a: string, b: string, date: string): Json {
+  const out: Json = {};
+  for (const sec of config.schema.sections) {
+    const demo = (config.demo?.[sec.key] || {}) as Json; const o: Json = {};
+    if (sec.toggleable) o.show = demo.show !== false;
+    for (const f of sec.fields) {
+      const d = demo[f.key];
+      if (f.type === 'list') o[f.key] = [];
+      else if (['select', 'toggle', 'number'].includes(f.type)) o[f.key] = d ?? f.default ?? (f.type === 'toggle' ? false : '');
+      else if (f.type === 'text' && KEEP_TEXT.has(f.key) && typeof d === 'string' && !/demo/i.test(d)) o[f.key] = d;
+      else if (f.default !== undefined) o[f.key] = f.default;
+    }
+    out[sec.key] = o;
+  }
+  const cover = out.cover as Json; cover.partnerA = a; cover.partnerB = b; if (date) cover.date = date;
+  if (out.closing && 'signature' in (out.closing as Json)) (out.closing as Json).signature = [a, b].filter(Boolean).join(' & ');
+  return out;
+}
+
 // POST /api/create { templateId, partnerA, partnerB, date } → a private draft invitation + its owner link.
 // Drafts are invisible to guests until paid (payment_status = 'unpaid').
 const slugPart = (x: string) => x.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 20);
@@ -252,11 +274,8 @@ async function apiCreate(env: Env, req: Request): Promise<Response> {
   const single = !!config.singleName;   // birthday star / host family: one name, the second is optional
   if (!a || (!single && !c2)) return err(422, single ? 'Please enter a name.' : 'Please enter both names.');
   if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return err(422, 'Please choose a valid date.');
-  const content = JSON.parse(JSON.stringify(config.demo));
-  content.cover = { ...content.cover, partnerA: a, partnerB: c2, ...(date ? { date } : {}) };
-  if (content.closing?.signature !== undefined) content.closing.signature = [a, c2].filter(Boolean).join(' & ');
-  const { value, errors } = validateContent(config.schema, content) as unknown as { value: Json; errors: unknown[] };
-  if (errors.length) return err(422, 'Please check the details.', { fields: errors.slice(0, 5) });
+  const content = cleanStart(config, a, c2, date);
+  const { value } = validateContent(config.schema, content) as unknown as { value: Json; errors: unknown[] };   // incomplete until the guided builder is finished
   const joiner = config.occasion === 'wedding' ? 'weds' : 'and';
   const base = (c2 ? [slugPart(a), joiner, slugPart(c2)] : [slugPart(a), config.slugWord || 'celebrates']).filter(Boolean).join('-').replace(/^-+|-+$/g, '') || 'invitation';
   let inv: any = null;
@@ -288,7 +307,29 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
   if (!what && req.method === 'GET') {
     const content = await loadContent(env, inv);
     const media = await rows(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&select=id,width,height,bytes,created_at&order=created_at.desc&limit=${MAX_MEDIA_PER_INVITATION}`);
-    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price: config.catalogue?.price ?? null, guestUrl: `${origin}/i/${inv.slug}`, content, media });
+    const dr = (await rows<any>(env, `invitations?id=eq.${inv.id}&select=draft,draft_rev,draft_saved_at&limit=1`))[0] || {};
+    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price: config.catalogue?.price ?? null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
+      draft: dr.draft ?? null, draftRev: dr.draft_rev ?? 0, draftSavedAt: dr.draft_saved_at ?? null });
+  }
+
+  // PUT /api/manage/draft → private auto-saved draft (incomplete content allowed; guests never see it)
+  if (what === 'draft' && req.method === 'PUT') {
+    if ((Number(req.headers.get('Content-Length')) || 0) > 150_000) return err(413, 'Too much content.');
+    if (!(await rateLimit(env, 'draft', inv.id, 900, 3600))) return err(429, 'Saving too often. Please wait a moment.');
+    let b: any;
+    try { b = await req.json(); } catch { return err(400, 'Invalid data.'); }
+    if (!Number.isInteger(b?.baseRev)) return err(400, 'Invalid data.');
+    const { value, imageRefs } = validateContent(config.schema, b.content);   // sanitised; missing required fields are fine in a draft
+    const mediaIds = imageRefs.filter((r: string) => r.startsWith('media:')).map((r: string) => r.slice(6));
+    if (mediaIds.length) {
+      const owned = await rows<{ id: string }>(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&id=in.(${mediaIds.join(',')})&select=id`);
+      if (owned.length !== new Set(mediaIds).size) return err(422, 'One of the photos is no longer available. Please re-upload it.');
+    }
+    const res = await rpc<number>(env, 'save_invitation_draft', { p_invitation_id: inv.id, p_content: value, p_base_rev: b.baseRev });
+    if (!res.ok) return res.error?.includes('draft_conflict')
+      ? err(409, 'This invitation was changed on another device. Reload to continue with the latest version.')
+      : err(500, 'Could not save. Please try again.');
+    return json({ ok: true, rev: res.data, savedAt: new Date().toISOString() });
   }
 
   // PUT /api/manage/content → validate, then publish a new version
@@ -309,7 +350,9 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
     if (!res.ok) return res.error?.includes('version_conflict')
       ? err(409, 'This invitation was saved from another device. Reload to get the latest version before saving.')
       : err(500, 'Could not save. Please try again.');
-    return json({ ok: true, version: res.data, content: value });
+    let draftRev: number | null = null;
+    if (Number.isInteger(b.draftRev)) { const c = await rpc<number>(env, 'clear_invitation_draft', { p_invitation_id: inv.id, p_rev: b.draftRev }); draftRev = c.ok ? (c.data ?? null) : null; }
+    return json({ ok: true, version: res.data, content: value, draftRev });
   }
 
   // media

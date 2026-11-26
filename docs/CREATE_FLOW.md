@@ -34,3 +34,18 @@ Sections can be switched on/off; lists can be added to, removed from and reorder
 | Contacts | people guests can call or WhatsApp with one tap |
 | Questions & answers | any number of Q&As |
 | Your own sections | any title, text, photo and a button link (https only) |
+
+## Guided builder (`/build#t=…`) — added 26 Nov 2026
+- **Buy ₹price** (design cards, design page, Finder, names box) → names (one name for birthday/housewarming designs) → `POST /api/create`
+  → the invitation starts **clean** (the design's wording and settings only — never demo names, dates, venues or events) → `/build`.
+- One step at a time, from `public/engine/builder/steps.js` (wedding, birthday, housewarming, puja, baby). A step only shows the
+  fields the chosen design has; empty steps are skipped. Add an occasion by adding an entry there.
+- Persistent **Back · Preview · Next** bar (safe-area aware). Next validates only the current step. The last step is **Final Review**
+  (missing details per step, full preview) → **Save invitation** (unpaid) / **Publish changes** (paid).
+- **Auto-saved private draft** (`invitations.draft`, migration 000010): debounced 1.2 s, `PUT /api/manage/draft {content, baseRev}`.
+  `draft_rev` makes saves ordered — an older request can never overwrite newer work (409). "Saved" is shown only after the server
+  confirms; a local copy is kept until then and offered back on the next visit. Guests keep seeing the published version until
+  the owner saves/publishes, which creates a new version and clears the draft (`clear_invitation_draft`).
+- Live preview: the real design beside the form on desktop (updates as you type); **Preview** opens it full screen on phones and
+  returns to the same step. Empty names show their field label in brackets — nothing is invented.
+- The full editor (`/manage`) loads the same draft, so both screens always show the same work.
