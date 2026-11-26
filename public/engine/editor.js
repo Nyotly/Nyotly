@@ -332,7 +332,7 @@ function rememberInvite(d, config) {
   if (d.isDemo) return;
   try {
     const key = 'nyotly-my-invitations', list = JSON.parse(localStorage.getItem(key) || '[]').filter(x => x.slug !== d.slug);
-    list.unshift({ slug: d.slug, name: `${d.content?.cover?.partnerA || ''} & ${d.content?.cover?.partnerB || ''}`, design: config.name, manage: '/manage' + location.hash, guest: d.guestUrl, paid: d.paymentStatus !== 'unpaid', at: Date.now() });
+    list.unshift({ slug: d.slug, name: [d.content?.cover?.partnerA, d.content?.cover?.partnerB].filter(Boolean).join(' & '), design: config.name, manage: '/manage' + location.hash, guest: d.guestUrl, paid: d.paymentStatus !== 'unpaid', at: Date.now() });
     localStorage.setItem(key, JSON.stringify(list.slice(0, 20)));
   } catch { /* private mode: nothing stored */ }
 }

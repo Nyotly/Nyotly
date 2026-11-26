@@ -35,7 +35,7 @@ export function mountDoor(opts) {
     pic(o.frame, 'dr-frame'));
   const overlay = h('div', { class: 'env dr', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Invitation door', 'data-stage': 'idle' },
     h('div', { class: 'dr-wall', style: o.wall ? `--wall:${o.wall}` : null }),
-    h('p', { class: 'dr-over' }, h('span', { text: o.kicker || 'You are invited' }), h('b', { text: `${opts.names[0][0] || ''} & ${opts.names[1][0] || ''}` })),
+    h('p', { class: 'dr-over' }, h('span', { text: o.kicker || 'You are invited' }), h('b', { text: opts.names.filter(Boolean).map(n => n[0]).join(' & ') })),
     stage,
     h('p', { class: 'dr-prompt' }, h('span', { class: 'env-pulse', 'aria-hidden': 'true' }), o.prompt || 'Turn the key to enter', h('small', { text: 'or simply tap' })),
     h('div', { class: 'env-ctrls' }, soundBtn, skip));

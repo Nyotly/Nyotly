@@ -82,7 +82,7 @@ export function mountEnvelope(opts) {
 
   const card = h('div', { class: 'env-card', 'aria-hidden': 'true' },
     h('span', { class: 'env-card-k', text: 'The wedding of' }),
-    h('span', { class: 'env-card-n', text: `${opts.names[0]} & ${opts.names[1]}` }),
+    h('span', { class: 'env-card-n', text: opts.names.filter(Boolean).join(' & ') }),
     h('span', { class: 'env-card-d', text: opts.dateText || '' }));
 
   const overlay = h('div', { class: 'env', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Wedding invitation envelope', 'data-stage': 'idle' },
@@ -121,7 +121,7 @@ export function mountEnvelope(opts) {
     overlay.prepend(host);
     afterLoad().then(() => import('/js/dist/invite3d.js')).then(m => m.createInvite3D(host, {
       lite: mobile || matchMedia('(pointer: coarse)').matches, seal: env.seal, debugCapture: new URLSearchParams(location.search).has('capture'), timing: T, pointerTarget: overlay,
-      names: `${opts.names[0]} & ${opts.names[1]}`, dateText: opts.dateText || '',
+      names: opts.names.filter(Boolean).join(' & '), dateText: opts.dateText || '',
       sealRadius: () => { const r = seal.getBoundingClientRect(); return (r.width / 2) / innerHeight * 2; },
       sealY: () => { const r = seal.getBoundingClientRect(); return 1 - 2 * (r.top + r.height / 2) / innerHeight; }
     })).then(api => {

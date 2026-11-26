@@ -12,8 +12,8 @@ function openCreate(d, prefill = {}) {
   const form = h('form', { class: 'cr-form', novalidate: true },
     h('h2', { text: `Create with ${d.name}` }),
     h('p', { class: 'cr-sub', text: 'Start with your names — you can change everything later.' }),
-    field('cr-a', wedding ? 'Bride / first name' : 'First name', { required: true, maxlength: 30, autocomplete: 'off', placeholder: wedding ? 'e.g. Janaki' : '' }),
-    field('cr-b', wedding ? 'Groom / second name' : 'Second name', { required: true, maxlength: 30, autocomplete: 'off', placeholder: wedding ? 'e.g. Amit' : '' }),
+    field('cr-a', d.single ? (d.nameLabel || 'Name') : wedding ? 'Bride / first name' : 'First name', { required: true, maxlength: 30, autocomplete: 'off', placeholder: wedding ? 'e.g. Janaki' : '' }),
+    d.single ? null : field('cr-b', wedding ? 'Groom / second name' : 'Second name', { required: true, maxlength: 30, autocomplete: 'off', placeholder: wedding ? 'e.g. Amit' : '' }),
     field('cr-d', 'Main event date (optional)', { type: 'date' }),
     h('p', { class: 'cr-fine', text: `Free to create and edit · ₹${d.price || 499} when you publish · no account needed` }),
     status,
@@ -21,8 +21,8 @@ function openCreate(d, prefill = {}) {
   const dlg = h('dialog', { class: 'cr-dialog', 'aria-label': 'Create your invitation' }, form);
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const a = form.querySelector('#cr-a').value.trim(), b = form.querySelector('#cr-b').value.trim(), date = form.querySelector('#cr-d').value;
-    if (!a || !b) { status.textContent = 'Please enter both names.'; (a ? form.querySelector('#cr-b') : form.querySelector('#cr-a')).focus(); return; }
+    const a = form.querySelector('#cr-a').value.trim(), b = form.querySelector('#cr-b')?.value.trim() || '', date = form.querySelector('#cr-d').value;
+    if (!a || (!d.single && !b)) { status.textContent = d.single ? 'Please enter a name.' : 'Please enter both names.'; (a ? form.querySelector('#cr-b') : form.querySelector('#cr-a')).focus(); return; }
     btn.disabled = true; status.textContent = 'Creating your invitation…';
     try {
       const r = await fetch('/api/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ templateId: d.id, partnerA: a, partnerB: b, date }) });
@@ -33,6 +33,6 @@ function openCreate(d, prefill = {}) {
     } catch (err) { status.textContent = err.message; btn.disabled = false; }
   });
   dlg.addEventListener('close', () => dlg.remove());
-  document.body.append(dlg); dlg.showModal(); if (prefill.a) form.querySelector('#cr-a').value = prefill.a; if (prefill.b) form.querySelector('#cr-b').value = prefill.b;
+  document.body.append(dlg); dlg.showModal(); if (prefill.a) form.querySelector('#cr-a').value = prefill.a; if (prefill.b && form.querySelector('#cr-b')) form.querySelector('#cr-b').value = prefill.b;
   form.querySelector('#cr-a').focus();
 }

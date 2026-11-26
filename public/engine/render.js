@@ -58,6 +58,9 @@ const archFrame = () => svgEl(`<svg class="cover-arch" viewBox="0 0 400 640" pre
 const rose = () => svgEl(`<svg class="rose" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11" fill="currentColor"/><path d="M24 15c5 2 6 8 1 10-4 2-8-2-5-6M18 22c-1 6 4 10 9 8" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.4"/><path d="M24 35c-3 5-9 7-14 6 2-5 7-8 12-8M24 35c3 5 9 7 14 6-2-5-7-8-12-8" fill="#5E7A55"/></svg>`);
 
 /* Names stay inside the design however long they are: long names get a smaller size class. */
+/** Names for titles/sharing: "A & B", or just "A" for single-name designs (birthday star, host family). */
+export const namesText = c => [c?.partnerA, c?.partnerB].map(x => String(x || '').trim()).filter(Boolean).join(' & ');
+
 export function nameSpan(name, extra, who) {
   const n = String(name || '').trim(), len = [...n].length, longest = Math.max(0, ...n.split(/\s+/).map(w => [...w].length));
   const fit = len > 22 || longest > 15 ? 'nm-xxl' : len > 15 || longest > 12 ? 'nm-xl' : len > 10 || longest > 9 ? 'nm-l' : '';
@@ -163,7 +166,7 @@ function eventSpotlight(c, items, ctx) {
           timerStyle !== 'none' && e.at > Date.now() ? timer(e.at, timerStyle, ctx, { short: true }) : null,
           h('div', { class: 'evs-actions' },
             maps ? h('a', { class: 'evs-link', href: maps, target: '_blank', rel: 'noopener noreferrer' }, 'Directions') : null,
-            ctx.config.calendar !== false ? calendarLinks({ title: `${e.name} · ${cover.partnerA} & ${cover.partnerB}`, start: e.at, end: e.endAt, location: e.venue, details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }, true) : null)));
+            ctx.config.calendar !== false ? calendarLinks({ title: `${e.name} · ${namesText(cover)}`, start: e.at, end: e.endAt, location: e.venue, details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }, true) : null)));
     })));
 }
 
@@ -184,13 +187,14 @@ const sections = {
         archFrame(),
         h('div', { class: 'cover-content' },
           c.heading ? h('p', { class: 'cover-heading', text: c.heading }) : null,
-          h('h1', { class: 'cover-names' }, nameSpan(c.partnerA, null, 'a'), h('span', { class: 'amp', text: '&' }), nameSpan(c.partnerB, null, 'b')),
+          h('h1', { class: 'cover-names' + (c.partnerB ? '' : ' is-single') }, nameSpan(c.partnerA, null, 'a'), c.partnerB ? h('span', { class: 'amp', text: '&' }) : null, c.partnerB ? nameSpan(c.partnerB, null, 'b') : null),
+          c.subtitle ? h('p', { class: 'cover-sub', text: c.subtitle }) : null,
           ornament(),
           c.message ? h('p', { class: 'cover-msg', text: c.message }) : null,
           when ? h('p', { class: 'cover-date' }, h('time', { datetime: when.toISOString(), text: longDate(when) })) : null,
           when ? h('p', { class: 'cover-time', text: timeOf(when) }) : null,
           c.city ? h('p', { class: 'cover-city', text: c.city }) : null,
-          ctx.config.calendar !== false && when ? calendarLinks({ title: `${c.partnerA} & ${c.partnerB}${c.calendarTitle ? ' · ' + c.calendarTitle : ''}`, start: when, location: c.city, details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }) : null
+          ctx.config.calendar !== false && when ? calendarLinks({ title: `${namesText(c)}${c.calendarTitle ? ' · ' + c.calendarTitle : ''}`, start: when, location: c.city, details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }) : null
         )
       ),
       h('a', { class: 'scroll-cue', href: '#after-cover' }, h('span', { text: 'Scroll down' }), h('i', { 'aria-hidden': 'true' }))
@@ -220,7 +224,7 @@ const sections = {
             h('h3', { text: e.name }),
             e.venue ? h('p', { class: 'ev-venue', text: e.venue }) : null,
             e.description ? h('p', { class: 'ev-desc', text: e.description }) : null,
-            ctx.config.calendar !== false ? calendarLinks({ title: `${e.name} · ${ctx.content.cover.partnerA} & ${ctx.content.cover.partnerB}`, start: e.at, end: e.endAt, location: e.venue, details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }, true) : null,
+            ctx.config.calendar !== false ? calendarLinks({ title: `${e.name} · ${namesText(ctx.content.cover)}`, start: e.at, end: e.endAt, location: e.venue, details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }, true) : null,
             img(ctx.image(e.photo), '(min-width: 700px) 300px, 60vw', 'ev-photo', e.name))
         )))
       ))
@@ -285,7 +289,7 @@ const sections = {
           c.verse ? h('p', { class: 'invite-verse', text: c.verse }) : null,
           c.hosts ? h('p', { class: 'invite-hosts', text: c.hosts }) : null,
           c.request ? h('p', { class: 'invite-request', text: c.request }) : null,
-          h('p', { class: 'invite-names' }, nameSpan(cv.partnerA, null, 'a'), h('span', { class: 'amp', text: c.connector || '&' }), nameSpan(cv.partnerB, null, 'b')),
+          h('p', { class: 'invite-names' + (cv.partnerB ? '' : ' is-single') }, nameSpan(cv.partnerA, null, 'a'), cv.partnerB ? h('span', { class: 'amp', text: c.connector || '&' }) : null, cv.partnerB ? nameSpan(cv.partnerB, null, 'b') : null),
           ornament(),
           c.message ? h('p', { class: 'invite-msg', text: c.message }) : null)));
   },
@@ -410,7 +414,7 @@ const sections = {
 
   closing(c, ctx) {
     const url = ctx.shareUrl;
-    const text = `${ctx.content.cover.partnerA} & ${ctx.content.cover.partnerB} — you're invited!`;
+    const text = `${namesText(ctx.content.cover)} — you're invited!`;
     const status = h('p', { class: 'share-status', 'aria-live': 'polite' });
     const share = async () => {
       try {

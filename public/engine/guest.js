@@ -2,7 +2,7 @@
 // /i/<slug>            → live, published invitation (read-only for guests)
 // /preview/<template>  → template preview with demo content (nothing is saved)
 import { getTemplate } from './templates/registry.js';
-import { renderInvitation, longDate, h, nameSpan } from './render.js';
+import { renderInvitation, longDate, h, nameSpan, namesText } from './render.js';
 import { rsvpSection } from './rsvp.js';
 import { mountEnvelope } from './envelope.js';
 import { mountDoor } from './openings/door.js';
@@ -63,7 +63,7 @@ async function main() {
   await Promise.all([loadCss(config.theme.stylesheet), loadCss(config.theme.fonts)]);
 
   const c = content.cover;
-  document.title = `${c.partnerA} & ${c.partnerB} · Wedding invitation`;
+  document.title = `${namesText(c)} · ${config.titleSuffix || 'Wedding invitation'}`;
   const when = eventInstant(c.date, c.time, config.timezoneOffset);
 
   const shareUrl = slug ? `${location.origin}/i/${slug}` : location.href;
@@ -94,7 +94,7 @@ async function main() {
     import('/js/dist/story.js').then(m => m.playStory(view.el, config)).catch(() => document.documentElement.classList.remove('story-js'));
   }
   const opening = { door: mountDoor, glitter: mountGlitter, envelope: mountEnvelope }[config.opening?.type || 'envelope'] || mountEnvelope;
-  if (!skipEnvelope) await opening({ config, music, names: [c.partnerA, c.partnerB], dateText: when ? longDate(when) : '' });
+  if (!skipEnvelope) await opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '' });
   document.dispatchEvent(new CustomEvent('nyotly:opened'));
   if (!still) mountMusicControls(music);
   // when shown inside the NYOTLY homepage demo, the page can pause the music when the visitor scrolls away
@@ -104,7 +104,7 @@ async function main() {
     const clean = v => String(v || '').replace(/[<>]/g, '').trim().slice(0, 30);
     const nm = { a: clean(e.data.a) || config.demo.cover.partnerA, b: clean(e.data.b) || config.demo.cover.partnerB };
     document.querySelectorAll('[data-nm]').forEach(el => el.replaceWith(nameSpan(nm[el.dataset.nm], el.dataset.nmX || null, el.dataset.nm)));
-    document.title = `${nm.a} & ${nm.b} · Wedding invitation`;
+    document.title = `${nm.a} & ${nm.b} · ${config.titleSuffix || 'Wedding invitation'}`;
   });
   view.el.querySelector('.cover-names')?.setAttribute('tabindex', '-1');
   view.el.querySelector('.cover-names')?.focus({ preventScroll: true });

@@ -154,12 +154,14 @@ async function guestPage(env: Env, req: Request, slug: string): Promise<Response
   try { inv = await loadInvitationBySlug(env, slug); if (inv) content = await loadContent(env, inv); } catch { /* page shows its own error */ }
   if (!inv || !content || !isLive(inv)) return page;
   const cover = (content.cover || {}) as Json;
-  const title = `${cover.partnerA} & ${cover.partnerB} · Wedding invitation`;
+  const names = [cover.partnerA, cover.partnerB].filter(x => typeof x === 'string' && x.trim()).join(' & ');
+  const tcfg = getTemplate(inv.template_id) as any;
+  const title = `${names} · ${tcfg?.titleSuffix || 'Wedding invitation'}`;
   const payload = JSON.stringify({ templateId: inv.template_id, isDemo: inv.is_demo, content }).replace(/</g, '\\u003c');
   return new HTMLRewriter()
     .on('title', { element(e) { e.setInnerContent(title); } })
     .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', title); } })
-    .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', `You're invited to celebrate with ${cover.partnerA} & ${cover.partnerB}. Tap to open your invitation.`); } })
+    .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', `You're invited to celebrate with ${names}. Tap to open your invitation.`); } })
     .on('main#app', { element(e) { e.before(`<script type="application/json" id="inv-data">${payload}</script>`, { html: true }); } })
     .on('head', { element(e) { const h = openingPreloads(inv!.template_id); if (h) e.append(h, { html: true }); } })
     .transform(page);
@@ -247,15 +249,16 @@ async function apiCreate(env: Env, req: Request): Promise<Response> {
   if (!ok.ok || ok.data !== true) return err(403, 'This design is not available yet.');
   const clean = (v: unknown, max: number) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
   const a = clean(b.partnerA, 30), c2 = clean(b.partnerB, 30), date = clean(b.date, 10);
-  if (!a || !c2) return err(422, 'Please enter both names.');
+  const single = !!config.singleName;   // birthday star / host family: one name, the second is optional
+  if (!a || (!single && !c2)) return err(422, single ? 'Please enter a name.' : 'Please enter both names.');
   if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return err(422, 'Please choose a valid date.');
   const content = JSON.parse(JSON.stringify(config.demo));
   content.cover = { ...content.cover, partnerA: a, partnerB: c2, ...(date ? { date } : {}) };
-  if (content.closing?.signature !== undefined) content.closing.signature = `${a} & ${c2}`;
+  if (content.closing?.signature !== undefined) content.closing.signature = [a, c2].filter(Boolean).join(' & ');
   const { value, errors } = validateContent(config.schema, content) as unknown as { value: Json; errors: unknown[] };
   if (errors.length) return err(422, 'Please check the details.', { fields: errors.slice(0, 5) });
   const joiner = config.occasion === 'wedding' ? 'weds' : 'and';
-  const base = [slugPart(a), joiner, slugPart(c2)].filter(Boolean).join('-').replace(/^-+|-+$/g, '') || 'invitation';
+  const base = (c2 ? [slugPart(a), joiner, slugPart(c2)] : [slugPart(a), config.slugWord || 'celebrates']).filter(Boolean).join('-').replace(/^-+|-+$/g, '') || 'invitation';
   let inv: any = null;
   for (let i = 0; i < 4 && !inv; i++) {
     const slug = `${base}-${[...crypto.getRandomValues(new Uint8Array(3))].map(x => (x % 36).toString(36)).join('')}`.slice(0, 60);

@@ -42,15 +42,13 @@ const live = Object.values(templates).map(t => {
     summary: t.catalogue.summary, features: t.catalogue.features,
     product: row?.product || 'interactive-website', sort: row?.sort ?? 0, dbStatus: row?.status ?? (SITE.templates ? 'draft' : 'published'),
     cover: t.catalogue.cover, price: t.catalogue.price ?? null,
-    opening: t.catalogue.opening || null, palette: t.catalogue.palette || null, phone: `/img/designs/${t.id}-phone`,
+    opening: t.catalogue.opening || null, single: !!t.singleName, nameLabel: t.schema.sections.find(x => x.key === 'cover')?.fields.find(f => f.key === 'partnerA')?.label || null, palette: t.catalogue.palette || null, phone: `/img/designs/${t.id}-phone`,
     status: 'available', previewUrl: `/preview/${t.id}`, detailUrl: `/invitations/${t.id}`
   };
 }).filter(d => d.dbStatus === 'published' && isProductActive(d.product))
   .sort((a, b) => a.sort - b.sort);
 
 const planned = [
-  { id: 'cinematic-birthday', name: 'Midnight Lanterns', occasion: 'birthday', style: 'Cinematic', cover: '/img/designs/cinematic-birthday', summary: 'A night-sky celebration with glowing lanterns.' },
-  { id: 'griha-pravesh', name: 'Green Threshold', occasion: 'housewarming', style: 'Traditional', cover: '/img/designs/griha-pravesh', summary: 'Mango leaves, marigolds and a warm new home.' },
   { id: 'floral-engagement', name: 'Blush Garden', occasion: 'engagement', style: 'Floral', cover: '/img/designs/floral-engagement', summary: 'Soft peonies and gold sprigs for a romantic ring ceremony.' }
 ].map(d => ({ ...d, status: 'planned', product: 'interactive-website', price: null }));
 
