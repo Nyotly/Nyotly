@@ -1737,3 +1737,13 @@ section[hidden]{display:none!important}
 .cm-arrow:active{transform:translateY(-50%) scale(.94)}
 .cm-arrow:focus-visible{outline:2px solid var(--burg);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.cm-card img,.cm-arrow{transition:none}}
+
+/* 06 · How it works — eyebrow as light letter tiles; no empty band above */
+.bp-sec{padding-top:clamp(22px,3vw,40px)}
+.bp-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;letter-spacing:0;margin-bottom:18px}
+.bp-tiles .m-flap{font:700 clamp(.95rem,2.6vw,1.15rem)/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;gap:4px}
+.bp-tiles .m-flap>span{width:1.55em;height:1.85em;border-radius:6px;background:linear-gradient(180deg,#FFFDF8 0 50%,#F7EEDF 50% 100%);color:var(--burg);
+  border:1px solid rgba(183,138,66,.35);box-shadow:0 1px 0 #fff inset,0 6px 12px -8px rgba(74,9,25,.35)}
+.bp-tiles .m-flap>span::after{background:rgba(183,138,66,.22)}
+@media (max-width:380px){.bp-tiles{gap:7px}.bp-tiles .m-flap{gap:3px}}
+.ex-sec{padding-top:clamp(18px,3vw,36px)}

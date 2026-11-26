@@ -250,6 +250,18 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
   sec.querySelector('.ex-soon').textContent = waiting.length ? `New ${waiting.join(', ')} collections are being designed now.` : '';
 })();
 
+/* 06 · "How it works" — letter tiles flip into place when the section arrives (replays each visit) */
+(() => {
+  const box = document.getElementById('bp-tiles'); if (!box) return;
+  const words = [...box.querySelectorAll('.bp-tw')];
+  words.forEach(w => { w.textContent = ''; Motion.flap(w, ' '.repeat(w.dataset.w.length)); w.removeAttribute('aria-label'); });
+  let shown = false;
+  IO(box, v => {
+    if (v && !shown) { shown = true; words.forEach((w, k) => setTimeout(() => Motion.flap(w, w.dataset.w), k * 260)); }
+    if (!v && shown && box.getBoundingClientRect().top > innerHeight) { shown = false; words.forEach(w => Motion.flap(w, ' '.repeat(w.dataset.w.length))); }
+  }, { threshold: .6 });
+})();
+
 /* 05 · The Stage — loads the REAL invitation into the phone on tap; music pauses when it scrolls away */
 (() => {
   const btn = document.getElementById('st-open'), screen = document.getElementById('st-screen'); if (!btn || !screen || btn.closest('[hidden]')) return;

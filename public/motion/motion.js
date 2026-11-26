@@ -89,12 +89,13 @@ const EFFECTS = {
   // 7 · Kinetic typography — split into characters, reveal when visible
   kinetic(el) {
     if (!el.dataset.mSplit) {
-      el.dataset.mSplit = '1'; const text = el.textContent;
-      const sr = document.createElement('span'); sr.className = 'm-sr'; sr.textContent = text;   // what screen readers read
+      el.dataset.mSplit = '1'; const text = [...el.childNodes].map(n => n.nodeName === 'BR' ? '\u2028' : n.textContent).join('');   // <br> = deliberate line break
+      const sr = document.createElement('span'); sr.className = 'm-sr'; sr.textContent = text.replace(/\u2028/g, ' ');   // what screen readers read
       // characters are grouped per word so lines only break between words
       let i = 0; const parts = [];
       text.split(/(\s+)/).forEach(tok => {
         if (!tok) return;
+        if (tok.includes('\u2028')) { parts.push(document.createElement('br')); return; }
         if (/^\s+$/.test(tok)) { const sp = document.createElement('span'); sp.className = 'm-sp'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = ' '; parts.push(sp); return; }
         const w = document.createElement('span'); w.className = 'm-w'; w.setAttribute('aria-hidden', 'true');
         for (const ch of tok) { const c = document.createElement('span'); c.className = 'm-ch'; c.textContent = ch; c.style.setProperty('--i', i++); w.append(c); }
