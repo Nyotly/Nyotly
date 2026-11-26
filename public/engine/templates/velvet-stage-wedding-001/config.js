@@ -24,6 +24,8 @@ export const config = {
   timezoneOffset: '+05:30',
 
   catalogue: {
+    opening: 'curtain',   // finder: envelope · doors · curtain
+    palette: 'midnight',   // finder: jewel · sunlit · midnight
     style: 'Cinematic',
     cover: '/img/designs/rangmanch',
     summary: 'Wipe away the glitter, watch velvet curtains part and your names appear in the spotlight.',

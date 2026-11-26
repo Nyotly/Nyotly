@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Invitation Finder · NYOTLY</title>
-<meta name="description" content="Answer three quick questions and find invitation designs for your celebration.">
+<meta name="description" content="Five quick questions, one perfect invitation. Turn the NYOTLY dial and see which invitation designs match your celebration.">
 <link rel="canonical" href="https://nyotly.com/finder">
 
 <meta property="og:title" content="Invitation Finder · NYOTLY">
-<meta property="og:description" content="Answer three quick questions and find invitation designs for your celebration.">
+<meta property="og:description" content="Five quick questions, one perfect invitation. Turn the NYOTLY dial and see which designs match your celebration.">
 <meta property="og:image" content="https://nyotly.com/logo.png">
 <meta name="theme-color" content="#F7F1E7">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -18,24 +18,64 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/motion/motion.css">
+<link rel="stylesheet" href="/finder.css">
 </head>
 <body data-page="finder">
 <site-header></site-header>
-<main id="main">
+<main id="main" class="fd-main">
 
-<section class="page-hero"><div class="wrap"><h1>Invitation Finder</h1><p>Answer three quick questions and we’ll suggest designs. Completely optional — you can always <a href="/invitations">browse every design</a>.</p></div></section>
-<section class="wrap" style="padding-bottom:64px">
-  <form class="finder" id="finder-form" novalidate>
-    <div class="progress" aria-hidden="true"><span id="finder-bar"></span></div>
-    <p class="finder-step-label" id="finder-label">Step 1 of 3</p>
-    <div id="finder-steps"></div>
-    <div class="finder-result" id="finder-result" hidden tabindex="-1"></div>
-    <div class="finder-actions" id="finder-actions">
-      <button type="button" class="btn btn-outline btn-sm" id="finder-back" hidden>Back</button>
-      <button type="submit" class="btn btn-wine btn-sm" id="finder-next" disabled>Continue</button>
+<section class="fd" id="fd" aria-labelledby="fd-q">
+  <div class="fd-mesh" data-motion="mesh" aria-hidden="true"></div>
+  <div class="fd-dust" data-motion="particles" data-motion-count="26" aria-hidden="true"></div>
+  <div class="wrap fd-grid">
+    <div class="fd-left">
+      <ol class="fd-prog" id="fd-prog" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+      <div class="fd-live" id="fd-live">
+        <div class="fd-fan" id="fd-fan" aria-hidden="true"></div>
+        <div class="fd-live-txt">
+          <p class="fd-count"><span class="fd-num" id="fd-num" aria-hidden="true"></span> <span id="fd-count-txt">designs ready for you</span></p>
+          <p class="sr-only" id="fd-status" aria-live="polite"></p>
+          <ul class="fd-chips" id="fd-chips" aria-label="Your answers"></ul>
+          <span class="fd-meter" aria-hidden="true"><i id="fd-meter"></i></span>
+        </div>
+      </div>
+      <p class="fd-kicker" id="fd-kicker">Invitation Finder · Step 1 of 5</p>
+      <h1 class="fd-q" id="fd-q" tabindex="-1">What are we celebrating?</h1>
+      <p class="fd-hint" id="fd-hint">Tap a medallion — the dial turns to your choice.</p>
     </div>
-  </form>
+    <div class="fd-right">
+      <div class="fd-dial" id="fd-dial" role="group" aria-labelledby="fd-q">
+        <svg class="fd-rangoli" viewBox="-100 -100 200 200" aria-hidden="true"><g id="fd-art"></g></svg>
+        <div class="fd-ring" id="fd-ring"></div>
+        <button type="button" class="fd-seal" id="fd-seal" aria-describedby="fd-kicker"><img src="/seal.webp" alt="" width="240" height="240"><span class="fd-seal-t" id="fd-seal-t">Finder</span><span class="fd-seal-s" id="fd-seal-s">1 of 5</span></button>
+      </div>
+      <div class="fd-nav">
+        <button type="button" class="fd-link" id="fd-back" hidden>← Back</button>
+        <button type="button" class="fd-link" id="fd-skip">Skip</button>
+        <button type="button" class="fd-link" id="fd-reset" hidden>Start over</button>
+      </div>
+    </div>
+  </div>
 </section>
+
+<section class="fd-res" id="fd-res" hidden aria-labelledby="fd-res-title" tabindex="-1">
+  <div class="fd-res-mesh" data-motion="mesh" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="fd-res-eyebrow" id="fd-res-eyebrow" aria-label="Your matches"></p>
+    <h1 class="fd-res-title" id="fd-res-title"></h1>
+    <ul class="fd-chips fd-res-chips" id="fd-res-chips" aria-label="Your answers — tap to change"></ul>
+    <p class="fd-res-note" id="fd-res-note"></p>
+    <ul class="fd-cards" id="fd-cards"></ul>
+    <div class="fd-res-actions">
+      <button type="button" class="fd-btn fd-btn-ghost" id="fd-again">↺ Start over</button>
+      <button type="button" class="fd-btn fd-btn-ghost" id="fd-share">Share these matches</button>
+      <a class="fd-btn fd-btn-gold" href="/invitations">Browse every design →</a>
+    </div>
+    <p class="fd-trust">Matches come only from our live designs. Nothing is sponsored — closest matches first.</p>
+  </div>
+</section>
+
 </main>
 <site-footer></site-footer>
 <site-bottom-nav></site-bottom-nav>

@@ -25,6 +25,8 @@ export const config = {
   layout: 'story',
 
   catalogue: {
+    opening: 'doors',   // finder: envelope · doors · curtain
+    palette: 'sunlit',   // finder: jewel · sunlit · midnight
     style: 'Traditional',
     cover: '/img/designs/mandir-bagh',
     summary: 'Turn a brass key, open a carved door and walk into a dawn temple garden — an illustrated, scroll-told wedding journey.',

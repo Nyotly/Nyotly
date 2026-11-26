@@ -24,6 +24,8 @@ export const config = {
 
   // How this design appears on the website catalogue.
   catalogue: {
+    opening: 'envelope',   // finder: envelope · doors · curtain
+    palette: 'jewel',   // finder: jewel · sunlit · midnight
     style: 'Royal',
     cover: '/img/designs/royal-wedding',
     summary: 'A deep burgundy envelope with a gold wax seal opens in golden light to reveal your wedding invitation.',
