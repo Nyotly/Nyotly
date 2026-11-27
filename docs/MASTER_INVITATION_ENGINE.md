@@ -86,3 +86,12 @@ Remaining docs from the brief will be created in the phase where their content b
 project convention (`docs/UPPER_SNAKE.md`): INVITATION_DATABASE_ARCHITECTURE, DESIGN_THEME_ARCHITECTURE,
 ARTWORK_MEDIA_STANDARDS, ANIMATION_FUNCTIONALITY_LIBRARY, CUSTOMER_ADMIN_WORKFLOWS,
 PRIVACY_SECURITY_REQUIREMENTS, FUTURE_OCCASION_EXPANSION.
+
+## Desktop & laptop layout (every design, automatic)
+Guest pages on landscape screens ≥ 900px get a desktop layout from `engine.css` (block "Desktop & laptop — default for every design"):
+the invitation widens from a phone strip to a page (min 1120px, or the design's own `--inv-max` if wider), the cover fills the screen,
+celebrations sit side by side (cards 320–340px, up to 3 per row), and the gallery, good-to-know, families, roots, stay and contacts use the width.
+Phones, upright tablets and the builder's live preview keep the mobile layout (rules are scoped to `body[data-theme]` + the media query).
+Story layouts (`inv-story`) are already composed for wide screens and are left alone.
+A design can refine it in its own `theme.css` under the same media query, prefixed `body[data-theme="<id>"]` —
+see Ivory Floral (portrait envelope on a lit table, two-part cover, lily corners). **New designs: check `/preview/<id>` at 1280×720 and 1440×900 before publishing.**
