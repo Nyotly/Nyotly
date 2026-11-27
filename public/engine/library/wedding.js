@@ -32,8 +32,8 @@ export const WEDDING_SECTIONS = [
   { n: 2, key: 'cover', name: 'The Wedding Announcement', label: 'Main details',
     description: 'Couple names, date, time, place, family line and hashtag — the first thing guests see.',
     fields: [
-      t('partnerA', 'First name', 30, { required: true }),
-      t('partnerB', 'Second name', 30, { required: true }),
+      t('partnerA', 'Bride’s name', 30, { required: true, placeholder: 'e.g. Janaki' }),
+      t('partnerB', 'Groom’s name', 30, { required: true, placeholder: 'e.g. Amit' }),
       t('heading', 'Line above the names', 80, { default: 'Together with their families' }),
       ta('message', 'Invitation message', 300),
       { key: 'date', label: 'Wedding date', type: 'date', required: true },

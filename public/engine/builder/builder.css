@@ -61,3 +61,7 @@
 .bd-body .ed-toast{bottom:auto;top:calc(64px + env(safe-area-inset-top));transform:translate(-50%,-12px)}
 .bd-body .ed-toast.show{transform:translate(-50%,0)}
 .bd-main{padding-bottom:calc(var(--bd-nav) + 48px)}
+/* iOS Safari: date/time inputs keep their intrinsic width unless told otherwise */
+.bd-form .ed-field input[type=date],.bd-form .ed-field input[type=time]{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;text-align:left}
+.bd-form .ed-field input::-webkit-date-and-time-value{text-align:left}
+.bd-form .ed-field{min-width:0;max-width:100%}
