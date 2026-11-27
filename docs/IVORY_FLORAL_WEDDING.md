@@ -1,6 +1,6 @@
 # Luxury Ivory Floral Wedding (`ivory-floral-wedding-001`)
 
-Status: **live (published 27 Nov 2026).** Preview: `/preview/ivory-floral-wedding-001`.
+Status: **live (published 27 Nov 2026).** Desktop & laptop layout (landscape ≥ 900px): envelope stands centred on an ivory table, two-part cover (couple left, words right), celebrations in a 3-column grid, lily corners frame the page (≥ 1240px). Phones unchanged. Preview: `/preview/ivory-floral-wedding-001`.
 
 ## Experience
 1. **Opening (`flaps`, new reusable engine opening — `public/engine/openings/flaps.js`)**: full-screen embossed envelope; four independently layered artwork flaps meet under the lotus wax seal. Tap the seal → it presses in, light escapes through the seams, the flaps fold away (top up, bottom down, sides out), the invitation is revealed. Skip button, Escape, music toggle; music only starts from the guest's tap; reduced motion opens instantly.

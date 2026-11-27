@@ -117,3 +117,59 @@ body[data-theme="ivory-floral-wedding-001"]{background:var(--ivory)}
 /* opening: theme touches */
 [data-theme="ivory-floral-wedding-001"] .fp-prompt{font-family:var(--serif);font-size:1.12rem;color:#7A6A58}
 [data-theme="ivory-floral-wedding-001"] .sec-cover .cover-inner{width:auto;margin:0}
+
+/* ══ Desktop & laptop (landscape screens ≥ 900px) ══════════════════════════════════════════════════════════════
+   The artwork is portrait, so on a wide screen it is never stretched: the envelope stands as a real envelope on ivory
+   paper, the cover becomes a two-part hero (couple on the left, names and date on the right), the celebrations sit
+   side by side, and lily corners frame the page. Phones keep the mobile design unchanged. */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  /* opening: a portrait envelope centred on a softly lit ivory table */
+  body[data-theme="ivory-floral-wedding-001"] .env.fp{background:
+    radial-gradient(ellipse 60% 75% at 50% 50%,rgba(255,252,244,.95),rgba(246,236,218,.9) 60%,rgba(226,210,184,.95)),
+    url(/library/ivory-floral-wedding/paper/ivory-paper-v1.webp) center/cover}
+  body[data-theme="ivory-floral-wedding-001"] .env.fp::before{content:"";position:absolute;left:50%;top:50%;width:calc(92vh * 852 / 1846);height:92vh;transform:translate(-50%,-50%);
+    border-radius:6px;box-shadow:0 40px 80px -30px rgba(90,64,30,.45),0 12px 30px -12px rgba(90,64,30,.3);transition:opacity .8s ease}
+  body[data-theme="ivory-floral-wedding-001"] .env.fp.s-light::before{opacity:0}
+  body[data-theme="ivory-floral-wedding-001"] .fp-stage{inset:auto;left:50%;top:4vh;height:92vh;width:calc(92vh * 852 / 1846);margin-left:calc(92vh * -426 / 1846);border-radius:6px}
+  body[data-theme="ivory-floral-wedding-001"] .fp-seal{width:clamp(120px,16vh,170px)}
+  body[data-theme="ivory-floral-wedding-001"] .env.fp.s-top .fp-seal{top:21.5%}
+  body[data-theme="ivory-floral-wedding-001"] .fp-prompt{bottom:auto;top:calc(96vh - 64px)}
+
+  /* cover: couple artwork on the left at full height, the invitation words on the right */
+  body[data-theme="ivory-floral-wedding-001"] .sec-cover{position:relative;z-index:1;max-width:none;width:100%;height:100vh;min-height:620px;
+    background:radial-gradient(ellipse 50% 70% at 72% 50%,#FFFCF5,transparent 70%),var(--ivory)}
+  body[data-theme="ivory-floral-wedding-001"] .sec-cover::before{content:"";position:absolute;top:0;left:28vw;height:100%;aspect-ratio:852/1846;transform:translateX(-50%);
+    background:url(/engine/templates/ivory-floral-wedding-001/assets/couple.webp) center/cover no-repeat;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+  body[data-theme="ivory-floral-wedding-001"] .sec-cover::after{content:"";position:absolute;right:0;top:0;width:min(300px,22vw);aspect-ratio:1;pointer-events:none;
+    background:url(/library/ivory-floral-wedding/florals/ivory-floral-corner-v1-800.webp) right top/contain no-repeat;transform:scaleX(-1);transform-origin:center}
+  body[data-theme="ivory-floral-wedding-001"] .sec-cover .cover-inner{left:auto;right:4vw;top:0;height:100%;width:min(48vw,680px)}
+  body[data-theme="ivory-floral-wedding-001"] .cover-inner::before{display:none}
+  body[data-theme="ivory-floral-wedding-001"] .cover-content{gap:10px;padding:56px 40px;position:relative}
+  body[data-theme="ivory-floral-wedding-001"] .cover-content::before,body[data-theme="ivory-floral-wedding-001"] .cover-content::after{content:"";position:absolute;left:50%;width:1px;height:48px;background:linear-gradient(var(--gold),transparent)}
+  body[data-theme="ivory-floral-wedding-001"] .cover-content::before{top:0;transform:rotate(180deg)}
+  body[data-theme="ivory-floral-wedding-001"] .cover-content::after{bottom:0}
+  body[data-theme="ivory-floral-wedding-001"] .cover-heading{font-size:.8rem;letter-spacing:.32em}
+  body[data-theme="ivory-floral-wedding-001"] .cover-names{font-size:clamp(3.6rem,6.2vw,6rem);line-height:1.02}
+  body[data-theme="ivory-floral-wedding-001"] .cover-content .orn{width:min(320px,60%);margin:8px auto}
+  body[data-theme="ivory-floral-wedding-001"] .cover-msg{font-size:1.35rem}
+  body[data-theme="ivory-floral-wedding-001"] .cover-date{font-size:1rem;letter-spacing:.2em;margin-top:6px}
+  body[data-theme="ivory-floral-wedding-001"] :is(.cover-time,.cover-city){font-size:.9rem;letter-spacing:.18em}
+
+  /* the rest of the page: roomier type, celebrations side by side */
+  body[data-theme="ivory-floral-wedding-001"] .sec-cover~.sec{padding-top:96px;padding-bottom:96px}
+  body[data-theme="ivory-floral-wedding-001"] .sec-cover~.sec-invite{max-width:640px}
+  body[data-theme="ivory-floral-wedding-001"] .sec-cover~.sec-events{max-width:1180px}
+  body[data-theme="ivory-floral-wedding-001"] .sec-events .evs-list{display:flex;flex-wrap:wrap;justify-content:center;gap:26px;max-width:none}
+  body[data-theme="ivory-floral-wedding-001"] .sec-events .evs{flex:0 1 320px;max-width:330px;margin:0}
+  body[data-theme="ivory-floral-wedding-001"] .evs :is(h3,.evs-name){font-size:2.1rem}
+  body[data-theme="ivory-floral-wedding-001"] .sec-cover~.sec-info{max-width:1000px}
+}
+/* wide screens: lily corners frame the page as guests scroll */
+@media (min-width:1240px) and (min-aspect-ratio:1/1){
+  body[data-theme="ivory-floral-wedding-001"] .inv::before,body[data-theme="ivory-floral-wedding-001"] .inv::after{content:"";position:fixed;z-index:0;width:min(260px,16vw);aspect-ratio:1;pointer-events:none;opacity:.9;
+    background:url(/library/ivory-floral-wedding/florals/ivory-floral-corner-v1-800.webp) center/contain no-repeat}
+  body[data-theme="ivory-floral-wedding-001"] .inv::before{left:0;top:0}
+  body[data-theme="ivory-floral-wedding-001"] .inv::after{right:0;bottom:0;transform:rotate(180deg)}
+  body[data-theme="ivory-floral-wedding-001"] .inv>.sec{position:relative;z-index:1}
+}
