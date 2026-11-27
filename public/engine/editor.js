@@ -87,7 +87,20 @@ const getAt = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o
 function setAt(obj, path, val) { const ks = path.split('.'); const last = ks.pop(); const t = ks.reduce((o, k) => o[k], obj); t[last] = val; }
 const isDirty = () => JSON.stringify(S.draft) !== JSON.stringify(S.base);
 let backupTimer;
+// Builder: a section whose on/off switch is not offered in the guided steps (e.g. Family on a wedding) switches itself on
+// as soon as the host fills in one of its details — otherwise what they typed would be saved but never shown to guests.
+const filled = (f, v) => f.type === 'list' ? Array.isArray(v) && v.length > 0
+  : ['toggle', 'number', 'select'].includes(f.type) ? false : String(v ?? '').trim() !== '' && v !== (f.default ?? '');
+function autoShow() {
+  let on = false;
+  for (const [k, fs] of S.autoSecs || []) {
+    const d = S.draft[k]; if (!d || d.show !== false) continue;
+    if (fs.some(f => filled(f, d[f.key]))) { d.show = true; on = true; }
+  }
+  return on;
+}
 function changed(rerender) {
+  if (S.mode === 'builder') autoShow();
   S.validation = validateContent(S.config.schema, S.draft);
   if (S.mode === 'builder') { scheduleDraftSave(); scheduleLivePreview(); if (rerender) renderStep(); else refreshErrors(); return; }
   const dirty = isDirty();
@@ -558,7 +571,13 @@ async function finish() {
   finally { S.next.disabled = false; renderStep(); }
 }
 function builderMain(d) {
-  S.mode = 'builder'; S.steps = stepsFor(S.config); S.tabs = h('div'); S.savedJson = JSON.stringify(S.draft); S.saveState = 'saved';
+  S.mode = 'builder'; S.steps = stepsFor(S.config);
+  { const own = new Map(), sw = new Set();
+    for (const st of S.steps) for (const it of st.items || []) {
+      if (it.kind === 'section') sw.add(it.sec.key);
+      else if (typeof S.draft[it.sec.key]?.show === 'boolean') own.set(it.sec.key, [...(own.get(it.sec.key) || []), it.f]);
+    }
+    S.autoSecs = [...own].filter(([k]) => !sw.has(k)); autoShow(); } S.tabs = h('div'); S.savedJson = JSON.stringify(S.draft); S.saveState = 'saved';
   S.backupKey = `nyotly-build-${d.slug}`;
   const want = new URLSearchParams(location.hash.slice(1)).get('s') || store.get(`nyotly-step-${d.slug}`);
   S.step = Math.max(0, S.steps.findIndex(st => st.id === want));
