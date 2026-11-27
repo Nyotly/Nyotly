@@ -98,3 +98,21 @@ body[data-theme="ivory-floral-wedding-001"]{background:var(--ivory)}
 [data-theme="ivory-floral-wedding-001"] .invite-in p{margin:0 0 .5em}
 [data-theme="ivory-floral-wedding-001"] .inv a:not([class]){color:var(--gold-deep)}
 [data-theme="ivory-floral-wedding-001"] .env.fp.s-open .fp-base{opacity:0;transition:opacity 1.2s ease .3s}
+
+/* ── cover v2: the whole artwork shows (couple at the bottom); all text sits in the open arch above their heads ── */
+[data-theme="ivory-floral-wedding-001"] .sec-cover{min-height:0;height:calc(min(100vw,600px) * 1846 / 852);max-height:none;margin:0 auto;max-width:600px;
+  background:url(/engine/templates/ivory-floral-wedding-001/assets/couple-800.webp) center top/100% auto no-repeat,var(--ivory)}
+@media (min-width:700px){[data-theme="ivory-floral-wedding-001"] .sec-cover{background-image:url(/engine/templates/ivory-floral-wedding-001/assets/couple.webp)}}
+[data-theme="ivory-floral-wedding-001"] .cover-inner{position:absolute;left:14%;right:14%;top:12.5%;height:34%;max-width:none;padding:0;display:flex;align-items:center;justify-content:center}
+[data-theme="ivory-floral-wedding-001"] .cover-inner::before{content:"";position:absolute;inset:-6% -8%;border-radius:40%;background:radial-gradient(closest-side,rgba(255,250,240,.88),rgba(255,250,240,.6) 60%,transparent);z-index:-1}
+[data-theme="ivory-floral-wedding-001"] .cover-content{gap:clamp(2px,.8vw,6px);width:100%}
+[data-theme="ivory-floral-wedding-001"] .cover-heading{font-size:clamp(.52rem,2.1vw,.66rem);letter-spacing:.22em}
+[data-theme="ivory-floral-wedding-001"] .cover-names{font-size:clamp(2.1rem,10.5vw,3.6rem)}
+[data-theme="ivory-floral-wedding-001"] .cover-content .orn{width:60%;margin-top:2px}
+[data-theme="ivory-floral-wedding-001"] .cover-msg{font-size:clamp(.88rem,3.6vw,1.05rem);margin:0}
+[data-theme="ivory-floral-wedding-001"] .cover-date{font-size:clamp(.66rem,2.7vw,.82rem);color:var(--ink)}
+[data-theme="ivory-floral-wedding-001"] :is(.cover-time,.cover-city){font-size:clamp(.62rem,2.5vw,.74rem);color:#5E4E44;font-weight:600}
+[data-theme="ivory-floral-wedding-001"] .sec-cover .scroll-cue{display:none}
+[data-theme="ivory-floral-wedding-001"] .sec-cover~.sec,[data-theme="ivory-floral-wedding-001"] .sec-invite{max-width:820px}
+/* opening: theme touches */
+[data-theme="ivory-floral-wedding-001"] .fp-prompt{font-family:var(--serif);font-size:1.12rem;color:#7A6A58}

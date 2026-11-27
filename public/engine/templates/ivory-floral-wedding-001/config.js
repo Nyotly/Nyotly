@@ -36,7 +36,6 @@ export const config = {
     top: `${L}/envelope/ivory-flap-top-v1.webp`, bottom: `${L}/envelope/ivory-flap-bottom-v1.webp`,
     left: `${L}/envelope/ivory-flap-left-v1.webp`, right: `${L}/envelope/ivory-flap-right-v1.webp`,
     seal: `${L}/wax-seal/ivory-wax-seal-v1-800.webp`,
-    kicker: 'You are cordially invited',
     prompt: 'Tap the seal to open'
   },
   envelope: { seal: '/seal.webp', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },   // unused fallback
