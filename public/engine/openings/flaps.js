@@ -1,7 +1,7 @@
 // NYOTLY Invitation Engine — "Flaps" opening: a realistic, layered, interactive envelope (reusable by any template).
 // The screen is a closed envelope: four artwork flaps (each with a front and a back face) meet under a wax seal.
-// Tap the seal → it presses in, a golden-white glow wakes beneath it, the seal lifts and breaks in two, then the top flap
-// folds up, the side flaps unfold one after the other and the bottom flap drops, warm light pours out of the envelope,
+// Tap the seal → it presses in, light travels across the embossed flowers, the top flap folds back carrying the seal,
+// light and rays pour out of the opening, then the side flaps unfold one after the other and the bottom flap drops, warm light pours out of the envelope,
 // petals and light particles drift down, and the scene dissolves forward into the invitation. Music starts in the same tap.
 // Skip · Escape · reduced motion (opens at once) · names are never shown here (config.opening.showNames to opt in).
 import { h } from '../render.js';
@@ -31,7 +31,7 @@ export function mountFlaps(opts) {
   const { config, music } = opts;
   const o = config.opening;
   const img = (src, cls) => h('img', { class: cls, src, alt: '', decoding: 'async', fetchpriority: 'high', draggable: 'false' });
-  const flap = (side, src) => h('div', { class: `fp-flap fp-${side}` }, h('div', { class: 'fp-face fp-front' }, img(src, '')), h('div', { class: 'fp-face fp-back' }, img(src, '')), h('i', { class: 'fp-sheen' }));
+  const flap = (side, src) => h('div', { class: `fp-flap fp-${side}` }, h('div', { class: 'fp-face fp-front' }, img(src, ''), img(src, 'fp-glint')), h('div', { class: 'fp-face fp-back' }, img(src, '')), h('i', { class: 'fp-sheen' }));
   const sealHalves = h('span', { class: 'fp-halves', 'aria-hidden': 'true' }, h('span', { class: 'fp-half fp-half-l' }, img(o.seal, '')), h('span', { class: 'fp-half fp-half-r' }, img(o.seal, '')));
   const seal = h('button', { type: 'button', class: 'fp-seal', 'aria-label': 'Break the seal to open the invitation' },
     h('span', { class: 'fp-halo', 'aria-hidden': 'true' }), h('span', { class: 'fp-glow', 'aria-hidden': 'true' }), h('span', { class: 'fp-whole' }, img(o.seal, '')), sealHalves);
@@ -66,16 +66,15 @@ export function mountFlaps(opts) {
       music?.start();                                   // same user gesture
       if (reduce()) return finish(true);
       set('press');                                     // 1 · the seal is pressed
-      at(220, () => set('glow'));                       // 2 · golden-white glow beneath it
-      at(560, () => set('lift'));                       // 3 · the seal lifts…
-      at(900, () => set('break'));                      //     …and breaks in two
-      at(1050, () => set('top'));                       // 4 · top flap folds up
-      at(1420, () => set('left'));                      // 5 · side flaps unfold, one after the other
-      at(1600, () => set('right'));
-      at(1900, () => set('bottom'));                    // 6 · bottom flap drops
-      at(2050, () => set('light'));                     // 7 · warm light pours out of the envelope
-      at(2300, () => petals());                         // 8 · petals and light motes
-      at(2600, () => finish(false));                    // 9 · dissolve forward into the invitation
+      at(220, () => set('glint'));                      // 2 · light travels over the embossing, flower by flower; glow wakes beneath the seal
+      at(1900, () => set('top'));                       // 3 · the top flap folds back slowly, carrying the seal with it
+      at(2500, () => set('burst'));                     // 4 · light and rays pour out of the opening, sparkles
+      at(3700, () => set('left'));                      // 5 · side flaps unfold, one after the other
+      at(3850, () => set('right'));
+      at(4100, () => set('bottom'));                    // 6 · bottom flap drops
+      at(4250, () => set('light'));                     // 7 · warm light fills the envelope
+      at(4400, () => petals());                         // 8 · petals and light motes
+      at(4900, () => finish(false));                    // 9 · dissolve forward into the invitation
     };
     seal.addEventListener('click', open);
     overlay.addEventListener('click', e => { if (!started && !e.target.closest('.fp-ctrls')) open(); });
