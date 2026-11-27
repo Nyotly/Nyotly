@@ -116,3 +116,4 @@ body[data-theme="ivory-floral-wedding-001"]{background:var(--ivory)}
 [data-theme="ivory-floral-wedding-001"] .sec-cover~.sec,[data-theme="ivory-floral-wedding-001"] .sec-invite{max-width:820px}
 /* opening: theme touches */
 [data-theme="ivory-floral-wedding-001"] .fp-prompt{font-family:var(--serif);font-size:1.12rem;color:#7A6A58}
+[data-theme="ivory-floral-wedding-001"] .sec-cover .cover-inner{width:auto;margin:0}
