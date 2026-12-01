@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Create Your Invitation · NYOTLY</title>
+<meta name="description" content="Start a new interactive invitation in three easy steps: choose your celebration, choose a design, add your details.">
+<link rel="canonical" href="https://nyotly.com/create">
+<meta property="og:title" content="Create Your Invitation · NYOTLY">
+<meta property="og:description" content="Choose your celebration, choose a design, add your details — your invitation is ready to share.">
+<meta property="og:image" content="https://nyotly.com/logo.png">
+<meta name="theme-color" content="#F7F1E7">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body data-page="create">
+<site-header></site-header>
+<main id="main" class="cs-main">
+
+  <div class="wrap cs-top">
+    <ol class="cs-steps" id="cs-steps" aria-label="Your progress">
+      <li data-s="1"><i>1</i><span>Celebration</span></li>
+      <li data-s="2"><i>2</i><span>Design</span></li>
+      <li data-s="3"><i>3</i><span>Your details</span></li>
+    </ol>
+  </div>
+
+  <!-- Screen 1 · what are you celebrating? -->
+  <section class="wrap cs-screen" id="cs-occasions" aria-labelledby="cs-h1">
+    <header class="cs-head">
+      <p class="cs-eyebrow">The NYOTLY Studio</p>
+      <h1 class="cs-h1" id="cs-h1" tabindex="-1">Let’s create something <em>beautiful.</em></h1>
+      <p class="cs-lede">What are you celebrating?</p>
+    </header>
+    <ul class="cs-occ" id="cs-occ-list"></ul>
+    <p class="cs-foot">Not sure yet? <a href="/invitations">Explore every design</a> or <a href="/finder">let the Finder suggest one</a>.</p>
+  </section>
+
+  <!-- Screen 2 · choose a design -->
+  <section class="cs-screen" id="cs-designs" aria-labelledby="cs-h2" hidden>
+    <header class="wrap cs-head cs-head-2">
+      <a class="cs-back" href="/create" id="cs-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Change celebration</a>
+      <p class="cs-eyebrow" id="cs-occ-name"></p>
+      <h1 class="cs-h1" id="cs-h2" tabindex="-1">Choose your <em>design.</em></h1>
+      <p class="cs-lede" id="cs-count"></p>
+    </header>
+    <div class="cs-stage" id="cs-stage"></div>
+    <div class="wrap cs-dots" id="cs-dots" aria-hidden="true"></div>
+    <p class="wrap cs-foot cs-next-note">Next, you’ll add your names, dates and events. Your draft saves automatically — you only pay when you publish.</p>
+  </section>
+
+</main>
+<site-footer></site-footer>
+<site-bottom-nav></site-bottom-nav>
+<script type="module" src="/js/studio.js"></script>
+</body>
+</html>

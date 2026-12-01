@@ -1934,3 +1934,5 @@ section[hidden]{display:none!important}
 .hx-arrow{transition:transform .2s var(--ease)}
 /* text links that acted as buttons stay links */
 .ex-cta,.oc-all a{min-height:44px;padding:0 4px;border-radius:0;background:none!important;box-shadow:none!important;color:var(--burg)!important;border-bottom:1px solid var(--gold)!important;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+/* the Create button keeps its white + when it is the current page */
+.bnav .bn-create[aria-current] .ico{color:#fff}

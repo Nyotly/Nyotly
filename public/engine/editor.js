@@ -539,7 +539,13 @@ function reviewStep() {
       h('button', { type: 'button', class: 'bd-link', onclick: () => { goStep(i); if (n) { S.showAllErrors = true; refreshErrors(); } } }, n ? 'Fix' : 'Edit'));
   });
   const missing = (S.validation?.errors || []).length;
-  return [h('ul', { class: 'bd-review' }, rows),
+  const c = S.draft.cover || {}, when = c.date ? new Date(`${c.date}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const summary = h('div', { class: 'bd-sum' },                       // what they are buying: design · their details · the real price
+    h('img', { src: `/img/designs/${S.config.id}-phone-400.webp`, alt: '', width: '400', height: '866', onerror: e => e.target.remove() }),
+    h('div', {}, h('small', { text: 'Your design' }), h('b', { text: S.config.name }),
+      h('p', { text: [namesText(c), when, c.city].filter(Boolean).join(' · ') }),
+      S.price ? h('p', { class: 'bd-sum-price' }, h('b', { text: `₹${S.price}` }), S.paid ? ' · paid' : ' · one-time, paid when you publish') : null));
+  return [summary, h('ul', { class: 'bd-review' }, rows),
     h('button', { type: 'button', class: 'bd-wide', onclick: openPreview }, 'Preview the complete invitation'),
     h('p', { class: 'bd-note', text: missing ? 'Fill in the details marked above, then save your invitation.' :
       S.paid ? 'Everything looks good. “Publish changes” updates the invitation your guests see.' : 'Everything looks good. Save your invitation, then publish it when you are ready to share it with guests.' })];

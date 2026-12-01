@@ -65,7 +65,7 @@ if (srch && srchBtn) {
 
 /* Current page in navs */
 const page = document.body.dataset.page;
-const bnKey = { home: 'home', invitations: 'explore', design: 'explore', hub: 'hub', finder: 'finder' }[page];
+const bnKey = { home: 'home', invitations: 'explore', design: 'explore', create: 'create', invites: 'invites', hub: 'hub' }[page];
 if (bnKey) document.querySelector(`.bnav [data-bn="${bnKey}"]`)?.setAttribute('aria-current', 'page');
 const navKey = { invitations: 'invitations', design: 'invitations', pricing: 'pricing', hub: 'hub', occasions: 'occasions' }[page];
 if (navKey) document.querySelector(`.hdr-nav [data-nav="${navKey}"]`)?.setAttribute('aria-current', 'page');

@@ -1,0 +1,165 @@
+/* NYOTLY Studio (/create) — Modern Artful Luxury: editorial type, real design artwork, quiet motion. Mobile first. */
+.cs-main{position:relative;overflow:hidden;padding:clamp(14px,3vw,28px) 0 clamp(40px,8vw,72px);
+  background:radial-gradient(ellipse 80% 40% at 100% 0,rgba(228,201,142,.28),transparent 70%),radial-gradient(ellipse 70% 35% at 0 30%,rgba(246,227,223,.55),transparent 70%),var(--ivory)}
+
+/* progress */
+.cs-steps{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cs-steps li{display:flex;align-items:center;gap:6px}
+.cs-steps li+li::before{content:"";width:clamp(14px,5vw,34px);height:1px;background:rgba(183,138,66,.45);margin-right:2px}
+.cs-steps i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid rgba(183,138,66,.6);font-style:normal;font-size:.66rem;letter-spacing:0}
+.cs-steps li.is-now{color:var(--burg)}
+.cs-steps li.is-now i{background:var(--burg);border-color:var(--burg);color:#fff}
+.cs-steps li.is-done i{background:var(--gold);border-color:var(--gold);color:#fff}
+@media (max-width:370px){.cs-steps li:not(.is-now) span{display:none}}
+
+/* headings */
+.cs-head{text-align:center;margin:clamp(22px,5vw,40px) auto clamp(20px,5vw,34px);max-width:760px}
+.cs-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.cs-h1{font:400 clamp(2.35rem,10vw,4.4rem)/1.02 var(--serif);color:var(--char);margin:10px 0 0;letter-spacing:-.01em;outline:none}
+.cs-h1 em{font-style:italic;color:var(--burg)}
+.cs-lede{font:italic 400 clamp(1.25rem,5vw,1.6rem)/1.3 var(--serif);color:var(--muted);margin-top:10px}
+.cs-head-2 .cs-lede{font-size:clamp(1.05rem,4.2vw,1.3rem)}
+.cs-back{display:inline-flex;align-items:center;gap:4px;margin-bottom:14px;font-size:.8rem;font-weight:600;color:var(--burg);text-decoration:none;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(101,13,37,.12)}
+.cs-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cs-foot{text-align:center;font-size:.88rem;color:var(--muted);margin-top:22px}
+.cs-foot a{color:var(--burg);font-weight:600}
+
+/* ── screen 1 · occasions: an editorial index, artwork fanned beside each name ── */
+.cs-occ{max-width:880px;margin:0 auto;display:grid}
+.cs-occ-i{border-top:1px solid rgba(183,138,66,.35)}
+.cs-occ-i:last-child{border-bottom:1px solid rgba(183,138,66,.35)}
+.cs-occ-a{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(10px,3vw,26px);min-height:clamp(132px,36vw,190px);padding:12px 4px;text-decoration:none;color:inherit;border-radius:14px;transition:background .35s var(--ease)}
+.cs-occ-i:nth-child(even) .cs-occ-a{grid-template-columns:auto 1fr auto}
+.cs-num{font:italic 400 clamp(1.6rem,7vw,2.6rem)/1 var(--serif);color:transparent;-webkit-text-stroke:1px var(--gold);align-self:start;margin-top:14px}
+.cs-occ-txt{display:grid;gap:4px;min-width:0}
+.cs-occ-name{font:400 clamp(1.45rem,6.4vw,2.3rem)/1.08 var(--serif);color:var(--char)}
+.cs-occ-meta{font-size:.78rem;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.cs-go{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burg)}
+.cs-go .ico{width:16px;height:16px;transition:transform .35s var(--ease)}
+
+/* artwork: real design screens, fanned like cards in a hand */
+.cs-art{position:relative;display:block;width:clamp(104px,30vw,200px);height:clamp(118px,33vw,176px)}
+.cs-ph{position:absolute;left:50%;bottom:0;width:46%;aspect-ratio:400/866;border-radius:12px;overflow:hidden;background:#eee;
+  box-shadow:0 0 0 3px #fff,0 14px 24px -10px rgba(41,32,42,.42);transform-origin:50% 100%;transition:transform .55s var(--ease)}
+.cs-ph img{width:100%;height:100%;object-fit:cover}
+.cs-art-1 .cs-ph{width:52%;transform:translateX(-50%) rotate(-4deg)}
+.cs-art-2 .cs-ph{transform:translateX(-50%) rotate(calc(-10deg + var(--k) * 16deg)) translateX(calc(-22% + var(--k) * 44%))}
+.cs-art-3 .cs-ph{transform:translateX(-50%) rotate(calc(-14deg + var(--k) * 14deg)) translateX(calc(-34% + var(--k) * 34%))}
+.cs-art-3 .cs-ph:nth-child(2){z-index:2}
+.cs-art-solo img{position:absolute;right:6%;bottom:0;width:62%;border-radius:10px;box-shadow:0 0 0 3px #fff,0 12px 22px -12px rgba(41,32,42,.4);transform:rotate(3deg)}
+@media (hover:hover){
+  .cs-occ-a:hover{background:rgba(255,255,255,.55)}
+  .cs-occ-a:hover .cs-go .ico{transform:translateX(4px)}
+  .cs-occ-a:hover .cs-art-2 .cs-ph{transform:translateX(-50%) rotate(calc(-14deg + var(--k) * 24deg)) translateX(calc(-30% + var(--k) * 60%))}
+  .cs-occ-a:hover .cs-art-3 .cs-ph{transform:translateX(-50%) rotate(calc(-20deg + var(--k) * 20deg)) translateX(calc(-46% + var(--k) * 46%))}
+  .cs-occ-a:hover .cs-art-1 .cs-ph{transform:translateX(-50%) rotate(0) translateY(-6px)}
+}
+/* selection feedback */
+.cs-occ-i.is-picked .cs-occ-a{background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.cs-occ-i.is-picked .cs-occ-name{color:var(--burg)}
+.cs-occ-i.is-picked .cs-ph{transform:translateX(-50%) translateY(-10px) rotate(0) translateX(calc(-40% + var(--k) * 40%))}
+.cs-occ-i.is-picked .cs-art-1 .cs-ph{transform:translateX(-50%) translateY(-10px)}
+/* not yet available */
+.cs-occ-i.is-soon .cs-occ-a{cursor:default}
+.cs-occ-i.is-soon .cs-occ-name{color:#8b7f83}
+.cs-occ-i.is-soon .cs-art{opacity:.62;filter:saturate(.6)}
+.cs-occ-i.is-soon .cs-occ-meta{display:inline-block;justify-self:start;padding:3px 10px;border-radius:999px;background:rgba(183,138,66,.14);color:#7a5b26;letter-spacing:.04em}
+
+/* entrance */
+@media (prefers-reduced-motion:no-preference){
+  .cs-occ-i{animation:csUp .7s var(--ease) both;animation-delay:calc(var(--i) * 70ms + 80ms)}
+  .cs-head{animation:csUp .7s var(--ease) both}
+  .cs-d{animation:csUp .7s var(--ease) both;animation-delay:calc(var(--i) * 80ms + 60ms)}
+  @keyframes csUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .cs-d-phone img{animation:csFloat 6s ease-in-out infinite;animation-delay:calc(var(--i) * -1.3s)}
+  @keyframes csFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+}
+
+/* ── screen 2 · designs: a rail of phone screens, one in focus ── */
+.cs-stage{position:relative}
+.cs-rail{display:flex;gap:clamp(14px,4vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(var(--gutter),calc((100vw - min(68vw,290px)) / 2)) 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cs-rail::-webkit-scrollbar{display:none}
+.cs-rail.is-one{justify-content:center}
+.cs-d{flex:0 0 min(68vw,290px);scroll-snap-align:center;transition:opacity .4s ease,transform .5s var(--ease)}
+.cs-rail:not(.is-one) .cs-d:not(.is-focus){opacity:.55;transform:scale(.93)}
+.cs-d-fig{display:grid;gap:14px;justify-items:center;text-align:center}
+.cs-d-phone{display:block;width:84%;border-radius:26px;padding:6px;background:linear-gradient(160deg,#2c2230,#120c14);box-shadow:0 30px 46px -26px rgba(41,32,42,.6),0 0 0 1px rgba(183,138,66,.35)}
+.cs-d-phone img{width:100%;border-radius:20px;aspect-ratio:400/866;object-fit:cover}
+.cs-d-cap{display:grid;gap:4px;justify-items:center}
+.cs-d-avail{font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#2f7a4f}
+.cs-d-avail::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:middle}
+.cs-d-name{font:400 1.75rem/1.1 var(--serif);color:var(--char)}
+.cs-d-meta{font-size:.8rem;color:var(--muted)}
+.cs-d-price{font:400 1.35rem/1.2 var(--serif);color:var(--burg)}
+.cs-d-price small{font:600 .72rem var(--sans);color:var(--muted);letter-spacing:.04em}
+.cs-d-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.cs-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;font-size:.88rem;font-weight:700;text-decoration:none;transition:transform .2s var(--ease),box-shadow .3s ease,background .3s ease}
+.cs-btn-wine{background:linear-gradient(180deg,var(--wine),var(--burg));color:#fff;box-shadow:0 10px 22px -12px rgba(101,13,37,.7)}
+.cs-btn-ghost{background:#fff;color:var(--burg);box-shadow:inset 0 0 0 1px rgba(183,138,66,.7)}
+.cs-btn:active{transform:scale(.97)}
+.cs-btn[disabled]{opacity:.85;cursor:progress}
+.cs-d.is-chosen .cs-d-phone{box-shadow:0 0 0 3px var(--gold),0 30px 46px -26px rgba(41,32,42,.6)}
+.cs-dots{display:flex;justify-content:center;gap:8px;min-height:8px}
+.cs-dots i{width:7px;height:7px;border-radius:999px;background:rgba(101,13,37,.2);transition:width .3s var(--ease),background .3s}
+.cs-dots i.on{width:22px;background:var(--burg)}
+.cs-next-note{max-width:40ch;margin-left:auto;margin-right:auto}
+
+.cs-soon{display:grid;gap:20px;justify-items:center;text-align:center;max-width:520px}
+.cs-soon img{width:min(220px,60vw);border-radius:14px;box-shadow:0 0 0 4px #fff,0 18px 30px -16px rgba(41,32,42,.45)}
+.cs-soon h2{font:400 2rem/1.1 var(--serif)}
+.cs-soon p{color:var(--muted);margin-top:6px}
+.cs-soon-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+/* ── desktop ── */
+@media (min-width:900px){
+  .cs-occ{grid-template-columns:1fr 1fr;column-gap:48px}
+  .cs-occ-i:nth-last-child(2){border-bottom:1px solid rgba(183,138,66,.35)}
+  .cs-occ-i:last-child:nth-child(odd){grid-column:1/-1;max-width:430px;justify-self:center;width:100%}
+  .cs-rail{flex-wrap:wrap;justify-content:center;overflow:visible;padding:8px var(--gutter) 22px;max-width:1240px;margin:0 auto}
+  .cs-d{flex:0 0 250px}
+  .cs-rail .cs-d:not(.is-focus){opacity:1;transform:none}
+  .cs-dots{display:none}
+}
+
+/* fit: the chosen design's name, price and buttons stay on the first screen of a phone */
+.cs-steps li span{white-space:nowrap}
+@media (max-width:480px){.cs-steps li:not(.is-now) span{display:none}.cs-steps{letter-spacing:.1em}}
+.cs-occ-i.is-soon .cs-occ-meta{white-space:nowrap;font-size:.72rem}
+.cs-head-2{margin-top:clamp(12px,3vw,26px);margin-bottom:clamp(10px,3vw,22px)}
+.cs-head-2 .cs-back{margin-bottom:8px}
+.cs-head-2 .cs-h1{font-size:clamp(2rem,8.4vw,3.6rem)}
+.cs-d{flex-basis:min(62vw,260px)}
+.cs-rail{padding-left:max(var(--gutter),calc((100vw - min(62vw,260px)) / 2));padding-right:max(var(--gutter),calc((100vw - min(62vw,260px)) / 2))}
+.cs-d-phone{width:auto;max-width:84%}
+.cs-d-phone img{height:min(42svh,380px);width:auto}
+.cs-d-fig{gap:10px}
+.cs-d-name{font-size:1.55rem}
+@media (min-width:900px){.cs-d{flex-basis:250px}.cs-d-phone img{height:auto;width:100%}.cs-d-phone{width:84%}}
+.cs-d-phone img{height:min(33svh,330px)}
+.cs-d-name{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
+.cs-d-name .cs-d-price{font-size:1.3rem}
+.cs-d-fig{gap:8px}.cs-d-cap{gap:2px}.cs-d-acts{margin-top:8px}
+.cs-head-2 .cs-lede{font-size:1rem;margin-top:4px}
+@media (min-width:900px){.cs-d-phone img{height:auto}}
+.cs-d{flex-basis:min(80vw,300px)}
+.cs-rail{padding-left:max(var(--gutter),calc((100vw - min(80vw,300px)) / 2));padding-right:max(var(--gutter),calc((100vw - min(80vw,300px)) / 2))}
+.cs-d-acts{flex-wrap:nowrap}
+.cs-d-acts .cs-btn{padding:0 16px;white-space:nowrap;min-height:44px}
+@media (max-width:370px){.cs-d-acts .cs-btn{padding:0 13px;font-size:.84rem}}
+@media (min-width:900px){.cs-d{flex-basis:270px}}
+
+/* desktop (last, so it wins over the phone fitting rules above) */
+@media (min-width:900px){
+  .cs-occ{max-width:1100px;column-gap:56px}
+  .cs-occ-a{min-height:220px;padding:16px 8px}
+  .cs-art{width:190px;height:200px}
+  .cs-ph{width:40%}
+  .cs-art-1 .cs-ph{width:44%}
+  .cs-art-solo img{width:52%}
+  .cs-occ-i:last-child:nth-child(odd){max-width:540px}
+  .cs-rail{padding:8px var(--gutter) 22px;flex-wrap:wrap;overflow:visible;justify-content:center;gap:28px}
+  .cs-d{flex:0 0 220px}
+  .cs-d-phone{width:100%;max-width:none}
+  .cs-d-phone img{height:auto;width:100%}
+}
+@media (min-width:900px){.cs-d{flex-basis:196px}.cs-rail{gap:24px}}

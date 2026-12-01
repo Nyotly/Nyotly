@@ -30,27 +30,13 @@
     <h1 class="hb-title" id="hb-title">Your Celebrations, <em>All in One Place.</em></h1>
     <p class="hb-sub">No account, no password. Your invitations open with your private link; favourites stay safely on this device.</p>
     <nav class="hb-circles" aria-label="Shortcuts">
-      <a class="hb-c" href="/invitations"><span class="hb-ring is-burg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Create</span></a>
-      <a class="hb-c" href="#invitations"><span class="hb-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v12h-17zM3.5 7l8.5 6.5L20.5 7"/></svg><i class="hb-badge" id="inv-count" hidden></i></span><span>Invitations</span></a>
+      <a class="hb-c" href="/create"><span class="hb-ring is-burg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Create</span></a>
+      <a class="hb-c" href="/my-invites"><span class="hb-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v12h-17zM3.5 7l8.5 6.5L20.5 7"/></svg><i class="hb-badge" id="inv-count" hidden></i></span><span>Invitations</span></a>
       <a class="hb-c" href="#favourites"><span class="hb-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><i class="hb-badge" id="fav-count" hidden></i></span><span>Favourites</span></a>
       <a class="hb-c" href="#recent"><span class="hb-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2"/></svg></span><span>Recent</span></a>
       <a class="hb-c" href="/finder"><span class="hb-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span>Finder</span></a>
       <a class="hb-c" href="/help"><span class="hb-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg></span><span>Help</span></a>
     </nav>
-  </div>
-</section>
-
-<section class="wrap hb-sec" id="invitations" aria-labelledby="inv-h">
-  <div class="hb-sec-head"><h2 id="inv-h">My Invitations</h2><span class="hb-note">Saved on this device</span></div>
-  <div class="hb-invites" id="my-invites"></div>
-  <div class="hb-link">
-    <span class="hb-link-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2.5"/></svg></span>
-    <div class="hb-link-body">
-      <h3>On another phone or computer?</h3>
-      <p>Paste your <b>private editing link</b> — it was shown when you created your invitation.</p>
-      <form class="hb-link-form" id="open-link"><label class="sr-only" for="owner-link">Your private editing link</label><input id="owner-link" type="url" placeholder="https://nyotly.com/manage#t=…" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="submit">Open editor</button></form>
-      <p class="form-msg" id="link-msg" role="status"></p>
-    </div>
   </div>
 </section>
 

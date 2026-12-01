@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Invites · NYOTLY</title>
+<meta name="description" content="Your NYOTLY invitations on this device: edit drafts, publish, and share your guest link.">
+<link rel="canonical" href="https://nyotly.com/my-invites">
+
+<meta property="og:title" content="My Hub · NYOTLY">
+<meta property="og:description" content="Your invitations, orders, favourites and details — no account needed.">
+<meta property="og:image" content="https://nyotly.com/logo.png">
+<meta name="theme-color" content="#F7F1E7">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/hub.css">
+</head>
+<body data-page="invites">
+<site-header></site-header>
+<main id="main" class="hb-main" data-view="invites">
+
+<section class="hb-hero hb-hero-sm" aria-labelledby="mi-title">
+  <div class="wrap">
+    <p class="hb-eyebrow">Saved on this device</p>
+    <h1 class="hb-title" id="mi-title">My <em>Invites.</em></h1>
+    <p class="hb-sub">Every invitation you make here appears below — edit a draft, publish it, and share your guest link. No account needed.</p>
+  </div>
+</section>
+
+<section class="wrap hb-sec" id="invitations" aria-labelledby="inv-h">
+  <div class="hb-sec-head"><h2 id="inv-h">Your invitations</h2><span class="hb-note">Saved on this device</span></div>
+  <div class="hb-invites" id="my-invites"></div>
+  <div class="hb-link">
+    <span class="hb-link-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5zM12 15v2.5"/></svg></span>
+    <div class="hb-link-body">
+      <h3>On another phone or computer?</h3>
+      <p>Paste your <b>private editing link</b> — it was shown when you created your invitation.</p>
+      <form class="hb-link-form" id="open-link"><label class="sr-only" for="owner-link">Your private editing link</label><input id="owner-link" type="url" placeholder="https://nyotly.com/manage#t=…" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="submit">Open editor</button></form>
+      <p class="form-msg" id="link-msg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<site-footer></site-footer>
+<site-bottom-nav></site-bottom-nav>
+<script type="module" src="/js/hub.js"></script>
+</body>
+</html>

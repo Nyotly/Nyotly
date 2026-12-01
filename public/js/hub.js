@@ -5,8 +5,8 @@ import { designs, getDesign, favourites, recent, occasionLabel } from '/engine/c
 const $ = id => document.getElementById(id);
 
 /* greeting by time of day */
-(() => { const hr = new Date().getHours(); $('hb-greet').textContent = hr < 5 ? 'Good evening' : hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening'; })();
-const badge = (el, n) => { el.hidden = !n; el.textContent = n > 9 ? '9+' : String(n); };
+(() => { const hr = new Date().getHours(); if (!$('hb-greet')) return; $('hb-greet').textContent = hr < 5 ? 'Good evening' : hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening'; })();
+const badge = (el, n) => { if (!el) return; el.hidden = !n; el.textContent = n > 9 ? '9+' : String(n); };
 
 /* small floating phone for a design (live designs show their real screen; planned ones their artwork) */
 function phoneCard(d, onRemove) {
@@ -29,7 +29,7 @@ function favs() {
   badge($('fav-count'), list.length);
   $('fav-grid').replaceChildren(...list.map(d => phoneCard(d, () => { favourites.toggle(d.id); toast(`${d.name} removed from favourites`); })));
 }
-addEventListener('nyotly:favs', favs); favs();
+if ($('fav-grid')) { addEventListener('nyotly:favs', favs); favs(); }
 
 /* recently viewed */
 function recents() {
@@ -37,20 +37,21 @@ function recents() {
   $('recent-empty').hidden = list.length > 0; $('recent-clear').hidden = !list.length;
   $('recent-grid').replaceChildren(...list.map(d => phoneCard(d)));
 }
-recents();
-$('recent-clear').addEventListener('click', () => { try { localStorage.removeItem('nyotly-recent'); } catch {} recents(); toast('Recently viewed cleared'); });
+if ($('recent-grid')) { recents();
+$('recent-clear').addEventListener('click', () => { try { localStorage.removeItem('nyotly-recent'); } catch {} recents(); toast('Recently viewed cleared'); }); }
 
 /* invitations created or opened on this device (kept only in this browser) */
 (() => {
   const box = $('my-invites');
   let list = []; try { list = JSON.parse(localStorage.getItem('nyotly-my-invitations') || '[]'); } catch {}
   badge($('inv-count'), list.length);
+  if (!box) return;                                  // the list lives on /my-invites; the hub only shows the count
   if (!list.length) {
     box.replaceChildren(h('div', { class: 'hb-start' },
       h('span', { class: 'hb-env', 'aria-hidden': 'true' }, h('img', { src: '/seal.webp', alt: '', width: '120', height: '120' })),
       h('div', {}, h('h3', { text: 'Your first invitation is waiting' }),
         h('p', { text: 'Choose a design, add your names and details, and share one beautiful link. Your invitation will appear here on this device.' }),
-        h('div', { class: 'hb-start-btns' }, h('a', { class: 'hb-btn hb-gold', href: '/invitations' }, 'Create an invitation →'), h('a', { class: 'hb-btn hb-ghost', href: '/finder' }, 'Help me choose')))));
+        h('div', { class: 'hb-start-btns' }, h('a', { class: 'hb-btn hb-gold', href: '/create' }, 'Create an invitation →'), h('a', { class: 'hb-btn hb-ghost', href: '/finder' }, 'Help me choose')))));
     return;
   }
   const byName = name => designs.find(d => d.name === name);
@@ -74,7 +75,7 @@ $('recent-clear').addEventListener('click', () => { try { localStorage.removeIte
 
 /* open an invitation from another device with the private editing link */
 const form = $('open-link'), input = $('owner-link'), msg = $('link-msg');
-form.addEventListener('submit', e => {
+form?.addEventListener('submit', e => {
   e.preventDefault();
   let u; try { u = new URL(input.value.trim()); } catch { msg.textContent = 'Please paste the full link, starting with https://'; return; }
   const t = new URLSearchParams(u.hash.slice(1)).get('t');

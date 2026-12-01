@@ -109,7 +109,7 @@ export const FORMAT_TO_PRODUCT: Record<string, string> = { website: 'interactive
 /** Only canonical, indexable public pages: main pages, live design pages, occasion categories that have live designs. */
 export function sitemapXml(c: Catalogue): string {
   const ds = liveDesigns(c);
-  const urls = ['', 'invitations', 'occasions', 'finder', 'pricing', 'about', 'help', 'contact', 'terms', 'privacy', 'refund-policy', 'delivery-policy'].map(u => `${SITE}/${u}`.replace(/\/$/, '/'));
+  const urls = ['', 'invitations', 'create', 'occasions', 'finder', 'pricing', 'about', 'help', 'contact', 'terms', 'privacy', 'refund-policy', 'delivery-policy'].map(u => `${SITE}/${u}`.replace(/\/$/, '/'));
   for (const d of ds) urls.push(d.url);
   for (const k of new Set(ds.map(d => d.category))) if (OCCASION_CONTENT[k]) urls.push(`${SITE}/occasions/${k}`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(urls)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;

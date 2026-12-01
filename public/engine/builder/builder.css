@@ -65,3 +65,10 @@
 .bd-form .ed-field input[type=date],.bd-form .ed-field input[type=time]{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;text-align:left}
 .bd-form .ed-field input::-webkit-date-and-time-value{text-align:left}
 .bd-form .ed-field{min-width:0;max-width:100%}
+/* final review: the design, the customer's details and the real price */
+.bd-sum{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;margin:0 0 18px;padding:12px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(183,138,66,.35),0 12px 24px -18px rgba(41,32,42,.35)}
+.bd-sum img{width:72px;border-radius:10px;aspect-ratio:400/866;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.bd-sum small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#B78A42}
+.bd-sum b{display:block;font-size:1.15rem;line-height:1.25}
+.bd-sum p{margin:4px 0 0;font-size:.86rem;color:#6B5E63;overflow-wrap:anywhere}
+.bd-sum .bd-sum-price b{display:inline;font-size:1.05rem;color:#650D25}
