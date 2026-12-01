@@ -133,7 +133,7 @@ ${ds.map(d => `- [${d.name}](${d.url}): ${d.occasionLabel}, ${d.style}. ${d.summ
 ${[...new Set(ds.map(d => d.category))].filter(k => OCCASION_CONTENT[k]).map(k => `- [${OCCASION_CONTENT[k].h1}](${SITE}/occasions/${k})`).join('\n')}
 - [Pricing](${SITE}/pricing)
 - [How it works & FAQs](${SITE}/help)
-- [About NYOTLY](${SITE}/about)
+- [About NYOTLY](${SITE}/about): the meaning behind the name — inspired by the Hindi word न्योता (nyota), an invitation
 - [Contact](${SITE}/contact)
 - [Terms](${SITE}/terms) · [Privacy](${SITE}/privacy) · [Refunds](${SITE}/refund-policy) · [Delivery](${SITE}/delivery-policy)
 `;

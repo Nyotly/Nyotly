@@ -1,0 +1,131 @@
+/* About — editorial brand story. Ivory ground, midnight ink, restrained terracotta, muted brass. Mobile first. */
+.ab{--ink:#1F1A27;--terra:#B4563A;--brass:#A68A5B;--brass-soft:rgba(166,138,91,.35);--ivory2:#FBF7F0;
+  --hi:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif;background:var(--ivory);color:var(--ink)}
+.ab [lang="hi"]{font-family:var(--hi)}
+.ab a:not([class]){color:var(--terra);text-decoration-thickness:1px;text-underline-offset:3px}
+.ab-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
+.ab-h1{font:400 clamp(2.5rem,10.5vw,5.4rem)/1 var(--serif);letter-spacing:-.015em;margin-top:14px}
+.ab-h1 em,.ab-h2 em{font-style:italic;color:var(--terra)}
+.ab-lede{font:italic 400 clamp(1.15rem,4.6vw,1.5rem)/1.4 var(--serif);color:#5b5260;margin-top:16px;max-width:34ch}
+.ab-h2{font:400 clamp(2rem,7.6vw,3.3rem)/1.05 var(--serif);letter-spacing:-.01em;margin-bottom:18px}
+.ab-h3{font:700 .74rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin:26px 0 12px}
+.ab-copy p{font-size:1.02rem;line-height:1.75;color:#3d3644;margin-bottom:14px;max-width:58ch}
+.ab-sign{font:italic 400 1.3rem/1.4 var(--serif)!important;color:var(--ink)!important;margin-top:8px}
+.ab-sec{padding:clamp(56px,12vw,112px) 0}
+
+/* hero: the word itself is the artwork */
+.ab-hero{position:relative;overflow:hidden;padding:clamp(28px,7vw,72px) 0 clamp(36px,8vw,80px);
+  background:radial-gradient(ellipse 70% 60% at 85% 30%,rgba(166,138,91,.18),transparent 70%),linear-gradient(180deg,var(--ivory2),var(--ivory))}
+.ab-hero-in{display:grid;gap:22px;align-items:center}
+.ab-hero-art{position:relative;display:grid;place-items:center;min-height:clamp(200px,58vw,420px)}
+.ab-word{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(5.5rem,30vw,14rem);line-height:1;color:transparent;-webkit-text-stroke:1px var(--brass-soft);user-select:none;white-space:nowrap}
+.ab-hero-art img{position:relative;width:clamp(150px,44vw,300px);filter:drop-shadow(0 24px 30px rgba(60,40,20,.28));animation:abSeal 1.4s var(--ease) both .2s}
+@keyframes abSeal{from{opacity:0;transform:translateY(14px) scale(.94) rotate(-6deg)}to{opacity:1;transform:none}}
+
+/* 1 · the word — doorway beside a dictionary entry */
+.ab-split{display:grid;gap:30px;align-items:center}
+.ab-door{justify-self:center;width:min(70vw,320px);margin:0}
+.ab-door img{width:100%;border-radius:200px 200px 14px 14px;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--brass-soft),0 30px 50px -30px rgba(60,30,20,.55)}
+.ab-callout{font:400 clamp(1.7rem,6.6vw,2.4rem)/1.2 var(--serif)!important;color:var(--ink)!important;margin:22px 0 6px!important}
+.ab-callout [lang="hi"]{color:var(--terra)}
+.ab-def{margin:0 0 20px;padding:14px 0 14px 18px;border-left:2px solid var(--terra)}
+.ab-def dt{font-size:1.4rem;color:var(--ink)}
+.ab-def dt i{font:italic 400 1rem var(--serif);color:var(--muted)}
+.ab-def dd{margin:4px 0 0;font-size:.92rem;color:#5b5260}
+.ab-def abbr{text-decoration:none;font-style:italic}
+
+/* 2 · tradition — on a deeper ivory, quote set large */
+.ab-trad{background:linear-gradient(180deg,#F2E9DB,#F7F1E7)}
+.ab-trad-in{display:grid;gap:30px;align-items:center}
+.ab-rites{margin:6px 0 18px;display:grid;gap:0;max-width:420px}
+.ab-rites li{padding:11px 0;border-bottom:1px solid var(--brass-soft);font:400 1.22rem/1.3 var(--serif);color:var(--ink);display:flex;gap:12px;align-items:baseline}
+.ab-rites li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--terra);flex:none;transform:translateY(-3px)}
+.ab-rites b{font-weight:400;color:var(--terra)}
+.ab-kohbar{margin:0;justify-self:center;width:min(80vw,400px)}
+.ab-kohbar img{width:100%;mix-blend-mode:multiply}
+.ab-quote{margin:0;padding:clamp(24px,6vw,40px) 0 0;border-top:1px solid var(--brass-soft)}
+.ab-quote p{font:italic 400 clamp(1.5rem,6vw,2.4rem)/1.3 var(--serif);color:var(--ink);max-width:30ch}
+.ab-quote p::before{content:"“";display:block;font-size:3.4em;line-height:.6;color:var(--terra);margin-bottom:6px}
+.ab-quote footer{margin-top:16px;font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+
+/* 3 · the new experience — real screens */
+.ab-new-in{display:grid;gap:34px;align-items:center}
+.ab-feats{counter-reset:f;display:grid;gap:0;max-width:560px;margin-bottom:18px}
+.ab-feats li{counter-increment:f;display:grid;grid-template-columns:42px 1fr;gap:4px;padding:12px 0;border-top:1px solid var(--brass-soft);font-size:.95rem;line-height:1.55;color:#4a4350}
+.ab-feats li:last-child{border-bottom:1px solid var(--brass-soft)}
+.ab-feats li::before{content:counter(f,decimal-leading-zero);font:italic 400 1.3rem/1.2 var(--serif);color:var(--terra);grid-row:span 2}
+.ab-feats b{font-weight:600;color:var(--ink)}
+.ab-phones{position:relative;height:clamp(360px,104vw,520px);max-width:440px;width:100%;justify-self:center}
+.ab-ph{position:absolute;margin:0;width:46%;border-radius:24px;padding:5px;background:#1b1520;box-shadow:0 34px 50px -30px rgba(31,26,39,.6),0 0 0 1px var(--brass-soft)}
+.ab-ph img{width:100%;border-radius:19px;aspect-ratio:400/866;object-fit:cover}
+.ab-ph-a{left:8%;top:0;transform:rotate(-5deg)}
+.ab-ph-b{right:8%;top:12%;transform:rotate(5deg)}
+
+/* 4 · more than an invitation — centred, typographic */
+.ab-more{background:var(--ivory2)}
+.ab-more-in{max-width:760px;text-align:center}
+.ab-fish{width:min(180px,46vw);margin:0 auto 18px;opacity:.95}
+.ab-big{font:400 clamp(1.4rem,5.4vw,2.05rem)/1.35 var(--serif);color:var(--ink);margin:0 auto 20px;max-width:30ch}
+.ab-more-in p:not(.ab-big){font-size:1.02rem;line-height:1.75;color:#3d3644;max-width:56ch;margin:0 auto 14px}
+.ab-more-in .ab-sign{max-width:34ch}
+
+/* 5 · the promise — midnight ink band */
+.ab-promise{background:radial-gradient(ellipse 60% 80% at 50% 0,rgba(180,86,58,.22),transparent 70%),var(--ink);color:#F6EFE3;text-align:center;padding:clamp(64px,13vw,120px) 0}
+.ab-p-brand{font:400 clamp(2.6rem,12vw,5.2rem)/1 var(--serif);letter-spacing:.18em;color:#F6EFE3}
+.ab-p-tag{margin-top:16px;font-size:clamp(.66rem,2.6vw,.82rem);font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:#CDB389}
+.ab-p-hi{margin-top:10px;font-size:clamp(1.15rem,4.6vw,1.5rem);color:#E8C9B6}
+.ab-p-line{font:italic 400 clamp(1.3rem,5vw,1.8rem)/1.35 var(--serif);max-width:28ch;margin:30px auto 0}
+.ab-p-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.ab-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:.92rem;text-decoration:none;transition:transform .2s var(--ease),background .3s}
+.ab-btn-brass{background:linear-gradient(180deg,#D8BE8C,#B89660);color:#231a14}
+.ab-btn-line{color:#F6EFE3;box-shadow:inset 0 0 0 1px rgba(246,239,227,.45)}
+.ab-btn:hover{transform:translateY(-1px)}
+
+/* facts */
+.ab-facts{padding-top:clamp(40px,8vw,64px);padding-bottom:clamp(40px,8vw,64px)}
+.ab-facts .ab-h3{margin-top:0}
+.ab-facts dl{display:grid;gap:0;margin:0}
+.ab-facts dl>div{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--line)}
+.ab-facts dt{font-weight:700;font-size:.86rem;color:var(--ink)}
+.ab-facts dd{margin:0;font-size:.9rem;line-height:1.6;color:#5b5260}
+
+/* gentle reveal on scroll (only when the script runs and motion is welcome) */
+@media (prefers-reduced-motion:no-preference){
+  .ab-js .ab-rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .ab-js .ab-rv.in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){.ab-hero-art img{animation:none}}
+
+/* desktop */
+@media (min-width:900px){
+  .ab-hero-in{grid-template-columns:1.15fr .85fr;gap:40px}
+  .ab-hero-art{min-height:440px}
+  .ab-split{grid-template-columns:.8fr 1.2fr;gap:72px}
+  .ab-door{width:100%;max-width:340px}
+  .ab-trad-in{grid-template-columns:1.1fr .9fr;column-gap:72px}
+  .ab-quote{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+  .ab-quote p{max-width:36ch}
+  .ab-new-in{grid-template-columns:1.1fr .9fr;gap:72px}
+  .ab-phones{height:520px}
+  .ab-facts dl{grid-template-columns:repeat(5,1fr);gap:28px}
+  .ab-facts dl>div{border-top:1px solid var(--brass-soft)}
+}
+
+/* refinements: shorter on phones, cleaner hero word, lists */
+.ab-hero-art{min-height:0;gap:10px}
+.ab-word{position:static;display:block;font-size:clamp(1.6rem,7vw,2.6rem);color:var(--terra);-webkit-text-stroke:0;text-align:center;white-space:normal}
+.ab-word i{font:italic 400 clamp(1rem,4vw,1.3rem) var(--serif);color:#6b5f66}
+.ab-hero-art img{width:clamp(130px,36vw,300px)}
+.ab-rites li{display:block}
+.ab-rites li::before{display:inline-block;margin-right:12px;vertical-align:middle;transform:none}
+.ab-feats li span{display:block;color:#5b5260}
+.ab-feats li::before{grid-row:span 2}
+@media (max-width:899px){
+  .ab-sec{padding:clamp(44px,10vw,64px) 0}
+  .ab-door{width:min(54vw,230px)}
+  .ab-kohbar{width:min(64vw,280px)}
+  .ab-phones{height:clamp(300px,86vw,400px);max-width:360px}
+  .ab-split,.ab-trad-in,.ab-new-in{gap:24px}
+  .ab-fish{width:min(130px,36vw)}
+  .ab-promise{padding:56px 0}
+}
