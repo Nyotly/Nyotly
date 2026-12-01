@@ -65,7 +65,7 @@ if (srch && srchBtn) {
 
 /* Current page in navs */
 const page = document.body.dataset.page;
-const bnKey = { home: 'home', invitations: 'explore', design: 'explore', create: 'create', invites: 'invites', hub: 'hub' }[page];
+const bnKey = { home: 'home', invitations: 'explore', design: 'explore', create: 'create', finder: 'finder', hub: 'hub' }[page];
 if (bnKey) document.querySelector(`.bnav [data-bn="${bnKey}"]`)?.setAttribute('aria-current', 'page');
 { // the gold highlight sits under the current item (and glides there when the page loads)
   const bn = document.querySelector('.bnav'), items = bn ? [...bn.querySelectorAll('a')] : [], i = items.findIndex(a => a.hasAttribute('aria-current'));

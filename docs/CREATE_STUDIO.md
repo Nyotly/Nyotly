@@ -12,5 +12,5 @@ They used to be the same page because the bottom-menu “Create” linked to `/i
 
 Files: `public/create.html`, `public/js/studio.js`, `public/studio.css`; worker route `/create/<occasion>` (noindex, follow); `/create` in the sitemap.
 
-Bottom menu: Home · Explore · **Create** (centre) · **My Invites** (`/my-invites`, the invitations on this device + private-link opener, moved from My Hub) · My Hub (favourites, recently viewed, help).
-Finder moved to the menu drawer and stays linked from Create and Explore.
+Bottom menu: Home · Explore · **Create** · Finder · My Hub. **My Invites** (`/my-invites`, the invitations on this device + private-link opener) is reached from the menu drawer and the Invitations shortcut in My Hub.
+Finder is in the bottom menu and the menu drawer, and linked from Create and Explore.
