@@ -67,6 +67,10 @@ if (srch && srchBtn) {
 const page = document.body.dataset.page;
 const bnKey = { home: 'home', invitations: 'explore', design: 'explore', create: 'create', invites: 'invites', hub: 'hub' }[page];
 if (bnKey) document.querySelector(`.bnav [data-bn="${bnKey}"]`)?.setAttribute('aria-current', 'page');
+{ // the gold highlight sits under the current item (and glides there when the page loads)
+  const bn = document.querySelector('.bnav'), items = bn ? [...bn.querySelectorAll('a')] : [], i = items.findIndex(a => a.hasAttribute('aria-current'));
+  if (bn && i >= 0) { bn.style.setProperty('--i', String(i)); bn.classList.add('has-cur'); }
+}
 const navKey = { invitations: 'invitations', design: 'invitations', pricing: 'pricing', hub: 'hub', occasions: 'occasions' }[page];
 if (navKey) document.querySelector(`.hdr-nav [data-nav="${navKey}"]`)?.setAttribute('aria-current', 'page');
 
