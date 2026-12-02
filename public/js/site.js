@@ -42,13 +42,24 @@ if (hdr && mini) {
   addEventListener('scroll', f, { passive: true }); f();
 }
 
-/* Drawer */
+/* Drawer — opens like an invitation (flap folds back, card rises); closes in reverse */
 const drawer = document.getElementById('drawer'), menuBtn = document.querySelector('.hdr-menu');
 if (drawer && menuBtn) {
+  const here = location.pathname.replace(/\/+$/, '') || '/';
+  drawer.querySelectorAll('.drawer-main a, .drawer-tiles a, .drawer-occ a').forEach(a => { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
+  const slow = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t;
   const set = open => {
-    drawer.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open));
-    document.documentElement.style.overflow = open ? 'hidden' : '';
-    if (open) drawer.querySelector('.drawer-x').focus(); else menuBtn.focus({ preventScroll: true });
+    clearTimeout(t); menuBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      drawer.hidden = false; drawer.classList.remove('is-closing'); document.documentElement.style.overflow = 'hidden';
+      requestAnimationFrame(() => drawer.classList.add('is-open'));
+      drawer.querySelector('.drawer-x').focus({ preventScroll: true });
+    } else {
+      drawer.classList.remove('is-open'); drawer.classList.add('is-closing'); document.documentElement.style.overflow = '';
+      t = setTimeout(() => { drawer.hidden = true; drawer.classList.remove('is-closing'); }, slow ? 320 : 0);
+      menuBtn.focus({ preventScroll: true });
+    }
   };
   menuBtn.addEventListener('click', () => set(true));
   drawer.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target.closest('a')) set(false); });
