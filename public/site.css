@@ -2060,3 +2060,8 @@ section[hidden]{display:none!important}
 }
 .hx-wall{height:min(560px,70vh)}
 @media (max-width:860px){.hx-wall,.hx-wall.is-live{height:clamp(250px,40svh,330px);padding:0 10px}}
+
+/* ── Premium refresh · Step 4: half the ornaments — one decorative touch per section ── */
+.hx-dust,.fin-dust,.fin-sun{display:none!important}                 /* hero & finale keep their soft glow, lose the gold dust and sun burst */
+.fx-leaf,.fx-waves,.fx-ribbon{display:none!important}               /* feature strip keeps only its wax seal */
+.bp-sec{background:#FBF6EE}                                          /* how it works: plain paper, the gold timeline stays */
