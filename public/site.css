@@ -2096,3 +2096,17 @@ section[hidden]{display:none!important}
 .fx-ico{box-shadow:inset 0 0 0 1.5px #E4C98E,inset 0 0 0 3.5px rgba(255,255,255,.8),inset 0 0 0 4.5px rgba(183,138,66,.45),var(--sh-rest)}
 .fx-item:hover .fx-ico,.fx-item:focus-visible .fx-ico{box-shadow:inset 0 0 0 2px #C99A48,inset 0 0 0 5px rgba(255,255,255,.8),inset 0 0 0 6px rgba(183,138,66,.6),var(--sh-lift)}
 .magic-btn:hover{box-shadow:inset 0 0 0 1.5px var(--gold),var(--sh-lift)}
+
+/* ── Premium refresh · Step 6: design page — one calm purchase block ── */
+.detail{padding-bottom:var(--sec-y)}
+.detail-copy{gap:var(--sp-4)}
+.detail-media img{box-shadow:var(--sh-rest)}
+.detail-copy .dcard-meta{margin:var(--sp-2) 0 0;padding-top:var(--sp-5);border-top:1px solid rgba(183,138,66,.3);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.detail-copy .dcard-meta+.detail-price{margin-top:calc(var(--sp-3) * -1)}
+.detail-price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--sp-2);margin:0;line-height:1.5}
+.detail-price b{margin-right:0}
+@media (max-width:699px){
+  .detail-copy .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
+  .detail-copy .cta-row .btn-wine{grid-column:1/-1}
+  .detail-copy .cta-row .btn{width:100%;justify-content:center}
+}

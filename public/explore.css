@@ -55,3 +55,15 @@
 /* Explore: reserve space for the gallery wall and occasion circles (added by script) so nothing below moves */
 .xa-wall{min-height:calc(clamp(86px,24vw,230px) * 1.3833 + 10px)}
 .xa-circles{min-height:calc(clamp(78px,21vw,112px) + 44px)}
+
+/* ── Premium refresh · Step 6: Explore follows the shared spacing scale and shadows (site.css Step 5) ── */
+.xa-list{padding-top:var(--sec-y);padding-bottom:var(--sec-y)}
+.xa-list-title+.result-count{margin:var(--sp-2) 0 var(--sp-5)}
+.xa-list .grid-cards{padding-bottom:0;gap:var(--sp-6) var(--sp-5)}
+.dcard-phone .dcard-screen{box-shadow:var(--sh-rest);border-radius:26px}
+.dcard-phone:hover .dcard-screen{box-shadow:var(--sh-lift)}
+.dcard-phone .dcard-actions{gap:var(--sp-2)}
+@media (max-width:699px){
+  .xa-list .grid-cards{gap:var(--sp-5) var(--sp-3)}
+  .dcard-phone .dcard-actions .btn{min-height:38px;font-size:.84rem}   /* lighter buttons so the designs lead */
+}
