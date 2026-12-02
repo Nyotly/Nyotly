@@ -76,6 +76,35 @@ observeReveal();
 /* Motion layer (GSAP scroll choreography + 3D hero). Skipped entirely for reduced motion. */
 if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});
 
+/* ── Hero wall (premium refresh, step 3): real invitation screens drifting in slow columns — 1 on phones, 3 on larger screens.
+   Built from the live catalogue, so new designs appear automatically. Pauses on hover/focus and off-screen; still for reduced motion. ── */
+(() => {
+  const wall = document.getElementById('hx-wall'); if (!wall) return;
+  const live = designs.filter(d => d.status === 'available'); if (live.length < 3) return;
+  // interleave occasions so neighbouring screens differ
+  const byOcc = {}; live.forEach(d => (byOcc[d.occasion] ||= []).push(d));
+  const mixed = []; for (let k = 0; mixed.length < live.length; k++) Object.values(byOcc).forEach(l => { if (l[k]) mixed.push(l[k]); });
+  const card = (d, hidden) => h('li', hidden ? { 'aria-hidden': 'true' } : {}, h('a', { class: 'hx-card', href: d.detailUrl, tabindex: hidden ? '-1' : null, 'aria-label': hidden ? null : `${d.name} — ${occasionLabel(d.occasion)} invitation` },
+    h('img', { src: `${d.phone}-400.webp`, alt: '', width: '400', height: '866', loading: 'lazy', decoding: 'async' }),
+    h('span', {}, h('b', { text: d.name }), h('small', { text: occasionLabel(d.occasion) }))));
+  const build = () => {
+    const n = matchMedia('(max-width: 860px)').matches ? 1 : 3;
+    const cols = Array.from({ length: n }, () => []);
+    mixed.forEach((d, i) => cols[i % n].push(d));
+    cols.forEach(c => { let k = 0; while (c.length < 4) c.push(mixed[(k++ + c.length * 2) % mixed.length]); });   // enough screens for a smooth loop
+    wall.replaceChildren(...cols.map((c, i) => h('div', { class: 'hx-col', style: `--dur:${[56, 68, 62][i]}s;--delay:${[-4, -26, -14][i]}s` },
+      h('ul', { class: `hx-reel${i === 1 ? ' is-down' : ''}` }, ...c.map(d => card(d, false)), ...c.map(d => card(d, true))))));
+    wall.querySelector('img')?.setAttribute('fetchpriority', 'high');
+    wall.querySelectorAll('.hx-col:first-child li:nth-child(-n+2) img').forEach(i => i.loading = 'eager');
+    wall.classList.add('is-live');
+    // a calm, constant pace (~14 px a second) whatever the column length
+    requestAnimationFrame(() => wall.querySelectorAll('.hx-col').forEach((col, i) => { const half = col.firstChild.scrollHeight / 2; col.style.setProperty('--dur', `${Math.round(half / 14)}s`); col.style.setProperty('--delay', `-${Math.round(half / 14 * [.1, .55, .3][i % 3])}s`); }));
+  };
+  build();
+  matchMedia('(max-width: 860px)').addEventListener('change', build);
+  new IntersectionObserver(([e]) => wall.classList.toggle('is-paused', !e.isIntersecting)).observe(wall);
+})();
+
 /* ── Hero phone: shows the real sample invitation — opening → cover → events ── */
 (() => {
   const shots = [...document.querySelectorAll('.hx-shot')]; if (shots.length < 2 || reduceMotion.matches) return;

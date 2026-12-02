@@ -2031,3 +2031,32 @@ section[hidden]{display:none!important}
   .drawer-panel::before{display:none}
   .drawer-flap{left:auto;width:min(440px,100%);height:180px}
 }
+
+/* ── Premium refresh · Step 3: the hero shows real invitations, drifting slowly in columns ── */
+.hx-wall{position:relative;display:grid;grid-template-columns:repeat(var(--cols,1),1fr);gap:clamp(12px,1.6vw,20px);height:min(640px,78vh);overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+.hx-wall.is-live{--cols:3}
+.hx-col{min-width:0}
+.hx-reel{display:grid;gap:clamp(14px,1.8vw,22px);margin:0;padding:0;list-style:none}
+.hx-wall.is-live .hx-reel{animation:hxDrift var(--dur,60s) linear infinite;animation-delay:var(--delay,0s)}
+.hx-wall.is-live .hx-reel.is-down{animation-direction:reverse}
+.hx-wall:hover .hx-reel,.hx-wall:focus-within .hx-reel,.hx-wall.is-paused .hx-reel{animation-play-state:paused}
+@keyframes hxDrift{from{transform:translateY(0)}to{transform:translateY(calc(-50% - clamp(7px,.9vw,11px)))}}
+.hx-card{display:grid;gap:8px;text-decoration:none;color:inherit}
+.hx-card img{width:100%;aspect-ratio:400/866;object-fit:cover;border-radius:22px;background:#eee;
+  box-shadow:0 0 0 5px #1f1722,0 0 0 6px rgba(183,138,66,.45),0 26px 40px -24px rgba(41,32,42,.55);transition:transform .5s var(--ease)}
+.hx-card:hover img,.hx-card:focus-visible img{transform:translateY(-4px)}
+.hx-card span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 4px}
+.hx-card b{font:400 1.02rem/1.2 var(--serif);color:var(--char);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-card small{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.hx-visual{align-self:stretch}
+@media (prefers-reduced-motion:reduce){.hx-wall.is-live .hx-reel{animation:none}}
+@media (max-width:860px){
+  .hx-wall,.hx-wall.is-live{--cols:1;height:clamp(300px,46svh,400px);margin-right:var(--gutter);padding:0 6px}
+  .hx-card img{border-radius:16px;box-shadow:0 0 0 4px #1f1722,0 0 0 5px rgba(183,138,66,.45),0 18px 28px -18px rgba(41,32,42,.55)}
+  .hx-card span{flex-direction:column;align-items:center;gap:0;text-align:center}
+  .hx-card b{font-size:.92rem}
+  .hx-card small{font-size:.58rem}
+}
+.hx-wall{height:min(560px,70vh)}
+@media (max-width:860px){.hx-wall,.hx-wall.is-live{height:clamp(250px,40svh,330px);padding:0 10px}}
