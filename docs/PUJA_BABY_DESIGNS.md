@@ -7,5 +7,5 @@
 
 Both use the Celebration library (single name: the puja, or the little one’s name), the guided builder steps for puja and baby,
 devotional / cheerful music, ₹499. Demo content uses Janaki & Amit as hosts. Card and cover images: `public/img/designs/diya-aarti*`, `moon-cradle*` (closed opening screens).
-Database: migration `20261202000012_puja_baby_templates.sql` (added as drafts; published on the founder’s instruction).
+Database: migration `20261202000012_puja_baby_templates.sql` (added as drafts) and `20261202000013_publish_puja_baby.sql` (published 2 Dec 2026 on the founder’s instruction).
 Occasion landing content for `/occasions/puja` and `/occasions/baby` is in `src/seo.ts` and appears only once a design is live.
