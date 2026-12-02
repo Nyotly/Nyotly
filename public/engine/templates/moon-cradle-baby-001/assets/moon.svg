@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260"><!-- NYOTLY original: a crescent-moon cradle among soft clouds, with stars -->
+<defs><radialGradient id="glow" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#FFF6DA" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6DA" stop-opacity="0"/></radialGradient>
+<linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCE7B0"/><stop offset="1" stop-color="#E8C27A"/></linearGradient></defs>
+<circle cx="160" cy="120" r="118" fill="url(#glow)"/>
+<path d="M210 52 A86 86 0 1 0 236 168 A70 70 0 1 1 210 52z" fill="url(#moon)" stroke="#D4AF6A" stroke-width="2"/>
+<path d="M126 178 q14 -16 34 -10 q10 -22 34 -12" fill="none" stroke="#fff" stroke-width="0"/>
+<g fill="#C9A96A"><path d="M60 50l3 6 6 1-4.5 4.4 1 6.3L60 64.8 54.5 67.7l1-6.3L51 57l6-1z"/><path d="M268 40l2.4 4.8 5.3.8-3.8 3.7.9 5.2-4.8-2.5-4.7 2.5.9-5.2-3.8-3.7 5.3-.8z"/><circle cx="96" cy="26" r="2.4"/><circle cx="288" cy="102" r="2.2"/><circle cx="34" cy="120" r="2"/></g>
+<g fill="#FFFFFF" stroke="#D3DEEE" stroke-width="1.5"><path d="M40 236a24 24 0 0 1 10-46 32 32 0 0 1 60 2 22 22 0 0 1 6 44z"/><path d="M196 240a22 22 0 0 1 8-42 30 30 0 0 1 56 2 20 20 0 0 1 6 40z"/></g>
+<g transform="translate(118 132)"><!-- sleeping baby elephant in the crescent -->
+<path d="M8 50c-6-22 10-40 36-40 22 0 36 14 36 34 0 6-2 10-6 12H14c-3 0-5-2-6-6z" fill="#B8C7E0"/>
+<circle cx="28" cy="26" r="14" fill="#C9D6EA"/><path d="M14 38c-10 6-12 16-6 20 4 2 8-2 6-6" fill="none" stroke="#B8C7E0" stroke-width="7" stroke-linecap="round"/>
+<path d="M22 28q4 3 8 0" fill="none" stroke="#5B6B8C" stroke-width="2" stroke-linecap="round"/>
+<circle cx="18" cy="34" r="3" fill="#F4C9CC" opacity=".8"/>
+<path d="M60 20c4-6 12-6 14 0" fill="none" stroke="#9FB1D2" stroke-width="2"/></g>
+</svg>

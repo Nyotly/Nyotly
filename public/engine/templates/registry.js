@@ -6,6 +6,8 @@ import mithila from './mithila-wedding-001/config.js';
 import lanterns from './midnight-lanterns-birthday-001/config.js';
 import threshold from './green-threshold-housewarming-001/config.js';
 import ivory from './ivory-floral-wedding-001/config.js';
+import diyaAarti from './diya-aarti-puja-001/config.js';
+import moonCradle from './moon-cradle-baby-001/config.js';
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -22,7 +24,9 @@ export const templates = {
   [mithila.id]: withEngineFeatures(mithila),
   [lanterns.id]: withEngineFeatures(lanterns),
   [threshold.id]: withEngineFeatures(threshold),
-  [ivory.id]: withEngineFeatures(ivory)
+  [ivory.id]: withEngineFeatures(ivory),
+  [diyaAarti.id]: withEngineFeatures(diyaAarti),
+  [moonCradle.id]: withEngineFeatures(moonCradle)
 };
 
 export function getTemplate(id) {

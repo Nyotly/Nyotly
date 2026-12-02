@@ -106,6 +106,30 @@ ${COMMON('housewarming')}
 <ul><li>The new address with Google Maps, landmark and parking — so guests find a home they have never visited</li><li>Blessing lines in Hindi, such as ॥ श्री गणेशाय नमः ॥</li><li>Timings for each part of the puja, plus food notes such as a satvik lunch</li><li>RSVP with headcount</li></ul>
 <h3>How it works</h3>
 <ol><li>Choose a housewarming design and press Buy; the builder asks for the family name, muhurat and address.</li><li>Preview free while you edit.</li><li>Publish for ₹499 and share one link.</li></ol>`
+  },
+  puja: {
+    title: 'Puja Invitation Online · Satyanarayan Katha, Havan & Kirtan Invitations · NYOTLY',
+    description: 'Create a puja invitation online — Satyanarayan Katha, Ganesh or Lakshmi Puja, havan, kirtan or jagran — with the muhurat, programme, venue map and RSVP. Preview free, ₹499.',
+    h1: 'Puja & Religious Ceremony Invitations',
+    body: `<h2>Invite family and friends to share in prayer</h2>
+<p>A NYOTLY puja invitation is an interactive website for one ceremony — a Satyanarayan Katha, Ganesh or Lakshmi Puja, a havan, kirtan, jagran or Mata ki Chowki. It carries the name of the puja, the hosts, the date and muhurat, and the programme from sankalp to aarti and prasad.</p>
+${COMMON('puja')}
+<h3>Made for ceremonies at home or at a temple</h3>
+<ul><li>Blessing lines in Hindi, such as ॥ श्री गणेशाय नमः ॥, alongside English</li><li>The programme with times — sankalp, katha or path, havan, aarti, prasad and bhojan</li><li>Venue with Google Maps, landmark and parking, plus notes such as dress or seating</li><li>RSVP with guest count, so you can plan prasad and seating</li></ul>
+<h3>How it works</h3>
+<ol><li>Choose a puja design and press Buy; the builder asks for the puja, hosts, muhurat and venue.</li><li>Preview free while you edit.</li><li>Publish for ₹499 and share one link on WhatsApp.</li></ol>`
+  },
+  baby: {
+    title: 'Naamkaran & Baby Celebration Invitations Online · Naming Ceremony Invitation · NYOTLY',
+    description: 'Create a naming ceremony, Naamkaran, Annaprashan or baby welcome invitation online with the programme, venue map, countdown and RSVP. Preview free, ₹499 per invitation.',
+    h1: 'Baby & Children Celebration Invitations',
+    body: `<h2>Welcome your little one with the people you love</h2>
+<p>A NYOTLY baby celebration invitation is a small website for one occasion — a Naamkaran or naming ceremony, Annaprashan, a cradle ceremony, Mundan or a baby welcome party. It shows your little one’s name, the date and time, and the plan for the day.</p>
+${COMMON('baby celebration')}
+<h3>What you can add</h3>
+<ul><li>The programme — puja, naming, lunch — with times</li><li>Venue with Google Maps and parking</li><li>A message from the parents, photos, and music guests can play</li><li>RSVP with guest count</li></ul>
+<h3>How it works</h3>
+<ol><li>Choose a baby celebration design and press Buy; the builder asks for the name, the celebration, date and venue.</li><li>Preview free while you edit.</li><li>Publish for ₹499 and share the link on WhatsApp.</li></ol>`
   }
 };
 

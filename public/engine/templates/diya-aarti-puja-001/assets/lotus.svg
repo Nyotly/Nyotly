@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120"><!-- NYOTLY original: lotus in brass line with vermilion heart -->
+<g fill="none" stroke="#C8913A" stroke-width="2" stroke-linejoin="round">
+<path d="M100 18 C118 40 118 70 100 96 C82 70 82 40 100 18z" fill="#FDE7C4"/>
+<path d="M100 96 C126 84 146 62 150 34 C126 40 108 60 100 96z" fill="#FBD6A6"/><path d="M100 96 C74 84 54 62 50 34 C74 40 92 60 100 96z" fill="#FBD6A6"/>
+<path d="M100 96 C130 96 164 84 182 62 C154 58 124 72 100 96z" fill="#F8C38A"/><path d="M100 96 C70 96 36 84 18 62 C46 58 76 72 100 96z" fill="#F8C38A"/>
+<path d="M40 104 Q100 120 160 104"/></g>
+<circle cx="100" cy="62" r="5" fill="#B3261E"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200"><!-- NYOTLY original: brass diya with a flame and its glow -->
+<defs><radialGradient id="g" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#FFE8A3" stop-opacity=".95"/><stop offset=".35" stop-color="#FDBA4D" stop-opacity=".45"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+<linearGradient id="f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C2410C"/><stop offset=".35" stop-color="#F59E0B"/><stop offset=".8" stop-color="#FFE08A"/><stop offset="1" stop-color="#FFF7DA"/></linearGradient>
+<linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#7A4E16"/><stop offset=".3" stop-color="#E9C46A"/><stop offset=".55" stop-color="#C8913A"/><stop offset="1" stop-color="#6B4212"/></linearGradient></defs>
+<circle cx="120" cy="78" r="78" fill="url(#g)"/>
+<path class="flame" d="M120 30 C134 52 136 70 120 92 C104 70 106 52 120 30z" fill="url(#f)"/>
+<path d="M120 58 C125 68 125 78 120 88 C115 78 115 68 120 58z" fill="#FFF7DA" opacity=".85"/>
+<path d="M44 108 Q120 92 196 108 Q186 150 120 156 Q54 150 44 108z" fill="url(#br)"/>
+<path d="M44 108 Q120 120 196 108" fill="none" stroke="#FFE7A8" stroke-width="2" opacity=".7"/>
+<path d="M196 108 Q214 100 222 92 Q214 112 196 116z" fill="url(#br)"/>
+<path d="M86 156 L92 172 H148 L154 156" fill="url(#br)"/><rect x="74" y="170" width="92" height="10" rx="5" fill="#7A4E16"/>
+<g fill="#E9C46A" opacity=".9"><circle cx="84" cy="128" r="3"/><circle cx="102" cy="134" r="3"/><circle cx="120" cy="136" r="3"/><circle cx="138" cy="134" r="3"/><circle cx="156" cy="128" r="3"/></g>
+</svg>

@@ -35,7 +35,7 @@ const STEPS = [
       ['curtain', 'Velvet stage curtain', 'M3 4h18M4 4c0 6 2 12 6 16M20 4c0 6-2 12-6 16M7 4c0 5 1.5 9 3.5 12M17 4c0 5-1.5 9-3.5 12']].map(([v, label, icon]) => ({ v, label, icon })),
     test: (d, v) => d.opening === v, chip: v => STEPS[2].opts.find(o => o.v === v)?.label },
   { key: 'palette', q: 'Which colours speak to you?', hint: 'The palette sets the whole invitation’s glow.', weight: 1,
-    opts: [['jewel', 'Burgundy & gold', ['#650D25', '#B78A42']], ['sunlit', 'Saffron & ivory', ['#E07A2E', '#FBF6EC']], ['midnight', 'Midnight & velvet', ['#12040A', '#8E0F22']]].map(([v, label, sw]) => ({ v, label, sw })),
+    opts: [['jewel', 'Burgundy & gold', ['#650D25', '#B78A42']], ['sunlit', 'Saffron & ivory', ['#E07A2E', '#FBF6EC']], ['midnight', 'Midnight & velvet', ['#12040A', '#8E0F22']], ['pastel', 'Pastel & sky', ['#DCE8F5', '#F4C9CC']]].map(([v, label, sw]) => ({ v, label, sw })),
     test: (d, v) => d.palette === v, chip: v => STEPS[3].opts.find(o => o.v === v)?.label },
   { key: 'musts', q: 'What must it include?', hint: 'Choose as many as you like, then tap the seal.', weight: 1, multi: true,
     opts: Object.entries(MUSTS).map(([v, m]) => ({ v, label: m.label, icon: m.icon })),
