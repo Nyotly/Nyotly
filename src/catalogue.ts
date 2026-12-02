@@ -1,3 +1,4 @@
+import { GUIDES } from './guides';
 // Occasion catalogue: read from Supabase (server key), assembled once and cached at the edge.
 import type { Env } from './worker';
 import { liveDesigns, OCCASION_CONTENT, SITE } from './seo';
@@ -110,6 +111,7 @@ export const FORMAT_TO_PRODUCT: Record<string, string> = { website: 'interactive
 export function sitemapXml(c: Catalogue): string {
   const ds = liveDesigns(c);
   const urls = ['', 'invitations', 'create', 'occasions', 'finder', 'pricing', 'about', 'help', 'contact', 'terms', 'privacy', 'refund-policy', 'delivery-policy'].map(u => `${SITE}/${u}`.replace(/\/$/, '/'));
+  urls.push(`${SITE}/guides`, ...GUIDES.map(g => `${SITE}/guides/${g.slug}`));
   for (const d of ds) urls.push(d.url);
   for (const k of new Set(ds.map(d => d.category))) if (OCCASION_CONTENT[k]) urls.push(`${SITE}/occasions/${k}`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(urls)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;

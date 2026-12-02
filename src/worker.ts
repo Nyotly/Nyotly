@@ -4,6 +4,7 @@
 import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
 import { getCatalogue, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
+import { GUIDES, guideBySlug, guideUrl, guideHTML, guidesIndexHTML, guideLD } from './guides';
 import { liveDesigns, designMeta, designHTML, designLD, cardHTML, OCCASION_CONTENT, llmsTxt, graph, ORG, WEBSITE, breadcrumbs, esc, SITE } from './seo';
 
 export interface Env {
@@ -487,6 +488,24 @@ async function designPage(env: Env, req: Request, ctx: ExecutionContext, id: str
   const r = new Response(out.body, out); r.headers.set('Cache-Control', 'public, max-age=60'); return r;
 }
 
+/* /guides and /guides/<slug> — approved articles (src/guides.ts), server-rendered for search and AI tools */
+async function guidesPage(env: Env, req: Request, slug: string | null): Promise<Response> {
+  const g = slug ? guideBySlug(slug) : null;
+  if (slug && !g) { const nf = await withPartials(env, req, await servePage(env, req, '404')); return new Response(nf.body, { status: 404, headers: nf.headers }); }
+  const page = await withPartials(env, req, await servePage(env, req, 'guide'));
+  const m = g ? { title: g.title, description: g.description, canonical: guideUrl(g), image: `${SITE}/img/about/about-og.jpg` }
+    : { title: 'Invitation Guides: Wording, Planning & Sharing · NYOTLY', description: 'Practical guides for Indian invitations: wedding invitation checklists, Griha Pravesh, birthday and puja wording in English and Hindi, and sharing on WhatsApp.', canonical: `${SITE}/guides`, image: `${SITE}/img/about/about-og.jpg` };
+  const crumbs: [string, string][] = g ? [['Home', '/'], ['Guides', '/guides'], [g.h1, `/guides/${g.slug}`]] : [['Home', '/'], ['Guides', '/guides']];
+  const data = g ? graph(guideLD(g), breadcrumbs(crumbs))
+    : graph({ '@type': 'CollectionPage', '@id': `${SITE}/guides#page`, name: m.title, description: m.description, url: m.canonical, inLanguage: 'en-IN', isPartOf: { '@id': `${SITE}/#website` },
+        hasPart: GUIDES.map(x => ({ '@type': 'Article', '@id': `${guideUrl(x)}#article`, headline: x.h1, url: guideUrl(x) })) }, breadcrumbs(crumbs));
+  const out = dedupeCanonical(metaRewriter(m)
+    .on('#guide', { element(e) { e.setInnerContent(g ? guideHTML(g) : guidesIndexHTML(), { html: true }); } })
+    .on('head', { element(e) { e.append(data, { html: true }); } })
+    .transform(page));
+  const r = new Response(out.body, out); r.headers.set('Cache-Control', 'public, max-age=300'); return r;
+}
+
 async function invitationsPage(env: Env, req: Request, ctx: ExecutionContext): Promise<Response> {
   const ds = liveDesigns(await getCatalogue(env, ctx));
   const page = await withPartials(env, req, await env.ASSETS.fetch(new Request(new URL('/invitations', req.url).toString(), { headers: req.headers })));
@@ -571,6 +590,7 @@ export default {
         const c = await getCatalogue(env, ctx);
         if (!pid || !c.products.some(p => p.id === pid && p.status === 'active')) { url.searchParams.delete('format'); return Response.redirect(url.toString(), 301); }
       }
+      if (parts[0] === 'guides' && parts.length <= 2) return await guidesPage(env, req, parts[1] ? parts[1].toLowerCase() : null);
       if (parts[0] === 'invitations' && parts[1] && parts.length === 2) return await designPage(env, req, ctx, parts[1].toLowerCase());
       if (parts[0] === 'invitations' && parts.length === 1 && env.SUPABASE_SECRET_KEY) return await invitationsPage(env, req, ctx);
       if (url.pathname === '/llms.txt' && env.SUPABASE_SECRET_KEY) return withHeaders(new Response(llmsTxt(await getCatalogue(env, ctx)), { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' } }));

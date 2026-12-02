@@ -159,6 +159,7 @@ ${[...new Set(ds.map(d => d.category))].filter(k => OCCASION_CONTENT[k]).map(k =
 - [How it works & FAQs](${SITE}/help)
 - [About NYOTLY](${SITE}/about): the meaning behind the name — inspired by the Hindi word न्योता (nyota), an invitation
 - [Contact](${SITE}/contact)
+- [Guides](${SITE}/guides): wedding invitation checklist, digital vs printed, Griha Pravesh, birthday and puja wording (English & Hindi), sharing on WhatsApp
 - [Terms](${SITE}/terms) · [Privacy](${SITE}/privacy) · [Refunds](${SITE}/refund-policy) · [Delivery](${SITE}/delivery-policy)
 `;
 }
