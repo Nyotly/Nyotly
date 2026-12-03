@@ -1,0 +1,81 @@
+// Command Centre · Overview — only real numbers. Where data isn't collected yet, an honest empty state says when it arrives.
+import { $, svg, rpc, rest, num, when, countUp } from './core.js';
+
+const I = {
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.6 5.2"/>',
+  rupee: '<path d="M6 4h12M6 9h12M6 4c6 0 8 2.5 8 5s-2 5-8 5l8 6"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>',
+  card: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  draft: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
+  reply: '<path d="M4 6h16v10H8l-4 4V6z"/><path d="M8 10h8M8 13h5"/>',
+  gem: '<path d="M6 3h12l3 6-9 12L3 9l3-6z"/><path d="M3 9h18M9 3l3 18 3-18"/>',
+  map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+  funnel: '<path d="M3 4h18l-7 8v7l-4 2v-9L3 4z"/>',
+};
+const ico = k => svg(I[k], 'cc-ico');
+
+function stat(label, value, icon, foot, tone) {
+  const n = $('b', { class: 'cc-stat-n', text: '0' });
+  queueMicrotask(() => countUp(n, value));
+  return $('article', { class: `cc-stat${tone ? ' is-' + tone : ''}` }, $('div', { class: 'cc-stat-top' }, ico(icon), $('span', { class: 'cc-stat-l', text: label })), n, foot ? $('p', { class: 'cc-stat-f' }, foot) : null);
+}
+const change = (now, prev) => {
+  if (!prev && !now) return $('span', { class: 'cc-chg', text: 'No change vs the 7 days before' });
+  if (!prev) return $('span', { class: 'cc-chg is-up', text: `↑ new this week (none the 7 days before)` });
+  const p = Math.round((now - prev) / prev * 100);
+  return $('span', { class: `cc-chg ${p >= 0 ? 'is-up' : 'is-down'}`, text: `${p >= 0 ? '↑' : '↓'} ${Math.abs(p)}% vs the 7 days before` });
+};
+function soon(title, icon, text, phase) {
+  return $('article', { class: 'cc-empty' }, $('div', { class: 'cc-empty-ico' }, ico(icon)), $('div', {}, $('h3', { text: title }), $('p', { text }), $('span', { class: 'cc-phase', text: phase })));
+}
+
+export async function renderOverview(panel, go) {
+  panel.replaceChildren($('div', { class: 'cc-skel-grid' }, Array.from({ length: 6 }, () => $('div', { class: 'cc-skel' }))));
+  let o, drafts = [];
+  try {
+    [o, drafts] = await Promise.all([rpc('admin_overview'), rest('invitations?select=slug,template_id,created_at&is_demo=eq.false&payment_status=eq.unpaid&order=created_at.desc&limit=5').catch(() => [])]);
+  } catch (e) { panel.replaceChildren($('p', { class: 'cc-error', text: 'Could not load the overview: ' + e.message })); return; }
+  const hour = new Date().getHours();
+  const hello = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+
+  const needs = [];
+  if (o.invitations_drafts) needs.push($('button', { class: 'cc-todo', onclick: () => go('invitations') }, $('b', { text: num(o.invitations_drafts) }), ` draft invitation${o.invitations_drafts === 1 ? '' : 's'} waiting for payment`, svg('<path d="M9 6l6 6-6 6"/>', 'cc-ico-s')));
+  if (o.tradition_reviews) needs.push($('button', { class: 'cc-todo', onclick: () => go('occasions', 'review') }, $('b', { text: num(o.tradition_reviews) }), ` tradition link${o.tradition_reviews === 1 ? '' : 's'} to review`, svg('<path d="M9 6l6 6-6 6"/>', 'cc-ico-s')));
+
+  panel.replaceChildren(
+    $('header', { class: 'cc-hero' },
+      $('p', { class: 'cc-eyebrow', text: new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }) }),
+      $('h2', { class: 'cc-h1' }, `${hello}.`),
+      $('p', { class: 'cc-lede', text: 'Here is NYOTLY today. Every number below is real; sections that are not collecting data yet say so.' })),
+
+    $('section', { class: 'cc-sec', 'aria-labelledby': 'ov-biz' },
+      $('h3', { class: 'cc-sec-h', id: 'ov-biz', text: 'Invitations' }),
+      $('div', { class: 'cc-stats' },
+        stat('Published', o.invitations_paid, 'card', 'Paid and live for guests'),
+        stat('Drafts', o.invitations_drafts, 'draft', 'Created, not yet paid', o.invitations_drafts ? 'warm' : ''),
+        stat('Created this week', o.invitations_7d, 'gem', change(o.invitations_7d, o.invitations_prev_7d)),
+        stat('Guest RSVPs', o.rsvps_total, 'reply', `${num(o.rsvps_7d)} in the last 7 days`))),
+
+    needs.length ? $('section', { class: 'cc-sec', 'aria-labelledby': 'ov-todo' }, $('h3', { class: 'cc-sec-h', id: 'ov-todo', text: 'Needs your attention' }), $('div', { class: 'cc-todos' }, needs)) : null,
+
+    drafts.length ? $('section', { class: 'cc-sec', 'aria-labelledby': 'ov-recent' }, $('h3', { class: 'cc-sec-h', id: 'ov-recent', text: 'Latest drafts' }),
+      $('ul', { class: 'cc-list' }, drafts.map(d => $('li', {}, $('span', { class: 'cc-list-main', text: `nyotly.com/i/${d.slug}` }), $('small', { text: when(d.created_at) }))))) : null,
+
+    $('section', { class: 'cc-sec', 'aria-labelledby': 'ov-cat' },
+      $('h3', { class: 'cc-sec-h', id: 'ov-cat', text: 'Catalogue' }),
+      $('div', { class: 'cc-stats cc-stats-3' },
+        stat('Live designs', o.designs_live, 'gem', `${num(o.designs_total)} designs in total`),
+        stat('Active categories', o.categories_active, 'map', 'Shown on the website'),
+        stat('Active occasions', o.occasions_active, 'globe', 'Searchable by customers'))),
+
+    $('section', { class: 'cc-sec', 'aria-labelledby': 'ov-soon' },
+      $('h3', { class: 'cc-sec-h', id: 'ov-soon', text: 'Switching on next' }),
+      $('div', { class: 'cc-empties' },
+        soon('Visitors, live', 'eye', 'Visitors online now, today’s and unique visitors, page views, new vs returning — counted privately, without cookies.', 'Phase 2'),
+        soon('Customer journey', 'funnel', 'Visit → Explore → Preview → Personalise → Checkout → Paid, with drop-off at each step.', 'Phase 2'),
+        soon('India map', 'map', 'Visits by state, city and country (approximate, from the network — never one person).', 'Phase 3'),
+        soon('Orders & revenue', 'rupee', 'No online payments yet. Revenue, orders and conversion appear once Razorpay is connected.', 'Phase 4'))),
+
+    $('p', { class: 'cc-foot', text: `Updated ${when(o.generated_at)} · Demo invitations are not counted.` }));
+}

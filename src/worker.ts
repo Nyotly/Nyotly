@@ -82,6 +82,42 @@ async function rateLimit(env: Env, scope: string, id: string, limit: number, win
 }
 const clientIp = (req: Request) => req.headers.get('CF-Connecting-IP') || 'unknown';
 
+// ───────── Command Centre sign-in (login ID + password → Supabase session; the authenticator code is checked by Supabase next) ─────────
+const LOGIN_RE = /^[a-z0-9][a-z0-9._-]{2,31}$/;
+async function adminAudit(env: Env, req: Request, event: string, ok: boolean, userId: string | null, detail: Json) {
+  const cf = (req as any).cf || {};
+  await sb(env, '/rest/v1/admin_audit_log', { method: 'POST', body: JSON.stringify({ event, ok, user_id: userId, detail,
+    country: typeof cf.country === 'string' ? cf.country.slice(0, 2) : null, region: typeof cf.region === 'string' ? cf.region.slice(0, 60) : null }) }).catch(() => {});
+}
+async function adminSignin(env: Env, req: Request): Promise<Response> {
+  if (req.method !== 'POST') return err(405, 'Method not allowed');
+  const origin = req.headers.get('Origin');
+  if (origin && origin !== new URL(req.url).origin) return err(403, 'Not allowed');
+  const body = await req.json().catch(() => null) as any;
+  const login = typeof body?.login === 'string' ? body.login.trim().toLowerCase() : '';
+  const password = typeof body?.password === 'string' ? body.password : '';
+  if (!LOGIN_RE.test(login) || password.length < 1 || password.length > 128) return err(400, 'Enter your login ID and password.');
+  // 5 attempts per 15 minutes, per network and per login ID — fails closed
+  const lim = async (scope: string, id: string) => {
+    const key = `${scope}:${(await sha256Hex(env.RATE_SALT + '|' + id)).slice(0, 32)}`;
+    const r = await rpc<boolean>(env, 'hit_rate_limit', { p_key: key, p_limit: 5, p_window_seconds: 900 });
+    return r.ok && r.data === true;
+  };
+  if (!(await lim('adm-ip', clientIp(req))) || !(await lim('adm-id', login))) {
+    await adminAudit(env, req, 'signin_locked', false, null, { login_id: login });
+    return err(429, 'Too many attempts. Please wait 15 minutes and try again.');
+  }
+  const admin = (await rows<{ user_id: string }>(env, `admin_users?login_id=eq.${encodeURIComponent(login)}&select=user_id&limit=1`).catch(() => []))[0];
+  const email = admin ? (await sb(env, `/auth/v1/admin/users/${admin.user_id}`).then(r => r.ok ? r.json() : null).catch(() => null) as any)?.email : null;
+  const bad = async () => { await adminAudit(env, req, 'signin_password', false, admin?.user_id || null, { login_id: login }); return err(401, 'Login ID or password is incorrect.'); };
+  if (!email) return bad();
+  const r = await fetch(`${env.SUPABASE_URL}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: env.SUPABASE_SECRET_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+  if (!r.ok) return bad();
+  const t = await r.json() as any;
+  await adminAudit(env, req, 'signin_password', true, admin.user_id, { login_id: login });
+  return json({ access_token: t.access_token, refresh_token: t.refresh_token, expires_in: t.expires_in, expires_at: t.expires_at }, 200, { 'Cache-Control': 'no-store' });
+}
+
 interface Invitation { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string; payment_status: string }
 /** Renamed invitation links keep working (old slug → new slug). */
 const SLUG_REDIRECTS: Record<string, string> = { 'aarav-weds-meera': 'amit-weds-janaki' };
@@ -578,6 +614,7 @@ export default {
         if (parts[1] === 'i' && parts[2]) return await apiPublic(env, req, parts[2].toLowerCase(), parts[3]);
         if (parts[1] === 'manage') return await apiManage(env, req, parts.slice(2));
         if (parts[1] === 'create' && parts.length === 2) return await apiCreate(env, req);
+        if (parts[1] === 'admin' && parts[2] === 'signin' && parts.length === 3) return await adminSignin(env, req);
         if (parts[1] === 'catalogue' && req.method === 'GET') return json(await getCatalogue(env, ctx), 200, { 'Cache-Control': 'public, max-age=60' });
         return err(404, 'Not found');
       }
