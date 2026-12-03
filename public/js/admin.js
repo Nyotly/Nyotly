@@ -31,11 +31,11 @@ const ico = k => svg(P[k], 'cc-ico');
 const NAV = [
   { items: [{ k: 'overview', l: 'Overview' }] },
   { g: 'Audience', items: [
-    { k: 'traffic', l: 'Traffic', phase: 2, plan: ['Visitors online now, today, unique visitors, page views', 'Daily and hourly graphs, week-on-week and month growth', 'New vs returning visitors, sessions vs visitors', 'Date filters: today, yesterday, 7/30/90 days, this or last month, custom — with comparison'] },
+    { k: 'traffic', l: 'Traffic', tool: 'analytics', plan: ['Visitors online now, today, unique visitors, page views', 'Daily and hourly graphs, week-on-week and month growth', 'New vs returning visitors, sessions vs visitors', 'Date filters: today, yesterday, 7/30/90 days, this or last month, custom — with comparison'] },
     { k: 'geo', l: 'Geography', phase: 3, plan: ['Interactive India map shaded by visits — tap a state for its numbers', 'Top 10 states and cities, countries, trends by state', 'State conversion rates once a state has enough visits', 'Approximate location from the network only — never one person'] },
     { k: 'sources', l: 'Acquisition', phase: 3, plan: ['Direct, Google, Instagram, Facebook, WhatsApp, referrals, paid, campaigns, unknown', 'UTM campaigns → visitors → previews → checkouts → orders', 'Which campaigns actually lead to purchases'] },
-    { k: 'journey', l: 'Behaviour', phase: 2, plan: ['Funnel: Visit → Explore → Preview → Personalise → Checkout → Paid, with drop-off at each step', 'Popular, landing and exit pages; engaged time', 'What people search for — including searches with no result'] },
-    { k: 'devices', l: 'Devices', phase: 2, plan: ['Mobile, desktop, tablet; browsers, systems, screen sizes', 'Conversion and errors by device — flags when phones struggle'] },
+    { k: 'journey', l: 'Behaviour', tool: 'analytics', plan: ['Funnel: Visit → Explore → Preview → Personalise → Checkout → Paid, with drop-off at each step', 'Popular, landing and exit pages; engaged time', 'What people search for — including searches with no result'] },
+    { k: 'devices', l: 'Devices', tool: 'analytics', plan: ['Mobile, desktop, tablet; browsers, systems, screen sizes', 'Conversion and errors by device — flags when phones struggle'] },
   ] },
   { g: 'Business', items: [
     { k: 'revenue', l: 'Revenue', phase: 4, plan: ['Total, daily and monthly revenue; average order value', 'Successful, pending and failed payments; refunds', 'Orders by occasion and by design', 'Only verified Razorpay payments are ever counted'] },
@@ -125,6 +125,7 @@ async function route() {
     if (it.phase) view.append(comingView(it));
     else if (k === 'overview') await (await import('./admin/overview.js')).renderOverview(view, go);
     else if (k === 'settings') await (await import('./admin/settings.js')).renderSettings(view, sub);
+    else if (it.tool === 'analytics') await (await import('./admin/analytics.js')).renderAnalytics(k, view);
     else if (it.tool === 'catalogue') await (await import('./admin/catalogue.js')).renderCatalogue(k, view, sub);
   } catch (e) {
     if (e.status === 401 || e.status === 403 || /JWT|permission|not allowed/i.test(e.message)) return signOut('Please sign in again.');
@@ -151,6 +152,7 @@ async function enter(msg) {
   const user = await api('/auth/v1/user');
   const me = (await rest(`admin_users?select=role&user_id=eq.${user.id}`))?.[0];
   if (!me || !isTwoStep()) return signOut('Please sign in again.');
+  try { localStorage.setItem('nyotly-internal', '1'); } catch {}           // this browser's own visits stay out of the numbers
   buildShell(user.email);
   if (!location.hash) history.replaceState(null, '', '#overview');
   await route();

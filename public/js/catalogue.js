@@ -36,7 +36,7 @@ function renderFilters() {
         live ? null : h('span', { class: 'xa-soon', text: 'Soon' })));
   }));
 })();
-document.getElementById('xa-search')?.addEventListener('submit', e => { e.preventDefault(); clearTimeout(t); sync(); render(); document.getElementById('xa-list').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+document.getElementById('xa-search')?.addEventListener('submit', e => { e.preventDefault(); clearTimeout(t); sync(); render(); if (q.value.trim()) window.nyTrack?.('search', { q: q.value.trim(), n: grid.querySelectorAll('.dcard').length }); document.getElementById('xa-list').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 filters.addEventListener('click', e => {
   const a = e.target.closest('a[data-k]'); if (!a) return;
   e.preventDefault(); occ = a.dataset.k; fmt = null; sync(); render(); renderFilters(); filters.querySelector('[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });

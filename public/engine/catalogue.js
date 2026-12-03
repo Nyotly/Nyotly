@@ -61,7 +61,7 @@ const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 export const favourites = {
   list: () => read('nyotly-favs'),
   has: id => read('nyotly-favs').includes(id),
-  toggle(id) { const l = read('nyotly-favs'); const i = l.indexOf(id); i >= 0 ? l.splice(i, 1) : l.unshift(id); write('nyotly-favs', l); dispatchEvent(new Event('nyotly:favs')); return i < 0; }
+  toggle(id) { const l = read('nyotly-favs'); const i = l.indexOf(id); i >= 0 ? l.splice(i, 1) : l.unshift(id); write('nyotly-favs', l); dispatchEvent(new Event('nyotly:favs')); globalThis.nyTrack?.('favourite', { d: id, on: i < 0 }); return i < 0; }
 };
 export const recent = {
   list: () => read('nyotly-recent'),

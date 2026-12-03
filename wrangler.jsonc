@@ -16,6 +16,8 @@
   // Secrets (set with `wrangler secret put`, never committed):
   //   SUPABASE_SECRET_KEY  — Supabase server key
   //   RATE_SALT            — random string used to anonymise IPs for rate limits
+  // Nightly at 03:00 India time: analytics clean-up (raw events kept 90 days)
+  "triggers": { "crons": ["30 21 * * *"] },
   "routes": [
     { "pattern": "nyotly.com", "custom_domain": true },
     { "pattern": "www.nyotly.com", "custom_domain": true }

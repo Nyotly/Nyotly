@@ -100,6 +100,7 @@ function autoShow() {
   return on;
 }
 function changed(rerender) {
+  if (S.mode === 'builder' && !S.tracked) { S.tracked = true; globalThis.nyTrack?.('personalise_start', { d: S.config?.id }); }   // first edit in the builder
   if (S.mode === 'builder') autoShow();
   S.validation = validateContent(S.config.schema, S.draft);
   if (S.mode === 'builder') { scheduleDraftSave(); scheduleLivePreview(); if (rerender) renderStep(); else refreshErrors(); return; }
@@ -328,6 +329,7 @@ function renderPanel() {
 const SUPPORT = 'support@nyotly.com';
 function openPublish() {
   if (isDirty()) { toast('Please save your changes first.', 'bad'); return; }
+  globalThis.nyTrack?.('checkout_start', { d: S.config?.id, price: S.price || 0 });
   const subject = `Publish my invitation (${S.slug})`;
   const body = `Hello NYOTLY,\n\nI would like to publish my invitation.\nDesign: ${S.config.name}\nInvitation: ${S.guestUrl}\n\nThank you.`;
   const dlg = h('dialog', { class: 'ed-dialog', 'aria-label': 'Publish your invitation' },
@@ -370,6 +372,7 @@ async function previewImages() {
   return ref => ref?.startsWith('media:') ? (blobCache.get(ref.slice(6)) ? { src: blobCache.get(ref.slice(6)), alt: '' } : null) : base(ref);
 }
 async function openPreview() {
+  globalThis.nyTrack?.('builder_preview', { d: S.config?.id });
   const image = await previewImages();
   const view = renderInvitation({ config: S.config, content: previewContent(), isDemo: false, image, shareUrl: null, rsvp: rsvpSection({ slug: S.slug, mode: 'preview' }) });
   const dlg = h('dialog', { class: 'ed-preview', 'data-theme': S.config.id, 'aria-label': 'Invitation preview' },

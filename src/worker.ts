@@ -4,6 +4,7 @@
 import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
 import { getCatalogue, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
+import { collect, serverEvent, prune } from './analytics';
 import { GUIDES, guideBySlug, guideUrl, guideHTML, guidesIndexHTML, guideLD } from './guides';
 import { liveDesigns, designMeta, designHTML, designLD, cardHTML, OCCASION_CONTENT, llmsTxt, graph, ORG, WEBSITE, breadcrumbs, esc, SITE } from './seo';
 
@@ -209,7 +210,7 @@ async function guestPage(env: Env, req: Request, slug: string): Promise<Response
     .transform(page);
 }
 
-async function apiPublic(env: Env, req: Request, slug: string, action: string | undefined): Promise<Response> {
+async function apiPublic(env: Env, req: Request, slug: string, action: string | undefined, ctx?: ExecutionContext): Promise<Response> {
   if (!SLUG_RE.test(slug)) return err(404, 'Invitation not found');
   const inv = await loadInvitationBySlug(env, slug);
   const content = inv && await loadContent(env, inv);
@@ -253,6 +254,7 @@ async function apiPublic(env: Env, req: Request, slug: string, action: string | 
       body: JSON.stringify({ invitation_id: inv.id, guest_name: name, attending: b.attending, guest_count: guests, message: message || null, client_key: b.clientKey, details: Object.keys(details).length ? details : null })
     }, 'resolution=ignore-duplicates,return=minimal');
     if (!r.ok) return err(500, 'We could not save your response. Please try again.');
+    if (!inv.is_demo) ctx?.waitUntil(serverEvent(env, 'rsvp_submit', { design: inv.template_id }).catch(() => {}));
     return json({ ok: true });
   }
   return err(405, 'Method not allowed');
@@ -596,6 +598,9 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
 }
 
 export default {
+  async scheduled(_ev: ScheduledController, env: Env, ctx: ExecutionContext) {
+    if (env.SUPABASE_SECRET_KEY) ctx.waitUntil(prune(env));                     // nightly: analytics older than 90 days → daily totals only
+  },
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     // Canonical host + HTTPS
@@ -611,9 +616,10 @@ export default {
     try {
       if (parts[0] === 'api') {
         if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY) return err(503, 'Service is being configured. Please try again soon.');
-        if (parts[1] === 'i' && parts[2]) return await apiPublic(env, req, parts[2].toLowerCase(), parts[3]);
+        if (parts[1] === 'i' && parts[2]) return await apiPublic(env, req, parts[2].toLowerCase(), parts[3], ctx);
         if (parts[1] === 'manage') return await apiManage(env, req, parts.slice(2));
         if (parts[1] === 'create' && parts.length === 2) return await apiCreate(env, req);
+        if (parts[1] === 'e' && parts.length === 2) return await collect(req, env, ctx);
         if (parts[1] === 'admin' && parts[2] === 'signin' && parts.length === 3) return await adminSignin(env, req);
         if (parts[1] === 'catalogue' && req.method === 'GET') return json(await getCatalogue(env, ctx), 200, { 'Cache-Control': 'public, max-age=60' });
         return err(404, 'Not found');

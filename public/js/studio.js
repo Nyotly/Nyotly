@@ -120,10 +120,10 @@ function route() {
 }
 function go(cat, push) {
   if (push) history.pushState(null, '', `/create/${cat}`);
-  route(); scrollTo({ top: 0, behavior: 'instant' });
+  route(); window.nyTrack?.page?.(); scrollTo({ top: 0, behavior: 'instant' });
   $(cat ? 'cs-h2' : 'cs-h1').focus({ preventScroll: true });
 }
-addEventListener('popstate', () => { route(); scrollTo({ top: 0, behavior: 'instant' }); });
+addEventListener('popstate', () => { route(); window.nyTrack?.page?.(); scrollTo({ top: 0, behavior: 'instant' }); });
 $('cs-back').addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', '/create'); route(); scrollTo({ top: 0, behavior: 'instant' }); $('cs-h1').focus({ preventScroll: true }); });
 
 renderOccasions(); route();

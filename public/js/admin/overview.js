@@ -30,11 +30,38 @@ function soon(title, icon, text, phase) {
   return $('article', { class: 'cc-empty' }, $('div', { class: 'cc-empty-ico' }, ico(icon)), $('div', {}, $('h3', { text: title }), $('p', { text }), $('span', { class: 'cc-phase', text: phase })));
 }
 
+const vsYesterday = (now, prev) => {
+  if (!prev && !now) return $('span', { class: 'cc-chg', text: 'Same as yesterday by now' });
+  if (!prev) return $('span', { class: 'cc-chg is-up', text: 'None by this time yesterday' });
+  const p = Math.round((now - prev) / prev * 100);
+  return $('span', { class: `cc-chg ${p > 0 ? 'is-up' : p < 0 ? 'is-down' : ''}`, text: `${p > 0 ? '↑' : p < 0 ? '↓' : ''} ${Math.abs(p)}% vs this time yesterday` });
+};
+/* Visitors today — real counts from admin_live(); refreshes every minute while the Overview is open. */
+function liveSection(l, go) {
+  const head = $('div', { class: 'cc-sec-row' }, $('h3', { class: 'cc-sec-h', id: 'ov-live', text: 'Visitors today' }),
+    $('button', { class: 'cc-link', onclick: () => go('traffic') }, 'Open Traffic →'));
+  if (!l) return $('section', { class: 'cc-sec', 'aria-labelledby': 'ov-live' }, head, $('p', { class: 'cc-hint', text: 'Visitor numbers could not be loaded just now.' }));
+  if (!l.since) return $('section', { class: 'cc-sec', 'aria-labelledby': 'ov-live' }, head,
+    soon('No visits recorded yet', 'eye', 'Counting starts the moment this update goes live — privately, without cookies. Your own admin browser is left out.', 'Waiting for first visit'));
+  const online = $('b', { class: 'cc-stat-n cc-live-n' }, $('i', { 'aria-hidden': 'true' }), $('span', { text: num(l.online) }));
+  const sec = $('section', { class: 'cc-sec', 'aria-labelledby': 'ov-live' }, head,
+    $('div', { class: 'cc-stats' },
+      $('article', { class: 'cc-stat' }, $('div', { class: 'cc-stat-top' }, ico('eye'), $('span', { class: 'cc-stat-l', text: 'On the site now' })), online, $('p', { class: 'cc-stat-f', text: `Active in the last 5 minutes · ${num(l.active)} visits in the last 30` })),
+      stat('Visitors', l.today.visitors, 'users', vsYesterday(l.today.visitors, l.yesterday.visitors)),
+      stat('Page views', l.today.pageviews, 'card', vsYesterday(l.today.pageviews, l.yesterday.pageviews)),
+      stat('New visitors', l.today.new_visitors, 'gem', 'First visit to NYOTLY')));
+  const timer = setInterval(async () => {
+    if (!sec.isConnected) return clearInterval(timer);
+    try { const n = await rpc('admin_live'); online.lastChild.textContent = num(n.online); } catch {}
+  }, 60e3);
+  return sec;
+}
+
 export async function renderOverview(panel, go) {
   panel.replaceChildren($('div', { class: 'cc-skel-grid' }, Array.from({ length: 6 }, () => $('div', { class: 'cc-skel' }))));
-  let o, drafts = [];
+  let o, drafts = [], live = null;
   try {
-    [o, drafts] = await Promise.all([rpc('admin_overview'), rest('invitations?select=slug,template_id,created_at&is_demo=eq.false&payment_status=eq.unpaid&order=created_at.desc&limit=5').catch(() => [])]);
+    [o, drafts, live] = await Promise.all([rpc('admin_overview'), rest('invitations?select=slug,template_id,created_at&is_demo=eq.false&payment_status=eq.unpaid&order=created_at.desc&limit=5').catch(() => []), rpc('admin_live').catch(() => null)]);
   } catch (e) { panel.replaceChildren($('p', { class: 'cc-error', text: 'Could not load the overview: ' + e.message })); return; }
   const hour = new Date().getHours();
   const hello = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
@@ -47,7 +74,9 @@ export async function renderOverview(panel, go) {
     $('header', { class: 'cc-hero' },
       $('p', { class: 'cc-eyebrow', text: new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }) }),
       $('h2', { class: 'cc-h1' }, `${hello}.`),
-      $('p', { class: 'cc-lede', text: 'Here is NYOTLY today. Every number below is real; sections that are not collecting data yet say so.' })),
+      $('p', { class: 'cc-lede', text: 'Here is NYOTLY today. Every number below is real; sections that are not collecting data yet say so. Times are India time.' })),
+
+    liveSection(live, go),
 
     $('section', { class: 'cc-sec', 'aria-labelledby': 'ov-biz' },
       $('h3', { class: 'cc-sec-h', id: 'ov-biz', text: 'Invitations' }),
@@ -72,8 +101,6 @@ export async function renderOverview(panel, go) {
     $('section', { class: 'cc-sec', 'aria-labelledby': 'ov-soon' },
       $('h3', { class: 'cc-sec-h', id: 'ov-soon', text: 'Switching on next' }),
       $('div', { class: 'cc-empties' },
-        soon('Visitors, live', 'eye', 'Visitors online now, today’s and unique visitors, page views, new vs returning — counted privately, without cookies.', 'Phase 2'),
-        soon('Customer journey', 'funnel', 'Visit → Explore → Preview → Personalise → Checkout → Paid, with drop-off at each step.', 'Phase 2'),
         soon('India map', 'map', 'Visits by state, city and country (approximate, from the network — never one person).', 'Phase 3'),
         soon('Orders & revenue', 'rupee', 'No online payments yet. Revenue, orders and conversion appear once Razorpay is connected.', 'Phase 4'))),
 
