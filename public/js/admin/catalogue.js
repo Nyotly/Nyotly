@@ -31,7 +31,7 @@ function viewProducts(p) {
 }
 
 /* Design library — artwork kept for reuse across designs (read-only here; masters live in the repository's design-library/) */
-const LIBRARIES = [['mithila-wedding', 'Mithila Wedding — Madhubani Heritage'], ['ivory-floral-wedding', 'Luxury Ivory Floral Wedding']];
+const LIBRARIES = [['mithila-wedding', 'Mithila Wedding — Madhubani Heritage'], ['ivory-floral-wedding', 'Luxury Ivory Floral Wedding'], ['royal-mirror-garden', 'Royal Mirror Garden']];
 async function viewLibrary(p) {
   p.append($('h2', { class: 'ed-h2', text: 'Design library' }), $('p', { class: 'ed-muted', text: 'Reusable artwork for invitation designs. Designs keep their own versioned copy, so replacing artwork here never changes a published invitation. Status and replacements are managed with the development team (new versions are added as -v2).' }));
   for (const [key, title] of LIBRARIES) {
@@ -44,13 +44,13 @@ async function viewLibrary(p) {
       count.textContent = `${list.length} of ${cat.assets.length} assets`;
       grid.replaceChildren(...list.map(a => $('figure', { class: `lib-item${a.transparent ? ' is-alpha' : ''}` },
         $('a', { href: a.delivery[0], target: '_blank', rel: 'noopener', title: 'Open full size' }, $('img', { src: a.delivery[a.delivery.length - 1], alt: a.name, loading: 'lazy' })),
-        $('figcaption', {}, $('b', { text: a.name.replace(/^mithila-/, '') }), $('small', { text: `${a.width}×${a.height} · ${a.transparent ? 'transparent' : 'opaque'} · v${a.version}` }),
+        $('figcaption', {}, $('b', { text: a.name.replace(/^(mithila|rmg)-/, '') }), $('small', { text: `${a.width}×${a.height} · ${a.transparent ? 'transparent' : 'opaque'} · v${a.version}` }),
           $('small', { text: a.usage }), $('span', { class: `lib-st lib-${a.approval_status}`, text: a.approval_status + (a.needs_regeneration ? ' · regenerate' : '') })))));
     };
     const sel = (opts, on) => $('select', { onchange: e => { on(e.target.value); draw(); } }, opts.map(([v, l]) => $('option', { value: v, text: l })));
     p.append($('section', { class: 'ed-item' }, $('h3', { text: title }),
       $('div', { class: 'lib-bar' }, $('input', { type: 'search', placeholder: 'Search artwork…', oninput: e => { q = e.target.value.trim().toLowerCase(); draw(); } }),
-        sel([['all', 'All categories'], ...groups.map(g => [g, g])], v => { grp = v; }), sel([['all', 'Any status'], ['approved', 'Approved'], ['draft', 'Draft'], ['archived', 'Archived'], ['regen', 'Needs regeneration']], v => { st = v; })),
+        sel([['all', 'All categories'], ...groups.map(g => [g, g])], v => { grp = v; }), sel([['all', 'Any status'], ['approved', 'Approved'], ['draft', 'Draft'], ['archived', 'Archived'], ['regenerate', 'To regenerate'], ['regen', 'Needs regeneration']], v => { st = v; })),
       count, grid));
     draw();
   }

@@ -280,7 +280,7 @@ select option{background:var(--ink2);color:var(--text)}
 .lib-item figcaption{display:flex;flex-direction:column;gap:2px;padding:8px 10px;font-size:.76rem}
 .lib-item small{color:var(--mute)}
 .lib-st{align-self:flex-start;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--glass2)}
-.lib-approved{color:var(--teal)}.lib-draft{color:var(--amber)}.lib-archived{color:var(--mute)}
+.lib-approved{color:var(--teal)}.lib-draft{color:var(--amber)}.lib-archived{color:var(--mute)}.lib-regenerate{color:var(--rose)}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
