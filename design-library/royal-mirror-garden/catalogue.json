@@ -573,11 +573,101 @@
       "bytes": 1672440,
       "sha256": "c490eb3c5d5d5f4c992ef1382eaa2940abffbe0055610746115fbc799bc4fda8",
       "duplicates_received": []
+    },
+    {
+      "file": "design-library/originals/royal-mirror-garden/41-round2-sheet-a.webp",
+      "upload_id": "acf70d52",
+      "description": "Round 2 A: peacock double-door card with gold seal, arch, blank cartouche, 6 texture tiles, hero panorama with mandap",
+      "use": "source sheet",
+      "width": 1536,
+      "height": 1024,
+      "format": "WEBP",
+      "mode": "RGB",
+      "transparency": "none — white or checkerboard background painted in",
+      "bytes": 2351900,
+      "sha256": "2994f482b89351b84f2c4d0d4f392f06890646913d0dc59ef15be404000fc801",
+      "duplicates_received": [
+        "1871726d"
+      ]
+    },
+    {
+      "file": "design-library/originals/royal-mirror-garden/42-round2-sheet-b.png",
+      "upload_id": "fb23fcd6",
+      "description": "Round 2 B: card with maroon border and seal, arch, blank cartouche, lotus pool with diyas, garden hero, jali panel, torn paper",
+      "use": "source sheet",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "transparency": "none — white or checkerboard background painted in",
+      "bytes": 3655852,
+      "sha256": "5a6ebb278076577fa76e9051f7daa34df93a54e04849de74681e6c037b47b86f",
+      "duplicates_received": [
+        "a54d4fb7"
+      ]
+    },
+    {
+      "file": "design-library/originals/royal-mirror-garden/43-round2-sheet-c.webp",
+      "upload_id": "9963c8a3",
+      "description": "Round 2 C: card with maroon ribbon and peacocks, domed arch, RSVP cartouche, hero with blush mandap, 6 texture tiles",
+      "use": "source sheet",
+      "width": 1672,
+      "height": 941,
+      "format": "WEBP",
+      "mode": "RGB",
+      "transparency": "none — white or checkerboard background painted in",
+      "bytes": 2256458,
+      "sha256": "652252505ea8d125159e07412b7fc0adcd200fc830bd9bb45ea4f2b870e72f3e",
+      "duplicates_received": []
+    },
+    {
+      "file": "design-library/originals/royal-mirror-garden/44-round2-sheet-d.png",
+      "upload_id": "50007f66",
+      "description": "Round 2 D: arched card with ribbon and peacocks, domed arch, tall cartouche, 4 texture tiles, palace-and-pool panorama",
+      "use": "source sheet",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "mode": "RGB",
+      "transparency": "none — white or checkerboard background painted in",
+      "bytes": 3507707,
+      "sha256": "0dd8a9088e5498326f7a2251b098d783a6ad30abc4ef915e3b970e16b69c3132",
+      "duplicates_received": []
+    },
+    {
+      "file": "design-library/originals/royal-mirror-garden/45-round2-sheet-e.png",
+      "upload_id": "ebc19124",
+      "description": "Round 2 E: card with ribbon and tassels, arch, RSVP cartouche (maroon label), 5 texture tiles, palace panorama (cropped at the foot)",
+      "use": "source sheet",
+      "width": 1536,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGB",
+      "transparency": "none — white or checkerboard background painted in",
+      "bytes": 3626735,
+      "sha256": "8f4e0ca37feb42f3897bb96f339de7fbcef24b89eb7e3ff8c4af8742fd9dfb01",
+      "duplicates_received": []
+    },
+    {
+      "file": "design-library/originals/royal-mirror-garden/46-round2-sheet-f.png",
+      "upload_id": "bec35a85",
+      "description": "Round 2 F: card with maroon cord and seal, arch, tall cartouche with two lines, 3 texture tiles, hero with mandap, ivory drape",
+      "use": "source sheet",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "mode": "RGB",
+      "transparency": "none — white or checkerboard background painted in",
+      "bytes": 3771048,
+      "sha256": "1e15058e12e30fa201582e27d6b4ce1e7c703ed40cdcf771dcec7ef134edb603",
+      "duplicates_received": []
     }
   ],
   "duplicates_received": {
     "8ff028c4": "2cb977a9",
-    "54c74292": "836e564e"
+    "54c74292": "836e564e",
+    "1871726d": "acf70d52",
+    "a54d4fb7": "fb23fcd6"
   },
   "reference_only": [
     "01-overview-sheet.webp",
@@ -4425,18 +4515,2238 @@
       "needs_regeneration": false,
       "notes": "",
       "version": 1
+    },
+    {
+      "id": "rmg-001-card-front-opt-a-v1",
+      "brief_no": "001",
+      "name": "rmg-card-front-opt-a",
+      "group": "Invitation opening",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Invitation opening",
+      "category_key": "opening",
+      "master": "design-library/royal-mirror-garden/opening/rmg-001-card-front-opt-a-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/opening/rmg-001-card-front-opt-a-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 395,
+      "height": 472,
+      "aspect_ratio": "395:472",
+      "transparent": true,
+      "transparency_verified": false,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/41-round2-sheet-a.webp",
+      "source_box": [
+        84,
+        12,
+        479,
+        484
+      ],
+      "brief_size": [
+        1200,
+        1800
+      ],
+      "meets_brief_size": false,
+      "usage": "Closed card front — peacocks on a double door, gold lotus seal",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Option for the closed card front — founder to choose one. Seal is painted in: place the separate 005 seal on top for the tap-to-open moment. ≈440 px wide; regenerate the chosen one at 1200×1800.",
+      "version": 1
+    },
+    {
+      "id": "rmg-001-card-front-opt-b-v1",
+      "brief_no": "001",
+      "name": "rmg-card-front-opt-b",
+      "group": "Invitation opening",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Invitation opening",
+      "category_key": "opening",
+      "master": "design-library/royal-mirror-garden/opening/rmg-001-card-front-opt-b-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/opening/rmg-001-card-front-opt-b-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 451,
+      "height": 601,
+      "aspect_ratio": "451:601",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/42-round2-sheet-b.png",
+      "source_box": [
+        13,
+        7,
+        464,
+        608
+      ],
+      "brief_size": [
+        1200,
+        1800
+      ],
+      "meets_brief_size": false,
+      "usage": "Closed card front — maroon border, maroon seal with gold cord and tassels",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Option for the closed card front — founder to choose one. Seal is painted in: place the separate 005 seal on top for the tap-to-open moment. ≈440 px wide; regenerate the chosen one at 1200×1800.",
+      "version": 1
+    },
+    {
+      "id": "rmg-001-card-front-opt-c-v1",
+      "brief_no": "001",
+      "name": "rmg-card-front-opt-c",
+      "group": "Invitation opening",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Invitation opening",
+      "category_key": "opening",
+      "master": "design-library/royal-mirror-garden/opening/rmg-001-card-front-opt-c-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/opening/rmg-001-card-front-opt-c-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 411,
+      "height": 509,
+      "aspect_ratio": "411:509",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/43-round2-sheet-c.webp",
+      "source_box": [
+        95,
+        13,
+        506,
+        522
+      ],
+      "brief_size": [
+        1200,
+        1800
+      ],
+      "meets_brief_size": false,
+      "usage": "Closed card front — maroon ribbon, gold seal, peacocks",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Option for the closed card front — founder to choose one. Seal is painted in: place the separate 005 seal on top for the tap-to-open moment. ≈440 px wide; regenerate the chosen one at 1200×1800.",
+      "version": 1
+    },
+    {
+      "id": "rmg-001-card-front-opt-d-v1",
+      "brief_no": "001",
+      "name": "rmg-card-front-opt-d",
+      "group": "Invitation opening",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Invitation opening",
+      "category_key": "opening",
+      "master": "design-library/royal-mirror-garden/opening/rmg-001-card-front-opt-d-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/opening/rmg-001-card-front-opt-d-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 442,
+      "height": 589,
+      "aspect_ratio": "442:589",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/44-round2-sheet-d.png",
+      "source_box": [
+        23,
+        1,
+        465,
+        590
+      ],
+      "brief_size": [
+        1200,
+        1800
+      ],
+      "meets_brief_size": false,
+      "usage": "Closed card front — arched top, maroon ribbon, gold seal, peacocks",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Option for the closed card front — founder to choose one. Seal is painted in: place the separate 005 seal on top for the tap-to-open moment. ≈440 px wide; regenerate the chosen one at 1200×1800.",
+      "version": 1
+    },
+    {
+      "id": "rmg-001-card-front-opt-e-v1",
+      "brief_no": "001",
+      "name": "rmg-card-front-opt-e",
+      "group": "Invitation opening",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Invitation opening",
+      "category_key": "opening",
+      "master": "design-library/royal-mirror-garden/opening/rmg-001-card-front-opt-e-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/opening/rmg-001-card-front-opt-e-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 372,
+      "height": 489,
+      "aspect_ratio": "124:163",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/45-round2-sheet-e.png",
+      "source_box": [
+        82,
+        11,
+        454,
+        500
+      ],
+      "brief_size": [
+        1200,
+        1800
+      ],
+      "meets_brief_size": false,
+      "usage": "Closed card front — maroon ribbon, gold seal and tassels",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Option for the closed card front — founder to choose one. Seal is painted in: place the separate 005 seal on top for the tap-to-open moment. ≈440 px wide; regenerate the chosen one at 1200×1800.",
+      "version": 1
+    },
+    {
+      "id": "rmg-001-card-front-opt-f-v1",
+      "brief_no": "001",
+      "name": "rmg-card-front-opt-f",
+      "group": "Invitation opening",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Invitation opening",
+      "category_key": "opening",
+      "master": "design-library/royal-mirror-garden/opening/rmg-001-card-front-opt-f-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/opening/rmg-001-card-front-opt-f-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 436,
+      "height": 529,
+      "aspect_ratio": "436:529",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/46-round2-sheet-f.png",
+      "source_box": [
+        31,
+        26,
+        467,
+        555
+      ],
+      "brief_size": [
+        1200,
+        1800
+      ],
+      "meets_brief_size": false,
+      "usage": "Closed card front — maroon cord, maroon seal and tassels",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Option for the closed card front — founder to choose one. Seal is painted in: place the separate 005 seal on top for the tap-to-open moment. ≈440 px wide; regenerate the chosen one at 1200×1800.",
+      "version": 1
+    },
+    {
+      "id": "rmg-045-gate-arch-opt-a-v1",
+      "brief_no": "045",
+      "name": "rmg-gate-arch-opt-a",
+      "group": "Closing gate & RSVP",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Closing gate & RSVP",
+      "category_key": "gate",
+      "master": "design-library/royal-mirror-garden/gate/rmg-045-gate-arch-opt-a-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/gate/rmg-045-gate-arch-opt-a-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 505,
+      "height": 486,
+      "aspect_ratio": "505:486",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/41-round2-sheet-a.webp",
+      "source_box": [
+        509,
+        3,
+        1014,
+        489
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Closing gate arch with bougainvillea and lantern (doors 046/047 sit inside)",
+      "reuse": [
+        "wedding",
+        "engagement",
+        "anniversary"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Empty arch — the opening is transparent. ≈500 px wide; regenerate the chosen one larger for desktop.",
+      "version": 1
+    },
+    {
+      "id": "rmg-045-gate-arch-opt-b-v1",
+      "brief_no": "045",
+      "name": "rmg-gate-arch-opt-b",
+      "group": "Closing gate & RSVP",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Closing gate & RSVP",
+      "category_key": "gate",
+      "master": "design-library/royal-mirror-garden/gate/rmg-045-gate-arch-opt-b-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/gate/rmg-045-gate-arch-opt-b-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 575,
+      "height": 603,
+      "aspect_ratio": "575:603",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/42-round2-sheet-b.png",
+      "source_box": [
+        467,
+        4,
+        1042,
+        607
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Closing gate arch with bougainvillea and lantern (doors 046/047 sit inside)",
+      "reuse": [
+        "wedding",
+        "engagement",
+        "anniversary"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Empty arch — the opening is transparent. ≈500 px wide; regenerate the chosen one larger for desktop.",
+      "version": 1
+    },
+    {
+      "id": "rmg-045-gate-arch-opt-c-v1",
+      "brief_no": "045",
+      "name": "rmg-gate-arch-opt-c",
+      "group": "Closing gate & RSVP",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Closing gate & RSVP",
+      "category_key": "gate",
+      "master": "design-library/royal-mirror-garden/gate/rmg-045-gate-arch-opt-c-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/gate/rmg-045-gate-arch-opt-c-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 601,
+      "height": 521,
+      "aspect_ratio": "601:521",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/43-round2-sheet-c.webp",
+      "source_box": [
+        579,
+        4,
+        1180,
+        525
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Closing gate arch with bougainvillea and lantern (doors 046/047 sit inside)",
+      "reuse": [
+        "wedding",
+        "engagement",
+        "anniversary"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Empty arch — the opening is transparent. ≈500 px wide; regenerate the chosen one larger for desktop.",
+      "version": 1
+    },
+    {
+      "id": "rmg-045-gate-arch-opt-d-v1",
+      "brief_no": "045",
+      "name": "rmg-gate-arch-opt-d",
+      "group": "Closing gate & RSVP",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Closing gate & RSVP",
+      "category_key": "gate",
+      "master": "design-library/royal-mirror-garden/gate/rmg-045-gate-arch-opt-d-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/gate/rmg-045-gate-arch-opt-d-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 584,
+      "height": 592,
+      "aspect_ratio": "73:74",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/44-round2-sheet-d.png",
+      "source_box": [
+        474,
+        1,
+        1058,
+        593
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Closing gate arch with bougainvillea and lantern (doors 046/047 sit inside)",
+      "reuse": [
+        "wedding",
+        "engagement",
+        "anniversary"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Empty arch — the opening is transparent. ≈500 px wide; regenerate the chosen one larger for desktop.",
+      "version": 1
+    },
+    {
+      "id": "rmg-045-gate-arch-opt-e-v1",
+      "brief_no": "045",
+      "name": "rmg-gate-arch-opt-e",
+      "group": "Closing gate & RSVP",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Closing gate & RSVP",
+      "category_key": "gate",
+      "master": "design-library/royal-mirror-garden/gate/rmg-045-gate-arch-opt-e-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/gate/rmg-045-gate-arch-opt-e-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 498,
+      "height": 494,
+      "aspect_ratio": "249:247",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/45-round2-sheet-e.png",
+      "source_box": [
+        516,
+        5,
+        1014,
+        499
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Closing gate arch with bougainvillea and lantern (doors 046/047 sit inside)",
+      "reuse": [
+        "wedding",
+        "engagement",
+        "anniversary"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Empty arch — the opening is transparent. ≈500 px wide; regenerate the chosen one larger for desktop.",
+      "version": 1
+    },
+    {
+      "id": "rmg-045-gate-arch-opt-f-v1",
+      "brief_no": "045",
+      "name": "rmg-gate-arch-opt-f",
+      "group": "Closing gate & RSVP",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Closing gate & RSVP",
+      "category_key": "gate",
+      "master": "design-library/royal-mirror-garden/gate/rmg-045-gate-arch-opt-f-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/gate/rmg-045-gate-arch-opt-f-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 560,
+      "height": 521,
+      "aspect_ratio": "560:521",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/46-round2-sheet-f.png",
+      "source_box": [
+        481,
+        6,
+        1041,
+        527
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Closing gate arch with bougainvillea and lantern (doors 046/047 sit inside)",
+      "reuse": [
+        "wedding",
+        "engagement",
+        "anniversary"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Empty arch — the opening is transparent. ≈500 px wide; regenerate the chosen one larger for desktop.",
+      "version": 1
+    },
+    {
+      "id": "rmg-049-rsvp-card-opt-a-v1",
+      "brief_no": "049",
+      "name": "rmg-rsvp-card-opt-a",
+      "group": "Closing gate & RSVP",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Closing gate & RSVP",
+      "category_key": "gate",
+      "master": "design-library/royal-mirror-garden/gate/rmg-049-rsvp-card-opt-a-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/gate/rmg-049-rsvp-card-opt-a-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 457,
+      "height": 472,
+      "aspect_ratio": "457:472",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/41-round2-sheet-a.webp",
+      "source_box": [
+        1031,
+        16,
+        1488,
+        488
+      ],
+      "brief_size": [
+        900,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Blank RSVP / note card — text rendered by the invitation",
+      "reuse": [
+        "wedding",
+        "anniversary",
+        "birthday",
+        "engagement",
+        "puja"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Blank, reusable. ≈330–470 px; regenerate the chosen one at 900×1200.",
+      "version": 1
+    },
+    {
+      "id": "rmg-049-rsvp-card-opt-b-v1",
+      "brief_no": "049",
+      "name": "rmg-rsvp-card-opt-b",
+      "group": "Closing gate & RSVP",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Closing gate & RSVP",
+      "category_key": "gate",
+      "master": "design-library/royal-mirror-garden/gate/rmg-049-rsvp-card-opt-b-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/gate/rmg-049-rsvp-card-opt-b-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 473,
+      "height": 393,
+      "aspect_ratio": "473:393",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/42-round2-sheet-b.png",
+      "source_box": [
+        1061,
+        4,
+        1534,
+        397
+      ],
+      "brief_size": [
+        900,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Blank RSVP / note card — text rendered by the invitation",
+      "reuse": [
+        "wedding",
+        "anniversary",
+        "birthday",
+        "engagement",
+        "puja"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Landscape shape. Blank, reusable. ≈330–470 px; regenerate the chosen one at 900×1200.",
+      "version": 1
+    },
+    {
+      "id": "rmg-049-rsvp-card-opt-d-v1",
+      "brief_no": "049",
+      "name": "rmg-rsvp-card-opt-d",
+      "group": "Closing gate & RSVP",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Closing gate & RSVP",
+      "category_key": "gate",
+      "master": "design-library/royal-mirror-garden/gate/rmg-049-rsvp-card-opt-d-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/gate/rmg-049-rsvp-card-opt-d-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 328,
+      "height": 524,
+      "aspect_ratio": "82:131",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/44-round2-sheet-d.png",
+      "source_box": [
+        1050,
+        32,
+        1378,
+        556
+      ],
+      "brief_size": [
+        900,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Blank RSVP / note card — text rendered by the invitation",
+      "reuse": [
+        "wedding",
+        "anniversary",
+        "birthday",
+        "engagement",
+        "puja"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Tall shape. Blank, reusable. ≈330–470 px; regenerate the chosen one at 900×1200.",
+      "version": 1
+    },
+    {
+      "id": "rmg-049-rsvp-card-opt-f-v1",
+      "brief_no": "049",
+      "name": "rmg-rsvp-card-opt-f",
+      "group": "Closing gate & RSVP",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Closing gate & RSVP",
+      "category_key": "gate",
+      "master": "design-library/royal-mirror-garden/gate/rmg-049-rsvp-card-opt-f-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/gate/rmg-049-rsvp-card-opt-f-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 364,
+      "height": 540,
+      "aspect_ratio": "91:135",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/46-round2-sheet-f.png",
+      "source_box": [
+        1059,
+        13,
+        1423,
+        553
+      ],
+      "brief_size": [
+        900,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Blank RSVP / note card — text rendered by the invitation",
+      "reuse": [
+        "wedding",
+        "anniversary",
+        "birthday",
+        "engagement",
+        "puja"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Tall, two writing lines. Blank, reusable. ≈330–470 px; regenerate the chosen one at 900×1200.",
+      "version": 1
+    },
+    {
+      "id": "rmg-049-rsvp-card-titled-opt-c-v1",
+      "brief_no": "049",
+      "name": "rmg-rsvp-card-titled-opt-c",
+      "group": "Closing gate & RSVP",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Closing gate & RSVP",
+      "category_key": "gate",
+      "master": "design-library/royal-mirror-garden/gate/rmg-049-rsvp-card-titled-opt-c-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/gate/rmg-049-rsvp-card-titled-opt-c-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 422,
+      "height": 500,
+      "aspect_ratio": "211:250",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/43-round2-sheet-c.webp",
+      "source_box": [
+        1209,
+        31,
+        1631,
+        531
+      ],
+      "brief_size": [
+        900,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "RSVP card with the word \"RSVP\" painted in",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Carries the generic word \"RSVP\" only (no personal details) — English only. Prefer a blank card.",
+      "version": 1
+    },
+    {
+      "id": "rmg-049-rsvp-card-titled-opt-e-v1",
+      "brief_no": "049",
+      "name": "rmg-rsvp-card-titled-opt-e",
+      "group": "Closing gate & RSVP",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Closing gate & RSVP",
+      "category_key": "gate",
+      "master": "design-library/royal-mirror-garden/gate/rmg-049-rsvp-card-titled-opt-e-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/gate/rmg-049-rsvp-card-titled-opt-e-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 425,
+      "height": 502,
+      "aspect_ratio": "425:502",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/45-round2-sheet-e.png",
+      "source_box": [
+        1058,
+        8,
+        1483,
+        510
+      ],
+      "brief_size": [
+        900,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "RSVP card with the word \"RSVP\" painted in",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Carries the generic word \"RSVP\" only (no personal details) — English only. Prefer a blank card.",
+      "version": 1
+    },
+    {
+      "id": "rmg-023-texture-paper-a-v1",
+      "brief_no": "023",
+      "name": "rmg-texture-paper-a",
+      "group": "Message scroll",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-023-texture-paper-a-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-023-texture-paper-a-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 221,
+      "height": 169,
+      "aspect_ratio": "17:13",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/41-round2-sheet-a.webp",
+      "source_box": [
+        293,
+        506,
+        514,
+        675
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Paper texture — paper",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-023-texture-plaster-c-v1",
+      "brief_no": "023",
+      "name": "rmg-texture-plaster-c",
+      "group": "Message scroll",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-023-texture-plaster-c-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-023-texture-plaster-c-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 222,
+      "height": 172,
+      "aspect_ratio": "111:86",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/43-round2-sheet-c.webp",
+      "source_box": [
+        1200,
+        551,
+        1422,
+        723
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Paper texture — plaster",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-023-texture-paper-e-v1",
+      "brief_no": "023",
+      "name": "rmg-texture-paper-e",
+      "group": "Message scroll",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-023-texture-paper-e-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-023-texture-paper-e-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 265,
+      "height": 190,
+      "aspect_ratio": "53:38",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/45-round2-sheet-e.png",
+      "source_box": [
+        58,
+        521,
+        323,
+        711
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Paper texture — paper",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-033-texture-jali-a-v1",
+      "brief_no": "033",
+      "name": "rmg-texture-jali-a",
+      "group": "Photo gallery",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-033-texture-jali-a-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-033-texture-jali-a-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 231,
+      "height": 169,
+      "aspect_ratio": "231:169",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/41-round2-sheet-a.webp",
+      "source_box": [
+        37,
+        506,
+        268,
+        675
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Wall / surface texture — jali",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-033-texture-marble-a-v1",
+      "brief_no": "033",
+      "name": "rmg-texture-marble-a",
+      "group": "Photo gallery",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-033-texture-marble-a-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-033-texture-marble-a-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 224,
+      "height": 169,
+      "aspect_ratio": "224:169",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/41-round2-sheet-a.webp",
+      "source_box": [
+        540,
+        506,
+        764,
+        675
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Wall / surface texture — marble",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-033-texture-jali-c-v1",
+      "brief_no": "033",
+      "name": "rmg-texture-jali-c",
+      "group": "Photo gallery",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-033-texture-jali-c-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-033-texture-jali-c-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 223,
+      "height": 172,
+      "aspect_ratio": "223:172",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/43-round2-sheet-c.webp",
+      "source_box": [
+        956,
+        551,
+        1179,
+        723
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Wall / surface texture — jali",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-033-texture-marble-c-v1",
+      "brief_no": "033",
+      "name": "rmg-texture-marble-c",
+      "group": "Photo gallery",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-033-texture-marble-c-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-033-texture-marble-c-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 223,
+      "height": 174,
+      "aspect_ratio": "223:174",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/43-round2-sheet-c.webp",
+      "source_box": [
+        956,
+        745,
+        1179,
+        919
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Wall / surface texture — marble",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-033-texture-marble-d-v1",
+      "brief_no": "033",
+      "name": "rmg-texture-marble-d",
+      "group": "Photo gallery",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-033-texture-marble-d-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-033-texture-marble-d-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 253,
+      "height": 209,
+      "aspect_ratio": "23:19",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/44-round2-sheet-d.png",
+      "source_box": [
+        1401,
+        21,
+        1654,
+        230
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Wall / surface texture — marble",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-033-texture-jali-d-v1",
+      "brief_no": "033",
+      "name": "rmg-texture-jali-d",
+      "group": "Photo gallery",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-033-texture-jali-d-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-033-texture-jali-d-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 253,
+      "height": 206,
+      "aspect_ratio": "253:206",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/44-round2-sheet-d.png",
+      "source_box": [
+        1401,
+        250,
+        1654,
+        456
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Wall / surface texture — jali",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-033-texture-jali-e-v1",
+      "brief_no": "033",
+      "name": "rmg-texture-jali-e",
+      "group": "Photo gallery",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-033-texture-jali-e-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-033-texture-jali-e-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 245,
+      "height": 188,
+      "aspect_ratio": "245:188",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/45-round2-sheet-e.png",
+      "source_box": [
+        643,
+        523,
+        888,
+        711
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Wall / surface texture — jali",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-033-texture-marble-pink-e-v1",
+      "brief_no": "033",
+      "name": "rmg-texture-marble-pink-e",
+      "group": "Photo gallery",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-033-texture-marble-pink-e-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-033-texture-marble-pink-e-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 265,
+      "height": 188,
+      "aspect_ratio": "265:188",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/45-round2-sheet-e.png",
+      "source_box": [
+        926,
+        523,
+        1191,
+        711
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Wall / surface texture — marble pink",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-033-texture-wall-panel-e-v1",
+      "brief_no": "033",
+      "name": "rmg-texture-wall-panel-e",
+      "group": "Photo gallery",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-033-texture-wall-panel-e-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-033-texture-wall-panel-e-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 252,
+      "height": 187,
+      "aspect_ratio": "252:187",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/45-round2-sheet-e.png",
+      "source_box": [
+        1226,
+        524,
+        1478,
+        711
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Wall / surface texture — wall panel",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-033-texture-damask-emboss-f-v1",
+      "brief_no": "033",
+      "name": "rmg-texture-damask-emboss-f",
+      "group": "Photo gallery",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-033-texture-damask-emboss-f-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-033-texture-damask-emboss-f-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 187,
+      "height": 132,
+      "aspect_ratio": "17:12",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/46-round2-sheet-f.png",
+      "source_box": [
+        1462,
+        22,
+        1649,
+        154
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Wall / surface texture — damask emboss",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-033-texture-jali-f-v1",
+      "brief_no": "033",
+      "name": "rmg-texture-jali-f",
+      "group": "Photo gallery",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-033-texture-jali-f-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-033-texture-jali-f-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 188,
+      "height": 142,
+      "aspect_ratio": "94:71",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/46-round2-sheet-f.png",
+      "source_box": [
+        1462,
+        179,
+        1650,
+        321
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Wall / surface texture — jali",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-033-texture-marble-f-v1",
+      "brief_no": "033",
+      "name": "rmg-texture-marble-f",
+      "group": "Photo gallery",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-033-texture-marble-f-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-033-texture-marble-f-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 193,
+      "height": 159,
+      "aspect_ratio": "193:159",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/46-round2-sheet-f.png",
+      "source_box": [
+        1458,
+        347,
+        1651,
+        506
+      ],
+      "brief_size": [
+        1200,
+        1200
+      ],
+      "meets_brief_size": false,
+      "usage": "Wall / surface texture — marble",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": true,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x42-texture-floral-lotus-a-v1",
+      "brief_no": null,
+      "name": "rmg-texture-floral-lotus-a",
+      "group": "Extras (not in the brief)",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-x42-texture-floral-lotus-a-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-x42-texture-floral-lotus-a-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 220,
+      "height": 169,
+      "aspect_ratio": "220:169",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/41-round2-sheet-a.webp",
+      "source_box": [
+        790,
+        506,
+        1010,
+        675
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Surface texture — floral lotus",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x43-texture-damask-gold-a-v1",
+      "brief_no": null,
+      "name": "rmg-texture-damask-gold-a",
+      "group": "Extras (not in the brief)",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-x43-texture-damask-gold-a-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-x43-texture-damask-gold-a-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 207,
+      "height": 169,
+      "aspect_ratio": "207:169",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/41-round2-sheet-a.webp",
+      "source_box": [
+        1036,
+        506,
+        1243,
+        675
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Surface texture — damask gold",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x44-texture-velvet-maroon-a-v1",
+      "brief_no": null,
+      "name": "rmg-texture-velvet-maroon-a",
+      "group": "Extras (not in the brief)",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-x44-texture-velvet-maroon-a-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-x44-texture-velvet-maroon-a-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 230,
+      "height": 170,
+      "aspect_ratio": "23:17",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/41-round2-sheet-a.webp",
+      "source_box": [
+        1269,
+        505,
+        1499,
+        675
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Surface texture — velvet maroon",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. Maroon — accents only.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x45-texture-floral-vine-c-v1",
+      "brief_no": null,
+      "name": "rmg-texture-floral-vine-c",
+      "group": "Extras (not in the brief)",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-x45-texture-floral-vine-c-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-x45-texture-floral-vine-c-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 215,
+      "height": 172,
+      "aspect_ratio": "5:4",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/43-round2-sheet-c.webp",
+      "source_box": [
+        1443,
+        551,
+        1658,
+        723
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Surface texture — floral vine",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x46-texture-damask-maroon-c-v1",
+      "brief_no": null,
+      "name": "rmg-texture-damask-maroon-c",
+      "group": "Extras (not in the brief)",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-x46-texture-damask-maroon-c-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-x46-texture-damask-maroon-c-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 223,
+      "height": 174,
+      "aspect_ratio": "223:174",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/43-round2-sheet-c.webp",
+      "source_box": [
+        1200,
+        745,
+        1423,
+        919
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Surface texture — damask maroon",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. Maroon — accents only.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x47-texture-satin-champagne-c-v1",
+      "brief_no": null,
+      "name": "rmg-texture-satin-champagne-c",
+      "group": "Extras (not in the brief)",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-x47-texture-satin-champagne-c-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-x47-texture-satin-champagne-c-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 215,
+      "height": 174,
+      "aspect_ratio": "215:174",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/43-round2-sheet-c.webp",
+      "source_box": [
+        1443,
+        745,
+        1658,
+        919
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Surface texture — satin champagne",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x48-texture-damask-ivory-d-v1",
+      "brief_no": null,
+      "name": "rmg-texture-damask-ivory-d",
+      "group": "Extras (not in the brief)",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-x48-texture-damask-ivory-d-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-x48-texture-damask-ivory-d-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 253,
+      "height": 193,
+      "aspect_ratio": "253:193",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/44-round2-sheet-d.png",
+      "source_box": [
+        1401,
+        475,
+        1654,
+        668
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Surface texture — damask ivory",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x49-texture-velvet-maroon-d-v1",
+      "brief_no": null,
+      "name": "rmg-texture-velvet-maroon-d",
+      "group": "Extras (not in the brief)",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-x49-texture-velvet-maroon-d-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-x49-texture-velvet-maroon-d-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 253,
+      "height": 235,
+      "aspect_ratio": "253:235",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/44-round2-sheet-d.png",
+      "source_box": [
+        1401,
+        687,
+        1654,
+        922
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Surface texture — velvet maroon",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. Maroon — accents only.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x50-texture-damask-ivory-e-v1",
+      "brief_no": null,
+      "name": "rmg-texture-damask-ivory-e",
+      "group": "Extras (not in the brief)",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-x50-texture-damask-ivory-e-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-x50-texture-damask-ivory-e-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 250,
+      "height": 189,
+      "aspect_ratio": "250:189",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/45-round2-sheet-e.png",
+      "source_box": [
+        358,
+        522,
+        608,
+        711
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Surface texture — damask ivory",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x51-jali-panel-b-v1",
+      "brief_no": null,
+      "name": "rmg-jali-panel-b",
+      "group": "Extras (not in the brief)",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-x51-jali-panel-b-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-x51-jali-panel-b-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 239,
+      "height": 394,
+      "aspect_ratio": "239:394",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/42-round2-sheet-b.png",
+      "source_box": [
+        1015,
+        616,
+        1254,
+        1010
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Arched jali screen panel",
+      "reuse": [
+        "wedding",
+        "eid",
+        "anniversary"
+      ],
+      "approval_status": "approved",
+      "needs_regeneration": false,
+      "notes": "",
+      "version": 1
+    },
+    {
+      "id": "rmg-x52-paper-torn-b-v1",
+      "brief_no": null,
+      "name": "rmg-paper-torn-b",
+      "group": "Extras (not in the brief)",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Textures",
+      "category_key": "textures",
+      "master": "design-library/royal-mirror-garden/textures/rmg-x52-paper-torn-b-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/textures/rmg-x52-paper-torn-b-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 264,
+      "height": 385,
+      "aspect_ratio": "24:35",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/42-round2-sheet-b.png",
+      "source_box": [
+        1263,
+        621,
+        1527,
+        1006
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Torn-edge parchment sheet — note / message card",
+      "reuse": [
+        "all"
+      ],
+      "approval_status": "approved",
+      "needs_regeneration": false,
+      "notes": "",
+      "version": 1
+    },
+    {
+      "id": "rmg-017-reflecting-pool-opt-b-v1",
+      "brief_no": "017",
+      "name": "rmg-reflecting-pool-opt-b",
+      "group": "Royal Mirror Garden hero",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Hero scene layers",
+      "category_key": "hero",
+      "master": "design-library/royal-mirror-garden/hero/rmg-017-reflecting-pool-opt-b-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/hero/rmg-017-reflecting-pool-opt-b-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 475,
+      "height": 182,
+      "aspect_ratio": "475:182",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": "shimmer overlay",
+      "source": "design-library/originals/royal-mirror-garden/42-round2-sheet-b.png",
+      "source_box": [
+        1044,
+        417,
+        1519,
+        599
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Lotus pool with corner diyas (angled view)",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Alternative to 017; ≈475 px wide.",
+      "version": 1
+    },
+    {
+      "id": "rmg-016-drape-ivory-opt-f-v1",
+      "brief_no": "016",
+      "name": "rmg-drape-ivory-opt-f",
+      "group": "Royal Mirror Garden hero",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Hero scene layers",
+      "category_key": "hero",
+      "master": "design-library/royal-mirror-garden/hero/rmg-016-drape-ivory-opt-f-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/hero/rmg-016-drape-ivory-opt-f-v1.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 187,
+      "height": 404,
+      "aspect_ratio": "187:404",
+      "transparent": true,
+      "transparency_verified": true,
+      "transparency_method": "painted white / checkerboard removed",
+      "layer": "independent layer",
+      "animation": "sway / part",
+      "source": "design-library/originals/royal-mirror-garden/46-round2-sheet-f.png",
+      "source_box": [
+        1474,
+        528,
+        1661,
+        932
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Ivory drape with gold tie-back (right side; mirror for left)",
+      "reuse": [
+        "wedding",
+        "engagement"
+      ],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Single small drape (≈190 px); alternative to 016.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x53-hero-panorama-a-v1",
+      "brief_no": null,
+      "name": "rmg-hero-panorama-a",
+      "group": "Royal Mirror Garden hero",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Hero scene layers",
+      "category_key": "hero",
+      "master": "design-library/royal-mirror-garden/hero/rmg-x53-hero-panorama-a-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/hero/rmg-x53-hero-panorama-a-v1.webp",
+        "/library/royal-mirror-garden/hero/rmg-x53-hero-panorama-a-v1-800.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 1528,
+      "height": 327,
+      "aspect_ratio": "1528:327",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/41-round2-sheet-a.webp",
+      "source_box": [
+        4,
+        693,
+        1532,
+        1020
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Hero panorama — mandap with gold drapes over the pool",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Flattened panorama — one picture, so no parallax layers. ≈1536–1660 px wide: sharp on phones, soft on large desktops. Could serve as a simple hero backdrop or a reference for layer regeneration.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x54-hero-panorama-b-v1",
+      "brief_no": null,
+      "name": "rmg-hero-panorama-b",
+      "group": "Royal Mirror Garden hero",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Hero scene layers",
+      "category_key": "hero",
+      "master": "design-library/royal-mirror-garden/hero/rmg-x54-hero-panorama-b-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/hero/rmg-x54-hero-panorama-b-v1.webp",
+        "/library/royal-mirror-garden/hero/rmg-x54-hero-panorama-b-v1-800.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 979,
+      "height": 387,
+      "aspect_ratio": "979:387",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/42-round2-sheet-b.png",
+      "source_box": [
+        16,
+        620,
+        995,
+        1007
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Hero panorama — garden corridor to the palace at sunset",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Flattened panorama — one picture, so no parallax layers. ≈1536–1660 px wide: sharp on phones, soft on large desktops. Could serve as a simple hero backdrop or a reference for layer regeneration.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x55-hero-panorama-c-v1",
+      "brief_no": null,
+      "name": "rmg-hero-panorama-c",
+      "group": "Royal Mirror Garden hero",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Hero scene layers",
+      "category_key": "hero",
+      "master": "design-library/royal-mirror-garden/hero/rmg-x55-hero-panorama-c-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/hero/rmg-x55-hero-panorama-c-v1.webp",
+        "/library/royal-mirror-garden/hero/rmg-x55-hero-panorama-c-v1-800.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 919,
+      "height": 371,
+      "aspect_ratio": "919:371",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/43-round2-sheet-c.webp",
+      "source_box": [
+        17,
+        550,
+        936,
+        921
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Hero panorama — blush mandap reflected in the pool, diyas",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Flattened panorama — one picture, so no parallax layers. ≈1536–1660 px wide: sharp on phones, soft on large desktops. Could serve as a simple hero backdrop or a reference for layer regeneration.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x56-hero-panorama-d-v1",
+      "brief_no": null,
+      "name": "rmg-hero-panorama-d",
+      "group": "Royal Mirror Garden hero",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Hero scene layers",
+      "category_key": "hero",
+      "master": "design-library/royal-mirror-garden/hero/rmg-x56-hero-panorama-d-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/hero/rmg-x56-hero-panorama-d-v1.webp",
+        "/library/royal-mirror-garden/hero/rmg-x56-hero-panorama-d-v1-800.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 1363,
+      "height": 329,
+      "aspect_ratio": "29:7",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/44-round2-sheet-d.png",
+      "source_box": [
+        17,
+        595,
+        1380,
+        924
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Hero panorama — palace, chhatris and long pool",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Flattened panorama — one picture, so no parallax layers. ≈1536–1660 px wide: sharp on phones, soft on large desktops. Could serve as a simple hero backdrop or a reference for layer regeneration.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x57-hero-panorama-e-v1",
+      "brief_no": null,
+      "name": "rmg-hero-panorama-e",
+      "group": "Royal Mirror Garden hero",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Hero scene layers",
+      "category_key": "hero",
+      "master": "design-library/royal-mirror-garden/hero/rmg-x57-hero-panorama-e-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/hero/rmg-x57-hero-panorama-e-v1.webp",
+        "/library/royal-mirror-garden/hero/rmg-x57-hero-panorama-e-v1-800.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 1528,
+      "height": 289,
+      "aspect_ratio": "1528:289",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/45-round2-sheet-e.png",
+      "source_box": [
+        4,
+        731,
+        1532,
+        1020
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Hero panorama — palace across the pool (cropped at the foot)",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Flattened panorama — one picture, so no parallax layers. ≈1536–1660 px wide: sharp on phones, soft on large desktops. Could serve as a simple hero backdrop or a reference for layer regeneration. Foot of the image is cut off.",
+      "version": 1
+    },
+    {
+      "id": "rmg-x58-hero-panorama-f-v1",
+      "brief_no": null,
+      "name": "rmg-hero-panorama-f",
+      "group": "Royal Mirror Garden hero",
+      "occasion": "Marriage & Wedding",
+      "theme": "Royal Mirror Garden",
+      "category": "Hero scene layers",
+      "category_key": "hero",
+      "master": "design-library/royal-mirror-garden/hero/rmg-x58-hero-panorama-f-v1.png",
+      "delivery": [
+        "/library/royal-mirror-garden/hero/rmg-x58-hero-panorama-f-v1.webp",
+        "/library/royal-mirror-garden/hero/rmg-x58-hero-panorama-f-v1-800.webp"
+      ],
+      "file_role": "master (lossless PNG) + web derivatives (WebP)",
+      "format": "PNG master · WebP delivery",
+      "width": 1440,
+      "height": 358,
+      "aspect_ratio": "720:179",
+      "transparent": false,
+      "transparency_verified": false,
+      "transparency_method": "opaque by design",
+      "layer": "background",
+      "animation": null,
+      "source": "design-library/originals/royal-mirror-garden/46-round2-sheet-f.png",
+      "source_box": [
+        13,
+        568,
+        1453,
+        926
+      ],
+      "brief_size": null,
+      "meets_brief_size": null,
+      "usage": "Hero panorama — mandap before the palace arcade",
+      "reuse": [],
+      "approval_status": "draft",
+      "needs_regeneration": false,
+      "notes": "Flattened panorama — one picture, so no parallax layers. ≈1536–1660 px wide: sharp on phones, soft on large desktops. Could serve as a simple hero backdrop or a reference for layer regeneration.",
+      "version": 1
     }
   ],
   "missing": [
     {
       "brief_no": "001",
-      "item": "Card front with a clean name window",
-      "state": "supplied, needs regeneration (grey smudge)"
+      "item": "Card front at 1200×1800",
+      "state": "round 2 supplied 6 clean options (≈440 px) — choose one, then regenerate it full size"
     },
     {
       "brief_no": "023",
       "item": "Seamless ivory paper texture 1200×1200",
-      "state": "not supplied (034 scroll panel is framed, not seamless)"
+      "state": "round 2 gave small tiles (≈240 px), not verified seamless"
     },
     {
       "brief_no": "028",
@@ -4456,12 +6766,12 @@
     {
       "brief_no": "033",
       "item": "Seamless wall texture 1200×1200",
-      "state": "not supplied"
+      "state": "round 2 gave small jali / marble / wall tiles (≈240 px), not verified seamless"
     },
     {
       "brief_no": "045",
-      "item": "Empty gate arch / toran frame (mobile + desktop)",
-      "state": "not supplied — only gates with doors painted in (x-gate-closed / x-gate-open)"
+      "item": "Empty gate arch, mobile + desktop",
+      "state": "round 2 supplied 6 options (≈500 px) — choose one, then regenerate larger"
     },
     {
       "brief_no": "048",
@@ -4470,8 +6780,8 @@
     },
     {
       "brief_no": "049",
-      "item": "RSVP card illustration (blank)",
-      "state": "supplied with text painted in (\"RSVP\", \"Event Date\", \"Event Venue\") — not reusable; blank cartouches x10/x23/x30 can stand in"
+      "item": "RSVP card illustration 900×1200",
+      "state": "round 2 supplied 4 blank options (≈330–470 px) + 2 with \"RSVP\" — choose one, then regenerate full size"
     },
     {
       "brief_no": "052",

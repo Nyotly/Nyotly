@@ -1,12 +1,12 @@
 # Royal Mirror Garden — artwork library, inventory and outstanding work
 
-Status: **artwork library built (4 Dec 2026). The invitation is not built yet.** Publishing a design needs the founder's "Make it live".
+Status: **artwork library built (4 Dec 2026); round 2 added the same day (card, arch, RSVP card, texture and hero options). The invitation is not built yet.** Publishing a design needs the founder's "Make it live".
 
 ## Where everything lives (permanent: stored in the repository, not in chat)
 | What | Location |
 |---|---|
-| 40 untouched originals, with SHA-256 checksums | `design-library/originals/royal-mirror-garden/` (private, never deployed) |
-| 89 production masters (lossless PNG, trimmed) | `design-library/royal-mirror-garden/<category>/rmg-NNN-<name>-v1.png` |
+| 46 untouched originals, with SHA-256 checksums | `design-library/originals/royal-mirror-garden/` (private, never deployed) |
+| 141 production masters (lossless PNG, trimmed) | `design-library/royal-mirror-garden/<category>/rmg-NNN-<name>-v1.png` |
 | Web delivery (WebP, plus `-800` for phones and `-128` petal sprites) | `public/library/royal-mirror-garden/<category>/` |
 | **Manifest** (every original and asset, missing items, reserved numbers, audio) | `design-library/royal-mirror-garden/catalogue.json` |
 | Public catalogue (shown in Admin → Design library) | `public/library/royal-mirror-garden/catalogue.json` |
@@ -15,18 +15,18 @@ Status: **artwork library built (4 Dec 2026). The invitation is not built yet.**
 | Inspection contact sheets | `design-library/royal-mirror-garden/previews/` |
 | Rebuild script | `python3 -I scripts/art/rmg_library.py <upload folder>` (needs Pillow, numpy, scipy) |
 
-Categories: `opening`, `florals`, `hero`, `motion`, `scroll`, `ornaments`, `frames`, `gate`, `extras`.
+Categories: `opening`, `florals`, `hero`, `motion`, `scroll`, `ornaments`, `frames`, `gate`, `textures`, `extras`.
 
 Brief numbers are kept: files are named `rmg-NNN-…`. Extras use `rmg-xNN-…`. **Numbers 034–044 are reserved and unused.**
 
 ## What inspection found
-- **Real transparency** exists in only 14 of the 40 originals. Of the other 26:
-  - 21 sit on a painted white or checkerboard background;
+- **Real transparency** exists in only 14 of the 46 originals. Of the other 32:
+  - 27 sit on a painted white or checkerboard background;
   - 1 is on solid black;
   - 4 are full pictures (card front, card inside, flattened hero, sky).
   All cut-outs were made from these files.
 - **Halos:** most of the alpha uploads carried a wide coloured glow (yellow, red or olive). It was cleared by thresholding, and each piece was checked on dark backgrounds.
-- **Two uploads were exact repeats.** They are recorded in the manifest and stored once.
+- **Four uploads were exact repeats** (two in round 1, two in round 2). They are recorded in the manifest and stored once.
 - **Text painted into the artwork:**
   - the RSVP card ("RSVP / Confirm Your Presence / Event Date / Event Venue") — not reusable;
   - the thank-you seal ("Thank You") — generic text, allowed with a note;
@@ -41,20 +41,29 @@ Brief numbers are kept: files are named `rmg-NNN-…`. Extras use `rmg-xNN-…`.
 - **draft:** usable; check it on a real phone before launch.
 - **regenerate:** kept, but it needs new artwork.
 
-Current totals: 64 approved · 23 draft · 2 regenerate.
+Current totals: 66 approved · 73 draft · 2 regenerate. Round 2 options are marked draft until the founder chooses one of each.
+
+## Round 2 — options to choose from
+- **001 card front:** 6 clean options (a–f). The grey smudge from v1 is gone.
+- **045 empty gate arch:** 6 options, each with a transparent opening.
+- **049 RSVP card:** 4 blank options (a, b, d, f), plus 2 with the word "RSVP" painted in (c, e).
+- **023 / 033 textures:** 15 small tiles (paper, plaster, jali, marble, wall panel), plus 9 extra surfaces (lotus floral, damasks, satin, maroon velvet).
+- **Hero:** 6 flattened panoramas (x53–x58), an alternative lotus pool and an ivory drape.
+- Contact sheet: `design-library/royal-mirror-garden/previews/qc-sheet-3-round2.jpg`.
 
 ## Missing or incomplete against the brief
+
 | No. | Item | State |
 |---|---|---|
-| 001 | Card front with a clean name window | supplied, needs regeneration (grey smudge) |
-| 023 | Seamless ivory paper texture 1200×1200 | not supplied (034 scroll panel is framed, not seamless) |
+| 001 | Card front at 1200×1800 | round 2 supplied 6 clean options (≈440 px) — choose one, then regenerate it full size |
+| 023 | Seamless ivory paper texture 1200×1200 | round 2 gave small tiles (≈240 px), not verified seamless |
 | 028 | Family-blessings header ornament 1000×300 | not supplied — 026 wide divider can stand in |
 | 030 | Landscape photo frame 1200×900 | not supplied |
 | 031 | Mirror-work frame 1000×1000 | not supplied — round lotus frame used as stand-in |
-| 033 | Seamless wall texture 1200×1200 | not supplied |
-| 045 | Empty gate arch / toran frame (mobile + desktop) | not supplied — only gates with doors painted in (x-gate-closed / x-gate-open) |
+| 033 | Seamless wall texture 1200×1200 | round 2 gave small jali / marble / wall tiles (≈240 px), not verified seamless |
+| 045 | Empty gate arch, mobile + desktop | round 2 supplied 6 options (≈500 px) — choose one, then regenerate larger |
 | 048 | Marigold toran at 2880×300 and 1320×220 | one 960 px master only |
-| 049 | RSVP card illustration (blank) | supplied with text painted in ("RSVP", "Event Date", "Event Venue") — not reusable; blank cartouches x10/x23/x30 can stand in |
+| 049 | RSVP card illustration 900×1200 | round 2 supplied 4 blank options (≈330–470 px) + 2 with "RSVP" — choose one, then regenerate full size |
 | 052 | Soft light rays 1600×1600 | not supplied (concept board only) |
 | 053 | Seamless pond shimmer 1024×256 | not supplied |
 | 054 | Long cloud strip 2000×600 | not supplied — 012 cloud bands can stand in |
@@ -78,6 +87,8 @@ Current totals: 64 approved · 23 draft · 2 regenerate.
 - `rmg-048-toran-marigold-v1` (955×383) — One 960 px master only — the 2880×300 desktop and 1320×220 mobile versions still need a wider regeneration.
 - `rmg-050-thank-you-seal-v1` (334×438) — "Thank You" is painted into the seal (generic text, English only, no personal details). Regenerate blank if the screen must work in other languages.
 - `rmg-x08-frame-portrait-gold-v1` (389×492) — Window was cream, so the cut-out window is ragged. Use a CSS mask shaped like the arch, or regenerate with a transparent window.
+- Round-2 options and texture tiles are all small (≈240–600 px). They are flagged in the manifest; regenerate only the chosen ones.
+
 
 ## Audio still required
 - 055 Shehnai or sitar loop (60–90 s)
@@ -87,14 +98,10 @@ Current totals: 64 approved · 23 draft · 2 regenerate.
 All three must be original or commercially licensed. Record each in the licensing register before use.
 
 ## Recommended next steps
-1. **Regenerate first, highest value first:**
-   - 001 card front with a clean window;
-   - 045 empty gate arch;
-   - 049 blank RSVP card;
-   - 023 and 033 seamless textures;
-   - 052 light rays and 053 shimmer;
-   - desktop-size hero layers.
-   Ask for transparent PNG output. Checkerboard previews are not transparency.
+1. **Choose, then regenerate:**
+   - pick one option each for 001 (card), 045 (arch) and 049 (RSVP card), plus the textures;
+   - regenerate only those at full size, as transparent PNGs. A checkerboard preview is not transparency;
+   - still needed from scratch: 052 light rays, 053 shimmer, and the hero as separate layers at desktop size.
 2. **Build the invitation on the existing engine:**
    - opening: card plus flaps plus wax seal, like the `flaps` opening;
    - parallax hero from the layers;
@@ -104,7 +111,8 @@ All three must be original or commercially licensed. Record each in the licensin
 4. Preview it, then publish only after "Make it live".
 
 ## Full inventory (generated from the manifest)
-### Originals preserved (40 files · 2 repeat uploads were byte-identical and are recorded, not stored twice)
+
+### Originals preserved (46 files · 4 repeat uploads were byte-identical and are recorded, not stored twice)
 
 | # | File | Size | Format | Transparency | Use |
 |---|---|---|---|---|---|
@@ -114,8 +122,8 @@ All three must be original or commercially licensed. Record each in the licensin
 | 04 | `04-opening-sheet-v3.png` | 1536×1024 | PNG RGB | none — white or checkerboard background painted in | reference only — superseded · repeat upload 54c74292 |
 | 05 | `05-opening-sheet-v4.png` | 1536×1024 | PNG RGB | none — white or checkerboard background painted in | source of the wax seal |
 | 06 | `06-opening-sheet-v5-broken-alpha.png` | 1536×1024 | PNG RGBA | genuine alpha | reference only — broken transparency |
-| 07 | `07-card-front.webp` | 1024×1536 | WEBP RGBA | none | asset (window needs cleaning) |
-| 08 | `08-card-inside-peacocks.webp` | 1024×1536 | WEBP RGB | none | asset |
+| 07 | `07-card-front.webp` | 1024×1536 | WEBP RGBA | none (full picture) | asset (window needs cleaning) |
+| 08 | `08-card-inside-peacocks.webp` | 1024×1536 | WEBP RGB | none (full picture) | asset |
 | 09 | `09-flap-left.webp` | 946×1663 | WEBP RGBA | genuine alpha | asset |
 | 10 | `10-flap-right.webp` | 946×1663 | WEBP RGBA | genuine alpha | asset |
 | 11 | `11-lotus-medallion.webp` | 1254×1254 | WEBP RGBA | genuine alpha | asset |
@@ -123,17 +131,17 @@ All three must be original or commercially licensed. Record each in the licensin
 | 13 | `13-elephants-florals-sheet.webp` | 1536×1024 | WEBP RGBA | genuine alpha | reference only — haze cannot be removed cleanly |
 | 14 | `14-elephant-facing-right.webp` | 1536×1024 | WEBP RGBA | genuine alpha | asset |
 | 15 | `15-elephant-facing-left.webp` | 1536×1024 | WEBP RGBA | genuine alpha | asset |
-| 16 | `16-spray-lotus-on-black.webp` | 1536×1024 | WEBP RGB | none | asset (black removed) |
+| 16 | `16-spray-lotus-on-black.webp` | 1536×1024 | WEBP RGB | none — solid black background | asset (black removed) |
 | 17 | `17-spray-rose.webp` | 1536×1024 | WEBP RGBA | genuine alpha | asset |
 | 18 | `18-spray-marigold.webp` | 1536×1024 | WEBP RGBA | genuine alpha | asset |
 | 19 | `19-corner-top-left.webp` | 1263×1246 | WEBP RGBA | genuine alpha | asset |
 | 20 | `20-corner-bottom-right.webp` | 1254×1254 | WEBP RGBA | genuine alpha | asset |
-| 21 | `21-hero-scene-composite.webp` | 1672×941 | WEBP RGB | none | reference only — flattened, off-palette, signed |
-| 22 | `22-sky.webp` | 1672×941 | WEBP RGB | none | asset |
+| 21 | `21-hero-scene-composite.webp` | 1672×941 | WEBP RGB | none (full picture) | reference only — flattened, off-palette, signed |
+| 22 | `22-sky.webp` | 1672×941 | WEBP RGB | none (full picture) | asset |
 | 23 | `23-clouds-checker.webp` | 1672×941 | WEBP RGB | none — white or checkerboard background painted in | asset (colour-to-alpha) |
 | 24 | `24-palace-wall-checker.webp` | 2172×724 | WEBP RGB | none — white or checkerboard background painted in | asset (background removed) |
 | 25 | `25-arches-cypress-checker.webp` | 2172×724 | WEBP RGB | none — white or checkerboard background painted in | asset (background removed) |
-| 26 | `26-mandap.png` | 1536×1024 | PNG RGB | none | asset (background removed) |
+| 26 | `26-mandap.png` | 1536×1024 | PNG RGB | none — white or checkerboard background painted in | asset (background removed) |
 | 27 | `27-drapes.webp` | 1536×1024 | WEBP RGBA | genuine alpha | asset |
 | 28 | `28-reflecting-pool-checker.webp` | 2172×724 | WEBP RGB | none — white or checkerboard background painted in | asset (background removed) |
 | 29 | `29-lanterns-x3-checker.webp` | 2172×724 | WEBP RGB | none — white or checkerboard background painted in | asset (background removed) |
@@ -148,8 +156,14 @@ All three must be original or commercially licensed. Record each in the licensin
 | 38 | `38-frames-sheet-b.webp` | 1536×1024 | WEBP RGB | none — white or checkerboard background painted in | source sheet |
 | 39 | `39-gates-extras-sheet.webp` | 1536×1024 | WEBP RGB | none — white or checkerboard background painted in | source sheet |
 | 40 | `40-elephants-umbrella-sheet.webp` | 1536×1024 | WEBP RGB | none — white or checkerboard background painted in | source sheet |
+| 41 | `41-round2-sheet-a.webp` | 1536×1024 | WEBP RGB | none — white or checkerboard background painted in | source sheet · repeat upload 1871726d |
+| 42 | `42-round2-sheet-b.png` | 1536×1024 | PNG RGB | none — white or checkerboard background painted in | source sheet · repeat upload a54d4fb7 |
+| 43 | `43-round2-sheet-c.webp` | 1672×941 | WEBP RGB | none — white or checkerboard background painted in | source sheet |
+| 44 | `44-round2-sheet-d.png` | 1672×941 | PNG RGB | none — white or checkerboard background painted in | source sheet |
+| 45 | `45-round2-sheet-e.png` | 1536×1024 | PNG RGB | none — white or checkerboard background painted in | source sheet |
+| 46 | `46-round2-sheet-f.png` | 1672×941 | PNG RGB | none — white or checkerboard background painted in | source sheet |
 
-### Invitation opening — 13 files
+### Invitation opening — 19 files
 
 | No. | File | Size | Alpha | Status | From | Notes |
 |---|---|---|---|---|---|---|
@@ -166,8 +180,14 @@ All three must be original or commercially licensed. Record each in the licensin
 | 009 | `rmg-009-spray-lotus-v1.png` | 1512×979 | yes | draft | 16 | Supplied on solid black (no transparency); black removed. Petal edges may keep a thin dark fringe — check on ivory. |
 | 010 | `rmg-010-corner-01-v1.png` | 1213×1205 | yes | approved | 19 |  |
 | 010 | `rmg-010-corner-02-v1.png` | 1219×1229 | yes | approved | 20 |  |
+| 001 | `rmg-001-card-front-opt-a-v1.png` | 395×472 | yes | draft · regenerate | 41 | Option for the closed card front — founder to choose one. Seal is painted in: place the separate 005 seal on top for the tap-to-open moment. ≈440 px wide; regenerate the chosen one at 1200×1800. |
+| 001 | `rmg-001-card-front-opt-b-v1.png` | 451×601 | yes | draft · regenerate | 42 | Option for the closed card front — founder to choose one. Seal is painted in: place the separate 005 seal on top for the tap-to-open moment. ≈440 px wide; regenerate the chosen one at 1200×1800. |
+| 001 | `rmg-001-card-front-opt-c-v1.png` | 411×509 | yes | draft · regenerate | 43 | Option for the closed card front — founder to choose one. Seal is painted in: place the separate 005 seal on top for the tap-to-open moment. ≈440 px wide; regenerate the chosen one at 1200×1800. |
+| 001 | `rmg-001-card-front-opt-d-v1.png` | 442×589 | yes | draft · regenerate | 44 | Option for the closed card front — founder to choose one. Seal is painted in: place the separate 005 seal on top for the tap-to-open moment. ≈440 px wide; regenerate the chosen one at 1200×1800. |
+| 001 | `rmg-001-card-front-opt-e-v1.png` | 372×489 | yes | draft · regenerate | 45 | Option for the closed card front — founder to choose one. Seal is painted in: place the separate 005 seal on top for the tap-to-open moment. ≈440 px wide; regenerate the chosen one at 1200×1800. |
+| 001 | `rmg-001-card-front-opt-f-v1.png` | 436×529 | yes | draft · regenerate | 46 | Option for the closed card front — founder to choose one. Seal is painted in: place the separate 005 seal on top for the tap-to-open moment. ≈440 px wide; regenerate the chosen one at 1200×1800. |
 
-### Royal Mirror Garden hero — 20 files
+### Royal Mirror Garden hero — 28 files
 
 | No. | File | Size | Alpha | Status | From | Notes |
 |---|---|---|---|---|---|---|
@@ -191,8 +211,16 @@ All three must be original or commercially licensed. Record each in the licensin
 | 020 | `rmg-020-petal-04-v1.png` | 449×284 | yes | approved | 31 |  |
 | 020 | `rmg-020-petal-05-v1.png` | 491×305 | yes | approved | 31 |  |
 | 020 | `rmg-020-petal-06-v1.png` | 503×286 | yes | approved | 31 |  |
+| 017 | `rmg-017-reflecting-pool-opt-b-v1.png` | 475×182 | yes | draft | 42 | Alternative to 017; ≈475 px wide. |
+| 016 | `rmg-016-drape-ivory-opt-f-v1.png` | 187×404 | yes | draft | 46 | Single small drape (≈190 px); alternative to 016. |
+| — | `rmg-x53-hero-panorama-a-v1.png` | 1528×327 | opaque | draft | 41 | Flattened panorama — one picture, so no parallax layers. ≈1536–1660 px wide: sharp on phones, soft on large desktops. Could serve as a simple hero backdrop or a reference for layer regeneration. |
+| — | `rmg-x54-hero-panorama-b-v1.png` | 979×387 | opaque | draft | 42 | Flattened panorama — one picture, so no parallax layers. ≈1536–1660 px wide: sharp on phones, soft on large desktops. Could serve as a simple hero backdrop or a reference for layer regeneration. |
+| — | `rmg-x55-hero-panorama-c-v1.png` | 919×371 | opaque | draft | 43 | Flattened panorama — one picture, so no parallax layers. ≈1536–1660 px wide: sharp on phones, soft on large desktops. Could serve as a simple hero backdrop or a reference for layer regeneration. |
+| — | `rmg-x56-hero-panorama-d-v1.png` | 1363×329 | opaque | draft | 44 | Flattened panorama — one picture, so no parallax layers. ≈1536–1660 px wide: sharp on phones, soft on large desktops. Could serve as a simple hero backdrop or a reference for layer regeneration. |
+| — | `rmg-x57-hero-panorama-e-v1.png` | 1528×289 | opaque | draft | 45 | Flattened panorama — one picture, so no parallax layers. ≈1536–1660 px wide: sharp on phones, soft on large desktops. Could serve as a simple hero backdrop or a reference for layer regeneration. Foot of the image is cut off. |
+| — | `rmg-x58-hero-panorama-f-v1.png` | 1440×358 | opaque | draft | 46 | Flattened panorama — one picture, so no parallax layers. ≈1536–1660 px wide: sharp on phones, soft on large desktops. Could serve as a simple hero backdrop or a reference for layer regeneration. |
 
-### Message scroll — 6 files
+### Message scroll — 9 files
 
 | No. | File | Size | Alpha | Status | From | Notes |
 |---|---|---|---|---|---|---|
@@ -202,8 +230,11 @@ All three must be original or commercially licensed. Record each in the licensin
 | 025 | `rmg-025-divider-medium-v1.png` | 816×112 | yes | approved | 34 |  |
 | 026 | `rmg-026-divider-wide-v1.png` | 831×191 | yes | draft · regenerate | 34 | 820 px wide — below the 1600 px wide-divider spec. |
 | 027 | `rmg-027-lotus-medallion-v1.png` | 1215×1223 | yes | draft | 11 | Strong red halo in the original cleared by alpha threshold — check the scalloped edge. |
+| 023 | `rmg-023-texture-paper-a-v1.png` | 221×169 | opaque | draft · regenerate | 41 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| 023 | `rmg-023-texture-plaster-c-v1.png` | 222×172 | opaque | draft · regenerate | 43 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| 023 | `rmg-023-texture-paper-e-v1.png` | 265×190 | opaque | draft · regenerate | 45 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
 
-### Photo gallery — 5 files
+### Photo gallery — 17 files
 
 | No. | File | Size | Alpha | Status | From | Notes |
 |---|---|---|---|---|---|---|
@@ -212,8 +243,20 @@ All three must be original or commercially licensed. Record each in the licensin
 | 032 | `rmg-032-hanging-string-01-v1.png` | 81×465 | yes | approved · regenerate | 37 | Smaller than the briefed size — fine on phones, regenerate larger for desktop. |
 | 032 | `rmg-032-hanging-string-02-v1.png` | 81×504 | yes | approved · regenerate | 37 | Smaller than the briefed size — fine on phones, regenerate larger for desktop. |
 | 032 | `rmg-032-hanging-string-03-v1.png` | 82×464 | yes | approved · regenerate | 37 | Smaller than the briefed size — fine on phones, regenerate larger for desktop. |
+| 033 | `rmg-033-texture-jali-a-v1.png` | 231×169 | opaque | draft · regenerate | 41 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| 033 | `rmg-033-texture-marble-a-v1.png` | 224×169 | opaque | draft · regenerate | 41 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| 033 | `rmg-033-texture-jali-c-v1.png` | 223×172 | opaque | draft · regenerate | 43 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| 033 | `rmg-033-texture-marble-c-v1.png` | 223×174 | opaque | draft · regenerate | 43 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| 033 | `rmg-033-texture-marble-d-v1.png` | 253×209 | opaque | draft · regenerate | 44 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| 033 | `rmg-033-texture-jali-d-v1.png` | 253×206 | opaque | draft · regenerate | 44 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| 033 | `rmg-033-texture-jali-e-v1.png` | 245×188 | opaque | draft · regenerate | 45 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| 033 | `rmg-033-texture-marble-pink-e-v1.png` | 265×188 | opaque | draft · regenerate | 45 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| 033 | `rmg-033-texture-wall-panel-e-v1.png` | 252×187 | opaque | draft · regenerate | 45 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| 033 | `rmg-033-texture-damask-emboss-f-v1.png` | 187×132 | opaque | draft · regenerate | 46 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| 033 | `rmg-033-texture-jali-f-v1.png` | 188×142 | opaque | draft · regenerate | 46 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| 033 | `rmg-033-texture-marble-f-v1.png` | 193×159 | opaque | draft · regenerate | 46 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
 
-### Closing gate & RSVP — 4 files
+### Closing gate & RSVP — 16 files
 
 | No. | File | Size | Alpha | Status | From | Notes |
 |---|---|---|---|---|---|---|
@@ -221,8 +264,20 @@ All three must be original or commercially licensed. Record each in the licensin
 | 047 | `rmg-047-gate-door-right-v1.png` | 239×759 | yes | draft | 35 | As the left door. |
 | 048 | `rmg-048-toran-marigold-v1.png` | 955×383 | yes | draft · regenerate | 35 | One 960 px master only — the 2880×300 desktop and 1320×220 mobile versions still need a wider regeneration. |
 | 050 | `rmg-050-thank-you-seal-v1.png` | 334×438 | yes | draft · regenerate | 35 | "Thank You" is painted into the seal (generic text, English only, no personal details). Regenerate blank if the screen must work in other languages. |
+| 045 | `rmg-045-gate-arch-opt-a-v1.png` | 505×486 | yes | draft | 41 | Empty arch — the opening is transparent. ≈500 px wide; regenerate the chosen one larger for desktop. |
+| 045 | `rmg-045-gate-arch-opt-b-v1.png` | 575×603 | yes | draft | 42 | Empty arch — the opening is transparent. ≈500 px wide; regenerate the chosen one larger for desktop. |
+| 045 | `rmg-045-gate-arch-opt-c-v1.png` | 601×521 | yes | draft | 43 | Empty arch — the opening is transparent. ≈500 px wide; regenerate the chosen one larger for desktop. |
+| 045 | `rmg-045-gate-arch-opt-d-v1.png` | 584×592 | yes | draft | 44 | Empty arch — the opening is transparent. ≈500 px wide; regenerate the chosen one larger for desktop. |
+| 045 | `rmg-045-gate-arch-opt-e-v1.png` | 498×494 | yes | draft | 45 | Empty arch — the opening is transparent. ≈500 px wide; regenerate the chosen one larger for desktop. |
+| 045 | `rmg-045-gate-arch-opt-f-v1.png` | 560×521 | yes | draft | 46 | Empty arch — the opening is transparent. ≈500 px wide; regenerate the chosen one larger for desktop. |
+| 049 | `rmg-049-rsvp-card-opt-a-v1.png` | 457×472 | yes | draft · regenerate | 41 | Blank, reusable. ≈330–470 px; regenerate the chosen one at 900×1200. |
+| 049 | `rmg-049-rsvp-card-opt-b-v1.png` | 473×393 | yes | draft · regenerate | 42 | Landscape shape. Blank, reusable. ≈330–470 px; regenerate the chosen one at 900×1200. |
+| 049 | `rmg-049-rsvp-card-opt-d-v1.png` | 328×524 | yes | draft · regenerate | 44 | Tall shape. Blank, reusable. ≈330–470 px; regenerate the chosen one at 900×1200. |
+| 049 | `rmg-049-rsvp-card-opt-f-v1.png` | 364×540 | yes | draft · regenerate | 46 | Tall, two writing lines. Blank, reusable. ≈330–470 px; regenerate the chosen one at 900×1200. |
+| 049 | `rmg-049-rsvp-card-titled-opt-c-v1.png` | 422×500 | yes | draft · regenerate | 43 | Carries the generic word "RSVP" only (no personal details) — English only. Prefer a blank card. |
+| 049 | `rmg-049-rsvp-card-titled-opt-e-v1.png` | 425×502 | yes | draft · regenerate | 45 | Carries the generic word "RSVP" only (no personal details) — English only. Prefer a blank card. |
 
-### Extras (not in the brief) — 41 files
+### Extras (not in the brief) — 52 files
 
 | No. | File | Size | Alpha | Status | From | Notes |
 |---|---|---|---|---|---|---|
@@ -267,3 +322,14 @@ All three must be original or commercially licensed. Record each in the licensin
 | — | `rmg-x39-toran-jasmine-v1.png` | 678×346 | yes | approved | 40 |  |
 | — | `rmg-x40-bell-large-v1.png` | 198×471 | yes | approved | 40 |  |
 | — | `rmg-x41-bell-small-v1.png` | 152×336 | yes | approved | 40 |  |
+| — | `rmg-x42-texture-floral-lotus-a-v1.png` | 220×169 | opaque | draft | 41 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| — | `rmg-x43-texture-damask-gold-a-v1.png` | 207×169 | opaque | draft | 41 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| — | `rmg-x44-texture-velvet-maroon-a-v1.png` | 230×170 | opaque | draft | 41 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. Maroon — accents only. |
+| — | `rmg-x45-texture-floral-vine-c-v1.png` | 215×172 | opaque | draft | 43 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| — | `rmg-x46-texture-damask-maroon-c-v1.png` | 223×174 | opaque | draft | 43 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. Maroon — accents only. |
+| — | `rmg-x47-texture-satin-champagne-c-v1.png` | 215×174 | opaque | draft | 43 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| — | `rmg-x48-texture-damask-ivory-d-v1.png` | 253×193 | opaque | draft | 44 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| — | `rmg-x49-texture-velvet-maroon-d-v1.png` | 253×235 | opaque | draft | 44 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. Maroon — accents only. |
+| — | `rmg-x50-texture-damask-ivory-e-v1.png` | 250×189 | opaque | draft | 45 | Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless. |
+| — | `rmg-x51-jali-panel-b-v1.png` | 239×394 | yes | approved | 42 |  |
+| — | `rmg-x52-paper-torn-b-v1.png` | 264×385 | yes | approved | 42 |  |

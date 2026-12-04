@@ -63,8 +63,15 @@ ORIGINALS = [
   ('dabb01e9', '38-frames-sheet-b.webp', 'Bougainvillea arch, frames, cartouche, dividers, lotus bell strings, garland, diyas', 'source sheet'),
   ('5c40d525', '39-gates-extras-sheet.webp', 'Open & closed gates, cartouches, ribbons, swag drape, birdcage, lantern, bougainvillea', 'source sheet'),
   ('d2be9b67', '40-elephants-umbrella-sheet.webp', 'Elephants with chhatri, arch & oval frames, jasmine strings, garland, bells', 'source sheet'),
+  # round 2 (received 4 Dec 2026, regeneration of card, arch, RSVP card, textures and hero)
+  ('acf70d52', '41-round2-sheet-a.webp', 'Round 2 A: peacock double-door card with gold seal, arch, blank cartouche, 6 texture tiles, hero panorama with mandap', 'source sheet'),
+  ('fb23fcd6', '42-round2-sheet-b.png', 'Round 2 B: card with maroon border and seal, arch, blank cartouche, lotus pool with diyas, garden hero, jali panel, torn paper', 'source sheet'),
+  ('9963c8a3', '43-round2-sheet-c.webp', 'Round 2 C: card with maroon ribbon and peacocks, domed arch, RSVP cartouche, hero with blush mandap, 6 texture tiles', 'source sheet'),
+  ('50007f66', '44-round2-sheet-d.png', 'Round 2 D: arched card with ribbon and peacocks, domed arch, tall cartouche, 4 texture tiles, palace-and-pool panorama', 'source sheet'),
+  ('ebc19124', '45-round2-sheet-e.png', 'Round 2 E: card with ribbon and tassels, arch, RSVP cartouche (maroon label), 5 texture tiles, palace panorama (cropped at the foot)', 'source sheet'),
+  ('bec35a85', '46-round2-sheet-f.png', 'Round 2 F: card with maroon cord and seal, arch, tall cartouche with two lines, 3 texture tiles, hero with mandap, ivory drape', 'source sheet'),
 ]
-DUPLICATES = {'8ff028c4': '2cb977a9', '54c74292': '836e564e'}          # repeats of the same file — recorded, not stored twice
+DUPLICATES = {'8ff028c4': '2cb977a9', '54c74292': '836e564e', '1871726d': 'acf70d52', 'a54d4fb7': 'fb23fcd6'}          # repeats of the same file — recorded, not stored twice
 NO = {o[0]: o[1] for o in ORIGINALS}; BYNUM = {o[1][:2]: o[1] for o in ORIGINALS}
 
 # ── assets ──
@@ -184,21 +191,61 @@ for k, b in enumerate([(73, 525, 153, 966), (150, 525, 232, 999), (228, 525, 307
 x('toran-jasmine', '40', (371, 571, 1053, 921), 'Jasmine and rose garland', reuse=('wedding', 'puja'))
 x('bell-large', '40', (1107, 525, 1309, 1001), 'Temple bell with maroon tassel', reuse=('wedding', 'puja'))
 x('bell-small', '40', (1325, 525, 1481, 866), 'Small temple bell with pearl', reuse=('wedding', 'puja'))
+R2 = []
+def r2(no, name, src, cat, key, box, usage, status='draft', note='', reuse=(), group=G1, motion=''): R2.append((no, name, src, cat, key, box, usage, status, note, reuse, group, motion))
+CARD = 'Option for the closed card front — founder to choose one. Seal is painted in: place the separate 005 seal on top for the tap-to-open moment.'
+for L, src, box, extra in [('a', '41', (84, 12, 479, 484), 'peacocks on a double door, gold lotus seal'), ('b', '42', (13, 7, 464, 608), 'maroon border, maroon seal with gold cord and tassels'),
+                           ('c', '43', (95, 13, 506, 522), 'maroon ribbon, gold seal, peacocks'), ('d', '44', (23, 1, 465, 590), 'arched top, maroon ribbon, gold seal, peacocks'),
+                           ('e', '45', (82, 11, 454, 500), 'maroon ribbon, gold seal and tassels'), ('f', '46', (31, 26, 467, 555), 'maroon cord, maroon seal and tassels')]:
+  r2('001', f'card-front-opt-{L}', src, 'opening', 'light', box, f'Closed card front — {extra}', note=CARD + ' ≈440 px wide; regenerate the chosen one at 1200×1800.')
+ARCH = 'Empty arch — the opening is transparent. ≈500 px wide; regenerate the chosen one larger for desktop.'
+for L, src, box in [('a', '41', (509, 3, 1014, 489)), ('b', '42', (467, 4, 1042, 607)), ('c', '43', (579, 4, 1180, 525)), ('d', '44', (474, 1, 1058, 593)), ('e', '45', (516, 5, 1014, 499)), ('f', '46', (481, 6, 1041, 527))]:
+  r2('045', f'gate-arch-opt-{L}', src, 'gate', 'light', box, 'Closing gate arch with bougainvillea and lantern (doors 046/047 sit inside)', note=ARCH, group=G5, reuse=('wedding', 'engagement', 'anniversary'))
+for L, src, box, n in [('a', '41', (1031, 16, 1488, 488), ''), ('b', '42', (1061, 4, 1534, 397), 'Landscape shape. '), ('d', '44', (1050, 32, 1378, 556), 'Tall shape. '), ('f', '46', (1059, 13, 1423, 553), 'Tall, two writing lines. ')]:
+  r2('049', f'rsvp-card-opt-{L}', src, 'gate', 'light', box, 'Blank RSVP / note card — text rendered by the invitation', note=n + 'Blank, reusable. ≈330–470 px; regenerate the chosen one at 900×1200.', group=G5, reuse=('wedding', 'anniversary', 'birthday', 'engagement', 'puja'))
+for L, src, box in [('c', '43', (1209, 31, 1631, 531)), ('e', '45', (1058, 8, 1483, 510))]:
+  r2('049', f'rsvp-card-titled-opt-{L}', src, 'gate', 'light', box, 'RSVP card with the word "RSVP" painted in', note='Carries the generic word "RSVP" only (no personal details) — English only. Prefer a blank card.', group=G5)
+TEX = 'Small tile (≈240 px) cut from a sheet; not verified seamless. Fine as a soft CSS background; regenerate 1200×1200 seamless.'
+T = [('023', 'paper-a', '41', (287, 500, 520, 681)), ('023', 'plaster-c', '43', (1194, 545, 1428, 729)), ('023', 'paper-e', '45', (52, 515, 329, 717)),
+     ('033', 'jali-a', '41', (31, 500, 274, 681)), ('033', 'marble-a', '41', (534, 500, 770, 681)), ('033', 'jali-c', '43', (950, 545, 1185, 729)), ('033', 'marble-c', '43', (950, 739, 1185, 925)),
+     ('033', 'marble-d', '44', (1395, 15, 1660, 236)), ('033', 'jali-d', '44', (1395, 244, 1660, 462)), ('033', 'jali-e', '45', (637, 517, 894, 717)), ('033', 'marble-pink-e', '45', (920, 517, 1197, 717)),
+     ('033', 'wall-panel-e', '45', (1220, 518, 1484, 717)), ('033', 'damask-emboss-f', '46', (1456, 16, 1655, 160)), ('033', 'jali-f', '46', (1456, 173, 1656, 327)), ('033', 'marble-f', '46', (1452, 341, 1657, 512)),
+     (None, 'floral-lotus-a', '41', (784, 500, 1016, 681)), (None, 'damask-gold-a', '41', (1030, 500, 1249, 681)), (None, 'velvet-maroon-a', '41', (1263, 499, 1505, 681)),
+     (None, 'floral-vine-c', '43', (1437, 545, 1664, 729)), (None, 'damask-maroon-c', '43', (1194, 739, 1429, 925)), (None, 'satin-champagne-c', '43', (1437, 739, 1664, 925)),
+     (None, 'damask-ivory-d', '44', (1395, 469, 1660, 674)), (None, 'velvet-maroon-d', '44', (1395, 681, 1660, 928)), (None, 'damask-ivory-e', '45', (352, 516, 614, 717))]
+for no, name, src, box in T:
+  x0, y0, x1, y1 = box
+  r2(no or 'x', f'texture-{name}', src, 'textures', 'opaque', (x0 + 6, y0 + 6, x1 - 6, y1 - 6), f'{"Paper" if no == "023" else "Wall / surface" if no == "033" else "Surface"} texture — {name.rsplit("-", 1)[0].replace("-", " ")}',
+     note=TEX + (' Maroon — accents only.' if 'maroon' in name else ''), reuse=('all',), group=G3 if no == '023' else G4 if no == '033' else GX)
+r2('x', 'jali-panel-b', '42', 'textures', 'light', (1015, 616, 1254, 1010), 'Arched jali screen panel', status='approved', reuse=('wedding', 'eid', 'anniversary'), group=GX)
+r2('x', 'paper-torn-b', '42', 'textures', 'light', (1263, 621, 1527, 1006), 'Torn-edge parchment sheet — note / message card', status='approved', reuse=('all',), group=GX)
+r2('017', 'reflecting-pool-opt-b', '42', 'hero', 'light', (1044, 417, 1519, 599), 'Lotus pool with corner diyas (angled view)', note='Alternative to 017; ≈475 px wide.', group=G2, motion='shimmer overlay')
+r2('016', 'drape-ivory-opt-f', '46', 'hero', 'light', (1474, 528, 1661, 932), 'Ivory drape with gold tie-back (right side; mirror for left)', note='Single small drape (≈190 px); alternative to 016.', group=G2, motion='sway / part', reuse=('wedding', 'engagement'))
+HERO = 'Flattened panorama — one picture, so no parallax layers. ≈1536–1660 px wide: sharp on phones, soft on large desktops. Could serve as a simple hero backdrop or a reference for layer regeneration.'
+for L, src, box, d in [('a', '41', (0, 689, 1536, 1024), 'mandap with gold drapes over the pool'), ('b', '42', (12, 616, 999, 1011), 'garden corridor to the palace at sunset'),
+                       ('c', '43', (13, 546, 940, 925), 'blush mandap reflected in the pool, diyas'), ('d', '44', (13, 591, 1384, 928), 'palace, chhatris and long pool'),
+                       ('e', '45', (0, 727, 1536, 1024), 'palace across the pool (cropped at the foot)'), ('f', '46', (9, 564, 1457, 930), 'mandap before the palace arcade')]:
+  r2('x', f'hero-panorama-{L}', src, 'hero', 'opaque', (box[0] + 4, box[1] + 4, box[2] - 4, box[3] - 4), f'Hero panorama — {d}', note=HERO + (' Foot of the image is cut off.' if L == 'e' else ''), group=G2)
+
 for k, r in enumerate([r for r in X if r[6] != 'skip'], 1):
   name, src, box, usage, split, reuse, status, note, cat = r
   add(f'x{k:02d}', name, src, cat, 'light', usage, box=box, split=split, status=status, note=note, reuse=reuse, group=GX)
+xn = k
+for no, name, src, cat, key, box, usage, status, note, reuse, group, motion in R2:
+  if no == 'x': xn += 1; no = f'x{xn:02d}'
+  add(no, name, src, cat, key, usage, box=box, status=status, note=note, reuse=reuse, group=group, motion=motion)
 
 # briefed but not supplied (or not usable) — never marked complete
 MISSING = [
-  ('001', 'Card front with a clean name window', 'supplied, needs regeneration (grey smudge)'),
-  ('023', 'Seamless ivory paper texture 1200×1200', 'not supplied (034 scroll panel is framed, not seamless)'),
+  ('001', 'Card front at 1200×1800', 'round 2 supplied 6 clean options (≈440 px) — choose one, then regenerate it full size'),
+  ('023', 'Seamless ivory paper texture 1200×1200', 'round 2 gave small tiles (≈240 px), not verified seamless'),
   ('028', 'Family-blessings header ornament 1000×300', 'not supplied — 026 wide divider can stand in'),
   ('030', 'Landscape photo frame 1200×900', 'not supplied'),
   ('031', 'Mirror-work frame 1000×1000', 'not supplied — round lotus frame used as stand-in'),
-  ('033', 'Seamless wall texture 1200×1200', 'not supplied'),
-  ('045', 'Empty gate arch / toran frame (mobile + desktop)', 'not supplied — only gates with doors painted in (x-gate-closed / x-gate-open)'),
+  ('033', 'Seamless wall texture 1200×1200', 'round 2 gave small jali / marble / wall tiles (≈240 px), not verified seamless'),
+  ('045', 'Empty gate arch, mobile + desktop', 'round 2 supplied 6 options (≈500 px) — choose one, then regenerate larger'),
   ('048', 'Marigold toran at 2880×300 and 1320×220', 'one 960 px master only'),
-  ('049', 'RSVP card illustration (blank)', 'supplied with text painted in ("RSVP", "Event Date", "Event Venue") — not reusable; blank cartouches x10/x23/x30 can stand in'),
+  ('049', 'RSVP card illustration 900×1200', 'round 2 supplied 4 blank options (≈330–470 px) + 2 with "RSVP" — choose one, then regenerate full size'),
   ('052', 'Soft light rays 1600×1600', 'not supplied (concept board only)'),
   ('053', 'Seamless pond shimmer 1024×256', 'not supplied'),
   ('054', 'Long cloud strip 2000×600', 'not supplied — 012 cloud bands can stand in'),
@@ -260,7 +307,7 @@ def alpha_ok(im):
 
 def build(a):
   im = Image.open(ORIG / BYNUM[a['src']])
-  if a['key'] == 'opaque': return im.convert('RGB'), None
+  if a['key'] == 'opaque': return (im.crop(a['box']) if a['box'] else im).convert('RGB'), (list(a['box']) if a['box'] else None)
   full = arr(im); box = a['box'] or (0, 0, im.width, im.height)
   x0, y0, x1, y1 = box; c = full[y0:y1, x0:x1].copy()
   al = key_light(c, a['tight']) if a['key'] == 'light' else {'dark': key_dark, 'cloud': key_cloud, 'alpha': key_alpha}[a['key']](c)
@@ -270,7 +317,7 @@ def build(a):
   out = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8), 'RGBA')
   return trim(out), list(box)
 
-SPEC = {'001': (1200, 1800), '002': (1200, 1800), '003': (600, 1800), '004': (600, 1800), '005': (600, 600), '006': (300, 900), '007': (1200, 1200), '008': (1200, 1200),
+SPEC = {'023': (1200, 1200), '033': (1200, 1200), '049': (900, 1200), '001': (1200, 1800), '002': (1200, 1800), '003': (600, 1800), '004': (600, 1800), '005': (600, 600), '006': (300, 900), '007': (1200, 1200), '008': (1200, 1200),
         '009': (1000, 1000), '010': (1200, 1200), '011': (2880, 1620), '021': (1200, 160), '022': (1200, 160), '024': (400, 80), '025': (800, 100), '026': (1600, 120),
         '027': (600, 600), '029': (900, 1200), '031': (1000, 1000), '032': (200, 600), '048': (2880, 300), '050': (600, 600), '051': (128, 128)}
 def meets(no, w, h):
@@ -307,7 +354,7 @@ for a in A:
   status = a['status']
   records.append(dict(id=f"rmg-{a['no']}-{a['name']}-v1", brief_no=a['no'] if not a['no'].startswith('x') else None, name=f"rmg-{a['name']}", group=a['group'], occasion=OCC, theme=THEME,
     category={'opening': 'Invitation opening', 'florals': 'Florals', 'hero': 'Hero scene layers', 'motion': 'Motion pieces', 'scroll': 'Message scroll', 'ornaments': 'Ornaments & dividers',
-              'frames': 'Photo frames & strings', 'gate': 'Closing gate & RSVP', 'extras': 'Extras'}[a['cat']], category_key=a['cat'],
+              'frames': 'Photo frames & strings', 'gate': 'Closing gate & RSVP', 'textures': 'Textures', 'extras': 'Extras'}[a['cat']], category_key=a['cat'],
     master=str(mp.relative_to(ROOT)), delivery=dl, file_role='master (lossless PNG) + web derivatives (WebP)', format='PNG master · WebP delivery',
     width=im.width, height=im.height, aspect_ratio=f'{im.width // g}:{im.height // g}', transparent=transparent, transparency_verified=transparent and alpha_ok(im),
     transparency_method={'alpha': 'original alpha, glow halo cleared', 'light': 'painted white / checkerboard removed', 'dark': 'black background removed', 'cloud': 'colour-to-alpha against white', 'opaque': 'opaque by design'}[a['key']],
