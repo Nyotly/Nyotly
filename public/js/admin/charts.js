@@ -4,7 +4,9 @@ import { $, num, reduce } from './core.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const S = (tag, attrs = {}) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); return el; };
-const panelW = () => { const w = innerWidth; return Math.round(Math.max(300, Math.min(1180, w >= 1100 ? w - 256 - 56 - 38 : w >= 720 ? w - 84 - 56 - 38 : w - 32 - 38))); };
+const panelW = (half = false) => { const w = innerWidth; let x = w >= 1100 ? w - 256 - 56 - 38 : w >= 720 ? w - 84 - 56 - 38 : w - 32 - 38;
+  if (half && w >= 1000) x = (x - 14) / 2;                               // chart sits in a two-column row
+  return Math.round(Math.max(280, Math.min(1180, x))); };
 const nice = max => { if (max <= 4) return 4; const p = 10 ** Math.floor(Math.log10(max)), m = max / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
 
 function tableOf(labels, series) {
@@ -15,8 +17,8 @@ function tableOf(labels, series) {
 }
 
 /** Line chart. series: [{name, values[], tone:'gold'|'teal'|'ghost'}] — 'ghost' = previous period, dashed. */
-export function lineChart({ labels, series, summary, height = 220 }) {
-  const W = panelW(), H = height, pad = { l: 34, r: 10, t: 12, b: 26 };
+export function lineChart({ labels, series, summary, height = 220, half = false }) {
+  const W = panelW(half), H = height, pad = { l: 34, r: 10, t: 12, b: 26 };
   const max = nice(Math.max(1, ...series.flatMap(s => s.values.filter(v => v != null))));
   const n = labels.length, x = i => pad.l + (n === 1 ? (W - pad.l - pad.r) / 2 : i * (W - pad.l - pad.r) / (n - 1)), y = v => pad.t + (H - pad.t - pad.b) * (1 - v / max);
   const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, class: 'cc-chart', role: 'img', 'aria-label': summary, preserveAspectRatio: 'none', style: `aspect-ratio:${W}/${H}` });
@@ -75,7 +77,7 @@ export function barList(rows, { label, value, sub, empty = 'Nothing recorded in 
   if (!rows?.length) return $('p', { class: 'cc-hint cc-pad', text: empty });
   const max = Math.max(1, ...rows.map(value));
   return $('ol', { class: 'cc-barlist' }, rows.map((r, i) => $('li', { style: `--w:${(value(r) / max * 100).toFixed(1)}%;--d:${i * 40}ms` },
-    $('span', { class: 'cc-bl-l', text: label(r) }), $('span', { class: 'cc-bl-v' }, $('b', { text: fmt(value(r)) }), sub ? $('small', { text: sub(r) }) : null))));
+    $('span', { class: 'cc-bl-l' }, $('span', { text: label(r) }), sub && sub(r) ? $('small', { text: sub(r) }) : null), $('b', { class: 'cc-bl-v', text: fmt(value(r)) }))));
 }
 
 /** Funnel: steps [{label, n, note}] — bar = share of the first step; drop-off shown between steps. */

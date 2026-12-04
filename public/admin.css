@@ -338,9 +338,10 @@ select option{background:var(--ink2);color:var(--text)}
 .cc-barlist li{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:6px 12px;border-radius:10px;overflow:hidden;isolation:isolate}
 .cc-barlist li::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);z-index:-1;border-radius:10px;background:linear-gradient(90deg,rgba(216,190,140,.20),rgba(194,154,88,.10));transform-origin:left;animation:ccGrowX .7s var(--ease) both;animation-delay:var(--d,0ms)}
 @keyframes ccGrowX{from{transform:scaleX(0)}}
-.cc-bl-l{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88rem;font-weight:600}
-.cc-bl-v{flex:none;display:flex;flex-direction:column;align-items:flex-end;line-height:1.2;font-variant-numeric:tabular-nums}
-.cc-bl-v small{color:var(--mute);font-size:.7rem}
+.cc-bl-l{min-width:0;display:flex;flex-direction:column;gap:1px;font-size:.88rem;font-weight:600}
+.cc-bl-l>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-bl-l small{color:var(--mute);font-size:.72rem;font-weight:500;white-space:normal;line-height:1.35}
+.cc-bl-v{flex:none;font-variant-numeric:tabular-nums}
 .cc-funnel{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .cc-funnel li{display:flex;flex-direction:column;gap:6px}
 .cc-fn-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -377,3 +378,36 @@ select option{background:var(--ink2);color:var(--text)}
 .cc-sec-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .cc-sec-row .cc-sec-h{margin-bottom:12px}
 .cc-sec-row .cc-link{padding:0;font-size:.8rem}
+
+/* ── geography & acquisition (Phase 3) ── */
+.cc-geo{display:grid;gap:14px}
+.cc-tilemap{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-width:560px;width:100%;margin:0 auto}
+.cc-tile{aspect-ratio:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;border:0;border-radius:8px;cursor:pointer;
+  background:#F3EDE2;color:var(--mute);font:700 .62rem/1 var(--sans);letter-spacing:.02em;box-shadow:inset 0 0 0 1px var(--line);transition:transform .2s var(--ease),box-shadow .2s}
+.cc-tile small{font-size:.58rem;font-weight:600;font-variant-numeric:tabular-nums;min-height:.6rem}
+.cc-tile:hover{transform:translateY(-1px)}
+.cc-tile[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--text);transform:scale(1.06);z-index:1}
+.cc-tile.s1,.cc-geo-legend .s1{background:#F3E4C8;color:#6B4E1E}
+.cc-tile.s2,.cc-geo-legend .s2{background:#E8CF9F;color:#5C411A}
+.cc-tile.s3,.cc-geo-legend .s3{background:#D8B374;color:#432E10}
+.cc-tile.s4,.cc-geo-legend .s4{background:#BF9150;color:#fff}
+.cc-tile.s5,.cc-geo-legend .s5{background:#9A6E2E;color:#fff}
+.cc-geo-legend{display:flex;align-items:center;justify-content:center;gap:4px;font-size:.72rem;color:var(--mute)}
+.cc-geo-legend i{width:22px;height:10px;border-radius:3px}
+.cc-geo-legend span{margin:0 4px}
+.cc-geo-detail h4{margin:0 0 6px;font:400 1.5rem var(--serif)}
+.cc-geo-detail .cc-chg{display:inline;font-size:.78rem}
+.cc-rates{display:grid;gap:10px}
+.cc-rate{padding:12px 14px;border-radius:14px;background:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.cc-rate h4{margin:0;font-size:.95rem}
+.cc-rate h4 small{font-weight:500;color:var(--mute)}
+.cc-rate .cc-hint{margin-top:4px}
+.cc-rate .cc-dl div{padding:7px 0}
+.cc-line.is-rose{stroke:var(--rose)}.cc-key.is-rose::before{background:var(--rose)}
+.cc-linkform{display:grid;gap:12px}
+.cc-linkform .cc-field span{font-size:.82rem;font-weight:700;color:var(--soft)}
+.cc-linkform select,.cc-linkform input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#FFFDF9;color:var(--text);font-size:16px}
+.cc-linkform select:focus,.cc-linkform input:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(194,154,88,.16)}
+.cc-linkout{display:block;padding:12px 14px;border-radius:12px;background:var(--ink);box-shadow:inset 0 0 0 1px var(--hair);font:600 .84rem/1.45 ui-monospace,Menlo,monospace;color:var(--gold);overflow-wrap:anywhere}
+@media (min-width:720px){.cc-tilemap{gap:6px}.cc-tile{font-size:.74rem}.cc-tile small{font-size:.68rem}.cc-rates{grid-template-columns:1fr 1fr}.cc-linkform{grid-template-columns:1fr 1fr 1fr}}
+@media (min-width:1000px){.cc-geo{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}

@@ -101,7 +101,6 @@ export async function renderOverview(panel, go) {
     $('section', { class: 'cc-sec', 'aria-labelledby': 'ov-soon' },
       $('h3', { class: 'cc-sec-h', id: 'ov-soon', text: 'Switching on next' }),
       $('div', { class: 'cc-empties' },
-        soon('India map', 'map', 'Visits by state, city and country (approximate, from the network — never one person).', 'Phase 3'),
         soon('Orders & revenue', 'rupee', 'No online payments yet. Revenue, orders and conversion appear once Razorpay is connected.', 'Phase 4'))),
 
     $('p', { class: 'cc-foot', text: `Updated ${when(o.generated_at)} · Demo invitations are not counted.` }));

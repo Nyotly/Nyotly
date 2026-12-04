@@ -32,16 +32,16 @@ function range(p) {
   return { from, to, pf, pt, days, label: span(from, to), cmp: p.k === 'today' ? 'yesterday at this time' : span(pf, pt) };
 }
 
-async function load(r) {
-  const key = `${r.from}|${r.to}`;
+async function load(r, fn = 'admin_analytics') {
+  const key = `${fn}|${r.from}|${r.to}`;
   if (cache.has(key) && Date.now() - cache.get(key).t < 60e3) return cache.get(key).v;
   const iso = ms => new Date(ms).toISOString();
-  const v = await Promise.all([rpc('admin_analytics', { p_from: iso(r.from), p_to: iso(r.to) }), rpc('admin_analytics', { p_from: iso(r.pf), p_to: iso(r.pt) })]);
+  const v = await Promise.all([rpc(fn, { p_from: iso(r.from), p_to: iso(r.to) }), rpc(fn, { p_from: iso(r.pf), p_to: iso(r.pt) })]);
   cache.set(key, { t: Date.now(), v });
   return v;
 }
 
-/* ── small pieces ── */
+/* ── small pieces (shared with geo.js) ── */
 const I = {
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.6 5.2"/>',
   visit: '<path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/>',
@@ -186,15 +186,22 @@ function devices(cur) {
 
 export async function renderAnalytics(k, view) {
   const draw = async () => {
-    const r = range(state);
+    let r = range(state);
     view.replaceChildren(periodBar(r, draw), $('div', { class: 'cc-skel-grid' }, Array.from({ length: 4 }, () => $('div', { class: 'cc-skel' }))));
     let cur, prev;
-    try { [cur, prev] = await load(r); }
+    const fn = k === 'geo' ? 'admin_geo' : k === 'sources' ? 'admin_sources' : 'admin_analytics';
+    try { [cur, prev] = await load(r, fn); }
     catch (e) { if (e.status === 401 || e.status === 403) throw e; view.lastChild.replaceWith($('p', { class: 'cc-error', text: 'Could not load the numbers: ' + e.message })); return; }
-    const body = !cur.totals.pageviews && !cur.funnel.checkout ? [emptyState(cur)]
+    if (cur.since && r.pt <= d0(Date.parse(cur.since))) r = { ...r, cmp: null };   // the period before is entirely before counting began
+    const empty = k === 'geo' ? !cur.visitors : k === 'sources' ? !cur.sessions : !cur.totals.pageviews && !cur.funnel.checkout;
+    const body = empty ? [emptyState(cur)]
+      : k === 'geo' ? (await import('./geo.js')).geoView(cur, prev, r)
+      : k === 'sources' ? (await import('./geo.js')).sourcesView(cur, prev, r)
       : k === 'traffic' ? traffic(cur, prev, r) : k === 'journey' ? behaviour(cur) : devices(cur);
     view.lastChild.replaceWith($('div', { class: 'cc-an-body' }, body,
       $('p', { class: 'cc-foot', text: 'Counted privately, without cookies. Bots, your own admin browser and demo invitations are left out. Approximate by nature — browsers that block tracking are not counted.' })));
   };
   await draw();
 }
+
+export { panel, chg, fmtDay, fmtIso, d0, OFF, DAY };

@@ -39,3 +39,15 @@ with the period of the same length just before. Days before counting began are b
 - A visitor is a browser: one person on two devices counts twice; clearing site data makes a new visitor.
 - Blocked/DNT browsers and bots are not counted, so totals are a floor, not an exact figure.
 - Location is the network's estimate and can be a nearby city or the internet provider's city.
+
+## Phase 3 — Geography and Acquisition (`supabase/migrations/20261205000016_geo_sources.sql`, `public/js/admin/geo.js`)
+- `geo_report` / `admin_geo(from, to)`: visitors in India / outside / unknown; per state (visitors, visits, design opened,
+  personalising, checkout); top 15 cities; top 15 countries; daily visitors for the top 3 states. Counts only.
+- `sources_report` / `admin_sources(from, to)`: each visit is credited to the channel of its first page (`landing` page view);
+  per channel visits, design opened, personalising, checkout; top referring websites; UTM campaigns. Orders per campaign
+  arrive with verified Razorpay payments (Phase 4).
+- India is drawn as an equal-tile map (one tile per state/UT, placed roughly geographically) — keeps small states tappable on
+  phones and avoids drawing borders, which in India must follow the official map.
+- A state's or source's conversion rate is shown only from 30 visitors / visits, to avoid misleading percentages.
+- "Make a tagged link" builds `utm_source/utm_medium/utm_campaign` links (paid media use `paid_social` / `cpc`, which the
+  collector classifies as Paid ads). WhatsApp hides where links come from, so untagged WhatsApp visits appear as Direct.
