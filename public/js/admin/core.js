@@ -1,5 +1,5 @@
 // NYOTLY Command Centre — shared core: elements, session, database calls, toasts, number formatting.
-// Admin rights are enforced by the database (Row Level Security + is_admin(), which needs a two-step sign-in).
+// Admin rights are enforced by the database (Row Level Security + is_admin()).
 // This page only carries the admin's own short-lived session, kept in this browser tab (sessionStorage).
 import { SUPABASE_URL as U, SUPABASE_PUBLISHABLE_KEY as PK } from '../supabase-public.js';
 export { U, PK };
@@ -27,7 +27,7 @@ export function loadSession() {
 }
 export const fromTokens = (t, extra = {}) => ({ access_token: t.access_token, refresh_token: t.refresh_token, expires_at: Number(t.expires_at) || Date.now() / 1000 + Number(t.expires_in || 3600), signed_at: session?.signed_at || Date.now() / 1000, ...extra });
 export const claims = () => { try { return JSON.parse(atob(session.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch { return {}; } };
-export const isTwoStep = () => claims().aal === 'aal2';
+export const isTwoStep = () => !!claims().aal;          // a valid sign-in; the database decides what it may see (is_admin)
 
 let onExpired = () => {};
 export const setOnExpired = fn => { onExpired = fn; };

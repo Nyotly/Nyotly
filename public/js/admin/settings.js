@@ -27,7 +27,7 @@ async function security(p) {
           $('div', {}, $('dt', { text: 'Login ID' }), $('dd', { text: me.login_id || 'Not set yet' })),
           $('div', {}, $('dt', { text: 'Email (backup sign-in)' }), $('dd', { text: user.email })),
           $('div', {}, $('dt', { text: 'Role' }), $('dd', { text: ROLE[me.role] || me.role })),
-          $('div', {}, $('dt', { text: 'Two-step sign-in' }), $('dd', { class: factors.length ? 'is-ok' : 'is-warn', text: factors.length ? `On — authenticator app (${factors.length})` : 'Not set up' })),
+          $('div', {}, $('dt', { text: 'Two-step sign-in' }), $('dd', { class: factors.length ? 'is-ok' : 'is-warn', text: factors.length ? `On — authenticator app (${factors.length})` : 'Off for now — login ID and password only' })),
           $('div', {}, $('dt', { text: 'This session' }), $('dd', { text: `Ends by ${new Date(((session?.signed_at || Date.now() / 1000) + 12 * 3600) * 1000).toLocaleTimeString('en-IN', { timeStyle: 'short' })} at the latest` })))),
       $('form', { class: 'cc-panel cc-form', onsubmit: async e => {
         e.preventDefault(); st.textContent = '';
@@ -38,14 +38,14 @@ async function security(p) {
         $('div', { class: 'cc-field' }, $('label', { for: 'cc-chg1', text: 'New password' }), p1, $('small', { class: 'cc-hint', text: 'At least 10 characters.' })),
         $('div', { class: 'cc-field' }, $('label', { for: 'cc-chg2', text: 'Repeat new password' }), p2),
         $('button', { class: 'cc-btn cc-btn-gold', type: 'submit' }, 'Change password'), st)),
-    $('p', { class: 'cc-note', text: 'Lost your phone? The authenticator can be reset from the Supabase dashboard (Authentication → Users → your account → remove the factor); then sign in with the email link and set it up again.' }));
+    $('p', { class: 'cc-note', text: 'Forgot your password? On the sign-in page, use the email sign-in link and choose a new one. An authenticator app can be added later for extra safety.' }));
 }
 
 async function team(p) {
   const list = await rest('admin_users?select=email,role,login_id,created_at&order=created_at');
   p.replaceChildren($('article', { class: 'cc-panel' }, $('h3', { text: 'Admins' }),
     $('ul', { class: 'cc-list' }, list.map(a => $('li', {}, $('span', { class: 'cc-list-main' }, a.email || '—', a.login_id ? $('small', { text: ` · ${a.login_id}` }) : null), $('small', { text: ROLE[a.role] || a.role })))),
-    $('p', { class: 'cc-hint', text: 'Adding an admin is done with the development team for now (it needs an account and a role). Everyone must set up two-step sign-in before they can change anything.' })));
+    $('p', { class: 'cc-hint', text: 'Adding an admin is done with the development team for now (it needs an account and a role). Each admin sets their own login ID and password with an email sign-in link.' })));
 }
 
 async function activity(p) {

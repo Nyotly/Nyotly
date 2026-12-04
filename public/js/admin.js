@@ -1,5 +1,5 @@
 // NYOTLY Command Centre — shell, navigation and boot.
-// Sign-in: login ID + password + authenticator code (see admin/auth.js). Admin rights are enforced by the database.
+// Sign-in: login ID + password (see admin/auth.js; authenticator optional, off for now). Admin rights are enforced by the database.
 // Sections not collecting data yet show what will appear and in which phase — never sample numbers.
 import { $, svg, reduce, api, rest, saveSession, loadSession, fromTokens, isTwoStep, setOnExpired, session, toast, U, PK } from './admin/core.js';
 import { startAuth, afterFirstStep, onAuthDone } from './admin/auth.js';
@@ -71,7 +71,7 @@ function buildShell(email) {
   const top = $('header', { class: 'cc-top' },
     $('a', { class: 'cc-top-brand', href: '#overview', 'aria-label': 'Overview' }, $('img', { src: '/icon-192.png', alt: '', width: '30', height: '30' })),
     $('div', { class: 'cc-top-t' }, $('p', { class: 'cc-crumb', id: 'cc-crumb' }), $('h1', { class: 'cc-title', id: 'cc-title', tabindex: '-1' })),
-    $('span', { class: 'cc-live', title: 'Signed in with two-step verification' }, $('i', { 'aria-hidden': 'true' }), 'Secure'),
+    $('span', { class: 'cc-live', title: 'Signed in securely' }, $('i', { 'aria-hidden': 'true' }), 'Secure'),
     $('a', { class: 'cc-btn cc-btn-ghost cc-btn-sm cc-site', href: '/', target: '_blank', rel: 'noopener' }, 'View site'));
   const main = $('main', { class: 'cc-main', id: 'cc-main' }, $('div', { class: 'cc-view', id: 'cc-view' }));
   const dock = $('nav', { class: 'cc-dock', 'aria-label': 'Sections' }, DOCK.map(([k, l], i) => $('button', { type: 'button', 'data-d': k, style: `--i:${i}`, onclick: () => k === 'overview' ? go('overview') : sheet(k) }, ico(k === 'audience' ? 'traffic' : k === 'business' ? 'invitations' : k === 'catalogue' ? 'designs' : k), $('span', { text: l }))));

@@ -1,7 +1,7 @@
-// Command Centre sign-in.
-//   Usual way:  login ID + password  →  6-digit code from the authenticator app.
-//   Backup way: email sign-in link   →  the same 6-digit code.
-//   First time: email link → scan a QR code in an authenticator app → choose login ID + password.
+// Command Centre sign-in (owner's choice, Dec 2026: no authenticator for now).
+//   Usual way:  login ID + password.
+//   First time or forgotten password: email sign-in link → choose login ID + password.
+//   If an authenticator is linked later, its 6-digit code is asked after the first step (codeView / setupView kept for that).
 // The password goes only to our server (/api/admin/signin) and on to Supabase Auth, where it is stored as a one-way hash.
 import { $, api, rest, rpc, saveSession, fromTokens, session } from './core.js';
 
@@ -45,7 +45,7 @@ function emailView(stage) {
     e.preventDefault(); busy(btn, true, 'Sending…');
     try {
       await api(`/auth/v1/otp?redirect_to=${encodeURIComponent(location.origin + '/admin')}`, { method: 'POST', body: JSON.stringify({ email: email.value.trim(), create_user: false }) });
-      st.textContent = 'If this email belongs to a NYOTLY admin, a sign-in link is on its way. Open it on this device. You will still need your authenticator code.';
+      st.textContent = 'If this email belongs to a NYOTLY admin, a sign-in link is on its way. Open it on this device.';
     } catch (err) { st.textContent = /rate|seconds/i.test(err.message) ? 'Too many sign-in emails. Please wait a few minutes and try again.' : 'Could not send the link. Please try again.'; }
     busy(btn, false, 'Email me a sign-in link');
   } }, field('cc-email', 'Admin email', email), btn, st, $('button', { type: 'button', class: 'cc-link', onclick: () => signinView(stage) }, 'Back to login ID and password'));
@@ -59,8 +59,8 @@ export async function afterFirstStep(stage, method) {
   if (!me) { saveSession(null); return signinView(stage, 'This account is not a NYOTLY admin.'); }
   const factor = (user.factors || []).find(f => f.factor_type === 'totp' && f.status === 'verified');
   if (factor) return codeView(stage, factor, method);
-  if (method === 'password') { saveSession(null); return signinView(stage, 'Your account is not fully set up yet. Use the email sign-in link once to finish set-up.'); }
-  return setupView(stage, user, me);
+  if (method === 'password') { await rpc('record_admin_signin', { p_method: method }).catch(() => {}); return done(); }
+  return passwordView(stage, me);                                            // arrived by email link: set or reset the password
 }
 
 const codeInput = id => $('input', { id, inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9]{6}', maxlength: '6', required: true, class: 'cc-code', placeholder: '••••••' });
@@ -123,9 +123,9 @@ function passwordView(stage, me) {
       await api('/auth/v1/user', { method: 'PUT', body: JSON.stringify({ password: p1.value }) });
       p1.value = p2.value = '';
       await rpc('record_admin_signin', { p_method: 'setup' }).catch(() => {});
-      done('Set-up complete. Next time, sign in with your login ID, password and code.');
+      done('Saved. Next time, sign in with your login ID and password.');
     } catch (err) { st.textContent = err.message; busy(btn, false, 'Save and enter'); }
   } }, field('cc-new-login', 'Login ID', login, '3–32 characters: letters, numbers, dot, dash or underscore. Not case-sensitive.'),
     field('cc-new-pass', 'New password', p1, 'At least 10 characters. Use one you don’t use anywhere else.'), field('cc-new-pass2', 'Repeat password', p2), btn, st);
-  show(stage, card('Choose your sign-in', 'Step 2 of 2: your login ID and password.', form));
+  show(stage, card('Choose your sign-in', 'Set your login ID and a new password.', form));
 }

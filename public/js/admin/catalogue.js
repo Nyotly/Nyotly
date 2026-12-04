@@ -1,5 +1,5 @@
 // Command Centre · Catalogue & invitations — the original catalogue admin tools, moved here unchanged in behaviour.
-// Every write uses the admin's own two-step session; Row Level Security allows it only for admins.
+// Every write uses the admin's own signed-in session; Row Level Security allows it only for admins.
 import { $, rest, write, toast, U } from './core.js';
 
 const slugify = s => s.normalize('NFKD').replace(/[\u0300-\u036f’']/g, '').replace(/&/g, 'and').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
