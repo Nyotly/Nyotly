@@ -586,6 +586,8 @@ export function renderInvitation(opts) {
     const head = el.querySelector('.sec-head');
     if (eyebrow && head && !head.querySelector('.eyebrow')) head.prepend(h('p', { class: 'eyebrow', text: eyebrow }));
     el.dataset.section = key;
+    const decor = config.decor?.[key];
+    if (decor?.length) { el.classList.add('has-decor'); el.prepend(h('div', { class: 'sec-decor', 'aria-hidden': 'true' }, decor.map(d => h('img', { class: d.cls || '', src: d.src, srcset: d.srcset || null, sizes: d.srcset ? (d.sizes || '100vw') : null, alt: '', decoding: 'async', draggable: 'false', loading: key === 'cover' ? 'eager' : 'lazy', fetchpriority: key === 'cover' && d.priority ? 'high' : null })))); }
     const sc = sceneOf(key);
     if (!sc) { root.append(el); return; }
     if (!built.has(sc.id)) { const w = buildScene(sc, config, idx === 0); built.set(sc.id, w); root.append(w); }

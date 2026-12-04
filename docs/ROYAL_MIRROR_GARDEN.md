@@ -97,18 +97,41 @@ Current totals: 66 approved · 73 draft · 2 regenerate. Round 2 options are mar
 
 All three must be original or commercially licensed. Record each in the licensing register before use.
 
+## The invitation (live)
+**Royal Mirror Garden** (`royal-mirror-garden-wedding-001`) is published as an Interactive Invitation Website (₹499, Wedding).
+It was approved with "make it live" on 4 Dec 2026. Live preview: `/preview/royal-mirror-garden-wedding-001`.
+
+- **Opening (`gatefold`, a new reusable engine opening in `public/engine/openings/gatefold.js`).**
+  - The arched peacock doors (003/004) are closed over the card inside (002), with the lotus wax seal (005).
+  - Corners (010) and elephants (007/008) stand around the card.
+  - Tap the seal: it cracks, the doors swing open, light and real petals (020) follow, then the invitation appears.
+  - Music starts only on that tap. Skip and Escape work. Reduced motion opens at once.
+- **Cover.**
+  - A layered palace garden: sky, two drifting clouds, palace wall, arches with cypress, mandap and pool.
+  - Flickering diyas, swinging lanterns, swaying drapes and falling petals.
+  - The names sit in the sky.
+- **Invitation.** Text on paper texture (023) between the scroll rollers (021/022). It unrolls when it comes into view.
+- **Other sections.**
+  - Floral corners on the countdown, lanterns at the events, and a lotus divider on each event card.
+  - The marigold toran (048) over the RSVP. The wax seal is the RSVP badge.
+- **Closing.** The gate arch (option D, 045) with doors (046/047). The doors open onto the thank-you seal (050). Elephants appear on wide screens.
+- **Not used yet.**
+  - Card front 001 (the flaps already look like the card front).
+  - Light rays 052, shimmer 053 and the gallery frames, which are still missing.
+  - The gallery is off in the demo.
+- **Files.**
+  - `public/engine/templates/royal-mirror-garden-wedding-001/` (`config.js`, `theme.css`);
+  - the migration `20261206000018_royal_mirror_garden_template.sql`;
+  - the catalogue cover `public/img/designs/royal-mirror-garden*.webp`.
+
 ## Recommended next steps
 1. **Choose, then regenerate:**
    - pick one option each for 001 (card), 045 (arch) and 049 (RSVP card), plus the textures;
    - regenerate only those at full size, as transparent PNGs. A checkerboard preview is not transparency;
    - still needed from scratch: 052 light rays, 053 shimmer, and the hero as separate layers at desktop size.
-2. **Build the invitation on the existing engine:**
-   - opening: card plus flaps plus wax seal, like the `flaps` opening;
-   - parallax hero from the layers;
-   - scroll section, gallery with CSS-masked frames, gate doors, and RSVP on a blank cartouche.
-   Mobile first, reduced motion respected, music only on tap.
+2. ~~Build the invitation on the existing engine~~: done and live (see above). Still to do: gallery frames and the RSVP cartouche.
 3. Confirm the artwork's licence and source in the licensing register.
-4. Preview it, then publish only after "Make it live".
+4. ~~Preview it, then publish only after "Make it live".~~ Published on 4 Dec 2026.
 
 ## Full inventory (generated from the manifest)
 

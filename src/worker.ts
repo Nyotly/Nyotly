@@ -185,7 +185,7 @@ function openingPreloads(templateId: string): string {
   const img = (n: string) => `<link rel="preload" as="image" href="${base}${n}-m.webp" imagesrcset="${base}${n}-m.webp 1000w, ${base}${n}.webp 2400w" imagesizes="100vw" fetchpriority="high">`;
   const o = c.opening || {};
   const imgs: string[] = o.type === 'door' ? [o.frame, o.left, o.right].filter((n: unknown) => typeof n === 'string' && /^[a-z0-9-]+$/.test(n)).map(img) : [];
-  if (o.type === 'flaps') imgs.push(...[o.base, o.top, o.bottom, o.left, o.right, o.seal].filter((u: unknown) => typeof u === 'string' && /^\/library\/[a-z0-9\/.-]+$/.test(u)).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+  if (o.type === 'flaps' || o.type === 'gatefold') imgs.push(...(o.type === 'flaps' ? [o.base, o.top, o.bottom, o.left, o.right, o.seal] : [o.inside, o.left, o.right, o.seal]).filter((u: unknown) => typeof u === 'string' && /^\/library\/[a-z0-9\/.-]+$/.test(u)).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
   const css = c.theme?.stylesheet ? `<link rel="preload" as="style" href="${c.theme.stylesheet}">` : '';
   return css + imgs.join('');
 }
