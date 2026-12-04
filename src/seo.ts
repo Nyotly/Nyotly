@@ -25,10 +25,10 @@ export function liveDesigns(c: Catalogue): Design[] {
 }
 
 /* ───────── shared structured data ───────── */
-export const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'NYOTLY', url: SITE, logo: `${SITE}/icon-512.png`, slogan: 'Where Invitations Become Celebrations',
+export const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'NYOTLY', alternateName: ['Nyotly', 'NYOTLY Invitations'], url: SITE, logo: `${SITE}/icon-512.png`, slogan: 'Where Invitations Become Celebrations',
   email: 'support@nyotly.com', contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@nyotly.com', availableLanguage: ['English', 'Hindi'], areaServed: 'IN' },
   sameAs: ['https://www.instagram.com/nyotly/'] };
-export const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'NYOTLY', url: SITE, inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#org` } };
+export const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'NYOTLY', alternateName: ['Nyotly', 'nyotly.com'], url: SITE, inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#org` } };
 export const breadcrumbs = (items: [string, string][]) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url.startsWith('http') ? url : SITE + url })) });
 export const graph = (...nodes: unknown[]) => ld({ '@context': 'https://schema.org', '@graph': nodes });
 
