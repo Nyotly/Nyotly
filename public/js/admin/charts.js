@@ -21,8 +21,8 @@ export function lineChart({ labels, series, summary, height = 220 }) {
   const n = labels.length, x = i => pad.l + (n === 1 ? (W - pad.l - pad.r) / 2 : i * (W - pad.l - pad.r) / (n - 1)), y = v => pad.t + (H - pad.t - pad.b) * (1 - v / max);
   const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, class: 'cc-chart', role: 'img', 'aria-label': summary, preserveAspectRatio: 'none', style: `aspect-ratio:${W}/${H}` });
   for (let k = 0; k <= 4; k++) { const v = max * k / 4, yy = y(v); svg.append(S('line', { x1: pad.l, x2: W - pad.r, y1: yy, y2: yy, class: 'cc-grid' })); const t = S('text', { x: pad.l - 6, y: yy + 4, class: 'cc-axis', 'text-anchor': 'end' }); t.textContent = num(v); svg.append(t); }
-  const step = Math.max(1, Math.ceil(n / 7));
-  labels.forEach((l, i) => { if (i % step && i !== n - 1) return; const t = S('text', { x: x(i), y: H - 6, class: 'cc-axis', 'text-anchor': i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle' }); t.textContent = l; svg.append(t); });
+  const fit = Math.max(2, Math.floor((W - pad.l - pad.r) / 64)), step = Math.max(1, Math.ceil(n / fit));   // ~64px per date label
+  labels.forEach((l, i) => { if ((i % step && i !== n - 1) || (i !== n - 1 && i % step === 0 && n - 1 - i < step * .7 && i)) return; const t = S('text', { x: x(i), y: H - 6, class: 'cc-axis', 'text-anchor': i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle' }); t.textContent = l; svg.append(t); });
   for (const s of [...series].reverse()) {
     const pts = s.values.map((v, i) => v == null ? null : [x(i), y(v)]).filter(Boolean);
     if (!pts.length) continue;
@@ -49,7 +49,8 @@ export function lineChart({ labels, series, summary, height = 220 }) {
 
 /** Vertical bars (e.g. by hour). Stacked when given two series. */
 export function barChart({ labels, series, summary, height = 180, every = 3 }) {
-  const W = panelW(), H = height, pad = { l: 34, r: 6, t: 10, b: 24 };
+  const W = panelW(); if (W < 520) every = Math.max(every, 6);
+  const H = height, pad = { l: 34, r: 6, t: 10, b: 24 };
   const tot = labels.map((_, i) => series.reduce((a, s) => a + (s.values[i] || 0), 0));
   const max = nice(Math.max(1, ...tot)), n = labels.length, bw = (W - pad.l - pad.r) / n;
   const y = v => (H - pad.t - pad.b) * v / max;

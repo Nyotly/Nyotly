@@ -52,7 +52,7 @@ const I = {
 };
 const dur = s => { s = Math.round(s || 0); return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s`; };
 function chg(now, prev, cmp) {
-  if (cmp == null) return $('span', { class: 'cc-chg', text: 'Nothing earlier to compare — counting had not started' });
+  if (cmp == null) return $('span', { class: 'cc-chg', text: 'No earlier data to compare' });
   if (!prev && !now) return $('span', { class: 'cc-chg', text: `Same as ${cmp}` });
   if (!prev) return $('span', { class: 'cc-chg is-up', text: `New — none in ${cmp}` });
   const p = Math.round((now - prev) / prev * 100);
