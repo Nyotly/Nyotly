@@ -5,6 +5,7 @@ import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
 import { getCatalogue, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
 import { collect, serverEvent, prune } from './analytics';
+import { createCheckout, verifyCheckout, razorpayWebhook, paymentsOn, payMode } from './payments';
 import { GUIDES, guideBySlug, guideUrl, guideHTML, guidesIndexHTML, guideLD } from './guides';
 import { liveDesigns, designMeta, designHTML, designLD, cardHTML, OCCASION_CONTENT, llmsTxt, graph, ORG, WEBSITE, breadcrumbs, esc, SITE } from './seo';
 
@@ -16,6 +17,9 @@ export interface Env {
   GOOGLE_SITE_VERIFICATION?: string;   // Search Console HTML-tag token (optional, set as a plain var)
   BING_SITE_VERIFICATION?: string;     // Bing Webmaster msvalidate.01 token (optional)
   INDEXNOW_KEY?: string;               // IndexNow key (optional); served at /<key>.txt
+  RAZORPAY_KEY_ID?: string;            // Razorpay key id (Worker secret). rzp_test_… = practice payments, never publishes
+  RAZORPAY_KEY_SECRET?: string;        // Razorpay key secret (Worker secret)
+  RAZORPAY_WEBHOOK_SECRET?: string;    // Razorpay webhook secret (Worker secret, optional safety net)
 }
 
 type Json = Record<string, unknown>;
@@ -38,6 +42,13 @@ const SECURITY_HEADERS: Record<string, string> = {
 };
 /** Invitation pages may be framed by NYOTLY's own pages (homepage live demo) — never by other sites. */
 const FRAMEABLE: Record<string, string> = { 'X-Frame-Options': 'SAMEORIGIN', 'Content-Security-Policy': SECURITY_HEADERS['Content-Security-Policy'].replace("frame-ancestors 'none'", "frame-ancestors 'self'") };
+/** Editor pages (/build, /manage) also allow Razorpay Checkout (script, iframe, API) and the Payment Request API for it. */
+const CSP_BASE = SECURITY_HEADERS['Content-Security-Policy'];
+const PAYABLE: Record<string, string> = {
+  'Content-Security-Policy': CSP_BASE.replace("img-src 'self'", "img-src 'self' https://cdn.razorpay.com").replace("script-src 'self'", "script-src 'self' https://checkout.razorpay.com")
+    .replace("connect-src 'self'", "connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com").replace("frame-src 'self'", "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com"),
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(self "https://api.razorpay.com" "https://checkout.razorpay.com")',
+};
 function withHeaders(res: Response, extra: Record<string, string> = {}): Response {
   const r = new Response(res.body, res);
   for (const [k, v] of Object.entries({ ...SECURITY_HEADERS, ...extra })) r.headers.set(k, v);
@@ -352,7 +363,7 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
     const content = await loadContent(env, inv);
     const media = await rows(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&select=id,width,height,bytes,created_at&order=created_at.desc&limit=${MAX_MEDIA_PER_INVITATION}`);
     const dr = (await rows<any>(env, `invitations?id=eq.${inv.id}&select=draft,draft_rev,draft_saved_at&limit=1`))[0] || {};
-    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price: config.catalogue?.price ?? null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
+    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price: config.catalogue?.price ?? null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
       draft: dr.draft ?? null, draftRev: dr.draft_rev ?? 0, draftSavedAt: dr.draft_saved_at ?? null });
   }
 
@@ -457,6 +468,10 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
     return json({ total: list.length, attending: attending.length, declined: list.length - attending.length, headcount: attending.reduce((s, r) => s + r.guest_count, 0), responses: list });
   }
 
+  // POST /api/manage/checkout → Razorpay order · POST /api/manage/checkout/verify → server-side verification
+  if (what === 'checkout' && req.method === 'POST' && !id) return createCheckout(env, inv, config);
+  if (what === 'checkout' && id === 'verify' && req.method === 'POST') return verifyCheckout(env, req, inv, paidEvent(env));
+
   // POST /api/manage/rotate → replace the owner link
   if (what === 'rotate' && req.method === 'POST') {
     const token = newToken();
@@ -467,6 +482,12 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
 
   return err(404, 'Not found');
 }
+
+/** After a verified payment is recorded (once): a server-side analytics event. Never personal data. */
+const paidEvent = (env: Env) => async (o: { template_id: string; amount_paise: number; mode: string }) => {
+  if (o.mode !== 'live') return;   // practice payments never count as sales
+  await serverEvent(env, 'payment_success', { design: o.template_id, data: { amount: o.amount_paise / 100, mode: o.mode } });
+};
 
 // ───────── shared site chrome ─────────
 const PARTIALS: Record<string, string> = { 'site-header': 'header', 'site-footer': 'footer', 'site-bottom-nav': 'bottomnav' };
@@ -621,6 +642,7 @@ export default {
         if (parts[1] === 'create' && parts.length === 2) return await apiCreate(env, req);
         if (parts[1] === 'e' && parts.length === 2) return await collect(req, env, ctx);
         if (parts[1] === 'admin' && parts[2] === 'signin' && parts.length === 3) return await adminSignin(env, req);
+        if (parts[1] === 'razorpay' && parts[2] === 'webhook' && parts.length === 3) return await razorpayWebhook(env, req, paidEvent(env));
         if (parts[1] === 'catalogue' && req.method === 'GET') return json(await getCatalogue(env, ctx), 200, { 'Cache-Control': 'public, max-age=60' });
         return err(404, 'Not found');
       }
@@ -639,7 +661,7 @@ export default {
       if (url.pathname === '/llms.txt' && env.SUPABASE_SECRET_KEY) return withHeaders(new Response(llmsTxt(await getCatalogue(env, ctx)), { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' } }));
       // /create/<occasion> is the same Studio page (the script reads the path); kept out of search, /create itself is indexable
       if (parts[0] === 'create' && parts.length === 2 && /^[a-z-]{2,30}$/.test(parts[1])) return withHeaders(await withPartials(env, req, await servePage(env, req, 'create')), { 'X-Robots-Tag': 'noindex, follow' });
-      if (['build', 'manage', 'hub', 'my-invites'].includes(parts[0] || '') && parts.length === 1) return withHeaders(await withPartials(env, req, await env.ASSETS.fetch(req)), { 'X-Robots-Tag': 'noindex, nofollow' });
+      if (['build', 'manage', 'hub', 'my-invites'].includes(parts[0] || '') && parts.length === 1) return withHeaders(await withPartials(env, req, await env.ASSETS.fetch(req)), { 'X-Robots-Tag': 'noindex, nofollow', ...(parts[0] === 'build' || parts[0] === 'manage' ? PAYABLE : {}) });
       if (parts[0] === 'partials') return err(404, 'Not found');
       if (parts[0] === 'occasions' && env.SUPABASE_SECRET_KEY) return await occasionsPage(env, req, ctx, parts.slice(1));
       if (parts[0] === 'admin' && parts.length === 1) return withHeaders(await servePage(env, req, 'admin'), { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' });

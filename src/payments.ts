@@ -1,0 +1,151 @@
+// NYOTLY — Razorpay payments (Phase 4).
+// Flow: the owner taps Pay → POST /api/manage/checkout creates a Razorpay order for the design's server-side price
+// → Razorpay Checkout runs in the browser → POST /api/manage/checkout/verify checks the signature AND asks Razorpay
+// itself for the payment (order, amount, status) → mark_order_paid() records it once and publishes the invitation.
+// POST /api/razorpay/webhook is the safety net (tab closed mid-payment): same checks, same idempotent function.
+// • Keys live only in Worker secrets. Nothing is marked paid on the browser's word.
+// • Test keys (rzp_test_…): the order is recorded as a test payment and the invitation is NOT published,
+//   so test cards can never publish an invitation for free. Live keys (rzp_live_…) publish.
+// • Without keys, checkout answers 503 { code: 'payments_off' } and the editor keeps the email-to-publish path.
+
+export interface PayEnv {
+  SUPABASE_URL: string;
+  SUPABASE_SECRET_KEY: string;
+  RAZORPAY_KEY_ID?: string;
+  RAZORPAY_KEY_SECRET?: string;
+  RAZORPAY_WEBHOOK_SECRET?: string;
+}
+type Json = Record<string, unknown>;
+interface Inv { id: string; template_id: string; slug: string; is_demo: boolean; payment_status: string }
+interface OrderRow { id: string; invitation_id: string; template_id: string; amount_paise: number; currency: string; mode: string; provider_order_id: string; status: string; created_at: string }
+
+const ORDER_RE = /^order_[A-Za-z0-9]{6,40}$/;
+const PAY_RE = /^pay_[A-Za-z0-9]{6,40}$/;
+const SIG_RE = /^[0-9a-f]{64}$/;
+const REUSE_MS = 6 * 3600 * 1000;   // an unpaid Razorpay order is reused for a few hours instead of creating many
+
+const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
+const err = (status: number, message: string, extra: Json = {}) => json({ error: message, ...extra }, status);
+
+export const paymentsOn = (env: PayEnv) => !!(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET && /^rzp_(test|live)_/.test(env.RAZORPAY_KEY_ID));
+export const payMode = (env: PayEnv): 'test' | 'live' => (env.RAZORPAY_KEY_ID || '').startsWith('rzp_live_') ? 'live' : 'test';
+
+async function hmacHex(secret: string, msg: string): Promise<string> {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(msg));
+  return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+/** Constant-time comparison of two hex strings. */
+function sameHex(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+function rzp(env: PayEnv, path: string, init: RequestInit = {}): Promise<Response> {
+  const auth = btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`);
+  return fetch(`https://api.razorpay.com/v1${path}`, { ...init, headers: { Authorization: `Basic ${auth}`, 'Content-Type': 'application/json', ...(init.headers || {}) } });
+}
+function db(env: PayEnv, path: string, init: RequestInit = {}, prefer?: string): Promise<Response> {
+  return fetch(`${env.SUPABASE_URL}${path}`, { ...init, headers: { apikey: env.SUPABASE_SECRET_KEY, Authorization: `Bearer ${env.SUPABASE_SECRET_KEY}`, 'Content-Type': 'application/json', ...(prefer ? { Prefer: prefer } : {}), ...(init.headers || {}) } });
+}
+async function orderBy(env: PayEnv, filter: string): Promise<OrderRow | null> {
+  const r = await db(env, `/rest/v1/orders?${filter}&select=id,invitation_id,template_id,amount_paise,currency,mode,provider_order_id,status,created_at&limit=1`);
+  if (!r.ok) return null;
+  return ((await r.json()) as OrderRow[])[0] || null;
+}
+
+/** Record a verified payment once; publishes the invitation for live payments. Returns whether this call changed anything. */
+async function markPaid(env: PayEnv, order: OrderRow, paymentId: string, onPaid?: (o: OrderRow) => Promise<void>): Promise<{ ok: boolean; changed: boolean }> {
+  const r = await db(env, '/rest/v1/rpc/mark_order_paid', { method: 'POST', body: JSON.stringify({ p_provider_order_id: order.provider_order_id, p_payment_id: paymentId, p_amount_paise: order.amount_paise }) });
+  if (!r.ok) return { ok: false, changed: false };
+  const changed = (await r.json()) === true;
+  if (changed && onPaid) await onPaid(order).catch(() => {});
+  return { ok: true, changed };
+}
+
+/** POST /api/manage/checkout — create (or reuse) a Razorpay order for this invitation. */
+export async function createCheckout(env: PayEnv, inv: Inv, config: any): Promise<Response> {
+  if (!paymentsOn(env)) return err(503, 'Online payment is not switched on yet.', { code: 'payments_off' });
+  if (inv.is_demo) return err(403, 'Demo invitations cannot be bought.');
+  const mode = payMode(env);
+  if (mode === 'live' && inv.payment_status !== 'unpaid') return err(409, 'This invitation is already published.', { code: 'already_paid' });
+  const price = Number(config?.catalogue?.price);
+  if (!Number.isInteger(price) || price < 1 || price > 100000) return err(500, 'This design has no valid price.');
+  const amount = price * 100;
+  const base = { keyId: env.RAZORPAY_KEY_ID, amount, currency: 'INR', mode, name: 'NYOTLY', description: `${config.name} · Interactive Invitation Website`.slice(0, 250) };
+
+  const prev = await orderBy(env, `invitation_id=eq.${inv.id}&status=eq.created&mode=eq.${mode}&amount_paise=eq.${amount}&order=created_at.desc`);
+  if (prev && Date.now() - Date.parse(prev.created_at) < REUSE_MS) return json({ ...base, orderId: prev.provider_order_id });
+
+  const r = await rzp(env, '/orders', { method: 'POST', body: JSON.stringify({ amount, currency: 'INR', receipt: inv.id, notes: { invitation: inv.slug, design: config.id } }) });
+  if (!r.ok) { console.error('razorpay order failed', r.status); return err(502, 'Could not start the payment. Please try again in a moment.'); }
+  const o = await r.json() as any;
+  if (!ORDER_RE.test(o?.id || '') || o.amount !== amount) return err(502, 'Could not start the payment. Please try again in a moment.');
+  const ins = await db(env, '/rest/v1/orders', { method: 'POST', body: JSON.stringify({ invitation_id: inv.id, template_id: inv.template_id, amount_paise: amount, currency: 'INR', mode, provider_order_id: o.id }) });
+  if (!ins.ok) return err(500, 'Could not start the payment. Please try again.');
+  return json({ ...base, orderId: o.id });
+}
+
+/** Ask Razorpay for the payment, check it belongs to this order and amount, capture if only authorised. */
+async function confirmWithRazorpay(env: PayEnv, order: OrderRow, paymentId: string): Promise<'captured' | 'pending' | 'failed' | 'mismatch' | 'error'> {
+  const r = await rzp(env, `/payments/${paymentId}`);
+  if (!r.ok) return 'error';
+  const p = await r.json() as any;
+  if (p.order_id !== order.provider_order_id || p.amount !== order.amount_paise || p.currency !== order.currency) return 'mismatch';
+  if (p.status === 'captured') return 'captured';
+  if (p.status === 'authorized') {
+    const c = await rzp(env, `/payments/${paymentId}/capture`, { method: 'POST', body: JSON.stringify({ amount: order.amount_paise, currency: order.currency }) });
+    if (c.ok && (await c.json() as any).status === 'captured') return 'captured';
+    const again = await rzp(env, `/payments/${paymentId}`);   // another path (webhook, auto-capture) may have captured it meanwhile
+    return again.ok && (await again.json() as any).status === 'captured' ? 'captured' : 'pending';
+  }
+  return p.status === 'failed' ? 'failed' : 'pending';
+}
+
+/** POST /api/manage/checkout/verify — the browser reports a finished payment; we verify everything server-side. */
+export async function verifyCheckout(env: PayEnv, req: Request, inv: Inv, onPaid: (o: OrderRow) => Promise<void>): Promise<Response> {
+  if (!paymentsOn(env)) return err(503, 'Online payment is not switched on yet.', { code: 'payments_off' });
+  const b = await req.json().catch(() => null) as any;
+  const orderId = String(b?.razorpay_order_id || ''), paymentId = String(b?.razorpay_payment_id || ''), sig = String(b?.razorpay_signature || '');
+  if (!ORDER_RE.test(orderId) || !PAY_RE.test(paymentId) || !SIG_RE.test(sig)) return err(400, 'Payment details are incomplete.');
+  if (!sameHex(await hmacHex(env.RAZORPAY_KEY_SECRET!, `${orderId}|${paymentId}`), sig)) return err(400, 'Payment could not be verified.', { code: 'bad_signature' });
+  const order = await orderBy(env, `provider_order_id=eq.${orderId}&invitation_id=eq.${inv.id}`);
+  if (!order) return err(404, 'Payment not found for this invitation.');
+  if (order.status === 'paid') return json({ ok: true, mode: order.mode, published: order.mode === 'live' });
+  const state = await confirmWithRazorpay(env, order, paymentId);
+  if (state === 'captured') {
+    const m = await markPaid(env, order, paymentId, onPaid);
+    if (!m.ok) return err(500, 'Your payment was received. We are finishing up — please refresh in a minute.', { code: 'record_failed' });
+    return json({ ok: true, mode: order.mode, published: order.mode === 'live' });
+  }
+  if (state === 'pending') return json({ ok: false, pending: true, error: 'Your payment is still being confirmed by your bank. This page will update when it completes.' }, 202);
+  if (state === 'failed') return err(402, 'The payment did not go through. No money was taken — please try again.', { code: 'failed' });
+  return err(502, 'We could not confirm the payment yet. If money was taken, it will be matched automatically or refunded.', { code: state });
+}
+
+/** POST /api/razorpay/webhook — signed by Razorpay with the webhook secret. */
+export async function razorpayWebhook(env: PayEnv, req: Request, onPaid: (o: OrderRow) => Promise<void>): Promise<Response> {
+  if (req.method !== 'POST') return err(405, 'Method not allowed');
+  if (!paymentsOn(env) || !env.RAZORPAY_WEBHOOK_SECRET) return err(503, 'Not configured');
+  if ((Number(req.headers.get('Content-Length')) || 0) > 256 * 1024) return err(413, 'Too large');
+  const raw = await req.text();
+  const sig = req.headers.get('X-Razorpay-Signature') || '';
+  if (!SIG_RE.test(sig) || !sameHex(await hmacHex(env.RAZORPAY_WEBHOOK_SECRET, raw), sig)) return err(401, 'Bad signature');
+  let ev: any; try { ev = JSON.parse(raw); } catch { return err(400, 'Bad body'); }
+  const p = ev?.payload?.payment?.entity;
+  if (!p || !ORDER_RE.test(p.order_id || '') || !PAY_RE.test(p.id || '')) return json({ ok: true, ignored: true });
+  const order = await orderBy(env, `provider_order_id=eq.${p.order_id}`);
+  if (!order) return json({ ok: true, ignored: true });   // not ours (e.g. another integration on the same account)
+  if (ev.event === 'payment.captured' || ev.event === 'order.paid') {
+    if (order.status === 'paid') return json({ ok: true });
+    const state = await confirmWithRazorpay(env, order, p.id);   // never trust the payload alone
+    if (state !== 'captured') return json({ ok: false, state }, 202);
+    const m = await markPaid(env, order, p.id, onPaid);
+    return m.ok ? json({ ok: true }) : err(500, 'Retry');   // non-2xx → Razorpay retries
+  }
+  if (ev.event === 'payment.failed' && order.status === 'created') {
+    await db(env, `/rest/v1/orders?id=eq.${order.id}&status=eq.created`, { method: 'PATCH', body: JSON.stringify({ status: 'failed', failure_reason: String(p.error_description || p.error_code || 'failed').slice(0, 200), updated_at: new Date().toISOString() }) });
+  }
+  return json({ ok: true });
+}

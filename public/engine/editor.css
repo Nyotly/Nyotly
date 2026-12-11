@@ -127,3 +127,5 @@
 .ed-note{padding:12px 14px;border-radius:12px;background:#F7F1E7;font-size:.92rem;line-height:1.55;margin-bottom:14px}
 .ed-field input[type=date],.ed-field input[type=time]{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;text-align:left}
 .ed-field input::-webkit-date-and-time-value{text-align:left}
+.ed-paymsg{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#F4EEF1;font-size:.92rem;line-height:1.5}.ed-paymsg.good{background:#E8F3EA;color:#1F5A2E}.ed-paymsg.bad{background:#FBEAEA;color:#8A1F1F}
+.ed-pay{flex:1 1 100%}

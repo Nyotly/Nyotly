@@ -326,20 +326,77 @@ function renderPanel() {
 }
 
 /* ───────── publish (payment) ───────── */
+// With Razorpay switched on (Worker secrets), the owner pays here; the server verifies the payment with Razorpay
+// and publishes. Practice keys (test mode) never publish. Without keys, the email-to-publish path remains.
 const SUPPORT = 'support@nyotly.com';
+let rzpLoad = null;
+const loadRazorpay = () => rzpLoad ||= new Promise((ok, no) => {
+  if (globalThis.Razorpay) return ok();
+  const s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js'; s.async = true;
+  s.onload = () => ok(); s.onerror = () => { rzpLoad = null; no(new Error('The payment window could not load. Please check your connection and try again.')); };
+  document.head.append(s);
+});
+
+function emailPublish(subjectNote = '') {
+  const subject = `Publish my invitation (${S.slug})`;
+  const body = `Hello NYOTLY,\n\nI would like to publish my invitation.\nDesign: ${S.config.name}\nInvitation: ${S.guestUrl}${subjectNote}\n\nThank you.`;
+  return h('a', { class: 'ed-btn' + (S.payments ? ' ed-btn-quiet' : ''), href: `mailto:${SUPPORT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` }, S.payments ? 'Need help? Email us' : 'Email us to publish');
+}
+
+async function payNow(dlg, btn, msg) {
+  const say = (t, kind = '') => { msg.textContent = t; msg.className = 'ed-paymsg' + (kind ? ' ' + kind : ''); msg.hidden = !t; };
+  btn.disabled = true; const label = btn.textContent; btn.textContent = 'Opening secure payment…'; say('');
+  const done = () => { btn.disabled = false; btn.textContent = label; };
+  try {
+    await loadRazorpay();
+    const r = await api('/checkout', { method: 'POST' });
+    const o = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(o.error || 'Could not start the payment. Please try again.');
+    globalThis.nyTrack?.('checkout_start', { d: S.config?.id, price: S.price || 0, step: 'razorpay' });
+    const rz = new globalThis.Razorpay({
+      key: o.keyId, order_id: o.orderId, amount: o.amount, currency: o.currency, name: o.name, description: o.description,
+      image: `${location.origin}/icon-192.png`, theme: { color: '#650D25' }, notes: { invitation: S.slug },
+      modal: { ondismiss: () => { done(); say('Payment window closed. Nothing was charged — you can try again any time.'); } },
+      handler: async (res) => {
+        btn.textContent = 'Confirming your payment…'; say('Please keep this page open for a moment.');
+        try {
+          const v = await api('/checkout/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(res) });
+          const j = await v.json().catch(() => ({}));
+          if (v.status === 202 && j.pending) { done(); say(j.error, 'bad'); return; }
+          if (!v.ok || !j.ok) throw new Error(j.error || 'We could not confirm the payment yet. If money was taken, it will be matched automatically or refunded.');
+          if (j.published) {
+            say('Payment received — your invitation is now live for guests! 🎉', 'good');
+            btn.textContent = 'Published'; toast('Published! Share your guest link.', 'good');
+            setTimeout(() => location.reload(), 1800);
+          } else {
+            done(); say('Practice payment successful (test mode). In test mode nothing is charged and the invitation stays a private draft.', 'good');
+          }
+        } catch (e) { done(); say(e.message, 'bad'); }
+      },
+    });
+    rz.on('payment.failed', (e) => say(`The payment did not go through${e?.error?.description ? ` (${e.error.description})` : ''}. No money was taken — please try again.`, 'bad'));
+    rz.open();
+  } catch (e) { done(); say(e.message, 'bad'); }
+}
+
 function openPublish() {
   if (isDirty()) { toast('Please save your changes first.', 'bad'); return; }
   globalThis.nyTrack?.('checkout_start', { d: S.config?.id, price: S.price || 0 });
-  const subject = `Publish my invitation (${S.slug})`;
-  const body = `Hello NYOTLY,\n\nI would like to publish my invitation.\nDesign: ${S.config.name}\nInvitation: ${S.guestUrl}\n\nThank you.`;
+  const msg = h('p', { class: 'ed-paymsg', role: 'status', 'aria-live': 'polite', hidden: true });
+  const payBtn = S.payments ? h('button', { type: 'button', class: 'ed-btn ed-pay', onclick: () => payNow(dlg, payBtn, msg) }, S.price ? `Pay ₹${S.price} & publish` : 'Pay & publish') : null;
   const dlg = h('dialog', { class: 'ed-dialog', 'aria-label': 'Publish your invitation' },
     h('h2', { class: 'ed-h2', text: 'Publish & share' }),
     S.price ? h('p', { class: 'ed-price' }, h('b', { text: `₹${S.price}` }), ' one-time · inclusive of applicable taxes') : null,
     h('ul', { class: 'ed-list' }, h('li', { text: 'Your guest link goes live — share it on WhatsApp and anywhere else.' }), h('li', { text: 'Keep editing any time; guests see changes after you save.' }), h('li', { text: 'RSVPs, music, maps and countdowns all switch on for guests.' })),
-    h('div', { class: 'ed-note' }, h('b', { text: 'Online payment is opening very soon. ' }), 'To publish today, email us your invitation link — we’ll send a secure payment request and activate your invitation within a few hours. Never share your private editing link with anyone, including us.'),
+    S.payments
+      ? h('div', { class: 'ed-note' }, S.payments === 'test' ? h('b', { text: 'Test mode — practice payments only. ' }) : h('b', { text: 'Secure payment by Razorpay. ' }),
+          S.payments === 'test' ? 'Use Razorpay test details; no money moves and the invitation is not published.' : 'UPI, cards, net banking and wallets. Your invitation goes live as soon as the payment is confirmed.')
+      : h('div', { class: 'ed-note' }, h('b', { text: 'Online payment is opening very soon. ' }), 'To publish today, email us your invitation link — we’ll send a secure payment request and activate your invitation within a few hours. Never share your private editing link with anyone, including us.'),
+    msg,
     h('div', { class: 'ed-row' },
-      h('a', { class: 'ed-btn', href: `mailto:${SUPPORT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` }, 'Email us to publish'),
-      h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => copy(S.guestUrl, 'Invitation link copied — paste it in your email.') }, 'Copy invitation link'),
+      payBtn,
+      emailPublish(),
+      S.payments ? null : h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => copy(S.guestUrl, 'Invitation link copied — paste it in your email.') }, 'Copy invitation link'),
       h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => dlg.close() }, 'Close')));
   dlg.addEventListener('close', () => dlg.remove());
   document.body.append(dlg); dlg.showModal();
@@ -425,7 +482,7 @@ async function main() {
   const config = getTemplate(d.templateId);
   if (!config) return fatal('Design unavailable', 'Please contact NYOTLY support.');
   const base = validateContent(config.schema, d.content || {}).value;
-  S = { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, paid: d.paymentStatus !== 'unpaid', price: d.price, isDemo: d.isDemo, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
+  S = { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, paid: d.paymentStatus !== 'unpaid', price: d.price, payments: d.payments || null, isDemo: d.isDemo, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
         touched: new Set(), showAllErrors: false, saving: false, backupKey: `nyotly-draft-${d.slug}` };
 
   S.rev = d.draftRev || 0;
