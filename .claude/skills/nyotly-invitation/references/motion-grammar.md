@@ -38,7 +38,13 @@ Motion should feel like handling a precious object: weight, paper, light. It is 
 - `prefers-reduced-motion: reduce`: openings open instantly, ambient loops stop, scroll scenes show their final state, meaning stays (no information only in motion).
 - `public/motion` levels: `full` / `lite` (Save-Data, low-end: fewer particles, no blur) / `off`.
 
-## The GSAP decision (pending the owner)
-GSAP 3.15.1 and ScrollTrigger are project dependencies, but **guest invitation pages don't load them today**; openings use CSS keyframes and the Web Animations API. Loading GSAP on guest pages costs about 25–40 KB gzip. It makes ritual sequencing, SVG line drawing and SplitText name reveals much better.
-- Until the owner approves, keep invitation motion in CSS/WAAPI.
-- After approval, bundle it through esbuild (`src/client/`) and load it only on guest pages that use it.
+## GSAP on guest pages (approved by the owner, 18 Dec 2026)
+- `src/client/invite-motion.js` (bundled to `/js/dist/invite-motion.js`, ~47 KB gzip incl. GSAP core and ScrollTrigger, shared and cached) loads **in the background** after the invitation renders.
+- It never loads for reduced motion, `?still` or `?open`. Story layouts keep their own GSAP (`story.js`).
+- It provides:
+  - `gatefoldRitual`: the gatefold opening as one timeline;
+  - `prepNames` / `namesArrival`: names written in letter by letter after any opening, with the text restored afterwards;
+  - `coverDepth`: scroll depth for layered covers, through the CSS `translate` property, so design animations stay intact.
+- Openings receive `motion()` (the module, or null). **Always keep the CSS path working**: if the module isn't loaded yet, the CSS version runs.
+- New rituals: add a `…Ritual(overlay, { onDone })` export and call it the same way. Use transform and opacity only, `force3D: false` on clipped or filtered pieces, and add `.gx` to the overlay to switch off competing CSS transitions.
+- Door, flaps, glitter and envelope openings still run on CSS. Upgrade them one at a time, with frame-by-frame screenshots.

@@ -25,7 +25,7 @@ function petals(srcs, count = 18) {
  *                   decor: [{ src, cls }], prompt }
  */
 export function mountGatefold(opts) {
-  const { config, music } = opts;
+  const { config, music, motion } = opts;   // motion(): the GSAP module once loaded, else null (CSS version runs)
   const o = config.opening;
   const img = (src, cls = '') => h('img', { class: cls, src, alt: '', decoding: 'async', fetchpriority: 'high', draggable: 'false' });
   const seal = h('button', { type: 'button', class: 'gf-seal', 'aria-label': 'Break the seal to open the invitation' },
@@ -54,11 +54,18 @@ export function mountGatefold(opts) {
     let started = false;
     const set = s => overlay.classList.add('s-' + s);
     const at = (ms, fn) => setTimeout(fn, ms);
-    const finish = fast => { set('done'); document.documentElement.classList.remove('env-lock'); at(fast ? 250 : 1100, () => { overlay.remove(); resolve(); }); };
+    let tl = null, closed = false;
+    const finish = fast => {
+      if (closed) return; closed = true;
+      tl?.kill();
+      set('done'); document.documentElement.classList.remove('env-lock'); at(fast ? 250 : (tl ? 0 : 1100), () => { overlay.remove(); resolve(); });
+    };
     const open = () => {
       if (started) return; started = true;
       music?.start();                                   // same user gesture
       if (reduce()) return finish(true);
+      const m = motion?.();
+      if (m?.gatefoldRitual) { tl = m.gatefoldRitual(overlay, { onPetals: () => petals(o.petals), onDone: () => finish(false) }); return; }
       set('press');                                     // 1 · seal pressed, prompt and controls fade
       at(380, () => set('crack'));                      // 2 · seal cracks in two, light escapes through the seam
       at(900, () => set('open'));                       // 3 · the doors swing open on their outer hinges; decor steps aside

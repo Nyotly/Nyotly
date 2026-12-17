@@ -60,7 +60,7 @@ NYOTLY (nyotly.com) sells interactive invitation websites for Indian celebration
 4. **Opening.**
    - Reuse an opening module with new art where possible.
    - A new opening must follow the contract in `references/engine-map.md`: skip button, Escape key, reduced motion, music starts on the same tap, names never shown before opening.
-5. **Motion.** Follow `references/motion-grammar.md`. For timelines and scroll work load the **gsap-*** skills. Note that the guest pages do not load GSAP today (see the GSAP decision in that file). Use the **threejs-*** skills for 3D, with at most one 3D scene.
+5. **Motion.** Follow `references/motion-grammar.md`. For timelines and scroll work load the **gsap-*** skills. GSAP is approved on guest pages through `src/client/invite-motion.js` (see that file for how openings use it). Use the **threejs-*** skills for 3D, with at most one 3D scene.
 6. **Design review.** Run **impeccable** `critique` on the cover, the opening and one inner section. Then `polish` and `adapt` for phones. Brand fonts and the brand palette are allow-listed in `.impeccable/config.json`; the owner's taste wins over generic rules.
 7. **Verify.** Work through `references/release-checklist.md`:
    - screenshots at 360/375/390/430/768/1280/1440;

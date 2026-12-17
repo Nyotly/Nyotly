@@ -794,3 +794,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sec-decor{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
 .sec-decor img{position:absolute;display:block;max-width:none;user-select:none}
 .sec.has-decor{position:relative;isolation:isolate}
+
+/* GSAP motion layer (src/client/invite-motion.js): GSAP alone drives these while .gx is set; names split for their arrival */
+.env.gf.gx :is(.gf-whole,.gf-half,.gf-door,.gf-decor img,.gf-light,.gf-flash,.gf-prompt,.gf-ctrls,.gf-card){transition:none}
+.env.gf.gx.s-done{transition:none}
+.cover-names .nm-word{display:inline-block;white-space:nowrap}
+.cover-names .nm-ch{display:inline-block}
+/* the seal art carries a faint square wash (alpha 5–40) that shows once the halves separate: keep only the round seal */
+.env.gf.gx .gf-half img{-webkit-mask-image:radial-gradient(closest-side,#000 97%,transparent);mask-image:radial-gradient(closest-side,#000 97%,transparent)}

@@ -95,8 +95,21 @@ async function main() {
     document.documentElement.classList.add('story-js');
     import('/js/dist/story.js').then(m => m.playStory(view.el, config)).catch(() => document.documentElement.classList.remove('story-js'));
   }
+  // GSAP motion layer (owner-approved): loads in the background; never for reduced motion, ?open screenshots or ?still
+  // thumbnails, and not for story layouts (they run their own GSAP scenes). If it fails, the CSS versions run.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let motionMod = null, namesHeld = false, openingDone = skipEnvelope;
+  if (!reduced && !still) import('/js/dist/invite-motion.js').then(m => {
+    motionMod = m;
+    if (config.layout !== 'story') {
+      if (!openingDone) namesHeld = m.prepNames(view.el);
+      m.coverDepth(view.el);
+    }
+  }).catch(() => {});
   const opening = { door: mountDoor, glitter: mountGlitter, envelope: mountEnvelope, flaps: mountFlaps, gatefold: mountGatefold }[config.opening?.type || 'envelope'] || mountEnvelope;
-  if (!skipEnvelope) await opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '' });
+  if (!skipEnvelope) await opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '', motion: () => motionMod });
+  openingDone = true;
+  if (namesHeld) motionMod.namesArrival(view.el);
   document.dispatchEvent(new CustomEvent('nyotly:opened'));
   if (!still) mountMusicControls(music);
   // when shown inside the NYOTLY homepage demo, the page can pause the music when the visitor scrolls away
