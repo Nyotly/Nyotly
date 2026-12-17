@@ -344,6 +344,8 @@ function emailPublish(subjectNote = '') {
 }
 
 async function payNow(dlg, btn, msg) {
+  // Our <dialog> sits in the browser's top layer, above everything — it must close before Razorpay's window opens,
+  // so from then on messages appear as toasts.
   const say = (t, kind = '') => { msg.textContent = t; msg.className = 'ed-paymsg' + (kind ? ' ' + kind : ''); msg.hidden = !t; };
   btn.disabled = true; const label = btn.textContent; btn.textContent = 'Opening secure payment…'; say('');
   const done = () => { btn.disabled = false; btn.textContent = label; };
@@ -356,25 +358,21 @@ async function payNow(dlg, btn, msg) {
     const rz = new globalThis.Razorpay({
       key: o.keyId, order_id: o.orderId, amount: o.amount, currency: o.currency, name: o.name, description: o.description,
       image: `${location.origin}/icon-192.png`, theme: { color: '#650D25' }, notes: { invitation: S.slug },
-      modal: { ondismiss: () => { done(); say('Payment window closed. Nothing was charged — you can try again any time.'); } },
+      modal: { ondismiss: () => toast('Payment window closed. Nothing was charged — tap Publish to try again.') },
       handler: async (res) => {
-        btn.textContent = 'Confirming your payment…'; say('Please keep this page open for a moment.');
+        toast('Confirming your payment… please keep this page open.');
         try {
           const v = await api('/checkout/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(res) });
           const j = await v.json().catch(() => ({}));
-          if (v.status === 202 && j.pending) { done(); say(j.error, 'bad'); return; }
+          if (v.status === 202 && j.pending) { toast(j.error, 'bad'); return; }
           if (!v.ok || !j.ok) throw new Error(j.error || 'We could not confirm the payment yet. If money was taken, it will be matched automatically or refunded.');
-          if (j.published) {
-            say('Payment received — your invitation is now live for guests! 🎉', 'good');
-            btn.textContent = 'Published'; toast('Published! Share your guest link.', 'good');
-            setTimeout(() => location.reload(), 1800);
-          } else {
-            done(); say('Practice payment successful (test mode). In test mode nothing is charged and the invitation stays a private draft.', 'good');
-          }
-        } catch (e) { done(); say(e.message, 'bad'); }
+          if (j.published) { toast('Payment received — your invitation is now live for guests! 🎉', 'good'); setTimeout(() => location.reload(), 2200); }
+          else toast('Practice payment successful (test mode). Nothing was charged and the invitation stays a private draft.', 'good');
+        } catch (e) { toast(e.message, 'bad'); }
       },
     });
-    rz.on('payment.failed', (e) => say(`The payment did not go through${e?.error?.description ? ` (${e.error.description})` : ''}. No money was taken — please try again.`, 'bad'));
+    rz.on('payment.failed', (e) => toast(`The payment did not go through${e?.error?.description ? ` (${e.error.description})` : ''}. No money was taken — please try again.`, 'bad'));
+    dlg.close();
     rz.open();
   } catch (e) { done(); say(e.message, 'bad'); }
 }
