@@ -1,0 +1,33 @@
+{
+  "telemetry": false,
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-17T23:10:56.309Z",
+        "reason": "NYOTLY brand display font (docs/BRAND.md)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "manrope",
+        "createdAt": "2026-12-17T23:10:56.317Z",
+        "reason": "NYOTLY brand or approved invitation font"
+      },
+      {
+        "rule": "overused-font",
+        "value": "cormorant garamond",
+        "createdAt": "2026-12-17T23:10:56.326Z",
+        "reason": "NYOTLY brand or approved invitation font"
+      },
+      {
+        "rule": "overused-font",
+        "value": "playfair display",
+        "createdAt": "2026-12-17T23:10:56.334Z",
+        "reason": "NYOTLY brand or approved invitation font"
+      }
+    ]
+  }
+}
