@@ -39,6 +39,12 @@ Going live means replacing the test pair with the live pair, then adding a webho
 - `orders` is readable by admins (RLS `is_admin()`) and written only by the Worker.
 - `mark_order_paid()` can be run only with the server key.
 
+## Status (17 Dec 2026)
+- **Live keys saved** as Cloudflare Worker secrets (`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`). The live site reports payments mode `live`.
+- A live ₹499 Razorpay order was created for a private test draft (no charge), and the payment window opens on a phone.
+- `RAZORPAY_WEBHOOK_SECRET` and the Razorpay webhook are **not set yet**. Until then the webhook answers 503; payments still work through the in-page verification.
+- Fixed: the Publish dialog now closes before Razorpay opens. A modal `<dialog>` sits in the browser's top layer and covered the payment window.
+
 ## Tests (11 Dec 2026)
 - **Logic, Razorpay simulated:** 13 checks passed:
   - forged signature rejected;
