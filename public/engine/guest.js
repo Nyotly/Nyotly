@@ -9,6 +9,7 @@ import { mountDoor } from './openings/door.js';
 import { mountGlitter } from './openings/glitter.js';
 import { mountFlaps } from './openings/flaps.js';
 import { mountGatefold } from './openings/gatefold.js';
+import { mountHeirloom } from './openings/heirloom.js';
 import { eventInstant } from './schema.js';
 import { createMusic, mountMusicControls } from './music.js';
 
@@ -102,12 +103,12 @@ async function main() {
   if (!reduced && !still) import('/js/dist/invite-motion.js').then(m => {
     motionMod = m;
     if (config.layout !== 'story') {
-      if (!openingDone) namesHeld = m.prepNames(view.el);
+      if (!openingDone && config.opening?.type !== 'heirloom') namesHeld = m.prepNames(view.el);   // Heirloom writes the names on its own card
       m.coverDepth(view.el);
     }
   }).catch(() => {});
-  const opening = { door: mountDoor, glitter: mountGlitter, envelope: mountEnvelope, flaps: mountFlaps, gatefold: mountGatefold }[config.opening?.type || 'envelope'] || mountEnvelope;
-  if (!skipEnvelope) await opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '', motion: () => motionMod });
+  const opening = { door: mountDoor, glitter: mountGlitter, envelope: mountEnvelope, flaps: mountFlaps, gatefold: mountGatefold, heirloom: mountHeirloom }[config.opening?.type || 'envelope'] || mountEnvelope;
+  if (!skipEnvelope) await opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '', content, motion: () => motionMod });
   openingDone = true;
   if (namesHeld) motionMod.namesArrival(view.el);
   document.dispatchEvent(new CustomEvent('nyotly:opened'));

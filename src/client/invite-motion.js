@@ -4,9 +4,11 @@
 //   · gatefoldRitual — the seal → doors → light → arrival sequence as one timeline (press, release, reveal, arrival)
 //   · prepNames / namesArrival — the hosts' names write themselves in, letter by letter, after the opening
 //   · coverDepth — layered cover artwork moves at different speeds while the cover scrolls away
+//   · heirloomRitual / heirloomDepart — the Heirloom folded-paper opening (src/client/heirloom-ritual.js)
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
+export { heirloomRitual, heirloomDepart } from './heirloom-ritual.js';
 
 const q = (root, sel) => [...root.querySelectorAll(sel)];
 

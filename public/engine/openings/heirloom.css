@@ -1,0 +1,156 @@
+/* NYOTLY Invitation Engine — "Heirloom" opening (openings/heirloom.js).
+   A tall ivory keepsake card wrapped by an arched top cap and two asymmetric wings (the left one bends in two
+   hinged segments), tied with a silk cord under a wax seal. Every panel is a real 3D plane (CSS transforms);
+   GSAP drives them as one timeline (src/client/heirloom-ritual.js) and the classes below are the CSS fallback.
+   Without artwork (config.opening.art empty) it renders as the grey paper prototype. Only transform and opacity move. */
+
+.hl{--paper:#F4F2ED;--edge:#A8A298;--ink:#34322E;--muted:#6F6A61;--accent:#8E8678;--line:#A49C8E;
+  --seal-a:#77736C;--seal-b:#4F4C47;--seal-ink:#EEEBE5;--studio-a:#F2F0EC;--studio-b:#E2DFD9;--studio-c:#C9C5BE;
+  --wl:#D7D2CA;--wr:#CBC6BD;--cap:#D2CDC4;--back:#E6E2DB;--vellum:rgba(250,249,246,.62);
+  --serif:'Cormorant Garamond','Cormorant',Georgia,'Times New Roman',serif;--deva:'Tiro Devanagari Hindi','Noto Serif Devanagari',serif;
+  --w:min(80vw,360px,calc((100svh - 200px) * .6));--h:calc(var(--w) * 5 / 3);color:var(--ink)}
+.env.hl{background:radial-gradient(120% 85% at 50% 40%,var(--studio-a) 0%,var(--studio-b) 58%,var(--studio-c) 100%);
+  color:var(--ink);cursor:default;transition:opacity .7s ease}
+.hl :is(.hl-stage,.hl-tilt,.hl-obj,.hl-pan,.hl-seg,.hl-face,.hl-card,.hl-cast,.hl-vel,.hl-cord,.hl-seal,.hl-shadow,.hl-glint,.hl-spill){position:absolute}
+.hl-stage{inset:0;perspective:1500px;perspective-origin:50% 40%;z-index:1}
+.hl-tilt{left:50%;top:calc(50% - 16px);width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.hl-obj{inset:0;transform-style:preserve-3d}
+.hl-shadow{left:-7%;right:-7%;top:3%;bottom:-6%;background:radial-gradient(closest-side,rgba(40,36,30,.3),rgba(40,36,30,.12) 62%,transparent);transform:translateZ(-2px)}
+
+/* the card: live text over paper */
+.hl-card{inset:0;background:var(--paper);transform-origin:50% 50%}
+.hl-frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hl-frame path{fill:none;stroke:var(--line);stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-dasharray:1 1;stroke-dashoffset:1}
+.hl-frame path+path{stroke-width:.6;opacity:.7}
+.hl-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:calc(var(--h) * .2) 10% calc(var(--h) * .07);gap:calc(var(--h) * .012);font-family:var(--serif)}
+.hl-t{opacity:0;margin:0}
+.hl-bless{font:500 calc(var(--w) * .043)/1.3 var(--deva);color:var(--accent);letter-spacing:.02em}
+.hl-head{font:italic 400 calc(var(--w) * .052)/1.25 var(--serif);color:var(--muted)}
+.hl-names{display:flex;flex-direction:column;align-items:center;margin:calc(var(--h) * .012) 0;opacity:1;
+  font:500 calc(var(--w) * .13 * var(--nf,1))/1.02 var(--serif);color:var(--ink);letter-spacing:.01em}
+.hl-names [data-nm]{display:block;opacity:0;overflow-wrap:anywhere}
+.hl-names .hl-conn{display:block;font:italic 400 calc(var(--w) * .056)/1.6 var(--serif);color:var(--accent);opacity:0}
+.hl-names .nm-word{display:inline-block;white-space:nowrap}.hl-names .nm-ch{display:inline-block}
+.hl-date{font:600 calc(var(--w) * .043)/1.3 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.hl-place{font:400 calc(var(--w) * .047)/1.35 var(--serif);color:var(--muted)}
+.hl-fam{font:italic 400 calc(var(--w) * .041)/1.35 var(--serif);color:var(--muted);max-width:30ch}
+.hl-lbl{position:absolute;left:0;right:0;bottom:7%;text-align:center;font:600 10px/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(52,50,46,.42);pointer-events:none}
+.hl-art .hl-lbl{display:none}
+
+/* panels: each is a hinged 3D group with a front face, a back face and a darker edge between them (paper thickness) */
+.hl-pan,.hl-seg{transform-style:preserve-3d}
+.hl-face{inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background-size:cover;background-position:center}
+.hl-face.f{transform:translateZ(.8px)}
+.hl-face.b{transform:rotateY(180deg) translateZ(.8px);background-color:var(--back);
+  background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.6px),radial-gradient(rgba(120,112,100,.18) 1px,transparent 1.6px);background-size:14px 14px,14px 14px;background-position:0 0,1px 1px}
+.hl-cap .hl-face.b{transform:rotateX(180deg) translateZ(.8px)}
+.hl-face.e{background:var(--edge);backface-visibility:visible;-webkit-backface-visibility:visible;transform:none}
+.hl-sh{position:absolute;inset:0;background:linear-gradient(100deg,rgba(30,27,22,.55),rgba(30,27,22,.3));opacity:0;pointer-events:none}
+
+.hl-cap{left:0;top:0;width:100%;height:34%;transform-origin:50% 0;transform:translateZ(5px)}
+.hl-cap .f{background-color:var(--cap)}
+.hl-wl{left:0;top:6%;width:66%;height:94%;transform-origin:0 50%;transform:translateZ(4px)}
+.hl-wl>.hl-seg{left:0;top:0;width:55%;height:100%;transform-origin:0 50%}
+.hl-wl .hl-seg .hl-seg{left:100%;top:0;height:100%;width:81.818%;transform-origin:0 50%}
+.hl-wl .f{background-color:var(--wl)}
+.hl-wr{left:36%;top:6%;width:64%;height:94%;transform-origin:100% 50%;transform:translateZ(2px)}
+.hl-wr .f{background-color:var(--wr)}
+.hl-vel{background:var(--vellum);background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.0) 0 9px,rgba(150,142,130,.09) 9px 10px);
+  box-shadow:inset 0 0 0 1px rgba(140,132,120,.18)}
+.hl-vl{left:0;top:6%;width:62%;height:94%;transform-origin:0 50%;transform:translateZ(3px)}
+.hl-vr{left:40%;top:6%;width:60%;height:94%;transform-origin:100% 50%;transform:translateZ(1px)}
+.hl-lite .hl-vel{display:none}
+.hl-cast{top:6%;bottom:0;opacity:0;transform:translateZ(.5px);pointer-events:none}
+.hl-cast-l{left:0;width:72%;background:linear-gradient(90deg,rgba(35,31,25,.42),rgba(35,31,25,.14) 55%,transparent)}
+.hl-cast-r{right:0;width:70%;background:linear-gradient(270deg,rgba(35,31,25,.42),rgba(35,31,25,.14) 55%,transparent)}
+.hl-spill{left:0;right:0;top:0;height:46%;opacity:0;transform:translateZ(.6px);pointer-events:none;
+  background:radial-gradient(70% 90% at 50% 0%,rgba(255,252,243,.95),rgba(255,252,243,0) 70%)}
+
+/* silk cord across the waist, in two halves, with a tassel */
+.hl-cord{top:calc(58% - var(--h) * .008);height:calc(var(--h) * .016);transform:translateZ(7px);border-radius:3px;
+  background:linear-gradient(180deg,#9C968C,#6E6A63 45%,#8E897F 55%,#5E5A54)}
+.hl-cord-l{left:-3%;width:53%}.hl-cord-r{left:50%;width:53%}
+.hl-tassel{position:absolute;left:14%;top:50%;width:2px;height:calc(var(--h) * .11);background:#6E6A63;transform-origin:50% 0;animation:hl-sway 5.2s ease-in-out infinite}
+.hl-tassel::after{content:"";position:absolute;left:-5px;bottom:-14px;width:12px;height:18px;border-radius:40% 40% 45% 45%;background:linear-gradient(180deg,#7A756D,#55524C)}
+
+/* the seal: a real button; pressed, lifted, then it becomes the crest above the names */
+.hl-seal{left:50%;top:58%;width:calc(var(--w) * .27);aspect-ratio:1;margin:calc(var(--w) * -.135) 0 0 calc(var(--w) * -.135);
+  padding:0;border:0;background:none;cursor:pointer;transform:translateZ(12px);border-radius:50%;-webkit-tap-highlight-color:transparent}
+.hl-seal::before{content:"";position:absolute;inset:6% 4% -8% 8%;border-radius:50%;background:radial-gradient(closest-side,rgba(30,27,22,.42),transparent);transform:translateZ(-4px)}
+.hl-seal-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:47% 53% 50% 50% / 52% 48% 52% 48%;
+  background:radial-gradient(circle at 34% 30%,var(--seal-a),var(--seal-b) 72%);box-shadow:inset 0 0 0 calc(var(--w) * .014) rgba(255,255,255,.08),inset 0 -3px 6px rgba(0,0,0,.25);
+  animation:hl-breathe 4.6s ease-in-out infinite;background-size:cover}
+.hl-seal-face::after{content:"";position:absolute;inset:13%;border-radius:50%;border:1px solid rgba(255,255,255,.22)}
+.hl-ini{font:500 calc(var(--w) * .074)/1 var(--serif);color:var(--seal-ink);letter-spacing:.04em;text-shadow:0 1px 0 rgba(0,0,0,.35),0 -1px 0 rgba(255,255,255,.18);white-space:nowrap}
+.hl-ini i{font-style:normal;opacity:.6;margin:0 .12em;font-size:.7em;vertical-align:.12em}
+.hl-seal:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.hl-glint{inset:0;overflow:hidden;transform:translateZ(9px);pointer-events:none;opacity:.55}
+.hl-glint::before{content:"";position:absolute;top:-10%;bottom:-10%;width:34%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  animation:hl-glint 7.4s ease-in-out 1.6s infinite}
+
+.hl-prompt{z-index:3;left:0;right:0;bottom:max(26px,calc(env(safe-area-inset-bottom) + 20px));margin:0;text-align:center;
+  font:italic 400 1.15rem/1.3 var(--serif);color:var(--muted);opacity:0;animation:hl-in .5s ease 1.2s forwards}
+.hl-ctrls{z-index:4;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}
+.hl-ctrl{pointer-events:auto;min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(52,50,46,.18);
+  background:rgba(255,255,255,.55);color:var(--ink);font:600 .82rem/1 system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hl-ctrl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hl-cta{z-index:3;left:0;right:0;bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;visibility:hidden}
+.hl-go{min-height:46px;padding:0 24px;border-radius:999px;border:1px solid rgba(52,50,46,.28);background:var(--ink);color:var(--paper);font:600 .9rem/1 system-ui,sans-serif;letter-spacing:.02em;cursor:pointer}
+.hl-go:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.hl-cue{width:1px;height:18px;background:var(--muted);opacity:.6;animation:hl-cue 1.8s ease-in-out infinite}
+
+@keyframes hl-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+@keyframes hl-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes hl-glint{0%{transform:translateX(0)}22%,100%{transform:translateX(420%)}}
+@keyframes hl-in{to{opacity:1}}
+@keyframes hl-cue{0%,100%{transform:translateY(0) scaleY(.6)}50%{transform:translateY(6px) scaleY(1)}}
+
+/* once started, ambient life stops; GSAP (.gx) owns every moving part */
+.hl.s-press :is(.hl-seal-face,.hl-tassel,.hl-prompt),.hl.s-press .hl-glint::before{animation:none}
+.hl.s-press .hl-glint,.hl.s-press .hl-prompt{opacity:0;transition:opacity .3s}
+.hl.gx *{transition:none!important}
+
+/* ---- CSS fallback: the same ritual as classes, when the GSAP layer is not loaded ---- */
+.hl:not(.gx) :is(.hl-seal,.hl-cord,.hl-cap,.hl-pan,.hl-seg,.hl-vel,.hl-card,.hl-cast,.hl-spill){transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .6s ease}
+.hl:not(.gx) .hl-frame path{transition:stroke-dashoffset 1s cubic-bezier(.16,1,.3,1)}
+.hl:not(.gx) :is(.hl-t,.hl-names [data-nm],.hl-conn){transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.16,1,.3,1) var(--d,0s);transform:translateY(14px)}
+.hl:not(.gx) .hl-cta{transition:opacity .4s ease,visibility 0s}
+.hl.s-press .hl-seal{transform:translateZ(12px) scale(.96);transition-duration:.16s}
+.hl.s-lift .hl-seal{transform:translateZ(40px) scale(1.06);transition-duration:.4s}
+.hl.s-lift .hl-cord-l{transform:translate3d(calc(var(--w) * -.4),calc(var(--h) * .07),7px) rotate(-9deg);opacity:0}
+.hl.s-lift .hl-cord-r{transform:translate3d(calc(var(--w) * .4),calc(var(--h) * .08),7px) rotate(8deg);opacity:0}
+.hl.s-open .hl-cap{transform:translateZ(5px) rotateX(168deg);transition-duration:1s}
+.hl.s-open .hl-wl{transform:translateZ(4px) rotateY(-158deg);transition-duration:1.1s;transition-delay:.35s}
+.hl.s-open .hl-vl{transform:translateZ(3px) rotateY(-150deg);transition-duration:1.1s;transition-delay:.47s}
+.hl.s-open .hl-wr{transform:translateZ(2px) rotateY(156deg);transition-duration:1.1s;transition-delay:.55s}
+.hl.s-open .hl-vr{transform:translateZ(1px) rotateY(148deg);transition-duration:1.1s;transition-delay:.67s}
+.hl.s-open .hl-spill{opacity:.6}
+.hl.s-rise .hl-card{transform:translateZ(40px)}
+.hl.s-rise .hl-seal{transform:translate3d(0,calc(var(--h) * -.46),46px) scale(.6)}
+.hl.s-rise :is(.hl-pan,.hl-vel){opacity:.55}
+.hl.s-rise .hl-spill{opacity:0}
+.hl.s-rise .hl-frame path{stroke-dashoffset:0}
+.hl.s-text :is(.hl-t,.hl-names [data-nm],.hl-conn){opacity:1;transform:none}
+.hl.s-cta .hl-cta{opacity:1;visibility:visible}
+.hl.s-done{opacity:0;pointer-events:none}
+
+/* reduced motion: nothing folds — the opened card fades in with its text */
+@media (prefers-reduced-motion:reduce){
+  .hl *,.hl *::before,.hl *::after{animation:none!important}
+  .hl .hl-prompt{opacity:1}
+  .hl:not(.gx) :is(.hl-seal,.hl-cord,.hl-cap,.hl-pan,.hl-seg,.hl-vel,.hl-card,.hl-cast,.hl-spill,.hl-t,.hl-names [data-nm],.hl-conn){transition:opacity .5s ease!important}
+  .hl:not(.gx) :is(.hl-t,.hl-names [data-nm],.hl-conn){transform:none}
+  .hl.s-calm :is(.hl-cap,.hl-pan,.hl-vel,.hl-cord,.hl-seal,.hl-prompt,.hl-glint){opacity:0}
+  .hl.s-calm2 .hl-seal{transform:translate3d(0,calc(var(--h) * -.46),12px) scale(.6);opacity:1}
+  .hl.s-calm2 .hl-frame path{stroke-dashoffset:0;transition:none}
+}
+@media (min-width:900px){.hl{--w:min(340px,calc((100svh - 200px) * .6))}}
+
+/* the same card standing still (the design's cover shares this layout, so the opening ends without a cut) */
+.hl.hl-still .hl-card{transform:translateZ(38px)}
+.hl.hl-still :is(.hl-t,.hl-names [data-nm],.hl-conn){opacity:1;transform:none}
+.hl-still .hl-frame path{stroke-dashoffset:0}
+.hl.hl-still .hl-seal{transform:translate3d(0,calc(var(--h) * -.46),44px) scale(.6);cursor:default;pointer-events:none}
+.hl-still .hl-seal-face{animation:none}
