@@ -12,7 +12,11 @@ import royalMirror from './royal-mirror-garden-wedding-001/config.js';
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
+/** Temporary site-wide price (₹) set by the owner on 17 Dec 2026 — every design, every order. null = each design's own price. */
+export const PRICE_OVERRIDE = 9;
+
 function withEngineFeatures(config) {
+  if (PRICE_OVERRIDE != null && config.catalogue) config.catalogue = { ...config.catalogue, price: PRICE_OVERRIDE };
   if (!config.schema.sections.some(s => s.key === 'music')) config.schema.sections.push(musicSection());
   config.music = { volume: .35, fadeInMs: 2500, ...(config.music || {}) };
   return config;
