@@ -630,21 +630,31 @@ document.querySelectorAll('[data-tiles]').forEach(box => {
   IO(screen, v => { if (!v && frame) try { frame.contentWindow.postMessage('nyotly:pause', location.origin); } catch {} }, { threshold: 0 });
 })();
 
-/* 06 · The Blueprint — gold line draws with scroll; steps reveal; typed editor; split-flap link */
+/* 06 · How it works — a three-step stepper: tabs on top, one step on stage at a time, revealed through
+   venetian blinds; the typed editor and split-flap link replay each time their step comes on. */
 (() => {
   const sec = document.querySelector('.bp-sec'); if (!sec) return;
-  const ink = sec.querySelector('.bp-ink'), L = ink.getTotalLength ? ink.getTotalLength() : 400;
-  ink.style.strokeDasharray = `${L}`; ink.style.strokeDashoffset = reduceMotion.matches ? '0' : `${L}`;
-  if (!reduceMotion.matches) {
-    let raf = 0; const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
-      const r = sec.querySelector('.bp').getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .7 - r.top) / r.height));
-      ink.style.strokeDashoffset = String(L * (1 - p)); }); };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  }
-  sec.querySelectorAll('.bp-step').forEach(st => IO(st, v => { if (!v || st.classList.contains('is-in')) return; st.classList.add('is-in');
-    if (st.dataset.step === '2') { const t = st.querySelector('.ed-m-type'), full = t.dataset.type; if (reduceMotion.matches) { t.textContent = full; return; } let i = 0; const tick = () => { t.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(tick, 70); }; setTimeout(tick, 500); }
+  const steps = [...sec.querySelectorAll('.bp-step')], list = sec.querySelector('.bp-steps');
+  list.id = 'bp-stage';
+  const tabs = steps.map((st, k) => { st.id = `bp-p${k}`; st.setAttribute('role', 'tabpanel'); st.setAttribute('aria-labelledby', `bp-t${k}`);
+    return h('button', { type: 'button', role: 'tab', id: `bp-t${k}`, class: 'bp-tab', 'aria-controls': `bp-p${k}`, onclick: () => { stop(); on(k); } },
+      h('span', { class: 'bp-tn', text: String(k + 1).padStart(2, '0') }), h('span', { text: st.querySelector('h3').textContent })); });
+  const bar = h('div', { class: 'bp-tabs', role: 'tablist', 'aria-label': 'Steps' }, ...tabs, h('span', { class: 'bp-mark', 'aria-hidden': 'true' }));
+  list.before(bar);
+  let cur = -1, timer = null, touched = false, vis = false;
+  const mark = () => { const t = tabs[cur]; bar.querySelector('.bp-mark').style.cssText = `width:${t.offsetWidth}px;transform:translateX(${t.offsetLeft}px)`; };
+  function on(k) {
+    if (k === cur) return; cur = k;
+    steps.forEach((st, i) => { const a = i === k; st.classList.toggle('is-on', a); st.classList.remove('is-in'); st.hidden = !a; tabs[i].setAttribute('aria-selected', String(a)); tabs[i].tabIndex = a ? 0 : -1; });
+    const st = steps[k]; void st.offsetWidth; st.classList.add('is-in'); mark();
+    if (st.dataset.step === '2') { const t = st.querySelector('.ed-m-type'), full = t.dataset.type; t.textContent = ''; if (reduceMotion.matches) { t.textContent = full; } else { let i = 0; const tick = () => { if (cur !== k) return; t.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(tick, 70); }; setTimeout(tick, 500); } }
     if (st.dataset.step === '3') Motion.flap(document.getElementById('bp-flap'), 'AMIT-WEDS-JANAKI');
-  }, { threshold: .35 }));
+  }
+  const stop = () => { touched = true; clearInterval(timer); };
+  bar.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); stop(); on((cur + d + 3) % 3); tabs[cur].focus(); });
+  on(0);
+  IO(sec, v => { vis = v; if (v && !timer && !touched && !reduceMotion.matches) timer = setInterval(() => { if (vis && !document.hidden) on((cur + 1) % steps.length); }, 5200); }, { threshold: .4 });
+  addEventListener('resize', mark, { passive: true });
   const copy = document.getElementById('bp-copy');
   copy?.addEventListener('click', async () => { const url = `${location.origin}/i/amit-weds-janaki`; try { await navigator.clipboard.writeText(url); copy.textContent = 'Copied ✓ — paste it anywhere'; } catch { copy.textContent = url; } setTimeout(() => { copy.textContent = 'Copy the demo link'; }, 3000); });
 })();
@@ -661,13 +671,12 @@ document.querySelectorAll('[data-tiles]').forEach(box => {
     const r = box.getBoundingClientRect(); H = r.height;
     svg.setAttribute('viewBox', `0 0 ${r.width} ${H}`);
     pts = items.map(li => { const b = li.querySelector('.kv-bead').getBoundingClientRect(); return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top]; });
-    const end = box.querySelector('.kv-tassel').getBoundingClientRect();
-    const last = [end.left + end.width / 2 - r.left, end.top - r.top + 4];
-    const all = [[pts[0][0], 0], ...pts, last];
-    const sway = Math.min(46, r.width * .09);
+    const all = [[0, pts[0][1] - 18], ...pts];
+    const sway = Math.min(18, r.width * .04);
     let d = `M${all[0][0]},${all[0][1]}`;
-    for (let k = 1; k < all.length; k++) { const [x0, y0] = all[k - 1], [x1, y1] = all[k], my = (y1 - y0) / 2, s = (k % 2 ? 1 : -1) * sway;
-      d += ` C${x0 + s},${y0 + my} ${x1 + s},${y1 - my} ${x1},${y1}`; }
+    for (let k = 1; k < all.length; k++) { const [x0, y0] = all[k - 1], [x1, y1] = all[k], dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, s = (k % 2 ? 1 : -1) * sway;
+      const vert = Math.abs(dy) > Math.abs(dx), out = vert ? (x0 > r.width / 2 ? 1 : -1) * Math.min(90, r.width * .17) : 0;   // row turns bulge outward like a loop of thread
+      d += ` C${x0 + dx / 3 + nx * s + out},${y0 + dy / 3 + ny * s} ${x0 + 2 * dx / 3 + nx * s + out},${y0 + 2 * dy / 3 + ny * s} ${x1},${y1}`; }
     Object.values(P).forEach(p => p.setAttribute('d', d));
     len = P.rv.getTotalLength(); P.rv.style.strokeDasharray = `${len} ${len}`;
     // where along the thread each bead sits (fraction of length)
@@ -680,7 +689,7 @@ document.querySelectorAll('[data-tiles]').forEach(box => {
     raf = 0;
     if (reduceMotion.matches) { P.rv.style.strokeDashoffset = 0; items.forEach(li => li.classList.add('is-tied')); box.classList.add('is-done'); return; }
     const r = box.getBoundingClientRect(), line = innerHeight * .72;
-    const p = Math.max(0, Math.min(1, (line - r.top) / r.height));
+    const p = Math.max(0, Math.min(1, (line - r.top) / (r.height + innerHeight * .25)));
     P.rv.style.strokeDashoffset = String(len * (1 - p));
     items.forEach(li => li.classList.toggle('is-tied', p >= +li.dataset.at - .004));
     box.classList.toggle('is-done', p > .985);
@@ -699,13 +708,33 @@ document.querySelectorAll('[data-tiles]').forEach(box => {
   IO(document.querySelector('.an-sec'), v => v && document.querySelector('.an-sec').classList.add('is-in'), { threshold: .2 });
 })();
 
-/* 08 · FAQ — one open at a time; gold indicator glides to the open question */
+/* 08 · FAQ — "The Notepad": one answer at a time on a ring-bound notepad; choosing a question
+   tears the old page up over the rings (top-hinged flip, used nowhere else). Content comes from the
+   hidden <details> list, which also matches the FAQ structured data. */
 (() => {
-  const list = document.getElementById('fq-list'); if (!list) return;
-  const ind = list.querySelector('.fq-ind'), items = [...list.querySelectorAll('.fq')];
-  const place = () => { const o = items.find(d => d.open); if (!o) { ind.style.opacity = '0'; return; } ind.style.opacity = '1'; ind.style.transform = `translateY(${o.offsetTop}px)`; ind.style.height = `${o.offsetHeight}px`; };
-  items.forEach(d => d.addEventListener('toggle', () => { if (d.open) items.forEach(x => { if (x !== d) x.open = false; }); requestAnimationFrame(place); }));
-  addEventListener('resize', place, { passive: true }); place();
+  const np = document.getElementById('np'); if (!np) return;
+  const qa = [...np.querySelectorAll('#fq-list .fq')].map(d => ({ q: d.querySelector('.fq-q').textContent, a: d.querySelector('.fq-a').innerHTML }));
+  const page = document.getElementById('np-page'), stack = document.getElementById('np-stack'), chips = [...np.querySelectorAll('.np-chip')];
+  let cur = -1;
+  const fill = (el, i) => { el.querySelector('.np-no').textContent = `Question ${String(i + 1).padStart(2, '0')} of ${qa.length}`; el.querySelector('.np-q').textContent = qa[i].q; el.querySelector('.np-a').innerHTML = qa[i].a; };
+  function show(i) {
+    if (i === cur || !qa[i]) return;
+    if (cur >= 0 && !reduceMotion.matches) {
+      const leaf = page.cloneNode(true); leaf.removeAttribute('id'); leaf.removeAttribute('aria-live'); leaf.removeAttribute('role'); leaf.setAttribute('aria-hidden', 'true'); leaf.classList.add('np-leaf');
+      stack.append(leaf);
+      leaf.animate([{ transform: 'perspective(900px) rotateX(0deg)', opacity: 1 }, { transform: 'perspective(900px) rotateX(-70deg)', opacity: 1, offset: .55 }, { transform: 'perspective(900px) rotateX(-105deg) translateY(-6px)', opacity: 0 }],
+        { duration: 650, easing: 'cubic-bezier(.45,0,.3,1)' }).onfinish = () => leaf.remove();
+    }
+    cur = i; fill(page, i);
+    chips.forEach((c, k) => { c.setAttribute('aria-selected', k === i ? 'true' : 'false'); c.tabIndex = k === i ? 0 : -1; });
+    page.setAttribute('aria-labelledby', chips[i].id);
+  }
+  chips.forEach((c, k) => c.addEventListener('click', () => { show(k); c.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); }));
+  np.querySelector('.np-chips').addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const k = (cur + d + qa.length) % qa.length; show(k); chips[k].focus(); });
+  // swipe the page up/left for the next question
+  let sx = null; stack.addEventListener('pointerdown', e => { sx = [e.clientX, e.clientY]; });
+  stack.addEventListener('pointerup', e => { if (!sx) return; const dx = e.clientX - sx[0], dy = e.clientY - sx[1]; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show((cur + (dx < 0 ? 1 : -1) + qa.length) % qa.length); });
+  show(0);
 })();
 
 /* 09 · The Seal — the seal stamps down with a burst of gold when the scene comes into view */
