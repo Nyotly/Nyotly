@@ -197,6 +197,11 @@ function openingPreloads(templateId: string): string {
   const o = c.opening || {};
   const imgs: string[] = o.type === 'door' ? [o.frame, o.left, o.right].filter((n: unknown) => typeof n === 'string' && /^[a-z0-9-]+$/.test(n)).map(img) : [];
   if (o.type === 'flaps' || o.type === 'gatefold') imgs.push(...(o.type === 'flaps' ? [o.base, o.top, o.bottom, o.left, o.right, o.seal] : [o.inside, o.left, o.right, o.seal]).filter((u: unknown) => typeof u === 'string' && /^\/library\/[a-z0-9\/.-]+$/.test(u)).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+  if (o.type === 'heirloom') {   // the closed keepsake card: paper, cap, wings and seal, plus the opening's own stylesheet
+    const a = o.art || {};
+    imgs.push(...[a.paper, a.cap, a.left, a.right, a.seal].filter((u: unknown) => typeof u === 'string' && /^\/img\/[a-z0-9\/.-]+$/.test(u)).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/heirloom.css">');
+  }
   const css = c.theme?.stylesheet ? `<link rel="preload" as="style" href="${c.theme.stylesheet}">` : '';
   return css + imgs.join('');
 }

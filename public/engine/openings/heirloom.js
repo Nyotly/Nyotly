@@ -41,7 +41,7 @@ const VL = [[0, 0], [80, 0], [100, 100], [0, 100]];
 export function initials(content) {
   const mono = String(content?.closing?.monogram || '').trim();
   if (mono) return mono.replace(/\s*&\s*/g, ' & ').slice(0, 8);
-  const first = s => [...String(s || '').trim()][0] || '';
+  const first = s => (String(s || '').match(/[\p{L}\p{N}]/u) || [''])[0];   // skips brackets, quotes and titles' dots
   const c = content?.cover || {};
   return [first(c.partnerA), first(c.partnerB)].filter(Boolean).join(' & ').toUpperCase();
 }
@@ -58,16 +58,17 @@ function time12(t) {
  */
 export function heirloomCard({ content = {}, dateText = '', art = {} } = {}) {
   const c = content.cover || {}, inv = content.invite || {};
+  const blessing = inv.show !== false ? inv.blessing : '';   // the blessing belongs to the invitation section; hidden with it
   // the card's words: all live text from the content, revealed only after opening
   const nameLen = Math.max([...(c.partnerA || '')].length, [...(c.partnerB || '')].length);
   const nf = nameLen > 9 ? Math.max(.58, Math.pow(9 / nameLen, .85)) : 1;   // long names step down
   const names = h('h2', { class: 'hl-names', style: `--nf:${f2(nf)}`, tabindex: '-1' },
-    h('span', { 'data-nm': '', lang: /[\u0900-\u097F]/.test(c.partnerA || '') ? 'hi' : null }, c.partnerA || ''),
-    h('span', { class: 'hl-conn' }, inv.connector || 'weds'),
-    h('span', { 'data-nm': '', lang: /[\u0900-\u097F]/.test(c.partnerB || '') ? 'hi' : null }, c.partnerB || ''));
+    h('span', { 'data-nm': 'a', lang: /[\u0900-\u097F]/.test(c.partnerA || '') ? 'hi' : null }, c.partnerA || ''),
+    c.partnerB ? h('span', { class: 'hl-conn' }, inv.connector || 'weds') : null,
+    c.partnerB ? h('span', { 'data-nm': 'b', lang: /[\u0900-\u097F]/.test(c.partnerB) ? 'hi' : null }, c.partnerB) : null);
   const place = [time12(c.time), c.city].filter(Boolean).join(' · ');
   const text = h('div', { class: 'hl-text' },
-    inv.blessing ? h('p', { class: 'hl-t hl-bless', lang: /[\u0900-\u097F]/.test(inv.blessing) ? 'hi' : null }, inv.blessing) : null,
+    blessing ? h('p', { class: 'hl-t hl-bless', lang: /[\u0900-\u097F]/.test(blessing) ? 'hi' : null }, blessing) : null,
     c.heading ? h('p', { class: 'hl-t hl-head' }, c.heading) : null,
     names,
     dateText ? h('p', { class: 'hl-t hl-date' }, dateText) : null,
@@ -100,6 +101,28 @@ export function heirloomSeal(content, art = {}) {
       ...ini.split(' & ').flatMap((s, i) => i ? [h('i', {}, '&'), s] : [s]))));
   if (art.seal) seal.firstChild.style.backgroundImage = `url("${art.seal}")`;
   return seal;
+}
+
+/** The same seal as a crest on the invitation's cover (not a button). */
+export function heirloomCrest(content, art = {}) {
+  const ini = initials(content);
+  const crest = h('div', { class: 'hl-crest', 'aria-hidden': 'true' }, h('span', { class: 'hl-crest-ini' },
+    ...ini.split(' & ').flatMap((s, i) => i ? [h('i', {}, '&'), s] : [s])));
+  if (art.seal) crest.style.backgroundImage = `url("${art.seal}")`;
+  return crest;
+}
+
+/**
+ * Dresses the standard cover of a design that uses the Heirloom opening: the wax-seal crest with live initials sits on
+ * the card's arch (the paper, frame and corner sprays come from the design's theme.css). Does nothing for other openings,
+ * so the guest page and the editor's previews can call it for every design.
+ */
+export function dressHeirloomCover(root, config, content) {
+  if (config?.opening?.type !== 'heirloom') return;
+  const inner = root?.querySelector('.sec-cover .cover-inner');
+  if (!inner) return;
+  inner.querySelector('.hl-crest')?.remove();
+  inner.prepend(heirloomCrest(content, config.opening.art || {}));
 }
 
 /** a hinged panel: front (art or grey), edge (thickness) and back (embossed), each clipped to the same outline */
