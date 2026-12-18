@@ -78,33 +78,35 @@
   </div>
 </section>
 
-<!-- 05 · Feature panel (four reasons) -->
-<section class="fx-sec" aria-label="What every NYOTLY invitation includes">
+<!-- 05 · Four features, each a tiny live demo with its own effect (kolam line-draw · mini player · photo shuffle · slide-to-RSVP).
+     Tiles rise in with a clip-path curtain; demos run only while on screen (home.js toggles .is-live). -->
+<section class="ft-sec" aria-label="What every NYOTLY invitation includes">
   <div class="wrap">
-    <div class="fx" id="fx">
-      <span class="fx-shimmer" aria-hidden="true"></span>
-      <img class="fx-leaf fx-leaf-l" src="/img/home/corner.svg" alt="" width="180" height="140" loading="lazy" aria-hidden="true">
-      <img class="fx-leaf fx-leaf-r" src="/img/home/corner.svg" alt="" width="180" height="140" loading="lazy" aria-hidden="true">
-      <ul class="fx-list">
-      <li class="fx-col" style="--i:0"><a class="fx-item" href="/i/amit-weds-janaki">
-        <span class="fx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 9.5h14v10h-14z"/><path d="M3.5 9.5l7 5.2 7-5.2"/><path d="M8.6 3.6l3.8 2.4-3.8 2.4z" fill="currentColor" stroke="none"/><path d="M19 3l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8zM21 9.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" fill="currentColor" stroke="none"/></svg></span>
-        <span class="fx-t">Beautiful Animations</span></a></li>
-      <li class="fx-col" style="--i:1"><a class="fx-item" href="/i/amit-weds-janaki">
-        <span class="fx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 17V5.5l9-2v11.5"/><circle cx="7.5" cy="17" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15" r="2.5" fill="currentColor"/><path d="M2.5 10v4M4.5 8.5v7M21.5 9v3" opacity=".45"/></svg></span>
-        <span class="fx-t">Personalised Music</span></a></li>
-      <li class="fx-col" style="--i:2"><a class="fx-item" href="/i/amit-weds-janaki?open">
-        <span class="fx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="15" height="12" rx="1.5"/><path d="M6 3.5h14.5v12" opacity=".6"/><path d="M3.5 15.5l4.5-4.5 4 4 2.5-2.5 4 4"/><circle cx="14" cy="9.5" r="1.4" fill="currentColor"/></svg></span>
-        <span class="fx-t">Photo Galleries</span></a></li>
-      <li class="fx-col" style="--i:3"><a class="fx-item" href="/i/amit-weds-janaki?open#rsvp">
-        <span class="fx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8.5 14.5l2.5 2.5 4.8-4.8"/></svg></span>
-        <span class="fx-t">Easy RSVP</span></a></li>
-      </ul>
-      <svg class="fx-waves" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#C99A48" stroke-opacity=".28"><path d="M0 60 C200 20 380 85 560 62 M640 62 C820 85 1000 20 1200 60"/><path d="M0 63 C200 24 380 83 560 64 M640 64 C820 83 1000 24 1200 63"/><path d="M0 66 C200 28 380 81 560 66 M640 66 C820 81 1000 28 1200 66"/><path d="M0 69 C200 32 380 79 560 68 M640 68 C820 79 1000 32 1200 69"/><path d="M0 72 C200 36 380 77 560 70 M640 70 C820 77 1000 36 1200 72"/><path d="M0 75 C200 40 380 75 560 72 M640 72 C820 75 1000 40 1200 75"/><path d="M0 78 C200 44 380 73 560 74 M640 74 C820 73 1000 44 1200 78"/></g></svg>
-      <span class="fx-seal" aria-hidden="true">
-        <svg class="fx-ribbon" viewBox="0 0 320 60"><defs><linearGradient id="fxr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9C2A45"/><stop offset="1" stop-color="#5C0A20"/></linearGradient></defs><path d="M0 34 C50 8 90 46 130 30 L150 24 L170 24 L190 30 C230 46 270 8 320 34 L314 42 C268 20 232 58 186 40 L160 34 L134 40 C88 58 52 20 6 42Z" fill="url(#fxr)"/></svg>
-        <img src="/seal.webp" alt="" width="240" height="240" loading="lazy">
-      </span>
-    </div>
+    <ul class="ft" id="ft">
+      <li class="ft-tile" style="--i:0"><a class="ft-link" href="/i/amit-weds-janaki">
+        <span class="ft-stage ft-kolam" aria-hidden="true"><svg viewBox="0 0 120 100"><g class="kl"><path pathLength="1" style="--d:0.00s" transform="rotate(0 60 50)" d="M60 46C49 36 49 19 60 13C71 19 71 36 60 46Z"/><path pathLength="1" style="--d:0.18s" transform="rotate(90 60 50)" d="M60 46C49 36 49 19 60 13C71 19 71 36 60 46Z"/><path pathLength="1" style="--d:0.36s" transform="rotate(180 60 50)" d="M60 46C49 36 49 19 60 13C71 19 71 36 60 46Z"/><path pathLength="1" style="--d:0.54s" transform="rotate(270 60 50)" d="M60 46C49 36 49 19 60 13C71 19 71 36 60 46Z"/><path pathLength="1" style="--d:1.2s" d="M60 12a38 38 0 1 0 .01 0Z"/><path pathLength="1" style="--d:0.80s" d="M38 22a6 6 0 1 0 .01 0Z"/><path pathLength="1" style="--d:0.94s" d="M82 22a6 6 0 1 0 .01 0Z"/><path pathLength="1" style="--d:1.08s" d="M82 66a6 6 0 1 0 .01 0Z"/><path pathLength="1" style="--d:1.22s" d="M38 66a6 6 0 1 0 .01 0Z"/></g><g class="kds"><circle class="kd" style="--d:1.50s" cx="60" cy="50" r="2"/><circle class="kd" style="--d:1.57s" cx="46" cy="50" r="2"/><circle class="kd" style="--d:1.64s" cx="74" cy="50" r="2"/><circle class="kd" style="--d:1.71s" cx="60" cy="36" r="2"/><circle class="kd" style="--d:1.78s" cx="60" cy="64" r="2"/><circle class="kd" style="--d:1.85s" cx="30" cy="50" r="2"/><circle class="kd" style="--d:1.92s" cx="90" cy="50" r="2"/><circle class="kd" style="--d:1.99s" cx="60" cy="20" r="2"/><circle class="kd" style="--d:2.06s" cx="60" cy="80" r="2"/></g></svg></span>
+        <span class="ft-name">Beautiful Animations</span><span class="ft-sub">An opening ritual in every design</span></a></li>
+      <li class="ft-tile" style="--i:1"><a class="ft-link" href="/i/amit-weds-janaki">
+        <span class="ft-stage ft-music" aria-hidden="true">
+          <span class="mu-top"><span class="mu-art"><svg viewBox="0 0 24 24"><path d="M10 17V5.5l9-2v11.5"/><circle cx="7.5" cy="17" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span><span class="mu-t"><b>Your song</b><small>plays as it opens</small></span></span>
+          <span class="mu-eq"><i style="--t:0.9s;--h:0.5"></i><i style="--t:0.7s;--h:0.8"></i><i style="--t:1.1s;--h:0.6"></i><i style="--t:0.6s;--h:1"></i><i style="--t:0.95s;--h:0.7"></i><i style="--t:0.75s;--h:0.9"></i><i style="--t:1.2s;--h:0.55"></i><i style="--t:0.65s;--h:0.85"></i><i style="--t:1s;--h:0.65"></i><i style="--t:0.8s;--h:0.95"></i><i style="--t:1.05s;--h:0.6"></i></span>
+          <span class="mu-bar"><i></i></span>
+        </span>
+        <span class="ft-name">Personalised Music</span><span class="ft-sub">Your chosen song, on tap</span></a></li>
+      <li class="ft-tile" style="--i:2"><a class="ft-link" href="/i/amit-weds-janaki?open">
+        <span class="ft-stage ft-deck" aria-hidden="true">
+          <img src="/img/designs/mithila-wedding-400.webp" alt="" width="400" height="500" loading="lazy" decoding="async" style="--o:0s">
+          <img src="/img/designs/diya-aarti-400.webp" alt="" width="400" height="500" loading="lazy" decoding="async" style="--o:-2.4s">
+          <img src="/img/designs/moon-cradle-400.webp" alt="" width="400" height="500" loading="lazy" decoding="async" style="--o:-4.8s">
+        </span>
+        <span class="ft-name">Photo Galleries</span><span class="ft-sub">Your favourite moments, shared</span></a></li>
+      <li class="ft-tile" style="--i:3"><a class="ft-link" href="/i/amit-weds-janaki?open#rsvp">
+        <span class="ft-stage ft-rsvp" aria-hidden="true">
+          <span class="rs-q">Will you join us?</span>
+          <span class="rs-track"><span class="rs-fill"></span><span class="rs-lbl">Slide to RSVP</span><span class="rs-ok"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-8.5"/></svg>Attending</span><span class="rs-knob"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></span>
+        </span>
+        <span class="ft-name">Easy RSVP</span><span class="ft-sub">Guests reply in one tap</span></a></li>
+    </ul>
   </div>
 </section>
 

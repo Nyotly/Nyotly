@@ -217,12 +217,11 @@ if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});
   document.addEventListener('visibilitychange', run);
 })();
 
-/* ── Feature panel: reveal, icon glow, border shimmer when it enters the viewport ── */
+/* ── Four features: tiles rise in once; their demos run only while on screen ── */
 (() => {
-  const fx = document.getElementById('fx'); if (!fx) return;
-  if (reduceMotion.matches || !('IntersectionObserver' in window)) { fx.classList.add('is-in'); return; }
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) fx.classList.add('is-in'); fx.classList.toggle('is-off', !e.isIntersecting); }, { threshold: .25 });
-  io.observe(fx);
+  const ft = document.getElementById('ft'); if (!ft) return;
+  if (reduceMotion.matches || !('IntersectionObserver' in window)) { ft.classList.add('is-in'); return; }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) ft.classList.add('is-in'); ft.classList.toggle('is-live', e.isIntersecting); }, { threshold: .2 }).observe(ft);
 })();
 
 /* ── Floating Invitation Gallery (occasions) ──
