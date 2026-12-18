@@ -2235,3 +2235,12 @@ section[hidden]{display:none!important}
   .hp-phone,.hp-halo,.ch-typing i{animation:none}
   .hp-title,.hp-text,.hp-ctas{animation:none}
 }
+
+/* Ribbons in midnight aubergine + champagne gold (matches the bottom menu) */
+.announce,.announce-static{background:radial-gradient(80% 220% at 50% -60%,rgba(228,201,142,.14),transparent 60%),linear-gradient(180deg,#2B1C33,#1C1222);color:var(--champ)}
+.announce::after{opacity:.55}
+.hdr4-ribbon{background:radial-gradient(70% 240% at 50% -80%,rgba(228,201,142,.18),transparent 60%),linear-gradient(180deg,#2B1C33,#1C1222);
+  box-shadow:inset 0 1px 0 rgba(228,201,142,.45),inset 0 -1px 0 rgba(228,201,142,.45)}
+.rb-ask{color:var(--champ)}.rb-ask svg{fill:var(--champ)}
+.rb-sep{background:rgba(228,201,142,.45)}
+.rb-go{color:#FFF7EA}
