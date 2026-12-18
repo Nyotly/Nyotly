@@ -78,9 +78,26 @@ if (srch && srchBtn) {
 const page = document.body.dataset.page;
 const bnKey = { home: 'home', invitations: 'explore', design: 'explore', create: 'create', finder: 'finder', hub: 'hub' }[page];
 if (bnKey) document.querySelector(`.bnav [data-bn="${bnKey}"]`)?.setAttribute('aria-current', 'page');
-{ // the gold highlight sits under the current item (and glides there when the page loads)
+{ // Bottom menu: a gold coin rests in a notch above the current page; on arrival it rolls in from the page you came from
   const bn = document.querySelector('.bnav'), items = bn ? [...bn.querySelectorAll('a')] : [], i = items.findIndex(a => a.hasAttribute('aria-current'));
-  if (bn && i >= 0) { bn.style.setProperty('--i', String(i)); bn.classList.add('has-cur'); }
+  if (bn && i >= 0 && matchMedia('(max-width:860px)').matches) {
+    const coin = document.createElement('span'); coin.className = 'bn-coin'; coin.setAttribute('aria-hidden', 'true');
+    coin.append(items[i].querySelector('.ico').cloneNode(true)); bn.append(coin); bn.classList.add('has-coin');
+    let prev = -1; try { prev = +(sessionStorage.getItem('bn-i') ?? -1); sessionStorage.setItem('bn-i', String(i)); } catch {}
+    const xOf = k => { const r = items[k].getBoundingClientRect(), b = bn.getBoundingClientRect(); return r.left - b.left + r.width / 2; };
+    const place = (k, anim) => { const x = xOf(k); bn.style.setProperty('--bx', x + 'px'); coin.style.transform = `translateX(${x}px)`; };
+    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prev >= 0 && prev !== i && prev < items.length && !rm) {
+      const x0 = xOf(prev), x1 = xOf(i), turns = (x1 - x0) / (Math.PI * 48) * 360;
+      bn.style.setProperty('--bx', x0 + 'px'); coin.style.transform = `translateX(${x0}px)`;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        bn.classList.add('is-rolling'); bn.style.setProperty('--bx', x1 + 'px');
+        coin.animate([{ transform: `translateX(${x0}px) rotate(0deg)` }, { transform: `translateX(${x1}px) rotate(${turns}deg)` }], { duration: 650, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' })
+          .onfinish = () => { coin.style.transform = `translateX(${x1}px)`; coin.getAnimations().forEach(a => a.cancel()); bn.classList.remove('is-rolling'); };
+      }));
+    } else place(i);
+    addEventListener('resize', () => place(i), { passive: true });
+  }
 }
 const navKey = { invitations: 'invitations', design: 'invitations', pricing: 'pricing', hub: 'hub', occasions: 'occasions' }[page];
 if (navKey) document.querySelector(`.hdr-nav [data-nav="${navKey}"]`)?.setAttribute('aria-current', 'page');
