@@ -2768,3 +2768,22 @@ section[hidden]{display:none!important}
 .fin-ctas .fin-btn{min-height:48px}
 @media (prefers-reduced-motion:reduce){.wrap.fin{animation:none}}
 .fin-ctas a.fin-ghost{color:#650D25!important;border-color:rgba(101,13,37,.35)!important;background:#FFFDF8!important}@media (max-width:520px){.fin-sub{display:none}.wrap.fin{padding-top:36px}.fin-ctas{margin-top:16px}}
+/* Finale v3: the NYOTLY wax seal is pressed onto the card; liquid-gold ripples spread from it */
+.fs{position:absolute;left:50%;top:0;width:68px;height:68px;transform:translate(-50%,-52%);z-index:2}
+.fs img{position:relative;z-index:2;width:100%;height:100%;filter:drop-shadow(0 8px 10px rgba(60,8,22,.35));opacity:0;transform:translateY(-34px) scale(1.9) rotate(-24deg)}
+.fs-r{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(183,138,66,.75),inset 0 0 12px rgba(228,201,142,.5);opacity:0;pointer-events:none}
+.fin-sec.is-in .fs img{animation:fs-press .9s cubic-bezier(.5,0,.3,1) .25s forwards}
+.fin-sec.is-in .fs-r{animation:fs-ripple 2.4s cubic-bezier(.15,.6,.3,1) infinite;animation-delay:calc(.9s + var(--n,0) * .35s)}
+.fs-r:nth-child(2){--n:1}.fs-r:nth-child(3){--n:2}
+.fin-sec.is-in .fs-r{animation-iteration-count:1}
+@keyframes fs-press{0%{opacity:0;transform:translateY(-34px) scale(1.9) rotate(-24deg)}55%{opacity:1;transform:translateY(0) scale(.86) rotate(4deg)}75%{transform:scale(1.06) rotate(-1deg)}100%{opacity:1;transform:none}}
+@keyframes fs-ripple{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(7.5)}}
+/* a soft wash of light spreads through the card as the seal lands */
+.wrap.fin::before{content:"";position:absolute;left:50%;top:0;width:140%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,236,190,.7),rgba(255,236,190,0) 60%);opacity:0;z-index:0}
+.fin-sec.is-in .wrap.fin::before{animation:fs-wash 1.6s ease-out .75s forwards}
+@keyframes fs-wash{0%{opacity:.9;transform:translate(-50%,-50%) scale(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+.wrap.fin>*:not(.fs){position:relative;z-index:1}
+.wrap.fin{padding-top:46px}
+@media (max-width:520px){.wrap.fin{padding-top:44px}}
+@media (prefers-reduced-motion:reduce){.fs img{opacity:1;transform:none;animation:none!important}.fs-r,.wrap.fin::before{display:none}}
