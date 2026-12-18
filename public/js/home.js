@@ -651,7 +651,7 @@ document.querySelectorAll('[data-tiles]').forEach(box => {
     if (st.dataset.step === '3') Motion.flap(document.getElementById('bp-flap'), 'AMIT-WEDS-JANAKI');
   }
   const stop = () => { touched = true; clearInterval(timer); };
-  bar.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); stop(); on((cur + d + 3) % 3); tabs[cur].focus(); });
+  bar.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); stop(); on((cur + d + steps.length) % steps.length); tabs[cur].focus(); });
   on(0);
   IO(sec, v => { vis = v; if (v && !timer && !touched && !reduceMotion.matches) timer = setInterval(() => { if (vis && !document.hidden) on((cur + 1) % steps.length); }, 5200); }, { threshold: .4 });
   addEventListener('resize', mark, { passive: true });
