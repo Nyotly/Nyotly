@@ -2846,3 +2846,27 @@ section[hidden]{display:none!important}
 @keyframes od-twinkle{0%,100%{opacity:.5}50%{opacity:.28}}
 @media (prefers-reduced-motion:reduce){.od-stage::after{animation:none!important}}
 .od-copy{margin-top:20px}
+/* Footer v2: compact — occasion pills focus in one by one, taglines pull into focus, one-line info row */
+@media (max-width:640px){.ft3{padding-bottom:14px}}
+.ft3-in{grid-template-columns:1fr!important;gap:14px!important;max-width:860px;margin-inline:auto}
+.ft3-brand{grid-template-columns:1fr auto}
+.ft3-hi,.ft3-tag{filter:blur(6px);opacity:0;transition:filter 1.1s ease,opacity 1.1s ease,letter-spacing 1.4s cubic-bezier(.2,.8,.2,1)}
+.ft3-tag{letter-spacing:.7em}
+.ft3.is-in .ft3-hi{filter:none;opacity:1;transition-delay:.5s}
+.ft3.is-in .ft3-tag{filter:none;opacity:1;letter-spacing:.2em;transition-delay:.7s}
+.ft3-occ{display:flex;flex-wrap:wrap;gap:8px}
+.ft3-occ a{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px 0 6px;border-radius:999px;background:rgba(255,253,248,.75);box-shadow:inset 0 0 0 1px rgba(183,138,66,.45);color:var(--burg);font:600 .82rem/1 var(--sans);text-decoration:none;
+  opacity:0;transform:scale(1.35);filter:blur(4px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.9,.3,1.2),filter .6s ease,background .3s,box-shadow .3s;transition-delay:calc(.9s + var(--i) * .09s)}
+.ft3.is-in .ft3-occ a{opacity:1;transform:none;filter:none}
+.ft3-occ a:hover{background:#FFFDF8;box-shadow:inset 0 0 0 1px var(--gold),0 6px 14px -8px rgba(101,13,37,.4);transition-delay:0s}
+.ft3-occ img{width:26px;height:26px;border-radius:50%;background:#F5EBDA;padding:3px;object-fit:contain}
+.ft3-info{display:flex;flex-wrap:wrap;align-items:center;gap:0}
+.ft3-info a{display:inline-flex;align-items:center;min-height:32px;font-size:.86rem;color:#3B3038;text-decoration:none}
+.ft3-info a+a::before{content:"";width:4px;height:4px;margin:0 10px;transform:rotate(45deg);background:var(--gold)}
+.ft3-info a:hover{color:var(--burg)}
+.ft3-mail{margin:0;font-size:.86rem;color:var(--muted)}
+.ft3-mail a{color:var(--burg);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(183,138,66,.6)}
+.ft3-mail span{margin-left:6px;font-size:.78rem}
+.ft3-legal{padding-top:10px}
+.ft3-copy{margin-top:-10px}
+@media (prefers-reduced-motion:reduce){.ft3-hi,.ft3-tag,.ft3-occ a{filter:none;opacity:1;transform:none;transition:none;letter-spacing:.2em}}
