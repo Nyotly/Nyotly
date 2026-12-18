@@ -2826,3 +2826,7 @@ section[hidden]{display:none!important}
 }
 @media (max-width:640px){.ft3{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.ft3-flap{transition:none;transform:none;opacity:1}}
+/* Finale v4: no box — seal, heading and buttons sit directly on the page */
+.wrap.fin{background:none!important;border:0!important;box-shadow:none!important;animation:none!important;padding:0 16px!important;border-radius:0}
+.fin .fs{position:relative;left:auto;top:auto;transform:none;margin:0 auto 14px;display:block}
+.fin-sec{padding:34px 0 34px}
