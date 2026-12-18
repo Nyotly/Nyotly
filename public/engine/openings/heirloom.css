@@ -7,6 +7,7 @@
 .hl{--paper:#F4F2ED;--edge:#A8A298;--ink:#34322E;--muted:#6F6A61;--accent:#8E8678;--line:#A49C8E;
   --seal-a:#77736C;--seal-b:#4F4C47;--seal-ink:#EEEBE5;--studio-a:#F2F0EC;--studio-b:#E2DFD9;--studio-c:#C9C5BE;
   --wl:#D7D2CA;--wr:#CBC6BD;--cap:#D2CDC4;--back:#E6E2DB;--vellum:rgba(250,249,246,.62);
+  --cord-a:#9C968C;--cord-b:#6E6A63;--cord-c:#8E897F;--cord-d:#5E5A54;
   --serif:'Cormorant Garamond','Cormorant',Georgia,'Times New Roman',serif;--deva:'Tiro Devanagari Hindi','Noto Serif Devanagari',serif;
   --w:min(80vw,360px,calc((100svh - 200px) * .6));--h:calc(var(--w) * 5 / 3);color:var(--ink)}
 .env.hl{background:radial-gradient(120% 85% at 50% 40%,var(--studio-a) 0%,var(--studio-b) 58%,var(--studio-c) 100%);
@@ -70,10 +71,10 @@
 
 /* silk cord across the waist, in two halves, with a tassel */
 .hl-cord{top:calc(58% - var(--h) * .008);height:calc(var(--h) * .016);transform:translateZ(7px);border-radius:3px;
-  background:linear-gradient(180deg,#9C968C,#6E6A63 45%,#8E897F 55%,#5E5A54)}
+  background:linear-gradient(180deg,var(--cord-a),var(--cord-b) 45%,var(--cord-c) 55%,var(--cord-d))}
 .hl-cord-l{left:-3%;width:53%}.hl-cord-r{left:50%;width:53%}
-.hl-tassel{position:absolute;left:14%;top:50%;width:2px;height:calc(var(--h) * .11);background:#6E6A63;transform-origin:50% 0;animation:hl-sway 5.2s ease-in-out infinite}
-.hl-tassel::after{content:"";position:absolute;left:-5px;bottom:-14px;width:12px;height:18px;border-radius:40% 40% 45% 45%;background:linear-gradient(180deg,#7A756D,#55524C)}
+.hl-tassel{position:absolute;left:14%;top:50%;width:2px;height:calc(var(--h) * .11);background:var(--cord-b);transform-origin:50% 0;animation:hl-sway 5.2s ease-in-out infinite}
+.hl-tassel::after{content:"";position:absolute;left:-5px;bottom:-14px;width:12px;height:18px;border-radius:40% 40% 45% 45%;background:linear-gradient(180deg,var(--cord-c),var(--cord-d))}
 
 /* the seal: a real button; pressed, lifted, then it becomes the crest above the names */
 .hl-seal{left:50%;top:58%;width:calc(var(--w) * .27);aspect-ratio:1;margin:calc(var(--w) * -.135) 0 0 calc(var(--w) * -.135);
@@ -154,3 +155,33 @@
 .hl-still .hl-frame path{stroke-dashoffset:0}
 .hl.hl-still .hl-seal{transform:translate3d(0,calc(var(--h) * -.46),44px) scale(.6);cursor:default;pointer-events:none}
 .hl-still .hl-seal-face{animation:none}
+
+/* ---- with artwork (Heirloom Collection art set): ivory paper, sage and champagne gold ---- */
+.hl.hl-art,.hl-still.hl-art{--paper:#F8F1E4;--edge:#D8C7A6;--ink:#3A3327;--muted:#6E624F;--accent:#A07E45;--line:#C2A470;
+  --studio-a:#FCF8F0;--studio-b:#F1E7D5;--studio-c:#DCCBAA;--back:#F4EBDB;--vellum:rgba(253,250,242,.58);
+  --cord-a:#F1E4C8;--cord-b:#CDB385;--cord-c:#E4D1A8;--cord-d:#B59766}
+.hl-art .hl-face.f{background-size:cover;background-position:center}
+.hl-art .hl-cap .hl-face.f{background-position:50% 100%}
+.hl-art .hl-wr .hl-face.f{background-position:100% 50%}
+.hl-art .hl-face.b{background-color:var(--back);background-image:radial-gradient(rgba(255,255,255,.6) 1px,transparent 1.6px),radial-gradient(rgba(150,122,80,.16) 1px,transparent 1.6px),var(--paper-img,none);
+  background-size:14px 14px,14px 14px,cover}
+.hl-art .hl-sh{background:linear-gradient(100deg,rgba(70,52,25,.5),rgba(70,52,25,.26))}
+.hl-art .hl-vel{background-image:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 9px,rgba(176,150,105,.08) 9px 10px);box-shadow:inset 0 0 0 1px rgba(176,150,105,.22)}
+.hl-card-art{background-size:cover;background-position:center}
+.hl-card-art .hl-text{padding-top:calc(var(--h) * .22);padding-bottom:calc(var(--h) * .12)}
+.hl-corner{position:absolute;pointer-events:none;background:center/contain no-repeat}
+.hl-corner-t{left:-1%;top:3.5%;width:38%;aspect-ratio:640/611}
+.hl-corner-b{right:-2%;bottom:-1%;width:36%;aspect-ratio:640/686}
+/* the gold seal is a picture; the initials are live text pressed into it */
+.hl-art .hl-seal-face{background:center/contain no-repeat;box-shadow:none;border-radius:0}
+.hl-art .hl-seal-face::after{display:none}
+.hl-art .hl-ini{color:rgba(122,90,42,.9);text-shadow:0 1px 0 rgba(255,246,222,.75),0 -1px 0 rgba(92,64,24,.35)}
+.hl-art .hl-seal:focus-visible{outline-color:var(--accent)}
+.hl-art .hl-go{background:#4A3F2E;border-color:rgba(74,63,46,.3)}
+/* florets drift down once the card rises */
+.hl-petals{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.hl-petals i{position:absolute;top:-8%;left:var(--x);width:var(--s);aspect-ratio:1;background:center/contain no-repeat;opacity:0}
+.hl.s-petals .hl-petals i{animation:hl-fall var(--t) cubic-bezier(.33,.05,.6,1) var(--dl) 1 both}
+@keyframes hl-fall{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--r0))}
+  12%{opacity:.95}50%{transform:translate3d(calc(var(--dx) * -.4),55vh,0) rotate(calc((var(--r0) + var(--r1)) / 2))}
+  88%{opacity:.85}100%{opacity:0;transform:translate3d(var(--dx),112vh,0) rotate(var(--r1))}}

@@ -7,7 +7,9 @@
 // dissolves it into the invitation. Music starts in the same tap. Skip · Escape · reduced motion (the opened card fades
 // in; nothing folds) · lite mode on Save-Data or low-end phones (no vellum).
 // GSAP drives it as one timeline when the motion layer is loaded (heirloomRitual); otherwise the CSS version runs.
-// Without artwork (config.opening.art) it renders as the grey paper prototype with each panel labelled.
+// Without artwork (config.opening.art) it renders as the grey paper prototype with each panel labelled. With it: painted
+// panels, an ivory paper card with two corner sprays, a gold wax seal pressed with live initials, and florets that drift
+// down once the card rises.
 // Every word is live text from the invitation's content; the artwork never carries text. Full names appear only after opening.
 import { h } from '../render.js';
 
@@ -83,7 +85,9 @@ export function heirloomCard({ content = {}, dateText = '', art = {} } = {}) {
     p.setAttribute('pathLength', '1'); return p; };
   frame.append(framePath(6, 5.5), framePath(8, 5.2));
 
-  const card = h('div', { class: 'hl-card', style: `clip-path:${poly(CARD)};-webkit-clip-path:${poly(CARD)}` }, frame, text);
+  const corner = (k, src) => src ? h('i', { class: `hl-corner hl-corner-${k}`, 'aria-hidden': 'true', style: `background-image:url("${src}")` }) : null;
+  const card = h('div', { class: `hl-card${art.paper ? ' hl-card-art' : ''}`, style: `clip-path:${poly(CARD)};-webkit-clip-path:${poly(CARD)}` },
+    corner('t', art.cornerTop), corner('b', art.cornerBottom), frame, text);
   if (art.paper) card.style.backgroundImage = `url("${art.paper}")`;
   return { card, names };
 }
@@ -108,7 +112,8 @@ function panel(cls, pts, { art, label, axis = 'y', kids = [] } = {}) {
 }
 
 /**
- * config.opening: { type: 'heirloom', art?: { cap, left, right, seal, paper }, prompt? }
+ * config.opening: { type: 'heirloom', art?: { cap, left, right, seal, paper, cornerTop, cornerBottom, florets: [] }, prompt? }
+ * (left and right are already cropped to the wing's shape, so one painting spans the two left segments without stretching)
  * opts: { config, music, content, dateText, motion }  — content is the invitation's saved content (live text)
  */
 export function mountHeirloom(opts) {
@@ -145,8 +150,16 @@ export function mountHeirloom(opts) {
   const skip = h('button', { type: 'button', class: 'hl-ctrl hl-skip' }, 'Skip');
   const go = h('button', { type: 'button', class: 'hl-go' }, o.cta || 'View the invitation');
   const lite = navigator.connection?.saveData || (navigator.hardwareConcurrency || 8) <= 4;
-  const overlay = h('div', { class: `env hl${art.left ? ' hl-art' : ''}${lite ? ' hl-lite' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Invitation card' },
+  // florets that drift down once the card has risen (art only; fewer on lite phones; none with reduced motion)
+  const fl = (art.florets || []).filter(Boolean);
+  const petals = fl.length ? h('div', { class: 'hl-petals', 'aria-hidden': 'true' },
+    ...Array.from({ length: lite ? 5 : 9 }, (_, i) => { const r = n => ((Math.sin((i + 1) * n) + 1) / 2);
+      return h('i', { style: `background-image:url("${fl[i % fl.length]}");--x:${f2(4 + i * 92 / (lite ? 5 : 9) + r(7.1) * 8)}%;--s:${f2(18 + r(3.3) * 18)}px;--t:${f2(6.5 + r(5.7) * 4)}s;--dl:${f2(i * .55 + r(2.9) * .6)}s;--dx:${f2((r(4.4) - .5) * 120)}px;--r0:${Math.round(r(8.8) * 90 - 45)}deg;--r1:${Math.round(r(6.2) * 360 - 180)}deg` }); })) : null;
+  const hasArt = !!(art.left || art.right || art.cap || art.seal || art.paper);
+  const overlay = h('div', { class: `env hl${hasArt ? ' hl-art' : ''}${lite ? ' hl-lite' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Invitation card',
+      style: art.paper ? `--paper-img:url("${art.paper}")` : null },
     h('div', { class: 'hl-stage' }, tilt),
+    petals,
     h('p', { class: 'hl-prompt' }, o.prompt || 'Tap the seal to open'),
     h('div', { class: 'hl-cta' }, go, h('i', { class: 'hl-cue', 'aria-hidden': 'true' })),
     h('div', { class: 'hl-ctrls' }, soundBtn, skip));
@@ -196,7 +209,7 @@ export function mountHeirloom(opts) {
       set('press');                                     // 1 · seal pressed, prompt steps back
       at(160, () => set('lift'));                       // 2 · seal lifts, the cord falls away
       at(400, () => set('open'));                       // 3 · cap folds back, wings open one after the other
-      at(1900, () => set('rise'));                      // 4 · card rises, seal becomes the crest, frame draws in
+      at(1900, () => { set('rise'); set('petals'); });  // 4 · card rises, seal becomes the crest, frame draws in, florets fall
       at(2600, () => set('text'));                      // 5 · the card writes itself in
       at(4500, onReady);                                // 6 · "View the invitation"
     };

@@ -87,7 +87,8 @@ export function heirloomRitual(overlay, { onReady } = {}) {
   // 7 · the right wing a beat later, so the layers never move as one block
     .to(wr, { rotationY: 156, duration: 1, ease: 'power3.inOut' }, 1)
     .to(vr, { rotationY: 148, duration: 1, ease: 'power3.inOut' }, 1.12)
-  // 8 · the card rises toward the guest and settles; the wings ease outward and soften
+  // 8 · the card rises toward the guest and settles; the wings ease outward and soften; florets begin to drift down (CSS)
+    .call(() => overlay.classList.add('s-petals'), null, 1.8)
     .to(card, { z: 44, duration: .55, ease: 'power3.out' }, 1.8)
     .to(card, { z: 38, duration: .3, ease: 'sine.inOut' }, 2.35)
     .to(wl, { rotationY: -166, autoAlpha: .5, duration: .8, ease: 'power3.out' }, 1.8)
