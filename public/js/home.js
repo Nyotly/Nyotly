@@ -73,6 +73,113 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
 
 observeReveal();
 
+/* ── Hero · "the seal breaks" (see site.css). Light sweeps the envelope, the seal splits, the flap folds back,
+   the card rises and is set down in front, petals lift; then the card turns through occasions. Tap to replay. ── */
+(() => {
+  const stage = document.getElementById('hero-stage'), env = document.getElementById('hero-env'); if (!stage || !env) return;
+  const q = s => env.querySelector(s);
+  const flap = q('.e-flap'), card = q('.e-card'), face = q('.c-face'), seal = q('.e-seal'), shine = q('.e-shine');
+  const sl = q('.s-l'), sr = q('.s-r'), petals = document.getElementById('hero-petals');
+  // petal ring on the halo (12 lotus petals)
+  const ring = document.getElementById('hero-ring');
+  if (ring) for (let k = 0; k < 12; k++) { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', 'M200 52c14 22 14 44 0 66c-14-22-14-44 0-66z'); p.setAttribute('transform', `rotate(${k * 30} 200 200)`); ring.append(p); }
+
+  const faces = [
+    { o: 'wedding', hi: 'शुभ विवाह', name: 'Amit <i>&amp;</i> Janaki', line: 'request the joy of your company' },
+    { o: 'griha', hi: 'गृह प्रवेश', name: 'Our New Home', line: 'come bless our new beginning' },
+    { o: 'birthday', hi: 'जन्मदिन', name: 'A First Birthday', line: 'join us for cake &amp; laughter' },
+    { o: 'puja', hi: 'पूजा', name: 'Satyanarayan Katha', line: 'seek blessings with our family' }
+  ];
+  const setFace = f => { face.dataset.o = f.o; face.querySelector('.c-hi').textContent = f.hi; face.querySelector('.c-name').innerHTML = f.name; face.querySelector('.c-line').innerHTML = f.line; };
+  const easeOut = 'cubic-bezier(.16,1,.3,1)', easeIO = 'cubic-bezier(.65,0,.25,1)';
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let busy = false, opened = false, fi = 0, cycle = 0, run = 0;
+  const anims = [];
+  const A = (el, kf, o) => { const a = el.animate(kf, { fill: 'forwards', ...o }); anims.push(a); return a; };
+  const geo = () => ({ h: env.offsetHeight, w: env.offsetWidth });
+
+  function reset() {
+    anims.splice(0).forEach(a => a.cancel());
+    clearInterval(cycle); petals.replaceChildren();
+    flap.style.zIndex = ''; card.style.zIndex = '';
+    fi = 0; setFace(faces[0]); opened = false;
+    stage.classList.remove('is-open', 'show-hint');
+  }
+  function finalState() {   // reduced motion: open, still
+    const { h } = geo();
+    flap.style.transform = 'perspective(900px) rotateX(180deg)'; flap.style.zIndex = '0';
+    seal.style.opacity = '0'; card.style.zIndex = '7';
+    card.style.transform = `translateY(${-h * .42}px) scale(1.06)`;
+    stage.classList.add('is-open');
+  }
+  function burst(n = 18) {
+    const { h, w } = geo();
+    const top = stage.offsetHeight - env.offsetHeight - parseFloat(getComputedStyle(env).bottom);   // mouth of the envelope, in stage px
+    const cols = ['#E9A23B', '#F2C35B', '#C2415B', '#E07A8B', '#E4C98E'];
+    for (let k = 0; k < n; k++) {
+      const p = document.createElement('i');
+      p.style.top = `${top + h * .1}px`;
+      p.style.background = `linear-gradient(135deg, ${cols[k % cols.length]}, ${cols[(k + 2) % cols.length]})`;
+      petals.append(p);
+      const dx = (Math.random() - .5) * w * 1.5, up = h * (.55 + Math.random() * .6), down = h * (.5 + Math.random() * .7), r = (Math.random() - .5) * 720;
+      A(p, [
+        { transform: 'translate(0,0) rotate(0deg) scale(.3)', opacity: 0 },
+        { transform: `translate(${dx * .55}px,${-up}px) rotate(${r * .5}deg) scale(1)`, opacity: 1, offset: .35 },
+        { transform: `translate(${dx}px,${down}px) rotate(${r}deg) scale(.85)`, opacity: 0 }
+      ], { duration: 2600 + Math.random() * 1400, delay: Math.random() * 260, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    }
+  }
+  async function turn() {
+    if (document.hidden || !opened) return;
+    const a = face.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(90deg)' }], { duration: 380, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+    await a.finished; fi = (fi + 1) % faces.length; setFace(faces[fi]);
+    const b = face.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }], { duration: 560, easing: easeOut, fill: 'forwards' });
+    await b.finished; a.cancel(); b.cancel();
+  }
+  async function open() {
+    if (busy) return; busy = true; const id = ++run;
+    reset(); flap.style.transform = ''; seal.style.opacity = ''; card.style.transform = '';
+    if (reduceMotion.matches) { finalState(); busy = false; return; }
+    const { h } = geo();
+    // 1 · light sweeps the envelope
+    A(shine, [{ opacity: 0, backgroundPosition: '-100% 0' }, { opacity: 1, offset: .2 }, { opacity: 0, backgroundPosition: '200% 0' }], { duration: 1100, easing: 'ease-in-out' });
+    await wait(650); if (id !== run) return;
+    // 2 · the seal presses and splits
+    await A(seal, [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(.96)' }], { duration: 320, easing: easeIO }).finished;
+    A(sl, [{ transform: 'none', opacity: 1 }, { transform: 'translate(-34%,18%) rotate(-28deg)', opacity: 0 }], { duration: 700, easing: easeOut });
+    A(sr, [{ transform: 'none', opacity: 1 }, { transform: 'translate(34%,22%) rotate(24deg)', opacity: 0 }], { duration: 700, easing: easeOut });
+    burst(6);
+    await wait(240); if (id !== run) return;
+    // 3 · the flap folds back (drops behind the card halfway)
+    A(flap, [{ transform: 'perspective(900px) rotateX(0deg)' }, { transform: 'perspective(900px) rotateX(180deg)' }], { duration: 900, easing: easeIO });
+    await wait(450); flap.style.zIndex = '0';
+    await wait(380); if (id !== run) return;
+    // 4 · the card rises out, then is set down in front
+    await A(card, [{ transform: 'translateY(0) scale(1)' }, { transform: `translateY(${-h * .64}px) scale(1)` }], { duration: 900, easing: easeOut }).finished;
+    if (id !== run) return;
+    card.style.zIndex = '7';
+    A(card, [{ transform: `translateY(${-h * .64}px) scale(1)` }, { transform: `translateY(${-h * .42}px) scale(1.06)` }], { duration: 700, easing: easeOut });
+    stage.classList.add('is-open');
+    burst(18);
+    await wait(900);
+    opened = true; busy = false;
+    stage.classList.add('show-hint'); stage.querySelector('.sb-hint span').textContent = 'Tap to open again';
+    cycle = setInterval(turn, 3800);
+  }
+  env.addEventListener('click', () => { if (!busy) open(); });
+
+  // pointer tilt (mouse and trackpad only)
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduceMotion.matches) {
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    const loop = () => { cx += (tx - cx) * .08; cy += (ty - cy) * .08; env.style.setProperty('--rx', `${cy.toFixed(2)}deg`); env.style.setProperty('--ry', `${cx.toFixed(2)}deg`); raf = Math.abs(tx - cx) + Math.abs(ty - cy) > .01 ? requestAnimationFrame(loop) : 0; };
+    stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * 14; ty = -((e.clientY - r.top) / r.height - .5) * 10; if (!raf) raf = requestAnimationFrame(loop); });
+    stage.addEventListener('pointerleave', () => { tx = ty = 0; if (!raf) raf = requestAnimationFrame(loop); });
+  }
+  // open once the hero is on screen
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); setTimeout(open, reduceMotion.matches ? 0 : 700); } }, { threshold: .4 });
+  io.observe(stage);
+})();
+
 /* Motion layer (GSAP scroll choreography + 3D hero). Skipped entirely for reduced motion. */
 if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});
 
