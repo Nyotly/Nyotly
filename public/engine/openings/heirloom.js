@@ -40,7 +40,8 @@ const VL = [[0, 0], [80, 0], [100, 100], [0, 100]];
 /** first letters of the two names, or the monogram the hosts set (kept short so it fits the seal) */
 export function initials(content) {
   const mono = String(content?.closing?.monogram || '').trim();
-  if (mono) return mono.replace(/\s*&\s*/g, ' & ').slice(0, 8);
+  // the editor already keeps a monogram to 8 characters; cut by whole letters and never end on a lone '&'
+  if (mono) return Array.from(mono.replace(/\s*&\s*/g, ' & ')).slice(0, 10).join('').replace(/\s*&\s*$/, '').trim();
   const first = s => (String(s || '').match(/[\p{L}\p{N}]/u) || [''])[0];   // skips brackets, quotes and titles' dots
   const c = content?.cover || {};
   return [first(c.partnerA), first(c.partnerB)].filter(Boolean).join(' & ').toUpperCase();
@@ -194,7 +195,7 @@ export function mountHeirloom(opts) {
     document.body.append(overlay);
     requestAnimationFrame(() => seal.focus({ preventScroll: true, focusVisible: false }));
 
-    let started = false, ready = false, closed = false, tl = null, out = null, auto = 0;
+    let started = false, ready = false, closed = false, tl = null, out = null, auto = 0, gsapRun = false;
     const timers = [];
     const set = s => overlay.classList.add('s-' + s);
     const at = (ms, fn) => timers.push(setTimeout(fn, ms));
@@ -208,7 +209,7 @@ export function mountHeirloom(opts) {
     const proceed = () => {
       if (!ready || closed) return; ready = false; clearTimeout(auto);
       const m = motion?.();
-      if (m?.heirloomDepart && !reduce()) { out = m.heirloomDepart(overlay, { onDone: () => finish(false) }); return; }
+      if (gsapRun && m?.heirloomDepart && !reduce()) { out = m.heirloomDepart(overlay, { onDone: () => finish(false) }); return; }   // only after a GSAP opening
       finish(false);
     };
     const onReady = () => {
@@ -228,7 +229,7 @@ export function mountHeirloom(opts) {
         return;
       }
       const m = motion?.();
-      if (m?.heirloomRitual) { set('press'); tl = m.heirloomRitual(overlay, { onReady }); return; }
+      if (m?.heirloomRitual) { set('press'); gsapRun = true; tl = m.heirloomRitual(overlay, { onReady }); return; }
       set('press');                                     // 1 · seal pressed, prompt steps back
       at(160, () => set('lift'));                       // 2 · seal lifts, the cord falls away
       at(400, () => set('open'));                       // 3 · cap folds back, wings open one after the other

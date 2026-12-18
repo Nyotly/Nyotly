@@ -6,6 +6,10 @@ import { gsap } from 'gsap';
 const q = (root, sel) => [...root.querySelectorAll(sel)];
 const rad = d => d * Math.PI / 180;
 
+/** whole visible letters, so Devanagari vowel signs and joined letters stay with their consonant */
+const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+const graphemes = w => seg ? [...seg.segment(w)].map(x => x.segment) : /[\u0900-\u097F]/.test(w) ? [w] : [...w];
+
 /** split a name into letters for its arrival; returns [letters, restore] */
 function splitName(el) {
   const text = el.textContent, letters = [];
@@ -14,7 +18,7 @@ function splitName(el) {
     if (!word) continue;
     if (/^\s+$/.test(word)) { el.append(word); continue; }
     const w = document.createElement('span'); w.className = 'nm-word'; w.setAttribute('aria-hidden', 'true');
-    for (const ch of word) { const s = document.createElement('span'); s.className = 'nm-ch'; s.textContent = ch; w.append(s); letters.push(s); }
+    for (const ch of graphemes(word)) { const s = document.createElement('span'); s.className = 'nm-ch'; s.textContent = ch; w.append(s); letters.push(s); }
     el.append(w);
   }
   return [letters, () => { el.textContent = text; el.removeAttribute('aria-label'); }];
