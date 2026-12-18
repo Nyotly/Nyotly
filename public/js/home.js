@@ -45,15 +45,16 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
 /* ── Occasions toran (see site.css): the garland is drawn to the real width; medallions drop in on their threads,
    and swing like wind chimes when a finger or pointer sweeps across. Occasions come from the live category list. ── */
 (() => {
-  const ot = document.getElementById('ot'), row = document.getElementById('oc-row'), svg = document.getElementById('ot-garland'); if (!ot || !row || !svg) return;
+  const ot = document.getElementById('ot'), track = document.getElementById('ot-track'), wrap = document.getElementById('ot-wrap'), row = document.getElementById('oc-row'), svg = document.getElementById('ot-garland'); if (!ot || !track || !row || !svg) return;
+  const prev = document.getElementById('ot-prev'), next = document.getElementById('ot-next');
   const NS = 'http://www.w3.org/2000/svg';
   const SHORT = { wedding: 'Wedding', birthday: 'Birthday', housewarming: 'House\u00ADwarming', puja: 'Puja & Ceremonies', baby: 'Baby & Children' };
   const MOTIFS = new Set(['wedding', 'birthday', 'housewarming', 'puja', 'baby']);
   const el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
   function draw() {   // swags of marigolds between the hanging points, mango leaves at each point
-    const W = ot.clientWidth, n = row.children.length || 5, py = parseFloat(getComputedStyle(row.children[0] || ot).top) || 30;
+    const W = track.clientWidth, n = row.children.length || 5, py = parseFloat(getComputedStyle(row.children[0] || ot).top) || 30;
     svg.setAttribute('viewBox', `0 0 ${W} ${py + 40}`); svg.replaceChildren();
-    const o = ot.getBoundingClientRect().left, xs = [0, ...[...row.children].map(li => li.getBoundingClientRect().left - o), W], sag = Math.min(26, W / n * .22);
+    const o = track.getBoundingClientRect().left, xs = [0, ...[...row.children].map(li => li.getBoundingClientRect().left - o), W], sag = Math.min(26, W / n * .22);
     const beads = el('g', {}), leaves = el('g', {});
     for (let k = 0; k < xs.length - 1; k++) {
       const x0 = xs[k], x1 = xs[k + 1], y0 = k === 0 ? py - 14 : py, y1 = k === xs.length - 2 ? py - 14 : py, cx = (x0 + x1) / 2, cy = Math.max(y0, y1) + sag * 2;
@@ -73,15 +74,23 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
     h('a', { class: 'ot-card', href: `/occasions/${slug}`, 'data-slug': slug }, h('span', { class: 'ot-medal' }, h('img', { src: img, alt: '', width: '96', height: '96', loading: 'lazy', decoding: 'async' })),
       h('span', { class: 'ot-tassel', 'aria-hidden': 'true' }), h('span', { class: 'ot-name', text: SHORT[slug] || name })))));
   const index = () => { [...row.children].forEach((li, k) => li.style.setProperty('--i', k)); ot.style.setProperty('--n', Math.max(1, row.children.length)); draw(); };
-  index(); new ResizeObserver(draw).observe(ot);
+  const edges = () => {   // arrows and soft edges only when there is more to see
+    const more = ot.scrollWidth > ot.clientWidth + 2, l = ot.scrollLeft > 4, r = ot.scrollLeft + ot.clientWidth < ot.scrollWidth - 4;
+    wrap.classList.toggle('more-l', more && l); wrap.classList.toggle('more-r', more && r);
+    prev.hidden = !(more && l); next.hidden = !(more && r);
+  };
+  const step = d => ot.scrollBy({ left: d * Math.max(ot.clientWidth * .8, 160), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  ot.addEventListener('scroll', edges, { passive: true });
+  prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+  index(); edges(); new ResizeObserver(() => { draw(); edges(); }).observe(track); new ResizeObserver(edges).observe(ot);
   (window.requestIdleCallback || setTimeout)(async () => {   // follow the live list of featured occasions (up to 6 fit on the garland)
     try {
       const c = await (await fetch('/api/catalogue')).json();
-      const cats = c.categories.filter(x => x.featured && !x.parent).sort((a, b) => a.sort - b.sort).slice(0, 6);
+      const cats = c.categories.filter(x => x.featured && !x.parent).sort((a, b) => a.sort - b.sort);
       const want = cats.map(x => x.slug), have = [...row.querySelectorAll('.ot-card')].map(a => a.dataset.slug);
       if (!cats.length || want.join() === have.join()) return;
       row.replaceChildren(...cats.map(x => card(x.slug, x.name, MOTIFS.has(x.slug) ? `/img/occasions/motif/${x.slug}.svg` : (x.image || '/img/occasions/motif/wedding.svg'))));
-      index(); if (ot.classList.contains('is-in')) row.querySelectorAll('.ot-swing').forEach(s => s.style.opacity = 1);
+      index(); edges(); if (ot.classList.contains('is-in')) row.querySelectorAll('.ot-swing').forEach(s => s.style.opacity = 1);
     } catch { /* keep the built-in toran */ }
   }, { timeout: 3000 });
 
@@ -109,6 +118,12 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
   ot.addEventListener('touchmove', e => { const t = e.touches[0]; breeze(t.clientX, t.clientY); }, { passive: true });
   ot.addEventListener('pointerleave', () => { lx = null; }); ot.addEventListener('touchend', () => { lx = null; }, { passive: true });
   row.addEventListener('pointerdown', e => { const s = e.target.closest('.ot-swing'); if (s) swing(s, 9); });
+  // swiping the garland sideways sets the medallions swinging the other way, by how fast it moved
+  let sl = ot.scrollLeft, st = 0;
+  ot.addEventListener('scroll', () => {
+    const now = performance.now(), v = (ot.scrollLeft - sl) / Math.max(16, now - st); sl = ot.scrollLeft; st = now;
+    if (Math.abs(v) > .25) { const vw = ot.getBoundingClientRect(); row.querySelectorAll('.ot-swing').forEach(s => { const b = s.getBoundingClientRect(); if (b.right > vw.left && b.left < vw.right) swing(s, Math.max(-14, Math.min(14, -v * 9))); }); }
+  }, { passive: true });
 })();
 
 observeReveal();
