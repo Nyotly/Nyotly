@@ -187,9 +187,8 @@ html.sealed{overflow:hidden}
 @media (min-width:760px){
   body{padding-bottom:0}
   .dock{display:none}
-  .f1{grid-template-columns:1.25fr .75fr;align-items:center;column-gap:clamp(32px,5vw,80px);padding-top:clamp(28px,4vw,56px)}
-  .f1 h1{font-size:clamp(3.6rem,6vw,5.8rem)}
-  .f1-sub{margin-top:14px}
+  .f1{grid-template-columns:1.25fr .75fr;align-items:center;column-gap:clamp(32px,5vw,80px);min-height:calc(100svh - 70px)}
+  .f1 h1{font-size:clamp(4rem,8.2vw,7.4rem)}
   .f1-stage{width:min(100%,380px)}
   .names input{font-size:2.6rem}
   .f3-body{grid-template-columns:1fr 1fr;align-items:center}
@@ -226,19 +225,3 @@ html.sealed{overflow:hidden}
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .stage-phone{transform:none}
 }
-
-/* ── true facts under the opening buttons ── */
-.facts{list-style:none;margin:26px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;max-width:520px}
-.facts li{display:grid;gap:1px;padding-left:14px;position:relative}
-.facts li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.facts b{font:600 .92rem/1.3 var(--sans);color:var(--wine)}
-.facts span{font-size:.8rem;line-height:1.35;color:var(--muted)}
-@media (min-width:1024px){.facts{grid-template-columns:repeat(4,auto);gap:10px 26px;max-width:none}}
-
-/* ── seasonal strip: a thin silk ribbon above the header, only in season ── */
-.season{margin:0;position:relative;z-index:51;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;
-  padding:calc(8px + env(safe-area-inset-top)) var(--gut) 8px;background:linear-gradient(90deg,#4E0A1D,var(--wine) 30%,#7A1730 70%,#4E0A1D);color:#F7E8CF;font:500 .86rem/1.3 var(--sans);text-align:center}
-.season i{font:italic 400 1.05rem/1 var(--label);color:var(--gold-l)}
-.season a{color:#FFF6E6;font-weight:600;text-decoration:underline;text-decoration-color:rgba(228,201,142,.6);text-underline-offset:3px;padding:6px 0}
-.season[hidden]{display:none}
-.season+.hdr{padding-top:10px}

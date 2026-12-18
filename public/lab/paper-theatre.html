@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NYOTLY — Where Invitations Become Celebrations</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Private preview of the Paper Theatre homepage for NYOTLY interactive invitation websites.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lab/paper-theatre.css">
+<link rel="preload" as="image" href="/img/designs/royal-mirror-garden-wedding-001-phone-800.webp">
+<script type="module" src="/lab/paper-theatre.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Fold 0 · the sealed envelope (first visit only; script decides) -->
+<div class="seal-intro" id="seal-intro" hidden>
+  <div class="env-back" aria-hidden="true"></div>
+  <div class="env-side env-l" aria-hidden="true"></div>
+  <div class="env-side env-r" aria-hidden="true"></div>
+  <div class="env-bottom" aria-hidden="true"></div>
+  <div class="env-flap" aria-hidden="true"></div>
+  <button class="env-seal" type="button" aria-label="Break the seal and enter NYOTLY"><img src="/seal.webp" alt="" width="240" height="240"></button>
+  <p class="env-hint">Tap the seal to open</p>
+  <button class="env-skip" type="button">Skip</button>
+</div>
+
+<header class="hdr" id="hdr">
+  <a class="hdr-l" href="/invitations">Designs</a>
+  <a class="hdr-logo" href="/" aria-label="NYOTLY home"><img src="/logo-t.webp" alt="NYOTLY" width="756" height="240"></a>
+  <a class="hdr-create" href="/create" aria-label="Create your invitation"><span class="mini-seal" aria-hidden="true"></span><span>Create</span></a>
+</header>
+
+<main id="main">
+
+<!-- Fold 1 · the opening -->
+<section class="fold f1" aria-labelledby="f1-h">
+  <div class="f1-words">
+    <p class="kicker">The art of invitation</p>
+    <h1 id="f1-h"><span class="l1">Every celebration</span> <span class="l2">begins with a</span> <span class="nyota" lang="hi">न्योता</span></h1>
+    <p class="f1-sub">Interactive invitation websites for Indian weddings, birthdays, housewarmings, pujas and baby celebrations. Your guests break the seal, hear the music and RSVP — all from one link.</p>
+    <div class="ctas">
+      <a class="btn btn-wine" href="/invitations">See the designs</a>
+      <a class="btn btn-line" href="#names">Try it with your names</a>
+    </div>
+  </div>
+  <figure class="f1-stage" id="f1-stage">
+    <button class="stage-phone" type="button" data-open="royal-mirror-garden-wedding-001" aria-label="Tap to open it: the Royal Mirror Garden invitation">
+      <img src="/img/designs/royal-mirror-garden-wedding-001-phone-800.webp" alt="Royal Mirror Garden wedding invitation: names Janaki and Amit under silk drapes, a palace garden behind" width="400" height="866">
+      <span class="tap">Tap to open it</span>
+    </button>
+    <figcaption><b>Royal Mirror Garden</b> · Wedding · break the lotus seal, carved doors swing open</figcaption>
+  </figure>
+</section>
+
+<div class="crease" aria-hidden="true"></div>
+
+<!-- Fold 2 · the invitation theatre -->
+<section class="fold f2" aria-labelledby="f2-h" id="designs">
+  <header class="fold-head">
+    <p class="kicker">The invitation theatre</p>
+    <h2 id="f2-h">Every design opens <em>differently</em>.</h2>
+    <p class="lede">Real NYOTLY invitations — tap any one to watch it open, exactly as your guests will.</p>
+  </header>
+  <div class="theatre">
+    <div class="th-stage" aria-hidden="true"><div class="th-phone"><img id="th-img" src="/img/designs/royal-mirror-garden-wedding-001-phone-800.webp" alt="" width="400" height="866"></div></div>
+    <ol class="th-list" id="th-list"></ol>
+  </div>
+  <p class="th-all"><a href="/invitations">All designs and occasions →</a></p>
+</section>
+
+<div class="crease" aria-hidden="true"></div>
+
+<!-- Fold 3 · your names, live -->
+<section class="fold f3" id="names" aria-labelledby="f3-h">
+  <header class="fold-head">
+    <p class="kicker">Make it yours</p>
+    <h2 id="f3-h">Write your names on it.</h2>
+    <p class="lede">Type below and watch a real invitation change. Nothing is saved until you choose to create.</p>
+  </header>
+  <div class="f3-body">
+    <form class="names" id="names-form" autocomplete="off">
+      <label for="nm-a">First name</label>
+      <input id="nm-a" name="a" maxlength="30" placeholder="Janaki" enterkeyhint="next">
+      <span class="amp" aria-hidden="true">&amp;</span>
+      <label for="nm-b">Second name</label>
+      <input id="nm-b" name="b" maxlength="30" placeholder="Amit" enterkeyhint="done">
+      <a class="btn btn-wine" id="nm-go" href="/build#new=royal-mirror-garden-wedding-001">Create with these names</a>
+      <p class="fine">Free to create and edit. You pay only when you publish it for your guests.</p>
+    </form>
+    <div class="f3-phone">
+      <iframe id="nm-frame" title="Live preview of the Royal Mirror Garden invitation with your names" loading="lazy" data-src="/preview/royal-mirror-garden-wedding-001?still&amp;open"></iframe>
+    </div>
+  </div>
+</section>
+
+<div class="crease" aria-hidden="true"></div>
+
+<!-- Fold 4 · a calendar of celebrations -->
+<section class="fold f4" aria-labelledby="f4-h">
+  <header class="fold-head">
+    <p class="kicker">For every chapter</p>
+    <h2 id="f4-h">A life, in celebrations.</h2>
+  </header>
+  <div class="cal">
+    <div class="cal-art" aria-hidden="true"><img id="cal-img" src="/img/designs/moon-cradle.webp" alt=""></div>
+    <ul class="cal-list" id="cal-list">
+      <li><a href="/occasions/baby" data-art="/img/designs/moon-cradle.webp"><span class="w">Baby celebration</span><span class="d">naamkaran · baby shower</span></a></li>
+      <li><a href="/occasions/birthday" data-art="/img/designs/cinematic-birthday.webp"><span class="w">Birthday</span><span class="d">first birthdays to sixtieth</span></a></li>
+      <li><a href="/occasions/housewarming" data-art="/img/designs/griha-pravesh.webp"><span class="w">Griha Pravesh</span><span class="d">housewarming</span></a></li>
+      <li><a href="/occasions/wedding" data-art="/img/designs/royal-mirror-garden.webp"><span class="w">Wedding</span><span class="d">and every function around it</span></a></li>
+      <li><a href="/occasions/puja" data-art="/img/designs/diya-aarti.webp"><span class="w">Puja</span><span class="d">katha · havan · festivals</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="crease" aria-hidden="true"></div>
+
+<!-- Fold 5 · what your guests receive -->
+<section class="fold f5" aria-labelledby="f5-h">
+  <header class="fold-head">
+    <p class="kicker">The specification</p>
+    <h2 id="f5-h">What your guests receive.</h2>
+  </header>
+  <div class="spec">
+    <ul class="spec-notes spec-l">
+      <li><b>An opening</b><span>A wax seal, carved doors, glitter or a gatefold. It opens like an event.</span></li>
+      <li><b>Music, by choice</b><span>Original NYOTLY music that plays only when a guest taps.</span></li>
+      <li><b>A countdown</b><span>Days, hours and minutes to the moment.</span></li>
+    </ul>
+    <div class="spec-phone"><img src="/img/designs/ivory-floral-wedding-001-phone-800.webp" alt="Ivory Floral wedding invitation on a phone" width="400" height="866" loading="lazy"></div>
+    <ul class="spec-notes spec-r">
+      <li><b>Every function</b><span>Each ceremony with its own card, time and dress code.</span></li>
+      <li><b>Venues &amp; directions</b><span>Maps and one-tap directions for every venue.</span></li>
+      <li><b>Photos &amp; RSVP</b><span>A gallery, and replies with headcount straight to you.</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="crease" aria-hidden="true"></div>
+
+<!-- Fold 6 · three folds: choose, personalise, share -->
+<section class="fold f6" id="how" aria-labelledby="f6-h">
+  <header class="fold-head">
+    <p class="kicker">How it works</p>
+    <h2 id="f6-h">Three folds. One invitation.</h2>
+  </header>
+  <div class="trifold" id="trifold">
+    <article class="panel"><span class="no">i</span><h3>Choose</h3><p>Open any design and experience it before you decide.</p></article>
+    <article class="panel"><span class="no">ii</span><h3>Personalise</h3><p>Names, functions, venues, photos and your message, in your private editor.</p></article>
+    <article class="panel"><span class="no">iii</span><h3>Share</h3><p>Publish and send one link on WhatsApp, SMS or email.</p>
+      <div class="bubble" aria-label="Example message"><b>Amit &amp; Janaki</b><span>You’re invited! 💌 Tap to open</span><u>nyotly.com/i/amit-weds-janaki</u></div>
+    </article>
+  </div>
+</section>
+
+<!-- Fold 7 · seal it -->
+<section class="fold f7" aria-labelledby="f7-h">
+  <div class="close-card">
+    <p class="kicker">You’re invited</p>
+    <h2 id="f7-h">Your celebration deserves a beautiful beginning.</h2>
+    <a class="seal-cta" href="/invitations"><span class="seal-disc" aria-hidden="true"><img src="/seal.webp" alt="" width="240" height="240"></span><span>Seal your invitation</span></a>
+    <p class="fine">Create and edit free · pay only to publish · <span id="price-line"></span></p>
+  </div>
+  <div class="faq">
+    <h3>Questions, briefly</h3>
+    <details><summary>What is an interactive invitation website?</summary><p>Your invitation as a beautiful web page with its own link. Guests open it on any phone or computer — no app or account — and enjoy an animated opening, optional music, your schedule, venues with directions, photos, a countdown and RSVP.</p></details>
+    <details><summary>Can I share it on WhatsApp?</summary><p>Yes. Every invitation has one unique link you can share on WhatsApp, SMS, email or social media.</p></details>
+    <details><summary>Can guests RSVP?</summary><p>Yes. Guests say whether they are coming and how many, with an optional message. You see every reply in your editor and can download them as a spreadsheet.</p></details>
+    <details><summary>Can I change details later?</summary><p>Yes. Open your private editing link any time, change anything and press Save. Guests see the update straight away.</p></details>
+    <p class="faq-more"><a href="/help">All questions and the help centre →</a></p>
+  </div>
+</section>
+</main>
+
+<!-- the back of the envelope -->
+<footer class="env-foot">
+  <div class="foot-flap" aria-hidden="true"></div>
+  <div class="foot-in">
+    <p class="foot-brand"><img src="/logo-t.webp" alt="NYOTLY" width="756" height="240"></p>
+    <p class="tag">Where Invitations Become Celebrations</p>
+    <p class="tag-hi" lang="hi">जहाँ आमंत्रण बने उत्सव</p>
+    <address>
+      <span>Write to us</span>
+      <a href="mailto:support@nyotly.com">support@nyotly.com</a>
+      <a href="https://wa.me/917070728989?text=Hi%20NYOTLY%2C%20I%20have%20a%20question%20about%20invitations.">WhatsApp +91 70707 28989</a>
+      <a href="https://www.instagram.com/nyotly/">Instagram @nyotly</a>
+    </address>
+    <nav class="foot-links" aria-label="Policies and pages">
+      <a href="/about">About</a><a href="/pricing">Pricing</a><a href="/help">Help</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund-policy">Refunds</a><a href="/delivery-policy">Delivery</a>
+    </nav>
+    <p class="fine">© NYOTLY · न्योता means an invitation.</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick navigation">
+  <a href="/">Home</a><a href="/invitations">Designs</a><a href="/create" class="dock-create"><span class="mini-seal" aria-hidden="true"></span>Create</a><a href="/finder">Finder</a><a href="/hub">My Hub</a>
+</nav>
+
+<dialog class="viewer" id="viewer" aria-label="Invitation preview">
+  <div class="vw-bar">
+    <button type="button" class="vw-close" id="vw-close">Close</button>
+    <span class="vw-name" id="vw-name"></span>
+    <a class="vw-use" id="vw-use" href="/invitations">Use this design</a>
+  </div>
+  <iframe id="vw-frame" title="Invitation preview" allow="autoplay"></iframe>
+</dialog>
+</body>
+</html>
