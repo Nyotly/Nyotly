@@ -90,6 +90,19 @@ document.querySelectorAll('#cal-list a').forEach(a => {
 const prices = live.map(d => d.price).filter(p => p != null);
 if (prices.length) $('#price-line').textContent = `designs from ${inr(Math.min(...prices))}`;
 
+/* ── seasonal strip: shown only inside a real season's dates ── */
+const SEASONS = [
+  { from: [11, 15], to: [2, 28], html: '<i>Wedding season</i> <span>Send your <span lang="hi">न्योता</span> as one beautiful link.</span> <a href="/occasions/wedding">See wedding designs</a>' }
+];
+(() => {
+  const n = new Date(), md = (n.getMonth() + 1) * 100 + n.getDate();
+  const s = SEASONS.find(x => { const a = x.from[0] * 100 + x.from[1], b = x.to[0] * 100 + x.to[1]; return a <= b ? md >= a && md <= b : md >= a || md <= b; });
+  const el = $('#season'); if (s && el) { el.innerHTML = s.html; el.hidden = false; }
+})();
+
+/* ── choosing a design is counted privately, like the rest of the site (see /privacy) ── */
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="/build#new="]'); if (a) window.nyTrack?.('design_select', { d: new URLSearchParams(a.getAttribute('href').split('#')[1]).get('new') }); });
+
 /* ── header thins to a ribbon once the opening fold has scrolled ── */
 const hdr = $('#hdr');
 const onScroll = () => hdr.classList.toggle('thin', scrollY > 40);
