@@ -209,14 +209,28 @@
 <section class="ex-sec" id="featured" aria-labelledby="ex-title" data-motion-preset="exhibition">
   <div class="ex-light" data-motion-slot="ambient" aria-hidden="true"></div>
   <div class="wrap ex-head">
-    <p class="ex-eyebrow">The NYOTLY Collection</p>
     <h2 class="ex-title" id="ex-title">A Little Something Extraordinary.</h2>
     <p class="ex-sub">Explore beautifully crafted invitations, each with its own personality and unforgettable experience.</p>
   </div>
-  <div class="cm" aria-roledescription="carousel" aria-label="Invitation designs">
-    <button type="button" class="cm-arrow cm-prev" aria-label="Previous designs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="cm-view"><ul class="cm-track"></ul></div>
-    <button type="button" class="cm-arrow cm-next" aria-label="Next designs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="wrap xs" id="xs">
+    <div class="xs-deck" id="xs-deck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Invitation designs. Use arrow keys to browse."></div>
+    <div class="xs-info">
+      <p class="xs-count" aria-hidden="true"><span id="xs-i">01</span><i></i><span id="xs-n">01</span></p>
+      <div class="xs-copy" id="xs-copy" aria-live="polite">
+        <h3 class="xs-name" id="xs-name"></h3>
+        <p class="xs-meta" id="xs-meta"></p>
+        <p class="xs-sum" id="xs-sum"></p>
+      </div>
+      <div class="xs-btns">
+        <a class="xs-try" id="xs-try" href="/invitations"><span class="xs-dot" aria-hidden="true"></span>Try it live</a>
+        <a class="xs-more" id="xs-more" href="/invitations">Details <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="xs-ctl">
+        <button type="button" class="xs-nav" id="xs-prev" aria-label="Previous design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="xs-nav" id="xs-next" aria-label="Next design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ol class="xs-strip" id="xs-strip" aria-label="All designs"></ol>
   </div>
   <p class="wrap ex-soon"></p>
   <p class="ex-all"><a class="ex-cta" href="/invitations">Explore all invitations <span aria-hidden="true">→</span></a></p>
@@ -293,7 +307,6 @@
 <!-- 07 · Why NYOTLY — “The Anatomy” editorial spread -->
 <section class="an-sec" aria-labelledby="an-title" data-motion-preset="editorial">
   <div class="wrap an-head">
-    <p class="an-eyebrow">Why NYOTLY</p>
     <h2 class="an-title" id="an-title">Thoughtfully Designed. Beautifully Experienced.</h2>
     <p class="an-sub">Every NYOTLY invitation is a small website made with care — designed like stationery, built like an app, and simple enough for anyone in the family to use.</p>
   </div>
@@ -307,7 +320,11 @@
         <span class="an-foil" aria-hidden="true"></span>
       </div>
     </div>
-    <ol class="an-list"><li><button type="button" class="an-item" data-shot="cover"><span class="an-n">01</span><span class="an-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4"/></svg></span><span class="an-txt"><b>Distinctive invitation designs</b><span>Original artwork for every celebration — no two designs alike.</span></span></button></li><li><button type="button" class="an-item" data-shot="open"><span class="an-n">02</span><span class="an-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v11H3zM3 9l9 6 9-6M8 5l4-2 4 2"/></svg></span><span class="an-txt"><b>Beautiful opening animations</b><span>A wax seal, a carved door, glitter and curtains — your invitation opens like an event.</span></span></button></li><li><button type="button" class="an-item" data-shot="open"><span class="an-n">03</span><span class="an-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/></svg></span><span class="an-txt"><b>Personalised music</b><span>Original NYOTLY music that starts only when your guest chooses — never on its own.</span></span></button></li><li><button type="button" class="an-item" data-shot="cover"><span class="an-n">04</span><span class="an-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 15l4.5-4.5L13 15l2.5-2.5L20 17"/></svg></span><span class="an-txt"><b>Photo galleries</b><span>Your photos, beautifully arranged and opened full screen.</span></span></button></li><li><button type="button" class="an-item" data-shot="events"><span class="an-n">05</span><span class="an-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg></span><span class="an-txt"><b>Schedules & countdowns</b><span>Every function with its own card, time and countdown.</span></span></button></li><li><button type="button" class="an-item" data-shot="events"><span class="an-n">06</span><span class="an-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg></span><span class="an-txt"><b>Venues & directions</b><span>Maps and one-tap directions for every venue.</span></span></button></li><li><button type="button" class="an-item" data-shot="events"><span class="an-n">07</span><span class="an-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM5 9h14M8.5 14.5l2.5 2.5 4.8-4.8"/></svg></span><span class="an-txt"><b>Guest RSVP</b><span>Guests reply in seconds; you see every response and headcount.</span></span></button></li><li><button type="button" class="an-item" data-shot="cover"><span class="an-n">08</span><span class="an-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span><span class="an-txt"><b>One link to share</b><span>A unique link that works on WhatsApp and everywhere else.</span></span></button></li><li><button type="button" class="an-item" data-shot="cover"><span class="an-n">09</span><span class="an-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span><span class="an-txt"><b>Edit & publish yourself</b><span>Your private editing link: change anything, press Save, guests see it.</span></span></button></li></ol>
+    <div class="kv" id="kv">
+      <svg class="kv-thread" aria-hidden="true"><defs><mask id="kv-mask" maskUnits="userSpaceOnUse"><path class="kv-reveal" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask></defs><g mask="url(#kv-mask)"><path class="kv-red" fill="none"/><path class="kv-twist" fill="none"/></g><path class="kv-ghost" fill="none"/></svg>
+      <ol class="kv-list"><li class="kv-item" style="--i:0"><span class="kv-bead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4"/></svg></span><span class="kv-txt"><b>Distinctive invitation designs</b><span>Original artwork for every celebration — no two designs alike.</span></span></li><li class="kv-item" style="--i:1"><span class="kv-bead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v11H3zM3 9l9 6 9-6M8 5l4-2 4 2"/></svg></span><span class="kv-txt"><b>Beautiful opening animations</b><span>A wax seal, a carved door, glitter and curtains — your invitation opens like an event.</span></span></li><li class="kv-item" style="--i:2"><span class="kv-bead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/></svg></span><span class="kv-txt"><b>Personalised music</b><span>Original NYOTLY music that starts only when your guest chooses — never on its own.</span></span></li><li class="kv-item" style="--i:3"><span class="kv-bead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 15l4.5-4.5L13 15l2.5-2.5L20 17"/></svg></span><span class="kv-txt"><b>Photo galleries</b><span>Your photos, beautifully arranged and opened full screen.</span></span></li><li class="kv-item" style="--i:4"><span class="kv-bead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg></span><span class="kv-txt"><b>Schedules & countdowns</b><span>Every function with its own card, time and countdown.</span></span></li><li class="kv-item" style="--i:5"><span class="kv-bead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg></span><span class="kv-txt"><b>Venues & directions</b><span>Maps and one-tap directions for every venue.</span></span></li><li class="kv-item" style="--i:6"><span class="kv-bead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM5 9h14M8.5 14.5l2.5 2.5 4.8-4.8"/></svg></span><span class="kv-txt"><b>Guest RSVP</b><span>Guests reply in seconds; you see every response and headcount.</span></span></li><li class="kv-item" style="--i:7"><span class="kv-bead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span><span class="kv-txt"><b>One link to share</b><span>A unique link that works on WhatsApp and everywhere else.</span></span></li><li class="kv-item" style="--i:8"><span class="kv-bead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span><span class="kv-txt"><b>Edit & publish yourself</b><span>Your private editing link: change anything, press Save, guests see it.</span></span></li></ol>
+      <span class="kv-tassel" aria-hidden="true"><i></i></span>
+    </div>
   </div>
 </section>
 

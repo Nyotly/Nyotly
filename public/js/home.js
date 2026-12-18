@@ -509,59 +509,93 @@ Motion.init(document);
 /* ═════════ Sections 4–9 ═════════ */
 const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = new IntersectionObserver(es => es.forEach(e => fn(e.isIntersecting, e)), opts); io.observe(el); return io; };
 
-/* 04 · The NYOTLY Collection — a slow, endless row of the real published designs, with arrows.
-   Drifts gently on its own; arrows step one card; swipe/drag works; pauses on hover, touch, focus and off-screen. */
+/* 04 · The NYOTLY Collection — "The Deck": real designs stacked like invitation cards.
+   Swipe or flick the top card away (left = next, right = back), arrows/keys/strip jump; each arriving
+   screen "develops" like a photograph. Auto-turns while on screen until the visitor touches it. */
 (() => {
   const sec = document.querySelector('.ex-sec'); if (!sec) return;
   const list = designs.filter(d => d.status === 'available');
   if (!list.length) { sec.hidden = true; return; }
-  const view = sec.querySelector('.cm-view'), track = sec.querySelector('.cm-track');
-  const card = (d, clone) => h('li', { class: 'cm-item', 'aria-hidden': clone ? 'true' : null },
-    h('a', { class: 'cm-card', href: d.detailUrl, tabindex: clone ? '-1' : null, 'aria-label': `${d.name} — ${occasionLabel(d.occasion)} invitation` },
-      h('span', { class: 'cm-phone' }, h('img', { src: `/img/designs/${d.id}-phone-400.webp`, srcset: `/img/designs/${d.id}-phone-400.webp 400w, /img/designs/${d.id}-phone-800.webp 800w`, sizes: '(min-width: 900px) 220px, 40vw', alt: '', width: '400', height: '866', loading: 'lazy', decoding: 'async', draggable: 'false',
-        onerror: e => { const i = e.target; if (!i.dataset.fb) { i.dataset.fb = 1; i.removeAttribute('srcset'); i.src = `${d.cover}-400.webp`; i.classList.add('is-cover'); } } })),   // real phone screen; falls back to the design cover
-      h('span', { class: 'cm-cap' }, h('span', { class: 'cm-name', text: d.name }), h('span', { class: 'cm-occ', text: occasionLabel(d.occasion) }))));
-  track.append(...list.map(d => card(d, false)));
-  const SPEED = 22;                       // px per second — deliberately slow
-  let setW = 0, step = 0, x = 0, last = 0, onScreen = false, hold = 0, anim = null, drag = null;
-  function measure() {
-    [...track.querySelectorAll('[aria-hidden="true"]')].forEach(n => n.remove());
-    const items = [...track.children]; const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    step = items[0].getBoundingClientRect().width + gap; setW = step * items.length;
-    const copies = Math.ceil((view.clientWidth + setW) / setW);   // enough copies to loop seamlessly
-    for (let c = 0; c < copies; c++) track.append(...list.map(d => card(d, true)));
-    x = ((x % setW) + setW) % setW; paint();
-  }
-  const paint = () => { track.style.transform = `translate3d(${-x}px,0,0)`; };
-  const wrap = () => { if (x >= setW) x -= setW; if (x < 0) x += setW; };
-  const ease = t => 1 - Math.pow(1 - t, 3);
-  function go(dir) {                      // arrows: glide exactly one card
-    const from = x; let to = (dir > 0 ? Math.floor(x / step + 1e-4) + 1 : Math.ceil(x / step - 1e-4) - 1) * step; if (Math.abs(to - x) < step * .35) to += dir * step; const t0 = performance.now(), dur = reduceMotion.matches ? 1 : 700;
-    if (from === to) return; anim = { from, to, t0, dur }; hold = performance.now() + 2500;
-  }
-  function tick(now) {
-    const dt = Math.min(250, now - (last || now)); last = now;
-    if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur); x = anim.from + (anim.to - anim.from) * ease(t); if (t === 1) anim = null; }
-    else if (!drag && onScreen && !sec.matches(':hover') && !view.contains(document.activeElement) && now > hold && !reduceMotion.matches && !document.hidden) x += SPEED * dt / 1000;
-    wrap(); paint(); requestAnimationFrame(tick);
-  }
-  sec.querySelector('.cm-prev').addEventListener('click', () => go(-1));
-  sec.querySelector('.cm-next').addEventListener('click', () => go(1));
-  view.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
-  // swipe / drag (a real drag doesn't open the card)
-  view.addEventListener('pointerdown', e => { if (e.button) return; anim = null; drag = { x0: e.clientX, y0: e.clientY, start: x, moved: false, id: e.pointerId }; });
-  view.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x0;
-    if (!drag.moved && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - drag.y0)) { drag.moved = true; view.setPointerCapture?.(drag.id); }
-    if (drag.moved) { x = drag.start - dx; wrap(); } });
-  const end = () => { if (!drag) return; if (drag.moved) { hold = performance.now() + 2500; view.addEventListener('click', ev => ev.preventDefault(), { capture: true, once: true }); } drag = null; };
-  view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
-  view.addEventListener('touchstart', () => { hold = performance.now() + 4000; }, { passive: true });
-  IO(sec, v => { onScreen = v; sec.classList.toggle('is-in', v || sec.classList.contains('is-in')); }, { threshold: .1 });
-  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(measure, 150); });
-  const start = () => { measure(); requestAnimationFrame(tick); };
-  track.querySelector('img').complete ? start() : requestAnimationFrame(start);
-  // honest note about occasions without published designs yet
+  const deck = document.getElementById('xs-deck'), strip = document.getElementById('xs-strip'), n = list.length;
+  const $ = id => document.getElementById(id);
+  const ACC = { wedding: '#8D233D', engagement: '#8D233D', birthday: '#5B2A86', housewarming: '#1F6B4A', puja: '#B0531A', baby: '#2F5A8F' };
   const catOf = key => occasionsList.find(o => o.key === key)?.category;
+  const src = d => `/img/designs/${d.id}-phone-400.webp`;
+  const fb = e => { const i = e.target; if (!i.dataset.fb) { i.dataset.fb = 1; i.removeAttribute('srcset'); const d = list[+i.dataset.k]; i.src = `${d.cover}-400.webp`; } };
+  const cards = list.map((d, k) => h('a', { class: 'xs-card', href: d.detailUrl, 'aria-label': `${d.name} — ${occasionLabel(d.occasion)} invitation`, draggable: 'false' },
+    h('img', { src: src(d), srcset: `${src(d)} 400w, /img/designs/${d.id}-phone-800.webp 800w`, sizes: '(min-width: 900px) 300px, 56vw', alt: '', width: '400', height: '866', 'data-k': k, loading: k < 3 ? 'eager' : 'lazy', decoding: 'async', draggable: 'false', onerror: fb }),
+    h('span', { class: 'xs-edge', 'aria-hidden': 'true' })));
+  deck.append(...cards);
+  const thumbs = list.map((d, k) => h('li', {}, h('button', { type: 'button', class: 'xs-th', 'aria-label': `${d.name}`, onclick: () => { stop(); show(k, k > cur ? 1 : -1); } },
+    h('img', { src: src(d), alt: '', width: '400', height: '866', loading: 'lazy', decoding: 'async', 'data-k': k, onerror: fb }))));
+  strip.append(...thumbs);
+  if (n < 2) { $('xs-prev').hidden = $('xs-next').hidden = true; strip.hidden = true; }
+  $('xs-n').textContent = String(n).padStart(2, '0');
+  let cur = 0, auto = null, touched = false, onScreen = false, busy = false;
+  const RM = () => reduceMotion.matches;
+  function layout() {
+    cards.forEach((c, k) => {
+      const d = (k - cur + n) % n, back = Math.min(d, 3), side = d % 2 ? -1 : 1;
+      c.style.setProperty('--d', back);
+      c.style.transform = d === 0 ? 'none' : `translate3d(${side * back * 7}%, ${-back * 4.5}%, 0) rotate(${side * back * 3.2}deg) scale(${1 - back * .07})`;
+      c.style.zIndex = String(50 - d); c.style.opacity = d > 2 ? '0' : '1';
+      c.tabIndex = d === 0 ? 0 : -1; c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+    });
+  }
+  function info() {
+    const d = list[cur], copy = $('xs-copy');
+    $('xs-i').textContent = String(cur + 1).padStart(2, '0');
+    $('xs-name').textContent = d.name;
+    $('xs-meta').textContent = [occasionLabel(d.occasion), d.style].filter(Boolean).join(' · ');
+    $('xs-sum').textContent = d.summary || '';
+    $('xs-try').href = d.previewUrl; $('xs-more').href = d.detailUrl;
+    sec.style.setProperty('--ex-accent', ACC[catOf(d.occasion)] || ACC.wedding);
+    thumbs.forEach((t, k) => t.firstChild.setAttribute('aria-current', k === cur ? 'true' : 'false'));
+    const t = thumbs[cur]; strip.scrollTo({ left: t.offsetLeft - strip.clientWidth / 2 + t.offsetWidth / 2, behavior: RM() ? 'auto' : 'smooth' });
+    if (!RM()) { copy.classList.remove('is-wipe'); void copy.offsetWidth; copy.classList.add('is-wipe'); }
+  }
+  function develop() { if (RM()) return; const img = cards[cur].querySelector('img'); img.classList.remove('is-dev'); void img.offsetWidth; img.classList.add('is-dev'); }
+  // dir 1: top card is tossed left and goes to the back; dir -1: the previous card flies back in from the right
+  function show(k, dir = 1, fromX = 0) {
+    k = (k + n) % n; if (k === cur || busy) return;
+    const out = cards[cur];
+    if (RM()) { cur = k; layout(); info(); return; }
+    busy = true;
+    if (dir > 0) {
+      const from = fromX ? out.style.transform : 'none';
+      cur = k; info();
+      out.style.transition = 'none'; out.style.zIndex = '60';
+      cards.forEach(c => { if (c !== out) c.style.transition = ''; });
+      const keepT = out.style.transform; layout(); out.style.transform = keepT || 'none'; out.style.zIndex = '60'; out.style.opacity = '1';
+      const a = out.animate([{ transform: from, opacity: 1 }, { transform: 'translate3d(-125%, 6%, 0) rotate(-22deg)', opacity: 0 }], { duration: 480, easing: 'cubic-bezier(.4,0,.7,.2)' });
+      a.onfinish = () => { layout(); out.getBoundingClientRect(); out.style.transition = ''; busy = false; develop(); };
+    } else {
+      const inc = cards[k]; cur = k; layout(); info();
+      inc.animate([{ transform: `translate3d(${fromX ? fromX + 'px' : '125%'}, 6%, 0) rotate(${fromX ? fromX / 20 : 22}deg)`, opacity: fromX ? 1 : 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.8,.25,1)' }).onfinish = () => { busy = false; };
+      develop();
+    }
+  }
+  const stop = () => { touched = true; clearInterval(auto); auto = null; };
+  const run = () => { if (touched || auto || RM() || n < 2) return; auto = setInterval(() => { if (onScreen && !document.hidden) show(cur + 1, 1); }, 4200); };
+  $('xs-next').addEventListener('click', () => { stop(); show(cur + 1, 1); });
+  $('xs-prev').addEventListener('click', () => { stop(); show(cur - 1, -1); });
+  deck.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); stop(); show(cur + 1, 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); show(cur - 1, -1); } });
+  // flick the top card
+  let drag = null;
+  deck.addEventListener('pointerdown', e => { if (e.button || busy) return; stop(); drag = { x0: e.clientX, y0: e.clientY, dx: 0, moved: false, id: e.pointerId, c: cards[cur] }; });
+  deck.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x0;
+    if (!drag.moved && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - drag.y0)) { drag.moved = true; deck.setPointerCapture?.(drag.id); drag.c.style.transition = 'none'; }
+    if (drag.moved) { drag.dx = dx; drag.c.style.transform = `translate3d(${dx}px, 0, 0) rotate(${dx / 18}deg)`; } });
+  const end = () => { if (!drag) return; const { moved, dx, c } = drag; drag = null; if (!moved) return;
+    deck.addEventListener('click', ev => ev.preventDefault(), { capture: true, once: true });
+    c.style.transition = '';
+    if (dx < -60) show(cur + 1, 1, dx);
+    else if (dx > 60) { c.style.transform = 'none'; show(cur - 1, -1, 0); }
+    else c.style.transform = 'none'; };
+  deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', end);
+  IO(sec, v => { onScreen = v; if (v) { sec.classList.add('is-in'); run(); } }, { threshold: .3 });
+  layout(); info(); develop();
+  // honest note about occasions without published designs yet
   const have = new Set(list.map(d => catOf(d.occasion)));
   const waiting = occasionsList.filter(o => !have.has(o.category)).map(o => o.label);
   sec.querySelector('.ex-soon').textContent = waiting.length ? `New ${waiting.join(', ')} collections are being designed now.` : '';
@@ -615,6 +649,47 @@ document.querySelectorAll('[data-tiles]').forEach(box => {
 })();
 
 /* 07 · The Anatomy — hovering/tapping a feature brings its screen forward */
+/* 07 · Why NYOTLY — "The Kalava": a red-and-saffron sacred thread draws itself down as you scroll,
+   tying each promise on as a bead; a tassel swings at the end. Scroll-scrubbed (nowhere else on the page). */
+(() => {
+  const box = document.getElementById('kv'); if (!box) return;
+  const svg = box.querySelector('.kv-thread'), items = [...box.querySelectorAll('.kv-item')];
+  const P = { red: svg.querySelector('.kv-red'), tw: svg.querySelector('.kv-twist'), gh: svg.querySelector('.kv-ghost'), rv: svg.querySelector('.kv-reveal') };
+  let len = 1, pts = [], H = 0, raf = 0;
+  function build() {
+    const r = box.getBoundingClientRect(); H = r.height;
+    svg.setAttribute('viewBox', `0 0 ${r.width} ${H}`);
+    pts = items.map(li => { const b = li.querySelector('.kv-bead').getBoundingClientRect(); return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top]; });
+    const end = box.querySelector('.kv-tassel').getBoundingClientRect();
+    const last = [end.left + end.width / 2 - r.left, end.top - r.top + 4];
+    const all = [[pts[0][0], 0], ...pts, last];
+    const sway = Math.min(46, r.width * .09);
+    let d = `M${all[0][0]},${all[0][1]}`;
+    for (let k = 1; k < all.length; k++) { const [x0, y0] = all[k - 1], [x1, y1] = all[k], my = (y1 - y0) / 2, s = (k % 2 ? 1 : -1) * sway;
+      d += ` C${x0 + s},${y0 + my} ${x1 + s},${y1 - my} ${x1},${y1}`; }
+    Object.values(P).forEach(p => p.setAttribute('d', d));
+    len = P.rv.getTotalLength(); P.rv.style.strokeDasharray = `${len} ${len}`;
+    // where along the thread each bead sits (fraction of length)
+    let acc = 0; const segL = []; const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    items.forEach((_, k) => { tmp.setAttribute('d', d.split(' C').slice(0, k + 2).join(' C')); segL.push(tmp.getTotalLength() / len); });
+    items.forEach((li, k) => li.dataset.at = segL[k]);
+    paint();
+  }
+  function paint() {
+    raf = 0;
+    if (reduceMotion.matches) { P.rv.style.strokeDashoffset = 0; items.forEach(li => li.classList.add('is-tied')); box.classList.add('is-done'); return; }
+    const r = box.getBoundingClientRect(), line = innerHeight * .72;
+    const p = Math.max(0, Math.min(1, (line - r.top) / r.height));
+    P.rv.style.strokeDashoffset = String(len * (1 - p));
+    items.forEach(li => li.classList.toggle('is-tied', p >= +li.dataset.at - .004));
+    box.classList.toggle('is-done', p > .985);
+  }
+  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  let on = false;
+  IO(box, v => { if (v && !on) addEventListener('scroll', ask, { passive: true }); if (!v && on) removeEventListener('scroll', ask); on = v; ask(); }, { threshold: 0 });
+  new ResizeObserver(() => build()).observe(box);
+  document.fonts?.ready.then(build);
+})();
 (() => {
   const fan = document.getElementById('an-fan'); if (!fan) return;
   const shots = [...fan.querySelectorAll('.an-shot')], items = [...document.querySelectorAll('.an-item')];
