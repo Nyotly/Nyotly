@@ -2140,17 +2140,3 @@ section[hidden]{display:none!important}
 @media (max-width:380px){.announce-static{gap:8px}.announce-static .ann-text{letter-spacing:.1em}}
 .hdr4-quote{padding-bottom:14px}
 
-/* CTA ribbon as a marquee */
-.hdr4-ribbon.rb-marquee{display:block;overflow:hidden;padding:0;position:relative}
-.rb-marquee .rb-track{display:flex;width:max-content;animation:rb-slide 36s linear infinite}
-.rb-marquee:hover .rb-track,.rb-marquee:focus-visible .rb-track{animation-play-state:paused}
-.rb-group{display:flex;flex:none}
-.rb-item{display:inline-flex;align-items:center;gap:14px;min-height:44px;padding:0 28px;position:relative}
-.rb-item::after{content:"✦";position:absolute;right:-6px;color:var(--gold);font-size:.7rem;opacity:.85}
-@keyframes rb-slide{to{transform:translateX(-50%)}}
-@media (max-width:460px){.rb-item{gap:10px;padding:0 20px;min-height:42px}.rb-ask{letter-spacing:.16em;font-size:.62rem}}
-@media (min-width:1000px){.rb-item{min-height:48px;padding:0 36px}}
-@media (prefers-reduced-motion:reduce){
-  .rb-marquee .rb-track{animation:none;width:auto;justify-content:center}
-  .rb-group+.rb-group,.rb-item+.rb-item{display:none}
-}
