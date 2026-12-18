@@ -2244,3 +2244,8 @@ section[hidden]{display:none!important}
 .rb-ask{color:var(--champ)}.rb-ask svg{fill:var(--champ)}
 .rb-sep{background:rgba(228,201,142,.45)}
 .rb-go{color:#FFF7EA}
+/* phones: a smaller phone (−20%) lifted beside "Your Story." to use the space under the first headline line */
+@media (max-width:699px){
+  .hp-stage{--pw:min(30vw,120px);margin-top:calc(-1 * clamp(2.3rem,10.6vw,3.1rem) - 6px);z-index:1}
+  .hp-cap{margin-top:10px;font-size:.54rem;letter-spacing:.1em}
+}
