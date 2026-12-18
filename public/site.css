@@ -2395,3 +2395,20 @@ section[hidden]{display:none!important}
 .ot-name{max-width:calc(var(--md) + 8px);overflow-wrap:break-word;hyphens:manual}
 @media (max-width:699px){.ot-name{max-width:calc(var(--md) - 2px)}}
 .ft-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* phones: all four tiles in one row; each demo trimmed to its essentials */
+@media (max-width:699px){
+  .ft{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .ft-tile{clip-path:inset(100% 0 0 0 round 14px)}.ft.is-in .ft-tile{clip-path:inset(0 0 0 0 round 14px)}
+  .ft-link{padding:4px 4px 8px;border-radius:14px}
+  .ft-stage{aspect-ratio:1/1.02;border-radius:10px}
+  .ft-name{margin:7px 2px 0;font-size:clamp(.72rem,3.3vw,.86rem);line-height:1.1;text-align:center}
+  .ft-sub{display:none}
+  .ft-music{padding:14% 12%}.mu-t{display:none}.mu-top{justify-content:center}.mu-art{width:22px;height:22px;border-radius:6px}.mu-art svg{width:12px;height:12px}
+  .mu-eq{gap:2px;height:30%}.mu-eq i:nth-child(n+8){display:none}.mu-bar i{width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
+  .ft-deck img{width:52%;border-width:2px;border-radius:4px}
+  .ft-rsvp{gap:10%;padding:0 9%}.rs-q{font-size:clamp(.6rem,2.8vw,.72rem);line-height:1.1}
+  .rs-track{height:22px}.rs-knob{width:18px;height:18px;left:2px;top:2px}.rs-knob svg,.rs-ok svg{width:11px;height:11px}
+  .rs-lbl{display:none}.rs-ok{font-size:0;gap:0}
+  @keyframes rs-knob{0%,14%{left:2px;opacity:1}42%{left:calc(100% - 20px);opacity:1}50%,86%{left:calc(100% - 20px);opacity:0}87%{left:2px;opacity:0}100%{left:2px;opacity:1}}
+}
+.ot-sec{overflow-x:clip}
