@@ -1,0 +1,19 @@
+/* Lab page for the Heirloom opening: a placeholder invitation under the opening, so its last step can be judged. */
+*{box-sizing:border-box;min-width:0}
+html{background:#ECEAE6}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#34322E;overflow-x:clip}
+.lab-cover{position:relative;height:100svh;min-height:560px;background:radial-gradient(120% 85% at 50% 40%,#F2F0EC 0%,#E2DFD9 58%,#C9C5BE 100%)}
+.lab-sec{max-width:640px;margin:0 auto;padding:56px 20px;text-align:center}
+.lab-sec h2{margin:0 0 14px;font:500 2rem/1.1 'Cormorant Garamond',Georgia,serif}
+.lab-sec p{margin:0 auto;max-width:44ch;color:#6F6A61}
+.lab-box{height:150px;margin:18px auto 0;border-radius:14px;background:repeating-linear-gradient(135deg,#E2DFD9 0 12px,#DCD8D1 12px 24px)}
+.lab-bar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);padding:8px;border-radius:999px;background:rgba(255,255,255,.85);box-shadow:0 10px 30px -12px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lab-bar[hidden]{display:none}
+.lab-bar button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(52,50,46,.2);background:#fff;color:#34322E;font:600 .82rem/1 system-ui,sans-serif;cursor:pointer}
+.lab-bar button[aria-pressed="true"]{background:#34322E;color:#fff}
+.lab-bar button:focus-visible{outline:2px solid #34322E;outline-offset:2px}
+.lab-art{background:#FBF6EC;color:#3A3327}
+.lab-art .lab-cover{background:radial-gradient(120% 85% at 50% 40%,#FCF8F0 0%,#F1E7D5 58%,#DCCBAA 100%)}
+.lab-art .lab-sec p{color:#6E624F}
+.lab-art .lab-box{background:repeating-linear-gradient(135deg,#F1E7D5 0 12px,#ECE0CB 12px 24px)}
+.lab-div{display:block;width:min(78%,420px);height:auto;margin:0 auto 18px}
