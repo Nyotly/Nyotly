@@ -534,10 +534,11 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
   let cur = 0, auto = null, touched = false, onScreen = false, busy = false;
   const RM = () => reduceMotion.matches;
   function layout() {
+    const sp = deck.clientWidth < 220 ? 3.5 : 7;
     cards.forEach((c, k) => {
       const d = (k - cur + n) % n, back = Math.min(d, 3), side = d % 2 ? -1 : 1;
       c.style.setProperty('--d', back);
-      c.style.transform = d === 0 ? 'none' : `translate3d(${side * back * 7}%, ${-back * 4.5}%, 0) rotate(${side * back * 3.2}deg) scale(${1 - back * .07})`;
+      c.style.transform = d === 0 ? 'none' : `translate3d(${side * back * sp}%, ${-back * 4.5}%, 0) rotate(${side * back * (sp > 5 ? 3.2 : 2.2)}deg) scale(${1 - back * .07})`;
       c.style.zIndex = String(50 - d); c.style.opacity = d > 2 ? '0' : '1';
       c.tabIndex = d === 0 ? 0 : -1; c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
     });

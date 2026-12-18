@@ -2571,3 +2571,22 @@ section[hidden]{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){.kv-bead,.kv-txt,.kv-tassel i{transition:none}.kv.is-done .kv-tassel i{animation:none}}
 @media (min-width:900px){.kv-item:nth-child(odd) .kv-txt{-webkit-mask-position:0 0;mask-position:0 0}.kv-item:nth-child(odd).is-tied .kv-txt{-webkit-mask-position:100% 0;mask-position:100% 0}}
+/* Deck fits one phone screen: card left, details right, thumbnails below */
+@media (max-width:899px){
+  .ex-sec{padding-top:36px;padding-bottom:28px}
+  .ex-sub{font-size:.9rem;margin-top:8px}
+  .xs{grid-template-columns:44% minmax(0,1fr);grid-template-areas:"deck info" "strip strip";column-gap:18px;row-gap:16px;align-items:center;justify-items:stretch;margin-top:24px;padding-inline:16px}
+  .xs-deck{grid-area:deck;width:100%;max-width:200px;justify-self:center;margin-top:12px}
+  .xs-info{grid-area:info;justify-items:start;text-align:left;max-width:none}
+  .xs-count{margin-bottom:4px}
+  .xs-name{font-size:clamp(1.5rem,6.6vw,2rem)}
+  .xs-meta{font-size:.6rem;letter-spacing:.12em}
+  .xs-sum{font-size:.8rem;line-height:1.45;margin-top:6px;min-height:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .xs-btns{display:grid;width:100%;gap:8px;margin-top:12px}
+  .xs-try,.xs-more{justify-content:center;min-height:40px;padding:0 12px;font-size:.8rem}
+  .xs-ctl{margin-top:10px;gap:10px}
+  .xs-nav{width:40px;height:40px;border-radius:50%}
+  .xs-strip{grid-area:strip}
+  .xs-th{width:30px;height:46px}
+}
+@media (max-width:899px){.xs{grid-template-columns:42% minmax(0,1fr);column-gap:20px}.xs-deck{max-width:180px}.xs-info{position:relative;z-index:2}}
