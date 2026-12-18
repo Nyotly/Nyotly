@@ -11,7 +11,10 @@ import { resolveTrack, trackFiles } from './music/library.js';
 
 const app = document.getElementById('ed-app');
 let token = new URLSearchParams(location.hash.slice(1)).get('t') || '';
-const api = (path, init = {}) => fetch(`/api/manage${path}`, { ...init, headers: { ...(init.headers || {}), Authorization: `Bearer ${token}` } });
+// Opened from /my-invitations: no private link; the sign-in cookie (HttpOnly) plus the invitation's address.
+const sessionSlug = !token ? (new URLSearchParams(location.hash.slice(1)).get('inv') || '').toLowerCase().replace(/[^a-z0-9-]/g, '') : '';
+const api = (path, init = {}) => fetch(`/api/manage${path}`, { ...init, credentials: 'same-origin',
+  headers: { ...(init.headers || {}), ...(sessionSlug ? { 'X-Nyotly-Invitation': sessionSlug } : { Authorization: `Bearer ${token}` }) } });
 const clone = o => JSON.parse(JSON.stringify(o));
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } },
@@ -297,6 +300,9 @@ function securityPanel() {
       h('code', { class: 'ed-url', text: S.guestUrl }), h('div', { class: 'ed-row' },
         h('button', { type: 'button', class: 'ed-btn', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy guest link'),
         h('a', { class: 'ed-btn ed-btn-quiet', href: S.guestUrl, target: '_blank', rel: 'noopener' }, 'Open guest page'))),
+    sessionSlug ? h('div', { class: 'ed-card' }, h('h3', { text: 'Signed in with your mobile number' }),
+      h('p', { class: 'ed-muted', text: 'You opened this editor from My Invitations. Guest lists, RSVPs, helpers and receipts are in your dashboard.' }),
+      h('a', { class: 'ed-btn', href: `/my-invitations#inv=${sessionSlug}` }, 'Back to dashboard')) :
     h('div', { class: 'ed-card' }, h('h3', { text: 'Your private management link' }),
       h('p', { class: 'ed-muted', text: 'Anyone with this page’s link can edit your invitation. Keep it private. If you shared it by mistake, create a new one — the old link stops working immediately.' }),
       h('button', { type: 'button', class: 'ed-btn ed-danger-btn', onclick: async () => {
@@ -343,7 +349,21 @@ function emailPublish(subjectNote = '') {
   return h('a', { class: 'ed-btn' + (S.payments ? ' ed-btn-quiet' : ''), href: `mailto:${SUPPORT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` }, S.payments ? 'Need help? Email us' : 'Email us to publish');
 }
 
-async function payNow(dlg, btn, msg) {
+const MOBILE_OK = v => /^(\+91|91|0)?[6-9][0-9]{9}$/.test(v.replace(/[\s-]/g, '')) || /^\+[1-9][0-9]{7,14}$/.test(v.replace(/[\s-]/g, ''));
+/* After a confirmed live payment: the Order ID the customer needs (with their mobile number) to manage the invitation. */
+function paidDialog(ref) {
+  const dlg = h('dialog', { class: 'ed-dialog', 'aria-label': 'Payment received' },
+    h('h2', { class: 'ed-h2', text: 'Payment received — your invitation is live 🎉' }),
+    ref ? h('div', { class: 'ed-card' }, h('p', { class: 'ed-muted', text: 'Your Order ID' }), h('code', { class: 'ed-url', text: ref }),
+      h('p', { class: 'ed-muted', text: 'Keep it safe. With your mobile number and this Order ID you can open your dashboard (guests, RSVPs, receipt) any time at nyotly.com/my-invitations — no password needed.' }),
+      h('div', { class: 'ed-row' }, h('button', { type: 'button', class: 'ed-btn', onclick: () => copy(ref, 'Order ID copied.') }, 'Copy Order ID'),
+        h('a', { class: 'ed-btn ed-btn-quiet', href: '/my-invitations' }, 'Open My Invitations'))) : null,
+    h('div', { class: 'ed-row' }, h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => dlg.close() }, 'Continue editing')));
+  dlg.addEventListener('close', () => location.reload());
+  document.body.append(dlg); dlg.showModal();
+}
+
+async function payNow(dlg, btn, msg, mobile = '') {
   // Our <dialog> sits in the browser's top layer, above everything — it must close before Razorpay's window opens,
   // so from then on messages appear as toasts.
   const say = (t, kind = '') => { msg.textContent = t; msg.className = 'ed-paymsg' + (kind ? ' ' + kind : ''); msg.hidden = !t; };
@@ -351,13 +371,14 @@ async function payNow(dlg, btn, msg) {
   const done = () => { btn.disabled = false; btn.textContent = label; };
   try {
     await loadRazorpay();
-    const r = await api('/checkout', { method: 'POST' });
+    const r = await api('/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mobile }) });
     const o = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(o.error || 'Could not start the payment. Please try again.');
     globalThis.nyTrack?.('checkout_start', { d: S.config?.id, price: S.price || 0, step: 'razorpay' });
     const rz = new globalThis.Razorpay({
       key: o.keyId, order_id: o.orderId, amount: o.amount, currency: o.currency, name: o.name, description: o.description,
       image: `${location.origin}/icon-192.png`, theme: { color: '#650D25' }, notes: { invitation: S.slug },
+      prefill: mobile ? { contact: mobile.replace(/[\s-]/g, '') } : undefined,
       modal: { ondismiss: () => toast('Payment window closed. Nothing was charged — tap Publish to try again.') },
       handler: async (res) => {
         toast('Confirming your payment… please keep this page open.');
@@ -366,7 +387,7 @@ async function payNow(dlg, btn, msg) {
           const j = await v.json().catch(() => ({}));
           if (v.status === 202 && j.pending) { toast(j.error, 'bad'); return; }
           if (!v.ok || !j.ok) throw new Error(j.error || 'We could not confirm the payment yet. If money was taken, it will be matched automatically or refunded.');
-          if (j.published) { toast('Payment received — your invitation is now live for guests! 🎉', 'good'); setTimeout(() => location.reload(), 2200); }
+          if (j.published) { toast('Payment received — your invitation is now live for guests! 🎉', 'good'); paidDialog(j.orderRef); }
           else toast('Practice payment successful (test mode). Nothing was charged and the invitation stays a private draft.', 'good');
         } catch (e) { toast(e.message, 'bad'); }
       },
@@ -381,7 +402,12 @@ function openPublish() {
   if (isDirty()) { toast('Please save your changes first.', 'bad'); return; }
   globalThis.nyTrack?.('checkout_start', { d: S.config?.id, price: S.price || 0 });
   const msg = h('p', { class: 'ed-paymsg', role: 'status', 'aria-live': 'polite', hidden: true });
-  const payBtn = S.payments ? h('button', { type: 'button', class: 'ed-btn ed-pay', onclick: () => payNow(dlg, payBtn, msg) }, S.price ? `Pay ₹${S.price} & publish` : 'Pay & publish') : null;
+  const mob = S.payments ? h('input', { type: 'tel', class: 'ed-input', id: 'ed-pay-mobile', inputmode: 'tel', autocomplete: 'tel', maxlength: '20', placeholder: '98765 43210', 'aria-describedby': 'ed-pay-mobile-help' }) : null;
+  const payBtn = S.payments ? h('button', { type: 'button', class: 'ed-btn ed-pay', onclick: () => {
+    const v = mob.value.trim();
+    if (!MOBILE_OK(v)) { msg.textContent = 'Please enter your mobile number — you will use it with your Order ID to manage this invitation.'; msg.className = 'ed-paymsg bad'; msg.hidden = false; mob.focus(); return; }
+    payNow(dlg, payBtn, msg, v);
+  } }, S.price ? `Pay ₹${S.price} & publish` : 'Pay & publish') : null;
   const dlg = h('dialog', { class: 'ed-dialog', 'aria-label': 'Publish your invitation' },
     h('h2', { class: 'ed-h2', text: 'Publish & share' }),
     S.price ? h('p', { class: 'ed-price' }, h('b', { text: `₹${S.price}` }), ' one-time · inclusive of applicable taxes') : null,
@@ -390,6 +416,8 @@ function openPublish() {
       ? h('div', { class: 'ed-note' }, S.payments === 'test' ? h('b', { text: 'Test mode — practice payments only. ' }) : h('b', { text: 'Secure payment by Razorpay. ' }),
           S.payments === 'test' ? 'Use Razorpay test details; no money moves and the invitation is not published.' : 'UPI, cards, net banking and wallets. Your invitation goes live as soon as the payment is confirmed.')
       : h('div', { class: 'ed-note' }, h('b', { text: 'Online payment is opening very soon. ' }), 'To publish today, email us your invitation link — we’ll send a secure payment request and activate your invitation within a few hours. Never share your private editing link with anyone, including us.'),
+    mob ? h('div', { class: 'ed-field' }, h('label', { for: 'ed-pay-mobile', text: 'Your mobile number' }), mob,
+      h('p', { class: 'ed-muted', id: 'ed-pay-mobile-help', text: 'With this number and your Order ID you can manage guests, RSVPs and your receipt at nyotly.com/my-invitations. No password, no OTP. We store only a protected fingerprint and the last 4 digits.' })) : null,
     msg,
     h('div', { class: 'ed-row' },
       payBtn,
@@ -470,9 +498,10 @@ async function save() {
 async function main() {
   const hp = new URLSearchParams(location.hash.slice(1));
   if (document.body.dataset.mode === 'builder' && hp.get('new')) return newInvitation(hp);
-  if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return fatal('This link is incomplete', 'Please open the full private link from your order confirmation.');
+  if (!sessionSlug && !/^[A-Za-z0-9_-]{43}$/.test(token)) return fatal('This link is incomplete', 'Please open the full private link from your order confirmation, or sign in at nyotly.com/my-invitations.');
   let r;
   try { r = await api(''); } catch { return fatal('Connection problem', 'Please check your internet connection and try again.'); }
+  if (r.status === 401 && sessionSlug) { location.replace('/my-invitations'); return; }
   if (r.status === 401) return fatal('This link is not valid', 'It may have been replaced with a new one. Please use your latest private link.');
   if (r.status === 429) return fatal('Too many attempts', 'Please wait a few minutes and try again.');
   if (!r.ok) return fatal('Something went wrong', 'Please try again in a moment.');

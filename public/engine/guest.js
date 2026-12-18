@@ -11,6 +11,7 @@ import { mountFlaps } from './openings/flaps.js';
 import { mountGatefold } from './openings/gatefold.js';
 import { eventInstant } from './schema.js';
 import { createMusic, mountMusicControls } from './music.js';
+import { mountExtras } from './guest-extras.js';
 
 const app = document.getElementById('app');
 
@@ -29,7 +30,7 @@ function loadCss(href) {
 
 async function main() {
   const parts = location.pathname.split('/').filter(Boolean);
-  let config, content, slug = null, isDemo = true, mode;
+  let config, content, slug = null, isDemo = true, mode, guest = null, settings = null;
   if (parts[0] === 'preview') {
     config = getTemplate(parts[1] || '');
     if (!config) return fail('Design not found', 'This invitation design does not exist.');
@@ -44,7 +45,7 @@ async function main() {
     if (inline) {
       try {
         const data = JSON.parse(inline.textContent);
-        config = getTemplate(data.templateId); content = data.content; isDemo = data.isDemo; mode = 'live';
+        config = getTemplate(data.templateId); content = data.content; isDemo = data.isDemo; mode = 'live'; guest = data.guest || null; settings = data.settings || null;
       } catch { /* fall back to the API */ }
     }
     let r;
@@ -69,8 +70,9 @@ async function main() {
   const when = eventInstant(c.date, c.time, config.timezoneOffset);
 
   const shareUrl = slug ? `${location.origin}/i/${slug}` : location.href;
-  const view = renderInvitation({ config, content, isDemo, shareUrl, rsvp: rsvpSection({ slug, mode }) });
+  const view = renderInvitation({ config, content, isDemo, shareUrl, rsvp: rsvpSection({ slug, mode, guest, settings }) });
   app.replaceChildren(view.el);
+  if (mode === 'live') mountExtras({ root: view.el, slug, guest, settings, isDemo });
 
   // Reveal sections as they scroll in
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

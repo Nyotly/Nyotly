@@ -802,3 +802,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cover-names .nm-ch{display:inline-block}
 /* the seal art carries a faint square wash (alpha 5–40) that shows once the halves separate: keep only the round seal */
 .env.gf.gx .gf-half img{-webkit-mask-image:radial-gradient(closest-side,#000 97%,transparent);mask-image:radial-gradient(closest-side,#000 97%,transparent)}
+
+/* ───────── personal links, RSVP v2, entry pass, memories (all designs; themes may restyle) ───────── */
+.guest-greet{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 auto 10px;padding:8px 18px;text-align:center;font-size:.95rem;line-height:1.35;position:relative;z-index:2}
+.guest-greet span{font-style:italic;opacity:.85}
+.guest-greet b{font-size:1.15rem;font-weight:600;letter-spacing:.01em;overflow-wrap:anywhere}
+.rsvp-for{margin:0;font-size:.95rem}
+.rsvp-fns,.rsvp-meals{gap:8px}
+.rsvp-fn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.rsvp-fn label{font-weight:500!important;flex:1;min-width:0;overflow-wrap:anywhere}
+.rsvp-fn select,.rsvp-fn input,.rsvp-form select{min-height:44px;padding:8px 10px;border-radius:10px;font:inherit;font-size:16px;max-width:60%}
+.rsvp-fn input{width:84px}
+.rsvp-form select{width:100%;background:#fff;border:1px solid rgba(41,32,42,.2);color:inherit}
+.rsvp-fn select{width:auto}
+.rsvp-prev{margin:0 0 6px;font-size:.85rem;opacity:.8}
+.rsvp-pass{margin:18px auto 6px;padding:16px;max-width:260px;border-radius:14px;background:#fff;color:#1a1013;box-shadow:0 6px 24px rgba(0,0,0,.12);text-align:center}
+.rsvp-pass-t{margin:0 0 8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
+.rsvp-qr{display:flex;justify-content:center;min-height:180px}
+.rsvp-pass-code{margin:8px 0 2px;font-size:.9rem}
+.rsvp-pass-code b{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em}
+.rsvp-pass-n{margin:0;font-size:.8rem;opacity:.75}
+.sec-memories{text-align:center}
+.mem-thanks,.mem-ann{max-width:36em;margin:0 auto 14px}
+.mem-feed{display:flex;flex-direction:column;gap:18px;margin-bottom:18px}
+.mem-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}
+.mem-ph{display:block;aspect-ratio:1;overflow:hidden;border-radius:8px}
+.mem-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mem-wishes{list-style:none;margin:0;padding:0;display:grid;gap:10px;text-align:left}
+.mem-wishes li{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.6)}
+.mem-wishes p{margin:0 0 4px;overflow-wrap:anywhere}
+.wish-form,.mem-up{max-width:30rem;margin:0 auto 14px;text-align:left}

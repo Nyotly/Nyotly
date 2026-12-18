@@ -8,8 +8,12 @@
 //   so test cards can never publish an invitation for free. Live keys (rzp_live_…) publish.
 // • Without keys, checkout answers 503 { code: 'payments_off' } and the editor keeps the email-to-publish path.
 
+import { normMobile, mobileHash, type PEnv } from './platform';
+
 export interface PayEnv {
   SUPABASE_URL: string;
+  RATE_SALT: string;
+  CUSTOMER_SECRET?: string;
   SUPABASE_SECRET_KEY: string;
   RAZORPAY_KEY_ID?: string;
   RAZORPAY_KEY_SECRET?: string;
@@ -17,7 +21,7 @@ export interface PayEnv {
 }
 type Json = Record<string, unknown>;
 interface Inv { id: string; template_id: string; slug: string; is_demo: boolean; payment_status: string }
-interface OrderRow { id: string; invitation_id: string; template_id: string; amount_paise: number; currency: string; mode: string; provider_order_id: string; status: string; created_at: string }
+interface OrderRow { id: string; invitation_id: string; template_id: string; amount_paise: number; currency: string; mode: string; provider_order_id: string; status: string; created_at: string; ref: string; mobile_hash: string | null }
 
 const ORDER_RE = /^order_[A-Za-z0-9]{6,40}$/;
 const PAY_RE = /^pay_[A-Za-z0-9]{6,40}$/;
@@ -50,7 +54,7 @@ function db(env: PayEnv, path: string, init: RequestInit = {}, prefer?: string):
   return fetch(`${env.SUPABASE_URL}${path}`, { ...init, headers: { apikey: env.SUPABASE_SECRET_KEY, Authorization: `Bearer ${env.SUPABASE_SECRET_KEY}`, 'Content-Type': 'application/json', ...(prefer ? { Prefer: prefer } : {}), ...(init.headers || {}) } });
 }
 async function orderBy(env: PayEnv, filter: string): Promise<OrderRow | null> {
-  const r = await db(env, `/rest/v1/orders?${filter}&select=id,invitation_id,template_id,amount_paise,currency,mode,provider_order_id,status,created_at&limit=1`);
+  const r = await db(env, `/rest/v1/orders?${filter}&select=id,invitation_id,template_id,amount_paise,currency,mode,provider_order_id,status,created_at,ref,mobile_hash&limit=1`);
   if (!r.ok) return null;
   return ((await r.json()) as OrderRow[])[0] || null;
 }
@@ -64,8 +68,20 @@ async function markPaid(env: PayEnv, order: OrderRow, paymentId: string, onPaid?
   return { ok: true, changed };
 }
 
-/** POST /api/manage/checkout — create (or reuse) a Razorpay order for this invitation. */
-export async function createCheckout(env: PayEnv, inv: Inv, config: any): Promise<Response> {
+/** The buyer's mobile number, kept only as a keyed hash + last 4 digits: with the Order ID it opens /my-invitations. */
+async function mobileFields(env: PayEnv, raw: unknown, source: 'checkout' | 'razorpay'): Promise<Json | null> {
+  const m = normMobile(raw);
+  return m ? { mobile_hash: await mobileHash(env as unknown as PEnv, m), mobile_last4: m.slice(-4), mobile_source: source } : null;
+}
+/** Fill in the mobile number from Razorpay's payment record when the checkout did not have one. */
+async function backfillMobile(env: PayEnv, order: OrderRow, contact: unknown) {
+  if (order.mobile_hash) return;
+  const f = await mobileFields(env, contact, 'razorpay');
+  if (f) await db(env, `/rest/v1/orders?id=eq.${order.id}&mobile_hash=is.null`, { method: 'PATCH', body: JSON.stringify(f) }).catch(() => {});
+}
+
+/** POST /api/manage/checkout { mobile } — create (or reuse) a Razorpay order for this invitation. */
+export async function createCheckout(env: PayEnv, inv: Inv, config: any, req?: Request): Promise<Response> {
   if (!paymentsOn(env)) return err(503, 'Online payment is not switched on yet.', { code: 'payments_off' });
   if (inv.is_demo) return err(403, 'Demo invitations cannot be bought.');
   const mode = payMode(env);
@@ -73,16 +89,23 @@ export async function createCheckout(env: PayEnv, inv: Inv, config: any): Promis
   const price = Number(config?.catalogue?.price);
   if (!Number.isInteger(price) || price < 1 || price > 100000) return err(500, 'This design has no valid price.');
   const amount = price * 100;
+  const b = req ? await req.json().catch(() => null) as any : null;
+  const rawMobile = typeof b?.mobile === 'string' ? b.mobile.slice(0, 30) : '';
+  const mob = rawMobile ? await mobileFields(env, rawMobile, 'checkout') : null;
+  if (rawMobile && !mob) return err(422, 'Please enter a valid mobile number (10 digits for India, or with + and country code).', { code: 'bad_mobile' });
   const base = { keyId: env.RAZORPAY_KEY_ID, amount, currency: 'INR', mode, name: 'NYOTLY', description: `${config.name} · Interactive Invitation Website`.slice(0, 250) };
 
   const prev = await orderBy(env, `invitation_id=eq.${inv.id}&status=eq.created&mode=eq.${mode}&amount_paise=eq.${amount}&order=created_at.desc`);
-  if (prev && Date.now() - Date.parse(prev.created_at) < REUSE_MS) return json({ ...base, orderId: prev.provider_order_id });
+  if (prev && Date.now() - Date.parse(prev.created_at) < REUSE_MS) {
+    if (mob) await db(env, `/rest/v1/orders?id=eq.${prev.id}&status=eq.created`, { method: 'PATCH', body: JSON.stringify(mob) });
+    return json({ ...base, orderId: prev.provider_order_id });
+  }
 
   const r = await rzp(env, '/orders', { method: 'POST', body: JSON.stringify({ amount, currency: 'INR', receipt: inv.id, notes: { invitation: inv.slug, design: config.id } }) });
   if (!r.ok) { console.error('razorpay order failed', r.status); return err(502, 'Could not start the payment. Please try again in a moment.'); }
   const o = await r.json() as any;
   if (!ORDER_RE.test(o?.id || '') || o.amount !== amount) return err(502, 'Could not start the payment. Please try again in a moment.');
-  const ins = await db(env, '/rest/v1/orders', { method: 'POST', body: JSON.stringify({ invitation_id: inv.id, template_id: inv.template_id, amount_paise: amount, currency: 'INR', mode, provider_order_id: o.id }) });
+  const ins = await db(env, '/rest/v1/orders', { method: 'POST', body: JSON.stringify({ invitation_id: inv.id, template_id: inv.template_id, amount_paise: amount, currency: 'INR', mode, provider_order_id: o.id, ...(mob || {}) }) });
   if (!ins.ok) return err(500, 'Could not start the payment. Please try again.');
   return json({ ...base, orderId: o.id });
 }
@@ -92,6 +115,7 @@ async function confirmWithRazorpay(env: PayEnv, order: OrderRow, paymentId: stri
   const r = await rzp(env, `/payments/${paymentId}`);
   if (!r.ok) return 'error';
   const p = await r.json() as any;
+  if (p.order_id === order.provider_order_id) await backfillMobile(env, order, p.contact);
   if (p.order_id !== order.provider_order_id || p.amount !== order.amount_paise || p.currency !== order.currency) return 'mismatch';
   if (p.status === 'captured') return 'captured';
   if (p.status === 'authorized') {
@@ -112,12 +136,12 @@ export async function verifyCheckout(env: PayEnv, req: Request, inv: Inv, onPaid
   if (!sameHex(await hmacHex(env.RAZORPAY_KEY_SECRET!, `${orderId}|${paymentId}`), sig)) return err(400, 'Payment could not be verified.', { code: 'bad_signature' });
   const order = await orderBy(env, `provider_order_id=eq.${orderId}&invitation_id=eq.${inv.id}`);
   if (!order) return err(404, 'Payment not found for this invitation.');
-  if (order.status === 'paid') return json({ ok: true, mode: order.mode, published: order.mode === 'live' });
+  if (order.status === 'paid') return json({ ok: true, mode: order.mode, published: order.mode === 'live', orderRef: order.ref });
   const state = await confirmWithRazorpay(env, order, paymentId);
   if (state === 'captured') {
     const m = await markPaid(env, order, paymentId, onPaid);
     if (!m.ok) return err(500, 'Your payment was received. We are finishing up — please refresh in a minute.', { code: 'record_failed' });
-    return json({ ok: true, mode: order.mode, published: order.mode === 'live' });
+    return json({ ok: true, mode: order.mode, published: order.mode === 'live', orderRef: order.ref });
   }
   if (state === 'pending') return json({ ok: false, pending: true, error: 'Your payment is still being confirmed by your bank. This page will update when it completes.' }, 202);
   if (state === 'failed') return err(402, 'The payment did not go through. No money was taken — please try again.', { code: 'failed' });

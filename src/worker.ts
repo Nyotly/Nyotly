@@ -6,6 +6,8 @@ import { getTemplate } from '../public/engine/templates/registry.js';
 import { getCatalogue, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
 import { collect, serverEvent, prune } from './analytics';
 import { createCheckout, verifyCheckout, razorpayWebhook, paymentsOn, payMode } from './payments';
+import { apiMy, type H, sessionFrom, access, can, publicSettings } from './platform';
+import { guestFromToken, guestPayload, logRequest, submitRsvp, beacon, postWish, postPhoto, memories, memoryPhoto } from './guestside';
 import { GUIDES, guideBySlug, guideUrl, guideHTML, guidesIndexHTML, guideLD } from './guides';
 import { liveDesigns, designMeta, designHTML, designLD, cardHTML, OCCASION_CONTENT, llmsTxt, graph, ORG, WEBSITE, breadcrumbs, esc, SITE } from './seo';
 
@@ -20,6 +22,7 @@ export interface Env {
   RAZORPAY_KEY_ID?: string;            // Razorpay key id (Worker secret). rzp_test_… = practice payments, never publishes
   RAZORPAY_KEY_SECRET?: string;        // Razorpay key secret (Worker secret)
   RAZORPAY_WEBHOOK_SECRET?: string;    // Razorpay webhook secret (Worker secret, optional safety net)
+  CUSTOMER_SECRET?: string;            // keys guest links, collaborator invites and mobile hashes (Worker secret; falls back to RATE_SALT)
 }
 
 type Json = Record<string, unknown>;
@@ -143,6 +146,10 @@ async function loadInvitationById(env: Env, id: string): Promise<Invitation | nu
   const r = await rows<Invitation>(env, `invitations?id=eq.${id}&select=${INV_COLS}&limit=1`);
   return r[0] || null;
 }
+/** Host settings for the guest side (RSVP options, memories). Never fails: missing → defaults. */
+async function loadSettings(env: Env, id: string): Promise<Json> {
+  try { return ((await rows<{ settings: Json }>(env, `invitations?id=eq.${id}&select=settings&limit=1`))[0]?.settings) || {}; } catch { return {}; }
+}
 async function loadContent(env: Env, inv: Invitation): Promise<Json | null> {
   if (!inv.published_version) return null;
   const r = await rows<{ content: Json }>(env, `invitation_versions?invitation_id=eq.${inv.id}&version=eq.${inv.published_version}&select=content&limit=1`);
@@ -153,6 +160,16 @@ async function loadContent(env: Env, inv: Invitation): Promise<Json | null> {
 async function ownerFromRequest(env: Env, req: Request): Promise<{ inv: Invitation; tokenId: string } | Response> {
   const auth = req.headers.get('Authorization') || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+  // Signed in through /my-invitations: the session cookie plus the invitation's slug; the role must allow editing.
+  const slug = (req.headers.get('X-Nyotly-Invitation') || '').toLowerCase();
+  if (!token && slug) {
+    if (req.method !== 'GET' && (req.headers.get('Origin') || '') !== new URL(req.url).origin) return err(403, 'Not allowed');
+    const s = await sessionFrom(env, H_, req);
+    const acc = s && await access(env, H_, s, slug);
+    if (!acc || !can(acc.role, 'edit')) return err(401, 'Please sign in again to edit this invitation.', { code: 'signin' });
+    if (acc.inv.status !== 'active') return err(403, 'This invitation is not available for editing.');
+    return { inv: acc.inv as Invitation, tokenId: `session:${s!.id}` };
+  }
   const deny = async () => {
     const allowed = await rateLimit(env, 'owner-fail', clientIp(req), 20, 600);
     return allowed ? err(401, 'This management link is not valid. It may have been replaced.') : err(429, 'Too many attempts. Please wait a few minutes.');
@@ -165,6 +182,9 @@ async function ownerFromRequest(env: Env, req: Request): Promise<{ inv: Invitati
   if (!inv || inv.status !== 'active') return err(403, 'This invitation is not available for editing.');
   return { inv, tokenId: t[0].id };
 }
+
+// helpers handed to the platform modules (platform.ts, workspace.ts, guestside.ts)
+const H_: H = { sb: sb as H['sb'], rows: rows as H['rows'], rpc: rpc as H['rpc'], json, err, rateLimit: rateLimit as H['rateLimit'], sha256Hex, clientIp, newToken, getTemplate, loadContent: loadContent as H['loadContent'] };
 
 // ───────── media helpers ─────────
 function sniffImage(b: Uint8Array): string | null {
@@ -201,17 +221,25 @@ function openingPreloads(templateId: string): string {
   return css + imgs.join('');
 }
 
-async function guestPage(env: Env, req: Request, slug: string): Promise<Response> {
+async function guestPage(env: Env, req: Request, slug: string, ctx?: ExecutionContext, guestToken?: string): Promise<Response> {
   if (!SLUG_RE.test(slug)) return servePage(env, req, 'invite', FRAMEABLE);
   const page = await servePage(env, req, 'invite', FRAMEABLE);
   let inv: Invitation | null = null, content: Json | null = null;
   try { inv = await loadInvitationBySlug(env, slug); if (inv) content = await loadContent(env, inv); } catch { /* page shows its own error */ }
   if (!inv || !content || !isLive(inv)) return page;
+  const settings = await loadSettings(env, inv.id);
+  // personal link: /i/<slug>/<token> — greets the guest by name and prefills their RSVP. A wrong or revoked token
+  // simply shows the general invitation (never an error that would confirm anything about the link).
+  let guest: Json | null = null, guestId: string | null = null;
+  if (guestToken) {
+    try { const g = await guestFromToken(env, H_, inv, guestToken); if (g) { guestId = g.id; guest = { ...(await guestPayload(env, H_, g, settings, content)), token: guestToken }; } } catch { /* fall back to the general page */ }
+  }
+  logRequest(env, H_, ctx, req, inv, guestId);
   const cover = (content.cover || {}) as Json;
   const names = [cover.partnerA, cover.partnerB].filter(x => typeof x === 'string' && x.trim()).join(' & ');
   const tcfg = getTemplate(inv.template_id) as any;
   const title = `${names} · ${tcfg?.titleSuffix || 'Wedding invitation'}`;
-  const payload = JSON.stringify({ templateId: inv.template_id, isDemo: inv.is_demo, content }).replace(/</g, '\\u003c');
+  const payload = JSON.stringify({ templateId: inv.template_id, isDemo: inv.is_demo, content, slug: inv.slug, settings: publicSettings(settings), guest }).replace(/</g, '\\u003c');
   return new HTMLRewriter()
     .on('title', { element(e) { e.setInnerContent(title); } })
     .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', title); } })
@@ -229,45 +257,16 @@ async function apiPublic(env: Env, req: Request, slug: string, action: string | 
   if (!isLive(inv)) return err(403, 'This invitation has not been published yet.', { code: 'not_published' });
 
   if (!action && req.method === 'GET') return json({ templateId: inv.template_id, isDemo: inv.is_demo, content });
-
+  const withSettings = async () => ({ ...inv, settings: await loadSettings(env, inv.id) });
   if (action === 'rsvp' && req.method === 'POST') {
-    if ((Number(req.headers.get('Content-Length')) || 0) > 4096) return err(413, 'Response is too long.');
-    if (!(await rateLimit(env, 'rsvp-ip', `${clientIp(req)}|${inv.id}`, 8, 600))) return err(429, 'Too many responses from this device. Please try again later.');
-    if (!(await rateLimit(env, 'rsvp-inv', inv.id, 400, 3600))) return err(429, 'This invitation is receiving a lot of responses. Please try again shortly.');
-    const rs = (content.rsvp || {}) as Json;
-    if (rs.show === false) return err(403, 'RSVP is not enabled for this invitation.');
-    if (typeof rs.deadline === 'string' && rs.deadline && Date.now() > Date.parse(`${rs.deadline}T23:59:59+05:30`)) return err(403, 'RSVP has closed for this invitation.');
-    let b: any;
-    try { b = await req.json(); } catch { return err(400, 'Invalid response.'); }
-    const name = typeof b?.name === 'string' ? b.name.replace(/[\u0000-\u001F\u007F]/g, '').trim() : '';
-    const message = typeof b?.message === 'string' ? b.message.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '').trim() : '';
-    if (!name || name.length > 80) return err(422, 'Please enter your name (up to 80 characters).');
-    if (message.length > 500) return err(422, 'Your message is too long (500 characters max).');
-    if (typeof b?.attending !== 'boolean') return err(422, 'Please choose whether you can attend.');
-    if (typeof b?.clientKey !== 'string' || !UUID_RE.test(b.clientKey)) return err(400, 'Invalid response.');
-    const max = rs.allowGuestCount ? Math.min(20, Number(rs.maxGuests) || 5) : 1;
-    const guests = b.attending ? Number(b.guests) : 0;
-    if (b.attending && (!Number.isInteger(guests) || guests < 1 || guests > max)) return err(422, `Number of guests must be between 1 and ${max}.`);
-    // optional extra answers — only the questions the host switched on are kept, all text bounded
-    const clean = (v: unknown, n = 200) => typeof v === 'string' ? v.replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, n) : '';
-    const dIn = b.attending && b.details && typeof b.details === 'object' && !Array.isArray(b.details) ? b.details : null;
-    const details: Json = {};
-    if (dIn) {
-      const evNames = new Set((((content.events || {}) as Json).items as any[] || []).map((e: any) => e?.name).filter(Boolean));
-      if (rs.askEvents && Array.isArray(dIn.functions)) details.functions = dIn.functions.filter((x: unknown) => typeof x === 'string' && evNames.has(x)).slice(0, 12);
-      if (rs.askDiet && clean(dIn.diet)) details.diet = clean(dIn.diet);
-      if (rs.askAccessibility && clean(dIn.accessibility)) details.accessibility = clean(dIn.accessibility);
-      if (rs.askStay && dIn.stay === true) details.stay = true;
-      if (rs.askTransport && dIn.transport === true) details.transport = true;
-    }
-    const r = await sb(env, '/rest/v1/rsvps?on_conflict=invitation_id,client_key', {
-      method: 'POST',
-      body: JSON.stringify({ invitation_id: inv.id, guest_name: name, attending: b.attending, guest_count: guests, message: message || null, client_key: b.clientKey, details: Object.keys(details).length ? details : null })
-    }, 'resolution=ignore-duplicates,return=minimal');
-    if (!r.ok) return err(500, 'We could not save your response. Please try again.');
-    if (!inv.is_demo) ctx?.waitUntil(serverEvent(env, 'rsvp_submit', { design: inv.template_id }).catch(() => {}));
-    return json({ ok: true });
+    const res = await submitRsvp(env, H_, req, await withSettings(), content, ctx);
+    if (res.ok && !inv.is_demo) ctx?.waitUntil(serverEvent(env, 'rsvp_submit', { design: inv.template_id }).catch(() => {}));
+    return res;
   }
+  if (action === 'ev' && req.method === 'POST') return beacon(env, H_, req, inv);
+  if (action === 'wish' && req.method === 'POST') return postWish(env, H_, req, await withSettings());
+  if (action === 'photo' && req.method === 'POST') return postPhoto(env, H_, req, await withSettings());
+  if (action === 'memories' && req.method === 'GET') return memories(env, H_, await withSettings());
   return err(405, 'Method not allowed');
 }
 
@@ -469,11 +468,12 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
   }
 
   // POST /api/manage/checkout → Razorpay order · POST /api/manage/checkout/verify → server-side verification
-  if (what === 'checkout' && req.method === 'POST' && !id) return createCheckout(env, inv, config);
+  if (what === 'checkout' && req.method === 'POST' && !id) return createCheckout(env, inv, config, req);
   if (what === 'checkout' && id === 'verify' && req.method === 'POST') return verifyCheckout(env, req, inv, paidEvent(env));
 
   // POST /api/manage/rotate → replace the owner link
   if (what === 'rotate' && req.method === 'POST') {
+    if (auth.tokenId.startsWith('session:')) return err(403, 'Private links can only be replaced from the private link itself.');
     const token = newToken();
     const res = await rpc(env, 'rotate_owner_token', { p_invitation_id: inv.id, p_new_hash: await sha256Hex(token) });
     if (!res.ok) return err(500, 'Could not create a new link. Please try again.');
@@ -639,6 +639,7 @@ export default {
         if (!env.SUPABASE_URL || !env.SUPABASE_SECRET_KEY) return err(503, 'Service is being configured. Please try again soon.');
         if (parts[1] === 'i' && parts[2]) return await apiPublic(env, req, parts[2].toLowerCase(), parts[3], ctx);
         if (parts[1] === 'manage') return await apiManage(env, req, parts.slice(2));
+        if (parts[1] === 'my') return await apiMy(env, H_, req, parts.slice(2), ctx);
         if (parts[1] === 'create' && parts.length === 2) return await apiCreate(env, req);
         if (parts[1] === 'e' && parts.length === 2) return await collect(req, env, ctx);
         if (parts[1] === 'admin' && parts[2] === 'signin' && parts.length === 3) return await adminSignin(env, req);
@@ -648,7 +649,12 @@ export default {
       }
       if (parts[0] === 'media' && parts[1] && req.method === 'GET') return await publicMedia(env, req, parts[1]);
       if (parts[0] === 'i' && parts[1] && SLUG_REDIRECTS[parts[1].toLowerCase()]) return Response.redirect(`${url.origin}/i/${SLUG_REDIRECTS[parts[1].toLowerCase()]}${url.search}`, 301);
-      if (parts[0] === 'i' && parts[1] && parts.length === 2) return withHeaders(await guestPage(env, req, parts[1].toLowerCase()), { 'X-Robots-Tag': 'noindex, nofollow, noimageindex' });
+      if (parts[0] === 'i' && parts[1] && parts.length === 2) return withHeaders(await guestPage(env, req, parts[1].toLowerCase(), ctx), { 'X-Robots-Tag': 'noindex, nofollow, noimageindex' });
+      // personal guest link: never cached anywhere, never sent onwards as a referrer
+      if (parts[0] === 'i' && parts[1] && parts.length === 3 && /^[A-Za-z0-9]{22}$/.test(parts[2])) return withHeaders(await guestPage(env, req, parts[1].toLowerCase(), ctx, parts[2]), { 'X-Robots-Tag': 'noindex, nofollow, noimageindex', 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' });
+      if (parts[0] === 'mem' && parts[1] && parts.length === 2 && req.method === 'GET') return await memoryPhoto(env, H_, req, parts[1], isLive);
+      if (parts[0] === 'p' && parts[1] && parts.length === 2 && /^[0-9A-Za-z]{8}$/.test(parts[1])) return withHeaders(await servePage(env, req, 'pass'), { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' });
+      if (parts[0] === 'my-invitations' && parts.length === 1) return withHeaders(await servePage(env, req, 'my-invitations'), { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store', 'Permissions-Policy': 'camera=(self), microphone=(), geolocation=(), payment=()' });
       if (parts[0] === 'preview' && parts[1] && parts.length === 2) return await servePage(env, req, 'invite', { ...FRAMEABLE, 'X-Robots-Tag': 'noindex, follow' });
       if (parts[0] === 'invitations' && parts.length === 1 && url.searchParams.has('format') && env.SUPABASE_SECRET_KEY) {
         const pid = FORMAT_TO_PRODUCT[url.searchParams.get('format') || ''];
