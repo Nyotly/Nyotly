@@ -32,41 +32,46 @@
 
 <main id="main">
 
-<!-- 01 · Hero — "the seal breaks": an invitation envelope opens itself on load (tap the seal to replay) and the card inside turns through occasions -->
-<section class="hero sb" aria-labelledby="hero-title">
+<!-- 01 · Hero — the guest's journey on a phone: a link arrives in a chat → the invitation opens (seal) → the site scrolls → RSVP.
+     Screens are real captures of the Amit & Janaki demo. Timeline in home.js; the phone links to the live demo. -->
+<section class="hero hp" aria-labelledby="hero-title">
   <div class="hx-mesh" data-motion="mesh" aria-hidden="true"></div>
   <div class="hx-dust" data-motion="particles" data-motion-count="22" aria-hidden="true"></div>
-  <div class="wrap sb-grid">
-    <h1 id="hero-title" class="sb-title"><span class="sb-l1">Your Celebration.</span> <em class="sb-l2">Your Story.</em></h1>
-    <div class="sb-stage" id="hero-stage">
-      <svg class="sb-halo" viewBox="0 0 400 400" aria-hidden="true">
-        <g fill="none" stroke="currentColor">
-          <circle cx="200" cy="200" r="196" stroke-width=".8" opacity=".5"/>
-          <circle cx="200" cy="200" r="178" stroke-width=".6" stroke-dasharray="1 7" stroke-linecap="round"/>
-          <g id="hero-ring" stroke-width=".9" opacity=".7"></g>
-          <circle cx="200" cy="200" r="118" stroke-width=".6" opacity=".45"/>
-        </g>
-      </svg>
-      <button type="button" class="sb-env" id="hero-env" aria-label="Open the sample invitation">
-        <span class="e-back" aria-hidden="true"></span>
-        <span class="e-card" aria-hidden="true">
-          <span class="c-face">
-            <svg class="c-motif" viewBox="0 0 64 24"><path d="M2 12h20M42 12h20" stroke="currentColor" stroke-width=".9"/><path d="M32 3c3 4 3 14 0 18-3-4-3-14 0-18z M32 12c4-3 9-3 12 0-3 3-8 3-12 0z M32 12c-4-3-9-3-12 0 3 3 8 3 12 0z" fill="currentColor"/></svg>
-            <span class="c-hi" lang="hi">शुभ विवाह</span>
-            <span class="c-name">Amit <i>&amp;</i> Janaki</span>
-            <span class="c-line">request the joy of your company</span>
+  <div class="wrap hp-grid">
+    <h1 id="hero-title" class="hp-title"><span class="hp-l1">Your Celebration.</span> <em class="hp-l2">Your Story.</em></h1>
+    <div class="hp-stage" id="hp-stage">
+      <svg class="hp-halo" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="200" cy="200" r="196" stroke-width=".8" opacity=".5"/><circle cx="200" cy="200" r="178" stroke-width=".6" stroke-dasharray="1 7" stroke-linecap="round"/><g id="hp-ring" stroke-width=".9" opacity=".7"></g><circle cx="200" cy="200" r="118" stroke-width=".6" opacity=".45"/></g></svg>
+      <a class="hp-phone" id="hp-phone" href="/i/amit-weds-janaki" aria-label="Open the live demo invitation of Amit and Janaki">
+        <span class="hp-island" aria-hidden="true"></span>
+        <span class="hp-glass" aria-hidden="true">
+          <span class="hp-scr" id="hp-scr">
+            <!-- chat -->
+            <span class="sc sc-chat is-on">
+              <span class="ch-top"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="ch-av">A&amp;J</span><span class="ch-who"><b>Amit &amp; Janaki</b><small>online</small></span></span>
+              <span class="ch-body">
+                <span class="ch-day">Today</span>
+                <span class="ch-typing"><i></i><i></i><i></i></span>
+                <span class="ch-msg ch-m1">Namaste! We are getting married and would love you to be there.<small>10:24</small></span>
+                <span class="ch-msg ch-link"><img src="/img/home/screen-cover.webp" alt="" width="540" height="1169" decoding="async"><b>Amit &amp; Janaki · Wedding Invitation</b><span>Tap to open your invitation</span><em>nyotly.com</em><small>10:24</small></span>
+              </span>
+              <span class="ch-input"><span>Message</span></span>
+            </span>
+            <!-- the invitation: cover + events (a scrolling page), the opening screen on top -->
+            <span class="sc sc-site">
+              <span class="st-page"><img src="/img/home/screen-cover.webp" alt="" width="540" height="1169" decoding="async"><img src="/img/home/screen-events.webp" alt="" width="540" height="1169" loading="lazy" decoding="async"></span>
+              <span class="st-open"><span class="op-l"></span><span class="op-r"></span></span>
+              <span class="st-rsvp"><b>Will you join us?</b><small>Saturday, 20 February 2027 · Jaipur</small><span class="rv-btns"><span class="rv-yes">Joyfully accept</span><span class="rv-no">Regretfully decline</span></span>
+                <span class="rv-done"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.4l3 3 6-6.4"/></svg>Thank you! Your RSVP has been sent.</span></span>
+            </span>
+            <span class="hp-petals" id="hp-petals"></span>
+            <span class="hp-tap" id="hp-tap"></span>
           </span>
         </span>
-        <span class="e-front" aria-hidden="true"></span>
-        <span class="e-flap" aria-hidden="true"></span>
-        <span class="e-seal" aria-hidden="true"><img class="s-l" src="/seal.webp" alt="" width="120" height="120"><img class="s-r" src="/seal.webp" alt="" width="120" height="120"></span>
-        <span class="e-shine" aria-hidden="true"></span>
-      </button>
-      <div class="sb-petals" id="hero-petals" aria-hidden="true"></div>
-      <p class="sb-hint" id="hero-hint" aria-hidden="true"><span>Tap the seal</span></p>
+      </a>
+      <p class="hp-cap" id="hp-cap" aria-hidden="true">Shared as one link</p>
     </div>
-    <p class="sb-text">Beautifully crafted interactive invitation websites for weddings, birthdays, housewarmings and every special occasion. Personalise your invitation and share an experience your guests will remember.</p>
-    <div class="sb-ctas">
+    <p class="hp-text">Beautifully crafted interactive invitation websites for weddings, birthdays, housewarmings and every special occasion. Personalise your invitation and share an experience your guests will remember.</p>
+    <div class="hp-ctas">
       <a href="/invitations" class="hx-btn hx-primary">Explore Invitations <span class="hx-arrow" aria-hidden="true">→</span></a>
       <a href="/i/amit-weds-janaki" class="hx-btn hx-secondary">View Live Demo</a>
     </div>

@@ -73,111 +73,106 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
 
 observeReveal();
 
-/* ── Hero · "the seal breaks" (see site.css). Light sweeps the envelope, the seal splits, the flap folds back,
-   the card rises and is set down in front, petals lift; then the card turns through occasions. Tap to replay. ── */
+/* ── Hero · the guest's journey on a phone (see site.css). Chat → tap the link → the seal parts → the page scrolls
+   to the functions → RSVP sent → back to the chat. Runs only while on screen; still frame for reduced motion. ── */
 (() => {
-  const stage = document.getElementById('hero-stage'), env = document.getElementById('hero-env'); if (!stage || !env) return;
-  const q = s => env.querySelector(s);
-  const flap = q('.e-flap'), card = q('.e-card'), face = q('.c-face'), seal = q('.e-seal'), shine = q('.e-shine');
-  const sl = q('.s-l'), sr = q('.s-r'), petals = document.getElementById('hero-petals');
-  // petal ring on the halo (12 lotus petals)
-  const ring = document.getElementById('hero-ring');
+  const stage = document.getElementById('hp-stage'), phone = document.getElementById('hp-phone'), scr = document.getElementById('hp-scr');
+  if (!stage || !phone || !scr) return;
+  const $ = s => scr.querySelector(s);
+  const chat = $('.sc-chat'), site = $('.sc-site'), page = $('.st-page'), opener = $('.st-open'), rsvp = $('.st-rsvp');
+  const typing = $('.ch-typing'), m1 = $('.ch-m1'), link = $('.ch-link'), done = $('.rv-done'), yes = $('.rv-yes');
+  const tap = document.getElementById('hp-tap'), petals = document.getElementById('hp-petals'), cap = document.getElementById('hp-cap');
+  const ring = document.getElementById('hp-ring');
   if (ring) for (let k = 0; k < 12; k++) { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', 'M200 52c14 22 14 44 0 66c-14-22-14-44 0-66z'); p.setAttribute('transform', `rotate(${k * 30} 200 200)`); ring.append(p); }
 
-  const faces = [
-    { o: 'wedding', hi: 'शुभ विवाह', name: 'Amit <i>&amp;</i> Janaki', line: 'request the joy of your company' },
-    { o: 'griha', hi: 'गृह प्रवेश', name: 'Our New Home', line: 'come bless our new beginning' },
-    { o: 'birthday', hi: 'जन्मदिन', name: 'A First Birthday', line: 'join us for cake &amp; laughter' },
-    { o: 'puja', hi: 'पूजा', name: 'Satyanarayan Katha', line: 'seek blessings with our family' }
-  ];
-  const setFace = f => { face.dataset.o = f.o; face.querySelector('.c-hi').textContent = f.hi; face.querySelector('.c-name').innerHTML = f.name; face.querySelector('.c-line').innerHTML = f.line; };
-  const easeOut = 'cubic-bezier(.16,1,.3,1)', easeIO = 'cubic-bezier(.65,0,.25,1)';
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  let busy = false, opened = false, fi = 0, cycle = 0, run = 0;
-  const anims = [];
-  const A = (el, kf, o) => { const a = el.animate(kf, { fill: 'forwards', ...o }); anims.push(a); return a; };
-  const geo = () => ({ h: env.offsetHeight, w: env.offsetWidth });
+  // scale the 270×585 screen to the phone
+  const glass = phone.querySelector('.hp-glass');
+  const fit = () => scr.style.setProperty('--s', (glass.clientWidth / 270).toFixed(4));
+  fit(); new ResizeObserver(fit).observe(glass);
 
-  function reset() {
-    anims.splice(0).forEach(a => a.cancel());
-    clearInterval(cycle); petals.replaceChildren();
-    flap.style.zIndex = ''; card.style.zIndex = '';
-    fi = 0; setFace(faces[0]); opened = false;
-    stage.classList.remove('is-open', 'show-hint');
-  }
-  function finalState() {   // reduced motion: open, still
-    const { h } = geo();
-    flap.style.transform = 'perspective(900px) rotateX(180deg)'; flap.style.zIndex = '0';
-    seal.style.opacity = '0'; card.style.zIndex = '7';
-    card.style.transform = `translateY(${-h * .42}px) scale(1.06)`;
-    stage.classList.add('is-open');
-  }
-  function burst(n = 18) {
-    const { h, w } = geo();
-    const top = stage.offsetHeight - env.offsetHeight - parseFloat(getComputedStyle(env).bottom);   // mouth of the envelope, in stage px
+  const out = 'cubic-bezier(.16,1,.3,1)', io = 'cubic-bezier(.65,0,.25,1)';
+  let visible = false, wake = null;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const ready = async () => { while (!visible || document.hidden) await new Promise(r => (wake = r)); };
+  const wait = async ms => { await sleep(ms); await ready(); };
+  const A = (el, kf, o) => el.animate(kf, { fill: 'forwards', easing: out, ...o });
+  const show = el => { [chat, site].forEach(x => x.classList.toggle('is-on', x === el)); };
+  const caption = async t => { cap.classList.add('is-out'); await sleep(260); cap.textContent = t; cap.classList.remove('is-out'); };
+  const press = async (x, y) => {   // a fingertip tap at (x, y) in screen px
+    tap.style.left = `${x}px`; tap.style.top = `${y}px`;
+    await A(tap, [{ opacity: 0, transform: 'scale(1.6)' }, { opacity: 1, transform: 'scale(1)', offset: .5 }, { opacity: 0, transform: 'scale(.8)' }], { duration: 620, easing: 'ease-out', fill: 'none' }).finished;
+  };
+  const burst = () => {
     const cols = ['#E9A23B', '#F2C35B', '#C2415B', '#E07A8B', '#E4C98E'];
-    for (let k = 0; k < n; k++) {
-      const p = document.createElement('i');
-      p.style.top = `${top + h * .1}px`;
-      p.style.background = `linear-gradient(135deg, ${cols[k % cols.length]}, ${cols[(k + 2) % cols.length]})`;
-      petals.append(p);
-      const dx = (Math.random() - .5) * w * 1.5, up = h * (.55 + Math.random() * .6), down = h * (.5 + Math.random() * .7), r = (Math.random() - .5) * 720;
-      A(p, [
-        { transform: 'translate(0,0) rotate(0deg) scale(.3)', opacity: 0 },
-        { transform: `translate(${dx * .55}px,${-up}px) rotate(${r * .5}deg) scale(1)`, opacity: 1, offset: .35 },
-        { transform: `translate(${dx}px,${down}px) rotate(${r}deg) scale(.85)`, opacity: 0 }
-      ], { duration: 2600 + Math.random() * 1400, delay: Math.random() * 260, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    petals.replaceChildren();
+    for (let k = 0; k < 16; k++) {
+      const p = document.createElement('i'); p.style.background = `linear-gradient(135deg, ${cols[k % 5]}, ${cols[(k + 2) % 5]})`; p.style.top = '52%'; petals.append(p);
+      const dx = (Math.random() - .5) * 240, up = 120 + Math.random() * 160, down = 140 + Math.random() * 220, r = (Math.random() - .5) * 720;
+      p.animate([{ transform: 'translate(0,0) rotate(0) scale(.3)', opacity: 0 }, { transform: `translate(${dx * .55}px,${-up}px) rotate(${r / 2}deg) scale(1)`, opacity: 1, offset: .35 }, { transform: `translate(${dx}px,${down}px) rotate(${r}deg) scale(.8)`, opacity: 0 }],
+        { duration: 2400 + Math.random() * 1200, delay: Math.random() * 200, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+    }
+  };
+  const resetAll = () => {
+    scr.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    petals.replaceChildren(); show(chat);
+  };
+
+  if (reduceMotion.matches) {   // a still frame: the invitation cover on the phone
+    show(site); opener.style.display = 'none'; cap.textContent = 'Opens beautifully on every phone'; return;
+  }
+
+  async function loop() {
+    for (;;) {
+      await ready(); resetAll();
+      // 1 · the link arrives in a chat
+      caption('Shared as one link');
+      typing.style.display = ''; A(typing, [{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
+      await wait(900); typing.style.display = 'none';
+      A(m1, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 420 });
+      await wait(700);
+      A(link, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 480 });
+      await wait(1300);
+      await press(130, 470);
+      // 2 · it opens on the phone: the link card grows into the full screen
+      caption('Opens on their phone');
+      show(site);
+      const r = link.getBoundingClientRect(), g = glass.getBoundingClientRect(), s = g.width / 270;
+      const t = (r.top - g.top) / s, l = (r.left - g.left) / s, b = 585 - (r.bottom - g.top) / s, rr = 270 - (r.right - g.left) / s;
+      await A(site, [{ clipPath: `inset(${t}px ${rr}px ${b}px ${l}px round 14px)` }, { clipPath: 'inset(0 0 0 0 round 0)' }], { duration: 650, easing: io }).finished;
+      await wait(900);
+      // 3 · tap the seal: the opening screen parts like an envelope
+      caption('A grand opening');
+      await press(135, 360);
+      A(opener.children[0], [{ transform: 'none' }, { transform: 'translateX(-102%) rotateY(-30deg)' }], { duration: 1100, easing: io });
+      A(opener.children[1], [{ transform: 'none' }, { transform: 'translateX(102%) rotateY(30deg)' }], { duration: 1100, easing: io });
+      A(page, [{ transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 1600 });
+      burst();
+      await wait(2400);
+      // 4 · the page scrolls to the functions
+      caption('Functions, venues, countdown');
+      A(page, [{ transform: 'translateY(0)' }, { transform: 'translateY(-585px)' }], { duration: 1600, easing: io });
+      await wait(2400);
+      // 5 · RSVP
+      caption('RSVPs come to you');
+      await A(rsvp, [{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 600 }).finished;
+      await wait(700);
+      await press(135, 520);
+      A(yes, [{ transform: 'scale(1)' }, { transform: 'scale(.96)' }, { transform: 'scale(1)' }], { duration: 260, fill: 'none' });
+      A(done, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 200 });
+      await wait(2600);
+      A(scr, [{ opacity: 1 }, { opacity: 0 }], { duration: 450 }); await sleep(470);
+      resetAll(); scr.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450 });
     }
   }
-  async function turn() {
-    if (document.hidden || !opened) return;
-    const a = face.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(90deg)' }], { duration: 380, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
-    await a.finished; fi = (fi + 1) % faces.length; setFace(faces[fi]);
-    const b = face.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }], { duration: 560, easing: easeOut, fill: 'forwards' });
-    await b.finished; a.cancel(); b.cancel();
-  }
-  async function open() {
-    if (busy) return; busy = true; const id = ++run;
-    reset(); flap.style.transform = ''; seal.style.opacity = ''; card.style.transform = '';
-    if (reduceMotion.matches) { finalState(); busy = false; return; }
-    const { h } = geo();
-    // 1 · light sweeps the envelope
-    A(shine, [{ opacity: 0, backgroundPosition: '-100% 0' }, { opacity: 1, offset: .2 }, { opacity: 0, backgroundPosition: '200% 0' }], { duration: 1100, easing: 'ease-in-out' });
-    await wait(650); if (id !== run) return;
-    // 2 · the seal presses and splits
-    await A(seal, [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(.96)' }], { duration: 320, easing: easeIO }).finished;
-    A(sl, [{ transform: 'none', opacity: 1 }, { transform: 'translate(-34%,18%) rotate(-28deg)', opacity: 0 }], { duration: 700, easing: easeOut });
-    A(sr, [{ transform: 'none', opacity: 1 }, { transform: 'translate(34%,22%) rotate(24deg)', opacity: 0 }], { duration: 700, easing: easeOut });
-    burst(6);
-    await wait(240); if (id !== run) return;
-    // 3 · the flap folds back (drops behind the card halfway)
-    A(flap, [{ transform: 'perspective(900px) rotateX(0deg)' }, { transform: 'perspective(900px) rotateX(180deg)' }], { duration: 900, easing: easeIO });
-    await wait(450); flap.style.zIndex = '0';
-    await wait(380); if (id !== run) return;
-    // 4 · the card rises out, then is set down in front
-    await A(card, [{ transform: 'translateY(0) scale(1)' }, { transform: `translateY(${-h * .64}px) scale(1)` }], { duration: 900, easing: easeOut }).finished;
-    if (id !== run) return;
-    card.style.zIndex = '7';
-    A(card, [{ transform: `translateY(${-h * .64}px) scale(1)` }, { transform: `translateY(${-h * .42}px) scale(1.06)` }], { duration: 700, easing: easeOut });
-    stage.classList.add('is-open');
-    burst(18);
-    await wait(900);
-    opened = true; busy = false;
-    stage.classList.add('show-hint'); stage.querySelector('.sb-hint span').textContent = 'Tap to open again';
-    cycle = setInterval(turn, 3800);
-  }
-  env.addEventListener('click', () => { if (!busy) open(); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && wake) { wake(); wake = null; } }, { threshold: .25 }).observe(stage);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && wake) { wake(); wake = null; } });
+  loop();
 
-  // pointer tilt (mouse and trackpad only)
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduceMotion.matches) {
-    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
-    const loop = () => { cx += (tx - cx) * .08; cy += (ty - cy) * .08; env.style.setProperty('--rx', `${cy.toFixed(2)}deg`); env.style.setProperty('--ry', `${cx.toFixed(2)}deg`); raf = Math.abs(tx - cx) + Math.abs(ty - cy) > .01 ? requestAnimationFrame(loop) : 0; };
-    stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * 14; ty = -((e.clientY - r.top) / r.height - .5) * 10; if (!raf) raf = requestAnimationFrame(loop); });
-    stage.addEventListener('pointerleave', () => { tx = ty = 0; if (!raf) raf = requestAnimationFrame(loop); });
+  // gentle tilt toward the pointer (mouse and trackpad only)
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    stage.addEventListener('pointermove', e => { const b = stage.getBoundingClientRect(); phone.style.setProperty('--ry', `${(((e.clientX - b.left) / b.width) - .5) * 16}deg`); phone.style.setProperty('--rx', `${-(((e.clientY - b.top) / b.height) - .5) * 10}deg`); });
+    stage.addEventListener('pointerleave', () => { phone.style.removeProperty('--ry'); phone.style.removeProperty('--rx'); });
   }
-  // open once the hero is on screen
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); setTimeout(open, reduceMotion.matches ? 0 : 700); } }, { threshold: .4 });
-  io.observe(stage);
 })();
 
 /* Motion layer (GSAP scroll choreography + 3D hero). Skipped entirely for reduced motion. */
