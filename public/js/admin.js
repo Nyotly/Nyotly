@@ -38,8 +38,8 @@ const NAV = [
     { k: 'devices', l: 'Devices', tool: 'analytics', plan: ['Mobile, desktop, tablet; browsers, systems, screen sizes', 'Conversion and errors by device — flags when phones struggle'] },
   ] },
   { g: 'Business', items: [
-    { k: 'revenue', l: 'Revenue', phase: 4, plan: ['Total, daily and monthly revenue; average order value', 'Successful, pending and failed payments; refunds', 'Orders by occasion and by design', 'Only verified Razorpay payments are ever counted'] },
-    { k: 'customers', l: 'Customers', phase: 4, plan: ['Search customers; order history; their invitations and status', 'Repeat customers', 'Contact details visible to the owner and support roles only'] },
+    { k: 'revenue', l: 'Revenue', tool: 'business' },
+    { k: 'customers', l: 'Customers', tool: 'business' },
     { k: 'invitations', l: 'Invitations', tool: 'catalogue' },
   ] },
   { g: 'Catalogue', items: [{ k: 'designs', l: 'Designs', tool: 'catalogue' }, { k: 'occasions', l: 'Occasions', tool: 'catalogue' }, { k: 'products', l: 'Products', tool: 'catalogue' }] },
@@ -126,6 +126,7 @@ async function route() {
     else if (k === 'overview') await (await import('./admin/overview.js')).renderOverview(view, go);
     else if (k === 'settings') await (await import('./admin/settings.js')).renderSettings(view, sub);
     else if (it.tool === 'analytics') await (await import('./admin/analytics.js')).renderAnalytics(k, view);
+    else if (it.tool === 'business') await (await import('./admin/business.js')).renderBusiness(k, view);
     else if (it.tool === 'catalogue') await (await import('./admin/catalogue.js')).renderCatalogue(k, view, sub);
   } catch (e) {
     if (e.status === 401 || e.status === 403 || /JWT|permission|not allowed/i.test(e.message)) return signOut('Please sign in again.');

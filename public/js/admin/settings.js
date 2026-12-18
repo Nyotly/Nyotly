@@ -2,7 +2,7 @@
 import { $, api, rest, toast, when, session } from './core.js';
 
 const ROLE = { owner: 'Owner — everything', admin: 'Admin — everything except managing admins', analyst: 'Analyst — numbers only', support: 'Support — invitations and customers' };
-const EVENT = { signin: 'Signed in', signin_password: 'Password step', signin_locked: 'Sign-in paused (too many tries)', insert: 'Added', update: 'Changed', delete: 'Removed' };
+const EVENT = { signin: 'Signed in', signin_password: 'Password step', signin_locked: 'Sign-in paused (too many tries)', customer_signin_locked: 'Customer sign-in paused (too many tries)', order_mobile_set: 'Linked a mobile number to an order', insert: 'Added', update: 'Changed', delete: 'Removed' };
 const TABLE = { products: 'product', templates: 'design', occasion_categories: 'category', occasions: 'occasion', occasion_category_links: 'occasion link', occasion_aliases: 'search word', traditions: 'tradition', occasion_traditions: 'tradition link', occasion_functions: 'wedding function', invitations: 'invitation', admin_users: 'admin' };
 const SUBS = [['security', 'Your sign-in'], ['team', 'Admins'], ['activity', 'Activity log']];
 

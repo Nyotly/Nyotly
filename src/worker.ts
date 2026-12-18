@@ -6,7 +6,7 @@ import { getTemplate } from '../public/engine/templates/registry.js';
 import { getCatalogue, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
 import { collect, serverEvent, prune } from './analytics';
 import { createCheckout, verifyCheckout, razorpayWebhook, paymentsOn, payMode } from './payments';
-import { apiMy, type H, sessionFrom, access, can, publicSettings } from './platform';
+import { apiMy, type H, sessionFrom, access, can, publicSettings, normOrderRef, normMobile, mobileHash } from './platform';
 import { guestFromToken, guestPayload, logRequest, submitRsvp, beacon, postWish, postPhoto, memories, memoryPhoto } from './guestside';
 import { GUIDES, guideBySlug, guideUrl, guideHTML, guidesIndexHTML, guideLD } from './guides';
 import { liveDesigns, designMeta, designHTML, designLD, cardHTML, OCCASION_CONTENT, llmsTxt, graph, ORG, WEBSITE, breadcrumbs, esc, SITE } from './seo';
@@ -96,6 +96,41 @@ async function rateLimit(env: Env, scope: string, id: string, limit: number, win
   return r.ok ? r.data === true : true; // fail open on limiter errors, never lock guests out
 }
 const clientIp = (req: Request) => req.headers.get('CF-Connecting-IP') || 'unknown';
+
+// ───────── Command Centre support: link a customer's mobile number to a paid order ─────────
+// For invitations paid without a number on record (or activated by the team). The number is stored only as a keyed
+// hash + last 4 digits, which needs the Worker's secret — so this runs here, after checking the admin's own session.
+async function adminFromRequest(env: Env, req: Request, roles: string[]): Promise<{ id: string } | null> {
+  const auth = req.headers.get('Authorization') || '';
+  const jwt = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+  if (!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(jwt)) return null;
+  const u = await fetch(`${env.SUPABASE_URL}/auth/v1/user`, { headers: { apikey: env.SUPABASE_SECRET_KEY, Authorization: `Bearer ${jwt}` } }).catch(() => null);
+  if (!u?.ok) return null;                                             // Supabase Auth validated the token (signature, expiry)
+  const user = await u.json().catch(() => null) as any;
+  if (!user?.id || !UUID_RE.test(user.id)) return null;
+  const a = (await rows<any>(env, `admin_users?user_id=eq.${user.id}&select=role&limit=1`))[0];
+  if (!a || !roles.includes(a.role)) return null;
+  let aal = ''; try { aal = JSON.parse(atob(jwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).aal || ''; } catch {}
+  const cfg = (await rows<any>(env, 'admin_config?select=require_two_step&limit=1').catch(() => []))[0];
+  if (aal !== 'aal2' && (cfg?.require_two_step ?? true)) return null;
+  return { id: user.id };
+}
+async function adminOrderMobile(env: Env, req: Request): Promise<Response> {
+  if (req.method !== 'POST') return err(405, 'Method not allowed');
+  if ((req.headers.get('Origin') || '') !== new URL(req.url).origin) return err(403, 'Not allowed');
+  if (!(await rateLimit(env, 'admin-mob', clientIp(req), 30, 3600))) return err(429, 'Too many changes. Please wait a while.');
+  const admin = await adminFromRequest(env, req, ['owner', 'admin', 'support']);
+  if (!admin) return err(403, 'Only signed-in admins can do this. Please sign in again.');
+  const b = await req.json().catch(() => null) as any;
+  const ref = normOrderRef(b?.orderId), mobile = normMobile(b?.mobile);
+  if (!ref || !mobile) return err(422, 'Enter the Order ID (NY-…) and a valid mobile number.');
+  const o = (await rows<any>(env, `orders?ref=eq.${ref}&status=eq.paid&select=id,mobile_last4&limit=1`))[0];
+  if (!o) return err(404, 'No paid order with this Order ID.');
+  const r = await sb(env, `/rest/v1/orders?id=eq.${o.id}`, { method: 'PATCH', body: JSON.stringify({ mobile_hash: await mobileHash(env, mobile), mobile_last4: mobile.slice(-4), mobile_source: 'support', updated_at: new Date().toISOString() }) }, 'return=minimal');
+  if (!r.ok) return err(500, 'Could not save. Please try again.');
+  await adminAudit(env, req, 'order_mobile_set', true, admin.id, { ref, previous_last4: o.mobile_last4 || null, last4: mobile.slice(-4) });
+  return json({ ok: true, ref, last4: mobile.slice(-4) });
+}
 
 // ───────── Command Centre sign-in (login ID + password → Supabase session; the authenticator code is checked by Supabase next) ─────────
 const LOGIN_RE = /^[a-z0-9][a-z0-9._-]{2,31}$/;
@@ -643,6 +678,7 @@ export default {
         if (parts[1] === 'create' && parts.length === 2) return await apiCreate(env, req);
         if (parts[1] === 'e' && parts.length === 2) return await collect(req, env, ctx);
         if (parts[1] === 'admin' && parts[2] === 'signin' && parts.length === 3) return await adminSignin(env, req);
+        if (parts[1] === 'admin' && parts[2] === 'order-mobile' && parts.length === 3) return await adminOrderMobile(env, req);
         if (parts[1] === 'razorpay' && parts[2] === 'webhook' && parts.length === 3) return await razorpayWebhook(env, req, paidEvent(env));
         if (parts[1] === 'catalogue' && req.method === 'GET') return json(await getCatalogue(env, ctx), 200, { 'Cache-Control': 'public, max-age=60' });
         return err(404, 'Not found');
