@@ -7,6 +7,7 @@ import { validateContent, newId } from './schema.js';
 import { renderInvitation, defaultImageResolver, h, namesText } from './render.js';
 import { stepsFor, pathsOf } from './builder/steps.js';
 import { rsvpSection } from './rsvp.js';
+import { dressHeirloomCover } from './openings/heirloom.js';
 import { resolveTrack, trackFiles } from './music/library.js';
 
 const app = document.getElementById('ed-app');
@@ -458,6 +459,7 @@ async function openPreview() {
   globalThis.nyTrack?.('builder_preview', { d: S.config?.id });
   const image = await previewImages();
   const view = renderInvitation({ config: S.config, content: previewContent(), isDemo: false, image, shareUrl: null, rsvp: rsvpSection({ slug: S.slug, mode: 'preview' }) });
+  dressHeirloomCover(view.el, S.config, previewContent());
   const dlg = h('dialog', { class: 'ed-preview', 'data-theme': S.config.id, 'aria-label': 'Invitation preview' },
     h('div', { class: 'ed-preview-bar' }, h('span', { text: S.mode === 'builder' ? 'Preview — everything entered so far' : isDirty() ? 'Preview — includes unsaved changes' : 'Preview' }),
       h('button', { type: 'button', class: 'ed-btn ed-btn-light', onclick: () => dlg.close() }, S.mode === 'builder' ? 'Back to editing' : 'Close preview')),
@@ -599,6 +601,7 @@ async function renderLive() {
   const y = S.live.scrollTop;
   S.liveView?.destroy?.();
   S.liveView = renderInvitation({ config: S.config, content: previewContent(), isDemo: false, image, shareUrl: null, rsvp: rsvpSection({ slug: S.slug, mode: 'preview' }) });
+  dressHeirloomCover(S.liveView.el, S.config, previewContent());
   S.live.replaceChildren(S.liveView.el); S.live.scrollTop = y;
 }
 

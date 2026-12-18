@@ -9,6 +9,7 @@ import { mountDoor } from './openings/door.js';
 import { mountGlitter } from './openings/glitter.js';
 import { mountFlaps } from './openings/flaps.js';
 import { mountGatefold } from './openings/gatefold.js';
+import { mountHeirloom, dressHeirloomCover } from './openings/heirloom.js';
 import { eventInstant } from './schema.js';
 import { createMusic, mountMusicControls } from './music.js';
 import { mountExtras } from './guest-extras.js';
@@ -39,6 +40,8 @@ async function main() {
     // that frames it). Nothing is saved — this only changes what this browser tab shows.
     const qs = new URLSearchParams(location.search), clean = v => String(v || '').replace(/[<>]/g, '').trim().slice(0, 30);
     if (clean(qs.get('a')) || clean(qs.get('b'))) content = { ...content, cover: { ...content.cover, partnerA: clean(qs.get('a')) || content.cover.partnerA, partnerB: clean(qs.get('b')) || content.cover.partnerB } };
+    // the Heirloom seal shows the demo monogram; with a visitor's names it takes their initials instead
+    if ((clean(qs.get('a')) || clean(qs.get('b'))) && config.opening?.type === 'heirloom') content = { ...content, closing: { ...content.closing, monogram: '' } };
   } else if (parts[0] === 'i' && parts[1]) {
     slug = parts[1].toLowerCase();
     const inline = document.getElementById('inv-data');
@@ -72,6 +75,7 @@ async function main() {
   const shareUrl = slug ? `${location.origin}/i/${slug}` : location.href;
   const view = renderInvitation({ config, content, isDemo, shareUrl, rsvp: rsvpSection({ slug, mode, guest, settings }) });
   app.replaceChildren(view.el);
+  dressHeirloomCover(view.el, config, content);   // no-op unless the design opens with the Heirloom card
   if (mode === 'live') mountExtras({ root: view.el, slug, guest, settings, isDemo });
 
   // Reveal sections as they scroll in
@@ -104,12 +108,12 @@ async function main() {
   if (!reduced && !still) import('/js/dist/invite-motion.js').then(m => {
     motionMod = m;
     if (config.layout !== 'story') {
-      if (!openingDone) namesHeld = m.prepNames(view.el);
+      if (!openingDone && config.opening?.type !== 'heirloom') namesHeld = m.prepNames(view.el);   // Heirloom writes the names on its own card
       m.coverDepth(view.el);
     }
   }).catch(() => {});
-  const opening = { door: mountDoor, glitter: mountGlitter, envelope: mountEnvelope, flaps: mountFlaps, gatefold: mountGatefold }[config.opening?.type || 'envelope'] || mountEnvelope;
-  if (!skipEnvelope) await opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '', motion: () => motionMod });
+  const opening = { door: mountDoor, glitter: mountGlitter, envelope: mountEnvelope, flaps: mountFlaps, gatefold: mountGatefold, heirloom: mountHeirloom }[config.opening?.type || 'envelope'] || mountEnvelope;
+  if (!skipEnvelope) await opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '', content, motion: () => motionMod });
   openingDone = true;
   if (namesHeld) motionMod.namesArrival(view.el);
   document.dispatchEvent(new CustomEvent('nyotly:opened'));
@@ -121,6 +125,7 @@ async function main() {
     const clean = v => String(v || '').replace(/[<>]/g, '').trim().slice(0, 30);
     const nm = { a: clean(e.data.a) || config.demo.cover.partnerA, b: clean(e.data.b) || config.demo.cover.partnerB };
     document.querySelectorAll('[data-nm]').forEach(el => el.replaceWith(nameSpan(nm[el.dataset.nm], el.dataset.nmX || null, el.dataset.nm)));
+    dressHeirloomCover(view.el, config, { ...content, cover: { ...content.cover, partnerA: nm.a, partnerB: nm.b }, closing: { ...content.closing, monogram: '' } });
     document.title = `${nm.a} & ${nm.b} · ${config.titleSuffix || 'Wedding invitation'}`;
   });
   view.el.querySelector('.cover-names')?.setAttribute('tabindex', '-1');
