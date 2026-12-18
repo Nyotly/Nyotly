@@ -2744,3 +2744,27 @@ section[hidden]{display:none!important}
 @media (max-width:520px){.fin-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-inline:4px}.fin-ctas .fin-btn{justify-content:center;padding:0 10px;font-size:.88rem;min-height:50px}}
 @media (prefers-reduced-motion:reduce){.fin-sec .dy-flame{animation:none!important;transform:none;opacity:1}.fin-sec .dy-glow{animation:none!important;opacity:1;transform:translate(-50%,50%)}}
 @media (max-width:520px){.fin-your{display:none}.fin-ctas .fin-btn{white-space:nowrap}}
+/* ── Finale v2: compact ivory card, diyas resting on its top edge, a glint of light travels the gold border ── */
+@property --fa{syntax:'<angle>';inherits:false;initial-value:0deg}
+.fin-sec{background:linear-gradient(180deg,#F7EFE3,var(--ivory));color:var(--char);padding:52px 0 30px}
+.fin-mesh,.fin-dust,.fin-sun{display:none!important}
+.wrap.fin{position:relative;width:calc(100% - 32px);max-width:720px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 22px;border-radius:24px;border:1.5px solid transparent;
+  background:linear-gradient(180deg,#FFFDF8,#F7ECDA) padding-box,conic-gradient(from var(--fa),#E4C98E 0 62%,#FFF8E2 72%,#B78A42 78%,#E4C98E 86%) border-box;
+  box-shadow:0 26px 44px -30px rgba(101,13,37,.5),inset 0 0 0 5px rgba(255,253,248,.7),inset 0 0 0 6px rgba(183,138,66,.25);animation:fin-trace 7s linear infinite}
+@keyframes fin-trace{to{--fa:360deg}}
+.fin .dy{position:absolute;left:50%;top:0;transform:translate(-50%,-64%);margin:0;height:58px;gap:16px}
+.fin .dy-lamp:nth-child(1),.fin .dy-lamp:nth-child(5){display:none}
+.fin .dy-lamp{width:32px}.fin .dy-lamp:nth-child(3){width:42px}
+.fin .dy-glow{background:radial-gradient(circle,rgba(255,180,70,.38),rgba(255,150,40,.1) 40%,transparent 68%)}
+.fin-title{margin:0 auto;max-width:20ch;font-size:clamp(1.55rem,5.2vw,2.5rem);line-height:1.1;color:var(--burg)}
+.fin-sec.is-in .fin-title{text-shadow:none}
+.fin-sub{margin:8px auto 0;font-size:.92rem;color:var(--muted);max-width:36ch}
+.fin-ctas{margin-top:18px}
+.fin-ctas a.fin-primary{color:#FFF8EC!important;border:1.5px solid transparent;text-shadow:0 1px 0 rgba(60,4,18,.45);
+  background:linear-gradient(180deg,#B3344F,#8D1D38 45%,#6A0E26) padding-box,linear-gradient(135deg,#F6E3B4,#B78A42 35%,#F3DDA6 60%,#9C7236) border-box!important;
+  box-shadow:inset 0 1px 0 rgba(255,220,225,.35),0 12px 22px -12px rgba(141,29,56,.8)!important}
+.fin-ctas a.fin-ghost{color:var(--burg);border:1.5px solid rgba(101,13,37,.35);background:#FFFDF8;backdrop-filter:none}
+.fin-ctas a.fin-ghost:hover{background:#FFF6E8}
+.fin-ctas .fin-btn{min-height:48px}
+@media (prefers-reduced-motion:reduce){.wrap.fin{animation:none}}
+.fin-ctas a.fin-ghost{color:#650D25!important;border-color:rgba(101,13,37,.35)!important;background:#FFFDF8!important}@media (max-width:520px){.fin-sub{display:none}.wrap.fin{padding-top:36px}.fin-ctas{margin-top:16px}}
