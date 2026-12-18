@@ -98,3 +98,8 @@ export function observeReveal(root = document) {
   els.forEach((e, i) => { e.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(e); });
 }
 observeReveal();
+
+// Footer: the envelope flap folds shut when the footer comes into view
+(() => { const f = document.querySelector('.ft3'); if (!f) return;
+  if (!('IntersectionObserver' in window)) { f.classList.add('is-in'); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { f.classList.add('is-in'); io.disconnect(); } }), { threshold: .15 }); io.observe(f); })();
