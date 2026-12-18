@@ -2249,3 +2249,34 @@ section[hidden]{display:none!important}
   .hp-stage{--pw:min(30vw,120px);margin-top:calc(-1 * clamp(2.3rem,10.6vw,3.1rem) - 6px);z-index:1}
   .hp-cap{margin-top:10px;font-size:.54rem;letter-spacing:.1em}
 }
+
+/* Hero buttons: jewel pills. Primary = wine with a gold hairline, a gold arrow disc and a slow light sweep; secondary = ivory with a gold ring and a play disc. */
+.hp-ctas .hp-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 8px 0 22px;border-radius:999px;
+  font-family:var(--sans);font-weight:700;font-size:1rem;letter-spacing:.005em;white-space:nowrap;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.hp-ctas .hx-primary{color:#FFF7EA;background:linear-gradient(180deg,#9A2944,#6E1129 55%,#58091F);
+  box-shadow:inset 0 0 0 1px rgba(228,201,142,.6),inset 0 1px 0 rgba(255,255,255,.2),0 12px 24px -12px rgba(101,13,37,.75)}
+.hp-ctas .hx-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,236,200,.35) 50%,transparent 65%);transform:translateX(-120%);animation:hp-sheen 5.5s ease-in-out 2s infinite;pointer-events:none}
+@keyframes hp-sheen{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.hp-ctas .hx-secondary{padding:0 22px 0 8px;color:var(--burg);background:linear-gradient(180deg,#FFFDF8,#FBF3E5);box-shadow:inset 0 0 0 1.25px rgba(183,138,66,.75),0 8px 18px -12px rgba(101,13,37,.35)}
+.hp-ico{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%}
+.hp-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hx-primary .hp-ico{background:linear-gradient(180deg,#F1DDAE,#D2B178);color:var(--burg);box-shadow:0 2px 6px rgba(40,6,16,.35)}
+.hx-secondary .hp-ico{background:var(--burg);color:var(--champ)}
+.hx-secondary .hp-ico svg{fill:currentColor;stroke:none;margin-left:2px}
+.hp-ctas .hp-btn:hover{transform:translateY(-2px)}
+.hp-ctas .hx-primary:hover .hp-ico svg{transform:translateX(2px);transition:transform .25s var(--ease)}
+.hp-ctas .hp-btn:active{transform:scale(.97)}
+.hp-ctas .hp-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.hp-ctas .hx-primary::after{animation:none;display:none}}
+
+/* phones: buttons side by side across the full width, under the text and the phone */
+@media (max-width:699px){
+  .hp-grid{grid-template-areas:"title title" "text stage" "ctas ctas";grid-template-rows:auto auto auto}
+  .hp-ctas{display:grid;grid-template-columns:1.18fr 1fr;gap:8px;margin-top:14px}
+  .hp-ctas .hp-btn{min-height:50px;gap:8px;padding:0 5px 0 16px;font-size:clamp(.84rem,3.7vw,.98rem)}
+  .hp-ctas .hx-secondary{padding:0 14px 0 5px}
+  .hp-ico{width:30px;height:30px}.hp-ico svg{width:16px;height:16px}
+  .hp-cap{white-space:normal;max-width:calc(var(--pw) * 1.45);line-height:1.35}
+}
+@media (max-width:380px){.hp-ctas .hp-btn{padding:0 4px 0 12px;gap:6px}.hp-ctas .hx-secondary{padding:0 12px 0 4px}.hp-ico{width:26px;height:26px}}
+@media (min-width:700px){.hp-ctas .hp-btn{min-height:60px;font-size:1.1rem;gap:14px;padding:0 10px 0 28px}.hp-ctas .hx-secondary{padding:0 28px 0 10px}.hp-ctas .hp-ico{width:42px;height:42px}.hp-ctas{gap:12px}}
