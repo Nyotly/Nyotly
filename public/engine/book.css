@@ -8,7 +8,7 @@ html.bk-on,html.bk-on body{height:100%;overflow:hidden;overscroll-behavior:none}
 .bk-page{position:relative;flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
   transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
 .bk-paper{min-height:100%;display:flex;flex-direction:column;justify-content:center}
-.bk-paper>.sec{width:100%}
+body[data-theme] .inv-book .bk-paper>.sec{width:100%}   /* a centred section must not shrink to its content (its text boxes measure their own width) */
 /* the nav: previous, page count with a thin progress line, next */
 .bk-nav{flex:0 0 auto;position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 12px max(8px,env(safe-area-inset-bottom))}
 .bk-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;padding:0;font:400 1.9rem/1 Georgia,serif;cursor:pointer;background:rgba(0,0,0,.06);color:inherit}
