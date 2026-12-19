@@ -131,7 +131,7 @@ function listView() {
     invitations.length ? h('div', { class: 'inv-list' }, invitations.map(i => h('article', { class: 'card inv-card' },
       h('img', { class: 'inv-thumb', src: i.thumb, alt: '', width: '84', height: '150', loading: 'lazy', onerror: e => { e.target.style.visibility = 'hidden'; } }),
       h('div', {},
-        h('div', { class: 'row' }, h('span', { class: `pill ${i.status === 'live' ? 'ok' : 'warn'}`, text: i.status === 'live' ? 'Live' : i.status === 'practice' ? 'Not published' : i.status }), h('span', { class: 'pill', text: i.roleLabel })),
+        h('div', { class: 'row' }, h('span', { class: `pill ${i.status === 'live' ? 'ok' : 'warn'}`, text: i.status === 'live' ? 'Live' : i.status === 'practice' ? 'Not published' : i.status === 'archived' ? 'Ended' : i.status }), h('span', { class: 'pill', text: i.roleLabel })),
         h('h3', { text: i.names }), h('p', { class: 'my-small', text: [i.design, i.date && fmtDate(i.date)].filter(Boolean).join(' · ') }),
         h('p', { class: 'my-small', text: `${n(i.guests)} guests · ${n(i.rsvp.attendees)} attending · ${n(i.opened)} opened` }),
         h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { type: 'button', class: 'btn btn-p btn-sm', onclick: () => go(i.slug) }, 'Manage'), h('a', { class: 'btn btn-sm', href: i.guestUrl, target: '_blank', rel: 'noopener' }, 'View')))))) :
@@ -152,6 +152,7 @@ async function workspace() {
   const tabs = TABS.filter(([, , p]) => can(p));
   if (!tabs.some(t => t[0] === state.tab)) state.tab = 'overview';
   document.title = `${ws.names || 'Invitation'} · My Invitations · NYOTLY`;
+  if (ws.status === 'archived') return endedView(ws);
   const pane = h('section', { id: 'ws-pane', role: 'tabpanel', tabindex: '-1' });
   const tabBtns = tabs.map(([id, label]) => h('button', { type: 'button', role: 'tab', class: 'tab', id: `tab-${id}`, 'aria-selected': String(id === state.tab), 'aria-controls': 'ws-pane', onclick: () => go(ws.slug, id) },
     ico(TAB_ICO[id]), label, id === 'memories' && (ws.counts.wishesPending + ws.counts.photosPending) ? h('span', { class: 'dot', text: String(ws.counts.wishesPending + ws.counts.photosPending) }) : null));
@@ -179,6 +180,24 @@ function rsvpBar(s) {
     h('div', { class: 'legend' }, seg.map(([, v, c, l]) => h('span', { style: `--c:${c}`, text: `${l} ${n(v)}` })))];
 }
 /* ── the dashboard: hero, journey, live numbers, actions ── */
+/** The last day an invitation is online: 6 months after its event date (the nightly job removes it after this day). */
+function removeOn(ws) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ws.date || '')) return null;
+  const [y, m, d] = ws.date.split('-').map(Number), t = new Date(Date.UTC(y, m - 1 + 6, 1));
+  const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();   // 31 Aug + 6 months → 28/29 Feb, like the database
+  return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}-${String(Math.min(d, last)).padStart(2, '0')}`;
+}
+function endedView(ws) {
+  document.title = 'Invitation ended · My Invitations · NYOTLY';
+  main.replaceChildren(...[
+    (state.list?.invitations.length > 1) ? h('button', { type: 'button', class: 'btn btn-q btn-sm', onclick: () => go(null), style: 'margin-left:-10px' }, '← All invitations') : null,
+    h('section', { class: 'card ex-ended' },
+      h('p', { class: 'my-eyebrow', text: ws.design || 'Invitation' }),
+      h('h1', { class: 'my-h2', text: 'This invitation has ended' }),
+      h('p', { class: 'my-muted', text: 'As in our Terms, it stayed online for 6 months after the event and has now been removed. The guest link no longer opens, and the guest list, RSVP replies, wishes and photos have been permanently deleted.' }),
+      h('p', { class: 'my-muted', text: 'Your payment receipt is kept for your records.' }),
+      can('payments') ? h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn btn-p', onclick: () => showReceipts() }, 'View receipt')) : null)].filter(Boolean));
+}
 const SVGNS = 'http://www.w3.org/2000/svg';
 const ICONS = {
   overview: 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z', guests: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 20a5 5 0 0 0-4-5',
@@ -229,7 +248,7 @@ function countdown(ws) {
     if (ms <= 0) {
       clearInterval(cdTimer);
       const today = new Date().toDateString() === at.toDateString() || ms > -12 * 3600e3;
-      box.replaceChildren(h('p', { class: 'hx-cd-done', text: today ? 'The celebration is today ✨' : `Celebrated on ${fmtDate(ws.date)} · memories stay here` }));
+      box.replaceChildren(h('p', { class: 'hx-cd-done', text: today ? 'The celebration is today ✨' : `Celebrated on ${fmtDate(ws.date)}` }));
       return;
     }
     const v = [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60];
@@ -259,7 +278,8 @@ function hero(ws) {
       h('p', { class: 'hx-eye' }, h('span', { class: `hx-live${live ? '' : ' is-off'}` }, h('i', { 'aria-hidden': 'true' }), live ? 'Live for guests' : 'Not published yet'),
         h('span', { text: [ws.design, ws.roleLabel !== 'Owner' ? `You: ${ws.roleLabel}` : null].filter(Boolean).join(' · ') })),
       h('h1', { class: 'hx-names', text: ws.names || 'Your invitation' }),
-      h('p', { class: 'hx-when', text: [ws.date && fmtDate(ws.date), ws.venue].filter(Boolean).join(' · ') })),
+      h('p', { class: 'hx-when', text: [ws.date && fmtDate(ws.date), ws.venue].filter(Boolean).join(' · ') }),
+      removeOn(ws) ? h('p', { class: 'hx-until', text: `Online until ${fmtDate(removeOn(ws))}` }) : null),
     countdown(ws),
     h('div', { class: 'hx-acts' },
         h('a', { class: 'hx-btn hx-btn-wa', href: waShare(ws), target: '_blank', rel: 'noopener' }, ico('wa'), 'Share'),
@@ -328,8 +348,15 @@ function overview(pane, ws) {
       h('tbody', {}, fcList(ws.functionCounts).map(f => h('tr', {}, h('td', { text: f.name }), h('td', { class: 'n', text: n(f.yes) }), h('td', { class: 'n', text: n(f.people) }), h('td', { class: 'n', text: n(f.maybe) }), h('td', { class: 'n', text: n(f.no) })))))) : null,
     ws.deadline ? h('p', { class: 'my-small', style: 'margin-top:10px', text: `RSVP deadline: ${fmtDate(ws.deadline)}` }) : null);
 
+  const ro = removeOn(ws), daysLeft = ro ? Math.ceil((new Date(`${ro}T23:59:59+05:30`) - Date.now()) / 864e5) : null;
+  const warn = daysLeft != null && daysLeft <= 30 ? h('div', { class: 'card ex-warn', role: 'status' },
+    h('h2', { class: 'my-h3', text: daysLeft > 0 ? `Your invitation will be removed in ${plural(daysLeft, 'day')}` : 'Your invitation is being removed' }),
+    h('p', { class: 'my-muted', text: `As in our Terms, invitations stay online for 6 months after the event. After ${fmtDate(ro)} the guest link stops working and the guest list, RSVP replies, wishes and photos are permanently deleted. Download anything you want to keep before then. Your receipt stays available.` }),
+    h('div', { class: 'row' },
+      can('guests_read') ? h('button', { type: 'button', class: 'btn btn-p btn-sm', onclick: () => go(ws.slug, 'guests') }, 'Download guests & RSVPs') : null,
+      h('button', { type: 'button', class: 'btn btn-sm', onclick: () => go(ws.slug, 'memories') }, 'Open wishes & photos'))) : null;
   pane.replaceChildren(h('div', { class: 'stack ov' },
-    journey, kpis, acts,
+    warn, journey, kpis, acts,
     h('div', { class: 'cols' },
       h('div', { class: 'stack' }, repliesCard,
         c.wishesPending + c.photosPending ? h('div', { class: 'card' }, h('h2', { class: 'my-h3', text: 'Waiting for your approval' }), h('p', { class: 'my-muted', text: `${plural(c.wishesPending, 'wish', 'wishes')} · ${plural(c.photosPending, 'photo')}` }), h('button', { class: 'btn btn-sm', onclick: () => go(ws.slug, 'memories') }, 'Review')) : null),

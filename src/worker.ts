@@ -5,6 +5,7 @@ import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
 import { getCatalogue, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
 import { collect, serverEvent, prune } from './analytics';
+import { expireInvitations } from './expiry';
 import { createCheckout, verifyCheckout, razorpayWebhook, paymentsOn, payMode, priceFor } from './payments';
 import { apiMy, type H, sessionFrom, access, can, publicSettings, normOrderRef, normMobile, mobileHash } from './platform';
 import { guestFromToken, guestPayload, logRequest, submitRsvp, beacon, postWish, postPhoto, memories, memoryPhoto } from './guestside';
@@ -275,11 +276,23 @@ function openingPreloads(templateId: string): string {
   return css + imgs.join('');
 }
 
+/** A removed invitation (6 months after its event): a calm "this celebration has ended" page, 410 Gone. */
+async function endedPage(env: Env, req: Request): Promise<Response> {
+  const page = await withPartials(env, req, await servePage(env, req, '404'));
+  const out = new HTMLRewriter()
+    .on('title', { element(e) { e.setInnerContent('This celebration has ended · NYOTLY'); } })
+    .on('meta[name="robots"]', { element(e) { e.setAttribute('content', 'noindex'); } })
+    .on('main#main', { element(e) { e.setInnerContent(`<section class="page-hero"><div class="wrap"><h1>This celebration has ended</h1><p>This invitation was online until six months after the event and has now been removed, together with its guest list, replies and photos.</p><p class="cta-row"><a class="btn btn-wine" href="/invitations">See invitation designs</a> <a class="btn btn-outline" href="/">Go to the homepage</a></p><p>Hosted this celebration? Your payment receipt is still in <a href="/my-invitations">My Invitations</a>.</p></div></section>`, { html: true }); } })
+    .transform(page);
+  return new Response(out.body, { status: 410, headers: out.headers });
+}
+
 async function guestPage(env: Env, req: Request, slug: string, ctx?: ExecutionContext, guestToken?: string): Promise<Response> {
   if (!SLUG_RE.test(slug)) return servePage(env, req, 'invite', FRAMEABLE);
   const page = await servePage(env, req, 'invite', FRAMEABLE);
   let inv: Invitation | null = null, content: Json | null = null;
   try { inv = await loadInvitationBySlug(env, slug); if (inv) content = await loadContent(env, inv); } catch { /* page shows its own error */ }
+  if (!inv) { try { if ((await rows<any>(env, `invitations?slug=eq.${slug}&status=eq.archived&select=id&limit=1`))[0]) return endedPage(env, req); } catch { /* fall through */ } }
   if (!inv || !content || !isLive(inv)) return page;
   const settings = await loadSettings(env, inv.id);
   // personal link: /i/<slug>/<token> — greets the guest by name and prefills their RSVP. A wrong or revoked token
@@ -711,6 +724,7 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
 export default {
   async scheduled(_ev: ScheduledController, env: Env, ctx: ExecutionContext) {
     if (env.SUPABASE_SECRET_KEY) ctx.waitUntil(prune(env));                     // nightly: analytics older than 90 days → daily totals only
+    if (env.SUPABASE_SECRET_KEY) ctx.waitUntil(expireInvitations(env).catch(() => {}));   // nightly: invitations 6 months past their event are removed
   },
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
