@@ -11,6 +11,7 @@ const P = {
   sources: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.6 8 11 15.6M16.4 8 13 15.6"/>',
   journey: '<path d="M3 4h18l-7 8v7l-4 2v-9L3 4z"/>',
   devices: '<rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M7 18h5"/><rect x="17" y="8" width="4.5" height="11" rx="1"/>',
+  orders: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
   revenue: '<path d="M6 4h12M6 9h12M6 4c6 0 8 2.5 8 5s-2 5-8 5l8 6"/>',
   customers: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.6 5.2"/>',
   invitations: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3 8 9 6 9-6"/>',
@@ -41,6 +42,7 @@ const NAV = [
     { k: 'devices', l: 'Devices', tool: 'analytics', plan: ['Mobile, desktop, tablet; browsers, systems, screen sizes', 'Conversion and errors by device — flags when phones struggle'] },
   ] },
   { g: 'Business', items: [
+    { k: 'orders', l: 'Orders', tool: 'business' },
     { k: 'revenue', l: 'Revenue', tool: 'business' },
     { k: 'customers', l: 'Customers', tool: 'business' },
     { k: 'invitations', l: 'Invitations', tool: 'catalogue' },

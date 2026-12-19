@@ -20,6 +20,7 @@ const stat = (label, value, foot) => $('article', { class: 'cc-stat' }, $('div',
 export async function renderBusiness(k, view) {
   view.replaceChildren($('p', { class: 'cc-hint', text: 'Loading…' }));
   const d = await load();
+  if (k === 'orders') return ordersView(view, d);
   if (k === 'revenue') return revenue(view, d);
   return customers(view, d);
 }
@@ -84,4 +85,47 @@ async function customers(view, { orders, inv, tpl }) {
     $('section', { class: 'cc-sec' }, $('h3', { class: 'cc-sec-h', text: 'Paid orders' }), q,
       $('div', { class: 'cc-tablewrap', style: 'margin-top:10px' }, $('table', { class: 'cc-table' }, $('thead', {}, $('tr', {}, $('th', { text: 'Order' }), $('th', { text: 'Invitation' }), $('th', { text: 'Amount' }), $('th', { text: 'Mobile' }))), body))));
   draw();
+}
+
+/* Orders: every order with its Order ID — paid, started-not-paid, failed and test — newest first. */
+const STATUS = { paid: 'Paid', created: 'Started, not paid', failed: 'Failed', refunded: 'Refunded' };
+const TONE = { paid: '#1F7A4C', created: '#9A6A12', failed: '#B3261E', refunded: '#555', test: '#5B5BD6' };
+function ordersView(view, { orders, inv, tpl }) {
+  const tabs = [['all', 'All'], ['paid', 'Paid'], ['created', 'Not paid'], ['failed', 'Failed'], ['test', 'Test']];
+  const count = f => orders.filter(o => match(o, f)).length;
+  const match = (o, f) => f === 'all' ? true : f === 'test' ? o.mode === 'test' : o.mode !== 'test' && o.status === f;
+  let filter = 'all';
+  const q = $('input', { type: 'search', class: 'cc-field-in', placeholder: 'Search Order ID, design, invitation address or last 4 digits', 'aria-label': 'Search orders', style: 'width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,.15)' });
+  const chips = $('div', { class: 'cc-chips', role: 'group', 'aria-label': 'Filter orders', style: 'display:flex;flex-wrap:wrap;gap:8px;margin:12px 0' });
+  const body = $('ul', { style: 'list-style:none;margin:0;padding:0;display:grid;gap:10px' }), foot = $('p', { class: 'cc-hint', role: 'status' });
+  const copy = async ref => { try { await navigator.clipboard.writeText(ref); toast(`Copied ${ref}`); } catch { toast('Could not copy — select the Order ID and copy it'); } };
+  const drawChips = () => chips.replaceChildren(...tabs.map(([f, l]) => $('button', { type: 'button', class: 'cc-btn', 'aria-pressed': String(filter === f),
+    style: `min-height:40px;padding:0 14px;border-radius:999px;${filter === f ? 'background:#5C1824;color:#fff' : 'background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)'}`,
+    onclick: () => { filter = f; drawChips(); draw(); } }, `${l} (${num(count(f))})`)));
+  const draw = () => {
+    const s = q.value.trim().toLowerCase().replace(/[\s-]/g, '');
+    const list = orders.filter(o => match(o, filter) && (!s || [o.ref, inv.get(o.invitation_id)?.slug, o.mobile_last4, tpl.get(o.template_id), o.template_id]
+      .some(x => String(x || '').toLowerCase().replace(/[\s-]/g, '').includes(s))));
+    body.replaceChildren(...list.slice(0, 500).map(o => { const i = inv.get(o.invitation_id), col = TONE[o.mode === 'test' ? 'test' : o.status] || '#555';
+      return $('li', { style: 'padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);display:grid;gap:6px' },
+        $('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap' },
+          o.ref ? $('b', { text: o.ref, style: 'font-family:ui-monospace,Menlo,monospace;font-size:1rem;letter-spacing:.02em;user-select:all;white-space:nowrap' }) : $('b', { text: '—' }),
+          o.ref ? $('button', { type: 'button', class: 'cc-btn', style: 'min-height:36px;padding:0 14px;border-radius:999px;background:#F6F1E8', 'aria-label': `Copy Order ID ${o.ref}`, onclick: () => copy(o.ref) }, 'Copy') : null),
+        $('div', { style: 'display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.92rem' },
+          $('span', { text: (STATUS[o.status] || o.status) + (o.mode === 'test' ? ' · test' : ''), style: `padding:2px 10px;border-radius:999px;font-weight:600;color:${col};background:color-mix(in srgb,${col} 12%,#fff)` }),
+          $('span', { text: rupee(o.amount_paise / 100), style: 'font-weight:600' }),
+          $('span', { text: tpl.get(o.template_id) || o.template_id || '—' }),
+          $('span', { text: o.mobile_last4 ? `Mobile ••••${o.mobile_last4}` : 'No mobile' , class: 'cc-hint' })),
+        $('div', { class: 'cc-hint', text: `Created ${when(o.created_at)}${o.paid_at ? ` · Paid ${when(o.paid_at)}` : ''}` }),
+        o.failure_reason ? $('div', { class: 'cc-hint', text: `Reason: ${o.failure_reason}` }) : null,
+        i ? $('a', { class: 'cc-hint', href: `/i/${i.slug}`, target: '_blank', rel: 'noopener', text: `Invitation: /i/${i.slug}` }) : null); }));
+    foot.textContent = list.length ? (list.length > 500 ? `Showing the newest 500 of ${num(list.length)} orders — search to narrow down.` : `${num(list.length)} order${list.length === 1 ? '' : 's'}`) : 'No orders match.';
+  };
+  q.addEventListener('input', draw);
+  view.replaceChildren(
+    $('p', { class: 'cc-lede', text: 'Every order with its Order ID, newest first — including orders that were started but not paid, failed payments and test payments. Only the last 4 digits of mobile numbers are shown.' }),
+    $('section', { class: 'cc-sec' }, q, chips,
+      orders.length ? body : $('p', { class: 'cc-hint', text: 'No orders yet.' }),
+      foot));
+  drawChips(); draw();
 }
