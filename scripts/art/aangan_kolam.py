@@ -134,7 +134,7 @@ def diya(x, y, w, uid, lit=True):
             f'<stop offset=".45" stop-color="#F5A524" stop-opacity=".28"/><stop offset="1" stop-color="#F5A524" stop-opacity="0"/></radialGradient>'
             f'<linearGradient id="b{uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8683A"/><stop offset="1" stop-color="#7E3518"/></linearGradient>'
             f'<linearGradient id="f{uid}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E9682A"/><stop offset=".5" stop-color="#FFC44D"/><stop offset="1" stop-color="#FFF6D8"/></linearGradient></defs>'
-            + (f'<circle cx="{w * .62:.2f}" cy="{-h * .55:.2f}" r="{w * .9:.2f}" fill="url(#g{uid})"/>' if lit else '') +
+            + (f'<circle cx="{w * .62:.2f}" cy="{-h * .3:.2f}" r="{w * .6:.2f}" fill="url(#g{uid})"/>' if lit else '') +
             f'<path d="M0 {h * .18:.2f} Q{w * .5:.2f} {h * 1.55:.2f} {w:.2f} {h * .18:.2f} Q{w * .86:.2f} {h * .02:.2f} {w * .74:.2f} {-h * .02:.2f} L{w * .26:.2f} {-h * .02:.2f} Q{w * .1:.2f} {h * .02:.2f} 0 {h * .18:.2f}Z" fill="url(#b{uid})"/>'
             f'<path d="M{w * .08:.2f} {h * .16:.2f} Q{w * .5:.2f} {h * .42:.2f} {w * .92:.2f} {h * .16:.2f}" fill="none" stroke="#E9B062" stroke-width="{w * .035:.2f}" stroke-linecap="round"/>'
             f'<circle cx="{w * .5:.2f}" cy="{h * .78:.2f}" r="{w * .04:.2f}" fill="#E9B062"/>'
