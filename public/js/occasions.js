@@ -5,6 +5,7 @@ import { namesPanel } from './names.js';
 import { designs as engineDesigns, productName } from '/engine/catalogue.js';
 import { lookCard } from './cards.js';
 import { ritual, lifeThread } from './rituals.js';
+import { weddingBlocks } from './wedding.js';
 
 const C = JSON.parse(document.getElementById('catalogue-data')?.textContent || 'null');
 const app = document.getElementById('occ-app');
@@ -111,8 +112,10 @@ function viewCategory(cat) {
   blocks.push(h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: 'Invitation designs' }), r ? designStrip(ds, cat) : designsBlock(ds, `${cat.name} designs are on their way`, UPCOMING)));
   if (cat.slug === 'wedding') {
     const open = /[?&](t|f|lang|style)=/.test(location.search) || location.hash === '#wedding-finder';
-    blocks.push(namesPanel(liveDesigns.filter(d => d.occasion === 'wedding')),
-      h('details', { class: 'wf-fold', open }, h('summary', {}, h('b', { text: 'Cultural Wedding Finder' }), h('span', { text: 'Filter by tradition, language and function' })), weddingFinder()));
+    const finder = h('details', { class: 'wf-fold', open }, h('summary', {}, h('b', { text: 'Cultural Wedding Finder' }), h('span', { text: 'Filter by tradition, language and function' })), weddingFinder());
+    const chips = own.length ? h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: `All ${own.length} wedding functions` }), h('div', { class: 'rt-chips' }, own.map(o => chip(o, cat.slug)))) : '';
+    app.replaceChildren(...weddingBlocks({ designs: liveDesigns.filter(d => d.occasion === 'wedding'), traditions: C.traditions, pheras: r, chips, finder }));
+    clampSeo(); return;
   }
   app.replaceChildren(...blocks);
   clampSeo();

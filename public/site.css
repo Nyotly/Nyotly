@@ -3167,3 +3167,128 @@ html.lb-js .lc:not(.is-turned) .lc-card{transform:rotateY(-180deg)}
 .mb-card p{margin:0;color:var(--muted);font-size:.9rem}
 @media (prefers-reduced-motion:reduce){.ph-fire path,.ar-flame,.mb-charm{animation:none}.lt-bead,.od-reel{transition:none!important}}
 @media (min-width:860px){.rt{padding:34px 34px 30px}}
+
+/* ───────── Wedding landing page (wd-*, wk-*, cf-*, tr-*, fin, mg-*) ───────── */
+body[data-occ="wedding"]{--night:#2B0611;--night2:#4A0A1C}
+body[data-occ="wedding"] .occ-hero{position:relative;overflow:hidden;color:#F7EBD6;padding:clamp(26px,6vw,70px) 0 clamp(30px,5vw,56px);background:radial-gradient(70% 55% at 50% 0,#8D233D 0,transparent 75%),linear-gradient(180deg,var(--night2),var(--night));isolation:isolate}
+body[data-occ="wedding"] .occ-hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 4c4 8 10 14 18 18-8 4-14 10-18 18-4-8-10-14-18-18 8-4 14-10 18-18z' fill='none' stroke='%23E4C98E' stroke-width='.8'/%3E%3C/svg%3E") 0 0/44px 44px}
+body[data-occ="wedding"] .occ-hero .wrap{position:relative;z-index:1;text-align:center}
+body[data-occ="wedding"] .occ-hero .crumbs{justify-content:center}
+body[data-occ="wedding"] .occ-hero .crumbs,body[data-occ="wedding"] .occ-hero .crumbs a{color:rgba(247,235,214,.7)}
+body[data-occ="wedding"] .occ-hero h1{font-size:clamp(2.6rem,11vw,4.6rem);line-height:1;background:linear-gradient(100deg,#E4C98E 0,#FFF3D2 18%,#E4C98E 34%,#B78A42 60%,#E4C98E 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wd-sheen 6s ease-in-out infinite;max-width:12ch;margin:0 auto}
+@keyframes wd-sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+body[data-occ="wedding"] .occ-hero #occ-sub{color:rgba(247,235,214,.82);margin:14px auto 0;max-width:min(40ch,78%)}
+body[data-occ="wedding"] .occ-hero .occ-search{max-width:520px;margin:22px auto 0;background:rgba(255,255,255,.08);border-color:rgba(228,201,142,.35)}
+body[data-occ="wedding"] .occ-hero .occ-search input{color:#F7EBD6;background:transparent}
+body[data-occ="wedding"] .occ-hero .occ-search input::placeholder{color:rgba(247,235,214,.55)}
+body[data-occ="wedding"] .occ-hero .occ-search .ico{stroke:#E4C98E}
+.wd-eyebrow{font:700 .7rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#E4C98E;margin:0 0 14px}
+.wd-eyebrow span{font:400 1rem/1 "Tiro Devanagari Hindi",var(--serif);letter-spacing:0;text-transform:none}
+.wd-arch{position:absolute;left:50%;bottom:0;translate:-50% 0;width:min(100% - 8px,760px);height:calc(100% - 78px);z-index:0;pointer-events:none}
+.wd-arch circle{vector-effect:non-scaling-stroke}
+.wd-arch-line{vector-effect:non-scaling-stroke}
+.wd-arch-line{fill:none;stroke:rgba(228,201,142,.45);stroke-width:1.2}
+.wd-arch-in{stroke:rgba(228,201,142,.18);stroke-dasharray:2 5}
+.wd-bulbs circle{fill:#FFE3A0;filter:drop-shadow(0 0 4px #FFC966);animation:wd-chase 2.6s linear infinite;animation-delay:calc(var(--i)*-.0765s)}
+@keyframes wd-chase{0%,100%{opacity:.25}12%{opacity:1}30%{opacity:.35}}
+.wd-ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.wd-btn-gold{background:linear-gradient(180deg,#F1D79C,#C9993F);color:#3B0614;border:0;box-shadow:0 10px 24px -12px rgba(201,153,63,.9)}
+.wd-btn-ghost{background:transparent;color:#F7EBD6;border:1px solid rgba(228,201,142,.55)}
+body[data-occ="wedding"] .occ-main{padding-top:22px}
+body[data-occ="wedding"] main{overflow-x:clip}
+
+/* pheras, night version */
+body[data-occ="wedding"] .rt-wed{background:radial-gradient(80% 60% at 50% 45%,#6A1026,var(--night) 80%);box-shadow:0 30px 60px -30px rgba(43,6,17,.8);color:#F7EBD6}
+body[data-occ="wedding"] .rt-wed .rt-h{color:#F7EBD6}body[data-occ="wedding"] .rt-wed .rt-h em{color:#E4C98E}
+body[data-occ="wedding"] .rt-wed .rt-p{color:rgba(247,235,214,.75)}
+body[data-occ="wedding"] .rt-wed .rt-say{color:#F1D79C}
+body[data-occ="wedding"] .rt-wed .ph-path{stroke:rgba(228,201,142,.5)}
+body[data-occ="wedding"] .rt-wed .ph-kund path{fill:#C9993F}
+body[data-occ="wedding"] .rt-wed .ph-mark circle{fill:var(--night);stroke:#E4C98E}
+body[data-occ="wedding"] .rt-wed .ph-mark.is-on circle{fill:#FFD36B;filter:drop-shadow(0 0 5px #FFB347)}
+body[data-occ="wedding"] .rt-wed .ph-a{fill:#FF8FA3;filter:drop-shadow(0 0 6px #FF6F8A)}
+body[data-occ="wedding"] .rt-wed .ph-b{fill:#FFE3A0;filter:drop-shadow(0 0 6px #FFC966)}
+body[data-occ="wedding"] .rt-wed .ph-list li{background:rgba(255,255,255,.07);color:rgba(247,235,214,.65)}
+body[data-occ="wedding"] .rt-wed .ph-list b{background:rgba(255,255,255,.12);color:#E4C98E}
+body[data-occ="wedding"] .rt-wed .ph-list li.is-on{background:linear-gradient(180deg,#F1D79C,#C9993F);color:#3B0614}
+body[data-occ="wedding"] .rt-wed .ph-list li.is-on b{background:#3B0614;color:#F1D79C}
+body[data-occ="wedding"] .rt-wed .rt-btn{background:linear-gradient(180deg,#F1D79C,#C9993F);color:#3B0614;border:0}
+.ph-stage{position:relative}
+.ph-sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (min-width:900px){
+  body[data-occ="wedding"] .rt-wed{display:grid;grid-template-columns:1fr 1.15fr;grid-template-areas:"head stage" "say stage" "btn stage";align-items:center;column-gap:40px;text-align:left;padding:48px 52px}
+  .rt-wed .rt-head{grid-area:head;margin:0;align-self:end}.rt-wed .rt-stagebox{grid-area:stage}.rt-wed .rt-say{grid-area:say;margin:14px 0}.rt-wed .rt-btn{grid-area:btn;justify-self:start;align-self:start}
+  .rt-wed .ph-stage{width:100%;max-width:480px}}
+
+/* colours of the wedding week */
+.wk{--wash:#FFF4CC;--ink:#E9B620;margin:0 calc(50% - 50vw) 34px;padding:34px 0 26px;background:var(--wash);transition:background .8s ease}
+.wk-head{max-width:560px;margin:0 auto 18px;padding:0 20px;text-align:center}
+.wk-head .rt-eye{color:var(--ink,var(--gold));transition:color .8s}
+.wk-rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,320px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(20px,calc(50vw - 160px)) 14px;scrollbar-width:none}
+.wk-rail::-webkit-scrollbar{display:none}
+.wk-card{scroll-snap-align:center;position:relative;min-height:300px;padding:22px 20px;border-radius:24px;background:#fff;box-shadow:0 16px 34px -24px rgba(43,6,17,.5);display:flex;flex-direction:column;gap:6px;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;transform:scale(.94)}
+.wk-card.is-on{transform:none;box-shadow:0 24px 44px -24px color-mix(in srgb,var(--ink) 70%,transparent)}
+.wk-card .rt-svg{width:56px;height:56px;margin-bottom:6px}
+.wk-card .rt-svg path{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s ease .15s}
+.wk-card.is-on .rt-svg path{stroke-dashoffset:0}
+.wk-hi{font:400 2.4rem/1 "Tiro Devanagari Hindi",var(--serif);color:var(--ink);margin:0}
+.wk-card h3{font:400 1.6rem/1.1 var(--serif);margin:0}.wk-card h3 a{color:var(--burg);text-decoration:none}
+.wk-card h3 a::after{content:"";position:absolute;inset:0;border-radius:24px}
+.wk-line{color:var(--char);font-size:.95rem;line-height:1.45;margin:2px 0 auto}
+.wk-on{margin:14px 0 0;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 45%,transparent);font-size:.82rem;color:var(--muted)}
+.wk-on b{display:block;font:700 .62rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.wk-dots{display:flex;justify-content:center;gap:7px;margin-top:6px}
+.wk-dots i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--ink) 30%,transparent);transition:width .4s,background .4s}
+.wk-dots i.is-on{width:22px;border-radius:5px;background:var(--ink)}
+@media (min-width:1000px){.wk-rail{grid-auto-columns:300px;justify-content:center;padding-inline:20px}.wk-dots{display:none}.wk-card{transform:none}}
+
+/* cover-flow showcase */
+.cf{margin:0 0 40px;text-align:center}
+.cf-names{max-width:560px;margin:0 auto 6px}
+.cf-names .nm-box{background:#fff}
+.cf-wrap{position:relative;display:flex;align-items:center;justify-content:center;gap:4px}
+.cf-stage{position:relative;flex:1;height:clamp(360px,100vw,520px);perspective:1100px;transform-style:preserve-3d;touch-action:pan-y;user-select:none;outline-offset:6px}
+.cf-stage::before{content:"";position:absolute;left:50%;top:8%;width:80%;max-width:420px;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,rgba(228,201,142,.55),transparent 65%)}
+.cf-item{position:absolute;left:50%;top:0;width:clamp(170px,47vw,230px);margin-left:calc(clamp(170px,47vw,230px)/-2);padding:0;border:0;background:none;cursor:pointer;transition:transform .65s cubic-bezier(.2,.75,.2,1),opacity .5s;transform-style:preserve-3d}
+.cf-stage.is-drag .cf-item{transition:none}
+.cf-item.is-center{cursor:default}
+.cf-phone{display:block;aspect-ratio:400/866;padding:6px;border-radius:32px;background:linear-gradient(145deg,#3a1420,#12050a);box-shadow:0 30px 50px -24px rgba(43,6,17,.7),inset 0 0 0 1px rgba(228,201,142,.35);-webkit-box-reflect:below 6px linear-gradient(transparent 78%,rgba(255,255,255,.18))}
+.cf-screen{border-radius:26px;height:100%}
+.cf-arrow{position:relative;z-index:200;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(183,138,66,.45);background:#fff;color:var(--wine);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 6px 16px -8px rgba(43,6,17,.4)}
+.cf-info{max-width:420px;margin:4px auto 0}
+.cf-top{display:flex;justify-content:center;gap:12px;align-items:center;margin:0 0 6px;font:600 .74rem var(--sans);color:var(--muted);letter-spacing:.12em}
+.cf-price{font:700 .9rem var(--sans);color:var(--wine);letter-spacing:0}
+.cf-name{font:400 clamp(1.8rem,7vw,2.4rem)/1.05 var(--serif);color:var(--burg);margin:0}
+.cf-meta{color:var(--muted);font-size:.88rem;margin:6px 0 14px}
+.cf-btns{display:flex;gap:10px;justify-content:center}
+.cf .wd-btn-ghost{color:var(--burg);border-color:rgba(101,13,37,.35)}
+@media (max-width:520px){.cf-arrow{position:absolute;bottom:38%}.cf-arrow:first-child{left:-6px}.cf-arrow:last-child{right:-6px}}
+
+/* traditions, piped like mehendi */
+.tr{margin:0 0 30px;padding:30px 18px;border-radius:26px;background:#FFFBF3;box-shadow:inset 0 0 0 1px rgba(122,62,24,.14);text-align:center}
+.tr-group{margin-top:14px}
+.tr-label{font:700 .64rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#7A3E18;margin:0 0 10px}
+.tr-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tr-chip{position:relative;padding:8px 14px;border-radius:99px;border:1px dashed rgba(122,62,24,.45);color:#6B2E12;font:400 1.08rem/1 var(--serif);text-decoration:none;background:#fff;clip-path:inset(0 100% 0 0 round 99px);transition:clip-path .7s cubic-bezier(.4,0,.2,1) calc(var(--i)*90ms + var(--g,0ms))}
+.tr-chip::after{content:"";position:absolute;top:50%;left:0;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50% 50% 50% 0;rotate:-45deg;background:#7A3E18;opacity:0;transition:left .7s cubic-bezier(.4,0,.2,1) calc(var(--i)*90ms + var(--g,0ms)),opacity .2s calc(var(--i)*90ms + var(--g,0ms) + .6s)}
+.tr.is-in .tr-chip{clip-path:inset(0 0 0 0 round 99px)}
+.tr.is-in .tr-chip::after{left:100%;opacity:0}
+.tr-group:nth-of-type(2){--g:900ms}.tr-group:nth-of-type(3){--g:1300ms}.tr-group:nth-of-type(4){--g:1600ms}
+.tr-chip:hover{background:#7A3E18;color:#fff}
+
+/* finale with the marigold garland */
+.wd-fin{position:relative;margin:10px 0 40px;padding:96px 22px 38px;border-radius:28px;text-align:center;color:#F7EBD6;background:radial-gradient(70% 70% at 50% 0,#8D233D,var(--night2,#4A0A1C) 70%);overflow:hidden}
+.mg{position:absolute;left:0;right:0;top:0;height:120px}
+.mg svg{width:100%;height:100%}
+.mg-a{fill:#F39C12;stroke:#C4670A;stroke-width:1}.mg-b{fill:#F7C548;stroke:#D4920F;stroke-width:1}.mg-leaf{fill:#4F7A2A}
+.mg-back{opacity:.7}.mg-tassel path{stroke:#E4C98E;stroke-width:1.5}
+.wd-fin-eye{margin-bottom:10px}
+.wd-fin-h{font:400 clamp(2rem,8vw,3rem)/1.05 var(--serif);margin:0 auto 10px;max-width:16ch;color:#F7EBD6}
+.wd-fin-h em{color:#E4C98E}
+.wd-fin-p{max-width:44ch;margin:0 auto;color:rgba(247,235,214,.78);font-size:.95rem}
+@media (prefers-reduced-motion:reduce){body[data-occ="wedding"] .occ-hero h1,.wd-bulbs circle{animation:none}.tr-chip{clip-path:none;transition:none}.wk,.wk-card,.wk-card .rt-svg path,.cf-item{transition:none}.wk-card .rt-svg path{stroke-dashoffset:0}}
+body[data-occ="wedding"] .occ-hero .wd-eyebrow,body[data-occ="wedding"] .wd-fin .wd-eyebrow{color:#E4C98E;max-width:none;margin-inline:auto}
+body[data-occ="wedding"] .occ-hero .occ-search{width:min(520px,100%);margin-inline:auto}
+.cf-wrap{max-width:920px;margin:0 auto}
+@media (min-width:1000px){.wk-rail{grid-auto-columns:minmax(0,1fr);max-width:1280px;margin:0 auto;overflow:visible;padding-inline:24px}.wk-card{min-height:320px}}
+body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!important}

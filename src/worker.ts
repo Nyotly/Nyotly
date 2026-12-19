@@ -647,6 +647,7 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
       .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', content.description); } })
       .on('meta[property="og:image"]', { element(e) { e.setAttribute('content', `${SITE}${mine[0].cover}.webp`); } })
       .on('h1#occ-h1', { element(e) { e.setInnerContent(content.h1); } })
+      .on('body', { element(e) { e.setAttribute('data-occ', top!); } })
       .on('section#occ-app', { element(e) {
         e.setInnerContent(`<section class="occ-block"><h2 class="occ-h2">Invitation designs</h2><div class="lb-grid occ-ssr">${mine.map((d, i) => cardHTML(d, i)).join('')}</div></section>`, { html: true });
         e.after(`<section class="wrap occ-seo prose">${content.body}<p class="occ-seo-links">See also: <a href="/invitations">all designs</a> · <a href="/pricing">pricing</a> · <a href="/help">how it works &amp; FAQs</a></p></section>`, { html: true }); } })

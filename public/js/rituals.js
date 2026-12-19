@@ -77,6 +77,24 @@ function wedding() {
     ${marks.map((m, i) => `<g class="ph-mark" data-i="${i}"><circle cx="${m.x.toFixed(1)}" cy="${m.y.toFixed(1)}" r="5"/></g>`).join('')}
     <g class="ph-couple"><line class="ph-tie" x1="0" y1="0" x2="0" y2="0"/><circle class="ph-a" r="7"/><circle class="ph-b" r="7"/></g>
   </svg>`, 'ph-stage');
+  // embers rising from the fire (only while the scene is on screen)
+  const cv = h('canvas', { class: 'ph-sparks', 'aria-hidden': 'true' }); stage.prepend(cv);
+  let boost = 0, live = false;
+  if (!still() && 'IntersectionObserver' in window) {
+    const cx2 = cv.getContext('2d'), P = [];
+    const size = () => { const r = stage.getBoundingClientRect(); cv.width = r.width * 2; cv.height = r.height * 2; };
+    let raf = 0;
+    const tick = () => {
+      const w = cv.width, hh = cv.height; cx2.clearRect(0, 0, w, hh);
+      const n = boost ? 3 : 1; for (let k = 0; k < n; k++) if (Math.random() < .55) P.push({ x: w * (.5 + (Math.random() - .5) * .06), y: hh * .45, vx: (Math.random() - .5) * 1.2, vy: -(1.4 + Math.random() * 2.2), l: 1, r: 1 + Math.random() * 2.4 });
+      cx2.globalCompositeOperation = 'lighter';
+      for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.x += p.vx + Math.sin(p.y / 18) * .5; p.y += p.vy; p.l -= .012; if (p.l <= 0) { P.splice(i, 1); continue; }
+        cx2.fillStyle = `rgba(255,${150 + p.l * 90 | 0},70,${p.l})`; cx2.beginPath(); cx2.arc(p.x, p.y, p.r * p.l + .4, 0, 7); cx2.fill(); }
+      if (live) raf = requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(es => { live = es[0].isIntersecting; if (live) { size(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); } }).observe(stage);
+    addEventListener('resize', () => live && size());
+  }
   const labels = h('ol', { class: 'ph-list' }, PHERE.map((p, i) => h('li', { 'data-i': String(i) }, h('b', { text: String(i + 1) }), p)));
   const say = h('p', { class: 'rt-say', 'aria-live': 'polite', text: 'Seven rounds, seven functions — all in one invitation.' });
   const btn = h('button', { type: 'button', class: 'btn btn-wine rt-btn' }, 'Walk the seven pheras');
@@ -87,7 +105,7 @@ function wedding() {
   const light = n => { stage.querySelectorAll('.ph-mark').forEach((m, i) => m.classList.toggle('is-on', i < n)); labels.querySelectorAll('li').forEach((l, i) => l.classList.toggle('is-on', i < n)); };
   let busy = false;
   btn.addEventListener('click', () => {
-    if (busy) return; busy = true; light(0); btn.disabled = true;
+    if (busy) return; busy = true; boost = 1; light(0); btn.disabled = true;
     if (still()) { light(7); put(0); done(); return; }
     const per = 1000, t0 = performance.now();
     const step = now => {
@@ -98,7 +116,7 @@ function wedding() {
     };
     requestAnimationFrame(step);
   });
-  function done() { say.textContent = 'Seven functions, one link — each with its own day, time and venue.'; btn.disabled = false; btn.textContent = 'Walk them again'; busy = false; stage.classList.add('is-done'); setTimeout(() => stage.classList.remove('is-done'), 1600); }
+  function done() { boost = 0; say.textContent = 'Seven functions, one link — each with its own day, time and venue.'; btn.disabled = false; btn.textContent = 'Walk them again'; busy = false; stage.classList.add('is-done'); setTimeout(() => stage.classList.remove('is-done'), 1600); }
   return h('section', { class: 'rt rt-wed', 'aria-labelledby': 'rt-h-wed' },
     h('div', { class: 'rt-head' }, h('p', { class: 'rt-eye', text: 'Saat phere' }), h('h2', { class: 'rt-h', id: 'rt-h-wed' }, 'Every ', em('function'), ', one invitation'), h('p', { class: 'rt-p', text: 'An Indian wedding is a week, not a day. Walk the pheras and watch each function take its place.' })),
     h('div', { class: 'rt-stagebox' }, stage, labels), say, btn);
