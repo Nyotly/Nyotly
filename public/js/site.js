@@ -62,9 +62,11 @@ if (drawer && menuBtn) {
   const set = open => {
     clearTimeout(t); menuBtn.setAttribute('aria-expanded', String(open));
     if (open) {
-      const r = menuBtn.getBoundingClientRect();
-      drawer.style.setProperty('--cx', Math.round(r.left + r.width / 2) + 'px');
-      drawer.style.setProperty('--cy', Math.round(r.top + r.height / 2) + 'px');
+      drawer.hidden = false;
+      const r = menuBtn.getBoundingClientRect(), pw = drawer.querySelector('.mn-panel').offsetWidth;
+      const x = Math.min(pw - 30, Math.max(30, r.left + r.width / 2 - (innerWidth - pw))), y = Math.max(40, Math.min(r.top + r.height / 2, 90));
+      drawer.style.setProperty('--cx', Math.round(x) + 'px');
+      drawer.style.setProperty('--cy', Math.round(y) + 'px');
       drawer.hidden = false; drawer.classList.remove('is-closing'); document.documentElement.style.overflow = 'hidden';
       requestAnimationFrame(() => requestAnimationFrame(() => drawer.classList.add('is-open')));
       drawer.querySelector('.mn-x').focus({ preventScroll: true });

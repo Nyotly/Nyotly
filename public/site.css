@@ -2860,8 +2860,12 @@ section[hidden]{display:none!important}
 
 /* ── Menu v3 · “the rangoli”: the page blooms open from the menu button behind a wine ink wave,
       a gold rangoli draws itself around that corner and the links swing in on an arc. ── */
-.mn{position:fixed;inset:0;z-index:130;--cx:calc(100% - 36px);--cy:60px}
-.mn::before,.mn-bg{position:absolute;inset:0;clip-path:circle(0 at var(--cx) var(--cy))}
+.mn{position:fixed;inset:0;z-index:130;--w:min(86vw,420px);--cx:calc(100% - 36px);--cy:60px}
+.mn-scrim{position:absolute;inset:0;background:rgba(42,18,26,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .45s}
+.mn.is-open .mn-scrim{opacity:1}
+.mn.is-closing .mn-scrim{opacity:0;transition-duration:.35s}
+.mn::before,.mn-bg{position:absolute;top:0;bottom:0;right:0;left:auto;width:var(--w);border-radius:26px 0 0 26px;clip-path:circle(0 at var(--cx) var(--cy))}
+.mn::before{z-index:0}.mn-bg{box-shadow:-30px 0 60px -30px rgba(42,18,26,.5)}
 .mn::before{content:"";background:var(--wine);transition:clip-path .55s cubic-bezier(.7,0,.25,1)}
 .mn-bg{overflow:hidden;background:radial-gradient(90% 55% at var(--cx) var(--cy),rgba(228,201,142,.42),transparent 70%),#FBF6EC;
   transition:clip-path .7s cubic-bezier(.7,0,.25,1) .07s}
@@ -2879,8 +2883,8 @@ section[hidden]{display:none!important}
 .mn.is-open .mn-r-dots circle{transform:none;transition:transform .5s cubic-bezier(.3,1.6,.4,1) calc(.9s + var(--d,0) * 1s)}
 .mn.is-open .mn-rangoli{animation:mn-turn 90s linear infinite}
 @keyframes mn-turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.mn-panel{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;margin-left:auto;width:min(100%,480px);
-  padding:max(12px,env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.mn-panel{position:absolute;top:0;right:0;height:100%;overflow-y:auto;overscroll-behavior:contain;width:var(--w);
+  padding:max(12px,env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 .mn-head{display:flex;align-items:center;justify-content:space-between;min-height:58px}
 .mn-logo img{height:42px;width:auto;display:block}
 .mn-logo{opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .5s var(--ease)}
@@ -2900,12 +2904,12 @@ section[hidden]{display:none!important}
 .mn.is-open .mn-x:hover{transform:rotate(90deg);transition:transform .5s var(--ease)}
 .mn-label{opacity:0;transition:opacity .4s;margin:6px 0 2px;font:italic 400 1.15rem/1.2 var(--serif);color:var(--muted)}
 /* celebrations sit on a gentle arc, and arrive spinning in like flowers tossed in welcome */
-.mn-occ{display:flex;justify-content:space-between;gap:6px;margin:0 0 8px;padding:6px 0 4px;list-style:none}
+.mn-occ{display:flex;justify-content:space-between;gap:4px;margin:0 0 8px;padding:6px 0 4px;list-style:none}
 .mn-occ li{transform:translateY(calc(var(--a) * var(--a) * -3px + 10px))}
 .mn-occ a{display:grid;justify-items:center;gap:6px;text-decoration:none;font:600 .7rem/1 var(--sans);white-space:nowrap;color:#2A1D22;
   transform:scale(.2) rotate(-160deg);opacity:0;transition:transform .7s cubic-bezier(.3,1.45,.45,1),opacity .3s}
 .mn.is-open .mn-occ a{transform:none;opacity:1;transition-delay:calc(.42s + var(--i) * 70ms)}
-.mn-occ img{width:min(15vw,62px);height:min(15vw,62px);border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(183,138,66,.55),0 10px 16px -10px rgba(74,9,25,.55);transition:transform .35s var(--ease)}
+.mn-occ img{width:min(12.4vw,58px);height:min(12.4vw,58px);border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(183,138,66,.55),0 10px 16px -10px rgba(74,9,25,.55);transition:transform .35s var(--ease)}
 .mn-occ a:hover img,.mn-occ a:focus-visible img{transform:translateY(-4px) rotate(8deg)}
 .mn-occ a[aria-current] img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--burg)}
 /* main pages swing in on an arc hung from the menu corner */
@@ -2913,7 +2917,7 @@ section[hidden]{display:none!important}
 .mn-main li{transform-origin:130% -320%;transform:rotate(-11deg);opacity:0;transition:transform .8s cubic-bezier(.25,1.25,.4,1),opacity .35s}
 .mn.is-open .mn-main li{transform:none;opacity:1;transition-delay:calc(.5s + var(--i) * 55ms)}
 .mn.is-closing .mn-main li,.mn.is-closing .mn-occ a,.mn.is-closing .mn-logo,.mn.is-closing .mn-tiles,.mn.is-closing .mn-cta,.mn.is-closing .mn-small,.mn.is-closing .mn-tag{transition:opacity .18s;transition-delay:0s!important;opacity:0}
-.mn-main a{display:flex;align-items:center;gap:14px;min-height:43px;padding:3px 2px;text-decoration:none;font:400 clamp(1.45rem,6.4vw,2rem)/1.05 var(--serif);color:#2A1D22;border-bottom:1px solid rgba(183,138,66,.22);transition:color .3s,padding .35s var(--ease)}
+.mn-main a{display:flex;align-items:center;gap:14px;min-height:43px;padding:3px 2px;text-decoration:none;font:400 clamp(1.35rem,5.8vw,1.8rem)/1.05 var(--serif);color:#2A1D22;border-bottom:1px solid rgba(183,138,66,.22);transition:color .3s,padding .35s var(--ease)}
 .mn-main a i{flex:none;width:10px;height:10px;border-radius:50%;background:rgba(183,138,66,.55);transition:transform .5s var(--ease),background .3s}
 .mn-main a:hover,.mn-main a:focus-visible{color:var(--wine);padding-left:8px}
 .mn-main a:hover i,.mn-main a:focus-visible i{transform:scale(1.4);background:var(--gold)}
@@ -2938,7 +2942,7 @@ section[hidden]{display:none!important}
 .mn-small{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:10px 0 2px;font-size:.84rem}
 .mn-small a{color:var(--muted);text-decoration:none;font-weight:600}
 .mn-tag{margin:auto 0 0;padding-top:8px;text-align:center;font-family:"Tiro Devanagari Hindi",serif;color:var(--wine);font-size:.95rem}
-@media (min-width:861px){.mn-panel{margin:0 auto;width:min(100%,560px);padding-right:40px;padding-left:40px;justify-content:center}.mn-tag{margin-top:14px}}
+@media (min-width:861px){.mn{--w:440px}.mn-panel{padding-right:32px;padding-left:32px}}
 @media (prefers-reduced-motion:reduce){
   .mn::before,.mn-bg,.mn *{transition:none!important;animation:none!important}
   .mn.is-open .mn-rangoli circle,.mn.is-open .mn-rangoli path{stroke-dashoffset:0}
