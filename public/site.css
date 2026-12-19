@@ -3366,3 +3366,40 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 @media (min-width:760px){.hw2-body{grid-template-columns:240px 1fr;gap:40px;align-items:center}.hw2-tt small{display:block}.hw2-s{padding:16px 12px;gap:9px}.hw2-bar{font-size:.62rem}.hw2-field small{font-size:.56rem}.hw2-field b{font-size:.82rem}.hw2-buy,.hw2-next{font-size:.7rem}.hw2-card b{font-size:.7rem}.hw2-card small,.hw2-msg i{font-size:.58rem}.hw2-tag{font-size:.66rem}}
 @media (prefers-reduced-motion:reduce){.hw2-s,.ik-tick path{transition:none}.hw2-msg{opacity:1;transform:none;animation:none!important}}
 @media (max-width:759px){.ik-txt small{display:none}.ik-row{padding:7px 0;align-items:center}.ik-txt b{font-size:1.02rem}}
+
+/* ───────── Explore: toran filter + rails (rl-*) ───────── */
+.lb-toran{overflow-x:clip;margin:6px auto 4px}
+.lb-toran .ot-card[aria-current] .ot-medal{box-shadow:0 0 0 2px #FFFCF5,0 0 0 5px var(--wine),0 0 0 7px rgba(141,35,61,.25),0 0 30px 6px rgba(141,35,61,.35)}
+.lb-toran .ot-card[aria-current] .ot-name{color:var(--wine);font-style:italic}
+.lb-toran .ot-card[aria-current] .ot-tassel{background:var(--wine)}
+.lb-bar.toran-on .lb-occ{display:none}
+.lb-rails{display:grid;gap:30px;margin:8px auto 30px}
+.lb-rails[hidden]{display:none}
+.rl-head{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.rl-eye{margin:0;font:700 .66rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.rl-h{margin:0;font:400 clamp(1.6rem,6.4vw,2.3rem)/1.05 var(--serif);color:var(--burg)}
+.rl-h em{color:var(--wine)}
+.rl-track{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(118px,31vw,170px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 18px;scrollbar-width:none}
+.rl-track::-webkit-scrollbar{display:none}
+.rl-card{position:relative;scroll-snap-align:start;display:grid;gap:8px;text-decoration:none;color:inherit}
+.rl-phone{display:block;aspect-ratio:400/866;max-height:330px;padding:4px;border-radius:22px;background:linear-gradient(145deg,#3a1420,#12050a);box-shadow:0 18px 30px -18px rgba(43,6,17,.6)}
+.rl-phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;display:block}
+.rl-txt{display:grid;gap:2px}.rl-txt b{font:400 1.12rem/1.1 var(--serif);color:var(--burg)}.rl-txt small{font-size:.76rem;color:var(--muted)}
+/* new arrivals: phones rise out of a gold shelf, a ribbon unfurls */
+.rl-new .rl-track{background:linear-gradient(transparent calc(100% - 64px),#E9D7AE calc(100% - 64px),#F6EBD3 calc(100% - 52px),transparent calc(100% - 52px)) }
+.rl-new .rl-phone{clip-path:inset(-40px -40px 0 -40px)}
+.rl-new .rl-card{transform:translateY(42px);opacity:0;transition:transform .9s cubic-bezier(.2,.9,.25,1.15) calc(var(--i)*120ms),opacity .5s calc(var(--i)*120ms)}
+.rl-new.is-in .rl-card{transform:none;opacity:1}
+.rl-ribbon{position:absolute;left:-6px;top:18px;padding:5px 12px 5px 10px;background:linear-gradient(90deg,#8D233D,#B3354F);color:#FFF1D6;font:700 .62rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,88% 50%,100% 100%,0 100%);box-shadow:0 4px 10px rgba(101,13,37,.3);transform-origin:0 50%;transform:scaleX(0);transition:transform .5s cubic-bezier(.3,1.4,.5,1) calc(var(--i)*120ms + .7s)}
+.rl-new.is-in .rl-ribbon{transform:none}
+/* top sellers: big outlined numerals fill with gold */
+.rl-num{position:absolute;left:-8px;bottom:58px;font:400 5.6rem/1 var(--serif);color:transparent;-webkit-text-stroke:1.5px var(--gold);background:linear-gradient(0deg,#E4C98E 50%,transparent 50%) 0 0/100% 200% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-position 1.2s ease calc(var(--i,0)*200ms + .3s);text-shadow:none;pointer-events:none}
+.rl-top.is-in .rl-num{background-position:0 100%}
+.rl-top .rl-card{padding-left:26px}
+.rl-top .rl-track{grid-auto-columns:clamp(150px,44vw,214px)}
+/* trending: a warm tag with an ember that breathes */
+.rl-hot{position:absolute;right:8px;top:12px;display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:99px;background:rgba(255,248,236,.94);color:#B3401F;font:700 .62rem/1 var(--sans);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.rl-hot i{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#FFD36B,#E8641E);animation:rl-ember 1.6s ease-in-out infinite}
+@keyframes rl-ember{50%{box-shadow:0 0 0 5px rgba(232,100,30,.18);transform:scale(1.2)}}
+@media (min-width:900px){.lb-rails{grid-template-columns:repeat(auto-fit,minmax(380px,1fr));column-gap:40px}}
+@media (prefers-reduced-motion:reduce){.rl-new .rl-card,.rl-ribbon,.rl-num{transition:none;transform:none;opacity:1}.rl-hot i{animation:none}}

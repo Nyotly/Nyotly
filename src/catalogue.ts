@@ -8,7 +8,25 @@ export interface Occ { slug: string; name: string; description: string | null; k
 export interface Trad { slug: string; name: string; description: string | null; group: string; parent: string | null; languages: string[]; sort: number }
 export interface Product { id: string; name: string; status: string; sort: number }
 export interface Tpl { id: string; status: string; product: string; sort: number }
-export interface Catalogue { products: Product[]; templates: Tpl[]; categories: Cat[]; occasions: Occ[]; traditions: Trad[]; functions: Record<string, string[]>; templateOccasions: Record<string, string[]>; templateTraditions: Record<string, string[]>; generatedAt: string }
+export interface Catalogue { products: Product[]; templates: Tpl[]; categories: Cat[]; occasions: Occ[]; traditions: Trad[]; functions: Record<string, string[]>; templateOccasions: Record<string, string[]>; templateTraditions: Record<string, string[]>; ranks?: Ranks; generatedAt: string }
+
+/** Real rankings for the designs page — ids only, never counts.
+ *  newest: by when the design was added. top: live paid orders (shown only once there are at least 3 in all).
+ *  trending: design previews and picks by real visitors over 14 days (shown only once there are at least 20). */
+export interface Ranks { newest: string[]; top: string[]; trending: string[] }
+async function ranks(env: Env, tpls: any[]): Promise<Ranks> {
+  const live = new Set(tpls.filter((t: any) => t.status === 'published').map((t: any) => t.id));
+  const newest = tpls.filter((t: any) => live.has(t.id)).sort((a: any, b: any) => (b.created_at || '').localeCompare(a.created_at || '')).slice(0, 4).map((t: any) => t.id);
+  const tally = (rows: any[], k: string) => { const m = new Map<string, number>(); for (const r of rows) if (live.has(r[k])) m.set(r[k], (m.get(r[k]) || 0) + 1); return m; };
+  const rank = (m: Map<string, number>, min: number, each: number) => { let n = 0; m.forEach(v => (n += v)); return n < min ? [] : [...m].filter(([, v]) => v >= each).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => k); };
+  let top: string[] = [], trending: string[] = [];
+  try { top = rank(tally(await get<any>(env, 'orders?select=template_id&status=eq.paid&mode=eq.live&limit=10000'), 'template_id'), 3, 1); } catch {}
+  try {
+    const since = new Date(Date.now() - 14 * 864e5).toISOString();
+    trending = rank(tally(await get<any>(env, `analytics_events?select=design&event=in.(design_preview,design_select)&internal=is.false&design=not.is.null&at=gte.${since}&limit=20000`), 'design'), 20, 3);
+  } catch {}
+  return { newest, top, trending };
+}
 
 const TTL = 300; // seconds; admin edits appear within 5 minutes
 
@@ -21,7 +39,7 @@ async function get<T>(env: Env, path: string): Promise<T[]> {
 async function build(env: Env): Promise<Catalogue> {
   const [products, tpls, cats, occs, links, aliases, trads, otrad, fns, tocc, ttrad] = await Promise.all([
     get<any>(env, 'products?select=id,name,status,sort&order=sort'),
-    get<any>(env, 'templates?select=id,status,product_id,sort&order=sort'),
+    get<any>(env, 'templates?select=id,status,product_id,sort,created_at&order=sort'),
     get<any>(env, 'occasion_categories?is_active=eq.true&select=id,slug,name,description,icon,image_url,parent_id,sort,is_featured&order=sort'),
     get<any>(env, 'occasions?is_active=eq.true&select=id,slug,name,description,kind,primary_category_id,supports_age,sort&order=sort'),
     get<any>(env, 'occasion_category_links?select=occasion_id,category_id,sort&order=sort'),
@@ -50,7 +68,7 @@ async function build(env: Env): Promise<Catalogue> {
     categories: cats.filter((c: any) => !c.parent_id || cBy.has(c.parent_id)).map((c: any) => ({ slug: c.slug, name: c.name, description: c.description, icon: c.icon, image: c.image_url, parent: c.parent_id ? (cBy.get(c.parent_id) as any).slug : null, sort: c.sort, featured: c.is_featured })),
     occasions: occs.filter((o: any) => (catsOf.get(o.id) || []).length).map((o: any) => ({ slug: o.slug, name: o.name, description: o.description, kind: o.kind, primary: o.primary_category_id ? (cBy.get(o.primary_category_id) as any)?.slug ?? null : null, categories: catsOf.get(o.id) || [], aliases: aliasOf.get(o.id) || [], traditions: tradOf.get(o.id) || [], supportsAge: o.supports_age, sort: o.sort })),
     traditions: trads.map((t: any) => ({ slug: t.slug, name: t.name, description: t.description, group: t.group_name, parent: t.parent_id ? (tBy.get(t.parent_id) as any)?.slug ?? null : null, languages: t.languages || [], sort: t.sort })),
-    functions, templateOccasions, templateTraditions, generatedAt: new Date().toISOString()
+    functions, templateOccasions, templateTraditions, ranks: await ranks(env, tpls), generatedAt: new Date().toISOString()
   };
 }
 
