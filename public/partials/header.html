@@ -37,38 +37,44 @@
   <i class="rb-sep" aria-hidden="true"></i>
   <span class="rb-go">Create your invitation <span aria-hidden="true">→</span></span>
 </a>
-<!-- menu drawer: opens like an invitation — an envelope flap folds back and an ivory card rises with the menu -->
-<div class="drawer" id="drawer" hidden>
-  <div class="drawer-scrim" data-close></div>
-  <i class="drawer-flap" aria-hidden="true"></i>
-  <nav class="drawer-panel" aria-label="Menu">
-    <div class="drawer-head">
-      <a href="/" class="drawer-logo"><img src="/logo-t.webp" alt="NYOTLY home" width="756" height="240"></a>
-      <button type="button" class="drawer-x" data-close aria-label="Close menu"><img src="/seal.webp" alt="" width="120" height="120"><span>Close</span></button>
+<!-- menu "the rangoli": the page blooms open from the menu button; a gold rangoli draws itself and the links sweep in on an arc -->
+<div class="mn" id="drawer" hidden>
+  <div class="mn-bg" aria-hidden="true">
+    <svg class="mn-rangoli" viewBox="-100 -100 200 200">
+      <g class="mn-r-rings"><circle r="96"/><circle r="78"/><circle r="40"/><circle r="14"/></g>
+      <g class="mn-r-petals"></g>
+      <g class="mn-r-dots"></g>
+    </svg>
+  </div>
+  <nav class="mn-panel" aria-label="Menu">
+    <div class="mn-head">
+      <a href="/" class="mn-logo"><img src="/logo-t.webp" alt="NYOTLY home" width="756" height="240"></a>
+      <button type="button" class="mn-x" data-close aria-label="Close menu"><i></i><i></i><i></i></button>
     </div>
-    <p class="drawer-eyebrow">What are you celebrating?</p>
-    <ul class="drawer-occ" aria-label="Celebrations">
-      <li style="--i:0"><a href="/occasions/wedding"><img src="/img/occasions/wedding-300.webp" alt="" width="300" height="300" loading="lazy"><span>Wedding</span></a></li>
-      <li style="--i:1"><a href="/occasions/birthday"><img src="/img/occasions/birthday-300.webp" alt="" width="300" height="300" loading="lazy"><span>Birthday</span></a></li>
-      <li style="--i:2"><a href="/occasions/housewarming"><img src="/img/occasions/housewarming-300.webp" alt="" width="300" height="300" loading="lazy"><span>New home</span></a></li>
-      <li style="--i:3"><a href="/occasions/puja"><img src="/img/occasions/puja-300.webp" alt="" width="300" height="300" loading="lazy"><span>Puja</span></a></li>
-      <li style="--i:4"><a href="/occasions/baby"><img src="/img/occasions/baby-300.webp" alt="" width="300" height="300" loading="lazy"><span>Baby</span></a></li>
+    <p class="mn-label">What are you celebrating?</p>
+    <ul class="mn-occ" aria-label="Celebrations">
+      <li style="--i:0;--a:-2"><a href="/occasions/wedding"><img src="/img/occasions/wedding-300.webp" alt="" width="300" height="300" loading="lazy"><span>Wedding</span></a></li>
+      <li style="--i:1;--a:-1"><a href="/occasions/birthday"><img src="/img/occasions/birthday-300.webp" alt="" width="300" height="300" loading="lazy"><span>Birthday</span></a></li>
+      <li style="--i:2;--a:0"><a href="/occasions/housewarming"><img src="/img/occasions/housewarming-300.webp" alt="" width="300" height="300" loading="lazy"><span>New home</span></a></li>
+      <li style="--i:3;--a:1"><a href="/occasions/puja"><img src="/img/occasions/puja-300.webp" alt="" width="300" height="300" loading="lazy"><span>Puja</span></a></li>
+      <li style="--i:4;--a:2"><a href="/occasions/baby"><img src="/img/occasions/baby-300.webp" alt="" width="300" height="300" loading="lazy"><span>Baby</span></a></li>
     </ul>
-    <ol class="drawer-main">
-      <li style="--i:0"><a href="/"><i>01</i>Home</a></li>
-      <li style="--i:1"><a href="/invitations"><i>02</i>Invitation designs</a></li>
-      <li style="--i:2"><a href="/occasions"><i>03</i>Occasions</a></li>
-      <li style="--i:3"><a href="/finder"><i>04</i>Invitation Finder</a></li>
-      <li style="--i:4"><a href="/#how"><i>05</i>How it works</a></li>
-      <li style="--i:5"><a href="/pricing"><i>06</i>Pricing</a></li>
+    <ol class="mn-main">
+      <li style="--i:0"><a href="/"><i aria-hidden="true"></i>Home</a></li>
+      <li style="--i:1"><a href="/invitations"><i aria-hidden="true"></i>Invitation designs</a></li>
+      <li style="--i:2"><a href="/occasions"><i aria-hidden="true"></i>Occasions</a></li>
+      <li style="--i:3"><a href="/finder"><i aria-hidden="true"></i>Invitation Finder</a></li>
+      <li style="--i:4"><a href="/#how"><i aria-hidden="true"></i>How it works</a></li>
+      <li style="--i:5"><a href="/pricing"><i aria-hidden="true"></i>Pricing</a></li>
     </ol>
-    <div class="drawer-tiles">
-      <a href="/my-invites"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v12h-17zM3.5 7l8.5 6.5L20.5 7"/></svg><b>My Invites</b><small>Drafts &amp; links</small></a>
-      <a href="/hub"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 20.5c1.4-3.6 4.4-5.5 8-5.5s6.6 1.9 8 5.5"/></svg><b>My Hub</b><small>Favourites</small></a>
+    <div class="mn-tiles">
+      <a href="/my-invitations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 9.5a4 4 0 1 0-3.9 3.9L4 20v-3h3v-3h3l.6-.6"/><circle cx="16" cy="8" r="1"/></svg>Manage invitation</a>
+      <a href="/my-invites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v12h-17zM3.5 7l8.5 6.5L20.5 7"/></svg>My drafts</a>
+      <a href="/hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 20.5c1.4-3.6 4.4-5.5 8-5.5s6.6 1.9 8 5.5"/></svg>My Hub</a>
     </div>
-    <a href="/create" class="drawer-cta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.6" y="5.6" width="12.8" height="12.8" rx="3.4" transform="rotate(45 12 12)"/><path d="M12 8.6v6.8M8.6 12h6.8"/></svg>Create Invitation</a>
-    <p class="drawer-small"><a href="/my-invitations">Manage my invitation</a><a href="/guides">Guides</a><a href="/help">FAQs &amp; help</a><a href="/contact">Contact us</a><a href="/about">About</a></p>
-    <p class="drawer-tag">Where invitations become celebrations · <span lang="hi">जहाँ आमंत्रण बने उत्सव</span></p>
+    <a href="/create" class="mn-cta"><span>Create your invitation</span><b aria-hidden="true">→</b></a>
+    <p class="mn-small"><a href="/guides">Guides</a><a href="/help">FAQs &amp; help</a><a href="/contact">Contact</a><a href="/about">About</a></p>
+    <p class="mn-tag" lang="hi">जहाँ आमंत्रण बने उत्सव</p>
   </nav>
 </div>
 <div class="hdr-mini" id="hdr-mini" aria-hidden="true">

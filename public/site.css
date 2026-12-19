@@ -66,14 +66,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hdr-menu{width:44px;height:44px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 11px}
 .hdr-menu span{height:1.8px;background:var(--char);border-radius:2px}
 
-.drawer{position:fixed;inset:0;z-index:120}
-.drawer-scrim{position:absolute;inset:0;background:rgba(41,32,42,.45);animation:fade .25s both}
-.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(360px,88vw);background:var(--ivory);padding:16px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;overflow:auto;animation:slidein .35s var(--ease) both;box-shadow:-20px 0 50px -20px rgba(41,32,42,.4)}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.drawer-head img{height:44px;width:auto}
-.drawer-x{width:44px;height:44px;border-radius:50%;font-size:1.1rem;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-.drawer-panel>a:not(.btn){min-height:52px;display:flex;align-items:center;text-decoration:none;font-weight:600;font-size:1.05rem;border-bottom:1px solid var(--line)}
-.drawer-panel .btn{margin-top:18px}
 @keyframes fade{from{opacity:0}}
 @keyframes slidein{from{transform:translateX(100%)}}
 
@@ -1966,72 +1958,6 @@ section[hidden]{display:none!important}
   }
 }
 
-/* ── Menu v2 · “the invitation”: an ink envelope flap folds back and an ivory card rises with the menu ── */
-.drawer{position:fixed;inset:0;z-index:120;perspective:1200px}
-.drawer-scrim{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0,rgba(183,138,66,.22),transparent 60%),rgba(28,18,34,.78);opacity:0;transition:opacity .35s ease;animation:none}
-.drawer.is-open .drawer-scrim{opacity:1}
-.drawer-flap{position:absolute;left:0;right:0;top:0;height:min(34vh,260px);z-index:1;pointer-events:none;transform-origin:50% 0;
-  background:linear-gradient(180deg,#3B1A33,#24152F);clip-path:polygon(0 0,100% 0,50% 100%);
-  box-shadow:inset 0 -2px 0 rgba(228,201,142,.5);transform:rotateX(0);transition:transform .7s cubic-bezier(.55,.05,.2,1),opacity .4s ease .35s}
-.drawer-flap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(228,201,142,.25));clip-path:polygon(0 0,100% 0,50% 100%)}
-.drawer.is-open .drawer-flap{transform:rotateX(-178deg);opacity:0}
-.drawer-panel{position:absolute;left:0;right:0;bottom:0;top:auto;width:auto;max-height:calc(100% - 28px - env(safe-area-inset-top));z-index:2;overflow:auto;overscroll-behavior:contain;
-  display:block;gap:0;padding:14px 20px calc(22px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;
-  background:radial-gradient(120% 40% at 100% 0,rgba(228,201,142,.22),transparent 60%),var(--paper);
-  box-shadow:0 -1px 0 rgba(228,201,142,.6),0 -30px 60px -20px rgba(0,0,0,.45);
-  transform:translateY(105%);transition:transform .6s cubic-bezier(.2,.9,.25,1) .12s;animation:none}
-.drawer.is-open .drawer-panel{transform:none}
-.drawer.is-closing .drawer-panel{transition-delay:0s;transition-duration:.3s}
-.drawer.is-closing .drawer-flap{transition:none}
-.drawer-panel::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:rgba(41,32,42,.15);margin:0 auto 10px}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
-.drawer-logo img{height:40px;width:auto}
-.drawer-x{display:flex;align-items:center;gap:8px;width:auto;height:auto;padding:0 12px 0 0;border-radius:999px;background:none;box-shadow:none;font:600 .78rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--burg)}
-.drawer-x img{width:46px;height:46px;transition:transform .5s var(--ease);filter:drop-shadow(0 6px 10px rgba(101,13,37,.35))}
-.drawer.is-open .drawer-x img{transform:rotate(-20deg)}
-.drawer-x:hover img{transform:rotate(25deg) scale(1.05)}
-.drawer-eyebrow{margin:10px 0 10px;font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-/* celebrations as round artwork */
-.drawer-occ{display:flex;gap:12px;overflow-x:auto;margin:0 -20px 6px;padding:2px 20px 10px;scrollbar-width:none}
-.drawer-occ::-webkit-scrollbar{display:none}
-.drawer-occ a{display:grid;justify-items:center;gap:6px;width:62px;text-decoration:none;font-size:.72rem;font-weight:600;color:var(--char)}
-.drawer-occ img{width:58px;height:58px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(183,138,66,.55),0 8px 14px -8px rgba(41,32,42,.45);transition:transform .35s var(--ease)}
-.drawer-occ a:hover img,.drawer-occ a:focus-visible img{transform:translateY(-3px)}
-.drawer-occ a[aria-current] img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--burg)}
-/* main pages: big serif lines, numbered */
-.drawer-main{margin:4px 0 14px;counter-reset:none}
-.drawer-main a{position:relative;display:flex;align-items:baseline;gap:14px;min-height:50px;padding:8px 2px;text-decoration:none;font:400 1.6rem/1.1 var(--serif);color:var(--char);border-bottom:1px solid rgba(183,138,66,.28)}
-.drawer-main a i{font:italic 400 .9rem var(--serif);color:var(--gold);width:22px;flex:none}
-.drawer-main a::after{content:"";position:absolute;left:36px;right:100%;bottom:-1px;height:1.5px;background:var(--burg);transition:right .45s var(--ease)}
-.drawer-main a:hover::after,.drawer-main a:focus-visible::after,.drawer-main a[aria-current]::after{right:0}
-.drawer-main a[aria-current]{color:var(--burg)}
-/* quick tiles */
-.drawer-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.drawer-tiles a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:12px;border-radius:16px;text-decoration:none;background:#fff;box-shadow:inset 0 0 0 1px rgba(183,138,66,.35)}
-.drawer-tiles .ico{grid-row:span 2;width:26px;height:26px;color:var(--burg)}
-.drawer-tiles b{font-size:.92rem;color:var(--char)}
-.drawer-tiles small{font-size:.72rem;color:var(--muted)}
-.drawer-tiles a[aria-current]{box-shadow:inset 0 0 0 1.5px var(--burg)}
-.drawer-cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:999px;text-decoration:none;font-weight:700;color:#F6EFE3;
-  background:linear-gradient(180deg,#2B1C33,#1C1222);box-shadow:0 0 0 1px rgba(228,201,142,.35),0 14px 26px -14px rgba(28,18,34,.8)}
-.drawer-cta .ico{color:#F1DDAE}
-.drawer-small{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:16px 0 6px;font-size:.84rem}
-.drawer-small a{color:var(--muted);text-decoration:none;font-weight:600}
-.drawer-tag{text-align:center;font:italic 400 .95rem var(--serif);color:var(--gold)}
-.drawer-tag [lang="hi"]{font-style:normal;font-size:.85rem}
-/* staggered entrance */
-@media (prefers-reduced-motion:no-preference){
-  .drawer-occ li,.drawer-main li{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .55s var(--ease)}
-  .drawer.is-open .drawer-occ li,.drawer.is-open .drawer-main li{opacity:1;transform:none;transition-delay:calc(.32s + var(--i) * 45ms)}
-}
-@media (prefers-reduced-motion:reduce){.drawer-flap{display:none}.drawer-panel,.drawer-scrim{transition:none}}
-/* larger screens: the card stands on the right */
-@media (min-width:861px){
-  .drawer-panel{left:auto;top:0;width:min(440px,100%);max-height:none;border-radius:28px 0 0 28px;transform:translateX(105%)}
-  .drawer-panel::before{display:none}
-  .drawer-flap{left:auto;width:min(440px,100%);height:180px}
-}
-
 /* ── Premium refresh · Step 3: the hero shows real invitations, drifting slowly in columns ── */
 .hx-wall{position:relative;display:grid;grid-template-columns:repeat(var(--cols,1),1fr);gap:clamp(12px,1.6vw,20px);height:min(640px,78vh);overflow:hidden;
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
@@ -2931,3 +2857,89 @@ section[hidden]{display:none!important}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 }
 .ft3-info{gap:0 18px}.ft3-info a+a::before{display:none}
+
+/* ── Menu v3 · “the rangoli”: the page blooms open from the menu button behind a wine ink wave,
+      a gold rangoli draws itself around that corner and the links swing in on an arc. ── */
+.mn{position:fixed;inset:0;z-index:130;--cx:calc(100% - 36px);--cy:60px}
+.mn::before,.mn-bg{position:absolute;inset:0;clip-path:circle(0 at var(--cx) var(--cy))}
+.mn::before{content:"";background:var(--wine);transition:clip-path .55s cubic-bezier(.7,0,.25,1)}
+.mn-bg{overflow:hidden;background:radial-gradient(90% 55% at var(--cx) var(--cy),rgba(228,201,142,.42),transparent 70%),#FBF6EC;
+  transition:clip-path .7s cubic-bezier(.7,0,.25,1) .07s}
+.mn.is-open::before,.mn.is-open .mn-bg{clip-path:circle(160vmax at var(--cx) var(--cy))}
+.mn.is-closing::before,.mn.is-closing .mn-bg{transition-duration:.42s;transition-delay:0s}
+.mn.is-closing::before{transition-delay:.06s}
+.mn-rangoli{position:absolute;left:var(--cx);top:var(--cy);width:min(132vw,640px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible;
+  fill:none;stroke:var(--gold);stroke-width:.6;opacity:.7}
+.mn-rangoli g{transform-origin:0 0}
+.mn-r-petals{stroke:var(--wine);stroke-width:.5;opacity:.55}
+.mn-r-dots{fill:var(--gold);stroke:none}
+.mn-rangoli circle,.mn-rangoli path{stroke-dasharray:1;stroke-dashoffset:1}
+.mn.is-open .mn-rangoli circle,.mn.is-open .mn-rangoli path{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1) calc(.35s + var(--d,0) * 1s)}
+.mn-r-dots circle{stroke-dasharray:none;stroke-dashoffset:0;transform:scale(0);transform-box:fill-box;transform-origin:center}
+.mn.is-open .mn-r-dots circle{transform:none;transition:transform .5s cubic-bezier(.3,1.6,.4,1) calc(.9s + var(--d,0) * 1s)}
+.mn.is-open .mn-rangoli{animation:mn-turn 90s linear infinite}
+@keyframes mn-turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.mn-panel{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;margin-left:auto;width:min(100%,480px);
+  padding:max(12px,env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.mn-head{display:flex;align-items:center;justify-content:space-between;min-height:58px}
+.mn-logo img{height:42px;width:auto;display:block}
+.mn-logo{opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .5s var(--ease)}
+.mn.is-open .mn-logo{opacity:1;transform:none;transition-delay:.35s}
+.mn.is-open .mn-label{opacity:1;transition-delay:.4s}
+.mn-x{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.5,.4,1)}
+.mn.is-open .mn-x{transform:none;transition-delay:.2s}
+.mn.is-closing .mn-label{opacity:0;transition-delay:0s}
+/* close: three lines fold into a cross with a bindi at its heart */
+.mn-x{position:relative;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(183,138,66,.45),0 10px 20px -12px rgba(101,13,37,.6);cursor:pointer}
+.mn-x i{position:absolute;left:14px;right:14px;top:50%;height:1.8px;margin-top:-.9px;border-radius:2px;background:var(--burg);transition:transform .5s cubic-bezier(.5,1.6,.4,1) .25s,width .4s,left .4s,right .4s,height .4s,border-radius .4s}
+.mn-x i:nth-child(1){transform:translateY(-6px)}
+.mn-x i:nth-child(3){transform:translateY(6px)}
+.mn.is-open .mn-x i:nth-child(1){transform:rotate(45deg)}
+.mn.is-open .mn-x i:nth-child(3){transform:rotate(-45deg)}
+.mn.is-open .mn-x i:nth-child(2){left:20px;right:20px;height:8px;margin-top:-4px;border-radius:50%;background:var(--kumkum,#B3202F);box-shadow:0 0 0 2.5px #fff;z-index:1;transition-delay:.4s}
+.mn.is-open .mn-x:hover{transform:rotate(90deg);transition:transform .5s var(--ease)}
+.mn-label{opacity:0;transition:opacity .4s;margin:6px 0 2px;font:italic 400 1.15rem/1.2 var(--serif);color:var(--muted)}
+/* celebrations sit on a gentle arc, and arrive spinning in like flowers tossed in welcome */
+.mn-occ{display:flex;justify-content:space-between;gap:6px;margin:0 0 8px;padding:6px 0 4px;list-style:none}
+.mn-occ li{transform:translateY(calc(var(--a) * var(--a) * -3px + 10px))}
+.mn-occ a{display:grid;justify-items:center;gap:6px;text-decoration:none;font:600 .7rem/1 var(--sans);white-space:nowrap;color:#2A1D22;
+  transform:scale(.2) rotate(-160deg);opacity:0;transition:transform .7s cubic-bezier(.3,1.45,.45,1),opacity .3s}
+.mn.is-open .mn-occ a{transform:none;opacity:1;transition-delay:calc(.42s + var(--i) * 70ms)}
+.mn-occ img{width:min(15vw,62px);height:min(15vw,62px);border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(183,138,66,.55),0 10px 16px -10px rgba(74,9,25,.55);transition:transform .35s var(--ease)}
+.mn-occ a:hover img,.mn-occ a:focus-visible img{transform:translateY(-4px) rotate(8deg)}
+.mn-occ a[aria-current] img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--burg)}
+/* main pages swing in on an arc hung from the menu corner */
+.mn-main{list-style:none;margin:4px 0 12px;padding:0}
+.mn-main li{transform-origin:130% -320%;transform:rotate(-11deg);opacity:0;transition:transform .8s cubic-bezier(.25,1.25,.4,1),opacity .35s}
+.mn.is-open .mn-main li{transform:none;opacity:1;transition-delay:calc(.5s + var(--i) * 55ms)}
+.mn.is-closing .mn-main li,.mn.is-closing .mn-occ a,.mn.is-closing .mn-logo,.mn.is-closing .mn-tiles,.mn.is-closing .mn-cta,.mn.is-closing .mn-small,.mn.is-closing .mn-tag{transition:opacity .18s;transition-delay:0s!important;opacity:0}
+.mn-main a{display:flex;align-items:center;gap:14px;min-height:43px;padding:3px 2px;text-decoration:none;font:400 clamp(1.45rem,6.4vw,2rem)/1.05 var(--serif);color:#2A1D22;border-bottom:1px solid rgba(183,138,66,.22);transition:color .3s,padding .35s var(--ease)}
+.mn-main a i{flex:none;width:10px;height:10px;border-radius:50%;background:rgba(183,138,66,.55);transition:transform .5s var(--ease),background .3s}
+.mn-main a:hover,.mn-main a:focus-visible{color:var(--wine);padding-left:8px}
+.mn-main a:hover i,.mn-main a:focus-visible i{transform:scale(1.4);background:var(--gold)}
+.mn-main a[aria-current]{color:var(--burg)}
+.mn-main a[aria-current] i{width:16px;height:16px;background:conic-gradient(from 0deg,var(--gold) 0 12.5%,transparent 0 25%,var(--gold) 0 37.5%,transparent 0 50%,var(--gold) 0 62.5%,transparent 0 75%,var(--gold) 0 87.5%,transparent 0);
+  border-radius:50%;box-shadow:inset 0 0 0 4px #FBF6EC,0 0 0 1px rgba(183,138,66,.5);animation:mn-turn-s 6s linear infinite}
+@keyframes mn-turn-s{to{transform:rotate(360deg)}}
+.mn-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 12px}
+.mn-tiles a{display:grid;justify-items:center;gap:5px;padding:10px 4px;border-radius:16px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px rgba(183,138,66,.35);
+  text-decoration:none;font:600 .74rem/1.2 var(--sans);color:#2A1D22;text-align:center;transition:transform .3s var(--ease),box-shadow .3s}
+.mn-tiles a:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.mn-tiles svg{width:22px;height:22px;fill:none;stroke:var(--burg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mn-tiles a[aria-current]{box-shadow:inset 0 0 0 1.5px var(--burg)}
+.mn-tiles,.mn-cta,.mn-small,.mn-tag{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .6s var(--ease)}
+.mn.is-open .mn-tiles{opacity:1;transform:none;transition-delay:.82s}
+.mn.is-open .mn-cta{opacity:1;transform:none;transition-delay:.9s}
+.mn.is-open .mn-small,.mn.is-open .mn-tag{opacity:1;transform:none;transition-delay:.98s}
+.mn-cta{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 8px 0 24px;border-radius:999px;text-decoration:none;
+  background:var(--burg);color:#fff;font:600 1rem/1 var(--sans);box-shadow:0 14px 26px -14px rgba(101,13,37,.85)}
+.mn-cta b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--champ);color:var(--burg);font-size:1.15rem;transition:transform .35s var(--ease)}
+.mn-cta:hover b{transform:translateX(4px)}
+.mn-small{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:10px 0 2px;font-size:.84rem}
+.mn-small a{color:var(--muted);text-decoration:none;font-weight:600}
+.mn-tag{margin:auto 0 0;padding-top:8px;text-align:center;font-family:"Tiro Devanagari Hindi",serif;color:var(--wine);font-size:.95rem}
+@media (min-width:861px){.mn-panel{margin:0 auto;width:min(100%,560px);padding-right:40px;padding-left:40px;justify-content:center}.mn-tag{margin-top:14px}}
+@media (prefers-reduced-motion:reduce){
+  .mn::before,.mn-bg,.mn *{transition:none!important;animation:none!important}
+  .mn.is-open .mn-rangoli circle,.mn.is-open .mn-rangoli path{stroke-dashoffset:0}
+}
