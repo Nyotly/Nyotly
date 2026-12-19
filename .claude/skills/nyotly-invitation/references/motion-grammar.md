@@ -26,6 +26,7 @@ Motion should feel like handling a precious object: weight, paper, light. It is 
 | Temple or palace doors | `door.js` | puja, temple weddings, griha pravesh |
 | Envelope flaps (2D/3D) | `envelope.js`, `flaps.js` | all occasions |
 | Glitter curtain | `glitter.js` | birthdays, sangeet, night parties |
+| Draw a kolam in one line, light four diyas | `aangan.js` (+ `aangan.css`) | puja, Deepavali, Griha Pravesh, Pongal |
 | *Ideas not built yet:* untie a mauli thread or ribbon; unroll a scroll; light a diya to reveal; lift a veil; unfold a kite (birthdays); open a cradle canopy (baby) | — | new designs |
 
 ## Performance budget (mid-range Android, 4× CPU throttle)
