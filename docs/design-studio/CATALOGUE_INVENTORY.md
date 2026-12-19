@@ -36,7 +36,7 @@ the studio has no database access and does not check rows.
 | diya-aarti-puja-001 | Diya Aarti | Puja | Shared four-flap envelope | Published | 70 | 1 | 500 px | 19 Dec audit |
 | moon-cradle-baby-001 | Moon Cradle | Baby | Shared four-flap envelope | Published | 70 | 1 | 500 px | 19 Dec audit |
 | green-threshold-housewarming-001 | Green Threshold | Housewarming | Shared four-flap envelope | Published | 68 | 1 | 500 px | 19 Dec audit |
-| **aangan-kolam-puja-001** | **Aangan** | Puja | Kolam drawn in one line, four diyas light (new `aangan` opening) | **Live (preview page only, no catalogue row)** | 92p | 1 | 500 px + 1440 px, 19 Dec; top diya glow clipped | 19 Dec |
+| **aangan-kolam-puja-001** | **Aangan** | Puja | Kolam drawn in one line, four diyas light (new `aangan` opening) | **Live (preview page only, no catalogue row)** | 92p | 1 | 500 px + 1440 px, 19 Dec; glow fix live 19 Dec | 19 Dec |
 
 ## Aangan (aangan-kolam-puja-001), detail
 

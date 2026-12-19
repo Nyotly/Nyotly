@@ -86,3 +86,15 @@ Not checked: 360/390/430 exactly (the browser's narrowest is 500), reduced motio
 Flaw found live: the glow above the top diya in `kolam-lit.svg` is clipped with a straight top edge (cover and
 closing). Fix on this branch next; it goes live only on Amit's word.
 Undo: revert `3f4bc5b` on main and push; the deploy reruns.
+
+## 19 Dec, 10:30 UTC: two fixes live
+
+Amit: "Ship both fixes". PR #4 squash-merged as `c0969fa` (3 files: `envelope.js`, `aangan_kolam.py`, `kolam-lit.svg`);
+deploy passed (type check, build). Checked live: Midnight Lanterns envelope card says "You are invited to" (dialog
+"Invitation envelope"); Royal Burgundy still says "The wedding of"; Aangan's top diya glow is round with no cut edge.
+Also fixed for Diya Aarti, Green Threshold and Moon Cradle (same shared envelope; not opened individually).
+Undo: revert `c0969fa` on main.
+
+Amit (19 Dec 10:26 UTC): keep creating new invitations without stopping, even when he's offline. Routine now wakes
+this thread every 4 hours to 31 Dec. Each session: build the next design from `next`, leave questions in the report,
+carry on. Going live still needs his "make it live" per design.
