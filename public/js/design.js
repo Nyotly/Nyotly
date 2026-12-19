@@ -18,7 +18,8 @@ if (!d) {
   fav.addEventListener('click', () => { const on = favourites.toggle(d.id); fav.setAttribute('aria-pressed', String(on)); fav.querySelector('span').textContent = on ? 'Saved' : 'Save'; toast(on ? 'Saved to favourites' : 'Removed from favourites'); });
   const available = d.status === 'available';
   root.replaceChildren(h('div', { class: 'detail' },
-    h('div', { class: 'detail-media' }, h('img', { src: `${d.cover}.webp`, alt: `${d.name} invitation design`, width: '800', height: '1000', fetchpriority: 'high' })),
+    h('div', { class: 'detail-media' }, h('img', { src: `${d.cover}.webp`, alt: `${d.name} invitation design`, width: '800', height: '1000', fetchpriority: 'high' }),
+      d.phone ? h('figure', { class: 'detail-inside' }, h('img', { src: `${d.phone}-400.webp`, alt: `Inside the ${d.name} invitation, as guests see it on a phone`, width: '400', height: '866', loading: 'lazy' }), h('figcaption', { text: 'Inside, on a guest’s phone' })) : null),
     h('div', { class: 'detail-copy' },
       h('p', { class: 'meta', text: `${occasionLabel(d.occasion)} · ${d.style}${available ? '' : ' · Planned design'}` }),
       h('h1', { text: d.name }),
