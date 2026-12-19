@@ -81,11 +81,11 @@ export function mountEnvelope(opts) {
   const skip = h('button', { type: 'button', class: 'env-ctrl env-skip' }, 'Skip');
 
   const card = h('div', { class: 'env-card', 'aria-hidden': 'true' },
-    h('span', { class: 'env-card-k', text: 'The wedding of' }),
+    h('span', { class: 'env-card-k', text: env.kicker || (opts.config?.occasion === 'wedding' || !opts.config?.occasion ? 'The wedding of' : 'You are invited to') }),
     h('span', { class: 'env-card-n', text: opts.names.filter(Boolean).join(' & ') }),
     h('span', { class: 'env-card-d', text: opts.dateText || '' }));
 
-  const overlay = h('div', { class: 'env', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Wedding invitation envelope', 'data-stage': 'idle' },
+  const overlay = h('div', { class: 'env', role: 'dialog', 'aria-modal': 'true', 'aria-label': opts.config?.occasion === 'wedding' || !opts.config?.occasion ? 'Wedding invitation envelope' : 'Invitation envelope', 'data-stage': 'idle' },
     h('div', { class: 'env-inside', 'aria-hidden': 'true' }, h('div', { class: 'env-glow' })),
     card,
     h('div', { class: 'env-shadow-wrap env-sides', 'aria-hidden': 'true' },
