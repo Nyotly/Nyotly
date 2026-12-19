@@ -5,7 +5,7 @@ dek: What a digital wedding invitation is, what it should contain for a multi-fu
 category: wedding-invitations
 tags: digital invitations, wedding invitations, rsvp, whatsapp
 seo_title: Digital Wedding Invitations in India: The Complete Guide
-meta: A plain-language guide to digital wedding invitations for Indian weddings: types, what to include for every function, sharing on WhatsApp, RSVPs, privacy and costs to compare.
+meta: A plain-language guide to digital wedding invitations in India: types, what to include for each function, sharing on WhatsApp, RSVPs and privacy.
 related: digital-vs-traditional-wedding-cards, what-to-include-in-wedding-invitation, collect-wedding-rsvps-online
 designs: wedding
 notes: Check every NYOTLY feature mentioned against the live product before publishing.

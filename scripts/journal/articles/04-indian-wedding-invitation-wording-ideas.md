@@ -5,7 +5,7 @@ dek: Ready-to-adapt wording for every tone — traditional, warm, modern, short 
 category: wording-etiquette
 tags: wording, wedding invitations, hindi, english
 seo_title: 25 Indian Wedding Invitation Wording Ideas in English & Hindi
-meta: 25 original Indian wedding invitation wording ideas in English and Hindi — traditional, modern, from parents or the couple, for each function and for WhatsApp. Copy and adapt.
+meta: Original Indian wedding invitation wording in English and Hindi — traditional, modern, from parents or the couple, per function and for WhatsApp.
 related: indian-wedding-invitation-etiquette, mehendi-haldi-sangeet-invitations, share-wedding-invitation-whatsapp
 designs: wedding
 notes: Hindi lines written in standard Hindi; have a family member read them in your own dialect before use.

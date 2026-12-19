@@ -92,7 +92,7 @@ export function render(md) {
     const inner = render(body.join('\n'));
     words += inner.words; links.push(...inner.links);
     if (kind === 'answer') out.push(`<div class="jr-answer"><p class="jr-answer-k">The short answer</p>${inner.html}</div>`);
-    else if (kind === 'wording') out.push(`<figure class="jr-wording"><figcaption>${inline(title || 'Wording')}</figcaption><blockquote>${inner.html}</blockquote><button type="button" class="jr-copy" data-copy hidden>Copy</button></figure>`);
+    else if (kind === 'wording') out.push(`<figure class="jr-wording${/[\u0900-\u0DFF]/.test(title || '') ? ' jr-indic' : ''}"><figcaption>${inline(title || 'Wording')}</figcaption><blockquote>${inner.html}</blockquote><button type="button" class="jr-copy" data-copy hidden>Copy</button></figure>`);
     else out.push(`<aside class="jr-${kind}"><p class="jr-side-k">${{ tip: 'Tip', note: 'Note', caution: 'Worth knowing' }[kind]}</p>${inner.html}</aside>`);
   }
 

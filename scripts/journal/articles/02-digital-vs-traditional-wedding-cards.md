@@ -5,7 +5,7 @@ dek: A fair, side-by-side comparison for Indian families — what each does well
 category: wedding-invitations
 tags: digital invitations, printed cards, wedding invitations
 seo_title: Digital vs Traditional Wedding Cards: An Honest Comparison
-meta: Printed wedding card or digital invitation? Compare delivery, cost factors, changes, directions, RSVPs and tradition for Indian weddings — and how to use both well.
+meta: Printed card or digital invitation? Compare delivery, changes, directions, RSVPs and tradition for Indian weddings — and how to use both well.
 related: digital-wedding-invitations-india-guide, indian-wedding-invitation-etiquette, when-to-send-wedding-invitations
 designs: wedding
 supersedes: /guides/digital-vs-printed-wedding-invitation

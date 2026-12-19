@@ -154,6 +154,7 @@
 .jr-tip p:last-child,.jr-note p:last-child,.jr-caution p:last-child{margin:0}
 .jr-wording{position:relative;margin:1.4em 0;padding:22px 20px 18px;border-radius:4px;background:#FFFDF7;box-shadow:0 0 0 1px rgba(183,138,66,.45),0 0 0 6px #FFFDF7,0 0 0 7px rgba(183,138,66,.35),0 18px 30px -22px rgba(101,13,37,.5)}
 .jr-wording figcaption{margin:0 0 10px;font:700 .64rem/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#B78A42}
+.jr-wording.jr-indic figcaption{letter-spacing:0;font-size:.78rem;text-transform:none}
 .jr-wording blockquote{margin:0;padding:0;border:0;font-family:var(--serif);font-size:1.12em;line-height:1.55;color:#2A2024}
 .jr-wording blockquote p{margin:0 0 .6em}.jr-wording blockquote p:last-child{margin:0}
 .jr-copy{position:absolute;top:12px;right:12px;padding:6px 12px;border:0;border-radius:999px;background:#650D25;color:#FFF3DA;font:700 .66rem/1 var(--sans);letter-spacing:.06em;cursor:pointer}

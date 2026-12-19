@@ -5,7 +5,7 @@ dek: A step-by-step method — from gathering details to choosing a design, writ
 category: wedding-invitations
 tags: how to, wedding invitations, digital invitations
 seo_title: How to Create an Online Wedding Invitation, Step by Step
-meta: Create an online wedding invitation in seven steps: gather every function's details, choose a design, write the wording, add maps and RSVP, check it on a phone, and share one link.
+meta: Create an online wedding invitation in seven steps: gather function details, choose a design, write the wording, add maps and RSVP, then share.
 related: what-to-include-in-wedding-invitation, indian-wedding-invitation-wording-ideas, share-wedding-invitation-whatsapp
 designs: wedding
 supersedes: /guides/how-to-create-digital-wedding-invitation
