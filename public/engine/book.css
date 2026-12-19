@@ -27,5 +27,8 @@ html.bk-on.js-reveal .inv-book .sec{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){ .bk-track{scroll-behavior:auto} .bk-fill{transition:none} }
 /* the engine's desktop page layout is for scrolling invitations: inside a book page the cover is one page tall */
 @media (min-width:900px) and (min-aspect-ratio:1/1){
-  body[data-theme] .inv.inv-book .sec-cover{min-height:0!important}
+  body[data-theme] .inv.inv-book .sec-cover{min-height:0!important;display:block!important}
+  /* the cover's text box measures its own width (container queries), so it must not shrink to its content */
+  body[data-theme] .inv.inv-book .sec-cover .cover-inner{width:min(100%,520px)!important;max-width:none;margin-left:auto;margin-right:auto}
+  body[data-theme] .inv.inv-book .sec-cover .cover-content{width:100%}
 }
