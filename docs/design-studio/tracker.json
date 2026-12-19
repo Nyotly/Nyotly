@@ -5,14 +5,17 @@
     "branch": "claude/design-studio",
     "base": "b35abcb"
   },
-  "rules": [
-    "no deploy",
-    "no push or merge to main without owner approval",
-    "no pricing/payment/brand/customer-data changes",
-    "never overwrite the only copy of a published design",
-    "nothing unfinished published",
-    "no database writes (no staging DB)"
-  ],
+  "rules": {
+    "brief": [
+      "no deploy",
+      "no push or merge to main without owner approval",
+      "no pricing/payment/brand/customer-data changes",
+      "never overwrite the only copy of a published design",
+      "nothing unfinished published",
+      "no database writes (no staging DB)"
+    ],
+    "cadence": "Amit 19 Dec: never stop creating; routine every 4h to 31 Dec; questions go in reports, keep building"
+  },
   "blockers": [
     {
       "id": "no-browser",
@@ -212,9 +215,7 @@
         "url": "https://nyotly.com/preview/aangan-kolam-puja-001",
         "undo": "revert 3f4bc5b on main"
       },
-      "knownIssues": [
-        "top diya glow clipped in kolam-lit.svg"
-      ]
+      "knownIssues": []
     }
   ],
   "engineChanges": [
@@ -241,7 +242,6 @@
     }
   ],
   "next": [
-    "Fix clipped top-diya glow in kolam-lit.svg (branch only; live needs Amit)",
     {
       "batch": 2,
       "occasion": "birthday",
@@ -252,6 +252,18 @@
         "wedding",
         "existing-design v2s"
       ]
+    }
+  ],
+  "liveFixes": [
+    {
+      "date": "2026-12-19",
+      "commit": "c0969fa",
+      "pr": 4,
+      "what": [
+        "envelope says You are invited to on non-wedding designs",
+        "Aangan top diya glow no longer clipped"
+      ],
+      "undo": "revert c0969fa on main"
     }
   ]
 }
