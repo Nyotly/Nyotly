@@ -27,7 +27,10 @@ export function liveDesigns(c: Catalogue): Design[] {
 /* ───────── shared structured data ───────── */
 export const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'NYOTLY', alternateName: ['Nyotly', 'NYOTLY Invitations'], url: SITE, logo: `${SITE}/icon-512.png`, slogan: 'Where Invitations Become Celebrations',
   email: 'support@nyotly.com', contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@nyotly.com', availableLanguage: ['English', 'Hindi'], areaServed: 'IN' },
-  sameAs: ['https://www.instagram.com/nyotly/'] };
+  description: 'NYOTLY makes interactive digital invitation websites for Indian celebrations: weddings, birthdays, Griha Pravesh, pujas and baby ceremonies. The name comes from न्योता (nyota), the Hindi word for an invitation.',
+  founder: [{ '@type': 'Person', '@id': `${SITE}/about#amit-jha`, name: 'Amit Jha' }, { '@type': 'Person', '@id': `${SITE}/about#janaki-jha`, name: 'Janaki Jha' }],
+  knowsAbout: ['Digital invitations', 'Indian wedding invitations', 'Wedding invitation websites', 'Griha Pravesh invitations', 'Birthday invitations', 'Puja invitations', 'RSVP management'],
+  sameAs: ['https://www.instagram.com/nyotly/', 'https://www.youtube.com/@Nyotlyofficial'] };
 export const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'NYOTLY', alternateName: ['Nyotly', 'nyotly.com'], url: SITE, inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#org` } };
 export const breadcrumbs = (items: [string, string][]) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url.startsWith('http') ? url : SITE + url })) });
 export const graph = (...nodes: unknown[]) => ld({ '@context': 'https://schema.org', '@graph': nodes });
@@ -147,7 +150,10 @@ export function llmsTxt(c: Catalogue): string {
 - Occasions with live designs: ${[...new Set(ds.map(d => d.occasionLabel))].join(', ')}.
 - How it works: choose a design → a guided builder asks for names, dates, functions and venues step by step → preview → publish and share one link. Owners can keep editing after publishing; no account is needed (a private editing link is used).
 - After purchase: a published invitation link for guests and a private link for the owner to edit and see RSVP responses.
+- Name: NYOTLY comes from न्योता (nyota), the Hindi word for an invitation — a call to come and share in a celebration.
+- Founders: Amit Jha and Janaki Jha.
 - Support: support@nyotly.com · WhatsApp +91 70707 28989.
+- Social: Instagram https://www.instagram.com/nyotly/ · YouTube https://www.youtube.com/@Nyotlyofficial
 
 ## Designs
 ${ds.map(d => `- [${d.name}](${d.url}): ${d.occasionLabel}, ${d.style}. ${d.summary} ₹${d.price}.`).join('\n')}
@@ -157,7 +163,7 @@ ${ds.map(d => `- [${d.name}](${d.url}): ${d.occasionLabel}, ${d.style}. ${d.summ
 ${[...new Set(ds.map(d => d.category))].filter(k => OCCASION_CONTENT[k]).map(k => `- [${OCCASION_CONTENT[k].h1}](${SITE}/occasions/${k})`).join('\n')}
 - [Pricing](${SITE}/pricing)
 - [How it works & FAQs](${SITE}/help)
-- [About NYOTLY](${SITE}/about): the meaning behind the name — inspired by the Hindi word न्योता (nyota), an invitation
+- [About NYOTLY](${SITE}/about): the story behind the name (न्योता, nyota — an invitation) and the founders, Amit Jha and Janaki Jha
 - [Contact](${SITE}/contact)
 - [Guides](${SITE}/guides): wedding invitation checklist, digital vs printed, Griha Pravesh, birthday and puja wording (English & Hindi), sharing on WhatsApp
 - [Terms](${SITE}/terms) · [Privacy](${SITE}/privacy) · [Refunds](${SITE}/refund-policy) · [Delivery](${SITE}/delivery-policy)
