@@ -1,0 +1,82 @@
+/* NYOTLY Invitation Engine — "Safar" opening (openings/safar.js): a railway split-flap departure board on a night platform.
+   Each flap's leaf moves by transform + opacity only. A design can recolour it with --sf-* on its theme. */
+.env.sf{--sf-night:#0B1113;--sf-board:#121A1D;--sf-flap:#1B2326;--sf-flap-hi:#232D31;--sf-cream:#F3E9D2;--sf-amber:#FFB02E;--sf-green:#57C27A;
+  --sf-flapfont:"Barlow Condensed","Archivo Narrow","Arial Narrow",system-ui,sans-serif;
+  background:var(--sf-night);cursor:pointer;touch-action:manipulation;transition:opacity .7s ease}
+.env.sf>*{position:absolute}
+.sf-night{inset:0;background:
+  radial-gradient(60% 34% at 50% 0,rgba(255,206,140,.2),transparent 72%),
+  radial-gradient(120% 70% at 50% 120%,rgba(255,176,46,.08),transparent 60%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 96px),
+  var(--sf-night)}
+
+/* the board */
+.sf-wrap{left:50%;top:50%;width:min(94vw,600px);transform:translate(-50%,-54%);transition:transform 1s cubic-bezier(.65,0,.35,1),opacity .6s ease .25s}
+.sf-board{--gap:clamp(2px,.7vw,4px);--cell:calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  position:relative;display:flex;flex-direction:column;gap:clamp(8px,2.2vw,14px);width:100%;padding:clamp(14px,4vw,24px) clamp(12px,3.6vw,22px) clamp(14px,3.6vw,20px);
+  border:0;border-radius:10px;background:linear-gradient(180deg,#151E21,var(--sf-board) 30%,#0E1517);color:var(--sf-cream);cursor:pointer;text-align:left;
+  box-shadow:inset 0 0 0 1px rgba(243,233,210,.08),inset 0 2px 0 rgba(255,255,255,.05),0 40px 70px -30px rgba(0,0,0,.9),0 0 0 6px #070B0C,0 0 0 7px rgba(243,233,210,.08);
+  -webkit-tap-highlight-color:transparent}
+.sf-board:focus-visible{outline:2px solid var(--sf-amber);outline-offset:10px}
+/* two bolts at the top corners */
+.sf-board::before,.sf-board::after{content:"";position:absolute;top:8px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#55605F,#1C2424)}
+.sf-board::before{left:8px}.sf-board::after{right:8px}
+
+.sf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 2px 4px;border-bottom:1px solid rgba(243,233,210,.1)}
+.sf-kick{display:flex;flex-direction:column;gap:1px;line-height:1}
+.sf-kick span{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(1rem,4vw,1.25rem);color:var(--sf-amber)}
+.sf-kick b{font-family:var(--sf-flapfont);font-weight:600;font-size:clamp(.72rem,2.8vw,.86rem);letter-spacing:.32em;text-transform:uppercase;color:var(--sf-cream);opacity:.78}
+
+.sf-row{display:grid;grid-template-columns:repeat(var(--cols),var(--cell));gap:var(--gap)}
+.sf-time{--cols:5;width:calc(5 * clamp(17px,5.4vw,26px) + 4 * 3px);grid-template-columns:repeat(5,1fr);gap:3px}
+
+/* one flap: the character on a dark card, a hairline across its middle, and a leaf for the fall */
+.sf-c{position:relative;display:block;aspect-ratio:.68;border-radius:3px;perspective:240px;
+  background:linear-gradient(180deg,var(--sf-flap-hi),var(--sf-flap) 49.5%,#141B1E 50.5%,var(--sf-flap));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.04)}
+.sf-c::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:rgba(0,0,0,.75);box-shadow:0 1px 0 rgba(255,255,255,.05);z-index:2}
+.sf-ch{position:absolute;inset:0;display:grid;place-items:center;font:600 100%/1 var(--sf-flapfont);color:var(--sf-cream);text-transform:uppercase;white-space:pre}
+.sf-leaf{position:absolute;left:0;right:0;top:0;height:50%;overflow:hidden;border-radius:3px 3px 0 0;transform-origin:50% 100%;backface-visibility:hidden;
+  background:linear-gradient(180deg,var(--sf-flap-hi),var(--sf-flap));opacity:0;z-index:1;will-change:transform}
+.sf-leaf .sf-ch{bottom:-100%}
+/* the leaf shows only while it falls (the animation sets opacity) */
+.sf-c .sf-leaf{opacity:0}
+
+/* sizes: the name big, the line below it a step down, day and place smaller */
+.sf-row .sf-ch{font-size:clamp(15px,calc((min(94vw,600px) - 40px) / var(--cols) * 1.08),50px)}
+.sf-sub .sf-ch{color:var(--sf-amber)}
+.sf-small{width:82%;grid-template-columns:repeat(var(--cols),1fr)}
+.sf-small .sf-ch{font-size:clamp(12px,calc((min(94vw,600px) - 40px) / var(--cols) * .88),40px);opacity:.92}
+.sf-time .sf-ch{font-size:clamp(12px,4vw,19px);color:var(--sf-amber)}
+
+.sf-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 0;border-top:1px solid rgba(243,233,210,.1);
+  font:600 clamp(.66rem,2.5vw,.78rem)/1 var(--sf-flapfont);letter-spacing:.26em;text-transform:uppercase;color:rgba(243,233,210,.6)}
+.sf-status{display:flex;align-items:center;gap:8px;color:rgba(243,233,210,.75)}
+.sf-lamp{width:9px;height:9px;border-radius:50%;background:#3A3226;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);transition:background .3s ease,box-shadow .3s ease}
+
+.sf-prompt{left:0;right:0;bottom:max(46px,calc(env(safe-area-inset-bottom) + 34px));margin:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 24px;text-align:center;
+  font-family:var(--serif,Georgia,serif);font-style:italic;font-size:1.15rem;color:var(--sf-cream);pointer-events:none;transition:opacity .35s ease}
+.sf-pulse{flex:none;width:8px;height:8px;border-radius:50%;background:var(--sf-amber);animation:sfPulse 2.4s ease-out infinite}
+@keyframes sfPulse{0%{box-shadow:0 0 0 0 rgba(255,176,46,.6)}70%,100%{box-shadow:0 0 0 12px rgba(255,176,46,0)}}
+
+.sf-ctrls{z-index:3;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}
+.sf-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(11,17,19,.6);color:var(--sf-cream);border:1px solid rgba(243,233,210,.3)}
+.sf-ctrl:focus-visible{outline:2px solid var(--sf-amber);outline-offset:2px}
+
+/* stages */
+.env.sf.s-run{cursor:default}
+.env.sf.s-run .sf-prompt{opacity:0}
+.env.sf.s-boarding .sf-lamp{background:var(--sf-amber);box-shadow:0 0 0 3px rgba(255,176,46,.18),0 0 14px rgba(255,176,46,.8);animation:sfBlink 1s steps(2,jump-none) infinite}
+.env.sf.s-boarding .sf-st{color:var(--sf-amber)}
+@keyframes sfBlink{50%{opacity:.35}}
+.env.sf.s-rise .sf-wrap{transform:translate(-50%,-70%) scale(.92);opacity:0}
+.env.sf.s-done{opacity:0;pointer-events:none}
+
+@media (min-width:700px){ .sf-wrap{transform:translate(-50%,-52%)} }
+
+@media (prefers-reduced-motion:reduce){
+  .sf-pulse,.env.sf.s-boarding .sf-lamp{animation:none!important}
+  .env.sf *,.env.sf{transition-duration:.01ms!important;transition-delay:0s!important}
+  .env.sf.s-done{transition:opacity .3s ease!important}
+}

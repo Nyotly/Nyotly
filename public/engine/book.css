@@ -1,0 +1,29 @@
+/* NYOTLY Invitation Engine — book layout (book.js): structure only. A design dresses the pages in its theme.css. */
+html.bk-on,html.bk-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+.inv.inv-book{position:fixed;inset:0;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;display:flex;flex-direction:column;overflow:hidden}
+.inv-book>.demo-badge{position:absolute;z-index:5}
+.bk-track{position:relative;flex:1 1 auto;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.bk-track::-webkit-scrollbar{display:none}
+.bk-page{position:relative;flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
+  transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+.bk-paper{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.bk-paper>.sec{width:100%}
+/* the nav: previous, page count with a thin progress line, next */
+.bk-nav{flex:0 0 auto;position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 12px max(8px,env(safe-area-inset-bottom))}
+.bk-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;padding:0;font:400 1.9rem/1 Georgia,serif;cursor:pointer;background:rgba(0,0,0,.06);color:inherit}
+.bk-btn:disabled{opacity:.3;cursor:default}
+.bk-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.bk-mid{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:84px}
+.bk-count{font:600 .8rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.bk-bar{position:relative;width:84px;height:2px;border-radius:2px;background:currentColor;opacity:.25;overflow:hidden}
+.bk-fill{position:absolute;inset:0;background:currentColor;transform-origin:0 50%;transform:scaleX(var(--bk-progress,0));transition:transform .4s ease}
+/* the music control sits above the page nav */
+html.bk-on body[data-theme] .music-ctl{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 66px)}
+/* the engine's scroll-in reveal is not needed on a page that is already in view */
+html.bk-on.js-reveal .inv-book .sec{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){ .bk-track{scroll-behavior:auto} .bk-fill{transition:none} }
+/* the engine's desktop page layout is for scrolling invitations: inside a book page the cover is one page tall */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  body[data-theme] .inv.inv-book .sec-cover{min-height:0!important}
+}
