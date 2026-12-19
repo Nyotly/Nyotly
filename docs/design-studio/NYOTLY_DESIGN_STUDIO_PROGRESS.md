@@ -24,7 +24,7 @@ raised to pass; anything not measured is marked provisional (`p`).
 
 | | Count |
 |---|---|
-| New designs created | 2 (Aangan, puja: live preview page; Safar, birthday: Development) |
+| New designs created | 3 (Aangan, puja: live preview page; Safar, birthday; Neel, housewarming book: Development) |
 | By occasion | Wedding 0 · Birthday 0 · Housewarming 0 · Puja 1 · Baby 0 |
 | Existing designs audited | 11 of 11 |
 | Existing designs improved | 4 indirectly (envelope wording fix for Diya Aarti, Midnight Lanterns, Moon Cradle, Green Threshold; on branch, not live) |
@@ -111,3 +111,8 @@ Next: batch 3, housewarming.
 Amit wants a few book-style designs: guests swipe left and right through pages instead of scrolling down. Plan: batch 3
 (housewarming) is the first, with a shared book layout in the engine (swipe with a page-turn feel, arrows and taps,
 keyboard, reduced-motion fallback, RSVP working); batch 5 (wedding) is a second; more occasions follow.
+
+## 19 Dec, 10:48 UTC: batch 3, Neel (housewarming), the first book design
+New engine pieces: `engine/book.{js,css}` (any design can set `layout: 'book'`) and the `kitaab` opening (a book cover).
+Neel is dressed as an indigo block-printed cloth book. Preview: https://claude.ai/artifact/GH8mUFG8YQc96WeDqoNosU. 88/120
+provisional. Next: batch 4 baby (scroll), batch 5 wedding (book).

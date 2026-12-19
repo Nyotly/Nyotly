@@ -260,6 +260,52 @@
       "preview": "https://claude.ai/artifact/P2yxKMfJucETaUQEDNg5ip",
       "needs": "visual check at 360/390/430/desktop; Amit's look",
       "knownIssues": []
+    },
+    {
+      "id": "neel-housewarming-001",
+      "name": "Neel",
+      "occasion": "housewarming",
+      "format": "book",
+      "status": "Development",
+      "score": 88,
+      "provisional": [
+        "composition",
+        "mobile",
+        "motion",
+        "performance"
+      ],
+      "version": 1,
+      "updated": "2026-12-19",
+      "batch": 3,
+      "concept": "A small book bound in hand-block-printed indigo cloth; the cover swings open, guests turn cream pages sideways",
+      "palette": [
+        "#1F2D5A",
+        "#141D3B",
+        "#F4ECDC",
+        "#B4432F",
+        "#D8A23E"
+      ],
+      "assets": [
+        "cloth.svg",
+        "house.svg",
+        "rosette.svg",
+        "band.svg"
+      ],
+      "animation": "kitaab opening (cover swings open on its spine); book layout: native scroll-snap swipe with a spine fold on the leaving page",
+      "sections": [
+        "cover",
+        "invite",
+        "countdown",
+        "events",
+        "venue",
+        "info",
+        "rsvp",
+        "closing"
+      ],
+      "mobileTest": "jsdom only",
+      "preview": "https://claude.ai/artifact/GH8mUFG8YQc96WeDqoNosU",
+      "needs": "real-browser check of the page turn on iPhone Safari and Android Chrome; Amit's look",
+      "knownIssues": []
     }
   ],
   "engineChanges": [
@@ -283,19 +329,16 @@
       "file": "src/worker.ts",
       "what": "Preloads for the aangan opening",
       "live": false
-    }
+    },
+    "safar opening (split-flap board)",
+    "book layout: engine/book.{js,css}, config.layout 'book'",
+    "kitaab opening (book cover)"
   ],
   "next": [
     {
-      "batch": 3,
-      "occasion": "housewarming",
-      "format": "book",
-      "direction": "First book-format design: pages turned sideways; build the shared book layout with it"
-    },
-    {
       "batch": 4,
       "occasion": "baby",
-      "format": "scroll or book"
+      "format": "scroll"
     },
     {
       "batch": 5,
@@ -332,7 +375,10 @@
         "RSVP and every section still work",
         "page count and position shown"
       ],
-      "plan": "Several designs across occasions, not one. Build a shared book layout in the engine first (batch 3), then dress it per design."
+      "plan": "Several designs across occasions, not one. Build a shared book layout in the engine first (batch 3), then dress it per design.",
+      "done": [
+        "neel-housewarming-001"
+      ]
     }
   }
 }

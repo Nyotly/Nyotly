@@ -12,3 +12,7 @@ inspiration only: no composition, artwork or distinctive element is copied, and 
 ## Safar (batch 2, 19 Dec)
 - Railway split-flap (Solari-type) departure boards as a general object: rows of flaps, a time column, a status lamp. Drawn from general knowledge; no outside reference image or code was used, no brand, logo or station signage copied.
 - Ticket stock (notches, perforated stub) and station clocks: generic objects, drawn fresh.
+
+## Neel (batch 3, 19 Dec)
+- Indian hand-block printing (Sanganer/Bagru dabu resist on indigo, madder-red prints) as a living craft tradition: the method (a wooden block pressed by hand, slightly broken edges) and general motif families (eight-petal rosettes, sprigs, leaf borders). Every motif here is newly drawn in code; no printed textile, catalogue or photograph was copied.
+- Cloth-bound books with pasted paper labels: a general object.

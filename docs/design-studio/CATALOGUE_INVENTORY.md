@@ -38,6 +38,7 @@ the studio has no database access and does not check rows.
 | green-threshold-housewarming-001 | Green Threshold | Housewarming | Shared four-flap envelope | Published | 68 | 1 | 500 px | 19 Dec audit |
 | **aangan-kolam-puja-001** | **Aangan** | Puja | Kolam drawn in one line, four diyas light (new `aangan` opening) | **Live (preview page only, no catalogue row)** | 92p | 1 | 500 px + 1440 px, 19 Dec; glow fix live 19 Dec | 19 Dec |
 | **safar-birthday-001** | **Safar** | Birthday | Split-flap departure board spells the name, age, day, place (new `safar` opening) | **Development** | 90p | 1 | Not yet (no browser) | 19 Dec |
+| **neel-housewarming-001** | **Neel** | Housewarming | A book: indigo block-printed cover opens, pages turn sideways (new `book` layout, `kitaab` opening) | **Development** | 88p | 1 | Not yet (no browser) | 19 Dec |
 
 ## Aangan (aangan-kolam-puja-001), detail
 
@@ -69,3 +70,11 @@ the studio has no database access and does not check rows.
 - **Opening:** `public/engine/openings/safar.{js,css}`: one ticker for all flaps, each flip a top-half leaf falling (Web Animations, transform + opacity), quiet clicks synthesized in the browser only with sound on; Skip, Escape, reduced motion (finished board at once).
 - **Checked:** content validates; jsdom: nothing shown before the tap, flaps settle on IRA / TURNS 40 / SAT 12 JUN / BANDRA / 20:00, lamp BOARDING, overlay removed, page unlocked; reduced motion path works. **Not checked:** real rendering at any width (no browser can open claude.ai previews; non-main branches don't deploy).
 - **Score 90p (provisional):** composition, mobile and performance wait on a real-browser look.
+
+## Neel (neel-housewarming-001), detail: the first book design
+- **Format:** `layout: 'book'`. Every section is a page; guests swipe left and right, or use the arrows under the page, the keyboard (arrow keys, Page Up/Down at a page's end, Home, End) or the cover's "Turn the page" link. A long page scrolls down inside itself. The swipe is the browser's own scroll-snap; the page being left folds away on its spine (rotateY at its left edge) while the next waits underneath. Pages not in view are taken out of the tab order. Reduced motion: no fold.
+- **Opening:** `kitaab`, the closed book: cloth cover with a pasted paper label (stamped house, गृह प्रवेश, "You are invited home"; no names), page edges at the fore-edge, a shaded spine. Tap: the cover swings open onto page 1. Reduced motion: it fades.
+- **Look:** cream paper pages with madder-red printed borders at head and foot, a gutter shadow, page numbers; indigo text; Fraunces (soft, slightly wonky) and Karla. Wide screens: the page stands on the indigo cloth with a stack of page edges.
+- **Artwork:** `scripts/art/neel_blockprint.py` draws the rosette, buti, border band, stamped house and cloth tile, each pressed through a "stamp" filter (rough edges, the odd light patch).
+- **Checked:** content validates; jsdom: 8 pages, cover shows no names, cover opens, next/End/Home and the cover link turn pages, RSVP is page 7, other pages inert, reduced motion fades. **Not checked:** the page turn on a real phone.
+- **Score 88p (provisional):** composition, mobile, motion and performance wait on real devices.
