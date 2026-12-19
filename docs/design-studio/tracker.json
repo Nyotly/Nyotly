@@ -340,6 +340,20 @@
       "live": null,
       "opening": "kantha (new): needle stitches the medallion thread by thread through a mask; chalk guide lines shown before the tap",
       "date": "2026-12-19"
+    },
+    {
+      "id": "patrika-wedding-001",
+      "name": "Patrika",
+      "occasion": "Wedding (book)",
+      "status": "Development (branch claude/wedding-book)",
+      "score": 86,
+      "scoreNote": "provisional: book and opening tested in jsdom (normal and reduced motion: 9 pages, page turns, keys, Home/End, inert pages, no names before the tap), demo content validates, art checked as rendered images; built on the proven Neel book structure; full page not yet seen in a real browser",
+      "preview": "https://claude.ai/artifact/Qu1QmhGvpirkaKmVY7YBb3",
+      "branch": "claude/wedding-book",
+      "commit": "b1126b3",
+      "live": null,
+      "opening": "kitaab (shared with Neel), brocade cloth and kalash label",
+      "date": "2026-12-19"
     }
   ],
   "engineChanges": [
@@ -369,9 +383,9 @@
     "kitaab opening (book cover)"
   ],
   "next": [
-    "wedding book design (batch 5)",
-    "audit a weak existing design (Green Threshold 68, lowest)",
-    "phone screenshots for the new designs once Playwright is allowed"
+    "audit a weak existing design (Green Threshold 68, lowest) and make a v2 alongside the original",
+    "birthday or puja book next (Amit asked for a few book designs)",
+    "phone screenshots once Playwright is allowed"
   ],
   "liveFixes": [
     {
@@ -444,5 +458,9 @@
     "why": "Explore cards need /img/designs/<cover>.webp and -400.webp; without them the cards show a broken picture once the catalogue rows exist",
     "status": "Ready on a branch; needs to go live before Amit runs catalogue-inserts.sql",
     "phoneShots": "not made (need Playwright Chromium, not installed); cards fall back to the cover"
+  },
+  "branches": {
+    "order": "claude/catalogue-covers (1bdbe1e) → claude/kantha-baby (bb39e96, on top of covers) → claude/wedding-book (b1126b3, on top of Kantha)",
+    "note": "each branch contains the ones before it; ship in that order"
   }
 }

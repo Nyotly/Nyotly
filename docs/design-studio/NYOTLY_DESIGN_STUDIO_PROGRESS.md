@@ -129,3 +129,9 @@ provisional. Next: batch 4 baby (scroll), batch 5 wedding (book).
 - Score 87/120, provisional: no category below 7 on what I could check; the full page has not been seen in a real browser (preview pages can't be opened by my browser). Checked: opening in jsdom (normal + reduced motion, no names before the tap, overlay removed, lock released), demo content validates, art rendered and looked at.
 - Branch claude/kantha-baby (bb39e96). Not live: this was a scheduled run, so the go-live waits for Amit's word.
 - Found while doing it: Aangan, Safar and Neel have no catalogue cover pictures, so their Explore cards would show a broken image once the catalogue code runs. Made covers from each design's own art (branch claude/catalogue-covers, 1bdbe1e); they should go live before the SQL runs.
+
+## 19 Dec, 16:26 UTC run (scheduled, nobody online): batch 5, Patrika (wedding book)
+- No reply from Amit since the 12:34 question (Kantha + card pictures live?); the question stands.
+- Patrika (patrika-wedding-001): the second book design. A wedding patrika bound in red brocade with gold kairi buta; the cover label carries a kalash with mango leaves and a coconut; ivory pages with gold zari borders; 9 pages (cover, invitation, countdown, couple, celebrations, venue, good to know, RSVP, closing). Reuses the book layout and the kitaab opening.
+- Score 86/120, provisional (full page not yet seen in a real browser). Checked in jsdom: 9 pages, turns, keys, inert pages, no names before the tap, reduced motion; demo content validates; art rendered and looked at.
+- Branch claude/wedding-book (b1126b3), built on top of Kantha and the card pictures. Not live.

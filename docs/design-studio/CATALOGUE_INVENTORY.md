@@ -12,7 +12,7 @@ Scores are the studio scorecard out of 120 (see `AUDIT_2026-12-19.md`); `p` = pr
 
 | Occasion | Published | Studio designs | Total |
 |---|---|---|---|
-| Wedding | 7 | 0 | 7 |
+| Wedding | 7 | 1 (Patrika book, branch) | 8 |
 | Birthday | 1 | 1 (Safar, Live preview) | 2 |
 | Housewarming & new beginnings | 1 | 1 (Neel, Live preview) | 2 |
 | Puja & religious ceremonies | 1 | 1 (Aangan, live preview page) | 2 |
