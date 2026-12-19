@@ -38,3 +38,27 @@ export function designCard(d, { eager = false } = {}) {
   return card;
 }
 const tiltOK = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Lookbook card (/invitations and occasion pages): the whole card opens the design page;
+   the heart saves it and "Live preview" opens the real invitation. */
+const OPENS = { envelope: 'Opens like an envelope', doors: 'Temple doors open', curtain: 'A curtain rises', glitter: 'Glitter reveal', flaps: 'Folded card opens', gatefold: 'Gatefold opens' };
+export function lookCard(d, i = 0) {
+  const live = d.status === 'available';
+  const fav = h('button', { type: 'button', class: 'lc-fav', 'aria-pressed': String(favourites.has(d.id)), 'aria-label': `Save ${d.name} to favourites` }, icon(HEART));
+  fav.addEventListener('click', () => { const on = favourites.toggle(d.id); fav.setAttribute('aria-pressed', String(on)); toast(on ? `${d.name} saved to favourites` : `${d.name} removed from favourites`); });
+  const img = h('img', live
+    ? { src: `${d.phone}-400.webp`, srcset: `${d.phone}-400.webp 400w, ${d.phone}-800.webp 800w`, sizes: '(max-width:640px) 46vw, 280px', alt: `${d.name} — ${occasionLabel(d.occasion)} invitation design`, width: '400', height: '866', loading: i < 4 ? 'eager' : 'lazy', decoding: 'async', onerror: e => { e.target.removeAttribute('srcset'); e.target.src = `${d.cover}-400.webp`; } }
+    : { src: `${d.cover}-400.webp`, alt: `${d.name} — ${occasionLabel(d.occasion)} invitation design (coming soon)`, width: '400', height: '500', loading: 'lazy', decoding: 'async' });
+  return h('article', { class: `lc${live ? '' : ' is-soon'}`, 'data-id': d.id, style: `--i:${i % 2}` },
+    h('div', { class: 'lc-card' },
+      h('div', { class: 'lc-face' },
+        h('span', { class: 'lc-frame dcard-screen lc-screen' }, img),
+        live ? h('a', { class: 'lc-pv', href: d.previewUrl, 'aria-label': `Live preview of ${d.name}` }, h('span', { 'aria-hidden': 'true', class: 'lc-eye' }), 'Live preview') : h('span', { class: 'lc-soon', text: 'Coming soon' }),
+        fav),
+      h('span', { class: 'lc-back', 'aria-hidden': 'true' }, h('b', { text: 'N' }))),
+    h('div', { class: 'lc-body' },
+      h('h3', {}, h('a', { class: 'lc-link', href: live ? d.detailUrl : `/invitations?occasion=${d.occasion}`, text: d.name })),
+      h('p', { class: 'lc-meta', text: `${occasionLabel(d.occasion)} · ${d.style}` }),
+      live && OPENS[d.opening] ? h('p', { class: 'lc-open', text: OPENS[d.opening] }) : null,
+      h('p', { class: 'lc-row' }, live ? h('b', { class: 'lc-price', text: `₹${d.price || 499}` }) : h('span', { class: 'lc-price is-soon', text: 'Soon' }), h('span', { class: 'lc-go', 'aria-hidden': 'true', text: '→' }))));
+}

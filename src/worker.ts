@@ -611,7 +611,7 @@ async function invitationsPage(env: Env, req: Request, ctx: ExecutionContext): P
   const occs = [...new Set(ds.map(d => d.occasionLabel))];
   const m = { title: 'Digital Invitation Designs for Weddings, Birthdays & Griha Pravesh · NYOTLY', description: `Browse ${ds.length} interactive invitation website designs for ${occs.join(', ').toLowerCase()}. Preview any design free; ₹${ds[0]?.price || 499} per invitation.`, canonical: `${SITE}/invitations` };
   const out = dedupeCanonical(metaRewriter(m)
-    .on('#grid', { element(e) { e.setInnerContent(ds.map(cardHTML).join(''), { html: true }); } })
+    .on('#grid', { element(e) { e.setInnerContent(ds.map((d, i) => cardHTML(d, i)).join(''), { html: true }); } })
     .on('#count', { element(e) { e.setInnerContent(`${ds.length} live designs`); } })
     .on('head', { element(e) { e.append(graph(ORG, breadcrumbs([['Home', '/'], ['Invitations', '/invitations']]), { '@type': 'ItemList', name: 'NYOTLY invitation designs', itemListElement: ds.map((d, i) => ({ '@type': 'ListItem', position: i + 1, url: d.url, name: d.name })) }), { html: true }); } })
     .transform(page));
@@ -648,7 +648,7 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
       .on('meta[property="og:image"]', { element(e) { e.setAttribute('content', `${SITE}${mine[0].cover}.webp`); } })
       .on('h1#occ-h1', { element(e) { e.setInnerContent(content.h1); } })
       .on('section#occ-app', { element(e) {
-        e.setInnerContent(`<section class="occ-block"><h2 class="occ-h2">Invitation designs</h2><div class="grid-cards occ-ssr">${mine.map(cardHTML).join('')}</div></section>`, { html: true });
+        e.setInnerContent(`<section class="occ-block"><h2 class="occ-h2">Invitation designs</h2><div class="lb-grid occ-ssr">${mine.map((d, i) => cardHTML(d, i)).join('')}</div></section>`, { html: true });
         e.after(`<section class="wrap occ-seo prose">${content.body}<p class="occ-seo-links">See also: <a href="/invitations">all designs</a> · <a href="/pricing">pricing</a> · <a href="/help">how it works &amp; FAQs</a></p></section>`, { html: true }); } })
       .on('head', { element(e) { e.append(graph(ORG, breadcrumbs([['Home', '/'], ['Occasions', '/occasions'], [content.h1, meta.canonical]])), { html: true }); } });
   }

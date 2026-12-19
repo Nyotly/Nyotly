@@ -23,26 +23,32 @@
 </head>
 <body data-page="invitations">
 <site-header></site-header>
-<main id="main">
+<main id="main" class="lb">
 
-<section class="xa" aria-labelledby="xa-title">
-  <div class="wrap xa-head">
-    <p class="xa-eyebrow">The NYOTLY Atelier</p>
-    <h1 class="xa-title" id="xa-title">Find the Invitation That <em>Feels Like Yours.</em></h1>
-    <form class="xa-search" id="xa-search" role="search">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.4-4.4"/></svg>
-      <label class="sr-only" for="q">Search designs</label>
-      <input id="q" type="search" placeholder="Search royal, temple, curtain, wedding…" autocomplete="off" enterkeyhint="search">
-      <button type="submit">Search</button>
-    </form>
-  </div>
-  <ul class="xa-wall" id="xa-wall" aria-label="Featured invitations"></ul>
-  <nav class="xa-circles" id="filters" aria-label="Browse by occasion"></nav>
+<header class="wrap lb-head" aria-labelledby="lb-title">
+  <h1 class="lb-title" id="lb-title">Invitation <em>Designs</em></h1>
+  <p class="lb-sub"><span id="count">Live designs</span> for weddings, birthdays, Griha Pravesh, pujas and baby celebrations. Preview any design free.</p>
+  <form class="lb-search" id="xa-search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.4-4.4"/></svg>
+    <label class="sr-only" for="q">Search designs</label>
+    <input id="q" type="search" placeholder="Search royal, temple, curtain…" autocomplete="off" enterkeyhint="search">
+    <button type="button" class="lb-clear" id="lb-clear" aria-label="Clear search" hidden>×</button>
+  </form>
+</header>
+
+<div class="lb-bar" id="lb-bar">
+  <nav class="lb-occ" id="filters" aria-label="Browse by occasion"></nav>
+  <nav class="lb-styles" id="lb-styles" aria-label="Filter by style"></nav>
+</div>
+
+<section class="wrap lb-list" id="xa-list" aria-labelledby="cat-title">
+  <h2 class="sr-only" id="cat-title">All Invitations</h2>
+  <div class="lb-grid" id="grid"></div>
 </section>
-<section class="wrap xa-list" id="xa-list">
-  <h2 class="xa-list-title" id="cat-title">All Invitations</h2>
-  <p class="result-count" id="count" aria-live="polite"></p>
-  <div class="grid-cards" id="grid"></div>
+
+<section class="wrap lb-help" aria-label="Need help choosing?">
+  <a class="lb-help-card" href="/finder"><b>Can’t decide?</b><span>Answer a few quick questions and the Invitation Finder suggests designs for you.</span><i aria-hidden="true">→</i></a>
+  <a class="lb-help-card" href="https://wa.me/917070728989?text=Hi%20NYOTLY%2C%20please%20help%20me%20choose%20an%20invitation%20design." data-wa target="_blank" rel="noopener"><b>Ask us on WhatsApp</b><span>Tell us about your celebration and we will help you choose.</span><i aria-hidden="true">→</i></a>
 </section>
 </main>
 <site-footer></site-footer>

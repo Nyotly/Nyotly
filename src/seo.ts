@@ -10,7 +10,7 @@ const CATEGORY_OF: Record<string, string> = { wedding: 'wedding', birthday: 'bir
 export const esc = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ld = (o: unknown) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
-export interface Design { id: string; name: string; occasion: string; category: string; occasionLabel: string; style: string; summary: string; features: string[]; price: number; cover: string; phone: string; url: string; previewUrl: string; buyUrl: string }
+export interface Design { id: string; name: string; occasion: string; category: string; occasionLabel: string; style: string; summary: string; features: string[]; price: number; cover: string; phone: string; url: string; previewUrl: string; buyUrl: string; opening?: string }
 
 /** Published designs of an active product that exist in code, in admin order. */
 export function liveDesigns(c: Catalogue): Design[] {
@@ -19,7 +19,7 @@ export function liveDesigns(c: Catalogue): Design[] {
     const cfg = getTemplate(t.id) as any; if (!cfg) return null;
     const k = cfg.catalogue || {};
     return { id: t.id, name: cfg.name, occasion: cfg.occasion, category: CATEGORY_OF[cfg.occasion] || cfg.occasion, occasionLabel: LABEL[cfg.occasion] || 'Celebration', style: k.style || '',
-      summary: k.summary || '', features: k.features || [], price: k.price || 499, cover: k.cover, phone: `/img/designs/${t.id}-phone`,
+      summary: k.summary || '', features: k.features || [], price: k.price || 499, cover: k.cover, phone: `/img/designs/${t.id}-phone`, opening: k.opening || '',
       url: `${SITE}/invitations/${t.id}`, previewUrl: `/preview/${t.id}`, buyUrl: `/build#new=${t.id}` } as Design;
   }).filter(Boolean) as Design[];
 }
@@ -65,10 +65,11 @@ export function designLD(d: Design) {
 }
 
 /* ───────── design card (Explore grid, occasion pages) ───────── */
-export function cardHTML(d: Design): string {
-  return `<article class="dcard dcard-phone" data-id="${esc(d.id)}"><div class="dcard-img"><a class="dcard-ph" href="${esc(d.previewUrl)}" tabindex="-1" aria-hidden="true"><span class="cm-phone dcard-screen"><img src="${esc(d.phone)}-400.webp" alt="${esc(`${d.name} — ${d.occasionLabel} invitation design`)}" width="400" height="866" loading="lazy" decoding="async"></span></a></div>
-<div class="dcard-body"><h3><a href="/invitations/${esc(d.id)}">${esc(d.name)}</a></h3><p class="dcard-meta">${esc(d.occasionLabel)} · ${esc(d.style)}</p>
-<div class="dcard-actions"><a class="btn btn-outline" href="${esc(d.previewUrl)}">Preview</a><a class="btn btn-wine" href="${esc(d.buyUrl)}">Buy ₹${d.price}</a></div></div></article>`;
+const OPENS: Record<string, string> = { envelope: 'Opens like an envelope', doors: 'Temple doors open', curtain: 'A curtain rises', glitter: 'Glitter reveal', flaps: 'Folded card opens', gatefold: 'Gatefold opens' };
+export function cardHTML(d: Design, i = 0): string {
+  const open = OPENS[d.opening || ''] ? `<p class="lc-open">${OPENS[d.opening || '']}</p>` : '';
+  return `<article class="lc" data-id="${esc(d.id)}" style="--i:${i % 2}"><div class="lc-card"><div class="lc-face"><span class="lc-frame dcard-screen lc-screen"><img src="${esc(d.phone)}-400.webp" alt="${esc(`${d.name} — ${d.occasionLabel} invitation design`)}" width="400" height="866" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"></span><a class="lc-pv" href="${esc(d.previewUrl)}" aria-label="Live preview of ${esc(d.name)}"><span aria-hidden="true" class="lc-eye"></span>Live preview</a></div><span class="lc-back" aria-hidden="true"><b>N</b></span></div>
+<div class="lc-body"><h3><a class="lc-link" href="/invitations/${esc(d.id)}">${esc(d.name)}</a></h3><p class="lc-meta">${esc(d.occasionLabel)} · ${esc(d.style)}</p>${open}<p class="lc-row"><b class="lc-price">₹${d.price}</b><span class="lc-go" aria-hidden="true">→</span></p></div></article>`;
 }
 
 /* ───────── occasion landing pages: original content for categories that have live designs ───────── */

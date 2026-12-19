@@ -23,7 +23,7 @@ export function namesPanel(list, opts = {}) {
     const q = `a=${encodeURIComponent(n.a)}&b=${encodeURIComponent(n.b)}`;
     list.forEach((d, i) => {
       const own = cards[i], screen = opts.screenFor ? opts.screenFor(d) : own.screen; if (!screen) return;
-      const pv = opts.screenFor ? screen.closest('.dcard')?.querySelector('.dcard-actions a') : own.card.querySelector('.nm-try');
+      const pv = opts.screenFor ? (screen.closest('.dcard')?.querySelector('.dcard-actions a') || screen.closest('.lc')?.querySelector('a.lc-pv')) : own.card.querySelector('.nm-try');
       if (pv) pv.href = `${d.previewUrl}?${q}`;
       let frame = screen.querySelector('iframe');
       if (!frame) {   // first keystroke: swap the picture for the real invitation, already showing the names
