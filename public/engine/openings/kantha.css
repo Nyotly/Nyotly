@@ -41,6 +41,12 @@
   background:rgba(255,251,244,.8);color:var(--kt-ink);border:1px solid rgba(47,62,115,.3)}
 .kt-ctrl:focus-visible{outline:2px solid var(--kt-madder);outline-offset:2px}
 
+/* fallback when the line has no measurable length: the stitches fade in over the same time */
+.env.kt.kt-fade .kt-med>g[mask]{opacity:0}
+.env.kt.kt-fade.s-stitch .kt-med>g[mask]{opacity:1;transition:opacity var(--stitch,2800ms) ease}
+.env.kt.kt-fade.s-sewn .kt-med>g[mask]{opacity:1}
+.env.kt.kt-fade .kt-needle{display:none}
+
 /* stages */
 .env.kt.s-press{cursor:default}
 .env.kt.s-press :is(.kt-prompt,.kt-over){opacity:0}

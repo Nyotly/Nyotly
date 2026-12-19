@@ -13,7 +13,7 @@ body[data-theme="patrika-wedding-001"]{background:var(--indigo)}
 /* the brocade behind the pages (seen on wide screens and as a page turns) */
 [data-theme="patrika-wedding-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1.02rem;line-height:1.65;
   background:radial-gradient(120% 80% at 50% 30%,rgba(255,255,255,.06),transparent 60%),radial-gradient(140% 100% at 50% 50%,transparent 50%,rgba(0,0,0,.4)),var(--cloth),var(--indigo)}
-[data-theme="patrika-wedding-001"] .demo-badge{background:rgba(20,29,59,.85);color:var(--paper);font-family:var(--ui-font);box-shadow:0 0 0 1px rgba(244,236,220,.3)}
+[data-theme="patrika-wedding-001"] .demo-badge{background:rgba(78,12,22,.85);color:var(--paper);font-family:var(--ui-font);box-shadow:0 0 0 1px rgba(244,236,220,.3)}
 [data-theme="patrika-wedding-001"] .inv a:not([class]){color:var(--madder)}
 [data-theme="patrika-wedding-001"] :is(.cover-arch,.orn){display:none}
 [data-theme="patrika-wedding-001"] :is(.invite-blessing,.blessing,[lang="hi"]){font-family:"Tiro Devanagari Hindi",serif}
@@ -32,7 +32,7 @@ body[data-theme="patrika-wedding-001"]{background:var(--indigo)}
 [data-theme="patrika-wedding-001"] .bk-paper>.sec{background:none;padding-top:clamp(24px,6vw,40px);padding-bottom:clamp(24px,6vw,40px)}
 
 /* the nav: on the brocade, ivory */
-[data-theme="patrika-wedding-001"] .bk-nav{color:var(--paper);background:linear-gradient(180deg,rgba(20,29,59,.55),var(--indigo-deep));box-shadow:0 -1px 0 rgba(244,236,220,.12)}
+[data-theme="patrika-wedding-001"] .bk-nav{color:var(--paper);background:linear-gradient(180deg,rgba(94,15,27,.94),var(--indigo-deep));box-shadow:0 -1px 0 rgba(244,236,220,.12)}
 [data-theme="patrika-wedding-001"] .bk-btn{background:rgba(244,236,220,.12);color:var(--paper);font-family:var(--display)}
 [data-theme="patrika-wedding-001"] .bk-count{font-family:var(--ui-font);letter-spacing:.18em}
 
@@ -48,7 +48,7 @@ body[data-theme="patrika-wedding-001"]{background:var(--indigo)}
 [data-theme="patrika-wedding-001"] .sec-cover{padding-top:24px;padding-bottom:24px;min-height:auto;background:none}
 [data-theme="patrika-wedding-001"] .sec-cover .cover-inner{padding:8px clamp(18px,6vw,36px);max-width:460px}
 [data-theme="patrika-wedding-001"] .cover-content{gap:6px}
-[data-theme="patrika-wedding-001"] .cover-content::before{content:"";order:-1;display:block;width:min(46vw,190px);aspect-ratio:240/260;margin:0 auto 8px;
+[data-theme="patrika-wedding-001"] .cover-content::before{content:"";order:-1;display:block;width:min(36vw,150px);aspect-ratio:240/260;margin:0 auto 8px;
   background:url(/engine/templates/patrika-wedding-001/assets/kalash.svg) center/contain no-repeat}
 [data-theme="patrika-wedding-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.74rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--madder)}
 [data-theme="patrika-wedding-001"] .cover-names{font-family:var(--display);font-weight:400;font-size:clamp(2.9rem,13vw,4.6rem);line-height:.98;letter-spacing:-.02em;color:var(--indigo);text-wrap:balance;text-align:center}
@@ -67,7 +67,7 @@ body[data-theme="patrika-wedding-001"]{background:var(--indigo)}
 
 /* ── the invitation, a card tucked into the book ── */
 [data-theme="patrika-wedding-001"] .invite-card{max-width:420px;padding:clamp(34px,9vw,48px) clamp(22px,7vw,36px);color:var(--ink);border-radius:2px;
-  background:#FFFAF0;box-shadow:0 0 0 1px rgba(31,45,90,.15),0 0 0 7px #FFFAF0,0 0 0 8px rgba(180,67,47,.55),0 18px 30px -20px rgba(20,29,59,.5)}
+  background:#FFFAF0;box-shadow:0 0 0 1px rgba(110,40,36,.15),0 0 0 7px #FFFAF0,0 0 0 8px rgba(180,67,47,.55),0 18px 30px -20px rgba(78,12,22,.5)}
 [data-theme="patrika-wedding-001"] .invite-blessing{font-size:1.1rem;color:var(--madder)}
 [data-theme="patrika-wedding-001"] .invite-greeting{font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--ink-soft)}
 [data-theme="patrika-wedding-001"] .invite-hosts{font-weight:700}
@@ -77,30 +77,30 @@ body[data-theme="patrika-wedding-001"]{background:var(--indigo)}
 [data-theme="patrika-wedding-001"] .invite-msg{font-size:.98rem;color:var(--ink-soft)}
 
 /* ── tiles: countdown, the celebrations, the venue, good to know ── */
-[data-theme="patrika-wedding-001"] :is(.cd-cell,.evs,.vn-card,.info-item){background:#FFFAF0;box-shadow:0 0 0 1px rgba(31,45,90,.16),0 10px 20px -16px rgba(20,29,59,.45);border-radius:4px}
+[data-theme="patrika-wedding-001"] :is(.cd-cell,.evs,.vn-card,.info-item){background:#FFFAF0;box-shadow:0 0 0 1px rgba(110,40,36,.16),0 10px 20px -16px rgba(78,12,22,.45);border-radius:4px}
 [data-theme="patrika-wedding-001"] .cd-grid{gap:clamp(6px,2vw,12px)}
 [data-theme="patrika-wedding-001"] .cd-cell{padding:16px 4px 12px;border-top:3px solid var(--madder)}
 [data-theme="patrika-wedding-001"] .cd-cell b{font-family:var(--display);font-weight:400;font-size:clamp(2rem,9vw,2.6rem);line-height:1;color:var(--indigo)}
 [data-theme="patrika-wedding-001"] .cd-cell span{margin-top:4px;font-size:.64rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--madder)}
 [data-theme="patrika-wedding-001"] .cd-done{font-family:var(--display);font-size:1.5rem}
 
-[data-theme="patrika-wedding-001"] .evs{--tone:var(--madder);--tone-ink:var(--ink);--tone-soft:rgba(31,45,90,.06);color:var(--ink)}
+[data-theme="patrika-wedding-001"] .evs{--tone:var(--madder);--tone-ink:var(--ink);--tone-soft:rgba(110,40,36,.06);color:var(--ink)}
 [data-theme="patrika-wedding-001"] .evs-classic{border-top:3px solid var(--indigo)}
 [data-theme="patrika-wedding-001"] .evs-body{padding:24px 20px 20px}
 [data-theme="patrika-wedding-001"] .evs-when{color:var(--madder);letter-spacing:.22em}
 [data-theme="patrika-wedding-001"] .evs-name{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,7.4vw,2.1rem);color:var(--indigo)}
 [data-theme="patrika-wedding-001"] .evs-time{color:var(--madder);font-weight:700}
 [data-theme="patrika-wedding-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
-[data-theme="patrika-wedding-001"] .evs-dress{background:rgba(31,45,90,.07);color:var(--indigo)}
+[data-theme="patrika-wedding-001"] .evs-dress{background:rgba(110,40,36,.07);color:var(--indigo)}
 [data-theme="patrika-wedding-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--indigo)}
 /* on a page, the day's three parts sit close */
 [data-theme="patrika-wedding-001"] .evs-list{gap:12px}
 
-[data-theme="patrika-wedding-001"] .vn-map-box{border-radius:4px;box-shadow:0 0 0 1px rgba(31,45,90,.2)}
+[data-theme="patrika-wedding-001"] .vn-map-box{border-radius:4px;box-shadow:0 0 0 1px rgba(110,40,36,.2)}
 [data-theme="patrika-wedding-001"] .vn-label{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--madder)}
 [data-theme="patrika-wedding-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-weight:400;font-size:1.7rem;color:var(--indigo)}
 [data-theme="patrika-wedding-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
-[data-theme="patrika-wedding-001"] .vn-tab{background:rgba(31,45,90,.07);color:var(--indigo)}
+[data-theme="patrika-wedding-001"] .vn-tab{background:rgba(110,40,36,.07);color:var(--indigo)}
 [data-theme="patrika-wedding-001"] .vn-tab[aria-selected="true"]{background:var(--indigo);color:var(--paper)}
 
 [data-theme="patrika-wedding-001"] .info-intro{color:var(--ink-soft)}
@@ -109,20 +109,20 @@ body[data-theme="patrika-wedding-001"]{background:var(--indigo)}
 [data-theme="patrika-wedding-001"] .info-item b{font-family:var(--ui-font);font-weight:700;font-size:.98rem;color:var(--indigo)}
 [data-theme="patrika-wedding-001"] .info-item>span:not(.info-ico){font-size:.92rem;line-height:1.5;color:var(--ink-soft)}
 
-[data-theme="patrika-wedding-001"] .btn{background:var(--indigo);color:var(--paper);font-family:var(--ui-font);font-weight:700;letter-spacing:.02em;box-shadow:0 10px 20px -14px rgba(20,29,59,.7)}
-[data-theme="patrika-wedding-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--indigo);box-shadow:inset 0 0 0 1px rgba(31,45,90,.5)}
+[data-theme="patrika-wedding-001"] .btn{background:var(--indigo);color:var(--paper);font-family:var(--ui-font);font-weight:700;letter-spacing:.02em;box-shadow:0 10px 20px -14px rgba(78,12,22,.7)}
+[data-theme="patrika-wedding-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--indigo);box-shadow:inset 0 0 0 1px rgba(110,40,36,.5)}
 
 /* ── RSVP: a gold kairi to press; the form on card ── */
 [data-theme="patrika-wedding-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
 [data-theme="patrika-wedding-001"] .rsvp-seal{width:132px;height:132px;border-radius:50%;
-  background:url(/engine/templates/patrika-wedding-001/assets/kairi.svg) center/62% no-repeat,#FFFAF0;box-shadow:0 0 0 1px rgba(31,45,90,.25),0 0 0 6px #FFFAF0,0 0 0 7px rgba(31,45,90,.3),0 14px 24px -14px rgba(20,29,59,.6)}
+  background:url(/engine/templates/patrika-wedding-001/assets/kairi.svg) center/62% no-repeat,#FFFAF0;box-shadow:0 0 0 1px rgba(110,40,36,.25),0 0 0 6px #FFFAF0,0 0 0 7px rgba(110,40,36,.3),0 14px 24px -14px rgba(78,12,22,.6)}
 [data-theme="patrika-wedding-001"] .rsvp-seal span{font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--paper);background:var(--indigo);padding:2px 10px;border-radius:999px}
 [data-theme="patrika-wedding-001"] .rsvp-hint{font-family:var(--display);font-style:italic;color:var(--ink-soft)}
-[data-theme="patrika-wedding-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FFFAF0;border-radius:4px;box-shadow:0 0 0 1px rgba(31,45,90,.18),0 18px 30px -20px rgba(20,29,59,.5)}
+[data-theme="patrika-wedding-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FFFAF0;border-radius:4px;box-shadow:0 0 0 1px rgba(110,40,36,.18),0 18px 30px -20px rgba(78,12,22,.5)}
 [data-theme="patrika-wedding-001"] .rsvp-form :is(label,legend){color:var(--ink)}
-[data-theme="patrika-wedding-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(31,45,90,.3)}
+[data-theme="patrika-wedding-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(110,40,36,.3)}
 [data-theme="patrika-wedding-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--madder);outline-offset:1px}
-[data-theme="patrika-wedding-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(31,45,90,.22);color:var(--ink)}
+[data-theme="patrika-wedding-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(110,40,36,.22);color:var(--ink)}
 [data-theme="patrika-wedding-001"] .opt input{accent-color:var(--indigo)}
 [data-theme="patrika-wedding-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-weight:400;font-size:1.9rem;color:var(--indigo)}
 [data-theme="patrika-wedding-001"] .btn-text{color:var(--indigo)}
@@ -134,10 +134,10 @@ body[data-theme="patrika-wedding-001"]{background:var(--indigo)}
 [data-theme="patrika-wedding-001"] .closing-msg{color:var(--ink-soft);max-width:30ch}
 [data-theme="patrika-wedding-001"] .closing-sig{font-family:var(--display);font-style:italic;font-size:1.5rem;color:var(--madder)}
 [data-theme="patrika-wedding-001"] .closing-mono{font-family:var(--display);color:var(--madder)}
-[data-theme="patrika-wedding-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--indigo);box-shadow:inset 0 0 0 1px rgba(31,45,90,.5)}
+[data-theme="patrika-wedding-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--indigo);box-shadow:inset 0 0 0 1px rgba(110,40,36,.5)}
 [data-theme="patrika-wedding-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
 
-body[data-theme="patrika-wedding-001"] .music-ctl{background:rgba(20,29,59,.9);color:var(--paper);box-shadow:0 10px 26px -12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(244,236,220,.25)}
+body[data-theme="patrika-wedding-001"] .music-ctl{background:rgba(78,12,22,.9);color:var(--paper);box-shadow:0 10px 26px -12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(244,236,220,.25)}
 body[data-theme="patrika-wedding-001"] .music-btn{color:var(--paper)}
 body[data-theme="patrika-wedding-001"] .music-eq i{background:var(--mustard)}
 
