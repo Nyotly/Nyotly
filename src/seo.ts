@@ -162,6 +162,13 @@ ${COMMON('New Year’s Eve')}
 };
 
 /* ───────── llms.txt (a plain-language summary for AI tools; the pages remain the source of truth) ───────── */
+/** "₹499" or "₹499–₹999", from the live catalogue (prices are set in the admin). */
+function priceText(ds: { price: number }[]): string {
+  const p = ds.map(d => d.price).filter(n => Number.isFinite(n) && n > 0);
+  if (!p.length) return '₹499';
+  const lo = Math.min(...p), hi = Math.max(...p);
+  return lo === hi ? `₹${lo}` : `₹${lo}–₹${hi}`;
+}
 export function llmsTxt(c: Catalogue): string {
   const ds = liveDesigns(c);
   return `# NYOTLY
@@ -171,10 +178,11 @@ export function llmsTxt(c: Catalogue): string {
 > NYOTLY (nyotly.com) makes interactive digital invitation websites for Indian celebrations. Each invitation is a personal web page shared as one link (for example on WhatsApp), with an animated opening, event schedule, venue maps, countdown, photo gallery, music that plays only when a guest taps, and RSVP.
 
 ## Facts
-- Product: Interactive Invitation Website. Price: ₹${ds[0]?.price || 499} per invitation (INR, inclusive of applicable taxes). Creating, editing and previewing are free; payment is needed only to publish.
+- Product: Interactive Invitation Website. Price: ${priceText(ds)} per invitation (INR, inclusive of applicable taxes; see ${SITE}/pricing). Creating, editing and previewing are free; payment is needed only to publish.
 - Occasions with live designs: ${[...new Set(ds.map(d => d.occasionLabel))].join(', ')}.
-- How it works: choose a design → a guided builder asks for names, dates, functions and venues step by step → preview → publish and share one link. Owners can keep editing after publishing; no account is needed (a private editing link is used).
-- After purchase: a published invitation link for guests and a private link for the owner to edit and see RSVP responses.
+- How it works: choose a design → a guided builder asks for names, dates, functions and venues step by step → preview → publish and share one link. Owners can keep editing after publishing; changes go live when they press Save. Guests are not notified of edits.
+- After purchase: a published invitation link for guests, a private editing link, and My Invitations (${SITE}/my-invitations), a dashboard opened with the mobile number used at checkout and the Order ID (no password, no OTP, no account).
+- Invitation management (details: ${SITE}/manage-digital-invitations): a guest list (add, paste from Excel or Google Sheets, CSV import/export); a personal link per guest or family that greets them by name and shows only their functions; RSVP with yes/no/maybe, party size, optional per-function replies, meal preferences and up to 8 custom questions; visits counted separately from link previews and bots, with unique visitors estimated; WhatsApp click-to-chat messages that the owner sends (nothing is sent automatically); QR or code check-in per function on the event day; helpers with roles; wishes and guest photos approved by the owner; a payment receipt (not a GST tax invoice).
 - Name: NYOTLY comes from न्योता (nyota), the Hindi word for an invitation — a call to come and share in a celebration.
 - Founders: Amit Jha and Janaki Jha.
 - Support: support@nyotly.com · WhatsApp +91 93074 49339.
@@ -186,6 +194,7 @@ ${ds.map(d => `- [${d.name}](${d.url}): ${d.occasionLabel}, ${d.style}. ${d.summ
 ## Pages
 - [All designs](${SITE}/invitations)
 ${[...new Set(ds.map(d => d.category))].filter(k => OCCASION_CONTENT[k]).map(k => `- [${OCCASION_CONTENT[k].h1}](${SITE}/occasions/${k})`).join('\n')}
+- [Invitation & guest management](${SITE}/manage-digital-invitations): personal guest links, RSVPs per function, guest list, engagement, event-day check-in and the My Invitations dashboard
 - [Pricing](${SITE}/pricing)
 - [How it works & FAQs](${SITE}/help)
 - [About NYOTLY](${SITE}/about): the story behind the name (न्योता, nyota — an invitation) and the founders, Amit Jha and Janaki Jha

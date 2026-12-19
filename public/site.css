@@ -1555,6 +1555,20 @@ html:not([data-pointer="fine"]) .ex-foil{animation:mHolo 7s ease-in-out infinite
   .an-txt b{font-size:1.2rem}
 }
 
+/* ── 06b · One invitation, a complete celebration experience (links to /manage-digital-invitations) ── */
+.cx-sec{padding:clamp(48px,7vw,96px) 0;background:var(--paper)}
+.cx{text-align:center}
+.cx-title{font-family:var(--serif);font-weight:400;color:var(--burg);font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.08;max-width:18ch;margin:0 auto}
+.cx-sub{color:var(--muted);max-width:50ch;margin:14px auto 0;font-size:1.02rem}
+.cx-pillars{display:grid;gap:14px;margin:clamp(24px,4vw,40px) 0;text-align:left}
+.cx-pillars li{padding:20px;border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--shadow);min-width:0}
+.cx-pillars h3{font-family:var(--serif);font-weight:400;font-size:1.45rem;color:var(--burg);line-height:1.15;margin:12px 0 6px}
+.cx-pillars p{color:var(--muted);font-size:.95rem}
+.cx-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blush);color:var(--burg)}
+.cx-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cx-cta{white-space:normal;text-align:center}
+@media (min-width:760px){.cx-pillars{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 /* ── 08 · The Letter Desk (FAQ) ── */
 .fq-sec{padding:clamp(60px,8vw,110px) 0;background:var(--ivory)}
 .fq-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:start}
