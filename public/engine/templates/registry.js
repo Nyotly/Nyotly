@@ -10,6 +10,7 @@ import diyaAarti from './diya-aarti-puja-001/config.js';
 import moonCradle from './moon-cradle-baby-001/config.js';
 import royalMirror from './royal-mirror-garden-wedding-001/config.js';
 import heirloom from './heirloom-wedding-001/config.js';
+import aangan from './aangan-kolam-puja-001/config.js';   // design studio batch 1 (preview only until the owner says "Make it live")
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -34,7 +35,8 @@ export const templates = {
   [diyaAarti.id]: withEngineFeatures(diyaAarti),
   [moonCradle.id]: withEngineFeatures(moonCradle),
   [royalMirror.id]: withEngineFeatures(royalMirror),
-  [heirloom.id]: withEngineFeatures(heirloom)
+  [heirloom.id]: withEngineFeatures(heirloom),
+  [aangan.id]: withEngineFeatures(aangan)
 };
 
 export function getTemplate(id) {
