@@ -11,6 +11,8 @@ import moonCradle from './moon-cradle-baby-001/config.js';
 import royalMirror from './royal-mirror-garden-wedding-001/config.js';
 import heirloom from './heirloom-wedding-001/config.js';
 import aangan from './aangan-kolam-puja-001/config.js';   // design studio batch 1 (preview only until the owner says "Make it live")
+import safar from './safar-birthday-001/config.js';     // design studio batch 2
+import neel from './neel-housewarming-001/config.js';   // design studio batch 3, the first book design
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -36,7 +38,9 @@ export const templates = {
   [moonCradle.id]: withEngineFeatures(moonCradle),
   [royalMirror.id]: withEngineFeatures(royalMirror),
   [heirloom.id]: withEngineFeatures(heirloom),
-  [aangan.id]: withEngineFeatures(aangan)
+  [aangan.id]: withEngineFeatures(aangan),
+  [safar.id]: withEngineFeatures(safar),
+  [neel.id]: withEngineFeatures(neel)
 };
 
 export function getTemplate(id) {
