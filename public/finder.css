@@ -175,3 +175,12 @@
 .kd-next #fd-seal-s{font:700 .6rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 @media (min-width:900px){.fd-dial.kd{max-width:520px}.kd .kd-opts{grid-template-columns:repeat(3,minmax(0,1fr))}.kd-chart{width:300px}}
 @media (prefers-reduced-motion:reduce){.kd-lines path{animation:none;stroke-dashoffset:0}.kd-wait,.kd-mark{animation:none}}
+/* Next: clear burgundy pill; on phones it stays in view above the bottom bar */
+.kd-next{position:relative;z-index:5;min-width:min(78vw,300px);justify-content:center;align-items:center;padding:16px 28px;font-size:1.02rem;color:#FFF6E6;
+  background:linear-gradient(180deg,#8D233D,#650D25);box-shadow:inset 0 0 0 1.5px #E4C98E,0 14px 26px -10px rgba(101,13,37,.75);transition:transform .2s var(--ease)}
+.kd-next #fd-seal-s{color:#E4C98E;opacity:1}
+.kd-next::after{content:"→";font-size:1.1rem;color:#E4C98E}
+.kd-next:hover{transform:translateY(-2px)}.kd-next:active{transform:scale(.97)}
+.kd-next:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.kd-next{margin-top:4px}
+@media (max-width:899px){.kd-chart{width:min(62vw,250px)!important}.kd .kd-opts{padding-bottom:6px}}
