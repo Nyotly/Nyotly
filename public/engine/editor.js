@@ -6,6 +6,7 @@ import { getTemplate } from './templates/registry.js';
 import { validateContent, newId } from './schema.js';
 import { renderInvitation, defaultImageResolver, h, namesText } from './render.js';
 import { stepsFor, pathsOf } from './builder/steps.js';
+import { journey, ticket, updateTicket, petals, markFilled } from './builder/delight.js';
 import { rsvpSection } from './rsvp.js';
 import { dressHeirloomCover } from './openings/heirloom.js';
 import { resolveTrack, trackFiles } from './music/library.js';
@@ -607,6 +608,7 @@ async function renderLive() {
 
 const stepErrors = st => { const ps = pathsOf(st); return (S.validation?.errors || []).filter(e => ps.some(p => e.path === p || e.path.startsWith(p.endsWith('.') ? p : p + '.'))); };
 function goStep(i, focus = true) {
+  S.dir = i < S.step ? 'back' : 'next';
   S.step = Math.max(0, Math.min(S.steps.length - 1, i)); S.showAllErrors = false; S.touched = new Set();
   store.set(`nyotly-step-${S.slug}`, S.steps[S.step].id);
   if (!S.isNew) history.replaceState(null, '', `#t=${token}&s=${S.steps[S.step].id}`);
@@ -642,12 +644,14 @@ function reviewStep() {
 }
 function renderStep() {
   const st = S.steps[S.step], n = S.steps.length;
-  S.progress.replaceChildren(h('p', { class: 'bd-count', text: `Step ${S.step + 1} of ${n}` }), h('h1', { tabindex: '-1', text: st.title }),
+  S.progress.replaceChildren(journey(S.steps, S.step, i => goStep(i), !S.isNew), h('p', { class: 'bd-count', text: `Step ${S.step + 1} of ${n}` }), h('h1', { tabindex: '-1', class: 'bd-title' }, ...st.title.split(' ').map((w, k) => h('span', { style: `--w:${k}`, text: w }))),
     h('span', { class: 'bd-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${((S.step + 1) / n) * 100}%` })));
+  S.panel.dataset.dir = S.dir || 'next'; S.panel.classList.remove('is-enter'); void S.panel.offsetWidth; S.panel.classList.add('is-enter');
   S.panel.replaceChildren(...[st.help ? h('p', { class: 'bd-help', text: st.help }) : null, ...(st.review ? reviewStep() : st.items.flatMap(it => [stepItem(it)].flat()))].filter(Boolean));
   S.back.textContent = S.step === 0 ? 'Exit' : 'Back';
   S.next.textContent = st.review ? (S.paid ? 'Publish changes' : 'Save invitation') : 'Next';
   S.next.classList.toggle('is-final', !!st.review);
+  markFilled(S.panel); updateTicket(S.ticket, S.draft, S.config);
   refreshErrors();
 }
 async function finish() {
@@ -680,6 +684,9 @@ function builderMain(d) {
   S.statusEl = h('span', { class: 'bd-save is-saved', role: 'status', 'aria-live': 'polite', text: d.draft ? 'Draft restored' : 'Saved' });
   S.progress = h('div', { class: 'bd-progress' });
   S.panel = h('div', { class: 'bd-form ed-panel', tabindex: '-1' });
+  S.ticket = ticket(S.config, () => { flushDraft(); openPreview(); });
+  S.panel.addEventListener('input', () => { markFilled(S.panel); updateTicket(S.ticket, S.draft, S.config); });
+  S.panel.addEventListener('change', () => { markFilled(S.panel); updateTicket(S.ticket, S.draft, S.config); });
   S.live = h('div', { class: 'bd-live inv-host', 'data-theme': S.config.id, 'aria-label': 'Live preview' });
   S.back = h('button', { type: 'button', class: 'bd-nav-back', onclick: () => S.step === 0 ? (S.isNew && history.length > 1 ? history.back() : (location.href = S.isNew ? '/invitations' : '/hub')) : goStep(S.step - 1) });
   S.next = h('button', { type: 'button', class: 'bd-nav-next', onclick: () => {
@@ -688,7 +695,7 @@ function builderMain(d) {
     const errs = stepErrors(st);
     if (errs.length) { S.showAllErrors = true; refreshErrors(); toast(errs.length === 1 ? errs[0].message : `Please complete the ${errs.length} highlighted details.`, 'bad'); S.panel.querySelector('.has-err')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); S.panel.querySelector('.has-err input, .has-err textarea, .has-err select')?.focus({ preventScroll: true }); return; }
     if (S.isNew) return createFromStep1();
-    flushDraft(); goStep(S.step + 1);
+    petals(S.next); flushDraft(); goStep(S.step + 1);
   } });
   const backup = store.get(S.backupKey);
   app.replaceChildren(...[
@@ -701,7 +708,7 @@ function builderMain(d) {
           h('button', { type: 'button', class: 'bd-link', onclick: e => { store.del(S.backupKey); e.target.closest('.bd-banner').remove(); } }, 'Discard'))
       : null,
     h('div', { class: 'bd-layout' },
-      h('main', { class: 'bd-main' }, S.progress, S.panel,
+      h('main', { class: 'bd-main' }, S.ticket, S.progress, S.panel,
         h('p', { class: 'bd-more' }, 'Need more options? ', h('a', { href: `/manage#t=${token}` }, 'Open the full editor'))),
       h('aside', { class: 'bd-side', 'aria-label': 'Live preview' }, h('p', { class: 'bd-side-k', text: 'Live preview' }), h('div', { class: 'bd-phone' }, S.live))),
     h('nav', { class: 'bd-nav', 'aria-label': 'Builder navigation' }, S.back,
