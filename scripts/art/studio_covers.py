@@ -2,7 +2,7 @@
 """Catalogue cover pictures (4:5) for the design studio's designs: each shows the design's closed opening, no names.
 Writes SVG compositions to OUT_DIR; render them to 800x1000 and convert to public/img/designs/<cover>.webp and -400.webp.
 Usage: python3 studio_covers.py <repo> <out_dir>
-The Safar board letters need Barlow Condensed Bold (OFL, Google Fonts) given to the renderer as a font file."""
+The Safar board letters need Barlow Condensed Bold (OFL, Google Fonts), given to the renderer as a font file."""
 import base64, io, os, sys, re
 from PIL import Image
 repo, out = sys.argv[1:3]
@@ -104,4 +104,34 @@ body = (f'<rect width="{W}" height="{H}" fill="#8A1C2B"/><rect width="{W}" heigh
         + nest(read(P + 'kalash.svg'), lx + lw * .15, ly + 28, lw * .7, lw * .7 * 260 / 240) +
         f'<rect x="{lx + 40}" y="{ly + lh - 64}" width="{lw - 80}" height="16" fill="url(#zr)"/>')
 open(os.path.join(out, 'patrika-wedding.svg'), 'w').write(wrap(defs, body))
+# Pothi: the palm-leaf pothi tied with its red cord, lying on a red puja cloth, a lotus above it
+P = 'pothi-path-puja-001/assets/'
+weave = ''.join(f'<rect x="0" y="{y}" width="{W}" height="1" fill="#000" fill-opacity=".08"/>' for y in range(0, H, 3))
+defs = vign('#2A0503', .6) + '<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFBE78" stop-opacity=".22"/><stop offset="1" stop-color="#FFBE78" stop-opacity="0"/></radialGradient>'
+bw = 720; bx = (W - bw) / 2; by = 420; k = bw / 1000   # the bundle in its own 1000 x 400 units
+U = lambda x, y: (bx + x * k, by + y * k)
+cord = ''
+for x0 in (262, 700):
+    for i in range(3):
+        x = x0 + i * 17
+        a, b = U(x, 14), U(x + 10, 396); c1, c2 = U(x + 3, 120), U(x + 6, 280)
+        for col, wdt in (('#6E3F0A', 13 * k), ('#E8A33A', 9 * k)):
+            cord += f'<path d="M{a[0]:.1f} {a[1]:.1f}C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {b[0]:.1f} {b[1]:.1f}" fill="none" stroke="{col}" stroke-width="{wdt:.1f}" stroke-linecap="round"/>'
+for d in (((734, 210), (760, 250), (770, 320), (752, 420)), ((734, 210), (716, 262), (700, 330), (712, 430))):
+    P0, P1, P2, P3 = [U(*q) for q in d]
+    for col, wdt, da in (('#6E3F0A', 13 * k, ''), ('#E8A33A', 9 * k, ''), ('#C0281C', 9 * k, f' stroke-dasharray="{5 * k:.1f} {8 * k:.1f}"')):
+        cord += f'<path d="M{P0[0]:.1f} {P0[1]:.1f}C{P1[0]:.1f} {P1[1]:.1f} {P2[0]:.1f} {P2[1]:.1f} {P3[0]:.1f} {P3[1]:.1f}" fill="none" stroke="{col}" stroke-width="{wdt:.1f}"{da}/>'
+    tx, ty = P3
+    cord += f'<rect x="{tx - 8 * k:.1f}" y="{ty - 6 * k:.1f}" width="{16 * k:.1f}" height="{12 * k:.1f}" rx="2" fill="#E8C77A"/><path d="M{tx - 9 * k:.1f} {ty + 4 * k:.1f}L{tx - 13 * k:.1f} {ty + 44 * k:.1f}L{tx + 13 * k:.1f} {ty + 44 * k:.1f}L{tx + 9 * k:.1f} {ty + 4 * k:.1f}Z" fill="#C0281C"/>'
+kx, ky = U(734, 210)
+cord += f'<ellipse cx="{kx:.1f}" cy="{ky:.1f}" rx="{22 * k:.1f}" ry="{17 * k:.1f}" fill="#C0281C" stroke="#6E3F0A" stroke-width="3"/>'
+lv = ''.join(f'<rect x="{bx + 12 * k:.1f}" y="{by + 288 * k + i * 3.2 * k:.1f}" width="{976 * k:.1f}" height="1" fill="#5A3C14" fill-opacity=".3"/>' for i in range(24))
+body = (f'<rect width="{W}" height="{H}" fill="#7E1E16"/>{weave}<rect width="{W}" height="{H}" fill="url(#glow)"/><rect width="{W}" height="{H}" fill="url(#vg)"/>'
+        + nest(read(P + 'lotus.svg'), W / 2 - 75, 190, 150, 150) +
+        f'<path d="M260 380H540" stroke="#E8C77A" stroke-opacity=".5" stroke-width="2"/>' +
+        f'<rect x="{bx}" y="{by + 352 * k:.1f}" width="{bw}" height="{40 * k:.1f}" rx="8" fill="#432713"/>'
+        f'<rect x="{bx + 12 * k:.1f}" y="{by + 288 * k:.1f}" width="{976 * k:.1f}" height="{76 * k:.1f}" rx="5" fill="#DDBE7E"/>{lv}'
+        + nest(read(P + 'board.svg'), bx, by + 20 * k, bw, 300 * k) + cord +
+        f'<path d="M250 760H550" stroke="#E8C77A" stroke-opacity=".55" stroke-width="2"/><path d="M290 770H510" stroke="#E8C77A" stroke-opacity=".35" stroke-width="1.5"/>')
+open(os.path.join(out, 'pothi-path.svg'), 'w').write(wrap(defs, body))
 print('ok')

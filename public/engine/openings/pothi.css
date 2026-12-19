@@ -1,0 +1,63 @@
+/* NYOTLY Invitation Engine — "Pothi" opening (openings/pothi.js): a palm-leaf manuscript on a red cloth, untied.
+   A design recolours it with --pt-* on its theme. Only transform, opacity and the cord's dash move. */
+.env.pt{--pt-cloth:#7E1E16;--pt-cloth-d:#4E0F0A;--pt-leaf:#E4C88A;--pt-cord:#E8A33A;--pt-cord-d:#6E3F0A;--pt-stripe:#C0281C;--pt-gold:#E8C77A;--pt-ink:#FBEFD6;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,5vh,40px);padding:72px 16px 110px;cursor:pointer;touch-action:manipulation;
+  background:radial-gradient(90% 60% at 50% 48%,rgba(255,190,120,.16),transparent 70%),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px),
+    radial-gradient(130% 100% at 50% 50%,var(--pt-cloth),var(--pt-cloth-d));
+  transition:opacity .45s ease}
+.pt-kicker{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:opacity .4s ease,transform .6s ease}
+.pt-hi{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(1.3rem,5.4vw,1.8rem);line-height:1.2;color:var(--pt-gold)}
+.pt-kick{font:600 clamp(.7rem,2.8vw,.82rem)/1.3 var(--ui-font,system-ui,sans-serif);letter-spacing:.32em;text-transform:uppercase;color:var(--pt-ink)}
+
+.pt-stage{position:relative;width:min(92vw,680px);perspective:1400px}
+.pt-bundle{position:relative;display:block;width:100%;aspect-ratio:1000/400;margin:0;padding:0;border:0;background:none;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(0 22px 22px rgba(0,0,0,.45));transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .5s ease}
+.pt-bundle:focus-visible{outline:2px solid var(--pt-gold);outline-offset:10px;border-radius:12px}
+.pt-bundle>*{position:absolute;left:0;width:100%}
+/* the bottom board, plain teak, just showing below the leaves */
+.pt-base{top:88%;height:10%;border-radius:0 0 10px 10px;background:linear-gradient(180deg,#5A361D,#38200F)}
+/* the leaves: their edges in fine lines, warm gold, a little darker towards the bottom */
+.pt-leaves{top:72%;height:19%;left:1.2%;width:97.6%;border-radius:6px;
+  background:repeating-linear-gradient(180deg,rgba(90,60,20,.28) 0 1px,transparent 1px 3.2px),linear-gradient(180deg,#EED7A0,#D7B672 70%,#B99350);
+  box-shadow:inset 0 -6px 8px -6px rgba(0,0,0,.35);transition:transform .65s cubic-bezier(.5,0,.2,1),opacity .5s ease}
+.pt-board{top:5%;height:75%;object-fit:fill;transition:transform .7s cubic-bezier(.55,0,.25,1),opacity .55s ease .1s}
+.pt-cord{top:0;height:100%;overflow:visible;pointer-events:none}
+.pt-turn,.pt-end{fill:none;stroke-linecap:round}
+.pt-shade{stroke:var(--pt-cord-d);stroke-width:13}
+.pt-twist{stroke:var(--pt-cord);stroke-width:9}
+.pt-stripe{fill:none;stroke:var(--pt-stripe);stroke-width:9;stroke-dasharray:5 8;stroke-linecap:butt}
+.pt-knotball{fill:var(--pt-stripe);stroke:var(--pt-cord-d);stroke-width:4}
+.pt-knotline{fill:none;stroke:var(--pt-cord-d);stroke-width:2.5;stroke-linecap:round}
+.pt-tcap{fill:var(--pt-gold)}
+.pt-fringe{fill:var(--pt-stripe)}
+.pt-knot{transform-box:view-box;transform-origin:734px 210px;transition:transform .5s cubic-bezier(.5,0,.8,.4),opacity .35s ease .15s}
+
+.pt-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(46px,calc(env(safe-area-inset-bottom) + 34px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(30,8,4,.55);box-shadow:0 0 0 1px rgba(232,199,122,.3);
+  font-family:var(--serif,Georgia,serif);font-size:1.12rem;color:var(--pt-ink);pointer-events:none;transition:opacity .3s ease}
+.pt-pulse{width:8px;height:8px;border-radius:50%;background:var(--pt-gold);animation:ptPulse 2.4s ease-out infinite}
+@keyframes ptPulse{0%{box-shadow:0 0 0 0 rgba(232,199,122,.6)}70%,100%{box-shadow:0 0 0 12px rgba(232,199,122,0)}}
+.pt-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease}
+.pt-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(0,0,0,.28);color:var(--pt-ink);border:1px solid rgba(232,199,122,.4)}
+.pt-ctrl:focus-visible{outline:2px solid var(--pt-gold);outline-offset:2px}
+
+/* stages */
+.env.pt.s-press{cursor:default}
+.env.pt.s-press :is(.pt-prompt,.pt-ctrls){opacity:0}
+.env.pt.s-press .pt-knot{transform:translate(18px,60px) rotate(14deg);opacity:0}
+.env.pt.s-untie .pt-turn{opacity:0}
+.env.pt.s-lift .pt-kicker{opacity:0;transform:translateY(-12px)}
+.env.pt.s-lift .pt-board{transform:translateY(-150%) rotate(-5deg);opacity:0}
+.env.pt.s-lift .pt-base{opacity:0;transition:opacity .4s ease}
+/* the leaves rise to the middle of the screen and grow until they are the page */
+.env.pt.s-rise .pt-leaves{transform:translateY(-190%) scale(1.05,3.2)}
+.env.pt.s-rise .pt-bundle{transform:scale(3.4);opacity:0;transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .55s ease .25s}
+.env.pt.s-fade{opacity:0;transition:opacity .5s ease}
+.env.pt.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .pt-pulse{animation:none}
+  .env.pt :is(.pt-bundle,.pt-board,.pt-leaves,.pt-knot,.pt-kicker){transition:none}
+}
