@@ -21,6 +21,18 @@ Disallow: /api/
 Disallow: /lab/
 Allow: /
 
+# AI search and answer engines (each vendor's documented crawler names). Same rules as everyone: public pages yes, internal endpoints no.
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Applebot
+Disallow: /api/
+Disallow: /lab/
+Allow: /
+
 User-agent: *
 Disallow: /api/
 Disallow: /lab/

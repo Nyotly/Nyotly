@@ -38,7 +38,7 @@ body[data-theme="safar-birthday-001"]{background:var(--night)}
 [data-theme="safar-birthday-001"] .cover-content::before{content:"";order:-1;display:block;width:min(78vw,320px);aspect-ratio:360/64;margin:0 auto 14px;
   background:url(/engine/templates/safar-birthday-001/assets/route.svg) center/contain no-repeat}
 [data-theme="safar-birthday-001"] .cover-heading{margin:0;font-family:var(--caps);font-size:.95rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--cream-dim)}
-[data-theme="safar-birthday-001"] .cover-names{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 75;font-size:clamp(4.2rem,24vw,8.5rem);line-height:.84;letter-spacing:-.035em;
+[data-theme="safar-birthday-001"] .cover-names{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 75;font-size:clamp(4.2rem,24vw,8.5rem);line-height:.84;letter-spacing:-.012em;
   text-transform:uppercase;color:var(--cream);text-align:center}
 [data-theme="safar-birthday-001"] .cover-names .amp{font-weight:500;font-size:.4em;color:var(--amber);letter-spacing:0}
 /* the line below the name is a platform sign */

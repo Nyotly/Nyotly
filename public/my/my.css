@@ -179,3 +179,45 @@ dialog.dlg::backdrop{background:rgba(30,20,24,.45)}
   .pass svg{margin:0 auto}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ── thermal printer receipt (dashboard) ── */
+.tp{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 0 4px;min-height:200px}
+.tp-printer{position:relative;z-index:2;width:min(330px,100%);height:50px;border-radius:14px 14px 10px 10px;
+  background:linear-gradient(180deg,#3B1220 0%,#24080F 55%,#14040A 100%);box-shadow:0 14px 22px -12px rgba(20,4,10,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+.tp-brand{position:absolute;left:16px;top:10px;font:700 .58rem var(--sans,system-ui);letter-spacing:.3em;color:#B78A42}
+.tp-led{position:absolute;right:16px;top:12px;width:7px;height:7px;border-radius:50%;background:#3E2A12;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.tp-led.is-on{background:#F6C35A;box-shadow:0 0 8px 2px rgba(246,195,90,.7);animation:tp-blink .35s steps(2) infinite}
+@keyframes tp-blink{50%{opacity:.35}}
+.tp-slot{position:absolute;left:14px;right:14px;bottom:9px;height:6px;border-radius:4px;background:#050103;box-shadow:inset 0 2px 3px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.08)}
+.tp-feed{position:relative;z-index:1;width:min(290px,calc(100% - 40px));margin-top:-13px;overflow:hidden;padding:0 8px 18px}
+.tp-slip{position:relative;background:#FDFCF8;color:#1E1A1B;padding:22px 16px 26px;font:500 .74rem/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  box-shadow:0 10px 18px -12px rgba(30,20,24,.45);
+  background-image:linear-gradient(90deg,rgba(0,0,0,.025),transparent 12%,transparent 88%,rgba(0,0,0,.025));
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 8px repeat-x;
+  mask:linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 8px repeat-x}
+.tp-slip.is-torn{-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/12px 8px repeat-x,linear-gradient(#000,#000) bottom/100% calc(100% - 8px) no-repeat;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/12px 8px repeat-x,linear-gradient(#000,#000) bottom/100% calc(100% - 8px) no-repeat}
+.tp-head{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tp-head img{width:112px;height:auto;filter:grayscale(1) contrast(1.4)}
+.tp-head small{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
+.tp-rule{margin:9px 0;border-top:1.5px dashed rgba(30,26,27,.45)}
+.tp-l{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.tp-l span:last-child{text-align:right;overflow-wrap:anywhere}
+.tp-strong{font-weight:800}
+.tp-total{font-weight:800;font-size:.95rem}
+.tp-sub{margin:1px 0;font-size:.66rem;color:#4A4245}
+.tp-c{text-align:center}
+.tp-thanks{text-align:center;font-weight:800;letter-spacing:.12em;margin:4px 0 8px}
+.tp-thanks span{letter-spacing:0}
+.tp-bars{display:flex;justify-content:center;align-items:stretch;gap:2px;height:38px;margin:4px 0 2px}
+.tp-bars i{display:block;background:#1E1A1B}
+.tp-stamp{position:absolute;right:12px;top:70px;padding:4px 10px 3px;border:2.5px solid rgba(141,35,61,.85);border-radius:6px;color:rgba(141,35,61,.9);text-align:center;
+  transform:rotate(-12deg) scale(2.2);opacity:0;mix-blend-mode:multiply;outline:1px dashed rgba(141,35,61,.5);outline-offset:2px}
+.tp-stamp b{display:block;font:900 1.15rem/1 var(--sans,system-ui);letter-spacing:.14em}
+.tp-stamp small{display:block;font:700 .54rem/1.3 var(--sans,system-ui);letter-spacing:.06em}
+.tp-stamp.is-test{border-color:rgba(90,90,90,.8);color:rgba(90,90,90,.9);outline-color:rgba(90,90,90,.4)}
+.tp-stamp.is-on{opacity:1;transform:rotate(-12deg) scale(1);transition:transform .28s cubic-bezier(.6,0,.9,.6),opacity .1s}
+.tp-note{margin-top:22px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.tp-note b{font-family:var(--serif);font-weight:400;font-size:1.3rem}
+.tp-note span{color:var(--muted);font-size:.85rem}
+.tp-acts{margin-top:12px;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){.tp-stamp.is-on{transition:none}.tp-led.is-on{animation:none}}

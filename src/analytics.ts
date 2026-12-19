@@ -7,7 +7,7 @@
 interface Env { SUPABASE_URL: string; SUPABASE_SECRET_KEY: string; RATE_SALT: string }
 
 const BROWSER_EVENTS = new Set(['page_view', 'page_leave', 'search', 'design_preview', 'favourite', 'create_click', 'design_select',
-  'personalise_start', 'builder_preview', 'checkout_start', 'web_vitals']);
+  'personalise_start', 'builder_preview', 'checkout_start', 'web_vitals', 'article_scroll', 'article_cta']);
 const BOT_RE = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp\/|headless|lighthouse|pagespeed|gtmetrix|python|curl|wget|httpclient|axios|node-fetch|go-http|java\/|monitor|uptime/i;
 const ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const SES_RE = /^[0-9a-f]{16,32}$/;
@@ -83,6 +83,9 @@ export async function collect(req: Request, env: Env, ctx: ExecutionContext): Pr
     if (e.e === 'favourite') data.on = e.on === true;
     if (e.e === 'create_click') { const w = str(e.w, 60); if (w) data.w = w; }
     if (e.e === 'checkout_start' && Number.isFinite(e.price)) data.price = Math.max(0, Math.min(100000, Math.round(e.price)));
+    if (e.e === 'article_scroll' || e.e === 'article_cta') { if (typeof e.a === 'string' && SLUGISH.test(e.a)) data.a = e.a; }
+    if (e.e === 'article_scroll' && [25, 50, 75, 100].includes(e.dp)) data.dp = e.dp;
+    if (e.e === 'article_cta' && typeof e.to === 'string' && /^\/[a-z0-9/-]{0,59}$/.test(e.to)) data.to = e.to;
     if (e.e === 'web_vitals') for (const k of ['lcp', 'cls', 'inp']) if (Number.isFinite(e[k]) && e[k] >= 0 && e[k] < 60000) data[k] = Math.round(e[k] * (k === 'cls' ? 1000 : 1)) / (k === 'cls' ? 1000 : 1);
     rows.push({
       at: new Date(Math.min(Date.now(), Number.isFinite(e.t) && e.t > Date.now() - 86400000 ? e.t : Date.now())).toISOString(),

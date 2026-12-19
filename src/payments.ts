@@ -136,12 +136,14 @@ export async function verifyCheckout(env: PayEnv, req: Request, inv: Inv, onPaid
   if (!sameHex(await hmacHex(env.RAZORPAY_KEY_SECRET!, `${orderId}|${paymentId}`), sig)) return err(400, 'Payment could not be verified.', { code: 'bad_signature' });
   const order = await orderBy(env, `provider_order_id=eq.${orderId}&invitation_id=eq.${inv.id}`);
   if (!order) return err(404, 'Payment not found for this invitation.');
-  if (order.status === 'paid') return json({ ok: true, mode: order.mode, published: order.mode === 'live', orderRef: order.ref });
+  // what the buyer's receipt shows — only after the payment is verified as captured (never before)
+  const paidBody = () => ({ ok: true, mode: order.mode, published: order.mode === 'live', orderRef: order.ref, receipt: { amountPaise: order.amount_paise, currency: order.currency, paymentId } });
+  if (order.status === 'paid') return json(paidBody());
   const state = await confirmWithRazorpay(env, order, paymentId);
   if (state === 'captured') {
     const m = await markPaid(env, order, paymentId, onPaid);
     if (!m.ok) return err(500, 'Your payment was received. We are finishing up — please refresh in a minute.', { code: 'record_failed' });
-    return json({ ok: true, mode: order.mode, published: order.mode === 'live', orderRef: order.ref });
+    return json(paidBody());
   }
   if (state === 'pending') return json({ ok: false, pending: true, error: 'Your payment is still being confirmed by your bank. This page will update when it completes.' }, 202);
   if (state === 'failed') return err(402, 'The payment did not go through. No money was taken — please try again.', { code: 'failed' });

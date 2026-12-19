@@ -9,6 +9,7 @@ import { createCheckout, verifyCheckout, razorpayWebhook, paymentsOn, payMode } 
 import { apiMy, type H, sessionFrom, access, can, publicSettings, normOrderRef, normMobile, mobileHash } from './platform';
 import { guestFromToken, guestPayload, logRequest, submitRsvp, beacon, postWish, postPhoto, memories, memoryPhoto } from './guestside';
 import { GUIDES, guideBySlug, guideUrl, guideHTML, guidesIndexHTML, guideLD } from './guides';
+import { getJournal, blogHome, categoryPage, authorPage, articlePage, feedXml, journalUrls, supersededGuides, type PageOut } from './journal';
 import { liveDesigns, designMeta, designHTML, designLD, cardHTML, OCCASION_CONTENT, llmsTxt, graph, ORG, WEBSITE, breadcrumbs, esc, SITE } from './seo';
 
 export interface Env {
@@ -601,7 +602,7 @@ async function designPage(env: Env, req: Request, ctx: ExecutionContext, id: str
 }
 
 /* /guides and /guides/<slug> — approved articles (src/guides.ts), server-rendered for search and AI tools */
-async function guidesPage(env: Env, req: Request, slug: string | null): Promise<Response> {
+async function guidesPage(env: Env, req: Request, slug: string | null, ctx: ExecutionContext): Promise<Response> {
   const g = slug ? guideBySlug(slug) : null;
   if (slug && !g) { const nf = await withPartials(env, req, await servePage(env, req, '404')); return new Response(nf.body, { status: 404, headers: nf.headers }); }
   const page = await withPartials(env, req, await servePage(env, req, 'guide'));
@@ -611,11 +612,46 @@ async function guidesPage(env: Env, req: Request, slug: string | null): Promise<
   const data = g ? graph(guideLD(g), breadcrumbs(crumbs))
     : graph({ '@type': 'CollectionPage', '@id': `${SITE}/guides#page`, name: m.title, description: m.description, url: m.canonical, inLanguage: 'en-IN', isPartOf: { '@id': `${SITE}/#website` },
         hasPart: GUIDES.map(x => ({ '@type': 'Article', '@id': `${guideUrl(x)}#article`, headline: x.h1, url: guideUrl(x) })) }, breadcrumbs(crumbs));
+  // guides replaced by a published Journal article link straight to the article (no redirect hop)
+  const gone = await getJournal(env, ctx).then(supersededGuides).catch(() => new Map<string, string>());
+  let html = g ? guideHTML(g) : guidesIndexHTML();
+  for (const [from, to] of gone) html = html.split(`href="${from}"`).join(`href="${to}"`);
   const out = dedupeCanonical(metaRewriter(m)
-    .on('#guide', { element(e) { e.setInnerContent(g ? guideHTML(g) : guidesIndexHTML(), { html: true }); } })
+    .on('#guide', { element(e) { e.setInnerContent(html, { html: true }); } })
     .on('head', { element(e) { e.append(data, { html: true }); } })
     .transform(page));
   const r = new Response(out.body, out); r.headers.set('Cache-Control', 'public, max-age=300'); return r;
+}
+
+/* /blog — the NYOTLY Journal (src/journal.ts). Published articles only; server-rendered for people, search engines and AI tools. */
+async function journalPage(env: Env, req: Request, ctx: ExecutionContext, lang: string, rest: string[]): Promise<Response> {
+  const url = new URL(req.url);
+  const j = await getJournal(env, ctx);
+  const moved = j.redirects[url.pathname]; if (moved) return Response.redirect(`${url.origin}${moved}`, 301);
+  if (lang === 'en' && rest.length === 1 && rest[0] === 'feed.xml') return new Response(feedXml(j), { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=600' } });
+  let out: PageOut | null = null;
+  if (lang === 'en' && !rest.length) out = blogHome(j);
+  else if (lang === 'en' && rest[0] === 'category' && rest[1] && rest.length === 2) {
+    const pg = url.searchParams.get('page'); const n = pg ? Number(pg) : 1;
+    if (pg && (!Number.isInteger(n) || n < 2)) { url.searchParams.delete('page'); return Response.redirect(url.toString(), 301); }
+    out = categoryPage(j, rest[1].toLowerCase(), n);
+  }
+  else if (lang === 'en' && rest[0] === 'author' && rest[1] && rest.length === 2) out = authorPage(j, rest[1].toLowerCase());
+  else if (rest.length === 1) {
+    const p = j.posts.find(x => x.lang === lang && x.slug === rest[0].toLowerCase());
+    if (p) out = articlePage(j, p, env.SUPABASE_SECRET_KEY ? liveDesigns(await getCatalogue(env, ctx)) : []);
+  }
+  if (!out) { const nf = await withPartials(env, req, await servePage(env, req, '404')); return new Response(nf.body, { status: 404, headers: nf.headers }); }
+  const o = out;
+  const page = await withPartials(env, req, await servePage(env, req, 'journal'));
+  const res = dedupeCanonical(metaRewriter(o)
+    .on('#journal', { element(e) { e.setInnerContent(o.html, { html: true }); } })
+    .on('meta[property="og:type"]', { element(e) { if (o.head?.includes('og:type')) e.remove(); } })
+    .on('head', { element(e) { e.append(o.ld + (o.head || '') + (o.robots ? `<meta name="robots" content="${escAttr(o.robots)}">` : ''), { html: true }); } })
+    .transform(page));
+  const r = new Response(res.body, res); r.headers.set('Cache-Control', 'public, max-age=300');
+  if (lang !== 'en') r.headers.set('Content-Language', lang);
+  return r;
 }
 
 async function invitationsPage(env: Env, req: Request, ctx: ExecutionContext): Promise<Response> {
@@ -716,17 +752,36 @@ export default {
         const c = await getCatalogue(env, ctx);
         if (!pid || !c.products.some(p => p.id === pid && p.status === 'active')) { url.searchParams.delete('format'); return Response.redirect(url.toString(), 301); }
       }
-      if (parts[0] === 'guides' && parts.length <= 2) return await guidesPage(env, req, parts[1] ? parts[1].toLowerCase() : null);
+      if (parts[0] === 'guides' && parts.length === 2 && env.SUPABASE_SECRET_KEY) {        // a guide replaced by a published Journal article moves there
+        const to = supersededGuides(await getJournal(env, ctx)).get(`/guides/${parts[1].toLowerCase()}`); if (to) return Response.redirect(`${url.origin}${to}`, 301);
+      }
+      if (parts[0] === 'guides' && parts.length <= 2) return await guidesPage(env, req, parts[1] ? parts[1].toLowerCase() : null, ctx);
+      if (parts[0] === 'blog' && parts.length <= 3 && env.SUPABASE_SECRET_KEY) return await journalPage(env, req, ctx, 'en', parts.slice(1));
+      if (parts[1] === 'blog' && parts.length === 3 && /^(hi|mai|mr|bn|gu|ta|te|pa)$/.test(parts[0]) && env.SUPABASE_SECRET_KEY) return await journalPage(env, req, ctx, parts[0], parts.slice(2));
       if (parts[0] === 'invitations' && parts[1] && parts.length === 2) return await designPage(env, req, ctx, parts[1].toLowerCase());
       if (parts[0] === 'invitations' && parts.length === 1 && env.SUPABASE_SECRET_KEY) return await invitationsPage(env, req, ctx);
-      if (url.pathname === '/llms.txt' && env.SUPABASE_SECRET_KEY) return withHeaders(new Response(llmsTxt(await getCatalogue(env, ctx)), { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' } }));
+      if (url.pathname === '/llms.txt' && env.SUPABASE_SECRET_KEY) {
+        const [cat, jr] = await Promise.all([getCatalogue(env, ctx), getJournal(env, ctx).catch(() => null)]);
+        let txt = llmsTxt(cat) + `- [NYOTLY Journal](${SITE}/blog): articles on invitation wording, etiquette, RSVPs and Indian celebrations\n`;
+        if (jr?.posts.length) txt += `\n## Journal articles\n${jr.posts.filter(p => p.lang === 'en').slice(0, 40).map(p => `- [${p.title}](${SITE}/blog/${p.slug})${p.dek ? `: ${p.dek}` : ''}`).join('\n')}\n`;
+        return withHeaders(new Response(txt, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' } }));
+      }
       // /create/<occasion> is the same Studio page (the script reads the path); kept out of search, /create itself is indexable
       if (parts[0] === 'create' && parts.length === 2 && /^[a-z-]{2,30}$/.test(parts[1])) return withHeaders(await withPartials(env, req, await servePage(env, req, 'create')), { 'X-Robots-Tag': 'noindex, follow' });
       if (['build', 'manage', 'hub', 'my-invites'].includes(parts[0] || '') && parts.length === 1) return withHeaders(await withPartials(env, req, await env.ASSETS.fetch(req)), { 'X-Robots-Tag': 'noindex, nofollow', ...(parts[0] === 'build' || parts[0] === 'manage' ? PAYABLE : {}) });
       if (parts[0] === 'partials') return err(404, 'Not found');
       if (parts[0] === 'occasions' && env.SUPABASE_SECRET_KEY) return await occasionsPage(env, req, ctx, parts.slice(1));
       if (parts[0] === 'admin' && parts.length === 1) return withHeaders(await servePage(env, req, 'admin'), { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' });
-      if (url.pathname === '/sitemap.xml' && env.SUPABASE_SECRET_KEY) return withHeaders(new Response(sitemapXml(await getCatalogue(env, ctx)), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } }));
+      if (url.pathname === '/sitemap.xml' && env.SUPABASE_SECRET_KEY) {
+        const [cat, jr] = await Promise.all([getCatalogue(env, ctx), getJournal(env, ctx).catch(() => null)]);
+        let xml = sitemapXml(cat);
+        if (jr) {
+          const gone = supersededGuides(jr);
+          for (const old of gone.keys()) xml = xml.replace(`  <url><loc>${SITE}${old}</loc></url>\n`, '');
+          xml = xml.replace('</urlset>', journalUrls(jr).map(u => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`).join('\n') + '\n</urlset>');
+        }
+        return withHeaders(new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } }));
+      }
     } catch (e) {
       console.error('request failed', (e as Error).message); // never log tokens, bodies or personal data
       return err(500, 'Something went wrong. Please try again.');

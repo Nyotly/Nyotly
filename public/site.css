@@ -3403,3 +3403,5 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 @keyframes rl-ember{50%{box-shadow:0 0 0 5px rgba(232,100,30,.18);transform:scale(1.2)}}
 @media (min-width:900px){.lb-rails{grid-template-columns:repeat(auto-fit,minmax(380px,1fr));column-gap:40px}}
 @media (prefers-reduced-motion:reduce){.rl-new .rl-card,.rl-ribbon,.rl-num{transition:none;transform:none;opacity:1}.rl-hot i{animation:none}}
+
+.mf-grid li.mf-wide{grid-column:1/-1}

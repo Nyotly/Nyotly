@@ -149,7 +149,7 @@ body[data-theme="neel-housewarming-001"] .music-eq i{background:var(--mustard)}
 }
 @media (min-width:900px) and (min-aspect-ratio:1/1){
   body[data-theme="neel-housewarming-001"] .inv.inv-book .sec{max-width:560px;padding-left:40px;padding-right:40px}
-  body[data-theme="neel-housewarming-001"] .inv.inv-book .sec-cover{min-height:0;width:auto}
+  body[data-theme="neel-housewarming-001"] .inv.inv-book .sec-cover{min-height:0}
   body[data-theme="neel-housewarming-001"] .inv.inv-book .evs-list{display:grid;gap:12px}
   body[data-theme="neel-housewarming-001"] .inv.inv-book .evs-list>.evs{max-width:none}
 }
