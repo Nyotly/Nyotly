@@ -595,7 +595,7 @@ async function designPage(env: Env, req: Request, ctx: ExecutionContext, id: str
 }
 
 /* /guides and /guides/<slug> — approved articles (src/guides.ts), server-rendered for search and AI tools */
-async function guidesPage(env: Env, req: Request, slug: string | null): Promise<Response> {
+async function guidesPage(env: Env, req: Request, slug: string | null, ctx: ExecutionContext): Promise<Response> {
   const g = slug ? guideBySlug(slug) : null;
   if (slug && !g) { const nf = await withPartials(env, req, await servePage(env, req, '404')); return new Response(nf.body, { status: 404, headers: nf.headers }); }
   const page = await withPartials(env, req, await servePage(env, req, 'guide'));
@@ -605,8 +605,12 @@ async function guidesPage(env: Env, req: Request, slug: string | null): Promise<
   const data = g ? graph(guideLD(g), breadcrumbs(crumbs))
     : graph({ '@type': 'CollectionPage', '@id': `${SITE}/guides#page`, name: m.title, description: m.description, url: m.canonical, inLanguage: 'en-IN', isPartOf: { '@id': `${SITE}/#website` },
         hasPart: GUIDES.map(x => ({ '@type': 'Article', '@id': `${guideUrl(x)}#article`, headline: x.h1, url: guideUrl(x) })) }, breadcrumbs(crumbs));
+  // guides replaced by a published Journal article link straight to the article (no redirect hop)
+  const gone = await getJournal(env, ctx).then(supersededGuides).catch(() => new Map<string, string>());
+  let html = g ? guideHTML(g) : guidesIndexHTML();
+  for (const [from, to] of gone) html = html.split(`href="${from}"`).join(`href="${to}"`);
   const out = dedupeCanonical(metaRewriter(m)
-    .on('#guide', { element(e) { e.setInnerContent(g ? guideHTML(g) : guidesIndexHTML(), { html: true }); } })
+    .on('#guide', { element(e) { e.setInnerContent(html, { html: true }); } })
     .on('head', { element(e) { e.append(data, { html: true }); } })
     .transform(page));
   const r = new Response(out.body, out); r.headers.set('Cache-Control', 'public, max-age=300'); return r;
@@ -744,7 +748,7 @@ export default {
       if (parts[0] === 'guides' && parts.length === 2 && env.SUPABASE_SECRET_KEY) {        // a guide replaced by a published Journal article moves there
         const to = supersededGuides(await getJournal(env, ctx)).get(`/guides/${parts[1].toLowerCase()}`); if (to) return Response.redirect(`${url.origin}${to}`, 301);
       }
-      if (parts[0] === 'guides' && parts.length <= 2) return await guidesPage(env, req, parts[1] ? parts[1].toLowerCase() : null);
+      if (parts[0] === 'guides' && parts.length <= 2) return await guidesPage(env, req, parts[1] ? parts[1].toLowerCase() : null, ctx);
       if (parts[0] === 'blog' && parts.length <= 3 && env.SUPABASE_SECRET_KEY) return await journalPage(env, req, ctx, 'en', parts.slice(1));
       if (parts[1] === 'blog' && parts.length === 3 && /^(hi|mai|mr|bn|gu|ta|te|pa)$/.test(parts[0]) && env.SUPABASE_SECRET_KEY) return await journalPage(env, req, ctx, parts[0], parts.slice(2));
       if (parts[0] === 'invitations' && parts[1] && parts.length === 2) return await designPage(env, req, ctx, parts[1].toLowerCase());

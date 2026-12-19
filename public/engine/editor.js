@@ -646,7 +646,7 @@ function reviewStep() {
 }
 function renderStep() {
   const st = S.steps[S.step], n = S.steps.length;
-  S.progress.replaceChildren(journey(S.steps, S.step, i => goStep(i), !S.isNew), h('p', { class: 'bd-count', text: `Step ${S.step + 1} of ${n}` }), h('h1', { tabindex: '-1', class: 'bd-title' }, ...st.title.split(' ').map((w, k) => h('span', { style: `--w:${k}`, text: w }))),
+  S.progress.replaceChildren(journey(S.steps, S.step, i => goStep(i), !S.isNew), h('p', { class: 'bd-count', text: `Step ${S.step + 1} of ${n}` }), h('h1', { tabindex: '-1', class: 'bd-title', 'aria-label': st.title }, ...st.title.split(' ').map((w, k) => h('span', { style: `--w:${k}`, text: w }))),
     h('span', { class: 'bd-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${((S.step + 1) / n) * 100}%` })));
   S.panel.dataset.dir = S.dir || 'next'; S.panel.classList.remove('is-enter'); void S.panel.offsetWidth; S.panel.classList.add('is-enter');
   S.panel.replaceChildren(...[st.help ? h('p', { class: 'bd-help', text: st.help }) : null, ...(st.review ? reviewStep() : st.items.flatMap(it => [stepItem(it)].flat()))].filter(Boolean));
