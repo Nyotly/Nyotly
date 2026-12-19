@@ -46,33 +46,78 @@ if (hdr && mini) {
 const drawer = document.getElementById('drawer'), menuBtn = document.querySelector('.hdr-menu');
 if (drawer && menuBtn) {
   const here = location.pathname.replace(/\/+$/, '') || '/';
-  drawer.querySelectorAll('.mn-main a, .mn-tiles a, .mn-occ a').forEach(a => { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
-  // draw the rangoli once: 12 petals, an inner ring of 8 leaves and 24 dots
-  const NS = 'http://www.w3.org/2000/svg', svg = drawer.querySelector('.mn-rangoli');
-  if (svg) {
-    const pet = svg.querySelector('.mn-r-petals'), dots = svg.querySelector('.mn-r-dots');
-    const add = (g, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); g.appendChild(e); return e; };
-    for (let i = 0; i < 12; i++) add(pet, 'path', { d: 'M0-42 C14-54 14-70 0-78 C-14-70-14-54 0-42Z', transform: `rotate(${i * 30})`, pathLength: 1, style: `--d:${(i * .04).toFixed(2)}` });
-    for (let i = 0; i < 8; i++) add(pet, 'path', { d: 'M0-16 C7-22 7-32 0-38 C-7-32-7-22 0-16Z', transform: `rotate(${i * 45 + 22.5})`, pathLength: 1, style: `--d:${(.3 + i * .03).toFixed(2)}` });
-    for (let i = 0; i < 24; i++) add(dots, 'circle', { cx: 0, cy: -87, r: 1.8, transform: `rotate(${i * 15})`, style: `--d:${(i * .02).toFixed(2)}` });
-    svg.querySelectorAll('.mn-r-rings circle').forEach((c, i) => { c.setAttribute('pathLength', 1); c.style.setProperty('--d', (i * .08).toFixed(2)); });
-  }
+  drawer.querySelectorAll('.mf-grid a').forEach(a => { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
   const slow = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ── the pankha: five blades, one per occasion ──
+  const OCC = [['wedding', 'Wedding'], ['birthday', 'Birthday'], ['housewarming', 'New home'], ['puja', 'Puja'], ['baby', 'Baby']];
+  const NS = 'http://www.w3.org/2000/svg', svg = drawer.querySelector('.mf-blades');
+  const board = drawer.querySelector('.mf-board'), go = drawer.querySelector('.mf-go');
+  const W = 8, tiles = [];
+  for (let i = 0; i < W; i++) { const t = document.createElement('span'); t.className = 'mf-tile is-blank'; t.textContent = '·'; board.appendChild(t); tiles.push(t); }
+  const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent && parent.appendChild(e); return e; };
+  const P = (r, deg) => { const t = deg * Math.PI / 180; return [(180 + r * Math.sin(t)).toFixed(1), (196 - r * Math.cos(t)).toFixed(1)]; };
+  const defs = el('defs', {}, svg);
+  const g1 = el('linearGradient', { id: 'mf-ivory', x1: 0, y1: 0, x2: 0, y2: 1 }, defs); el('stop', { offset: 0, 'stop-color': '#FFFDF8' }, g1); el('stop', { offset: 1, 'stop-color': '#F4E9D6' }, g1);
+  const g2 = el('linearGradient', { id: 'mf-wine', x1: 0, y1: 0, x2: 0, y2: 1 }, defs); el('stop', { offset: 0, 'stop-color': '#8D233D' }, g2); el('stop', { offset: 1, 'stop-color': '#5A0B20' }, g2);
+  const R0 = 44, R1 = 178, H = 14.2, blades = [];
+  OCC.forEach(([slug, name], i) => {
+    const ang = (i - 2) * 30;
+    const g = el('g', { class: 'mf-blade', role: 'radio', tabindex: i ? -1 : 0, 'aria-label': name, 'aria-checked': 'false', style: `--r:${ang}deg;--i:${i}` }, svg);
+    const lift = el('g', { class: 'mf-lift' }, g);
+    const [ax, ay] = P(R0, -H * .55), [bx, by] = P(R1, -H), [cx, cy] = P(R1, H), [dx, dy] = P(R0, H * .55);
+    el('path', { d: `M${ax} ${ay} L${bx} ${by} A${R1} ${R1} 0 0 1 ${cx} ${cy} L${dx} ${dy} A${R0} ${R0} 0 0 0 ${ax} ${ay}Z` }, lift);
+    const [rx1, ry1] = P(R0 + 6, 0), [rx2, ry2] = P(R1 - 62, 0); el('line', { class: 'mf-rib', x1: rx1, y1: ry1, x2: rx2, y2: ry2 }, lift);
+    const cp = el('clipPath', { id: `mf-c${i}` }, defs); el('circle', { cx: 180, cy: 196 - 140, r: 27 }, cp);
+    const up = el('g', { transform: `rotate(${-ang} 180 56)` }, lift);
+    el('image', { href: `/img/occasions/${slug}-300.webp`, x: 153, y: 196 - 167, width: 54, height: 54, 'clip-path': `url(#mf-c${i})` }, up);
+    el('circle', { class: 'mf-ring', cx: 180, cy: 196 - 140, r: 27.5 }, up);
+    blades.push(g);
+  });
+  const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const spell = (word) => {
+    const w = word.toUpperCase(), pad = Math.floor((W - w.length) / 2);
+    tiles.forEach((t, i) => {
+      const ch = w[i - pad] && w[i - pad] !== ' ' ? w[i - pad] : '';
+      if (!slow) { t.textContent = ch || '·'; t.classList.toggle('is-blank', !ch); return; }
+      let n = 2 + (i % 3);
+      const step = () => {
+        t.animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(-90deg)' }, { transform: 'rotateX(0)' }], { duration: 120, easing: 'linear' });
+        setTimeout(() => {
+          if (n-- > 0) { t.textContent = ABC[(Math.random() * 26) | 0]; t.classList.remove('is-blank'); setTimeout(step, 70); }
+          else { t.textContent = ch || '·'; t.classList.toggle('is-blank', !ch); }
+        }, 60);
+      };
+      setTimeout(step, i * 45);
+    });
+  };
+  const pick = (i, say = true) => {
+    blades.forEach((b, k) => { b.setAttribute('aria-checked', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+    const [slug, name] = OCC[i];
+    go.href = `/occasions/${slug}`; go.querySelector('span').textContent = `See ${name.toLowerCase()} designs`;
+    if (say) spell(name);
+  };
+  let cur = Math.max(0, OCC.findIndex(([s]) => here === `/occasions/${s}`));
+  pick(cur, false);
+  blades.forEach((b, i) => {
+    b.addEventListener('click', () => { if (i !== cur) { cur = i; pick(i); } });
+    b.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (d) { e.preventDefault(); cur = (cur + d + OCC.length) % OCC.length; pick(cur); blades[cur].focus(); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go.click(); }
+    });
+  });
   let t;
   const set = open => {
     clearTimeout(t); menuBtn.setAttribute('aria-expanded', String(open));
     if (open) {
-      drawer.hidden = false;
-      const r = menuBtn.getBoundingClientRect(), pw = drawer.querySelector('.mn-panel').offsetWidth;
-      const x = Math.min(pw - 30, Math.max(30, r.left + r.width / 2 - (innerWidth - pw))), y = Math.max(40, Math.min(r.top + r.height / 2, 90));
-      drawer.style.setProperty('--cx', Math.round(x) + 'px');
-      drawer.style.setProperty('--cy', Math.round(y) + 'px');
       drawer.hidden = false; drawer.classList.remove('is-closing'); document.documentElement.style.overflow = 'hidden';
+      tiles.forEach(x => { x.textContent = '·'; x.classList.add('is-blank'); });
       requestAnimationFrame(() => requestAnimationFrame(() => drawer.classList.add('is-open')));
-      drawer.querySelector('.mn-x').focus({ preventScroll: true });
+      setTimeout(() => spell(OCC[cur][1]), slow ? 650 : 0);
+      drawer.querySelector('.mf-x').focus({ preventScroll: true });
     } else {
       drawer.classList.remove('is-open'); drawer.classList.add('is-closing'); document.documentElement.style.overflow = '';
-      t = setTimeout(() => { drawer.hidden = true; drawer.classList.remove('is-closing'); }, slow ? 520 : 0);
+      t = setTimeout(() => { drawer.hidden = true; drawer.classList.remove('is-closing'); }, slow ? 340 : 0);
       menuBtn.focus({ preventScroll: true });
     }
   };
