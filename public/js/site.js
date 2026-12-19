@@ -136,7 +136,7 @@ if (bnKey) document.querySelector(`.bnav [data-bn="${bnKey}"]`)?.setAttribute('a
     addEventListener('resize', () => place(i), { passive: true });
   }
 }
-const navKey = { invitations: 'invitations', design: 'invitations', pricing: 'pricing', hub: 'hub', occasions: 'occasions' }[page];
+const navKey = { invitations: 'invitations', design: 'invitations', pricing: 'pricing', hub: 'hub', occasions: 'occasions', journal: 'journal' }[page];
 if (navKey) document.querySelector(`.hdr-nav [data-nav="${navKey}"]`)?.setAttribute('aria-current', 'page');
 
 /* Favourites badge */

@@ -10,9 +10,9 @@ import diyaAarti from './diya-aarti-puja-001/config.js';
 import moonCradle from './moon-cradle-baby-001/config.js';
 import royalMirror from './royal-mirror-garden-wedding-001/config.js';
 import heirloom from './heirloom-wedding-001/config.js';
-import aangan from './aangan-kolam-puja-001/config.js';   // design studio batch 1 (preview only until the owner says "Make it live")
-import safar from './safar-birthday-001/config.js';     // design studio batch 2
-import neel from './neel-housewarming-001/config.js';   // design studio batch 3, the first book design
+import aangan from './aangan-kolam-puja-001/config.js';   // design studio batch 1 — live since 19 Dec 2026 (owner: "make it live")
+import safar from './safar-birthday-001/config.js';     // design studio batch 2 — live since 19 Dec 2026
+import neel from './neel-housewarming-001/config.js';   // design studio batch 3, the first book design — live since 19 Dec 2026
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
