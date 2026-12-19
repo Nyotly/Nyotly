@@ -1,0 +1,155 @@
+/* Neel (neel-housewarming-001): a little book bound in indigo cloth printed by hand with wooden blocks. Each page is
+   cream paper with a madder-red printed border along its head and foot, a shadow at the spine and its own number.
+   Type: Fraunces, soft and a little wonky (names, headings) · Karla (text) · Tiro Devanagari Hindi.
+   The book structure (pages turned sideways) is engine/book.css; this file only dresses it. */
+[data-theme="neel-housewarming-001"]{
+  --indigo:#1F2D5A; --indigo-deep:#141D3B; --paper:#F4ECDC; --paper-2:#EFE4CF; --madder:#B4432F; --mustard:#D8A23E; --ink:#1B2546; --ink-soft:#4A5272;
+  --display:"Fraunces","Tiro Devanagari Hindi",Georgia,serif; --serif:var(--display); --ui-font:"Karla","Noto Sans Devanagari",system-ui,sans-serif;
+  --page-bg:var(--paper); --card-bg:#FBF6EA; --gold:var(--madder);
+  --kb-cloth:var(--indigo); --kb-paper:var(--paper); --kb-ink:var(--indigo); --kb-accent:var(--madder);
+  --cloth:url(/engine/templates/neel-housewarming-001/assets/cloth.svg) 0 0/120px 120px;
+}
+body[data-theme="neel-housewarming-001"]{background:var(--indigo)}
+/* the cloth behind the pages (seen on wide screens and as a page turns) */
+[data-theme="neel-housewarming-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1.02rem;line-height:1.65;
+  background:radial-gradient(120% 80% at 50% 30%,rgba(255,255,255,.06),transparent 60%),radial-gradient(140% 100% at 50% 50%,transparent 50%,rgba(0,0,0,.4)),var(--cloth),var(--indigo)}
+[data-theme="neel-housewarming-001"] .demo-badge{background:rgba(20,29,59,.85);color:var(--paper);font-family:var(--ui-font);box-shadow:0 0 0 1px rgba(244,236,220,.3)}
+[data-theme="neel-housewarming-001"] .inv a:not([class]){color:var(--madder)}
+[data-theme="neel-housewarming-001"] :is(.cover-arch,.orn){display:none}
+[data-theme="neel-housewarming-001"] :is(.invite-blessing,.blessing,[lang="hi"]){font-family:"Tiro Devanagari Hindi",serif}
+
+/* ── the page: cream paper, printed borders at head and foot, a shadow in the gutter, a folio ── */
+[data-theme="neel-housewarming-001"] .bk-track{counter-reset:pg}
+[data-theme="neel-housewarming-001"] .bk-page{counter-increment:pg}
+[data-theme="neel-housewarming-001"] .bk-paper{position:relative;padding:44px 0 52px;
+  background:
+    url(/engine/templates/neel-housewarming-001/assets/band.svg) 0 14px/48px 15px repeat-x,
+    url(/engine/templates/neel-housewarming-001/assets/band.svg) 0 calc(100% - 14px)/48px 15px repeat-x,
+    linear-gradient(90deg,rgba(27,37,70,.16),rgba(27,37,70,.04) 18px,transparent 42px),
+    radial-gradient(120% 70% at 60% 40%,#F8F1E3,var(--paper) 60%,var(--paper-2))}
+[data-theme="neel-housewarming-001"] .bk-paper::after{content:counter(pg);position:absolute;left:0;right:0;bottom:30px;text-align:center;
+  font:italic 400 .9rem/1 var(--display);color:var(--ink-soft)}
+[data-theme="neel-housewarming-001"] .bk-paper>.sec{background:none;padding-top:clamp(24px,6vw,40px);padding-bottom:clamp(24px,6vw,40px)}
+
+/* the nav: on the cloth, cream */
+[data-theme="neel-housewarming-001"] .bk-nav{color:var(--paper);background:linear-gradient(180deg,rgba(20,29,59,.55),var(--indigo-deep));box-shadow:0 -1px 0 rgba(244,236,220,.12)}
+[data-theme="neel-housewarming-001"] .bk-btn{background:rgba(244,236,220,.12);color:var(--paper);font-family:var(--display)}
+[data-theme="neel-housewarming-001"] .bk-count{font-family:var(--ui-font);letter-spacing:.18em}
+
+/* ── type ── */
+[data-theme="neel-housewarming-001"] .sec{max-width:640px;margin:0 auto}
+[data-theme="neel-housewarming-001"] .eyebrow{margin:0 0 6px;font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--madder)}
+[data-theme="neel-housewarming-001"] .sec-title{font-family:var(--display);font-weight:500;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 96;font-size:clamp(2.2rem,9vw,3.3rem);line-height:1.04;letter-spacing:-.01em;color:var(--indigo);text-wrap:balance}
+[data-theme="neel-housewarming-001"] h3{font-family:var(--display);font-weight:500;font-variation-settings:"SOFT" 100,"opsz" 48;color:var(--indigo)}
+/* section heads: a single printed rosette */
+[data-theme="neel-housewarming-001"] .sec-head::after{content:"";display:block;width:30px;height:30px;margin:14px auto 0;background:url(/engine/templates/neel-housewarming-001/assets/rosette.svg) center/contain no-repeat}
+
+/* ── page 1, the cover: the stamped house, the names below it ── */
+[data-theme="neel-housewarming-001"] .sec-cover{padding-top:24px;padding-bottom:24px;min-height:auto;background:none}
+[data-theme="neel-housewarming-001"] .sec-cover .cover-inner{padding:8px clamp(18px,6vw,36px);max-width:460px}
+[data-theme="neel-housewarming-001"] .cover-content{gap:6px}
+[data-theme="neel-housewarming-001"] .cover-content::before{content:"";order:-1;display:block;width:min(46vw,190px);aspect-ratio:240/220;margin:0 auto 8px;
+  background:url(/engine/templates/neel-housewarming-001/assets/house.svg) center/contain no-repeat}
+[data-theme="neel-housewarming-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.74rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--madder)}
+[data-theme="neel-housewarming-001"] .cover-names{font-family:var(--display);font-weight:500;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;font-size:clamp(2.9rem,13vw,4.6rem);line-height:.98;letter-spacing:-.02em;color:var(--indigo);text-wrap:balance;text-align:center}
+[data-theme="neel-housewarming-001"] .cover-names .amp{font-style:italic;font-weight:400;color:var(--madder);font-size:.62em}
+[data-theme="neel-housewarming-001"] .cover-sub{margin:4px 0 0;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(1.3rem,5.6vw,1.7rem);color:var(--madder)}
+[data-theme="neel-housewarming-001"] .cover-sub::after{content:"";display:block;width:min(150px,44vw);height:15px;margin:14px auto 4px;background:url(/engine/templates/neel-housewarming-001/assets/band.svg) 0 0/48px 15px repeat-x}
+[data-theme="neel-housewarming-001"] .cover-msg{margin:4px auto;max-width:30ch;font-size:1rem;line-height:1.6;color:var(--ink-soft)}
+[data-theme="neel-housewarming-001"] .cover-date{margin:6px 0 0;font-family:var(--display);font-weight:500;font-size:clamp(1.4rem,6vw,1.8rem);line-height:1.15;color:var(--indigo)}
+[data-theme="neel-housewarming-001"] :is(.cover-time,.cover-city){font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+[data-theme="neel-housewarming-001"] .sec-cover .cal-links{color:var(--madder)}
+[data-theme="neel-housewarming-001"] .sec-cover .cal-links :is(a,button){color:inherit}
+/* the cue to turn, not to scroll */
+[data-theme="neel-housewarming-001"] .scroll-cue{position:static;transform:none;margin:18px auto 0;font-family:var(--display);font-style:italic;color:var(--ink-soft);font-size:0}
+[data-theme="neel-housewarming-001"] .scroll-cue::before{content:"Turn the page →";font-size:1.02rem}
+[data-theme="neel-housewarming-001"] .scroll-cue i{display:none}
+
+/* ── the invitation, a card tucked into the book ── */
+[data-theme="neel-housewarming-001"] .invite-card{max-width:420px;padding:clamp(34px,9vw,48px) clamp(22px,7vw,36px);color:var(--ink);border-radius:2px;
+  background:#FBF6EA;box-shadow:0 0 0 1px rgba(31,45,90,.15),0 0 0 7px #FBF6EA,0 0 0 8px rgba(180,67,47,.55),0 18px 30px -20px rgba(20,29,59,.5)}
+[data-theme="neel-housewarming-001"] .invite-blessing{font-size:1.1rem;color:var(--madder)}
+[data-theme="neel-housewarming-001"] .invite-greeting{font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--ink-soft)}
+[data-theme="neel-housewarming-001"] .invite-hosts{font-weight:700}
+[data-theme="neel-housewarming-001"] .invite-names{font-family:var(--display);font-weight:500;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:clamp(2.1rem,9.4vw,2.8rem);line-height:1.02;color:var(--indigo);text-align:center}
+[data-theme="neel-housewarming-001"] .invite-names .amp{font-style:italic;color:var(--madder);font-size:.62em;margin:0 .2em}
+[data-theme="neel-housewarming-001"] .invite-names::after{content:"";display:block;width:24px;height:24px;margin:12px auto 0;background:url(/engine/templates/neel-housewarming-001/assets/rosette.svg) center/contain no-repeat}
+[data-theme="neel-housewarming-001"] .invite-msg{font-size:.98rem;color:var(--ink-soft)}
+
+/* ── printed tiles: countdown, the day, the address, good to know ── */
+[data-theme="neel-housewarming-001"] :is(.cd-cell,.evs,.vn-card,.info-item){background:#FBF6EA;box-shadow:0 0 0 1px rgba(31,45,90,.16),0 10px 20px -16px rgba(20,29,59,.45);border-radius:4px}
+[data-theme="neel-housewarming-001"] .cd-grid{gap:clamp(6px,2vw,12px)}
+[data-theme="neel-housewarming-001"] .cd-cell{padding:16px 4px 12px;border-top:3px solid var(--madder)}
+[data-theme="neel-housewarming-001"] .cd-cell b{font-family:var(--display);font-weight:500;font-variation-settings:"SOFT" 100;font-size:clamp(2rem,9vw,2.6rem);line-height:1;color:var(--indigo)}
+[data-theme="neel-housewarming-001"] .cd-cell span{margin-top:4px;font-size:.64rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--madder)}
+[data-theme="neel-housewarming-001"] .cd-done{font-family:var(--display);font-size:1.5rem}
+
+[data-theme="neel-housewarming-001"] .evs{--tone:var(--madder);--tone-ink:var(--ink);--tone-soft:rgba(31,45,90,.06);color:var(--ink)}
+[data-theme="neel-housewarming-001"] .evs-classic{border-top:3px solid var(--indigo)}
+[data-theme="neel-housewarming-001"] .evs-body{padding:24px 20px 20px}
+[data-theme="neel-housewarming-001"] .evs-when{color:var(--madder);letter-spacing:.22em}
+[data-theme="neel-housewarming-001"] .evs-name{font-family:var(--display);font-weight:500;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:clamp(1.7rem,7.4vw,2.1rem);color:var(--indigo)}
+[data-theme="neel-housewarming-001"] .evs-time{color:var(--madder);font-weight:700}
+[data-theme="neel-housewarming-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
+[data-theme="neel-housewarming-001"] .evs-dress{background:rgba(31,45,90,.07);color:var(--indigo)}
+[data-theme="neel-housewarming-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--indigo)}
+/* on a page, the day's three parts sit close */
+[data-theme="neel-housewarming-001"] .evs-list{gap:12px}
+
+[data-theme="neel-housewarming-001"] .vn-map-box{border-radius:4px;box-shadow:0 0 0 1px rgba(31,45,90,.2)}
+[data-theme="neel-housewarming-001"] .vn-label{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--madder)}
+[data-theme="neel-housewarming-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-weight:500;font-size:1.7rem;color:var(--indigo)}
+[data-theme="neel-housewarming-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
+[data-theme="neel-housewarming-001"] .vn-tab{background:rgba(31,45,90,.07);color:var(--indigo)}
+[data-theme="neel-housewarming-001"] .vn-tab[aria-selected="true"]{background:var(--indigo);color:var(--paper)}
+
+[data-theme="neel-housewarming-001"] .info-intro{color:var(--ink-soft)}
+[data-theme="neel-housewarming-001"] .info-item{padding:20px 12px 16px}
+[data-theme="neel-housewarming-001"] .info-ico{color:var(--madder);box-shadow:inset 0 0 0 1px rgba(180,67,47,.5)}
+[data-theme="neel-housewarming-001"] .info-item b{font-family:var(--ui-font);font-weight:700;font-size:.98rem;color:var(--indigo)}
+[data-theme="neel-housewarming-001"] .info-item>span:not(.info-ico){font-size:.92rem;line-height:1.5;color:var(--ink-soft)}
+
+[data-theme="neel-housewarming-001"] .btn{background:var(--indigo);color:var(--paper);font-family:var(--ui-font);font-weight:700;letter-spacing:.02em;box-shadow:0 10px 20px -14px rgba(20,29,59,.7)}
+[data-theme="neel-housewarming-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--indigo);box-shadow:inset 0 0 0 1px rgba(31,45,90,.5)}
+
+/* ── RSVP: a printed rosette to press; the form on card ── */
+[data-theme="neel-housewarming-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
+[data-theme="neel-housewarming-001"] .rsvp-seal{width:132px;height:132px;border-radius:50%;
+  background:url(/engine/templates/neel-housewarming-001/assets/rosette.svg) center/86% no-repeat,#FBF6EA;box-shadow:0 0 0 1px rgba(31,45,90,.25),0 0 0 6px #FBF6EA,0 0 0 7px rgba(31,45,90,.3),0 14px 24px -14px rgba(20,29,59,.6)}
+[data-theme="neel-housewarming-001"] .rsvp-seal span{font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--paper);background:var(--indigo);padding:2px 10px;border-radius:999px}
+[data-theme="neel-housewarming-001"] .rsvp-hint{font-family:var(--display);font-style:italic;color:var(--ink-soft)}
+[data-theme="neel-housewarming-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FBF6EA;border-radius:4px;box-shadow:0 0 0 1px rgba(31,45,90,.18),0 18px 30px -20px rgba(20,29,59,.5)}
+[data-theme="neel-housewarming-001"] .rsvp-form :is(label,legend){color:var(--ink)}
+[data-theme="neel-housewarming-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(31,45,90,.3)}
+[data-theme="neel-housewarming-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--madder);outline-offset:1px}
+[data-theme="neel-housewarming-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(31,45,90,.22);color:var(--ink)}
+[data-theme="neel-housewarming-001"] .opt input{accent-color:var(--indigo)}
+[data-theme="neel-housewarming-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-weight:500;font-size:1.9rem;color:var(--indigo)}
+[data-theme="neel-housewarming-001"] .btn-text{color:var(--indigo)}
+
+/* ── the last page ── */
+[data-theme="neel-housewarming-001"] .sec-closing::before{content:"";display:block;width:min(40vw,150px);aspect-ratio:240/220;margin:0 auto 14px;
+  background:url(/engine/templates/neel-housewarming-001/assets/house.svg) center/contain no-repeat}
+[data-theme="neel-housewarming-001"] .closing-title{font-family:var(--display);font-weight:500;font-variation-settings:"SOFT" 100,"WONK" 1;font-size:clamp(2.3rem,10vw,3.2rem);line-height:1.04;color:var(--indigo);text-wrap:balance}
+[data-theme="neel-housewarming-001"] .closing-msg{color:var(--ink-soft);max-width:30ch}
+[data-theme="neel-housewarming-001"] .closing-sig{font-family:var(--display);font-style:italic;font-size:1.5rem;color:var(--madder)}
+[data-theme="neel-housewarming-001"] .closing-mono{font-family:var(--display);color:var(--madder)}
+[data-theme="neel-housewarming-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--indigo);box-shadow:inset 0 0 0 1px rgba(31,45,90,.5)}
+[data-theme="neel-housewarming-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
+
+body[data-theme="neel-housewarming-001"] .music-ctl{background:rgba(20,29,59,.9);color:var(--paper);box-shadow:0 10px 26px -12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(244,236,220,.25)}
+body[data-theme="neel-housewarming-001"] .music-btn{color:var(--paper)}
+body[data-theme="neel-housewarming-001"] .music-eq i{background:var(--mustard)}
+
+/* ── wide screens: the page stands as a book page on the cloth, with room around it ── */
+@media (min-width:700px){
+  [data-theme="neel-housewarming-001"] .bk-page{padding:28px max(24px,calc((100% - 600px) / 2)) 12px}
+  [data-theme="neel-housewarming-001"] .bk-paper{min-height:calc(100% - 8px);border-radius:2px 6px 6px 2px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.7),6px 0 0 -2px #E9DDC4,10px 0 0 -4px #E3D5B9,14px 0 0 -6px #DCCDAF}
+}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  body[data-theme="neel-housewarming-001"] .inv.inv-book .sec{max-width:560px;padding-left:40px;padding-right:40px}
+  body[data-theme="neel-housewarming-001"] .inv.inv-book .sec-cover{min-height:0}
+  body[data-theme="neel-housewarming-001"] .inv.inv-book .evs-list{display:grid;gap:12px}
+  body[data-theme="neel-housewarming-001"] .inv.inv-book .evs-list>.evs{max-width:none}
+}
