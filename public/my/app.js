@@ -216,13 +216,71 @@ async function showReceipts() {
   const { receipts } = await api(P('/receipts'));
   if (!receipts.length) { dialog('Receipt', h('p', { class: 'my-muted', text: 'No online payment is recorded for this invitation under your mobile number. If our team activated it for you, ask support@nyotly.com for the receipt.' })); return; }
   const r = receipts[0];
-  const view = receiptView(r);
-  const text = `NYOTLY payment receipt\nOrder ID: ${r.orderId}\nPayment ID: ${r.paymentId || '-'}\nAmount: ₹${r.amount}\nPaid: ${fmtFull(r.paidAt)}\nInvitation: ${r.names} (${r.design})\nManage: ${location.origin}/my-invitations`;
-  dialog('Payment receipt', view, h('div', { class: 'row', style: 'margin-top:14px' },
-    h('button', { type: 'button', class: 'btn btn-p', onclick: () => printEl(receiptView(r)) }, 'Download PDF / Print'),
-    h('a', { class: 'btn btn-wa', href: `https://wa.me/?text=${encodeURIComponent(text)}`, target: '_blank', rel: 'noopener' }, 'Send to my WhatsApp'),
-    h('button', { type: 'button', class: 'btn', onclick: () => copy(r.orderId, 'Order ID copied.') }, 'Copy Order ID')),
+  // the Order ID is never put into a link: WhatsApp gets the invitation only, the ID stays on the receipt
+  const text = `My NYOTLY invitation is live: ${location.origin}${r.guestUrl}\nManage it at ${location.origin}/my-invitations`;
+  const tp = thermal(r);
+  dialog('Payment receipt', tp.el, h('div', { class: 'row tp-acts' },
+    h('button', { type: 'button', class: 'btn btn-p', onclick: () => tp.reprint() }, 'Re-print'),
+    h('button', { type: 'button', class: 'btn', onclick: () => tp.tear() }, 'Tear off'),
+    h('button', { type: 'button', class: 'btn', onclick: () => copy(r.orderId, 'Order ID copied.') }, 'Copy Order ID'),
+    h('button', { type: 'button', class: 'btn', onclick: () => printEl(receiptView(r)) }, 'Download PDF / Print'),
+    h('a', { class: 'btn btn-wa', href: `https://wa.me/?text=${encodeURIComponent(text)}`, target: '_blank', rel: 'noopener' }, 'Share invitation')),
     receipts.length > 1 ? h('p', { class: 'my-small', text: `${receipts.length} payments recorded; the latest is shown.` }) : null);
+  tp.print();
+}
+
+/* A thermal printer: the slip feeds out line by line, gets its PAID stamp, and can be torn off and re-printed. */
+function thermal(r) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const line = (k, v, cls) => h('p', { class: 'tp-l' + (cls ? ' ' + cls : '') }, h('span', { text: k }), h('span', { text: v }));
+  const bars = h('div', { class: 'tp-bars', 'aria-hidden': 'true' });
+  let x = 0; for (const ch of String(r.orderId)) { x = (x * 31 + ch.charCodeAt(0)) >>> 0; }
+  for (let i = 0; i < 44; i++) { x = (x * 1103515245 + 12345) >>> 0; bars.append(h('i', { style: `width:${1 + (x % 3)}px` })); }
+  const test = r.mode === 'test';
+  const stamp = h('div', { class: 'tp-stamp' + (test ? ' is-test' : ''), 'aria-hidden': 'true' }, h('b', { text: test ? 'TEST' : 'PAID' }), h('small', { text: test ? 'no money moved' : fmtDate(r.paidAt) }));
+  const slip = h('article', { class: 'tp-slip', 'aria-label': 'Receipt' },
+    h('div', { class: 'tp-head' }, h('img', { src: '/logo-t.webp', alt: 'NYOTLY', width: '120', height: '38' }), h('small', { text: 'Interactive invitation website' })),
+    h('p', { class: 'tp-rule' }),
+    line('ORDER', r.orderId, 'tp-strong'), line('DATE', fmtFull(r.paidAt)), line('PAYMENT', r.paymentId || '—'),
+    r.mobile ? line('MOBILE', r.mobile) : null,
+    h('p', { class: 'tp-rule' }),
+    line(`1 × ${r.design}`, `₹${n(r.amount)}`),
+    r.names ? h('p', { class: 'tp-sub tp-for', text: `For ${r.names}` }) : null,
+    r.eventDate ? h('p', { class: 'tp-sub', text: [fmtDate(r.eventDate), r.venue].filter(Boolean).join(' · ') }) : null,
+    h('p', { class: 'tp-rule' }),
+    line('TOTAL', `₹${n(r.amount)}`, 'tp-total'),
+    h('p', { class: 'tp-sub tp-c', text: 'Inclusive of applicable taxes · verified with Razorpay' }),
+    h('p', { class: 'tp-rule' }),
+    h('p', { class: 'tp-thanks' }, 'THANK YOU', h('span', { lang: 'hi', text: ' · धन्यवाद' })),
+    bars, h('p', { class: 'tp-sub tp-c', text: r.orderId }),
+    h('p', { class: 'tp-sub tp-c', text: 'Payment receipt — not a tax invoice' }),
+    stamp);
+  const feed = h('div', { class: 'tp-feed' }, slip);
+  const note = h('div', { class: 'tp-note', hidden: true }, h('b', { text: 'Receipt torn off' }), h('span', { text: 'Tap Re-print for a fresh copy any time.' }));
+  const led = h('i', { class: 'tp-led' });
+  const el = h('div', { class: 'tp' }, h('div', { class: 'tp-printer', 'aria-hidden': 'true' }, h('span', { class: 'tp-brand', text: 'NYOTLY' }), led, h('span', { class: 'tp-slot' })), feed, note);
+  let busy = false;
+  async function print() {
+    if (busy) return; busy = true;
+    note.hidden = true; slip.hidden = false; stamp.classList.remove('is-on'); slip.getAnimations().forEach(a => a.cancel());
+    const anchor = slip.querySelector('.tp-for') || slip.querySelector('.tp-total'); if (anchor) stamp.style.top = `${anchor.offsetTop - 8}px`;
+    if (still) { stamp.classList.add('is-on'); busy = false; return; }
+    led.classList.add('is-on');
+    const H = slip.offsetHeight, steps = 14, kf = [];
+    // a thermal printer feeds in short bursts, not one smooth slide
+    for (let i = 0; i <= steps; i++) { const y = -H + (H * i) / steps; kf.push({ transform: `translateY(${y}px)`, offset: i / steps }); }
+    await slip.animate(kf, { duration: 1900, easing: 'steps(28, end)', fill: 'both' }).finished.catch(() => {});
+    led.classList.remove('is-on');
+    stamp.classList.add('is-on');
+    busy = false;
+  }
+  async function tear() {
+    if (busy || slip.hidden) return; busy = true;
+    slip.classList.add('is-torn');
+    if (!still) await slip.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(6px,-4px) rotate(-1.5deg)', opacity: 1, offset: .15 }, { transform: 'translate(40px,420px) rotate(14deg)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.5,0,.7,.4)', fill: 'both' }).finished.catch(() => {});
+    slip.hidden = true; slip.classList.remove('is-torn'); note.hidden = false; busy = false;
+  }
+  return { el, print, reprint: print, tear };
 }
 function receiptView(r) {
   return h('div', { class: 'rcpt' },
@@ -617,7 +675,7 @@ async function settings(pane, ws) {
     blocks.push(rsvpSettings(s), tableSettings(s));
   }
   if (can('collaborators')) blocks.push(await collaborators());
-  if (can('payments')) blocks.push(h('div', { class: 'card' }, h('h2', { class: 'my-h3', text: 'Payment receipt' }), h('p', { class: 'my-muted', text: 'Download, print or send your receipt to WhatsApp.' }), h('button', { type: 'button', class: 'btn', onclick: () => showReceipts() }, 'View receipt')));
+  if (can('payments')) blocks.push(h('div', { class: 'card' }, h('h2', { class: 'my-h3', text: 'Payment receipt' }), h('p', { class: 'my-muted', text: 'Re-print, tear off, download or print your receipt.' }), h('button', { type: 'button', class: 'btn', onclick: () => showReceipts() }, 'View receipt')));
   if (can('settings')) blocks.push(await activity());
   blocks.push(h('div', { class: 'card' }, h('h2', { class: 'my-h3', text: 'Privacy & sign-out' }), h('p', { class: 'my-muted', text: 'Guest phone numbers are visible only to you and helpers you allow. We never message your guests ourselves.' }),
     h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: logout }, 'Sign out'), state.list?.role === 'owner' ? h('button', { type: 'button', class: 'btn btn-q', onclick: async () => { if (!confirm('Sign out on every phone and computer?')) return; await send('/logout-all', 'POST').catch(() => {}); state.signedIn = false; route(); } }, 'Sign out on all devices') : null)));
