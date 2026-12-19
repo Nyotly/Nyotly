@@ -263,6 +263,7 @@ function openingPreloads(templateId: string): string {
     if (ok(o.kolam)) imgs.push(`<link rel="preload" as="fetch" href="${o.kolam}" crossorigin="anonymous">`);
     imgs.push('<link rel="preload" as="style" href="/engine/openings/aangan.css">');
   }
+  if (o.type === 'safar') imgs.push('<link rel="preload" as="style" href="/engine/openings/safar.css">');   // the departure board is built in code; only its stylesheet
   const css = c.theme?.stylesheet ? `<link rel="preload" as="style" href="${c.theme.stylesheet}">` : '';
   return css + imgs.join('');
 }

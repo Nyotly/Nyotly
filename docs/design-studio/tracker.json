@@ -35,7 +35,8 @@
       "url": "https://claude.ai/artifact/SBpg7CSpnFN8h3HMbKJ2kf",
       "slug": "cbf748d5-3fac-4376-9e69-493e6ad8f910",
       "builder": "studio-tools/build_preview.py (copy in /mnt/project-files/nyotly-design-studio/tools/)"
-    }
+    },
+    "safar-birthday-001": "https://claude.ai/artifact/P2yxKMfJucETaUQEDNg5ip"
   },
   "designs": [
     {
@@ -216,6 +217,49 @@
         "undo": "revert 3f4bc5b on main"
       },
       "knownIssues": []
+    },
+    {
+      "id": "safar-birthday-001",
+      "name": "Safar",
+      "occasion": "birthday",
+      "status": "Development",
+      "score": 90,
+      "provisional": [
+        "composition",
+        "mobile",
+        "performance"
+      ],
+      "version": 1,
+      "updated": "2026-12-19",
+      "batch": 2,
+      "concept": "Birthday as a journey: a railway split-flap departure board spells out name, age, day, place; invitation as a timetable",
+      "palette": [
+        "#0E1416",
+        "#121A1D",
+        "#F3E9D2",
+        "#FFB02E",
+        "#E5533D",
+        "#F1E4C6"
+      ],
+      "assets": [
+        "route.svg",
+        "clock.svg"
+      ],
+      "animation": "safar opening (JS ticker + WAAPI leaf fall, optional synthesized clicks), lamp BOARDING, board lifts away",
+      "sections": [
+        "cover",
+        "invite",
+        "countdown",
+        "events",
+        "venue",
+        "info",
+        "rsvp",
+        "closing"
+      ],
+      "mobileTest": "jsdom only (no browser for claude.ai previews)",
+      "preview": "https://claude.ai/artifact/P2yxKMfJucETaUQEDNg5ip",
+      "needs": "visual check at 360/390/430/desktop; Amit's look",
+      "knownIssues": []
     }
   ],
   "engineChanges": [
@@ -243,11 +287,10 @@
   ],
   "next": [
     {
-      "batch": 2,
-      "occasion": "birthday",
-      "direction": "Editorial, typographic birthday the studio can make fully itself, with its own opening (not an envelope)",
+      "batch": 3,
+      "occasion": "housewarming",
+      "direction": "Own opening, original art the studio can make itself; different from Green Threshold (door/threshold) and from Aangan's floor",
       "then": [
-        "housewarming",
         "baby",
         "wedding",
         "existing-design v2s"

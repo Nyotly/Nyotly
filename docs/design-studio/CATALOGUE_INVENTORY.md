@@ -13,7 +13,7 @@ Scores are the studio scorecard out of 120 (see `AUDIT_2026-12-19.md`); `p` = pr
 | Occasion | Published | Studio designs | Total |
 |---|---|---|---|
 | Wedding | 7 | 0 | 7 |
-| Birthday | 1 | 0 | 1 |
+| Birthday | 1 | 1 (Safar, Development) | 2 |
 | Housewarming & new beginnings | 1 | 0 | 1 |
 | Puja & religious ceremonies | 1 | 1 (Aangan, live preview page) | 2 |
 | Baby & children | 1 | 0 | 1 |
@@ -37,6 +37,7 @@ the studio has no database access and does not check rows.
 | moon-cradle-baby-001 | Moon Cradle | Baby | Shared four-flap envelope | Published | 70 | 1 | 500 px | 19 Dec audit |
 | green-threshold-housewarming-001 | Green Threshold | Housewarming | Shared four-flap envelope | Published | 68 | 1 | 500 px | 19 Dec audit |
 | **aangan-kolam-puja-001** | **Aangan** | Puja | Kolam drawn in one line, four diyas light (new `aangan` opening) | **Live (preview page only, no catalogue row)** | 92p | 1 | 500 px + 1440 px, 19 Dec; glow fix live 19 Dec | 19 Dec |
+| **safar-birthday-001** | **Safar** | Birthday | Split-flap departure board spells the name, age, day, place (new `safar` opening) | **Development** | 90p | 1 | Not yet (no browser) | 19 Dec |
 
 ## Aangan (aangan-kolam-puja-001), detail
 
@@ -59,3 +60,12 @@ the studio has no database access and does not check rows.
 - **Tested:** module flow in a simulated browser (jsdom): renders 8 sections, opening runs press → draw → drawn → lit →
   rise → removed, reduced-motion path, no names on the closed floor. **Not tested:** real rendering at 360/390/430/desktop,
   performance trace, axe. Status stays Development until those pass.
+
+## Safar (safar-birthday-001), detail
+- **Concept:** a birthday as a journey. A railway split-flap board on a night platform clatters into life and settles on the birthday person's name, the line below it (turns 40), the day and the place, with the party time in the corner; the lamp reads BOARDING and the board lifts away.
+- **Invitation:** ticket-stock invitation card (notched, perforated stub, ADMIT ALL · ONE WAY), flap-card countdown, the evening as departures (DEP time, amber rail), station-clock RSVP, route line ending at a bright last station on cover and closing, rail track between sections.
+- **Type:** Bricolage Grotesque (narrow, names and headings), Barlow Condensed (board caps), DM Mono (times).
+- **Artwork:** `route.svg`, `clock.svg` (original, hand-written SVG); the board is built in code. No images to load.
+- **Opening:** `public/engine/openings/safar.{js,css}`: one ticker for all flaps, each flip a top-half leaf falling (Web Animations, transform + opacity), quiet clicks synthesized in the browser only with sound on; Skip, Escape, reduced motion (finished board at once).
+- **Checked:** content validates; jsdom: nothing shown before the tap, flaps settle on IRA / TURNS 40 / SAT 12 JUN / BANDRA / 20:00, lamp BOARDING, overlay removed, page unlocked; reduced motion path works. **Not checked:** real rendering at any width (no browser can open claude.ai previews; non-main branches don't deploy).
+- **Score 90p (provisional):** composition, mobile and performance wait on a real-browser look.

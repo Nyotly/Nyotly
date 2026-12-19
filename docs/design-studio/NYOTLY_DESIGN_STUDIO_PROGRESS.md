@@ -24,7 +24,7 @@ raised to pass; anything not measured is marked provisional (`p`).
 
 | | Count |
 |---|---|
-| New designs created | 1 (Aangan, puja: live as a preview page since 19 Dec) |
+| New designs created | 2 (Aangan, puja: live preview page; Safar, birthday: Development) |
 | By occasion | Wedding 0 · Birthday 0 · Housewarming 0 · Puja 1 · Baby 0 |
 | Existing designs audited | 11 of 11 |
 | Existing designs improved | 4 indirectly (envelope wording fix for Diya Aarti, Midnight Lanterns, Moon Cradle, Green Threshold; on branch, not live) |
@@ -98,3 +98,11 @@ Undo: revert `c0969fa` on main.
 Amit (19 Dec 10:26 UTC): keep creating new invitations without stopping, even when he's offline. Routine now wakes
 this thread every 4 hours to 31 Dec. Each session: build the next design from `next`, leave questions in the report,
 carry on. Going live still needs his "make it live" per design.
+
+## 19 Dec, 10:40 UTC: batch 2, Safar (birthday)
+
+New design `safar-birthday-001` with a new opening type `safar` (split-flap departure board). Built on
+`claude/design-studio` only. Private preview: https://claude.ai/artifact/P2yxKMfJucETaUQEDNg5ip. Provisional 90/120.
+Why this idea: birthday had one design (an envelope); a typographic board the studio can build entirely in code, so the
+art is never the weak point, and it personalises the opening itself (the board spells the guest's host's name and age).
+Next: batch 3, housewarming.
