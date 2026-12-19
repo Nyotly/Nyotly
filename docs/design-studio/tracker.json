@@ -326,6 +326,20 @@
           "2123522 turn-the-page line centred"
         ]
       }
+    },
+    {
+      "id": "kantha-baby-001",
+      "name": "Kantha",
+      "occasion": "Baby (Annaprashan, Naamkaran)",
+      "status": "Development (branch claude/kantha-baby)",
+      "score": 87,
+      "scoreNote": "provisional: opening tested in jsdom (normal and reduced motion), demo content validates, art checked as rendered images; the full page has not been seen in a real browser yet",
+      "preview": "https://claude.ai/artifact/R6RzJ3MpcUeHs9h9k5wxxq",
+      "branch": "claude/kantha-baby",
+      "commit": "bb39e96",
+      "live": null,
+      "opening": "kantha (new): needle stitches the medallion thread by thread through a mask; chalk guide lines shown before the tap",
+      "date": "2026-12-19"
     }
   ],
   "engineChanges": [
@@ -355,22 +369,9 @@
     "kitaab opening (book cover)"
   ],
   "next": [
-    {
-      "batch": 4,
-      "occasion": "baby",
-      "format": "scroll"
-    },
-    {
-      "batch": 5,
-      "occasion": "wedding",
-      "format": "book"
-    },
-    {
-      "then": [
-        "puja/birthday book versions",
-        "existing-design v2s"
-      ]
-    }
+    "wedding book design (batch 5)",
+    "audit a weak existing design (Green Threshold 68, lowest)",
+    "phone screenshots for the new designs once Playwright is allowed"
   ],
   "liveFixes": [
     {
@@ -431,5 +432,17 @@
     ],
     "status": "Ready, not run. Tested on a local Postgres copy of the schema; runs twice cleanly.",
     "prepared": "2026-12-19"
+  },
+  "catalogueCovers": {
+    "branch": "claude/catalogue-covers",
+    "commit": "1bdbe1e",
+    "covers": [
+      "aangan-kolam",
+      "safar-birthday",
+      "neel-housewarming"
+    ],
+    "why": "Explore cards need /img/designs/<cover>.webp and -400.webp; without them the cards show a broken picture once the catalogue rows exist",
+    "status": "Ready on a branch; needs to go live before Amit runs catalogue-inserts.sql",
+    "phoneShots": "not made (need Playwright Chromium, not installed); cards fall back to the cover"
   }
 }

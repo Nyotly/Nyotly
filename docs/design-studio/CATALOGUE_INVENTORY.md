@@ -16,7 +16,7 @@ Scores are the studio scorecard out of 120 (see `AUDIT_2026-12-19.md`); `p` = pr
 | Birthday | 1 | 1 (Safar, Live preview) | 2 |
 | Housewarming & new beginnings | 1 | 1 (Neel, Live preview) | 2 |
 | Puja & religious ceremonies | 1 | 1 (Aangan, live preview page) | 2 |
-| Baby & children | 1 | 0 | 1 |
+| Baby & children | 1 | 1 (Kantha, branch) | 2 |
 
 Heirloom's catalogue row was inserted by the owner on 18 Dec (SQL in `supabase/migrations/20261218000020_heirloom_template.sql`);
 the studio has no database access and does not check rows.
