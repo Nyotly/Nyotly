@@ -26,6 +26,7 @@ import kangan from './kangan-baby-001/config.js';
 import nanheKadam from './nanhe-kadam-baby-001/config.js';
 import kantha from './kantha-baby-001/config.js';      // design studio batch 4
 import patrika from './patrika-wedding-001/config.js';  // design studio batch 5, the second book design
+import pothi from './pothi-path-puja-001/config.js';      // design studio batch 6, the first puja book
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -73,7 +74,8 @@ export const templates = {
   [kangan.id]: withEngineFeatures(kangan),
   [nanheKadam.id]: withEngineFeatures(nanheKadam),
   [kantha.id]: withEngineFeatures(kantha),
-  [patrika.id]: withEngineFeatures(patrika)
+  [patrika.id]: withEngineFeatures(patrika),
+  [pothi.id]: withEngineFeatures(pothi)
 };
 
 export function getTemplate(id) {
