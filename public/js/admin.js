@@ -21,6 +21,9 @@ const P = {
   insights: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
   alerts: '<path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   health: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+  journal: '<path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5M8 13h8M8 17h5"/>',
+  'journal-perf': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  'journal-setup': '<path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
   more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
   out: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
@@ -43,6 +46,7 @@ const NAV = [
     { k: 'invitations', l: 'Invitations', tool: 'catalogue' },
   ] },
   { g: 'Catalogue', items: [{ k: 'designs', l: 'Designs', tool: 'catalogue' }, { k: 'occasions', l: 'Occasions', tool: 'catalogue' }, { k: 'products', l: 'Products', tool: 'catalogue' }] },
+  { g: 'Journal', items: [{ k: 'journal', l: 'Articles', tool: 'journal' }, { k: 'journal-perf', l: 'Content performance', tool: 'journal' }, { k: 'journal-setup', l: 'Authors & categories', tool: 'journal' }] },
   { g: 'Growth', items: [{ k: 'marketing', l: 'Marketing & SEO', phase: 6, plan: ['Announcement bar, homepage banner, FAQs', 'SEO titles, descriptions and share images per page — on top of the current SEO set-up', 'Discount codes and how often they are used'] }] },
   { g: 'Intelligence', items: [
     { k: 'insights', l: 'Insights', phase: 7, plan: ['Plain-language findings with the numbers behind each one', 'e.g. “Previews of Royal Burgundy doubled this week but purchases did not”', 'Rule-based and honest; AI only if you choose to add it later'] },
@@ -53,7 +57,7 @@ const NAV = [
 ];
 const ALL = NAV.flatMap(g => g.items);
 const DOCK = [['overview', 'Overview'], ['audience', 'Audience'], ['business', 'Business'], ['catalogue', 'Catalogue'], ['more', 'More']];
-const GROUP_OF = { audience: 'Audience', business: 'Business', catalogue: 'Catalogue', more: ['Growth', 'Intelligence', null] };
+const GROUP_OF = { audience: 'Audience', business: 'Business', catalogue: 'Catalogue', more: ['Journal', 'Growth', 'Intelligence', null] };
 
 const app = document.getElementById('cc');
 let current = '';
@@ -127,6 +131,7 @@ async function route() {
     else if (k === 'settings') await (await import('./admin/settings.js')).renderSettings(view, sub);
     else if (it.tool === 'analytics') await (await import('./admin/analytics.js')).renderAnalytics(k, view);
     else if (it.tool === 'business') await (await import('./admin/business.js')).renderBusiness(k, view);
+    else if (it.tool === 'journal') await (await import('./admin/journal.js')).renderJournal(k, view, sub);
     else if (it.tool === 'catalogue') await (await import('./admin/catalogue.js')).renderCatalogue(k, view, sub);
   } catch (e) {
     if (e.status === 401 || e.status === 403 || /JWT|permission|not allowed/i.test(e.message)) return signOut('Please sign in again.');
