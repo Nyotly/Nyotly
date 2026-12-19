@@ -61,7 +61,7 @@ body[data-theme="neel-housewarming-001"]{background:var(--indigo)}
 [data-theme="neel-housewarming-001"] .sec-cover .cal-links{color:var(--madder)}
 [data-theme="neel-housewarming-001"] .sec-cover .cal-links :is(a,button){color:inherit}
 /* the cue to turn, not to scroll */
-[data-theme="neel-housewarming-001"] .scroll-cue{position:static;margin:18px auto 0;font-family:var(--display);font-style:italic;color:var(--ink-soft);font-size:0}
+[data-theme="neel-housewarming-001"] .scroll-cue{position:static;transform:none;margin:18px auto 0;font-family:var(--display);font-style:italic;color:var(--ink-soft);font-size:0}
 [data-theme="neel-housewarming-001"] .scroll-cue::before{content:"Turn the page →";font-size:1.02rem}
 [data-theme="neel-housewarming-001"] .scroll-cue i{display:none}
 
