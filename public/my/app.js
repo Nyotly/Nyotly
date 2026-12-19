@@ -154,15 +154,10 @@ async function workspace() {
   document.title = `${ws.names || 'Invitation'} · My Invitations · NYOTLY`;
   const pane = h('section', { id: 'ws-pane', role: 'tabpanel', tabindex: '-1' });
   const tabBtns = tabs.map(([id, label]) => h('button', { type: 'button', role: 'tab', class: 'tab', id: `tab-${id}`, 'aria-selected': String(id === state.tab), 'aria-controls': 'ws-pane', onclick: () => go(ws.slug, id) },
-    label, id === 'memories' && (ws.counts.wishesPending + ws.counts.photosPending) ? h('span', { class: 'dot', text: String(ws.counts.wishesPending + ws.counts.photosPending) }) : null));
+    ico(TAB_ICO[id]), label, id === 'memories' && (ws.counts.wishesPending + ws.counts.photosPending) ? h('span', { class: 'dot', text: String(ws.counts.wishesPending + ws.counts.photosPending) }) : null));
   main.replaceChildren(...[
     (state.list?.invitations.length > 1) ? h('button', { type: 'button', class: 'btn btn-q btn-sm', onclick: () => go(null), style: 'margin-left:-10px' }, '← All invitations') : null,
-    h('div', { class: 'ws-head' }, h('div', {},
-      h('p', { class: 'my-eyebrow', text: [ws.design, ws.roleLabel !== 'Owner' ? `You: ${ws.roleLabel}` : null].filter(Boolean).join(' · ') }),
-      h('h1', { class: 'my-h1', text: ws.names || 'Your invitation' }),
-      h('p', { class: 'my-small', text: [ws.date && fmtDate(ws.date), ws.venue].filter(Boolean).join(' · ') })),
-      h('div', { class: 'row' }, h('span', { class: `pill ${ws.status === 'live' ? 'ok' : 'warn'}`, text: ws.status === 'live' ? 'Live for guests' : 'Not published yet' }),
-        h('a', { class: 'btn btn-sm', href: ws.guestUrl, target: '_blank', rel: 'noopener' }, 'View invitation'))),
+    hero(ws),
     h('nav', { class: 'tabs', role: 'tablist', 'aria-label': 'Invitation sections' }, tabBtns), pane].filter(Boolean));
   tabBtns.find(b => b.getAttribute('aria-selected') === 'true')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   await renderTab(pane);
@@ -183,26 +178,160 @@ function rsvpBar(s) {
   return [h('div', { class: 'bar', role: 'img', 'aria-label': seg.map(x => `${x[3]} ${x[1]}`).join(', ') }, seg.map(([, v, c]) => v ? h('i', { style: `width:${v / tot * 100}%;background:${c}` }) : null)),
     h('div', { class: 'legend' }, seg.map(([, v, c, l]) => h('span', { style: `--c:${c}`, text: `${l} ${n(v)}` })))];
 }
+/* ── the dashboard: hero, journey, live numbers, actions ── */
+const SVGNS = 'http://www.w3.org/2000/svg';
+const ICONS = {
+  overview: 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z', guests: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 20a5 5 0 0 0-4-5',
+  rsvp: 'M4 5h16v14H4zM4 6l8 7 8-7', messages: 'M4 5h16v11H9l-5 4z', analytics: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  eventday: 'M4 6h16v14H4zM8 3v5M16 3v5M4 11h16M9 15l2 2 4-4', memories: 'M4 6h16v13H4zM8 15l3-3 3 3 2-2 4 4M15 9.5a1 1 0 1 0 0 .1',
+  editor: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .2-1.3-1.3.2-2-3-1-1 2h-1.8l-1-2-3 1 .2 2L6.3 7.2l-2-.2-1 3 2 1v1.8l-2 1 1 3 2-.2 1.3 1.3-.2 2 3 1 1-2h1.8l1 2 3-1-.2-2 1.3-1.3 2 .2 1-3-2-1z',
+  plus: 'M12 5v14M5 12h14', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', pen: 'M4 20h4L19 9l-4-4L4 16z', link: 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
+  wa: 'M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 1a5 5 0 0 1-3-3l1-1-1-2z', receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
+  qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2M14 18h2v2M18 18h2v2', eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  check: 'M5 12l5 5L20 7',
+};
+const TAB_ICO = { overview: 'overview', guests: 'guests', rsvp: 'rsvp', messages: 'messages', analytics: 'analytics', eventday: 'eventday', memories: 'memories', editor: 'editor', settings: 'settings' };
+function ico(name) {
+  const svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'ico');
+  const p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', ICONS[name] || ''); svg.append(p); return svg;
+}
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el, to) {
+  to = Number(to) || 0; if (calm() || to === 0) { el.textContent = n(to); return; }
+  const t0 = performance.now(), dur = Math.min(1400, 500 + to * 25);
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = n(Math.round(to * e)); if (k < 1 && el.isConnected) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function ring(frac, size = 56, stroke = 6, cls = '') {
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, frac || 0));
+  const svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('viewBox', `0 0 ${size} ${size}`); svg.setAttribute('class', `ring ${cls}`); svg.setAttribute('aria-hidden', 'true');
+  const mk = (k) => { const e = document.createElementNS(SVGNS, 'circle'); e.setAttribute('cx', size / 2); e.setAttribute('cy', size / 2); e.setAttribute('r', r); e.setAttribute('class', k); e.setAttribute('stroke-width', stroke); return e; };
+  const bg = mk('ring-bg'), fg = mk('ring-fg');
+  fg.style.strokeDasharray = c; fg.style.strokeDashoffset = c; fg.style.setProperty('--to', c * (1 - f));
+  svg.append(bg, fg);
+  requestAnimationFrame(() => requestAnimationFrame(() => { fg.style.strokeDashoffset = c * (1 - f); }));
+  return svg;
+}
+function eventAt(ws) {
+  if (!ws.date) return null;
+  const t = /^\d{1,2}:\d{2}/.test(ws.time || '') ? ws.time.slice(0, 5).padStart(5, '0') : '10:00';
+  const d = new Date(`${ws.date}T${t}:00+05:30`); return isNaN(d) ? null : d;
+}
+let cdTimer;
+function countdown(ws) {
+  clearInterval(cdTimer);
+  const at = eventAt(ws); if (!at) return null;
+  const box = h('div', { class: 'hx-cd', role: 'timer', 'aria-label': `Time until ${fmtDate(ws.date)}` });
+  const cells = ['days', 'hrs', 'min', 'sec'].map(l => { const b = h('b', { text: '0' }); box.append(h('span', { class: 'hx-cd-c' }, b, h('small', { text: l }))); return b; });
+  const tick = () => {
+    if (!box.isConnected && cdTimer) { clearInterval(cdTimer); return; }
+    let ms = at - Date.now();
+    if (ms <= 0) {
+      clearInterval(cdTimer);
+      const today = new Date().toDateString() === at.toDateString() || ms > -12 * 3600e3;
+      box.replaceChildren(h('p', { class: 'hx-cd-done', text: today ? 'The celebration is today ✨' : `Celebrated on ${fmtDate(ws.date)} · memories stay here` }));
+      return;
+    }
+    const v = [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60];
+    v.forEach((x, i) => { const s = i ? String(x).padStart(2, '0') : n(x); if (cells[i].textContent !== s) cells[i].textContent = s; });
+  };
+  tick(); cdTimer = setInterval(tick, 1000);
+  return box;
+}
+function waShare(ws) { return `https://wa.me/?text=${encodeURIComponent(`You're invited${ws.names ? ` — ${ws.names}` : ''}! Open the invitation: ${ws.guestUrl}`)}`; }
+function showQr(ws) {
+  const box = h('div', { class: 'qr-box' });
+  dialog('Scan to open the invitation', box, h('p', { class: 'my-small', style: 'text-align:center', text: ws.guestUrl.replace(/^https?:\/\//, '') }),
+    h('p', { class: 'my-muted', text: 'Print it on a welcome board, a card or a sweet box — guests scan it with their phone camera.' }),
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn btn-p', onclick: () => printEl(h('div', { style: 'text-align:center;font-family:sans-serif' }, h('h2', { text: ws.names || 'Our invitation' }), box.cloneNode(true), h('p', { text: ws.guestUrl }))) }, 'Print QR'),
+      h('button', { type: 'button', class: 'btn', onclick: () => copy(ws.guestUrl, 'Invitation link copied.') }, 'Copy link')));
+  import('/js/dist/qr.js').then(m => box.append(m.qrSvg(ws.guestUrl))).catch(() => box.replaceChildren(h('p', { class: 'my-muted', text: 'Could not draw the QR code. Please try again.' })));
+}
+function hero(ws) {
+  const first = state.heroFor !== ws.slug; state.heroFor = ws.slug;
+  const live = ws.status === 'live';
+  return h('section', { class: `hx${first && !calm() ? ' is-enter' : ''}`, 'aria-label': 'Your invitation' },
+    h('i', { class: 'hx-glow', 'aria-hidden': 'true' }),
+    h('a', { class: 'hx-art', href: ws.guestUrl, target: '_blank', rel: 'noopener', 'aria-label': 'Open the invitation as guests see it' },
+      h('img', { src: `/img/designs/${ws.templateId}-phone-400.webp`, alt: '', width: '400', height: '866', onerror: e => { e.target.style.visibility = 'hidden'; } }),
+      h('span', { class: 'hx-art-tap' }, ico('eye'), 'View')),
+    h('div', { class: 'hx-body' },
+      h('p', { class: 'hx-eye' }, h('span', { class: `hx-live${live ? '' : ' is-off'}` }, h('i', { 'aria-hidden': 'true' }), live ? 'Live for guests' : 'Not published yet'),
+        h('span', { text: [ws.design, ws.roleLabel !== 'Owner' ? `You: ${ws.roleLabel}` : null].filter(Boolean).join(' · ') })),
+      h('h1', { class: 'hx-names', text: ws.names || 'Your invitation' }),
+      h('p', { class: 'hx-when', text: [ws.date && fmtDate(ws.date), ws.venue].filter(Boolean).join(' · ') })),
+    countdown(ws),
+    h('div', { class: 'hx-acts' },
+        h('a', { class: 'hx-btn hx-btn-wa', href: waShare(ws), target: '_blank', rel: 'noopener' }, ico('wa'), 'Share'),
+        h('button', { type: 'button', class: 'hx-btn', onclick: () => copy(ws.guestUrl, 'Invitation link copied.') }, ico('link'), 'Copy'),
+        h('button', { type: 'button', class: 'hx-btn', onclick: () => showQr(ws) }, ico('qr'), 'QR')));
+}
 function overview(pane, ws) {
-  const c = ws.counts, s = { ...ws.rsvp, pending: c.pendingReplies };
-  const quick = h('div', { class: 'row' },
-    can('guests_write') ? h('button', { type: 'button', class: 'btn btn-p', onclick: () => go(ws.slug, 'guests') }, '+ Add guests') : null,
-    can('messages') ? h('button', { type: 'button', class: 'btn', onclick: () => go(ws.slug, 'messages') }, 'Send reminders') : null,
-    can('edit') ? h('a', { class: 'btn', href: `/manage#inv=${ws.slug}` }, 'Edit invitation') : null,
-    h('button', { type: 'button', class: 'btn', onclick: () => copy(ws.guestUrl, 'Invitation link copied.') }, 'Copy invitation link'),
-    can('payments') ? h('button', { type: 'button', class: 'btn', onclick: () => showReceipts() }, 'Receipt') : null);
-  pane.replaceChildren(h('div', { class: 'stack' },
-    quick,
-    h('div', { class: 'stats' },
-      stat(c.guests, 'guests on your list', `${n(c.invitedPeople)} people invited`), stat(ws.rsvp.attendees, 'people attending', `${n(ws.rsvp.yes)} replies said yes`),
-      stat(c.opened, 'personal invitations opened', c.guests ? `${Math.round(c.opened / c.guests * 100)}% of your list` : 'Add guests to track this'),
-      stat(c.uniqueVisitors, 'visitors', `${n(c.visits)} visits · previews excluded`)),
+  const c = ws.counts, r = ws.rsvp || {}, replies = (r.yes || 0) + (r.no || 0) + (r.maybe || 0);
+  const at = eventAt(ws), past = at && at < Date.now();
+  // the journey — each step is ticked only from real records
+  const steps = [
+    ['Invitation live', ws.status === 'live', null, 'Publish your invitation'],
+    ['Guests added', c.guests > 0, can('guests_write') ? ['Add guests', () => go(ws.slug, 'guests')] : null, 'Add your guests'],
+    ['Link shared', c.visits > 0 || c.opened > 0, ['Share on WhatsApp', () => open(waShare(ws), '_blank', 'noopener')], 'Share your invitation'],
+    ['Replies arriving', replies > 0, can('messages') ? ['Send reminders', () => go(ws.slug, 'messages')] : null, 'Collect replies'],
+    ['Event day', !!past || c.checkedIn > 0, can('eventday') ? ['Open event day', () => go(ws.slug, 'eventday')] : null, 'Get ready for the big day'],
+  ];
+  const done = steps.filter(x => x[1]).length, nextStep = steps.find(x => !x[1]);
+  const pct = Math.round(done / steps.length * 100);
+  const pctEl = h('b', { text: '0' });
+  const journey = h('section', { class: 'pj', 'aria-label': 'Your progress' },
+    h('div', { class: 'pj-ring' }, ring(done / steps.length, 92, 9, 'ring-gold'), h('span', {}, pctEl, h('small', { text: '%' }))),
+    h('div', { class: 'pj-body' },
+      h('p', { class: 'pj-k', text: nextStep ? 'Your next step' : 'All set' }),
+      h('h2', { class: 'pj-h', text: nextStep ? nextStep[3] : 'Everything is ready — enjoy the celebration!' }),
+      h('ol', { class: 'pj-steps' }, steps.map(([t, ok], i) => h('li', { class: ok ? 'is-ok' : nextStep && nextStep[0] === t ? 'is-now' : '', style: `--i:${i}` }, h('span', { 'aria-hidden': 'true' }, ok ? ico('check') : String(i + 1)), h('em', { text: t }), h('span', { class: 'vh', text: ok ? ' — done' : ' — to do' })))),
+      nextStep?.[2] ? h('button', { type: 'button', class: 'pj-go', onclick: nextStep[2][1] }, nextStep[2][0], ' →') : null));
+  requestAnimationFrame(() => countUp(pctEl, pct));
+
+  // live numbers with rings
+  const tile = (icon, v, label, sub, frac, tone) => {
+    const b = h('b', { text: '0' }); requestAnimationFrame(() => countUp(b, v));
+    return h('div', { class: `kp kp-${tone}` }, h('div', { class: 'kp-top' }, h('span', { class: 'kp-ico' }, ico(icon)), frac != null ? ring(frac, 40, 5) : null), b, h('span', { class: 'kp-l', text: label }), sub ? h('span', { class: 'kp-s', text: sub }) : null);
+  };
+  const kpis = h('div', { class: 'kps' },
+    tile('guests', c.guests, 'guests on your list', `${n(c.invitedPeople)} people invited`, null, 'a'),
+    tile('check', r.attendees, 'people attending', `${n(r.yes)} ${Number(r.yes) === 1 ? 'reply' : 'replies'} said yes`, c.invitedPeople ? (r.attendees || 0) / c.invitedPeople : null, 'b'),
+    tile('eye', c.opened, 'personal links opened', c.guests ? `${Math.round(c.opened / c.guests * 100)}% of your list` : 'Add guests to track this', c.guests ? c.opened / c.guests : null, 'c'),
+    tile('analytics', c.uniqueVisitors, 'visitors', `${n(c.visits)} visits · link previews excluded`, null, 'd'));
+
+  // one-tap actions
+  const act = (icon, t, sub, on, cls = '') => h(typeof on === 'string' ? 'a' : 'button', { class: `qa ${cls}`, ...(typeof on === 'string' ? { href: on, ...(on.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {}) } : { type: 'button', onclick: on }) },
+    h('span', { class: 'qa-ico' }, ico(icon)), h('b', { text: t }), h('small', { text: sub }));
+  const acts = h('div', { class: 'qas' }, [
+    can('guests_write') ? act('plus', 'Add guests', 'Personal links by name', () => go(ws.slug, 'guests'), 'qa-p') : null,
+    can('messages') ? act('bell', 'Reminders', 'Nudge who hasn’t replied', () => go(ws.slug, 'messages')) : null,
+    can('edit') ? act('pen', 'Edit invitation', 'Change anything, any time', `/manage#inv=${ws.slug}`) : null,
+    act('wa', 'WhatsApp', 'Share the link', waShare(ws)),
+    act('qr', 'QR code', 'For cards & welcome boards', () => showQr(ws)),
+    can('payments') ? act('receipt', 'Receipt', 'Print or download', () => showReceipts()) : null,
+  ].filter(Boolean));
+
+  // replies donut
+  const seg = [['Attending', r.yes || 0, '#1F6B45'], ['Maybe', r.maybe || 0, '#C98A1B'], ['Not attending', r.no || 0, '#A1242E'], ['No reply yet', c.pendingReplies || 0, '#E3D8C6']];
+  const tot = seg.reduce((a, x) => a + x[1], 0);
+  const donut = document.createElementNS(SVGNS, 'svg'); donut.setAttribute('viewBox', '0 0 42 42'); donut.setAttribute('class', 'dn'); donut.setAttribute('role', 'img');
+  donut.setAttribute('aria-label', tot ? seg.map(x => `${x[0]} ${x[1]}`).join(', ') : 'No replies yet');
+  { let off = 25; const C = 2 * Math.PI * 15.915;
+    const base = document.createElementNS(SVGNS, 'circle'); Object.entries({ cx: 21, cy: 21, r: 15.915, class: 'dn-bg' }).forEach(([k, v]) => base.setAttribute(k, v)); donut.append(base);
+    if (tot) seg.forEach(([, v, col], i) => { if (!v) return; const p = v / tot * 100; const e = document.createElementNS(SVGNS, 'circle');
+      Object.entries({ cx: 21, cy: 21, r: 15.915, class: 'dn-s', stroke: col, 'stroke-dasharray': `${p} ${100 - p}`, 'stroke-dashoffset': off }).forEach(([k, v2]) => e.setAttribute(k, v2)); e.style.setProperty('--d', `${i * 120}ms`); donut.append(e); off -= p; }); }
+  const repliesCard = h('div', { class: 'card rp' }, h('h2', { class: 'my-h3', text: 'Replies' }),
+    h('div', { class: 'rp-in' }, h('div', { class: 'rp-dn' }, donut, h('span', {}, h('b', { text: n(replies) }), h('small', { text: replies === 1 ? 'reply' : 'replies' }))),
+      h('ul', { class: 'rp-lg' }, seg.map(([l, v, col]) => h('li', { style: `--c:${col}` }, h('span', { text: l }), h('b', { text: n(v) }))))),
+    fcList(ws.functionCounts).length ? h('div', { class: 'tbl-wrap', style: 'margin-top:12px' }, h('table', { class: 'tbl' }, h('thead', {}, h('tr', {}, h('th', { text: 'Function' }), h('th', { class: 'n', text: 'Yes' }), h('th', { class: 'n', text: 'People' }), h('th', { class: 'n', text: 'Maybe' }), h('th', { class: 'n', text: 'No' }))),
+      h('tbody', {}, fcList(ws.functionCounts).map(f => h('tr', {}, h('td', { text: f.name }), h('td', { class: 'n', text: n(f.yes) }), h('td', { class: 'n', text: n(f.people) }), h('td', { class: 'n', text: n(f.maybe) }), h('td', { class: 'n', text: n(f.no) })))))) : null,
+    ws.deadline ? h('p', { class: 'my-small', style: 'margin-top:10px', text: `RSVP deadline: ${fmtDate(ws.deadline)}` }) : null);
+
+  pane.replaceChildren(h('div', { class: 'stack ov' },
+    journey, kpis, acts,
     h('div', { class: 'cols' },
-      h('div', { class: 'stack' },
-        h('div', { class: 'card' }, h('h2', { class: 'my-h3', text: 'Replies' }), ...rsvpBar(s),
-          fcList(ws.functionCounts).length ? h('div', { class: 'tbl-wrap', style: 'margin-top:12px' }, h('table', { class: 'tbl' }, h('thead', {}, h('tr', {}, h('th', { text: 'Function' }), h('th', { class: 'n', text: 'Yes' }), h('th', { class: 'n', text: 'People' }), h('th', { class: 'n', text: 'Maybe' }), h('th', { class: 'n', text: 'No' }))),
-            h('tbody', {}, fcList(ws.functionCounts).map(f => h('tr', {}, h('td', { text: f.name }), h('td', { class: 'n', text: n(f.yes) }), h('td', { class: 'n', text: n(f.people) }), h('td', { class: 'n', text: n(f.maybe) }), h('td', { class: 'n', text: n(f.no) })))))) : null,
-          ws.deadline ? h('p', { class: 'my-small', style: 'margin-top:10px', text: `RSVP deadline: ${fmtDate(ws.deadline)}` }) : null),
+      h('div', { class: 'stack' }, repliesCard,
         c.wishesPending + c.photosPending ? h('div', { class: 'card' }, h('h2', { class: 'my-h3', text: 'Waiting for your approval' }), h('p', { class: 'my-muted', text: `${plural(c.wishesPending, 'wish', 'wishes')} · ${plural(c.photosPending, 'photo')}` }), h('button', { class: 'btn btn-sm', onclick: () => go(ws.slug, 'memories') }, 'Review')) : null),
       h('div', { class: 'card' }, h('h2', { class: 'my-h3', text: 'Insights' }),
         ws.insights.length ? h('div', { class: 'ins' }, ws.insights.map(i => h('div', { class: `in ${i.tone}` }, h('b', { text: i.title }), h('p', { text: i.text }),
