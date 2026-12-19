@@ -135,3 +135,9 @@ provisional. Next: batch 4 baby (scroll), batch 5 wedding (book).
 - Patrika (patrika-wedding-001): the second book design. A wedding patrika bound in red brocade with gold kairi buta; the cover label carries a kalash with mango leaves and a coconut; ivory pages with gold zari borders; 9 pages (cover, invitation, countdown, couple, celebrations, venue, good to know, RSVP, closing). Reuses the book layout and the kitaab opening.
 - Score 86/120, provisional (full page not yet seen in a real browser). Checked in jsdom: 9 pages, turns, keys, inert pages, no names before the tap, reduced motion; demo content validates; art rendered and looked at.
 - Branch claude/wedding-book (b1126b3), built on top of Kantha and the card pictures. Not live.
+
+## 19 Dec, 17:31 UTC: Amit "I see 20 design in website, so check before putting live"
+- nyotly.com/invitations lists 25 live designs, each once: 7 wedding, 3 birthday, 3 housewarming, 3 puja, 3 baby, 3 Christmas, 3 New Year's Eve. 19 of them are in the five main occasions.
+- Another Claude session worked on main today: put Aangan, Safar and Neel in the catalogue with their pictures, added six festive and five ritual designs, prices back to ₹499. So the catalogue SQL I handed Amit is no longer needed, and my card-pictures branch is obsolete (must not be merged).
+- No duplicates from the studio: baby already has Moon Cradle (moon cradle), Kangan (bangles, godh bharai), Nanhe Kadam (footsteps, naamkaran); Kantha is a stitched quilt for Annaprashan. No wedding is a book; Patrika is.
+- Kantha and Patrika rebuilt on current main: branch claude/kantha-patrika (6ffd8a0), share images added, catalogue migration 033 written, not run.

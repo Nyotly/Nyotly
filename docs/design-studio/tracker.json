@@ -331,11 +331,11 @@
       "id": "kantha-baby-001",
       "name": "Kantha",
       "occasion": "Baby (Annaprashan, Naamkaran)",
-      "status": "Development (branch claude/kantha-baby)",
+      "status": "Development (branch claude/kantha-patrika, rebuilt on main 19 Dec 17:40)",
       "score": 87,
       "scoreNote": "provisional: opening tested in jsdom (normal and reduced motion), demo content validates, art checked as rendered images; the full page has not been seen in a real browser yet",
       "preview": "https://claude.ai/artifact/R6RzJ3MpcUeHs9h9k5wxxq",
-      "branch": "claude/kantha-baby",
+      "branch": "claude/kantha-patrika",
       "commit": "bb39e96",
       "live": null,
       "opening": "kantha (new): needle stitches the medallion thread by thread through a mask; chalk guide lines shown before the tap",
@@ -345,11 +345,11 @@
       "id": "patrika-wedding-001",
       "name": "Patrika",
       "occasion": "Wedding (book)",
-      "status": "Development (branch claude/wedding-book)",
+      "status": "Development (branch claude/kantha-patrika, rebuilt on main 19 Dec 17:40)",
       "score": 86,
       "scoreNote": "provisional: book and opening tested in jsdom (normal and reduced motion: 9 pages, page turns, keys, Home/End, inert pages, no names before the tap), demo content validates, art checked as rendered images; built on the proven Neel book structure; full page not yet seen in a real browser",
       "preview": "https://claude.ai/artifact/Qu1QmhGvpirkaKmVY7YBb3",
-      "branch": "claude/wedding-book",
+      "branch": "claude/kantha-patrika",
       "commit": "b1126b3",
       "live": null,
       "opening": "kitaab (shared with Neel), brocade cloth and kalash label",
@@ -460,7 +460,62 @@
     "phoneShots": "not made (need Playwright Chromium, not installed); cards fall back to the cover"
   },
   "branches": {
-    "order": "claude/catalogue-covers (1bdbe1e) → claude/kantha-baby (bb39e96, on top of covers) → claude/wedding-book (b1126b3, on top of Kantha)",
-    "note": "each branch contains the ones before it; ship in that order"
+    "use": "claude/kantha-patrika",
+    "obsolete": [
+      "claude/catalogue-covers",
+      "claude/kantha-baby",
+      "claude/wedding-book"
+    ]
+  },
+  "siteCheck_2026-12-19T17:40Z": {
+    "live": 25,
+    "byOccasion": {
+      "wedding": [
+        "Royal Burgundy",
+        "Mandir Bagh",
+        "Rangmanch",
+        "Mithila Wedding",
+        "Ivory Floral",
+        "Royal Mirror Garden",
+        "The Heirloom Collection"
+      ],
+      "birthday": [
+        "Midnight Lanterns",
+        "Safar",
+        "Make a Wish"
+      ],
+      "housewarming": [
+        "Green Threshold",
+        "Neel",
+        "Pehli Chaabi"
+      ],
+      "puja": [
+        "Diya Aarti",
+        "Aangan",
+        "Pushpanjali"
+      ],
+      "baby": [
+        "Moon Cradle",
+        "Kangan",
+        "Nanhe Kadam"
+      ],
+      "christmas": [
+        "The Enchanted Christmas",
+        "Christmas at the Manor",
+        "The Golden Christmas Soirée"
+      ],
+      "newYearsEve": [
+        "Midnight in Gold",
+        "The Midnight Gala",
+        "A Night of Sparkle"
+      ]
+    },
+    "duplicates": "none (each listed once on /invitations)",
+    "madeElsewhere": "Another Claude session (main, 19 Dec 13:42–17:11 UTC) put Aangan, Safar and Neel in the catalogue with covers (migration 023, commit 98fbeea), added six Christmas/New Year designs and five ritual designs (Make a Wish, Pehli Chaabi, Pushpanjali, Kangan, Nanhe Kadam), and set prices back to ₹499 with an admin Prices screen.",
+    "consequences": [
+      "catalogue-inserts.sql no longer needed (rows exist)",
+      "branch claude/catalogue-covers is obsolete: do NOT merge (would overwrite main's covers)",
+      "Kantha + Patrika rebuilt on current main: branch claude/kantha-patrika (6ffd8a0), with migration 033 (not run)"
+    ]
   }
 }
