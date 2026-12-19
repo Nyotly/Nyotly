@@ -10,7 +10,7 @@ T = os.path.join(repo, 'public', 'engine', 'templates')
 W, H = 800, 1000
 def read(p): return open(os.path.join(T, p), encoding='utf-8').read()
 def inner(svg):  # an SVG file's viewBox and its children, to nest it
-    vb = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    vb = re.search(r'viewBox=["\']([^"\']+)["\']', svg).group(1)
     body = svg[svg.index('>', svg.index('<svg')) + 1: svg.rindex('</svg>')]
     return vb, body
 def nest(svg, x, y, w, h, extra=''):
@@ -146,4 +146,17 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#wd)"/>{wood}<rect width="{W}
         + nest(read(P + 'sleeve.svg'), sx, sy, sz, sz) +
         f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'side-a-birthday.svg'), 'w').write(wrap(defs, body))
+# Akshar: the brass thali of rice on red silk, the gold ring resting on the rice, kumkum, marigolds and a diya
+P = 'akshar-baby-001/assets/'
+defs = vign('#2A0202', .8) + tile_pattern('sk', read(P + 'silk.svg'), 60).replace('width="60" height="60"', 'width="60" height="30"', 1) + \
+       '<radialGradient id="akcl" cx="50%" cy="46%" r="70%"><stop offset="0" stop-color="#B32A24"/><stop offset=".7" stop-color="#7E1515"/><stop offset="1" stop-color="#4A0909"/></radialGradient>'
+body = (f'<rect width="{W}" height="{H}" fill="url(#akcl)"/>'
+        + nest(read(P + 'thali.svg'), 100, 230, 600, 600)
+        + nest(read(P + 'ring.svg'), 410, 470, 150, 137)
+        + nest(read(P + 'bowl.svg'), 70, 170, 130, 130)
+        + nest(read(P + 'marigold.svg'), 590, 180, 100, 100) + nest(read(P + 'marigold.svg'), 60, 760, 96, 96) + nest(read(P + 'marigold.svg'), 140, 820, 70, 70)
+        + nest(read(P + 'diya.svg'), 520, 760, 240, 180)
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>'
+        + ''.join(nest(read(P + 'silk.svg'), x, y, 60, 30) for x in range(0, W, 60) for y in (0, H - 30)))
+open(os.path.join(out, 'akshar-baby.svg'), 'w').write(wrap(defs, body))
 print('ok')

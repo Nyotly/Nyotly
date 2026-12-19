@@ -19,6 +19,7 @@ import { mountGhanti } from './openings/ghanti.js';
 import { mountKantha } from './openings/kantha.js';
 import { mountPothi } from './openings/pothi.js';
 import { mountVinyl } from './openings/vinyl.js';
+import { mountAkshar } from './openings/akshar.js';
 import { makeBook } from './book.js';
 import { eventInstant } from './schema.js';
 import { createMusic, mountMusicControls } from './music.js';
@@ -123,7 +124,7 @@ async function main() {
       m.coverDepth(view.el);
     }
   }).catch(() => {});
-  const opening = { door: mountDoor, glitter: mountGlitter, envelope: mountEnvelope, flaps: mountFlaps, gatefold: mountGatefold, heirloom: mountHeirloom, aangan: mountAangan, safar: mountSafar, kitaab: mountKitaab, festive: mountFestive, ritual: mountRitual, kantha: mountKantha, pothi: mountPothi, ghanti: mountGhanti, vinyl: mountVinyl }[config.opening?.type || 'envelope'] || mountEnvelope;
+  const opening = { door: mountDoor, glitter: mountGlitter, envelope: mountEnvelope, flaps: mountFlaps, gatefold: mountGatefold, heirloom: mountHeirloom, aangan: mountAangan, safar: mountSafar, kitaab: mountKitaab, festive: mountFestive, ritual: mountRitual, kantha: mountKantha, pothi: mountPothi, ghanti: mountGhanti, vinyl: mountVinyl, akshar: mountAkshar }[config.opening?.type || 'envelope'] || mountEnvelope;
   if (!skipEnvelope) await opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '', content, motion: () => motionMod });
   openingDone = true;
   if (namesHeld) motionMod.namesArrival(view.el);
