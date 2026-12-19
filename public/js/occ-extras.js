@@ -16,7 +16,7 @@ const BASE = {
   rsvp: ['RSVP with headcount', 'See every reply; download the list as a spreadsheet'],
   info: ['Dress code & good to know', 'Parking, weather, timings, FAQs and help contacts'],
   edit: ['Edit any time', 'A private editing link — guests see updates when you save'],
-  online: ['Online for 12 months', 'At least a year after your event'],
+  online: ['Online for 6 months', 'At least 6 months after your event'],
   guests: ['Nothing to install', 'No app, no account, no password for your guests']
 };
 const OWN = {
