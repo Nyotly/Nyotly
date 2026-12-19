@@ -148,8 +148,8 @@ function finale() {
   return sec;
 }
 
-export function weddingBlocks({ designs, traditions: trads, pheras, chips, finder }) {
+export function weddingBlocks({ designs, traditions: trads, pheras, chips, finder, extras = [] }) {
   weddingHero(designs[0]);
   pheras?.querySelector('.rt-btn')?.classList.replace('btn-wine', 'wd-btn-gold');
-  return [pheras, week(), showcase(designs), traditions(trads), finder, chips, finale()].filter(Boolean);
+  return [pheras, week(), showcase(designs), ...extras, traditions(trads), finder, chips, finale()].filter(Boolean);
 }
