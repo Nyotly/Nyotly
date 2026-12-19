@@ -134,4 +134,16 @@ body = (f'<rect width="{W}" height="{H}" fill="#7E1E16"/>{weave}<rect width="{W}
         + nest(read(P + 'board.svg'), bx, by + 20 * k, bw, 300 * k) + cord +
         f'<path d="M250 760H550" stroke="#E8C77A" stroke-opacity=".55" stroke-width="2"/><path d="M290 770H510" stroke="#E8C77A" stroke-opacity=".35" stroke-width="1.5"/>')
 open(os.path.join(out, 'pothi-path.svg'), 'w').write(wrap(defs, body))
+# Side A: the record sleeve on a walnut table, the record half out of it
+P = 'side-a-birthday-001/assets/'
+wood = ''.join(f'<rect x="0" y="{y}" width="{W}" height="{(y * 7) % 5 + 1}" fill="#000" fill-opacity="{.05 + (y % 3) * .02:.2f}"/>' for y in range(0, H, 9))
+defs = vign('#120803', .55) + '<linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A341E"/><stop offset="1" stop-color="#2E180B"/></linearGradient>' + \
+       '<radialGradient id="glow2" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFC88C" stop-opacity=".2"/><stop offset="1" stop-color="#FFC88C" stop-opacity="0"/></radialGradient>'
+sz = 500; sx, sy = 110, 250
+body = (f'<rect width="{W}" height="{H}" fill="url(#wd)"/>{wood}<rect width="{W}" height="{H}" fill="url(#glow2)"/>'
+        + nest(read(P + 'record.svg'), sx + 175, sy + 15, sz - 30, sz - 30) +
+        f'<rect x="{sx + 6}" y="{sy + 14}" width="{sz}" height="{sz}" fill="#000" fill-opacity=".35" filter="none"/>'
+        + nest(read(P + 'sleeve.svg'), sx, sy, sz, sz) +
+        f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
+open(os.path.join(out, 'side-a-birthday.svg'), 'w').write(wrap(defs, body))
 print('ok')
