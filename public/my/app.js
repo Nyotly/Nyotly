@@ -832,6 +832,21 @@ async function settings(pane, ws) {
   }
   if (can('collaborators')) blocks.push(await collaborators());
   if (can('payments')) blocks.push(h('div', { class: 'card' }, h('h2', { class: 'my-h3', text: 'Payment receipt' }), h('p', { class: 'my-muted', text: 'Re-print, tear off, download or print your receipt.' }), h('button', { type: 'button', class: 'btn', onclick: () => showReceipts() }, 'View receipt')));
+  if (ws.role === 'owner') blocks.push(h('div', { class: 'card' }, h('h2', { class: 'my-h3', text: 'Private editing link' }),
+    h('p', { class: 'my-muted', text: 'Forwarded your private editing link by mistake? Replace it here. The old link stops working at once; your guest link, guests and replies do not change.' }),
+    h('button', { type: 'button', class: 'btn btn-d', onclick: async e => {
+      if (!confirm('Replace your private editing link? Anyone using the old link (including on your other devices) will lose access to editing.')) return;
+      e.target.disabled = true;
+      try {
+        const r = await fetch('/api/manage/rotate', { method: 'POST', credentials: 'same-origin', headers: { 'X-Nyotly-Invitation': ws.slug } });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || 'Could not replace the link. Please try again.');
+        dialog('Your new private link', h('p', { class: 'my-muted', text: 'The old link no longer works. Keep this one private — anyone with it can edit your invitation. You can always edit from here with your mobile number and Order ID too.' }),
+          h('code', { class: 'ed-url', style: 'display:block;overflow-wrap:anywhere;padding:10px;border-radius:10px;background:#fff;border:1px solid var(--line)', text: j.manageUrl }),
+          h('div', { class: 'row', style: 'margin-top:10px' }, h('button', { type: 'button', class: 'btn btn-p', onclick: () => copy(j.manageUrl, 'New private link copied.') }, 'Copy new link')));
+        toast('Private link replaced. The old one no longer works.', 'good');
+      } catch (err) { toast(err.message, 'bad'); } finally { e.target.disabled = false; }
+    } }, 'Replace private link')));
   if (can('settings')) blocks.push(await activity());
   blocks.push(h('div', { class: 'card' }, h('h2', { class: 'my-h3', text: 'Privacy & sign-out' }), h('p', { class: 'my-muted', text: 'Guest phone numbers are visible only to you and helpers you allow. We never message your guests ourselves.' }),
     h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: logout }, 'Sign out'), state.list?.role === 'owner' ? h('button', { type: 'button', class: 'btn btn-q', onclick: async () => { if (!confirm('Sign out on every phone and computer?')) return; await send('/logout-all', 'POST').catch(() => {}); state.signedIn = false; route(); } }, 'Sign out on all devices') : null)));

@@ -43,7 +43,7 @@ export function designMeta(d: Design) {
 }
 export function designHTML(d: Design): string {
   return `<div class="detail">
-  <div class="detail-media"><img src="${esc(d.cover)}.webp" alt="${esc(`${d.name} — ${d.occasionLabel.toLowerCase()} invitation design`)}" width="800" height="1000" fetchpriority="high"></div>
+  <div class="detail-media"><img src="${esc(d.cover)}.webp" alt="${esc(`${d.name} — ${d.occasionLabel.toLowerCase()} invitation design`)}" width="800" height="1000" fetchpriority="high"><figure class="detail-inside"><img src="${esc(d.phone)}-400.webp" alt="${esc(`Inside the ${d.name} invitation, as guests see it on a phone`)}" width="400" height="866" loading="lazy"><figcaption>Inside, on a guest’s phone</figcaption></figure></div>
   <div class="detail-copy">
     <p class="meta">${esc(d.occasionLabel)} · ${esc(d.style)}</p>
     <h1>${esc(d.name)}</h1>

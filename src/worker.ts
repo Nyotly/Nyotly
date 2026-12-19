@@ -194,7 +194,7 @@ async function loadContent(env: Env, inv: Invitation): Promise<Json | null> {
 }
 
 // ───────── owner auth ─────────
-async function ownerFromRequest(env: Env, req: Request): Promise<{ inv: Invitation; tokenId: string } | Response> {
+async function ownerFromRequest(env: Env, req: Request): Promise<{ inv: Invitation; tokenId: string; role?: string } | Response> {
   const auth = req.headers.get('Authorization') || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
   // Signed in through /my-invitations: the session cookie plus the invitation's slug; the role must allow editing.
@@ -205,7 +205,7 @@ async function ownerFromRequest(env: Env, req: Request): Promise<{ inv: Invitati
     const acc = s && await access(env, H_, s, slug);
     if (!acc || !can(acc.role, 'edit')) return err(401, 'Please sign in again to edit this invitation.', { code: 'signin' });
     if (acc.inv.status !== 'active') return err(403, 'This invitation is not available for editing.');
-    return { inv: acc.inv as Invitation, tokenId: `session:${s!.id}` };
+    return { inv: acc.inv as Invitation, tokenId: `session:${s!.id}`, role: acc.role };
   }
   const deny = async () => {
     const allowed = await rateLimit(env, 'owner-fail', clientIp(req), 20, 600);
@@ -310,6 +310,7 @@ async function guestPage(env: Env, req: Request, slug: string, ctx?: ExecutionCo
   return new HTMLRewriter()
     .on('title', { element(e) { e.setInnerContent(title); } })
     .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', title); } })
+    .on('meta[property="og:image"]', { element(e) { const c = tcfg?.catalogue?.cover; if (typeof c === 'string' && /^\/img\/designs\/[a-z0-9-]+$/.test(c)) e.setAttribute('content', `${new URL(req.url).origin}${c}-og.jpg`); } })
     .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', `You're invited to celebrate with ${names}. Tap to open your invitation.`); } })
     .on('main#app', { element(e) { e.before(`<script type="application/json" id="inv-data">${payload}</script>`, { html: true }); } })
     .on('head', { element(e) { const h = openingPreloads(inv!.template_id); if (h) e.append(h, { html: true }); } })
@@ -540,7 +541,8 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
 
   // POST /api/manage/rotate → replace the owner link
   if (what === 'rotate' && req.method === 'POST') {
-    if (auth.tokenId.startsWith('session:')) return err(403, 'Private links can only be replaced from the private link itself.');
+    // From the private link itself, or by the owner signed in with mobile number + Order ID (e.g. the link was forwarded by mistake).
+    if (auth.tokenId.startsWith('session:') && auth.role !== 'owner') return err(403, 'Only the invitation’s owner can replace the private link.');
     const token = newToken();
     const res = await rpc(env, 'rotate_owner_token', { p_invitation_id: inv.id, p_new_hash: await sha256Hex(token) });
     if (!res.ok) return err(500, 'Could not create a new link. Please try again.');
