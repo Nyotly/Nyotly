@@ -31,7 +31,7 @@ if (!d) {
         available ? h('a', { class: 'btn btn-outline', href: d.previewUrl }, 'Preview') : null,
         fav),
       h('div', { class: 'notice' }, available
-        ? [h('b', { text: 'Free to create and edit. ' }), `Make your invitation now and preview it as much as you like. Pay ₹${d.price || 499} only when you publish it for your guests.`]
+        ? [h('b', { text: 'Pay once, edit any time. ' }), `Try the full demo free. Enter your names and date, pay ₹${d.price || 499}, then add everything else and change it as often as you like.`]
         : [h('b', { text: 'Planned design. ' }), 'This concept is planned for a future release and is not available yet. Save it to your favourites to find it again.']))));
 }
 

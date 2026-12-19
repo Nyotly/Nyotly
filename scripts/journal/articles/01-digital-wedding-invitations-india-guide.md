@@ -78,7 +78,7 @@ Ask these questions of any service, including ours:
 
 ## Making one with NYOTLY
 
-NYOTLY makes interactive invitation websites for Indian weddings. You choose a design, a guided builder asks for names, functions, venues and photos one step at a time, and you preview everything free before paying to publish. Guests open one link; you see RSVPs per function, and can create personal links for each household.
+NYOTLY makes interactive invitation websites for Indian weddings. You choose a design, a guided builder asks for names, functions, venues and photos one step at a time, and you pay once after your names and date, then edit and preview as often as you like. Every design has a free full demo. Guests open one link; you see RSVPs per function, and can create personal links for each household.
 
 ::designs wedding
 

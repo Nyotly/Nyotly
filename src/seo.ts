@@ -38,7 +38,7 @@ export const graph = (...nodes: unknown[]) => ld({ '@context': 'https://schema.o
 /* ───────── design (product) page ───────── */
 export function designMeta(d: Design) {
   const title = `${d.name} — ${d.occasionLabel} Invitation Website · ₹${d.price} · NYOTLY`;
-  const description = `${d.summary} ${d.style ? d.style + ' style. ' : ''}Personalise it, preview it free, and share one link with your guests. ₹${d.price} per invitation.`.replace(/\s+/g, ' ').trim().slice(0, 300);
+  const description = `${d.summary} ${d.style ? d.style + ' style. ' : ''}Try the full demo free, personalise it, and share one link with your guests. ₹${d.price} per invitation.`.replace(/\s+/g, ' ').trim().slice(0, 300);
   return { title, description, canonical: d.url, image: `${SITE}${d.cover}.webp` };
 }
 export function designHTML(d: Design): string {
@@ -52,7 +52,7 @@ export function designHTML(d: Design): string {
     <p class="dcard-meta">Interactive Invitation Website</p>
     <p class="detail-price"><b>₹${d.price}</b> per invitation · inclusive of applicable taxes · <a href="/pricing">what’s included</a></p>
     <div class="cta-row"><a class="btn btn-wine" href="${esc(d.buyUrl)}">Buy ₹${d.price}</a><a class="btn btn-outline" href="${esc(d.previewUrl)}">Preview</a></div>
-    <div class="notice"><b>Free to create and edit. </b>Make your invitation now and preview it as much as you like. Pay ₹${d.price} only when you publish it for your guests.</div>
+    <div class="notice"><b>Pay once, edit any time. </b>Try the full demo free. Enter your names and date, pay ₹${d.price}, then add everything else and change it as often as you like.</div>
   </div>
 </div>`;
 }
@@ -77,7 +77,7 @@ const COMMON = (occ: string) => `<h3>Everything in one link</h3><p>Every NYOTLY 
 export const OCCASION_CONTENT: Record<string, { title: string; description: string; h1: string; body: string }> = {
   wedding: {
     title: 'Digital Wedding Invitation Website · Indian Designs with RSVP & Music · NYOTLY',
-    description: 'Create a digital wedding invitation website for your Indian wedding: Haldi to Reception on one link, RSVP, Google Maps, countdown and music. Preview free, ₹499 per invitation.',
+    description: 'Create a digital wedding invitation website for your Indian wedding: Haldi to Reception on one link, RSVP, Google Maps, countdown and music. Free demo, ₹499 per invitation.',
     h1: 'Digital Wedding Invitations',
     body: `<h2>A wedding invitation your guests can open, explore and reply to</h2>
 <p>A NYOTLY wedding invitation is an interactive website for your wedding. It opens with an animated envelope, carved temple doors or a stage curtain, then walks guests through your names, the wedding date and every function — Tilak, Haldi, Mehendi, Sangeet, Vivah, Reception or any ceremony your family follows.</p>
@@ -85,11 +85,11 @@ ${COMMON('wedding')}
 <h3>Made for Indian weddings</h3>
 <ul><li>Any number of functions, each with its own date, time, venue, dress code and countdown</li><li>Names in English, Hindi or any script, and blessings such as ॥ श्री गणेशाय नमः ॥</li><li>Family details, your story, ancestral village, gotra and mool if you wish to include them</li><li>Photo gallery, background music that plays only when a guest taps, and an RSVP that can ask about functions, food preferences and travel</li></ul>
 <h3>How it works</h3>
-<ol><li>Choose a design and press Buy — a guided builder asks for your names, dates, functions and venues, one step at a time.</li><li>Preview the real invitation as often as you like. Creating and editing is free.</li><li>Publish for ₹499 and share one link on WhatsApp, SMS or email. You can keep editing after publishing.</li></ol>`
+<ol><li>Choose a design and press Buy — a guided builder asks for your names, dates, functions and venues, one step at a time.</li><li>Pay ₹499 once after your names and date, then fill in the rest and preview the real invitation as often as you like.</li><li>Share one link on WhatsApp, SMS or email. You can keep editing any time.</li></ol>`
   },
   birthday: {
     title: 'Digital Birthday Invitation Website · Online Birthday Invitation Maker · NYOTLY',
-    description: 'Make an online birthday invitation website with the party programme, venue map, countdown and RSVP — shared as one link. Preview free, ₹499 per invitation.',
+    description: 'Make an online birthday invitation website with the party programme, venue map, countdown and RSVP — shared as one link. Free demo, ₹499 per invitation.',
     h1: 'Digital Birthday Invitations',
     body: `<h2>A birthday invitation that feels like the party has already started</h2>
 <p>A NYOTLY birthday invitation is a small website for one celebration — a first birthday, a milestone like 30 or 60, or a surprise dinner. It opens with an animation, shows the birthday star’s name, the date and time, and the plan for the evening.</p>
@@ -97,11 +97,11 @@ ${COMMON('birthday')}
 <h3>What you can add</h3>
 <ul><li>The programme — welcome drinks, cake cutting, dinner, games — with times</li><li>Venue with Google Maps, parking and dress code</li><li>Photos, a message from the hosts, and music guests can play</li><li>RSVP with guest count and food preferences</li></ul>
 <h3>How it works</h3>
-<ol><li>Choose a birthday design and press Buy; the builder asks for the name, date and venue step by step.</li><li>Preview free while you edit.</li><li>Publish for ₹499 and share the link on WhatsApp.</li></ol>`
+<ol><li>Choose a birthday design and press Buy; the builder asks for the name, date and venue step by step.</li><li>Pay ₹499 once, then fill in the rest and edit any time.</li><li>Share the link on WhatsApp.</li></ol>`
   },
   housewarming: {
     title: 'Griha Pravesh & Housewarming Invitation Online · Digital Invitation Website · NYOTLY',
-    description: 'Create a Griha Pravesh or housewarming invitation online with the puja muhurat, programme, new-home address on Google Maps and RSVP. Preview free, ₹499 per invitation.',
+    description: 'Create a Griha Pravesh or housewarming invitation online with the puja muhurat, programme, new-home address on Google Maps and RSVP. Free demo, ₹499 per invitation.',
     h1: 'Griha Pravesh & Housewarming Invitations',
     body: `<h2>Invite family to bless your new home</h2>
 <p>A NYOTLY housewarming invitation is an interactive website for your Griha Pravesh or housewarming. It carries the family name, the puja date and muhurat, and the programme of the day — Ganesh puja, kalash sthapana, havan, prasad and lunch.</p>
@@ -109,11 +109,11 @@ ${COMMON('housewarming')}
 <h3>Useful for a new home</h3>
 <ul><li>The new address with Google Maps, landmark and parking — so guests find a home they have never visited</li><li>Blessing lines in Hindi, such as ॥ श्री गणेशाय नमः ॥</li><li>Timings for each part of the puja, plus food notes such as a satvik lunch</li><li>RSVP with headcount</li></ul>
 <h3>How it works</h3>
-<ol><li>Choose a housewarming design and press Buy; the builder asks for the family name, muhurat and address.</li><li>Preview free while you edit.</li><li>Publish for ₹499 and share one link.</li></ol>`
+<ol><li>Choose a housewarming design and press Buy; the builder asks for the family name, muhurat and address.</li><li>Pay ₹499 once, then fill in the rest and edit any time.</li><li>Share one link.</li></ol>`
   },
   puja: {
     title: 'Puja Invitation Online · Satyanarayan Katha, Havan & Kirtan Invitations · NYOTLY',
-    description: 'Create a puja invitation online — Satyanarayan Katha, Ganesh or Lakshmi Puja, havan, kirtan or jagran — with the muhurat, programme, venue map and RSVP. Preview free, ₹499.',
+    description: 'Create a puja invitation online — Satyanarayan Katha, Ganesh or Lakshmi Puja, havan, kirtan or jagran — with the muhurat, programme, venue map and RSVP. Free demo, ₹499.',
     h1: 'Puja & Religious Ceremony Invitations',
     body: `<h2>Invite family and friends to share in prayer</h2>
 <p>A NYOTLY puja invitation is an interactive website for one ceremony — a Satyanarayan Katha, Ganesh or Lakshmi Puja, a havan, kirtan, jagran or Mata ki Chowki. It carries the name of the puja, the hosts, the date and muhurat, and the programme from sankalp to aarti and prasad.</p>
@@ -121,11 +121,11 @@ ${COMMON('puja')}
 <h3>Made for ceremonies at home or at a temple</h3>
 <ul><li>Blessing lines in Hindi, such as ॥ श्री गणेशाय नमः ॥, alongside English</li><li>The programme with times — sankalp, katha or path, havan, aarti, prasad and bhojan</li><li>Venue with Google Maps, landmark and parking, plus notes such as dress or seating</li><li>RSVP with guest count, so you can plan prasad and seating</li></ul>
 <h3>How it works</h3>
-<ol><li>Choose a puja design and press Buy; the builder asks for the puja, hosts, muhurat and venue.</li><li>Preview free while you edit.</li><li>Publish for ₹499 and share one link on WhatsApp.</li></ol>`
+<ol><li>Choose a puja design and press Buy; the builder asks for the puja, hosts, muhurat and venue.</li><li>Pay ₹499 once, then fill in the rest and edit any time.</li><li>Share one link on WhatsApp.</li></ol>`
   },
   baby: {
     title: 'Naamkaran & Baby Celebration Invitations Online · Naming Ceremony Invitation · NYOTLY',
-    description: 'Create a naming ceremony, Naamkaran, Annaprashan or baby welcome invitation online with the programme, venue map, countdown and RSVP. Preview free, ₹499 per invitation.',
+    description: 'Create a naming ceremony, Naamkaran, Annaprashan or baby welcome invitation online with the programme, venue map, countdown and RSVP. Free demo, ₹499 per invitation.',
     h1: 'Baby & Children Celebration Invitations',
     body: `<h2>Welcome your little one with the people you love</h2>
 <p>A NYOTLY baby celebration invitation is a small website for one occasion — a Naamkaran or naming ceremony, Annaprashan, a cradle ceremony, Mundan or a baby welcome party. It shows your little one’s name, the date and time, and the plan for the day.</p>
@@ -133,7 +133,7 @@ ${COMMON('baby celebration')}
 <h3>What you can add</h3>
 <ul><li>The programme — puja, naming, lunch — with times</li><li>Venue with Google Maps and parking</li><li>A message from the parents, photos, and music guests can play</li><li>RSVP with guest count</li></ul>
 <h3>How it works</h3>
-<ol><li>Choose a baby celebration design and press Buy; the builder asks for the name, the celebration, date and venue.</li><li>Preview free while you edit.</li><li>Publish for ₹499 and share the link on WhatsApp.</li></ol>`
+<ol><li>Choose a baby celebration design and press Buy; the builder asks for the name, the celebration, date and venue.</li><li>Pay ₹499 once, then fill in the rest and edit any time.</li><li>Share the link on WhatsApp.</li></ol>`
   }
 };
 

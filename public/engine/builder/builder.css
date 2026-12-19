@@ -177,3 +177,12 @@ button.bj-m:focus-visible{outline:2px solid #B78A42;outline-offset:3px}
 .bd-progress .bd-bar{display:none}
 .bd-form .ed-field input[type=date]:not([type=checkbox]):not([type=file]),.bd-form .ed-field input[type=time]:not([type=checkbox]):not([type=file]){font-family:Manrope,system-ui,sans-serif!important;font-size:16px!important}
 .bj-m{z-index:1}
+/* pay-first gate (step 2) */
+.bd-gate-sum{grid-template-columns:1fr;margin-bottom:12px}
+.bd-gate-sum p{margin:2px 0 0}
+.bd-gate-steps{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;counter-reset:g}
+.bd-gate-steps li{counter-increment:g;display:flex;flex-direction:column;gap:3px;padding:10px;border-radius:14px;background:#FFFDF7;box-shadow:inset 0 0 0 1px rgba(183,138,66,.28)}
+.bd-gate-steps li::before{content:counter(g);width:24px;height:24px;margin-bottom:2px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:#fff;background:linear-gradient(135deg,#8A1C38,#650D25)}
+.bd-gate-steps b{font-size:.82rem;line-height:1.25;color:#29202A}
+.bd-gate-steps span{font-size:.74rem;color:#6B5E66;line-height:1.45}
+@media (max-width:700px){body.bd-gated .bt{display:none}}

@@ -62,7 +62,7 @@ Share the link on WhatsApp with a short personal message. If you have elders who
 
 ## Creating it on NYOTLY
 
-On NYOTLY, you choose a [wedding design](/occasions/wedding) and a guided builder takes you through these same steps: couple details, family, events, venue, photos, message, music and RSVP. You can preview everything free and pay only when you publish. After publishing you can keep editing, see RSVPs per function, and create personal links for each household.
+On NYOTLY, you choose a [wedding design](/occasions/wedding) and a guided builder takes you through these same steps: couple details, family, events, venue, photos, message, music and RSVP. You pay once after entering your names and date, then fill in the rest at your own pace. You can keep editing any time, see RSVPs per function, and create personal links for each household.
 
 ::designs wedding
 

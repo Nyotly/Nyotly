@@ -149,7 +149,7 @@ ${ps.length ? `<ol class="jr-index jr-index-full">${ps.map((p, i) => rowHTML(j, 
 
 const CTA: Record<string, [string, string, string]> = {
   wedding: ['Planning the wedding invitation?', 'See interactive wedding invitations with every function, maps and RSVP on one link.', '/occasions/wedding'],
-  birthday: ['Making a birthday invitation?', 'Birthday invitation websites you can personalise and preview free.', '/occasions/birthday'],
+  birthday: ['Making a birthday invitation?', 'Birthday invitation websites with a free full demo of every design.', '/occasions/birthday'],
   housewarming: ['Inviting guests to your new home?', 'Griha Pravesh invitation designs with the muhurat, address and map.', '/occasions/housewarming'],
   puja: ['Inviting family to a puja?', 'Puja and ceremony invitations with the programme, venue and RSVP.', '/occasions/puja'],
   baby: ['Celebrating a little one?', 'Invitations for baby showers, naming ceremonies and more.', '/occasions/baby'],

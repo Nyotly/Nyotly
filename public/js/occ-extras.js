@@ -73,7 +73,7 @@ export function howItWorks(slug, designs, allDesigns) {
   const steps = [
     ['Choose a design', 'Preview any design in full, free. Press Buy on the one you love.'],
     ['The builder asks, you answer', 'Names, date, functions and venues — one simple step at a time.'],
-    ['Preview as often as you like', 'Creating and editing is free. Change anything, see it instantly.'],
+    ['Edit as often as you like', 'Pay once, then change anything, any time — see it instantly.'],
     ['Publish & share one link', `Publish for ₹${price}, then send it on WhatsApp. Replies arrive in My Invitations.`]
   ];
   const thumbs = [mine, ...allDesigns.filter(d => d.id !== mine.id)].slice(0, 4);

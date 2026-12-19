@@ -69,7 +69,7 @@ function particles(canvas, kind) {
 }
 
 /* ── the overlay ─────────────────────────────────────────────────────── */
-export function open({ config, draft, guestUrl, price }) {
+export function open({ config, draft, guestUrl, price, start = false }) {
   loadCss();
   const occ = config?.occasion || 'wedding', wish = wishFor(occ);
   const names = namesText(draft?.cover) || '';
@@ -103,7 +103,7 @@ export function open({ config, draft, guestUrl, price }) {
 
     const skip = el('button', 'cel-skip', 'Skip animation'); skip.type = 'button';
     const x = el('button', 'cel-x'); x.type = 'button'; x.setAttribute('aria-label', 'Close and continue'); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-    x.onclick = () => { close(); location.reload(); };
+    x.onclick = () => { close(); location.reload(); };   // the builder reloads straight into the next step
 
     // ② the seal, the envelope, the wish
     const stage = el('section', 'cel-stage');
@@ -114,8 +114,8 @@ export function open({ config, draft, guestUrl, price }) {
     const seal = el('div', 'cel-seal'); seal.append(el('span', '', 'N'));
     env.append(el('div', 'cel-env-back'), card, el('div', 'cel-env-front'), el('div', 'cel-env-flap'), seal, el('div', 'cel-ring'));
     const hd = el('h2', 'cel-h'); hd.id = 'cel-h';
-    'Your invitation is live'.split(' ').forEach((w, i) => { const s = el('span', '', w); s.style.setProperty('--i', i); hd.append(s); });
-    const sub = el('p', 'cel-sub', `Payment confirmed · your ${wish.what} is ready for guests`);
+    (start ? 'Booked! Now make it yours' : 'Your invitation is live').split(' ').forEach((w, i) => { const s = el('span', '', w); s.style.setProperty('--i', i); hd.append(s); });
+    const sub = el('p', 'cel-sub', start ? `Payment confirmed · add your ${wish.what} details next — edit any time` : `Payment confirmed · your ${wish.what} is ready for guests`);
     stage.append(env, hd, sub);
 
     // ③ the receipt — unrolls from a brass rod, then the PAID seal is stamped
@@ -155,7 +155,7 @@ export function open({ config, draft, guestUrl, price }) {
     const pr = el('button', 'cel-btn', 'Print / save PDF'); pr.type = 'button';
     const share = el('a', 'cel-btn cel-btn-wa', 'Share on WhatsApp'); share.href = wa; share.target = '_blank'; share.rel = 'noopener';
     const view = el('a', 'cel-btn', 'Open invitation'); view.href = guestUrl; view.target = '_blank'; view.rel = 'noopener';
-    acts.append(pr, share, view);
+    if (start) acts.append(pr); else acts.append(pr, share, view);
     const keep = el('p', 'cel-keep', 'Keep your Order ID safe. With the mobile number you paid with, it opens My Invitations — no password needed.');
     const scroll = el('div', 'cel-scroll'); scroll.append(rod, clip, roller);
     rc.append(scroll, acts, keep);
@@ -164,9 +164,10 @@ export function open({ config, draft, guestUrl, price }) {
     const next = el('section', 'cel-next');
     next.append(el('h3', '', 'What’s next'));
     const nx = el('div', 'cel-next-row');
-    [['01', 'Add your guests', 'Personal links greet each guest by name.', '/my-invitations'], ['02', 'Share it', 'Send the link on WhatsApp — you tap send.', wa], ['03', 'Watch RSVPs arrive', 'Replies, counts and meals in one place.', '/my-invitations']]
-      .forEach(([n, t, d, href]) => { const a = el('a', 'cel-nx'); a.href = href; if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } a.append(el('i', '', n), el('b', '', t), el('small', '', d)); nx.append(a); });
-    const cont = el('button', 'cel-cont', 'Continue to my invitation'); cont.type = 'button'; cont.onclick = x.onclick;
+    (start ? [['01', 'Add your details', 'Events, venue, family and photos — step by step.', ''], ['02', 'Preview & save', 'See it exactly as guests will. Change anything, any time.', ''], ['03', 'Share it', 'Send the link on WhatsApp when you are happy with it.', '']]
+      : [['01', 'Add your guests', 'Personal links greet each guest by name.', '/my-invitations'], ['02', 'Share it', 'Send the link on WhatsApp — you tap send.', wa], ['03', 'Watch RSVPs arrive', 'Replies, counts and meals in one place.', '/my-invitations']])
+      .forEach(([n, t, d, href]) => { const a = el(href ? 'a' : 'div', 'cel-nx'); if (href) a.href = href; if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } a.append(el('i', '', n), el('b', '', t), el('small', '', d)); nx.append(a); });
+    const cont = el('button', 'cel-cont', start ? 'Continue — add my details' : 'Continue to my invitation'); cont.type = 'button'; cont.onclick = x.onclick;
     next.append(nx, cont);
 
     root.append(x, skip, stage, rc, next);

@@ -140,7 +140,7 @@ function finale() {
   const sec = h('section', { class: 'wd-fin', 'aria-labelledby': 'fin-h' }, g,
     h('p', { class: 'wd-eyebrow wd-fin-eye' }, h('span', { lang: 'hi', text: 'पधारो' }), ' · Your guests are waiting'),
     h('h2', { class: 'wd-fin-h', id: 'fin-h' }, 'One link. Every ', em('function'), '. Every guest.'),
-    h('p', { class: 'wd-fin-p', text: 'Choose a design, add your functions and family, preview free while you edit, then share one link on WhatsApp.' }),
+    h('p', { class: 'wd-fin-p', text: 'Choose a design, add your functions and family, pay once, edit as often as you like, then share one link on WhatsApp.' }),
     h('div', { class: 'wd-ctas' }, h('a', { class: 'btn wd-btn-gold', href: '#wd-designs' }, 'Choose a design'), h('a', { class: 'btn wd-btn-ghost', href: `https://wa.me/${SITE.whatsapp}`, rel: 'noopener', target: '_blank' }, 'Ask us on WhatsApp')));
   if (!still()) onSeen(sec, () => {
     g.querySelectorAll('.mg-swag, .mg-tassel').forEach((s, k) => s.animate([{ transform: 'translateY(-120px)' }, { transform: 'translateY(14px)', offset: .45 }, { transform: 'translateY(-7px)', offset: .62 }, { transform: 'translateY(3px)', offset: .78 }, { transform: 'translateY(-1px)', offset: .9 }, { transform: 'none' }], { duration: 1500, delay: k * 140, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'backwards' }));

@@ -381,23 +381,27 @@ async function payNow(dlg, btn, msg, mobile = '') {
       key: o.keyId, order_id: o.orderId, amount: o.amount, currency: o.currency, name: o.name, description: o.description,
       image: `${location.origin}/icon-192.png`, theme: { color: '#650D25' }, notes: { invitation: S.slug },
       prefill: mobile ? { contact: mobile.replace(/[\s-]/g, '') } : undefined,
-      modal: { ondismiss: () => toast('Payment window closed. Nothing was charged — tap Publish to try again.') },
+      modal: { ondismiss: () => { done(); toast(`Payment window closed. Nothing was charged — tap ${gated() ? 'Pay' : 'Publish'} to try again.`); } },
       handler: async (res) => {
         // A neutral "confirming" screen first; the celebration plays only once the server has verified the payment.
-        const cel = await import('./builder/celebrate.js').then(m => m.open({ config: S.config, draft: S.draft, guestUrl: S.guestUrl, price: S.price })).catch(() => null);
+        const start = gated();
+        const cel = await import('./builder/celebrate.js').then(m => m.open({ config: S.config, draft: S.draft, guestUrl: S.guestUrl, price: S.price, start })).catch(() => null);
         if (!cel) toast('Confirming your payment… please keep this page open.');
         try {
           const v = await api('/checkout/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(res) });
           const j = await v.json().catch(() => ({}));
           if (v.status === 202 && j.pending) { cel?.close(); toast(j.error, 'bad'); return; }
           if (!v.ok || !j.ok) throw new Error(j.error || 'We could not confirm the payment yet. If money was taken, it will be matched automatically or refunded.');
-          if (j.published) { if (cel) cel.success({ orderRef: j.orderRef, receipt: j.receipt }); else { toast('Payment received — your invitation is now live for guests! 🎉', 'good'); paidDialog(j.orderRef); } }
+          if (j.published) {
+            if (start) { await flushDraft(); store.set(`nyotly-step-${S.slug}`, S.steps[1]?.id); if (!S.isNew) history.replaceState(null, '', `#t=${token}&s=${S.steps[1]?.id || ''}`); }
+            if (cel) cel.success({ orderRef: j.orderRef, receipt: j.receipt }); else { toast(start ? 'Payment received — now add your details. 🎉' : 'Payment received — your invitation is now live for guests! 🎉', 'good'); paidDialog(j.orderRef); }
+          }
           else { cel?.close(); toast('Practice payment successful (test mode). Nothing was charged and the invitation stays a private draft.', 'good'); }
         } catch (e) { cel?.close(); toast(e.message, 'bad'); }
       },
     });
     rz.on('payment.failed', (e) => toast(`The payment did not go through${e?.error?.description ? ` (${e.error.description})` : ''}. No money was taken — please try again.`, 'bad'));
-    dlg.close();
+    dlg?.close();
     rz.open();
   } catch (e) { done(); say(e.message, 'bad'); }
 }
@@ -638,11 +642,11 @@ function reviewStep() {
     h('img', { src: `/img/designs/${S.config.id}-phone-400.webp`, alt: '', width: '400', height: '866', onerror: e => e.target.remove() }),
     h('div', {}, h('small', { text: 'Your design' }), h('b', { text: S.config.name }),
       h('p', { text: [namesText(c), when, c.city].filter(Boolean).join(' · ') }),
-      S.price ? h('p', { class: 'bd-sum-price' }, h('b', { text: `₹${S.price}` }), S.paid ? ' · paid' : ' · one-time, paid when you publish') : null));
+      S.price ? h('p', { class: 'bd-sum-price' }, h('b', { text: `₹${S.price}` }), S.paid ? ' · paid' : ' · one-time') : null));
   return [summary, h('ul', { class: 'bd-review' }, rows),
     h('button', { type: 'button', class: 'bd-wide', onclick: openPreview }, 'Preview the complete invitation'),
     h('p', { class: 'bd-note', text: missing ? 'Fill in the details marked above, then save your invitation.' :
-      S.paid ? 'Everything looks good. “Publish changes” updates the invitation your guests see.' : 'Everything looks good. Save your invitation, then publish it when you are ready to share it with guests.' })];
+      S.paid ? 'Everything looks good. “Save & publish” updates the invitation your guests see — you can change it again any time.' : 'Everything looks good. Save your invitation, then publish it when you are ready to share it with guests.' })];
 }
 function renderStep() {
   const st = S.steps[S.step], n = S.steps.length;
@@ -651,8 +655,10 @@ function renderStep() {
   S.panel.dataset.dir = S.dir || 'next'; S.panel.classList.remove('is-enter'); void S.panel.offsetWidth; S.panel.classList.add('is-enter');
   S.panel.replaceChildren(...[st.help ? h('p', { class: 'bd-help', text: st.help }) : null, ...(st.review ? reviewStep() : st.items.flatMap(it => [stepItem(it)].flat()))].filter(Boolean));
   S.back.textContent = S.step === 0 ? 'Exit' : 'Back';
-  S.next.textContent = st.review ? (S.paid ? 'Publish changes' : 'Save invitation') : 'Next';
+  S.next.textContent = st.review ? (S.paid ? 'Save & publish' : 'Save invitation') : 'Next';
   S.next.classList.toggle('is-final', !!st.review);
+  document.body.classList.toggle('bd-gated', gated());
+  if (gated()) payGate(n);
   markFilled(S.panel); updateTicket(S.ticket, S.draft, S.config);
   refreshErrors();
 }
@@ -668,9 +674,57 @@ async function finish() {
     if (!r.ok) throw new Error(j.error || 'Could not save. Please try again.');
     S.version = j.version; S.base = clone(j.content); S.draft = clone(j.content); S.savedJson = JSON.stringify(S.draft); if (j.draftRev != null) S.rev = j.draftRev;
     store.del(S.backupKey); setSave('saved', S.paid ? 'Published' : 'Saved');
-    if (S.paid) toast('Published. Guests now see the updated invitation.', 'good'); else openPublish();
+    if (S.paid) sharedDialog(); else openPublish();
   } catch (e) { toast(e.message, 'bad'); }
   finally { S.next.disabled = false; renderStep(); }
+}
+/* Pay first: once step 1 (names & date) has created the private draft, payment comes next; every later step opens after
+   the server has verified the payment. Only with live payments — in test mode or without online payment the old
+   "publish at the end" path stays, so nobody is ever stuck. */
+const gated = () => S.mode === 'builder' && S.payments === 'live' && !S.paid && !S.isNew && !S.isDemo && S.step > 0;
+function payGate(n) {
+  const c = S.draft.cover || {}, when = c.date ? new Date(`${c.date}T12:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  S.progress.replaceChildren(journey(S.steps, 1, i => goStep(i), false), h('p', { class: 'bd-count', text: 'Names & date saved ✓ · one step before the details' }),
+    h('h1', { tabindex: '-1', class: 'bd-title', 'aria-label': 'Book your invitation' }, ...'Book your invitation'.split(' ').map((w, k) => h('span', { style: `--w:${k}`, text: w }))),
+    h('span', { class: 'bd-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${(2 / n) * 100}%` })));
+  S.gateMsg = h('p', { class: 'ed-paymsg', role: 'status', 'aria-live': 'polite', hidden: true });
+  S.gateMob = h('input', { type: 'tel', class: 'ed-input', id: 'bd-pay-mobile', inputmode: 'tel', autocomplete: 'tel', maxlength: '20', placeholder: '98765 43210', 'aria-describedby': 'bd-pay-mobile-help' });
+  S.panel.replaceChildren(
+    h('div', { class: 'bd-sum bd-gate-sum' },
+      h('div', {}, h('small', { text: 'Your design' }), h('b', { text: S.config.name }),
+        h('p', { text: [namesText(c), when].filter(Boolean).join(' · ') }),
+        S.price ? h('p', { class: 'bd-sum-price' }, h('b', { text: `₹${S.price}` }), ' · one-time · inclusive of applicable taxes') : null)),
+    h('ol', { class: 'bd-gate-steps' },
+      h('li', {}, h('b', { text: 'Pay once, securely' }), h('span', { text: 'UPI, cards, net banking or wallets.' })),
+      h('li', {}, h('b', { text: 'Then add your details' }), h('span', { text: 'Events, venue, family, photos, music.' })),
+      h('li', {}, h('b', { text: 'Edit any time' }), h('span', { text: 'No extra cost. Share when you are happy.' }))),
+    h('div', { class: 'ed-field' }, h('label', { for: 'bd-pay-mobile', text: 'Your mobile number' }), S.gateMob,
+      h('p', { class: 'ed-muted', id: 'bd-pay-mobile-help', text: 'With this number and your Order ID you can open your invitation, guests and receipt at nyotly.com/my-invitations. No password, no OTP.' })),
+    S.gateMsg,
+    h('p', { class: 'bd-note', text: 'Names or date wrong? Tap Back — they stay editable after payment too.' }));
+  S.next.textContent = S.price ? `Pay ₹${S.price} & continue` : 'Pay & continue';
+  S.next.classList.add('is-final');
+}
+function gatePay() {
+  const v = S.gateMob?.value.trim() || '';
+  if (!MOBILE_OK(v)) { S.gateMsg.textContent = 'Please enter your mobile number — you will use it with your Order ID to manage this invitation.'; S.gateMsg.className = 'ed-paymsg bad'; S.gateMsg.hidden = false; S.gateMob.focus(); return; }
+  globalThis.nyTrack?.('checkout_start', { d: S.config?.id, price: S.price || 0, step: 'gate' });
+  payNow(null, S.next, S.gateMsg, v);
+}
+function sharedDialog() {
+  const names = namesText(S.draft.cover);
+  const wa = `https://wa.me/?text=${encodeURIComponent(`You're invited${names ? ` — ${names}` : ''}! Open the invitation: ${S.guestUrl}`)}`;
+  const dlg = h('dialog', { class: 'ed-dialog', 'aria-label': 'Invitation saved' },
+    h('h2', { class: 'ed-h2', text: 'Saved — guests now see your latest invitation' }),
+    h('code', { class: 'ed-url', text: S.guestUrl }),
+    h('p', { class: 'ed-muted', text: 'You can come back and change anything, any time. Guests always see the latest saved version.' }),
+    h('div', { class: 'ed-row' },
+      h('a', { class: 'ed-btn', href: wa, target: '_blank', rel: 'noopener' }, 'Share on WhatsApp'),
+      h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy link'),
+      h('a', { class: 'ed-btn ed-btn-quiet', href: S.guestUrl, target: '_blank', rel: 'noopener' }, 'Open invitation'),
+      h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => dlg.close() }, 'Keep editing')));
+  dlg.addEventListener('close', () => dlg.remove());
+  document.body.append(dlg); dlg.showModal();
 }
 function builderMain(d) {
   S.mode = 'builder'; S.steps = stepsFor(S.config);
@@ -692,6 +746,7 @@ function builderMain(d) {
   S.live = h('div', { class: 'bd-live inv-host', 'data-theme': S.config.id, 'aria-label': 'Live preview' });
   S.back = h('button', { type: 'button', class: 'bd-nav-back', onclick: () => S.step === 0 ? (S.isNew && history.length > 1 ? history.back() : (location.href = S.isNew ? '/invitations' : '/hub')) : goStep(S.step - 1) });
   S.next = h('button', { type: 'button', class: 'bd-nav-next', onclick: () => {
+    if (gated()) return gatePay();
     const st = S.steps[S.step]; if (st.review) return finish();
     S.validation = validateContent(S.config.schema, S.draft);
     const errs = stepErrors(st);
