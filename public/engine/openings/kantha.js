@@ -90,7 +90,8 @@ export function mountKantha(opts) {
       md.reveals.forEach((r, i) => {
         const l = lens[i] || 0; starts.push(at0);
         r.style.strokeDasharray = `${l + 1} ${l + 1}`; r.style.strokeDashoffset = String(l + 1);
-        if (len > 0) r.style.transition = `stroke-dashoffset ${(l / len * stitchMs).toFixed(0)}ms linear ${(at0 / len * stitchMs).toFixed(0)}ms`;
+        // the timing goes on only when the stitching starts: set now, it would animate this very hiding
+        if (len > 0) r.dataset.t = `stroke-dashoffset ${(l / len * stitchMs).toFixed(0)}ms linear ${(at0 / len * stitchMs).toFixed(0)}ms`;
         at0 += l;
       });
     }
@@ -127,7 +128,11 @@ export function mountKantha(opts) {
       music?.start();                                    // same user gesture
       if (reduce()) { set('sewn'); at(900, () => finish(false)); return; }
       set('press');                                      // the prompt steps back, the needle lifts
-      at(80, () => { set('stitch'); ride(); });          // the medallion is stitched, thread by thread
+      at(80, () => {
+        md?.reveals.forEach(r => { if (r.dataset.t) r.style.transition = r.dataset.t; });
+        md?.root.getBoundingClientRect();                // the hidden state is settled before the line starts moving
+        set('stitch'); ride();
+      });          // the medallion is stitched, thread by thread
       at(stitchMs + 160, () => set('sewn'));             // two French knots: the fish open their eyes
       at(stitchMs + 1100, () => set('rise'));            // the quilt settles and gives way to the invitation
       at(stitchMs + 1560, () => finish(false));
