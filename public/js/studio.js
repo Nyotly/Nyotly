@@ -40,24 +40,27 @@ function artFor(cat, list) {
     ...list.slice(0, 3).map((d, i) => h('span', { class: 'cs-ph', style: `--k:${i}` }, h('img', { src: `${d.phone}-400.webp`, alt: '', width: '400', height: '866', loading: i ? 'lazy' : 'eager', decoding: 'async' }))));
 }
 function renderOccasions() {
-  $('cs-occ-list').replaceChildren(...cats.map((c, i) => {
-    const list = byCat(c), soon = !list.length, low = from(list);
-    const meta = soon ? 'First designs coming soon' : `${list.length} design${list.length > 1 ? 's' : ''}${low ? ` · ${rupee(low)}` : ''}`;
+  // a stationery box of index cards, one per celebration; tap a card and it is drawn out of the box
+  const list = $('cs-occ-list'); list.className = 'cs-box';
+  list.replaceChildren(...cats.map((c, i) => {
+    const ds = byCat(c), soon = !ds.length, low = from(ds);
+    const meta = soon ? 'First designs coming soon' : `${ds.length} design${ds.length > 1 ? 's' : ''}${low ? ` · from ${rupee(low)}` : ''}`;
     const inner = [
-      h('span', { class: 'cs-num', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }),
-      h('span', { class: 'cs-occ-txt' }, h('b', { class: 'cs-occ-name', text: nameOf(c) }), h('small', { class: 'cs-occ-meta', text: meta }),
-        soon ? null : h('span', { class: 'cs-go', 'aria-hidden': 'true' }, 'Choose', icon('M5 12h13M13 6l6 6-6 6'))),
-      artFor(c, list)
+      h('span', { class: 'cs-tab', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }),
+      h('span', { class: 'cs-card-txt' }, h('b', { class: 'cs-occ-name', text: nameOf(c) }), h('small', { class: 'cs-occ-meta', text: meta }),
+        soon ? null : h('span', { class: 'cs-go', 'aria-hidden': 'true' }, 'Draw this card', icon('M5 12h13M13 6l6 6-6 6'))),
+      h('img', { class: 'cs-motif', src: `/img/occasions/motif/${c}.svg`, alt: '', width: '96', height: '96', loading: 'lazy', decoding: 'async' }),
+      artFor(c, ds)
     ];
-    const li = h('li', { class: `cs-occ-i${soon ? ' is-soon' : ''}`, style: `--i:${i}` });
+    const li = h('li', { class: `cs-card cs-c-${c}${soon ? ' is-soon' : ''}`, style: `--i:${i};--n:${cats.length}` });
     if (soon) li.append(h('div', { class: 'cs-occ-a', 'aria-disabled': 'true' }, ...inner));
     else li.append(h('a', { class: 'cs-occ-a', href: `/create/${c}`, 'aria-label': `${nameOf(c)} — ${meta}`, onclick: e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault(); li.classList.add('is-picked');                        // clear selection feedback before moving on
-      setTimeout(() => go(c, true), reduce ? 0 : 260);
+      e.preventDefault(); list.classList.add('has-pick'); li.classList.add('is-picked');
+      setTimeout(() => go(c, true), reduce ? 0 : 720);
     } }, ...inner));
     return li;
-  }));
+  }), h('li', { class: 'cs-lip', 'aria-hidden': 'true' }, h('span', { text: 'NYOTLY · Studio' })));
 }
 
 /* ── screen 2 · designs ── */
@@ -112,7 +115,7 @@ function route() {
   const cat = cats.includes(seg) ? seg : '';
   if (seg && !cat) { history.replaceState(null, '', '/create'); }
   $('cs-occasions').hidden = !!cat; $('cs-designs').hidden = !cat;
-  document.querySelectorAll('.cs-occ-i.is-picked').forEach(x => x.classList.remove('is-picked'));
+  document.querySelectorAll('.cs-card.is-picked').forEach(x => x.classList.remove('is-picked')); $('cs-occ-list').classList.remove('has-pick');
   progress(cat ? 2 : 1);
   if (cat) { renderDesigns(cat); document.title = `Choose your ${nameOf(cat)} design · NYOTLY`; }
   else document.title = 'Create Your Invitation · NYOTLY';
