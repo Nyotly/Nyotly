@@ -33,10 +33,13 @@ function medallionSvg(m) {
   m.threads.forEach(t => guide.append(svg('path', { d: t.d })));
   const sewn = svg('g', { mask: `url(#${id})` });
   m.threads.forEach(t => sewn.append(svg('path', { class: 'kt-thread', d: t.d, stroke: t.colour })));
+  // the same line again in the drawn tree, unseen: a path inside a <mask> is never rendered, so browsers can report
+  // its length as 0; lengths and the needle's positions are measured on this twin instead
+  const track = svg('path', { class: 'kt-track', d: reveal.getAttribute('d'), fill: 'none', stroke: 'none' });
   const knots = svg('g', { class: 'kt-knots' });
   (m.knots || []).forEach(([x, y], i) => knots.append(svg('circle', { cx: x, cy: y, r: 4.4, style: `--i:${i}` })));
-  root.append(defs, guide, sewn, knots);
-  return { root, reveal };
+  root.append(defs, guide, sewn, track, knots);
+  return { root, reveal, track };
 }
 
 /**
@@ -74,7 +77,8 @@ export function mountKantha(opts) {
     document.documentElement.classList.add('env-lock');
     document.body.append(overlay);
     if (md) {
-      len = md.reveal.getTotalLength();
+      len = md.track.getTotalLength();
+      if (!(len > 0)) overlay.classList.add('kt-fade');   // no length to draw along: the stitches fade in instead
       md.reveal.style.strokeDasharray = `${len} ${len}`; md.reveal.style.strokeDashoffset = String(len);
       overlay.style.setProperty('--stitch', `${stitchMs}ms`);
     }
@@ -97,7 +101,7 @@ export function mountKantha(opts) {
       const t0 = performance.now(); let ang = 0;
       const step = now => {
         const x = Math.min(1, (now - t0) / stitchMs), l = x * len;
-        const p = md.reveal.getPointAtLength(l), q = md.reveal.getPointAtLength(Math.min(len, l + 3));
+        const p = md.track.getPointAtLength(l), q = md.track.getPointAtLength(Math.min(len, l + 3));
         if (Math.hypot(q.x - p.x, q.y - p.y) > .5 && Math.hypot(q.x - p.x, q.y - p.y) < 6) ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
         needle.style.transform = `translate(${(box.left - sb.left + p.x * sc).toFixed(1)}px,${(box.top - sb.top + p.y * sc).toFixed(1)}px) rotate(${ang.toFixed(1)}deg)`;
         if (x < 1 && !closed) raf = requestAnimationFrame(step); else set('rest');
