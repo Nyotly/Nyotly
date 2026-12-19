@@ -24,7 +24,7 @@ raised to pass; anything not measured is marked provisional (`p`).
 
 | | Count |
 |---|---|
-| New designs created | 1 (Aangan, puja: Development) |
+| New designs created | 1 (Aangan, puja: live as a preview page since 19 Dec) |
 | By occasion | Wedding 0 · Birthday 0 · Housewarming 0 · Puja 1 · Baby 0 |
 | Existing designs audited | 11 of 11 |
 | Existing designs improved | 4 indirectly (envelope wording fix for Diya Aarti, Midnight Lanterns, Moon Cradle, Green Threshold; on branch, not live) |
@@ -73,3 +73,16 @@ is available.
 
 **Next batch:** birthday (the lowest-scoring occasion, 71). Concept direction: an editorial, typographic birthday that
 needs no painted art (studio can make it fully), with its own opening, not an envelope.
+
+## 19 Dec, later: Aangan went live
+
+Amit said "Make it live" (19 Dec, 07:03 UTC). Aangan alone was shipped, on its own branch `claude/aangan-live`
+(18 files; the shared envelope wording fix stayed here). PR #3 squash-merged as `3f4bc5b`; the Cloudflare deploy
+passed (npm ci, type check, build, deploy). Live: https://nyotly.com/preview/aangan-kolam-puja-001.
+Checked in the cloud browser at 500 px and 1440 px: closed courtyard, tap draws the kolam, diyas light, music
+starts, every section renders, desktop two-column cover. No catalogue row, so it is not in Explore and can't be
+bought yet; price stays the site-wide override.
+Not checked: 360/390/430 exactly (the browser's narrowest is 500), reduced motion in a real browser, performance.
+Flaw found live: the glow above the top diya in `kolam-lit.svg` is clipped with a straight top edge (cover and
+closing). Fix on this branch next; it goes live only on Amit's word.
+Undo: revert `3f4bc5b` on main and push; the deploy reruns.

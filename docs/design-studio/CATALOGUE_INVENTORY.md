@@ -15,7 +15,7 @@ Scores are the studio scorecard out of 120 (see `AUDIT_2026-12-19.md`); `p` = pr
 | Wedding | 7 | 0 | 7 |
 | Birthday | 1 | 0 | 1 |
 | Housewarming & new beginnings | 1 | 0 | 1 |
-| Puja & religious ceremonies | 1 | 1 (Aangan, Development) | 2 |
+| Puja & religious ceremonies | 1 | 1 (Aangan, live preview page) | 2 |
 | Baby & children | 1 | 0 | 1 |
 
 Heirloom's catalogue row was inserted by the owner on 18 Dec (SQL in `supabase/migrations/20261218000020_heirloom_template.sql`);
@@ -36,7 +36,7 @@ the studio has no database access and does not check rows.
 | diya-aarti-puja-001 | Diya Aarti | Puja | Shared four-flap envelope | Published | 70 | 1 | 500 px | 19 Dec audit |
 | moon-cradle-baby-001 | Moon Cradle | Baby | Shared four-flap envelope | Published | 70 | 1 | 500 px | 19 Dec audit |
 | green-threshold-housewarming-001 | Green Threshold | Housewarming | Shared four-flap envelope | Published | 68 | 1 | 500 px | 19 Dec audit |
-| **aangan-kolam-puja-001** | **Aangan** | Puja | Kolam drawn in one line, four diyas light (new `aangan` opening) | **Development** | 92p | 1 | Not yet (no browser) | 19 Dec |
+| **aangan-kolam-puja-001** | **Aangan** | Puja | Kolam drawn in one line, four diyas light (new `aangan` opening) | **Live (preview page only, no catalogue row)** | 92p | 1 | 500 px + 1440 px, 19 Dec; top diya glow clipped | 19 Dec |
 
 ## Aangan (aangan-kolam-puja-001), detail
 
