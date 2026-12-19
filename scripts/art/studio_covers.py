@@ -92,4 +92,16 @@ body = (f'<rect width="{W}" height="{H}" fill="#0E1416"/>{stripes}<rect width="{
         f'<g transform="translate(150 880)"><path d="M0 0H500" stroke="#F3E9D2" stroke-opacity=".5" stroke-width="2"/><path d="M0 12H500" stroke="#F3E9D2" stroke-opacity=".5" stroke-width="2"/>'
         + ''.join(f'<rect x="{i * 25}" y="-4" width="6" height="20" fill="#F3E9D2" fill-opacity=".25"/>' for i in range(21)) + '</g>')
 open(os.path.join(out, 'safar-birthday.svg'), 'w').write(wrap(defs, body))
+# Patrika: the closed wedding book in red brocade, a paper label with the kalash and a zari line
+P = 'patrika-wedding-001/assets/'
+defs = tile_pattern('br', read(P + 'brocade.svg'), 130) + vign('#000', .5) + tile_pattern('zr', read(P + 'zari.svg'), 48).replace('width="48" height="48"', 'width="48" height="16"') + \
+       '<linearGradient id="sp2" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".55" stop-color="#000" stop-opacity=".1"/><stop offset=".62" stop-color="#fff" stop-opacity=".08"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>'
+lw, lh = 400, 430; lx, ly = (W - lw) / 2 + 20, 270
+body = (f'<rect width="{W}" height="{H}" fill="#8A1C2B"/><rect width="{W}" height="{H}" fill="url(#br)"/><rect width="{W}" height="{H}" fill="url(#vg)"/>'
+        f'<rect width="80" height="{H}" fill="url(#sp2)"/>'
+        f'<rect x="{lx - 6}" y="{ly - 6}" width="{lw + 12}" height="{lh + 12}" rx="6" fill="#C9A24E"/><rect x="{lx - 5}" y="{ly - 5}" width="{lw + 10}" height="{lh + 10}" rx="5" fill="#FBF4E6"/>'
+        f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="4" fill="#FFFAF0" stroke="#C9A24E" stroke-opacity=".5"/>'
+        + nest(read(P + 'kalash.svg'), lx + lw * .15, ly + 28, lw * .7, lw * .7 * 260 / 240) +
+        f'<rect x="{lx + 40}" y="{ly + lh - 64}" width="{lw - 80}" height="16" fill="url(#zr)"/>')
+open(os.path.join(out, 'patrika-wedding.svg'), 'w').write(wrap(defs, body))
 print('ok')
