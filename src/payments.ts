@@ -80,13 +80,22 @@ async function backfillMobile(env: PayEnv, order: OrderRow, contact: unknown) {
   if (f) await db(env, `/rest/v1/orders?id=eq.${order.id}&mobile_hash=is.null`, { method: 'PATCH', body: JSON.stringify(f) }).catch(() => {});
 }
 
+/** The price to charge, read fresh from the database (admin Prices screen); falls back to the design's config price. */
+export async function priceFor(env: PayEnv, templateId: string, config: any): Promise<number> {
+  try {
+    const r = await db(env, `/rest/v1/templates?id=eq.${encodeURIComponent(templateId)}&select=price_inr&limit=1`);
+    if (r.ok) { const p = ((await r.json()) as any[])[0]?.price_inr; if (Number.isInteger(p) && p >= 1 && p <= 100000) return p; }
+  } catch { /* fall back */ }
+  return Number(config?.catalogue?.price);
+}
+
 /** POST /api/manage/checkout { mobile } — create (or reuse) a Razorpay order for this invitation. */
 export async function createCheckout(env: PayEnv, inv: Inv, config: any, req?: Request): Promise<Response> {
   if (!paymentsOn(env)) return err(503, 'Online payment is not switched on yet.', { code: 'payments_off' });
   if (inv.is_demo) return err(403, 'Demo invitations cannot be bought.');
   const mode = payMode(env);
   if (mode === 'live' && inv.payment_status !== 'unpaid') return err(409, 'This invitation is already published.', { code: 'already_paid' });
-  const price = Number(config?.catalogue?.price);
+  const price = await priceFor(env, inv.template_id, config);
   if (!Number.isInteger(price) || price < 1 || price > 100000) return err(500, 'This design has no valid price.');
   const amount = price * 100;
   const b = req ? await req.json().catch(() => null) as any : null;

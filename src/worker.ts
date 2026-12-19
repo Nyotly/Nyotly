@@ -5,7 +5,7 @@ import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
 import { getCatalogue, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
 import { collect, serverEvent, prune } from './analytics';
-import { createCheckout, verifyCheckout, razorpayWebhook, paymentsOn, payMode } from './payments';
+import { createCheckout, verifyCheckout, razorpayWebhook, paymentsOn, payMode, priceFor } from './payments';
 import { apiMy, type H, sessionFrom, access, can, publicSettings, normOrderRef, normMobile, mobileHash } from './platform';
 import { guestFromToken, guestPayload, logRequest, submitRsvp, beacon, postWish, postPhoto, memories, memoryPhoto } from './guestside';
 import { GUIDES, guideBySlug, guideUrl, guideHTML, guidesIndexHTML, guideLD } from './guides';
@@ -416,7 +416,7 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
     const content = await loadContent(env, inv);
     const media = await rows(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&select=id,width,height,bytes,created_at&order=created_at.desc&limit=${MAX_MEDIA_PER_INVITATION}`);
     const dr = (await rows<any>(env, `invitations?id=eq.${inv.id}&select=draft,draft_rev,draft_saved_at&limit=1`))[0] || {};
-    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price: config.catalogue?.price ?? null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
+    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price: (await priceFor(env as any, inv.template_id, config)) || null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
       draft: dr.draft ?? null, draftRev: dr.draft_rev ?? 0, draftSavedAt: dr.draft_saved_at ?? null });
   }
 

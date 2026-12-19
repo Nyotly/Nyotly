@@ -18,11 +18,15 @@ import { musicSection } from '../music/library.js';
 // Engine-standard features every template inherits without extra work.
 /** Temporary site-wide price (₹) — every design, every order. null = each design's own price. */
 export const PRICE_OVERRIDE = null;
-/** Temporary per-design prices (₹) set by the owner: Diya Aarti stays at ₹9 (owner's instruction, 19 Dec 2026). */
-export const PRICE_BY_DESIGN = { 'diya-aarti-puja-001': 9 };
+/** Prices set by the admin (Command Centre → Designs → Prices). In the browser they arrive with the page
+ *  (#nyotly-site-data, added by the Worker); the Worker itself reads them from the database for checkout. */
+const ADMIN_PRICES = (() => {
+  try { const el = globalThis.document?.getElementById('nyotly-site-data'); if (!el) return {};
+    return Object.fromEntries((JSON.parse(el.textContent).templates || []).filter(t => Number.isInteger(t.price) && t.price > 0).map(t => [t.id, t.price])); } catch { return {}; }
+})();
 
 function withEngineFeatures(config) {
-  const price = PRICE_BY_DESIGN[config.id] ?? PRICE_OVERRIDE;
+  const price = ADMIN_PRICES[config.id] ?? PRICE_OVERRIDE;
   if (price != null && config.catalogue) config.catalogue = { ...config.catalogue, price };
   if (!config.schema.sections.some(s => s.key === 'music')) config.schema.sections.push(musicSection());
   config.music = { volume: .35, fadeInMs: 2500, ...(config.music || {}) };

@@ -7,7 +7,7 @@ export interface Cat { slug: string; name: string; description: string | null; i
 export interface Occ { slug: string; name: string; description: string | null; kind: string; primary: string | null; categories: string[]; aliases: string[]; traditions: string[]; supportsAge: boolean; sort: number }
 export interface Trad { slug: string; name: string; description: string | null; group: string; parent: string | null; languages: string[]; sort: number }
 export interface Product { id: string; name: string; status: string; sort: number }
-export interface Tpl { id: string; status: string; product: string; sort: number }
+export interface Tpl { id: string; status: string; product: string; sort: number; price?: number | null }
 export interface Catalogue { products: Product[]; templates: Tpl[]; categories: Cat[]; occasions: Occ[]; traditions: Trad[]; functions: Record<string, string[]>; templateOccasions: Record<string, string[]>; templateTraditions: Record<string, string[]>; ranks?: Ranks; generatedAt: string }
 
 /** Real rankings for the designs page — ids only, never counts.
@@ -28,7 +28,7 @@ async function ranks(env: Env, tpls: any[]): Promise<Ranks> {
   return { newest, top, trending };
 }
 
-const TTL = 300; // seconds; admin edits appear within 5 minutes
+const TTL = 120; // seconds; admin edits (including prices) appear on pages within 2 minutes
 
 async function get<T>(env: Env, path: string): Promise<T[]> {
   const r = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, { headers: { apikey: env.SUPABASE_SECRET_KEY, Authorization: `Bearer ${env.SUPABASE_SECRET_KEY}` } });
@@ -39,7 +39,7 @@ async function get<T>(env: Env, path: string): Promise<T[]> {
 async function build(env: Env): Promise<Catalogue> {
   const [products, tpls, cats, occs, links, aliases, trads, otrad, fns, tocc, ttrad] = await Promise.all([
     get<any>(env, 'products?select=id,name,status,sort&order=sort'),
-    get<any>(env, 'templates?select=id,status,product_id,sort,created_at&order=sort'),
+    get<any>(env, 'templates?select=id,status,product_id,sort,created_at,price_inr&order=sort'),
     get<any>(env, 'occasion_categories?is_active=eq.true&select=id,slug,name,description,icon,image_url,parent_id,sort,is_featured&order=sort'),
     get<any>(env, 'occasions?is_active=eq.true&select=id,slug,name,description,kind,primary_category_id,supports_age,sort&order=sort'),
     get<any>(env, 'occasion_category_links?select=occasion_id,category_id,sort&order=sort'),
@@ -64,7 +64,7 @@ async function build(env: Env): Promise<Catalogue> {
   for (const r of ttrad) { const t = tBy.get(r.tradition_id) as any; if (t) (templateTraditions[r.template_id] ||= []).push(t.slug); }
   return {
     products: products.map((p: any) => ({ id: p.id, name: p.name, status: p.status, sort: p.sort })),
-    templates: tpls.map((t: any) => ({ id: t.id, status: t.status, product: t.product_id, sort: t.sort })),
+    templates: tpls.map((t: any) => ({ id: t.id, status: t.status, product: t.product_id, sort: t.sort, price: t.price_inr ?? null })),
     categories: cats.filter((c: any) => !c.parent_id || cBy.has(c.parent_id)).map((c: any) => ({ slug: c.slug, name: c.name, description: c.description, icon: c.icon, image: c.image_url, parent: c.parent_id ? (cBy.get(c.parent_id) as any).slug : null, sort: c.sort, featured: c.is_featured })),
     occasions: occs.filter((o: any) => (catsOf.get(o.id) || []).length).map((o: any) => ({ slug: o.slug, name: o.name, description: o.description, kind: o.kind, primary: o.primary_category_id ? (cBy.get(o.primary_category_id) as any)?.slug ?? null : null, categories: catsOf.get(o.id) || [], aliases: aliasOf.get(o.id) || [], traditions: tradOf.get(o.id) || [], supportsAge: o.supports_age, sort: o.sort })),
     traditions: trads.map((t: any) => ({ slug: t.slug, name: t.name, description: t.description, group: t.group_name, parent: t.parent_id ? (tBy.get(t.parent_id) as any)?.slug ?? null : null, languages: t.languages || [], sort: t.sort })),
@@ -73,7 +73,7 @@ async function build(env: Env): Promise<Catalogue> {
 }
 
 export async function getCatalogue(env: Env, ctx?: ExecutionContext): Promise<Catalogue> {
-  const cache = (caches as any).default as Cache, key = new Request('https://cache.nyotly.internal/catalogue/v2');
+  const cache = (caches as any).default as Cache, key = new Request('https://cache.nyotly.internal/catalogue/v3');
   const hit = await cache.match(key);
   if (hit) return hit.json();
   const data = await build(env);

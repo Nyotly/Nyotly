@@ -19,7 +19,7 @@ export function liveDesigns(c: Catalogue): Design[] {
     const cfg = getTemplate(t.id) as any; if (!cfg) return null;
     const k = cfg.catalogue || {};
     return { id: t.id, name: cfg.name, occasion: cfg.occasion, category: CATEGORY_OF[cfg.occasion] || cfg.occasion, occasionLabel: LABEL[cfg.occasion] || 'Celebration', style: k.style || '',
-      summary: k.summary || '', features: k.features || [], price: k.price || 499, cover: k.cover, phone: `/img/designs/${t.id}-phone`, opening: k.opening || '',
+      summary: k.summary || '', features: k.features || [], price: t.price || k.price || 499, cover: k.cover, phone: `/img/designs/${t.id}-phone`, opening: k.opening || '',
       url: `${SITE}/invitations/${t.id}`, previewUrl: `/preview/${t.id}`, buyUrl: `/build#new=${t.id}` } as Design;
   }).filter(Boolean) as Design[];
 }
