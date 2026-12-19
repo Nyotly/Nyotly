@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Catalogue cover pictures (4:5) for the design studio's designs: each shows the design's closed opening, no names.
+Writes SVG compositions to OUT_DIR; render them to 800x1000 and convert to public/img/designs/<cover>.webp and -400.webp.
+Usage: python3 studio_covers.py <repo> <out_dir>
+The Safar board letters need Barlow Condensed Bold (OFL, Google Fonts) given to the renderer as a font file."""
+import base64, io, os, sys, re
+from PIL import Image
+repo, out = sys.argv[1:3]
+T = os.path.join(repo, 'public', 'engine', 'templates')
+W, H = 800, 1000
+def read(p): return open(os.path.join(T, p), encoding='utf-8').read()
+def inner(svg):  # an SVG file's viewBox and its children, to nest it
+    vb = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    body = svg[svg.index('>', svg.index('<svg')) + 1: svg.rindex('</svg>')]
+    return vb, body
+def nest(svg, x, y, w, h, extra=''):
+    vb, body = inner(svg)
+    return f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="{vb}" {extra}>{body}</svg>'
+def data_png(path, size=None):
+    im = Image.open(path).convert('RGB')
+    if size: im = im.resize(size)
+    b = io.BytesIO(); im.save(b, 'PNG'); return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
+def tile_pattern(pid, svg_text, size):
+    vb, body = inner(svg_text)
+    return f'<pattern id="{pid}" width="{size}" height="{size}" patternUnits="userSpaceOnUse"><svg width="{size}" height="{size}" viewBox="{vb}">{body}</svg></pattern>'
+wrap = lambda defs, body: f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs>{defs}</defs>{body}</svg>'
+vign = lambda c, a: f'<radialGradient id="vg" cx="50%" cy="48%" r="75%"><stop offset="55%" stop-color="{c}" stop-opacity="0"/><stop offset="100%" stop-color="{c}" stop-opacity="{a}"/></radialGradient>'
+
+# Kantha: the stitched square on cream cotton, the needle resting beside it
+cot = read('kantha-baby-001/assets/cotton.svg'); med = read('kantha-baby-001/assets/medallion.svg')
+defs = tile_pattern('cot', cot, 200) + vign('#7A5430', .28)
+s = 540; x0 = (W - s) / 2; y0 = 220
+body = (f'<rect width="{W}" height="{H}" fill="url(#cot)"/><rect width="{W}" height="{H}" fill="url(#vg)"/>'
+        f'<rect x="{x0 - 30}" y="{y0 - 30}" width="{s + 60}" height="{s + 60}" rx="14" fill="#FFFBF4" fill-opacity=".78"/>'
+        f'<rect x="{x0 - 16}" y="{y0 - 16}" width="{s + 32}" height="{s + 32}" rx="8" fill="none" stroke="#2F3E73" stroke-opacity=".45" stroke-width="3" stroke-dasharray="10 8"/>'
+        + nest(med, x0, y0, s, s) +
+        f'<g transform="translate(600 820) rotate(-32)"><rect x="-120" y="-4" width="128" height="8" rx="4" fill="#8E939E"/><rect x="-112" y="-1.5" width="18" height="3" rx="1.5" fill="#4B4F5A"/>'
+        f'<path d="M-116 0 C-170 10 -200 40 -250 30" fill="none" stroke="#C2473B" stroke-width="3.5" stroke-linecap="round"/></g>')
+open(os.path.join(out, 'kantha-baby.svg'), 'w').write(wrap(defs, body))
+
+# Aangan: the finished, lit kolam on the red-earth courtyard floor
+floor = data_png(os.path.join(T, 'aangan-kolam-puja-001/assets/floor.webp'))
+kol = read('aangan-kolam-puja-001/assets/kolam-lit.svg')
+defs = f'<pattern id="fl" width="320" height="320" patternUnits="userSpaceOnUse"><image href="{floor}" width="320" height="320"/></pattern>' + vign('#1E0804', .6) + \
+       '<radialGradient id="warm" cx="50%" cy="48%" r="50%"><stop offset="0" stop-color="#FFD6A0" stop-opacity=".18"/><stop offset="1" stop-color="#FFD6A0" stop-opacity="0"/></radialGradient>'
+s = 700
+body = (f'<rect width="{W}" height="{H}" fill="#7A2E1F"/><rect width="{W}" height="{H}" fill="url(#fl)"/><rect width="{W}" height="{H}" fill="url(#warm)"/>'
+        + nest(kol, (W - s) / 2, (H - s) / 2, s, s) + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
+open(os.path.join(out, 'aangan-kolam.svg'), 'w').write(wrap(defs, body))
+
+# Neel: the closed book, block-printed indigo cloth, a paper label with the stamped house
+cloth = read('neel-housewarming-001/assets/cloth.svg'); house = read('neel-housewarming-001/assets/house.svg'); band = read('neel-housewarming-001/assets/band.svg')
+defs = tile_pattern('cl', cloth, 150) + vign('#000', .45) + tile_pattern('bd', band, 48).replace('height="48"', 'height="15"', 1).replace('width="48" height="48"', 'width="48" height="15"') + \
+       '<linearGradient id="sp" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".55" stop-color="#000" stop-opacity=".1"/><stop offset=".62" stop-color="#fff" stop-opacity=".08"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>'
+lw, lh = 420, 360; lx, ly = (W - lw) / 2 + 20, 300
+body = (f'<rect width="{W}" height="{H}" fill="#1F2D5A"/><rect width="{W}" height="{H}" fill="url(#cl)"/><rect width="{W}" height="{H}" fill="url(#vg)"/>'
+        f'<rect width="80" height="{H}" fill="url(#sp)"/>'
+        f'<rect x="{lx - 6}" y="{ly - 6}" width="{lw + 12}" height="{lh + 12}" rx="6" fill="#B4432F"/><rect x="{lx - 5}" y="{ly - 5}" width="{lw + 10}" height="{lh + 10}" rx="5" fill="#F4ECDC"/>'
+        f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="4" fill="#FBF5E8" stroke="#B4432F" stroke-opacity=".35"/>'
+        + nest(house, lx + lw * .2, ly + 40, lw * .6, lw * .6 * 220 / 240) +
+        f'<rect x="{lx + 40}" y="{ly + lh - 62}" width="{lw - 80}" height="15" fill="url(#bd)"/>')
+open(os.path.join(out, 'neel-housewarming.svg'), 'w').write(wrap(defs, body))
+
+# Safar: the blank split-flap board on a night platform, its lamp lit amber
+rows, cols, cw, ch, gap = 5, 9, 62, 84, 8
+# demo words only (a cover shows a sample board, the way the other covers show a sample seal)
+BOARD = ['HAPPY', 'BIRTHDAY', '', 'PLATFORM', '1   ']
+bw = cols * cw + (cols - 1) * gap + 56; bh = rows * ch + (rows - 1) * 14 + 120; bx, by = (W - bw) / 2, 230
+cells = []
+for r in range(rows):
+    for c in range(cols):
+        x = bx + 28 + c * (cw + gap); y = by + 88 + r * (ch + 14)
+        if r == 4 and c > 4: continue
+        cells.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="5" fill="#1B2326"/>'
+                     f'<rect x="{x}" y="{y}" width="{cw}" height="{ch / 2 - 1}" rx="5" fill="#fff" fill-opacity=".03"/>')
+        ch_ = BOARD[r][c] if c < len(BOARD[r]) else ' '
+        if ch_ != ' ':
+            col = '#FFB02E' if r == 1 else '#F3E9D2'
+            cells.append(f'<text x="{x + cw / 2}" y="{y + ch * .76}" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="{ch * .8}" fill="{col}">{ch_}</text>')
+        cells.append(f'<rect x="{x}" y="{y + ch / 2 - 1}" width="{cw}" height="2" fill="#0A0F10"/>')
+defs = vign('#000', .55) + '<radialGradient id="lamp" cx="50%" cy="0%" r="60%"><stop offset="0" stop-color="#FFCE8C" stop-opacity=".22"/><stop offset="1" stop-color="#FFCE8C" stop-opacity="0"/></radialGradient>' + \
+       '<radialGradient id="amb" r="50%"><stop offset="0" stop-color="#FFB02E" stop-opacity=".9"/><stop offset=".4" stop-color="#FFB02E" stop-opacity=".35"/><stop offset="1" stop-color="#FFB02E" stop-opacity="0"/></radialGradient>'
+stripes = ''.join(f'<rect x="{i * 96}" y="0" width="1" height="{H}" fill="#fff" fill-opacity=".018"/>' for i in range(10))
+lampx = bx + bw - 50; lampy = by + 44
+body = (f'<rect width="{W}" height="{H}" fill="#0E1416"/>{stripes}<rect width="{W}" height="{H}" fill="url(#lamp)"/>'
+        f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="14" fill="#121A1D" stroke="#2A3336" stroke-width="2"/>'
+        f'<rect x="{bx + 28}" y="{by + 30}" width="{bw * .42}" height="26" rx="4" fill="#F3E9D2" fill-opacity=".12"/>'
+        f'<circle cx="{lampx}" cy="{lampy}" r="54" fill="url(#amb)"/><circle cx="{lampx}" cy="{lampy}" r="12" fill="#FFB02E"/>'
+        + ''.join(cells) +
+        f'<rect x="{bx + 40}" y="{by - 70}" width="8" height="70" fill="#1B2326"/><rect x="{bx + bw - 48}" y="{by - 70}" width="8" height="70" fill="#1B2326"/>'
+        f'<rect width="{W}" height="{H}" fill="url(#vg)"/>'
+        f'<g transform="translate(150 880)"><path d="M0 0H500" stroke="#F3E9D2" stroke-opacity=".5" stroke-width="2"/><path d="M0 12H500" stroke="#F3E9D2" stroke-opacity=".5" stroke-width="2"/>'
+        + ''.join(f'<rect x="{i * 25}" y="-4" width="6" height="20" fill="#F3E9D2" fill-opacity=".25"/>' for i in range(21)) + '</g>')
+open(os.path.join(out, 'safar-birthday.svg'), 'w').write(wrap(defs, body))
+print('ok')
