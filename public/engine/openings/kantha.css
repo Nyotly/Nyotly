@@ -50,19 +50,15 @@
 /* stages */
 .env.kt.s-press{cursor:default}
 .env.kt.s-press :is(.kt-prompt,.kt-over){opacity:0}
-.env.kt.s-stitch .kt-guide path{fill:none;stroke:rgba(47,62,115,.2);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.env.kt.s-sewn .kt-guide{opacity:0;transition:opacity .5s ease}
-.kt-reveal{stroke-dashoffset:0!important;transition:stroke-dashoffset var(--stitch,2800ms) linear}
-.env.kt.s-sewn .kt-guide path{fill:none;stroke:rgba(47,62,115,.2);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.env.kt.s-sewn .kt-guide{opacity:0;transition:opacity .5s ease}
-.kt-reveal{stroke-dashoffset:0!important}
+.env.kt.s-stitch .kt-reveal{stroke-dashoffset:0!important}   /* each stroke's own duration and delay are set on it */
+.env.kt.s-sewn .kt-reveal{stroke-dashoffset:0!important;transition:none}
 .env.kt.s-sewn .kt-knots circle{transform:scale(1)}
 .env.kt.s-rest .kt-needle,.env.kt.s-sewn .kt-needle{opacity:0}
 .env.kt.s-rise .kt-stage{transform:translate(-50%,-47%) scale(.94)}
 .env.kt.s-done{opacity:0;pointer-events:none}
 .env.kt.kt-nomotif .kt-needle{display:none}
 @media (prefers-reduced-motion:reduce){
-  .env.kt,.kt-stage,.kt-knots circle{transition:none}
+  .env.kt,.kt-stage,.kt-knots circle,.kt-reveal{transition:none!important}
   .kt-pulse{animation:none}
   .env.kt.s-done{transition:opacity .4s ease}
 }
