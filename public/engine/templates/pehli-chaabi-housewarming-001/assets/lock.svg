@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 440">
+<!-- Pehli Chaabi (NYOTLY original artwork, 2026): a carved brass padlock with its first key. Parts: .shk shackle, .lk body, .key key. -->
+<defs><linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#9C6B24"/><stop offset=".35" stop-color="#E9C46E"/><stop offset=".55" stop-color="#F6DE97"/><stop offset="1" stop-color="#A9762B"/></linearGradient>
+<linearGradient id="bs" x1="0" x2="1"><stop offset="0" stop-color="#8A5C1C"/><stop offset=".5" stop-color="#D9B15E"/><stop offset="1" stop-color="#8A5C1C"/></linearGradient>
+<radialGradient id="kh" cx=".5" cy=".4"><stop offset="0" stop-color="#3A2208"/><stop offset="1" stop-color="#1B0F03"/></radialGradient></defs>
+<g class="shk"><path d="M92 196V128a58 58 0 0 1 116 0v68" fill="none" stroke="url(#bs)" stroke-width="22" stroke-linecap="round"/><path d="M92 190V128a58 58 0 0 1 116 0v62" fill="none" stroke="#F6DE97" stroke-opacity=".5" stroke-width="4"/></g>
+<g class="lk"><rect x="52" y="180" width="196" height="190" rx="30" fill="url(#br)"/>
+<rect x="64" y="192" width="172" height="166" rx="22" fill="none" stroke="#8A5C1C" stroke-width="2" stroke-dasharray="2 5"/>
+<path d="M150 206c10 12 22 14 32 10-4 12-14 20-32 24-18-4-28-12-32-24 10 4 22 2 32-10z" fill="#8A5C1C" opacity=".55"/>
+<g fill="#8A5C1C" opacity=".5"><circle cx="78" cy="206" r="5"/><circle cx="222" cy="206" r="5"/><circle cx="78" cy="344" r="5"/><circle cx="222" cy="344" r="5"/></g>
+<circle cx="150" cy="282" r="26" fill="#C99A45"/><path d="M150 266a10 10 0 0 1 6 18l5 22h-22l5-22a10 10 0 0 1 6-18z" fill="url(#kh)"/></g>
+<g class="key"><rect x="146" y="294" width="8" height="54" rx="3" fill="url(#bs)"/>
+<circle cx="150" cy="372" r="26" fill="none" stroke="url(#bs)" stroke-width="10"/><circle cx="150" cy="372" r="9" fill="none" stroke="#E9C46E" stroke-width="3"/>
+<path d="M150 398v10" stroke="#B5202E" stroke-width="3"/><path d="M150 406c-7 3-9 20-6 30h12c3-10 1-27-6-30z" fill="#C8303C"/><path d="M146 412v22M150 412v24M154 412v22" stroke="#8E1622" stroke-width="1"/><circle cx="150" cy="406" r="4" fill="#E9C46E"/></g>
+</svg>

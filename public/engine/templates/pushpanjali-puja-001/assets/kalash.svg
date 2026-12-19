@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 440">
+<!-- Pushpanjali (NYOTLY original artwork, 2026): a brass kalash with mango leaves, a coconut wrapped in red cloth, a kumkum swastik and a marigold garland. -->
+<defs><linearGradient id="kb" x1="0" x2="1"><stop offset="0" stop-color="#9C6B24"/><stop offset=".38" stop-color="#E9C46E"/><stop offset=".55" stop-color="#FBE6A6"/><stop offset="1" stop-color="#9A6824"/></linearGradient>
+<radialGradient id="cn" cx=".4" cy=".35"><stop offset="0" stop-color="#9B6A3D"/><stop offset="1" stop-color="#5A3518"/></radialGradient></defs>
+<g class="lv"><path d="M160 120c-40-14-86-8-112 14 38 0 76-2 112-6z" fill="#3E7A3A"/><path d="M160 120c40-14 86-8 112 14-38 0-76-2-112-6z" fill="#3E7A3A"/>
+<path d="M160 116c-30-30-72-42-104-32 30 14 64 28 104 36z" fill="#4E8C45"/><path d="M160 116c30-30 72-42 104-32-30 14-64 28-104 36z" fill="#4E8C45"/>
+<path d="M160 114c-14-34-46-58-78-62 18 24 46 48 78 64z" fill="#2F6A2D"/><path d="M160 114c14-34 46-58 78-62-18 24-46 48-78 64z" fill="#2F6A2D"/></g>
+<path d="M160 18c-34 0-52 32-52 64 0 30 22 48 52 48s52-18 52-48c0-32-18-64-52-64z" fill="url(#cn)"/>
+<path d="M160 18c-6 8-8 18-6 28M150 22c-8 10-12 22-10 32M170 22c8 10 12 22 10 32" stroke="#C49A6C" stroke-width="2" fill="none"/>
+<path d="M110 92c16 18 34 26 50 26s34-8 50-26l-6 32c-14 8-28 12-44 12s-30-4-44-12z" fill="#C8303C"/><path d="M110 92c16 18 34 26 50 26s34-8 50-26" fill="none" stroke="#E9C46E" stroke-width="3"/>
+<rect x="104" y="128" width="112" height="22" rx="6" fill="url(#kb)"/>
+<path d="M118 150c-50 20-74 70-74 120 0 76 54 132 116 132s116-56 116-132c0-50-24-100-74-120z" fill="url(#kb)"/>
+<path d="M60 236h200M52 288h216" stroke="#8A5C1C" stroke-width="2" opacity=".5"/>
+<g stroke="#B5202E" stroke-width="5" stroke-linecap="round" fill="none"><path d="M160 232v52M134 258h52M160 232h22M160 284h-22M134 258v-22M186 258v22"/></g>
+<g fill="#B5202E"><circle cx="146" cy="244" r="3.4"/><circle cx="174" cy="244" r="3.4"/><circle cx="146" cy="272" r="3.4"/><circle cx="174" cy="272" r="3.4"/></g>
+<path d="M68 318c30 26 62 38 92 38s62-12 92-38" fill="none" stroke="#C8303C" stroke-width="4"/>
+<g class="gar"><circle cx="62.0" cy="180.0" r="9" fill="#F39A1E"/><circle cx="62.0" cy="180.0" r="4" fill="#FBD36B"/><circle cx="78.3" cy="198.1" r="9" fill="#E8781C"/><circle cx="78.3" cy="198.1" r="4" fill="#FBD36B"/><circle cx="94.7" cy="215.0" r="9" fill="#F7B733"/><circle cx="94.7" cy="215.0" r="4" fill="#FBD36B"/><circle cx="111.0" cy="229.5" r="9" fill="#F39A1E"/><circle cx="111.0" cy="229.5" r="4" fill="#FBD36B"/><circle cx="127.3" cy="240.6" r="9" fill="#E8781C"/><circle cx="127.3" cy="240.6" r="4" fill="#FBD36B"/><circle cx="143.7" cy="247.6" r="9" fill="#F7B733"/><circle cx="143.7" cy="247.6" r="4" fill="#FBD36B"/><circle cx="160.0" cy="250.0" r="9" fill="#F39A1E"/><circle cx="160.0" cy="250.0" r="4" fill="#FBD36B"/><circle cx="176.3" cy="247.6" r="9" fill="#E8781C"/><circle cx="176.3" cy="247.6" r="4" fill="#FBD36B"/><circle cx="192.7" cy="240.6" r="9" fill="#F7B733"/><circle cx="192.7" cy="240.6" r="4" fill="#FBD36B"/><circle cx="209.0" cy="229.5" r="9" fill="#F39A1E"/><circle cx="209.0" cy="229.5" r="4" fill="#FBD36B"/><circle cx="225.3" cy="215.0" r="9" fill="#E8781C"/><circle cx="225.3" cy="215.0" r="4" fill="#FBD36B"/><circle cx="241.7" cy="198.1" r="9" fill="#F7B733"/><circle cx="241.7" cy="198.1" r="4" fill="#FBD36B"/><circle cx="258.0" cy="180.0" r="9" fill="#F39A1E"/><circle cx="258.0" cy="180.0" r="4" fill="#FBD36B"/></g>
+<path d="M112 398h96l10 22H102z" fill="url(#kb)"/><ellipse cx="160" cy="424" rx="84" ry="12" fill="#9A6824"/>
+</svg>

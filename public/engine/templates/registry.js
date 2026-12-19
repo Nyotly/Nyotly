@@ -19,6 +19,11 @@ import xmasSoiree from './soiree-christmas-001/config.js';
 import nyeGold from './midnight-gold-nye-001/config.js';
 import nyeGala from './midnight-gala-nye-001/config.js';
 import nyeSparkle from './sparkle-nye-001/config.js';   // design studio batch 3, the first book design — live since 19 Dec 2026
+import makeAWish from './make-a-wish-birthday-001/config.js';      // ritual collection, Dec 2026
+import pehliChaabi from './pehli-chaabi-housewarming-001/config.js';
+import pushpanjali from './pushpanjali-puja-001/config.js';
+import kangan from './kangan-baby-001/config.js';
+import nanheKadam from './nanhe-kadam-baby-001/config.js';
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -59,7 +64,12 @@ export const templates = {
   [xmasSoiree.id]: withEngineFeatures(xmasSoiree),
   [nyeGold.id]: withEngineFeatures(nyeGold),
   [nyeGala.id]: withEngineFeatures(nyeGala),
-  [nyeSparkle.id]: withEngineFeatures(nyeSparkle)
+  [nyeSparkle.id]: withEngineFeatures(nyeSparkle),
+  [makeAWish.id]: withEngineFeatures(makeAWish),
+  [pehliChaabi.id]: withEngineFeatures(pehliChaabi),
+  [pushpanjali.id]: withEngineFeatures(pushpanjali),
+  [kangan.id]: withEngineFeatures(kangan),
+  [nanheKadam.id]: withEngineFeatures(nanheKadam)
 };
 
 export function getTemplate(id) {
