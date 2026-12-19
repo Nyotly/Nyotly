@@ -52,7 +52,7 @@ body[data-theme="pothi-path-puja-001"]{background:var(--cloth-d)}
 [data-theme="pothi-path-puja-001"] .cover-content::before{content:"";order:-1;display:block;width:min(26vw,96px);aspect-ratio:1;margin:0 auto 10px;
   background:url(/engine/templates/pothi-path-puja-001/assets/lotus.svg) center/contain no-repeat}
 [data-theme="pothi-path-puja-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--verm)}
-[data-theme="pothi-path-puja-001"] .cover-names{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,12.5vw,4.4rem);line-height:1.02;color:var(--ink);text-wrap:balance;text-align:center}
+[data-theme="pothi-path-puja-001"] .cover-names{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,10.4vw,4rem);line-height:1.06;overflow-wrap:normal;word-break:normal;hyphens:none;color:var(--ink);text-wrap:balance;text-align:center}
 [data-theme="pothi-path-puja-001"] .cover-sub{margin:6px 0 0;font-family:var(--ui-font);font-style:normal;font-weight:600;font-size:clamp(1rem,4.4vw,1.2rem);color:var(--verm)}
 [data-theme="pothi-path-puja-001"] .cover-sub::after{content:"";display:block;width:min(170px,50vw);height:6px;margin:16px auto 6px;
   background:linear-gradient(var(--verm),var(--verm)) 0 0/100% 2px no-repeat,linear-gradient(var(--verm),var(--verm)) 0 100%/100% 1px no-repeat}
