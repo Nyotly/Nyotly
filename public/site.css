@@ -2924,3 +2924,10 @@ section[hidden]{display:none!important}
   .bnav{transition:--bx .65s cubic-bezier(.3,.7,.3,1)}
   .bnav::after{-webkit-mask:radial-gradient(circle 31px at var(--bx) -6px,transparent 30px,#000 31px);mask:radial-gradient(circle 31px at var(--bx) -6px,transparent 30px,#000 31px)}
 }
+/* Bottom menu: full width, edge to edge */
+@media (max-width:860px){
+  .bnav{left:0!important;right:0!important;bottom:0!important;padding:6px 4px calc(6px + env(safe-area-inset-bottom))!important;border-radius:22px 22px 0 0}
+  .bnav::after{border-radius:22px 22px 0 0;box-shadow:inset 0 1px 0 rgba(183,138,66,.55)}
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+}
+.ft3-info{gap:0 18px}.ft3-info a+a::before{display:none}
