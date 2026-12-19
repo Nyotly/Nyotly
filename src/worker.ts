@@ -274,6 +274,12 @@ function openingPreloads(templateId: string): string {
     if (typeof o.art === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(o.art)) imgs.push(`<link rel="preload" as="fetch" href="${o.art}" crossorigin="anonymous">`);
     imgs.push('<link rel="preload" as="style" href="/engine/openings/festive.css">');
   }
+  if (o.type === 'kantha') {   // the cotton the quilt is stitched on, the medallion's stitch line, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    if (ok(o.cotton)) imgs.push(`<link rel="preload" as="image" href="${o.cotton}" fetchpriority="high">`);
+    if (ok(o.motif)) imgs.push(`<link rel="preload" as="fetch" href="${o.motif}" crossorigin="anonymous">`);
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/kantha.css">');
+  }
   if (o.type === 'safar') imgs.push('<link rel="preload" as="style" href="/engine/openings/safar.css">');   // the departure board is built in code; only its stylesheet
   if (c.layout === 'book') imgs.push('<link rel="preload" as="style" href="/engine/book.css">');   // book designs: the page structure
   const css = c.theme?.stylesheet ? `<link rel="preload" as="style" href="${c.theme.stylesheet}">` : '';
