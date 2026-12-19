@@ -46,7 +46,7 @@ export const config = {
   music: { mood: 'devotional', volume: .32, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
-  eyebrows: { countdown: 'The path begins in', events: 'Order of the path', venue: 'Where', family: 'With blessings', gallery: 'Moments', info: 'Kindly note', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
+  eyebrows: { countdown: 'Counting the days', events: 'Order of the path', venue: 'The address', family: 'With blessings', gallery: 'Moments', info: 'Before you come', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
   assets: { lotus: A + 'lotus.svg', hole: A + 'hole.svg' },
 
   schema: celebrationSchema({
@@ -59,12 +59,12 @@ export const config = {
     cover: { partnerA: 'Sundarkand Path', partnerB: '', subtitle: 'at the home of the Mishra family', heading: 'With the blessings of the Lord', message: 'Join us to read the Sundarkand together, for the aarti and for prasad.', date: '2027-03-13', time: '16:00', city: 'Lucknow, Uttar Pradesh' },
     invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. Kavita & Shri Alok Mishra (demo)',
       request: 'humbly invite you to a Sundarkand Path at their home', message: 'Papa has read the Sundarkand every Saturday for forty years. This time we would like to read it with all of you.' },
-    countdown: { show: true, title: 'Until the path begins', style: 'minimal' },
+    countdown: { show: true, title: 'Until the path begins', style: 'classic' },
     events: { show: true, title: 'The order of the day', layout: 'timeline', timer: 'none', items: [
       { name: 'Sankalp & Hanuman Chalisa', date: '2027-03-13', start: '16:00', end: '', venue: 'The puja room (demo)', description: 'The lamp is lit and the family takes the sankalp.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
       { name: 'Sundarkand Path', date: '2027-03-13', start: '16:30', end: '', venue: 'The courtyard (demo)', description: 'All sixty dohas, read and sung together with the mandali. Books are kept for everyone.', style: 'classic', tone: 'auto', dressCode: '' },
       { name: 'Aarti & Prasad', date: '2027-03-13', start: '19:15', end: '20:30', venue: 'The courtyard (demo)', description: 'Hanuman ji’s aarti, then prasad and dinner.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Mishra Niwas (demo)', address: 'Aliganj, Lucknow, Uttar Pradesh', landmark: '', mapsUrl: '' }], parking: '', note: 'The address in this demo is illustrative.' },
+    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Our home (demo)', address: 'Aliganj, Lucknow, Uttar Pradesh', landmark: '', mapsUrl: '' }], parking: '', note: 'The address in this demo is illustrative.' },
     family: { show: false, title: '', blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     gallery: { show: false, title: 'Moments', items: [] },
     info: { show: true, title: 'Kindly note', intro: 'A few gentle notes for the evening.', items: [
