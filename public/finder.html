@@ -43,13 +43,14 @@
       </div>
       <p class="fd-kicker" id="fd-kicker">Invitation Finder · Step 1 of 5</p>
       <h1 class="fd-q" id="fd-q" tabindex="-1">What are we celebrating?</h1>
-      <p class="fd-hint" id="fd-hint">Tap a medallion — the dial turns to your choice.</p>
+      <p class="fd-hint" id="fd-hint">Pick one — it takes its place in your chart.</p>
     </div>
     <div class="fd-right">
-      <div class="fd-dial" id="fd-dial" role="group" aria-labelledby="fd-q">
-        <svg class="fd-rangoli" viewBox="-100 -100 200 200" aria-hidden="true"><g id="fd-art"></g></svg>
-        <div class="fd-ring" id="fd-ring"></div>
-        <button type="button" class="fd-seal" id="fd-seal" aria-describedby="fd-kicker"><img src="/seal.webp" alt="" width="240" height="240"><span class="fd-seal-t" id="fd-seal-t">Finder</span><span class="fd-seal-s" id="fd-seal-s">1 of 5</span></button>
+      <div class="fd-dial kd" id="fd-dial" role="group" aria-labelledby="fd-q">
+        <div class="kd-chart" aria-hidden="true"><svg viewBox="0 0 300 300" id="kd-svg"></svg><span class="kd-title">Invitation <em>Milan</em></span></div>
+        <div class="kd-opts" id="fd-ring"></div>
+        <button type="button" class="kd-next" id="fd-seal" aria-describedby="fd-kicker"><span id="fd-seal-t">Next</span><span id="fd-seal-s">1 of 5</span></button>
+        <svg hidden><g id="fd-art"></g></svg>
       </div>
       <div class="fd-nav">
         <button type="button" class="fd-link" id="fd-back" hidden>← Back</button>

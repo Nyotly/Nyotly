@@ -137,3 +137,41 @@
 .fd-btn{font-family:var(--sans,Manrope),system-ui,sans-serif;font-size:.9rem;letter-spacing:.01em;text-transform:none;border-radius:999px;min-height:46px}
 .fd-btn-gold,.fd-btn-buy{background:#650D25;color:#fff;border:0;box-shadow:0 8px 20px -12px rgba(101,13,37,.65)}
 .fd-btn-ghost{background:#FFFCF7;color:#650D25;box-shadow:inset 0 0 0 1px #B78A42}
+
+/* ───────── The kundli chart (replaces the dial) ───────── */
+.fd-dial.kd{position:relative;display:grid;gap:14px;width:100%;max-width:440px;margin:0 auto;aspect-ratio:auto;height:auto;--d:auto}
+.kd-chart{position:relative;width:min(68vw,280px);aspect-ratio:1;margin:0 auto;padding:10px;border-radius:20px;background:radial-gradient(circle at 50% 50%,#FFF9EC,#F6E7C6);box-shadow:0 0 0 1px rgba(183,138,66,.5),0 0 0 6px #FFFCF4,0 0 0 7px rgba(183,138,66,.35),0 24px 40px -24px rgba(101,13,37,.45)}
+.kd-chart svg{display:block;width:100%;height:100%;overflow:visible}
+.kd-lines path{fill:none;stroke:#B3202F;stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;animation:kd-draw 1.6s ease forwards}
+.kd-lines path:nth-child(2){animation-delay:.35s;stroke:rgba(179,32,47,.75)}.kd-lines path:nth-child(3){animation-delay:.7s;stroke:#B78A42;stroke-width:1.8}
+@keyframes kd-draw{to{stroke-dashoffset:0}}
+.kd-title{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:4px 10px;border-radius:99px;background:#FFF9EC;font:400 .8rem/1 var(--serif);color:var(--burg);white-space:nowrap;box-shadow:0 0 0 1px rgba(183,138,66,.45)}
+.kd-title em{color:var(--wine)}
+.kd-mark .kd-glow{fill:rgba(232,176,74,.28);stroke:#E8B04A;stroke-width:1}
+.kd-mark .kd-ic path{fill:none;stroke:var(--burg);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kd-mark .kd-sw{stroke:#fff;stroke-width:1.5}
+.kd-t{font:400 13px var(--serif);fill:var(--burg);text-anchor:middle}
+.kd-mark.is-new{animation:kd-land .7s cubic-bezier(.3,1.5,.5,1)}
+.kd-mark.is-new .kd-glow{animation:kd-halo 1.2s ease-out}
+@keyframes kd-land{from{scale:.4;opacity:.3}}
+@keyframes kd-halo{0%{fill:rgba(255,200,90,.9);stroke-width:8}}
+.kd-mark{transform-box:fill-box;transform-origin:center}
+.kd-wait{fill:none;stroke:#8D233D;stroke-width:1.2;stroke-dasharray:3 4;animation:kd-wait 2.4s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes kd-wait{to{rotate:360deg}}
+.kd-ghost{position:fixed;z-index:9999;pointer-events:none;color:var(--burg);display:grid;place-items:center}
+.kd-ghost path{fill:none;stroke:currentColor;stroke-width:1.6}
+.kd .kd-opts{position:static;inset:auto;transform:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kd .fd-opt{position:relative;left:auto;top:auto;width:auto;height:auto;margin:0;transform:none!important;rotate:none;translate:none}
+.kd .fd-med{flex-direction:row;justify-content:flex-start;gap:10px;height:auto;min-height:58px;padding:10px 12px;border-radius:14px;text-align:left;background:#fff;box-shadow:0 0 0 1px rgba(183,138,66,.3);transform:none!important;rotate:none!important}
+.kd .fd-med svg,.kd .fd-sw{flex:none}
+.kd .fd-ol{font:400 1rem/1.15 var(--serif);color:var(--burg)}
+.kd .fd-oc{display:block;font:600 .64rem/1.2 var(--sans);color:var(--muted);letter-spacing:.04em}
+.kd .fd-med{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center}
+.kd .fd-med>svg,.kd .fd-med>.fd-sw{grid-row:1/3}
+.kd .fd-opt.is-on .fd-med{background:linear-gradient(160deg,#8D233D,#5E0C21);box-shadow:0 10px 20px -12px rgba(101,13,37,.7)}
+.kd .fd-opt.is-on .fd-ol{color:#FFF3DA}.kd .fd-opt.is-on .fd-med svg{color:#E4C98E}
+.kd .fd-opt:hover .fd-med{transform:translateY(-2px)!important}
+.kd-next{justify-self:center;display:inline-flex;align-items:baseline;gap:10px;padding:12px 22px;border:0;border-radius:99px;background:linear-gradient(180deg,#F1D79C,#C9993F);color:#3B0614;font:700 .9rem/1 var(--sans);cursor:pointer;box-shadow:0 10px 22px -12px rgba(201,153,63,.9)}
+.kd-next #fd-seal-s{font:700 .6rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+@media (min-width:900px){.fd-dial.kd{max-width:520px}.kd .kd-opts{grid-template-columns:repeat(3,minmax(0,1fr))}.kd-chart{width:300px}}
+@media (prefers-reduced-motion:reduce){.kd-lines path{animation:none;stroke-dashoffset:0}.kd-wait,.kd-mark{animation:none}}

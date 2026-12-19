@@ -7,9 +7,9 @@ import { openCreate } from './create.js';
 
 const live = designs.filter(d => d.status === 'available');
 const planned = designs.filter(d => d.status === 'planned');
-const ico = d => h('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, ...d.split('|').map(p => h('path', { d: p })));
 const NS = 'http://www.w3.org/2000/svg';
 const svg = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const ico = d => { const e = svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); d.split('|').forEach(p => e.append(svg('path', { d: p }))); return e; };
 
 /* ── The five questions. `test(design, value)` decides a match; options list real attributes only. ── */
 const has = re => d => (d.features || []).some(f => re.test(f));
@@ -22,7 +22,7 @@ const MUSTS = {
   maps:      { label: 'Venue maps', icon: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', test: has(/map/i) }
 };
 const STEPS = [
-  { key: 'occasion', q: 'What are we celebrating?', hint: 'Tap a medallion — the dial turns to your choice.', weight: 3,
+  { key: 'occasion', q: 'What are we celebrating?', hint: 'Pick one — it takes its place in your chart.', weight: 3,
     opts: occasions.map(o => ({ v: o.key, label: o.label.replace(' & Rituals', '').replace(' Celebration', ''), icon: o.icon })),
     test: (d, v) => d.occasion === v, chip: v => occasionLabel(v) },
   { key: 'feel', q: 'How should it feel?', hint: 'Pick the mood your guests should feel when it opens.', weight: 2,
@@ -37,7 +37,7 @@ const STEPS = [
   { key: 'palette', q: 'Which colours speak to you?', hint: 'The palette sets the whole invitation’s glow.', weight: 1,
     opts: [['jewel', 'Burgundy & gold', ['#650D25', '#B78A42']], ['sunlit', 'Saffron & ivory', ['#E07A2E', '#FBF6EC']], ['midnight', 'Midnight & velvet', ['#12040A', '#8E0F22']], ['pastel', 'Pastel & sky', ['#DCE8F5', '#F4C9CC']]].map(([v, label, sw]) => ({ v, label, sw })),
     test: (d, v) => d.palette === v, chip: v => STEPS[3].opts.find(o => o.v === v)?.label },
-  { key: 'musts', q: 'What must it include?', hint: 'Choose as many as you like, then tap the seal.', weight: 1, multi: true,
+  { key: 'musts', q: 'What must it include?', hint: 'Choose as many as you like, then reveal your matches.', weight: 1, multi: true,
     opts: Object.entries(MUSTS).map(([v, m]) => ({ v, label: m.label, icon: m.icon })),
     test: (d, vs) => vs.every(v => MUSTS[v].test(d)), chip: vs => vs.map(v => MUSTS[v].label).join(' · ') }
 ];
@@ -64,18 +64,50 @@ const back = $('fd-back'), skip = $('fd-skip'), reset = $('fd-reset');
 const res = $('fd-res');
 const fast = () => reduceMotion.matches || Motion.level === 'off';
 
-/* ── rangoli artwork: drawn fresh for every question (gold line draws itself) ── */
-function drawArt(n) {
-  art.replaceChildren();
-  const petals = Math.max(8, n * 2);
-  art.append(svg('circle', { r: 96, class: 'r0' }), svg('circle', { r: 88, class: 'r1' }), svg('circle', { r: 47, class: 'r1' }), svg('circle', { r: 40, class: 'r0' }));
-  for (let i = 0; i < petals; i++) {
-    const a = i * 360 / petals;
-    art.append(svg('path', { d: 'M0 -48 C 9 -60, 9 -76, 0 -86 C -9 -76, -9 -60, 0 -48Z', transform: `rotate(${a})`, class: 'pt', style: `--k:${i}` }));
-    art.append(svg('circle', { cx: 0, cy: -92, r: 1.6, transform: `rotate(${a + 180 / petals})`, class: 'dt' }));
-  }
-  art.querySelectorAll('path, circle').forEach(p => { const L = Math.ceil(p.getTotalLength?.() || 600); p.style.setProperty('--len', L); });
-  art.classList.remove('is-drawn'); void art.getBoundingClientRect(); art.classList.add('is-drawn');
+/* ── the chart: a North-Indian kundli. Each answer takes a house; the houses light as you answer ── */
+const kd = document.getElementById('kd-svg');
+const HOUSE = { 1: [150, 78], 2: [75, 32], 3: [30, 75], 4: [78, 150], 5: [30, 225], 6: [75, 268], 7: [150, 222], 8: [225, 268], 9: [270, 225], 10: [222, 150], 11: [270, 75], 12: [225, 32] };
+const SLOT = { occasion: [1], feel: [4], opening: [10], palette: [7], musts: [2, 12, 3, 11, 5, 9, 6, 8] };
+(() => {
+  const g = svg('g', { class: 'kd-lines' });
+  [['M6 6H294V294H6Z'], ['M6 6L294 294M294 6L6 294'], ['M150 6L294 150L150 294L6 150Z']].forEach(([d]) => g.append(svg('path', { d, pathLength: 1 })));
+  kd.append(g, svg('g', { id: 'kd-houses' }));
+})();
+function optOf(s, v) { return s.opts.find(o => o.v === v); }
+function houseMark(s, o, hx) {
+  const [x, y] = HOUSE[hx], big = [1, 4, 7, 10].includes(hx);
+  const g = svg('g', { class: `kd-mark${big ? ' is-big' : ''}`, 'data-h': hx, transform: `translate(${x} ${y})` });
+  g.append(svg('circle', { r: big ? 30 : 15, class: 'kd-glow' }));
+  if (o.sw) o.sw.forEach((c, k) => g.append(svg('circle', { cx: (k - .5) * (big ? 14 : 9), cy: big ? -8 : 0, r: big ? 8 : 5.5, fill: c, class: 'kd-sw' })));
+  else { const ic = svg('g', { transform: `translate(${big ? -11 : -8} ${big ? -20 : -8}) scale(${big ? .92 : .66})`, class: 'kd-ic' }); o.icon.split('|').forEach(d => ic.append(svg('path', { d }))); g.append(ic); }
+  if (big) { const t = svg('text', { y: 20, class: 'kd-t' }); t.textContent = (s.key === 'occasion' ? s.chip(o.v) : o.label).split(/[ &]/)[0]; g.append(t); }
+  return g;
+}
+function drawChart() {
+  const box = document.getElementById('kd-houses'); box.replaceChildren();
+  STEPS.forEach(s => {
+    const v = A[s.key]; if (v === undefined) return;
+    (s.multi ? v : [v]).slice(0, SLOT[s.key].length).forEach((val, k) => { const o = optOf(s, val); if (o) box.append(houseMark(s, o, SLOT[s.key][k])); });
+  });
+  // the house for this question pulses, waiting
+  kd.querySelectorAll('.kd-wait').forEach(e => e.remove());
+  const s = STEPS[step], hx = SLOT[s.key][s.multi ? Math.min((A[s.key] || []).length, 7) : 0], [x, y] = HOUSE[hx];
+  if (!s.multi && A[s.key] !== undefined) return;
+  kd.append(svg('circle', { cx: x, cy: y, r: [1, 4, 7, 10].includes(hx) ? 26 : 12, class: 'kd-wait' }));
+}
+function drawArt() { drawChart(); }
+/* the chosen option's icon flies into its house */
+function fly(fromEl, s, v) {
+  if (fast() || !fromEl) return drawChart();
+  const hx = s.multi ? SLOT[s.key][Math.max(0, (A[s.key] || []).indexOf(v))] : SLOT[s.key][0];
+  const r0 = fromEl.getBoundingClientRect(), sv = kd.getBoundingClientRect(), [x, y] = HOUSE[hx] || [150, 150];
+  const tx = sv.left + x / 300 * sv.width, ty = sv.top + y / 300 * sv.height;
+  const ghost = fromEl.cloneNode(true); ghost.classList.add('kd-ghost');
+  Object.assign(ghost.style, { left: `${r0.left}px`, top: `${r0.top}px`, width: `${r0.width}px`, height: `${r0.height}px` });
+  document.body.append(ghost);
+  const dx = tx - (r0.left + r0.width / 2), dy = ty - (r0.top + r0.height / 2);
+  ghost.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .5 - 60}px) scale(1.15) rotate(-12deg)`, opacity: 1, offset: .5 }, { transform: `translate(${dx}px,${dy}px) scale(.35) rotate(0)`, opacity: .2 }],
+    { duration: 720, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.then(() => { ghost.remove(); drawChart(); const m = kd.querySelector(`.kd-mark[data-h="${hx}"]`); m?.classList.add('is-new'); });
 }
 
 /* ── the dial ── */
@@ -87,7 +119,6 @@ function buildDial(dir = 1) {
   setTimeout(() => {
     ring.replaceChildren(); dial.style.setProperty('--n', n);
     const sel = s.multi ? -1 : s.opts.findIndex(o => o.v === cur);
-    rot = sel >= 0 ? -sel * 360 / n : 0; ring.style.setProperty('--rot', rot + 'deg');
     s.opts.forEach((o, i) => {
       const c = optionCount(s, o.v), on = s.multi ? (cur || []).includes(o.v) : cur === o.v;
       const input = h('input', { type: s.multi ? 'checkbox' : 'radio', name: 'fd-' + s.key, value: o.v, class: 'sr-only' }); input.checked = on;
@@ -103,22 +134,20 @@ function buildDial(dir = 1) {
     });
     ring.classList.remove('is-out');
     drawArt(n);
-    seal.querySelector('#fd-seal-t').textContent = s.multi ? 'Reveal' : 'Finder';
+    seal.querySelector('#fd-seal-t').textContent = s.multi ? 'Reveal my matches' : 'Next';
     seal.querySelector('#fd-seal-s').textContent = s.multi ? 'my designs' : `${step + 1} of ${STEPS.length}`;
     seal.classList.toggle('is-cta', !!s.multi);
     seal.setAttribute('aria-label', s.multi ? 'Reveal my designs' : `Continue — step ${step + 1} of ${STEPS.length}`);
   }, fast() ? 0 : 260);
 }
 let advTimer = 0;
-function advanceSoon() { clearTimeout(advTimer); advTimer = setTimeout(next, fast() ? 120 : 780); }
+function advanceSoon() { clearTimeout(advTimer); advTimer = setTimeout(next, fast() ? 120 : 1150); }
 function pick(s, v, i, input) {
   if (s.multi) { const l = new Set(A[s.key] || []); input.checked ? l.add(v) : l.delete(v); A[s.key] = [...l]; input.closest('.fd-opt').classList.toggle('is-on', input.checked); }
   else {
     A[s.key] = v; ring.querySelectorAll('.fd-opt').forEach(l => l.classList.toggle('is-on', l.querySelector('input').checked));
-    const n = s.opts.length, target = -i * 360 / n; let d = ((target - rot) % 360 + 540) % 360 - 180; rot += d; ring.style.setProperty('--rot', rot + 'deg');
-    const r = seal.getBoundingClientRect(); seal.classList.remove('is-stamp'); void seal.offsetWidth; seal.classList.add('is-stamp');
-    if (!fast()) setTimeout(() => Motion.burst(r.left + r.width / 2, r.top + r.height / 2, { count: 26 }), 260);
   }
+  if (s.multi && !input.checked) drawChart(); else fly(input.closest('.fd-opt')?.querySelector('svg, .fd-sw'), s, v);
   updateLive(); syncUrl();
 }
 
