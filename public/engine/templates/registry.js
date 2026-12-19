@@ -16,11 +16,14 @@ import neel from './neel-housewarming-001/config.js';   // design studio batch 3
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
-/** Temporary site-wide price (₹) set by the owner on 17 Dec 2026 — every design, every order. null = each design's own price. */
-export const PRICE_OVERRIDE = 9;
+/** Temporary site-wide price (₹) — every design, every order. null = each design's own price. */
+export const PRICE_OVERRIDE = null;
+/** Temporary per-design prices (₹) set by the owner: Diya Aarti stays at ₹9 (owner's instruction, 19 Dec 2026). */
+export const PRICE_BY_DESIGN = { 'diya-aarti-puja-001': 9 };
 
 function withEngineFeatures(config) {
-  if (PRICE_OVERRIDE != null && config.catalogue) config.catalogue = { ...config.catalogue, price: PRICE_OVERRIDE };
+  const price = PRICE_BY_DESIGN[config.id] ?? PRICE_OVERRIDE;
+  if (price != null && config.catalogue) config.catalogue = { ...config.catalogue, price };
   if (!config.schema.sections.some(s => s.key === 'music')) config.schema.sections.push(musicSection());
   config.music = { volume: .35, fadeInMs: 2500, ...(config.music || {}) };
   return config;
