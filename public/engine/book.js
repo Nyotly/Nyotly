@@ -42,11 +42,12 @@ export function makeBook(root, config) {
   root.append(track, nav);
 
   let W = 1, cur = 0, raf = 0, settle = 0, shown = -1;
-  const measure = () => { W = track.clientWidth || 1; };
+  // measured whenever it is used: the width can change after the book's stylesheet loads or a scrollbar goes away
+  const measure = () => { W = track.clientWidth || 1; return W; };
 
   // the fold: page i leaves (pivots on its spine, darkens), page i+1 waits in place underneath
   const paint = () => {
-    raf = 0;
+    raf = 0; measure();
     const f = Math.max(0, Math.min(n - 1, track.scrollLeft / W)), i = Math.floor(f), p = f - i;
     const still = reduce();
     pages.forEach((pg, k) => {
@@ -67,7 +68,7 @@ export function makeBook(root, config) {
     if (!raf) raf = requestAnimationFrame(paint);
     clearTimeout(settle);
     settle = setTimeout(() => {                                         // the turn has finished: only this page can be tabbed into
-      cur = Math.round(track.scrollLeft / W);
+      cur = Math.round(track.scrollLeft / measure());
       pages.forEach((pg, k) => { if (k === cur) pg.removeAttribute('inert'); else pg.setAttribute('inert', ''); });
       root.dispatchEvent(new CustomEvent('nyotly:page', { detail: { page: cur + 1, of: n } }));
     }, 140);
@@ -75,7 +76,7 @@ export function makeBook(root, config) {
   const go = k => {
     k = Math.max(0, Math.min(n - 1, k));
     pages[k].removeAttribute('inert');
-    track.scrollTo({ left: k * W, behavior: reduce() ? 'auto' : 'smooth' });
+    track.scrollTo({ left: k * measure(), behavior: reduce() ? 'auto' : 'smooth' });
     cur = k;
   };
 
@@ -107,6 +108,8 @@ export function makeBook(root, config) {
   addEventListener('keydown', onKey);
   addEventListener('resize', onResize);
   measure(); paint(); onScroll();
+  // keep the current page in place if the track's width changes (stylesheet arriving, rotation, a scrollbar going away)
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(onResize); ro.observe(track); }
 
   return {
     go,
