@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 520"><!-- NYOTLY original: a deep-emerald glass bauble with a gold filigree band, on a gold ribbon (no text) -->
+<defs>
+<radialGradient id="glass" cx=".36" cy=".32" r=".78"><stop offset="0" stop-color="#4FA383"/><stop offset=".35" stop-color="#145A43"/><stop offset=".8" stop-color="#062A1F"/><stop offset="1" stop-color="#031912"/></radialGradient>
+<linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#7C5A1E"/><stop offset=".3" stop-color="#E9C976"/><stop offset=".5" stop-color="#FFF0C2"/><stop offset=".7" stop-color="#D2A84C"/><stop offset="1" stop-color="#6E4E18"/></linearGradient>
+<linearGradient id="rib" x1="0" x2="1"><stop offset="0" stop-color="#A77F2E"/><stop offset=".5" stop-color="#F6DF9F"/><stop offset="1" stop-color="#A77F2E"/></linearGradient>
+<clipPath id="ball"><circle cx="150" cy="370" r="130"/></clipPath>
+</defs>
+<!-- ribbon from the top edge -->
+<rect x="143" y="0" width="14" height="214" fill="url(#rib)"/>
+<path d="M150 206c-26-22-56-22-60-8s24 22 60 8zM150 206c26-22 56-22 60-8s-24 22-60 8z" fill="url(#rib)" stroke="#8A6424" stroke-width="1"/>
+<!-- cap and loop -->
+<path d="M150 214a10 10 0 1 1 0 .1" fill="none" stroke="url(#gold)" stroke-width="3"/>
+<rect x="124" y="226" width="52" height="26" rx="4" fill="url(#gold)"/>
+<g stroke="#6E4E18" stroke-opacity=".6"><path d="M132 228v22M140 228v22M148 228v22M156 228v22M164 228v22M172 228v22"/></g>
+<!-- the glass sphere -->
+<circle cx="150" cy="370" r="130" fill="url(#glass)"/>
+<g clip-path="url(#ball)">
+<!-- a filigree band round the equator -->
+<path d="M14 370c40 26 232 26 272 0" fill="none" stroke="url(#gold)" stroke-width="18"/>
+<path d="M14 370c40 26 232 26 272 0" fill="none" stroke="#062A1F" stroke-width="10" stroke-dasharray="2 10" stroke-opacity=".55"/>
+<g fill="none" stroke="url(#gold)" stroke-width="2.2" opacity=".95">
+<path d="M40 350c10-30 40-38 56-22-16 2-22 14-12 24-14-2-26 2-44-2z"/><path d="M260 350c-10-30-40-38-56-22 16 2 22 14 12 24 14-2 26 2 44-2z"/>
+<path d="M150 316c-14-20-10-40 0-48 10 8 14 28 0 48z"/><path d="M110 330c-22-6-34-22-32-36 16 4 26 18 32 36z"/><path d="M190 330c22-6 34-22 32-36-16 4-26 18-32 36z"/>
+<path d="M150 424c-14 20-10 40 0 48 10-8 14-28 0-48z"/><path d="M110 410c-22 6-34 22-32 36 16-4 26-18 32-36z"/><path d="M190 410c22 6 34 22 32 36-16-4-26-18-32-36z"/>
+</g>
+<g fill="url(#gold)"><circle cx="150" cy="300" r="4"/><circle cx="150" cy="440" r="4"/><circle cx="72" cy="380" r="3"/><circle cx="228" cy="380" r="3"/></g>
+<!-- reflections: a window-shaped highlight and a rim light -->
+<path class="hl" d="M78 300c10-34 40-58 72-64-30 18-48 40-56 74z" fill="#E9FFF5" opacity=".4"/>
+<ellipse class="hl" cx="96" cy="322" rx="8" ry="14" fill="#FFFFFF" opacity=".55" transform="rotate(30 96 322)"/>
+<path d="M248 430c-16 34-50 62-98 68 44-14 76-40 98-68z" fill="#4FA383" opacity=".35"/>
+</g>
+</svg>

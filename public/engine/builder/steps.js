@@ -49,6 +49,20 @@ export const BUILDERS = {
     { id: 'message', title: 'Family Message', help: 'A message from the family.', items: ['cover.message', 'invite.message', 'closing.message', 'info'] },
     { id: 'photos', title: 'Photos', help: 'Add a few photos (optional).', items: ['gallery'] },
     music, rsvp, review
+  ],
+  christmas: [
+    { id: 'gathering', title: 'Gathering Details', help: 'Name the celebration — Christmas Eve dinner, Christmas Day lunch, a carol evening — the hosts and the date.', items: ['cover.partnerA', 'cover.subtitle', 'cover.date', 'cover.time', 'cover.city', 'cover.heading', 'invite.hosts'] },
+    { id: 'programme', title: 'Evening Programme', help: 'Carols, dinner, gifts by the tree… add each part of the celebration.', items: ['events.items'] },
+    { id: 'venue', title: 'Venue', help: 'Where you are celebrating. A Google Maps link gives guests one-tap directions.', items: ['venue.locations', 'venue.parking', 'venue.note'] },
+    { id: 'message', title: 'Invitation Message', help: 'A few warm words for your guests, and anything they should know — dress code, a gift exchange.', items: ['cover.message', 'invite.message', 'closing.message', 'info'] },
+    music, rsvp, review
+  ],
+  'new-years-eve': [
+    { id: 'party', title: 'Party Details', help: 'Name the party — a gala, a rooftop party, dinner with friends — the hosts and the date.', items: ['cover.partnerA', 'cover.subtitle', 'cover.date', 'cover.time', 'cover.city', 'cover.heading', 'invite.hosts'] },
+    { id: 'programme', title: 'Night Programme', help: 'Cocktails, dinner, the countdown, the after-party… add each part of the night.', items: ['events.items'] },
+    { id: 'venue', title: 'Venue', help: 'Where the party is. A Google Maps link gives guests one-tap directions.', items: ['venue.locations', 'venue.parking', 'venue.note'] },
+    { id: 'message', title: 'Invitation Message', help: 'What guests should know — dress code, valet, getting home after midnight.', items: ['cover.message', 'invite.message', 'closing.message', 'info'] },
+    music, rsvp, review
   ]
 };
 // occasion keys that share a builder

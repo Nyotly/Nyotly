@@ -10,8 +10,8 @@ import { openCreate } from './create.js';
 
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const LAUNCH = ['wedding', 'birthday', 'housewarming', 'puja', 'baby'];     // display order of the launch categories
-const OPENING = { envelope: 'Envelope opening', flaps: 'Envelope opening', door: 'Door opening', glitter: 'Scratch-glitter opening', curtain: 'Curtain opening' };
+const LAUNCH = ['wedding', 'birthday', 'housewarming', 'puja', 'baby', 'christmas', 'new-years-eve'];     // display order of the launch categories
+const OPENING = { envelope: 'Envelope opening', flaps: 'Envelope opening', door: 'Door opening', glitter: 'Scratch-glitter opening', curtain: 'Curtain opening', tree: 'Light-the-tree opening', ribbon: 'Untie-the-ribbon opening', bauble: 'Bauble opening', clock: 'Midnight clock opening', chandelier: 'Chandelier opening', fireworks: 'Fireworks opening' };
 
 /* designs grouped by occasion category (catalogue keys → categories, e.g. baby-shower → baby) */
 const catOf = key => occasions.find(o => o.key === key)?.category || key;

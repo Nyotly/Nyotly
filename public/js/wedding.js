@@ -11,7 +11,7 @@ const still = () => reduceMotion.matches;
 const em = t => h('em', { text: t });
 const svgEl = markup => { const s = h('span', { class: 'rt-svg', 'aria-hidden': 'true' }); s.innerHTML = markup; return s; };
 const onSeen = (el, fn, opts = { threshold: .3 }) => { if (!('IntersectionObserver' in window)) return fn(); const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); fn(); } }), opts); io.observe(el); };
-const OPENS = { envelope: 'Opens like an envelope', doors: 'Temple doors open', curtain: 'A curtain rises', glitter: 'Glitter reveal', flaps: 'Folded card opens', gatefold: 'Gatefold opens' };
+const OPENS = { envelope: 'Opens like an envelope', doors: 'Temple doors open', curtain: 'A curtain rises', glitter: 'Glitter reveal', flaps: 'Folded card opens', gatefold: 'Gatefold opens', tree: 'Light the tree', ribbon: 'Untie the ribbon', bauble: 'Tap the bauble', clock: 'The clock strikes twelve', chandelier: 'Light the chandelier', fireworks: 'Fireworks over the city' };
 
 /* ───────── hero: the arch of lights (decoration + two calls to action, added to the server-rendered hero) ───────── */
 export function weddingHero(firstDesign) {

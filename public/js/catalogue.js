@@ -19,7 +19,7 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* occasion chips: picture, name and how many designs */
 const filters = document.getElementById('filters'), styles = document.getElementById('lb-styles');
-const IMG = { wedding: 'wedding', birthday: 'birthday', housewarming: 'housewarming', puja: 'puja', baby: 'baby' };
+const IMG = { wedding: 'wedding', birthday: 'birthday', housewarming: 'housewarming', puja: 'puja', baby: 'baby', christmas: 'christmas', 'new-years-eve': 'new-years-eve' };
 const short = o => o.label.replace(' & Rituals', '').replace(' Celebration', '').replace('Housewarming', 'New home');
 function renderFilters() {
   const n = k => designs.filter(d => k === 'all' || d.occasion === k).length;
@@ -40,7 +40,7 @@ function renderFilters() {
 
 document.getElementById('xa-search')?.addEventListener('submit', e => { e.preventDefault(); clearTimeout(t); sync(); render(); q.blur(); if (q.value.trim()) window.nyTrack?.('search', { q: q.value.trim(), n: grid.querySelectorAll('.lc').length }); });
 /* ── the toran: occasions hang from a marigold garland; tap one to filter (tap again for all) ── */
-const MOTIF = new Set(['wedding', 'birthday', 'housewarming', 'puja', 'baby']);
+const MOTIF = new Set(['wedding', 'birthday', 'housewarming', 'puja', 'baby', 'christmas', 'new-years-eve']);
 const toranItems = occasions.filter(o => o.key !== 'other' && designs.some(d => d.occasion === o.key && d.status === 'available'))
   .map(o => ({ key: o.key, name: short(o), img: MOTIF.has(o.category) ? `/img/occasions/motif/${o.category}.svg` : `/img/occasions/${o.category}-300.webp`, href: `/invitations?occasion=${o.key}` }));
 const toran = toranItems.length > 1 ? mountToran(toranItems, { current: occ, label: 'Browse by occasion', onPick: k => { occ = occ === k ? 'all' : k; fmt = null; sync(); renderFilters(); toran.setCurrent(occ); render(true); } }) : null;

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400"><!-- NYOTLY original: a Georgian manor on a winter evening, windows lit, a wreath on the door (no text) -->
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2433"/><stop offset="1" stop-color="#3A3548"/></linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9DFCB"/><stop offset="1" stop-color="#CFC1A4"/></linearGradient>
+<radialGradient id="lit" cx=".5" cy=".55" r=".7"><stop offset="0" stop-color="#FFE6A8"/><stop offset=".6" stop-color="#F2B65A"/><stop offset="1" stop-color="#B86A28"/></radialGradient>
+<radialGradient id="spill" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+<linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE3EA"/></linearGradient>
+</defs>
+<!-- snowy ground -->
+<path d="M0 352c120-14 240-18 320-16s200 6 320 16v48H0z" fill="url(#snow)"/>
+<!-- the house -->
+<g stroke="#4A3B2A" stroke-width="1.2">
+<rect x="128" y="150" width="384" height="196" fill="url(#stone)"/>
+<path d="M112 152L320 70L528 152Z" fill="#5A2A33"/>
+<path d="M110 152h420v10H110z" fill="#E9DFCB"/>
+<path d="M260 152h120v-30l-60-24-60 24z" fill="#E9DFCB"/>
+<rect x="176" y="56" width="22" height="58" fill="#6B3A30"/><rect x="442" y="56" width="22" height="58" fill="#6B3A30"/>
+<rect x="170" y="50" width="34" height="8" fill="#4A3B2A"/><rect x="436" y="50" width="34" height="8" fill="#4A3B2A"/>
+</g>
+<!-- snow on the roof line -->
+<path d="M112 152L320 70 528 152l-10 2c-4-6-12-6-16 0-4-4-12-4-16 2L320 86 150 154c-6-4-12-4-16 2-6-4-14-4-22-4z" fill="url(#snow)" opacity=".95"/>
+<!-- windows: two rows, lit, with glazing bars and their light on the snow -->
+<g class="win">
+<g stroke="#4A3B2A" stroke-width="1.1">
+<rect x="156" y="180" width="44" height="58" fill="url(#lit)"/><rect x="222" y="180" width="44" height="58" fill="url(#lit)"/><rect x="374" y="180" width="44" height="58" fill="url(#lit)"/><rect x="440" y="180" width="44" height="58" fill="url(#lit)"/>
+<rect x="156" y="266" width="44" height="64" fill="url(#lit)"/><rect x="222" y="266" width="44" height="64" fill="url(#lit)"/><rect x="374" y="266" width="44" height="64" fill="url(#lit)"/><rect x="440" y="266" width="44" height="64" fill="url(#lit)"/>
+<rect x="296" y="110" width="48" height="34" rx="17" fill="url(#lit)"/>
+</g>
+<g stroke="#4A3B2A" stroke-width="1.6" fill="none"><path d="M178 180v58M156 209h44M244 180v58M222 209h44M396 180v58M374 209h44M462 180v58M440 209h44M178 266v64M156 298h44M244 266v64M222 298h44M396 266v64M374 298h44M462 266v64M440 298h44M320 110v34"/></g>
+</g>
+<g fill="#F2ECE0"><rect x="152" y="238" width="52" height="5"/><rect x="218" y="238" width="52" height="5"/><rect x="370" y="238" width="52" height="5"/><rect x="436" y="238" width="52" height="5"/></g>
+<!-- the door, pediment and a wreath -->
+<g stroke="#4A3B2A" stroke-width="1.2"><path d="M286 262h68l-34-18z" fill="#E9DFCB"/><rect x="292" y="262" width="56" height="84" fill="#1F3A2B"/><path d="M320 262v84"/><rect x="284" y="346" width="72" height="6" fill="#CFC1A4"/></g>
+<circle cx="320" cy="292" r="13" fill="none" stroke="#2C5A3E" stroke-width="7"/><circle cx="320" cy="292" r="13" fill="none" stroke="#3E7A54" stroke-width="3" stroke-dasharray="3 4"/>
+<g fill="#A1232F"><circle cx="314" cy="281" r="2"/><circle cx="327" cy="285" r="2"/><circle cx="324" cy="302" r="2"/></g><path d="M316 304l4 8 4-8" fill="#A1232F"/>
+<!-- warm light on the snow -->
+<g fill="url(#spill)"><ellipse cx="200" cy="362" rx="80" ry="10"/><ellipse cx="440" cy="362" rx="80" ry="10"/><ellipse cx="320" cy="360" rx="50" ry="8"/></g>
+<!-- evergreens either side -->
+<g fill="#1E3B2C"><path d="M70 352l26-110 26 110z"/><path d="M40 356l20-80 20 80z"/><path d="M570 352l-26-110-26 110z"/><path d="M600 356l-20-80-20 80z"/></g>
+<g fill="#F7F7F2" opacity=".85"><path d="M96 242l-8 30 8-4 8 4z"/><path d="M544 242l-8 30 8-4 8 4z"/></g>
+</svg>

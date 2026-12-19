@@ -132,5 +132,6 @@ export function sitemapXml(c: Catalogue): string {
   urls.push(`${SITE}/guides`, ...GUIDES.map(g => `${SITE}/guides/${g.slug}`));
   for (const d of ds) urls.push(d.url);
   for (const k of new Set(ds.map(d => d.category))) if (OCCASION_CONTENT[k]) urls.push(`${SITE}/occasions/${k}`);
+  for (const k of ['christmas', 'new-years-eve']) if (ds.some(d => d.category === k)) urls.push(`${SITE}/${k}`);   // seasonal collection pages
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(urls)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 }

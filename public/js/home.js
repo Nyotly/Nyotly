@@ -53,7 +53,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
   const NS = 'http://www.w3.org/2000/svg';
   let cats = [...list.querySelectorAll('.od-chip')].map(a => ({ slug: a.dataset.slug, name: a.querySelector('span').textContent, description: a.dataset.desc || '', image: a.querySelector('img').getAttribute('src') }));
   let chips = [], R = 400, step = .2, W = 0, H = 0, cy = 0, phi = 0, sel = -1, raf = 0, auto = 0, touched = false;
-  const SHORTN = { wedding: 'Wedding', birthday: 'Birthday', housewarming: 'Housewarming', puja: 'Puja', baby: 'Baby & Kids' };
+  const SHORTN = { wedding: 'Wedding', birthday: 'Birthday', housewarming: 'Housewarming', puja: 'Puja', baby: 'Baby & Kids', christmas: 'Christmas', 'new-years-eve': 'New Year’s Eve' };
   const chipName = c => SHORTN[c.slug] || c.name.split(' & ')[0];
   const catOf = d => (occasionsList.find(o => o.key === d.occasion) || {}).category || d.occasion;
   const designsFor = slug => designs.filter(d => d.status === 'available' && catOf(d) === slug);
@@ -179,8 +179,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
   const ot = document.getElementById('ot'), track = document.getElementById('ot-track'), wrap = document.getElementById('ot-wrap'), row = document.getElementById('oc-row'), svg = document.getElementById('ot-garland'); if (!ot || !track || !row || !svg) return;
   const prev = document.getElementById('ot-prev'), next = document.getElementById('ot-next');
   const NS = 'http://www.w3.org/2000/svg';
-  const SHORT = { wedding: 'Wedding', birthday: 'Birthday', housewarming: 'House\u00ADwarming', puja: 'Puja & Ceremonies', baby: 'Baby & Children' };
-  const MOTIFS = new Set(['wedding', 'birthday', 'housewarming', 'puja', 'baby']);
+  const SHORT = { wedding: 'Wedding', birthday: 'Birthday', housewarming: 'House\u00ADwarming', puja: 'Puja & Ceremonies', baby: 'Baby & Children', christmas: 'Christmas', 'new-years-eve': 'New Year’s Eve' };
+  const MOTIFS = new Set(['wedding', 'birthday', 'housewarming', 'puja', 'baby', 'christmas', 'new-years-eve']);
   const el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
   function draw() {   // swags of marigolds between the hanging points, mango leaves at each point
     const W = track.clientWidth, n = row.children.length || 5, py = parseFloat(getComputedStyle(row.children[0] || ot).top) || 30;
@@ -518,7 +518,7 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
   if (!list.length) { sec.hidden = true; return; }
   const deck = document.getElementById('xs-deck'), strip = document.getElementById('xs-strip'), n = list.length;
   const $ = id => document.getElementById(id);
-  const ACC = { wedding: '#8D233D', engagement: '#8D233D', birthday: '#5B2A86', housewarming: '#1F6B4A', puja: '#B0531A', baby: '#2F5A8F' };
+  const ACC = { wedding: '#8D233D', engagement: '#8D233D', birthday: '#5B2A86', housewarming: '#1F6B4A', puja: '#B0531A', baby: '#2F5A8F', christmas: '#1E3B2C', 'new-years-eve': '#8C6A26' };
   const catOf = key => occasionsList.find(o => o.key === key)?.category;
   const src = d => `/img/designs/${d.id}-phone-400.webp`;
   const fb = e => { const i = e.target; if (!i.dataset.fb) { i.dataset.fb = 1; i.removeAttribute('srcset'); const d = list[+i.dataset.k]; i.src = `${d.cover}-400.webp`; } };

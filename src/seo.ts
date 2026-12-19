@@ -5,8 +5,8 @@ import { getTemplate } from '../public/engine/templates/registry.js';
 import type { Catalogue } from './catalogue';
 
 export const SITE = 'https://nyotly.com';
-const LABEL: Record<string, string> = { wedding: 'Wedding', birthday: 'Birthday', housewarming: 'Housewarming', puja: 'Puja & Ceremonies', 'baby-shower': 'Baby Celebration' };
-const CATEGORY_OF: Record<string, string> = { wedding: 'wedding', birthday: 'birthday', housewarming: 'housewarming', puja: 'puja', 'baby-shower': 'baby' };
+const LABEL: Record<string, string> = { wedding: 'Wedding', birthday: 'Birthday', housewarming: 'Housewarming', puja: 'Puja & Ceremonies', 'baby-shower': 'Baby Celebration', christmas: 'Christmas', 'new-years-eve': 'New Year’s Eve' };
+const CATEGORY_OF: Record<string, string> = { wedding: 'wedding', birthday: 'birthday', housewarming: 'housewarming', puja: 'puja', 'baby-shower': 'baby', christmas: 'christmas', 'new-years-eve': 'new-years-eve' };
 export const esc = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ld = (o: unknown) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
@@ -65,7 +65,7 @@ export function designLD(d: Design) {
 }
 
 /* ───────── design card (Explore grid, occasion pages) ───────── */
-const OPENS: Record<string, string> = { envelope: 'Opens like an envelope', doors: 'Temple doors open', curtain: 'A curtain rises', glitter: 'Glitter reveal', flaps: 'Folded card opens', gatefold: 'Gatefold opens' };
+const OPENS: Record<string, string> = { envelope: 'Opens like an envelope', doors: 'Temple doors open', curtain: 'A curtain rises', glitter: 'Glitter reveal', flaps: 'Folded card opens', gatefold: 'Gatefold opens', tree: 'Light the tree', ribbon: 'Untie the ribbon', bauble: 'Tap the bauble', clock: 'The clock strikes twelve', chandelier: 'Light the chandelier', fireworks: 'Fireworks over the city' };
 export function cardHTML(d: Design, i = 0): string {
   const open = OPENS[d.opening || ''] ? `<p class="lc-open">${OPENS[d.opening || '']}</p>` : '';
   return `<article class="lc" data-id="${esc(d.id)}" style="--i:${i % 2}"><div class="lc-card"><div class="lc-face"><span class="lc-frame dcard-screen lc-screen"><img src="${esc(d.phone)}-400.webp" alt="${esc(`${d.name} — ${d.occasionLabel} invitation design`)}" width="400" height="866" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"></span><a class="lc-pv" href="${esc(d.previewUrl)}" aria-label="Live preview of ${esc(d.name)}"><span aria-hidden="true" class="lc-eye"></span>Live preview</a></div><span class="lc-back" aria-hidden="true"><b>N</b></span></div>
@@ -134,6 +134,30 @@ ${COMMON('baby celebration')}
 <ul><li>The programme — puja, naming, lunch — with times</li><li>Venue with Google Maps and parking</li><li>A message from the parents, photos, and music guests can play</li><li>RSVP with guest count</li></ul>
 <h3>How it works</h3>
 <ol><li>Choose a baby celebration design and press Buy; the builder asks for the name, the celebration, date and venue.</li><li>Pay ₹499 once, then fill in the rest and edit any time.</li><li>Share the link on WhatsApp.</li></ol>`
+  },
+  christmas: {
+    title: 'Christmas Invitation Website · Christmas Party & Dinner Invitations Online · NYOTLY',
+    description: 'Create a Christmas party, Christmas Eve dinner or Christmas Day lunch invitation online, with an animated opening, venue map, countdown and RSVP. Free demo, ₹499 per invitation.',
+    h1: 'Christmas Invitations',
+    body: `<h2>A Christmas invitation guests open like a present</h2>
+<p>A NYOTLY Christmas invitation is a small website for one gathering — a Christmas Eve dinner, a family lunch on Christmas Day, carols by the tree or a festive office party. Each design begins with its own small ceremony: lighting the tree, untying the ribbon on a gift, or tapping a golden bauble.</p>
+${COMMON('Christmas')}
+<h3>What you can add</h3>
+<ul><li>The evening’s plan — carols, dinner, gifts by the fire — with times</li><li>Venue with Google Maps, parking and a dress code such as “something that sparkles”</li><li>Notes for guests, such as a gift exchange or a time to arrive</li><li>RSVP with guest count, and festive music guests can play</li></ul>
+<h3>How it works</h3>
+<ol><li>Choose a Christmas design and press Buy; the builder asks for the celebration, the hosts, the date and the venue.</li><li>Pay ₹499 once, then fill in the rest and edit any time.</li><li>Share one link on WhatsApp.</li></ol>`
+  },
+  'new-years-eve': {
+    title: 'New Year’s Eve Party Invitation Website · NYE Invitations Online · NYOTLY',
+    description: 'Create a New Year’s Eve party or gala invitation online with a countdown to midnight, programme, venue map and RSVP. Free demo, ₹499 per invitation.',
+    h1: 'New Year’s Eve Invitations',
+    body: `<h2>An invitation that counts down to midnight</h2>
+<p>A NYOTLY New Year’s Eve invitation is a small website for your party — a black-tie gala, a rooftop party or a dinner with friends. It opens with a moment of its own: a gold clock striking twelve, a chandelier lighting up, or fireworks over the city, and then counts down the hours to the new year.</p>
+${COMMON('New Year’s Eve')}
+<h3>What you can add</h3>
+<ul><li>The night’s programme — cocktails, dinner, the countdown, the after-party</li><li>Venue with Google Maps, valet or parking notes and the dress code</li><li>Notes on getting home safely after midnight</li><li>RSVP with guest count, and party music guests can play</li></ul>
+<h3>How it works</h3>
+<ol><li>Choose a New Year’s Eve design and press Buy; the builder asks for the party, the hosts, the date and the venue.</li><li>Pay ₹499 once, then fill in the rest and edit any time.</li><li>Share one link on WhatsApp.</li></ol>`
   }
 };
 

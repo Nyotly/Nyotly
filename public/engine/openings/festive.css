@@ -1,0 +1,140 @@
+/* NYOTLY Invitation Engine — festive openings (openings/festive.js). Six moments, one stylesheet. */
+.env.fx{--fx-ink:#F7F1E3;--fx-sub:rgba(247,241,227,.75);--fx-pill:rgba(8,10,14,.55);--fx-line:rgba(247,241,227,.3);--fx-accent:#E7C66F;
+  cursor:pointer;touch-action:manipulation;transition:opacity .7s ease}
+.env.fx>*{position:absolute}
+.fx-stage{inset:0;overflow:hidden}
+.fx-stage>*{position:absolute}
+.fx-art{display:block;pointer-events:none;user-select:none}
+.fx-hit{inset:0;z-index:2;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fx-hit:focus-visible{outline:2px solid var(--fx-accent);outline-offset:-10px}
+.fx-kick{z-index:3;left:0;right:0;top:max(68px,calc(env(safe-area-inset-top) + 60px));margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;pointer-events:none;transition:opacity .45s ease}
+.fx-kick b{font:500 clamp(.68rem,2.6vw,.8rem)/1.3 var(--ui-font,system-ui,sans-serif);letter-spacing:.38em;text-transform:uppercase;color:var(--fx-ink)}
+.fx-kick span{font-family:var(--serif,Georgia,serif);font-size:clamp(1.25rem,5.4vw,1.6rem);font-style:italic;line-height:1.2;color:var(--fx-sub)}
+.fx-prompt{z-index:3;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 40px);bottom:max(44px,calc(env(safe-area-inset-bottom) + 32px));margin:0;display:flex;align-items:center;gap:10px;
+  padding:10px 20px;border-radius:999px;background:var(--fx-pill);box-shadow:0 0 0 1px var(--fx-line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  font:500 1rem/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.03em;color:var(--fx-ink);pointer-events:none;transition:opacity .3s ease}
+.fx-pulse{width:8px;height:8px;border-radius:50%;background:var(--fx-accent);animation:fxPulse 2.4s ease-out infinite}
+@keyframes fxPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--fx-accent) 60%,transparent)}70%,100%{box-shadow:0 0 0 12px transparent}}
+.fx-ctrls{z-index:4;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}
+.fx-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);background:var(--fx-pill);color:var(--fx-ink);border:1px solid var(--fx-line)}
+.fx-ctrl:focus-visible{outline:2px solid var(--fx-accent);outline-offset:2px}
+.fx-flash{inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,#FFF8E6,rgba(255,236,190,.6) 35%,transparent 70%);transition:opacity .6s ease}
+.env.fx.s-go{cursor:default}
+.env.fx.s-go :is(.fx-prompt,.fx-ctrls,.fx-kick){opacity:0}
+.env.fx.s-done{opacity:0;pointer-events:none}
+.fx-snow{inset:0;pointer-events:none}
+.fx-snow i{position:absolute;top:-12px;border-radius:50%;background:var(--fx-snow,#fff);animation:fxSnow var(--dur) linear var(--del) infinite}
+@keyframes fxSnow{0%{transform:translate(0,-12px)}50%{transform:translate(var(--sway),50vh)}100%{transform:translate(0,104vh)}}
+
+/* ── tree: light the tree ── */
+.env.fxm-tree{--fx-ink:#1E3B2C;--fx-sub:#5B6B5E;--fx-pill:rgba(255,253,247,.82);--fx-line:rgba(30,59,44,.22);--fx-accent:#B8913F;--fx-snow:#C3CDD3;
+  background:radial-gradient(90% 60% at 50% 38%,#FFFDF8,#F4EEE2 60%,#E7DDCB)}
+.fx-floor{left:0;right:0;bottom:0;height:22%;background:radial-gradient(70% 60% at 50% 0,#FFFFFF,rgba(255,255,255,0) 70%),linear-gradient(180deg,transparent,rgba(195,205,211,.35))}
+.fx-tree{left:50%;bottom:13%;height:min(64vh,124vw);width:auto;transform:translateX(-50%);transform-origin:50% 14%;transition:transform 1s cubic-bezier(.6,0,.3,1),filter 1s ease;filter:drop-shadow(0 24px 20px rgba(30,59,44,.18))}
+.fx-tree .orn{opacity:.28;transition:opacity .5s ease calc(var(--i) * 45ms)}
+.fx-tree .halo{opacity:0;transition:opacity .6s ease calc(var(--i) * 45ms + .1s)}
+.fx-tree .garland{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease calc(var(--i) * 160ms)}
+.fx-tree .lt{opacity:0;transition:opacity .4s ease calc(var(--i) * 160ms + .5s)}
+.fx-tree .star{opacity:.35;transform-box:fill-box;transform-origin:50% 50%;transition:opacity .5s ease 1.2s,transform .8s cubic-bezier(.3,1.6,.5,1) 1.2s}
+.env.fxm-tree.s-play .orn,.env.fxm-tree.s-play .halo,.env.fxm-tree.s-play .lt{opacity:1}
+.env.fxm-tree.s-play .garland{stroke-dashoffset:0}
+.env.fxm-tree.s-play .star{opacity:1;transform:scale(1.25)}
+.env.fxm-tree.s-play .fx-tree{transform:translateX(-50%) scale(1.06);transition-delay:1.5s}
+
+/* ── ribbon: untie the ribbon, lift the lid ── */
+.env.fxm-ribbon{--fx-ink:#F6EBD9;--fx-sub:rgba(246,235,217,.8);--fx-pill:rgba(40,8,14,.55);--fx-line:rgba(233,201,118,.4);--fx-accent:#E9C976;background:#3A0C14}
+.fx-wrap{inset:0;transition:transform .95s cubic-bezier(.65,0,.3,1),box-shadow .95s ease;box-shadow:0 0 0 rgba(0,0,0,0);
+  background:radial-gradient(120% 80% at 50% 30%,rgba(255,255,255,.08),transparent 60%),
+    radial-gradient(circle at 50% 50%,rgba(233,201,118,.18) 0 1.5px,transparent 2px) 0 0/28px 28px,
+    radial-gradient(circle at 50% 50%,rgba(233,201,118,.12) 0 1.5px,transparent 2px) 14px 14px/28px 28px,
+    linear-gradient(160deg,#6E1A27,#4A0F1A 60%,#350A12)}
+.fx-rib{position:absolute;background:linear-gradient(90deg,#D9B86A,#14301F 6%,#2D5A42 40%,#1F4632 60%,#14301F 94%,#D9B86A);transition:transform .7s cubic-bezier(.6,0,.4,1) .2s}
+.fx-rib-v{left:50%;top:0;bottom:0;width:clamp(40px,11vw,56px);margin-left:calc(clamp(40px,11vw,56px) / -2);transform-origin:50% 0}
+.fx-rib-h{top:46%;left:0;right:0;height:clamp(40px,11vw,56px);margin-top:calc(clamp(40px,11vw,56px) / -2);background:linear-gradient(180deg,#D9B86A,#14301F 6%,#2D5A42 40%,#1F4632 60%,#14301F 94%,#D9B86A);transform-origin:100% 50%}
+.fx-bow{position:absolute;left:50%;top:46%;width:min(76vw,360px);transform:translate(-50%,-44%);filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))}
+.fx-bow :is(.loop,.tail,.knot){transform-box:fill-box;transition:transform .6s cubic-bezier(.6,0,.4,1),opacity .5s ease}
+.fx-bow .loop-l{transform-origin:100% 60%}.fx-bow .loop-r{transform-origin:0 60%}.fx-bow .tail{transform-origin:50% 0}
+.fx-tag{position:absolute;left:calc(50% + min(16vw,70px));top:calc(46% + min(14vw,64px));width:min(40vw,170px);padding:16px 12px 14px;text-align:center;transform:rotate(8deg);transform-origin:20% 0;
+  background:linear-gradient(170deg,#FFFBF2,#F1E6D0);border-radius:4px 4px 4px 4px;box-shadow:0 0 0 3px #FFFBF2,0 0 0 4px rgba(158,122,52,.7),0 12px 20px -10px rgba(0,0,0,.6);transition:transform .8s cubic-bezier(.5,0,.6,1),opacity .6s ease}
+.fx-tag::before{content:"";position:absolute;left:18px;top:-30px;width:1.5px;height:34px;background:#C9A45A;transform:rotate(-24deg);transform-origin:bottom}
+.fx-tag span{display:block;font-family:var(--serif,Georgia,serif);font-style:italic;font-size:1.05rem;color:#7A1F2B}
+.fx-tag b{display:block;font:500 .66rem/1.4 var(--ui-font,system-ui,sans-serif);letter-spacing:.3em;text-transform:uppercase;color:#1F3A2B}
+.env.fxm-ribbon.s-untie .fx-bow .loop-l{transform:rotate(-70deg) scale(.2);opacity:0}
+.env.fxm-ribbon.s-untie .fx-bow .loop-r{transform:rotate(70deg) scale(.2);opacity:0}
+.env.fxm-ribbon.s-untie .fx-bow .knot{transform:scale(.3);opacity:0}
+.env.fxm-ribbon.s-untie .fx-bow .tail{transform:translateY(60vh) rotate(18deg);opacity:0}
+.env.fxm-ribbon.s-untie .fx-rib-v{transform:scaleY(0)}
+.env.fxm-ribbon.s-untie .fx-rib-h{transform:scaleX(0)}
+.env.fxm-ribbon.s-untie .fx-tag{transform:translateY(80vh) rotate(40deg);opacity:0}
+.env.fxm-ribbon.s-lift{background:transparent}
+.env.fxm-ribbon.s-lift .fx-wrap{transform:translateY(-104%);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+
+/* ── bauble: catch the light, fall into the gold ── */
+.env.fxm-bauble{--fx-ink:#F4E3B5;--fx-sub:rgba(244,227,181,.8);--fx-pill:rgba(3,22,16,.55);--fx-line:rgba(233,201,118,.35);--fx-accent:#E9C976;
+  background:radial-gradient(90% 70% at 50% 60%,#0E4A37,#062A1F 60%,#03140E)}
+.fx-bokeh{inset:0;pointer-events:none}
+.fx-bokeh i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(243,214,140,.55),rgba(243,214,140,0) 70%);filter:blur(1px);animation:fxBok 5s ease-in-out var(--d) infinite}
+@keyframes fxBok{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:.9;transform:scale(1.1)}}
+.fx-hang{left:50%;top:0;width:min(62vw,300px);transform:translateX(-50%);transform-origin:50% 71%;transition:transform 1s cubic-bezier(.7,0,.6,1),opacity .9s ease}
+.fx-bauble{width:100%;height:auto;transform-origin:50% 0;animation:fxSway 6s ease-in-out infinite;filter:drop-shadow(0 30px 30px rgba(0,0,0,.5))}
+@keyframes fxSway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+.fx-bauble .hl{transition:transform 1s ease}
+.env.fxm-bauble.s-spin .fx-bauble{animation:fxTurn 1s cubic-bezier(.4,0,.3,1) both}
+@keyframes fxTurn{0%{transform:rotate(0)}30%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+.env.fxm-bauble.s-spin .fx-bauble .hl{transform:translateX(90px)}
+.env.fxm-bauble.s-dive .fx-hang{transform:translateX(-50%) translateY(-6vh) scale(9);opacity:0}
+.env.fxm-bauble.s-dive .fx-flash{opacity:1;background:radial-gradient(circle at 50% 50%,#FFF3CF,rgba(233,201,118,.7) 40%,rgba(14,74,55,.0) 80%)}
+
+/* ── clock: the hands sweep to midnight ── */
+.env.fxm-clock{--fx-ink:#F1D9A0;--fx-sub:rgba(241,217,160,.75);--fx-pill:rgba(0,0,0,.6);--fx-line:rgba(231,198,111,.4);--fx-accent:#E7C66F;
+  background:radial-gradient(80% 60% at 50% 46%,#16130D,#050505 70%)}
+.fx-rays{inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(231,198,111,.07) 0 1.2deg,transparent 1.2deg 7.5deg);transition:opacity 1s ease;opacity:.6}
+.fx-clock{left:50%;top:46%;width:min(80vw,400px);transform:translate(-50%,-50%);filter:drop-shadow(0 0 30px rgba(231,198,111,.15));transition:transform 1.1s cubic-bezier(.6,0,.3,1) .1s,filter 1s ease}
+.fx-clock .hand-h{transform:rotate(-1.5deg);transition:transform 1.2s cubic-bezier(.5,0,.2,1)}
+.fx-clock .hand-m{transform:rotate(-18deg);transition:transform 1.2s cubic-bezier(.5,0,.2,1)}
+.fx-chimes{left:50%;top:46%;width:0;height:0;pointer-events:none}
+.fx-chimes i{position:absolute;left:min(-40vw,-200px);top:min(-40vw,-200px);width:min(80vw,400px);height:min(80vw,400px);border-radius:50%;border:2px solid rgba(231,198,111,.7);opacity:0}
+.env.fxm-clock.s-strike .fx-clock :is(.hand-h,.hand-m){transform:rotate(0)}
+.env.fxm-clock.s-midnight .fx-chimes i{animation:fxChime 1.3s cubic-bezier(.2,.6,.3,1) forwards}
+.env.fxm-clock.s-midnight .fx-chimes i:nth-child(2){animation-delay:.22s}.env.fxm-clock.s-midnight .fx-chimes i:nth-child(3){animation-delay:.44s}
+@keyframes fxChime{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+.env.fxm-clock.s-midnight .fx-rays{opacity:1}
+.env.fxm-clock.s-midnight .fx-clock{filter:drop-shadow(0 0 60px rgba(231,198,111,.55));transform:translate(-50%,-50%) scale(1.08)}
+.env.fxm-clock.s-midnight .fx-flash{opacity:.85;transition-delay:.5s}
+
+/* ── chandelier: light the ballroom ── */
+.env.fxm-chandelier{--fx-ink:#EADBB6;--fx-sub:rgba(234,219,182,.78);--fx-pill:rgba(6,10,26,.6);--fx-line:rgba(234,219,182,.35);--fx-accent:#E9C976;background:#070C1D}
+.fx-hall{inset:0;transition:opacity 1.2s ease .6s;opacity:.55;
+  background:
+    radial-gradient(18% 40% at 18% 70%,rgba(120,150,210,.18),transparent 70%),radial-gradient(18% 40% at 82% 70%,rgba(120,150,210,.18),transparent 70%),
+    linear-gradient(90deg,transparent 8%,rgba(234,219,182,.06) 8% 8.4%,transparent 8.4% 91.6%,rgba(234,219,182,.06) 91.6% 92%,transparent 92%),
+    linear-gradient(180deg,#0B1430,#070C1D 70%,#05081A)}
+.fx-pour{left:-20%;right:-20%;top:0;height:100%;opacity:0;transition:opacity 1.2s ease .9s;background:radial-gradient(55% 55% at 50% 30%,rgba(255,230,170,.42),rgba(255,214,140,.12) 50%,transparent 75%)}
+.fx-chand{left:50%;top:0;width:min(86vw,420px);transform:translateX(-50%);transition:transform 1.2s cubic-bezier(.6,0,.3,1)}
+.fx-chand .cr{opacity:.28;transition:opacity .35s ease calc(var(--i,0) * 9ms)}
+.fx-chand .hl{opacity:0}
+.fx-chand .fl{opacity:0}
+.env.fxm-chandelier.s-light .fx-chand .cr{opacity:1}
+.env.fxm-chandelier.s-light .fx-chand .fl{animation:fxFlick 1.2s ease-in-out infinite alternate}
+@keyframes fxFlick{from{opacity:.75}to{opacity:1}}
+.env.fxm-chandelier.s-light .fx-pour{opacity:1}
+.env.fxm-chandelier.s-light .fx-hall{opacity:1}
+.env.fxm-chandelier.s-light .fx-chand{transform:translateX(-50%) translateY(-4vh) scale(1.04);transition-delay:1.3s}
+
+/* ── fireworks: midnight over the city ── */
+.env.fxm-fireworks{--fx-ink:#F5EEDF;--fx-sub:rgba(245,238,223,.78);--fx-pill:rgba(4,6,14,.6);--fx-line:rgba(245,238,223,.3);--fx-accent:#F4D58D;
+  background:linear-gradient(180deg,#02040B,#0A1230 60%,#1A2140)}
+.fx-stars{inset:0 0 30% 0;background:
+  radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 32% 8%,#fff,transparent),radial-gradient(1.4px 1.4px at 54% 22%,#F4D58D,transparent),radial-gradient(1px 1px at 72% 12%,#fff,transparent),
+  radial-gradient(1px 1px at 88% 30%,#fff,transparent),radial-gradient(1.2px 1.2px at 22% 40%,#fff,transparent),radial-gradient(1px 1px at 64% 44%,#fff,transparent),radial-gradient(1px 1px at 42% 34%,#C9CED6,transparent),radial-gradient(1px 1px at 92% 6%,#fff,transparent);
+  animation:fxTw 4s ease-in-out infinite alternate}
+@keyframes fxTw{from{opacity:.6}to{opacity:1}}
+.fx-canvas{inset:0;width:100%;height:100%}
+.fx-city{left:0;right:0;bottom:0;width:100%;height:34vh}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-pulse,.fx-snow i,.fx-bokeh i,.fx-bauble,.fx-stars{animation:none}
+  .fx-snow{display:none}
+}
+.env.fxm-chandelier .fx-kick{top:auto;bottom:max(108px,calc(env(safe-area-inset-bottom) + 96px))}
+.env.fxm-chandelier .fx-chand{top:max(56px,calc(env(safe-area-inset-top) + 48px))}

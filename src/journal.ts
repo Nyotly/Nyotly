@@ -46,7 +46,7 @@ export async function getJournal(env: Env, ctx?: ExecutionContext): Promise<Jour
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 const longDate = (iso: string) => iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '';
 const isoDay = (iso: string) => iso ? new Date(iso).toISOString().slice(0, 10) : '';
-const MOTIF: Record<string, string> = { wedding: 'wedding', birthday: 'birthday', housewarming: 'housewarming', puja: 'puja', baby: 'baby' };
+const MOTIF: Record<string, string> = { wedding: 'wedding', birthday: 'birthday', housewarming: 'housewarming', puja: 'puja', baby: 'baby', christmas: 'christmas', 'new-years-eve': 'new-years-eve' };
 const motif = (c?: Category | null) => c?.occasion && MOTIF[c.occasion] ? `<img class="jr-motif" src="/img/occasions/motif/${MOTIF[c.occasion]}.svg" alt="" width="64" height="64" loading="lazy">` : `<span class="jr-motif jr-motif-n" aria-hidden="true">न</span>`;
 const catOf = (j: Journal, p: Post) => j.categories.find(c => c.slug === p.category) || null;
 const authorOf = (j: Journal, id: string | null) => j.authors.find(a => a.id === id) || null;
@@ -153,6 +153,8 @@ const CTA: Record<string, [string, string, string]> = {
   housewarming: ['Inviting guests to your new home?', 'Griha Pravesh invitation designs with the muhurat, address and map.', '/occasions/housewarming'],
   puja: ['Inviting family to a puja?', 'Puja and ceremony invitations with the programme, venue and RSVP.', '/occasions/puja'],
   baby: ['Celebrating a little one?', 'Invitations for baby showers, naming ceremonies and more.', '/occasions/baby'],
+  christmas: ['Hosting at Christmas?', 'Christmas party, dinner and lunch invitations with an opening guests remember.', '/christmas'],
+  'new-years-eve': ['Throwing a New Year’s Eve party?', 'New Year’s Eve invitations with a countdown to midnight and RSVP.', '/new-years-eve'],
 };
 
 /** Article page. `designs` are live NYOTLY designs, used for ::designs blocks and the related designs strip. */

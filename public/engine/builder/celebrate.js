@@ -16,6 +16,8 @@ const WISH = {
   housewarming: { hi: 'गृह प्रवेश की शुभकामनाएँ', en: 'May your new home be filled with joy', what: 'housewarming invitation', fx: 'leaves' },
   puja: { hi: 'मंगलमय हो', en: 'May the blessings reach every guest', what: 'puja invitation', fx: 'sparks' },
   'baby-shower': { hi: 'नन्हे मेहमान का स्वागत', en: 'Welcoming a little bundle of joy', what: 'invitation', fx: 'stars' },
+  christmas: { hi: 'क्रिसमस की शुभकामनाएँ', en: 'Wishing you a merry Christmas', what: 'Christmas invitation', fx: 'stars' },
+  'new-years-eve': { hi: 'नव वर्ष की शुभकामनाएँ', en: 'Here’s to the year ahead', what: 'New Year’s Eve invitation', fx: 'confetti' },
 };
 const wishFor = occ => WISH[occ] || { hi: 'शुभकामनाएँ', en: 'Let the celebrations begin', what: 'invitation', fx: 'petals' };
 

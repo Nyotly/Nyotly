@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260"><!-- NYOTLY original: a satin bow in forest green with gold edging (no text) -->
+<defs>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E6B52"/><stop offset=".35" stop-color="#1F4632"/><stop offset=".6" stop-color="#2D5A42"/><stop offset="1" stop-color="#14301F"/></linearGradient>
+<linearGradient id="hi" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9CC7AC" stop-opacity="0"/><stop offset=".5" stop-color="#C9E6D2" stop-opacity=".55"/><stop offset="1" stop-color="#9CC7AC" stop-opacity="0"/></linearGradient>
+<linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#9C7A34"/><stop offset=".5" stop-color="#F3DC9B"/><stop offset="1" stop-color="#9C7A34"/></linearGradient>
+</defs>
+<!-- tails -->
+<g class="tail tail-l"><path d="M168 134C150 170 128 206 98 246l30-6 14 22c22-40 34-80 40-120z" fill="url(#s)" stroke="url(#g)" stroke-width="2"/></g>
+<g class="tail tail-r"><path d="M192 134c18 36 40 72 70 112l-30-6-14 22c-22-40-34-80-40-120z" fill="url(#s)" stroke="url(#g)" stroke-width="2"/></g>
+<!-- loops -->
+<g class="loop loop-l"><path d="M172 120C140 70 70 40 36 62c-26 18-18 74 24 86 40 12 90-2 112-28z" fill="url(#s)" stroke="url(#g)" stroke-width="2"/>
+<path d="M164 116C132 84 86 66 60 76c-14 6-16 26-4 38" fill="none" stroke="#0E2417" stroke-opacity=".45" stroke-width="3"/>
+<path d="M54 70c30-10 70 6 100 34" fill="none" stroke="url(#hi)" stroke-width="7" stroke-linecap="round"/></g>
+<g class="loop loop-r"><path d="M188 120c32-50 102-80 136-58 26 18 18 74-24 86-40 12-90-2-112-28z" fill="url(#s)" stroke="url(#g)" stroke-width="2"/>
+<path d="M196 116c32-32 78-50 104-40 14 6 16 26 4 38" fill="none" stroke="#0E2417" stroke-opacity=".45" stroke-width="3"/>
+<path d="M306 70c-30-10-70 6-100 34" fill="none" stroke="url(#hi)" stroke-width="7" stroke-linecap="round"/></g>
+<!-- the knot -->
+<g class="knot"><rect x="160" y="100" width="40" height="44" rx="12" fill="url(#s)" stroke="url(#g)" stroke-width="2"/><path d="M168 108c8 4 16 4 24 0" fill="none" stroke="url(#hi)" stroke-width="5" stroke-linecap="round"/><path d="M166 132c10 4 18 4 28 0" fill="none" stroke="#0E2417" stroke-opacity=".4" stroke-width="2"/></g>
+</svg>

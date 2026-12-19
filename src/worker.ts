@@ -270,6 +270,10 @@ function openingPreloads(templateId: string): string {
     imgs.push(...[o.cloth, o.emblem].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
     imgs.push('<link rel="preload" as="style" href="/engine/openings/kitaab.css">');
   }
+  if (o.type === 'festive') {   // Christmas & New Year's Eve: the scene's artwork, plus the openings' stylesheet
+    if (typeof o.art === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(o.art)) imgs.push(`<link rel="preload" as="fetch" href="${o.art}" crossorigin="anonymous">`);
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/festive.css">');
+  }
   if (o.type === 'safar') imgs.push('<link rel="preload" as="style" href="/engine/openings/safar.css">');   // the departure board is built in code; only its stylesheet
   if (c.layout === 'book') imgs.push('<link rel="preload" as="style" href="/engine/book.css">');   // book designs: the page structure
   const css = c.theme?.stylesheet ? `<link rel="preload" as="style" href="${c.theme.stylesheet}">` : '';

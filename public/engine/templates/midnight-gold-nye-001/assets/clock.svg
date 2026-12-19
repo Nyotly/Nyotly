@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><!-- NYOTLY original: an art-deco gold clock face; hands are separate groups (.hand-h, .hand-m) pivoting at the centre (no text) -->
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5A1E"/><stop offset=".3" stop-color="#E7C66F"/><stop offset=".5" stop-color="#FFF1C6"/><stop offset=".7" stop-color="#D1A548"/><stop offset="1" stop-color="#6A4C16"/></linearGradient>
+<radialGradient id="face" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#1A1712"/><stop offset="1" stop-color="#050505"/></radialGradient>
+</defs>
+<circle cx="200" cy="200" r="192" fill="none" stroke="url(#g)" stroke-width="3"/>
+<circle cx="200" cy="200" r="182" fill="url(#face)" stroke="url(#g)" stroke-width="8"/>
+<circle cx="200" cy="200" r="168" fill="none" stroke="url(#g)" stroke-width="1"/>
+<!-- sunburst guilloché -->
+<g stroke="url(#g)" stroke-opacity=".22" stroke-width="1"><path d="M200 200L365.0 200.0"/>
+<path d="M200 200L364.1 217.2"/>
+<path d="M200 200L361.4 234.3"/>
+<path d="M200 200L356.9 251.0"/>
+<path d="M200 200L350.7 267.1"/>
+<path d="M200 200L342.9 282.5"/>
+<path d="M200 200L333.5 297.0"/>
+<path d="M200 200L322.6 310.4"/>
+<path d="M200 200L310.4 322.6"/>
+<path d="M200 200L297.0 333.5"/>
+<path d="M200 200L282.5 342.9"/>
+<path d="M200 200L267.1 350.7"/>
+<path d="M200 200L251.0 356.9"/>
+<path d="M200 200L234.3 361.4"/>
+<path d="M200 200L217.2 364.1"/>
+<path d="M200 200L200.0 365.0"/>
+<path d="M200 200L182.8 364.1"/>
+<path d="M200 200L165.7 361.4"/>
+<path d="M200 200L149.0 356.9"/>
+<path d="M200 200L132.9 350.7"/>
+<path d="M200 200L117.5 342.9"/>
+<path d="M200 200L103.0 333.5"/>
+<path d="M200 200L89.6 322.6"/>
+<path d="M200 200L77.4 310.4"/>
+<path d="M200 200L66.5 297.0"/>
+<path d="M200 200L57.1 282.5"/>
+<path d="M200 200L49.3 267.1"/>
+<path d="M200 200L43.1 251.0"/>
+<path d="M200 200L38.6 234.3"/>
+<path d="M200 200L35.9 217.2"/>
+<path d="M200 200L35.0 200.0"/>
+<path d="M200 200L35.9 182.8"/>
+<path d="M200 200L38.6 165.7"/>
+<path d="M200 200L43.1 149.0"/>
+<path d="M200 200L49.3 132.9"/>
+<path d="M200 200L57.1 117.5"/>
+<path d="M200 200L66.5 103.0"/>
+<path d="M200 200L77.4 89.6"/>
+<path d="M200 200L89.6 77.4"/>
+<path d="M200 200L103.0 66.5"/>
+<path d="M200 200L117.5 57.1"/>
+<path d="M200 200L132.9 49.3"/>
+<path d="M200 200L149.0 43.1"/>
+<path d="M200 200L165.7 38.6"/>
+<path d="M200 200L182.8 35.9"/>
+<path d="M200 200L200.0 35.0"/>
+<path d="M200 200L217.2 35.9"/>
+<path d="M200 200L234.3 38.6"/>
+<path d="M200 200L251.0 43.1"/>
+<path d="M200 200L267.1 49.3"/>
+<path d="M200 200L282.5 57.1"/>
+<path d="M200 200L297.0 66.5"/>
+<path d="M200 200L310.4 77.4"/>
+<path d="M200 200L322.6 89.6"/>
+<path d="M200 200L333.5 103.0"/>
+<path d="M200 200L342.9 117.5"/>
+<path d="M200 200L350.7 132.9"/>
+<path d="M200 200L356.9 149.0"/>
+<path d="M200 200L361.4 165.7"/>
+<path d="M200 200L364.1 182.8"/></g>
+<!-- deco hour marks: long bars at the quarters, diamonds between, double bar at twelve -->
+<g fill="url(#g)"><g transform="translate(200 200) rotate(0)"><rect x="-9" y="-162" width="6" height="30"/><rect x="3" y="-162" width="6" height="30"/></g><g transform="translate(200 200) rotate(30)"><path d="M0 -162l6 10-6 10-6-10z"/></g><g transform="translate(200 200) rotate(60)"><path d="M0 -162l6 10-6 10-6-10z"/></g><g transform="translate(200 200) rotate(90)"><rect x="-3" y="-162" width="6" height="28"/></g><g transform="translate(200 200) rotate(120)"><path d="M0 -162l6 10-6 10-6-10z"/></g><g transform="translate(200 200) rotate(150)"><path d="M0 -162l6 10-6 10-6-10z"/></g><g transform="translate(200 200) rotate(180)"><rect x="-3" y="-162" width="6" height="28"/></g><g transform="translate(200 200) rotate(210)"><path d="M0 -162l6 10-6 10-6-10z"/></g><g transform="translate(200 200) rotate(240)"><path d="M0 -162l6 10-6 10-6-10z"/></g><g transform="translate(200 200) rotate(270)"><rect x="-3" y="-162" width="6" height="28"/></g><g transform="translate(200 200) rotate(300)"><path d="M0 -162l6 10-6 10-6-10z"/></g><g transform="translate(200 200) rotate(330)"><path d="M0 -162l6 10-6 10-6-10z"/></g><g transform="translate(200 200) rotate(6)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(12)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(18)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(24)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(36)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(42)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(48)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(54)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(66)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(72)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(78)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(84)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(96)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(102)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(108)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(114)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(126)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(132)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(138)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(144)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(156)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(162)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(168)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(174)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(186)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(192)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(198)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(204)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(216)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(222)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(228)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(234)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(246)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(252)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(258)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(264)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(276)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(282)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(288)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(294)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(306)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(312)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(318)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(324)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(336)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(342)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(348)"><rect x="-.6" y="-164" width="1.2" height="6"/></g><g transform="translate(200 200) rotate(354)"><rect x="-.6" y="-164" width="1.2" height="6"/></g></g>
+<circle cx="200" cy="200" r="96" fill="none" stroke="url(#g)" stroke-width=".8" stroke-dasharray="1 5"/>
+<!-- hands: at 11:57 when closed -->
+<g class="hand-h" style="transform-origin:200px 200px"><path d="M196 204l4-96 4 96z" fill="url(#g)"/><path d="M200 112l-8 18 8 10 8-10z" fill="url(#g)"/></g>
+<g class="hand-m" style="transform-origin:200px 200px"><path d="M197.5 206l2.5-150 2.5 150z" fill="url(#g)"/><path d="M200 60l-5 14 5 6 5-6z" fill="url(#g)"/></g>
+<circle cx="200" cy="200" r="9" fill="url(#g)"/><circle cx="200" cy="200" r="3" fill="#050505"/>
+</svg>

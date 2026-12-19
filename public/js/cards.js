@@ -41,7 +41,7 @@ const tiltOK = matchMedia('(hover: hover) and (pointer: fine)').matches && !matc
 
 /* Lookbook card (/invitations and occasion pages): the whole card opens the design page;
    the heart saves it and "Live preview" opens the real invitation. */
-const OPENS = { envelope: 'Opens like an envelope', doors: 'Temple doors open', curtain: 'A curtain rises', glitter: 'Glitter reveal', flaps: 'Folded card opens', gatefold: 'Gatefold opens' };
+const OPENS = { envelope: 'Opens like an envelope', doors: 'Temple doors open', curtain: 'A curtain rises', glitter: 'Glitter reveal', flaps: 'Folded card opens', gatefold: 'Gatefold opens', tree: 'Light the tree', ribbon: 'Untie the ribbon', bauble: 'Tap the bauble', clock: 'The clock strikes twelve', chandelier: 'Light the chandelier', fireworks: 'Fireworks over the city' };
 export function lookCard(d, i = 0) {
   const live = d.status === 'available';
   const fav = h('button', { type: 'button', class: 'lc-fav', 'aria-pressed': String(favourites.has(d.id)), 'aria-label': `Save ${d.name} to favourites` }, icon(HEART));

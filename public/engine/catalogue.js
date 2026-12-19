@@ -24,6 +24,8 @@ const ALL_OCCASIONS = [
   { key: 'engagement', category: 'engagement', label: 'Engagement', icon: 'M6 4h12l3 5-9 11L3 9zM3 9h18M9 4l3 16M15 4l-3 16M6 4l3 5M18 4l-3 5' },
   { key: 'anniversary', category: 'anniversary', label: 'Anniversary', icon: 'M6 3.5h4l-.4 4.6a1.6 1.6 0 0 1-3.2 0zM8 9.7V19M6 19h4M14 3.5h4l-.4 4.6a1.6 1.6 0 0 1-3.2 0zM16 9.7V19M14 19h4' },
   { key: 'festivals', category: 'festivals', label: 'Festivals', icon: 'M3.5 14h17c0 3-3.8 5.5-8.5 5.5S3.5 17 3.5 14zM12 11.5c-1.5-1.3-1.5-3.2 0-5.5 1.5 2.3 1.5 4.2 0 5.5z' },
+  { key: 'christmas', category: 'christmas', label: 'Christmas', icon: 'M12 2.5 15.5 8H13.6l3.4 5H15l3.5 5.5h-13L9 13H7l3.4-5H8.5zM10.5 18.5h3V21h-3z' },
+  { key: 'new-years-eve', category: 'new-years-eve', label: 'New Year’s Eve', icon: 'M12 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 10.5V14l2.2 1.4M12 2.5v2M8.5 3.5l1 1.6M15.5 3.5l-1 1.6' },
   { key: 'corporate', category: 'corporate', label: 'Corporate Events', icon: 'M3.5 8h17v11.5h-17zM9 8V5.5h6V8M3.5 13h17' }
 ];
 const activeCats = new Set(SITE.categories);
