@@ -14,7 +14,8 @@
       "nothing unfinished published",
       "no database writes (no staging DB)"
     ],
-    "cadence": "Amit 19 Dec: never stop creating; routine every 4h to 31 Dec; questions go in reports, keep building"
+    "cadence": "Amit 19 Dec: never stop creating; routine every 4h to 31 Dec; questions go in reports, keep building",
+    "goLive": "19 Dec 11:31 UTC Amit: 'Whichever is done, make it live at same time' = each finished design that meets the bar (>=85/120, no category <7) and passes CI goes live as a /preview page. No catalogue/database writes; catalogue SQL goes to Amit."
   },
   "blockers": [
     {
@@ -222,7 +223,7 @@
       "id": "safar-birthday-001",
       "name": "Safar",
       "occasion": "birthday",
-      "status": "Development",
+      "status": "Live (preview page only)",
       "score": 90,
       "provisional": [
         "composition",
@@ -259,14 +260,21 @@
       "mobileTest": "jsdom only (no browser for claude.ai previews)",
       "preview": "https://claude.ai/artifact/P2yxKMfJucETaUQEDNg5ip",
       "needs": "visual check at 360/390/430/desktop; Amit's look",
-      "knownIssues": []
+      "knownIssues": [],
+      "live": {
+        "date": "2026-12-19",
+        "commit": "8261c2b",
+        "pr": 5,
+        "url": "https://nyotly.com/preview/safar-birthday-001",
+        "undo": "revert 8261c2b on main (and df2baea for the shared book/cover fixes)"
+      }
     },
     {
       "id": "neel-housewarming-001",
       "name": "Neel",
       "occasion": "housewarming",
       "format": "book",
-      "status": "Development",
+      "status": "Live (preview page only)",
       "score": 88,
       "provisional": [
         "composition",
@@ -305,7 +313,19 @@
       "mobileTest": "jsdom only",
       "preview": "https://claude.ai/artifact/GH8mUFG8YQc96WeDqoNosU",
       "needs": "real-browser check of the page turn on iPhone Safari and Android Chrome; Amit's look",
-      "knownIssues": []
+      "knownIssues": [],
+      "live": {
+        "date": "2026-12-19",
+        "commit": "8261c2b",
+        "pr": 5,
+        "url": "https://nyotly.com/preview/neel-housewarming-001",
+        "undo": "revert 2123522, 282f9ab, 9c23267, df2baea, then 8261c2b on main",
+        "fixes": [
+          "df2baea page turns land exactly, music in nav line, cover prompt readable",
+          "9c23267 + 282f9ab first page full width on wide screens",
+          "2123522 turn-the-page line centred"
+        ]
+      }
     }
   ],
   "engineChanges": [
@@ -362,6 +382,26 @@
         "Aangan top diya glow no longer clipped"
       ],
       "undo": "revert c0969fa on main"
+    },
+    {
+      "pr": 6,
+      "commit": "df2baea",
+      "what": "book: page turns measured each frame; music beside page nav; kitaab prompt on dark pill; Safar names spacing"
+    },
+    {
+      "pr": 7,
+      "commit": "9c23267",
+      "what": "book cover desktop sizing (partial)"
+    },
+    {
+      "pr": 8,
+      "commit": "282f9ab",
+      "what": "Neel first page full width at >=900px"
+    },
+    {
+      "pr": 9,
+      "commit": "2123522",
+      "what": "Neel turn-the-page line centred"
     }
   ],
   "formats": {
@@ -380,5 +420,16 @@
         "neel-housewarming-001"
       ]
     }
+  },
+  "catalogueSql": {
+    "file": "/mnt/project-files/nyotly-design-studio/catalogue-inserts.sql",
+    "covers": [
+      "heirloom-wedding-001",
+      "aangan-kolam-puja-001",
+      "safar-birthday-001",
+      "neel-housewarming-001"
+    ],
+    "status": "Ready, not run. Tested on a local Postgres copy of the schema; runs twice cleanly.",
+    "prepared": "2026-12-19"
   }
 }

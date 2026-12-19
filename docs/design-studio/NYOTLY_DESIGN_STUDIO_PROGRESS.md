@@ -116,3 +116,10 @@ keyboard, reduced-motion fallback, RSVP working); batch 5 (wedding) is a second;
 New engine pieces: `engine/book.{js,css}` (any design can set `layout: 'book'`) and the `kitaab` opening (a book cover).
 Neel is dressed as an indigo block-printed cloth book. Preview: https://claude.ai/artifact/GH8mUFG8YQc96WeDqoNosU. 88/120
 provisional. Next: batch 4 baby (scroll), batch 5 wedding (book).
+
+## 19 Dec, 11:31 to 13:00 UTC: Safar and Neel live, catalogue SQL ready
+- Amit: "Whichever is done, make it live at same time" and "Make all the invitation created till now live". Standing rule now: a design that meets the bar and passes CI goes live as a preview page without a separate ask. Catalogue rows still need Amit (no database access here).
+- PR #5 (8261c2b): Safar and Neel live at nyotly.com/preview/safar-birthday-001 and /preview/neel-housewarming-001. Type check and build passed in CI.
+- Checked live in a browser. Safar at 500px: board, settle, boarding lamp, ticket, flip countdown, timetable, RSVP, closing all fine.
+- Neel fixes found on the live page and shipped: PR #6 (df2baea) page turns landed ~15px off, music button covered the page foot, cover prompt hard to read, Safar name letters touching; PR #7 + #8 (9c23267, 282f9ab) first page squeezed into a narrow column at 900px and wider; PR #9 (2123522) "Turn the page" line off-centre. Rechecked at 500px and 1440px.
+- Catalogue SQL for Heirloom, Aangan, Safar and Neel written: /mnt/project-files/nyotly-design-studio/catalogue-inserts.sql. Not run. Tested on a local Postgres copy of the tables; runs cleanly twice. No prices touched.

@@ -13,8 +13,8 @@ Scores are the studio scorecard out of 120 (see `AUDIT_2026-12-19.md`); `p` = pr
 | Occasion | Published | Studio designs | Total |
 |---|---|---|---|
 | Wedding | 7 | 0 | 7 |
-| Birthday | 1 | 1 (Safar, Development) | 2 |
-| Housewarming & new beginnings | 1 | 0 | 1 |
+| Birthday | 1 | 1 (Safar, Live preview) | 2 |
+| Housewarming & new beginnings | 1 | 1 (Neel, Live preview) | 2 |
 | Puja & religious ceremonies | 1 | 1 (Aangan, live preview page) | 2 |
 | Baby & children | 1 | 0 | 1 |
 
@@ -37,8 +37,8 @@ the studio has no database access and does not check rows.
 | moon-cradle-baby-001 | Moon Cradle | Baby | Shared four-flap envelope | Published | 70 | 1 | 500 px | 19 Dec audit |
 | green-threshold-housewarming-001 | Green Threshold | Housewarming | Shared four-flap envelope | Published | 68 | 1 | 500 px | 19 Dec audit |
 | **aangan-kolam-puja-001** | **Aangan** | Puja | Kolam drawn in one line, four diyas light (new `aangan` opening) | **Live (preview page only, no catalogue row)** | 92p | 1 | 500 px + 1440 px, 19 Dec; glow fix live 19 Dec | 19 Dec |
-| **safar-birthday-001** | **Safar** | Birthday | Split-flap departure board spells the name, age, day, place (new `safar` opening) | **Development** | 90p | 1 | Not yet (no browser) | 19 Dec |
-| **neel-housewarming-001** | **Neel** | Housewarming | A book: indigo block-printed cover opens, pages turn sideways (new `book` layout, `kitaab` opening) | **Development** | 88p | 1 | Not yet (no browser) | 19 Dec |
+| **safar-birthday-001** | **Safar** | Birthday | Split-flap departure board spells the name, age, day, place (new `safar` opening) | **Live (preview page, not in catalogue)** | 90p | 1 | Yes, 500px live | 19 Dec |
+| **neel-housewarming-001** | **Neel** | Housewarming | A book: indigo block-printed cover opens, pages turn sideways (new `book` layout, `kitaab` opening) | **Live (preview page, not in catalogue)** | 88p | 1 | Yes, 500px and 1440px live | 19 Dec |
 
 ## Aangan (aangan-kolam-puja-001), detail
 
