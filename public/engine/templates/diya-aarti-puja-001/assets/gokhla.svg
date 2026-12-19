@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><!-- NYOTLY original: a carved sandstone gokhla (wall niche) with a cusped arch; the diya is a separate layer -->
+<defs>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFDDBE"/><stop offset="1" stop-color="#DDC195"/></linearGradient>
+<radialGradient id="r" cx=".5" cy=".72" r=".75"><stop offset="0" stop-color="#7A3A12"/><stop offset=".45" stop-color="#3B1A08"/><stop offset="1" stop-color="#1E0D04"/></radialGradient>
+<pattern id="petal" width="20" height="18" patternUnits="userSpaceOnUse"><path d="M10 17C3 12 3 5 10 1c7 4 7 11 0 16z" fill="#C9A673"/><path d="M10 15C6 11 6 6 10 3" fill="none" stroke="#F7EAD2" stroke-width="1"/></pattern>
+<pattern id="bead" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.6" fill="#C9A673"/><circle cx="4.2" cy="4.2" r="1" fill="#F7EAD2"/></pattern>
+<filter id="grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .18  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<clipPath id="arch"><path d="M78 350V200A96 96 0 0 1 150 84A96 96 0 0 1 222 200V350z"/></clipPath>
+<radialGradient id="lit" cx=".5" cy=".82" r=".6"><stop offset="0" stop-color="#FFC861" stop-opacity=".42"/><stop offset=".5" stop-color="#E07B1A" stop-opacity=".14"/><stop offset="1" stop-color="#E07B1A" stop-opacity="0"/></radialGradient>
+</defs>
+<!-- the carved stone panel -->
+<rect x="6" y="6" width="288" height="388" rx="4" fill="url(#s)"/>
+<rect x="6" y="6" width="288" height="388" rx="4" fill="#000" filter="url(#grain)"/>
+<rect x="16" y="16" width="268" height="368" fill="none" stroke="#B8976A" stroke-width="1.5"/>
+<rect x="22" y="22" width="256" height="18" fill="url(#petal)"/>
+<rect x="22" y="360" width="256" height="18" fill="url(#petal)" transform="rotate(180 150 369)"/>
+<rect x="22" y="44" width="10" height="312" fill="url(#bead)"/><rect x="268" y="44" width="10" height="312" fill="url(#bead)"/>
+<!-- pilasters with a pot-and-foliage capital -->
+<g fill="#D2B183" stroke="#B08B5C" stroke-width="1">
+<rect x="44" y="200" width="22" height="150"/><rect x="234" y="200" width="22" height="150"/>
+<path d="M40 200h30l-4-14H44z"/><path d="M230 200h30l-4-14h-22z"/>
+<ellipse cx="55" cy="180" rx="12" ry="7"/><ellipse cx="245" cy="180" rx="12" ry="7"/>
+</g>
+<g fill="none" stroke="#F7EAD2" stroke-width="1" opacity=".8"><path d="M50 210v130M240 210v130"/></g>
+<!-- the arch: stepped mouldings around the recess -->
+<path d="M64 352V196A110 110 0 0 1 150 58A110 110 0 0 1 236 196V352z" fill="#CBA878"/>
+<path d="M71 352V198A103 103 0 0 1 150 71A103 103 0 0 1 229 198V352z" fill="#F4E6CC"/>
+<path d="M78 350V200A96 96 0 0 1 150 84A96 96 0 0 1 222 200V350z" fill="url(#r)"/>
+<path d="M78 350V200A96 96 0 0 1 150 84A96 96 0 0 1 222 200V350z" fill="none" stroke="#F4E6CC" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 9"/>
+<!-- soft light the diya throws on the back wall of the niche -->
+<g clip-path="url(#arch)"><rect x="78" y="84" width="144" height="266" fill="url(#lit)"/></g>
+<!-- sill and plinth -->
+<rect x="58" y="348" width="184" height="10" fill="#C9A673"/><rect x="52" y="356" width="196" height="6" fill="#B08B5C"/>
+<!-- a small carved lotus at the crown of the arch -->
+<g transform="translate(150 44)" fill="#C9A673" stroke="#A9855A" stroke-width=".8"><path d="M0 8C-5 2-5-6 0-10 5-6 5 2 0 8z"/><path d="M-2 8c-8-1-13-6-14-12 7 0 12 4 14 12z"/><path d="M2 8c8-1 13-6 14-12-7 0-12 4-14 12z"/></g>
+</svg>

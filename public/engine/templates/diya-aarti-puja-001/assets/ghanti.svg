@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 360"><!-- NYOTLY original: a cast-brass temple ghanti on its chain (no text, no names) -->
+<defs>
+<linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#5E3A0E"/><stop offset=".18" stop-color="#9C6A22"/><stop offset=".38" stop-color="#F3D88E"/><stop offset=".5" stop-color="#D9A94B"/><stop offset=".72" stop-color="#9A6820"/><stop offset="1" stop-color="#4A2C08"/></linearGradient>
+<linearGradient id="d" x1="0" x2="1"><stop offset="0" stop-color="#4A2C08"/><stop offset=".35" stop-color="#C79437"/><stop offset=".45" stop-color="#FBE7AE"/><stop offset=".6" stop-color="#B9852F"/><stop offset="1" stop-color="#3E2406"/></linearGradient>
+<linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1704"/><stop offset="1" stop-color="#6E4614"/></linearGradient>
+<radialGradient id="cl" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#FFF0C2"/><stop offset=".45" stop-color="#C8913A"/><stop offset="1" stop-color="#4A2C08"/></radialGradient>
+</defs>
+<!-- chain: oval links, alternating face-on and edge-on -->
+<g fill="none" stroke="url(#d)" stroke-width="3.2">
+<ellipse cx="100" cy="8" rx="5" ry="9"/><rect x="98.4" y="13" width="3.2" height="18" rx="1.6" fill="#B9852F" stroke="none"/>
+<ellipse cx="100" cy="36" rx="5" ry="9"/><rect x="98.4" y="41" width="3.2" height="18" rx="1.6" fill="#B9852F" stroke="none"/>
+<ellipse cx="100" cy="64" rx="5" ry="9"/><rect x="98.4" y="69" width="3.2" height="18" rx="1.6" fill="#B9852F" stroke="none"/>
+<ellipse cx="100" cy="92" rx="5" ry="9"/>
+</g>
+<!-- crown: a lotus-bud finial and the hanging loop -->
+<path d="M100 98c9 0 14 6 14 13s-6 11-14 11-14-4-14-11 5-13 14-13zm0 6c-5 0-8 3-8 7s3 6 8 6 8-2 8-6-3-7-8-7z" fill="url(#d)"/>
+<path d="M100 120c6 4 10 10 10 16H90c0-6 4-12 10-16z" fill="url(#b)"/>
+<path d="M84 140h32l-3 8H87z" fill="url(#d)"/>
+<!-- the bell: shoulder, waist and flared mouth -->
+<path d="M100 146c-26 0-38 18-40 44-2 30-6 64-26 92-4 6-2 12 6 12h120c8 0 10-6 6-12-20-28-24-62-26-92-2-26-14-44-40-44z" fill="url(#b)"/>
+<!-- engraved bands and a lotus-petal ring -->
+<path d="M62 186c24 6 52 6 76 0" fill="none" stroke="#FBE7AE" stroke-opacity=".55" stroke-width="1.4"/>
+<path d="M60 196c26 7 54 7 80 0" fill="none" stroke="#4A2C08" stroke-opacity=".5" stroke-width="1.2"/>
+<g fill="none" stroke="#4A2C08" stroke-opacity=".55" stroke-width="1.1">
+<path d="M70 198c2 10 8 14 10 14s8-4 10-14"/><path d="M90 200c2 10 8 14 10 14s8-4 10-14"/><path d="M110 198c2 10 8 14 10 14s8-4 10-14"/>
+</g>
+<path d="M52 248c30 9 66 9 96 0" fill="none" stroke="#FBE7AE" stroke-opacity=".5" stroke-width="1.4"/>
+<path d="M50 258c32 10 68 10 100 0" fill="none" stroke="#4A2C08" stroke-opacity=".45" stroke-width="1.2"/>
+<g fill="#FBE7AE" fill-opacity=".55"><circle cx="64" cy="266" r="1.6"/><circle cx="82" cy="270" r="1.6"/><circle cx="100" cy="272" r="1.6"/><circle cx="118" cy="270" r="1.6"/><circle cx="136" cy="266" r="1.6"/></g>
+<!-- a long highlight down the left shoulder -->
+<path d="M84 152c-10 8-14 24-15 44-1 26-4 52-14 76" fill="none" stroke="#FFF6D8" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+<!-- the mouth: lip and the dark inside -->
+<path d="M34 286c20 10 112 10 132 0v8c-20 10-112 10-132 0z" fill="url(#d)"/>
+<ellipse cx="100" cy="292" rx="62" ry="8" fill="url(#in)"/>
+<!-- clapper -->
+<rect x="98.2" y="284" width="3.6" height="40" rx="1.8" fill="#7A4E16"/>
+<circle class="clap" cx="100" cy="332" r="11" fill="url(#cl)"/>
+</svg>

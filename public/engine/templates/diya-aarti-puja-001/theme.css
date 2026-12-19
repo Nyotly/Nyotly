@@ -1,86 +1,129 @@
-/* Diya Aarti — Puja (diya-aarti-puja-001): temple bells, marigolds and a glowing brass diya */
+/* Diya Aarti v2 — Puja (diya-aarti-puja-001). Concept: "the temple wall". The guest rings a brass ghanti to enter;
+   the cover is a lit diya in a carved sandstone gokhla; the programme hangs like bells on a chain; the closing is the
+   dim inner sanctum with the lamp. Type: Rozha One (display, Indian poster serif) + Mukta (text) + Tiro Devanagari.
+   v1 is kept in theme-v1.css. */
 [data-theme="diya-aarti-puja-001"]{
-  --leaf:#B3261E; --leaf-deep:#7A1410; --leaf-soft:#FCE9D6; --marigold:#F59E0B; --marigold-deep:#C2410C; --terracotta:#B3261E; --ivory:#FFF7E8; --paper:#FFFCF4;
-  --ink:#2B1A12; --muted:#6E5A4A; --gold:#C8913A;
-  --serif:"Cormorant Garamond","Tiro Devanagari Hindi",Georgia,serif; --ui-font:"Manrope",system-ui,sans-serif;
-  --page-bg:var(--ivory); --card-bg:var(--paper);
+  --sindoor:#9E1B13; --sindoor-deep:#6E120C; --brass:#B98532; --brass-lt:#E8C47A; --stone:#E9D5B3; --stone-2:#D7BB8E; --paper:#FBF4E6;
+  --ink:#3A1E0E; --muted:#74563C; --sanctum:#2A1006;
+  --leaf:var(--sindoor); --leaf-deep:var(--sindoor-deep); --leaf-soft:#F6E3CC; --marigold:#E39A2B; --marigold-deep:#B4561B; --terracotta:var(--sindoor); --ivory:var(--paper); --gold:var(--brass);
+  --serif:"Rozha One","Tiro Devanagari Hindi",Georgia,serif; --ui-font:"Mukta",system-ui,sans-serif;
+  --page-bg:var(--paper); --card-bg:var(--paper);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .16 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --A:/engine/templates/diya-aarti-puja-001/assets;
 }
-body[data-theme="diya-aarti-puja-001"]{background:var(--ivory)}
-[data-theme="diya-aarti-puja-001"] .inv{--inv-max:100%;color:var(--ink);font-family:var(--serif);font-size:1.14rem;line-height:1.6;background:radial-gradient(120% 50% at 50% 0,#FFFBEF,transparent 70%),var(--ivory)}
-[data-theme="diya-aarti-puja-001"] .sec{max-width:820px;margin:0 auto}
-[data-theme="diya-aarti-puja-001"] .eyebrow{font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--marigold-deep)}
-[data-theme="diya-aarti-puja-001"] .sec-title{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,8.4vw,3.2rem);line-height:1.08;color:var(--leaf-deep)}
-[data-theme="diya-aarti-puja-001"] h3{color:var(--leaf-deep)}
-[data-theme="diya-aarti-puja-001"] .orn{color:var(--marigold-deep)}
-[data-theme="diya-aarti-puja-001"] [lang="hi"],[data-theme="diya-aarti-puja-001"] .invite-blessing,[data-theme="diya-aarti-puja-001"] .blessing{font-family:"Tiro Devanagari Hindi",serif;color:var(--terracotta)}
-[data-theme="diya-aarti-puja-001"] .demo-badge{background:rgba(122,20,16,.78);color:#FFF8EA;font-family:var(--ui-font)}
+body[data-theme="diya-aarti-puja-001"]{background:var(--paper)}
+[data-theme="diya-aarti-puja-001"] .inv{--inv-max:100%;color:var(--ink);font-family:var(--ui-font);font-weight:400;font-size:1.08rem;line-height:1.62;background:var(--grain),var(--paper)}
+[data-theme="diya-aarti-puja-001"] .sec{max-width:760px;margin:0 auto}
+[data-theme="diya-aarti-puja-001"] .eyebrow{font-family:var(--ui-font);font-size:.74rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--brass)}
+[data-theme="diya-aarti-puja-001"] .sec-title{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,9vw,3.1rem);line-height:1.05;color:var(--sindoor-deep);text-wrap:balance}
+[data-theme="diya-aarti-puja-001"] :is(h3,.evs-name){font-family:var(--serif);font-weight:400;color:var(--sindoor-deep)}
+/* the ornament: a brass hairline with one bead */
+[data-theme="diya-aarti-puja-001"] .orn{color:var(--brass)}
+[data-theme="diya-aarti-puja-001"] .orn svg{display:none}
+[data-theme="diya-aarti-puja-001"] .orn::before{content:"";display:block;width:120px;height:9px;margin:0 auto;background:radial-gradient(circle,var(--brass) 0 3.5px,transparent 4px) 50% 50%/9px 9px no-repeat,linear-gradient(var(--brass),var(--brass)) 0 50%/100% 1px no-repeat}
+[data-theme="diya-aarti-puja-001"] [lang="hi"],[data-theme="diya-aarti-puja-001"] :is(.invite-blessing,.blessing){font-family:"Tiro Devanagari Hindi",serif;color:var(--sindoor)}
+[data-theme="diya-aarti-puja-001"] .demo-badge{background:rgba(58,30,14,.78);color:#FFF6E4;font-family:var(--ui-font)}
 
-/* toran across the top of the cover and closing */
-[data-theme="diya-aarti-puja-001"] .sec-cover::before,[data-theme="diya-aarti-puja-001"] .sec-closing::before{content:"";position:absolute;left:0;right:0;top:0;height:96px;
-  background:url(/engine/templates/diya-aarti-puja-001/assets/bells.svg) 50% 0/120px 96px repeat-x;pointer-events:none;animation:daSway 6s ease-in-out infinite;transform-origin:50% 0}
-@keyframes daSway{0%,100%{transform:rotate(0)}50%{transform:rotate(.4deg) translateY(1px)}}
-[data-theme="diya-aarti-puja-001"] .sec-closing{position:relative;padding-top:120px}
+/* ───── Cover: the temple wall, a lit diya in a carved niche ───── */
+[data-theme="diya-aarti-puja-001"] .sec-cover{position:relative;overflow:hidden;
+  background:linear-gradient(90deg,rgba(90,42,14,.14),transparent 14%,transparent 86%,rgba(90,42,14,.14)),radial-gradient(120% 60% at 50% 22%,rgba(255,250,238,.6),transparent 60%),var(--grain),linear-gradient(180deg,var(--stone),var(--stone-2))}
+/* carved bead bands down both edges, as on the opening wall */
+[data-theme="diya-aarti-puja-001"] .sec-cover::before,[data-theme="diya-aarti-puja-001"] .sec-cover::after{content:"";position:absolute;top:0;bottom:0;width:clamp(14px,4vw,22px);pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,rgba(255,248,232,.85) 0 2px,rgba(150,110,62,.5) 2.6px 4.4px,transparent 5px) 50% 0/100% 16px repeat-y}
+[data-theme="diya-aarti-puja-001"] .sec-cover::before{left:clamp(10px,3vw,18px)}[data-theme="diya-aarti-puja-001"] .sec-cover::after{right:clamp(10px,3vw,18px)}
+[data-theme="diya-aarti-puja-001"] .sec-cover .cover-arch{display:none}
+[data-theme="diya-aarti-puja-001"] .sec-cover{padding-top:52px;padding-bottom:40px}
+[data-theme="diya-aarti-puja-001"] .cover-inner{position:relative;z-index:1;padding:0 clamp(26px,7vw,40px) 12px}
+[data-theme="diya-aarti-puja-001"] .cover-content{--nw:min(56vw,250px);position:relative;display:grid;grid-template-columns:1fr 1fr;justify-items:center;column-gap:0;row-gap:0;
+  padding:calc(var(--nw) * 1.333 + 30px) 0 8px;text-align:center}
+[data-theme="diya-aarti-puja-001"] .cover-content>*{grid-column:1/-1}
+/* the niche (a static carving) and the diya inside it (glows) */
+[data-theme="diya-aarti-puja-001"] .cover-content::before{content:"";position:absolute;left:50%;top:20px;width:var(--nw);aspect-ratio:3/4;transform:translateX(-50%);
+  background:url(/engine/templates/diya-aarti-puja-001/assets/gokhla.svg) center/contain no-repeat;filter:drop-shadow(0 14px 18px rgba(74,40,10,.28))}
+[data-theme="diya-aarti-puja-001"] .cover-content::after{content:"";position:absolute;left:50%;top:calc(20px + var(--nw) * .86);width:calc(var(--nw) * .44);aspect-ratio:240/200;transform:translateX(-50%);
+  background:url(/engine/templates/diya-aarti-puja-001/assets/diya.svg) center/contain no-repeat;animation:daGlow 3.4s ease-in-out infinite}
+@keyframes daGlow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,190,90,.45))}50%{filter:drop-shadow(0 0 26px rgba(255,190,90,.8))}}
+[data-theme="diya-aarti-puja-001"] .cover-heading{margin:0 0 10px;font-family:var(--ui-font);font-size:.74rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--sindoor);text-wrap:balance}
+[data-theme="diya-aarti-puja-001"] .cover-names{margin:0;font-family:var(--serif);font-weight:400;color:var(--sindoor-deep);--nm:clamp(2.8rem,13.5vw,4.8rem);font-size:var(--nm);line-height:.98;letter-spacing:-.005em;text-wrap:balance;overflow-wrap:anywhere}
+[data-theme="diya-aarti-puja-001"] .cover-sub{margin:10px 0 0;font-family:var(--ui-font);font-weight:400;font-size:clamp(1.05rem,4.4vw,1.25rem);letter-spacing:.04em;color:var(--muted)}
+[data-theme="diya-aarti-puja-001"] .cover-content .orn{margin:18px 0 14px}
+[data-theme="diya-aarti-puja-001"] .cover-msg{margin:0 0 22px;max-width:30ch;font-weight:300;font-size:1.08rem;line-height:1.55;color:var(--ink);text-wrap:balance}
+/* the date patti: a brass-ruled band, the date across, time and place side by side under it */
+[data-theme="diya-aarti-puja-001"] .cover-date{margin:0;padding:14px 0 10px;width:100%;border-top:1px solid rgba(150,110,62,.55);font-family:var(--serif);font-size:clamp(1.35rem,5.8vw,1.7rem);line-height:1.15;color:var(--sindoor-deep)}
+[data-theme="diya-aarti-puja-001"] :is(.cover-time,.cover-city){grid-column:auto;margin:0;padding:8px 6px 14px;width:100%;border-bottom:1px solid rgba(150,110,62,.55);font-family:var(--ui-font);font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+[data-theme="diya-aarti-puja-001"] .cover-time{border-right:1px solid rgba(150,110,62,.4)}
+[data-theme="diya-aarti-puja-001"] .cover-time:last-of-type:not(:has(+ .cover-city)){grid-column:1/-1;border-right:0}
+[data-theme="diya-aarti-puja-001"] .cover-content .cal{margin-top:16px}
+[data-theme="diya-aarti-puja-001"] .cover-content .cal :is(a,span,p){color:var(--muted)}
+[data-theme="diya-aarti-puja-001"] .scroll-cue{position:relative;z-index:1}
 
-/* ───── Envelope (saffron, vermilion & brass) ───── */
-[data-theme="diya-aarti-puja-001"] .env{background:#3A0B07}
-[data-theme="diya-aarti-puja-001"] .env-inside{background:radial-gradient(70% 50% at 50% 38%,#C2410C,#3A0B07 70%)}
-[data-theme="diya-aarti-puja-001"] .env-glow{background:radial-gradient(closest-side,rgba(255,240,200,.95),rgba(245,166,35,.55) 30%,rgba(201,162,94,.15) 60%,transparent)}
-[data-theme="diya-aarti-puja-001"] .env-rays{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,231,170,.3) 0 2deg,transparent 2deg 9deg);-webkit-mask:radial-gradient(closest-side,#000 0,rgba(0,0,0,.6) 25%,transparent 60%);mask:radial-gradient(closest-side,#000 0,rgba(0,0,0,.6) 25%,transparent 60%)}
-[data-theme="diya-aarti-puja-001"] .env-card{background:linear-gradient(180deg,#FFFDF6,#F6EDD6);border-radius:6px;box-shadow:inset 0 0 0 8px #FFFDF6,inset 0 0 0 9px rgba(201,162,94,.7),0 10px 40px rgba(0,0,0,.4)}
-[data-theme="diya-aarti-puja-001"] .env-card-k{font-family:var(--serif);font-style:italic;color:var(--marigold-deep)}
-[data-theme="diya-aarti-puja-001"] .env-card-n{font-family:var(--serif);font-weight:600;color:var(--leaf-deep);font-size:clamp(1.6rem,7vw,2.2rem);line-height:1.1}
-[data-theme="diya-aarti-puja-001"] .env-card-d{font-family:var(--serif);color:var(--ink)}
-[data-theme="diya-aarti-puja-001"] .env-left{background:linear-gradient(90deg,#7A1410,#C2410C 55%,#8E1B12)}
-[data-theme="diya-aarti-puja-001"] .env-right{background:linear-gradient(270deg,#7A1410,#C2410C 55%,#8E1B12)}
-[data-theme="diya-aarti-puja-001"] .env-bottom{background:linear-gradient(0deg,#8E1B12,#E3761B 70%,#C2410C)}
-[data-theme="diya-aarti-puja-001"] .env-top{background:linear-gradient(180deg,#F08A2A,#C2410C 60%,#8E1B12)}
-[data-theme="diya-aarti-puja-001"] .env-sides{filter:drop-shadow(0 0 18px rgba(0,0,0,.4))}
-[data-theme="diya-aarti-puja-001"] .env-top-wrap{filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
-[data-theme="diya-aarti-puja-001"] .env-edges{color:rgba(245,166,35,.85)}
-[data-theme="diya-aarti-puja-001"] .env-florals{opacity:.3}
-[data-theme="diya-aarti-puja-001"] .env-prompt{color:#FFF1D0;font-family:var(--serif);font-size:1.15rem;font-style:italic}
-[data-theme="diya-aarti-puja-001"] .env-pulse{background:var(--marigold)}
-[data-theme="diya-aarti-puja-001"] .env-flash{background:radial-gradient(circle at 50% 42%,#FFFDF6 0,#FFF3D6 28%,#F8D88B 55%,rgba(245,166,35,0) 80%)}
-[data-theme="diya-aarti-puja-001"] .env-ctrl{background:rgba(58,11,7,.5);color:#FFF1D0;border:1px solid rgba(245,166,35,.45)}
+/* ───── The invitation: a carved stone tablet ───── */
+[data-theme="diya-aarti-puja-001"] .invite-card{border-radius:3px;background:var(--grain),linear-gradient(180deg,#F3E4C8,#E6CFA6);
+  box-shadow:inset 0 0 0 10px rgba(255,248,232,.35),inset 0 0 0 11px rgba(150,110,62,.6),inset 0 0 0 15px transparent,inset 0 0 0 16px rgba(150,110,62,.35),0 26px 40px -30px rgba(74,40,10,.6)}
+[data-theme="diya-aarti-puja-001"] .invite-card .cover-arch{display:none}
+[data-theme="diya-aarti-puja-001"] .invite-blessing{font-size:1.35rem}
+[data-theme="diya-aarti-puja-001"] .invite-greeting{font-weight:300;font-style:normal;color:var(--muted)}
+[data-theme="diya-aarti-puja-001"] .invite-hosts{font-weight:600;color:var(--ink)}
+[data-theme="diya-aarti-puja-001"] .invite-names{font-family:var(--serif);font-weight:400;color:var(--sindoor-deep);font-size:clamp(2rem,9vw,2.8rem);line-height:1.04;text-wrap:balance}
 
-/* ───── Cover: the home ───── */
-[data-theme="diya-aarti-puja-001"] .sec-cover{background:linear-gradient(180deg,#FFF3DA,var(--ivory) 60%)}
-[data-theme="diya-aarti-puja-001"] .cover-arch{color:var(--leaf);opacity:.55}
-[data-theme="diya-aarti-puja-001"] .cover-content::after{content:"";display:block;width:min(70vw,300px);aspect-ratio:240/200;margin:10px auto 0;background:url(/engine/templates/diya-aarti-puja-001/assets/diya.svg) center/contain no-repeat;order:-1}
-[data-theme="diya-aarti-puja-001"] .cover-heading{font-family:var(--ui-font);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--terracotta);margin:0}
-[data-theme="diya-aarti-puja-001"] .cover-names{font-family:var(--serif);font-weight:600;color:var(--leaf-deep);font-size:clamp(2.4rem,11vw,4rem);line-height:1.04}
-[data-theme="diya-aarti-puja-001"] .cover-sub{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,6vw,1.9rem);color:var(--marigold-deep)}
-[data-theme="diya-aarti-puja-001"] .cover-msg{font-style:italic}
-[data-theme="diya-aarti-puja-001"] .cover-date{font-weight:600;color:var(--terracotta);font-size:1.2rem}
-[data-theme="diya-aarti-puja-001"] .cover-time,[data-theme="diya-aarti-puja-001"] .cover-city{font-family:var(--ui-font);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+/* ───── Countdown: numerals cut into a brass strip, no boxes ───── */
+[data-theme="diya-aarti-puja-001"] .cd-grid{gap:0;padding:14px 0;border-block:1px solid rgba(150,110,62,.55)}
+[data-theme="diya-aarti-puja-001"] .cd-cell{background:none;box-shadow:none;border-radius:0;padding:4px 0}
+[data-theme="diya-aarti-puja-001"] .cd-cell+.cd-cell{border-left:1px solid rgba(150,110,62,.35)}
+[data-theme="diya-aarti-puja-001"] .cd-cell b{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,9vw,2.8rem);line-height:1;color:var(--sindoor-deep)}
+[data-theme="diya-aarti-puja-001"] .cd-cell span{font-family:var(--ui-font);font-size:.68rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
 
-/* ───── Cards ───── */
-[data-theme="diya-aarti-puja-001"] .invite-card{background:var(--paper);box-shadow:0 0 0 1px rgba(201,162,94,.5),0 0 0 6px var(--paper),0 0 0 7.5px rgba(179,38,30,.45),0 24px 44px -28px rgba(122,20,16,.45)}
-[data-theme="diya-aarti-puja-001"] .invite-card .cover-arch{color:var(--leaf)}
-[data-theme="diya-aarti-puja-001"] .invite-names{font-family:var(--serif);font-weight:600;color:var(--leaf-deep);font-size:clamp(2rem,9vw,2.8rem)}
-[data-theme="diya-aarti-puja-001"] .evs{--tone:var(--leaf);--tone-soft:var(--leaf-soft);--tone-ink:var(--leaf-deep);background:var(--paper);box-shadow:0 0 0 1px rgba(201,162,94,.45),0 22px 40px -28px rgba(122,20,16,.5)}
-[data-theme="diya-aarti-puja-001"] .evs :is(h3,.evs-name){color:var(--leaf-deep);font-family:var(--serif)}
-[data-theme="diya-aarti-puja-001"] .cd-cell{background:var(--paper);box-shadow:0 0 0 1px rgba(201,162,94,.45),inset 0 -3px 0 var(--marigold)}
-[data-theme="diya-aarti-puja-001"] .cd-cell b{color:var(--leaf-deep)}
-[data-theme="diya-aarti-puja-001"] .info-item{background:var(--paper);box-shadow:0 0 0 1px rgba(201,162,94,.35)}
-[data-theme="diya-aarti-puja-001"] .info-ico{color:var(--marigold-deep)}
-[data-theme="diya-aarti-puja-001"] .venue-name{color:var(--leaf-deep)}
-[data-theme="diya-aarti-puja-001"] .sec-venue .sec-head::after{content:"";display:block;width:110px;aspect-ratio:1;margin:12px auto 0;background:url(/engine/templates/diya-aarti-puja-001/assets/lotus.svg) center/contain no-repeat;animation:daSpin 60s linear infinite}
-@keyframes daSpin{to{transform:rotate(360deg)}}
-[data-theme="diya-aarti-puja-001"] .rsvp-form{background:var(--paper);box-shadow:0 0 0 1px rgba(201,162,94,.45)}
-[data-theme="diya-aarti-puja-001"] .rsvp-seal{background:radial-gradient(circle at 35% 30%,#F08A2A,var(--leaf) 55%,var(--leaf-deep));box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--marigold)}
-[data-theme="diya-aarti-puja-001"] .rsvp-seal span{font-family:var(--serif);font-weight:600;letter-spacing:.18em;color:#FFF8EA}
-[data-theme="diya-aarti-puja-001"] :is(.btn-gold,.btn-burgundy){background:linear-gradient(180deg,#F08A2A,var(--leaf) 60%,var(--leaf-deep));color:#FFF8EA;box-shadow:0 10px 20px -12px rgba(122,20,16,.7)}
-[data-theme="diya-aarti-puja-001"] .btn-line{color:var(--leaf-deep);box-shadow:inset 0 0 0 1.5px var(--leaf)}
-[data-theme="diya-aarti-puja-001"] .closing-title{color:var(--leaf-deep);font-weight:500}
-[data-theme="diya-aarti-puja-001"] .closing-sig{font-weight:600;font-size:1.5rem;color:var(--terracotta)}
-@media (prefers-reduced-motion:reduce){[data-theme="diya-aarti-puja-001"] :is(.sec-cover,.sec-closing)::before,[data-theme="diya-aarti-puja-001"] .sec-venue .sec-head::after{animation:none}}
+/* ───── Programme: functions hang like bells on one chain ───── */
+[data-theme="diya-aarti-puja-001"] .ev-date{font-family:var(--ui-font);font-size:.76rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--brass)}
+[data-theme="diya-aarti-puja-001"] .ev-list{position:relative}
+[data-theme="diya-aarti-puja-001"] .ev-list::before{content:"";position:absolute;top:0;bottom:24px;left:calc(var(--ev-time-w,78px) + 15px);width:6px;background:radial-gradient(ellipse 2.6px 4.4px at 50% 50%,transparent 1.4px,var(--brass) 1.6px 2.6px,transparent 2.9px) 50% 0/6px 9px repeat-y;opacity:.85}
+[data-theme="diya-aarti-puja-001"] .ev-mark svg{display:none}
+[data-theme="diya-aarti-puja-001"] .ev-mark{position:relative;z-index:1}
+[data-theme="diya-aarti-puja-001"] .ev-mark::before{content:"";display:block;width:24px;height:34px;margin:0 auto;background:url(/engine/templates/diya-aarti-puja-001/assets/ghanti.svg) 50% 100%/auto 120% no-repeat;transform-origin:50% 0;animation:daBell 4.5s ease-in-out infinite}
+[data-theme="diya-aarti-puja-001"] .ev:nth-child(2n) .ev-mark::before{animation-delay:-1.6s}
+@keyframes daBell{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+[data-theme="diya-aarti-puja-001"] .ev-time time{font-family:var(--serif);font-size:1.3rem;color:var(--sindoor-deep)}
+[data-theme="diya-aarti-puja-001"] .ev-time small{color:var(--muted)}
+[data-theme="diya-aarti-puja-001"] .ev-body h3{font-size:clamp(1.45rem,6vw,1.8rem);line-height:1.1;margin-bottom:4px}
+[data-theme="diya-aarti-puja-001"] .ev-venue{font-weight:600;color:var(--ink)}
+[data-theme="diya-aarti-puja-001"] .ev-desc{font-weight:300}
+/* spotlight cards (older invitations that chose them): stone cards, brass rule */
+[data-theme="diya-aarti-puja-001"] .evs{--tone:var(--sindoor);--tone-soft:#F6E3CC;--tone-ink:var(--sindoor-deep);border-radius:3px;background:var(--grain),#F4E7CF;box-shadow:inset 0 3px 0 var(--brass),0 22px 36px -30px rgba(74,40,10,.6)}
 
-/* the diya glows and its flame breathes */
-[data-theme="diya-aarti-puja-001"] .cover-content::after{filter:drop-shadow(0 0 24px rgba(245,158,11,.45));animation:daGlow 3.2s ease-in-out infinite}
-@keyframes daGlow{0%,100%{filter:drop-shadow(0 0 18px rgba(245,158,11,.35))}50%{filter:drop-shadow(0 0 34px rgba(245,158,11,.6))}}
-[data-theme="diya-aarti-puja-001"] .sec-cover{background:radial-gradient(90% 60% at 50% 70%,#FFE9C2,transparent 70%),linear-gradient(180deg,#FFEFD6,var(--ivory) 65%)}
-[data-theme="diya-aarti-puja-001"] .cover-sub{color:var(--marigold-deep)}
-@media (prefers-reduced-motion:reduce){[data-theme="diya-aarti-puja-001"] .cover-content::after{animation:none}}
-[data-theme="diya-aarti-puja-001"] .scroll-cue,[data-theme="diya-aarti-puja-001"] .scroll-cue a,[data-theme="diya-aarti-puja-001"] .made-with,[data-theme="diya-aarti-puja-001"] .made-with a,[data-theme="diya-aarti-puja-001"] .sec-closing a:not([class]){color:var(--muted)}
-[data-theme="diya-aarti-puja-001"] .made-with b{color:var(--leaf-deep)}
+/* ───── Venue, good to know ───── */
+[data-theme="diya-aarti-puja-001"] .venue-name{color:var(--sindoor-deep);font-family:var(--serif);font-weight:400}
+[data-theme="diya-aarti-puja-001"] :is(.vn-map,.venue-photo){border-radius:3px;box-shadow:0 0 0 1px rgba(150,110,62,.55),0 0 0 6px var(--paper),0 0 0 7px rgba(150,110,62,.35)}
+[data-theme="diya-aarti-puja-001"] .vn-card{background:none;box-shadow:none}
+[data-theme="diya-aarti-puja-001"] .info-list{gap:0}
+[data-theme="diya-aarti-puja-001"] .info-item{background:none;box-shadow:none;border-radius:0;border-top:1px solid rgba(150,110,62,.45);padding-block:18px}
+[data-theme="diya-aarti-puja-001"] .info-ico{color:var(--sindoor)}
+[data-theme="diya-aarti-puja-001"] .info-item h3{font-size:1.3rem}
+
+/* ───── RSVP: a bell-metal disc ───── */
+[data-theme="diya-aarti-puja-001"] .rsvp-form{background:var(--grain),#F4E7CF;border-radius:3px;box-shadow:0 0 0 1px rgba(150,110,62,.5)}
+[data-theme="diya-aarti-puja-001"] .rsvp-seal{background:radial-gradient(circle at 34% 28%,#FBE7AE,#C79437 38%,#7A4E16 78%,#4A2C08);box-shadow:0 0 0 4px var(--paper),0 0 0 5px rgba(150,110,62,.7),0 16px 26px -14px rgba(74,40,10,.7)}
+[data-theme="diya-aarti-puja-001"] .rsvp-seal span{font-family:var(--serif);font-weight:400;letter-spacing:.16em;color:#3A1E0E}
+[data-theme="diya-aarti-puja-001"] :is(.btn-gold,.btn-burgundy){background:var(--sindoor-deep);color:#FFF6E4;border-radius:3px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),0 10px 20px -14px rgba(110,18,12,.8)}
+[data-theme="diya-aarti-puja-001"] .btn-line{color:var(--sindoor-deep);border-radius:3px;box-shadow:inset 0 0 0 1.5px rgba(110,18,12,.6)}
+
+/* ───── Closing: the inner sanctum, the lamp in the dark ───── */
+[data-theme="diya-aarti-puja-001"] .sec-closing{position:relative;max-width:none;padding-top:clamp(190px,52vw,250px);color:#F6E6C8;
+  background:radial-gradient(60% 30% at 50% 16%,rgba(255,170,70,.35),transparent 70%),radial-gradient(140% 90% at 50% 0,#4A1C0A,var(--sanctum) 70%)}
+[data-theme="diya-aarti-puja-001"] .sec-closing::before{content:"";position:absolute;left:50%;top:clamp(40px,10vw,60px);width:clamp(130px,36vw,170px);aspect-ratio:240/200;transform:translateX(-50%);
+  background:url(/engine/templates/diya-aarti-puja-001/assets/diya.svg) center/contain no-repeat;animation:daGlow 3.4s ease-in-out infinite}
+[data-theme="diya-aarti-puja-001"] .closing-title{font-family:var(--serif);font-weight:400;color:#FBE7AE;font-size:clamp(2rem,8.6vw,2.9rem);line-height:1.08;text-wrap:balance}
+[data-theme="diya-aarti-puja-001"] .sec-closing :is(p,.closing-msg){color:#E8D3B0}
+[data-theme="diya-aarti-puja-001"] .closing-sig{font-family:var(--serif);font-weight:400;font-size:1.6rem;color:#FBE7AE}
+[data-theme="diya-aarti-puja-001"] .sec-closing .orn::before{background:radial-gradient(circle,var(--brass-lt) 0 3.5px,transparent 4px) 50% 50%/9px 9px no-repeat,linear-gradient(var(--brass-lt),var(--brass-lt)) 0 50%/100% 1px no-repeat}
+[data-theme="diya-aarti-puja-001"] .sec-closing .btn-gold{background:linear-gradient(180deg,#F3D88E,#C79437);color:#2A1006}
+[data-theme="diya-aarti-puja-001"] .sec-closing .btn-line{color:#FBE7AE;box-shadow:inset 0 0 0 1.5px rgba(251,231,174,.6)}
+[data-theme="diya-aarti-puja-001"] .scroll-cue,[data-theme="diya-aarti-puja-001"] .scroll-cue a{color:var(--muted)}
+[data-theme="diya-aarti-puja-001"] :is(.made-with,.made-with a,.sec-closing a:not([class])){color:#C9AE86}
+[data-theme="diya-aarti-puja-001"] .made-with b{color:#FBE7AE}
+
+/* the opening, recoloured to this design */
+.env.gh{--gh-stone:#E9D5B3;--gh-stone-2:#D7BB8E;--gh-ink:#3A1E0E;--gh-accent:#9E1B13}
+
+@media (prefers-reduced-motion:reduce){
+  [data-theme="diya-aarti-puja-001"] .cover-content::after,[data-theme="diya-aarti-puja-001"] .sec-closing::before,[data-theme="diya-aarti-puja-001"] .ev-mark::before{animation:none}
+}

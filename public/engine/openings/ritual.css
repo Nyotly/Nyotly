@@ -117,4 +117,70 @@
 .env.rtm-steps .rt-flash{background:#FBF4EA}
 .env.rtm-steps.s-walk .rt-flash{opacity:1;transition-delay:2s}
 
+/* ── blueprint: the new home is drawn on drafting paper ── */
+.env.rtm-blueprint{--rt-ink:#2F3A33;--rt-sub:#5E6B61;--rt-pill:rgba(246,241,230,.9);--rt-line:rgba(47,58,51,.25);--rt-accent:#B5532E;background:#F6F1E6}
+.rt-grid{inset:0;background:linear-gradient(rgba(76,122,69,.12) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(76,122,69,.12) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(rgba(76,122,69,.2) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(76,122,69,.2) 1px,transparent 1px) 0 0/120px 120px,#F6F1E6}
+.rt-grid::after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(47,58,51,.55);box-shadow:inset 0 0 0 4px #F6F1E6,inset 0 0 0 5px rgba(47,58,51,.3)}
+.rt-block{right:14px;bottom:max(96px,calc(env(safe-area-inset-bottom) + 86px));display:grid;grid-template-columns:auto auto;gap:0;border-left:1.5px solid rgba(47,58,51,.55);border-top:1.5px solid rgba(47,58,51,.55);background:#F6F1E6;
+  font:500 .62rem/1.2 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#2F3A33}
+.rt-block>*{padding:6px 10px;border-right:1px solid rgba(47,58,51,.3);border-bottom:1px solid rgba(47,58,51,.3)}
+.rt-block b{grid-row:span 2;display:flex;align-items:center;font-weight:600;font-size:.7rem}
+.rt-plan{left:50%;top:54%;width:min(88vw,520px);height:auto;transform:translate(-50%,-50%)}
+.rt-plan *{stroke:#2F3A33;stroke-width:1.3;fill-opacity:0;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease calc(var(--i,0) * 12ms),fill-opacity .9s ease}
+.rt-plan :is(stop,linearGradient,radialGradient,defs){stroke:none}
+.env.rtm-blueprint.s-draw .rt-plan *{stroke-dashoffset:0}
+.env.rtm-blueprint.s-wash .rt-plan *{fill-opacity:1}
+.rt-dim{left:7%;right:7%;top:calc(54% - min(44vw,260px) * .62);height:12px;border-left:1px solid #B5532E;border-right:1px solid #B5532E;opacity:.0;transition:opacity .6s ease 1.1s}
+.rt-dim::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #B5532E}
+.env.rtm-blueprint.s-draw .rt-dim{opacity:.8}
+.env.rtm-blueprint .rt-flash{background:#F6F1E6}
+.env.rtm-blueprint.s-wash .rt-flash{opacity:1;transition-delay:.9s}
+
 @media (prefers-reduced-motion:reduce){.env.rt *{animation:none!important;transition:none!important}}
+
+/* ───── sky — Midnight Lanterns v2: light the wick, the lantern lifts over the lake palace ───── */
+.env.rtm-sky{--rt-ink:#FFF1D6;--rt-sub:rgba(241,217,168,.85);--rt-pill:rgba(15,26,56,.7);--rt-line:rgba(226,184,98,.45);--rt-accent:#FFC25A;background:#0B1430}
+.rtm-sky .rt-night{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 62%,rgba(255,170,80,.0),transparent 70%),radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 78% 12%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 34% 30%,#FFE9B8 50%,transparent),radial-gradient(1px 1px at 62% 26%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 88% 38%,#fff 50%,transparent),radial-gradient(1px 1px at 22% 44%,#fff 50%,transparent),radial-gradient(1px 1px at 50% 8%,#fff 50%,transparent),linear-gradient(180deg,#0A1330 0%,#16234B 58%,#1E2B57 100%);transition:filter 1.4s ease}
+.rtm-sky .rt-lake{position:absolute;left:50%;bottom:0;width:max(100%,560px);transform:translateX(-50%);display:block;pointer-events:none}
+.rtm-sky .rt-lift{position:absolute;left:50%;top:50%;width:min(36vw,150px);aspect-ratio:120/200;transform:translate(-50%,-62%);will-change:transform}
+.rtm-sky .rt-lantern{width:100%;height:100%;display:block;filter:brightness(.42) saturate(.6);transition:filter .7s ease}
+.rtm-sky .rt-halo{position:absolute;inset:-60% -90%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,194,90,.55),rgba(255,140,40,.16) 55%,transparent);opacity:.12;transform:scale(.6);transition:opacity .7s ease,transform .7s ease}
+.rtm-sky .rt-ember{position:absolute;left:50%;top:86%;width:4px;height:4px;border-radius:50%;background:#FFD27A;box-shadow:0 0 6px #FFB34A;opacity:0}
+.rtm-sky .rt-far i{position:absolute;left:var(--x);bottom:-12%;width:calc(26px * var(--s));aspect-ratio:3/4;border-radius:40% 40% 30% 30%/30% 30% 50% 50%;background:radial-gradient(circle at 50% 60%,#FFF1C4,#FFB04A 55%,#D9621E);box-shadow:0 0 calc(22px * var(--s)) rgba(255,170,70,.75);opacity:0}
+.rtm-sky .rt-kick b{color:#E2B862}
+.rtm-sky.s-light .rt-lantern{filter:brightness(1.08) saturate(1.1)}
+.rtm-sky.s-light .rt-halo{opacity:1;transform:scale(1)}
+.rtm-sky.s-light .rt-night{filter:brightness(1.15)}
+.rtm-sky.s-rise .rt-lift{animation:rtSkyLift 2s cubic-bezier(.45,.05,.4,1) forwards}
+.rtm-sky.s-rise .rt-ember{animation:rtEmber 1.2s ease-out forwards}
+.rtm-sky.s-rise .rt-ember:nth-of-type(2){animation-delay:.25s;margin-left:-8px}.rtm-sky.s-rise .rt-ember:nth-of-type(3){animation-delay:.5s;margin-left:7px}
+.rtm-sky.s-rise .rt-far i{animation:rtFar 2.1s cubic-bezier(.3,.1,.4,1) var(--d) forwards}
+.rtm-sky .rt-flash{background:radial-gradient(circle at 50% 30%,#FFE6B0,#F3C77A 45%,#1A2650)}
+@keyframes rtSkyLift{0%{transform:translate(-50%,-62%)}20%{transform:translate(calc(-50% - 6px),-70%) rotate(-2deg)}100%{transform:translate(calc(-50% + 18px),-190%) scale(.38) rotate(3deg)}}
+@keyframes rtEmber{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(60px) translateX(-6px)}}
+@keyframes rtFar{0%{opacity:0;transform:translateY(0)}15%{opacity:.95}100%{opacity:.85;transform:translate(var(--sw),calc(-70vh - 40px)) scale(.7)}}
+
+/* ───── lori — Moon Cradle v2: the moon-cradle rocks to a lullaby, stars hush on, night turns to dawn ───── */
+.env.rtm-lori{--rt-ink:#FFF8EC;--rt-sub:rgba(232,226,247,.88);--rt-pill:rgba(38,50,95,.62);--rt-line:rgba(242,201,120,.5);--rt-accent:#F2C978;background:#2E3A6B}
+.rtm-lori .rt-dusk{position:absolute;inset:0;background:radial-gradient(60% 30% at 50% 44%,rgba(255,236,196,.22),transparent 70%),linear-gradient(180deg,#26325F 0%,#3F4F86 55%,#7C7FB4 100%)}
+.rtm-lori .rt-dawn{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 70%,#FFF1D8,transparent 70%),linear-gradient(180deg,#DCE6F7,#F9DCE0 70%,#FFF4E4);opacity:0;transition:opacity 1s ease}
+.rtm-lori .rt-swing{position:absolute;left:50%;top:max(150px,20svh);width:min(70vw,300px);aspect-ratio:300/340;transform:translateX(-50%);transform-origin:50% 1%;animation:rtSway 4.2s ease-in-out infinite}
+.rtm-lori .rt-swing .rt-palna{width:100%;height:100%;display:block;overflow:visible}
+.rtm-lori .rt-hush i{position:absolute;left:var(--x);top:var(--y);width:14px;height:14px;transform:translate(-50%,-50%) scale(.45);background:#FFE7A8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.3;filter:drop-shadow(0 0 4px #FFE7A8)}
+.rtm-lori .rt-notes i{position:absolute;left:var(--x);top:calc(max(150px,20svh) + min(52vw,220px));font:500 1.4rem/1 Georgia,serif;color:#FFE7C2;opacity:0}
+.rtm-lori .rt-kick b{color:#F2C978}
+.rtm-lori.s-dawn{--rt-ink:#3A4A78}
+.rtm-lori.s-rock .rt-swing{animation:rtRock 1.8s cubic-bezier(.45,0,.55,1) forwards}
+.rtm-lori.s-rock .rt-hush i{animation:rtHush .5s ease-out calc(var(--i) * 110ms) forwards}
+.rtm-lori.s-rock .rt-notes i{animation:rtNote 1.6s ease-out calc(var(--i) * 220ms) forwards}
+.rtm-lori.s-dawn .rt-dawn{opacity:1}
+.rtm-lori.s-dawn .rt-swing{animation:rtCradleUp 1s cubic-bezier(.5,0,.7,.4) forwards}
+.rtm-lori.s-dawn .rt-hush{opacity:0;transition:opacity .6s ease}
+.rtm-lori .rt-flash{background:radial-gradient(circle at 50% 40%,#FFF8EC,#F9DCE0)}
+@keyframes rtSway{0%,100%{transform:translateX(-50%) rotate(-2.5deg)}50%{transform:translateX(-50%) rotate(2.5deg)}}
+@keyframes rtRock{0%{transform:translateX(-50%) rotate(-2.5deg)}20%{transform:translateX(-50%) rotate(11deg)}42%{transform:translateX(-50%) rotate(-9deg)}64%{transform:translateX(-50%) rotate(6deg)}84%{transform:translateX(-50%) rotate(-3deg)}100%{transform:translateX(-50%) rotate(0)}}
+@keyframes rtHush{to{opacity:1;transform:translate(-50%,-50%) scale(1.2)}}
+@keyframes rtNote{0%{opacity:0;transform:translateY(0)}25%{opacity:.95}100%{opacity:0;transform:translate(10px,-140px) rotate(12deg)}}
+@keyframes rtCradleUp{to{transform:translateX(-50%) translateY(-110%)}}
+@media (prefers-reduced-motion:reduce){.rtm-lori .rt-swing{animation:none}}

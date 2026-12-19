@@ -1,7 +1,8 @@
 import { celebrationSchema } from '../../library/celebration.js';
 // Template: Green Threshold (green-threshold-housewarming-001) — Housewarming / Griha Pravesh, traditional.
-// A leaf-green envelope opens to a home dressed with a mango-leaf and marigold toran, kalash at the door and a rangoli.
-// Artwork: original NYOTLY vector drawings in ./assets (toran, house, rangoli).
+// v2 (premium pass, Dec 2026) — “The Architect’s Drawing”: the guest taps and the new home is drawn line by line on drafting
+// paper, then washed with colour; the invitation reads like a set of drawings (title block, numbered notes, an architect's stamp).
+// v1 is kept in config-v1.js / theme-v1.css. Artwork: original NYOTLY drawings in ./assets (facade, kalash; v1: toran, house, rangoli).
 
 export const config = {
   id: 'green-threshold-housewarming-001',
@@ -13,20 +14,21 @@ export const config = {
   singleName: true, slugWord: 'griha-pravesh', titleSuffix: 'Griha Pravesh invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'sunlit', style: 'Traditional',
+    opening: 'blueprint', palette: 'sunlit', style: 'Modern editorial',
     cover: '/img/designs/griha-pravesh',
-    summary: 'Mango leaves, marigolds and a warm new home — a Griha Pravesh invitation with puja timings and directions.',
+    summary: 'Tap and your new home is drawn line by line on drafting paper — an editorial Griha Pravesh invitation in ink, sage and terracotta, with puja timings and directions.',
     formats: ['Invitation website'],
-    features: ['Envelope opening', 'Toran & rangoli artwork', 'Puja programme', 'Countdown to the muhurat', 'Venue with Google Maps', 'Photo gallery', 'Guest RSVP', 'Good to know', 'Background music'],
+    features: ['Draw-the-house opening', 'Architectural elevation artwork', 'Puja programme', 'Countdown to the muhurat', 'Venue with Google Maps', 'Photo gallery', 'Guest RSVP', 'Good to know', 'Background music'],
     price: 499
   },
 
   theme: {
     stylesheet: '/engine/templates/green-threshold-housewarming-001/theme.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap',
+    fonts: 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap',
     palette: { leaf: '#3F7A35', leafDeep: '#2E5A2B', marigold: '#F5A623', terracotta: '#B5452E', ivory: '#FFF8EA' }
   },
 
+  opening: { type: 'ritual', mode: 'blueprint', art: '/engine/templates/green-threshold-housewarming-001/assets/facade.svg', kicker: 'Sheet 01 · Front elevation', kickerSub: 'A new home is being drawn', prompt: 'Tap to draw our new home', label: 'Invitation: draw our new home', sheet: 'Sheet 01', sheetTitle: 'Griha Pravesh', sheetNote: 'Scale 1:100' },
   envelope: { style: 'full-screen-four-flap', seal: '/seal.webp', prompt: 'Tap the seal to open', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },
   music: { mood: 'devotional', volume: .35, fadeInMs: 2500 },
 
@@ -37,14 +39,14 @@ export const config = {
   schema: celebrationSchema({
     cover: { nameLabel: 'Family name (e.g. The Sharma Family)', subtitleLabel: 'Line below the name (e.g. Griha Pravesh)', dateLabel: 'Puja date', timeLabel: 'Puja time' },
     defaults: { 'cover.heading': 'With the blessings of Lord Ganesha', 'cover.subtitle': 'Griha Pravesh', 'invite.blessing': '॥ श्री गणेशाय नमः ॥', 'countdown.title': 'The auspicious muhurat',
-      'events.title': 'The programme', 'events.layout': 'spotlight', 'events.timer': 'none', 'venue.title': 'Our new home', 'family.title': 'With the blessings of',
+      'events.title': 'The programme', 'events.layout': 'timeline', 'events.timer': 'none', 'venue.title': 'Our new home', 'family.title': 'With the blessings of',
       'gallery.title': 'Our home', 'info.title': 'Good to know', 'contacts.title': 'For any help', 'faq.title': 'Questions & answers', 'rsvp.title': 'Kindly respond', 'closing.title': 'Please bless our new home' } }),
 
   demo: {
     cover: { partnerA: 'The Sharma Family', partnerB: '', subtitle: 'Griha Pravesh', heading: 'With the blessings of Lord Ganesha', message: 'invite you to bless our new home', date: '2027-01-24', time: '09:30', city: 'Pune, Maharashtra' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Neha & Vikram Sharma (demo)', request: 'request your gracious presence at the Griha Pravesh puja of our new home', message: 'Your blessings will make this house a home.' },
-    countdown: { show: true, title: 'The auspicious muhurat', style: 'classic' },
-    events: { show: true, title: 'The programme', layout: 'spotlight', timer: 'none', items: [
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Janaki & Amit Sharma (demo)', request: 'request your gracious presence at the Griha Pravesh puja of our new home', message: 'Your blessings will make this house a home.' },
+    countdown: { show: true, title: 'The auspicious muhurat', style: 'minimal' },
+    events: { show: true, title: 'The programme', layout: 'timeline', timer: 'none', items: [
       { name: 'Ganesh Puja & Kalash Sthapana', date: '2027-01-24', start: '09:30', end: '', venue: 'Our new home (demo)', description: 'We begin with Lord Ganesha and place the kalash at the threshold.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
       { name: 'Vastu Shanti Havan', date: '2027-01-24', start: '10:30', end: '', venue: 'Our new home (demo)', description: 'Havan for peace and prosperity in the home.', style: 'classic', tone: 'auto', dressCode: '' },
       { name: 'Prasad & Lunch', date: '2027-01-24', start: '13:00', end: '15:00', venue: 'Our new home (demo)', description: 'A home-cooked satvik lunch with everyone.', style: 'classic', tone: 'auto', dressCode: '' } ]},

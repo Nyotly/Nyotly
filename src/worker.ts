@@ -285,6 +285,10 @@ function openingPreloads(templateId: string): string {
     imgs.push(...[o.board, o.leaf].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
     imgs.push('<link rel="preload" as="style" href="/engine/openings/pothi.css">');
   }
+  if (o.type === 'ghanti') {   // the temple bell, plus the opening's own stylesheet (the stone wall is drawn in CSS)
+    if (typeof o.bell === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(o.bell)) imgs.push(`<link rel="preload" as="image" href="${o.bell}" fetchpriority="high">`);
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/ghanti.css">');
+  }
   if (o.type === 'safar') imgs.push('<link rel="preload" as="style" href="/engine/openings/safar.css">');   // the departure board is built in code; only its stylesheet
   if (c.layout === 'book') imgs.push('<link rel="preload" as="style" href="/engine/book.css">');   // book designs: the page structure
   const css = c.theme?.stylesheet ? `<link rel="preload" as="style" href="${c.theme.stylesheet}">` : '';

@@ -1,5 +1,7 @@
 import { celebrationSchema } from '../../library/celebration.js';
-// Template: Moon Cradle (moon-cradle-baby-001) — Baby & children celebrations (Naamkaran, naming ceremony, Annaprashan, welcome party).
+// Template: Moon Cradle v2 (moon-cradle-baby-001) — Baby welcome. Premium pass, Dec 2026.
+// "Lori": a crescent-moon palna rocks to a lullaby as the stars hush on, then night turns to a soft dawn. Inside, a watercolour
+// nursery sky — the palna on the cover, moon-phase countdown, star-numbered programme. v1 kept as config-v1.js.
 // A powder-blue envelope opens to a crescent-moon cradle among clouds, under a hanging mobile of stars, clouds and hearts.
 // Artwork: original NYOTLY vector drawings in ./assets (moon, mobile, stars).
 
@@ -13,21 +15,21 @@ export const config = {
   singleName: true, slugWord: 'celebration', titleSuffix: 'Baby celebration invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'pastel', style: 'Minimal',
+    opening: 'lori', palette: 'pastel', style: 'Storybook',
     cover: '/img/designs/moon-cradle',
-    summary: 'A sleepy little elephant in a crescent-moon cradle — a soft, joyful invitation for a Naamkaran, naming ceremony, Annaprashan or baby welcome.',
+    summary: 'Rock a crescent-moon palna to a lullaby and watch night turn to dawn — a soft storybook invitation for a Naamkaran, Annaprashan or baby welcome.',
     formats: ['Invitation website'],
-    features: ['Envelope opening', 'Moon & stars artwork', 'Celebration programme', 'Countdown', 'Venue with Google Maps', 'Photo gallery', 'Guest RSVP', 'Background music'],
+    features: ['Rock-the-cradle lullaby opening', 'Moon-cradle (palna) artwork', 'Celebration programme', 'Countdown', 'Venue with Google Maps', 'Photo gallery', 'Guest RSVP', 'Background music'],
     price: 499
   },
 
   theme: {
     stylesheet: '/engine/templates/moon-cradle-baby-001/theme.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap',
+    fonts: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Nunito:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap',
     palette: { sky: '#DCE8F5', blush: '#F4C9CC', night: '#3A4A78', gold: '#D4AF6A', ivory: '#FFFBF5' }
   },
 
-  envelope: { style: 'full-screen-four-flap', seal: '/seal.webp', prompt: 'Tap the seal to open', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },
+  opening: { type: 'ritual', mode: 'lori', art: '/engine/templates/moon-cradle-baby-001/assets/palna.svg', kicker: 'Lori · a lullaby', kickerSub: 'Someone little is waiting', prompt: 'Tap to rock the cradle', label: 'Baby welcome invitation' },
   music: { mood: 'cheerful', volume: .3, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
@@ -37,14 +39,14 @@ export const config = {
   schema: celebrationSchema({
     cover: { nameLabel: 'Little one’s name (e.g. Baby Aarohi)', subtitleLabel: 'The celebration (e.g. Naamkaran)', dateLabel: 'Date', timeLabel: 'Time' },
     defaults: { 'cover.heading': 'With love and blessings', 'countdown.title': 'The celebration begins in',
-      'events.title': 'The celebration', 'events.layout': 'spotlight', 'events.timer': 'none', 'venue.title': 'Venue', 'family.title': 'With love from',
+      'events.title': 'The celebration', 'events.layout': 'timeline', 'events.timer': 'none', 'venue.title': 'Venue', 'family.title': 'With love from',
       'gallery.title': 'Little moments', 'info.title': 'Good to know', 'contacts.title': 'For any help', 'faq.title': 'Questions & answers', 'rsvp.title': 'Will you join us?', 'closing.title': 'Thank you for your blessings' } }),
 
   demo: {
     cover: { partnerA: 'Baby Aarohi', partnerB: '', subtitle: 'Naamkaran · Naming ceremony', heading: 'With love and blessings', message: 'Janaki & Amit invite you to bless their little one', date: '2027-04-18', time: '11:00', city: 'Patna, Bihar' },
     invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Janaki & Amit (demo)', request: 'joyfully invite you to the naming ceremony of our daughter', message: 'Come and shower her with your love and blessings.' },
-    countdown: { show: true, title: 'The celebration begins in', style: 'classic' },
-    events: { show: true, title: 'The celebration', layout: 'spotlight', timer: 'none', items: [
+    countdown: { show: true, title: 'The celebration begins in', style: 'rings' },
+    events: { show: true, title: 'The celebration', layout: 'timeline', timer: 'none', items: [
       { name: 'Naamkaran Puja', date: '2027-04-18', start: '11:00', end: '', venue: 'Our home (demo)', description: 'Pandit ji whispers her name for the very first time.', style: 'classic', tone: 'auto', dressCode: '' },
       { name: 'Lunch & Celebration', date: '2027-04-18', start: '13:00', end: '15:30', venue: 'Our home (demo)', description: 'Lunch, laughter and many cuddles.', style: 'classic', tone: 'auto', dressCode: 'Pastels' } ]},
     venue: { show: true, title: 'Venue', showMap: true, locations: [{ label: 'Home', name: 'Our home (demo)', address: 'Boring Road, Patna, Bihar', landmark: '', mapsUrl: '' }], parking: 'Parking in the society compound (demo).', note: 'The address in this demo is illustrative.' },

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><!-- NYOTLY original: a copper kalash heaped with rice, as placed at the threshold for Griha Pravesh (no text) -->
+<defs>
+<linearGradient id="cu" x1="0" x2="1"><stop offset="0" stop-color="#6E2E12"/><stop offset=".25" stop-color="#B5612A"/><stop offset=".42" stop-color="#F2B47A"/><stop offset=".58" stop-color="#C46D33"/><stop offset="1" stop-color="#5A240C"/></linearGradient>
+<radialGradient id="rice" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".7" stop-color="#F1E6CC"/><stop offset="1" stop-color="#D9C7A0"/></radialGradient>
+</defs>
+<!-- heaped rice with a few grains catching light -->
+<path d="M52 70c6-30 30-46 48-46s42 16 48 46z" fill="url(#rice)" stroke="#B9A47A" stroke-width="1"/>
+<g fill="#FFFFFF" stroke="#CDBB92" stroke-width=".5"><ellipse cx="80" cy="52" rx="3.4" ry="1.5" transform="rotate(-20 80 52)"/><ellipse cx="96" cy="40" rx="3.4" ry="1.5" transform="rotate(14 96 40)"/><ellipse cx="114" cy="48" rx="3.4" ry="1.5" transform="rotate(-40 114 48)"/><ellipse cx="126" cy="60" rx="3.4" ry="1.5" transform="rotate(30 126 60)"/><ellipse cx="68" cy="64" rx="3.4" ry="1.5" transform="rotate(8 68 64)"/><ellipse cx="104" cy="58" rx="3.4" ry="1.5" transform="rotate(-6 104 58)"/></g>
+<!-- kumkum dot and turmeric on the heap -->
+<circle cx="100" cy="46" r="4" fill="#C2283A"/>
+<!-- rim, neck and the round belly -->
+<rect x="48" y="68" width="104" height="12" rx="6" fill="url(#cu)"/>
+<path d="M66 80h68c0 8-4 12-10 16H76c-6-4-10-8-10-16z" fill="url(#cu)"/>
+<path d="M76 96c-34 10-50 34-46 60 4 30 34 46 70 46s66-16 70-46c4-26-12-50-46-60z" fill="url(#cu)"/>
+<!-- a mauli thread tied round the neck -->
+<path d="M70 92c20 6 40 6 60 0" stroke="#C2283A" stroke-width="3" fill="none"/><path d="M70 96c20 6 40 6 60 0" stroke="#F2A12E" stroke-width="2" fill="none"/>
+<!-- a swastik in kumkum and a highlight -->
+<g stroke="#8E1B2A" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M100 132v24M88 144h24M100 132h9M100 156h-9M88 144v-9M112 144v9"/></g>
+<g fill="#8E1B2A"><circle cx="84" cy="132" r="2"/><circle cx="116" cy="132" r="2"/><circle cx="84" cy="156" r="2"/><circle cx="116" cy="156" r="2"/></g>
+<path d="M54 140c2-16 12-28 26-34" stroke="#FFE2C2" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>
+<!-- foot ring -->
+<ellipse cx="100" cy="204" rx="40" ry="8" fill="#5A240C"/><ellipse cx="100" cy="201" rx="40" ry="7" fill="url(#cu)"/>
+</svg>

@@ -1,7 +1,8 @@
 import { celebrationSchema } from '../../library/celebration.js';
 // Template: Diya Aarti (diya-aarti-puja-001) — Puja & religious ceremonies, traditional.
-// A saffron envelope sealed in brass opens to a glowing diya under a string of marigolds and temple bells.
-// Artwork: original NYOTLY vector drawings in ./assets (bells, diya, lotus).
+// v2 (premium pass, Dec 2026): the guest rings a brass temple bell on a carved sandstone wall to enter; the cover is a
+// lit diya in a carved gokhla niche, the programme hangs like bells on a chain. v1 is kept in config-v1.js / theme-v1.css.
+// Artwork: original NYOTLY vector drawings in ./assets (ghanti, gokhla, diya, bells, lotus).
 
 export const config = {
   id: 'diya-aarti-puja-001',
@@ -13,20 +14,21 @@ export const config = {
   singleName: true, slugWord: 'puja', titleSuffix: 'Puja invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'sunlit', style: 'Traditional',
+    opening: 'ghanti', palette: 'sunlit', style: 'Traditional',
     cover: '/img/designs/diya-aarti',
-    summary: 'A glowing brass diya, temple bells and marigolds — a warm invitation for Satyanarayan Katha, Ganesh or Lakshmi Puja, havan and kirtan.',
+    summary: 'Ring the temple bell to enter: a lit diya in a carved sandstone niche — a warm invitation for Satyanarayan Katha, Ganesh or Lakshmi Puja, havan and kirtan.',
     formats: ['Invitation website'],
-    features: ['Envelope opening', 'Glowing diya artwork', 'Puja programme', 'Countdown to the muhurat', 'Venue with Google Maps', 'Prasad & good to know', 'Guest RSVP', 'Background music'],
+    features: ['Ring-the-bell opening', 'Carved niche & diya artwork', 'Puja programme', 'Countdown to the muhurat', 'Venue with Google Maps', 'Prasad & good to know', 'Guest RSVP', 'Background music'],
     price: 499
   },
 
   theme: {
     stylesheet: '/engine/templates/diya-aarti-puja-001/theme.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap',
+    fonts: 'https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap',
     palette: { saffron: '#E3761B', vermilion: '#B3261E', marigold: '#F59E0B', brass: '#C8913A', ivory: '#FFF7E8' }
   },
 
+  opening: { type: 'ghanti', bell: '/engine/templates/diya-aarti-puja-001/assets/ghanti.svg', kicker: 'An invitation', kickerHi: 'आमंत्रण', prompt: 'Ring the bell to enter', label: 'Invitation: ring the temple bell' },
   envelope: { style: 'full-screen-four-flap', seal: '/seal.webp', prompt: 'Tap the seal to open', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },
   music: { mood: 'devotional', volume: .35, fadeInMs: 2500 },
 
@@ -37,14 +39,14 @@ export const config = {
   schema: celebrationSchema({
     cover: { nameLabel: 'Puja or occasion (e.g. Satyanarayan Katha)', subtitleLabel: 'Line below (e.g. at the Gupta residence)', dateLabel: 'Puja date', timeLabel: 'Puja time' },
     defaults: { 'cover.heading': 'With the blessings of the Almighty', 'invite.blessing': '॥ श्री गणेशाय नमः ॥', 'countdown.title': 'The auspicious muhurat',
-      'events.title': 'The programme', 'events.layout': 'spotlight', 'events.timer': 'none', 'venue.title': 'Venue', 'family.title': 'With the blessings of',
+      'events.title': 'The programme', 'events.layout': 'timeline', 'events.timer': 'none', 'venue.title': 'Venue', 'family.title': 'With the blessings of',
       'gallery.title': 'Moments', 'info.title': 'Good to know', 'contacts.title': 'For any help', 'faq.title': 'Questions & answers', 'rsvp.title': 'Kindly respond', 'closing.title': 'Your presence is our blessing' } }),
 
   demo: {
     cover: { partnerA: 'Satyanarayan Katha', partnerB: '', subtitle: 'at the Jha residence', heading: 'With the blessings of the Almighty', message: 'Janaki & Amit invite you to join the puja and seek the blessings of Lord Satyanarayan', date: '2027-03-14', time: '10:00', city: 'Darbhanga, Bihar' },
     invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Janaki & Amit Jha (demo)', request: 'request the pleasure of your presence at the Satyanarayan Katha at our home', message: 'Please join us for the katha, aarti and prasad.' },
     countdown: { show: true, title: 'The auspicious muhurat', style: 'classic' },
-    events: { show: true, title: 'The programme', layout: 'spotlight', timer: 'none', items: [
+    events: { show: true, title: 'The programme', layout: 'timeline', timer: 'none', items: [
       { name: 'Ganesh Vandana & Sankalp', date: '2027-03-14', start: '10:00', end: '', venue: 'Our home (demo)', description: 'We begin with Lord Ganesha and take the sankalp.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
       { name: 'Satyanarayan Katha', date: '2027-03-14', start: '10:30', end: '', venue: 'Our home (demo)', description: 'The five chapters of the katha, read by Pandit ji.', style: 'classic', tone: 'auto', dressCode: '' },
       { name: 'Aarti & Prasad', date: '2027-03-14', start: '12:30', end: '14:00', venue: 'Our home (demo)', description: 'Aarti together, followed by prasad and a satvik lunch.', style: 'classic', tone: 'auto', dressCode: '' } ]},

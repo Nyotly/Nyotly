@@ -5,6 +5,9 @@
 //   petals  — Pushpanjali (puja): tap to offer flowers; marigold and rose petals shower over the kalash, which begins to glow
 //   bangles — Kangan (godh bharai / baby shower): tap and the scattered bangles slide onto one wrist-stack, chiming, then shine
 //   steps   — Nanhe Kadam (naamkaran / baby welcome): tap and little alta footprints walk up the page, toward the invitation
+//   sky     — Midnight Lanterns v2 (birthday): tap to light the wick; the paper lantern glows, lifts off over the lake palace and a sky of lanterns follows
+//   lori    — Moon Cradle v2 (baby): tap and the moon-cradle rocks to a lullaby, the stars hush on one by one, and night turns to a soft dawn
+//   blueprint — Green Threshold v2 (housewarming): tap and the new home is drawn line by line on drafting paper, then washed with colour
 // Contract (as every NYOTLY opening): the names are never shown before opening; music starts in the same tap;
 // Skip and Escape always work; reduced motion → a plain fade. Artwork comes from the design's assets (config.opening.art).
 import { h } from '../render.js';
@@ -80,6 +83,32 @@ const MODES = {
       ...cols.map(([a, b], i) => h('i', { style: `--a:${a};--b:${b};--i:${i};--x:${spots[i][0]}vw;--y:${spots[i][1]}vh;--r:${spots[i][2]}deg;--s:${(i - 3) * 13}px` })));
     stage.append(h('div', { class: 'rt-satin', 'aria-hidden': 'true' }), wrap, h('div', { class: 'rt-glints', 'aria-hidden': 'true' }, ...Array.from({ length: 7 }, (_, i) => h('i', { style: `--i:${i}` }))));
     return { play(ov) { ov.classList.add('s-stack'); setTimeout(() => ov.classList.add('s-shine'), 1500); return 2500; } };
+  },
+  async blueprint(stage, o) {
+    const art = await inlineSvg(o.art, 'rt-art rt-plan');
+    // every stroked shape is drawn as one line from start to end; fills wash in afterwards
+    const shapes = [...(art.querySelectorAll?.('path,line,rect,circle,ellipse,polyline,polygon') || [])];
+    shapes.forEach((el, i) => { el.setAttribute('pathLength', '1'); el.style.setProperty('--i', String(Math.round(i * 60 / Math.max(1, shapes.length) * 10) / 10)); });
+    stage.append(h('div', { class: 'rt-grid', 'aria-hidden': 'true' }),
+      h('div', { class: 'rt-block', 'aria-hidden': 'true' }, h('span', { text: o.sheet || 'Sheet 01' }), h('b', { text: o.sheetTitle || 'Front elevation' }), h('span', { text: o.sheetNote || 'A new home' })),
+      h('div', { class: 'rt-dim', 'aria-hidden': 'true' }), art);
+    return { play(ov) { ov.classList.add('s-draw'); setTimeout(() => ov.classList.add('s-wash'), 1500); return 2700; } };
+  },
+  async sky(stage, o) {
+    const art = await inlineSvg(o.art, 'rt-art rt-lantern');
+    const far = h('div', { class: 'rt-far', 'aria-hidden': 'true' },
+      ...Array.from({ length: 16 }, (_, i) => h('i', { style: `--x:${(4 + (i * 61) % 92).toFixed(0)}%;--s:${rnd(.45, 1).toFixed(2)};--d:${(i * 70 + rnd(0, 120)).toFixed(0)}ms;--sw:${rnd(-14, 14).toFixed(0)}px` })));
+    stage.append(h('div', { class: 'rt-night', 'aria-hidden': 'true' }), o.backdrop ? h('img', { class: 'rt-lake', src: o.backdrop, alt: '', 'aria-hidden': 'true' }) : null,
+      far, h('div', { class: 'rt-lift', 'aria-hidden': 'true' }, h('div', { class: 'rt-halo' }), art, h('i', { class: 'rt-ember' }), h('i', { class: 'rt-ember' }), h('i', { class: 'rt-ember' })));
+    return { play(ov) { ov.classList.add('s-light'); setTimeout(() => ov.classList.add('s-rise'), 750); return 2800; } };
+  },
+  async lori(stage, o) {
+    const art = await inlineSvg(o.art, 'rt-art rt-palna');
+    const ring = h('div', { class: 'rt-hush', 'aria-hidden': 'true' },
+      ...Array.from({ length: 9 }, (_, i) => { const a = 200 + i * 17.5, r = 42; return h('i', { style: `--x:${(50 + Math.cos(a * Math.PI / 180) * r).toFixed(1)}%;--y:${(40 + Math.sin(a * Math.PI / 180) * r * .55).toFixed(1)}%;--i:${i}` }); }));
+    const notes = h('div', { class: 'rt-notes', 'aria-hidden': 'true' }, ...['♪', '♫', '♪', '♩', '♫'].map((n, i) => h('i', { style: `--i:${i};--x:${[34, 62, 44, 70, 52][i]}%`, text: n })));
+    stage.append(h('div', { class: 'rt-dusk', 'aria-hidden': 'true' }), ring, h('div', { class: 'rt-swing', 'aria-hidden': 'true' }, art), notes, h('div', { class: 'rt-dawn', 'aria-hidden': 'true' }));
+    return { play(ov) { ov.classList.add('s-rock'); setTimeout(() => ov.classList.add('s-dawn'), 1700); return 2700; } };
   },
   async steps(stage, o) {
     // a gentle S-curve of footprints from the bottom of the screen to the top, alternating left and right
