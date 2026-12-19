@@ -1,0 +1,34 @@
+{
+  "assignment": { "start": "2026-12-19", "end": "2026-12-31", "branch": "claude/design-studio", "base": "b35abcb" },
+  "rules": ["no deploy", "no push or merge to main without owner approval", "no pricing/payment/brand/customer-data changes", "never overwrite the only copy of a published design", "nothing unfinished published", "no database writes (no staging DB)"],
+  "blockers": [
+    { "id": "no-browser", "since": "2026-12-19", "what": "No browser in the studio workspace; cloud browser cannot open private previews or go below 500 px", "unblock": "Owner's yes to Playwright Chromium (creative toolkit task)" },
+    { "id": "no-npm-deps", "since": "2026-12-19", "what": "Repo npm dependencies not installed (installing project-listed packages needs the owner's yes); build and tsc not run", "unblock": "Owner's yes to npm ci in the studio workspace" }
+  ],
+  "previews": {
+    "aangan-kolam-puja-001": { "url": "https://claude.ai/artifact/SBpg7CSpnFN8h3HMbKJ2kf", "slug": "cbf748d5-3fac-4376-9e69-493e6ad8f910", "builder": "studio-tools/build_preview.py (copy in /mnt/project-files/nyotly-design-studio/tools/)" }
+  },
+  "designs": [
+    { "id": "heirloom-wedding-001", "name": "The Heirloom Collection", "occasion": "wedding", "status": "Published", "score": 98, "provisional": ["mobile", "performance"], "version": 1, "updated": "2026-12-18" },
+    { "id": "mithila-wedding-001", "name": "Mithila Wedding", "occasion": "wedding", "status": "Published", "score": 97, "provisional": ["mobile", "performance"], "version": 1, "updated": "2026-12-19" },
+    { "id": "royal-mirror-garden-wedding-001", "name": "Royal Mirror Garden", "occasion": "wedding", "status": "Published", "score": 91, "provisional": ["mobile", "performance"], "version": 1, "updated": "2026-12-19", "todo": "measure performance" },
+    { "id": "ivory-floral-wedding-001", "name": "Ivory Floral", "occasion": "wedding", "status": "Published", "score": 87, "below7": ["personalisation", "uniqueness"], "version": 1, "updated": "2026-12-19", "todo": "figure-free cover variant (v2)" },
+    { "id": "temple-dawn-wedding-001", "name": "Mandir Bagh", "occasion": "wedding", "status": "Published", "score": 83, "version": 1, "updated": "2026-12-19", "todo": "name contrast; demo names" },
+    { "id": "royal-burgundy-wedding-001", "name": "Royal Burgundy", "occasion": "wedding", "status": "Published", "score": 80, "version": 1, "updated": "2026-12-19", "todo": "flagship cover in burgundy and gold (v2)" },
+    { "id": "velvet-stage-wedding-001", "name": "Rangmanch", "occasion": "wedding", "status": "Published", "score": 80, "version": 1, "updated": "2026-12-19", "todo": "remove arch behind curtains; demo names" },
+    { "id": "midnight-lanterns-birthday-001", "name": "Midnight Lanterns", "occasion": "birthday", "status": "Published", "score": 71, "version": 1, "updated": "2026-12-19", "todo": "own opening + lantern art (v2)" },
+    { "id": "diya-aarti-puja-001", "name": "Diya Aarti", "occasion": "puja", "status": "Published", "score": 70, "version": 1, "updated": "2026-12-19", "todo": "own opening (v2)" },
+    { "id": "moon-cradle-baby-001", "name": "Moon Cradle", "occasion": "baby", "status": "Published", "score": 70, "version": 1, "updated": "2026-12-19", "todo": "own opening; subtitle clipping (v2)" },
+    { "id": "green-threshold-housewarming-001", "name": "Green Threshold", "occasion": "housewarming", "status": "Published", "score": 68, "version": 1, "updated": "2026-12-19", "todo": "own opening + architectural cover (v2)" },
+    { "id": "aangan-kolam-puja-001", "name": "Aangan", "occasion": "puja", "status": "Development", "score": 92, "provisional": ["composition", "mobile", "performance"], "version": 1, "updated": "2026-12-19", "batch": 1,
+      "concept": "Courtyard floor seen from above; one-line kolam draws itself, four diyas light", "palette": ["#7A2E1F", "#5E2214", "#F6EEDD", "#F0B743", "#D2453A", "#B9592F", "#F4E8D2"],
+      "assets": ["kolam-main.svg", "kolam-main.json", "kolam-lit.svg", "kolam-small.svg", "braid.svg", "diya-unlit.svg", "floor.webp"], "animation": "aangan opening (CSS): stroke draw, flour tip, bindu, clockwise diya lighting",
+      "sections": ["cover", "invite", "countdown", "events", "venue", "info", "rsvp", "closing"], "mobileTest": "not run (no browser)", "needs": "visual check at 360/390/430/desktop, trace, axe" }
+  ],
+  "engineChanges": [
+    { "file": "public/engine/envelope.js", "what": "Card line and label no longer say 'wedding' on non-wedding occasions; envelope.kicker overrides", "affects": ["diya-aarti-puja-001", "midnight-lanterns-birthday-001", "moon-cradle-baby-001", "green-threshold-housewarming-001"], "live": false },
+    { "file": "public/engine/openings/aangan.{js,css}", "what": "New opening type 'aangan'", "live": false },
+    { "file": "src/worker.ts", "what": "Preloads for the aangan opening", "live": false }
+  ],
+  "next": { "batch": 2, "occasion": "birthday", "direction": "Editorial, typographic birthday the studio can make fully itself, with its own opening (not an envelope)", "then": ["housewarming", "baby", "wedding", "existing-design v2s"] }
+}

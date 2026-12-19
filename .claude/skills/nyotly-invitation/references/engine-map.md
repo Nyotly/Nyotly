@@ -19,7 +19,7 @@ public/engine/templates/registry.js       ← import + add to `templates`
 | `singleName`, `slugWord`, `titleSuffix` | non-couple occasions (baby, birthday, puja) |
 | `catalogue` | `{ opening, palette, style, cover, summary, formats, features[], price }`; features must be true and visible in the design |
 | `theme` | `{ stylesheet, fonts (Google Fonts URL), palette {…} }` |
-| `opening` | `{ type: 'gatefold' \| 'door' \| 'flaps' \| 'glitter' \| 'envelope', …art paths, prompt }` |
+| `opening` | `{ type: 'gatefold' \| 'door' \| 'flaps' \| 'glitter' \| 'envelope' \| 'heirloom' \| 'aangan', …art paths, prompt }` |
 | `decor` | per-section arrays of `{ src, srcset?, cls, priority? }` image layers; positions and motion live in theme.css |
 | `schema` | sections and fields, normally imported from `public/engine/library/<occasion>.js` (`weddingSchema`, celebration) |
 | `demo` | the content shown at `/preview/<id>`, always Amit & Janaki for couples |
