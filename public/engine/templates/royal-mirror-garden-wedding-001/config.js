@@ -22,7 +22,7 @@ export const config = {
     summary: 'Break a gold lotus seal, swing open carved peacock doors and step into a pastel palace garden of lanterns, silk drapes and a reflecting pool.',
     formats: ['Invitation website'],
     features: ['Peacock gatefold opening', 'Lotus wax seal', 'Layered palace-garden scene', 'Invitation scroll', 'Scratch-to-reveal date', 'Live countdown', 'Meet the couple', 'Our story', 'Venue & directions', 'Photo gallery', 'Guest RSVP', 'Opening palace gate', 'Background music'],
-    price: 499
+    price: 999
   },
 
   theme: {

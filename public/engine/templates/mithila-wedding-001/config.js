@@ -22,7 +22,7 @@ export const config = {
     summary: 'Open painted Kohbar doors into a Madhubani wedding — fish, peacocks, lotus and bamboo, with Tilak to Kohbar and your family roots.',
     formats: ['Invitation website'],
     features: ['Kohbar door opening', 'Madhubani painted cover', 'Meet the couple', 'Our story', 'Roots: gotra, mool & village', 'Tilak to Kohbar timeline', 'Sacred fire section', 'Venue & directions', 'Photo gallery', 'Good to know', 'Guest RSVP with dietary needs', 'Live countdown', 'Background music'],
-    price: 499
+    price: 999
   },
 
   theme: {

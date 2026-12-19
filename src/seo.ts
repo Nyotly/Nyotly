@@ -77,7 +77,7 @@ const COMMON = (occ: string) => `<h3>Everything in one link</h3><p>Every NYOTLY 
 export const OCCASION_CONTENT: Record<string, { title: string; description: string; h1: string; body: string }> = {
   wedding: {
     title: 'Digital Wedding Invitation Website · Indian Designs with RSVP & Music · NYOTLY',
-    description: 'Create a digital wedding invitation website for your Indian wedding: Haldi to Reception on one link, RSVP, Google Maps, countdown and music. Free demo, ₹499 per invitation.',
+    description: 'Create a digital wedding invitation website for your Indian wedding: Haldi to Reception on one link, RSVP, Google Maps, countdown and music. Free demo, ₹999 per invitation.',
     h1: 'Digital Wedding Invitations',
     body: `<h2>A wedding invitation your guests can open, explore and reply to</h2>
 <p>A NYOTLY wedding invitation is an interactive website for your wedding. It opens with an animated envelope, carved temple doors or a stage curtain, then walks guests through your names, the wedding date and every function — Tilak, Haldi, Mehendi, Sangeet, Vivah, Reception or any ceremony your family follows.</p>
@@ -85,7 +85,7 @@ ${COMMON('wedding')}
 <h3>Made for Indian weddings</h3>
 <ul><li>Any number of functions, each with its own date, time, venue, dress code and countdown</li><li>Names in English, Hindi or any script, and blessings such as ॥ श्री गणेशाय नमः ॥</li><li>Family details, your story, ancestral village, gotra and mool if you wish to include them</li><li>Photo gallery, background music that plays only when a guest taps, and an RSVP that can ask about functions, food preferences and travel</li></ul>
 <h3>How it works</h3>
-<ol><li>Choose a design and press Buy — a guided builder asks for your names, dates, functions and venues, one step at a time.</li><li>Pay ₹499 once after your names and date, then fill in the rest and preview the real invitation as often as you like.</li><li>Share one link on WhatsApp, SMS or email. You can keep editing any time.</li></ol>`
+<ol><li>Choose a design and press Buy — a guided builder asks for your names, dates, functions and venues, one step at a time.</li><li>Pay ₹999 once after your names and date, then fill in the rest and preview the real invitation as often as you like.</li><li>Share one link on WhatsApp, SMS or email. You can keep editing any time.</li></ol>`
   },
   birthday: {
     title: 'Digital Birthday Invitation Website · Online Birthday Invitation Maker · NYOTLY',

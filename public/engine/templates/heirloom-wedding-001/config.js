@@ -23,7 +23,7 @@ export const config = {
     summary: 'Press a gold wax seal with your initials and unfold a sculptural ivory keepsake card painted with jasmine and sage, then step into a quiet, heirloom-style invitation.',
     formats: ['Invitation website'],
     features: ['Folded-paper 3D opening', 'Wax seal with your initials', 'Card that writes itself in', 'Falling jasmine florets', 'Live countdown', 'Meet the couple', 'Wedding celebrations', 'Venue & directions', 'Photo gallery', 'Guest RSVP', 'Background music'],
-    price: 499
+    price: 999
   },
 
   theme: {

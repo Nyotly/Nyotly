@@ -21,7 +21,7 @@ export const config = {
     summary: 'Break an ivory lotus wax seal and watch an embossed envelope unfold into a luxurious floral wedding invitation, with a scratch-to-reveal date.',
     formats: ['Invitation website'],
     features: ['Embossed envelope opening', 'Lotus wax seal', 'Scratch-to-reveal date', 'Live countdown', 'Gold-icon timeline', 'Meet the couple', 'Our story', 'Venue & directions', 'Photo gallery', 'Guest RSVP', 'Background music'],
-    price: 499
+    price: 999
   },
 
   theme: {

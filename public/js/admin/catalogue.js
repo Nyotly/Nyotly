@@ -211,13 +211,14 @@ function viewInvites(p) {
 }
 
 /* Prices — what customers pay for each design. Checkout reads this from the database at the moment of payment. */
-const STD_PRICE = 499;   // every design's built-in price; a blank box means "use the standard price"
+const STD_PRICE = 499, WEDDING_PRICE = 999;   // built-in prices (weddings ₹999, everything else ₹499); a blank box means "use the standard price"
+const stdOf = t => t.occasion === 'wedding' ? WEDDING_PRICE : STD_PRICE;
 function viewPrices(p) {
   const list = [...D.tpls].sort((a, b) => a.sort - b.sort);
-  const eff = t => t.price_inr ?? STD_PRICE;
+  const eff = t => t.price_inr ?? stdOf(t);
   const valid = v => Number.isInteger(v) && v >= 1 && v <= 100000;
   p.append($('h2', { class: 'ed-h2', text: 'Prices' }),
-    $('p', { class: 'ed-muted', text: `The price a customer pays for each design, in rupees, inclusive of taxes. Leave a box empty to use the standard ₹${STD_PRICE}. Payment always charges the price saved here at that moment; design pages show the new price within about 2 minutes. Orders already paid are never changed.` }));
+    $('p', { class: 'ed-muted', text: `The price a customer pays for each design, in rupees, inclusive of taxes. Leave a box empty to use the standard price: ₹${WEDDING_PRICE} for weddings, ₹${STD_PRICE} for everything else. Payment always charges the price saved here at that moment; design pages show the new price within about 2 minutes. Orders already paid are never changed.` }));
   const all = $('input', { type: 'number', min: '1', max: '100000', step: '1', inputmode: 'numeric', placeholder: String(STD_PRICE), 'aria-label': 'Price for every design', style: 'max-width:120px' });
   p.append($('article', { class: 'ed-item adm-row adm-line' },
     $('div', { class: 'adm-grow' }, $('b', { text: 'Set every design to one price' }), $('small', { class: 'ed-muted', text: 'Useful for an offer. You can still change single designs afterwards.' })),
@@ -225,20 +226,20 @@ function viewPrices(p) {
     $('button', { type: 'button', class: 'ed-btn', onclick: () => {
       const v = Number(all.value); if (!valid(v)) { toast('Enter a whole number of rupees between 1 and 100000.', true); return; }
       if (!confirm(`Set all ${list.length} designs to ₹${v}? New orders will be charged ₹${v}.`)) return;
-      act(() => write('templates?id=not.is.null', 'PATCH', { price_inr: v === STD_PRICE ? null : v }), `Every design is now ₹${v}`);
+      act(() => write('templates?id=not.is.null', 'PATCH', { price_inr: v }), `Every design is now ₹${v}`);
     } }, 'Apply to all'),
     $('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => {
-      if (!confirm(`Put every design back to the standard ₹${STD_PRICE}?`)) return;
-      act(() => write('templates?id=not.is.null', 'PATCH', { price_inr: null }), `Every design is back to ₹${STD_PRICE}`);
-    } }, `Reset all to ₹${STD_PRICE}`)));
+      if (!confirm(`Put every design back to the standard price (weddings ₹${WEDDING_PRICE}, everything else ₹${STD_PRICE})?`)) return;
+      act(() => write('templates?id=not.is.null', 'PATCH', { price_inr: null }), `Every design is back to its standard price`);
+    } }, 'Reset all to standard')));
   for (const t of list) {
-    const inp = $('input', { type: 'number', min: '1', max: '100000', step: '1', inputmode: 'numeric', placeholder: String(STD_PRICE), value: t.price_inr ?? '', 'aria-label': `Price for ${t.name}`, style: 'max-width:120px' });
+    const inp = $('input', { type: 'number', min: '1', max: '100000', step: '1', inputmode: 'numeric', placeholder: String(stdOf(t)), value: t.price_inr ?? '', 'aria-label': `Price for ${t.name}`, style: 'max-width:120px' });
     const save = () => {
       const raw = inp.value.trim(), v = raw === '' ? null : Number(raw);
       if (v !== null && !valid(v)) { toast('Enter a whole number of rupees between 1 and 100000, or leave it empty for the standard price.', true); return; }
-      const next = v === STD_PRICE ? null : v;
+      const next = v === stdOf(t) ? null : v;
       if (next === (t.price_inr ?? null)) { toast('No change.'); return; }
-      const shown = next ?? STD_PRICE;
+      const shown = next ?? stdOf(t);
       if (shown < 99 && !confirm(`₹${shown} is a very low price for “${t.name}”. Save it?`)) return;
       act(() => write(`templates?id=eq.${t.id}`, 'PATCH', { price_inr: next }), `${t.name} is now ₹${shown}`);
     };
@@ -248,7 +249,7 @@ function viewPrices(p) {
         $('small', { class: 'ed-muted', text: `${t.occasion} · ${t.status === 'published' ? 'on the website' : t.status} · now ₹${eff(t)}${t.price_inr == null ? ' (standard)' : ''}` })),
       $('span', { text: '₹' }), inp,
       $('button', { type: 'button', class: 'ed-btn', onclick: save }, 'Save'),
-      t.price_inr != null ? $('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => act(() => write(`templates?id=eq.${t.id}`, 'PATCH', { price_inr: null }), `${t.name} is back to ₹${STD_PRICE}`) }, 'Use standard') : null));
+      t.price_inr != null ? $('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => act(() => write(`templates?id=eq.${t.id}`, 'PATCH', { price_inr: null }), `${t.name} is back to ₹${stdOf(t)}`) }, 'Use standard') : null));
   }
 }
 

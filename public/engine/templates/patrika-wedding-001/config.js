@@ -25,7 +25,7 @@ export const config = {
     summary: 'Your wedding patrika as a little book bound in red Banarasi-style brocade: open the cover and turn its ivory pages, left and right, through every celebration.',
     formats: ['Invitation website'],
     features: ['Book you turn page by page', 'Brocade cover that opens', 'Kalash and kairi artwork', 'Countdown', 'Meet the couple', 'Wedding celebrations', 'Venue with Google Maps', 'Good to know', 'Guest RSVP', 'Background music'],
-    price: 499   // placeholder, same as the other weddings; the owner sets the real price (a site-wide override may apply)
+    price: 999   // weddings ₹999 (owner, 19 Dec 2026)
   },
 
   theme: {

@@ -688,7 +688,7 @@ async function invitationsPage(env: Env, req: Request, ctx: ExecutionContext): P
   const ds = liveDesigns(await getCatalogue(env, ctx));
   const page = await withPartials(env, req, await env.ASSETS.fetch(new Request(new URL('/invitations', req.url).toString(), { headers: req.headers })));
   const occs = [...new Set(ds.map(d => d.occasionLabel))];
-  const m = { title: 'Digital Invitation Designs for Weddings, Birthdays & Griha Pravesh · NYOTLY', description: `Browse ${ds.length} interactive invitation website designs for ${occs.join(', ').toLowerCase()}. Preview any design free; ₹${ds[0]?.price || 499} per invitation.`, canonical: `${SITE}/invitations` };
+  const m = { title: 'Digital Invitation Designs for Weddings, Birthdays & Griha Pravesh · NYOTLY', description: `Browse ${ds.length} interactive invitation website designs for ${occs.join(', ').toLowerCase()}. Preview any design free; ₹499 per invitation, weddings ₹999.`, canonical: `${SITE}/invitations` };
   const out = dedupeCanonical(metaRewriter(m)
     .on('#grid', { element(e) { e.setInnerContent(ds.map((d, i) => cardHTML(d, i)).join(''), { html: true }); } })
     .on('#count', { element(e) { e.setInnerContent(`${ds.length} live designs`); } })
