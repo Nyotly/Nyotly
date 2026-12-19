@@ -26,20 +26,25 @@ const svg = (tag, attrs) => { const el = document.createElementNS(NS, tag); for 
 function medallionSvg(m) {
   const s = m.viewBox, id = `kt-mask-${++uid}`;
   const root = svg('svg', { class: 'kt-med', viewBox: `0 0 ${s} ${s}`, 'aria-hidden': 'true', focusable: 'false' });
+  const all = m.threads.map(t => t.d).join('');
+  // One mask path per stroke of the needle (each subpath on its own): a dash pattern starts again at every subpath,
+  // so a single path with many subpaths can't be drawn one stroke after another. Each gets its own length and delay.
+  const parts = all.split(/(?=M)/).filter(Boolean);
   const defs = svg('defs', {}), mask = svg('mask', { id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: s, height: s });
-  const reveal = svg('path', { class: 'kt-reveal', d: m.threads.map(t => t.d).join('') });
-  mask.append(reveal); defs.append(mask);
-  const guide = svg('g', { class: 'kt-guide' });           // the pattern traced on the cloth first, the way it is done
+  const reveals = parts.map(d => svg('path', { class: 'kt-reveal', d }));
+  mask.append(...reveals); defs.append(mask);
+  const guide = svg('g', { class: 'kt-guide' });            // the pattern traced on the cloth first, the way it is done
   m.threads.forEach(t => guide.append(svg('path', { d: t.d })));
   const sewn = svg('g', { mask: `url(#${id})` });
   m.threads.forEach(t => sewn.append(svg('path', { class: 'kt-thread', d: t.d, stroke: t.colour })));
-  // the same line again in the drawn tree, unseen: a path inside a <mask> is never rendered, so browsers can report
-  // its length as 0; lengths and the needle's positions are measured on this twin instead
-  const track = svg('path', { class: 'kt-track', d: reveal.getAttribute('d'), fill: 'none', stroke: 'none' });
+  // the same strokes again in the drawn tree, unseen: lengths and the needle's positions are measured on these
+  // (a path inside a <mask> is never rendered, and some browsers won't measure it)
+  const tracks = svg('g', { class: 'kt-tracks', fill: 'none', stroke: 'none' });
+  const twins = parts.map(d => svg('path', { d })); tracks.append(...twins);
   const knots = svg('g', { class: 'kt-knots' });
   (m.knots || []).forEach(([x, y], i) => knots.append(svg('circle', { cx: x, cy: y, r: 4.4, style: `--i:${i}` })));
-  root.append(defs, guide, sewn, track, knots);
-  return { root, reveal, track };
+  root.append(defs, guide, sewn, tracks, knots);
+  return { root, reveals, twins };
 }
 
 /**
@@ -76,11 +81,18 @@ export function mountKantha(opts) {
 
     document.documentElement.classList.add('env-lock');
     document.body.append(overlay);
+    let lens = [], starts = [];
     if (md) {
-      len = md.track.getTotalLength();
+      lens = md.twins.map(t => { try { return t.getTotalLength(); } catch { return 0; } });
+      len = lens.reduce((a, b) => a + b, 0);
       if (!(len > 0)) overlay.classList.add('kt-fade');   // no length to draw along: the stitches fade in instead
-      md.reveal.style.strokeDasharray = `${len} ${len}`; md.reveal.style.strokeDashoffset = String(len);
-      overlay.style.setProperty('--stitch', `${stitchMs}ms`);
+      let at0 = 0;
+      md.reveals.forEach((r, i) => {
+        const l = lens[i] || 0; starts.push(at0);
+        r.style.strokeDasharray = `${l + 1} ${l + 1}`; r.style.strokeDashoffset = String(l + 1);
+        if (len > 0) r.style.transition = `stroke-dashoffset ${(l / len * stitchMs).toFixed(0)}ms linear ${(at0 / len * stitchMs).toFixed(0)}ms`;
+        at0 += l;
+      });
     }
     requestAnimationFrame(() => sew.focus({ preventScroll: true, focusVisible: false }));
 
@@ -101,7 +113,9 @@ export function mountKantha(opts) {
       const t0 = performance.now(); let ang = 0;
       const step = now => {
         const x = Math.min(1, (now - t0) / stitchMs), l = x * len;
-        const p = md.track.getPointAtLength(l), q = md.track.getPointAtLength(Math.min(len, l + 3));
+        let k = 0; while (k < lens.length - 1 && starts[k + 1] <= l) k++;
+        const tw = md.twins[k], u = Math.min(lens[k], l - starts[k]);
+        const p = tw.getPointAtLength(u), q = tw.getPointAtLength(Math.min(lens[k], u + 3));
         if (Math.hypot(q.x - p.x, q.y - p.y) > .5 && Math.hypot(q.x - p.x, q.y - p.y) < 6) ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
         needle.style.transform = `translate(${(box.left - sb.left + p.x * sc).toFixed(1)}px,${(box.top - sb.top + p.y * sc).toFixed(1)}px) rotate(${ang.toFixed(1)}deg)`;
         if (x < 1 && !closed) raf = requestAnimationFrame(step); else set('rest');
