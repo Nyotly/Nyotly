@@ -82,3 +82,53 @@ form?.addEventListener('submit', e => {
   if (u.origin !== location.origin || u.pathname !== '/manage' || !/^[A-Za-z0-9_-]{43}$/.test(t || '')) { msg.textContent = 'That doesn’t look like a NYOTLY private editing link.'; return; }
   input.value = ''; location.href = `/manage#t=${t}`;
 });
+
+/* ===== the writing desk ===== */
+const NS = 'http://www.w3.org/2000/svg';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* sky arc: the sun (or moon) sits where it really is right now; it rises from the horizon on arrival */
+(() => {
+  const box = $('hb-sky'); if (!box) return;
+  const now = new Date(), hr = now.getHours() + now.getMinutes() / 60, day = hr >= 6 && hr < 18;
+  const t = day ? (hr - 6) / 12 : ((hr + 6) % 24) / 12;           // 0 at rise, 1 at set
+  box.innerHTML = `<svg viewBox="0 0 300 90"><defs><radialGradient id="skg"><stop offset="0" stop-color="${day ? '#F7D27A' : '#E4C98E'}"/><stop offset="1" stop-color="${day ? '#F7D27A' : '#E4C98E'}" stop-opacity="0"/></radialGradient></defs>
+    <line class="sk-ground" x1="0" y1="80" x2="300" y2="80"/><path class="sk-arc" id="sk-arc" d="M20 80 A130 70 0 0 1 280 80"/>
+    <text class="sk-tick" x="20" y="89" text-anchor="middle">${day ? 'SUNRISE' : 'MOONRISE'}</text><text class="sk-tick" x="280" y="89" text-anchor="middle">${day ? 'SUNSET' : 'DAWN'}</text>
+    <g id="sk-b"><circle class="sk-glow" r="22" fill="url(#skg)"/>${day
+      ? '<circle class="sk-body" r="8" fill="#E9B44C"/>'
+      : '<path class="sk-body" d="M3 -8a8 8 0 1 0 5 13.5A7 7 0 0 1 3 -8z" fill="#C9A15A"/>'}</g></svg>`;
+  const arc = box.querySelector('#sk-arc'), b = box.querySelector('#sk-b'), L = arc.getTotalLength();
+  const at = f => { const p = arc.getPointAtLength(L * f); b.setAttribute('transform', `translate(${p.x} ${p.y})`); };
+  if (reduce) return at(t);
+  const t0 = performance.now(), D = 1800;
+  const step = n => { const k = Math.min(1, (n - t0) / D), e = 1 - Math.pow(1 - k, 3); at(t * e); if (k < 1) requestAnimationFrame(step); };
+  at(0); requestAnimationFrame(step);
+})();
+
+/* gilt frames tilt toward the finger / pointer */
+(() => {
+  const g = $('fav-grid'); if (!g || reduce) return;
+  g.addEventListener('pointermove', e => {
+    const a = e.target.closest('.hb-ph>a'); if (!a) return;
+    const r = a.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    a.style.setProperty('--ry', `${(x - .5) * 16}deg`); a.style.setProperty('--rx', `${(.5 - y) * 14}deg`);
+    a.style.setProperty('--gx', `${x * 100}%`); a.style.setProperty('--gy', `${y * 100}%`);
+  });
+  g.addEventListener('pointerout', e => { const a = e.target.closest('.hb-ph>a'); if (a && !a.contains(e.relatedTarget)) { a.style.removeProperty('--rx'); a.style.removeProperty('--ry'); } });
+})();
+
+/* postcards: each recently viewed design gets a postmark — 1 is the latest */
+function postmarks() {
+  const g = $('recent-grid'); if (!g) return;
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); } }), { threshold: .4 }) : null;
+  [...g.children].forEach((li, k) => {
+    const a = li.querySelector('a'); if (!a || a.querySelector('.hb-pm')) return;
+    li.style.setProperty('--k', k);
+    const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'hb-pm'); s.setAttribute('viewBox', '0 0 60 60'); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = `<circle cx="30" cy="30" r="22"/><circle cx="30" cy="30" r="17" style="fill:none"/><text x="30" y="22">VIEWED</text><text class="pm-n" x="30" y="40">${k + 1}</text><path d="M-6 50q8-5 16 0t16 0 16 0 16 0"/><path d="M-6 56q8-5 16 0t16 0 16 0 16 0"/>`;
+    a.append(s);
+    if (io) io.observe(li); else li.classList.add('is-in');
+  });
+}
+if ($('recent-grid')) { postmarks(); new MutationObserver(postmarks).observe($('recent-grid'), { childList: true }); }
