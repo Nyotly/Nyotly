@@ -299,6 +299,11 @@ function openingPreloads(templateId: string): string {
     imgs.push(...[o.back, o.front, o.milk, o.stove, o.tile].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
     imgs.push('<link rel="preload" as="style" href="/engine/openings/ubaal.css">');
   }
+  if (o.type === 'akshar') {   // the thali, the ring and the silk, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.thali, o.ring, o.silk].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/akshar.css">');
+  }
   if (o.type === 'safar') imgs.push('<link rel="preload" as="style" href="/engine/openings/safar.css">');   // the departure board is built in code; only its stylesheet
   if (c.layout === 'book') imgs.push('<link rel="preload" as="style" href="/engine/book.css">');   // book designs: the page structure
   const css = c.theme?.stylesheet ? `<link rel="preload" as="style" href="${c.theme.stylesheet}">` : '';
