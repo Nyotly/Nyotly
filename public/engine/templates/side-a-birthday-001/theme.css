@@ -47,7 +47,6 @@ body[data-theme="side-a-birthday-001"]{background:var(--cream)}
 /* ── the invitation: the back of the sleeve ── */
 [data-theme="side-a-birthday-001"] .invite-card{max-width:440px;padding:clamp(30px,8vw,44px) clamp(20px,6vw,34px);color:var(--ink);background:#FBF3E0;border-radius:4px;
   box-shadow:0 0 0 1px rgba(43,27,23,.12),0 20px 34px -24px rgba(60,30,10,.55);position:relative;overflow:hidden}
-[data-theme="side-a-birthday-001"] .invite-card::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--stripe)}
 [data-theme="side-a-birthday-001"] .invite-greeting{font-family:var(--ui-font);font-weight:600;font-size:1.05rem;color:var(--ink-soft)}
 [data-theme="side-a-birthday-001"] .invite-hosts{font-weight:800;color:var(--teal)}
 [data-theme="side-a-birthday-001"] .invite-names{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,10vw,3rem);line-height:1.05;color:var(--tang);text-shadow:2px 2px 0 var(--teal);text-align:center}
@@ -91,7 +90,7 @@ body[data-theme="side-a-birthday-001"]{background:var(--cream)}
 /* ── RSVP: press the record ── */
 [data-theme="side-a-birthday-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
 [data-theme="side-a-birthday-001"] .rsvp-seal{width:150px;height:150px;border-radius:50%;background:url(/engine/templates/side-a-birthday-001/assets/record.svg) center/100% no-repeat;box-shadow:0 16px 26px -14px rgba(0,0,0,.6)}
-[data-theme="side-a-birthday-001"] .rsvp-seal span{font-family:var(--ui-font);font-weight:800;font-size:.95rem;letter-spacing:.14em;color:var(--cream);background:none;padding:0}
+[data-theme="side-a-birthday-001"] .rsvp-seal span{font-family:var(--ui-font);font-weight:800;font-size:.82rem;letter-spacing:.06em;color:var(--cream);background:none;padding:0}
 [data-theme="side-a-birthday-001"] .rsvp-hint{font-family:var(--ui-font);font-weight:600;color:var(--ink-soft)}
 [data-theme="side-a-birthday-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FBF3E0;border-radius:8px;box-shadow:0 0 0 1px rgba(43,27,23,.12),0 18px 30px -20px rgba(60,30,10,.5)}
 [data-theme="side-a-birthday-001"] .rsvp-form :is(label,legend){color:var(--ink)}
@@ -103,7 +102,7 @@ body[data-theme="side-a-birthday-001"]{background:var(--cream)}
 [data-theme="side-a-birthday-001"] .btn-text{color:var(--teal)}
 
 /* ── the last part: the record still turning ── */
-[data-theme="side-a-birthday-001"] .sec-closing::after{content:"";display:block;width:min(46vw,190px);aspect-ratio:1;margin:28px auto 0;background:url(/engine/templates/side-a-birthday-001/assets/record.svg) center/contain no-repeat;animation:saSpin 3.6s linear infinite}
+[data-theme="side-a-birthday-001"] .closing-title::before{content:"";display:block;width:min(40vw,170px);aspect-ratio:1;margin:0 auto 22px;background:url(/engine/templates/side-a-birthday-001/assets/record.svg) center/contain no-repeat;animation:saSpin 3.6s linear infinite}
 @keyframes saSpin{to{transform:rotate(360deg)}}
 [data-theme="side-a-birthday-001"] .closing-title{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,11vw,3.4rem);line-height:1.05;color:var(--tang);text-shadow:3px 3px 0 var(--teal);text-wrap:balance}
 [data-theme="side-a-birthday-001"] .closing-msg{color:var(--ink-soft);max-width:30ch}
@@ -115,4 +114,4 @@ body[data-theme="side-a-birthday-001"] .music-ctl{background:var(--teal-d);color
 body[data-theme="side-a-birthday-001"] .music-btn{color:var(--cream)}
 body[data-theme="side-a-birthday-001"] .music-eq i{background:var(--must)}
 
-@media (prefers-reduced-motion:reduce){ [data-theme="side-a-birthday-001"] .sec-closing::after{animation:none} }
+@media (prefers-reduced-motion:reduce){ [data-theme="side-a-birthday-001"] .closing-title::before{animation:none} }
