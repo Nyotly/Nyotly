@@ -30,7 +30,7 @@ export function toast(msg) {
 }
 
 /* Site settings (fill in to enable): WhatsApp support number with country code, digits only */
-export const SITE = { whatsapp: '917070728989' };   // +91 70707 28989
+export const SITE = { whatsapp: '919307449339' };   // +91 93074 49339
 if (SITE.whatsapp) document.querySelectorAll('[data-wa]').forEach(a => {
   a.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hi NYOTLY, I have a question about invitations.')}`; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false;
 });

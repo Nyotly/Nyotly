@@ -177,7 +177,7 @@ export function llmsTxt(c: Catalogue): string {
 - After purchase: a published invitation link for guests and a private link for the owner to edit and see RSVP responses.
 - Name: NYOTLY comes from न्योता (nyota), the Hindi word for an invitation — a call to come and share in a celebration.
 - Founders: Amit Jha and Janaki Jha.
-- Support: support@nyotly.com · WhatsApp +91 70707 28989.
+- Support: support@nyotly.com · WhatsApp +91 93074 49339.
 - Social: Instagram https://www.instagram.com/nyotly/ · YouTube https://www.youtube.com/@Nyotlyofficial
 
 ## Designs
