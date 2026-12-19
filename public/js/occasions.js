@@ -3,6 +3,8 @@
 import { h, icon, observeReveal } from './site.js';
 import { namesPanel } from './names.js';
 import { designs as engineDesigns, productName } from '/engine/catalogue.js';
+import { lookCard } from './cards.js';
+import { ritual, lifeThread } from './rituals.js';
 
 const C = JSON.parse(document.getElementById('catalogue-data')?.textContent || 'null');
 const app = document.getElementById('occ-app');
@@ -76,9 +78,22 @@ function catCard(c) {
 }
 const chip = (o, cat) => h('a', { class: 'occ-chip', href: occUrl(o, cat) }, o.name);
 
+const POPULAR = ['haldi', 'mehendi', 'sangeet', 'first-birthday', 'griha-pravesh', 'satyanarayan-katha', 'godh-bharai', 'naamkaran'];
 function viewIndex() {
   sub.textContent = 'Find the perfect invitation for every special moment — from Indian traditions to celebrations around the world.';
-  app.replaceChildren(h('div', { class: 'cat-grid' }, topCats.map(catCard)));
+  const info = c => ({ occasions: countIn(c.slug), designs: designsFor({ occasions: [...new Set(catTree(c.slug).flatMap(s => inCat(s).map(o => o.slug)))] }).length });
+  const pop = POPULAR.map(s => occBy.get(s)).filter(Boolean);
+  app.replaceChildren(lifeThread(topCats, info),
+    pop.length ? h('section', { class: 'occ-block occ-pop' }, h('h2', { class: 'occ-h2', text: 'Families often look for' }), h('div', { class: 'rt-chips' }, pop.map(o => chip(o)))) : '',
+    h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: 'All occasion categories' }), h('div', { class: 'cat-grid cat-mini' }, topCats.map(catCard))));
+}
+
+/* designs as a sideways lookbook strip, so the section stays one screen tall */
+function designStrip(list, cat) {
+  if (!list.length) return designsBlock(list, `${cat.name} designs are on their way`, UPCOMING);
+  return h('div', { class: 'rt-strip-wrap' },
+    h('div', { class: `rt-strip${list.length < 3 ? ' is-few' : ''}` }, list.map((d, i) => lookCard(d, i))),
+    list.length < 3 ? h('p', { class: 'occ-note rt-few' }, `${list.length === 1 ? 'One live design' : `${list.length} live designs`} so far — new ones are being made. `, h('a', { href: '/invitations', text: 'See every design' }), ', each can be personalised for this occasion.') : '');
 }
 
 function viewCategory(cat) {
@@ -87,13 +102,29 @@ function viewCategory(cat) {
   sub.textContent = cat.description || '';
   const kids = childrenOf(cat.slug);
   const blocks = [];
-  if (cat.slug === 'wedding') blocks.push(namesPanel(liveDesigns.filter(d => d.occasion === 'wedding')), weddingFinder());
+  const r = !cat.parent ? ritual(cat.slug) : null;
+  if (r) blocks.push(r);
   const own = inCat(cat.slug).filter(o => o.kind !== 'umbrella');
-  if (own.length) blocks.push(h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: cat.slug === 'wedding' ? 'Wedding occasions & functions' : 'Occasions' }), h('div', { class: 'chips-wrap' }, own.map(o => chip(o, cat.slug)))));
+  if (own.length) blocks.push(h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: cat.slug === 'wedding' ? 'Wedding functions' : 'Occasions' }), h('div', { class: r ? 'rt-chips' : 'chips-wrap' }, own.map(o => chip(o, cat.slug)))));
   kids.forEach(k => blocks.push(h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2' }, h('a', { href: `/occasions/${k.slug}`, text: k.name })), h('div', { class: 'chips-wrap' }, inCat(k.slug).map(o => chip(o, k.slug))))));
   const ds = designsFor({ occasions: [...new Set(catTree(cat.slug).flatMap(s => inCat(s).map(o => o.slug)))] });
-  blocks.push(h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: 'Invitation designs' }), designsBlock(ds, `${cat.name} designs are on their way`, UPCOMING)));
+  blocks.push(h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: 'Invitation designs' }), r ? designStrip(ds, cat) : designsBlock(ds, `${cat.name} designs are on their way`, UPCOMING)));
+  if (cat.slug === 'wedding') {
+    const open = /[?&](t|f|lang|style)=/.test(location.search) || location.hash === '#wedding-finder';
+    blocks.push(namesPanel(liveDesigns.filter(d => d.occasion === 'wedding')),
+      h('details', { class: 'wf-fold', open }, h('summary', {}, h('b', { text: 'Cultural Wedding Finder' }), h('span', { text: 'Filter by tradition, language and function' })), weddingFinder()));
+  }
   app.replaceChildren(...blocks);
+  clampSeo();
+}
+
+/* long guide text below the page: show the start, open the rest on request (all of it stays in the page) */
+function clampSeo() {
+  const seo = document.querySelector('.occ-seo'); if (!seo || seo.scrollHeight < 640) return;
+  seo.classList.add('is-clamped');
+  const b = h('button', { type: 'button', class: 'btn btn-outline btn-sm occ-seo-more', 'aria-expanded': 'false' }, 'Read the full guide');
+  b.addEventListener('click', () => { seo.classList.remove('is-clamped'); b.remove(); });
+  seo.after(h('div', { class: 'wrap occ-seo-btn' }, b));
 }
 
 function viewOccasion(cat, o) {
