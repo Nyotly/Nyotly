@@ -6,7 +6,7 @@ Status as of 19 Dec 2026. This file is the persistent checklist for the Journal 
 
 | Route | What |
 |---|---|
-| `/blog` | Journal home: masthead, chapters, featured story, sections, practical guides shelf. Shows an "Opening soon" state until the first post is published. |
+| `/blog` | Journal home: masthead, chapters, featured story, sections, practical guides shelf. (Shows an "Opening soon" state when nothing is published.) |
 | `/blog/<slug>` | Article |
 | `/blog/category/<slug>` (`?page=n`) | Category, 20 per page |
 | `/blog/author/<slug>` | Author (ProfilePage) |
@@ -63,7 +63,7 @@ Migration `20261219000021_journal.sql` (applied). It adds:
 
 ## Launch articles
 
-30 drafts are in `scripts/journal/articles/`. They are loaded with:
+30 articles are in `scripts/journal/articles/`. **All 30 were published on 19 Dec 2026 on the owner's instruction, without a named reviewer**; the reviewer to-dos in each article's editor notes still apply. They are loaded with:
 
 ```
 node scripts/journal/seed.mjs > seed.sql   # then run the SQL against the project
