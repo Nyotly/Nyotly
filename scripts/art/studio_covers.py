@@ -10,7 +10,7 @@ T = os.path.join(repo, 'public', 'engine', 'templates')
 W, H = 800, 1000
 def read(p): return open(os.path.join(T, p), encoding='utf-8').read()
 def inner(svg):  # an SVG file's viewBox and its children, to nest it
-    vb = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    vb = re.search(r'viewBox=["\']([^"\']+)["\']', svg).group(1)
     body = svg[svg.index('>', svg.index('<svg')) + 1: svg.rindex('</svg>')]
     return vb, body
 def nest(svg, x, y, w, h, extra=''):
@@ -146,4 +146,18 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#wd)"/>{wood}<rect width="{W}
         + nest(read(P + 'sleeve.svg'), sx, sy, sz, sz) +
         f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'side-a-birthday.svg'), 'w').write(wrap(defs, body))
+# Barkat: the brass pot on a lit stove against the red-oxide tile wall, its milk boiled over, a toran above
+P = 'barkat-housewarming-001/assets/'
+defs = vign('#0E0603', .95) + tile_pattern('tl', read(P + 'tile.svg'), 70) + \
+       '<radialGradient id="warm" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#FFB870" stop-opacity=".28"/><stop offset="1" stop-color="#FFB870" stop-opacity="0"/></radialGradient>' + \
+       '<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B342F"/><stop offset=".2" stop-color="#2A2522"/><stop offset="1" stop-color="#120F0D"/></linearGradient>'
+tor = ''.join(nest(read(P + 'toran.svg'), x, 0, 100, 57.5) for x in range(0, W, 100))
+px, py, pw = 110, 430, 580; k = pw / 400
+body = (f'<rect width="{W}" height="{H}" fill="#1E0E08"/><rect width="{W}" height="{H}" fill="url(#tl)" opacity=".38"/>'
+        f'<rect width="{W}" height="{H}" fill="url(#warm)"/><rect y="{py + 300 * k}" width="{W}" height="{H}" fill="url(#slab)"/>'
+        + nest(read(P + 'stove.svg'), px - 30, py + 220 * k, pw + 60, 120 * (pw + 60) / 400)
+        + nest(read(P + 'flame.svg'), px, py + 226 * k, pw, 80 * k)
+        + nest(read(P + 'pot-whole.svg'), px, py - 24 * k, pw, 300 * k)
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>' + tor)
+open(os.path.join(out, 'barkat-housewarming.svg'), 'w').write(wrap(defs, body))
 print('ok')
