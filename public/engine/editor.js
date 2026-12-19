@@ -383,15 +383,17 @@ async function payNow(dlg, btn, msg, mobile = '') {
       prefill: mobile ? { contact: mobile.replace(/[\s-]/g, '') } : undefined,
       modal: { ondismiss: () => toast('Payment window closed. Nothing was charged — tap Publish to try again.') },
       handler: async (res) => {
-        toast('Confirming your payment… please keep this page open.');
+        // A neutral "confirming" screen first; the celebration plays only once the server has verified the payment.
+        const cel = await import('./builder/celebrate.js').then(m => m.open({ config: S.config, draft: S.draft, guestUrl: S.guestUrl, price: S.price })).catch(() => null);
+        if (!cel) toast('Confirming your payment… please keep this page open.');
         try {
           const v = await api('/checkout/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(res) });
           const j = await v.json().catch(() => ({}));
-          if (v.status === 202 && j.pending) { toast(j.error, 'bad'); return; }
+          if (v.status === 202 && j.pending) { cel?.close(); toast(j.error, 'bad'); return; }
           if (!v.ok || !j.ok) throw new Error(j.error || 'We could not confirm the payment yet. If money was taken, it will be matched automatically or refunded.');
-          if (j.published) { toast('Payment received — your invitation is now live for guests! 🎉', 'good'); paidDialog(j.orderRef); }
-          else toast('Practice payment successful (test mode). Nothing was charged and the invitation stays a private draft.', 'good');
-        } catch (e) { toast(e.message, 'bad'); }
+          if (j.published) { if (cel) cel.success({ orderRef: j.orderRef, receipt: j.receipt }); else { toast('Payment received — your invitation is now live for guests! 🎉', 'good'); paidDialog(j.orderRef); } }
+          else { cel?.close(); toast('Practice payment successful (test mode). Nothing was charged and the invitation stays a private draft.', 'good'); }
+        } catch (e) { cel?.close(); toast(e.message, 'bad'); }
       },
     });
     rz.on('payment.failed', (e) => toast(`The payment did not go through${e?.error?.description ? ` (${e.error.description})` : ''}. No money was taken — please try again.`, 'bad'));
