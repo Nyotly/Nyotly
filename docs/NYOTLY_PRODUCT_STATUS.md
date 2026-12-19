@@ -37,7 +37,7 @@ Statuses:
 | Razorpay | **Not implemented** | Mentioned only in the legal and pricing pages. No SDK, no keys, no order or webhook code, no payments table. Payment events are server-only by design in analytics. |
 | Admin dashboard (`/admin`) | Completed & verified | Login ID and password sign-in through the Worker. Roles, audit log, overview, catalogue tools, analytics (Traffic, Behaviour, Devices, Geography, Acquisition) and settings. **Two-step sign-in is currently off.** |
 | Analytics | Completed & verified | See §2 |
-| SEO | Completed & verified | Canonical host and paths, meta and OG tags, JSON-LD, sitemap (36 URLs), `robots.txt`, `llms.txt`, IndexNow key, guides at `/guides`. Search Console sitemap submission is owner-side; status UNKNOWN. |
+| SEO | Completed & verified | Canonical host and paths, meta and OG tags, JSON-LD, sitemap (36 URLs), `robots.txt`, `llms.txt`, IndexNow key, guides at `/guides`. Google Search Console: domain verified and sitemap submitted by the owner (Dec 2026). |
 | Legal pages | Completed & verified | Privacy, Terms, Refund, Delivery, Pricing, Contact, Help and About (all live 200) |
 | Mobile responsiveness | Completed & verified (manual) | Every page was checked at phone widths during development, including the 360–430 px no-overflow checks on new work. No automated visual regression tests. |
 | Inactive products (Digital Card, Video, Print) | Disabled (intentionally) | `products.status = 'inactive'`. Must not be reactivated or deleted without the owner. |

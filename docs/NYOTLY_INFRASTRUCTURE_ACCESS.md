@@ -123,5 +123,5 @@ The schema, RLS, storage and auth details are in `NYOTLY_TECHNICAL_HANDOVER.md` 
 | Email (SMTP) | **Not connected** | — | — | Auth config shows no SMTP host | Support address `support@nyotly.com` is used through `mailto:` links; its mailbox and provider are UNKNOWN |
 | First-party analytics | Connected and verified (database tables) | Yes | — | Yes | — |
 | Cloudflare Web Analytics | Unknown | — | — | The CSP allows it, but no beacon script was found in the homepage HTML | Dashboard setting UNKNOWN |
-| Google Search Console / Bing | Configured but not verified | — | — | — | Owner-operated. Sitemap at `https://nyotly.com/sitemap.xml` (36 URLs). |
+| Google Search Console / Bing | Google: domain verified via Cloudflare DNS, sitemap submitted (Dec 2026); Bing: optional | — | — | — | Owner-operated. Sitemap at `https://nyotly.com/sitemap.xml` (36 URLs). |
 | Metricool (social media) | An MCP connector is listed in this session | Not used | Not used | No | Unrelated to the codebase |
