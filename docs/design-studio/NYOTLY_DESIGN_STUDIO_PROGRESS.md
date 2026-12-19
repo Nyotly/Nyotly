@@ -106,3 +106,8 @@ New design `safar-birthday-001` with a new opening type `safar` (split-flap depa
 Why this idea: birthday had one design (an envelope); a typographic board the studio can build entirely in code, so the
 art is never the weak point, and it personalises the opening itself (the board spells the guest's host's name and age).
 Next: batch 3, housewarming.
+
+## 19 Dec, 10:41 UTC: new format asked for, book designs
+Amit wants a few book-style designs: guests swipe left and right through pages instead of scrolling down. Plan: batch 3
+(housewarming) is the first, with a shared book layout in the engine (swipe with a page-turn feel, arrows and taps,
+keyboard, reduced-motion fallback, RSVP working); batch 5 (wedding) is a second; more occasions follow.

@@ -289,10 +289,22 @@
     {
       "batch": 3,
       "occasion": "housewarming",
-      "direction": "Own opening, original art the studio can make itself; different from Green Threshold (door/threshold) and from Aangan's floor",
+      "format": "book",
+      "direction": "First book-format design: pages turned sideways; build the shared book layout with it"
+    },
+    {
+      "batch": 4,
+      "occasion": "baby",
+      "format": "scroll or book"
+    },
+    {
+      "batch": 5,
+      "occasion": "wedding",
+      "format": "book"
+    },
+    {
       "then": [
-        "baby",
-        "wedding",
+        "puja/birthday book versions",
         "existing-design v2s"
       ]
     }
@@ -308,5 +320,19 @@
       ],
       "undo": "revert c0969fa on main"
     }
-  ]
+  ],
+  "formats": {
+    "book": {
+      "asked": "Amit, 19 Dec 10:40 UTC: a few book-style designs; guests swipe left/right through pages instead of scrolling down",
+      "needs": [
+        "page-turn feel on mobile swipe",
+        "arrow and tap controls",
+        "keyboard (arrows, Home/End)",
+        "reduced motion: plain slide or fade",
+        "RSVP and every section still work",
+        "page count and position shown"
+      ],
+      "plan": "Several designs across occasions, not one. Build a shared book layout in the engine first (batch 3), then dress it per design."
+    }
+  }
 }
