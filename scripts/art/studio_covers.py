@@ -183,4 +183,27 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
         + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
+# Khidki: the tower at dusk with the lights on, the family's window glowing with its toran, the city and the trees below
+P = 'khidki-housewarming-001/assets/'
+LIT = 'aacbb.c.aabbb.a.a.aacabacbca.b.b.bcba.a'   # the same pattern as the opening
+defs = vign('#070B22', .7) + \
+       '<radialGradient id="ka" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#FFE2A4"/><stop offset="1" stop-color="#F6AE52"/></radialGradient>' + \
+       '<radialGradient id="kb" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#FFF1CC"/><stop offset="1" stop-color="#FFD27E"/></radialGradient>' + \
+       '<linearGradient id="kc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7EE"/><stop offset="1" stop-color="#DCE6DC"/></linearGradient>' + \
+       '<radialGradient id="kh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFC86E" stop-opacity=".8"/><stop offset="1" stop-color="#FFC86E" stop-opacity="0"/></radialGradient>'
+wins, k = '', 0
+for r in range(10):
+    for c in range(4):
+        if (c, r) == (2, 5): continue
+        t = LIT[k]; k += 1
+        if t in 'abc':
+            x, y = 101 + 54*c, 136 + 40*r
+            wins += f'<rect x="{x}" y="{y}" width="36" height="22" fill="url(#k{t})" opacity=".95"/><path d="M{x + 18} {y} V{y + 22} M{x} {y + 7} H{x + 36}" stroke="#3A3560" stroke-width="1.4"/>'
+mine = ('<ellipse cx="227" cy="347" rx="56" ry="48" fill="url(#kh)"/>' + nest(read(P + 'home.svg'), 209, 336, 36, 22)
+        + nest(read(P + 'toran.svg'), 197, 330, 60, 18) + nest(read(P + 'diya.svg'), 215, 352, 12, 11))
+body = ('<g transform="translate(400 500) scale(2) translate(-200 -310)">'
+        + nest(read(P + 'sky.svg'), 0, 0, 400, 600) + nest(read(P + 'city.svg'), 0, 300, 400, 300)
+        + nest(read(P + 'tower.svg'), 80, 80, 240, 480) + wins + mine + nest(read(P + 'trees.svg'), 0, 470, 400, 130) + '</g>'
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
+open(os.path.join(out, 'khidki-housewarming.svg'), 'w').write(wrap(defs, body))
 print('ok')

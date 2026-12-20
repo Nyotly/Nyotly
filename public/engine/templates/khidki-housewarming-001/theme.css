@@ -1,0 +1,112 @@
+/* Khidki (khidki-housewarming-001): a housewarming set in a city apartment tower at dusk, where the family's window
+   lights up last. Warm paper pages, a strip of evening skyline between the parts, indigo ink, marigold and rose, the
+   lit window with its toran on the cover and at the end. Type: DM Serif Display (titles) · Sora (text) · Tiro Devanagari Hindi. */
+[data-theme="khidki-housewarming-001"]{
+  --milk:#F7F2EC; --milk-2:#ECE6F2; --oxide:#26306A; --oxide-d:#141A42; --ochre:#F2A93B; --brass:#C98A2E; --leaf:#C2405A; --ink:#1E2452; --ink-soft:#545A84;
+  --display:"DM Serif Display","Tiro Devanagari Hindi",Georgia,serif; --serif:var(--display); --ui-font:"Sora","Noto Sans Devanagari",system-ui,sans-serif; --body-font:var(--ui-font);
+  --page-bg:var(--milk); --card-bg:#FFFDF9; --gold:var(--brass);
+  --tiles:url(/engine/templates/khidki-housewarming-001/assets/band.svg) 0 100%/auto 100% repeat-x;
+}
+body[data-theme="khidki-housewarming-001"]{background:var(--milk)}
+[data-theme="khidki-housewarming-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1rem;line-height:1.65;background:radial-gradient(120% 40% at 50% 0,rgba(242,169,59,.08),transparent 70%),var(--milk)}
+[data-theme="khidki-housewarming-001"] .demo-badge{background:var(--oxide-d);color:var(--milk);font-family:var(--ui-font);font-weight:600}
+[data-theme="khidki-housewarming-001"] .inv a:not([class]){color:var(--oxide)}
+[data-theme="khidki-housewarming-001"] :is(.cover-arch,.orn){display:none}
+[data-theme="khidki-housewarming-001"] [lang="hi"]{font-family:var(--display)}
+
+/* ── a band of tiles above each part ── */
+[data-theme="khidki-housewarming-001"] .sec{max-width:640px;margin:0 auto;position:relative}
+[data-theme="khidki-housewarming-001"] .sec:not(.sec-cover){padding-top:clamp(58px,12vw,86px)}
+[data-theme="khidki-housewarming-001"] .sec:not(.sec-cover)::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(240px,64vw);height:34px;background:url(/engine/templates/khidki-housewarming-001/assets/band.svg) center bottom/contain no-repeat;border-bottom:2px solid var(--ochre)}
+[data-theme="khidki-housewarming-001"] .eyebrow{margin:0 0 8px;font-family:var(--ui-font);font-size:.72rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--oxide)}
+[data-theme="khidki-housewarming-001"] .sec-title{font-family:var(--display);font-weight:400;font-size:clamp(2rem,8.4vw,2.9rem);line-height:1.15;color:var(--ink);text-wrap:balance}
+[data-theme="khidki-housewarming-001"] h3{font-family:var(--display);font-weight:400;color:var(--ink)}
+[data-theme="khidki-housewarming-001"] .sec-head::after{content:"";display:block;width:46px;height:2px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--brass),transparent)}
+
+/* ── the cover: a toran across the top, the brass pot with its milk running over, the family name ── */
+[data-theme="khidki-housewarming-001"] .sec-cover{background:none;position:relative}
+[data-theme="khidki-housewarming-001"] .sec-cover::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:url(/engine/templates/khidki-housewarming-001/assets/toran.svg) 0 0/90px 27px repeat-x;pointer-events:none}
+[data-theme="khidki-housewarming-001"] .sec-cover .cover-inner{max-width:520px;padding-left:clamp(18px,6vw,36px);padding-right:clamp(18px,6vw,36px)}
+[data-theme="khidki-housewarming-001"] .cover-content{gap:6px}
+[data-theme="khidki-housewarming-001"] .cover-content::before{content:"";order:-1;display:block;width:min(50vw,220px);aspect-ratio:1;margin:30px auto 12px;background:url(/engine/templates/khidki-housewarming-001/assets/window.svg) center/contain no-repeat;filter:drop-shadow(0 16px 18px rgba(20,26,66,.3))}
+[data-theme="khidki-housewarming-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.76rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--oxide)}
+[data-theme="khidki-housewarming-001"] .cover-names{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,13vw,4.6rem);line-height:1.08;color:var(--oxide);text-wrap:balance;text-align:center;overflow-wrap:normal}
+[data-theme="khidki-housewarming-001"] .cover-sub{margin:4px 0 0;font-family:var(--display);font-style:normal;font-size:clamp(1.2rem,5vw,1.5rem);color:var(--brass)}
+[data-theme="khidki-housewarming-001"] .cover-sub::after{content:"";display:block;width:min(200px,56vw);height:28px;margin:16px auto 6px;background:url(/engine/templates/khidki-housewarming-001/assets/band.svg) center bottom/contain no-repeat;border-bottom:2px solid var(--ochre)}
+[data-theme="khidki-housewarming-001"] .cover-msg{margin:4px auto;max-width:30ch;font-size:1rem;line-height:1.6;color:var(--ink-soft)}
+[data-theme="khidki-housewarming-001"] .cover-date{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(1.35rem,5.8vw,1.75rem);line-height:1.2;color:var(--ink)}
+[data-theme="khidki-housewarming-001"] :is(.cover-time,.cover-city){font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+[data-theme="khidki-housewarming-001"] .sec-cover .cal-links{color:var(--oxide)}
+[data-theme="khidki-housewarming-001"] .sec-cover .cal-links :is(a,button){color:inherit}
+[data-theme="khidki-housewarming-001"] .scroll-cue{color:var(--oxide)}
+
+/* ── the invitation: a milk-white card with a tile border at the top ── */
+[data-theme="khidki-housewarming-001"] .invite-card{max-width:440px;padding:clamp(38px,9vw,52px) clamp(20px,6vw,34px) clamp(28px,7vw,40px);color:var(--ink);background:#FFFDF9;border-radius:6px;
+  box-shadow:0 0 0 1px rgba(38,48,106,.18),0 20px 34px -24px rgba(20,26,66,.5);position:relative;overflow:hidden}
+[data-theme="khidki-housewarming-001"] .invite-card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--oxide),#5A4D86 35%,var(--leaf) 70%,var(--ochre))}
+[data-theme="khidki-housewarming-001"] .invite-blessing{font-family:var(--display);color:var(--oxide)}
+[data-theme="khidki-housewarming-001"] .invite-greeting{font-family:var(--ui-font);font-weight:600;font-size:1.05rem;color:var(--ink-soft)}
+[data-theme="khidki-housewarming-001"] .invite-hosts{font-weight:800;color:var(--oxide)}
+[data-theme="khidki-housewarming-001"] .invite-names{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,10vw,3rem);line-height:1.1;color:var(--oxide);text-align:center}
+[data-theme="khidki-housewarming-001"] .invite-msg{font-size:.98rem;color:var(--ink-soft)}
+
+/* ── the countdown as red-oxide tiles ── */
+[data-theme="khidki-housewarming-001"] .cd-grid{gap:clamp(6px,2vw,12px)}
+[data-theme="khidki-housewarming-001"] .cd-cell{padding:14px 4px 10px;background:var(--oxide);border-radius:4px;box-shadow:inset 0 0 0 3px var(--ochre),inset 0 0 0 5px var(--oxide),inset 0 0 0 6px rgba(247,242,236,.6),0 10px 18px -14px rgba(14,18,48,.7)}
+[data-theme="khidki-housewarming-001"] .cd-cell b{font-family:var(--display);font-weight:400;font-variant-numeric:tabular-nums;font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.1;color:var(--milk)}
+[data-theme="khidki-housewarming-001"] .cd-cell span{margin-top:4px;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#FFD9A0}
+[data-theme="khidki-housewarming-001"] .cd-done{font-family:var(--display);font-size:1.6rem;color:var(--oxide)}
+
+[data-theme="khidki-housewarming-001"] :is(.evs,.vn-card,.info-item){background:#FFFDF9;box-shadow:0 0 0 1px rgba(38,48,106,.14),0 16px 26px -20px rgba(20,26,66,.45);border-radius:6px}
+[data-theme="khidki-housewarming-001"] .evs{--tone:var(--oxide);--tone-ink:var(--ink);--tone-soft:rgba(38,48,106,.06);color:var(--ink);position:relative;overflow:hidden}
+[data-theme="khidki-housewarming-001"] .evs::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--oxide),#5A4D86 35%,var(--leaf) 70%,var(--ochre))}
+[data-theme="khidki-housewarming-001"] .evs-body{padding:30px 20px 20px}
+[data-theme="khidki-housewarming-001"] .evs-when{color:var(--oxide);letter-spacing:.2em}
+[data-theme="khidki-housewarming-001"] .evs-name{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,7.4vw,2.2rem);color:var(--ink)}
+[data-theme="khidki-housewarming-001"] .evs-time{color:var(--oxide);font-weight:800}
+[data-theme="khidki-housewarming-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
+[data-theme="khidki-housewarming-001"] .evs-dress{background:rgba(242,169,59,.2);color:var(--ink)}
+[data-theme="khidki-housewarming-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--oxide)}
+[data-theme="khidki-housewarming-001"] .evs-list{gap:16px}
+
+[data-theme="khidki-housewarming-001"] .vn-map-box{border-radius:6px;box-shadow:0 0 0 1px rgba(38,48,106,.18)}
+[data-theme="khidki-housewarming-001"] .vn-label{font-size:.68rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--oxide)}
+[data-theme="khidki-housewarming-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-weight:400;font-size:1.6rem;color:var(--ink)}
+[data-theme="khidki-housewarming-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
+[data-theme="khidki-housewarming-001"] .vn-tab{background:rgba(38,48,106,.08);color:var(--oxide)}
+[data-theme="khidki-housewarming-001"] .vn-tab[aria-selected="true"]{background:var(--oxide);color:var(--milk)}
+
+[data-theme="khidki-housewarming-001"] .info-intro{color:var(--ink-soft)}
+[data-theme="khidki-housewarming-001"] .info-item{padding:20px 12px 16px}
+[data-theme="khidki-housewarming-001"] .info-ico{color:var(--oxide);box-shadow:inset 0 0 0 2px rgba(201,138,46,.7)}
+[data-theme="khidki-housewarming-001"] .info-item b{font-family:var(--ui-font);font-weight:800;font-size:.98rem;color:var(--ink)}
+[data-theme="khidki-housewarming-001"] .info-item>span:not(.info-ico){font-size:.92rem;line-height:1.5;color:var(--ink-soft)}
+
+[data-theme="khidki-housewarming-001"] .btn{background:var(--oxide);color:var(--milk);font-family:var(--ui-font);font-weight:800;letter-spacing:.03em;box-shadow:0 4px 0 var(--oxide-d),0 12px 20px -14px rgba(14,18,48,.8)}
+[data-theme="khidki-housewarming-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
+
+/* ── RSVP: a brass seal with the pot on it ── */
+[data-theme="khidki-housewarming-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
+[data-theme="khidki-housewarming-001"] .rsvp-seal{width:150px;height:150px;border-radius:50%;background:url(/engine/templates/khidki-housewarming-001/assets/window.svg) center/100% no-repeat;box-shadow:inset 0 0 0 6px rgba(255,240,200,.35),0 16px 26px -14px rgba(14,18,48,.6)}
+[data-theme="khidki-housewarming-001"] .rsvp-seal span{align-self:end;margin-bottom:-8px;font-family:var(--display);font-weight:400;font-size:.95rem;color:#FFF4E2;background:var(--leaf);padding:4px 12px;border-radius:999px;box-shadow:0 6px 12px -6px rgba(14,18,48,.6)}
+[data-theme="khidki-housewarming-001"] .rsvp-hint{font-family:var(--ui-font);font-weight:600;color:var(--ink-soft)}
+[data-theme="khidki-housewarming-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FFFDF9;border-radius:8px;box-shadow:0 0 0 1px rgba(38,48,106,.15),0 18px 30px -20px rgba(20,26,66,.45)}
+[data-theme="khidki-housewarming-001"] .rsvp-form :is(label,legend){color:var(--ink)}
+[data-theme="khidki-housewarming-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(30,36,82,.25)}
+[data-theme="khidki-housewarming-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--oxide);outline-offset:1px}
+[data-theme="khidki-housewarming-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(30,36,82,.18);color:var(--ink)}
+[data-theme="khidki-housewarming-001"] .opt input{accent-color:var(--oxide)}
+[data-theme="khidki-housewarming-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-weight:400;font-size:1.9rem;color:var(--oxide)}
+[data-theme="khidki-housewarming-001"] .btn-text{color:var(--oxide)}
+
+/* ── the last part: the pot again, still overflowing ── */
+[data-theme="khidki-housewarming-001"] .closing-title::before{content:"";display:block;width:min(44vw,190px);aspect-ratio:1;margin:0 auto 20px;background:url(/engine/templates/khidki-housewarming-001/assets/window.svg) center/contain no-repeat}
+[data-theme="khidki-housewarming-001"] .closing-title{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,9.6vw,3rem);line-height:1.12;color:var(--oxide);text-wrap:balance}
+[data-theme="khidki-housewarming-001"] .closing-msg{color:var(--ink-soft);max-width:32ch}
+[data-theme="khidki-housewarming-001"] .closing-sig{font-family:var(--display);font-size:1.5rem;color:var(--ink)}
+[data-theme="khidki-housewarming-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
+[data-theme="khidki-housewarming-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
+
+body[data-theme="khidki-housewarming-001"] .music-ctl{background:var(--oxide-d);color:var(--milk);box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
+body[data-theme="khidki-housewarming-001"] .music-btn{color:var(--milk)}
+body[data-theme="khidki-housewarming-001"] .music-eq i{background:var(--ochre)}
