@@ -15,98 +15,108 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/festive.css">
+<link rel="stylesheet" href="/festive2.css">
 <script src="/js/track.js" defer></script>
 </head>
 <body data-page="christmas">
 <site-header></site-header>
-<main id="main" class="fl fl-xmas">
-<section class="xm-hero" aria-labelledby="xm-h1">
-  <canvas class="xm-snow" aria-hidden="true"></canvas>
-  <div class="wrap xm-hero-in">
-    <div class="xm-copy">
-      <p class="fl-kick">The Christmas collection · 2026</p>
-      <h1 class="fl-h1" id="xm-h1">Christmas invitations that <em>open like a gift</em></h1>
-      <p class="fl-lead">For Christmas Eve dinner, lunch on the day or carols by the tree. Each design begins with a small ritual of its own.</p>
-      <div class="fl-cta"><a class="btn btn-gold" href="#designs">Open the advent doors</a><a class="btn xm-ghost" href="/preview/enchanted-christmas-001">Watch a demo</a></div>
+<main id="main" class="f2 f2-xmas">
+
+<!-- 1 · a snow globe on a winter night: shake it -->
+<section class="xm2-hero" aria-labelledby="xm-h1">
+  <div class="xm2-lights" aria-hidden="true"></div>
+  <canvas class="xm2-snow" aria-hidden="true"></canvas>
+  <div class="wrap xm2-hero-in">
+    <div class="xm2-hero-t">
+      <p class="f2-kick">Christmas · 24, 25 &amp; 26 December</p>
+      <h1 class="f2-h1" id="xm-h1">Christmas invitations that <em>open like a gift</em></h1>
+      <p class="f2-lead">For Christmas Eve dinner, lunch on the day or carols by the tree. Each design begins with a small ritual of its own.</p>
+      <div class="f2-cta"><a class="btn btn-gold" href="#designs">See the 3 designs</a><a class="btn f2-ghost" href="/preview/enchanted-christmas-001">Watch a demo</a></div>
     </div>
-    <div class="xm-window" aria-hidden="true">
-      <div class="xm-room"><img class="xm-tree" src="/engine/templates/enchanted-christmas-001/assets/tree.svg" alt="" width="400" height="640" fetchpriority="high"></div>
-      <div class="xm-frost"></div>
-      <div class="xm-sill"></div>
-      <img class="xm-wreath" src="/engine/templates/manor-christmas-001/assets/wreath.svg" alt="" width="400" height="400">
+    <div class="xm2-globe-wrap">
+      <button type="button" class="xm2-globe" aria-label="Shake the snow globe">
+        <img src="/img/festive/xmas-globe.svg" alt="" width="320" height="390">
+        <canvas class="xm2-inner" aria-hidden="true"></canvas>
+      </button>
+      <p class="f2-hint" aria-hidden="true">Tap the globe to shake it</p>
     </div>
   </div>
 </section>
-<section class="xm-advent" id="designs" aria-labelledby="xm-designs">
+
+<!-- 2 · the designs, as on every occasion page -->
+<section class="f2-designs" id="designs" aria-labelledby="xm-designs">
   <div class="wrap">
-    <p class="fl-kick">Three doors · three Christmases</p>
-    <h2 class="fl-h2" id="xm-designs">Open a door to meet a design</h2>
-    <p class="fl-sub">Each one is original artwork with its own opening, colours and type. Tap a door, then tap the phone for the full demo.</p>
-    <div class="xm-cal fl-grid">
-      <article class="fl-card xm-day xd-green" data-id="enchanted-christmas-001" style="--k:0">
-        <div class="xm-frame">
-          <a class="fl-ph" href="/preview/enchanted-christmas-001" aria-label="Watch the demo of The Enchanted Christmas"><img src="/img/designs/enchanted-christmas-001-phone-400.webp" alt="" width="400" height="866" loading="lazy" decoding="async"></a>
-          <button type="button" class="xm-door" aria-expanded="false" aria-label="Open door 24: The Enchanted Christmas"><span class="xm-door-in"><span class="xm-num">24</span><span class="xm-dayname">Christmas Eve</span><span class="xm-knob" aria-hidden="true"></span></span></button>
-        </div>
-        <div class="xm-text">
-          <h3>The Enchanted Christmas</h3>
-          <p class="fl-open">Light the tree</p>
-          <p class="fl-sum">Light the tree to open: an evergreen dressed in champagne-gold ornaments under soft snow, in ivory and deep green.</p>
-          <p class="fl-price"><b>₹499</b> <small>per invitation</small></p>
-          <div class="fl-acts"><a class="btn btn-wine" href="/build#new=enchanted-christmas-001">Buy</a><a class="btn btn-outline" href="/preview/enchanted-christmas-001">Preview</a><a class="btn btn-text" href="/invitations/enchanted-christmas-001">Details</a></div>
-        </div>
-      </article>
-      <article class="fl-card xm-day xd-red" data-id="manor-christmas-001" style="--k:1">
-        <div class="xm-frame">
-          <a class="fl-ph" href="/preview/manor-christmas-001" aria-label="Watch the demo of Christmas at the Manor"><img src="/img/designs/manor-christmas-001-phone-400.webp" alt="" width="400" height="866" loading="lazy" decoding="async"></a>
-          <button type="button" class="xm-door" aria-expanded="false" aria-label="Open door 25: Christmas at the Manor"><span class="xm-door-in"><span class="xm-num">25</span><span class="xm-dayname">Christmas Day</span><span class="xm-knob" aria-hidden="true"></span></span></button>
-        </div>
-        <div class="xm-text">
-          <h3>Christmas at the Manor</h3>
-          <p class="fl-open">Untie the ribbon</p>
-          <p class="fl-sum">Untie the green satin ribbon on a burgundy gift to open: a lit country manor, a holly wreath and old-world stationery.</p>
-          <p class="fl-price"><b>₹499</b> <small>per invitation</small></p>
-          <div class="fl-acts"><a class="btn btn-wine" href="/build#new=manor-christmas-001">Buy</a><a class="btn btn-outline" href="/preview/manor-christmas-001">Preview</a><a class="btn btn-text" href="/invitations/manor-christmas-001">Details</a></div>
-        </div>
-      </article>
-      <article class="fl-card xm-day xd-gold" data-id="soiree-christmas-001" style="--k:2">
-        <div class="xm-frame">
-          <a class="fl-ph" href="/preview/soiree-christmas-001" aria-label="Watch the demo of The Golden Christmas Soirée"><img src="/img/designs/soiree-christmas-001-phone-400.webp" alt="" width="400" height="866" loading="lazy" decoding="async"></a>
-          <button type="button" class="xm-door" aria-expanded="false" aria-label="Open door 26: The Golden Christmas Soirée"><span class="xm-door-in"><span class="xm-num">26</span><span class="xm-dayname">Boxing Day</span><span class="xm-knob" aria-hidden="true"></span></span></button>
-        </div>
-        <div class="xm-text">
-          <h3>The Golden Christmas Soirée</h3>
-          <p class="fl-open">Tap the bauble</p>
-          <p class="fl-sum">Tap the emerald bauble and fall into its gold: a contemporary Christmas party in deep emerald and champagne.</p>
-          <p class="fl-price"><b>₹499</b> <small>per invitation</small></p>
-          <div class="fl-acts"><a class="btn btn-wine" href="/build#new=soiree-christmas-001">Buy</a><a class="btn btn-outline" href="/preview/soiree-christmas-001">Preview</a><a class="btn btn-text" href="/invitations/soiree-christmas-001">Details</a></div>
-        </div>
-      </article>
-    </div>
-    <p class="fl-none" hidden>These designs are being prepared. Please look again soon, or <a href="/invitations">browse all designs</a>.</p>
+    <p class="f2-kick">Three designs · three rituals</p>
+    <h2 class="f2-h2" id="xm-designs">Pick how your Christmas <em>opens</em></h2>
+    <p class="f2-sub">Light the tree, untie the ribbon or tap a golden bauble. Open any demo free.</p>
+    <div class="rt-strip-wrap"><div class="rt-strip is-few f2-strip" data-ids="enchanted-christmas-001,manor-christmas-001,soiree-christmas-001">
+      <noscript><p><a href="/invitations/enchanted-christmas-001">The Enchanted Christmas</a> · <a href="/invitations/manor-christmas-001">Christmas at the Manor</a> · <a href="/invitations/soiree-christmas-001">The Golden Christmas Soirée</a></p></noscript>
+    </div></div>
   </div>
 </section>
-<section class="xm-how" aria-labelledby="xm-how">
+
+<!-- 3 · play: decorate the tree -->
+<section class="xm2-play" aria-labelledby="xm-play">
+  <div class="wrap xm2-play-in">
+    <div class="xm2-play-t">
+      <p class="f2-kick">While the cake bakes</p>
+      <h2 class="f2-h2" id="xm-play">Decorate <em>the tree</em></h2>
+      <p class="f2-sub">Tap a bauble to hang it. Hang all eight and the star lights up.</p>
+      <div class="xm2-tray" role="group" aria-label="Baubles">
+        <button type="button" class="xm2-b" style="--c:#C8303C" aria-label="Hang a red bauble"></button>
+        <button type="button" class="xm2-b" style="--c:#D9B15C" aria-label="Hang a gold bauble"></button>
+        <button type="button" class="xm2-b" style="--c:#2F6B57" aria-label="Hang a green bauble"></button>
+        <button type="button" class="xm2-b" style="--c:#E9A3B0" aria-label="Hang a pink bauble"></button>
+      </div>
+      <p class="xm2-count" aria-live="polite"><b>0</b> of 8 hung</p>
+    </div>
+    <div class="xm2-tree" aria-hidden="true">
+      <svg viewBox="0 0 240 300"><path class="t" d="M120 30L70 112h22L46 190h26L24 270h192l-48-80h26l-46-78h22z"/><rect x="110" y="270" width="20" height="22" class="trunk"/>
+      <path class="garland" d="M90 104q30 16 60 0M66 178q54 20 108 0M44 258q76 20 152 0"/>
+      <path class="star" d="M120 6l6.5 13.2 14.5 2.1-10.5 10.2 2.5 14.5L120 39l-13 6.8 2.5-14.5L99 21.3l14.5-2.1z"/></svg>
+      <div class="xm2-slots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · how it works: three gift tags on a twine -->
+<section class="xm2-tags" aria-labelledby="xm-how">
   <div class="wrap">
-    <h2 class="fl-h2" id="xm-how">From door to doorstep</h2>
-    <ol class="xm-tags">
-      <li class="xm-string" aria-hidden="true"></li>
-      <li class="xm-tag" style="--k:0"><span class="xm-tag-n">1</span><b>Open a door</b><span>Watch the full demo of each design for free, then press Buy.</span></li>
-      <li class="xm-tag" style="--k:1"><span class="xm-tag-n">2</span><b>Fill in the evening</b><span>A short builder asks for the gathering, the hosts, the date and the venue. Pay once, edit any time.</span></li>
-      <li class="xm-tag" style="--k:2"><span class="xm-tag-n">3</span><b>Send it on WhatsApp</b><span>Guests open it on their phones and reply; you see every answer and the headcount.</span></li>
+    <p class="f2-kick">How it works</p>
+    <h2 class="f2-h2" id="xm-how">Three tags, <em>one link</em></h2>
+    <ol class="xm2-twine">
+      <li style="--k:0"><span class="tag"><i>1</i><b>Open a demo</b><span>See each design in full, free, then press Buy.</span></span></li>
+      <li style="--k:1"><span class="tag"><i>2</i><b>Fill in the evening</b><span>Hosts, date and venue. Pay once, edit any time.</span></span></li>
+      <li style="--k:2"><span class="tag"><i>3</i><b>Send it on WhatsApp</b><span>Guests open it on their phones and reply; you see the headcount.</span></span></li>
     </ol>
   </div>
 </section>
-<section class="fl-turn" aria-label="New Year’s Eve collection">
-  <div class="wrap"><a class="fl-other fl-other-nye" href="/new-years-eve"><img src="/img/occasions/new-years-eve-300.webp" alt="" width="96" height="96" loading="lazy"><span><small>After Christmas, the countdown</small><b>New Year’s Eve invitations →</b><span>A gold clock, a chandelier or fireworks over the city.</span></span></a></div>
+
+<!-- 5 · the finale: unwrap the gift -->
+<section class="xm2-final" aria-labelledby="xm-final">
+  <div class="wrap xm2-final-in">
+    <button type="button" class="xm2-gift" aria-label="Pull the ribbon to unwrap the gift">
+      <span class="lid"></span><span class="box"></span><span class="rib-v"></span><span class="bow"><i></i><i></i></span>
+      <span class="spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+    <div class="xm2-reveal">
+      <h2 class="xm2-merry" id="xm-final">Merry Christmas</h2>
+      <p class="f2-sub">Make the invitation everyone opens first this season.</p>
+      <div class="f2-cta"><a class="btn btn-wine" href="/build#new=enchanted-christmas-001">Create your invitation</a><a class="btn btn-outline" href="#designs">Compare designs</a></div>
+      <p class="f2-price-note"><b>₹499</b> per invitation · demos are free</p>
+    </div>
+  </div>
+</section>
+
+<section class="f2-turn" aria-label="New Year’s Eve collection">
+  <div class="wrap"><a class="f2-ticket f2-ticket-nye" href="/new-years-eve"><img src="/img/occasions/new-years-eve-300.webp" alt="" width="88" height="88" loading="lazy"><span><small>A week later · the countdown</small><b>New Year’s Eve invitations →</b><span>A gold clock, a chandelier or fireworks over the city.</span></span></a></div>
 </section>
 </main>
 <site-footer></site-footer>
 <site-bottom-nav></site-bottom-nav>
 <script type="module" src="/js/site.js"></script>
-<script type="module" src="/js/festive.js"></script>
+<script type="module" src="/js/festive2.js"></script>
 </body>
 </html>

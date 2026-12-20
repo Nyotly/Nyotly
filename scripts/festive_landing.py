@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# NOTE (20 Dec 2026): superseded by the hand-written v2 pages (festive2.css / js/festive2.js). Running this would overwrite them.
 """Writes the seasonal collection pages public/christmas.html and public/new-years-eve.html (Dec 2026).
 
 Christmas  — "the window and the advent calendar": a frosted night window with snow and a twinkling tree;
