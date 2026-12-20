@@ -1,4 +1,5 @@
 // NYOTLY — shared behaviour for all marketing pages (no dependencies).
+const occHref = s => ({ christmas: '/christmas', 'new-years-eve': '/new-years-eve' })[s] || `/occasions/${s}`; // seasonal occasions open their own festive page
 import { favourites } from '/engine/catalogue.js';
 
 document.documentElement.classList.add('js');
@@ -73,7 +74,7 @@ if (drawer && menuBtn) {
   const pick = (i, say = true) => {
     boxes.forEach((b, k) => { b.setAttribute('aria-checked', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
     const [slug, name] = OCC[i];
-    go.href = `/occasions/${slug}`; go.querySelector('span').textContent = `See ${name.toLowerCase()} designs`;
+    go.href = occHref(slug); go.querySelector('span').textContent = `See ${name.toLowerCase()} designs`;
     if (say) spell(name);
   };
   let cur = Math.max(0, OCC.findIndex(([s]) => here === `/occasions/${s}`));

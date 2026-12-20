@@ -8,6 +8,7 @@ import { ritual, lifeThread } from './rituals.js';
 import { weddingBlocks } from './wedding.js';
 import { included, howItWorks } from './occ-extras.js';
 import { giftNote, memberNote } from './partners.js';
+const occHref = s => ({ christmas: '/christmas', 'new-years-eve': '/new-years-eve' })[s] || `/occasions/${s}`; // seasonal occasions open their own festive page
 
 const C = JSON.parse(document.getElementById('catalogue-data')?.textContent || 'null');
 const app = document.getElementById('occ-app');
@@ -75,7 +76,7 @@ export function search(term) {
 
 /* ───────── views ───────── */
 function catCard(c) {
-  return h('a', { class: 'cat-card', href: `/occasions/${c.slug}` },
+  return h('a', { class: 'cat-card', href: occHref(c.slug) },
     c.image ? h('img', { src: c.image, alt: '', width: '300', height: '300', loading: 'lazy' }) : h('span', { class: 'cat-ico' }, icon(c.icon || '')),
     h('span', { class: 'cat-txt' }, h('b', { text: c.name }), h('small', { text: `${countIn(c.slug)} occasions` })));
 }

@@ -7,6 +7,7 @@
 //   baby · cradle mobile   — tap a charm; it swings like a pendulum and tells its ceremony
 // Every animation respects reduced motion (the end state is shown at once).
 import { h, reduceMotion } from './site.js';
+const occHref = s => ({ christmas: '/christmas', 'new-years-eve': '/new-years-eve' })[s] || `/occasions/${s}`; // seasonal occasions open their own festive page
 
 const svg = (markup, cls = '') => { const s = h('span', { class: `rt-svg ${cls}`, 'aria-hidden': 'true' }); s.innerHTML = markup; return s; };
 const still = () => reduceMotion.matches;
@@ -49,7 +50,7 @@ export function lifeThread(cats, info) {
       h('h3', { text: c.name }),
       h('p', { text: c.description || '' }),
       h('p', { class: 'lt-meta', text: `${n.occasions} occasions · ${n.designs ? `${n.designs} live design${n.designs > 1 ? 's' : ''}` : 'designs on the way'}` }),
-      h('a', { class: 'btn btn-wine btn-sm', href: `/occasions/${c.slug}` }, `Open ${c.name.split(' & ')[0]} →`));
+      h('a', { class: 'btn btn-wine btn-sm', href: occHref(c.slug) }, `Open ${c.name.split(' & ')[0]} →`));
     card.animate?.([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: still() ? 1 : 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
     const to = fFor((i + .5) / list.length), from = at;
     if (instant || still()) { at = to; place(to); return; }

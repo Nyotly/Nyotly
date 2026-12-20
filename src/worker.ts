@@ -723,6 +723,9 @@ async function invitationsPage(env: Env, req: Request, ctx: ExecutionContext): P
 }
 
 async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, parts: string[]): Promise<Response> {
+  // seasonal occasions have their own festive landing pages (designs, countdown, games): send the bare category there
+  const FEST: Record<string, string> = { christmas: '/christmas', 'new-years-eve': '/new-years-eve' };
+  if (parts.length === 1 && FEST[parts[0].toLowerCase()]) return Response.redirect(new URL(FEST[parts[0].toLowerCase()], req.url).toString(), 301);
   const cat = await getCatalogue(env, ctx);
   const route = resolve(cat, parts.map(p => p.toLowerCase()));
   const meta = seo(cat, route);

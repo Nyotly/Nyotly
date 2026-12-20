@@ -1,5 +1,6 @@
 // NYOTLY homepage
 import { h, reduceMotion, observeReveal } from './site.js';
+const occHref = s => ({ christmas: '/christmas', 'new-years-eve': '/new-years-eve' })[s] || `/occasions/${s}`; // seasonal occasions open their own festive page
 import { Motion } from '/motion/motion.js';
 import { designs, occasionLabel, productName, occasions as occasionsList } from '/engine/catalogue.js';
 
@@ -59,7 +60,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
   const designsFor = slug => designs.filter(d => d.status === 'available' && catOf(d) === slug);
 
   function build() {
-    list.replaceChildren(...cats.map((c, k) => h('li', {}, h('a', { class: 'od-chip', href: `/occasions/${c.slug}`, 'data-k': k, draggable: 'false' },
+    list.replaceChildren(...cats.map((c, k) => h('li', {}, h('a', { class: 'od-chip', href: occHref(c.slug), 'data-k': k, draggable: 'false' },
       h('img', { src: c.image || '/img/occasions/wedding-300.webp', alt: '', width: '300', height: '300', loading: 'lazy', decoding: 'async', draggable: 'false' }), h('span', { text: chipName(c) })))));
     chips = [...list.children]; measure(); sel = -1; select(Math.round(phi / step), false);
   }
@@ -92,7 +93,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
     k = Math.max(0, Math.min(cats.length - 1, k)); if (k === sel) return; sel = k;
     chips.forEach((li, i) => li.firstChild.setAttribute('aria-current', i === k ? 'true' : 'false'));
     const c = cats[k], ds = designsFor(c.slug);
-    $go.href = `/occasions/${c.slug}`;
+    $go.href = occHref(c.slug);
     document.getElementById('od-stage').dataset.o = c.slug;
     $goT.textContent = ds.length ? `See ${ds.length} design${ds.length > 1 ? 's' : ''}` : 'Explore';
     $count.textContent = `${String(k + 1).padStart(2, '0')} / ${String(cats.length).padStart(2, '0')}`;
@@ -202,7 +203,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
   }
   const card = (slug, name, img) => h('li', { class: 'ot-hang' }, h('span', { class: 'ot-sway' }, h('span', { class: 'ot-swing' },
     h('span', { class: 'ot-thread', 'aria-hidden': 'true' }),
-    h('a', { class: 'ot-card', href: `/occasions/${slug}`, 'data-slug': slug }, h('span', { class: 'ot-medal' }, h('img', { src: img, alt: '', width: '96', height: '96', loading: 'lazy', decoding: 'async' })),
+    h('a', { class: 'ot-card', href: occHref(slug), 'data-slug': slug }, h('span', { class: 'ot-medal' }, h('img', { src: img, alt: '', width: '96', height: '96', loading: 'lazy', decoding: 'async' })),
       h('span', { class: 'ot-tassel', 'aria-hidden': 'true' }), h('span', { class: 'ot-name', text: SHORT[slug] || name })))));
   const index = () => { [...row.children].forEach((li, k) => li.style.setProperty('--i', k)); ot.style.setProperty('--n', Math.max(1, row.children.length)); draw(); };
   const edges = () => {   // arrows and soft edges only when there is more to see
@@ -422,7 +423,7 @@ if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});
   const catOf = key => occasionsList.find(o => o.key === key)?.category;
   const count = cat => designs.filter(d => d.status === 'available' && catOf(d.occasion) === cat).length;
   const data = items.map(li => { const n = count(li.dataset.cat); return { ...li.dataset, n,
-    href: n ? `/invitations?occasion=${li.dataset.key}` : `/occasions/${li.dataset.cat}` }; });
+    href: n ? `/invitations?occasion=${li.dataset.key}` : occHref(li.dataset.cat) }; });
   items.forEach((li, i) => li.querySelector('.fg-card').href = data[i].href);
 
   let active = 0, drag = 0, auto = 0, interacted = false;
