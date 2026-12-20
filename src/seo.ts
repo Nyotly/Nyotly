@@ -171,10 +171,21 @@ export function llmsTxt(c: Catalogue): string {
 > NYOTLY (nyotly.com) makes interactive digital invitation websites for Indian celebrations. Each invitation is a personal web page shared as one link (for example on WhatsApp), with an animated opening, event schedule, venue maps, countdown, photo gallery, music that plays only when a guest taps, and RSVP.
 
 ## Facts
-- Product: Interactive Invitation Website. Price: ₹${ds[0]?.price || 499} per invitation (INR, inclusive of applicable taxes). Creating, editing and previewing are free; payment is needed only to publish.
+- Product: Interactive Invitation Website. Price: ₹999 for a wedding invitation and ₹499 for every other occasion (INR, per event, inclusive of applicable taxes). Previewing every design is free; payment is needed only to publish.
 - Occasions with live designs: ${[...new Set(ds.map(d => d.occasionLabel))].join(', ')}.
 - How it works: choose a design → a guided builder asks for names, dates, functions and venues step by step → preview → publish and share one link. Owners can keep editing after publishing; no account is needed (a private editing link is used).
-- After purchase: a published invitation link for guests and a private link for the owner to edit and see RSVP responses.
+- After purchase: a published invitation link for guests, and the owner dashboard "My Invitations" (nyotly.com/my-invitations; sign in with the checkout mobile number and the Order ID, no password or account). Full feature guide: https://nyotly.com/features
+
+## Owner dashboard (My Invitations) — what it does
+- Overview: share by WhatsApp, link or printable QR; countdown; progress steps; live counts of guests, people attending, personal links opened and visitors; replies per function; insights (e.g. opened but not replied, RSVP closing soon, missing meal choices).
+- Guests: a personal link per guest that greets them by name, limits how many people they can RSVP for and lets them change their reply; import from Excel/Google Sheets/CSV; groups, functions invited to, tables, personal greeting, VIP; opened/not opened; switch a link off; export; print QR entry passes.
+- RSVP: yes / maybe / no and headcount, per function (e.g. Haldi, Sangeet, wedding), meal preferences (vegetarian, non-vegetarian, vegan, Jain), up to 8 custom questions, diet, accessibility, stay and transport needs, reply history, CSV export.
+- Messages: WhatsApp click-to-chat reminders prepared for chosen guests (no reply, opened but not replied, not opened, attending, maybe); invitation, reminder, RSVP deadline, venue, thank-you templates. The owner presses send; NYOTLY never messages guests itself.
+- Analytics: visits, unique and repeat visitors, visits per day, what guests did (RSVP, map, calendar, photos, music, share) and sections seen; link previews excluded; general-link visitors are anonymous.
+- Event day: QR pass check-in by phone camera, code or name search; duplicate warning; arrived vs expected per function; catering report; table plan.
+- Memories: guest wishes and photo sharing, private until approved; memories section, thank-you message, announcement, video link; archive as a keepsake.
+- Editor: edit any time as a private draft, publish when ready; version history with restore.
+- Settings: RSVP options; table names; family helpers with roles (Administrator, Guest manager, Event coordinator, Viewer) via their own link; activity log; receipt; replace the private editing link; sign out on all devices.
 - Name: NYOTLY comes from न्योता (nyota), the Hindi word for an invitation — a call to come and share in a celebration.
 - Founders: Amit Jha and Janaki Jha.
 - Support: support@nyotly.com · WhatsApp +91 93074 49339.
@@ -187,6 +198,7 @@ ${ds.map(d => `- [${d.name}](${d.url}): ${d.occasionLabel}, ${d.style}. ${d.summ
 - [All designs](${SITE}/invitations)
 ${[...new Set(ds.map(d => d.category))].filter(k => OCCASION_CONTENT[k]).map(k => `- [${OCCASION_CONTENT[k].h1}](${SITE}/occasions/${k})`).join('\n')}
 - [Pricing](${SITE}/pricing)
+- [Features: Manage My Invitation](${SITE}/features): every dashboard feature explained — guests, RSVP, reminders, analytics, event-day check-in, memories, helpers
 - [How it works & FAQs](${SITE}/help)
 - [About NYOTLY](${SITE}/about): the story behind the name (न्योता, nyota — an invitation) and the founders, Amit Jha and Janaki Jha
 - [Contact](${SITE}/contact)

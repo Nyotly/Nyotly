@@ -128,7 +128,7 @@ export const FORMAT_TO_PRODUCT: Record<string, string> = { website: 'interactive
 /** Only canonical, indexable public pages: main pages, live design pages, occasion categories that have live designs. */
 export function sitemapXml(c: Catalogue): string {
   const ds = liveDesigns(c);
-  const urls = ['', 'invitations', 'create', 'occasions', 'finder', 'pricing', 'about', 'help', 'contact', 'terms', 'privacy', 'refund-policy', 'delivery-policy'].map(u => `${SITE}/${u}`.replace(/\/$/, '/'));
+  const urls = ['', 'invitations', 'create', 'occasions', 'finder', 'pricing', 'features', 'about', 'help', 'contact', 'terms', 'privacy', 'refund-policy', 'delivery-policy'].map(u => `${SITE}/${u}`.replace(/\/$/, '/'));
   urls.push(`${SITE}/guides`, ...GUIDES.map(g => `${SITE}/guides/${g.slug}`));
   for (const d of ds) urls.push(d.url);
   for (const k of new Set(ds.map(d => d.category))) if (OCCASION_CONTENT[k] && k !== 'christmas' && k !== 'new-years-eve') urls.push(`${SITE}/occasions/${k}`);

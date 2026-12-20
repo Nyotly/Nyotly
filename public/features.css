@@ -1,0 +1,49 @@
+/* /features — "Manage My Invitation" explained. Ivory, burgundy, champagne gold. One idea per card; each fits one screen. */
+.ft-hero{padding:clamp(28px,5vw,64px) 0 clamp(20px,3vw,32px);background:radial-gradient(120% 80% at 85% 0,#F8EEDC 0,transparent 60%)}
+.ft-eyebrow{margin:0 0 10px;font:700 .72rem/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.ft-hero h1{margin:0 0 14px;font:400 clamp(2.1rem,5.6vw,3.6rem)/1.04 var(--serif);color:var(--burg);letter-spacing:-.01em;max-width:18ch}
+.ft-hero h1 em{display:block;font-size:.55em;line-height:1.2;color:var(--wine);margin-top:6px}
+.ft-answer{max-width:68ch;margin:0 0 20px;font-size:1.02rem;color:var(--char)}
+.ft-signin{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.ft-step{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;background:#FFFCF7;box-shadow:inset 0 0 0 1px rgba(183,138,66,.45);font-size:.9rem}
+.ft-step b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--burg);color:#fff;font-size:.8rem}
+.ft-step a{color:var(--burg);font-weight:700}
+.ft-small{font-size:.84rem;color:var(--muted);margin:6px 0 0}
+.ft-rail{position:sticky;top:0;transition:top .25s var(--ease);z-index:20;background:rgba(247,241,231,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+.ft-rail-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px}
+.ft-rail-in::-webkit-scrollbar{display:none}
+.ft-rail a{flex:0 0 auto;padding:8px 14px;border-radius:999px;font:600 .85rem/1 var(--sans);color:var(--char);text-decoration:none;transition:background-color .25s ease,color .25s ease}
+.ft-rail a:hover{background:#FFFCF7}
+.ft-rail a[aria-current]{background:var(--burg);color:#fff}
+.ft-grid{display:grid;grid-template-columns:minmax(0,1fr);width:100%;box-sizing:border-box;gap:clamp(14px,2vw,22px);padding-block:clamp(22px,3vw,36px)}
+.ft-card{position:relative;padding:clamp(20px,2.6vw,30px);border-radius:var(--r);background:#FFFCF7;box-shadow:inset 0 0 0 1px rgba(183,138,66,.32),var(--shadow);scroll-margin-top:124px}
+.ft-card::before{content:"";position:absolute;left:clamp(20px,2.6vw,30px);top:0;width:44px;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+.ft-tab{margin:0 0 6px;font:700 .68rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.ft-card h2{margin:0 0 8px;font:400 clamp(1.4rem,2.6vw,1.8rem)/1.12 var(--serif);color:var(--burg)}
+.ft-what{margin:0 0 10px;color:var(--muted)}
+.ft-card ul{margin:0;padding-left:1.1em;list-style:disc;display:grid;gap:7px;font-size:.95rem;line-height:1.5}
+.ft-card li::marker{color:var(--gold)}
+.ft-card b{color:var(--char);font-weight:700}
+.ft-note{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--blush);font-size:.85rem;color:#5a3a40}
+.ft-roles,.ft-faq,.ft-cta{padding-block:clamp(22px,3.5vw,40px)}
+.ft-roles h2,.ft-faq h2,.ft-cta h2{margin:0 0 14px;font:400 clamp(1.6rem,3.4vw,2.3rem)/1.1 var(--serif);color:var(--burg)}
+.ft-table-wrap{overflow-x:auto;border-radius:var(--r);box-shadow:inset 0 0 0 1px rgba(183,138,66,.32);background:#FFFCF7}
+.ft-table{width:100%;border-collapse:collapse;font-size:.94rem}
+.ft-table th,.ft-table td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.ft-table tbody tr:last-child>*{border-bottom:0}
+.ft-table thead th{font:700 .72rem/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ft-table tbody th{font-weight:700;color:var(--burg);white-space:nowrap}
+.ft-faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.ft-faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.ft-faq summary::-webkit-details-marker{display:none}
+.ft-faq summary::after{content:"+";color:var(--gold);font-size:1.3rem;line-height:1;transition:transform .25s var(--ease)}
+.ft-faq details[open] summary::after{transform:rotate(45deg)}
+.ft-faq p{margin:8px 0 0;color:var(--muted);max-width:70ch}
+.ft-faq a,.ft-small a{color:var(--burg)}
+.ft-cta{text-align:center}
+.ft-cta .cta-row{justify-content:center}
+@media (max-width:560px){.ft-step{width:100%}.ft-table tbody th{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.ft-rail a,.ft-faq summary::after{transition:none}}
+@media (min-width:900px){.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.feat-page>*{min-width:0}
+body:has(.hdr-mini.show) .ft-rail{top:56px}
