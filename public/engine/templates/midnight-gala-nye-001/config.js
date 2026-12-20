@@ -33,14 +33,14 @@ export const config = {
   assets: {},
 
   schema: celebrationSchema({
-    cover: { nameLabel: "Event title (e.g. The New Year’s Eve Gala)", subtitleLabel: "Line below (e.g. hosted by Amit & Janaki)", dateLabel: 'Date', timeLabel: 'Start time' },
+    cover: { nameLabel: "Event title (e.g. The New Year’s Eve Gala)", subtitleLabel: "Line below (e.g. hosted by Rishabh & Naina)", dateLabel: 'Date', timeLabel: 'Start time' },
     defaults: {"cover.heading": "You are cordially invited to", "countdown.title": "Until the stroke of midnight", "events.title": "Programme of the evening", "events.layout": "spotlight", "events.timer": "none", "venue.title": "The Crystal Ballroom", "info.title": "Please note", "rsvp.title": "The favour of a reply", "closing.title": "A very happy New Year", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
     "partnerA": "The New Year’s Eve Gala",
     "partnerB": "",
-    "subtitle": "hosted by Amit & Janaki",
+    "subtitle": "hosted by Rishabh & Naina",
     "heading": "You are cordially invited to",
     "message": "Dinner, dancing and the stroke of midnight beneath the chandeliers.",
     "date": "2026-12-31",
@@ -51,7 +51,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Ladies & gentlemen",
-    "hosts": "Amit & Janaki (demo)",
+    "hosts": "Rishabh & Naina (demo)",
     "request": "request the pleasure of your company at the New Year’s Eve Gala",
     "message": "Black tie · Dinner · Dancing until two"
   },
@@ -187,7 +187,7 @@ export const config = {
     "show": true,
     "title": "A very happy New Year",
     "message": "We look forward to welcoming you.",
-    "signature": "Amit & Janaki"
+    "signature": "Rishabh & Naina"
   }
 }
 };

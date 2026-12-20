@@ -62,10 +62,10 @@ export function included(slug) {
 /* ───────── how it works: the phone acts it out ───────── */
 const TYPED = {
   wedding: [['Bride’s name', 'Janaki'], ['Groom’s name', 'Amit'], ['Wedding date', 'Sunday, 14 February']],
-  birthday: [['Name', 'Amit'], ['Line below the name', 'turns 30'], ['Party date', 'Saturday, 6 March']],
-  housewarming: [['Family name', 'Amit & Janaki'], ['Line below the name', 'Griha Pravesh'], ['Puja date', 'Sunday, 11 April']],
-  puja: [['Hosts', 'Amit & Janaki'], ['Puja', 'Satyanarayan Katha'], ['Date', 'Thursday, 20 May']],
-  baby: [['Parents', 'Amit & Janaki'], ['Ceremony', 'Naamkaran'], ['Date', 'Sunday, 13 June']]
+  birthday: [['Name', 'Suhana'], ['Line below the name', 'turns 30'], ['Party date', 'Saturday, 6 March']],
+  housewarming: [['Family name', 'Manoj & Babita'], ['Line below the name', 'Griha Pravesh'], ['Puja date', 'Sunday, 11 April']],
+  puja: [['Hosts', 'Ritu & Sandeep'], ['Puja', 'Satyanarayan Katha'], ['Date', 'Thursday, 20 May']],
+  baby: [['Parents', 'Kavya & Aditya'], ['Ceremony', 'Naamkaran'], ['Date', 'Sunday, 13 June']]
 };
 export function howItWorks(slug, designs, allDesigns) {
   const mine = designs[0] || allDesigns[0]; if (!mine) return '';

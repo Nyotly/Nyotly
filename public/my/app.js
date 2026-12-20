@@ -116,7 +116,13 @@ function signIn() {
     h('p', { class: 'my-muted', text: 'Guests, RSVPs, reminders, event-day check-in and memories — all in one place.' }),
     h('div', { class: 'card' }, form),
     h('ul', { class: 'signin-why' }, h('li', { text: 'No password, no OTP, no account to create' }), h('li', { text: 'You stay signed in on this device for 24 hours' }), h('li', { text: 'Helping a family member? Ask them for a helper link' })),
-    h('p', { class: 'my-small', style: 'margin-top:14px' }, 'Lost your Order ID? Email ', h('a', { href: 'mailto:support@nyotly.com', text: 'support@nyotly.com' }), ' from the email you used, with your invitation link.')));
+    h('div', { class: 'card lost-id', style: 'margin-top:14px' },
+      h('h2', { class: 'my-h3', text: 'Lost or forgot to copy your Order ID?' }),
+      h('p', { class: 'my-muted', style: 'margin:0 0 10px', text: 'Send us a WhatsApp message from the same mobile number you used for the order, or email us. We will share your Order ID with you.' }),
+      h('div', { class: 'row', style: 'justify-content:flex-start' },
+        h('a', { class: 'btn btn-wa btn-sm', href: `https://wa.me/919307449339?text=${encodeURIComponent('Hi NYOTLY, I need my Order ID. I am messaging from the mobile number I used for my order.')}`, target: '_blank', rel: 'noopener' }, 'WhatsApp us'),
+        h('a', { class: 'btn btn-sm', href: `mailto:support@nyotly.com?subject=${encodeURIComponent('Order ID request')}&body=${encodeURIComponent('Hi NYOTLY,\n\nI need my Order ID. My mobile number used at checkout ends with: ____\nMy invitation link (if you have it): ____\n\nThank you')}` }, 'Email support@nyotly.com')),
+      h('p', { class: 'my-small', style: 'margin:8px 0 0', text: 'WhatsApp +91 93074 49339 · We reply within 1 working day.' }))));
   mob.focus();
 }
 

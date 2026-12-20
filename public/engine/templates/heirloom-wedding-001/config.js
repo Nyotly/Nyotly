@@ -67,11 +67,11 @@ export const config = {
   } }),
 
   demo: {
-    cover: { partnerA: 'Janaki', partnerB: 'Amit', heading: 'Together with their families', message: 'request the honour of your presence at their wedding', date: '2027-02-20', time: '18:30', city: 'Jaipur, Rajasthan', familyLine: 'With the blessings of the Jha and Mishra families (demo)' },
+    cover: { partnerA: 'Sia', partnerB: 'Vihaan', heading: 'Together with their families', message: 'request the honour of your presence at their wedding', date: '2027-02-20', time: '18:30', city: 'Jaipur, Rajasthan', familyLine: 'With the blessings of the Jha and Mishra families (demo)' },
     invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. & Shri Jha and Smt. & Shri Mishra (demo)',
       request: 'request the pleasure of your company at the wedding of their children', connector: 'weds', message: 'Some things are made to be kept. We would love you there as two families become one.' },
     countdown: { show: true, title: 'Counting the days', style: 'minimal' },
-    couple: { show: true, title: 'The Bride & Groom', nameA: 'Janaki', bioA: 'Keeps every handwritten letter she has ever received (demo).', nameB: 'Amit', bioB: 'Makes the best chai in both families (demo).' },
+    couple: { show: true, title: 'The Bride & Groom', nameA: 'Sia', bioA: 'Keeps every handwritten letter she has ever received (demo).', nameB: 'Vihaan', bioB: 'Makes the best chai in both families (demo).' },
     story: { show: false, title: 'Our Story', intro: '', milestones: [], coupleMessage: '' },
     family: { show: false, title: 'With the blessings of', brideTitle: 'The bride’s family', brideFamily: '', groomTitle: 'The groom’s family', groomFamily: '', message: '' },
     events: { show: true, title: 'Wedding Celebrations', layout: 'spotlight', timer: 'none', items: [
@@ -89,7 +89,7 @@ export const config = {
     faq: { show: false, title: 'Questions & Answers', items: [] },
     custom: { show: false, items: [] },
     rsvp: { show: true, title: 'Kindly Respond', note: 'Please let us know by 1 February.', deadline: '2027-02-01', allowGuestCount: true, maxGuests: 5, askEvents: true, askDiet: true },
-    closing: { show: true, title: 'With Love & Gratitude', monogram: 'J & A', message: 'Thank you for being part of our story.', coupleMessage: 'We can’t wait to celebrate with you.', signature: 'Janaki & Amit' }
+    closing: { show: true, title: 'With Love & Gratitude', monogram: 'S & V', message: 'Thank you for being part of our story.', coupleMessage: 'We can’t wait to celebrate with you.', signature: 'Sia & Vihaan' }
   }
 };
 

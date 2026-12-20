@@ -33,14 +33,14 @@ export const config = {
   assets: {},
 
   schema: celebrationSchema({
-    cover: { nameLabel: "Celebration (e.g. Christmas Day Luncheon)", subtitleLabel: "Line below (e.g. hosted by Amit & Janaki)", dateLabel: 'Date', timeLabel: 'Start time' },
+    cover: { nameLabel: "Celebration (e.g. Christmas Day Luncheon)", subtitleLabel: "Line below (e.g. hosted by Rahul & Sara)", dateLabel: 'Date', timeLabel: 'Start time' },
     defaults: {"cover.heading": "The pleasure of your company is requested at", "countdown.title": "Until Christmas Day", "events.title": "Order of the day", "events.layout": "spotlight", "events.timer": "none", "venue.title": "The manor", "info.title": "Kindly note", "rsvp.title": "Kindly reply", "closing.title": "With warmest wishes", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
     "partnerA": "Christmas Day Luncheon",
     "partnerB": "",
-    "subtitle": "hosted by Amit & Janaki",
+    "subtitle": "hosted by Rahul & Sara",
     "heading": "The pleasure of your company is requested at",
     "message": "Roast, crackers, carols and the Queen of puddings.",
     "date": "2026-12-25",
@@ -51,7 +51,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Dear friends",
-    "hosts": "Amit & Janaki (demo)",
+    "hosts": "Rahul & Sara (demo)",
     "request": "request the pleasure of your company at Christmas luncheon",
     "message": "The fires are lit and there is a place laid for you."
   },
@@ -187,7 +187,7 @@ export const config = {
     "show": true,
     "title": "With warmest wishes",
     "message": "For a merry Christmas and a bright New Year.",
-    "signature": "Amit & Janaki"
+    "signature": "Rahul & Sara"
   }
 }
 };

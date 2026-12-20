@@ -44,7 +44,7 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'The Sharma Family', partnerB: '', subtitle: 'Griha Pravesh', heading: 'With the blessings of Lord Ganesha', message: 'invite you to bless our new home', date: '2027-01-24', time: '09:30', city: 'Pune, Maharashtra' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Janaki & Amit Sharma (demo)', request: 'request your gracious presence at the Griha Pravesh puja of our new home', message: 'Your blessings will make this house a home.' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Ritu & Sandeep Sharma (demo)', request: 'request your gracious presence at the Griha Pravesh puja of our new home', message: 'Your blessings will make this house a home.' },
     countdown: { show: true, title: 'The auspicious muhurat', style: 'minimal' },
     events: { show: true, title: 'The programme', layout: 'timeline', timer: 'none', items: [
       { name: 'Ganesh Puja & Kalash Sthapana', date: '2027-01-24', start: '09:30', end: '', venue: 'Our new home (demo)', description: 'We begin with Lord Ganesha and place the kalash at the threshold.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },

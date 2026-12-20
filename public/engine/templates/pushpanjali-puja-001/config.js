@@ -33,14 +33,14 @@ export const config = {
   assets: {},
 
   schema: celebrationSchema({
-    cover: { nameLabel: "Puja (e.g. Satyanarayan Katha)", subtitleLabel: "Line below (e.g. at the home of Amit & Janaki)", dateLabel: 'Date', timeLabel: 'Start time' },
+    cover: { nameLabel: "Puja (e.g. Satyanarayan Katha)", subtitleLabel: "Line below (e.g. at the home of Vikas & Sunita)", dateLabel: 'Date', timeLabel: 'Start time' },
     defaults: {"cover.heading": "With the blessings of the Lord", "countdown.title": "Until the katha", "events.title": "Order of the puja", "events.layout": "timeline", "events.timer": "none", "venue.title": "Venue", "info.title": "Kindly note", "rsvp.title": "Will you join us?", "closing.title": "॥ शुभम् भवतु ॥", "invite.blessing": "॥ श्री गणेशाय नमः ॥"} }),
 
   demo: {
   "cover": {
     "partnerA": "Satyanarayan Katha",
     "partnerB": "",
-    "subtitle": "at the home of Amit & Janaki",
+    "subtitle": "at the home of Vikas & Sunita",
     "heading": "With the blessings of the Lord",
     "message": "Join us for the katha, aarti and prasad.",
     "date": "2027-01-31",
@@ -51,7 +51,7 @@ export const config = {
     "show": true,
     "blessing": "॥ श्री गणेशाय नमः ॥",
     "greeting": "Dear family & friends",
-    "hosts": "Amit & Janaki (demo)",
+    "hosts": "Vikas & Sunita (demo)",
     "request": "humbly invite you to the Satyanarayan Katha at their home",
     "message": "Your presence is the greatest blessing."
   },
@@ -187,7 +187,7 @@ export const config = {
     "show": true,
     "title": "॥ शुभम् भवतु ॥",
     "message": "With folded hands, we await your presence and blessings.",
-    "signature": "Amit & Janaki"
+    "signature": "Vikas & Sunita"
   }
 }
 };

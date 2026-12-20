@@ -33,14 +33,14 @@ export const config = {
   assets: {},
 
   schema: celebrationSchema({
-    cover: { nameLabel: "Home or title (e.g. Our New Home)", subtitleLabel: "Line below (e.g. Griha Pravesh · Amit & Janaki)", dateLabel: 'Date', timeLabel: 'Start time' },
+    cover: { nameLabel: "Home or title (e.g. Our New Home)", subtitleLabel: "Line below (e.g. Griha Pravesh · Manoj & Babita)", dateLabel: 'Date', timeLabel: 'Start time' },
     defaults: {"cover.heading": "With joy we open the door to", "countdown.title": "Until the Griha Pravesh", "events.title": "The day", "events.layout": "spotlight", "events.timer": "none", "venue.title": "Our new address", "info.title": "Good to know", "rsvp.title": "Will you come home with us?", "closing.title": "Welcome home", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
     "partnerA": "Our New Home",
     "partnerB": "",
-    "subtitle": "Griha Pravesh · Amit & Janaki",
+    "subtitle": "Griha Pravesh · Manoj & Babita",
     "heading": "With joy we open the door to",
     "message": "Come and bless the house with us — puja, lunch and the first chai in the new kitchen.",
     "date": "2027-01-24",
@@ -51,7 +51,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Dear family & friends",
-    "hosts": "Amit & Janaki (demo)",
+    "hosts": "Manoj & Babita (demo)",
     "request": "invite you to the Griha Pravesh of their new home",
     "message": "Your blessings will make these walls a home."
   },
@@ -187,7 +187,7 @@ export const config = {
     "show": true,
     "title": "Welcome home",
     "message": "The door is always open for you.",
-    "signature": "Amit & Janaki"
+    "signature": "Manoj & Babita"
   }
 }
 };

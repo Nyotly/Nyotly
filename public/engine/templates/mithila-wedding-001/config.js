@@ -78,18 +78,18 @@ export const config = {
   } }),
 
   demo: {
-    cover: { partnerA: 'Janaki', partnerB: 'Amit', heading: 'With the blessings of our elders', message: 'invite you to celebrate their wedding', date: '2027-02-26', time: '19:00', city: 'Madhubani, Bihar' },
+    cover: { partnerA: 'Gauri', partnerB: 'Shashank', heading: 'With the blessings of our elders', message: 'invite you to celebrate their wedding', date: '2027-02-26', time: '19:00', city: 'Madhubani, Bihar' },
     invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends',
       verse: 'मंगलम् भगवान विष्णुः मंगलम् गरुडध्वजः।\nमंगलम् पुण्डरीकाक्षः मंगलाय तनो हरिः॥',
       hosts: 'Smt. & Shri Jha and Smt. & Shri Mishra (demo)', request: 'request the pleasure of your company at the wedding of their children', connector: 'weds',
       message: 'In the tradition of Mithila, two families come together under the Kohbar — and we would love you to be there.' },
     couple: { show: true, title: 'The Bride & the Groom',
-      photoA: 'asset:bride', nameA: 'Janaki', bioA: 'Daughter of Smt. & Shri Jha (demo) · teaches Madhubani painting to children', langsA: 'Maithili, Hindi, English', messageA: 'Every fish and lotus I paint now has a little more meaning.',
-      photoB: 'asset:groom', nameB: 'Amit', bioB: 'Son of Smt. & Shri Mishra (demo) · civil engineer who loves old village roads', langsB: 'Maithili, Hindi, English', messageB: 'I came to Madhubani for a project and found my home.' },
+      photoA: 'asset:bride', nameA: 'Gauri', bioA: 'Daughter of Smt. & Shri Jha (demo) · teaches Madhubani painting to children', langsA: 'Maithili, Hindi, English', messageA: 'Every fish and lotus I paint now has a little more meaning.',
+      photoB: 'asset:groom', nameB: 'Shashank', bioB: 'Son of Smt. & Shri Mishra (demo) · civil engineer who loves old village roads', langsB: 'Maithili, Hindi, English', messageB: 'I came to Madhubani for a project and found my home.' },
     story: { show: true, title: 'Our Story', intro: 'A painting, a festival and two families who already felt like one.',
-      firstMet: 'We met at the Sama-Chakeva festival in Madhubani, when Amit asked Janaki what the clay birds meant — and stayed for the whole story.',
+      firstMet: 'We met at the Sama-Chakeva festival in Madhubani, when Shashank asked Gauri what the clay birds meant — and stayed for the whole story.',
       milestones: [
-        { title: 'The first painting', when: 'Kartik 2023', text: 'Janaki painted a pair of fish for Amit. He still keeps it by his desk.', photo: 'asset:fish' },
+        { title: 'The first painting', when: 'Kartik 2023', text: 'Gauri painted a pair of fish for Shashank. He still keeps it by his desk.', photo: 'asset:fish' },
         { title: 'The families meet', when: 'Spring 2025', text: 'Tea, laughter and a long conversation about gotra and mool.', photo: 'asset:peacock' }
       ],
       engagement: 'Our families sealed the match with the Tilak ceremony, surrounded by everyone we love.', coupleMessage: 'Two lives, one painting — come, add your colour to it.' },
@@ -115,7 +115,7 @@ export const config = {
       { name: 'Reception', date: '2027-03-01', start: '19:30', end: '', venue: 'Darbhanga (demo)', description: 'Dinner, music and celebration with everyone.', photo: 'asset:ev-reception', style: 'classic', tone: 'auto', dressCode: 'Festive' }
     ]},
     custom: { show: true, items: [
-      { title: 'The Sacred Fire', photo: 'asset:mandap', text: 'Under the painted mandap, before Agni, Janaki and Amit will take seven steps together.\n॥ सप्तपदी ॥ — seven promises, one journey.' }
+      { title: 'The Sacred Fire', photo: 'asset:mandap', text: 'Under the painted mandap, before Agni, Gauri and Shashank will take seven steps together.\n॥ सप्तपदी ॥ — seven promises, one journey.' }
     ]},
     venue: { show: true, title: 'Venue & Directions', showMap: true, locations: [
       { label: 'Wedding', name: 'Madhubani (demo venue)', address: 'Madhubani, Bihar', mapsUrl: '' },
@@ -123,7 +123,7 @@ export const config = {
     ], parking: 'Parking is available beside the venue (demo).', note: 'All venues in this demo are illustrative.' },
     stay: { show: false, title: 'Stay & Travel', hotels: [], shuttles: [], contacts: [] },
     gallery: { show: true, title: 'Moments', items: [
-      { photo: 'asset:couple', caption: 'Janaki & Amit' }, { photo: 'asset:kohbar', caption: 'Kohbar' }, { photo: 'asset:baraat', caption: 'Baraat' },
+      { photo: 'asset:couple', caption: 'Gauri & Shashank' }, { photo: 'asset:kohbar', caption: 'Kohbar' }, { photo: 'asset:baraat', caption: 'Baraat' },
       { photo: 'asset:mehendi', caption: 'Mehendi' }, { photo: 'asset:havan', caption: 'Pheras' }, { photo: 'asset:doli', caption: 'Vidaai' } ]},
     info: { show: true, title: 'Good to Know', intro: 'A few thoughtful details to help you enjoy every celebration.', items: [
       { icon: 'dress', title: 'Dress code', text: 'Traditional Indian — red and yellow are always welcome.' },
@@ -135,8 +135,8 @@ export const config = {
     contacts: { show: false, title: 'For any help', items: [] },
     faq: { show: false, title: 'Questions & Answers', items: [] },
     rsvp: { show: true, title: 'Kindly Respond', note: 'Please let us know if you can join us.', deadline: '2027-02-10', allowGuestCount: true, maxGuests: 6, askEvents: true, askDiet: true, askStay: true, askTransport: true },
-    closing: { show: true, title: 'With Love & Blessings', monogram: 'J & A', message: 'Thank you for being part of our story.',
-      blessings: 'May the sun and moon of the Kohbar bless this union forever.', coupleMessage: 'We can’t wait to celebrate with you.', signature: 'Janaki & Amit' }
+    closing: { show: true, title: 'With Love & Blessings', monogram: 'G & S', message: 'Thank you for being part of our story.',
+      blessings: 'May the sun and moon of the Kohbar bless this union forever.', coupleMessage: 'We can’t wait to celebrate with you.', signature: 'Gauri & Shashank' }
   }
 };
 

@@ -43,8 +43,8 @@ export const config = {
       'gallery.title': 'Moments', 'info.title': 'Good to know', 'contacts.title': 'For any help', 'faq.title': 'Questions & answers', 'rsvp.title': 'Kindly respond', 'closing.title': 'Your presence is our blessing' } }),
 
   demo: {
-    cover: { partnerA: 'Satyanarayan Katha', partnerB: '', subtitle: 'at the Jha residence', heading: 'With the blessings of the Almighty', message: 'Janaki & Amit invite you to join the puja and seek the blessings of Lord Satyanarayan', date: '2027-03-14', time: '10:00', city: 'Darbhanga, Bihar' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Janaki & Amit Jha (demo)', request: 'request the pleasure of your presence at the Satyanarayan Katha at our home', message: 'Please join us for the katha, aarti and prasad.' },
+    cover: { partnerA: 'Satyanarayan Katha', partnerB: '', subtitle: 'at the Jha residence', heading: 'With the blessings of the Almighty', message: 'Babita & Manoj invite you to join the puja and seek the blessings of Lord Satyanarayan', date: '2027-03-14', time: '10:00', city: 'Darbhanga, Bihar' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Babita & Manoj Jha (demo)', request: 'request the pleasure of your presence at the Satyanarayan Katha at our home', message: 'Please join us for the katha, aarti and prasad.' },
     countdown: { show: true, title: 'The auspicious muhurat', style: 'classic' },
     events: { show: true, title: 'The programme', layout: 'timeline', timer: 'none', items: [
       { name: 'Ganesh Vandana & Sankalp', date: '2027-03-14', start: '10:00', end: '', venue: 'Our home (demo)', description: 'We begin with Lord Ganesha and take the sankalp.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
@@ -62,7 +62,7 @@ export const config = {
     custom: { show: false, items: [] },
     stay: { show: false, title: 'Stay', hotels: [], shuttles: [], contacts: [] },
     rsvp: { show: true, title: 'Kindly respond', note: 'Please let us know if you can join us.', deadline: '2027-03-08', allowGuestCount: true, maxGuests: 6 },
-    closing: { show: true, title: 'Your presence is our blessing', message: 'Thank you for joining us in prayer and celebration.', signature: 'Janaki & Amit' }
+    closing: { show: true, title: 'Your presence is our blessing', message: 'Thank you for joining us in prayer and celebration.', signature: 'Babita & Manoj' }
   }
 };
 

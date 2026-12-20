@@ -43,8 +43,8 @@ export const config = {
       'gallery.title': 'Little moments', 'info.title': 'Good to know', 'contacts.title': 'For any help', 'faq.title': 'Questions & answers', 'rsvp.title': 'Will you join us?', 'closing.title': 'Thank you for your blessings' } }),
 
   demo: {
-    cover: { partnerA: 'Baby Aarohi', partnerB: '', subtitle: 'Naamkaran · Naming ceremony', heading: 'With love and blessings', message: 'Janaki & Amit invite you to bless their little one', date: '2027-04-18', time: '11:00', city: 'Patna, Bihar' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Janaki & Amit (demo)', request: 'joyfully invite you to the naming ceremony of our daughter', message: 'Come and shower her with your love and blessings.' },
+    cover: { partnerA: 'Baby Aarohi', partnerB: '', subtitle: 'Naamkaran · Naming ceremony', heading: 'With love and blessings', message: 'Kavya & Aditya invite you to bless their little one', date: '2027-04-18', time: '11:00', city: 'Patna, Bihar' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Kavya & Aditya (demo)', request: 'joyfully invite you to the naming ceremony of our daughter', message: 'Come and shower her with your love and blessings.' },
     countdown: { show: true, title: 'The celebration begins in', style: 'rings' },
     events: { show: true, title: 'The celebration', layout: 'timeline', timer: 'none', items: [
       { name: 'Naamkaran Puja', date: '2027-04-18', start: '11:00', end: '', venue: 'Our home (demo)', description: 'Pandit ji whispers her name for the very first time.', style: 'classic', tone: 'auto', dressCode: '' },
@@ -60,7 +60,7 @@ export const config = {
     custom: { show: false, items: [] },
     stay: { show: false, title: 'Stay', hotels: [], shuttles: [], contacts: [] },
     rsvp: { show: true, title: 'Will you join us?', note: 'Please let us know by 10 April.', deadline: '2027-04-10', allowGuestCount: true, maxGuests: 5 },
-    closing: { show: true, title: 'Thank you for your blessings', message: 'Our little one is lucky to have you.', signature: 'Janaki, Amit & Aarohi' }
+    closing: { show: true, title: 'Thank you for your blessings', message: 'Our little one is lucky to have you.', signature: 'Kavya, Aditya & Aarohi' }
   }
 };
 

@@ -42,7 +42,7 @@ export const config = {
     "partnerB": "",
     "subtitle": "Naamkaran · Naming ceremony",
     "heading": "Her first little steps into the world",
-    "message": "Janaki & Amit invite you to bless their daughter.",
+    "message": "Shruti & Mohit invite you to bless their daughter.",
     "date": "2027-04-11",
     "time": "11:00",
     "city": "Bhopal, Madhya Pradesh"
@@ -51,7 +51,7 @@ export const config = {
     "show": true,
     "blessing": "॥ श्री गणेशाय नमः ॥",
     "greeting": "Dear family & friends",
-    "hosts": "Janaki & Amit (demo)",
+    "hosts": "Shruti & Mohit (demo)",
     "request": "joyfully invite you to the naming ceremony of their daughter",
     "message": "Come and shower her with your love and blessings."
   },
@@ -187,7 +187,7 @@ export const config = {
     "show": true,
     "title": "Thank you for your blessings",
     "message": "Her first steps, and you were there.",
-    "signature": "Janaki & Amit"
+    "signature": "Shruti & Mohit"
   }
 }
 };

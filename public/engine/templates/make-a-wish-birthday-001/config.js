@@ -33,14 +33,14 @@ export const config = {
   assets: {},
 
   schema: celebrationSchema({
-    cover: { nameLabel: "Who’s celebrating (e.g. Janaki turns 30)", subtitleLabel: "Line below (e.g. a birthday party hosted by Amit)", dateLabel: 'Date', timeLabel: 'Start time' },
+    cover: { nameLabel: "Who’s celebrating (e.g. Resham turns 30)", subtitleLabel: "Line below (e.g. a birthday party hosted by Sandeep)", dateLabel: 'Date', timeLabel: 'Start time' },
     defaults: {"cover.heading": "You’re invited to", "countdown.title": "Until the party", "events.title": "How the evening goes", "events.layout": "timeline", "events.timer": "none", "venue.title": "Find the party", "info.title": "Good to know", "rsvp.title": "Will you be there?", "closing.title": "Thank you for coming!", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
-    "partnerA": "Janaki turns 30",
+    "partnerA": "Resham turns 30",
     "partnerB": "",
-    "subtitle": "a birthday party hosted by Amit",
+    "subtitle": "a birthday party hosted by Sandeep",
     "heading": "You’re invited to",
     "message": "Cake, music, silly games and everyone she loves in one room.",
     "date": "2027-02-14",
@@ -51,8 +51,8 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Hello, lovely people",
-    "hosts": "Amit (demo)",
-    "request": "is throwing a surprise-not-surprise party for Janaki’s 30th",
+    "hosts": "Sandeep (demo)",
+    "request": "is throwing a surprise-not-surprise party for Resham’s 30th",
     "message": "Bring your best wishes and your dancing shoes."
   },
   "countdown": {
@@ -187,7 +187,7 @@ export const config = {
     "show": true,
     "title": "Thank you for coming!",
     "message": "Here’s to another trip around the sun.",
-    "signature": "Amit & Janaki"
+    "signature": "Sandeep & Resham"
   }
 }
 };

@@ -41,6 +41,7 @@
 {"@type":"HowToStep","position":4,"name":"Use the tabs","text":"Overview, Guests, RSVP, Messages, Analytics, Event day, Memories, Editor and Settings."}]},
 {"@type":"FAQPage","@id":"https://nyotly.com/features#faq","mainEntity":[
 {"@type":"Question","name":"How do I open my NYOTLY invitation dashboard?","acceptedAnswer":{"@type":"Answer","text":"Go to nyotly.com/my-invitations and enter the mobile number used at checkout and the Order ID from your receipt (it starts with NY-). No password, OTP or account is needed. You stay signed in on that device for 24 hours."}},
+{"@type":"Question","name":"I lost my NYOTLY Order ID. How do I get it?","acceptedAnswer":{"@type":"Answer","text":"Send a WhatsApp message to +91 93074 49339 from the same mobile number you used for the order, or email support@nyotly.com. NYOTLY will share your Order ID."}},
 {"@type":"Question","name":"What is a personal guest link?","acceptedAnswer":{"@type":"Answer","text":"Each guest you add gets a private link that greets them by name, limits how many people they can RSVP for, remembers their reply and lets them change it. You can see whether it was opened, make a new link or switch it off at any time."}},
 {"@type":"Question","name":"Does NYOTLY send WhatsApp messages to my guests?","acceptedAnswer":{"@type":"Answer","text":"No. NYOTLY prepares the message (invitation, reminder, RSVP deadline, venue, thank you) and opens WhatsApp with the text ready; you press send yourself. NYOTLY never messages your guests."}},
 {"@type":"Question","name":"Can guests reply separately for each function, such as Haldi, Sangeet and the wedding?","acceptedAnswer":{"@type":"Answer","text":"Yes. Turn on “Ask about each function separately” in Settings. The RSVP tab then shows yes, maybe, no and people for every function, and meal preferences if you ask for them."}},
@@ -65,6 +66,7 @@
       <span class="ft-step"><b>3</b>Order ID from your receipt (starts with NY-)</span>
     </div>
     <p class="ft-small">No password, no OTP, no account. You stay signed in on that device for 24 hours.</p>
+    <p class="ft-small"><b>Lost or forgot to copy your Order ID?</b> Send us a WhatsApp on <a href="https://wa.me/919307449339?text=Hi%20NYOTLY%2C%20I%20need%20my%20Order%20ID.%20I%20am%20messaging%20from%20the%20mobile%20number%20I%20used%20for%20my%20order." target="_blank" rel="noopener">+91 93074 49339</a> from the mobile number you used for the order, or email <a href="mailto:support@nyotly.com?subject=Order%20ID%20request">support@nyotly.com</a>. We will share your Order ID.</p>
   </div>
 </header>
 
@@ -210,6 +212,7 @@
 <section class="wrap ft-faq" aria-labelledby="h-faq">
   <h2 id="h-faq">Questions families ask</h2>
   <details><summary>How do I open my NYOTLY invitation dashboard?</summary><p>Go to <a href="/my-invitations">nyotly.com/my-invitations</a> and enter the mobile number used at checkout and the Order ID from your receipt (it starts with NY-). No password, OTP or account. You stay signed in on that device for 24 hours.</p></details>
+  <details><summary>I lost my Order ID. What do I do?</summary><p>Send a WhatsApp message to +91 93074 49339 from the same mobile number you used for the order, or email support@nyotly.com. We will share your Order ID.</p></details>
   <details><summary>Does NYOTLY send WhatsApp messages to my guests?</summary><p>No. NYOTLY prepares the message and opens WhatsApp with the text ready; you press send yourself.</p></details>
   <details><summary>Can guests reply separately for Haldi, Sangeet and the wedding?</summary><p>Yes. Turn on “Ask about each function separately” in Settings, and choose which functions each guest is invited to in Guests.</p></details>
   <details><summary>Can family members help manage the invitation?</summary><p>Yes. Add a helper in Settings with a role. They get their own link and can be removed at any time.</p></details>
@@ -228,14 +231,6 @@
 <site-footer></site-footer>
 <site-bottom-nav></site-bottom-nav>
 <script type="module" src="/js/site.js"></script>
-<script>
-/* tab rail: highlight the section in view */
-(function () {
-  var links = [].slice.call(document.querySelectorAll('.ft-rail a')); if (!('IntersectionObserver' in window) || !links.length) return;
-  var by = {}; links.forEach(function (a) { by[a.getAttribute('href').slice(1)] = a; });
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; links.forEach(function (a) { a.removeAttribute('aria-current'); }); var a = by[e.target.id]; if (a) { a.setAttribute('aria-current', 'true'); var r = a.parentNode; r.scrollTo({ left: a.offsetLeft - (r.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); } }); }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('.ft-card').forEach(function (s) { io.observe(s); });
-})();
-</script>
+<script src="/js/features.js" defer></script>
 </body>
 </html>

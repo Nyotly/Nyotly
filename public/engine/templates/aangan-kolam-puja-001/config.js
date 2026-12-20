@@ -56,8 +56,8 @@ export const config = {
       'gallery.title': 'Moments', 'info.title': 'Good to know', 'contacts.title': 'For any help', 'faq.title': 'Questions & answers', 'rsvp.title': 'Will you light a diya with us?', 'closing.title': 'May your home be full of light' } }),
 
   demo: {
-    cover: { partnerA: 'Lakshmi Puja', partnerB: '', subtitle: 'at the Jha residence', heading: 'With the blessings of Maa Lakshmi', message: 'Janaki & Amit invite you to light a diya with them on Deepavali evening', date: '2027-10-29', time: '18:30', city: 'Darbhanga, Bihar' },
-    invite: { show: true, blessing: '॥ ॐ श्री महालक्ष्म्यै नमः ॥', greeting: 'Dear family & friends', hosts: 'Janaki & Amit Jha (demo)', request: 'invite you to join the Lakshmi–Ganesh puja at our home on Deepavali', message: 'We will draw the kolam at the door in the afternoon and light the first diyas together at dusk.' },
+    cover: { partnerA: 'Lakshmi Puja', partnerB: '', subtitle: 'at the Jha residence', heading: 'With the blessings of Maa Lakshmi', message: 'Shalini & Rajesh invite you to light a diya with them on Deepavali evening', date: '2027-10-29', time: '18:30', city: 'Darbhanga, Bihar' },
+    invite: { show: true, blessing: '॥ ॐ श्री महालक्ष्म्यै नमः ॥', greeting: 'Dear family & friends', hosts: 'Shalini & Rajesh Jha (demo)', request: 'invite you to join the Lakshmi–Ganesh puja at our home on Deepavali', message: 'We will draw the kolam at the door in the afternoon and light the first diyas together at dusk.' },
     countdown: { show: true, title: 'The puja begins in', style: 'classic' },
     events: { show: true, title: 'The evening', layout: 'spotlight', timer: 'none', items: [
       { name: 'Kolam & diya lighting', date: '2027-10-29', start: '17:30', end: '', venue: 'At the front door (demo)', description: 'Help us finish the kolam and light the diyas along the threshold.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
@@ -76,7 +76,7 @@ export const config = {
     custom: { show: false, items: [] },
     stay: { show: false, title: 'Stay', hotels: [], shuttles: [], contacts: [] },
     rsvp: { show: true, title: 'Will you light a diya with us?', note: 'Please let us know if you can join us.', deadline: '2027-10-24', allowGuestCount: true, maxGuests: 6 },
-    closing: { show: true, title: 'May your home be full of light', message: 'Thank you for celebrating Deepavali with us.', signature: 'Janaki & Amit' }
+    closing: { show: true, title: 'May your home be full of light', message: 'Thank you for celebrating Deepavali with us.', signature: 'Shalini & Rajesh' }
   }
 };
 

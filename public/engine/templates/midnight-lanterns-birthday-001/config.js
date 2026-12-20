@@ -42,8 +42,8 @@ export const config = {
       'info.title': 'Good to know', 'family.title': 'Hosted with love by', 'contacts.title': 'For any help', 'faq.title': 'Questions & answers', 'rsvp.title': 'Will you join us?', 'closing.title': 'See you under the lanterns' } }),
 
   demo: {
-    cover: { partnerA: 'Janaki', partnerB: '', subtitle: 'turns 30', heading: 'You are invited to celebrate', message: 'An evening of lanterns, music and the people she loves most.', date: '2027-04-17', time: '19:30', city: 'Udaipur, Rajasthan' },
-    invite: { show: true, greeting: 'Dear friends & family', hosts: 'Amit & family (demo)', request: 'request the pleasure of your company at a surprise-free birthday dinner', message: 'Dress up, bring your best stories, and help us light the sky for Janaki.' },
+    cover: { partnerA: 'Suhana', partnerB: '', subtitle: 'turns 30', heading: 'You are invited to celebrate', message: 'An evening of lanterns, music and the people she loves most.', date: '2027-04-17', time: '19:30', city: 'Udaipur, Rajasthan' },
+    invite: { show: true, greeting: 'Dear friends & family', hosts: 'Sumit & family (demo)', request: 'request the pleasure of your company at a surprise-free birthday dinner', message: 'Dress up, bring your best stories, and help us light the sky for Suhana.' },
     countdown: { show: true, title: 'The party begins in', style: 'rings' },
     events: { show: true, title: 'The evening', layout: 'timeline', timer: 'none', items: [
       { name: 'Welcome drinks', date: '2027-04-17', start: '19:30', end: '', venue: 'Rooftop terrace (demo)', description: 'Mocktails, music and the lake at sunset.', style: 'classic', tone: 'auto', dressCode: 'Midnight blue & gold' },
@@ -61,7 +61,7 @@ export const config = {
     custom: { show: false, items: [] },
     stay: { show: false, title: 'Stay', hotels: [], shuttles: [], contacts: [] },
     rsvp: { show: true, title: 'Will you join us?', note: 'Please let us know by 10 April.', deadline: '2027-04-10', allowGuestCount: true, maxGuests: 4, askDiet: true },
-    closing: { show: true, title: 'See you under the lanterns', message: 'Thank you for being part of Janaki’s story.', signature: 'Amit' }
+    closing: { show: true, title: 'See you under the lanterns', message: 'Thank you for being part of Suhana’s story.', signature: 'Sumit' }
   }
 };
 

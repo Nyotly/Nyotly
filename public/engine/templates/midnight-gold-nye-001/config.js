@@ -33,14 +33,14 @@ export const config = {
   assets: {},
 
   schema: celebrationSchema({
-    cover: { nameLabel: "Party title (e.g. New Year’s Eve)", subtitleLabel: "Line below (e.g. with Amit & Janaki)", dateLabel: 'Date', timeLabel: 'Start time' },
+    cover: { nameLabel: "Party title (e.g. New Year’s Eve)", subtitleLabel: "Line below (e.g. with Neil & Aisha)", dateLabel: 'Date', timeLabel: 'Start time' },
     defaults: {"cover.heading": "Ring in the new year", "countdown.title": "The countdown", "events.title": "The night", "events.layout": "timeline", "events.timer": "none", "venue.title": "The Gilded Room", "info.title": "Good to know", "rsvp.title": "Will you be there at midnight?", "closing.title": "Happy New Year", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
     "partnerA": "New Year’s Eve",
     "partnerB": "",
-    "subtitle": "with Amit & Janaki",
+    "subtitle": "with Neil & Aisha",
     "heading": "Ring in the new year",
     "message": "Black tie, gold bubbles and the last twelve chimes of the year.",
     "date": "2026-12-31",
@@ -51,7 +51,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Dear friends",
-    "hosts": "Amit & Janaki (demo)",
+    "hosts": "Neil & Aisha (demo)",
     "request": "invite you to see in the new year",
     "message": "Black tie and gold bubbles — the last night of the year, together."
   },
@@ -187,7 +187,7 @@ export const config = {
     "show": true,
     "title": "Happy New Year",
     "message": "Here’s to everything the new year brings.",
-    "signature": "Amit & Janaki"
+    "signature": "Neil & Aisha"
   }
 }
 };

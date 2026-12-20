@@ -104,11 +104,11 @@ export const config = {
   } }),
 
   demo: {
-    cover: { partnerA: 'Janaki', partnerB: 'Amit', heading: 'Together with their families', message: 'invite you to celebrate their wedding', date: '2027-02-20', time: '19:00', city: 'Udaipur, Rajasthan' },
+    cover: { partnerA: 'Aditi', partnerB: 'Raghav', heading: 'Together with their families', message: 'invite you to celebrate their wedding', date: '2027-02-20', time: '19:00', city: 'Udaipur, Rajasthan' },
     invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. & Shri Sharma and Smt. & Shri Verma (demo)',
       request: 'request the pleasure of your company at the wedding of their children', connector: 'weds', message: 'In a garden of lanterns and lotus, two families become one. Your blessings would make it complete.' },
     countdown: { show: true, title: 'The celebration begins in', style: 'minimal' },
-    couple: { show: true, title: 'The Bride & Groom', nameA: 'Janaki', bioA: 'Architect who sketches every palace she visits (demo).', nameB: 'Amit', bioB: 'Musician and the family’s best cook (demo).' },
+    couple: { show: true, title: 'The Bride & Groom', nameA: 'Aditi', bioA: 'Architect who sketches every palace she visits (demo).', nameB: 'Raghav', bioB: 'Musician and the family’s best cook (demo).' },
     story: { show: true, title: 'Our Story', intro: 'A chance meeting at a friend’s Sangeet turned into a lifetime of music and laughter.',
       milestones: [{ title: 'First meeting', when: 'Winter 2022', text: 'One dance, one conversation that lasted all night.' }, { title: 'The proposal', when: 'Spring 2026', text: 'Beside a lotus pool, under the lanterns of an old haveli.' }],
       coupleMessage: 'We can’t wait to begin this journey surrounded by the people we love.' },
@@ -130,7 +130,7 @@ export const config = {
     faq: { show: false, title: 'Questions & Answers', items: [] },
     custom: { show: false, items: [] },
     rsvp: { show: true, title: 'Kindly Respond', note: 'Please let us know by 1 February.', deadline: '2027-02-01', allowGuestCount: true, maxGuests: 5, askEvents: true, askDiet: true },
-    closing: { show: true, title: 'With Love & Gratitude', monogram: 'J & A', message: 'Thank you for being part of our story.', coupleMessage: 'We can’t wait to celebrate with you in the garden.', signature: 'Janaki & Amit' }
+    closing: { show: true, title: 'With Love & Gratitude', monogram: 'A & R', message: 'Thank you for being part of our story.', coupleMessage: 'We can’t wait to celebrate with you in the garden.', signature: 'Aditi & Raghav' }
   }
 };
 

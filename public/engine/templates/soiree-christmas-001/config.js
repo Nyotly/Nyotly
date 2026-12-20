@@ -33,14 +33,14 @@ export const config = {
   assets: {},
 
   schema: celebrationSchema({
-    cover: { nameLabel: "Party title (e.g. The Christmas Soirée)", subtitleLabel: "Line below (e.g. Amit & Janaki invite you)", dateLabel: 'Date', timeLabel: 'Start time' },
+    cover: { nameLabel: "Party title (e.g. The Christmas Soirée)", subtitleLabel: "Line below (e.g. Kunal & Tanya invite you)", dateLabel: 'Date', timeLabel: 'Start time' },
     defaults: {"cover.heading": "Champagne · Dinner · Dancing", "countdown.title": "Until the soirée", "events.title": "The evening", "events.layout": "timeline", "events.timer": "none", "venue.title": "The Emerald Room", "info.title": "Good to know", "rsvp.title": "Will you join us?", "closing.title": "Here’s to the season", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
     "partnerA": "The Christmas Soirée",
     "partnerB": "",
-    "subtitle": "Amit & Janaki invite you",
+    "subtitle": "Kunal & Tanya invite you",
     "heading": "Champagne · Dinner · Dancing",
     "message": "An evening in emerald and gold — dress to shine.",
     "date": "2026-12-26",
@@ -51,7 +51,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Darling friends",
-    "hosts": "Amit & Janaki (demo)",
+    "hosts": "Kunal & Tanya (demo)",
     "request": "invite you to a Christmas soirée",
     "message": "Champagne, dinner and dancing — dress in emerald and gold."
   },
@@ -187,7 +187,7 @@ export const config = {
     "show": true,
     "title": "Here’s to the season",
     "message": "See you under the ornaments.",
-    "signature": "Amit & Janaki"
+    "signature": "Kunal & Tanya"
   }
 }
 };

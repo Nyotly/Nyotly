@@ -33,14 +33,14 @@ export const config = {
   assets: {},
 
   schema: celebrationSchema({
-    cover: { nameLabel: "Party title (e.g. Into the New Year)", subtitleLabel: "Line below (e.g. a rooftop party with Amit & Janaki)", dateLabel: 'Date', timeLabel: 'Start time' },
+    cover: { nameLabel: "Party title (e.g. Into the New Year)", subtitleLabel: "Line below (e.g. a rooftop party with Aryan & Zoya)", dateLabel: 'Date', timeLabel: 'Start time' },
     defaults: {"cover.heading": "New Year’s Eve", "countdown.title": "Until the year turns", "events.title": "The night", "events.layout": "timeline", "events.timer": "none", "venue.title": "Skyline Rooftop", "info.title": "Good to know", "rsvp.title": "Are you in?", "closing.title": "Happy New Year!", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
     "partnerA": "Into the New Year",
     "partnerB": "",
-    "subtitle": "a rooftop party with Amit & Janaki",
+    "subtitle": "a rooftop party with Aryan & Zoya",
     "heading": "New Year’s Eve",
     "message": "Music, fireworks over the sea and a very big countdown.",
     "date": "2026-12-31",
@@ -51,7 +51,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Hey you",
-    "hosts": "Amit & Janaki (demo)",
+    "hosts": "Aryan & Zoya (demo)",
     "request": "are throwing a New Year’s Eve party",
     "message": "Rooftop · DJ · fireworks over the sea"
   },
@@ -187,7 +187,7 @@ export const config = {
     "show": true,
     "title": "Happy New Year!",
     "message": "See you on the rooftop.",
-    "signature": "Amit & Janaki"
+    "signature": "Aryan & Zoya"
   }
 }
 };

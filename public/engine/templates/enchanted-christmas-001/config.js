@@ -33,14 +33,14 @@ export const config = {
   assets: {},
 
   schema: celebrationSchema({
-    cover: { nameLabel: "Celebration (e.g. Christmas Eve)", subtitleLabel: "Line below (e.g. with Amit & Janaki)", dateLabel: 'Date', timeLabel: 'Start time' },
+    cover: { nameLabel: "Celebration (e.g. Christmas Eve)", subtitleLabel: "Line below (e.g. with Daniel & Jessica)", dateLabel: 'Date', timeLabel: 'Start time' },
     defaults: {"cover.heading": "Join us for", "countdown.title": "The tree is lit in", "events.title": "The evening", "events.layout": "timeline", "events.timer": "none", "venue.title": "Find your way", "info.title": "Good to know", "rsvp.title": "Will you join us?", "closing.title": "Merry Christmas", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
     "partnerA": "Christmas Eve",
     "partnerB": "",
-    "subtitle": "with Amit & Janaki",
+    "subtitle": "with Daniel & Jessica",
     "heading": "Join us for",
     "message": "An evening of carols, candlelight and a long table by the tree.",
     "date": "2026-12-24",
@@ -51,7 +51,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Dear friends & family",
-    "hosts": "Amit & Janaki (demo)",
+    "hosts": "Daniel & Jessica (demo)",
     "request": "would love you to join them on Christmas Eve",
     "message": "Come in from the cold — there is a seat for you by the fire."
   },
@@ -187,7 +187,7 @@ export const config = {
     "show": true,
     "title": "Merry Christmas",
     "message": "Thank you for making our Christmas brighter.",
-    "signature": "Amit & Janaki"
+    "signature": "Daniel & Jessica"
   }
 }
 };

@@ -33,14 +33,14 @@ export const config = {
   assets: {},
 
   schema: celebrationSchema({
-    cover: { nameLabel: "Celebration (e.g. Janaki’s Godh Bharai)", subtitleLabel: "Line below (e.g. with love from Amit & both families)", dateLabel: 'Date', timeLabel: 'Start time' },
+    cover: { nameLabel: "Celebration (e.g. Nandini’s Godh Bharai)", subtitleLabel: "Line below (e.g. with love from Varun & both families)", dateLabel: 'Date', timeLabel: 'Start time' },
     defaults: {"cover.heading": "Come fill her lap with blessings", "countdown.title": "Until the Godh Bharai", "events.title": "The celebration", "events.layout": "spotlight", "events.timer": "none", "venue.title": "Rose Haveli", "info.title": "Good to know", "rsvp.title": "Will you bless her?", "closing.title": "With love and blessings", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
-    "partnerA": "Janaki’s Godh Bharai",
+    "partnerA": "Nandini’s Godh Bharai",
     "partnerB": "",
-    "subtitle": "with love from Amit & both families",
+    "subtitle": "with love from Varun & both families",
     "heading": "Come fill her lap with blessings",
     "message": "Bangles, songs, sweets and a very happy mother-to-be.",
     "date": "2027-03-07",
@@ -51,8 +51,8 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Dear family & friends",
-    "hosts": "Amit & both families (demo)",
-    "request": "invite you to Janaki’s Godh Bharai",
+    "hosts": "Varun & both families (demo)",
+    "request": "invite you to Nandini’s Godh Bharai",
     "message": "Come shower the mother-to-be with love and blessings."
   },
   "countdown": {
@@ -187,7 +187,7 @@ export const config = {
     "show": true,
     "title": "With love and blessings",
     "message": "For a healthy, happy little one.",
-    "signature": "Amit & Janaki"
+    "signature": "Varun & Nandini"
   }
 }
 };
