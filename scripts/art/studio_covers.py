@@ -183,4 +183,19 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
         + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
+# Gathbandhan: the bride's chunri and the groom's patka tied in the knot on maroon silk, a gold medallion hanging below
+P = 'gathbandhan-wedding-001/assets/'
+defs = tile_pattern('gj', read(P + 'jaal.svg'), 120) + vign('#140004', .8) + \
+       '<radialGradient id="gglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE296" stop-opacity=".5"/><stop offset="1" stop-color="#FFE296" stop-opacity="0"/></radialGradient>' + \
+       '<radialGradient id="gdisc" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".45" stop-color="#E2B04A"/><stop offset="1" stop-color="#8A5A14"/></radialGradient>'
+body = (f'<rect width="{W}" height="{H}" fill="url(#gj)"/><circle cx="400" cy="430" r="300" fill="url(#gglow)"/>'
+        '<g transform="translate(0 -50) scale(2)">'
+        + f'<g transform="rotate(-40 200 240)">' + nest(read(P + 'chunri.svg'), -320, 184.3, 520, 111.4) + '</g>'
+        + f'<g transform="rotate(40 200 240)">' + nest(read(P + 'patka.svg'), 200, 184.3, 520, 111.4) + '</g>'
+        + '<line x1="200" y1="300" x2="200" y2="362" stroke="#C21A34" stroke-width="2"/>'
+          '<circle cx="200" cy="404" r="46" fill="url(#gdisc)"/><circle cx="200" cy="404" r="27" fill="#8E0A1E"/>'
+          '<path d="M200 418 C186 408 182 398 189 392 C194 388 199 391 200 395 C201 391 206 388 211 392 C218 398 214 408 200 418Z" fill="#FFE9A8"/>'
+        + nest(read(P + 'knot.svg'), 100, 148.5, 200, 183) + '</g>'
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
+open(os.path.join(out, 'gathbandhan-wedding.svg'), 'w').write(wrap(defs, body))
 print('ok')

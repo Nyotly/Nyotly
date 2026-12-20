@@ -31,6 +31,7 @@ import sideA from './side-a-birthday-001/config.js';      // design studio batch
 import barkat from './barkat-housewarming-001/config.js';  // design studio batch 8
 import akshar from './akshar-baby-001/config.js';         // design studio batch 9
 import hatheli from './hatheli-wedding-001/config.js';    // design studio batch 10
+import gathbandhan from './gathbandhan-wedding-001/config.js';    // design studio batch 12
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -83,7 +84,8 @@ export const templates = {
   [sideA.id]: withEngineFeatures(sideA),
   [barkat.id]: withEngineFeatures(barkat),
   [akshar.id]: withEngineFeatures(akshar),
-  [hatheli.id]: withEngineFeatures(hatheli)
+  [hatheli.id]: withEngineFeatures(hatheli),
+  [gathbandhan.id]: withEngineFeatures(gathbandhan)
 };
 
 export function getTemplate(id) {
