@@ -183,4 +183,16 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
         + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
+# Purna: the finished kalash on its red-draped chowki between two lit diyas, on saffron silk, mango leaves strung across the top
+P = 'purna-kalash-puja-001/assets/'
+defs = vign('#3C1200', .8) + tile_pattern('pc', read(P + 'cloth.svg'), 80) + \
+       '<radialGradient id="pglow" cx="50%" cy="52%" r="46%"><stop offset="0" stop-color="#FFC45A" stop-opacity=".38"/><stop offset="1" stop-color="#FFC45A" stop-opacity="0"/></radialGradient>'
+body = (f'<rect width="{W}" height="{H}" fill="#C9780E"/><rect width="{W}" height="{H}" fill="url(#pc)"/><rect width="{W}" height="{H}" fill="url(#pglow)"/>'
+        + nest(read(P + 'chowki.svg'), 20, 700, 760, 228)
+        + nest(read(P + 'kalash-whole.svg'), 190, 186, 420, 588)
+        + nest(read(P + 'diya.svg'), 40, 610, 170, 156) + f'<g transform="translate({W} 0) scale(-1 1)">' + nest(read(P + 'diya.svg'), 40, 610, 170, 156) + '</g>'
+        + nest(read(P + 'flame.svg'), 152, 566, 80, 107) + nest(read(P + 'flame.svg'), W - 237, 566, 80, 107)
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>'
+        + ''.join(nest(read(P + 'band.svg'), x, 0, 240, 36) for x in range(0, W, 240)))
+open(os.path.join(out, 'purna-kalash.svg'), 'w').write(wrap(defs, body))
 print('ok')
