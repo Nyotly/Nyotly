@@ -173,4 +173,14 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#akcl)"/>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>'
         + ''.join(nest(read(P + 'silk.svg'), x, y, 60, 30) for x in range(0, W, 60) for y in (0, H - 30)))
 open(os.path.join(out, 'akshar-baby.svg'), 'w').write(wrap(defs, body))
+# Hatheli: the palm with its finished mehndi on henna-green, the cone resting beside it, henna sprigs around
+P = 'hatheli-wedding-001/assets/'
+defs = vign('#0A1406', .85) + \
+       '<radialGradient id="hgr" cx="50%" cy="48%" r="72%"><stop offset="0" stop-color="#41622F"/><stop offset=".55" stop-color="#2F4A23"/><stop offset="1" stop-color="#14200F"/></radialGradient>'
+sprigs = ''.join(nest(read(P + 'leaf.svg'), x, y, 160, 64, f'opacity=".35" transform="rotate(-12 {x + 80} {y + 32})"') for y in range(-20, H, 90) for x in range(-60 + (y // 90 % 2) * 80, W, 160))
+body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
+        + nest(read(P + 'palm.svg'), 90, 210, 620, 620)
+        + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
+open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
 print('ok')

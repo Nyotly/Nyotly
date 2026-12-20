@@ -30,6 +30,7 @@ import pothi from './pothi-path-puja-001/config.js';      // design studio batch
 import sideA from './side-a-birthday-001/config.js';      // design studio batch 7
 import barkat from './barkat-housewarming-001/config.js';  // design studio batch 8
 import akshar from './akshar-baby-001/config.js';         // design studio batch 9
+import hatheli from './hatheli-wedding-001/config.js';    // design studio batch 10
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -81,7 +82,8 @@ export const templates = {
   [pothi.id]: withEngineFeatures(pothi),
   [sideA.id]: withEngineFeatures(sideA),
   [barkat.id]: withEngineFeatures(barkat),
-  [akshar.id]: withEngineFeatures(akshar)
+  [akshar.id]: withEngineFeatures(akshar),
+  [hatheli.id]: withEngineFeatures(hatheli)
 };
 
 export function getTemplate(id) {
