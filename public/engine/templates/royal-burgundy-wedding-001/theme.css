@@ -209,3 +209,28 @@ body[data-theme="royal-burgundy-wedding-001"]{background:var(--grain),var(--embo
 [data-theme] .ct-wa{color:#fff}
 [data-theme] .faq summary{font-family:var(--serif);font-size:1.2rem;color:var(--burg)}
 [data-theme] .faq p,[data-theme] .custom-text p{color:var(--body-ink);font-size:1.05rem}
+
+/* v2 cover (20 Dec 2026, design studio, branch only): the flagship's cover in its own colours. Burgundy velvet with a
+   tone-on-tone damask, a double gold-foil frame with corner rosettes in place of the shared arch line, the names in
+   pale gold. Everything after the cover is unchanged; the v1 rules above stay as they were. */
+[data-theme="royal-burgundy-wedding-001"] .sec-cover{position:relative;isolation:isolate;color:var(--gold-pale);
+  background:var(--grain),var(--emboss) 0 0/120px 120px,
+    radial-gradient(60% 40% at 50% 40%,rgba(242,184,75,.16),transparent 70%),
+    radial-gradient(90% 70% at 50% 38%,#8C1838,var(--burg) 55%,var(--burg-deep))}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover .cover-arch{display:none}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover::before,[data-theme="royal-burgundy-wedding-001"] .sec-cover::after{content:"";position:absolute;pointer-events:none;z-index:-1;border-radius:2px}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover::before{inset:clamp(12px,3.4vw,22px);box-shadow:inset 0 0 0 1.5px var(--gold-light),inset 0 0 0 3px rgba(58,6,20,.5),0 0 18px rgba(242,184,75,.12)}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover::after{inset:calc(clamp(12px,3.4vw,22px) + 8px);box-shadow:inset 0 0 0 1px rgba(243,221,166,.55);
+  background:radial-gradient(circle,var(--gold-light) 0 3px,transparent 3.5px) 0 0/14px 14px no-repeat,radial-gradient(circle,var(--gold-light) 0 3px,transparent 3.5px) 100% 0/14px 14px no-repeat,
+    radial-gradient(circle,var(--gold-light) 0 3px,transparent 3.5px) 0 100%/14px 14px no-repeat,radial-gradient(circle,var(--gold-light) 0 3px,transparent 3.5px) 100% 100%/14px 14px no-repeat}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover .cover-content::before{background:var(--gold-light)}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover .cover-heading{color:var(--gold-light)}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover .cover-names{color:var(--gold-pale);text-shadow:0 1px 0 rgba(58,6,20,.6),0 0 26px rgba(242,184,75,.28)}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover .cover-names .amp{color:var(--gold-light)}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover :is(.cover-msg,.cover-city){color:#F1E1C8}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover .cover-date{color:var(--gold-pale)}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover .cover-time{color:var(--gold-light)}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover .cal-links{color:var(--gold-pale)}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover .scroll-cue{color:var(--gold-light)}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover .scroll-cue i{background:var(--gold-light)}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover .orn{color:var(--gold-light)}
