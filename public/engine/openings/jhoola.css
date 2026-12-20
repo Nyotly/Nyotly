@@ -1,0 +1,65 @@
+/* NYOTLY Invitation Engine — "Jhoola" opening (openings/jhoola.js): the flower swing of a Godh Bharai. Stage units
+   400 x 600 (see scripts/art/jhoola_swing.py); positions are those units as percentages. Only transform and opacity move.
+   A design recolours it with --jh-* on its theme. */
+.env.jh{--jh-ink:#FFF4EC;--jh-accent:#F39A1C;--jh-plaque:#FFF7EE;--jh-plaque-ink:#7A2A48;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:radial-gradient(80% 60% at 50% 42%,#E8A598,#9E4A5C 85%);transition:opacity .5s ease}
+.env.jh>.jh-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin:6px 0 clamp(6px,1.6vh,14px);padding:9px 24px 8px;z-index:1;
+  background:var(--jh-plaque);border-radius:999px;box-shadow:0 0 0 2px var(--jh-accent),0 12px 20px -12px rgba(60,10,30,.6);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.jh-hi{font-family:"Eczar","Tiro Devanagari Hindi",serif;font-size:clamp(1.1rem,4.6vw,1.4rem);line-height:1.15;color:#C2405A}
+.jh-kick{font:700 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:var(--jh-plaque-ink)}
+
+.env.jh>.jh-stage{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;width:min(88vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;border-radius:18px;
+  box-shadow:0 0 0 1px rgba(255,244,236,.3),0 30px 60px -24px rgba(60,10,30,.7);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.jh-stage>*{position:absolute;display:block}
+.jh-wall{inset:0;width:100%;height:100%}
+.jh-swing{inset:0;transform-origin:50% 0}
+.jh-swing>*{position:absolute;display:block}
+.jh-frame{inset:0;width:100%;height:100%}
+.jh-garland{top:0;width:6%;height:67.333%;transform-origin:50% 0;transform:scaleY(0);filter:drop-shadow(0 3px 2px rgba(90,30,30,.25))}
+.jh-gl{left:24.5%}
+.jh-gr{left:69.5%}
+.jh-name{left:50%;top:64.833%;max-width:26%;transform:translate(-50%,-50%);opacity:0;white-space:nowrap;overflow:hidden;
+  font:400 calc(3.4cqw * var(--k,1))/1 "Eczar","Tiro Devanagari Hindi",Georgia,serif;color:#8E2A4C}
+.jh-swag{left:0;top:0;width:100%;height:11.667%;opacity:0;transform:translateY(-40%);filter:drop-shadow(0 3px 2px rgba(90,30,30,.25))}
+.jh-shower{inset:0;pointer-events:none;z-index:3}
+.jh-shower i{position:absolute;left:calc(4% + var(--i) * 5.2%);top:-4%;opacity:0}
+.jh-mari{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#FFD45A,#F39A1C 60%,#D9670F)}
+.jh-rose{width:10px;height:7px;border-radius:60% 40% 60% 40%;background:radial-gradient(circle at 40% 40%,#FF9AB0,#C2405A)}
+.jh-jas{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#F2D27A 0 20%,#FFFDF4 24%);box-shadow:0 0 0 .5px #E8DDC4}
+.jh-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:4;border-radius:18px}
+.jh-tap:focus-visible{outline:2px solid var(--jh-accent);outline-offset:4px}
+
+.jh-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(80,20,40,.55);box-shadow:0 0 0 1px rgba(255,244,236,.35);
+  font-family:var(--serif,Georgia,serif);font-size:1.1rem;color:var(--jh-ink);pointer-events:none;transition:opacity .3s ease;z-index:5}
+.jh-pulse{width:8px;height:8px;border-radius:50%;background:var(--jh-accent);animation:jhPulse 2.4s ease-out infinite}
+@keyframes jhPulse{0%{box-shadow:0 0 0 0 rgba(243,154,28,.6)}70%,100%{box-shadow:0 0 0 12px rgba(243,154,28,0)}}
+.jh-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.jh-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(60,10,30,.35);color:var(--jh-ink);border:1px solid rgba(255,244,236,.4)}
+.jh-ctrl:focus-visible{outline:2px solid var(--jh-accent);outline-offset:2px}
+
+/* stages */
+.env.jh[class*="s-"]{cursor:default}
+.env.jh[class*="s-"] :is(.jh-prompt,.jh-ctrls){opacity:0}
+.env.jh.s-bloom .jh-garland{transform:none;transition:transform 1.15s cubic-bezier(.3,.7,.4,1)}
+.env.jh.s-bloom .jh-gr{transition-delay:.15s}
+.env.jh.s-bloom .jh-swag{opacity:1;transform:none;transition:opacity .5s ease .35s,transform .7s cubic-bezier(.3,1.4,.5,1) .35s}
+.env.jh.s-name .jh-name{opacity:1;transition:opacity .6s ease}
+.env.jh.s-sway .jh-swing{animation:jhSway 2.8s ease-in-out forwards}
+@keyframes jhSway{0%{transform:rotate(0)}22%{transform:rotate(4deg)}48%{transform:rotate(-3deg)}72%{transform:rotate(1.6deg)}100%{transform:rotate(0)}}
+.env.jh.s-shower .jh-shower i{animation:jhFall 1.7s cubic-bezier(.3,.6,.5,1) calc(var(--i) * 55ms) forwards}
+@keyframes jhFall{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:1}100%{opacity:1;transform:translateY(calc(390px + var(--i) * 9px)) rotate(calc(var(--i) * 55deg + 180deg))}}
+.env.jh.s-lift>.jh-stage{transform:translateY(-4%) scale(1.06);opacity:0}
+.env.jh.s-lift>.jh-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: dressed, with her name, no movement */
+.env.jh.s-set .jh-garland,.env.jh.s-set .jh-swag{transform:none;opacity:1}
+.env.jh.s-set .jh-name{opacity:1}
+.env.jh.s-fade{opacity:0;transition:opacity .5s ease}
+.env.jh.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .jh-pulse{animation:none}
+  .env.jh :is(.jh-stage,.jh-plaque,.jh-swing,.jh-garland,.jh-swag,.jh-name){transition:none!important;animation:none!important}
+}

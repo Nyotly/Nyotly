@@ -183,4 +183,18 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
         + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
+# Jhoola: the courtyard with the swing dressed in flowers, the swag across the top, petals on the floor
+P = 'jhoola-baby-001/assets/'
+defs = vign('#5A2034', .45)
+defs += '<linearGradient id="jw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1B9A8"/><stop offset="1" stop-color="#E59B8E"/></linearGradient>'
+body = (f'<rect width="{W}" height="{H}" fill="url(#jw)"/><rect y="882" width="{W}" height="{H - 882}" fill="#B9A688"/><rect y="882" width="{W}" height="4" fill="#8E7B62"/>'
+        '<g transform="translate(400 500) scale(1.66) translate(-200 -300)">'
+        + nest(read(P + 'wall.svg'), 0, 0, 400, 600)
+        + nest(read(P + 'swing.svg'), 0, 0, 400, 600)
+        + nest(read(P + 'garland.svg'), 98, 0, 24, 404) + nest(read(P + 'garland.svg'), 278, 0, 24, 404)
+        + nest(read(P + 'swag.svg'), 0, 0, 400, 70)
+        + '<rect x="146" y="381" width="108" height="16" rx="4" fill="#FFF1E6"/><path d="M193 388 C193 384 198 383 200 386.5 C202 383 207 384 207 388 C207 392 203 394 200 396.5 C197 394 193 392 193 388Z" fill="#C2405A"/>'
+        + ''.join(f'<circle cx="{x}" cy="{y}" r="3.4" fill="{c}"/>' for x, y, c in ((150, 548, "#F39A1C"), (246, 552, "#E0567A"), (280, 544, "#F39A1C"), (120, 556, "#E0567A"), (212, 540, "#FFFDF4")))
+        + '</g>' + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
+open(os.path.join(out, 'jhoola-baby.svg'), 'w').write(wrap(defs, body))
 print('ok')
