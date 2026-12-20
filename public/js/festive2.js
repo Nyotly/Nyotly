@@ -33,8 +33,8 @@ if (strip) {
     strip.replaceChildren(...list.map((d, i) => lookCard(d, i)));
     if (!still && 'IntersectionObserver' in window) {
       document.documentElement.classList.add('lb-js');
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-turned'); io.unobserve(e.target); } }), { threshold: .25 });
-      $$('.lc', strip).forEach(c => io.observe(c));
+      // the whole row turns over together when it comes into view (side cards on phones included)
+      onView(strip, () => $$('.lc', strip).forEach(c => c.classList.add('is-turned')), .2);
     }
   } else strip.replaceChildren(Object.assign(document.createElement('p'), { className: 'f2-sub', textContent: 'These designs are being prepared. Please look again soon.' }));
 }
