@@ -10,7 +10,7 @@ T = os.path.join(repo, 'public', 'engine', 'templates')
 W, H = 800, 1000
 def read(p): return open(os.path.join(T, p), encoding='utf-8').read()
 def inner(svg):  # an SVG file's viewBox and its children, to nest it
-    vb = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    vb = re.search(r'viewBox=["\']([^"\']+)["\']', svg).group(1)
     body = svg[svg.index('>', svg.index('<svg')) + 1: svg.rindex('</svg>')]
     return vb, body
 def nest(svg, x, y, w, h, extra=''):
@@ -134,4 +134,43 @@ body = (f'<rect width="{W}" height="{H}" fill="#7E1E16"/>{weave}<rect width="{W}
         + nest(read(P + 'board.svg'), bx, by + 20 * k, bw, 300 * k) + cord +
         f'<path d="M250 760H550" stroke="#E8C77A" stroke-opacity=".55" stroke-width="2"/><path d="M290 770H510" stroke="#E8C77A" stroke-opacity=".35" stroke-width="1.5"/>')
 open(os.path.join(out, 'pothi-path.svg'), 'w').write(wrap(defs, body))
+# Side A: the record sleeve on a walnut table, the record half out of it
+P = 'side-a-birthday-001/assets/'
+wood = ''.join(f'<rect x="0" y="{y}" width="{W}" height="{(y * 7) % 5 + 1}" fill="#000" fill-opacity="{.05 + (y % 3) * .02:.2f}"/>' for y in range(0, H, 9))
+defs = vign('#120803', .55) + '<linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A341E"/><stop offset="1" stop-color="#2E180B"/></linearGradient>' + \
+       '<radialGradient id="glow2" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFC88C" stop-opacity=".2"/><stop offset="1" stop-color="#FFC88C" stop-opacity="0"/></radialGradient>'
+sz = 500; sx, sy = 110, 250
+body = (f'<rect width="{W}" height="{H}" fill="url(#wd)"/>{wood}<rect width="{W}" height="{H}" fill="url(#glow2)"/>'
+        + nest(read(P + 'record.svg'), sx + 175, sy + 15, sz - 30, sz - 30) +
+        f'<rect x="{sx + 6}" y="{sy + 14}" width="{sz}" height="{sz}" fill="#000" fill-opacity=".35" filter="none"/>'
+        + nest(read(P + 'sleeve.svg'), sx, sy, sz, sz) +
+        f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
+open(os.path.join(out, 'side-a-birthday.svg'), 'w').write(wrap(defs, body))
+# Barkat: the brass pot on a lit stove against the red-oxide tile wall, its milk boiled over, a toran above
+P = 'barkat-housewarming-001/assets/'
+defs = vign('#0E0603', .95) + tile_pattern('tl', read(P + 'tile.svg'), 70) + \
+       '<radialGradient id="warm" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#FFB870" stop-opacity=".28"/><stop offset="1" stop-color="#FFB870" stop-opacity="0"/></radialGradient>' + \
+       '<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B342F"/><stop offset=".2" stop-color="#2A2522"/><stop offset="1" stop-color="#120F0D"/></linearGradient>'
+tor = ''.join(nest(read(P + 'toran.svg'), x, 0, 100, 57.5) for x in range(0, W, 100))
+px, py, pw = 110, 430, 580; k = pw / 400
+body = (f'<rect width="{W}" height="{H}" fill="#1E0E08"/><rect width="{W}" height="{H}" fill="url(#tl)" opacity=".38"/>'
+        f'<rect width="{W}" height="{H}" fill="url(#warm)"/><rect y="{py + 300 * k}" width="{W}" height="{H}" fill="url(#slab)"/>'
+        + nest(read(P + 'stove.svg'), px - 30, py + 220 * k, pw + 60, 120 * (pw + 60) / 400)
+        + nest(read(P + 'flame.svg'), px, py + 226 * k, pw, 80 * k)
+        + nest(read(P + 'pot-whole.svg'), px, py - 24 * k, pw, 300 * k)
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>' + tor)
+open(os.path.join(out, 'barkat-housewarming.svg'), 'w').write(wrap(defs, body))
+# Akshar: the brass thali of rice on red silk, the gold ring resting on the rice, kumkum, marigolds and a diya
+P = 'akshar-baby-001/assets/'
+defs = vign('#2A0202', .8) + tile_pattern('sk', read(P + 'silk.svg'), 60).replace('width="60" height="60"', 'width="60" height="30"', 1) + \
+       '<radialGradient id="akcl" cx="50%" cy="46%" r="70%"><stop offset="0" stop-color="#B32A24"/><stop offset=".7" stop-color="#7E1515"/><stop offset="1" stop-color="#4A0909"/></radialGradient>'
+body = (f'<rect width="{W}" height="{H}" fill="url(#akcl)"/>'
+        + nest(read(P + 'thali.svg'), 100, 230, 600, 600)
+        + nest(read(P + 'ring.svg'), 410, 470, 150, 137)
+        + nest(read(P + 'bowl.svg'), 70, 170, 130, 130)
+        + nest(read(P + 'marigold.svg'), 590, 180, 100, 100) + nest(read(P + 'marigold.svg'), 60, 760, 96, 96) + nest(read(P + 'marigold.svg'), 140, 820, 70, 70)
+        + nest(read(P + 'diya.svg'), 520, 760, 240, 180)
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>'
+        + ''.join(nest(read(P + 'silk.svg'), x, y, 60, 30) for x in range(0, W, 60) for y in (0, H - 30)))
+open(os.path.join(out, 'akshar-baby.svg'), 'w').write(wrap(defs, body))
 print('ok')
