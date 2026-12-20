@@ -30,7 +30,7 @@
 .ub-steam i{position:absolute;bottom:0;width:22%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent);filter:blur(6px);animation:ubSteam 2.6s ease-in infinite}
 .ub-steam i:nth-child(1){left:6%;animation-delay:-.4s}.ub-steam i:nth-child(2){left:40%;animation-delay:-1.3s}.ub-steam i:nth-child(3){left:72%;animation-delay:-2.1s}
 @keyframes ubSteam{0%{transform:translateY(30%) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-70%) scale(1.4);opacity:0}}
-.env.ub>.ub-stage>.ub-slab{position:absolute;left:-30vw;right:-30vw;top:88%;height:60vh;z-index:-1;background:linear-gradient(180deg,#3B342F,var(--ub-slab) 18%,#120F0D);
+.env.ub>.ub-stage>.ub-slab{position:absolute;left:calc(50% - 50vw - 2px);right:calc(50% - 50vw - 2px);top:88%;height:60vh;z-index:-1;background:linear-gradient(180deg,#3B342F,var(--ub-slab) 18%,#120F0D);
   box-shadow:0 -1px 0 rgba(255,255,255,.12)}
 
 .ub-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(46px,calc(env(safe-area-inset-bottom) + 34px));width:max-content;max-width:calc(100% - 32px);margin:0;
