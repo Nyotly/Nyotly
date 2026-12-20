@@ -10,7 +10,7 @@ T = os.path.join(repo, 'public', 'engine', 'templates')
 W, H = 800, 1000
 def read(p): return open(os.path.join(T, p), encoding='utf-8').read()
 def inner(svg):  # an SVG file's viewBox and its children, to nest it
-    vb = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    vb = re.search(r'viewBox=["\']([^"\']+)["\']', svg).group(1)
     body = svg[svg.index('>', svg.index('<svg')) + 1: svg.rindex('</svg>')]
     return vb, body
 def nest(svg, x, y, w, h, extra=''):
@@ -146,4 +146,14 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#wd)"/>{wood}<rect width="{W}
         + nest(read(P + 'sleeve.svg'), sx, sy, sz, sz) +
         f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'side-a-birthday.svg'), 'w').write(wrap(defs, body))
+# Hatheli: the palm with its finished mehndi on henna-green, the cone resting beside it, henna sprigs around
+P = 'hatheli-wedding-001/assets/'
+defs = vign('#0A1406', .85) + \
+       '<radialGradient id="hgr" cx="50%" cy="48%" r="72%"><stop offset="0" stop-color="#41622F"/><stop offset=".55" stop-color="#2F4A23"/><stop offset="1" stop-color="#14200F"/></radialGradient>'
+sprigs = ''.join(nest(read(P + 'leaf.svg'), x, y, 160, 64, f'opacity=".35" transform="rotate(-12 {x + 80} {y + 32})"') for y in range(-20, H, 90) for x in range(-60 + (y // 90 % 2) * 80, W, 160))
+body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
+        + nest(read(P + 'palm.svg'), 90, 210, 620, 620)
+        + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
+open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
 print('ok')
