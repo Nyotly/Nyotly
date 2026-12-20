@@ -1,6 +1,6 @@
 # NYOTLY × JHAYRA × MITHILA JODI: brand collaboration report
 
-Status: **built and tested on branch `brand-collab`. Not deployed** (waiting for the owner's approval).
+Status: **LIVE (JHAYRA cards), deployed 20 Dec 2026 after owner approval.** Mithila Jodi offer remains switched off.
 Date: 20 December 2026
 
 ## 1. What changed
@@ -43,7 +43,7 @@ Every JHAYRA link:
 - https://nyotly.com/occasions/birthday: JHAYRA card after “How it works”
 - https://nyotly.com/occasions/housewarming: JHAYRA card after “How it works”
 - https://nyotly.com/invitations/<design>: wedding, birthday and housewarming designs only (e.g. /invitations/patrika-wedding-001)
-- Journal articles in the Wedding, Birthday and Housewarming categories (e.g. https://nyotly.com/blog/when-to-send-wedding-invitations)
+- Journal articles in the Wedding, Birthday and Housewarming categories (e.g. https://nyotly.com/blog/what-to-include-in-wedding-invitation). General categories such as Wording & etiquette, Digital invitations and Event planning show no card
 
 Mithila Jodi (once switched on): https://nyotly.com/occasions/wedding and wedding design pages.
 
