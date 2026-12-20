@@ -7,6 +7,7 @@ import { lookCard } from './cards.js';
 import { ritual, lifeThread } from './rituals.js';
 import { weddingBlocks } from './wedding.js';
 import { included, howItWorks } from './occ-extras.js';
+import { giftNote, memberNote } from './partners.js';
 
 const C = JSON.parse(document.getElementById('catalogue-data')?.textContent || 'null');
 const app = document.getElementById('occ-app');
@@ -112,11 +113,12 @@ function viewCategory(cat) {
   const ds = designsFor({ occasions: [...new Set(catTree(cat.slug).flatMap(s => inCat(s).map(o => o.slug)))] });
   blocks.push(h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: 'Invitation designs' }), r ? designStrip(ds, cat) : designsBlock(ds, `${cat.name} designs are on their way`, UPCOMING)));
   if (r && cat.slug !== 'wedding') blocks.push(included(cat.slug), howItWorks(cat.slug, ds, liveDesigns));
+  if (!cat.parent && cat.slug !== 'wedding') { const g = giftNote(cat.slug, 'category'); if (g) blocks.push(g); }
   if (cat.slug === 'wedding') {
     const open = /[?&](t|f|lang|style)=/.test(location.search) || location.hash === '#wedding-finder';
     const finder = h('details', { class: 'wf-fold', open }, h('summary', {}, h('b', { text: 'Cultural Wedding Finder' }), h('span', { text: 'Filter by tradition, language and function' })), weddingFinder());
     const chips = own.length ? h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: `All ${own.length} wedding functions` }), h('div', { class: 'rt-chips' }, own.map(o => chip(o, cat.slug)))) : '';
-    app.replaceChildren(...weddingBlocks({ designs: liveDesigns.filter(d => d.occasion === 'wedding'), traditions: C.traditions, pheras: r, chips, finder, extras: [included('wedding'), howItWorks('wedding', liveDesigns.filter(d => d.occasion === 'wedding'), liveDesigns)] }));
+    app.replaceChildren(...weddingBlocks({ designs: liveDesigns.filter(d => d.occasion === 'wedding'), traditions: C.traditions, pheras: r, chips, finder, extras: [included('wedding'), howItWorks('wedding', liveDesigns.filter(d => d.occasion === 'wedding'), liveDesigns), memberNote('category-wedding'), giftNote('wedding', 'category')].filter(Boolean) }));
     clampSeo(); return;
   }
   app.replaceChildren(...blocks);

@@ -157,6 +157,19 @@ const CTA: Record<string, [string, string, string]> = {
   'new-years-eve': ['Throwing a New Year’s Eve party?', 'New Year’s Eve invitations with a countdown to midnight and RSVP.', '/new-years-eve'],
 };
 
+// JHAYRA gifting note (partner recommendation) — same copy and checked destinations as public/js/partners.js
+const GIFT: Record<string, [string, string, string, string]> = {
+  wedding: ['The Perfect Invitation Deserves a Thoughtful Gift.', 'Discover personalised gifts, beautiful photo frames and meaningful keepsakes from Jhayra.', 'Explore Wedding Gifts', 'https://www.jhayra.com/shop/wedding'],
+  birthday: ['Make Their Day Even More Special.', 'Find thoughtful personalised gifts that make birthdays unforgettable.', 'Discover Birthday Gifts', 'https://www.jhayra.com/shop/occasions'],
+  housewarming: ['Celebrate Their New Beginning.', 'Explore premium wall décor and personalised home gifts from Jhayra.', 'Explore Home Gifts', 'https://www.jhayra.com/shop/home-vastu'],
+  anniversary: ['Turn Beautiful Memories Into Art.', 'Discover personalised photo frames and keepsakes that celebrate togetherness.', 'Explore Anniversary Gifts', 'https://www.jhayra.com/shop/love-romance'],
+};
+const giftHTML = (o: string | null | undefined) => {
+  const g = o ? GIFT[o] : null; if (!g) return '';
+  const href = `${g[3]}?utm_source=nyotly&utm_medium=brand_collaboration&utm_campaign=jhayra_gifting`;
+  return `<aside class="pt-card pt-jr is-in" aria-label="Partner recommendation: Jhayra"><div class="pt-copy"><p class="pt-k"><span>A thoughtful gift · curated with Jhayra</span></p><p class="pt-t">${esc(g[0])}</p><p class="pt-b">${esc(g[1])}</p><p class="pt-row"><a class="pt-cta" href="${esc(href)}" target="_blank" rel="sponsored noopener" data-partner="jhayra" data-place="article-${esc(o!)}"><span>${esc(g[2])}</span><span class="pt-arr" aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a><span class="pt-note">jhayra.com · a NYOTLY partner</span></p></div></aside>`;
+};
+
 /** Article page. `designs` are live NYOTLY designs, used for ::designs blocks and the related designs strip. */
 export function articlePage(j: Journal, p: Post, designs: Design[]): PageOut {
   const c = catOf(j, p), a = authorOf(j, p.author_id), rv = authorOf(j, p.reviewer_id);
@@ -182,6 +195,7 @@ ${trans.length ? `<p class="jr-langs">Also in: ${trans.map(x => `<a href="${post
 ${p.hero_image ? `<figure class="jr-hero">${imgTag(p.hero_image, p.hero_alt || '', 'jr-img', true)}${p.hero_alt ? '' : ''}</figure>` : `<div class="jr-hero-orn" aria-hidden="true">${motif(c)}<span class="jr-rule"></span></div>`}
 <div class="jr-wrap">${toc}<div class="jr-body">${body}</div></div>
 <aside class="jr-cta" aria-label="From NYOTLY"><p class="jr-cta-t">${esc(cta[0])}</p><p>${esc(cta[1])}</p><a class="jr-cta-b" href="${esc(cta[2])}" data-cta="article">Explore designs →</a></aside>
+${giftHTML(c?.occasion)}
 ${pick.length && !r.designs.length ? `<section class="jr-designs" aria-label="Related invitation designs"><p class="jr-designs-k">Related NYOTLY designs</p><div class="lb-grid jr-designs-g">${pick.slice(0, 3).map((d, i) => cardHTML(d, i)).join('')}</div></section>` : ''}
 <footer class="jr-foot">${a ? `<div class="jr-author">${a.avatar_url ? `<img class="jr-av" src="${esc(a.avatar_url)}" alt="" width="56" height="56" loading="lazy">` : `<span class="jr-av jr-av-n" aria-hidden="true">${esc(a.name[0] || 'N')}</span>`}<div><p class="jr-author-n"><a href="/blog/author/${esc(a.slug)}">${esc(a.name)}</a></p>${a.role ? `<p class="jr-author-r">${esc(a.role)}</p>` : ''}${a.bio ? `<p class="jr-author-b">${esc(a.bio)}</p>` : ''}</div></div>` : ''}
 <p class="jr-share">Share: <a href="https://wa.me/?text=${encodeURIComponent(`${p.title} ${postUrl(p)}`)}" rel="noopener" target="_blank">WhatsApp</a> · <button type="button" class="jr-copylink" data-url="${esc(postUrl(p))}">Copy link</button></p></footer>

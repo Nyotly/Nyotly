@@ -2,6 +2,7 @@
 import { h, icon, HEART, toast } from './site.js';
 import { getDesign, occasionLabel, favourites, recent, productName } from '/engine/catalogue.js';
 import { openCreate } from './create.js';
+import { giftNote, memberNote } from './partners.js';
 
 const id = location.pathname.split('/').filter(Boolean)[1] || '';
 const d = getDesign(id);
@@ -17,7 +18,7 @@ if (!d) {
   const fav = h('button', { type: 'button', class: 'btn btn-outline', 'aria-pressed': String(favourites.has(d.id)) }, icon(HEART), h('span', { text: favourites.has(d.id) ? 'Saved' : 'Save' }));
   fav.addEventListener('click', () => { const on = favourites.toggle(d.id); fav.setAttribute('aria-pressed', String(on)); fav.querySelector('span').textContent = on ? 'Saved' : 'Save'; toast(on ? 'Saved to favourites' : 'Removed from favourites'); });
   const available = d.status === 'available';
-  root.replaceChildren(h('div', { class: 'detail' },
+  root.replaceChildren(...[h('div', { class: 'detail' },
     h('div', { class: 'detail-media' }, h('img', { src: `${d.cover}.webp`, alt: `${d.name} invitation design`, width: '800', height: '1000', fetchpriority: 'high' }),
       d.phone ? h('figure', { class: 'detail-inside' }, h('img', { src: `${d.phone}-400.webp`, alt: `Inside the ${d.name} invitation, as guests see it on a phone`, width: '400', height: '866', loading: 'lazy' }), h('figcaption', { text: 'Inside, on a guest’s phone' })) : null),
     h('div', { class: 'detail-copy' },
@@ -33,6 +34,8 @@ if (!d) {
         fav),
       h('div', { class: 'notice' }, available
         ? [h('b', { text: 'Pay once, edit any time. ' }), `Try the full demo free. Enter your names and date, pay ₹${d.price || 499}, then add everything else and change it as often as you like.`]
-        : [h('b', { text: 'Planned design. ' }), 'This concept is planned for a future release and is not available yet. Save it to your favourites to find it again.']))));
+        : [h('b', { text: 'Planned design. ' }), 'This concept is planned for a future release and is not available yet. Save it to your favourites to find it again.']))),
+    available && d.occasion === 'wedding' ? memberNote('design-wedding') : null,
+    available ? giftNote(d.occasion, 'design') : null].filter(Boolean));
 }
 

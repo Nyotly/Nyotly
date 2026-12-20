@@ -53,10 +53,11 @@
   });
   addEventListener('pagehide', function () { flush(true); });
 
-  /* clicks that matter: previews and Create buttons (no text, no positions) */
+  /* clicks that matter: previews, Create buttons and partner links (no text, no positions) */
   d.addEventListener('click', function (ev) {
     var a = ev.target && ev.target.closest && ev.target.closest('a[href]'); if (!a) return;
     var h = a.getAttribute('href') || '', p;
+    if (a.hasAttribute('data-partner')) { send('partner_click', { pt: a.getAttribute('data-partner'), pl: a.getAttribute('data-place') || '' }); return; }
     if ((p = h.match(/^\/preview\/([a-z0-9-]+)/))) send('design_preview', { d: p[1] });
     else if (/^\/(create|build)(\/|#|$)/.test(h)) send('create_click', { w: (a.closest('[class]') || a).className.toString().split(' ')[0].slice(0, 40) || 'link' });
   }, true);
