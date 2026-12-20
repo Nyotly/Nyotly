@@ -75,6 +75,26 @@ for i in range(80):
     a = i*math.tau/80
     strokes.append((f"M{f(C+170*math.cos(a))} {f(C+170*math.sin(a))} L{f(C+182*math.cos(a+.06))} {f(C+182*math.sin(a+.06))}", 1, 2))
     strokes.append((f"M{f(C+170*math.cos(a+.06))} {f(C+170*math.sin(a+.06))} L{f(C+182*math.cos(a))} {f(C+182*math.sin(a))}", 1, 2))
+# richer fill, added for a fuller bridal pattern
+for i in range(12):                                   # three dots inside each lotus petal
+    a = i*math.tau/12
+    for k, rr in enumerate((88, 96, 104)):
+        dots.append((C + rr*math.cos(a), C + rr*math.sin(a), 1.3 if k else 1.6, 1))
+for i in range(36):                                   # a band of small loops just outside the lattice
+    a = i*math.tau/36; a1 = (i+1)*math.tau/36
+    strokes.append((f"M{f(C+186*math.cos(a))} {f(C+186*math.sin(a))} A6 6 0 0 1 {f(C+186*math.cos(a1))} {f(C+186*math.sin(a1))}", 1.1, 2))
+for i in range(8):                                    # paisley hatching and a five-petal flower between paisleys
+    a = i*math.tau/8 + math.pi/8
+    for k in range(5):
+        u = rot(C+186+k*9, C-4-k*2.2, a); v = rot(C+192+k*9, C+24-k*1.4, a)
+        strokes.append((f"M{f(u[0])} {f(u[1])} L{f(v[0])} {f(v[1])}", .9, 3))
+    b = i*math.tau/8; fx, fy = C + 226*math.cos(b), C + 226*math.sin(b)
+    for k in range(5):
+        t = k*math.tau/5 + b; px, py = fx + 8*math.cos(t), fy + 8*math.sin(t)
+        strokes.append((f"M{f(fx)} {f(fy)} Q{f(fx+9*math.cos(t-.6))} {f(fy+9*math.sin(t-.6))} {f(px)} {f(py)} Q{f(fx+9*math.cos(t+.6))} {f(fy+9*math.sin(t+.6))} {f(fx)} {f(fy)}", 1, 4))
+    dots.append((fx, fy, 1.8, 4))
+for i in range(24):                                   # a second dotted arc just inside the border
+    a = i*math.tau/24 + math.pi/24; dots.append((C+262*math.cos(a), C+262*math.sin(a), 2, 5))
 # ring 5: the outer border, a band of small arches and a dotted line
 for r in (268, 278):
     strokes.append((f"M{C-r} {C} a{r} {r} 0 1 0 {2*r} 0 a{r} {r} 0 1 0 {-2*r} 0", 1.6, 5))
