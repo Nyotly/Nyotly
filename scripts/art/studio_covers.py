@@ -359,4 +359,13 @@ body += '<g transform="translate(248 0) scale(.35 1) translate(-248 0)">' + nest
 for L_ in ['toran.svg', 'spill.svg', 'flames.svg'] + [f'shoes{n}.svg' for n in range(1, 7)]:
     body += nest(read(P + L_), 0, -200, 800, 1200)
 open(os.path.join(out, 'dehleez-housewarming.svg'), 'w').write(wrap(defs, body))
+# ── Bulbule (baby): the pastel bathroom, the tub heaped with foam, the duck and bubbles drifting up ──
+P = 'bulbule-baby-001/assets/'
+defs = ''
+body = ''
+for L_ in ['room.svg', 'duck.svg', 'foam.svg']:
+    body += nest(read(P + L_), 0, -100, 800, 1200)
+for (bx, by, bs) in [(120, 360, 92), (250, 250, 64), (420, 300, 118), (560, 200, 72), (640, 380, 54), (330, 120, 44), (470, 470, 40), (180, 520, 36)]:
+    body += nest(read(P + 'bubble.svg'), bx, by, bs, bs)
+open(os.path.join(out, 'bulbule-baby.svg'), 'w').write(wrap(defs, body))
 print('ok')
