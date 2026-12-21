@@ -183,4 +183,12 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
         + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
+# ── Dehleez (housewarming): the front door open, the diyas lit and the guests' shoes outside ──
+P = 'dehleez-housewarming-001/assets/'
+defs = ''
+body = nest(read(P + 'scene.svg'), 0, -200, 800, 1200) + nest(read(P + 'interior.svg'), 0, -200, 800, 1200)
+body += '<g transform="translate(248 0) scale(.35 1) translate(-248 0)">' + nest(read(P + 'door.svg'), 0, -200, 800, 1200) + '</g>'
+for L_ in ['toran.svg', 'spill.svg', 'flames.svg'] + [f'shoes{n}.svg' for n in range(1, 7)]:
+    body += nest(read(P + L_), 0, -200, 800, 1200)
+open(os.path.join(out, 'dehleez-housewarming.svg'), 'w').write(wrap(defs, body))
 print('ok')
