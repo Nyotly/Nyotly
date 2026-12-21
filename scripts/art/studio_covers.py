@@ -312,4 +312,13 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#iabg)"/>{dots}<rect width="{
         + f'<ellipse cx="400" cy="866" rx="262" ry="20" fill="#120C38" opacity=".55"/>'
         + nest(read(P + 'machine.svg'), 150, 118, 500, 750) + caps)
 open(os.path.join(out, 'inaam-birthday.svg'), 'w').write(wrap(defs, body))
+# ── Saamaan (housewarming): the room with the first box open, the cat looking out and the fairy lights on ──
+P = 'saamaan-housewarming-001/assets/'
+defs = ''
+layers = ['room.svg', 'boxb-back.svg', 'boxb-flaps.svg', 'boxb-front.svg', 'boxb-flap.svg', 'cat.svg', 'boxc-front.svg', 'lights-wire.svg', 'lights-glow.svg']
+body = ''
+for L_ in layers:
+    dy = -58 if L_ == 'cat.svg' else 0
+    body += nest(read(P + L_), 0, -100 + dy * 2, 800, 1200)
+open(os.path.join(out, 'saamaan-housewarming.svg'), 'w').write(wrap(defs, body))
 print('ok')
