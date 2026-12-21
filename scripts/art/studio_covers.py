@@ -183,4 +183,13 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
         + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
+# ── Saamaan (housewarming): the room with the first box open, the cat looking out and the fairy lights on ──
+P = 'saamaan-housewarming-001/assets/'
+defs = ''
+layers = ['room.svg', 'boxb-back.svg', 'boxb-flaps.svg', 'boxb-front.svg', 'boxb-flap.svg', 'cat.svg', 'boxc-front.svg', 'lights-wire.svg', 'lights-glow.svg']
+body = ''
+for L_ in layers:
+    dy = -58 if L_ == 'cat.svg' else 0
+    body += nest(read(P + L_), 0, -100 + dy * 2, 800, 1200)
+open(os.path.join(out, 'saamaan-housewarming.svg'), 'w').write(wrap(defs, body))
 print('ok')
