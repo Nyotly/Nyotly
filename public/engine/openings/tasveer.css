@@ -1,0 +1,64 @@
+/* NYOTLY Invitation Engine — "Tasveer" opening (openings/tasveer.js): an instant camera prints the birthday photo.
+   Layers are full-stage pictures (400 x 600 units, 1 unit = .25cqw). The print (248 x 300 units) ends centred at
+   200, 280; it starts hidden behind the camera at a .45 scale and slides up out of the slot on the camera's top edge
+   (y 150). Only transform and opacity move. */
+.env.tv{--tv-ink:#2B2B3A;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:linear-gradient(180deg,#FFEDE4,#FFD3C0);transition:opacity .5s ease}
+.env.tv>.tv-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin:6px 0 clamp(6px,1.6vh,14px);padding:9px 24px 8px;z-index:1;
+  background:#FFFFFF;border-radius:999px;box-shadow:0 0 0 2px #7ED6C1,0 10px 18px -12px rgba(120,60,40,.5);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.tv-hi{font-family:"Tiro Devanagari Hindi","Mukta",serif;font-size:clamp(1rem,4.2vw,1.3rem);line-height:1.15;color:#E0503A}
+.tv-kick{font:600 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.18em;text-transform:uppercase;color:var(--tv-ink)}
+
+.env.tv>.tv-stage{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:20px;width:min(90vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;
+  box-shadow:0 26px 44px -26px rgba(120,60,40,.55);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.tv-stage>*{position:absolute;display:block}
+.tv-l{inset:0;width:100%;height:100%;pointer-events:none}
+.tv-body{z-index:2}
+.tv-flash{z-index:3;opacity:0}
+.tv-white{inset:0;z-index:4;background:#FFFFFF;opacity:0;pointer-events:none}
+.tv-print{z-index:1;left:19%;width:62%;top:21.667%;height:75cqw;box-sizing:border-box;padding:3.5cqw 3.5cqw 0;background:#FFFFFF;border-radius:1cqw;
+  box-shadow:0 0 0 .25cqw #EADBCF,0 4cqw 8cqw -3cqw rgba(90,40,30,.5);transform:translateY(-12.5cqw) scale(.45)}
+.tv-photo{position:relative;display:block;width:100%;aspect-ratio:1;overflow:hidden;background:#2B2430}
+.tv-photo img{display:block;width:100%;height:100%}
+.tv-dev{position:absolute;inset:0;background:linear-gradient(160deg,#3A2E3A,#22202A);opacity:1}
+.tv-cap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqw;height:16.5cqw;text-align:center;opacity:0}
+.tv-name{font:400 calc(8cqw * var(--k,1))/1 "Gochi Hand",var(--hand,cursive);color:var(--tv-ink);white-space:nowrap}
+.tv-line{font:400 4.2cqw/1 "Gochi Hand",var(--hand,cursive);color:#E0503A}
+.tv-line:empty{display:none}
+.tv-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;border-radius:20px}
+.tv-tap:focus-visible{outline:2px solid #E0503A;outline-offset:4px}
+
+.tv-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(43,43,58,.78);
+  font-family:var(--display,Georgia,serif);font-size:1.05rem;color:#FFF8F1;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.tv-pulse{width:8px;height:8px;border-radius:50%;background:#FF6F59;animation:tvPulse 2.4s ease-out infinite}
+@keyframes tvPulse{0%{box-shadow:0 0 0 0 rgba(255,111,89,.6)}70%,100%{box-shadow:0 0 0 12px rgba(255,111,89,0)}}
+.tv-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
+.tv-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(255,255,255,.85);color:var(--tv-ink);border:1px solid rgba(43,43,58,.25)}
+.tv-ctrl:focus-visible{outline:2px solid #E0503A;outline-offset:2px}
+
+/* stages */
+.env.tv[class*="s-"]{cursor:default}
+.env.tv[class*="s-"] :is(.tv-prompt,.tv-ctrls){opacity:0}
+.env.tv.s-flash .tv-flash{animation:tvFlash .55s ease-out both}
+.env.tv.s-flash .tv-white{animation:tvWhite .45s ease-out both}
+@keyframes tvFlash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+@keyframes tvWhite{0%{opacity:0}12%{opacity:.75}100%{opacity:0}}
+.env.tv.s-eject .tv-print{transform:translateY(-36cqw) scale(.45);transition:transform .9s cubic-bezier(.3,0,.3,1)}
+.env.tv.s-pop .tv-print{z-index:3;transform:rotate(-3deg);transition:transform .75s cubic-bezier(.25,1.25,.4,1)}
+.env.tv.s-develop .tv-dev{opacity:0;transition:opacity 2.6s cubic-bezier(.4,0,.6,1)}
+.env.tv.s-develop .tv-cap{opacity:1;transition:opacity .9s ease .9s}
+.env.tv.s-lift>.tv-stage{transform:translateY(-4%) scale(1.05);opacity:0}
+.env.tv.s-lift>.tv-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: shown with the developed print */
+.env.tv.s-set .tv-print{z-index:3;transform:rotate(-3deg)}
+.env.tv.s-set .tv-dev{opacity:0}
+.env.tv.s-set .tv-cap{opacity:1}
+.env.tv.s-fade{opacity:0;transition:opacity .5s ease}
+.env.tv.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .tv-pulse{animation:none}
+  .env.tv :is(.tv-stage,.tv-plaque,.tv-print,.tv-dev,.tv-cap,.tv-l,.tv-white){transition:none!important;animation:none!important}
+}

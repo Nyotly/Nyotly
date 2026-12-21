@@ -343,4 +343,12 @@ body = ''
 for L_ in ['scene.svg'] + [f'string{n}.svg' for n in range(1, 10)] + ['glow.svg']:
     body += nest(read(P + L_), 0, 0, 800, 1200)
 open(os.path.join(out, 'mandap-wedding.svg'), 'w').write(wrap(defs, body))
+# ── Tasveer (birthday): the camera with a developed party print lying in front of it ──
+P = 'tasveer-birthday-001/assets/'
+defs = ''
+body = nest(read(P + 'scene.svg'), 0, -60, 800, 1200) + nest(read(P + 'body.svg'), -40, -100, 800, 1200)
+body += ('<g transform="rotate(-6 470 620)"><rect x="330" y="430" width="300" height="364" rx="4" fill="#FFFFFF" stroke="#EADBCF" stroke-width="2"/>'
+         + nest(read(P + 'photo.svg'), 347, 447, 266, 266)
+         + '<path d="M392 750 q28 -16 56 0 t56 0 t56 0" stroke="#2B2B3A" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/></g>')
+open(os.path.join(out, 'tasveer-birthday.svg'), 'w').write(wrap(defs, body))
 print('ok')
