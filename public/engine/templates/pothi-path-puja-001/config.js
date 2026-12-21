@@ -21,7 +21,7 @@ export const config = {
   book: { labels: { prev: 'Previous page', next: 'Next page', page: 'Page', of: 'of' } },
 
   catalogue: {
-    opening: 'envelope', palette: 'jewel', style: 'Traditional',   // finder buckets; the opening is a pothi to untie
+    opening: 'moment', opens: 'Untie the red cord', palette: 'jewel', style: 'Traditional',   // finder buckets; the opening is a pothi to untie
     cover: '/img/designs/pothi-path',
     summary: 'A path or katha invitation as a palm-leaf pothi: untie its red cord, lift the painted board, and turn its golden leaves left and right.',
     formats: ['Invitation website'],

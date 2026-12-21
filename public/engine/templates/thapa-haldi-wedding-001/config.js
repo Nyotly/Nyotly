@@ -18,7 +18,7 @@ export const config = {
   layout: 'classic',
 
   catalogue: {
-    opening: 'envelope', palette: 'sunlit', style: 'Traditional',   // finder buckets; the opening presses haldi handprints
+    opening: 'moment', opens: 'Haldi handprints appear', palette: 'sunlit', style: 'Traditional',   // finder buckets; the opening presses haldi handprints
     cover: '/img/designs/thapa-haldi',
     summary: 'A Haldi invitation: turmeric handprints are pressed onto a lime-washed wall one by one, your names appear between them, and marigold petals fall.',
     formats: ['Invitation website'],

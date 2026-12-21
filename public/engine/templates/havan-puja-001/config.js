@@ -20,7 +20,7 @@ export const config = {
   singleName: true, slugWord: 'puja', titleSuffix: 'Puja invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'festive', style: 'Traditional',   // finder buckets; the opening lights a havan fire
+    opening: 'moment', opens: 'Light the sacred fire', palette: 'festive', style: 'Traditional',   // finder buckets; the opening lights a havan fire
     cover: '/img/designs/havan-puja',
     summary: 'A havan invitation: one tap sends a spark into the copper kund, the sacred fire rises and warms the courtyard, and the name of your puja appears above the flames.',
     formats: ['Invitation website'],

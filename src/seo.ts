@@ -5,12 +5,12 @@ import { getTemplate } from '../public/engine/templates/registry.js';
 import type { Catalogue } from './catalogue';
 
 export const SITE = 'https://nyotly.com';
-const LABEL: Record<string, string> = { wedding: 'Wedding', birthday: 'Birthday', housewarming: 'Housewarming', puja: 'Puja & Ceremonies', 'baby-shower': 'Baby Celebration', christmas: 'Christmas', 'new-years-eve': 'New Year’s Eve' };
-const CATEGORY_OF: Record<string, string> = { wedding: 'wedding', birthday: 'birthday', housewarming: 'housewarming', puja: 'puja', 'baby-shower': 'baby', christmas: 'christmas', 'new-years-eve': 'new-years-eve' };
+const LABEL: Record<string, string> = { wedding: 'Wedding', birthday: 'Birthday', housewarming: 'Housewarming', puja: 'Puja & Ceremonies', 'baby-shower': 'Baby Celebration', baby: 'Baby Celebration', christmas: 'Christmas', 'new-years-eve': 'New Year’s Eve' };
+const CATEGORY_OF: Record<string, string> = { wedding: 'wedding', birthday: 'birthday', housewarming: 'housewarming', puja: 'puja', 'baby-shower': 'baby', baby: 'baby', christmas: 'christmas', 'new-years-eve': 'new-years-eve' };
 export const esc = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ld = (o: unknown) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
-export interface Design { id: string; name: string; occasion: string; category: string; occasionLabel: string; style: string; summary: string; features: string[]; price: number; cover: string; phone: string; url: string; previewUrl: string; buyUrl: string; opening?: string }
+export interface Design { id: string; name: string; occasion: string; category: string; occasionLabel: string; style: string; summary: string; opens?: string; features: string[]; price: number; cover: string; phone: string; url: string; previewUrl: string; buyUrl: string; opening?: string }
 
 /** Published designs of an active product that exist in code, in admin order. */
 export function liveDesigns(c: Catalogue): Design[] {
@@ -19,7 +19,7 @@ export function liveDesigns(c: Catalogue): Design[] {
     const cfg = getTemplate(t.id) as any; if (!cfg) return null;
     const k = cfg.catalogue || {};
     return { id: t.id, name: cfg.name, occasion: cfg.occasion, category: CATEGORY_OF[cfg.occasion] || cfg.occasion, occasionLabel: LABEL[cfg.occasion] || 'Celebration', style: k.style || '',
-      summary: k.summary || '', features: k.features || [], price: t.price || k.price || 499, cover: k.cover, phone: `/img/designs/${t.id}-phone`, opening: k.opening || '',
+      summary: k.summary || '', features: k.features || [], price: t.price || k.price || 499, cover: k.cover, phone: `/img/designs/${t.id}-phone`, opening: k.opening || '', opens: k.opens || '',
       url: `${SITE}/invitations/${t.id}`, previewUrl: `/preview/${t.id}`, buyUrl: `/build#new=${t.id}` } as Design;
   }).filter(Boolean) as Design[];
 }
@@ -36,29 +36,36 @@ export const breadcrumbs = (items: [string, string][]) => ({ '@type': 'Breadcrum
 export const graph = (...nodes: unknown[]) => ld({ '@context': 'https://schema.org', '@graph': nodes });
 
 /* ───────── design (product) page ───────── */
+/** "Safar Birthday Invitation", "Mithila Wedding Invitation": the name with its occasion, never the same word twice */
+const kindOf = (d: Design) => { const k = d.occasionLabel.replace(' & Ceremonies', ''); return d.name.toLowerCase().includes(k.split(' ')[0].toLowerCase()) ? 'Invitation' : `${k} Invitation`; };
+export const fullName = (d: Design) => `${d.name} ${kindOf(d)}`;
+/** Shortens at a word, never in the middle of one. */
+export const cut = (s: string, n: number) => { const t = s.replace(/\s+/g, ' ').trim(); return t.length <= n ? t : t.slice(0, n - 1).replace(/[\s,;:.–—-]+\S*$/, '') + '…'; };
 export function designMeta(d: Design) {
-  const title = `${d.name} — ${d.occasionLabel} Invitation Website · ₹${d.price} · NYOTLY`;
-  const description = `${d.summary} ${d.style ? d.style + ' style. ' : ''}Try the full demo free, personalise it, and share one link with your guests. ₹${d.price} per invitation.`.replace(/\s+/g, ' ').trim().slice(0, 300);
-  return { title, description, canonical: d.url, image: `${SITE}${d.cover}.webp` };
+  const title = `${fullName(d)} · ₹${d.price} · NYOTLY`;
+  const description = `${cut(d.summary, 122)} Free demo, ₹${d.price}.`;
+  return { title, description, canonical: d.url, image: `${SITE}/img/og/${d.id}.jpg` };
 }
-export function designHTML(d: Design): string {
+export function designHTML(d: Design, more: Design[] = [], suits: string[] = []): string {
   return `<div class="detail">
-  <div class="detail-media"><img src="${esc(d.cover)}.webp" alt="${esc(`${d.name} — ${d.occasionLabel.toLowerCase()} invitation design`)}" width="800" height="1000" fetchpriority="high"><figure class="detail-inside"><img src="${esc(d.phone)}-400.webp" alt="${esc(`Inside the ${d.name} invitation, as guests see it on a phone`)}" width="400" height="866" loading="lazy"><figcaption>Inside, on a guest’s phone</figcaption></figure></div>
+  <div class="detail-media"><img src="${esc(d.cover)}.webp" srcset="${esc(d.cover)}-400.webp 400w, ${esc(d.cover)}.webp 800w" sizes="(min-width:900px) 480px, 92vw" alt="${esc(`${d.name} — ${d.occasionLabel.toLowerCase()} invitation design`)}" width="800" height="1000" fetchpriority="high"><figure class="detail-inside"><img src="${esc(d.phone)}-400.webp" alt="${esc(`Inside the ${d.name} invitation, as guests see it on a phone`)}" width="400" height="866" loading="lazy"><figcaption>Inside, on a guest’s phone</figcaption></figure></div>
   <div class="detail-copy">
     <p class="meta">${esc(d.occasionLabel)} · ${esc(d.style)}</p>
-    <h1>${esc(d.name)}</h1>
+    <h1>${esc(d.name)} <span class="detail-kind">${esc(kindOf(d))}</span></h1>
     <p class="summary">${esc(d.summary)}</p>
     ${d.features.length ? `<ul class="feat-list">${d.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+    ${suits.length ? `<p class="detail-suits"><b>Made for:</b> ${esc(suits.slice(0, 8).join(', '))}</p>` : ''}
     <p class="dcard-meta">Interactive Invitation Website</p>
     <p class="detail-price"><b>₹${d.price}</b> per invitation · inclusive of applicable taxes · <a href="/pricing">what’s included</a></p>
     <div class="cta-row"><a class="btn btn-wine" href="${esc(d.buyUrl)}">Buy ₹${d.price}</a><a class="btn btn-outline" href="${esc(d.previewUrl)}">Preview</a></div>
     <div class="notice"><b>Pay once, edit any time. </b>Try the full demo free. Enter your names and date, pay ₹${d.price}, then add everything else and change it as often as you like.</div>
   </div>
-</div>`;
+</div>${more.length ? `
+<section class="detail-more" aria-labelledby="more-h"><h2 class="occ-h2" id="more-h">More ${esc(d.occasionLabel.replace(' & Ceremonies', '').toLowerCase().replace('christmas', 'Christmas').replace('new year’s eve', 'New Year’s Eve'))} invitations</h2><div class="lb-grid occ-ssr">${more.map((x, i) => cardHTML(x, i + 4)).join('')}</div><p><a href="${['christmas', 'new-years-eve'].includes(d.category) ? '/' + d.category : '/occasions/' + esc(d.category)}">See all of them</a></p></section>` : ''}`;
 }
 export function designLD(d: Design) {
   const crumbs = breadcrumbs([['Home', '/'], ['Invitations', '/invitations'], [d.occasionLabel, `/occasions/${d.category}`], [d.name, d.url]]);
-  const product = { '@type': 'Product', '@id': `${d.url}#product`, name: `${d.name} — ${d.occasionLabel} Invitation Website`, description: d.summary, image: [`${SITE}${d.cover}.webp`, `${SITE}${d.phone}-800.webp`],
+  const product = { '@type': 'Product', '@id': `${d.url}#product`, name: fullName(d), description: d.summary, image: [`${SITE}${d.cover}.webp`, `${SITE}${d.phone}-800.webp`],
     brand: { '@type': 'Brand', name: 'NYOTLY' }, category: `${d.occasionLabel} invitation`, sku: d.id, url: d.url,
     offers: { '@type': 'Offer', url: d.url, price: String(d.price), priceCurrency: 'INR', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@id': `${SITE}/#org` } } };
   return graph(ORG, crumbs, product);
@@ -67,7 +74,7 @@ export function designLD(d: Design) {
 /* ───────── design card (Explore grid, occasion pages) ───────── */
 const OPENS: Record<string, string> = { envelope: 'Opens like an envelope', doors: 'Temple doors open', curtain: 'A curtain rises', glitter: 'Glitter reveal', flaps: 'Folded card opens', gatefold: 'Gatefold opens', tree: 'Light the tree', ribbon: 'Untie the ribbon', bauble: 'Tap the bauble', clock: 'The clock strikes twelve', chandelier: 'Light the chandelier', fireworks: 'Fireworks over the city', wish: 'Blow out the candles', key: 'Turn the first key', petals: 'An offering of petals', bangles: 'Bangles stack and shine', steps: 'Little footsteps walk in', ghanti: 'Ring the temple bell', blueprint: 'The new home is drawn', sky: 'Light the sky lantern', lori: 'Rock the moon cradle' };
 export function cardHTML(d: Design, i = 0): string {
-  const open = OPENS[d.opening || ''] ? `<p class="lc-open">${OPENS[d.opening || '']}</p>` : '';
+  const line = d.opens || OPENS[d.opening || ''], open = line ? `<p class="lc-open">${esc(line)}</p>` : '';
   return `<article class="lc" data-id="${esc(d.id)}" style="--i:${i % 2}"><div class="lc-card"><div class="lc-face"><span class="lc-frame dcard-screen lc-screen"><img src="${esc(d.phone)}-400.webp" alt="${esc(`${d.name} — ${d.occasionLabel} invitation design`)}" width="400" height="866" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"></span><a class="lc-pv" href="${esc(d.previewUrl)}" aria-label="Live preview of ${esc(d.name)}"><span aria-hidden="true" class="lc-eye"></span>Live preview</a></div><span class="lc-back" aria-hidden="true"><b>N</b></span></div>
 <div class="lc-body"><h3><a class="lc-link" href="/invitations/${esc(d.id)}">${esc(d.name)}</a></h3><p class="lc-meta">${esc(d.occasionLabel)} · ${esc(d.style)}</p>${open}<p class="lc-row"><b class="lc-price">₹${d.price}</b><span class="lc-go" aria-hidden="true">→</span></p></div></article>`;
 }
@@ -76,11 +83,11 @@ export function cardHTML(d: Design, i = 0): string {
 const COMMON = (occ: string) => `<h3>Everything in one link</h3><p>Every NYOTLY ${occ} invitation is a small website made for one celebration. Guests open it on their phone, see the date, the programme, the venue with one-tap Google Maps directions and a live countdown, add each function to their calendar, and reply through RSVP — you see every response and the headcount.</p>`;
 export const OCCASION_CONTENT: Record<string, { title: string; description: string; h1: string; body: string }> = {
   wedding: {
-    title: 'Digital Wedding Invitation Website · Indian Designs with RSVP & Music · NYOTLY',
-    description: 'Create a digital wedding invitation website for your Indian wedding: Haldi to Reception on one link, RSVP, Google Maps, countdown and music. Free demo, ₹999 per invitation.',
+    title: 'Digital Wedding Invitations & Cards with RSVP · NYOTLY',
+    description: 'Create a digital wedding invitation website for your Indian wedding: Haldi to Reception on one link, with RSVP, maps and music. Free demo, ₹999.',
     h1: 'Digital Wedding Invitations',
     body: `<h2>A wedding invitation your guests can open, explore and reply to</h2>
-<p>A NYOTLY wedding invitation is an interactive website for your wedding. It opens with an animated envelope, carved temple doors or a stage curtain, then walks guests through your names, the wedding date and every function — Tilak, Haldi, Mehendi, Sangeet, Vivah, Reception or any ceremony your family follows.</p>
+<p>A NYOTLY wedding invitation is an interactive website for your wedding: a digital wedding card and an online invitation in one link. (Weighing it up? Read <a href="/blog/digital-vs-traditional-wedding-cards">digital vs printed invitations</a>.) It opens with an animated envelope, carved temple doors or a stage curtain, then walks guests through your names, the wedding date and every function — Tilak, Haldi, Mehendi, Sangeet, Vivah, Reception or any ceremony your family follows.</p>
 ${COMMON('wedding')}
 <h3>Made for Indian weddings</h3>
 <ul><li>Any number of functions, each with its own date, time, venue, dress code and countdown</li><li>Names in English, Hindi or any script, and blessings such as ॥ श्री गणेशाय नमः ॥</li><li>Family details, your story, ancestral village, gotra and mool if you wish to include them</li><li>Photo gallery, background music that plays only when a guest taps, and an RSVP that can ask about functions, food preferences and travel</li></ul>
@@ -88,7 +95,7 @@ ${COMMON('wedding')}
 <ol><li>Choose a design and press Buy — a guided builder asks for your names, dates, functions and venues, one step at a time.</li><li>Pay ₹999 once after your names and date, then fill in the rest and preview the real invitation as often as you like.</li><li>Share one link on WhatsApp, SMS or email. You can keep editing any time.</li></ol>`
   },
   birthday: {
-    title: 'Digital Birthday Invitation Website · Online Birthday Invitation Maker · NYOTLY',
+    title: 'Online Birthday Invitations with RSVP · NYOTLY',
     description: 'Make an online birthday invitation website with the party programme, venue map, countdown and RSVP — shared as one link. Free demo, ₹499 per invitation.',
     h1: 'Digital Birthday Invitations',
     body: `<h2>A birthday invitation that feels like the party has already started</h2>
@@ -100,7 +107,7 @@ ${COMMON('birthday')}
 <ol><li>Choose a birthday design and press Buy; the builder asks for the name, date and venue step by step.</li><li>Pay ₹499 once, then fill in the rest and edit any time.</li><li>Share the link on WhatsApp.</li></ol>`
   },
   housewarming: {
-    title: 'Griha Pravesh & Housewarming Invitation Online · Digital Invitation Website · NYOTLY',
+    title: 'Griha Pravesh & Housewarming Invitations Online · NYOTLY',
     description: 'Create a Griha Pravesh or housewarming invitation online with the puja muhurat, programme, new-home address on Google Maps and RSVP. Free demo, ₹499 per invitation.',
     h1: 'Griha Pravesh & Housewarming Invitations',
     body: `<h2>Invite family to bless your new home</h2>
@@ -112,7 +119,7 @@ ${COMMON('housewarming')}
 <ol><li>Choose a housewarming design and press Buy; the builder asks for the family name, muhurat and address.</li><li>Pay ₹499 once, then fill in the rest and edit any time.</li><li>Share one link.</li></ol>`
   },
   puja: {
-    title: 'Puja Invitation Online · Satyanarayan Katha, Havan & Kirtan Invitations · NYOTLY',
+    title: 'Puja Invitations Online: Katha, Havan & Kirtan · NYOTLY',
     description: 'Create a puja invitation online — Satyanarayan Katha, Ganesh or Lakshmi Puja, havan, kirtan or jagran — with the muhurat, programme, venue map and RSVP. Free demo, ₹499.',
     h1: 'Puja & Religious Ceremony Invitations',
     body: `<h2>Invite family and friends to share in prayer</h2>
@@ -124,7 +131,7 @@ ${COMMON('puja')}
 <ol><li>Choose a puja design and press Buy; the builder asks for the puja, hosts, muhurat and venue.</li><li>Pay ₹499 once, then fill in the rest and edit any time.</li><li>Share one link on WhatsApp.</li></ol>`
   },
   baby: {
-    title: 'Naamkaran & Baby Celebration Invitations Online · Naming Ceremony Invitation · NYOTLY',
+    title: 'Naamkaran & Baby Celebration Invitations · NYOTLY',
     description: 'Create a naming ceremony, Naamkaran, Annaprashan or baby welcome invitation online with the programme, venue map, countdown and RSVP. Free demo, ₹499 per invitation.',
     h1: 'Baby & Children Celebration Invitations',
     body: `<h2>Welcome your little one with the people you love</h2>

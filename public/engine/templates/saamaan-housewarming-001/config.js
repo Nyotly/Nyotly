@@ -19,7 +19,7 @@ export const config = {
   singleName: true, slugWord: 'griha-pravesh', titleSuffix: 'Housewarming invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'sunlit', style: 'Playful',   // finder buckets; the opening unpacks a moving box
+    opening: 'moment', opens: 'Unpack the first box', palette: 'sunlit', style: 'Playful',   // finder buckets; the opening unpacks a moving box
     cover: '/img/designs/saamaan-housewarming',
     summary: 'The first box opened in your new home: the tape peels off, the flaps spring open and a label with your names rises out, while the cat peeks from the box beside it.',
     formats: ['Invitation website'],

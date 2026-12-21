@@ -643,7 +643,7 @@ document.querySelectorAll('[data-tiles]').forEach(box => {
 (() => {
   const sec = document.querySelector('.bp-sec'); if (!sec) return;
   const steps = [...sec.querySelectorAll('.bp-step')], list = sec.querySelector('.bp-steps');
-  list.id = 'bp-stage';
+  list.id = 'bp-stage'; list.setAttribute('role', 'presentation');
   const tabs = steps.map((st, k) => { st.id = `bp-p${k}`; st.setAttribute('role', 'tabpanel'); st.setAttribute('aria-labelledby', `bp-t${k}`);
     return h('button', { type: 'button', role: 'tab', id: `bp-t${k}`, class: 'bp-tab', 'aria-controls': `bp-p${k}`, onclick: () => { stop(); on(k); } },
       h('span', { class: 'bp-tn', text: String(k + 1).padStart(2, '0') }), h('span', { text: st.querySelector('h3').textContent })); });

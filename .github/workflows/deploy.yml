@@ -21,6 +21,8 @@ jobs:
         run: npm test
       - name: Build 3D bundle
         run: npm run build
+      - name: Shrink CSS and JS
+        run: node scripts/perf/minify.mjs
       - name: Deploy
         run: npx wrangler deploy
         env:

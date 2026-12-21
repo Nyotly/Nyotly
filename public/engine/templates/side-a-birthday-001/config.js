@@ -19,7 +19,7 @@ export const config = {
   singleName: true, slugWord: 'birthday', titleSuffix: 'Birthday invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'sunlit', style: 'Retro',   // finder buckets; the opening is a record to play
+    opening: 'moment', opens: 'Drop the needle', palette: 'sunlit', style: 'Retro',   // finder buckets; the opening is a record to play
     cover: '/img/designs/side-a-birthday',
     summary: 'A milestone birthday as a retro long-playing record: slide it out of its sunburst sleeve, set the needle down, and the invitation plays like the liner notes.',
     formats: ['Invitation website'],

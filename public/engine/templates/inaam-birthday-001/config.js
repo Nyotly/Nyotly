@@ -18,7 +18,7 @@ export const config = {
   singleName: true, slugWord: 'birthday', titleSuffix: 'Birthday invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'pastel', style: 'Playful',   // finder buckets; the opening is a claw machine
+    opening: 'moment', opens: 'Win the prize capsule', palette: 'pastel', style: 'Playful',   // finder buckets; the opening is a claw machine
     cover: '/img/designs/inaam-birthday',
     summary: 'A child’s birthday as the prize in a toy claw machine: one tap and the claw grabs the gold capsule, drops it down the chute and the prize door opens on the birthday child’s name.',
     formats: ['Invitation website'],

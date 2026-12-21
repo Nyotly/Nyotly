@@ -44,7 +44,7 @@ const live = Object.values(templates).map(t => {
     summary: t.catalogue.summary, features: t.catalogue.features,
     product: row?.product || 'interactive-website', sort: row?.sort ?? 0, dbStatus: row?.status ?? (SITE.templates ? 'draft' : 'published'),
     cover: t.catalogue.cover, price: t.catalogue.price ?? null,
-    opening: t.catalogue.opening || null, single: !!t.singleName, nameLabel: t.schema.sections.find(x => x.key === 'cover')?.fields.find(f => f.key === 'partnerA')?.label || null, palette: t.catalogue.palette || null, phone: `/img/designs/${t.id}-phone`,
+    opening: t.catalogue.opening || null, opens: t.catalogue.opens || null, single: !!t.singleName, nameLabel: t.schema.sections.find(x => x.key === 'cover')?.fields.find(f => f.key === 'partnerA')?.label || null, palette: t.catalogue.palette || null, phone: `/img/designs/${t.id}-phone`,
     status: 'available', previewUrl: `/preview/${t.id}`, detailUrl: `/invitations/${t.id}`
   };
 }).filter(d => d.dbStatus === 'published' && isProductActive(d.product))

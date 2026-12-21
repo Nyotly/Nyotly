@@ -19,7 +19,7 @@ export const config = {
   singleName: true, slugWord: 'godh-bharai', titleSuffix: 'Godh Bharai invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'pastel', style: 'Traditional',   // finder buckets; the opening dresses the swing in flowers
+    opening: 'moment', opens: 'A flower swing sways', palette: 'pastel', style: 'Traditional',   // finder buckets; the opening dresses the swing in flowers
     cover: '/img/designs/jhoola-baby',
     summary: 'A Godh Bharai invitation: flowers run down the ropes of a wooden swing, her name appears on the cushion, and the swing sways as petals fall.',
     formats: ['Invitation website'],

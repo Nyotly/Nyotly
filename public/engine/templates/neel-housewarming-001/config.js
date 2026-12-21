@@ -20,7 +20,7 @@ export const config = {
   book: { labels: { prev: 'Previous page', next: 'Next page', page: 'Page', of: 'of' } },
 
   catalogue: {
-    opening: 'envelope', palette: 'sunlit', style: 'Traditional',   // finder buckets; the opening is a book cover
+    opening: 'moment', opens: 'Turn the pages', palette: 'sunlit', style: 'Traditional',   // finder buckets; the opening is a book cover
     cover: '/img/designs/neel-housewarming',
     summary: 'A little book bound in hand-block-printed indigo cloth: open the cover and turn its pages, left and right, through your housewarming day.',
     formats: ['Invitation website'],

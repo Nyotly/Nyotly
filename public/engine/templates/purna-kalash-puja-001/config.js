@@ -20,7 +20,7 @@ export const config = {
   singleName: true, slugWord: 'puja', titleSuffix: 'Puja invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'jewel', style: 'Traditional',   // finder buckets; the opening sets up a kalash
+    opening: 'moment', opens: 'Fill the copper kalash', palette: 'jewel', style: 'Traditional',   // finder buckets; the opening sets up a kalash
     cover: '/img/designs/purna-kalash',
     summary: 'A puja invitation that begins the way every puja does: one tap fills the copper kalash, fans its mango leaves, sets the coconut and lights the diyas.',
     formats: ['Invitation website'],

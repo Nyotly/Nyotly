@@ -11,14 +11,14 @@ const A = '/engine/templates/akshar-baby-001/assets/';
 export const config = {
   id: 'akshar-baby-001',
   name: 'Akshar',
-  occasion: 'baby',
+  occasion: 'baby-shower',
   version: 1,
   timezoneOffset: '+05:30',
   layout: 'classic',
   singleName: true, slugWord: 'naamkaran', titleSuffix: 'Naming ceremony invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'jewel', style: 'Traditional',   // finder buckets; the opening writes the name in rice
+    opening: 'moment', opens: 'The name written in rice', palette: 'jewel', style: 'Traditional',   // finder buckets; the opening writes the name in rice
     cover: '/img/designs/akshar-baby',
     summary: 'A Naamkaran invitation: a gold ring writes your baby’s name in rice on a brass thali, marigold petals fall, and the invitation opens.',
     formats: ['Invitation website'],

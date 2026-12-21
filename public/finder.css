@@ -186,3 +186,5 @@
 @media (max-width:899px){.kd-chart{width:min(62vw,250px)!important}.kd .kd-opts{padding-bottom:6px}}
 /* Next sits right under the chart, so it is visible without scrolling */
 .kd .kd-chart{order:0}.kd .kd-next{order:1;margin:0}.kd .kd-opts{order:2}
+
+#fd-kicker{color:#80591C}

@@ -19,7 +19,7 @@ export const config = {
   singleName: true, slugWord: 'birthday', titleSuffix: 'Birthday invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'pastel', style: 'Playful',   // finder buckets; the opening flies a kite
+    opening: 'moment', opens: 'A kite takes to the sky', palette: 'pastel', style: 'Playful',   // finder buckets; the opening flies a kite
     cover: '/img/designs/patang-birthday',
     summary: 'A child’s birthday as a kite: one tap and the patang climbs off the terrace into the sky, little flags on its tail spelling the birthday child’s name.',
     formats: ['Invitation website'],

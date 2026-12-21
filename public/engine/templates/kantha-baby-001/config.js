@@ -20,7 +20,7 @@ export const config = {
   singleName: true, slugWord: 'celebration', titleSuffix: 'Baby celebration invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'pastel', style: 'Traditional',   // finder buckets; the opening is its own (a quilt is stitched)
+    opening: 'moment', opens: 'A quilt is stitched', palette: 'pastel', style: 'Traditional',   // finder buckets; the opening is its own (a quilt is stitched)
     cover: '/img/designs/kantha-baby',
     summary: 'A needle stitches a grandmother’s kantha quilt for the little one, two fish and a lotus in running stitch, and the invitation follows on the same soft cotton.',
     formats: ['Invitation website'],

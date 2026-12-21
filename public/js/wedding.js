@@ -97,7 +97,7 @@ function showcase(list) {
   }
   function info() {
     const d = list[cur], typed = names?.typed?.() || {}; const q = typed.a || typed.b ? `?a=${encodeURIComponent(typed.a || 'Janaki')}&b=${encodeURIComponent(typed.b || 'Amit')}` : '';
-    name.textContent = d.name; meta.textContent = [d.style, OPENS[d.opening]].filter(Boolean).join(' · ');
+    name.textContent = d.name; meta.textContent = [d.style, d.opens || OPENS[d.opening]].filter(Boolean).join(' · ');
     price.textContent = `₹${d.price || 499}`; pv.href = d.previewUrl + q; more.href = d.detailUrl;
     count.textContent = `${cur + 1} / ${list.length}`;
   }

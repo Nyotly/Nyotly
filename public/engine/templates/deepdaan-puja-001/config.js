@@ -19,7 +19,7 @@ export const config = {
   singleName: true, slugWord: 'puja', titleSuffix: 'Puja invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'midnight', style: 'Traditional',   // finder buckets; the opening floats diyas on a river
+    opening: 'moment', opens: 'Float a diya on the river', palette: 'midnight', style: 'Traditional',   // finder buckets; the opening floats diyas on a river
     cover: '/img/designs/deepdaan-puja',
     summary: 'A puja invitation at dusk on the river: light the diya in a leaf cup, watch it float out with six more, and the name of your puja appears in the evening sky.',
     formats: ['Invitation website'],

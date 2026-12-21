@@ -18,7 +18,7 @@ export const config = {
   layout: 'classic',
 
   catalogue: {
-    opening: 'envelope', palette: 'jewel', style: 'Traditional',   // finder buckets; the opening ties the gathbandhan
+    opening: 'moment', opens: 'The sacred knot is tied', palette: 'jewel', style: 'Traditional',   // finder buckets; the opening ties the gathbandhan
     cover: '/img/designs/gathbandhan-wedding',
     summary: 'The bride’s chunri and the groom’s patka are tied in the gathbandhan as your guests watch, and a gold medallion with your initials drops from the knot.',
     formats: ['Invitation website'],

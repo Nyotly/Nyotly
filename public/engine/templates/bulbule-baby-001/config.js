@@ -20,7 +20,7 @@ export const config = {
   singleName: true, slugWord: 'naamkaran', titleSuffix: 'Naamkaran invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'pastel', style: 'Playful',   // finder buckets; the opening blows bubbles that spell the name
+    opening: 'moment', opens: 'Bubbles spell the name', palette: 'pastel', style: 'Playful',   // finder buckets; the opening blows bubbles that spell the name
     cover: '/img/designs/bulbule-baby',
     summary: 'Bath-time bubbles for a new baby: tap and bubbles rise out of the tub, one for each letter, and spell your baby’s name.',
     formats: ['Invitation website'],

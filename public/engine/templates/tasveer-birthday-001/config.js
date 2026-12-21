@@ -19,7 +19,7 @@ export const config = {
   singleName: true, slugWord: 'birthday', titleSuffix: 'Birthday invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'pastel', style: 'Playful',   // finder buckets; the opening prints an instant photo
+    opening: 'moment', opens: 'The camera flashes', palette: 'pastel', style: 'Playful',   // finder buckets; the opening prints an instant photo
     cover: '/img/designs/tasveer-birthday',
     summary: 'A birthday as an instant photo: one tap and the camera flashes, a print slides out and develops into a party picture with the birthday person’s name written underneath.',
     formats: ['Invitation website'],

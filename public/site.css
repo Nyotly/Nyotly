@@ -2714,3 +2714,12 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
   .pt-art{width:64px;margin-bottom:-4px}
   .pt-cta{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.pt-art,.pt-art .pt-rb{transition:none}}
+/* small gold text on ivory: a deeper gold that reads clearly (WCAG AA) */
+.detail-copy .meta,.detail-copy .dcard-meta,.rt-eye,.lc-open,.np-chips button>span,.bp-tn,.od-stamp,.ar-count{color:#80591C}
+.wk-head .rt-eye,.wk-card .wk-hi,.wk-card .wk-on b{color:color-mix(in srgb,var(--ink,#B78A42) 45%,#3B2410)}
+.detail-kind{display:block;margin-top:4px;font-size:.5em;color:#80591C}
+.detail-suits{margin:var(--sp-4) 0 0;color:#4A3A40}
+.detail-more{padding:clamp(36px,7vw,64px) 0}
+.occ-hub{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.occ-hub li{padding:18px;border-radius:16px;background:#FFFDF8;box-shadow:inset 0 0 0 1px rgba(183,138,66,.3)}.occ-hub b{font:400 1.4rem/1.2 var(--serif);color:var(--burg)}.occ-hub span{display:block;margin-top:6px;font-size:.88rem;color:#5C4E52}
+.lb-rails.is-wait{min-height:876px}@media (max-width:379px){.lb-rails.is-wait{min-height:841px}}@media (min-width:600px){.lb-rails.is-wait{min-height:983px}}@media (min-width:900px){.lb-rails.is-wait{min-height:476px}}

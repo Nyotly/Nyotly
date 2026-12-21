@@ -20,7 +20,7 @@ export const config = {
   book: { labels: { prev: 'Previous page', next: 'Next page', page: 'Page', of: 'of' } },
 
   catalogue: {
-    opening: 'envelope', palette: 'royal', style: 'Traditional',   // finder buckets; the opening is a book cover
+    opening: 'moment', opens: 'Turn the pages', palette: 'royal', style: 'Traditional',   // finder buckets; the opening is a book cover
     cover: '/img/designs/patrika-wedding',
     summary: 'Your wedding patrika as a little book bound in red Banarasi-style brocade: open the cover and turn its ivory pages, left and right, through every celebration.',
     formats: ['Invitation website'],

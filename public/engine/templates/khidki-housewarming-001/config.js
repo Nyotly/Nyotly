@@ -19,7 +19,7 @@ export const config = {
   singleName: true, slugWord: 'griha-pravesh', titleSuffix: 'Housewarming invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'midnight', style: 'Cinematic',   // finder buckets; the opening lights up a city tower
+    opening: 'moment', opens: 'Your window lights up', palette: 'midnight', style: 'Cinematic',   // finder buckets; the opening lights up a city tower
     cover: '/img/designs/khidki-housewarming',
     summary: 'A city tower at dusk: the lights come on floor by floor, your window lights up last with a toran and a diya, and your nameplate appears.',
     formats: ['Invitation website'],

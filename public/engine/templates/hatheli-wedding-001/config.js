@@ -18,7 +18,7 @@ export const config = {
   layout: 'classic',
 
   catalogue: {
-    opening: 'envelope', palette: 'sunlit', style: 'Traditional',   // finder buckets; the opening draws bridal mehndi
+    opening: 'moment', opens: 'Mehndi draws itself', palette: 'sunlit', style: 'Traditional',   // finder buckets; the opening draws bridal mehndi
     cover: '/img/designs/hatheli-wedding',
     summary: 'Bridal mehndi drawn on the palm as your guests watch, ring by ring, until your initials appear hidden at its heart.',
     formats: ['Invitation website'],

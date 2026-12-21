@@ -18,7 +18,7 @@ export const config = {
   layout: 'classic',
 
   catalogue: {
-    opening: 'envelope', palette: 'sunlit', style: 'Floral',   // finder buckets: a wax-seal opening, ivory, floral
+    opening: 'envelope', opens: 'Press the seal, unfold the card', palette: 'sunlit', style: 'Floral',   // finder buckets: a wax-seal opening, ivory, floral
     cover: '/img/designs/heirloom',
     summary: 'Press a gold wax seal with your initials and unfold a sculptural ivory keepsake card painted with jasmine and sage, then step into a quiet, heirloom-style invitation.',
     formats: ['Invitation website'],

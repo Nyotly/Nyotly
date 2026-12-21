@@ -22,7 +22,7 @@ export const config = {
   singleName: true, slugWord: 'puja', titleSuffix: 'Puja invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'sunlit', style: 'Traditional',   // finder buckets; the opening pours water on the tulsi at sunrise
+    opening: 'moment', opens: 'Water the tulsi at sunrise', palette: 'sunlit', style: 'Traditional',   // finder buckets; the opening pours water on the tulsi at sunrise
     cover: '/img/designs/tulsi-puja',
     summary: 'A puja at the tulsi at sunrise: one tap tips the copper lota, the sun comes up over the courtyard wall, the diya lights and your puja’s name appears on the tulsi vrindavan.',
     formats: ['Invitation website'],

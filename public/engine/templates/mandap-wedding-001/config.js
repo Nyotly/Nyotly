@@ -18,7 +18,7 @@ export const config = {
   layout: 'classic',
 
   catalogue: {
-    opening: 'envelope', palette: 'festive', style: 'Traditional',   // finder buckets; the opening dresses a mandap
+    opening: 'moment', opens: 'The mandap is dressed', palette: 'festive', style: 'Traditional',   // finder buckets; the opening dresses a mandap
     cover: '/img/designs/mandap-wedding',
     summary: 'The mandap dressed for your wedding night: marigold strings drop from its frieze one by one, the lanterns light, petals fall, and your names appear between the pillars.',
     formats: ['Invitation website'],

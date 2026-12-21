@@ -18,7 +18,7 @@ export const config = {
   singleName: true, slugWord: 'griha-pravesh', titleSuffix: 'Housewarming invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'sunlit', style: 'Traditional',   // finder buckets; the opening is milk boiling over
+    opening: 'moment', opens: 'The first milk rises', palette: 'sunlit', style: 'Traditional',   // finder buckets; the opening is milk boiling over
     cover: '/img/designs/barkat-housewarming',
     summary: 'The first milk in your new kitchen: light the stove, watch the milk rise over the brass pot for plenty in the home, and the invitation opens.',
     formats: ['Invitation website'],

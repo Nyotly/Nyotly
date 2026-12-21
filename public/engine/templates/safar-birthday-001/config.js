@@ -20,7 +20,7 @@ export const config = {
   singleName: true, slugWord: 'birthday', titleSuffix: 'Birthday invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'midnight', style: 'Modern',   // finder buckets; the opening is its own (a departure board)
+    opening: 'moment', opens: 'The departure board turns', palette: 'midnight', style: 'Modern',   // finder buckets; the opening is its own (a departure board)
     cover: '/img/designs/safar-birthday',
     summary: 'A railway departure board clatters into life and spells out the birthday star’s name, the age and the place; the invitation follows as a timetable for the evening.',
     formats: ['Invitation website'],

@@ -47,3 +47,6 @@
 @media (min-width:900px){.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .feat-page>*{min-width:0}
 body:has(.hdr-mini.show) .ft-rail{top:56px}
+
+.ft-tab{color:#80591C}
+.ft-cta .ft-eyebrow,.ft-eyebrow,.ft-table thead th{color:#80591C}

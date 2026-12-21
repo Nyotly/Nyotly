@@ -19,7 +19,7 @@ export const config = {
   singleName: true, slugWord: 'griha-pravesh', titleSuffix: 'Housewarming invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'sunlit', style: 'Playful',   // finder buckets; the opening fills a doorstep with shoes
+    opening: 'moment', opens: 'The front door swings open', palette: 'sunlit', style: 'Playful',   // finder buckets; the opening fills a doorstep with shoes
     cover: '/img/designs/dehleez-housewarming',
     summary: 'Your new front door on the day of the party: the diyas light, the door swings open, guests’ shoes pile up outside pair by pair, and your nameplate gets your names.',
     formats: ['Invitation website'],

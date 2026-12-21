@@ -197,3 +197,6 @@ html:not(.ax-js) .ax-then{opacity:0}
 html:not(.ax-js) .ax-now{opacity:1;transform:none}
 html:not(.ax-js) .ax-leaf-l{transform:rotateY(72deg)}
 html:not(.ax-js) .ax-leaf-r{transform:rotateY(-72deg)}
+
+.ax-dict abbr,.ax-now,.ax-then,.ax-role,#ax-facts-h{color:#80591C}
+.abx .ax-role{color:#80591C}

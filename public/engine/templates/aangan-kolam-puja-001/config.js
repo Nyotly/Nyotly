@@ -19,7 +19,7 @@ export const config = {
   singleName: true, slugWord: 'puja', titleSuffix: 'Puja invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'sunlit', style: 'Traditional',   // finder buckets; the opening is its own ritual (a kolam is drawn)
+    opening: 'moment', opens: 'A kolam draws itself', palette: 'sunlit', style: 'Traditional',   // finder buckets; the opening is its own ritual (a kolam is drawn)
     cover: '/img/designs/aangan-kolam',
     summary: 'A single line of rice-flour kolam draws itself across a red-earth courtyard, four clay diyas light at its points, and your puja invitation appears on the same floor.',
     formats: ['Invitation website'],

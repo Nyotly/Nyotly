@@ -756,11 +756,14 @@ async function designPage(env: Env, req: Request, ctx: ExecutionContext, id: str
   const d = env.SUPABASE_SECRET_KEY ? liveDesigns(await getCatalogue(env, ctx)).find(x => x.id === id) : null;
   const page = await withPartials(env, req, await servePage(env, req, 'design'));
   if (!d) { const nf = await withPartials(env, req, await servePage(env, req, '404')); return new Response(nf.body, { status: 404, headers: nf.headers }); }
+  const cat = await getCatalogue(env, ctx), all = liveDesigns(cat), same = all.filter(x => x.category === d.category), at = same.findIndex(x => x.id === d.id);
+  const more = [...same.slice(at + 1), ...same.slice(0, at)].slice(0, 4);   // the next ones round, so every design is linked from others
+  const names = new Map(cat.occasions.map(o => [o.slug, o.name])), suits = (cat.templateOccasions[d.id] || []).map(o => names.get(o)).filter((x): x is string => !!x);
   const m = designMeta(d);
   const out = dedupeCanonical(metaRewriter(m)
-    .on('section#detail', { element(e) { e.setInnerContent(designHTML(d), { html: true }); } })
-    .on('nav.crumbs', { element(e) { e.append(`<span aria-hidden="true">/</span><a href="/occasions/${esc(d.category)}">${esc(d.occasionLabel)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(d.name)}</span>`, { html: true }); } })
-    .on('head', { element(e) { e.append(designLD(d) + `<meta property="og:image:alt" content="${escAttr(d.name + ' invitation design')}">`, { html: true }); } })
+    .on('section#detail', { element(e) { e.setInnerContent(designHTML(d, more, suits), { html: true }); } })
+    .on('nav.crumbs', { element(e) { e.append(`<span aria-hidden="true">/</span><a href="${['christmas', 'new-years-eve'].includes(d.category) ? '' : '/occasions'}/${esc(d.category)}">${esc(d.occasionLabel)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(d.name)}</span>`, { html: true }); } })
+    .on('head', { element(e) { e.append(designLD(d) + `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escAttr(d.name + ' invitation design')}">`, { html: true }); } })
     .transform(page));
   const r = new Response(out.body, out); r.headers.set('Cache-Control', 'public, max-age=60'); return r;
 }
@@ -821,8 +824,7 @@ async function journalPage(env: Env, req: Request, ctx: ExecutionContext, lang: 
 async function invitationsPage(env: Env, req: Request, ctx: ExecutionContext): Promise<Response> {
   const ds = liveDesigns(await getCatalogue(env, ctx));
   const page = await withPartials(env, req, await env.ASSETS.fetch(new Request(new URL('/invitations', req.url).toString(), { headers: req.headers })));
-  const occs = [...new Set(ds.map(d => d.occasionLabel))];
-  const m = { title: 'Digital Invitation Designs for Weddings, Birthdays & Griha Pravesh · NYOTLY', description: `Browse ${ds.length} interactive invitation website designs for ${occs.join(', ').toLowerCase()}. Preview any design free; ₹499 per invitation, weddings ₹999.`, canonical: `${SITE}/invitations` };
+  const m = { title: `${ds.length} Digital Invitation Designs for Indian Celebrations · NYOTLY`, description: `Browse ${ds.length} interactive invitation designs for weddings, birthdays, Griha Pravesh, pujas and baby celebrations. Preview any design free; from ₹499.`, canonical: `${SITE}/invitations` };
   const out = dedupeCanonical(metaRewriter(m)
     .on('#grid', { element(e) { e.setInnerContent(ds.map((d, i) => cardHTML(d, i)).join(''), { html: true }); } })
     .on('#count', { element(e) { e.setInnerContent(`${ds.length} live designs`); } })
@@ -838,6 +840,7 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
   const cat = await getCatalogue(env, ctx);
   const route = resolve(cat, parts.map(p => p.toLowerCase()));
   const meta = seo(cat, route);
+  if (route.kind === 'index') Object.assign(meta, { title: 'Digital Invitations for Every Indian Occasion · NYOTLY', description: 'Online invitations for weddings, birthdays, Griha Pravesh, pujas, baby celebrations, Christmas and New Year’s Eve. Pick your occasion and preview any design free.' });
   const page = await withPartials(env, req, await servePage(env, req, 'occasions'));
   const payload = JSON.stringify(cat).replace(/</g, '\\u003c');
   const out = new HTMLRewriter()
@@ -846,6 +849,7 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
     .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', meta.title); } })
     .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', meta.description); } })
     .on('link[rel="canonical"]', { element(e) { e.setAttribute('href', meta.canonical); } })
+    .on('meta[property="og:url"]', { element(e) { e.setAttribute('content', meta.canonical); } })
     .on('h1#occ-h1', { element(e) { e.setInnerContent(meta.h1); } })
     .on('main#main', { element(e) { e.before(`<script type="application/json" id="catalogue-data">${payload}</script>`, { html: true }); } })
     .transform(page);
@@ -856,12 +860,19 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
   const content = top && mine.length ? OCCASION_CONTENT[top] : null;
   const indexable = route.kind === 'index' || !!content;
   let rw = new HTMLRewriter();
+  if (route.kind === 'index') {   // the hub must link to every occasion page without JavaScript
+    const cards = cat.categories.filter(c => !c.parent && ds.some(d => d.category === c.slug)).sort((a, b) => a.sort - b.sort).map(c => { const l = ds.filter(d => d.category === c.slug);
+      return `<li><a href="${FEST[c.slug] || `/occasions/${esc(c.slug)}`}"><b>${esc(OCCASION_CONTENT[c.slug]?.h1 || `${c.name} Invitations`)}</b></a><span>${l.length} designs from ₹${Math.min(...l.map(d => d.price))}: ${esc(l.slice(0, 4).map(d => d.name).join(', '))}</span></li>`; }).join('');
+    rw = rw.on('section#occ-app', { element(e) { e.setInnerContent(`<ul class="occ-hub">${cards}</ul>`, { html: true });
+      e.after(`<section class="wrap occ-seo prose"><h2>One link for any celebration</h2><p>NYOTLY makes interactive digital invitations: small websites that open like a real card, show the date, programme and venue, and collect RSVPs. Choose the occasion, preview a design free, add your names and share one link on WhatsApp. Weddings are ₹999 per invitation; every other occasion is ₹499.</p></section>`, { html: true }); } })
+      .on('head', { element(e) { e.append(graph(ORG, breadcrumbs([['Home', '/'], ['Occasions', '/occasions']])), { html: true }); } });
+  }
   if (content) {
     rw = rw.on('title', { element(e) { e.setInnerContent(content.title); } })
       .on('meta[name="description"]', { element(e) { e.setAttribute('content', content.description); } })
       .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', content.title); } })
       .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', content.description); } })
-      .on('meta[property="og:image"]', { element(e) { e.setAttribute('content', `${SITE}${mine[0].cover}.webp`); } })
+      .on('meta[property="og:image"]', { element(e) { e.setAttribute('content', `${SITE}/img/og/${mine[0].id}.jpg`); } })
       .on('h1#occ-h1', { element(e) { e.setInnerContent(content.h1); } })
       .on('body', { element(e) { e.setAttribute('data-occ', top!); } })
       .on('section#occ-app', { element(e) {
@@ -943,6 +954,8 @@ export default {
       if (parts[0] === 'create' && parts.length === 2 && /^[a-z-]{2,30}$/.test(parts[1])) return withHeaders(await withPartials(env, req, await servePage(env, req, 'create')), { 'X-Robots-Tag': 'noindex, follow' });
       if (['build', 'manage', 'hub', 'my-invites'].includes(parts[0] || '') && parts.length === 1) return withHeaders(await withPartials(env, req, await env.ASSETS.fetch(req)), { 'X-Robots-Tag': 'noindex, nofollow', ...(parts[0] === 'build' || parts[0] === 'manage' ? PAYABLE : {}) });
       if (parts[0] === 'partials') return err(404, 'Not found');
+      // template addresses that are not pages of their own
+      if (parts.length === 1 && ({ design: 1, journal: 1, guide: 1 } as Record<string, number>)[parts[0]]) return Response.redirect(new URL(({ design: '/invitations', journal: '/blog', guide: '/guides' } as Record<string, string>)[parts[0]], req.url).toString(), 301);
       if (parts[0] === 'occasions' && env.SUPABASE_SECRET_KEY) return await occasionsPage(env, req, ctx, parts.slice(1));
       if (parts[0] === 'admin' && parts.length === 1) return withHeaders(await servePage(env, req, 'admin'), { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' });
       if (url.pathname === '/sitemap.xml' && env.SUPABASE_SECRET_KEY) {

@@ -53,8 +53,7 @@ if (toran) {
 }
 
 /* ── rails above the grid: New arrivals always; Top sellers and Trending only from real data (server ranks) ── */
-const railsBox = h('section', { class: 'wrap lb-rails', 'aria-label': 'Highlights' });
-document.getElementById('xa-list').before(railsBox);
+const railsBox = document.getElementById('lb-rails');
 const byId = new Map(designs.map(d => [d.id, d]));
 const railCard = (d, i, extra) => h('a', { class: 'rl-card', href: d.detailUrl, style: `--i:${i}` },
   h('span', { class: 'rl-phone' }, h('img', { src: `${d.phone}-400.webp`, alt: '', width: '400', height: '866', loading: 'lazy', decoding: 'async', onerror: e => { e.target.src = `${d.cover}-400.webp`; } })),
@@ -80,7 +79,7 @@ const em = t => h('em', { text: t });
     r?.top?.length ? rail('top', 'Top sellers', ['The ones families ', em('choose')], r.top, (d, i) => h('span', { class: 'rl-num', 'aria-label': `Number ${i + 1}`, text: String(i + 1) })) : null,
     r?.trending?.length ? rail('trend', 'Trending', ['Most previewed this ', em('fortnight')], r.trending, () => h('span', { class: 'rl-hot' }, h('i', { 'aria-hidden': 'true' }), 'Trending')) : null
   ].filter(Boolean));
-  showRails();
+  railsBox.classList.remove('is-wait'); showRails();
 })();
 function showRails() { railsBox.hidden = !(occ === 'all' && sty === 'all' && !fmt && !q.value.trim()); }
 

@@ -20,7 +20,7 @@ export const config = {
   singleName: true, slugWord: 'naamkaran', titleSuffix: 'Naamkaran invitation',
 
   catalogue: {
-    opening: 'envelope', palette: 'pastel', style: 'Playful',   // finder buckets; the opening stacks wooden toy rings
+    opening: 'moment', opens: 'Stack the wooden rings', palette: 'pastel', style: 'Playful',   // finder buckets; the opening stacks wooden toy rings
     cover: '/img/designs/khilona-baby',
     summary: 'Lacquered wooden toys for a new baby: tap and the stacking rings hop onto the peg one by one, then a painted board swings down with your baby’s name.',
     formats: ['Invitation website'],

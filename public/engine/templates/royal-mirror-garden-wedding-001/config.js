@@ -17,7 +17,7 @@ export const config = {
   layout: 'classic',
 
   catalogue: {
-    opening: 'envelope', palette: 'pastel', style: 'Royal',
+    opening: 'doors', opens: 'Peacock doors swing open', palette: 'pastel', style: 'Royal',
     cover: '/img/designs/royal-mirror-garden',
     summary: 'Break a gold lotus seal, swing open carved peacock doors and step into a pastel palace garden of lanterns, silk drapes and a reflecting pool.',
     formats: ['Invitation website'],

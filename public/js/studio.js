@@ -88,7 +88,7 @@ function renderDesigns(cat) {
         h('figcaption', { class: 'cs-d-cap' },
           h('span', { class: 'cs-d-avail', text: 'Available now' }),
           h('b', { class: 'cs-d-name' }, d.name, d.price ? h('span', { class: 'cs-d-price', text: rupee(d.price) }) : null),
-          h('small', { class: 'cs-d-meta', text: [d.style, OPENING[d.opening]].filter(Boolean).join(' · ') }),
+          h('small', { class: 'cs-d-meta', text: [d.style, d.opens || OPENING[d.opening]].filter(Boolean).join(' · ') }),
           h('span', { class: 'cs-d-acts' },
             h('a', { class: 'cs-btn cs-btn-ghost', href: d.previewUrl }, 'Preview'),
             h('button', { type: 'button', class: 'cs-btn cs-btn-wine', onclick: e => choose(d, cat, e.currentTarget) }, 'Choose this design')))));

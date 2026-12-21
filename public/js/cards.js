@@ -59,6 +59,6 @@ export function lookCard(d, i = 0) {
     h('div', { class: 'lc-body' },
       h('h3', {}, h('a', { class: 'lc-link', href: live ? d.detailUrl : `/invitations?occasion=${d.occasion}`, text: d.name })),
       h('p', { class: 'lc-meta', text: `${occasionLabel(d.occasion)} · ${d.style}` }),
-      live && OPENS[d.opening] ? h('p', { class: 'lc-open', text: OPENS[d.opening] }) : null,
+      live && (d.opens || OPENS[d.opening]) ? h('p', { class: 'lc-open', text: d.opens || OPENS[d.opening] }) : null,
       h('p', { class: 'lc-row' }, live ? h('b', { class: 'lc-price', text: `₹${d.price || 499}` }) : h('span', { class: 'lc-price is-soon', text: 'Soon' }), h('span', { class: 'lc-go', 'aria-hidden': 'true', text: '→' }))));
 }
