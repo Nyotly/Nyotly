@@ -174,7 +174,7 @@ def emblem():   # the vrindavan with its plant and the lit diya, for the cover a
     c = parts[0][parts[0].index('</defs>') + 7:-6]
     c = c[c.index("<ellipse cx='200' cy='562' rx='112'"):]
     rest = ''.join(p[p.index('</defs>') + 7:-6] for p in parts[1:])
-    return svg(240, 300, f"<svg x='-44' y='-176' width='328' height='492' viewBox='0 0 400 600'>{c}{rest}</svg>", defs)
+    return svg(240, 300, f"<svg x='-32' y='-126' width='304' height='456' viewBox='0 0 400 600'>{c}{rest}</svg>", defs)
 
 save('sky-cool.svg', sky(False)); save('sky-warm.svg', sky(True)); save('sun.svg', sun()); save('courtyard.svg', courtyard())
 save('plant.svg', plant()); save('flame.svg', flame()); save('lota.svg', lota()); save('arm.svg', arm()); save('fingers.svg', fingers()); save('band.svg', band()); save('emblem.svg', emblem())
