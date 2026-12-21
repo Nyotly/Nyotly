@@ -35,6 +35,7 @@ import purna from './purna-kalash-puja-001/config.js';   // design studio batch 
 import patang from './patang-birthday-001/config.js';     // design studio batch 12
 import gathbandhan from './gathbandhan-wedding-001/config.js';    // design studio batch 12
 import khidki from './khidki-housewarming-001/config.js';    // design studio batch 13
+import jhoola from './jhoola-baby-001/config.js';    // design studio batch 14
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -91,7 +92,8 @@ export const templates = {
   [purna.id]: withEngineFeatures(purna),
   [patang.id]: withEngineFeatures(patang),
   [gathbandhan.id]: withEngineFeatures(gathbandhan),
-  [khidki.id]: withEngineFeatures(khidki)
+  [khidki.id]: withEngineFeatures(khidki),
+  [jhoola.id]: withEngineFeatures(jhoola)
 };
 
 export function getTemplate(id) {
