@@ -36,6 +36,7 @@ import patang from './patang-birthday-001/config.js';     // design studio batch
 import gathbandhan from './gathbandhan-wedding-001/config.js';    // design studio batch 12
 import khidki from './khidki-housewarming-001/config.js';    // design studio batch 13
 import jhoola from './jhoola-baby-001/config.js';    // design studio batch 14
+import deepdaan from './deepdaan-puja-001/config.js';    // design studio batch 15
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -93,7 +94,8 @@ export const templates = {
   [patang.id]: withEngineFeatures(patang),
   [gathbandhan.id]: withEngineFeatures(gathbandhan),
   [khidki.id]: withEngineFeatures(khidki),
-  [jhoola.id]: withEngineFeatures(jhoola)
+  [jhoola.id]: withEngineFeatures(jhoola),
+  [deepdaan.id]: withEngineFeatures(deepdaan)
 };
 
 export function getTemplate(id) {

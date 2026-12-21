@@ -269,4 +269,16 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#jw)"/><rect y="882" width="{
         + ''.join(f'<circle cx="{x}" cy="{y}" r="3.4" fill="{c}"/>' for x, y, c in ((150, 548, "#F39A1C"), (246, 552, "#E0567A"), (280, 544, "#F39A1C"), (120, 556, "#E0567A"), (212, 540, "#FFFDF4")))
         + '</g>' + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'jhoola-baby.svg'), 'w').write(wrap(defs, body))
+# Deepdaan: the river at dusk, the far ghats on the horizon, seven lit donas floating out from the steps
+P = 'deepdaan-puja-001/assets/'
+defs = vign('#040814', .55)
+BOATS = [(170, 478, 62, -186, .42), (60, 560, 40, -250, .5), (300, 560, -40, -230, .46), (120, 600, -30, -230, .62), (250, 600, 40, -200, .7), (10, 600, 70, -180, .78), (330, 600, -10, -160, .85)]
+boats = ''
+for (x, y, dx, dy, k) in sorted(BOATS, key=lambda b: b[1] + b[3]):
+    boats += (f'<g transform="translate({x + dx + 30} {y + dy + 20}) scale({k}) translate(-30 -20)"><ellipse cx="30" cy="46" rx="4.5" ry="18" fill="#F2A93B" opacity=".38"/>'
+              + nest(read(P + 'boat.svg'), 0, 0, 60, 40) + nest(read(P + 'flame.svg'), 10, -12, 40, 40) + '</g>')
+body = ('<g transform="translate(400 520) scale(2) translate(-200 -330)">'
+        + nest(read(P + 'scene.svg'), 0, 0, 400, 600) + nest(read(P + 'bank.svg'), 0, 196, 400, 70) + nest(read(P + 'steps.svg'), 0, 490, 400, 110) + boats + '</g>'
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
+open(os.path.join(out, 'deepdaan-puja.svg'), 'w').write(wrap(defs, body))
 print('ok')
