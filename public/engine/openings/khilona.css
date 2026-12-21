@@ -1,0 +1,71 @@
+/* NYOTLY Invitation Engine — "Khilona" opening (openings/khilona.js): lacquered wooden toys stack up for a new baby.
+   Every toy is a full-stage picture (400 x 600 units) drawn in its final place; the scattered places below are offsets
+   in % of the stage (x of 400, y of 600) with the toy's own centre as the pivot. Only transform and opacity move. */
+.env.kh{--kh-ink:#2E2420;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:linear-gradient(180deg,#FDF3E6,#F1DCC2);transition:opacity .5s ease}
+.env.kh>.kh-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin:6px 0 clamp(6px,1.6vh,14px);padding:9px 24px 8px;z-index:1;
+  background:#FFF8EE;border-radius:999px;box-shadow:0 0 0 3px #EBCB97,0 0 0 5px #D7263D,0 10px 18px -12px rgba(80,50,20,.6);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.kh-hi{font-family:"Tiro Devanagari Hindi","Mukta",serif;font-size:clamp(1rem,4.2vw,1.3rem);line-height:1.15;color:#B81E32}
+.kh-kick{font:700 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.18em;text-transform:uppercase;color:var(--kh-ink)}
+
+.env.kh>.kh-stage{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:22px;width:min(90vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;
+  box-shadow:0 26px 44px -26px rgba(80,50,20,.55);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.kh-stage>*{position:absolute;display:block}
+.kh-l{inset:0;width:100%;height:100%;pointer-events:none}
+.kh-toy{transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.kh-r1{--x:-26%;--y:14.5%;--r:-6deg;--d:0ms;transform-origin:50% 75.5%}
+.kh-r2{--x:28%;--y:21.33%;--r:4deg;--d:300ms;transform-origin:50% 70%}
+.kh-r3{--x:-34.5%;--y:13.5%;--r:-16deg;--d:600ms;transform-origin:50% 64.83%}
+.kh-r4{--x:32.5%;--y:20%;--r:12deg;--d:900ms;transform-origin:50% 60%}
+.kh-r5{--x:-1%;--y:39.5%;--r:0deg;--d:1200ms;transform-origin:50% 55.5%}
+.kh-ball{--x:25%;--y:24%;--r:0deg;--d:1500ms;transform-origin:50% 49.33%}
+.kh-hang{inset:0;pointer-events:none;transform-origin:50% 6.67%;transform:translateY(-62%)}
+.kh-board{position:absolute;left:17.5%;width:65%;top:25cqw;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:1.2cqw;padding:6cqw 3cqw 5.4cqw;text-align:center;
+  background:linear-gradient(180deg,#F3DCB2,#EBCB97);border-radius:4cqw;box-shadow:inset 0 2.4cqw 0 #D7263D,inset 0 -2.4cqw 0 #2F6DB5,0 4cqw 6cqw -3cqw rgba(80,50,20,.5)}
+.kh-bkick{font:700 2.6cqw/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:var(--kh-ink)}
+.kh-name{font:400 calc(12cqw * var(--k,1))/1.05 var(--display,Georgia,serif);color:#B81E32;white-space:nowrap}
+.kh-line{font:600 3.6cqw/1.2 var(--ui-font,system-ui,sans-serif);color:var(--kh-ink)}
+.kh-line:empty{display:none}
+.kh-eleph{transform:translateX(45%);transform-origin:80% 94%}
+.kh-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;border-radius:22px}
+.kh-tap:focus-visible{outline:2px solid #B81E32;outline-offset:4px}
+
+.kh-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(46,36,32,.74);
+  font-family:var(--display,Georgia,serif);font-size:1.08rem;color:#FFF8EE;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.kh-pulse{width:8px;height:8px;border-radius:50%;background:#F6C21C;animation:khPulse 2.4s ease-out infinite}
+@keyframes khPulse{0%{box-shadow:0 0 0 0 rgba(246,194,28,.6)}70%,100%{box-shadow:0 0 0 12px rgba(246,194,28,0)}}
+.kh-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
+.kh-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(255,248,238,.88);color:var(--kh-ink);border:1px solid rgba(46,36,32,.28)}
+.kh-ctrl:focus-visible{outline:2px solid #B81E32;outline-offset:2px}
+
+/* stages */
+.env.kh[class*="s-"]{cursor:default}
+.env.kh[class*="s-"] :is(.kh-prompt,.kh-ctrls){opacity:0}
+.env.kh.s-stack .kh-toy{animation:khHop .78s var(--d) both}
+@keyframes khHop{
+  0%{transform:translate(var(--x),var(--y)) rotate(var(--r));animation-timing-function:cubic-bezier(.3,0,.4,1)}
+  55%{transform:translate(0,-24%) rotate(0deg);animation-timing-function:cubic-bezier(.6,0,.9,.5)}
+  86%{transform:translateY(.5%)}
+  100%{transform:none}}
+.env.kh.s-board .kh-hang{animation:khSwing 1.3s both}
+@keyframes khSwing{
+  0%{transform:translateY(-62%) rotate(0deg);animation-timing-function:cubic-bezier(.4,0,.7,.3)}
+  45%{transform:translateY(0) rotate(5deg);animation-timing-function:ease-in-out}
+  68%{transform:rotate(-3deg);animation-timing-function:ease-in-out}
+  86%{transform:rotate(1.2deg)}
+  100%{transform:none}}
+.env.kh.s-roll .kh-eleph{animation:khRoll 1.4s cubic-bezier(.25,.6,.3,1) both}
+@keyframes khRoll{0%{transform:translateX(45%) rotate(0deg)}25%{transform:translateX(30%) rotate(-1.5deg)}50%{transform:translateX(14%) rotate(1.2deg)}75%{transform:translateX(4%) rotate(-.8deg)}100%{transform:none}}
+.env.kh.s-lift>.kh-stage{transform:translateY(-4%) scale(1.05);opacity:0}
+.env.kh.s-lift>.kh-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: shown stacked, with the name board and the elephant in place */
+.env.kh.s-set :is(.kh-toy,.kh-hang,.kh-eleph){transform:none}
+.env.kh.s-fade{opacity:0;transition:opacity .5s ease}
+.env.kh.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .kh-pulse{animation:none}
+  .env.kh :is(.kh-stage,.kh-plaque,.kh-l,.kh-hang){transition:none!important;animation:none!important}
+}

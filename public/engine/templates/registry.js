@@ -40,6 +40,7 @@ import deepdaan from './deepdaan-puja-001/config.js';    // design studio batch 
 import thapa from './thapa-haldi-wedding-001/config.js';    // design studio batch 16
 import inaam from './inaam-birthday-001/config.js';       // design studio, 21 Dec
 import saamaan from './saamaan-housewarming-001/config.js';  // design studio, 21 Dec
+import khilona from './khilona-baby-001/config.js';        // design studio, 21 Dec
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -101,7 +102,8 @@ export const templates = {
   [deepdaan.id]: withEngineFeatures(deepdaan),
   [thapa.id]: withEngineFeatures(thapa),
   [inaam.id]: withEngineFeatures(inaam),
-  [saamaan.id]: withEngineFeatures(saamaan)
+  [saamaan.id]: withEngineFeatures(saamaan),
+  [khilona.id]: withEngineFeatures(khilona)
 };
 
 export function getTemplate(id) {

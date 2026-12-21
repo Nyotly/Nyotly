@@ -321,4 +321,12 @@ for L_ in layers:
     dy = -58 if L_ == 'cat.svg' else 0
     body += nest(read(P + L_), 0, -100 + dy * 2, 800, 1200)
 open(os.path.join(out, 'saamaan-housewarming.svg'), 'w').write(wrap(defs, body))
+# ── Khilona (baby): the nursery with the rings stacked, the ball on top and the elephant on the rug ──
+P = 'khilona-baby-001/assets/'
+defs = ''
+body = ''
+for L_ in ['room.svg', 'ring1.svg', 'ring2.svg', 'ring3.svg', 'ring4.svg', 'ring5.svg', 'ball.svg']:
+    body += nest(read(P + L_), 0, -96, 800, 1200)
+body += nest(read(P + 'elephant.svg'), 18, -132, 800, 1200)
+open(os.path.join(out, 'khilona-baby.svg'), 'w').write(wrap(defs, body))
 print('ok')
