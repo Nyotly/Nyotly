@@ -24,10 +24,14 @@ const pubDate = (p: Post) => p.published_at || p.publish_at || '';
 const isLive = (p: Post, now = Date.now()) => !p.noindex && (p.status === 'published' || (p.status === 'scheduled' && !!p.publish_at && Date.parse(p.publish_at) <= now));
 
 /** Published journal content (cached 5 minutes; a newly published article appears within that time). */
-export async function getJournal(env: Env, ctx?: ExecutionContext): Promise<Journal> {
+export async function getJournal(env: Env, ctx?: ExecutionContext, refresh = false): Promise<Journal> {
   const cache = (caches as any).default as Cache;
   const hit = await cache.match(CACHE_KEY).catch(() => null);
   if (hit) return hit.json();
+  if (ctx && !refresh) {   // older than 5 minutes: show the last copy now and fetch a fresh one behind the scenes
+    const old = await cache.match(LAST_GOOD).catch(() => null), at = Number(old?.headers.get('X-Saved') || 0);
+    if (old && Date.now() - at < 86400_000) { ctx.waitUntil(getJournal(env, ctx, true).then(() => {}, () => {})); return old.json(); }
+  }
   const H = { apikey: env.SUPABASE_SECRET_KEY, Authorization: `Bearer ${env.SUPABASE_SECRET_KEY}` };
   let failed = false;
   const get = (q: string): Promise<any[]> => fetch(`${env.SUPABASE_URL}/rest/v1/${q}`, { headers: H }).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<any[]>; }).catch(() => { failed = true; return []; });
@@ -44,7 +48,7 @@ export async function getJournal(env: Env, ctx?: ExecutionContext): Promise<Jour
     return j;
   }
   const res = new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' } });
-  const keep = new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=604800' } });
+  const keep = new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=604800', 'X-Saved': String(Date.now()) } });
   const put = Promise.all([cache.put(CACHE_KEY, res), cache.put(LAST_GOOD, keep)]).catch(() => {});
   if (ctx) ctx.waitUntil(put); else await put;
   return j;

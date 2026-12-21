@@ -3,6 +3,7 @@
 // everything dynamic. The Supabase secret key lives only here (Worker secret).
 import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
+import { OPENINGS } from '../public/engine/openings/list.js';
 import { getCatalogue, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
 import { collect, serverEvent, prune } from './analytics';
 import { expireInvitations } from './expiry';
@@ -418,7 +419,11 @@ function openingPreloads(templateId: string): string {
   if (o.type === 'safar') imgs.push('<link rel="preload" as="style" href="/engine/openings/safar.css">');   // the departure board is built in code; only its stylesheet
   if (c.layout === 'book') imgs.push('<link rel="preload" as="style" href="/engine/book.css">');   // book designs: the page structure
   const css = c.theme?.stylesheet ? `<link rel="preload" as="style" href="${c.theme.stylesheet}">` : '';
-  return css + imgs.join('');
+  // the scripts this one design needs, all at once instead of one after another
+  const js = [`/engine/templates/${c.id}/config.js`, '/engine/templates/setup.js', '/engine/render.js', '/engine/fields.js', '/engine/schema.js', '/engine/library/wedding.js', '/engine/library/celebration.js', '/engine/music/library.js', ((OPENINGS as any)[o.type] || OPENINGS.envelope)[0]]
+    .map(u => `<link rel="modulepreload" href="${u}">`).join('');
+  const fonts = typeof c.theme?.fonts === 'string' && /^https:\/\/fonts\.googleapis\.com\/[^"<>\s]+$/.test(c.theme.fonts) ? `<link rel="preload" as="style" href="${c.theme.fonts.replace(/&/g, '&amp;')}">` : '';
+  return js + css + fonts + imgs.join('');
 }
 
 /** A removed invitation (6 months after its event): a calm "this celebration has ended" page, 410 Gone. */
@@ -936,7 +941,10 @@ export default {
       if (parts[0] === 'mem' && parts[1] && parts.length === 2 && req.method === 'GET') return await memoryPhoto(env, H_, req, parts[1], isLive);
       if (parts[0] === 'p' && parts[1] && parts.length === 2 && /^[0-9A-Za-z]{8}$/.test(parts[1])) return withHeaders(await servePage(env, req, 'pass'), { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' });
       if (parts[0] === 'my-invitations' && parts.length === 1) return withHeaders(await servePage(env, req, 'my-invitations'), { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store', 'Permissions-Policy': 'camera=(self), microphone=(), geolocation=(), payment=()' });
-      if (parts[0] === 'preview' && parts[1] && parts.length === 2) return await servePage(env, req, 'invite', { ...FRAMEABLE, 'X-Robots-Tag': 'noindex, follow' });
+      if (parts[0] === 'preview' && parts[1] && parts.length === 2) {
+        const pg = await servePage(env, req, 'invite', { ...FRAMEABLE, 'X-Robots-Tag': 'noindex, follow' }), hints = openingPreloads(parts[1]);
+        return hints ? new HTMLRewriter().on('head', { element(e) { e.append(hints, { html: true }); } }).transform(pg) : pg;
+      }
       if (parts[0] === 'invitations' && parts.length === 1 && url.searchParams.has('format') && env.SUPABASE_SECRET_KEY) {
         const pid = FORMAT_TO_PRODUCT[url.searchParams.get('format') || ''];
         const c = await getCatalogue(env, ctx);

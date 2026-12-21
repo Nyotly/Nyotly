@@ -1,43 +1,10 @@
 // NYOTLY Invitation Engine — GuestInvitationPage.
 // /i/<slug>            → live, published invitation (read-only for guests)
 // /preview/<template>  → template preview with demo content (nothing is saved)
-import { getTemplate } from './templates/registry.js';
+import { loadTemplate } from './templates/setup.js';
 import { renderInvitation, longDate, h, nameSpan, namesText } from './render.js';
 import { rsvpSection } from './rsvp.js';
-import { mountEnvelope } from './envelope.js';
-import { mountDoor } from './openings/door.js';
-import { mountGlitter } from './openings/glitter.js';
-import { mountFlaps } from './openings/flaps.js';
-import { mountGatefold } from './openings/gatefold.js';
-import { mountHeirloom, dressHeirloomCover } from './openings/heirloom.js';
-import { mountAangan } from './openings/aangan.js';
-import { mountSafar } from './openings/safar.js';
-import { mountKitaab } from './openings/kitaab.js';
-import { mountFestive } from './openings/festive.js';
-import { mountRitual } from './openings/ritual.js';
-import { mountGhanti } from './openings/ghanti.js';
-import { mountKantha } from './openings/kantha.js';
-import { mountPothi } from './openings/pothi.js';
-import { mountVinyl } from './openings/vinyl.js';
-import { mountUbaal } from './openings/ubaal.js';
-import { mountAkshar } from './openings/akshar.js';
-import { mountMehndi } from './openings/mehndi.js';
-import { mountKalash } from './openings/kalash.js';
-import { mountPatang } from './openings/patang.js';
-import { mountGath } from './openings/gath.js';
-import { mountKhidki } from './openings/khidki.js';
-import { mountJhoola } from './openings/jhoola.js';
-import { mountDeepdaan } from './openings/deepdaan.js';
-import { mountThapa } from './openings/thapa.js';
-import { mountInaam } from './openings/inaam.js';
-import { mountSaamaan } from './openings/saamaan.js';
-import { mountKhilona } from './openings/khilona.js';
-import { mountHavan } from './openings/havan.js';
-import { mountMandap } from './openings/mandap.js';
-import { mountTasveer } from './openings/tasveer.js';
-import { mountDehleez } from './openings/dehleez.js';
-import { mountBulbule } from './openings/bulbule.js';
-import { mountTulsi } from './openings/tulsi.js';
+import { OPENINGS } from './openings/list.js';
 import { makeBook } from './book.js';
 import { eventInstant } from './schema.js';
 import { createMusic, mountMusicControls } from './music.js';
@@ -62,7 +29,7 @@ async function main() {
   const parts = location.pathname.split('/').filter(Boolean);
   let config, content, slug = null, isDemo = true, mode, guest = null, settings = null;
   if (parts[0] === 'preview') {
-    config = getTemplate(parts[1] || '');
+    config = await loadTemplate(parts[1] || '');
     if (!config) return fail('Design not found', 'This invitation design does not exist.');
     content = config.demo; mode = 'preview';
     // "See every design with your names": a preview can show a visitor's names (from the link, or live from the NYOTLY page
@@ -77,7 +44,7 @@ async function main() {
     if (inline) {
       try {
         const data = JSON.parse(inline.textContent);
-        config = getTemplate(data.templateId); content = data.content; isDemo = data.isDemo; mode = 'live'; guest = data.guest || null; settings = data.settings || null;
+        config = await loadTemplate(data.templateId); content = data.content; isDemo = data.isDemo; mode = 'live'; guest = data.guest || null; settings = data.settings || null;
       } catch { /* fall back to the API */ }
     }
     let r;
@@ -88,13 +55,17 @@ async function main() {
     if (r.status === 403) return fail('This invitation is almost ready', 'The hosts are still preparing it. Please check back soon — the same link will work once it is published.');
     if (!r.ok) return fail('Something went wrong', 'Please try again in a moment.');
     const data = await r.json();
-    config = getTemplate(data.templateId);
+    config = await loadTemplate(data.templateId);
     if (!config) return fail('Design unavailable', 'Please try again later.');
     content = data.content; isDemo = data.isDemo; mode = 'live';
     }
   } else return fail('Invitation not found', 'Please check the link you were sent.');
 
   document.body.dataset.theme = config.id;
+  // only this design's opening is downloaded; it travels alongside the styles
+  const type = Object.hasOwn(OPENINGS, config.opening?.type || '') ? config.opening.type : 'envelope';
+  const openingMod = import(OPENINGS[type][0]), heirloom = type === 'heirloom' ? await openingMod : null;
+  openingMod.catch(() => {});
   await Promise.all([loadCss(config.theme.stylesheet), loadCss(config.theme.fonts)]);
 
   const c = content.cover;
@@ -105,7 +76,7 @@ async function main() {
   const view = renderInvitation({ config, content, isDemo, shareUrl, rsvp: rsvpSection({ slug, mode, guest, settings }) });
   app.replaceChildren(view.el);
   if (config.layout === 'book') makeBook(view.el, config);   // pages turned sideways (book designs)
-  dressHeirloomCover(view.el, config, content);   // no-op unless the design opens with the Heirloom card
+  heirloom?.dressHeirloomCover(view.el, config, content);   // only when the design opens with the Heirloom card
   if (mode === 'live') mountExtras({ root: view.el, slug, guest, settings, isDemo });
 
   // Reveal sections as they scroll in
@@ -142,8 +113,9 @@ async function main() {
       m.coverDepth(view.el);
     }
   }).catch(() => {});
-  const opening = { door: mountDoor, glitter: mountGlitter, envelope: mountEnvelope, flaps: mountFlaps, gatefold: mountGatefold, heirloom: mountHeirloom, aangan: mountAangan, safar: mountSafar, kitaab: mountKitaab, festive: mountFestive, ritual: mountRitual, kantha: mountKantha, pothi: mountPothi, ghanti: mountGhanti, vinyl: mountVinyl, ubaal: mountUbaal, akshar: mountAkshar, mehndi: mountMehndi, kalash: mountKalash, patang: mountPatang, gath: mountGath, khidki: mountKhidki, jhoola: mountJhoola, deepdaan: mountDeepdaan, thapa: mountThapa, inaam: mountInaam, saamaan: mountSaamaan, khilona: mountKhilona, havan: mountHavan, mandap: mountMandap, tasveer: mountTasveer, dehleez: mountDehleez, bulbule: mountBulbule, tulsi: mountTulsi }[config.opening?.type || 'envelope'] || mountEnvelope;
-  if (!skipEnvelope) await opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '', content, motion: () => motionMod });
+  // if the opening cannot load, the guest still gets the invitation
+  const opening = skipEnvelope ? null : await openingMod.then(m => m[OPENINGS[type][1]], () => null);
+  if (opening) await opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '', content, motion: () => motionMod });
   openingDone = true;
   if (namesHeld) motionMod.namesArrival(view.el);
   document.dispatchEvent(new CustomEvent('nyotly:opened'));
@@ -155,7 +127,7 @@ async function main() {
     const clean = v => String(v || '').replace(/[<>]/g, '').trim().slice(0, 30);
     const nm = { a: clean(e.data.a) || config.demo.cover.partnerA, b: clean(e.data.b) || config.demo.cover.partnerB };
     document.querySelectorAll('[data-nm]').forEach(el => el.replaceWith(nameSpan(nm[el.dataset.nm], el.dataset.nmX || null, el.dataset.nm)));
-    dressHeirloomCover(view.el, config, { ...content, cover: { ...content.cover, partnerA: nm.a, partnerB: nm.b }, closing: { ...content.closing, monogram: '' } });
+    heirloom?.dressHeirloomCover(view.el, config, { ...content, cover: { ...content.cover, partnerA: nm.a, partnerB: nm.b }, closing: { ...content.closing, monogram: '' } });
     document.title = `${nm.a} & ${nm.b} · ${config.titleSuffix || 'Wedding invitation'}`;
   });
   view.el.querySelector('.cover-names')?.setAttribute('tabindex', '-1');

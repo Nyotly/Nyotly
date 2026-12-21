@@ -47,25 +47,9 @@ import tasveer from './tasveer-birthday-001/config.js';    // design studio, 21 
 import dehleez from './dehleez-housewarming-001/config.js'; // design studio, 21 Dec
 import { config as bulbule } from './bulbule-baby-001/config.js';
 import { config as tulsi } from './tulsi-puja-001/config.js';
-import { musicSection } from '../music/library.js';
+import { withEngineFeatures } from './setup.js';
 
-// Engine-standard features every template inherits without extra work.
-/** Temporary site-wide price (₹) — every design, every order. null = each design's own price. */
-export const PRICE_OVERRIDE = null;
-/** Prices set by the admin (Command Centre → Designs → Prices). In the browser they arrive with the page
- *  (#nyotly-site-data, added by the Worker); the Worker itself reads them from the database for checkout. */
-const ADMIN_PRICES = (() => {
-  try { const el = globalThis.document?.getElementById('nyotly-site-data'); if (!el) return {};
-    return Object.fromEntries((JSON.parse(el.textContent).templates || []).filter(t => Number.isInteger(t.price) && t.price > 0).map(t => [t.id, t.price])); } catch { return {}; }
-})();
-
-function withEngineFeatures(config) {
-  const price = ADMIN_PRICES[config.id] ?? PRICE_OVERRIDE;
-  if (price != null && config.catalogue) config.catalogue = { ...config.catalogue, price };
-  if (!config.schema.sections.some(s => s.key === 'music')) config.schema.sections.push(musicSection());
-  config.music = { volume: .35, fadeInMs: 2500, ...(config.music || {}) };
-  return config;
-}
+export { PRICE_OVERRIDE } from './setup.js';
 
 export const templates = {
   [royalBurgundy.id]: withEngineFeatures(royalBurgundy),
