@@ -1,0 +1,68 @@
+/* NYOTLY Invitation Engine — "Havan" opening (openings/havan.js): the sacred fire kindled for a puja.
+   Layers are full-stage pictures (400 x 600 units); the flames stand on (200, 392) = 50% 65.33%. Positions of the spark,
+   embers and words use cqw (1 stage unit = .25cqw). Only transform and opacity move. */
+.env.hv{--hv-ink:#F6E8D0;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:radial-gradient(80% 60% at 50% 55%,#4A2014,#1E0C07 85%);transition:opacity .5s ease}
+.env.hv>.hv-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin:6px 0 clamp(6px,1.6vh,14px);padding:9px 24px 8px;z-index:1;
+  border:1px solid rgba(242,193,78,.55);border-radius:6px;background:rgba(30,12,7,.55);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.hv-hi{font-family:"Tiro Devanagari Hindi","Mukta",serif;font-size:clamp(1.05rem,4.4vw,1.35rem);line-height:1.15;color:#F2C14E}
+.hv-kick{font:600 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:var(--hv-ink)}
+
+.env.hv>.hv-stage{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:16px;width:min(90vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;
+  box-shadow:0 0 0 1px rgba(242,193,78,.25),0 26px 44px -22px rgba(0,0,0,.8);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.hv-stage>*{position:absolute;display:block}
+.hv-l{inset:0;width:100%;height:100%;pointer-events:none}
+.hv-glow{opacity:0}
+.hv-smoke{opacity:0;transform:translateY(4%)}
+.hv-fl{transform-origin:50% 65.33%;transform:scale(0)}
+.hv-spark{left:50%;top:64%;width:3cqw;height:3cqw;margin:-1.5cqw 0 0 -1.5cqw;border-radius:50%;background:radial-gradient(circle,#FFF6D6 0 30%,#FFC25A 50%,rgba(255,140,40,0) 72%);opacity:0;
+  transform:translate(35.5cqw,2.2cqw)}
+.hv-embers{inset:0;pointer-events:none;overflow:hidden}
+.hv-embers i{position:absolute;left:var(--x);top:63%;width:1.2cqw;height:1.2cqw;border-radius:50%;background:#FFC25A;box-shadow:0 0 1.6cqw .4cqw rgba(255,160,60,.7);opacity:0}
+.hv-say{left:6%;right:6%;top:15%;display:flex;flex-direction:column;align-items:center;gap:1.6cqw;text-align:center;opacity:0;transform:translateY(4cqw)}
+.hv-skick{font:600 2.8cqw/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.26em;text-transform:uppercase;color:var(--hv-ink)}
+.hv-name{font:400 calc(8.6cqw * var(--k,1))/1.12 var(--display,Georgia,serif);color:#F2C14E;text-wrap:balance;text-shadow:0 0 4cqw rgba(255,160,60,.45)}
+.hv-line{font:500 3.8cqw/1.25 var(--ui-font,system-ui,sans-serif);color:var(--hv-ink)}
+.hv-line:empty{display:none}
+.hv-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;border-radius:16px}
+.hv-tap:focus-visible{outline:2px solid #F2C14E;outline-offset:4px}
+
+.hv-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(30,12,7,.7);box-shadow:0 0 0 1px rgba(242,193,78,.4);
+  font-family:var(--display,Georgia,serif);font-size:1.08rem;color:var(--hv-ink);pointer-events:none;transition:opacity .3s ease;z-index:6}
+.hv-pulse{width:8px;height:8px;border-radius:50%;background:#FFC25A;animation:hvPulse 2.4s ease-out infinite}
+@keyframes hvPulse{0%{box-shadow:0 0 0 0 rgba(255,194,90,.6)}70%,100%{box-shadow:0 0 0 12px rgba(255,194,90,0)}}
+.hv-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
+.hv-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(30,12,7,.5);color:var(--hv-ink);border:1px solid rgba(246,232,208,.4)}
+.hv-ctrl:focus-visible{outline:2px solid #F2C14E;outline-offset:2px}
+
+/* stages */
+.env.hv[class*="s-"]{cursor:default}
+.env.hv[class*="s-"] :is(.hv-prompt,.hv-ctrls){opacity:0}
+.env.hv.s-spark .hv-spark{animation:hvSpark .65s cubic-bezier(.3,0,.6,1) both}
+@keyframes hvSpark{0%{opacity:0;transform:translate(35.5cqw,2.2cqw) scale(.6)}15%{opacity:1}50%{transform:translate(17cqw,-14cqw) scale(1)}92%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.env.hv.s-kindle .hv-fc{transform:scale(.45);transition:transform .3s ease-out}
+.env.hv.s-blaze .hv-fl{animation:hvGrow .85s cubic-bezier(.25,1.3,.5,1) both,hvFlick 1.1s .85s ease-in-out infinite alternate}
+.env.hv.s-blaze .hv-fm{animation-delay:.06s,.91s;animation-duration:.85s,.9s}
+.env.hv.s-blaze .hv-fc{animation-delay:.12s,.97s;animation-duration:.85s,.7s}
+@keyframes hvGrow{0%{transform:scale(.3,.2)}100%{transform:none}}
+@keyframes hvFlick{0%{transform:none}35%{transform:scale(1.03,.95)}70%{transform:scale(.97,1.05)}100%{transform:scale(1.02,.98)}}
+.env.hv.s-blaze .hv-glow{opacity:1;transition:opacity 1s ease}
+.env.hv.s-embers .hv-embers i{animation:hvEmber 2.6s calc(var(--i) * 180ms) ease-out infinite}
+@keyframes hvEmber{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-70cqw)}}
+.env.hv.s-embers .hv-smoke{opacity:1;transform:none;transition:opacity 1.6s ease,transform 3s ease-out}
+.env.hv.s-name .hv-say{opacity:1;transform:none;transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.3,1)}
+.env.hv.s-lift>.hv-stage{transform:translateY(-4%) scale(1.05);opacity:0}
+.env.hv.s-lift>.hv-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: shown lit, with the name */
+.env.hv.s-set .hv-fl{transform:none}
+.env.hv.s-set :is(.hv-glow,.hv-say){opacity:1;transform:none}
+.env.hv.s-set .hv-smoke{opacity:1;transform:none}
+.env.hv.s-fade{opacity:0;transition:opacity .5s ease}
+.env.hv.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .hv-pulse{animation:none}
+  .env.hv :is(.hv-stage,.hv-plaque,.hv-l,.hv-say,.hv-embers i,.hv-spark){transition:none!important;animation:none!important}
+}

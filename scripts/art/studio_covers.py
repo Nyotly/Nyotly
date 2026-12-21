@@ -183,4 +183,11 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
         + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
+# ── Havan (puja): the courtyard with the fire lit in the copper kund ──
+P = 'havan-puja-001/assets/'
+defs = ''
+body = ''
+for L_ in ['scene.svg', 'glow.svg', 'smoke.svg', 'flame-back.svg', 'flame-mid.svg', 'flame-core.svg', 'kund-front.svg']:
+    body += nest(read(P + L_), 0, -56, 800, 1200)
+open(os.path.join(out, 'havan-puja.svg'), 'w').write(wrap(defs, body))
 print('ok')
