@@ -70,7 +70,7 @@ export const config = {
     info: { show: true, title: 'Good to know', intro: 'A few details for the two days.', items: [
       { icon: 'dress', title: 'Dress', text: 'Yellow for the haldi (and clothes you don’t mind staining), anything festive for the sangeet, traditional for the wedding.' },
       { icon: 'weather', title: 'Weather', text: 'Pleasant days and cool evenings; bring a shawl for the wedding night.' },
-      { icon: 'food', title: 'Food', text: 'Vegetarian Rajasthani food throughout; tell us about allergies.' },
+      { icon: 'food', title: 'Food', text: 'Vegetarian Awadhi food throughout; tell us about allergies.' },
       { icon: 'info', title: 'The haldi', text: 'Everyone gets a turn with the haldi. Towels and a wash area are ready.' } ]},
     contacts: { show: false, title: 'For any help', items: [] },
     faq: { show: false, title: 'Questions & answers', items: [] },
