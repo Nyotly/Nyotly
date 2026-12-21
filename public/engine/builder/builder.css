@@ -190,3 +190,6 @@ button.bj-m:focus-visible{outline:2px solid #B78A42;outline-offset:3px}
 
 .ed-echo{margin:6px 0 0;font-size:.9rem;color:#5b4636}.ed-echo b{color:#650D25;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bd-terms a{color:#650D25;font-weight:600}
+
+body:has(.bd-main){overflow-x:clip}
+.bj-l{color:#6B5F58}.bd-count{color:#80591C}

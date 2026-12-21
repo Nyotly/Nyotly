@@ -2725,3 +2725,5 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 .lb-rails.is-wait{min-height:876px}@media (max-width:379px){.lb-rails.is-wait{min-height:841px}}@media (min-width:600px){.lb-rails.is-wait{min-height:983px}}@media (min-width:900px){.lb-rails.is-wait{min-height:476px}}
 .rt-wed .rt-eye{color:#E4C98E}
 @media (max-width:700px){.wd-arch{display:none}}   /* on a phone its lights would run through the words */
+.price-amount[style] span{display:block;margin-top:2px;line-height:1.35}
+@media (max-width:480px){.lt-bead span{font-size:.64rem}}

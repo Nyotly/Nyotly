@@ -146,7 +146,7 @@ export async function createCheckout(env: PayEnv, inv: Inv, config: any, req?: R
 }
 
 /** Ask Razorpay for the payment, check it belongs to this order and amount, capture if only authorised. */
-async function confirmWithRazorpay(env: PayEnv, order: OrderRow, paymentId: string): Promise<'captured' | 'pending' | 'failed' | 'mismatch' | 'error'> {
+async function confirmWithRazorpay(env: PayEnv, order: OrderRow, paymentId: string): Promise<'captured' | 'pending' | 'failed' | 'mismatch' | 'error' | 'duplicate'> {
   const r = await rzp(env, `/payments/${paymentId}`);
   if (!r.ok) return 'error';
   const p = await r.json() as any;
@@ -154,6 +154,12 @@ async function confirmWithRazorpay(env: PayEnv, order: OrderRow, paymentId: stri
   if (p.order_id !== order.provider_order_id || p.amount !== order.amount_paise || p.currency !== order.currency) return 'mismatch';
   if (p.status === 'captured') return 'captured';
   if (p.status === 'authorized') {
+    // never take a second payment for an invitation that is already paid (an uncaptured payment goes back to the buyer)
+    if (order.mode === 'live') {
+      const done = await db(env, `/rest/v1/orders?invitation_id=eq.${order.invitation_id}&status=eq.paid&mode=eq.live&select=id&limit=1`).catch(() => null);
+      if (!done?.ok) return 'error';
+      if (((await done.json()) as unknown[]).length) { console.warn('payment: second payment for a paid invitation was not captured'); return 'duplicate'; }
+    }
     const c = await rzp(env, `/payments/${paymentId}/capture`, { method: 'POST', body: JSON.stringify({ amount: order.amount_paise, currency: order.currency }) });
     if (c.ok && (await c.json() as any).status === 'captured') return 'captured';
     const again = await rzp(env, `/payments/${paymentId}`);   // another path (webhook, auto-capture) may have captured it meanwhile
@@ -181,6 +187,7 @@ export async function verifyCheckout(env: PayEnv, req: Request, inv: Inv, onPaid
     return json(paidBody());
   }
   if (state === 'pending') return json({ ok: false, pending: true, error: 'Your payment is still being confirmed by your bank. This page will update when it completes.' }, 202);
+  if (state === 'duplicate') return err(409, 'This invitation is already paid for. We did not take this second payment; your bank will release it.', { code: 'already_paid' });
   if (state === 'failed') return err(402, 'The payment did not go through. No money was taken — please try again.', { code: 'failed' });
   return err(502, 'We could not confirm the payment yet. If money was taken, it will be matched automatically or refunded.', { code: state });
 }
@@ -190,9 +197,11 @@ export async function verifyCheckout(env: PayEnv, req: Request, inv: Inv, onPaid
 export async function reconcileOrders(env: PayEnv, onPaid: (o: OrderRow) => Promise<void>): Promise<{ checked: number; recovered: number }> {
   if (!paymentsOn(env)) return { checked: 0, recovered: 0 };
   const since = new Date(Date.now() - 3 * 864e5).toISOString(), until = new Date(Date.now() - 5 * 60e3).toISOString();
-  const r = await db(env, `/rest/v1/orders?status=in.(created,failed)&mode=eq.${payMode(env)}&created_at=gte.${since}&created_at=lte.${until}&select=id,invitation_id,template_id,amount_paise,currency,mode,provider_order_id,status,created_at,ref,mobile_hash&order=created_at.desc&limit=12`);
+  const r = await db(env, `/rest/v1/orders?status=in.(created,failed)&mode=eq.${payMode(env)}&created_at=gte.${since}&created_at=lte.${until}&select=id,invitation_id,template_id,amount_paise,currency,mode,provider_order_id,status,created_at,ref,mobile_hash&order=created_at.desc&limit=400`);
   if (!r.ok) { console.error('reconcile: orders', r.status); return { checked: 0, recovered: 0 }; }
-  const list = (await r.json()) as OrderRow[]; let recovered = 0;
+  // the 8 newest every time, and the older ones in turn, so none is left out however many there are
+  const all = (await r.json()) as OrderRow[], older = all.slice(8), turns = Math.max(1, Math.ceil(older.length / 8)), at = (Math.floor(Date.now() / 900e3) % turns) * 8;
+  const list = [...all.slice(0, 8), ...older.slice(at, at + 8)]; let recovered = 0;
   for (const o of list) {
     try {
       const p = await rzp(env, `/orders/${o.provider_order_id}/payments`);

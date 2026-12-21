@@ -25,7 +25,7 @@ const svg = (inner, cls) => { const s = document.createElementNS(NS, 'svg'); s.s
 /** Step medallions on a gold thread. Past steps carry a tick; the current one glows; the thread fills up to it. */
 export function journey(steps, cur, go, canJump) {
   const n = steps.length;
-  const ol = h('ol', { class: 'bj', style: `--n:${n};--p:${n > 1 ? cur / (n - 1) : 1}`, 'aria-label': 'Your progress' });
+  const ol = h('ol', { class: 'bj', tabindex: '0', style: `--n:${n};--p:${n > 1 ? cur / (n - 1) : 1}`, 'aria-label': 'Your progress' });
   steps.forEach((st, i) => {
     const state = i < cur ? 'done' : i === cur ? 'now' : 'next';
     const btn = h(canJump && i !== cur ? 'button' : 'span', { class: `bj-m is-${state}`, ...(canJump && i !== cur ? { type: 'button', onclick: () => go(i), 'aria-label': `Go to ${st.title}` } : { 'aria-current': i === cur ? 'step' : null }) },

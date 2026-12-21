@@ -28,7 +28,7 @@ async function ranks(env: Env, tpls: any[]): Promise<Ranks> {
   return { newest, top, trending };
 }
 
-const TTL = 120; // seconds; admin edits (including prices) appear on pages within 2 minutes
+const TTL = 120; // seconds; admin edits (including prices) appear within 2 minutes on busy pages, else on the next visit (see STALE)
 
 async function get<T>(env: Env, path: string): Promise<T[]> {
   const r = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, { headers: { apikey: env.SUPABASE_SECRET_KEY, Authorization: `Bearer ${env.SUPABASE_SECRET_KEY}` } });
@@ -72,7 +72,7 @@ async function build(env: Env): Promise<Catalogue> {
   };
 }
 
-const STALE = 86400; // an older copy may be shown once, for up to a day, while a fresh one is fetched behind the scenes
+const STALE = 1800; // an older copy may be shown once, up to half an hour old, while a fresh one is fetched behind the scenes
 /** `fresh`: never use an older copy (pages where a price is about to be paid). */
 export async function getCatalogue(env: Env, ctx?: ExecutionContext, fresh = false): Promise<Catalogue> {
   const cache = (caches as any).default as Cache, key = new Request('https://cache.nyotly.internal/catalogue/v4');

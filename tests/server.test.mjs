@@ -98,6 +98,13 @@ test('every 15 minutes a lost payment is found; an unpaid order stays unpaid', a
   await reset(); unpaid(); rzpState = 'none'; await run(); assert.equal(db.orders[0].status, 'created');
   assert.ok(!calls.some(c => c.includes('expire_invitations')), 'removal runs nightly only');
 });
+test('a second payment for an invitation that is already paid is never taken', async () => {
+  await reset(); unpaid(); rzpState = 'authorized';
+  db.orders.push({ ...db.orders[0], id: id(300), status: 'paid', provider_order_id: 'order_EARLIER1' });
+  const w = []; await worker.scheduled({ cron: '*/15 * * * *' }, env, { waitUntil: p => w.push(p) }); await Promise.all(w);
+  assert.equal((await hook()).status, 200); assert.equal(db.orders[0].status, 'created');
+  assert.ok(!calls.some(c => c.endsWith('/capture')), 'nothing is captured');
+});
 test('a date that has already passed is refused when creating', async () => {
   await reset(); const real = globalThis.fetch; globalThis.fetch = async (u, i) => String(u).includes('template_is_purchasable') ? J(true) : real(u, i);
   const r = await call('/api/create', { body: { templateId: 'ivory-floral-wedding-001', partnerA: 'A', partnerB: 'B', date: '2026-02-10' } }); globalThis.fetch = real; assert.equal(r.status, 422); assert.match((await r.json()).error, /passed/);

@@ -29,7 +29,7 @@ export function lifeThread(cats, info) {
   const beads = list.map((c, i) => {
     const b = h('button', { type: 'button', class: 'lt-bead', role: 'tab', 'aria-selected': 'false', 'aria-controls': 'lt-card', style: `--x:${(i + .5) / list.length}` },
       h('img', { src: c.image || '', alt: '', width: '300', height: '300', loading: 'lazy' }),
-      h('span', { text: c.name.split(' & ')[0] }));
+      h('span', { text: ({ housewarming: 'New home', 'new-years-eve': 'New Year' })[c.slug] || c.name.split(' & ')[0] }));
     b.addEventListener('click', () => pick(i));
     return b;
   });

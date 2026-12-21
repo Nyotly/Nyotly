@@ -440,9 +440,10 @@ async function endedPage(env: Env, req: Request): Promise<Response> {
 async function guestPage(env: Env, req: Request, slug: string, ctx?: ExecutionContext, guestToken?: string): Promise<Response> {
   if (!SLUG_RE.test(slug)) return servePage(env, req, 'invite', FRAMEABLE);
   const page = await servePage(env, req, 'invite', FRAMEABLE);
-  let inv: Invitation | null = null, content: Json | null = null;
-  try { inv = await loadInvitationBySlug(env, slug); if (inv) content = await loadContent(env, inv); } catch { /* page shows its own error */ }
+  let inv: Invitation | null = null, content: Json | null = null, known = false;
+  try { inv = await loadInvitationBySlug(env, slug); known = true; if (inv) content = await loadContent(env, inv); } catch { /* page shows its own error */ }
   if (!inv) { try { if ((await rows<any>(env, `invitations?slug=eq.${slug}&status=eq.archived&select=id&limit=1`))[0]) return endedPage(env, req); } catch { /* fall through */ } }
+  if (known && !inv) return new Response(page.body, { status: 404, headers: page.headers });   // the page itself says “Invitation not found”
   if (!inv || !content || !isLive(inv)) return page;
   const settings = await loadSettings(env, inv.id);
   // personal link: /i/<slug>/<token> — greets the guest by name and prefills their RSVP. A wrong or revoked token
@@ -943,6 +944,7 @@ export default {
       if (parts[0] === 'my-invitations' && parts.length === 1) return withHeaders(await servePage(env, req, 'my-invitations'), { 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store', 'Permissions-Policy': 'camera=(self), microphone=(), geolocation=(), payment=()' });
       if (parts[0] === 'preview' && parts[1] && parts.length === 2) {
         const pg = await servePage(env, req, 'invite', { ...FRAMEABLE, 'X-Robots-Tag': 'noindex, follow' }), hints = openingPreloads(parts[1]);
+        if (!getTemplate(parts[1])) return new Response(pg.body, { status: 404, headers: pg.headers });
         return hints ? new HTMLRewriter().on('head', { element(e) { e.append(hints, { html: true }); } }).transform(pg) : pg;
       }
       if (parts[0] === 'invitations' && parts.length === 1 && url.searchParams.has('format') && env.SUPABASE_SECRET_KEY) {
