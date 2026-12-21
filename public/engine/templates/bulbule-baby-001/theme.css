@@ -1,0 +1,125 @@
+/* Bulbule (bulbule-baby-001): a baby's welcome told with bath-time bubbles. Pale aqua pages like a tiled bathroom wall,
+   a row of soap bubbles between the parts, cards like glazed tiles with a pink edge, the tub with its foam and duck on
+   the cover, a big bubble for the RSVP. Type: Sniglet (titles) · Quicksand (text); Devanagari in Tiro Devanagari Hindi. */
+[data-theme="bulbule-baby-001"]{
+  --milk:#F3FAFC; --oxide:#B03A66; --oxide-d:#7E2348; --ochre:#FFE08A; --brass:#1F6F8B; --leaf:#5A47A8; --ink:#2D3A5A; --ink-soft:#4E5A78;
+  --aqua:#8FD3E8; --pink:#F7B6C8; --lilac:#CDB8F0; --tile:#FFFFFF;
+  --display:"Sniglet","Tiro Devanagari Hindi",system-ui,sans-serif; --serif:var(--display); --ui-font:"Quicksand","Noto Sans Devanagari",system-ui,sans-serif; --body-font:var(--ui-font);
+  --hand:var(--display);
+  --page-bg:var(--milk); --card-bg:#FFFFFF; --gold:var(--brass);
+}
+body[data-theme="bulbule-baby-001"]{background:var(--milk)}
+[data-theme="bulbule-baby-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-weight:500;font-size:1.02rem;line-height:1.65;
+  background:radial-gradient(70% 22% at 0 3%,rgba(247,182,200,.22),transparent 70%),radial-gradient(70% 22% at 100% 0,rgba(143,211,232,.3),transparent 70%),
+  linear-gradient(90deg,rgba(143,211,232,.12) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(rgba(143,211,232,.12) 1px,transparent 1px) 0 0/34px 34px,var(--milk)}
+[data-theme="bulbule-baby-001"] .demo-badge{background:var(--brass);color:#fff;font-family:var(--ui-font);font-weight:700}
+[data-theme="bulbule-baby-001"] .inv a:not([class]){color:var(--oxide)}
+[data-theme="bulbule-baby-001"] :is(.cover-arch,.orn){display:none}
+[data-theme="bulbule-baby-001"] [lang="hi"]{font-family:"Tiro Devanagari Hindi",var(--display)}
+
+/* ── a row of soap bubbles above each part ── */
+[data-theme="bulbule-baby-001"] .sec{max-width:640px;margin:0 auto;position:relative}
+[data-theme="bulbule-baby-001"] .sec:not(.sec-cover){padding-top:clamp(56px,11vw,82px)}
+[data-theme="bulbule-baby-001"] .sec:not(.sec-cover)::before{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(200px,54vw);height:26px;background:url(/engine/templates/bulbule-baby-001/assets/band.svg) center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(31,111,139,.35))}
+[data-theme="bulbule-baby-001"] .eyebrow{margin:0 0 8px;font-family:var(--ui-font);font-size:.76rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+[data-theme="bulbule-baby-001"] .sec-title{font-family:var(--display);font-weight:400;font-size:clamp(2rem,8.4vw,2.9rem);line-height:1.12;color:var(--ink);text-wrap:balance}
+[data-theme="bulbule-baby-001"] h3{font-family:var(--display);font-weight:400;color:var(--ink)}
+[data-theme="bulbule-baby-001"] .sec-head::after{content:"";display:block;width:76px;height:8px;margin:14px auto 0;border-radius:8px;background:linear-gradient(90deg,var(--aqua) 0 25%,var(--pink) 25% 50%,var(--ochre) 50% 75%,var(--lilac) 75%)}
+
+/* ── the cover: the tub with its foam and the duck, the baby's name in rose ── */
+[data-theme="bulbule-baby-001"] .sec-cover{background:none;position:relative}
+[data-theme="bulbule-baby-001"] .sec-cover .cover-inner{max-width:520px;padding-left:clamp(18px,6vw,36px);padding-right:clamp(18px,6vw,36px)}
+[data-theme="bulbule-baby-001"] .cover-content{gap:6px}
+[data-theme="bulbule-baby-001"] .cover-content::before{content:"";order:-1;display:block;width:min(58vw,240px);aspect-ratio:240/180;margin:36px auto 10px;background:url(/engine/templates/bulbule-baby-001/assets/tub.svg) center/contain no-repeat;filter:drop-shadow(0 12px 12px rgba(31,111,139,.18))}
+[data-theme="bulbule-baby-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.8rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--brass)}
+[data-theme="bulbule-baby-001"] .cover-names{font-family:var(--display);font-weight:400;font-size:clamp(3.6rem,18vw,6rem);line-height:1;color:var(--oxide);text-wrap:balance;text-align:center;overflow-wrap:normal}
+[data-theme="bulbule-baby-001"] .cover-sub{margin:10px auto 0;padding:5px 18px;border-radius:999px;background:var(--pink);font-family:var(--display);font-style:normal;font-size:clamp(1.1rem,4.6vw,1.35rem);color:var(--ink);width:fit-content;box-shadow:inset 0 -3px 0 rgba(176,58,102,.18)}
+[data-theme="bulbule-baby-001"] .cover-msg{margin:14px auto 4px;max-width:30ch;font-size:1.02rem;line-height:1.6;color:var(--ink-soft)}
+[data-theme="bulbule-baby-001"] .cover-date{margin:6px 0 0;font-family:var(--display);font-size:clamp(1.35rem,5.8vw,1.75rem);line-height:1.2;color:var(--ink)}
+[data-theme="bulbule-baby-001"] :is(.cover-time,.cover-city){font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+[data-theme="bulbule-baby-001"] .sec-cover .cal-links{color:var(--oxide)}
+[data-theme="bulbule-baby-001"] .sec-cover .cal-links :is(a,button){color:inherit}
+[data-theme="bulbule-baby-001"] .scroll-cue{color:var(--oxide)}
+
+/* ── the invitation: a big glazed tile with a pink border and bubbles in two corners ── */
+[data-theme="bulbule-baby-001"] .invite-card{position:relative;max-width:440px;padding:clamp(40px,9vw,54px) clamp(22px,6vw,36px) clamp(32px,7vw,44px);color:var(--ink);background:#fff;border-radius:28px;
+  box-shadow:inset 0 0 0 8px var(--pink),inset 0 0 0 11px #fff,inset 0 0 0 13px var(--aqua),0 22px 34px -24px rgba(31,111,139,.5)}
+[data-theme="bulbule-baby-001"] .invite-card::before,[data-theme="bulbule-baby-001"] .invite-card::after{content:"";position:absolute;width:44px;height:44px;background:url(/engine/templates/bulbule-baby-001/assets/bubble.svg) center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(31,111,139,.4))}
+[data-theme="bulbule-baby-001"] .invite-card::before{top:-14px;right:18px}
+[data-theme="bulbule-baby-001"] .invite-card::after{bottom:-12px;left:22px;width:30px;height:30px}
+[data-theme="bulbule-baby-001"] .invite-blessing{font-family:"Tiro Devanagari Hindi",var(--display);color:var(--oxide)}
+[data-theme="bulbule-baby-001"] .invite-greeting{font-family:var(--ui-font);font-weight:600;font-size:1.05rem;color:var(--ink-soft)}
+[data-theme="bulbule-baby-001"] .invite-hosts{font-weight:700;color:var(--ink)}
+[data-theme="bulbule-baby-001"] .invite-names{font-family:var(--display);font-size:clamp(2.6rem,12vw,3.4rem);line-height:1.1;color:var(--oxide);text-align:center}
+[data-theme="bulbule-baby-001"] .invite-msg{font-size:1rem;color:var(--ink-soft)}
+
+/* ── the countdown: four soap bubbles ── */
+[data-theme="bulbule-baby-001"] .cd-grid{gap:clamp(6px,2vw,12px)}
+[data-theme="bulbule-baby-001"] .cd-cell{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fff 0 12%,rgba(255,255,255,.75) 22%,color-mix(in srgb,var(--c,#8FD3E8) 30%,#fff) 70%,var(--c,#8FD3E8) 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 10px 18px -14px rgba(31,111,139,.7)}
+[data-theme="bulbule-baby-001"] .cd-cell:nth-child(4n+2){--c:#F7B6C8}
+[data-theme="bulbule-baby-001"] .cd-cell:nth-child(4n+3){--c:#FFE08A}
+[data-theme="bulbule-baby-001"] .cd-cell:nth-child(4n+4){--c:#CDB8F0}
+[data-theme="bulbule-baby-001"] .cd-cell b{font-family:var(--display);font-weight:400;font-variant-numeric:tabular-nums;font-size:clamp(1.7rem,8vw,2.4rem);line-height:1.05;color:var(--ink)}
+[data-theme="bulbule-baby-001"] .cd-cell span{margin-top:2px;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+[data-theme="bulbule-baby-001"] .cd-done{font-family:var(--display);font-size:1.6rem;color:var(--oxide)}
+
+[data-theme="bulbule-baby-001"] :is(.evs,.vn-card,.info-item){background:#fff;box-shadow:0 0 0 2px rgba(143,211,232,.8),0 16px 26px -20px rgba(31,111,139,.45);border-radius:24px}
+[data-theme="bulbule-baby-001"] .evs{--tone:var(--oxide);--tone-ink:var(--ink);--tone-soft:rgba(176,58,102,.06);color:var(--ink);position:relative;overflow:hidden}
+[data-theme="bulbule-baby-001"] .evs::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--aqua) 0 25%,var(--pink) 25% 50%,var(--ochre) 50% 75%,var(--lilac) 75%)}
+[data-theme="bulbule-baby-001"] .evs-body{padding:30px 20px 20px}
+[data-theme="bulbule-baby-001"] .evs-when{color:var(--brass);letter-spacing:.18em}
+[data-theme="bulbule-baby-001"] .evs-name{font-family:var(--display);font-size:clamp(1.7rem,7.4vw,2.2rem);color:var(--ink)}
+[data-theme="bulbule-baby-001"] .evs-time{color:var(--oxide);font-weight:700}
+[data-theme="bulbule-baby-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
+[data-theme="bulbule-baby-001"] .evs-dress{background:rgba(255,224,138,.4);color:var(--ink)}
+[data-theme="bulbule-baby-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--oxide)}
+[data-theme="bulbule-baby-001"] .evs-list{gap:18px}
+
+[data-theme="bulbule-baby-001"] .vn-map-box{border-radius:24px;box-shadow:0 0 0 2px rgba(143,211,232,.8)}
+[data-theme="bulbule-baby-001"] .vn-label{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+[data-theme="bulbule-baby-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-size:1.6rem;color:var(--ink)}
+[data-theme="bulbule-baby-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
+[data-theme="bulbule-baby-001"] .vn-tab{background:rgba(31,111,139,.1);color:var(--brass)}
+[data-theme="bulbule-baby-001"] .vn-tab[aria-selected="true"]{background:var(--brass);color:#fff}
+
+[data-theme="bulbule-baby-001"] .info-intro{color:var(--ink-soft)}
+[data-theme="bulbule-baby-001"] .info-item{padding:20px 12px 16px}
+[data-theme="bulbule-baby-001"] .info-ico{color:#fff;background:var(--brass);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+[data-theme="bulbule-baby-001"] .info-item:nth-child(4n+2) .info-ico{background:var(--oxide)}
+[data-theme="bulbule-baby-001"] .info-item:nth-child(4n+3) .info-ico{background:var(--leaf)}
+[data-theme="bulbule-baby-001"] .info-item:nth-child(4n+4) .info-ico{background:var(--ink)}
+[data-theme="bulbule-baby-001"] .info-item b{font-family:var(--display);font-weight:400;font-size:1.08rem;color:var(--ink)}
+[data-theme="bulbule-baby-001"] .info-item>span:not(.info-ico){font-size:.94rem;line-height:1.5;color:var(--ink-soft)}
+
+[data-theme="bulbule-baby-001"] .btn{background:var(--oxide);color:#fff;font-family:var(--ui-font);font-weight:700;letter-spacing:.02em;border-radius:999px;box-shadow:0 4px 0 var(--oxide-d),0 12px 20px -14px rgba(31,111,139,.8)}
+[data-theme="bulbule-baby-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
+
+/* ── RSVP: a big soap bubble ── */
+[data-theme="bulbule-baby-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
+[data-theme="bulbule-baby-001"] .rsvp-seal{width:140px;height:140px;margin-top:20px;margin-bottom:22px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fff 0 12%,rgba(255,255,255,.8) 22%,#E7F6FB 60%,#8FD3E8 100%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.95),0 0 0 6px var(--pink),0 24px 28px -10px rgba(31,111,139,.45)}
+[data-theme="bulbule-baby-001"] .rsvp-seal span{font-family:var(--display);font-size:1.25rem;color:var(--ink);background:none;padding:0}
+[data-theme="bulbule-baby-001"] .rsvp-seal:hover{transform:scale(1.04)}
+[data-theme="bulbule-baby-001"] .rsvp-hint{font-family:var(--ui-font);font-weight:600;color:var(--ink-soft)}
+[data-theme="bulbule-baby-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#fff;border-radius:24px;box-shadow:0 0 0 2px rgba(143,211,232,.8),0 18px 30px -20px rgba(31,111,139,.45)}
+[data-theme="bulbule-baby-001"] .rsvp-form :is(label,legend){color:var(--ink)}
+[data-theme="bulbule-baby-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(45,58,90,.25);border-radius:12px}
+[data-theme="bulbule-baby-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+[data-theme="bulbule-baby-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(45,58,90,.18);color:var(--ink);border-radius:12px}
+[data-theme="bulbule-baby-001"] .opt input{accent-color:var(--oxide)}
+[data-theme="bulbule-baby-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-size:1.9rem;color:var(--oxide)}
+[data-theme="bulbule-baby-001"] .btn-text{color:var(--oxide)}
+
+/* ── the last part: the tub again ── */
+[data-theme="bulbule-baby-001"] .closing-title::before{content:"";display:block;width:min(34vw,140px);aspect-ratio:240/180;margin:0 auto 14px;background:url(/engine/templates/bulbule-baby-001/assets/tub.svg) center/contain no-repeat}
+[data-theme="bulbule-baby-001"] .closing-title{font-family:var(--display);font-size:clamp(2rem,9vw,2.8rem);line-height:1.12;color:var(--oxide);text-wrap:balance}
+[data-theme="bulbule-baby-001"] .closing-msg{color:var(--ink-soft);max-width:32ch}
+[data-theme="bulbule-baby-001"] .closing-sig{font-family:var(--display);font-size:1.5rem;color:var(--brass)}
+[data-theme="bulbule-baby-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
+[data-theme="bulbule-baby-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
+
+body[data-theme="bulbule-baby-001"] .music-ctl{background:var(--brass);color:#fff;box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
+body[data-theme="bulbule-baby-001"] .music-btn{color:#fff}
+body[data-theme="bulbule-baby-001"] .music-eq i{background:var(--ochre)}

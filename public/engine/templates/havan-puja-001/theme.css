@@ -1,0 +1,114 @@
+/* Havan (havan-puja-001): a puja invitation built on the sacred fire. Warm ivory pages, deep maroon, saffron and copper;
+   a toran of mango leaves and marigolds between the parts, cards with a copper rim like the kund, and the lit kund on
+   the cover. Type: Gotu (titles, Latin and Devanagari) · Hanken Grotesk (text). */
+[data-theme="havan-puja-001"]{
+  --milk:#FBF3E6; --oxide:#8E2A1C; --oxide-d:#5E1A10; --ochre:#E8762B; --brass:#9A4E20; --leaf:#3F7A3A; --ink:#3A1A12; --ink-soft:#6A4434;
+  --gold-l:#F2C14E;
+  --display:"Gotu","Tiro Devanagari Hindi",Georgia,serif; --serif:var(--display); --ui-font:"Hanken Grotesk","Noto Sans Devanagari",system-ui,sans-serif; --body-font:var(--ui-font);
+  --hand:var(--display);
+  --page-bg:var(--milk); --card-bg:#FFFAF2; --gold:var(--brass);
+}
+body[data-theme="havan-puja-001"]{background:var(--milk)}
+[data-theme="havan-puja-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1.02rem;line-height:1.65;
+  background:radial-gradient(90% 26% at 50% 0,rgba(232,118,43,.14),transparent 70%),var(--milk)}
+[data-theme="havan-puja-001"] .demo-badge{background:var(--oxide);color:var(--milk);font-family:var(--ui-font);font-weight:600}
+[data-theme="havan-puja-001"] .inv a:not([class]){color:var(--oxide)}
+[data-theme="havan-puja-001"] :is(.cover-arch,.orn){display:none}
+[data-theme="havan-puja-001"] [lang="hi"]{font-family:"Tiro Devanagari Hindi",var(--display)}
+
+/* ── a toran of mango leaves and marigolds above each part ── */
+[data-theme="havan-puja-001"] .sec{max-width:640px;margin:0 auto;position:relative}
+[data-theme="havan-puja-001"] .sec:not(.sec-cover){padding-top:clamp(54px,11vw,80px)}
+[data-theme="havan-puja-001"] .sec:not(.sec-cover)::before{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(200px,56vw);height:25px;background:url(/engine/templates/havan-puja-001/assets/band.svg) center/contain no-repeat}
+[data-theme="havan-puja-001"] .eyebrow{margin:0 0 8px;font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--oxide)}
+[data-theme="havan-puja-001"] .sec-title{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,8vw,2.7rem);line-height:1.2;color:var(--ink);text-wrap:balance}
+[data-theme="havan-puja-001"] h3{font-family:var(--display);font-weight:400;color:var(--ink)}
+[data-theme="havan-puja-001"] .sec-head::after{content:"";display:block;width:10px;height:10px;margin:14px auto 0;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(45deg,#C2421E,#F2C14E)}
+
+/* ── the cover: the lit kund, the puja's name in maroon ── */
+[data-theme="havan-puja-001"] .sec-cover{background:none;position:relative}
+[data-theme="havan-puja-001"] .sec-cover::before{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:url(/engine/templates/havan-puja-001/assets/band.svg) 0 0/240px 30px repeat-x;pointer-events:none}
+[data-theme="havan-puja-001"] .sec-cover .cover-inner{max-width:520px;padding-left:clamp(18px,6vw,36px);padding-right:clamp(18px,6vw,36px)}
+[data-theme="havan-puja-001"] .cover-content{gap:6px}
+[data-theme="havan-puja-001"] .cover-content::before{content:"";order:-1;display:block;width:min(40vw,170px);aspect-ratio:1;margin:46px auto 6px;background:url(/engine/templates/havan-puja-001/assets/kund.svg) center/contain no-repeat}
+[data-theme="havan-puja-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.76rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--brass)}
+[data-theme="havan-puja-001"] .cover-names{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,12vw,4.2rem);line-height:1.12;color:var(--oxide);text-wrap:balance;text-align:center;overflow-wrap:normal}
+[data-theme="havan-puja-001"] .cover-sub{margin:6px 0 0;font-family:var(--ui-font);font-style:normal;font-weight:500;font-size:clamp(1.05rem,4.4vw,1.25rem);color:var(--ink-soft)}
+[data-theme="havan-puja-001"] .cover-msg{margin:12px auto 4px;max-width:32ch;font-size:1rem;line-height:1.6;color:var(--ink-soft)}
+[data-theme="havan-puja-001"] .cover-date{margin:8px 0 0;font-family:var(--display);font-size:clamp(1.3rem,5.6vw,1.7rem);line-height:1.2;color:var(--ink)}
+[data-theme="havan-puja-001"] :is(.cover-time,.cover-city){font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+[data-theme="havan-puja-001"] .sec-cover .cal-links{color:var(--oxide)}
+[data-theme="havan-puja-001"] .sec-cover .cal-links :is(a,button){color:inherit}
+[data-theme="havan-puja-001"] .scroll-cue{color:var(--oxide)}
+
+/* ── the invitation: a lime-washed card in a copper rim, with a small flame mark ── */
+[data-theme="havan-puja-001"] .invite-card{max-width:440px;padding:clamp(40px,9vw,54px) clamp(22px,6vw,36px) clamp(30px,7vw,42px);color:var(--ink);background:#FFFAF2;border-radius:8px;
+  box-shadow:0 0 0 2px #C9773E,0 0 0 6px #FBF3E6,0 0 0 7px rgba(184,100,46,.5),0 24px 36px -24px rgba(80,30,10,.55)}
+[data-theme="havan-puja-001"] .invite-blessing{font-family:"Tiro Devanagari Hindi",var(--display);font-size:1.25rem;color:var(--oxide)}
+[data-theme="havan-puja-001"] .invite-greeting{font-family:var(--ui-font);font-weight:500;font-size:1.05rem;color:var(--ink-soft)}
+[data-theme="havan-puja-001"] .invite-hosts{font-weight:700;color:var(--ink)}
+[data-theme="havan-puja-001"] .invite-names{font-family:var(--display);font-size:clamp(2.1rem,9.6vw,2.8rem);line-height:1.2;color:var(--oxide);text-align:center}
+[data-theme="havan-puja-001"] .invite-msg{font-size:1rem;color:var(--ink-soft)}
+
+/* ── the countdown: copper tiles with an ember-coloured top ── */
+[data-theme="havan-puja-001"] .cd-grid{gap:clamp(6px,2vw,12px)}
+[data-theme="havan-puja-001"] .cd-cell{padding:16px 4px 12px;border-radius:8px;background:linear-gradient(180deg,#8E2A1C,#5E1A10);box-shadow:inset 0 3px 0 #E8762B,inset 0 0 0 1px rgba(242,193,78,.35),0 10px 18px -14px rgba(80,30,10,.9)}
+[data-theme="havan-puja-001"] .cd-cell b{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,8vw,2.4rem);line-height:1.2;color:#F2C14E}
+[data-theme="havan-puja-001"] .cd-cell span{margin-top:4px;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#FBF3E6}
+[data-theme="havan-puja-001"] .cd-done{font-family:var(--display);font-size:1.6rem;color:var(--oxide)}
+
+[data-theme="havan-puja-001"] :is(.evs,.vn-card,.info-item){background:#FFFAF2;box-shadow:0 0 0 1px rgba(184,100,46,.35),0 16px 26px -20px rgba(80,30,10,.5);border-radius:8px}
+[data-theme="havan-puja-001"] .evs{--tone:var(--oxide);--tone-ink:var(--ink);--tone-soft:rgba(142,42,28,.06);color:var(--ink);position:relative;overflow:hidden}
+[data-theme="havan-puja-001"] .evs::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#8E2A1C,#E8762B,#F2C14E,#E8762B,#8E2A1C)}
+[data-theme="havan-puja-001"] .evs-body{padding:28px 20px 20px}
+[data-theme="havan-puja-001"] .evs-when{color:var(--brass);letter-spacing:.18em}
+[data-theme="havan-puja-001"] .evs-name{font-family:var(--display);font-size:clamp(1.6rem,7vw,2.1rem);color:var(--ink)}
+[data-theme="havan-puja-001"] .evs-time{color:var(--oxide);font-weight:700}
+[data-theme="havan-puja-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
+[data-theme="havan-puja-001"] .evs-dress{background:rgba(232,118,43,.14);color:var(--ink)}
+[data-theme="havan-puja-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--oxide)}
+[data-theme="havan-puja-001"] .evs-list{gap:16px}
+
+[data-theme="havan-puja-001"] .vn-map-box{border-radius:8px;box-shadow:0 0 0 1px rgba(184,100,46,.4)}
+[data-theme="havan-puja-001"] .vn-label{font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--oxide)}
+[data-theme="havan-puja-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-size:1.5rem;color:var(--ink)}
+[data-theme="havan-puja-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
+[data-theme="havan-puja-001"] .vn-tab{background:rgba(142,42,28,.08);color:var(--oxide)}
+[data-theme="havan-puja-001"] .vn-tab[aria-selected="true"]{background:var(--oxide);color:var(--milk)}
+
+[data-theme="havan-puja-001"] .info-intro{color:var(--ink-soft)}
+[data-theme="havan-puja-001"] .info-item{padding:20px 12px 16px}
+[data-theme="havan-puja-001"] .info-ico{color:var(--milk);background:var(--oxide);box-shadow:0 0 0 3px rgba(232,118,43,.3)}
+[data-theme="havan-puja-001"] .info-item b{font-family:var(--display);font-weight:400;font-size:1.05rem;color:var(--ink)}
+[data-theme="havan-puja-001"] .info-item>span:not(.info-ico){font-size:.94rem;line-height:1.5;color:var(--ink-soft)}
+
+[data-theme="havan-puja-001"] .btn{background:var(--oxide);color:var(--milk);font-family:var(--ui-font);font-weight:700;letter-spacing:.03em;border-radius:6px;box-shadow:0 4px 0 var(--oxide-d),0 12px 20px -14px rgba(80,30,10,.8)}
+[data-theme="havan-puja-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
+
+/* ── RSVP: a copper diya-round with a flame ── */
+[data-theme="havan-puja-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
+[data-theme="havan-puja-001"] .rsvp-seal{width:132px;height:132px;margin-top:20px;margin-bottom:22px;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,#A8341F,#6E1F17 70%);box-shadow:0 0 0 4px #C9773E,0 0 0 9px #FBF3E6,0 0 0 10px rgba(184,100,46,.6),0 0 40px rgba(232,118,43,.35),0 20px 26px -12px rgba(80,30,10,.6)}
+[data-theme="havan-puja-001"] .rsvp-seal span{font-family:var(--display);font-size:1.2rem;color:#F2C14E;background:none;padding:0}
+[data-theme="havan-puja-001"] .rsvp-seal:hover{transform:scale(1.04)}
+[data-theme="havan-puja-001"] .rsvp-hint{font-family:var(--ui-font);font-weight:500;color:var(--ink-soft)}
+[data-theme="havan-puja-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FFFAF2;border-radius:8px;box-shadow:0 0 0 1px rgba(184,100,46,.35),0 18px 30px -20px rgba(80,30,10,.5)}
+[data-theme="havan-puja-001"] .rsvp-form :is(label,legend){color:var(--ink)}
+[data-theme="havan-puja-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(58,26,18,.25);border-radius:6px}
+[data-theme="havan-puja-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--oxide);outline-offset:1px}
+[data-theme="havan-puja-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(58,26,18,.18);color:var(--ink);border-radius:6px}
+[data-theme="havan-puja-001"] .opt input{accent-color:var(--oxide)}
+[data-theme="havan-puja-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-size:1.8rem;color:var(--oxide)}
+[data-theme="havan-puja-001"] .btn-text{color:var(--oxide)}
+
+/* ── the last part: the lit kund again ── */
+[data-theme="havan-puja-001"] .closing-title::before{content:"";display:block;width:min(24vw,96px);aspect-ratio:1;margin:0 auto 12px;background:url(/engine/templates/havan-puja-001/assets/kund.svg) center/contain no-repeat}
+[data-theme="havan-puja-001"] .closing-title{font-family:var(--display);font-size:clamp(1.9rem,8.4vw,2.6rem);line-height:1.2;color:var(--oxide);text-wrap:balance}
+[data-theme="havan-puja-001"] .closing-msg{color:var(--ink-soft);max-width:32ch}
+[data-theme="havan-puja-001"] .closing-sig{font-family:var(--display);font-size:1.35rem;color:var(--brass)}
+[data-theme="havan-puja-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
+[data-theme="havan-puja-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
+
+body[data-theme="havan-puja-001"] .music-ctl{background:var(--oxide-d);color:var(--milk);box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
+body[data-theme="havan-puja-001"] .music-btn{color:var(--milk)}
+body[data-theme="havan-puja-001"] .music-eq i{background:var(--gold-l)}

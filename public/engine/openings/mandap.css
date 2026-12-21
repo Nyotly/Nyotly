@@ -1,0 +1,59 @@
+/* NYOTLY Invitation Engine — "Mandap" opening (openings/mandap.js): the wedding canopy dressed for the evening.
+   Layers are full-stage pictures (400 x 600 units). The marigold strings hang from the frieze at y 150 (25%): they sit in
+   a box that starts there and clips them, so they slide down out of the frieze. Only transform and opacity move. */
+.env.md{--md-ink:#FFF4E2;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:radial-gradient(80% 60% at 50% 40%,#2A2C70,#0C1030 85%);transition:opacity .5s ease}
+.env.md>.md-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin:6px 0 clamp(6px,1.6vh,14px);padding:9px 24px 8px;z-index:1;
+  border-radius:6px;background:#8E1530;box-shadow:inset 0 0 0 1px #E9C46A,0 0 0 3px #8E1530,0 0 0 4px rgba(233,196,106,.6);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.md-hi{font-family:"Tiro Devanagari Hindi","Mukta",serif;font-size:clamp(1.05rem,4.4vw,1.35rem);line-height:1.15;color:#F7DE95}
+.md-kick{font:600 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:var(--md-ink)}
+
+.env.md>.md-stage{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:16px;width:min(90vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;
+  box-shadow:0 0 0 1px rgba(233,196,106,.3),0 26px 44px -22px rgba(0,0,0,.8);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.md-stage>*{position:absolute;display:block}
+.md-l{inset:0;width:100%;height:100%;pointer-events:none}
+.md-hang{left:0;top:25%;width:100%;height:75%;overflow:hidden;pointer-events:none}
+.md-str{position:absolute;inset:auto;left:0;top:-33.333%;width:100%;height:133.333%;transform:translateY(-31%)}
+.md-glow{opacity:0}
+.md-petals{inset:0;pointer-events:none;overflow:hidden}
+.md-petals i{position:absolute;left:var(--x);top:-4%;width:2.2cqw;height:1.4cqw;border-radius:50% 50% 50% 0;background:var(--c);opacity:0}
+.md-card{left:15%;right:15%;top:46%;display:flex;flex-direction:column;align-items:center;gap:1.4cqw;padding:5cqw 3cqw 4.6cqw;text-align:center;border-radius:2.6cqw;
+  background:rgba(255,248,236,.95);box-shadow:inset 0 0 0 .5cqw #FFF8EC,inset 0 0 0 .8cqw #E9C46A,0 4cqw 8cqw -3cqw rgba(0,0,0,.6);opacity:0;transform:translateY(4cqw) scale(.96)}
+.md-ckick{font:600 2.6cqw/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.3em;text-transform:uppercase;color:#8E1530}
+.md-names{font:400 calc(10cqw * var(--k,1))/1.15 "Allura",var(--hand,cursive);color:#8E1530;white-space:nowrap}
+.md-when{font:500 3.4cqw/1.2 var(--ui-font,system-ui,sans-serif);color:#5A3A20}
+.md-when:empty{display:none}
+.md-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;border-radius:16px}
+.md-tap:focus-visible{outline:2px solid #E9C46A;outline-offset:4px}
+
+.md-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(12,16,48,.7);box-shadow:0 0 0 1px rgba(233,196,106,.45);
+  font-family:var(--display,Georgia,serif);font-size:1.08rem;color:var(--md-ink);pointer-events:none;transition:opacity .3s ease;z-index:6}
+.md-pulse{width:8px;height:8px;border-radius:50%;background:#F29A1D;animation:mdPulse 2.4s ease-out infinite}
+@keyframes mdPulse{0%{box-shadow:0 0 0 0 rgba(242,154,29,.6)}70%,100%{box-shadow:0 0 0 12px rgba(242,154,29,0)}}
+.md-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
+.md-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(12,16,48,.5);color:var(--md-ink);border:1px solid rgba(255,244,226,.4)}
+.md-ctrl:focus-visible{outline:2px solid #E9C46A;outline-offset:2px}
+
+/* stages */
+.env.md[class*="s-"]{cursor:default}
+.env.md[class*="s-"] :is(.md-prompt,.md-ctrls){opacity:0}
+.env.md.s-dress .md-str{animation:mdDrop .6s var(--d) both}
+@keyframes mdDrop{0%{transform:translateY(-31%);animation-timing-function:cubic-bezier(.5,0,.8,.5)}72%{transform:translateY(1.4%);animation-timing-function:ease-out}88%{transform:translateY(-.4%)}100%{transform:none}}
+.env.md.s-lamps .md-glow{opacity:1;transition:opacity .8s ease}
+.env.md.s-petals .md-petals i{animation:mdFall 3.2s calc(var(--i) * 130ms) cubic-bezier(.3,.5,.6,1) infinite}
+@keyframes mdFall{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:1}100%{opacity:.9;transform:translate(6cqw,150cqw) rotate(420deg)}}
+.env.md.s-card .md-card{opacity:1;transform:none;transition:opacity .7s ease,transform .9s cubic-bezier(.2,1,.3,1)}
+.env.md.s-lift>.md-stage{transform:translateY(-4%) scale(1.05);opacity:0}
+.env.md.s-lift>.md-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: shown dressed, with the card */
+.env.md.s-set .md-str{transform:none}
+.env.md.s-set :is(.md-glow,.md-card){opacity:1;transform:none}
+.env.md.s-fade{opacity:0;transition:opacity .5s ease}
+.env.md.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .md-pulse{animation:none}
+  .env.md :is(.md-stage,.md-plaque,.md-l,.md-card,.md-petals i){transition:none!important;animation:none!important}
+}

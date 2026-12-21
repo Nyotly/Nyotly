@@ -311,6 +311,86 @@ function openingPreloads(templateId: string): string {
     if (ok(o.motif)) imgs.push(`<link rel="preload" as="fetch" href="${o.motif}" crossorigin="anonymous">`);
     imgs.push('<link rel="preload" as="style" href="/engine/openings/mehndi.css">');
   }
+  if (o.type === 'kalash') {   // the pot, its rim, the chowki and the cloth, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.kalash, o.lip, o.chowki, o.cloth].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/kalash.css">');
+  }
+  if (o.type === 'patang') {   // the kite, the rooftops and the parapet, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.kite, o.skyline, o.parapet, o.charkhi].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/patang.css">');
+  }
+  if (o.type === 'gath') {   // the two cloths and the knot, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.chunri, o.patka, o.knot].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/gath.css">');
+  }
+  if (o.type === 'khidki') {   // the sky, the tower and the street, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.sky, o.tower, o.city, o.trees].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/khidki.css">');
+  }
+  if (o.type === 'jhoola') {   // the courtyard, the swing and the flowers, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.wall, o.swing, o.garland].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/jhoola.css">');
+  }
+  if (o.type === 'deepdaan') {   // the river, the far bank, the steps and the dona, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.scene, o.bank, o.steps, o.boat].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/deepdaan.css">');
+  }
+  if (o.type === 'thapa') {   // the wall, the toran and the urli, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.wall, o.toran, o.urli].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/thapa.css">');
+  }
+  if (o.type === 'inaam') {   // the claw machine's body, glass back and capsule heap, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.front, o.back, o.pile].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/inaam.css">');
+  }
+  if (o.type === 'saamaan') {   // the room and the box that opens, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.room, o.front, o.lid].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/saamaan.css">');
+  }
+  if (o.type === 'khilona') {   // the nursery and the elephant, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.room, o.ball].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/khilona.css">');
+  }
+  if (o.type === 'havan') {   // the courtyard and the kund's front, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.scene, o.front].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/havan.css">');
+  }
+  if (o.type === 'mandap') {   // the mandap scene, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.scene].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/mandap.css">');
+  }
+  if (o.type === 'tasveer') {   // the backdrop and the camera, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.scene, o.body].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/tasveer.css">');
+  }
+  if (o.type === 'dehleez') {   // the corridor and the door, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.scene, o.door, o.toran].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/dehleez.css">');
+  }
+  if (o.type === 'bulbule') {   // the bathroom and the duck, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.room, o.duck].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/bulbule.css">');
+  }
+  if (o.type === 'tulsi') {   // the night sky, the courtyard and the plant, plus the opening's own stylesheet
+    const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
+    imgs.push(...[o.skyCool, o.courtyard, o.plant].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push('<link rel="preload" as="style" href="/engine/openings/tulsi.css">');
+  }
   if (o.type === 'safar') imgs.push('<link rel="preload" as="style" href="/engine/openings/safar.css">');   // the departure board is built in code; only its stylesheet
   if (c.layout === 'book') imgs.push('<link rel="preload" as="style" href="/engine/book.css">');   // book designs: the page structure
   const css = c.theme?.stylesheet ? `<link rel="preload" as="style" href="${c.theme.stylesheet}">` : '';
