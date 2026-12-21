@@ -183,4 +183,17 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
         + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
+# ── Tulsi (puja): the courtyard at sunrise, the vrindavan with its plant, the diya lit and water pouring from the lota ──
+P = 'tulsi-puja-001/assets/'
+defs = ''
+body = ''
+for L_ in ['sky-warm.svg', 'sun.svg', 'courtyard.svg', 'plant.svg', 'flame.svg', 'arm.svg', 'lota.svg', 'fingers.svg']:
+    body += nest(read(P + L_), 0, -110, 800, 1200)
+sw = ("<g transform='translate(200 425)' stroke='#D6342A' stroke-width='4.5' fill='none' stroke-linecap='round' stroke-linejoin='round'>"
+      "<path d='M0 -22 V22 M-22 0 H22 M0 -22 H16 M22 0 V16 M0 22 H-16 M-22 0 V-16'/></g>"
+      + ''.join(f"<circle cx='{200 + dx}' cy='{425 + dy}' r='2.6' fill='#D6342A'/>" for dx, dy in [(-10, -10), (10, -10), (-10, 10), (10, 10)]))
+body += nest("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600'>" + sw + "</svg>", 0, -110, 800, 1200)
+for i in range(7):
+    body += f"<ellipse cx='{502 - i * 1.2:.1f}' cy='{150 + i * 26}' rx='3.4' ry='7' fill='#DDF1FF' opacity='.9'/>"
+open(os.path.join(out, 'tulsi-puja.svg'), 'w').write(wrap(defs, body))
 print('ok')
