@@ -45,7 +45,7 @@ async function shapeGuest(env: PEnv, origin: string, slug: string, g: any, rs: a
     linkStatus: g.link_status, url: g.link_status === 'active' && can(role, 'guests_read') && role !== 'viewer' ? await guestUrl(env, origin, slug, g.link_key) : null,
     pass: role !== 'viewer' ? g.checkin_code : null,
     visits: g.visits, firstOpen: g.first_open_at, lastVisit: g.last_visit_at, created: g.created_at,
-    rsvp: rs ? { response: respOf(rs), count: rs.guest_count, meals: rs.meals, functions: rs.function_responses, answers: rs.answers, details: contacts ? rs.details : (rs.details ? { functions: rs.details.functions } : null), message: rs.message, at: rs.updated_at || rs.created_at, revision: rs.revision } : null,
+    rsvp: rs ? { id: rs.id, response: respOf(rs), count: rs.guest_count, meals: rs.meals, functions: rs.function_responses, answers: rs.answers, details: contacts ? rs.details : (rs.details ? { functions: rs.details.functions } : null), message: rs.message, at: rs.updated_at || rs.created_at, revision: rs.revision } : null,
     checkins: checks.filter(c => c.guest_id === g.id).map(c => ({ id: c.id, fn: c.function_name, arrived: c.arrived, at: c.created_at })),
   };
 }
@@ -105,7 +105,7 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
       const deny = need('guests_read'); if (deny) return deny;
       const [guests, rsvps, checks] = await Promise.all([
         h.all<any>(env, `guests?invitation_id=eq.${inv.id}&select=${GUEST_COLS}&order=created_at.asc`, 3000),
-        h.all<any>(env, `rsvps?invitation_id=eq.${inv.id}&guest_id=not.is.null&select=guest_id,attending,response,guest_count,meals,function_responses,answers,details,message,created_at,updated_at,revision`),
+        h.all<any>(env, `rsvps?invitation_id=eq.${inv.id}&guest_id=not.is.null&select=id,guest_id,attending,response,guest_count,meals,function_responses,answers,details,message,created_at,updated_at,revision`),
         h.all<any>(env, `checkins?invitation_id=eq.${inv.id}&select=id,guest_id,function_name,arrived,created_at`),
       ]);
       const byGuest = new Map(rsvps.map(r => [r.guest_id, r]));
@@ -157,6 +157,23 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
         await log('guest_removed', { name: g.name });
         return h.json({ ok: true });
       }
+      if (m === 'POST' && sub === 'reply') {   // a reply given by phone or in person, recorded by the host (the trigger keeps the earlier one in rsvp_history)
+        const deny = need('guests_write'); if (deny) return deny;
+        const b = await body(); const response = b?.response;
+        if (!['yes', 'no', 'maybe'].includes(response)) return h.err(422, 'Please choose a reply.');
+        const allowed = Math.max(1, Number(g.allowed) || 1), n = Number(b.count);
+        if (response !== 'no' && !(Number.isInteger(n) && n >= 1 && n <= allowed)) return h.err(422, `Please enter a number from 1 to ${allowed}.`);
+        const prev = (await h.rows<any>(env, `rsvps?guest_id=eq.${g.id}&invitation_id=eq.${inv.id}&select=id,attending,response,guest_count,meals,function_responses&limit=1`))[0];
+        const row: Json = { guest_name: g.name, attending: response === 'yes', response, guest_count: response === 'no' ? 0 : n };
+        // per-function and meal answers only stay while they still agree with the new reply
+        if (prev && (respOf(prev) !== response || prev.guest_count !== row.guest_count)) { row.function_responses = null; row.meals = null; }
+        const r = prev ? await h.sb(env, `/rest/v1/rsvps?id=eq.${prev.id}&invitation_id=eq.${inv.id}`, { method: 'PATCH', body: JSON.stringify(row) }, 'return=minimal')
+          : await h.sb(env, '/rest/v1/rsvps', { method: 'POST', body: JSON.stringify({ ...row, invitation_id: inv.id, guest_id: g.id, client_key: crypto.randomUUID() }) }, 'return=minimal');
+        if (r.status === 409) return h.err(409, `${g.name} has just replied. Please reload to see it.`);
+        if (!r.ok) return h.err(500, 'Could not save the reply. Please try again.');
+        await log('reply_recorded', { name: g.name, response });
+        return h.json({ ok: true });
+      }
       if (m === 'POST' && (sub === 'relink' || sub === 'revoke' || sub === 'restore')) {   // new personal link (old one stops working) / switch it off / back on
         const deny = need('guests_write'); if (deny) return deny;
         const patch: Json = sub === 'relink' ? { link_key: randomKey(10), link_status: 'active' } : { link_status: sub === 'revoke' ? 'revoked' : 'active' };
@@ -170,6 +187,15 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
   }
 
   // ── RSVP list and change history ──
+  if (what === 'rsvps' && m === 'DELETE' && id && UUID_RE.test(id) && !sub) {
+    const deny = need('guests_write'); if (deny) return deny;
+    const r = (await h.rows<any>(env, `rsvps?id=eq.${id}&invitation_id=eq.${inv.id}&select=id,guest_name&limit=1`))[0];
+    if (!r) return h.err(404, 'This reply is no longer there.');
+    const del = await h.sb(env, `/rest/v1/rsvps?id=eq.${id}&invitation_id=eq.${inv.id}`, { method: 'DELETE' }, 'return=minimal');
+    if (!del.ok) return h.err(500, 'Could not remove the reply. Please try again.');
+    await log('reply_removed', { name: r.guest_name });
+    return h.json({ ok: true });
+  }
   if (what === 'rsvps' && m === 'GET') {
     const deny = need('guests_read'); if (deny) return deny;
     if (id && UUID_RE.test(id) && sub === 'history') {

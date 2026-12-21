@@ -28,12 +28,15 @@ let toastT;
 function toast(msg, kind = '') { const t = document.getElementById('my-toast'); t.textContent = msg; t.className = `my-toast show ${kind}`; clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3400); }
 async function copy(text, done = 'Copied.') { try { await navigator.clipboard.writeText(text); toast(done, 'good'); } catch { prompt('Copy this:', text); } }
 async function api(path, init = {}) {
-  const r = await fetch(`/api/my${path}`, { credentials: 'same-origin', ...init, headers: { ...(init.body && !(init.body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}), ...(init.headers || {}) } });
+  const r = await fetch(`/api/my${path}`, { credentials: 'same-origin', ...init, headers: { ...(init.body && !(init.body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}), ...(init.headers || {}) } }).catch(() => { throw Object.assign(new Error('No connection. Please check your internet and try again.'), { status: 0 }); });
   const j = await r.json().catch(() => ({}));
   if (r.status === 401 && j.code === 'signin') { state.signedIn = false; route(); throw new Error('Please sign in again.'); }
   if (!r.ok) { const e = new Error(j.error || 'Something went wrong. Please try again.'); e.status = r.status; e.data = j; throw e; }
   return j;
 }
+// a button that fails must say so: anything not caught where it was pressed shows here
+addEventListener('unhandledrejection', e => { if (e.reason instanceof Error && 'status' in e.reason) { e.preventDefault(); toast(e.reason.message, 'bad'); } });
+const tableName = t => /^table\b/i.test(t) ? t : `Table ${t}`;
 const send = (path, method, body) => api(path, { method, body: body === undefined ? undefined : JSON.stringify(body) });
 function dialog(title, ...body) {
   const d = h('dialog', { class: 'dlg', 'aria-label': title }, h('div', { class: 'dlg-b' },
@@ -76,14 +79,29 @@ async function boot() {
 }
 
 async function route() {
+  takePass();
   const p = hp(); state.slug = p.get('inv'); state.tab = p.get('t') || 'overview';
   if (state.signedIn !== false) {
-    try { state.list = await api(''); state.signedIn = true; } catch (e) { if (state.signedIn !== false) { state.signedIn = false; } }
+    try { state.list = await api(''); state.signedIn = true; }
+    catch (e) { if (state.signedIn !== false && e.status !== 401 && !state.list) { topBar(); return offline(e.message); } if (e.status === 401) state.signedIn = false; }   // a bad connection is not a sign-out
   }
   topBar();
   if (!state.signedIn) return signIn();
+  if (state.pass && !openPass()) state.pass = null;
   if (state.slug) return workspace();
   return listView();
+}
+function offline(text) {
+  main.replaceChildren(h('div', { class: 'empty', role: 'alert' }, h('h1', { class: 'my-h2', text: 'We could not load your invitations' }), h('p', { text }), h('p', { class: 'my-small', text: 'You are still signed in and nothing is lost.' }), h('button', { type: 'button', class: 'btn btn-p', onclick: () => { main.replaceChildren(h('p', { class: 'my-muted', text: 'Loading…' })); route(); } }, 'Try again')));
+}
+/* Entry pass opened with the phone's own camera (works on every phone): nyotly.com/p/<code> → #pass=<code> */
+function takePass() { const c = hp().get('pass'); if (!c) return; if (/^[0-9A-Z]{8}$/i.test(c)) state.pass = c.toUpperCase(); history.replaceState(null, '', location.pathname); }
+const lastDoor = v => { try { if (v) localStorage.setItem('ny-door', JSON.stringify(v)); else return JSON.parse(localStorage.getItem('ny-door') || 'null'); } catch { return null; } };
+function openPass() {
+  const list = state.list?.invitations || [], last = lastDoor(), hit = list.find(x => x.slug === last?.slug) || (list.length === 1 ? list[0] : null);
+  if (!hit) { toast('Open the celebration, choose Event day, then scan the pass again.'); return false; }
+  if (last?.slug === hit.slug) state.fn = last.fn;
+  history.replaceState(null, '', `#inv=${encodeURIComponent(hit.slug)}&t=eventday`); state.slug = hit.slug; state.tab = 'eventday'; return true;
 }
 function topBar() {
   topR.replaceChildren(state.signedIn ? h('button', { type: 'button', class: 'btn btn-sm', onclick: logout }, 'Sign out') : h('a', { class: 'btn btn-sm btn-q', href: '/help' }, 'Help'));
@@ -114,6 +132,7 @@ function signIn() {
     h('p', { class: 'my-eyebrow', text: 'My Invitations' }),
     h('h1', { class: 'my-h1' }, 'Manage your ', h('em', { text: 'celebration' })),
     h('p', { class: 'my-muted', text: 'Guests, RSVPs, reminders, event-day check-in and memories — all in one place.' }),
+    state.pass ? h('p', { class: 'card', role: 'status' }, h('b', { text: 'This is a guest’s entry pass. ' }), 'Guests: just show it at the entrance. Hosts and helpers: sign in to check this guest in.') : null,
     h('div', { class: 'card' }, form),
     h('ul', { class: 'signin-why' }, h('li', { text: 'No password, no OTP, no account to create' }), h('li', { text: 'You stay signed in on this device for 24 hours' }), h('li', { text: 'Helping a family member? Ask them for a helper link' })),
     h('div', { class: 'card lost-id', style: 'margin-top:14px' },
@@ -166,7 +185,7 @@ const TABS = [
 ];
 async function workspace() {
   let ws;
-  try { ws = await api(`/inv/${encodeURIComponent(state.slug)}`); } catch (e) { main.replaceChildren(h('div', { class: 'empty' }, h('p', { text: e.message }), h('button', { class: 'btn', onclick: () => go(null) }, 'Back to my invitations'))); return; }
+  try { ws = await api(`/inv/${encodeURIComponent(state.slug)}`); } catch (e) { main.replaceChildren(h('div', { class: 'empty' }, h('p', { text: e.message }), e.status === 404 ? null : h('button', { class: 'btn btn-p', onclick: () => workspace() }, 'Try again'), h('button', { class: 'btn', onclick: () => go(null) }, 'Back to my invitations'))); return; }
   state.ws = ws; state.cache = {};
   const can = p => ws.perms.includes(p);
   const tabs = TABS.filter(([, , p]) => can(p));
@@ -183,14 +202,15 @@ async function workspace() {
   tabBtns.find(b => b.getAttribute('aria-selected') === 'true')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   await renderTab(pane);
 }
-async function renderTab(pane) {
-  pane.replaceChildren(h('p', { class: 'my-muted', text: 'Loading…' }));
+async function renderTab(pane, quiet) {
+  if (!quiet) pane.replaceChildren(h('p', { class: 'my-muted', text: 'Loading…' }));
   const f = { overview, guests, rsvp, messages, analytics, eventday, memories, editor, settings }[state.tab];
-  try { await f(pane, state.ws); } catch (e) { pane.replaceChildren(h('div', { class: 'empty', text: e.message })); }
+  try { await f(pane, state.ws); } catch (e) { if (quiet) toast(e.message, 'bad'); else pane.replaceChildren(h('div', { class: 'empty' }, h('p', { text: e.message }), h('button', { type: 'button', class: 'btn', onclick: () => renderTab(pane) }, 'Try again'))); }
 }
 const P = path => `/inv/${encodeURIComponent(state.ws.slug)}${path}`;
 const can = p => state.ws.perms.includes(p);
-const refresh = () => renderTab(document.getElementById('ws-pane'));
+// reload the tab's records without losing the host's place, search or filter
+const refresh = async () => { const p = document.getElementById('ws-pane'), y = scrollY; if (!p) return; p.style.minHeight = `${p.offsetHeight}px`; await renderTab(p, true); p.style.minHeight = ''; scrollTo({ top: y, behavior: 'instant' }); };
 
 /* ── overview ── */
 function rsvpBar(s) {
@@ -289,10 +309,10 @@ function showQr(ws) {
 function hero(ws) {
   const first = state.heroFor !== ws.slug; state.heroFor = ws.slug;
   const live = ws.status === 'live';
-  return h('section', { class: `hx${first && !calm() ? ' is-enter' : ''}`, 'aria-label': 'Your invitation' },
+  return h('section', { class: `hx${first && !calm() ? ' is-enter' : ''}${state.tab === 'overview' ? '' : ' hx-mini'}`, 'aria-label': 'Your invitation' },
     h('i', { class: 'hx-glow', 'aria-hidden': 'true' }),
     h('a', { class: 'hx-art', href: ws.guestUrl, target: '_blank', rel: 'noopener', 'aria-label': 'Open the invitation as guests see it' },
-      h('img', { src: `/img/designs/${ws.templateId}-phone-400.webp`, alt: '', width: '400', height: '866', onerror: e => { e.target.style.visibility = 'hidden'; } }),
+      h('img', { src: `/img/designs/${ws.templateId}-phone-400.webp`, alt: '', width: '400', height: '866', onerror: e => { const i = e.target, c = `/img/designs/${ws.templateId}-400.webp`; if (i.src.endsWith(c)) i.style.visibility = 'hidden'; else i.src = c; } }),
       h('span', { class: 'hx-art-tap' }, ico('eye'), 'View')),
     h('div', { class: 'hx-body' },
       h('p', { class: 'hx-eye' }, h('span', { class: `hx-live${live ? '' : ' is-off'}` }, h('i', { 'aria-hidden': 'true' }), live ? 'Live for guests' : 'Not published yet'),
@@ -479,24 +499,32 @@ function printEl(el) {
 /* ── guests ── */
 async function guests(pane, ws) {
   const d = state.cache.guests = await api(P('/guests'));
-  let filter = state.gFilter || 'all', q = '';
-  const listEl = h('ul', { class: 'list' });
+  const PAGE = 40;
+  let filter = state.gFilter || 'all', q = state.cache.gQ || '', group = state.cache.gGroup || '', sort = state.cache.gSort || 'added', shown = state.cache.gShown || PAGE;
+  const listEl = h('ul', { class: 'list' }), moreEl = h('div', { class: 'row', style: 'justify-content:center' });
   const countEl = h('p', { class: 'my-small' });
   const F = { all: ['All', () => true], pending: ['No reply', g => !g.rsvp && g.linkStatus === 'active'], yes: ['Attending', g => g.rsvp?.response === 'yes'], maybe: ['Maybe', g => g.rsvp?.response === 'maybe'], no: ['Not attending', g => g.rsvp?.response === 'no'],
     notopened: ['Not opened', g => !g.firstOpen && g.linkStatus === 'active'], vip: ['VIP', g => g.vip], off: ['Link off', g => g.linkStatus !== 'active'] };
-  const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Filter guests' }, Object.entries(F).map(([k, [l]]) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(k === filter), onclick: e => { filter = state.gFilter = k; chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === e.currentTarget))); draw(); } }, l)));
-  const search = h('input', { class: 'inp', type: 'search', placeholder: 'Search name, family, table…', 'aria-label': 'Search guests', oninput: e => { q = e.target.value.toLowerCase(); draw(); } });
+  const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Filter guests' }, Object.entries(F).filter(([k, [, f]]) => k === 'all' || k === filter || d.guests.some(f)).map(([k, [l]]) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(k === filter), onclick: e => { filter = state.gFilter = k; shown = PAGE; chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === e.currentTarget))); draw(); } }, l, h('i', { class: 'chip-n', text: n(d.guests.filter(F[k][1]).length) }))));
+  const search = h('input', { class: 'inp', type: 'search', placeholder: 'Search name, family, table…', 'aria-label': 'Search guests', value: q, oninput: e => { q = state.cache.gQ = e.target.value.toLowerCase(); shown = PAGE; draw(); } });
+  const groups = [...new Set(d.guests.map(g => g.category).filter(Boolean))].sort(), fns = (d.functions || []).length > 1 ? d.functions : [];
+  const groupSel = groups.length || fns.length ? h('select', { class: 'inp sel', 'aria-label': 'Show one group or function', onchange: e => { group = state.cache.gGroup = e.target.value; shown = PAGE; draw(); } },
+    h('option', { value: '', text: 'Everyone' }), groups.length ? h('optgroup', { label: 'Group' }, groups.map(x => h('option', { value: `g:${x}`, text: x, selected: group === `g:${x}` }))) : null, fns.length ? h('optgroup', { label: 'Invited to' }, fns.map(x => h('option', { value: `f:${x}`, text: x, selected: group === `f:${x}` }))) : null) : null;
+  const sortSel = d.guests.length > 8 ? h('select', { class: 'inp sel', 'aria-label': 'Sort guests', onchange: e => { sort = state.cache.gSort = e.target.value; draw(); } }, [['added', 'In order added'], ['new', 'Newest first'], ['name', 'Name A–Z'], ['table', 'By table']].map(([k, l]) => h('option', { value: k, text: l, selected: k === sort }))) : null;
+  const inGroup = g => !group || (group[0] === 'g' ? g.category === group.slice(2) : !g.functions?.length || g.functions.includes(group.slice(2)));
+  const order = l => sort === 'new' ? [...l].reverse() : sort === 'name' ? [...l].sort((a, b) => a.name.localeCompare(b.name)) : sort === 'table' ? [...l].sort((a, b) => (a.table || '\uffff').localeCompare(b.table || '\uffff', undefined, { numeric: true })) : l;
   function draw() {
-    const list = d.guests.filter(F[filter][1]).filter(g => !q || [g.name, g.family, g.category, g.table].join(' ').toLowerCase().includes(q));
+    const list = order(d.guests.filter(F[filter][1]).filter(inGroup)).filter(g => !q || [g.name, g.family, g.category, g.table].join(' ').toLowerCase().includes(q));
     countEl.textContent = `${n(list.length)} of ${n(d.guests.length)} guests`;
-    listEl.replaceChildren(...(list.length ? list.slice(0, 400).map(guestItem) : [h('li', { class: 'empty', text: d.guests.length ? 'No guests match.' : 'No guests yet. Add them one by one, or import a list.' })]));
-    if (list.length > 400) listEl.append(h('li', { class: 'my-small', text: `Showing the first 400. Use search to find others.` }));
+    listEl.replaceChildren(...(list.length ? list.slice(0, shown).map(guestItem) : [h('li', { class: 'empty', text: d.guests.length ? 'No guests match.' : 'No guests yet. Add them one by one, or import a list.' })]));
+    state.cache.gShown = shown;
+    moreEl.replaceChildren(...(list.length > shown ? [h('button', { type: 'button', class: 'btn', onclick: () => { const at = shown; shown += PAGE * 2; draw(); listEl.children[at]?.querySelector('button, a')?.focus({ preventScroll: true }); } }, `Show more (${n(list.length - shown)} left)`)] : []));
   }
   function guestItem(g) {
     const r = g.rsvp, msg = inviteText(ws, g);
     return h('li', { class: 'item' },
       h('div', {}, h('div', { class: 'item-t' }, g.name, g.family ? h('span', { class: 'my-small', text: ` · ${g.family}` }) : null, g.vip ? h('span', { class: 'pill info', style: 'margin-left:6px', text: 'VIP' }) : null),
-        h('div', { class: 'item-s', text: [`${g.allowed} ${g.allowed > 1 ? 'people' : 'person'}`, g.category, g.table && `Table ${g.table}`, g.functions?.length ? g.functions.join(', ') : null].filter(Boolean).join(' · ') }),
+        h('div', { class: 'item-s', text: [`${g.allowed} ${g.allowed > 1 ? 'people' : 'person'}`, g.category, g.table && tableName(g.table), g.functions?.length ? g.functions.join(', ') : null].filter(Boolean).join(' · ') }),
         h('div', { class: 'row', style: 'margin-top:4px;justify-content:flex-start' },
           r ? h('span', { class: `pill ${RESP[r.response][1]}`, text: `${RESP[r.response][0]}${r.response !== 'no' ? ` · ${r.count}` : ''}` }) : h('span', { class: 'pill', text: 'No reply' }),
           g.linkStatus !== 'active' ? h('span', { class: 'pill bad', text: 'Link switched off' }) : g.firstOpen ? h('span', { class: 'pill info', text: `Opened ${g.visits > 1 ? g.visits + '×' : ''}` }) : h('span', { class: 'pill', text: 'Not opened' }),
@@ -504,6 +532,7 @@ async function guests(pane, ws) {
       h('div', { class: 'row' },
         g.url && g.phone && g.phone !== 'hidden' && can('messages') ? h('a', { class: 'btn btn-wa btn-sm', href: waLink(g.phone, msg), target: '_blank', rel: 'noopener', onclick: () => logMsg('invite', [{ guestId: g.id, body: msg }]) }, 'WhatsApp') : null,
         g.url ? h('button', { type: 'button', class: 'btn btn-sm', onclick: () => copy(g.url, `${g.name}'s personal link copied.`) }, 'Copy link') : null,
+        can('guests_write') ? h('button', { type: 'button', class: 'btn btn-q btn-sm', onclick: () => replyDlg(g) }, r ? 'Change reply' : 'Add reply') : null,
         can('guests_write') ? h('button', { type: 'button', class: 'btn btn-q btn-sm', onclick: () => guestForm(g) }, 'Edit') : null));
   }
   const tools = h('div', { class: 'toolbar' }, search,
@@ -511,13 +540,35 @@ async function guests(pane, ws) {
     can('guests_write') ? h('button', { type: 'button', class: 'btn', onclick: importDlg }, 'Import list') : null,
     can('export') ? h('button', { type: 'button', class: 'btn', onclick: () => exportGuests(d.guests) }, 'Export') : null,
     can('eventday') && d.guests.length ? h('button', { type: 'button', class: 'btn', onclick: () => printPasses(d.guests) }, 'Print passes') : null);
-  pane.replaceChildren(h('div', { class: 'stack' }, tools, chips, countEl, listEl,
+  pane.replaceChildren(h('div', { class: 'stack' }, tools, chips, groupSel || sortSel ? h('div', { class: 'toolbar' }, groupSel, sortSel) : null, countEl, listEl, moreEl,
     h('p', { class: 'my-small', text: 'Each guest gets a private link that greets them by name, remembers their reply and lets them change it. Switching a link off stops it working at once.' })));
   draw();
 }
 function inviteText(ws, g) {
   const greet = g.greeting || `Dear ${g.name}${g.family ? ' & family' : ''},`;
   return `${greet}\n\nWith joy, we invite you to celebrate with ${ws.names || 'us'}${ws.date ? ` on ${fmtDate(ws.date)}` : ''}.\n\nYour personal invitation (please reply here): ${g.url}\n\nWith love`;
+}
+/* a reply given by phone or in person: the host records or corrects it; the earlier reply stays in History */
+function replyDlg(g) {
+  const cur = g.rsvp?.response || 'yes', msg = h('p', { class: 'msg', role: 'alert' });
+  const radios = ['yes', 'maybe', 'no'].map(k => h('input', { type: 'radio', name: 'rp', value: k, checked: k === cur, onchange: () => { cnt.hidden = k === 'no'; } }));
+  const count = h('input', { id: 'rp-n', type: 'number', min: '1', max: String(g.allowed), inputmode: 'numeric', value: String(g.rsvp?.count || g.allowed) });
+  const cnt = h('div', { class: 'field' }, h('label', { for: 'rp-n', text: `How many people? (up to ${g.allowed})` }), count); cnt.hidden = cur === 'no';
+  const save = h('button', { type: 'submit', class: 'btn btn-p' }, 'Save reply');
+  const form = h('form', { class: 'stack', novalidate: true }, h('p', { class: 'my-muted', text: 'For guests who told you by phone or in person. They can still change it from their personal link.' }),
+    h('fieldset', { class: 'field', style: 'border:0;padding:0;margin:0' }, h('legend', { class: 'lbl', text: 'Their reply' }), radios.map(r => h('label', { class: 'chk' }, r, h('span', { text: RESP[r.value][0] })))), cnt, msg,
+    h('div', { class: 'row' }, save, g.rsvp?.id ? h('button', { type: 'button', class: 'btn btn-d btn-sm', onclick: async () => { if (await removeReply(g.rsvp.id, g.name)) dlg.close(); } }, 'Remove reply') : null));
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); const response = radios.find(r => r.checked)?.value, k = Number(count.value);
+    if (response !== 'no' && !(Number.isInteger(k) && k >= 1 && k <= g.allowed)) { msg.className = 'msg bad'; msg.textContent = `Please enter a number from 1 to ${g.allowed}. To allow more people, edit the guest.`; count.focus(); return; }
+    save.disabled = true;
+    try { await send(P(`/guests/${g.id}/reply`), 'POST', { response, count: k }); dlg.close(); toast('Reply saved.', 'good'); refresh(); } catch (err) { msg.className = 'msg bad'; msg.textContent = err.message; save.disabled = false; }
+  });
+  const dlg = dialog(`${g.name}'s reply`, form);
+}
+async function removeReply(id, name) {
+  if (!confirm(`Remove ${name}'s reply? It leaves your totals and cannot be brought back.`)) return false;
+  await send(P(`/rsvps/${id}`), 'DELETE'); toast('Reply removed.'); refresh(); return true;
 }
 async function logMsg(kind, items, channel = 'whatsapp_link') { try { await send(P('/messages'), 'POST', { kind, channel, items }); } catch {} }
 function guestForm(g = null) {
@@ -575,16 +626,19 @@ function importDlg() {
   const fns = state.cache.guests?.functions || [];
   const ta = h('textarea', { id: 'imp-ta', rows: '8', placeholder: 'Paste from Excel or Google Sheets, or one name per line.\n\nName, Phone, People, Group\nRahul Verma, 9876543210, 2, Office' });
   const file = h('input', { type: 'file', id: 'imp-file', accept: '.csv,text/csv,text/plain' });
-  file.addEventListener('change', async () => { const f = file.files?.[0]; if (f && f.size < 2e6) ta.value = await f.text(); });
+  file.addEventListener('change', async () => { const f = file.files?.[0]; if (f && f.size < 2e6) { ta.value = await f.text(); ta.dispatchEvent(new Event('input')); } });
   const msg = h('p', { class: 'msg', role: 'status' });
-  const go_ = h('button', { type: 'button', class: 'btn btn-p' }, 'Import');
+  const go_ = h('button', { type: 'button', class: 'btn btn-p' }, 'Check the list'), peek = h('div', {});
+  let ready = '';   // the text already shown in the preview
+  ta.addEventListener('input', () => { ready = ''; go_.textContent = 'Check the list'; peek.replaceChildren(); });
   go_.addEventListener('click', async () => {
     const rows = parseCsv(ta.value.trim());
     if (!rows.length) { msg.textContent = 'Nothing to import.'; msg.className = 'msg bad'; return; }
     const head = rows[0].map(x => x.trim().toLowerCase());
-    const has = head.some(x => /^(name|guest|guest name)$/.test(x));
+    const NAME = /^((full|guest|guest'?s|invitee|contact)?\s*name|guests?|invitee|नाम)$/;
+    const has = head.some(x => NAME.test(x));
     const idx = k => head.findIndex(x => k.test(x));
-    const col = has ? { name: idx(/^(name|guest|guest name)$/), family: idx(/family|surname/), phone: idx(/phone|mobile|whatsapp|number/), email: idx(/mail/), allowed: idx(/people|count|pax|allowed|members|guests/), category: idx(/group|category|side|relation/), table: idx(/table/), functions: idx(/function|event/), greeting: idx(/greet|salutation/), notes: idx(/note/), vip: idx(/vip/) } : { name: 0, phone: 1, allowed: 2, category: 3 };
+    const col = has ? { name: idx(NAME), family: idx(/family|surname|last name/), phone: idx(/phone|mobile|whatsapp|cell|contact (no|num)|^(number|contact)$/), email: idx(/mail/), allowed: idx(/people|person|count|pax|allowed|members|(no|number)\.? of|heads/), category: idx(/group|category|side|relation/), table: idx(/table/), functions: idx(/function|event/), greeting: idx(/greet|salutation/), notes: idx(/note/), vip: idx(/vip/) } : { name: 0, phone: 1, allowed: 2, category: 3 };
     const out = (has ? rows.slice(1) : rows).map(r => {
       const v = k => col[k] >= 0 ? (r[col[k]] || '').trim() : '';
       const g = { name: v('name') };
@@ -595,6 +649,12 @@ function importDlg() {
       return g;
     }).filter(g => g.name);
     if (!out.length) { msg.textContent = 'No names found.'; msg.className = 'msg bad'; return; }
+    if (ready !== ta.value) {   // show what we understood before anything is saved
+      ready = ta.value; msg.textContent = ''; go_.textContent = `Import ${plural(out.length, 'guest')}`;
+      peek.replaceChildren(...[h('p', { class: 'lbl', text: 'Please check the first few:' }), h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl' }, h('thead', {}, h('tr', {}, ['Name', 'Mobile', 'People', 'Group'].map(x => h('th', { text: x })))),
+        h('tbody', {}, out.slice(0, 5).map(g => h('tr', {}, [g.name, g.phone || '–', String(g.allowed || 1), g.category || '–'].map(x => h('td', { text: x }))))))), out.length > 5 ? h('p', { class: 'my-small', text: `and ${n(out.length - 5)} more` }) : null].filter(Boolean));
+      return;
+    }
     go_.disabled = true; msg.className = 'msg'; msg.textContent = `Importing ${out.length}…`;
     try {
       let added = 0, skipped = [];
@@ -604,7 +664,7 @@ function importDlg() {
     } catch (e) { msg.className = 'msg bad'; msg.textContent = e.message; } finally { go_.disabled = false; }
   });
   dialog('Import guests', h('p', { class: 'my-muted', text: 'Columns we understand: Name, Family, Phone, Email, People, Group, Table, Functions (separate with ;), Greeting, Notes, VIP. Names already on the list are skipped.' }),
-    h('div', { class: 'stack' }, h('div', { class: 'field' }, h('label', { for: 'imp-file', text: 'CSV file (optional)' }), file), h('div', { class: 'field' }, h('label', { for: 'imp-ta', text: 'Or paste here' }), ta), msg,
+    h('div', { class: 'stack' }, h('div', { class: 'field' }, h('label', { for: 'imp-file', text: 'CSV file (optional)' }), file), h('div', { class: 'field' }, h('label', { for: 'imp-ta', text: 'Or paste here' }), ta), peek, msg,
       h('div', { class: 'row' }, go_, h('button', { type: 'button', class: 'btn', onclick: () => download('nyotly-guest-template.csv', csv([['Name', 'Family', 'Phone', 'People', 'Group', 'Table', 'Functions', 'VIP'], ['Rahul Verma', 'Verma family', '9876543210', '2', 'Office', '', fns.join(';'), 'no']])) }, 'Download template'))));
 }
 function exportGuests(list) {
@@ -619,7 +679,7 @@ async function printPasses(list) {
   const { qrSvg } = await import('/js/dist/qr.js');
   const items = list.filter(g => g.pass && g.linkStatus === 'active');
   printEl(h('div', {}, h('h1', { style: 'font:400 22px var(--serif);margin:0 0 10px', text: `${state.ws.names} · Entry passes` }),
-    h('div', { class: 'passes' }, items.map(g => h('div', { class: 'pass' }, qrSvg(`${location.origin}/p/${g.pass}`, { size: 130 }), h('b', { text: g.name }), h('div', { text: `${g.allowed} ${g.allowed > 1 ? 'people' : 'person'}${g.table ? ` · Table ${g.table}` : ''}` }), h('div', { style: 'font-family:monospace;letter-spacing:.1em', text: g.pass }))))));
+    h('div', { class: 'passes' }, items.map(g => h('div', { class: 'pass' }, qrSvg(`${location.origin}/p/${g.pass}`, { size: 130 }), h('b', { text: g.name }), h('div', { text: `${g.allowed} ${g.allowed > 1 ? 'people' : 'person'}${g.table ? ` · ${tableName(g.table)}` : ''}` }), h('div', { style: 'font-family:monospace;letter-spacing:.1em', text: g.pass }))))));
 }
 
 /* ── RSVP ── */
@@ -639,7 +699,8 @@ async function rsvp(pane, ws) {
         r.answers ? h('div', { class: 'item-s', text: Object.entries(r.answers).map(([k, v]) => `${qmap[k] || k}: ${v}`).join(' · ') }) : null,
         r.details && (r.details.diet || r.details.accessibility || r.details.stay || r.details.transport) ? h('div', { class: 'item-s', text: [r.details.diet && `Diet: ${r.details.diet}`, r.details.accessibility && `Access: ${r.details.accessibility}`, r.details.stay && 'Needs stay', r.details.transport && 'Needs transport'].filter(Boolean).join(' · ') }) : null,
         r.message ? h('p', { style: 'margin:6px 0 0;font-style:italic', text: `“${r.message}”` }) : null),
-      r.revision > 1 ? h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn btn-q btn-sm', onclick: () => history_(r) }, 'History')) : null)) : [h('li', { class: 'empty', text: 'No replies yet.' })]));
+      r.revision > 1 || can('guests_write') ? h('div', { class: 'row' }, r.revision > 1 ? h('button', { type: 'button', class: 'btn btn-q btn-sm', onclick: () => history_(r) }, 'History') : null,
+        can('guests_write') ? h('button', { type: 'button', class: 'btn btn-q btn-sm', 'aria-label': `Remove ${r.name}'s reply`, onclick: () => removeReply(r.id, r.name) }, 'Remove') : null) : null)) : [h('li', { class: 'empty', text: 'No replies yet.' })]));
   }
   async function history_(r) {
     const { history } = await api(P(`/rsvps/${r.id}/history`));
@@ -716,17 +777,19 @@ async function analytics(pane, ws) {
 /* ── event day ── */
 async function eventday(pane, ws) {
   const d = await api(P('/eventday'));
-  let fn = state.fn && d.functions.includes(state.fn) ? state.fn : (d.functions[0] || '');
+  let fn = state.fn && d.functions.includes(state.fn) ? state.fn : (d.functions[0] || ''), shown = 40;
+  lastDoor({ slug: ws.slug, fn });
   const res = h('div', { 'aria-live': 'assertive' });
   const code = h('input', { class: 'inp', id: 'ci-code', placeholder: 'Pass code, e.g. 7KQ2 M9XA', autocapitalize: 'characters', autocomplete: 'off', maxlength: '12' });
   const search = h('input', { class: 'inp', type: 'search', placeholder: 'Search guest name', 'aria-label': 'Search guest name' });
   const listEl = h('ul', { class: 'list' }), totals = h('div', { class: 'stats' });
   const inFn = g => !fn || !g.functions?.length || g.functions.includes(fn);
   const checked = g => g.checkins.find(c => c.fn === fn);
+  const reply = g => g.fnResponses ? g.fnResponses[fn]?.r || (fn ? null : g.response) : g.response;   // the answer for THIS function when the guest gave one
   async function checkIn(body) {
     try {
       const r = await send(P('/eventday/checkin'), 'POST', { ...body, fn });
-      res.replaceChildren(h('div', { class: 'ci-res ok' }, `✓ ${r.guest.name} — welcome! `, `${r.arrived} of ${r.guest.allowed}`, r.guest.table ? ` · Table ${r.guest.table}` : '', r.guest.vip ? ' · VIP' : ''));
+      res.replaceChildren(h('div', { class: 'ci-res ok' }, `✓ ${r.guest.name} — welcome! `, `${r.arrived} of ${r.guest.allowed}`, r.guest.table ? ` · ${tableName(r.guest.table)}` : '', r.guest.vip ? ' · VIP' : ''));
       const g = d.guests.find(x => x.id === r.guest.id); if (g) g.checkins.push({ id: r.id, fn, arrived: r.arrived, at: r.at }); draw();
       navigator.vibrate?.(60);
     } catch (e) {
@@ -737,25 +800,31 @@ async function eventday(pane, ws) {
   }
   function draw() {
     const pool = d.guests.filter(inFn), q = search.value.toLowerCase();
-    const arrived = pool.reduce((a, g) => a + (checked(g)?.arrived || 0), 0), expected = pool.reduce((a, g) => a + (g.fnResponses?.[fn]?.r === 'yes' ? g.fnResponses[fn].n : g.response === 'yes' ? g.count : 0), 0);
+    const arrived = pool.reduce((a, g) => a + (checked(g)?.arrived || 0), 0), expected = pool.reduce((a, g) => a + (reply(g) === 'yes' ? Number(g.fnResponses?.[fn]?.n) || g.count || 1 : 0), 0);
     totals.replaceChildren(stat(arrived, 'people arrived'), stat(expected, 'people expected', 'From “yes” replies'), stat(pool.filter(checked).length, 'invitations checked in'), stat(pool.length, 'invitations for this function'));
-    const list = pool.filter(g => !q || (g.name + ' ' + (g.family || '')).toLowerCase().includes(q)).slice(0, q ? 60 : 30);
-    listEl.replaceChildren(...list.map(g => { const c = checked(g); return h('li', { class: 'item' },
-      h('div', {}, h('div', { class: 'item-t' }, g.name, g.vip ? h('span', { class: 'pill info', style: 'margin-left:6px', text: 'VIP' }) : null), h('div', { class: 'item-s', text: [g.response ? RESP[g.response][0] : 'No reply', `${g.allowed} invited`, g.table && `Table ${g.table}`].filter(Boolean).join(' · ') })),
+    const list = pool.filter(g => !q || (g.name + ' ' + (g.family || '')).toLowerCase().includes(q));
+    listEl.replaceChildren(...list.slice(0, shown).map(g => { const c = checked(g); return h('li', { class: 'item' },
+      h('div', {}, h('div', { class: 'item-t' }, g.name, g.vip ? h('span', { class: 'pill info', style: 'margin-left:6px', text: 'VIP' }) : null), h('div', { class: 'item-s', text: [RESP[reply(g)]?.[0] || 'No reply', `${g.allowed} invited`, g.table && tableName(g.table)].filter(Boolean).join(' · ') })),
       h('div', { class: 'row' }, c ? [h('span', { class: 'pill ok', text: `In · ${c.arrived}` }), h('button', { type: 'button', class: 'btn btn-q btn-sm', onclick: async () => { if (!confirm('Undo this check-in?')) return; await send(P(`/eventday/checkin/${c.id}`), 'DELETE'); g.checkins = g.checkins.filter(x => x !== c); draw(); } }, 'Undo')] :
         h('button', { type: 'button', class: 'btn btn-p btn-sm', onclick: () => { const k = g.allowed > 1 ? parseInt(prompt(`How many arrived with ${g.name}? (up to ${g.allowed})`, String(g.count || g.allowed)), 10) : 1; if (k) checkIn({ guestId: g.id, arrived: k }); } }, 'Check in'))); }));
+    if (list.length > shown) listEl.append(h('li', { style: 'text-align:center;list-style:none' }, h('button', { type: 'button', class: 'btn', onclick: () => { shown += 80; draw(); } }, `Show more (${n(list.length - shown)} left)`)));
   }
-  search.addEventListener('input', draw);
+  search.addEventListener('input', () => { shown = 40; draw(); });
   const scanBox = h('div', {});
   const scanBtn = 'BarcodeDetector' in window ? h('button', { type: 'button', class: 'btn btn-p', onclick: () => startScan(scanBox, c => checkIn({ code: c })) }, 'Scan QR pass') : null;
   const form = h('form', { class: 'toolbar', onsubmit: e => { e.preventDefault(); if (code.value.trim()) { checkIn({ code: code.value }); code.value = ''; } } }, code, h('button', { type: 'submit', class: 'btn' }, 'Check in'));
-  const fnSel = d.functions.length > 1 ? h('div', { class: 'field' }, h('label', { for: 'ci-fn', text: 'Function' }), h('select', { id: 'ci-fn', onchange: e => { fn = state.fn = e.target.value; res.replaceChildren(); draw(); } }, d.functions.map(f => h('option', { value: f, text: f, selected: f === fn })))) : null;
+  const fnSel = d.functions.length > 1 ? h('div', { class: 'field' }, h('label', { for: 'ci-fn', text: 'Function' }), h('select', { id: 'ci-fn', onchange: e => { fn = state.fn = e.target.value; lastDoor({ slug: ws.slug, fn }); res.replaceChildren(); draw(); } }, d.functions.map(f => h('option', { value: f, text: f, selected: f === fn })))) : null;
   pane.replaceChildren(h('div', { class: 'stack' }, fnSel, totals,
     h('div', { class: 'card' }, h('h2', { class: 'my-h3', text: 'Check guests in' }), h('div', { class: 'row', style: 'margin-bottom:8px' }, scanBtn), scanBox, form, res,
-      !scanBtn ? h('p', { class: 'my-small', text: 'QR scanning is not available in this browser — type the code under the QR, or search the guest below.' }) : null),
+      !scanBtn ? h('p', { class: 'my-small', text: 'On this phone, open the normal Camera app and point it at the guest’s pass. It opens here, ready to check in. You can also type the code under the QR, or search the name below.' }) : null),
     search, listEl,
     can('export') ? h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => catering(d, fn) }, 'Catering report'), h('button', { type: 'button', class: 'btn', onclick: () => tables(d) }, 'Table plan')) : null));
   draw();
+  if (state.pass) {   // came from the phone's camera: one tap to confirm, so a guest is never checked in to the wrong function
+    const c = state.pass, g = d.guests.find(x => x.code === c); state.pass = null; code.value = c;
+    res.replaceChildren(h('div', { class: 'ci-res warn' }, h('p', { style: 'margin:0 0 8px', text: `${g ? g.name : `Pass ${c}`}${fn ? ` · ${fn}` : ''}` }), h('button', { type: 'button', class: 'btn btn-p', onclick: () => { code.value = ''; checkIn({ code: c }); } }, 'Check in now')));
+    res.scrollIntoView({ block: 'center' });
+  }
 }
 let stream = null;
 async function startScan(box, onCode) {
@@ -788,7 +857,7 @@ function catering(d, fn) {
 }
 function tables(d) {
   const by = {}; for (const g of d.guests) { const t = g.table || 'No table'; (by[t] ||= []).push(g); }
-  dialog('Table plan', Object.keys(by).length ? h('div', { class: 'stack' }, Object.entries(by).sort().map(([t, gs]) => h('div', { class: 'card' }, h('h3', { class: 'my-h3', text: `${t} · ${gs.reduce((a, g) => a + (g.response === 'yes' ? g.count : 0), 0)} confirmed` }), h('p', { class: 'my-small', text: gs.map(g => g.name).join(', ') })))) : h('p', { text: 'No guests yet.' }),
+  dialog('Table plan', Object.keys(by).length ? h('div', { class: 'stack' }, Object.entries(by).sort().map(([t, gs]) => h('div', { class: 'card' }, h('h3', { class: 'my-h3', text: `${t === 'No table' ? t : tableName(t)} · ${gs.reduce((a, g) => a + (g.response === 'yes' ? g.count : 0), 0)} confirmed` }), h('p', { class: 'my-small', text: gs.map(g => g.name).join(', ') })))) : h('p', { text: 'No guests yet.' }),
     h('p', { class: 'my-small', text: 'Set tables when editing each guest.' }));
 }
 
@@ -814,7 +883,7 @@ async function memories(pane, ws) {
 }
 function memSettings(m) {
   const c = (id, label, v, help) => { const el = h('input', { type: 'checkbox', id, checked: v }); return [el, h('label', { class: 'chk' }, el, h('span', {}, label, help ? h('span', { class: 'my-small', style: 'display:block', text: help }) : null))]; };
-  const [wo, woL] = c('m-wo', 'Guests can send wishes', m.wishesOpen), [po, poL] = c('m-po', 'Guests can share photos', m.photosOpen, 'Personal links only'), [sh, shL] = c('m-sh', 'Show the memories section on the invitation', m.show, 'Shows approved wishes and photos to everyone with the link'), [ar, arL] = c('m-ar', 'Archive: close RSVP', m.archived, 'The invitation stays online as a keepsake');
+  const [wo, woL] = c('m-wo', 'Guests can send wishes', m.wishesOpen), [po, poL] = c('m-po', 'Guests can share photos', m.photosOpen, 'Personal links only'), [sh, shL] = c('m-sh', 'Show the memories section on the invitation', m.show, 'Shows approved wishes and photos to everyone with the link'), [ar, arL] = c('m-ar', 'Archive: close RSVP', m.archived, removeOn(state.ws) ? `The invitation stays online until ${fmtDate(removeOn(state.ws))}` : 'The invitation stays online for 6 months after the event');
   const ty = h('textarea', { id: 'm-ty', maxlength: '1000', rows: '3', placeholder: 'Thank you for celebrating with us…' }, m.thankYou || '');
   const an = h('input', { id: 'm-an', maxlength: '600', value: m.announcement || '', placeholder: 'e.g. Photos from the wedding are now up!' });
   const vu = h('input', { id: 'm-vu', type: 'url', maxlength: '300', value: m.videoUrl || '', placeholder: 'YouTube or Google Drive link' });

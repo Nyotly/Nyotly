@@ -2,6 +2,7 @@
 // Access: /manage#t=<secret>. The token stays in the URL fragment, which browsers
 // never send to the server, and is passed to the API only in an Authorization header.
 // Manual save: edits stay a local draft until "Save changes" publishes a new version.
+import { makeBook } from './book.js';
 import { getTemplate } from './templates/registry.js';
 import { validateContent, newId } from './schema.js';
 import { renderInvitation, defaultImageResolver, h, namesText } from './render.js';
@@ -428,7 +429,7 @@ async function payNow(dlg, btn, msg, mobile = '') {
           if (!v.ok || !j.ok) throw new Error(j.error || 'We could not confirm the payment yet. If money was taken, it will be matched automatically or refunded.');
           if (j.published) {
             if (start) { await flushDraft(); store.set(`nyotly-step-${S.slug}`, S.steps[1]?.id); if (!S.isNew) history.replaceState(null, '', `#t=${token}&s=${S.steps[1]?.id || ''}`); }
-            if (cel) cel.success({ orderRef: j.orderRef, receipt: j.receipt }); else { toast(start ? 'Payment received — now add your details. 🎉' : 'Payment received — your invitation is now live for guests! 🎉', 'good'); paidDialog(j.orderRef); }
+            if (cel) cel.success({ orderRef: j.orderRef, receipt: j.receipt, mobile: mobile ? prettyMobile(mobile) : '' }); else { toast(start ? 'Payment received — now add your details. 🎉' : 'Payment received — your invitation is now live for guests! 🎉', 'good'); paidDialog(j.orderRef); }
           }
           else { cel?.close(); toast('Practice payment successful (test mode). Nothing was charged and the invitation stays a private draft.', 'good'); }
         } catch (e) { cel?.close(); toast(e.message, 'bad'); }
@@ -461,9 +462,10 @@ function openPublish() {
       ? h('div', { class: 'ed-note' }, S.payments === 'test' ? h('b', { text: 'Test mode — practice payments only. ' }) : h('b', { text: 'Secure payment by Razorpay. ' }),
           S.payments === 'test' ? 'Use Razorpay test details; no money moves and the invitation is not published.' : 'UPI, cards, net banking and wallets. Your invitation goes live as soon as the payment is confirmed.')
       : h('div', { class: 'ed-note' }, h('b', { text: 'Online payment is opening very soon. ' }), 'To publish today, email us your invitation link — we’ll send a secure payment request and activate your invitation within a few hours. Never share your private editing link with anyone, including us.'),
-    mob ? h('div', { class: 'ed-field' }, h('label', { for: 'ed-pay-mobile', text: 'Your mobile number' }), mob,
+    mob ? h('div', { class: 'ed-field' }, h('label', { for: 'ed-pay-mobile', text: 'Your mobile number' }), mob, numberEcho(mob),
       h('p', { class: 'ed-muted', id: 'ed-pay-mobile-help', text: 'With this number and your Order ID you can manage guests, RSVPs and your receipt at nyotly.com/my-invitations. No password, no OTP. We store only a protected fingerprint and the last 4 digits.' })) : null,
     memberBox,
+    S.payments ? payTerms() : null,
     msg,
     h('div', { class: 'ed-row' },
       payBtn,
@@ -504,13 +506,15 @@ async function openPreview() {
   globalThis.nyTrack?.('builder_preview', { d: S.config?.id });
   const image = await previewImages();
   const view = renderInvitation({ config: S.config, content: previewContent(), isDemo: false, image, shareUrl: null, rsvp: rsvpSection({ slug: S.slug, mode: 'preview' }) });
-  dressHeirloomCover(view.el, S.config, previewContent());
+  const box = h('div', { class: 'ed-preview-page' }); let book = null;
   const dlg = h('dialog', { class: 'ed-preview', 'data-theme': S.config.id, 'aria-label': 'Invitation preview' },
     h('div', { class: 'ed-preview-bar' }, h('span', { text: S.mode === 'builder' ? 'Preview — everything entered so far' : isDirty() ? 'Preview — includes unsaved changes' : 'Preview' }),
       h('button', { type: 'button', class: 'ed-btn ed-btn-light', onclick: () => dlg.close() }, S.mode === 'builder' ? 'Back to editing' : 'Close preview')),
-    view.el);
-  dlg.addEventListener('close', () => { view.destroy(); dlg.remove(); });
+    box);
+  dlg.addEventListener('close', () => { book?.destroy(); view.destroy(); dlg.remove(); });
   document.body.append(dlg); dlg.showModal();
+  const doc = await phonePage(box);
+  if (dlg.open) book = placeView(doc, view);
 }
 
 /* ───────── save ───────── */
@@ -643,11 +647,32 @@ function scheduleLivePreview() { clearTimeout(previewTimer); previewTimer = setT
 async function renderLive() {
   if (!S.live || !S.live.isConnected || getComputedStyle(S.live).display === 'none') return;
   const image = await previewImages();
-  const y = S.live.scrollTop;
-  S.liveView?.destroy?.();
+  const doc = await (S.liveDoc ||= phonePage(S.live)), y = doc.scrollingElement?.scrollTop || 0, page = S.liveBook?.page || 0;
+  S.liveBook?.destroy(); S.liveView?.destroy?.();
   S.liveView = renderInvitation({ config: S.config, content: previewContent(), isDemo: false, image, shareUrl: null, rsvp: rsvpSection({ slug: S.slug, mode: 'preview' }) });
-  dressHeirloomCover(S.liveView.el, S.config, previewContent());
-  S.live.replaceChildren(S.liveView.el); S.live.scrollTop = y;
+  S.liveBook = placeView(doc, S.liveView); if (page) S.liveBook?.go(page);
+  if (doc.scrollingElement) doc.scrollingElement.scrollTop = y;
+}
+/* A preview is a real page of its own, so every design lays itself out exactly as for guests (sizes in vw, media queries, fixed art). */
+function placeView(doc, view) {
+  doc.body.replaceChildren(view.el);
+  const book = S.config.layout === 'book' ? makeBook(view.el, S.config, doc) : null;
+  dressHeirloomCover(view.el, S.config, previewContent());
+  return book;
+}
+function phonePage(host) {
+  return new Promise(res => {
+    const f = h('iframe', { title: 'Preview of your invitation' }); let ready = false;
+    f.addEventListener('load', () => { if (ready) return; ready = true;   // wait for load: Firefox swaps the empty document once
+    const d = f.contentDocument, hrefs = ['/fonts/fonts.css', '/engine/engine.css', '/motion/motion.css', S.config.theme.fonts, S.config.theme.stylesheet];
+    { const b = d.createElement('base'); b.target = '_blank'; d.head.append(b); }
+    d.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (!a) return; e.preventDefault(); if (S.config.layout !== 'book' && a.getAttribute('href').length > 1) d.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
+    d.addEventListener('keydown', e => { if (e.key === 'Escape') host.closest('dialog')?.close(); });
+    d.documentElement.lang = 'en'; d.body.className = 'inv-host'; d.body.dataset.theme = S.config.id; d.body.style.margin = '0';
+    Promise.all(hrefs.map(u => new Promise(ok => { const l = d.createElement('link'); l.rel = 'stylesheet'; l.href = new URL(u, location.origin).href; l.onload = l.onerror = ok; d.head.append(l); setTimeout(ok, 4000); }))).then(() => res(d));
+    });
+    host.replaceChildren(f);
+  });
 }
 
 const stepErrors = st => { const ps = pathsOf(st); return (S.validation?.errors || []).filter(e => ps.some(p => e.path === p || e.path.startsWith(p.endsWith('.') ? p : p + '.'))); };
@@ -739,14 +764,24 @@ function payGate(n) {
       h('li', {}, h('b', { text: 'Pay once, securely' }), h('span', { text: 'UPI, cards, net banking or wallets.' })),
       h('li', {}, h('b', { text: 'Then add your details' }), h('span', { text: 'Events, venue, family, photos, music.' })),
       h('li', {}, h('b', { text: 'Edit any time' }), h('span', { text: 'No extra cost. Share when you are happy.' }))),
-    h('div', { class: 'ed-field' }, h('label', { for: 'bd-pay-mobile', text: 'Your mobile number' }), S.gateMob,
+    h('div', { class: 'ed-field' }, h('label', { for: 'bd-pay-mobile', text: 'Your mobile number' }), S.gateMob, numberEcho(S.gateMob),
       h('p', { class: 'ed-muted', id: 'bd-pay-mobile-help', text: 'With this number and your Order ID you can open your invitation, guests and receipt at nyotly.com/my-invitations. No password, no OTP.' })),
     memberBox,
     S.gateMsg,
-    h('p', { class: 'bd-note', text: 'Names or date wrong? Tap Back — they stay editable after payment too.' })].filter(Boolean));
-  S.next.textContent = S.price ? `Pay ₹${S.price} & continue` : 'Pay & continue';
+    h('p', { class: 'bd-note', text: 'Names or date wrong? Tap Back — they stay editable after payment too.' }),
+    payTerms()].filter(Boolean));
+  S.next.textContent = S.price ? `Pay ₹${payPrice()} & continue` : 'Pay & continue';
   S.next.classList.add('is-final');
 }
+/* the number is the key to the dashboard: read it back in groups while it is typed, so a slip is seen before paying */
+function numberEcho(input) {
+  const out = h('p', { class: 'ed-echo', role: 'status', 'aria-live': 'polite', hidden: true });
+  input.addEventListener('input', () => { const v = input.value.trim(), ok = MOBILE_OK(v); out.hidden = !ok; if (ok) out.replaceChildren('You will sign in with ', h('b', { text: prettyMobile(v) }), '. Please check it.'); });
+  return out;
+}
+const prettyMobile = v => { const d = v.replace(/[^0-9+]/g, ''), m = /^(?:\+91|91|0)?([6-9][0-9]{4})([0-9]{5})$/.exec(d); return m ? `+91 ${m[1]} ${m[2]}` : d; };
+const payTerms = () => h('p', { class: 'bd-note bd-terms' }, 'Full refund within 7 days if you have not shared the invitation or received replies. ', h('a', { href: '/refund-policy', target: '_blank', rel: 'noopener' }, 'Refund policy'), ' · ', h('a', { href: '/terms', target: '_blank', rel: 'noopener' }, 'Terms'), ' · ',
+  h('a', { href: 'https://wa.me/919307449339', target: '_blank', rel: 'noopener' }, 'Ask us on WhatsApp'));
 function gatePay() {
   const v = S.gateMob?.value.trim() || '';
   if (!MOBILE_OK(v)) { S.gateMsg.textContent = 'Please enter your mobile number — you will use it with your Order ID to manage this invitation.'; S.gateMsg.className = 'ed-paymsg bad'; S.gateMsg.hidden = false; S.gateMob.focus(); return; }
@@ -785,7 +820,7 @@ function builderMain(d) {
   S.ticket = ticket(S.config, () => { flushDraft(); openPreview(); });
   S.panel.addEventListener('input', () => { markFilled(S.panel); updateTicket(S.ticket, S.draft, S.config); });
   S.panel.addEventListener('change', () => { markFilled(S.panel); updateTicket(S.ticket, S.draft, S.config); });
-  S.live = h('div', { class: 'bd-live inv-host', 'data-theme': S.config.id, 'aria-label': 'Live preview' });
+  S.live = h('div', { class: 'bd-live' });
   S.back = h('button', { type: 'button', class: 'bd-nav-back', onclick: () => S.step === 0 ? (S.isNew && history.length > 1 ? history.back() : (location.href = S.isNew ? '/invitations' : '/hub')) : goStep(S.step - 1) });
   S.next = h('button', { type: 'button', class: 'bd-nav-next', onclick: () => {
     if (gated()) return gatePay();
@@ -808,7 +843,7 @@ function builderMain(d) {
       : null,
     h('div', { class: 'bd-layout' },
       h('main', { class: 'bd-main' }, S.ticket, S.progress, S.panel,
-        h('p', { class: 'bd-more' }, 'Need more options? ', h('a', { href: `/manage#t=${token}` }, 'Open the full editor'))),
+        S.isNew ? null : h('p', { class: 'bd-more' }, 'Need more options? ', h('a', { href: `/manage#t=${token}` }, 'Open the full editor'))),
       h('aside', { class: 'bd-side', 'aria-label': 'Live preview' }, h('p', { class: 'bd-side-k', text: 'Live preview' }), h('div', { class: 'bd-phone' }, S.live))),
     h('nav', { class: 'bd-nav', 'aria-label': 'Builder navigation' }, S.back,
       h('button', { type: 'button', class: 'bd-nav-prev', onclick: async () => { await flushDraft(); openPreview(); } }, 'Preview'), S.next)].filter(Boolean));

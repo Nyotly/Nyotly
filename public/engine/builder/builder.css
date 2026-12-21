@@ -43,7 +43,8 @@
 @media (min-width:1000px){.bd-side{display:block;position:sticky;top:76px}}
 .bd-side-k{margin:0 0 8px;text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--bd-gold)}
 .bd-phone{width:390px;height:min(760px,calc(100vh - 220px));margin:0 auto;border-radius:34px;padding:8px;background:linear-gradient(160deg,#FFFDF8,#EFE3CF);box-shadow:0 0 0 1px var(--bd-line),0 30px 50px -28px rgba(101,13,37,.5)}
-.bd-live{height:100%;overflow:auto;border-radius:27px;background:#fff;overscroll-behavior:contain}
+.bd-live iframe{display:block;width:100%;height:100%;border:0}
+.bd-live{height:100%;overflow:hidden;border-radius:27px;background:#fff;overscroll-behavior:contain}
 .bd-live .sec-cover{min-height:740px}
 /* persistent navigation */
 .bd-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
@@ -186,3 +187,6 @@ button.bj-m:focus-visible{outline:2px solid #B78A42;outline-offset:3px}
 .bd-gate-steps b{font-size:.82rem;line-height:1.25;color:#29202A}
 .bd-gate-steps span{font-size:.74rem;color:#6B5E66;line-height:1.45}
 @media (max-width:700px){body.bd-gated .bt{display:none}}
+
+.ed-echo{margin:6px 0 0;font-size:.9rem;color:#5b4636}.ed-echo b{color:#650D25;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd-terms a{color:#650D25;font-weight:600}

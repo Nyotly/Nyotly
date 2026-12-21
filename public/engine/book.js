@@ -10,23 +10,24 @@ import { h } from './render.js';
 const CSS = '/engine/book.css';
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function loadCss(href) {
-  if ([...document.querySelectorAll('link[rel=stylesheet]')].some(l => l.getAttribute('href') === href)) return;
-  document.head.append(h('link', { rel: 'stylesheet', href }));
+function loadCss(href, doc) {
+  if ([...doc.querySelectorAll('link[rel=stylesheet]')].some(l => l.getAttribute('href') === href)) return;
+  doc.head.append(h('link', { rel: 'stylesheet', href }));
 }
 
 /**
  * Turn a rendered invitation (renderInvitation().el) into a book. Returns { go(n), destroy() }.
  * labels: config.book?.labels ({ prev, next, page }) for other languages.
  */
-export function makeBook(root, config) {
-  loadCss(CSS);
+export function makeBook(root, config, doc = document) {   // doc: the editor's preview page lives in its own document
+  const win = doc.defaultView;
+  loadCss(CSS, doc);
   const L = { prev: 'Previous page', next: 'Next page', page: 'Page', of: 'of', ...(config.book?.labels || {}) };
   const secs = [...root.querySelectorAll(':scope > .sec')];
   if (secs.length < 2) return { go() {}, destroy() {} };
   const n = secs.length;
   root.classList.add('inv-book');
-  document.documentElement.classList.add('bk-on');
+  doc.documentElement.classList.add('bk-on');
 
   const pages = secs.map((sec, i) => {
     const page = h('div', { class: 'bk-page', role: 'group', 'aria-roledescription': 'page', 'aria-label': `${L.page} ${i + 1} ${L.of} ${n}`, 'data-page': String(i + 1) },
@@ -105,17 +106,17 @@ export function makeBook(root, config) {
   next.addEventListener('click', () => go(cur + 1));
   track.addEventListener('scroll', onScroll, { passive: true });
   root.addEventListener('click', onClick);
-  addEventListener('keydown', onKey);
-  addEventListener('resize', onResize);
+  win.addEventListener('keydown', onKey);
+  win.addEventListener('resize', onResize);
   measure(); paint(); onScroll();
   // keep the current page in place if the track's width changes (stylesheet arriving, rotation, a scrollbar going away)
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(onResize); ro.observe(track); }
 
   return {
-    go,
+    go, get page() { return cur; },
     destroy() {
-      removeEventListener('keydown', onKey); removeEventListener('resize', onResize);
-      document.documentElement.classList.remove('bk-on');
+      win.removeEventListener('keydown', onKey); win.removeEventListener('resize', onResize);
+      doc.documentElement.classList.remove('bk-on');
     }
   };
 }

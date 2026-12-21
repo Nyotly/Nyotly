@@ -178,6 +178,7 @@ export function cleanSettings(input: any, prev: any) {
       id: typeof q?.id === 'string' && /^[a-z0-9]{1,12}$/.test(q.id) ? q.id : `q${i + 1}`, label: t(q?.label, 120), type: ['text', 'yesno', 'choice'].includes(q?.type) ? q.type : 'text',
       options: q?.type === 'choice' ? (Array.isArray(q.options) ? q.options : []).map((o: unknown) => t(o, 40)).filter(Boolean).slice(0, 8) : [], required: !!q?.required,
     })).filter((q: any) => q.label && (q.type !== 'choice' || q.options.length >= 2));
+    const ids = new Set<string>(); for (const q of qs) { let k = 1; while (ids.has(q.id)) q.id = `q${k++}`; ids.add(q.id); }   // two questions never share an answer
     out.rsvp = { allowMaybe: r.allowMaybe !== false, askMeal: !!r.askMeal, mealOptions: (Array.isArray(r.mealOptions) ? r.mealOptions : []).filter((k: string) => MEALS[k]), perFunction: !!r.perFunction, questions: qs, showPass: r.showPass !== false, notify: !!r.notify };
     if (!out.rsvp.mealOptions.length) out.rsvp.mealOptions = Object.keys(MEALS);
   }

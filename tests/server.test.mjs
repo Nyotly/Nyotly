@@ -102,3 +102,22 @@ test('a date that has already passed is refused when creating', async () => {
   await reset(); const real = globalThis.fetch; globalThis.fetch = async (u, i) => String(u).includes('template_is_purchasable') ? J(true) : real(u, i);
   const r = await call('/api/create', { body: { templateId: 'ivory-floral-wedding-001', partnerA: 'A', partnerB: 'B', date: '2026-02-10' } }); globalThis.fetch = real; assert.equal(r.status, 422); assert.match((await r.json()).error, /passed/);
 });
+
+const replySetup = async () => { await reset(); db.guests = [{ id: id(5001), invitation_id: id(1), name: 'Rahul', allowed: 3, functions: [], link_status: 'active', visits: 0 }, { id: id(5002), invitation_id: id(3), name: 'Other host’s guest', allowed: 2, functions: [], link_status: 'active', visits: 0 }]; return (await login(ORDER.v1)).cookie; };
+const G = '/api/my/inv/victim-wedding';
+test('a host records, corrects and is limited to the people invited', async () => {
+  const cookie = await replySetup();
+  assert.equal((await call(`${G}/guests/${id(5001)}/reply`, { cookie, body: { response: 'yes', count: 9 } })).status, 422);
+  assert.equal((await call(`${G}/guests/${id(5001)}/reply`, { cookie, body: { response: 'perhaps', count: 1 } })).status, 422);
+  assert.equal((await call(`${G}/guests/${id(5001)}/reply`, { cookie, body: { response: 'yes', count: 2 } })).status, 200);
+  db.rsvps[0].function_responses = { Haldi: { r: 'yes', n: 2 } };
+  assert.equal((await call(`${G}/guests/${id(5001)}/reply`, { cookie, body: { response: 'no' } })).status, 200);
+  assert.equal(db.rsvps.length, 1); assert.equal(db.rsvps[0].response, 'no'); assert.equal(db.rsvps[0].guest_count, 0); assert.equal(db.rsvps[0].function_responses, null);
+});
+test('a host cannot touch another host’s guests or replies', async () => {
+  const cookie = await replySetup(); db.rsvps = [{ id: id(7001), invitation_id: id(3), guest_id: id(5002), guest_name: 'x', response: 'yes', guest_count: 1 }];
+  assert.equal((await call(`${G}/guests/${id(5002)}/reply`, { cookie, body: { response: 'yes', count: 1 } })).status, 404);
+  assert.equal((await call(`${G}/rsvps/${id(7001)}`, { cookie, method: 'DELETE' })).status, 404);
+  assert.ok(!calls.some(c => c.startsWith('DELETE')));
+  assert.equal((await call(`${G}/guests/${id(5001)}/reply`, { body: { response: 'yes', count: 1 } })).status, 401);
+});

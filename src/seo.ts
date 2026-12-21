@@ -179,11 +179,11 @@ export function llmsTxt(c: Catalogue): string {
 ## Owner dashboard (My Invitations) — what it does
 - Overview: share by WhatsApp, link or printable QR; countdown; progress steps; live counts of guests, people attending, personal links opened and visitors; replies per function; insights (e.g. opened but not replied, RSVP closing soon, missing meal choices).
 - Guests: a personal link per guest that greets them by name, limits how many people they can RSVP for and lets them change their reply; import from Excel/Google Sheets/CSV; groups, functions invited to, tables, personal greeting, VIP; opened/not opened; switch a link off; export; print QR entry passes.
-- RSVP: yes / maybe / no and headcount, per function (e.g. Haldi, Sangeet, wedding), meal preferences (vegetarian, non-vegetarian, vegan, Jain), up to 8 custom questions, diet, accessibility, stay and transport needs, reply history, CSV export.
+- RSVP: yes / maybe / no and headcount, per function (e.g. Haldi, Sangeet, wedding), meal preferences (vegetarian, non-vegetarian, vegan, Jain), up to 8 custom questions, diet, accessibility, stay and transport needs, replies given by phone can be recorded by the host, reply history, CSV export.
 - Messages: WhatsApp click-to-chat reminders prepared for chosen guests (no reply, opened but not replied, not opened, attending, maybe); invitation, reminder, RSVP deadline, venue, thank-you templates. The owner presses send; NYOTLY never messages guests itself.
 - Analytics: visits, unique and repeat visitors, visits per day, what guests did (RSVP, map, calendar, photos, music, share) and sections seen; link previews excluded; general-link visitors are anonymous.
 - Event day: QR pass check-in by phone camera, code or name search; duplicate warning; arrived vs expected per function; catering report; table plan.
-- Memories: guest wishes and photo sharing, private until approved; memories section, thank-you message, announcement, video link; archive as a keepsake.
+- Memories: guest wishes and photo sharing, private until approved; memories section, thank-you message, announcement, video link; archive closes RSVP; the invitation stays online until 6 months after the event.
 - Editor: edit any time as a private draft, publish when ready; version history with restore.
 - Settings: RSVP options; table names; family helpers with roles (Administrator, Guest manager, Event coordinator, Viewer) via their own link; activity log; receipt; replace the private editing link; sign out on all devices.
 - Name: NYOTLY comes from न्योता (nyota), the Hindi word for an invitation — a call to come and share in a celebration.

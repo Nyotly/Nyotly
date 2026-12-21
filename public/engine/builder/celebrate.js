@@ -97,7 +97,7 @@ export function open({ config, draft, guestUrl, price, start = false }) {
   const onKey = e => { if (e.key === 'Escape' && root.classList.contains('is-done')) { close(); location.reload(); } };
   document.addEventListener('keydown', onKey);
 
-  async function success({ orderRef, receipt }) {
+  async function success({ orderRef, receipt, mobile }) {
     if (closed) return;
     root.classList.add('is-paid');
     anim(waitBox, [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-10px)' }], { duration: 300 });
@@ -158,7 +158,7 @@ export function open({ config, draft, guestUrl, price, start = false }) {
     const share = el('a', 'cel-btn cel-btn-wa', 'Share on WhatsApp'); share.href = wa; share.target = '_blank'; share.rel = 'noopener';
     const view = el('a', 'cel-btn', 'Open invitation'); view.href = guestUrl; view.target = '_blank'; view.rel = 'noopener';
     if (start) acts.append(pr); else acts.append(pr, share, view);
-    const keep = el('p', 'cel-keep', 'Keep your Order ID safe. With the mobile number you paid with, it opens My Invitations — no password needed.');
+    const keep = el('p', 'cel-keep', `Keep your Order ID safe. With your mobile number${mobile ? ` ${mobile}` : ''} it opens My Invitations, no password needed.`);
     const scroll = el('div', 'cel-scroll'); scroll.append(rod, clip, roller);
     rc.append(scroll, acts, keep);
 
