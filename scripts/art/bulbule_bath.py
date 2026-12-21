@@ -24,11 +24,14 @@ def bubble(x, y, r):
     return (f"<circle cx='{f(x)}' cy='{f(y)}' r='{f(r)}' fill='url(#bb)'/><circle cx='{f(x)}' cy='{f(y)}' r='{f(r)}' fill='none' stroke='#7FBFD8' stroke-width='{f(max(.6, r * .045))}' opacity='.6'/>"
             f"<path d='M{f(x - r * .55)} {f(y - r * .1)} A{f(r * .6)} {f(r * .6)} 0 0 1 {f(x - r * .1)} {f(y - r * .55)}' stroke='#FFFFFF' stroke-width='{f(max(.8, r * .12))}' fill='none' stroke-linecap='round' opacity='.9'/>")
 
+def outline(puffs):   # a soft blue-grey edge round a heap of foam: wider circles drawn behind the white ones
+    return ''.join(f"<circle cx='{x}' cy='{y}' r='{r + 1.6:.1f}' fill='#CFE3EC'/>" for (x, y, r) in puffs)
+
 def room():
     d = ("<linearGradient id='wl' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#E9F6FA'/><stop offset='1' stop-color='#D6EEF5'/></linearGradient>"
          "<linearGradient id='fl' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#F9E3EA'/><stop offset='1' stop-color='#F2CFDB'/></linearGradient>"
          "<linearGradient id='tb' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#FFFFFF'/><stop offset='1' stop-color='#E3ECF2'/></linearGradient>"
-         "<linearGradient id='gl' x1='0' x2='1'><stop offset='0' stop-color='#E7C46A'/><stop offset='1' stop-color='#C99A3A'/></linearGradient>" + BUBBLE)
+         "<clipPath id='fcb'><rect width='400' height='392'/></clipPath><linearGradient id='gl' x1='0' x2='1'><stop offset='0' stop-color='#E7C46A'/><stop offset='1' stop-color='#C99A3A'/></linearGradient>" + BUBBLE)
     o = ["<rect width='400' height='600' fill='url(#wl)'/>"]
     # tiles on the lower wall, plain above with a dado line
     for y in range(250, 470, 26):
@@ -66,10 +69,14 @@ def room():
     o.append("<path d='M64 392 H336 Q338 470 270 482 H130 Q62 470 64 392Z' fill='url(#tb)'/>")
     o.append("<path d='M84 420 Q200 438 316 420' stroke='" + PINK + "' stroke-width='4' fill='none' opacity='.8'/>")
     # the foam behind the duck: a heap of soft white puffs above the rim
-    for (x, y, r) in [(92, 380, 22), (124, 366, 28), (160, 358, 30), (196, 354, 30), (232, 360, 28), (268, 366, 26), (300, 374, 22), (330, 384, 16), (72, 388, 14)]:
+    puffs = [(92, 380, 22), (124, 366, 28), (160, 358, 30), (196, 354, 30), (232, 360, 28), (268, 366, 26), (300, 374, 22), (330, 384, 16), (72, 388, 14)]
+    o.append("<g clip-path='url(#fcb)'>" + outline(puffs))
+    for (x, y, r) in puffs:
         o.append(f"<circle cx='{x}' cy='{y}' r='{r}' fill='#FFFFFF'/><circle cx='{x - r * .3}' cy='{y - r * .3}' r='{r * .35:.1f}' fill='#F3FAFD'/>")
+    o.append("</g>")
     o.append("<rect x='58' y='386' width='284' height='10' rx='5' fill='#FFFFFF'/><path d='M58 392 H342' stroke='#D9E6EC' stroke-width='2'/>")
-    # a few loose bubbles in the air
+    # a few loose bubbles in the air (the tub icon stops before them)
+    o.append('<!--air-->')
     for (x, y, r) in [(54, 300, 8), (346, 326, 10), (110, 270, 5), (300, 250, 6)]:
         o.append(bubble(x, y, r))
     return stage(''.join(o), d)
@@ -83,10 +90,13 @@ def duck():   # a yellow rubber duck floating in the foam (it bobs in the code)
 
 def foam():   # the foam in front of the duck's body, at the rim
     o = []
-    for (x, y, r) in [(232, 386, 14), (258, 390, 16), (286, 388, 14), (310, 390, 12), (210, 390, 12), (120, 390, 12), (150, 392, 10)]:
+    puffs = [(232, 386, 14), (258, 390, 16), (286, 388, 14), (310, 390, 12), (210, 390, 12), (120, 390, 12), (150, 392, 10)]
+    o.append("<g clip-path='url(#fcf)'>" + outline(puffs))
+    for (x, y, r) in puffs:
         o.append(f"<circle cx='{x}' cy='{y}' r='{r}' fill='#FFFFFF'/>")
+    o.append("</g>")
     o.append("<rect x='58' y='386' width='284' height='10' rx='5' fill='#FFFFFF'/><path d='M58 392 H342' stroke='#D9E6EC' stroke-width='2'/>")
-    return stage(''.join(o))
+    return stage(''.join(o), "<clipPath id='fcf'><rect width='400' height='392'/></clipPath>")
 
 def bubble_one():   # a single bubble (100 x 100) for the name bubbles and the page details
     return svg(100, 100, bubble(50, 50, 46), BUBBLE)
@@ -99,8 +109,8 @@ def tub_icon():   # the tub with its foam and the duck for the cover and the clo
     r = room(); dk = duck(); fm = foam()
     rest = r[r.index('</defs>') + 7:-6]
     i = rest.index("<ellipse cx='200' cy='500' rx='130' ry='8'")
-    tub = rest[i:]
+    tub = rest[i:rest.index('<!--air-->')]
     defs = r[r.index('<defs>') + 6:r.index('</defs>')]
-    return svg(240, 180, f"<svg x='-48' y='-188' width='336' height='504' viewBox='0 0 400 600'>{tub}{dk[dk.index('</defs>') + 7:-6]}{fm[fm.index('</defs>') + 7:-6]}</svg>", defs)
+    return svg(240, 180, f"<svg x='-33.8' y='-225' width='307.7' height='461.5' viewBox='0 0 400 600'>{tub}{dk[dk.index('</defs>') + 7:-6]}{fm[fm.index('</defs>') + 7:-6]}</svg>", defs)
 
 save('room.svg', room()); save('duck.svg', duck()); save('foam.svg', foam()); save('bubble.svg', bubble_one()); save('band.svg', band()); save('tub.svg', tub_icon())
