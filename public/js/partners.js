@@ -6,7 +6,7 @@
 // track.js (event partner_click: partner + placement only — nothing personal). No partner logos are drawn here.
 import { h } from './site.js';
 
-export const MJ_OFFER_LIVE = false;
+export const MJ_OFFER_LIVE = true;
 export const MJ_DESIGN = 'mithila-wedding-001';
 
 const utm = (url, source, campaign) => `${url}?utm_source=${source}&utm_medium=brand_collaboration&utm_campaign=${campaign}`;

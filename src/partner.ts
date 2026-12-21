@@ -8,7 +8,7 @@
 // • One discounted invitation per member.
 import { mobileHash, normMobile, type PEnv } from './platform';
 
-export const MJ = { live: false, templateId: 'mithila-wedding-001', percent: 20 };
+export const MJ = { live: true, templateId: 'mithila-wedding-001', percent: 20 };
 const CHECK_URL = 'https://mithilajodi.com/api/partner/nyotly/member-check';
 export const REFUSED = 'We could not apply the member discount for this number. Please enter the mobile number your Mithila Jodi profile was created with. The discount can be used once per member.';
 

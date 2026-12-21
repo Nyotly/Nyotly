@@ -1,6 +1,6 @@
 # NYOTLY × JHAYRA × MITHILA JODI: brand collaboration report
 
-Status: **LIVE (JHAYRA cards), deployed 20 Dec 2026 after owner approval.** Mithila Jodi offer remains switched off.
+Status: **LIVE (JHAYRA cards), deployed 20 Dec 2026 after owner approval.** Mithila Jodi 20% offer: see “Update, 21 Dec 2026” at the end (it replaces §4).
 Date: 20 December 2026
 
 ## 1. What changed
@@ -138,3 +138,12 @@ Screenshots are in `docs/brand-collab/`.
 3. Anniversary: create an anniversary occasion or articles; the card is ready.
 4. Optional: show `partner_click` counts on the Admin analytics screen. They are stored now and can be queried.
 5. Optional: mention partner links in /privacy (no personal data is shared with partners; they only see the UTM tags).
+
+## Update, 21 Dec 2026: Mithila Jodi 20% offer (replaces §4)
+
+- Owner decision: 20% off the **Mithila Wedding** design only (₹999 → ₹799). The code is the mobile number the member's Mithila Jodi profile was created with. Once per member; no end date.
+- NYOTLY's Worker (`src/partner.ts`) sends a signed (Ed25519) server-to-server question to `mithilajodi.com/api/partner/nyotly/member-check`, which answers only yes or no: approved, active member with a live profile.
+- `createCheckout` checks again on the server and sets the amount. Orders store `partner`, `partner_member_hash` (keyed hash, never the number) and `list_amount_paise` (migration 35).
+- The signing key is derived from the Worker secret. If `CUSTOMER_SECRET` changes, copy the new value from `/api/partner/mithilajodi/key` into Mithila Jodi's `lib/partnerCheck.ts`. Until then the discount is unavailable and full price still works.
+- **To switch off:** set `MJ.live = false` in `src/partner.ts` and `MJ_OFFER_LIVE = false` in `public/js/partners.js`.
+- Known limit: a mobile number is not secret. Tries are limited per device, invitation and number. An OTP would close the gap.
