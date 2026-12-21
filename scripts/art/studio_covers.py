@@ -183,4 +183,14 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
         + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
+# Thapa: the lime-washed wall with the toran, the kumkum swastik, four turmeric handprints and the brass urli of haldi
+P = 'thapa-haldi-wedding-001/assets/'
+defs = vign('#6E4A10', .35)
+prints = ''.join(f'<g transform="rotate({r} {x + 45} {y + 55})">' + nest(read(P + f'hand{n}.svg'), x, y, 90, 110) + '</g>'
+                 for n, x, y, r in ((1, 40, 150, -14), (2, 270, 150, 14), (4, 62, 350, -7), (5, 248, 350, 8)))
+body = ('<g transform="translate(400 500) scale(2) translate(-200 -330)">'
+        + nest(read(P + 'wall.svg'), 0, 0, 400, 600) + nest(read(P + 'toran.svg'), 0, 70, 400, 90) + nest(read(P + 'swastik.svg'), 172, 228, 56, 56)
+        + prints + nest(read(P + 'urli.svg'), 100, 474, 200, 90) + '</g>'
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
+open(os.path.join(out, 'thapa-haldi.svg'), 'w').write(wrap(defs, body))
 print('ok')
