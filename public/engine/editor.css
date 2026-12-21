@@ -129,3 +129,15 @@
 .ed-field input::-webkit-date-and-time-value{text-align:left}
 .ed-paymsg{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#F4EEF1;font-size:.92rem;line-height:1.5}.ed-paymsg.good{background:#E8F3EA;color:#1F5A2E}.ed-paymsg.bad{background:#FBEAEA;color:#8A1F1F}
 .ed-pay{flex:1 1 100%}
+
+/* Mithila Jodi member offer (payment step) */
+.mj-offer{margin:14px 0;padding:14px 16px;border-radius:14px;background:#FFFaf1;border:1px dashed #C9A35A}
+.mj-offer.is-on{border-style:solid;background:#F6FAF3;border-color:#5E9271}
+.mj-offer label{display:block;margin-bottom:10px;line-height:1.45}
+.mj-row{display:flex;gap:8px}
+.mj-row input{flex:1;min-width:0;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:16px;color:var(--plum)}
+.mj-row input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.mj-apply{flex:none;min-height:48px}
+.mj-offer p{margin:8px 0 0}
+.mj-out{font-weight:600;line-height:1.45}.mj-out.good{color:#1F6B41}.mj-out.bad{color:#B42318}
+.mj-was{margin-right:8px;color:#75656A;font-size:1.05rem}

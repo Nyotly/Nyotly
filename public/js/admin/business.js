@@ -8,7 +8,7 @@ const monthName = m => new Date(`${m}-15T00:00:00Z`).toLocaleDateString('en-IN',
 
 async function load() {
   const [orders, invs, tpls] = await Promise.all([
-    rest('orders?select=ref,invitation_id,template_id,amount_paise,mode,status,paid_at,created_at,mobile_last4,mobile_source,failure_reason&order=created_at.desc&limit=5000'),
+    rest('orders?select=ref,invitation_id,template_id,amount_paise,mode,status,paid_at,created_at,mobile_last4,mobile_source,failure_reason,partner,list_amount_paise&order=created_at.desc&limit=5000'),
     rest('invitations?select=id,slug,payment_status,status&is_demo=eq.false&limit=5000'),
     rest('templates?select=id,name&limit=500'),
   ]);
@@ -114,6 +114,7 @@ function ordersView(view, { orders, inv, tpl }) {
         $('div', { style: 'display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.92rem' },
           $('span', { text: (STATUS[o.status] || o.status) + (o.mode === 'test' ? ' · test' : ''), style: `padding:2px 10px;border-radius:999px;font-weight:600;color:${col};background:color-mix(in srgb,${col} 12%,#fff)` }),
           $('span', { text: rupee(o.amount_paise / 100), style: 'font-weight:600' }),
+          o.partner === 'mithilajodi' ? $('span', { text: `Mithila Jodi member${o.list_amount_paise ? ` · full price ${rupee(o.list_amount_paise / 100)}` : ''}`, style: 'padding:2px 10px;border-radius:999px;font-weight:600;color:#7A1F2B;background:#F8EDE0' }) : null,
           $('span', { text: tpl.get(o.template_id) || o.template_id || '—' }),
           $('span', { text: o.mobile_last4 ? `Mobile ••••${o.mobile_last4}` : 'No mobile' , class: 'cc-hint' })),
         $('div', { class: 'cc-hint', text: `Created ${when(o.created_at)}${o.paid_at ? ` · Paid ${when(o.paid_at)}` : ''}` }),

@@ -365,6 +365,40 @@ function paidDialog(ref) {
   document.body.append(dlg); dlg.showModal();
 }
 
+/* Mithila Jodi member offer: the member's own Mithila Jodi mobile number is the code. The server checks it (twice) and sets
+   the price; this only shows the answer. `onPrice` refreshes the button and price text of the screen it sits on. */
+const payPrice = () => S.member?.price ?? S.price;
+function memberField(id, onPrice) {
+  S.member = null;
+  if (!S.memberOffer || !S.payments) return null;
+  const o = S.memberOffer;
+  const input = h('input', { type: 'tel', class: 'ed-input', id, inputmode: 'tel', autocomplete: 'off', maxlength: '16', placeholder: 'Mithila Jodi mobile number', 'aria-describedby': `${id}-help` });
+  const out = h('p', { class: 'mj-out', role: 'status', 'aria-live': 'polite', hidden: true });
+  const show = (t, good) => { out.textContent = t; out.className = `mj-out ${good ? 'good' : 'bad'}`; out.hidden = !t; };
+  const apply = h('button', { type: 'button', class: 'ed-btn ed-btn-quiet mj-apply', onclick: async () => {
+    const v = input.value.trim();
+    if (!/^(\+91|91|0)?[6-9][0-9]{9}$/.test(v.replace(/[\s-]/g, ''))) { show('Please enter the 10-digit mobile number of your Mithila Jodi profile.'); input.focus(); return; }
+    apply.disabled = true; apply.textContent = 'Checking…'; show('');
+    try {
+      const r = await api('/checkout/offer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ memberMobile: v }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'We could not check this number. Please try again.');
+      if (input.value.trim() !== v) return;
+      S.member = { mobile: v, price: j.price }; box.classList.add('is-on');
+      show(`Member discount applied: ₹${j.list} is now ₹${j.price}. You save ₹${j.list - j.price}.`, true); onPrice();
+    } catch (e) { show(e.message); }
+    finally { apply.disabled = false; apply.textContent = 'Apply'; }
+  } }, 'Apply');
+  input.addEventListener('input', () => { if (S.member) { S.member = null; box.classList.remove('is-on'); onPrice(); } show(''); });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); apply.click(); } });
+  const box = h('div', { class: 'mj-offer' },
+    h('label', { for: id }, h('b', { text: 'Mithila Jodi member? ' }), `Get ${o.percent}% off: ₹${o.price} instead of ₹${S.price}`),
+    h('div', { class: 'mj-row' }, input, apply), out,
+    h('p', { class: 'ed-muted', id: `${id}-help`, text: 'Enter the mobile number you created your Mithila Jodi profile with. We ask Mithila Jodi only whether this number has a profile, nothing else. Once per member.' }));
+  return box;
+}
+const priceLine = (el, tail) => el.replaceChildren(...[S.member ? h('s', { class: 'mj-was', text: `₹${S.price}` }) : null, h('b', { text: `₹${payPrice()}` }), tail].filter(Boolean));
+
 async function payNow(dlg, btn, msg, mobile = '') {
   // Our <dialog> sits in the browser's top layer, above everything — it must close before Razorpay's window opens,
   // so from then on messages appear as toasts.
@@ -373,10 +407,10 @@ async function payNow(dlg, btn, msg, mobile = '') {
   const done = () => { btn.disabled = false; btn.textContent = label; };
   try {
     await loadRazorpay();
-    const r = await api('/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mobile }) });
+    const r = await api('/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mobile, ...(S.member ? { memberMobile: S.member.mobile } : {}) }) });
     const o = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(o.error || 'Could not start the payment. Please try again.');
-    globalThis.nyTrack?.('checkout_start', { d: S.config?.id, price: S.price || 0, step: 'razorpay' });
+    globalThis.nyTrack?.('checkout_start', { d: S.config?.id, price: payPrice() || 0, step: 'razorpay' });
     const rz = new globalThis.Razorpay({
       key: o.keyId, order_id: o.orderId, amount: o.amount, currency: o.currency, name: o.name, description: o.description,
       image: `${location.origin}/icon-192.png`, theme: { color: '#650D25' }, notes: { invitation: S.slug },
@@ -385,7 +419,7 @@ async function payNow(dlg, btn, msg, mobile = '') {
       handler: async (res) => {
         // A neutral "confirming" screen first; the celebration plays only once the server has verified the payment.
         const start = gated();
-        const cel = await import('./builder/celebrate.js').then(m => m.open({ config: S.config, draft: S.draft, guestUrl: S.guestUrl, price: S.price, start })).catch(() => null);
+        const cel = await import('./builder/celebrate.js').then(m => m.open({ config: S.config, draft: S.draft, guestUrl: S.guestUrl, price: payPrice(), start })).catch(() => null);
         if (!cel) toast('Confirming your payment… please keep this page open.');
         try {
           const v = await api('/checkout/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(res) });
@@ -416,9 +450,12 @@ function openPublish() {
     if (!MOBILE_OK(v)) { msg.textContent = 'Please enter your mobile number — you will use it with your Order ID to manage this invitation.'; msg.className = 'ed-paymsg bad'; msg.hidden = false; mob.focus(); return; }
     payNow(dlg, payBtn, msg, v);
   } }, S.price ? `Pay ₹${S.price} & publish` : 'Pay & publish') : null;
+  const priceEl = S.price ? h('p', { class: 'ed-price' }) : null, tail = ' one-time · inclusive of applicable taxes';
+  const memberBox = memberField('ed-member-mobile', () => { priceLine(priceEl, tail); payBtn.textContent = `Pay ₹${payPrice()} & publish`; });
+  if (priceEl) priceLine(priceEl, tail);
   const dlg = h('dialog', { class: 'ed-dialog', 'aria-label': 'Publish your invitation' },
     h('h2', { class: 'ed-h2', text: 'Publish & share' }),
-    S.price ? h('p', { class: 'ed-price' }, h('b', { text: `₹${S.price}` }), ' one-time · inclusive of applicable taxes') : null,
+    priceEl,
     h('ul', { class: 'ed-list' }, h('li', { text: 'Your guest link goes live — share it on WhatsApp and anywhere else.' }), h('li', { text: 'Keep editing any time; guests see changes after you save.' }), h('li', { text: 'RSVPs, music, maps and countdowns all switch on for guests.' })),
     S.payments
       ? h('div', { class: 'ed-note' }, S.payments === 'test' ? h('b', { text: 'Test mode — practice payments only. ' }) : h('b', { text: 'Secure payment by Razorpay. ' }),
@@ -426,6 +463,7 @@ function openPublish() {
       : h('div', { class: 'ed-note' }, h('b', { text: 'Online payment is opening very soon. ' }), 'To publish today, email us your invitation link — we’ll send a secure payment request and activate your invitation within a few hours. Never share your private editing link with anyone, including us.'),
     mob ? h('div', { class: 'ed-field' }, h('label', { for: 'ed-pay-mobile', text: 'Your mobile number' }), mob,
       h('p', { class: 'ed-muted', id: 'ed-pay-mobile-help', text: 'With this number and your Order ID you can manage guests, RSVPs and your receipt at nyotly.com/my-invitations. No password, no OTP. We store only a protected fingerprint and the last 4 digits.' })) : null,
+    memberBox,
     msg,
     h('div', { class: 'ed-row' },
       payBtn,
@@ -518,7 +556,7 @@ async function main() {
   const config = getTemplate(d.templateId);
   if (!config) return fatal('Design unavailable', 'Please contact NYOTLY support.');
   const base = validateContent(config.schema, d.content || {}).value;
-  S = { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, paid: d.paymentStatus !== 'unpaid', price: d.price, payments: d.payments || null, isDemo: d.isDemo, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
+  S = { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, paid: d.paymentStatus !== 'unpaid', price: d.price, payments: d.payments || null, memberOffer: d.memberOffer || null, isDemo: d.isDemo, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
         touched: new Set(), showAllErrors: false, saving: false, backupKey: `nyotly-draft-${d.slug}` };
 
   S.rev = d.draftRev || 0;
@@ -689,19 +727,23 @@ function payGate(n) {
     h('span', { class: 'bd-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${(2 / n) * 100}%` })));
   S.gateMsg = h('p', { class: 'ed-paymsg', role: 'status', 'aria-live': 'polite', hidden: true });
   S.gateMob = h('input', { type: 'tel', class: 'ed-input', id: 'bd-pay-mobile', inputmode: 'tel', autocomplete: 'tel', maxlength: '20', placeholder: '98765 43210', 'aria-describedby': 'bd-pay-mobile-help' });
-  S.panel.replaceChildren(
+  const priceEl = S.price ? h('p', { class: 'bd-sum-price' }) : null, tail = ' · one-time · inclusive of applicable taxes';
+  const memberBox = memberField('bd-member-mobile', () => { priceLine(priceEl, tail); S.next.textContent = `Pay ₹${payPrice()} & continue`; });
+  if (priceEl) priceLine(priceEl, tail);
+  S.panel.replaceChildren(...[
     h('div', { class: 'bd-sum bd-gate-sum' },
       h('div', {}, h('small', { text: 'Your design' }), h('b', { text: S.config.name }),
         h('p', { text: [namesText(c), when].filter(Boolean).join(' · ') }),
-        S.price ? h('p', { class: 'bd-sum-price' }, h('b', { text: `₹${S.price}` }), ' · one-time · inclusive of applicable taxes') : null)),
+        priceEl)),
     h('ol', { class: 'bd-gate-steps' },
       h('li', {}, h('b', { text: 'Pay once, securely' }), h('span', { text: 'UPI, cards, net banking or wallets.' })),
       h('li', {}, h('b', { text: 'Then add your details' }), h('span', { text: 'Events, venue, family, photos, music.' })),
       h('li', {}, h('b', { text: 'Edit any time' }), h('span', { text: 'No extra cost. Share when you are happy.' }))),
     h('div', { class: 'ed-field' }, h('label', { for: 'bd-pay-mobile', text: 'Your mobile number' }), S.gateMob,
       h('p', { class: 'ed-muted', id: 'bd-pay-mobile-help', text: 'With this number and your Order ID you can open your invitation, guests and receipt at nyotly.com/my-invitations. No password, no OTP.' })),
+    memberBox,
     S.gateMsg,
-    h('p', { class: 'bd-note', text: 'Names or date wrong? Tap Back — they stay editable after payment too.' }));
+    h('p', { class: 'bd-note', text: 'Names or date wrong? Tap Back — they stay editable after payment too.' })].filter(Boolean));
   S.next.textContent = S.price ? `Pay ₹${S.price} & continue` : 'Pay & continue';
   S.next.classList.add('is-final');
 }

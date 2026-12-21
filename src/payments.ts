@@ -9,6 +9,7 @@
 // • Without keys, checkout answers 503 { code: 'payments_off' } and the editor keeps the email-to-publish path.
 
 import { normMobile, mobileHash, type PEnv } from './platform';
+import { MJ, checkMember, offerPrice, type Limiter } from './partner';
 
 export interface PayEnv {
   SUPABASE_URL: string;
@@ -89,32 +90,57 @@ export async function priceFor(env: PayEnv, templateId: string, config: any): Pr
   return Number(config?.catalogue?.price);
 }
 
-/** POST /api/manage/checkout { mobile } — create (or reuse) a Razorpay order for this invitation. */
-export async function createCheckout(env: PayEnv, inv: Inv, config: any, req?: Request): Promise<Response> {
+/** Has this member already bought a discounted invitation? null = could not check. */
+async function memberUsed(env: PayEnv, hash: string): Promise<boolean | null> {
+  const r = await db(env, `/rest/v1/orders?partner=eq.mithilajodi&partner_member_hash=eq.${hash}&status=eq.paid&mode=eq.${payMode(env)}&select=id&limit=1`).catch(() => null);
+  return r?.ok ? ((await r.json()) as unknown[]).length > 0 : null;
+}
+
+/** POST /api/manage/checkout/offer { memberMobile } — checks the Mithila Jodi member number and returns the member price. Charges nothing. */
+export async function memberOffer(env: PayEnv, req: Request, inv: Inv, config: any, ip: string, limit: Limiter): Promise<Response> {
+  const list = await priceFor(env, inv.template_id, config), price = offerPrice(inv.template_id, list);
+  if (!price || inv.is_demo) return err(404, 'This design has no member offer.');
+  if (inv.payment_status !== 'unpaid') return err(409, 'This invitation is already published.', { code: 'already_paid' });
+  const b = await req.json().catch(() => null) as any;
+  const m = await checkMember(env as unknown as PEnv, b?.memberMobile, { ip, invitation: inv.id }, limit, h => memberUsed(env, h));
+  return m.ok ? json({ ok: true, price, list, percent: MJ.percent }) : err(m.status, m.message, { code: 'member_offer' });
+}
+
+/** POST /api/manage/checkout { mobile, memberMobile? } — create (or reuse) a Razorpay order for this invitation. */
+export async function createCheckout(env: PayEnv, inv: Inv, config: any, req?: Request, ip = 'unknown', limit?: Limiter): Promise<Response> {
   if (!paymentsOn(env)) return err(503, 'Online payment is not switched on yet.', { code: 'payments_off' });
   if (inv.is_demo) return err(403, 'Demo invitations cannot be bought.');
   const mode = payMode(env);
   if (mode === 'live' && inv.payment_status !== 'unpaid') return err(409, 'This invitation is already published.', { code: 'already_paid' });
   const price = await priceFor(env, inv.template_id, config);
   if (!Number.isInteger(price) || price < 1 || price > 100000) return err(500, 'This design has no valid price.');
-  const amount = price * 100;
   const b = req ? await req.json().catch(() => null) as any : null;
   const rawMobile = typeof b?.mobile === 'string' ? b.mobile.slice(0, 30) : '';
   const mob = rawMobile ? await mobileFields(env, rawMobile, 'checkout') : null;
   if (rawMobile && !mob) return err(422, 'Please enter a valid mobile number (10 digits for India, or with + and country code).', { code: 'bad_mobile' });
+  // Member offer: checked again here on the server — the browser never decides the price.
+  let offer: Json = {}, amount = price * 100;
+  if (b?.memberMobile) {
+    const special = offerPrice(inv.template_id, price);
+    if (!special || !limit) return err(422, 'This design has no member offer.', { code: 'member_offer' });
+    const m = await checkMember(env as unknown as PEnv, b.memberMobile, { ip, invitation: inv.id }, limit, h => memberUsed(env, h));
+    if (!m.ok) return err(m.status, m.message, { code: 'member_offer' });
+    offer = { partner: 'mithilajodi', partner_member_hash: m.hash, list_amount_paise: amount };
+    amount = special * 100;
+  }
   const base = { keyId: env.RAZORPAY_KEY_ID, amount, currency: 'INR', mode, name: 'NYOTLY', description: `${config.name} · Interactive Invitation Website`.slice(0, 250) };
 
-  const prev = await orderBy(env, `invitation_id=eq.${inv.id}&status=eq.created&mode=eq.${mode}&amount_paise=eq.${amount}&order=created_at.desc`);
+  const prev = await orderBy(env, `invitation_id=eq.${inv.id}&status=eq.created&mode=eq.${mode}&amount_paise=eq.${amount}&${offer.partner ? `partner_member_hash=eq.${offer.partner_member_hash}` : 'partner=is.null'}&order=created_at.desc`);
   if (prev && Date.now() - Date.parse(prev.created_at) < REUSE_MS) {
     if (mob) await db(env, `/rest/v1/orders?id=eq.${prev.id}&status=eq.created`, { method: 'PATCH', body: JSON.stringify(mob) });
     return json({ ...base, orderId: prev.provider_order_id });
   }
 
-  const r = await rzp(env, '/orders', { method: 'POST', body: JSON.stringify({ amount, currency: 'INR', receipt: inv.id, notes: { invitation: inv.slug, design: config.id } }) });
+  const r = await rzp(env, '/orders', { method: 'POST', body: JSON.stringify({ amount, currency: 'INR', receipt: inv.id, notes: { invitation: inv.slug, design: config.id, ...(offer.partner ? { offer: `mithilajodi-${MJ.percent}` } : {}) } }) });
   if (!r.ok) { console.error('razorpay order failed', r.status); return err(502, 'Could not start the payment. Please try again in a moment.'); }
   const o = await r.json() as any;
   if (!ORDER_RE.test(o?.id || '') || o.amount !== amount) return err(502, 'Could not start the payment. Please try again in a moment.');
-  const ins = await db(env, '/rest/v1/orders', { method: 'POST', body: JSON.stringify({ invitation_id: inv.id, template_id: inv.template_id, amount_paise: amount, currency: 'INR', mode, provider_order_id: o.id, ...(mob || {}) }) });
+  const ins = await db(env, '/rest/v1/orders', { method: 'POST', body: JSON.stringify({ invitation_id: inv.id, template_id: inv.template_id, amount_paise: amount, currency: 'INR', mode, provider_order_id: o.id, ...(mob || {}), ...offer }) });
   if (!ins.ok) return err(500, 'Could not start the payment. Please try again.');
   return json({ ...base, orderId: o.id });
 }

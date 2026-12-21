@@ -1,12 +1,13 @@
 // Partner recommendations (NYOTLY × JHAYRA × MITHILA JODI).
 //   giftNote(occasion)  · one curated JHAYRA gifting card, only for wedding, birthday, housewarming and anniversary
-//   memberNote()        · the Mithila Jodi member offer — NOT published: MJ_OFFER_LIVE stays false until member
-//                         verification and the discount are built and tested server-side (see docs/NYOTLY_BRAND_COLLABORATION_REPORT.md)
+//   memberNote()        · the Mithila Jodi member offer: 20% off the Mithila Wedding design only. MJ_OFFER_LIVE must match
+//                         MJ.live in src/partner.ts, which checks the member and sets the price on the server
 // Outbound links go to real, checked pages, carry UTM tags and are marked rel="sponsored noopener". Clicks are counted by
 // track.js (event partner_click: partner + placement only — nothing personal). No partner logos are drawn here.
 import { h } from './site.js';
 
 export const MJ_OFFER_LIVE = false;
+export const MJ_DESIGN = 'mithila-wedding-001';
 
 const utm = (url, source, campaign) => `${url}?utm_source=${source}&utm_medium=brand_collaboration&utm_campaign=${campaign}`;
 
@@ -56,12 +57,13 @@ export function giftNote(occasion, place = 'occasion') {
     title: j[0], body: j[1], cta: j[2], href: utm(j[3], 'nyotly', 'jhayra_gifting') }));
 }
 
-/** Mithila Jodi member privilege (20% off eligible wedding invitations). Returns null while the offer is unpublished. */
+/** Mithila Jodi member privilege (20% off the Mithila Wedding design). Returns null while the offer is unpublished. */
 export function memberNote(place = 'wedding') {
+  const own = place.startsWith('design');
   if (!MJ_OFFER_LIVE) return null;
   return h('div', { class: 'wrap pt-wrap' }, card({ partner: 'mithilajodi', place, cls: 'pt-mj', kicker: 'Member privilege · Mithila Jodi',
-    title: 'A Special Wedding Privilege for Mithila Jodi Members.',
-    body: 'Celebrate your wedding with beautifully crafted digital invitations from NYOTLY. Enjoy an exclusive 20% discount as a Mithila Jodi member.',
-    extra: h('p', { class: 'pt-terms', text: 'For verified Mithila Jodi members, on eligible NYOTLY wedding invitations. The member code is checked at checkout before you pay.' }),
-    cta: 'Explore Wedding Invitations', href: '/occasions/wedding', internal: true }));
+    title: '20% Off the Mithila Wedding Invitation.',
+    body: 'Met on Mithila Jodi? Your wedding invitation in Mithila art costs 20% less. Your code is the mobile number you created your Mithila Jodi profile with.',
+    extra: h('p', { class: 'pt-terms', text: 'Mithila Wedding design only, once per member. Enter the number on the payment step; the new price shows before you pay.' }),
+    cta: own ? 'Create My Invitation' : 'See the Mithila Wedding Design', href: own ? `/build#new=${MJ_DESIGN}` : `/invitations/${MJ_DESIGN}`, internal: true }));
 }

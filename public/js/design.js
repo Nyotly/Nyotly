@@ -2,7 +2,7 @@
 import { h, icon, HEART, toast } from './site.js';
 import { getDesign, occasionLabel, favourites, recent, productName } from '/engine/catalogue.js';
 import { openCreate } from './create.js';
-import { giftNote, memberNote } from './partners.js';
+import { giftNote, memberNote, MJ_DESIGN } from './partners.js';
 
 const id = location.pathname.split('/').filter(Boolean)[1] || '';
 const d = getDesign(id);
@@ -35,7 +35,7 @@ if (!d) {
       h('div', { class: 'notice' }, available
         ? [h('b', { text: 'Pay once, edit any time. ' }), `Try the full demo free. Enter your names and date, pay ₹${d.price || 499}, then add everything else and change it as often as you like.`]
         : [h('b', { text: 'Planned design. ' }), 'This concept is planned for a future release and is not available yet. Save it to your favourites to find it again.']))),
-    available && d.occasion === 'wedding' ? memberNote('design-wedding') : null,
+    available && d.id === MJ_DESIGN ? memberNote('design-wedding') : null,
     available ? giftNote(d.occasion, 'design') : null].filter(Boolean));
 }
 

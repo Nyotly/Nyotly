@@ -6,7 +6,8 @@ import { getTemplate } from '../public/engine/templates/registry.js';
 import { getCatalogue, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
 import { collect, serverEvent, prune } from './analytics';
 import { expireInvitations } from './expiry';
-import { createCheckout, verifyCheckout, razorpayWebhook, paymentsOn, payMode, priceFor } from './payments';
+import { MJ, offerPrice, publicKey } from './partner';
+import { createCheckout, memberOffer, verifyCheckout, razorpayWebhook, paymentsOn, payMode, priceFor } from './payments';
 import { apiMy, type H, sessionFrom, access, can, publicSettings, normOrderRef, normMobile, mobileHash } from './platform';
 import { guestFromToken, guestPayload, logRequest, submitRsvp, beacon, postWish, postPhoto, memories, memoryPhoto } from './guestside';
 import { GUIDES, guideBySlug, guideUrl, guideHTML, guidesIndexHTML, guideLD } from './guides';
@@ -470,7 +471,8 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
     const content = await loadContent(env, inv);
     const media = await rows(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&select=id,width,height,bytes,created_at&order=created_at.desc&limit=${MAX_MEDIA_PER_INVITATION}`);
     const dr = (await rows<any>(env, `invitations?id=eq.${inv.id}&select=draft,draft_rev,draft_saved_at&limit=1`))[0] || {};
-    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price: (await priceFor(env as any, inv.template_id, config)) || null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
+    const price = (await priceFor(env as any, inv.template_id, config)) || null, special = price ? offerPrice(inv.template_id, price) : null;
+    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price, memberOffer: special ? { price: special, percent: MJ.percent } : null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
       draft: dr.draft ?? null, draftRev: dr.draft_rev ?? 0, draftSavedAt: dr.draft_saved_at ?? null });
   }
 
@@ -576,7 +578,9 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
   }
 
   // POST /api/manage/checkout → Razorpay order · POST /api/manage/checkout/verify → server-side verification
-  if (what === 'checkout' && req.method === 'POST' && !id) return createCheckout(env, inv, config, req);
+  const limiter = (scope: string, key: string, limit: number, win: number) => rateLimit(env, scope, key, limit, win);
+  if (what === 'checkout' && req.method === 'POST' && !id) return createCheckout(env, inv, config, req, clientIp(req), limiter);
+  if (what === 'checkout' && id === 'offer' && req.method === 'POST') return memberOffer(env, req, inv, config, clientIp(req), limiter);
   if (what === 'checkout' && id === 'verify' && req.method === 'POST') return verifyCheckout(env, req, inv, paidEvent(env));
 
   // POST /api/manage/rotate → replace the owner link
@@ -793,6 +797,7 @@ export default {
         if (parts[1] === 'e' && parts.length === 2) return await collect(req, env, ctx);
         if (parts[1] === 'admin' && parts[2] === 'signin' && parts.length === 3) return await adminSignin(env, req);
         if (parts[1] === 'admin' && parts[2] === 'order-mobile' && parts.length === 3) return await adminOrderMobile(env, req);
+        if (parts[1] === 'partner' && parts[2] === 'mithilajodi' && parts[3] === 'key' && parts.length === 4 && req.method === 'GET') return json({ alg: 'Ed25519', x: await publicKey(env as any) }, 200, { 'Cache-Control': 'public, max-age=300' });
         if (parts[1] === 'razorpay' && parts[2] === 'webhook' && parts.length === 3) return await razorpayWebhook(env, req, paidEvent(env));
         if (parts[1] === 'catalogue' && req.method === 'GET') return json(await getCatalogue(env, ctx), 200, { 'Cache-Control': 'public, max-age=60' });
         return err(404, 'Not found');
