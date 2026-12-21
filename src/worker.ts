@@ -7,7 +7,7 @@ import { getCatalogue, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } f
 import { collect, serverEvent, prune } from './analytics';
 import { expireInvitations } from './expiry';
 import { MJ, offerPrice, publicKey } from './partner';
-import { createCheckout, memberOffer, verifyCheckout, razorpayWebhook, paymentsOn, payMode, priceFor } from './payments';
+import { createCheckout, memberOffer, verifyCheckout, razorpayWebhook, reconcileOrders, paymentsOn, payMode, priceFor } from './payments';
 import { apiMy, type H, sessionFrom, access, can, publicSettings, normOrderRef, normMobile, mobileHash } from './platform';
 import { guestFromToken, guestPayload, logRequest, submitRsvp, beacon, postWish, postPhoto, memories, memoryPhoto } from './guestside';
 import { GUIDES, guideBySlug, guideUrl, guideHTML, guidesIndexHTML, guideLD } from './guides';
@@ -44,7 +44,7 @@ const SECURITY_HEADERS: Record<string, string> = {
   'X-Frame-Options': 'DENY',
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
-  'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob: https://zawgipgklbbeequvgwxw.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://zawgipgklbbeequvgwxw.supabase.co; frame-src 'self' https://maps.google.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+  'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob: https://zawgipgklbbeequvgwxw.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://zawgipgklbbeequvgwxw.supabase.co; frame-src 'self' https://maps.google.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
 };
 /** Invitation pages may be framed by NYOTLY's own pages (homepage live demo) — never by other sites. */
 const FRAMEABLE: Record<string, string> = { 'X-Frame-Options': 'SAMEORIGIN', 'Content-Security-Policy': SECURITY_HEADERS['Content-Security-Policy'].replace("frame-ancestors 'none'", "frame-ancestors 'self'") };
@@ -87,6 +87,18 @@ async function rows<T = Json>(env: Env, path: string): Promise<T[]> {
   if (!r.ok) throw new Error(`db ${r.status}`);
   return r.json();
 }
+const PAGE = 1000;   // Supabase returns at most 1,000 rows per request, whatever `limit` asks for
+async function allRows<T = Json>(env: Env, path: string, max = 20000): Promise<T[]> {
+  const order = /[?&]order=([^&]+)/.exec(path)?.[1];                       // a unique last sort key keeps pages from overlapping
+  const base = order ? path.replace(`order=${order}`, `order=${order},id.asc`) : `${path}&order=id.asc`;
+  const out: T[] = [];
+  for (let from = 0; from < max; from += PAGE) {
+    const page = await rows<T>(env, `${base}&limit=${Math.min(PAGE, max - from)}&offset=${from}`);
+    out.push(...page);
+    if (page.length < PAGE) break;
+  }
+  return out;
+}
 async function rpc<T = unknown>(env: Env, fn: string, args: Json): Promise<{ ok: boolean; data?: T; error?: string }> {
   const r = await sb(env, `/rest/v1/rpc/${fn}`, { method: 'POST', body: JSON.stringify(args) });
   const body = await r.json().catch(() => null) as any;
@@ -98,7 +110,19 @@ async function rateLimit(env: Env, scope: string, id: string, limit: number, win
   const r = await rpc<boolean>(env, 'hit_rate_limit', { p_key: key, p_limit: limit, p_window_seconds: windowSec });
   return r.ok ? r.data === true : true; // fail open on limiter errors, never lock guests out
 }
-const clientIp = (req: Request) => req.headers.get('CF-Connecting-IP') || 'unknown';
+/** Same limiter for member look-ups: refuses when it cannot count. */
+async function strictLimit(env: Env, scope: string, id: string, limit: number, windowSec: number): Promise<boolean> {
+  const r = await rpc<boolean>(env, 'hit_rate_limit', { p_key: `${scope}:${(await sha256Hex(env.RATE_SALT + '|' + id)).slice(0, 32)}`, p_limit: limit, p_window_seconds: windowSec });
+  return r.ok && r.data === true;
+}
+/** The visitor's network, for limits only. An IPv6 home or phone owns a whole /64, so the last half of the address is ignored. */
+function clientIp(req: Request): string {
+  const ip = req.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!ip.includes(':')) return ip;
+  const [head, tail = ''] = ip.toLowerCase().split('::'), h = head ? head.split(':') : [], t = tail ? tail.split(':') : [];
+  const full = ip.includes('::') ? [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill('0'), ...t] : h;
+  return full.slice(0, 4).map(x => x.replace(/^0+(?=.)/, '')).join(':') + '::/64';
+}
 
 // ───────── Command Centre support: link a customer's mobile number to a paid order ─────────
 // For invitations paid without a number on record (or activated by the team). The number is stored only as a keyed
@@ -222,7 +246,7 @@ async function ownerFromRequest(env: Env, req: Request): Promise<{ inv: Invitati
 }
 
 // helpers handed to the platform modules (platform.ts, workspace.ts, guestside.ts)
-const H_: H = { sb: sb as H['sb'], rows: rows as H['rows'], rpc: rpc as H['rpc'], json, err, rateLimit: rateLimit as H['rateLimit'], sha256Hex, clientIp, newToken, getTemplate, loadContent: loadContent as H['loadContent'] };
+const H_: H = { sb: sb as H['sb'], rows: rows as H['rows'], all: allRows as H['all'], rpc: rpc as H['rpc'], json, err, rateLimit: rateLimit as H['rateLimit'], sha256Hex, clientIp, newToken, getTemplate, loadContent: loadContent as H['loadContent'] };
 
 // ───────── media helpers ─────────
 function sniffImage(b: Uint8Array): string | null {
@@ -426,7 +450,7 @@ async function apiCreate(env: Env, req: Request): Promise<Response> {
   if (req.method !== 'POST') return err(405, 'Method not allowed');
   if ((Number(req.headers.get('Content-Length')) || 0) > 2048) return err(413, 'Too much data.');
   if (!(await rateLimit(env, 'create-ip', clientIp(req), 6, 3600))) return err(429, 'You have created several invitations recently. Please try again in an hour.');
-  if (!(await rateLimit(env, 'create-all', 'global', 300, 3600))) return err(429, 'We are very busy right now. Please try again shortly.');
+  if (!(await rateLimit(env, 'create-all', 'global', 2000, 3600))) return err(429, 'We are very busy right now. Please try again shortly.');
   let b: any; try { b = await req.json(); } catch { return err(400, 'Invalid data.'); }
   const config = getTemplate(String(b.templateId || '')) as any;
   if (!config) return err(404, 'Design not found.');
@@ -437,6 +461,7 @@ async function apiCreate(env: Env, req: Request): Promise<Response> {
   const single = !!config.singleName;   // birthday star / host family: one name, the second is optional
   if (!a || (!single && !c2)) return err(422, single ? 'Please enter a name.' : 'Please enter both names.');
   if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return err(422, 'Please choose a valid date.');
+  if (date && Date.parse(`${date}T23:59:59+05:30`) < Date.now() - 864e5) return err(422, 'This date has already passed. Please check the year.');
   const content = cleanStart(config, a, c2, date);
   const { value } = validateContent(config.schema, content) as unknown as { value: Json; errors: unknown[] };   // incomplete until the guided builder is finished
   const joiner = config.occasion === 'wedding' ? 'weds' : 'and';
@@ -572,13 +597,13 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
 
   // GET /api/manage/rsvps
   if (what === 'rsvps' && req.method === 'GET') {
-    const list = await rows<any>(env, `rsvps?invitation_id=eq.${inv.id}&select=guest_name,attending,guest_count,message,details,created_at&order=created_at.desc&limit=1000`);
+    const list = await allRows<any>(env, `rsvps?invitation_id=eq.${inv.id}&select=guest_name,attending,guest_count,message,details,created_at&order=created_at.desc`, 5000);
     const attending = list.filter(r => r.attending);
     return json({ total: list.length, attending: attending.length, declined: list.length - attending.length, headcount: attending.reduce((s, r) => s + r.guest_count, 0), responses: list });
   }
 
   // POST /api/manage/checkout → Razorpay order · POST /api/manage/checkout/verify → server-side verification
-  const limiter = (scope: string, key: string, limit: number, win: number) => rateLimit(env, scope, key, limit, win);
+  const limiter = (scope: string, key: string, limit: number, win: number) => strictLimit(env, scope, key, limit, win);
   if (what === 'checkout' && req.method === 'POST' && !id) return createCheckout(env, inv, config, req, clientIp(req), limiter);
   if (what === 'checkout' && id === 'offer' && req.method === 'POST') return memberOffer(env, req, inv, config, clientIp(req), limiter);
   if (what === 'checkout' && id === 'verify' && req.method === 'POST') return verifyCheckout(env, req, inv, paidEvent(env));
@@ -770,8 +795,12 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
   return res;
 }
 
+const NIGHTLY = '30 21 * * *';   // 03:00 India time — must match wrangler.jsonc
 export default {
-  async scheduled(_ev: ScheduledController, env: Env, ctx: ExecutionContext) {
+  async scheduled(ev: ScheduledController, env: Env, ctx: ExecutionContext) {
+    if (env.SUPABASE_SECRET_KEY) ctx.waitUntil(reconcileOrders(env, paidEvent(env)).catch(() => {}));   // every 15 minutes: payments whose confirmation never reached us
+    if (ev.cron !== NIGHTLY) return;
+    if (env.SUPABASE_SECRET_KEY) ctx.waitUntil(rpc(env, 'housekeeping', {}).then(() => {}, () => {}));
     if (env.SUPABASE_SECRET_KEY) ctx.waitUntil(prune(env));                     // nightly: analytics older than 90 days → daily totals only
     if (env.SUPABASE_SECRET_KEY) ctx.waitUntil(expireInvitations(env).catch(() => {}));   // nightly: invitations 6 months past their event are removed
   },

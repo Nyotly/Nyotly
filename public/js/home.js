@@ -524,17 +524,23 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
   const src = d => `/img/designs/${d.id}-phone-400.webp`;
   const fb = e => { const i = e.target; if (!i.dataset.fb) { i.dataset.fb = 1; i.removeAttribute('srcset'); const d = list[+i.dataset.k]; i.src = `${d.cover}-400.webp`; } };
   const cards = list.map((d, k) => h('a', { class: 'xs-card', href: d.detailUrl, 'aria-label': `${d.name} — ${occasionLabel(d.occasion)} invitation`, draggable: 'false' },
-    h('img', { src: src(d), srcset: `${src(d)} 400w, /img/designs/${d.id}-phone-800.webp 800w`, sizes: '(min-width: 900px) 300px, 56vw', alt: '', width: '400', height: '866', 'data-k': k, loading: k < 3 ? 'eager' : 'lazy', decoding: 'async', draggable: 'false', onerror: fb }),
+    h('img', { alt: '', width: '400', height: '866', 'data-k': k, decoding: 'async', draggable: 'false', onerror: fb }),
     h('span', { class: 'xs-edge', 'aria-hidden': 'true' })));
   deck.append(...cards);
   const thumbs = list.map((d, k) => h('li', {}, h('button', { type: 'button', class: 'xs-th', 'aria-label': `${d.name}`, onclick: () => { stop(); show(k, k > cur ? 1 : -1); } },
-    h('img', { src: src(d), alt: '', width: '400', height: '866', loading: 'lazy', decoding: 'async', 'data-k': k, onerror: fb }))));
+    h('img', { src: `/img/designs/${d.id}-phone-160.webp`, alt: '', width: '160', height: '346', loading: 'lazy', decoding: 'async', 'data-k': k, onerror: fb }))));
   strip.append(...thumbs);
   if (n < 2) { $('xs-prev').hidden = $('xs-next').hidden = true; strip.hidden = true; }
   $('xs-n').textContent = String(n).padStart(2, '0');
   let cur = 0, auto = null, touched = false, onScreen = false, busy = false;
   const RM = () => reduceMotion.matches;
+  // the cards lie on top of each other, so the browser's own lazy loading would fetch every one: load only the few in reach
+  let near = false;
+  const load = k => { const img = cards[(k + n) % n].querySelector('img'); if (img.getAttribute('src')) return; const d = list[+img.dataset.k];
+    img.sizes = '(min-width: 900px) 300px, 56vw'; img.srcset = `${src(d)} 400w, /img/designs/${d.id}-phone-800.webp 800w`; img.src = src(d); };
+  const fetchNear = () => { if (near) for (let k = -1; k < 4; k++) load(cur + k); };
   function layout() {
+    fetchNear();
     const sp = deck.clientWidth < 220 ? 3.5 : 7;
     cards.forEach((c, k) => {
       const d = (k - cur + n) % n, back = Math.min(d, 3), side = d % 2 ? -1 : 1;
@@ -596,6 +602,7 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
     else c.style.transform = 'none'; };
   deck.addEventListener('pointerup', end); deck.addEventListener('pointercancel', end);
   IO(sec, v => { onScreen = v; if (v) { sec.classList.add('is-in'); run(); } }, { threshold: .3 });
+  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { near = true; fetchNear(); io.disconnect(); } }, { rootMargin: '600px 0px' }).observe(sec);
   layout(); info(); develop();
   // honest note about occasions without published designs yet
   const have = new Set(list.map(d => catOf(d.occasion)));

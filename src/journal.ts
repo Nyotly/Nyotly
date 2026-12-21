@@ -15,7 +15,7 @@ export interface Post {
 }
 export interface Journal { posts: Post[]; categories: Category[]; authors: Author[]; redirects: Record<string, string> }
 
-const CACHE_KEY = 'https://cache.nyotly.internal/journal/v1';
+const CACHE_KEY = 'https://cache.nyotly.internal/journal/v1', LAST_GOOD = 'https://cache.nyotly.internal/journal/last-good';
 const COLS = 'id,slug,lang,translation_of,status,title,dek,body,category,tags,author_id,reviewer_id,seo_title,meta_description,canonical_url,hero_image,hero_alt,og_image,related_slugs,related_designs,supersedes,featured,noindex,publish_at,published_at,updated_display';
 const LANG_PREFIX = (l: string) => l === 'en' ? '' : `/${l}`;
 export const postPath = (p: Pick<Post, 'lang' | 'slug'>) => `${LANG_PREFIX(p.lang)}/blog/${p.slug}`;
@@ -29,15 +29,23 @@ export async function getJournal(env: Env, ctx?: ExecutionContext): Promise<Jour
   const hit = await cache.match(CACHE_KEY).catch(() => null);
   if (hit) return hit.json();
   const H = { apikey: env.SUPABASE_SECRET_KEY, Authorization: `Bearer ${env.SUPABASE_SECRET_KEY}` };
-  const get = (q: string): Promise<any[]> => fetch(`${env.SUPABASE_URL}/rest/v1/${q}`, { headers: H }).then(r => r.ok ? r.json() as Promise<any[]> : []).catch(() => []);
+  let failed = false;
+  const get = (q: string): Promise<any[]> => fetch(`${env.SUPABASE_URL}/rest/v1/${q}`, { headers: H }).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<any[]>; }).catch(() => { failed = true; return []; });
   const [posts, categories, authors, redirects] = await Promise.all([
     get(`journal_posts?select=${COLS}&status=in.(published,scheduled)&noindex=is.false&order=published_at.desc.nullslast`),
     get('journal_categories?select=slug,name,description,occasion,sort&order=sort'),
     get('journal_authors?select=id,slug,name,kind,role,bio,avatar_url,same_as'),
     get('journal_redirects?select=from_path,to_path')]);
   const j: Journal = { posts: (posts as Post[]).filter(p => isLive(p)), categories, authors, redirects: Object.fromEntries((redirects as any[]).map(r => [r.from_path, r.to_path])) };
+  if (failed) {   // a short database problem must not empty the Journal: use the last good copy, never store the broken one
+    const old = await cache.match(LAST_GOOD).catch(() => null);
+    if (old) return old.json();
+    if (!posts.length) throw new Error('journal unavailable');
+    return j;
+  }
   const res = new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' } });
-  const put = cache.put(CACHE_KEY, res).catch(() => {});
+  const keep = new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=604800' } });
+  const put = Promise.all([cache.put(CACHE_KEY, res), cache.put(LAST_GOOD, keep)]).catch(() => {});
   if (ctx) ctx.waitUntil(put); else await put;
   return j;
 }

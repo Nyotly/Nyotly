@@ -126,6 +126,19 @@ function signIn() {
   mob.focus();
 }
 
+/* Another purchase: each Order ID opens its own invitation (a mobile number alone never does). */
+function addOrder() {
+  const mob = h('input', { id: 'ao-mob', type: 'tel', inputmode: 'tel', autocomplete: 'tel', maxlength: '20', placeholder: '98765 43210' });
+  const ord = h('input', { id: 'ao-ord', type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: '24', placeholder: 'NY-XXXX-XXXX-XXXX' });
+  const msg = h('p', { class: 'msg', role: 'alert' }), btn = h('button', { type: 'submit', class: 'btn btn-sm' }, 'Add invitation');
+  return h('details', { class: 'card add-order' }, h('summary', { text: 'Bought another invitation? Add its Order ID' }),
+    h('form', { class: 'stack', novalidate: true, onsubmit: async e => {
+      e.preventDefault(); msg.textContent = ''; msg.className = 'msg'; btn.disabled = true;
+      try { await send('/login', 'POST', { mobile: mob.value, orderId: ord.value }); try { sessionStorage.setItem('my-listed', '1'); } catch {} toast('Invitation added.', 'good'); if (state.slug) go(null); else await route(); }
+      catch (err) { msg.textContent = err.message; msg.className = 'msg bad'; btn.disabled = false; }
+    } }, h('div', { class: 'field' }, h('label', { for: 'ao-mob', text: 'Mobile number used for that order' }), mob), h('div', { class: 'field' }, h('label', { for: 'ao-ord', text: 'Order ID' }), ord), btn, msg));
+}
+
 /* ───────── list of invitations ───────── */
 function listView() {
   document.title = 'My Invitations · NYOTLY';
@@ -142,6 +155,7 @@ function listView() {
         h('p', { class: 'my-small', text: `${n(i.guests)} guests · ${n(i.rsvp.attendees)} attending · ${n(i.opened)} opened` }),
         h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { type: 'button', class: 'btn btn-p btn-sm', onclick: () => go(i.slug) }, 'Manage'), h('a', { class: 'btn btn-sm', href: i.guestUrl, target: '_blank', rel: 'noopener' }, 'View')))))) :
       h('div', { class: 'empty' }, h('p', { text: 'No invitations found for these details yet.' }), h('p', { class: 'my-small', text: 'If you paid recently, please wait a minute and refresh. Invitations activated by our team without online payment can be linked to your number on request.' })),
+    state.list.role === 'owner' ? addOrder() : null,
     state.list.role === 'owner' ? h('p', { class: 'my-small', style: 'margin-top:18px' }, h('button', { type: 'button', class: 'btn btn-q btn-sm', onclick: async () => { if (!confirm('Sign out on every phone and computer?')) return; await send('/logout-all', 'POST').catch(() => {}); state.signedIn = false; route(); } }, 'Sign out on all devices')) : null);
 }
 
@@ -856,6 +870,7 @@ async function settings(pane, ws) {
   if (can('settings')) blocks.push(await activity());
   blocks.push(h('div', { class: 'card' }, h('h2', { class: 'my-h3', text: 'Privacy & sign-out' }), h('p', { class: 'my-muted', text: 'Guest phone numbers are visible only to you and helpers you allow. We never message your guests ourselves.' }),
     h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: logout }, 'Sign out'), state.list?.role === 'owner' ? h('button', { type: 'button', class: 'btn btn-q', onclick: async () => { if (!confirm('Sign out on every phone and computer?')) return; await send('/logout-all', 'POST').catch(() => {}); state.signedIn = false; route(); } }, 'Sign out on all devices') : null)));
+  if (state.list?.role === 'owner') blocks.push(addOrder());
   pane.replaceChildren(h('div', { class: 'stack' }, blocks));
 }
 function rsvpSettings(s) {

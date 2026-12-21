@@ -1,0 +1,104 @@
+// Server rules that must never break: who can open an invitation, and that a payment is never lost. No network: Supabase and
+// Razorpay are small in-memory stand-ins. Run: npm test
+import test from 'node:test'; import assert from 'node:assert/strict'; import { build } from 'esbuild'; import { webcrypto, createHmac } from 'node:crypto';
+import { mkdtempSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { pathToFileURL } from 'node:url';
+globalThis.crypto ??= webcrypto;
+const out = join(mkdtempSync(join(tmpdir(), 'ny-')), 'w.mjs');
+await build({ entryPoints: ['src/worker.ts'], bundle: true, format: 'esm', outfile: out, logLevel: 'error', platform: 'neutral', mainFields: ['module', 'main'], external: ['cloudflare:*'] });
+const store = new Map(); globalThis.caches = { default: { match: async k => store.get(String(k.url || k))?.clone(), put: async (k, v) => void store.set(String(k.url || k), v.clone()) } };
+const worker = (await import(pathToFileURL(out))).default;
+const env = { SUPABASE_URL: 'https://db.test', SUPABASE_SECRET_KEY: 'x', RATE_SALT: 'salt', CUSTOMER_SECRET: 'cust', RAZORPAY_KEY_ID: 'rzp_live_test', RAZORPAY_KEY_SECRET: 's', RAZORPAY_WEBHOOK_SECRET: 'wh',
+  ASSETS: { fetch: async () => new Response('', { status: 404 }) } };
+const id = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const INV = [['victim-wedding', 1], ['victim-second', 2], ['attacker-card', 3]];
+let db, calls, rzpState, fail;
+const J = (d, s = 200) => new Response(JSON.stringify(d), { status: s });
+// just enough of PostgREST: col=eq./in./is./gt., order ignored, limit + offset, max 1,000 rows like production
+function query(table, url) {
+  let l = db[table] || [];
+  for (const [k, v] of url.searchParams) { if (['select', 'order', 'limit', 'offset'].includes(k)) continue;
+    if (v.startsWith('eq.')) l = l.filter(r => String(r[k]) === v.slice(3)); else if (v.startsWith('in.(')) { const s = v.slice(4, -1).split(','); l = l.filter(r => s.includes(String(r[k]))); }
+    else if (v === 'is.null') l = l.filter(r => r[k] == null); else if (v === 'not.is.null') l = l.filter(r => r[k] != null); }
+  const o = +(url.searchParams.get('offset') || 0); return l.slice(o, o + Math.min(1000, +(url.searchParams.get('limit') || 1000)));
+}
+globalThis.fetch = async (u, init = {}) => {
+  const url = new URL(String(u.url || u)), m = init.method || 'GET', p = url.pathname; calls.push(`${m} ${url.host}${p}`);
+  if (url.host === 'api.razorpay.com') {
+    if (rzpState === 'down') return J({}, 503);
+    const pay = { id: 'pay_AAAAAA1', order_id: 'order_VICTIM1', amount: 99900, currency: 'INR', status: rzpState, contact: '+919811111111' };
+    return p.endsWith('/payments') ? J({ items: rzpState === 'none' ? [] : [pay] }) : J(pay);
+  }
+  if (fail && p.includes(fail)) return J({}, 500);
+  if (p.startsWith('/rest/v1/rpc/')) { const fn = p.split('/').pop(), a = JSON.parse(init.body || '{}');
+    if (fn === 'hit_rate_limit') { const n = db.hits[a.p_key] = (db.hits[a.p_key] || 0) + 1; return J(n <= a.p_limit); }
+    if (fn === 'mark_order_paid') { const o = db.orders.find(x => x.provider_order_id === a.p_provider_order_id && x.status !== 'paid'); if (o) o.status = 'paid'; return J(!!o); }
+    return J(null); }
+  const t = p.split('/').pop();
+  if (m === 'GET') return J(query(t, url));
+  if (m === 'POST') { const b = JSON.parse(init.body); (db[t] ||= []).push({ id: id(900 + db[t].length), last_seen_at: new Date().toISOString(), revoked_at: null, ...b }); return J([b], 201); }
+  if (m === 'PATCH') { for (const r of query(t, url)) Object.assign(r, JSON.parse(init.body)); return J([]); }
+  return J([]);
+};
+
+const call = (path, { body, cookie, method, headers } = {}) => worker.fetch(new Request(`https://nyotly.com${path}`, { method: method || (body ? 'POST' : 'GET'), body: body && (typeof body === 'string' ? body : JSON.stringify(body)), headers: { Origin: 'https://nyotly.com', 'CF-Connecting-IP': '1.2.3.4', ...(cookie ? { Cookie: cookie } : {}), ...headers } }), env, { waitUntil() {}, passThroughOnException() {} });
+const ORDER = { v1: 'NY-1111-1111-1111', v2: 'NY-2222-2222-2222', atk: 'NY-3333-3333-3333' };
+async function reset() {
+  calls = []; rzpState = 'captured'; fail = null; store.clear();
+  db = { hits: {}, _h: {}, customer_sessions: [], admin_audit_log: [], invitation_audit: [], guests: [], rsvps: [], checkins: [], invitation_events: [], wishes: [], memory_photos: [], reminders: [], collaborators: [], templates: [], orders: [],
+    invitations: INV.map(([slug, n]) => ({ id: id(n), slug, template_id: 'ivory-floral-wedding-001', status: 'active', payment_status: 'paid', is_demo: false, published_version: 1, settings: {}, updated_at: '2026-12-01' })), invitation_versions: INV.map(([, n]) => ({ id: id(50 + n), invitation_id: id(n), version: 1, content: { cover: { partnerA: 'A', partnerB: 'B', date: '2027-02-01' } } })) };
+  const { mobileHash } = await import(pathToFileURL(out2)); const vic = await mobileHash(env, '+919811111111');
+  db.orders = [[1, 1, ORDER.v1], [2, 2, ORDER.v2], [3, 3, ORDER.atk]].map(([n, inv, ref]) => ({ id: id(100 + n), invitation_id: id(inv), ref, status: 'paid', mode: 'live', mobile_hash: vic, mobile_last4: '1111', amount_paise: 99900, currency: 'INR', provider_order_id: `order_X${n}XXXXX`, template_id: 'ivory-floral-wedding-001', created_at: '2026-12-20T00:00:00Z' }));
+}
+const out2 = out.replace('w.mjs', 'p.mjs'); await build({ entryPoints: ['src/platform.ts'], bundle: true, format: 'esm', outfile: out2, logLevel: 'error', external: ['cloudflare:*'] });
+const login = async (ref, cookie, ip) => { const r = await call('/api/my/login', { body: { mobile: '98111 11111', orderId: ref }, cookie, headers: ip ? { 'CF-Connecting-IP': ip } : {} }); return { r, cookie: (r.headers.get('Set-Cookie') || '').split(';')[0] }; };
+const slugs = async cookie => (await (await call('/api/my', { cookie })).json()).invitations.map(i => i.slug).sort();
+
+test('an order bought with someone else’s mobile number never opens that person’s invitations', async () => {
+  await reset(); const { r, cookie } = await login(ORDER.atk); assert.equal(r.status, 200);
+  assert.deepEqual(await slugs(cookie), ['attacker-card']);
+  assert.equal((await call('/api/my/inv/victim-wedding', { cookie })).status, 404);
+  assert.equal((await call('/api/my/inv/victim-wedding/guests', { cookie })).status, 404);
+  assert.equal((await call('/api/my/inv/attacker-card', { cookie })).status, 200);
+});
+test('a host adds a second Order ID and then sees both; the older sign-in stops working', async () => {
+  await reset(); const a = await login(ORDER.v1); assert.deepEqual(await slugs(a.cookie), ['victim-wedding']);
+  const b = await login(ORDER.v2, a.cookie); assert.deepEqual(await slugs(b.cookie), ['victim-second', 'victim-wedding']);
+  assert.ok(db.customer_sessions[0].revoked_at);
+});
+test('a wrong Order ID or mobile gives the same answer and no session', async () => {
+  await reset(); const { r, cookie } = await login('NY-9999-9999-9999'); assert.equal(r.status, 401); assert.equal(cookie, ''); assert.equal(db.customer_sessions.length, 0);
+});
+test('a stranger’s wrong guesses do not lock the real host out', async () => {
+  await reset(); for (let i = 0; i < 9; i++) await login('NY-9999-9999-9999', '', '9.9.9.9');
+  assert.equal((await login(ORDER.v1)).r.status, 200);
+}, { timeout: 60000 });
+test('sessions from before the change (no proven orders) open nothing', async () => {
+  await reset(); const { cookie } = await login(ORDER.v1); db.customer_sessions[0].order_ids = []; assert.deepEqual(await slugs(cookie), []);
+});
+test('a wedding with 2,300 guests is listed completely', async () => {
+  await reset(); db.guests = Array.from({ length: 2300 }, (_, i) => ({ id: id(5000 + i), invitation_id: id(1), name: `Guest ${i}`, link_status: 'revoked', visits: 0, functions: [], allowed: 1 }));
+  const { cookie } = await login(ORDER.v1); const j = await (await call('/api/my/inv/victim-wedding/guests', { cookie })).json(); assert.equal(j.guests.length, 2300);
+});
+test('changes from another website are refused', async () => {
+  await reset(); const { cookie } = await login(ORDER.v1);
+  assert.equal((await call('/api/my/inv/victim-wedding/guests', { cookie, body: { name: 'x' }, headers: { Origin: 'https://evil.test' } })).status, 403);
+});
+
+const unpaid = () => { Object.assign(db.orders[0], { status: 'created', provider_order_id: 'order_VICTIM1', created_at: new Date(Date.now() - 3600e3).toISOString() }); db.invitations[0].payment_status = 'unpaid'; };
+const hook = (event = 'payment.captured') => { const body = JSON.stringify({ event, payload: { payment: { entity: { id: 'pay_AAAAAA1', order_id: 'order_VICTIM1' } } } }); return call('/api/razorpay/webhook', { body, headers: { 'X-Razorpay-Signature': createHmac('sha256', 'wh').update(body).digest('hex') } }); };
+test('webhook: a captured payment is recorded once', async () => { await reset(); unpaid(); assert.equal((await hook()).status, 200); assert.equal(db.orders[0].status, 'paid'); assert.equal((await hook()).status, 200); });
+test('webhook: Razorpay unreachable or payment pending → asks for a retry, records nothing', async () => {
+  for (const s of ['down', 'created']) { await reset(); unpaid(); rzpState = s; assert.equal((await hook()).status, 503); assert.equal(db.orders[0].status, 'created'); }
+});
+test('webhook: database problem → asks for a retry instead of “ignored”', async () => { await reset(); unpaid(); fail = '/orders'; assert.ok((await hook()).status >= 500); });
+test('webhook: a wrong signature is refused', async () => { await reset(); unpaid(); assert.equal((await call('/api/razorpay/webhook', { body: '{}', headers: { 'X-Razorpay-Signature': 'a'.repeat(64) } })).status, 401); assert.equal(db.orders[0].status, 'created'); });
+test('every 15 minutes a lost payment is found; an unpaid order stays unpaid', async () => {
+  const run = async () => { const w = []; await worker.scheduled({ cron: '*/15 * * * *' }, env, { waitUntil: p => w.push(p) }); await Promise.all(w); };
+  await reset(); unpaid(); await run(); assert.equal(db.orders[0].status, 'paid');
+  await reset(); unpaid(); rzpState = 'none'; await run(); assert.equal(db.orders[0].status, 'created');
+  assert.ok(!calls.some(c => c.includes('expire_invitations')), 'removal runs nightly only');
+});
+test('a date that has already passed is refused when creating', async () => {
+  await reset(); const real = globalThis.fetch; globalThis.fetch = async (u, i) => String(u).includes('template_is_purchasable') ? J(true) : real(u, i);
+  const r = await call('/api/create', { body: { templateId: 'ivory-floral-wedding-001', partnerA: 'A', partnerB: 'B', date: '2026-02-10' } }); globalThis.fetch = real; assert.equal(r.status, 422); assert.match((await r.json()).error, /passed/);
+});

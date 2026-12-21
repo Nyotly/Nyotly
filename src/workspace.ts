@@ -45,7 +45,7 @@ async function shapeGuest(env: PEnv, origin: string, slug: string, g: any, rs: a
     linkStatus: g.link_status, url: g.link_status === 'active' && can(role, 'guests_read') && role !== 'viewer' ? await guestUrl(env, origin, slug, g.link_key) : null,
     pass: role !== 'viewer' ? g.checkin_code : null,
     visits: g.visits, firstOpen: g.first_open_at, lastVisit: g.last_visit_at, created: g.created_at,
-    rsvp: rs ? { response: respOf(rs), count: rs.guest_count, meals: rs.meals, functions: rs.function_responses, answers: rs.answers, details: rs.details, message: rs.message, at: rs.updated_at || rs.created_at, revision: rs.revision } : null,
+    rsvp: rs ? { response: respOf(rs), count: rs.guest_count, meals: rs.meals, functions: rs.function_responses, answers: rs.answers, details: contacts ? rs.details : (rs.details ? { functions: rs.details.functions } : null), message: rs.message, at: rs.updated_at || rs.created_at, revision: rs.revision } : null,
     checkins: checks.filter(c => c.guest_id === g.id).map(c => ({ id: c.id, fn: c.function_name, arrived: c.arrived, at: c.created_at })),
   };
 }
@@ -63,10 +63,10 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
   // ── overview: everything the first screen needs, from real records only ──
   if (!what && m === 'GET') {
     const [guests, rsvps, events, checks, wishesP, photosP, reminders] = await Promise.all([
-      h.rows<any>(env, `guests?invitation_id=eq.${inv.id}&select=id,first_open_at,last_visit_at,visits,link_status,allowed,name,phone`),
-      h.rows<any>(env, `rsvps?invitation_id=eq.${inv.id}&select=id,guest_id,guest_name,attending,response,guest_count,meals,function_responses,details,answers,created_at,updated_at`),
-      h.rows<any>(env, `invitation_events?invitation_id=eq.${inv.id}&kind=eq.visit&is_bot=eq.false&select=visitor,guest_id,created_at&order=created_at.desc&limit=5000`),
-      h.rows<any>(env, `checkins?invitation_id=eq.${inv.id}&select=arrived,function_name`),
+      h.all<any>(env, `guests?invitation_id=eq.${inv.id}&select=id,first_open_at,last_visit_at,visits,link_status,allowed,name,phone`),
+      h.all<any>(env, `rsvps?invitation_id=eq.${inv.id}&select=id,guest_id,guest_name,attending,response,guest_count,meals,function_responses,details,answers,created_at,updated_at`),
+      h.all<any>(env, `invitation_events?invitation_id=eq.${inv.id}&kind=eq.visit&is_bot=eq.false&select=visitor,guest_id,created_at&order=created_at.desc`, 5000),
+      h.all<any>(env, `checkins?invitation_id=eq.${inv.id}&select=arrived,function_name`),
       h.rows<any>(env, `wishes?invitation_id=eq.${inv.id}&status=eq.pending&select=id`),
       h.rows<any>(env, `memory_photos?invitation_id=eq.${inv.id}&status=eq.pending&select=id`),
       h.rows<any>(env, `reminders?invitation_id=eq.${inv.id}&done_at=is.null&select=id,kind,due_at,audience,note&order=due_at.asc&limit=20`),
@@ -104,9 +104,9 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
     if (m === 'GET' && !id) {
       const deny = need('guests_read'); if (deny) return deny;
       const [guests, rsvps, checks] = await Promise.all([
-        h.rows<any>(env, `guests?invitation_id=eq.${inv.id}&select=${GUEST_COLS}&order=created_at.asc&limit=3000`),
-        h.rows<any>(env, `rsvps?invitation_id=eq.${inv.id}&guest_id=not.is.null&select=guest_id,attending,response,guest_count,meals,function_responses,answers,details,message,created_at,updated_at,revision`),
-        h.rows<any>(env, `checkins?invitation_id=eq.${inv.id}&select=id,guest_id,function_name,arrived,created_at`),
+        h.all<any>(env, `guests?invitation_id=eq.${inv.id}&select=${GUEST_COLS}&order=created_at.asc`, 3000),
+        h.all<any>(env, `rsvps?invitation_id=eq.${inv.id}&guest_id=not.is.null&select=guest_id,attending,response,guest_count,meals,function_responses,answers,details,message,created_at,updated_at,revision`),
+        h.all<any>(env, `checkins?invitation_id=eq.${inv.id}&select=id,guest_id,function_name,arrived,created_at`),
       ]);
       const byGuest = new Map(rsvps.map(r => [r.guest_id, r]));
       return h.json({ guests: await Promise.all(guests.map(g => shapeGuest(env, origin, inv.slug, g, byGuest.get(g.id), role, checks))), functions: fnNames, tables: inv.settings?.tables || [] });
@@ -116,7 +116,7 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
       const b = await body(400_000); if (!b) return h.err(400, 'Invalid data.');
       const input: any[] = Array.isArray(b.guests) ? b.guests : [b];
       if (!input.length || input.length > 1000) return h.err(422, 'Add between 1 and 1,000 guests at a time.');
-      const existing = await h.rows<any>(env, `guests?invitation_id=eq.${inv.id}&select=name_key`);
+      const existing = await h.all<any>(env, `guests?invitation_id=eq.${inv.id}&select=name_key`);
       if (existing.length + input.length > 3000) return h.err(422, 'An invitation can have up to 3,000 guests.');
       const seen = new Set(existing.map(x => x.name_key)), toAdd: Json[] = [], skipped: { name: string; reason: string }[] = [];
       for (const g of input) {
@@ -175,9 +175,11 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
     if (id && UUID_RE.test(id) && sub === 'history') {
       const r = (await h.rows<any>(env, `rsvps?id=eq.${id}&invitation_id=eq.${inv.id}&select=id&limit=1`))[0];
       if (!r) return h.err(404, 'Not found');
-      return h.json({ history: await h.rows<any>(env, `rsvp_history?rsvp_id=eq.${id}&select=snapshot,created_at&order=created_at.desc&limit=50`) });
+      const hist = await h.rows<any>(env, `rsvp_history?rsvp_id=eq.${id}&select=snapshot,created_at&order=created_at.desc&limit=50`);
+      if (!can(role, 'contacts')) for (const x of hist) if (x.snapshot?.details) x.snapshot.details = { functions: x.snapshot.details.functions };   // diet and access needs stay with the host
+      return h.json({ history: hist });
     }
-    const list = await h.rows<any>(env, `rsvps?invitation_id=eq.${inv.id}&select=id,guest_id,guest_name,attending,response,guest_count,meals,function_responses,answers,details,message,revision,created_at,updated_at&order=updated_at.desc&limit=3000`);
+    const list = await h.all<any>(env, `rsvps?invitation_id=eq.${inv.id}&select=id,guest_id,guest_name,attending,response,guest_count,meals,function_responses,answers,details,message,revision,created_at,updated_at&order=updated_at.desc`, 3000);
     const contacts = can(role, 'contacts');
     return h.json({ summary: rsvpSummary(list), functions: functionCounts(list, fnNames), questions: publicSettings(inv.settings).rsvp.questions, meals: MEALS,
       responses: list.map(r => ({ id: r.id, guestId: r.guest_id, name: r.guest_name, response: respOf(r), count: r.guest_count, meals: r.meals, functions: r.function_responses || (r.details?.functions ? Object.fromEntries(r.details.functions.map((f: string) => [f, { r: 'yes', n: r.guest_count }])) : null),
@@ -190,9 +192,9 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
     const days = Math.min(365, Math.max(1, Number(new URL(req.url).searchParams.get('days')) || 30));
     const since = new Date(Date.now() - days * 864e5).toISOString();
     const [ev, guests, rsvps] = await Promise.all([
-      h.rows<any>(env, `invitation_events?invitation_id=eq.${inv.id}&created_at=gte.${since}&select=kind,detail,visitor,guest_id,is_bot,created_at&order=created_at.asc&limit=20000`),
-      h.rows<any>(env, `guests?invitation_id=eq.${inv.id}&select=id,first_open_at`),
-      h.rows<any>(env, `rsvps?invitation_id=eq.${inv.id}&select=attending,response,guest_count,created_at,updated_at`),
+      h.all<any>(env, `invitation_events?invitation_id=eq.${inv.id}&created_at=gte.${since}&select=kind,detail,visitor,guest_id,is_bot,created_at&order=created_at.asc`, 20000),
+      h.all<any>(env, `guests?invitation_id=eq.${inv.id}&select=id,first_open_at`),
+      h.all<any>(env, `rsvps?invitation_id=eq.${inv.id}&select=attending,response,guest_count,created_at,updated_at`),
     ]);
     const human = ev.filter(e => !e.is_bot);
     const visits = human.filter(e => e.kind === 'visit');
@@ -288,9 +290,9 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
     const deny = need('eventday'); if (deny) return deny;
     if (m === 'GET') {
       const [guests, rsvps, checks] = await Promise.all([
-        h.rows<any>(env, `guests?invitation_id=eq.${inv.id}&link_status=eq.active&select=id,name,family,allowed,functions,vip,table_label,checkin_code&order=name.asc&limit=3000`),
-        h.rows<any>(env, `rsvps?invitation_id=eq.${inv.id}&guest_id=not.is.null&select=guest_id,attending,response,guest_count,meals,function_responses,details`),
-        h.rows<any>(env, `checkins?invitation_id=eq.${inv.id}&select=id,guest_id,function_name,arrived,actor,created_at`),
+        h.all<any>(env, `guests?invitation_id=eq.${inv.id}&link_status=eq.active&select=id,name,family,allowed,functions,vip,table_label,checkin_code&order=name.asc`, 3000),
+        h.all<any>(env, `rsvps?invitation_id=eq.${inv.id}&guest_id=not.is.null&select=guest_id,attending,response,guest_count,meals,function_responses,details`),
+        h.all<any>(env, `checkins?invitation_id=eq.${inv.id}&select=id,guest_id,function_name,arrived,actor,created_at`),
       ]);
       const by = new Map(rsvps.map(r => [r.guest_id, r]));
       return h.json({ functions: fnNames, guests: guests.map(g => { const r = by.get(g.id); return { id: g.id, name: g.name, family: g.family, allowed: g.allowed, functions: g.functions, vip: g.vip, table: g.table_label, code: g.checkin_code,

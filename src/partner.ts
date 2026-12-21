@@ -50,7 +50,7 @@ export async function checkMember(env: PEnv, raw: unknown, who: { ip: string; in
   if (!mobile || !/^\+91[6-9]\d{9}$/.test(mobile)) return { ok: false, status: 422, message: 'Please enter the 10-digit mobile number of your Mithila Jodi profile.' };
   const hash = await mobileHash(env, mobile);
   // tight limits: this must never become a way to look up who has a profile
-  if (!(await limit('mj-ip', who.ip, 8, 3600)) || !(await limit('mj-inv', who.invitation, 10, 86400)) || !(await limit('mj-mob', hash, 10, 86400)))
+  if (!(await limit('mj-ip', who.ip, 8, 3600)) || !(await limit('mj-inv', who.invitation, 10, 86400)) || !(await limit('mj-mob', hash, 10, 86400)) || !(await limit('mj-all', 'global', 500, 86400)))
     return { ok: false, status: 429, message: 'Too many tries. Please wait an hour and try again, or continue at the full price.' };
   const down: Verdict = { ok: false, status: 503, message: 'We could not check your membership just now. Please try again in a few minutes.' };
   const member = await askMithilaJodi(env, mobile);

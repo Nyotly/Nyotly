@@ -15,6 +15,8 @@ export interface Inv { id: string; template_id: string; slug: string; is_demo: b
 export interface H {
   sb(env: PEnv, path: string, init?: RequestInit, prefer?: string): Promise<Response>;
   rows<T = Json>(env: PEnv, path: string): Promise<T[]>;
+  /** Every matching row, in pages of 1,000 (the database never returns more than 1,000 at once). */
+  all<T = Json>(env: PEnv, path: string, max?: number): Promise<T[]>;
   rpc<T = unknown>(env: PEnv, fn: string, args: Json): Promise<{ ok: boolean; data?: T; error?: string }>;
   json(data: unknown, status?: number, extra?: Record<string, string>): Response;
   err(status: number, message: string, extra?: Json): Response;
@@ -79,23 +81,23 @@ export const can = (role: Role, p: string) => PERMS[role].includes(p);
 // ───────── sessions ─────────
 export const COOKIE = '__Host-nyc';
 const SESSION_HOURS = 24;
-export interface Session { id: string; mobile_hash: string | null; collaborator_id: string | null; actor: string }
+export interface Session { id: string; mobile_hash: string | null; collaborator_id: string | null; order_ids: string[]; actor: string }
 export function readCookie(req: Request, name: string): string {
   const c = req.headers.get('Cookie') || '';
   for (const part of c.split(';')) { const [k, ...v] = part.trim().split('='); if (k === name) return v.join('='); }
   return '';
 }
 const setCookie = (token: string, maxAge: number) => `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
-async function startSession(env: PEnv, h: H, who: { mobile_hash?: string; collaborator_id?: string }): Promise<string | null> {
+async function startSession(env: PEnv, h: H, who: { mobile_hash?: string; collaborator_id?: string; order_ids?: string[] }): Promise<string | null> {
   const token = h.newToken();
-  const r = await h.sb(env, '/rest/v1/customer_sessions', { method: 'POST', body: JSON.stringify({ token_hash: await h.sha256Hex(token), mobile_hash: who.mobile_hash || null, collaborator_id: who.collaborator_id || null, expires_at: new Date(Date.now() + SESSION_HOURS * 3600e3).toISOString() }) }, 'return=minimal');
+  const r = await h.sb(env, '/rest/v1/customer_sessions', { method: 'POST', body: JSON.stringify({ token_hash: await h.sha256Hex(token), mobile_hash: who.mobile_hash || null, collaborator_id: who.collaborator_id || null, order_ids: who.order_ids || [], expires_at: new Date(Date.now() + SESSION_HOURS * 3600e3).toISOString() }) }, 'return=minimal');
   return r.ok ? token : null;
 }
 export async function sessionFrom(env: PEnv, h: H, req: Request): Promise<Session | null> {
   const token = readCookie(req, COOKIE);
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return null;
   const now = new Date().toISOString();
-  const s = (await h.rows<any>(env, `customer_sessions?token_hash=eq.${await h.sha256Hex(token)}&revoked_at=is.null&expires_at=gt.${now}&select=id,mobile_hash,collaborator_id,last_seen_at&limit=1`))[0];
+  const s = (await h.rows<any>(env, `customer_sessions?token_hash=eq.${await h.sha256Hex(token)}&revoked_at=is.null&expires_at=gt.${now}&select=id,mobile_hash,collaborator_id,order_ids,last_seen_at&limit=1`))[0];
   if (!s) return null;
   if (Date.now() - Date.parse(s.last_seen_at) > 10 * 60e3) await h.sb(env, `/rest/v1/customer_sessions?id=eq.${s.id}`, { method: 'PATCH', body: JSON.stringify({ last_seen_at: now }) }, 'return=minimal').catch(() => {});
   let actor = 'Owner';
@@ -104,13 +106,15 @@ export async function sessionFrom(env: PEnv, h: H, req: Request): Promise<Sessio
     if (!c) return null;                                     // access revoked → the session stops working at once
     actor = `${c.name} (${ROLE_LABEL[c.role as Role]})`;
   }
-  return { id: s.id, mobile_hash: s.mobile_hash, collaborator_id: s.collaborator_id, actor };
+  return { id: s.id, mobile_hash: s.mobile_hash, collaborator_id: s.collaborator_id, order_ids: s.order_ids || [], actor };
 }
 
-/** Which invitations this session may open, with its role on each. Owner = paid orders under the same mobile. */
+/** Which invitations this session may open, with its role on each. Owner = the paid orders this host has proven
+ *  with that order's own ID. The mobile number alone proves nothing: anyone can type someone else's number at checkout. */
 export async function accessible(env: PEnv, h: H, s: Session): Promise<{ inv_id: string; role: Role }[]> {
   if (s.mobile_hash) {
-    const o = await h.rows<{ invitation_id: string }>(env, `orders?mobile_hash=eq.${s.mobile_hash}&status=eq.paid&select=invitation_id`);
+    if (!s.order_ids.length) return [];
+    const o = await h.rows<{ invitation_id: string }>(env, `orders?id=in.(${s.order_ids.join(',')})&mobile_hash=eq.${s.mobile_hash}&status=eq.paid&select=invitation_id`);
     return [...new Set(o.map(x => x.invitation_id))].map(inv_id => ({ inv_id, role: 'owner' as Role }));
   }
   const c = (await h.rows<any>(env, `collaborators?id=eq.${s.collaborator_id}&status=eq.active&select=invitation_id,role&limit=1`))[0];
@@ -200,8 +204,9 @@ async function login(env: PEnv, h: H, req: Request): Promise<Response> {
   const generic = () => h.err(401, 'We could not find an order with these details. Check the mobile number and the Order ID on your receipt.');
   if (!mobile || !ref) return h.err(422, 'Enter the mobile number you used at checkout and your Order ID (it starts with NY-).');
   const ip = h.clientIp(req), mh = await mobileHash(env, mobile);
-  // Attempt limits (any outcome counts): per network, per mobile number and per Order ID, plus a global ceiling.
-  const ok = await lim(env, h, 'my-ip', ip, 10, 900) && await lim(env, h, 'my-mob', mh, 8, 3600) && await lim(env, h, 'my-ref', ref, 8, 3600) && await lim(env, h, 'my-all', 'global', 3000, 3600);
+  // Attempt limits (any outcome counts): per network, per mobile number from that network
+  // (so a stranger's wrong guesses cannot lock the real host out) and per Order ID, plus a high global ceiling.
+  const ok = await lim(env, h, 'my-ip', ip, 10, 900) && await lim(env, h, 'my-mob', `${mh}|${ip}`, 8, 3600) && await lim(env, h, 'my-ref', ref, 8, 3600) && await lim(env, h, 'my-all', 'global', 20000, 3600);
   if (!ok) {
     await h.sb(env, '/rest/v1/admin_audit_log', { method: 'POST', body: JSON.stringify({ event: 'customer_signin_locked', ok: false, user_id: null, detail: {} }) }).catch(() => {});
     return h.err(429, 'Too many attempts. For your security, please wait 15 minutes and try again.');
@@ -213,7 +218,11 @@ async function login(env: PEnv, h: H, req: Request): Promise<Response> {
     await sleep(fails.ok && fails.data === false ? 1500 : 400);
     return generic();
   }
-  const token = await startSession(env, h, { mobile_hash: mh });
+  // Already signed in with this number? Then this Order ID is added to what the host can open.
+  const cur = await sessionFrom(env, h, req);
+  const known = cur?.mobile_hash && sameStr(cur.mobile_hash, mh) ? cur.order_ids : [];
+  const token = await startSession(env, h, { mobile_hash: mh, order_ids: [...new Set([...known, o.id as string])].slice(-50) });
+  if (token && cur) await h.sb(env, `/rest/v1/customer_sessions?id=eq.${cur.id}`, { method: 'PATCH', body: JSON.stringify({ revoked_at: new Date().toISOString() }) }, 'return=minimal').catch(() => {});
   if (!token) return h.err(500, 'Could not sign you in. Please try again.');
   return h.json({ ok: true }, 200, { 'Set-Cookie': setCookie(token, SESSION_HOURS * 3600) });
 }
@@ -252,8 +261,8 @@ export async function apiMy(env: PEnv, h: H, req: Request, parts: string[], ctx?
     return h.json({ ok: true }, 200, { 'Set-Cookie': setCookie('', 0) });
   }
   if (!s) return h.err(401, 'Please sign in.', { code: 'signin' });
-  if (a === 'logout-all' && req.method === 'POST' && s.mobile_hash) {   // sign out every device for this mobile number
-    await h.sb(env, `/rest/v1/customer_sessions?mobile_hash=eq.${s.mobile_hash}&revoked_at=is.null`, { method: 'PATCH', body: JSON.stringify({ revoked_at: new Date().toISOString() }) }, 'return=minimal');
+  if (a === 'logout-all' && req.method === 'POST' && s.mobile_hash) {   // sign out every device that opened these orders
+    await h.sb(env, `/rest/v1/customer_sessions?mobile_hash=eq.${s.mobile_hash}&order_ids=ov.{${s.order_ids.join(',')}}&revoked_at=is.null`, { method: 'PATCH', body: JSON.stringify({ revoked_at: new Date().toISOString() }) }, 'return=minimal');
     return h.json({ ok: true }, 200, { 'Set-Cookie': setCookie('', 0) });
   }
   if (!a && req.method === 'GET') return listInvitations(env, h, s, req);
@@ -271,9 +280,9 @@ async function listInvitations(env: PEnv, h: H, s: Session, req: Request): Promi
   const ids = list.map(x => x.inv_id).join(',');
   const [invs, orders, guests, rsvps] = await Promise.all([
     h.rows<any>(env, `invitations?id=in.(${ids})&select=${INV_COLS}`),
-    s.mobile_hash ? h.rows<any>(env, `orders?invitation_id=in.(${ids})&status=eq.paid&mobile_hash=eq.${s.mobile_hash}&select=invitation_id,ref,mode,paid_at&order=paid_at.desc`) : Promise.resolve([]),
-    h.rows<any>(env, `guests?invitation_id=in.(${ids})&select=invitation_id,first_open_at`),
-    h.rows<any>(env, `rsvps?invitation_id=in.(${ids})&select=invitation_id,attending,response,guest_count`),
+    s.mobile_hash ? h.rows<any>(env, `orders?id=in.(${s.order_ids.join(',')})&status=eq.paid&mobile_hash=eq.${s.mobile_hash}&select=invitation_id,ref,mode,paid_at&order=paid_at.desc`) : Promise.resolve([]),
+    h.all<any>(env, `guests?invitation_id=in.(${ids})&select=invitation_id,first_open_at`),
+    h.all<any>(env, `rsvps?invitation_id=in.(${ids})&select=invitation_id,attending,response,guest_count`),
   ]);
   const out = [];
   for (const inv of invs) {

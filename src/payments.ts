@@ -56,7 +56,7 @@ function db(env: PayEnv, path: string, init: RequestInit = {}, prefer?: string):
 }
 async function orderBy(env: PayEnv, filter: string): Promise<OrderRow | null> {
   const r = await db(env, `/rest/v1/orders?${filter}&select=id,invitation_id,template_id,amount_paise,currency,mode,provider_order_id,status,created_at,ref,mobile_hash&limit=1`);
-  if (!r.ok) return null;
+  if (!r.ok) throw new Error(`orders ${r.status}`);   // "could not look" must never read as "no such order"
   return ((await r.json()) as OrderRow[])[0] || null;
 }
 
@@ -185,6 +185,26 @@ export async function verifyCheckout(env: PayEnv, req: Request, inv: Inv, onPaid
   return err(502, 'We could not confirm the payment yet. If money was taken, it will be matched automatically or refunded.', { code: state });
 }
 
+/** Every 15 minutes: ask Razorpay about recent unpaid orders, so a payment is recorded even when the buyer closed the tab
+ *  and the webhook never arrived. Same checks and the same once-only function as the normal path. Logs counts only. */
+export async function reconcileOrders(env: PayEnv, onPaid: (o: OrderRow) => Promise<void>): Promise<{ checked: number; recovered: number }> {
+  if (!paymentsOn(env)) return { checked: 0, recovered: 0 };
+  const since = new Date(Date.now() - 3 * 864e5).toISOString(), until = new Date(Date.now() - 5 * 60e3).toISOString();
+  const r = await db(env, `/rest/v1/orders?status=in.(created,failed)&mode=eq.${payMode(env)}&created_at=gte.${since}&created_at=lte.${until}&select=id,invitation_id,template_id,amount_paise,currency,mode,provider_order_id,status,created_at,ref,mobile_hash&order=created_at.desc&limit=12`);
+  if (!r.ok) { console.error('reconcile: orders', r.status); return { checked: 0, recovered: 0 }; }
+  const list = (await r.json()) as OrderRow[]; let recovered = 0;
+  for (const o of list) {
+    try {
+      const p = await rzp(env, `/orders/${o.provider_order_id}/payments`);
+      if (!p.ok) continue;
+      const hit = (((await p.json()) as any)?.items || []).find((x: any) => (x.status === 'captured' || x.status === 'authorized') && PAY_RE.test(x.id || ''));
+      if (hit && await confirmWithRazorpay(env, o, hit.id) === 'captured' && (await markPaid(env, o, hit.id, onPaid)).changed) recovered++;
+    } catch { /* next run tries again */ }
+  }
+  if (recovered) console.log(`reconcile: ${recovered} payment(s) recovered`);
+  return { checked: list.length, recovered };
+}
+
 /** POST /api/razorpay/webhook — signed by Razorpay with the webhook secret. */
 export async function razorpayWebhook(env: PayEnv, req: Request, onPaid: (o: OrderRow) => Promise<void>): Promise<Response> {
   if (req.method !== 'POST') return err(405, 'Method not allowed');
@@ -201,7 +221,8 @@ export async function razorpayWebhook(env: PayEnv, req: Request, onPaid: (o: Ord
   if (ev.event === 'payment.captured' || ev.event === 'order.paid') {
     if (order.status === 'paid') return json({ ok: true });
     const state = await confirmWithRazorpay(env, order, p.id);   // never trust the payload alone
-    if (state !== 'captured') return json({ ok: false, state }, 202);
+    if (state === 'error' || state === 'pending') return err(503, 'Retry', { state });   // non-2xx → Razorpay sends it again later
+    if (state !== 'captured') return json({ ok: false, state });
     const m = await markPaid(env, order, p.id, onPaid);
     return m.ok ? json({ ok: true }) : err(500, 'Retry');   // non-2xx → Razorpay retries
   }

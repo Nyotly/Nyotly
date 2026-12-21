@@ -17,6 +17,8 @@ jobs:
       - run: npm ci
       - name: Type check
         run: npx tsc --noEmit
+      - name: Server tests
+        run: npm test
       - name: Build 3D bundle
         run: npm run build
       - name: Deploy
