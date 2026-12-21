@@ -37,11 +37,11 @@ async function askMithilaJodi(env: PEnv, mobile: string): Promise<boolean | null
   try {
     const body = JSON.stringify({ mobile }), ts = String(Date.now());
     const sig = b64u(new Uint8Array(await crypto.subtle.sign({ name: 'Ed25519' }, await signingKey(env), utf8(`nyotly-member-check:v1:${ts}:${body}`))));
-    const r = await fetch(CHECK_URL, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000), headers: { 'Content-Type': 'application/json', 'X-Nyotly-Timestamp': ts, 'X-Nyotly-Signature': sig }, body });
+    const r = await fetch(CHECK_URL, { method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(8000), headers: { 'Content-Type': 'application/json', 'X-Nyotly-Timestamp': ts, 'X-Nyotly-Signature': sig }, body });
     if (!r.ok) { console.error('member check failed', r.status); return null; }
     const j = await r.json() as any;
     return typeof j?.member === 'boolean' ? j.member : null;
-  } catch { console.error('member check unreachable'); return null; }
+  } catch (e) { console.error('member check unreachable', (e as Error)?.name); return null; }
 }
 
 /** Checks a member number for this invitation. `usedBefore` says whether that member already bought with the discount. */
