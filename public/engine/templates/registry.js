@@ -42,6 +42,7 @@ import inaam from './inaam-birthday-001/config.js';       // design studio, 21 D
 import saamaan from './saamaan-housewarming-001/config.js';  // design studio, 21 Dec
 import khilona from './khilona-baby-001/config.js';        // design studio, 21 Dec
 import havan from './havan-puja-001/config.js';            // design studio, 21 Dec
+import mandap from './mandap-wedding-001/config.js';       // design studio, 21 Dec
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -105,7 +106,8 @@ export const templates = {
   [inaam.id]: withEngineFeatures(inaam),
   [saamaan.id]: withEngineFeatures(saamaan),
   [khilona.id]: withEngineFeatures(khilona),
-  [havan.id]: withEngineFeatures(havan)
+  [havan.id]: withEngineFeatures(havan),
+  [mandap.id]: withEngineFeatures(mandap)
 };
 
 export function getTemplate(id) {
