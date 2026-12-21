@@ -194,7 +194,7 @@ export function articlePage(j: Journal, p: Post, designs: Design[]): PageOut {
   const hreflang = trans.length ? [p, ...trans].map(x => `<link rel="alternate" hreflang="${x.lang === 'en' ? 'en-IN' : x.lang + '-IN'}" href="${postUrl(x)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${postUrl([p, ...trans].find(x => x.lang === 'en') || p)}">` : '';
   const canonical = p.canonical_url || postUrl(p);
   const image = p.og_image || p.hero_image || OG;
-  const toc = r.toc.length > 2 ? `<nav class="jr-toc" aria-label="In this article"><details open><summary>In this article</summary><ol>${r.toc.map((t: { id: string; text: string }) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ol></details></nav>` : '';
+  const toc = r.toc.length > 2 ? `<nav class="jr-toc" aria-label="In this article"><details><summary>In this article</summary><ol>${r.toc.map((t: { id: string; text: string }) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ol></details></nav>` : '';
   const html = `<div class="jr-progress" aria-hidden="true"><i></i></div>
 <nav class="jr-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog">Journal</a>${c ? `<span aria-hidden="true">/</span><a href="/blog/category/${esc(c.slug)}">${esc(c.name)}</a>` : ''}</nav>
 <article class="jr-article" lang="${p.lang === 'en' ? 'en-IN' : p.lang}" data-slug="${esc(p.slug)}" data-cat="${esc(c?.slug || '')}">

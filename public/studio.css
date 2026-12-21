@@ -205,3 +205,5 @@
 @media (hover:hover){.cs-card:hover .cs-art{opacity:1}}
 @media (max-width:899px){.cs-box{--peek:86px}.cs-card .cs-occ-name{font-size:1.38rem}}
 .cs-card:nth-last-child(2) .cs-art{bottom:62px;height:44%}
+
+.cs-occ:empty{min-height:860px}   /* keeps its place until the celebrations are drawn */

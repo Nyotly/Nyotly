@@ -72,13 +72,18 @@ async function build(env: Env): Promise<Catalogue> {
   };
 }
 
-export async function getCatalogue(env: Env, ctx?: ExecutionContext): Promise<Catalogue> {
-  const cache = (caches as any).default as Cache, key = new Request('https://cache.nyotly.internal/catalogue/v3');
+const STALE = 86400; // an older copy may be shown once, for up to a day, while a fresh one is fetched behind the scenes
+/** `fresh`: never use an older copy (pages where a price is about to be paid). */
+export async function getCatalogue(env: Env, ctx?: ExecutionContext, fresh = false): Promise<Catalogue> {
+  const cache = (caches as any).default as Cache, key = new Request('https://cache.nyotly.internal/catalogue/v4');
+  const save = (data: Catalogue) => cache.put(key, new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${ctx ? STALE : TTL}` } }));
   const hit = await cache.match(key);
-  if (hit) return hit.json();
-  const data = await build(env);
-  const res = new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${TTL}` } });
-  const put = cache.put(key, res);
+  if (hit) {
+    const old = await hit.json() as Catalogue;
+    if (Date.now() - Date.parse(old.generatedAt) < TTL * 1000) return old;
+    if (ctx && !fresh) { ctx.waitUntil(build(env).then(save).catch(() => {})); return old; }   // the visitor never waits for the database
+  }
+  const data = await build(env), put = save(data).catch(() => {});
   ctx ? ctx.waitUntil(put) : await put;
   return data;
 }

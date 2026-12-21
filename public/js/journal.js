@@ -17,7 +17,7 @@ if (tocLinks.length && 'IntersectionObserver' in window) {
   const map = new Map(tocLinks.map(a => [decodeURIComponent(a.hash.slice(1)), a]));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { tocLinks.forEach(a => a.classList.remove('is-on')); map.get(e.target.id)?.classList.add('is-on'); } }), { rootMargin: '-20% 0px -70% 0px' });
   map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
-  if (innerWidth < 1100) document.querySelector('.jr-toc details')?.removeAttribute('open');
+  if (innerWidth >= 1100) document.querySelector('.jr-toc details')?.setAttribute('open', '');
 }
 
 /* copy buttons on wording cards and the share link */

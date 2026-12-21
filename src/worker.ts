@@ -423,7 +423,7 @@ function openingPreloads(templateId: string): string {
 
 /** A removed invitation (6 months after its event): a calm "this celebration has ended" page, 410 Gone. */
 async function endedPage(env: Env, req: Request): Promise<Response> {
-  const page = await withPartials(env, req, await servePage(env, req, '404'));
+  const page = await withPartials(env, req, undefined, await servePage(env, req, '404'));
   const out = new HTMLRewriter()
     .on('title', { element(e) { e.setInnerContent('This celebration has ended · NYOTLY'); } })
     .on('meta[name="robots"]', { element(e) { e.setAttribute('content', 'noindex'); } })
@@ -717,12 +717,12 @@ async function partial(env: Env, origin: string, name: string): Promise<string> 
   if (r.ok) partialCache.set(name, html);
   return html;
 }
-async function withPartials(env: Env, req: Request, res: Response): Promise<Response> {
+async function withPartials(env: Env, req: Request, ctx: ExecutionContext | undefined, res: Response): Promise<Response> {
   if (!(res.headers.get('Content-Type') || '').includes('text/html')) return res;
   // Central product switch: anything marked data-product="<id>" is removed unless that product is active.
   let active: Set<string> | null = null, data = '';
   if (env.SUPABASE_SECRET_KEY) {
-    try { const c = await getCatalogue(env); active = new Set(c.products.filter(p => p.status === 'active').map(p => p.id)); data = JSON.stringify(siteData(c)).replace(/</g, '\\u003c'); } catch { /* fall back below */ }
+    try { const c = await getCatalogue(env, ctx, /^\/(build|manage)\b/.test(new URL(req.url).pathname)); active = new Set(c.products.filter(p => p.status === 'active').map(p => p.id)); data = JSON.stringify(siteData(c)).replace(/</g, '\\u003c'); } catch { /* fall back below */ }
   }
   if (!active) active = new Set(['interactive-website']); // safe default: only the launch product
   const origin = new URL(req.url).origin;
@@ -754,8 +754,8 @@ const dedupeCanonical = (res: Response) => { let seen = false; return new HTMLRe
 
 async function designPage(env: Env, req: Request, ctx: ExecutionContext, id: string): Promise<Response> {
   const d = env.SUPABASE_SECRET_KEY ? liveDesigns(await getCatalogue(env, ctx)).find(x => x.id === id) : null;
-  const page = await withPartials(env, req, await servePage(env, req, 'design'));
-  if (!d) { const nf = await withPartials(env, req, await servePage(env, req, '404')); return new Response(nf.body, { status: 404, headers: nf.headers }); }
+  const page = await withPartials(env, req, ctx, await servePage(env, req, 'design'));
+  if (!d) { const nf = await withPartials(env, req, ctx, await servePage(env, req, '404')); return new Response(nf.body, { status: 404, headers: nf.headers }); }
   const cat = await getCatalogue(env, ctx), all = liveDesigns(cat), same = all.filter(x => x.category === d.category), at = same.findIndex(x => x.id === d.id);
   const more = [...same.slice(at + 1), ...same.slice(0, at)].slice(0, 4);   // the next ones round, so every design is linked from others
   const names = new Map(cat.occasions.map(o => [o.slug, o.name])), suits = (cat.templateOccasions[d.id] || []).map(o => names.get(o)).filter((x): x is string => !!x);
@@ -771,8 +771,8 @@ async function designPage(env: Env, req: Request, ctx: ExecutionContext, id: str
 /* /guides and /guides/<slug> — approved articles (src/guides.ts), server-rendered for search and AI tools */
 async function guidesPage(env: Env, req: Request, slug: string | null, ctx: ExecutionContext): Promise<Response> {
   const g = slug ? guideBySlug(slug) : null;
-  if (slug && !g) { const nf = await withPartials(env, req, await servePage(env, req, '404')); return new Response(nf.body, { status: 404, headers: nf.headers }); }
-  const page = await withPartials(env, req, await servePage(env, req, 'guide'));
+  if (slug && !g) { const nf = await withPartials(env, req, ctx, await servePage(env, req, '404')); return new Response(nf.body, { status: 404, headers: nf.headers }); }
+  const page = await withPartials(env, req, ctx, await servePage(env, req, 'guide'));
   const m = g ? { title: g.title, description: g.description, canonical: guideUrl(g), image: `${SITE}/img/about/about-og.jpg` }
     : { title: 'Invitation Guides: Wording, Planning & Sharing · NYOTLY', description: 'Practical guides for Indian invitations: wedding invitation checklists, Griha Pravesh, birthday and puja wording in English and Hindi, and sharing on WhatsApp.', canonical: `${SITE}/guides`, image: `${SITE}/img/about/about-og.jpg` };
   const crumbs: [string, string][] = g ? [['Home', '/'], ['Guides', '/guides'], [g.h1, `/guides/${g.slug}`]] : [['Home', '/'], ['Guides', '/guides']];
@@ -808,9 +808,9 @@ async function journalPage(env: Env, req: Request, ctx: ExecutionContext, lang: 
     const p = j.posts.find(x => x.lang === lang && x.slug === rest[0].toLowerCase());
     if (p) out = articlePage(j, p, env.SUPABASE_SECRET_KEY ? liveDesigns(await getCatalogue(env, ctx)) : []);
   }
-  if (!out) { const nf = await withPartials(env, req, await servePage(env, req, '404')); return new Response(nf.body, { status: 404, headers: nf.headers }); }
+  if (!out) { const nf = await withPartials(env, req, ctx, await servePage(env, req, '404')); return new Response(nf.body, { status: 404, headers: nf.headers }); }
   const o = out;
-  const page = await withPartials(env, req, await servePage(env, req, 'journal'));
+  const page = await withPartials(env, req, ctx, await servePage(env, req, 'journal'));
   const res = dedupeCanonical(metaRewriter(o)
     .on('#journal', { element(e) { e.setInnerContent(o.html, { html: true }); } })
     .on('meta[property="og:type"]', { element(e) { if (o.head?.includes('og:type')) e.remove(); } })
@@ -823,7 +823,7 @@ async function journalPage(env: Env, req: Request, ctx: ExecutionContext, lang: 
 
 async function invitationsPage(env: Env, req: Request, ctx: ExecutionContext): Promise<Response> {
   const ds = liveDesigns(await getCatalogue(env, ctx));
-  const page = await withPartials(env, req, await env.ASSETS.fetch(new Request(new URL('/invitations', req.url).toString(), { headers: req.headers })));
+  const page = await withPartials(env, req, ctx, await env.ASSETS.fetch(new Request(new URL('/invitations', req.url).toString(), { headers: req.headers })));
   const m = { title: `${ds.length} Digital Invitation Designs for Indian Celebrations · NYOTLY`, description: `Browse ${ds.length} interactive invitation designs for weddings, birthdays, Griha Pravesh, pujas and baby celebrations. Preview any design free; from ₹499.`, canonical: `${SITE}/invitations` };
   const out = dedupeCanonical(metaRewriter(m)
     .on('#grid', { element(e) { e.setInnerContent(ds.map((d, i) => cardHTML(d, i)).join(''), { html: true }); } })
@@ -841,8 +841,11 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
   const route = resolve(cat, parts.map(p => p.toLowerCase()));
   const meta = seo(cat, route);
   if (route.kind === 'index') Object.assign(meta, { title: 'Digital Invitations for Every Indian Occasion · NYOTLY', description: 'Online invitations for weddings, birthdays, Griha Pravesh, pujas, baby celebrations, Christmas and New Year’s Eve. Pick your occasion and preview any design free.' });
-  const page = await withPartials(env, req, await servePage(env, req, 'occasions'));
+  const page = await withPartials(env, req, ctx, await servePage(env, req, 'occasions'));
   const payload = JSON.stringify(cat).replace(/</g, '\\u003c');
+  const heroLine = route.kind === 'index' ? 'Find the perfect invitation for every special moment — from Indian traditions to celebrations around the world.' : route.kind === 'category' ? route.cat.description
+    : route.kind === 'occasion' ? route.occ.description || `Create a beautiful digital ${route.occ.name} invitation — personalise it, share one link and collect RSVPs.`
+    : route.kind === 'tradition' ? route.trad.description || `Digital invitations for ${route.trad.name} weddings — every function, beautifully presented.` : '';
   const out = new HTMLRewriter()
     .on('title', { element(e) { e.setInnerContent(meta.title); } })
     .on('meta[name="description"]', { element(e) { e.setAttribute('content', meta.description); } })
@@ -851,6 +854,7 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
     .on('link[rel="canonical"]', { element(e) { e.setAttribute('href', meta.canonical); } })
     .on('meta[property="og:url"]', { element(e) { e.setAttribute('content', meta.canonical); } })
     .on('h1#occ-h1', { element(e) { e.setInnerContent(meta.h1); } })
+    .on('p#occ-sub', { element(e) { if (heroLine) e.setInnerContent(heroLine); } })   // the same words the page script writes, so nothing moves
     .on('main#main', { element(e) { e.before(`<script type="application/json" id="catalogue-data">${payload}</script>`, { html: true }); } })
     .transform(page);
   // Landing content only where there is something real to show: a top category with live designs.
@@ -875,6 +879,8 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
       .on('meta[property="og:image"]', { element(e) { e.setAttribute('content', `${SITE}/img/og/${mine[0].id}.jpg`); } })
       .on('h1#occ-h1', { element(e) { e.setInnerContent(content.h1); } })
       .on('body', { element(e) { e.setAttribute('data-occ', top!); } })
+      .on('h1#occ-h1', { element(e) { if (top === 'wedding') e.before('<p class="wd-eyebrow"><span lang="hi">शुभ विवाह</span> · Shubh Vivah</p>', { html: true }); } })
+      .on('p#occ-sub', { element(e) { if (top === 'wedding') e.after(`<div class="wd-ctas"><a class="btn wd-btn-gold" href="#wd-designs">See the designs</a><a class="btn wd-btn-ghost" href="${mine[0].previewUrl}">Open a live demo</a></div>`, { html: true }); } })
       .on('section#occ-app', { element(e) {
         e.setInnerContent(`<section class="occ-block"><h2 class="occ-h2">Invitation designs</h2><div class="lb-grid occ-ssr">${mine.map((d, i) => cardHTML(d, i)).join('')}</div></section>`, { html: true });
         e.after(`<section class="wrap occ-seo prose">${content.body}<p class="occ-seo-links">See also: <a href="/invitations">all designs</a> · <a href="/pricing">pricing</a> · <a href="/help">how it works &amp; FAQs</a></p></section>`, { html: true }); } })
@@ -951,8 +957,8 @@ export default {
         return withHeaders(new Response(txt, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' } }));
       }
       // /create/<occasion> is the same Studio page (the script reads the path); kept out of search, /create itself is indexable
-      if (parts[0] === 'create' && parts.length === 2 && /^[a-z-]{2,30}$/.test(parts[1])) return withHeaders(await withPartials(env, req, await servePage(env, req, 'create')), { 'X-Robots-Tag': 'noindex, follow' });
-      if (['build', 'manage', 'hub', 'my-invites'].includes(parts[0] || '') && parts.length === 1) return withHeaders(await withPartials(env, req, await env.ASSETS.fetch(req)), { 'X-Robots-Tag': 'noindex, nofollow', ...(parts[0] === 'build' || parts[0] === 'manage' ? PAYABLE : {}) });
+      if (parts[0] === 'create' && parts.length === 2 && /^[a-z-]{2,30}$/.test(parts[1])) return withHeaders(await withPartials(env, req, ctx, await servePage(env, req, 'create')), { 'X-Robots-Tag': 'noindex, follow' });
+      if (['build', 'manage', 'hub', 'my-invites'].includes(parts[0] || '') && parts.length === 1) return withHeaders(await withPartials(env, req, ctx, await env.ASSETS.fetch(req)), { 'X-Robots-Tag': 'noindex, nofollow', ...(parts[0] === 'build' || parts[0] === 'manage' ? PAYABLE : {}) });
       if (parts[0] === 'partials') return err(404, 'Not found');
       // template addresses that are not pages of their own
       if (parts.length === 1 && ({ design: 1, journal: 1, guide: 1 } as Record<string, number>)[parts[0]]) return Response.redirect(new URL(({ design: '/invitations', journal: '/blog', guide: '/guides' } as Record<string, string>)[parts[0]], req.url).toString(), 301);
@@ -974,9 +980,9 @@ export default {
     }
     const res = await env.ASSETS.fetch(req);
     if (res.status === 404 && req.method === 'GET' && !/\.[a-z0-9]{2,5}$/i.test(url.pathname)) {   // a helpful page, still status 404
-      const page = await withPartials(env, req, await servePage(env, req, '404'));
+      const page = await withPartials(env, req, ctx, await servePage(env, req, '404'));
       return new Response(page.body, { status: 404, headers: page.headers });
     }
-    return withPartials(env, req, res);
+    return withPartials(env, req, ctx, res);
   }
 } satisfies ExportedHandler<Env>;

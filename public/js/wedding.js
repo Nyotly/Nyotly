@@ -28,6 +28,7 @@ export function weddingHero(firstDesign) {
     g.innerHTML = Array.from({ length: n }, (_, i) => { const p = path.getPointAtLength((i + .5) / n * L); return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" style="--i:${i}"/>`; }).join('');
   } catch {}
   const h1 = hero.querySelector('h1');
+  if (hero.querySelector('.wd-ctas')) return;   // already drawn by the server
   h1?.before(h('p', { class: 'wd-eyebrow' }, h('span', { lang: 'hi', text: 'शुभ विवाह' }), ' · Shubh Vivah'));
   const sub = hero.querySelector('#occ-sub');
   sub?.after(h('div', { class: 'wd-ctas' },
