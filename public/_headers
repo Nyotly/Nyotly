@@ -29,5 +29,11 @@
 /library/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-/*.webp
+/logo-t.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/logo-t-480.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/seal.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
