@@ -351,4 +351,12 @@ body += ('<g transform="rotate(-6 470 620)"><rect x="330" y="430" width="300" he
          + nest(read(P + 'photo.svg'), 347, 447, 266, 266)
          + '<path d="M392 750 q28 -16 56 0 t56 0 t56 0" stroke="#2B2B3A" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/></g>')
 open(os.path.join(out, 'tasveer-birthday.svg'), 'w').write(wrap(defs, body))
+# ── Dehleez (housewarming): the front door open, the diyas lit and the guests' shoes outside ──
+P = 'dehleez-housewarming-001/assets/'
+defs = ''
+body = nest(read(P + 'scene.svg'), 0, -200, 800, 1200) + nest(read(P + 'interior.svg'), 0, -200, 800, 1200)
+body += '<g transform="translate(248 0) scale(.35 1) translate(-248 0)">' + nest(read(P + 'door.svg'), 0, -200, 800, 1200) + '</g>'
+for L_ in ['toran.svg', 'spill.svg', 'flames.svg'] + [f'shoes{n}.svg' for n in range(1, 7)]:
+    body += nest(read(P + L_), 0, -200, 800, 1200)
+open(os.path.join(out, 'dehleez-housewarming.svg'), 'w').write(wrap(defs, body))
 print('ok')
