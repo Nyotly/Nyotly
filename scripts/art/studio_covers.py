@@ -291,4 +291,25 @@ body = ('<g transform="translate(400 500) scale(2) translate(-200 -330)">'
         + prints + nest(read(P + 'urli.svg'), 100, 474, 200, 90) + '</g>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'thapa-haldi.svg'), 'w').write(wrap(defs, body))
+# ── Inaam (birthday): the claw machine lit up in a violet arcade, capsules on the floor ──
+P = 'inaam-birthday-001/assets/'
+defs = ('<radialGradient id="iabg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#8A72F6"/><stop offset=".55" stop-color="#4B37B4"/><stop offset="1" stop-color="#22185E"/></radialGradient>'
+        '<radialGradient id="iaglow" cx="50%" cy="46%" r="42%"><stop offset="0" stop-color="#FFD6E8" stop-opacity=".55"/><stop offset="1" stop-color="#FFD6E8" stop-opacity="0"/></radialGradient>'
+        '<linearGradient id="iafl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2A8A"/><stop offset="1" stop-color="#1C1450"/></linearGradient>')
+import random as _r; _r.seed(21)
+dots = ''.join(f'<circle cx="{_r.randint(0, W)}" cy="{_r.randint(0, 760)}" r="{_r.choice([1.5, 2, 2.6])}" fill="#FFF3C4" opacity="{_r.choice([.35, .5, .7])}"/>' for _ in range(46))
+caps = ''   # candy capsules spilled on the floor, two of them the gold prize
+for (cx, cy, s, rot, col) in [(90, 930, 92, -18, 'gold'), (200, 962, 70, 22, '#FF5D8F'), (648, 940, 92, 14, '#3CC8B4'), (742, 902, 64, -26, '#6B4CE6'), (548, 980, 58, 40, 'gold'), (300, 990, 50, -8, '#FFC93C')]:
+    if col == 'gold':
+        caps += f'<g transform="rotate({rot} {cx} {cy})">' + nest(read(P + 'capsule.svg'), cx - s / 2, cy - s / 2, s, s) + '</g>'
+    else:
+        r = s * .455
+        caps += (f'<g transform="rotate({rot} {cx} {cy})"><circle cx="{cx}" cy="{cy}" r="{r:.1f}" fill="#F4F1FF"/><path d="M{cx - r:.1f} {cy} A{r:.1f} {r:.1f} 0 0 1 {cx + r:.1f} {cy}Z" fill="{col}"/>'
+                 f'<path d="M{cx - r:.1f} {cy} H{cx + r:.1f}" stroke="#2A1E4A" stroke-opacity=".2" stroke-width="1.4"/><ellipse cx="{cx - r * .42:.1f}" cy="{cy - r * .52:.1f}" rx="{r * .2:.1f}" ry="{r * .12:.1f}" fill="#fff" opacity=".55"/></g>')
+body = (f'<rect width="{W}" height="{H}" fill="url(#iabg)"/>{dots}<rect width="{W}" height="{H}" fill="url(#iaglow)"/>'
+        + f'<path d="M0 860 Q400 820 800 860 L800 1000 L0 1000Z" fill="url(#iafl)"/>'
+        + nest(read(P + 'band.svg'), 0, 34, 400, 50) + nest(read(P + 'band.svg'), 400, 34, 400, 50)
+        + f'<ellipse cx="400" cy="866" rx="262" ry="20" fill="#120C38" opacity=".55"/>'
+        + nest(read(P + 'machine.svg'), 150, 118, 500, 750) + caps)
+open(os.path.join(out, 'inaam-birthday.svg'), 'w').write(wrap(defs, body))
 print('ok')
