@@ -31,6 +31,12 @@ import sideA from './side-a-birthday-001/config.js';      // design studio batch
 import barkat from './barkat-housewarming-001/config.js';  // design studio batch 8
 import akshar from './akshar-baby-001/config.js';         // design studio batch 9
 import hatheli from './hatheli-wedding-001/config.js';    // design studio batch 10
+import purna from './purna-kalash-puja-001/config.js';   // design studio batch 11
+import patang from './patang-birthday-001/config.js';     // design studio batch 12
+import gathbandhan from './gathbandhan-wedding-001/config.js';    // design studio batch 12
+import khidki from './khidki-housewarming-001/config.js';    // design studio batch 13
+import jhoola from './jhoola-baby-001/config.js';    // design studio batch 14
+import deepdaan from './deepdaan-puja-001/config.js';    // design studio batch 15
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -83,7 +89,13 @@ export const templates = {
   [sideA.id]: withEngineFeatures(sideA),
   [barkat.id]: withEngineFeatures(barkat),
   [akshar.id]: withEngineFeatures(akshar),
-  [hatheli.id]: withEngineFeatures(hatheli)
+  [hatheli.id]: withEngineFeatures(hatheli),
+  [purna.id]: withEngineFeatures(purna),
+  [patang.id]: withEngineFeatures(patang),
+  [gathbandhan.id]: withEngineFeatures(gathbandhan),
+  [khidki.id]: withEngineFeatures(khidki),
+  [jhoola.id]: withEngineFeatures(jhoola),
+  [deepdaan.id]: withEngineFeatures(deepdaan)
 };
 
 export function getTemplate(id) {

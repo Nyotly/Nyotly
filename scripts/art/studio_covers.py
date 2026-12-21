@@ -183,4 +183,102 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
         + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
+# Purna: the finished kalash on its red-draped chowki between two lit diyas, on saffron silk, mango leaves strung across the top
+P = 'purna-kalash-puja-001/assets/'
+defs = vign('#3C1200', .8) + tile_pattern('pc', read(P + 'cloth.svg'), 80) + \
+       '<radialGradient id="pglow" cx="50%" cy="52%" r="46%"><stop offset="0" stop-color="#FFC45A" stop-opacity=".38"/><stop offset="1" stop-color="#FFC45A" stop-opacity="0"/></radialGradient>'
+body = (f'<rect width="{W}" height="{H}" fill="#C9780E"/><rect width="{W}" height="{H}" fill="url(#pc)"/><rect width="{W}" height="{H}" fill="url(#pglow)"/>'
+        + nest(read(P + 'chowki.svg'), 20, 700, 760, 228)
+        + nest(read(P + 'kalash-whole.svg'), 190, 186, 420, 588)
+        + nest(read(P + 'diya.svg'), 40, 610, 170, 156) + f'<g transform="translate({W} 0) scale(-1 1)">' + nest(read(P + 'diya.svg'), 40, 610, 170, 156) + '</g>'
+        + nest(read(P + 'flame.svg'), 152, 566, 80, 107) + nest(read(P + 'flame.svg'), W - 237, 566, 80, 107)
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>'
+        + ''.join(nest(read(P + 'band.svg'), x, 0, 240, 36) for x in range(0, W, 240)))
+open(os.path.join(out, 'purna-kalash.svg'), 'w').write(wrap(defs, body))
+# Patang: a kite high over the rooftops on a clear afternoon, a tail of paper flags, two friends' kites, the terrace below
+P = 'patang-birthday-001/assets/'
+defs = ('<linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5CB6E8"/><stop offset=".45" stop-color="#A9DDF4"/>'
+        '<stop offset=".7" stop-color="#E4F3F6"/><stop offset=".86" stop-color="#FFE6C2"/><stop offset="1" stop-color="#F6D2A4"/></linearGradient>'
+        '<radialGradient id="psun" cx="78%" cy="12%" r="30%"><stop offset="0" stop-color="#FFF6D6" stop-opacity=".95"/><stop offset=".2" stop-color="#FFECB4" stop-opacity=".5"/><stop offset="1" stop-color="#FFECB4" stop-opacity="0"/></radialGradient>')
+flag_cols = ['#E8457A', '#F2B705', '#3E8FD8', '#5BB36A', '#F07A2A', '#9A5BD6']
+tx, ty = 418, 452
+tail = f'M{tx} {ty}'; flags = ''
+for i in range(6):
+    fx = tx - (i + 1) * 9 + 6 * __import__('math').sin(i * .8); fy = ty + (i + 1) * 40
+    tail += f' L{fx:.1f} {fy:.1f}'
+    flags += f'<path d="M{fx - 18:.1f} {fy:.1f} L{fx + 18:.1f} {fy:.1f} L{fx:.1f} {fy + 37:.1f} Z" fill="{flag_cols[i]}"/>'
+body = (f'<rect width="{W}" height="{H}" fill="url(#psky)"/><rect width="{W}" height="{H}" fill="url(#psun)"/>'
+        + nest(read(P + 'cloud.svg'), -40, 250, 330, 121) + nest(read(P + 'cloud.svg'), 470, 120, 280, 103)
+        + nest(read(P + 'skyline.svg'), -200, 640, 1200, 360)
+        + f'<path d="M150 214 Q90 600 -20 1010" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/><path d="M676 170 Q740 560 820 1010" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>'
+        + nest(read(P + 'kite-green.svg'), 110, 120, 80, 96) + nest(read(P + 'kite-blue.svg'), 646, 100, 60, 72)
+        + f'<path d="{tail}" fill="none" stroke="#5A3A1A" stroke-width="1.6" opacity=".7"/>{flags}'
+        + f'<path d="M418 452 Q520 900 560 905" fill="none" stroke="#E8457A" stroke-width="2.2"/>'
+        + f'<g transform="rotate(8 410 340)">' + nest(read(P + 'kite.svg'), 310, 220, 200, 240) + '</g>'
+        + nest(read(P + 'parapet.svg'), -40, 820, 880, 319) + nest(read(P + 'charkhi.svg'), 470, 840, 200, 150))
+open(os.path.join(out, 'patang-birthday.svg'), 'w').write(wrap(defs, body))
+# Gathbandhan: the bride's chunri and the groom's patka tied in the knot on maroon silk, a gold medallion hanging below
+P = 'gathbandhan-wedding-001/assets/'
+defs = tile_pattern('gj', read(P + 'jaal.svg'), 120) + vign('#140004', .8) + \
+       '<radialGradient id="gglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE296" stop-opacity=".5"/><stop offset="1" stop-color="#FFE296" stop-opacity="0"/></radialGradient>' + \
+       '<radialGradient id="gdisc" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".45" stop-color="#E2B04A"/><stop offset="1" stop-color="#8A5A14"/></radialGradient>'
+body = (f'<rect width="{W}" height="{H}" fill="url(#gj)"/><circle cx="400" cy="430" r="300" fill="url(#gglow)"/>'
+        '<g transform="translate(0 -50) scale(2)">'
+        + f'<g transform="rotate(-40 200 240)">' + nest(read(P + 'chunri.svg'), -320, 184.3, 520, 111.4) + '</g>'
+        + f'<g transform="rotate(40 200 240)">' + nest(read(P + 'patka.svg'), 200, 184.3, 520, 111.4) + '</g>'
+        + '<line x1="200" y1="300" x2="200" y2="362" stroke="#C21A34" stroke-width="2"/>'
+          '<circle cx="200" cy="404" r="46" fill="url(#gdisc)"/><circle cx="200" cy="404" r="27" fill="#8E0A1E"/>'
+          '<path d="M200 418 C186 408 182 398 189 392 C194 388 199 391 200 395 C201 391 206 388 211 392 C218 398 214 408 200 418Z" fill="#FFE9A8"/>'
+        + nest(read(P + 'knot.svg'), 100, 148.5, 200, 183) + '</g>'
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
+open(os.path.join(out, 'gathbandhan-wedding.svg'), 'w').write(wrap(defs, body))
+# Khidki: the tower at dusk with the lights on, the family's window glowing with its toran, the city and the trees below
+P = 'khidki-housewarming-001/assets/'
+LIT = 'aacbb.c.aabbb.a.a.aacabacbca.b.b.bcba.a'   # the same pattern as the opening
+defs = vign('#070B22', .7) + \
+       '<radialGradient id="ka" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#FFE2A4"/><stop offset="1" stop-color="#F6AE52"/></radialGradient>' + \
+       '<radialGradient id="kb" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#FFF1CC"/><stop offset="1" stop-color="#FFD27E"/></radialGradient>' + \
+       '<linearGradient id="kc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7EE"/><stop offset="1" stop-color="#DCE6DC"/></linearGradient>' + \
+       '<radialGradient id="kh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFC86E" stop-opacity=".8"/><stop offset="1" stop-color="#FFC86E" stop-opacity="0"/></radialGradient>'
+wins, k = '', 0
+for r in range(10):
+    for c in range(4):
+        if (c, r) == (2, 5): continue
+        t = LIT[k]; k += 1
+        if t in 'abc':
+            x, y = 101 + 54*c, 136 + 40*r
+            wins += f'<rect x="{x}" y="{y}" width="36" height="22" fill="url(#k{t})" opacity=".95"/><path d="M{x + 18} {y} V{y + 22} M{x} {y + 7} H{x + 36}" stroke="#3A3560" stroke-width="1.4"/>'
+mine = ('<ellipse cx="227" cy="347" rx="56" ry="48" fill="url(#kh)"/>' + nest(read(P + 'home.svg'), 209, 336, 36, 22)
+        + nest(read(P + 'toran.svg'), 197, 330, 60, 18) + nest(read(P + 'diya.svg'), 215, 352, 12, 11))
+body = ('<g transform="translate(400 500) scale(2) translate(-200 -310)">'
+        + nest(read(P + 'sky.svg'), 0, 0, 400, 600) + nest(read(P + 'city.svg'), 0, 300, 400, 300)
+        + nest(read(P + 'tower.svg'), 80, 80, 240, 480) + wins + mine + nest(read(P + 'trees.svg'), 0, 470, 400, 130) + '</g>'
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
+open(os.path.join(out, 'khidki-housewarming.svg'), 'w').write(wrap(defs, body))
+# Jhoola: the courtyard with the swing dressed in flowers, the swag across the top, petals on the floor
+P = 'jhoola-baby-001/assets/'
+defs = vign('#5A2034', .45)
+defs += '<linearGradient id="jw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1B9A8"/><stop offset="1" stop-color="#E59B8E"/></linearGradient>'
+body = (f'<rect width="{W}" height="{H}" fill="url(#jw)"/><rect y="882" width="{W}" height="{H - 882}" fill="#B9A688"/><rect y="882" width="{W}" height="4" fill="#8E7B62"/>'
+        '<g transform="translate(400 500) scale(1.66) translate(-200 -300)">'
+        + nest(read(P + 'wall.svg'), 0, 0, 400, 600)
+        + nest(read(P + 'swing.svg'), 0, 0, 400, 600)
+        + nest(read(P + 'garland.svg'), 98, 0, 24, 404) + nest(read(P + 'garland.svg'), 278, 0, 24, 404)
+        + nest(read(P + 'swag.svg'), 0, 0, 400, 70)
+        + '<rect x="146" y="381" width="108" height="16" rx="4" fill="#FFF1E6"/><path d="M193 388 C193 384 198 383 200 386.5 C202 383 207 384 207 388 C207 392 203 394 200 396.5 C197 394 193 392 193 388Z" fill="#C2405A"/>'
+        + ''.join(f'<circle cx="{x}" cy="{y}" r="3.4" fill="{c}"/>' for x, y, c in ((150, 548, "#F39A1C"), (246, 552, "#E0567A"), (280, 544, "#F39A1C"), (120, 556, "#E0567A"), (212, 540, "#FFFDF4")))
+        + '</g>' + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
+open(os.path.join(out, 'jhoola-baby.svg'), 'w').write(wrap(defs, body))
+# Deepdaan: the river at dusk, the far ghats on the horizon, seven lit donas floating out from the steps
+P = 'deepdaan-puja-001/assets/'
+defs = vign('#040814', .55)
+BOATS = [(170, 478, 62, -186, .42), (60, 560, 40, -250, .5), (300, 560, -40, -230, .46), (120, 600, -30, -230, .62), (250, 600, 40, -200, .7), (10, 600, 70, -180, .78), (330, 600, -10, -160, .85)]
+boats = ''
+for (x, y, dx, dy, k) in sorted(BOATS, key=lambda b: b[1] + b[3]):
+    boats += (f'<g transform="translate({x + dx + 30} {y + dy + 20}) scale({k}) translate(-30 -20)"><ellipse cx="30" cy="46" rx="4.5" ry="18" fill="#F2A93B" opacity=".38"/>'
+              + nest(read(P + 'boat.svg'), 0, 0, 60, 40) + nest(read(P + 'flame.svg'), 10, -12, 40, 40) + '</g>')
+body = ('<g transform="translate(400 520) scale(2) translate(-200 -330)">'
+        + nest(read(P + 'scene.svg'), 0, 0, 400, 600) + nest(read(P + 'bank.svg'), 0, 196, 400, 70) + nest(read(P + 'steps.svg'), 0, 490, 400, 110) + boats + '</g>'
+        + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
+open(os.path.join(out, 'deepdaan-puja.svg'), 'w').write(wrap(defs, body))
 print('ok')
