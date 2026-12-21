@@ -1,0 +1,61 @@
+/* NYOTLY Invitation Engine — "Deepdaan" opening (openings/deepdaan.js): leaf-cup diyas floated on the river at dusk.
+   Stage units 400 x 600 (see scripts/art/deepdaan_ghat.py); positions are those units as percentages and the drift is in
+   container units (1 stage unit = .25cqw). Only transform and opacity move. A design recolours it with --dd-* on its theme. */
+.env.dd{--dd-ink:#FFF4E2;--dd-accent:#F2B544;--dd-plaque:#FFF7EA;--dd-plaque-ink:#1C2A52;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:radial-gradient(80% 60% at 50% 42%,#26305E,#080E22 80%);transition:opacity .5s ease}
+.env.dd>.dd-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin:6px 0 clamp(6px,1.6vh,14px);padding:9px 24px 8px;z-index:1;
+  background:var(--dd-plaque);border-radius:999px;box-shadow:0 0 0 2px var(--dd-accent),0 12px 20px -12px rgba(0,0,0,.7);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.dd-hi{font-family:"Tiro Devanagari Hindi","Mukta",serif;font-size:clamp(1.1rem,4.6vw,1.4rem);line-height:1.15;color:#B4471E}
+.dd-kick{font:700 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:var(--dd-plaque-ink)}
+
+.env.dd>.dd-stage{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;width:min(88vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;border-radius:18px;
+  box-shadow:0 0 0 1px rgba(255,244,226,.2),0 30px 60px -24px rgba(0,0,0,.8);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.dd-stage>*{position:absolute;display:block}
+.dd-scene{inset:0;width:100%;height:100%}
+.dd-bank{left:0;top:32.667%;width:100%;height:11.667%}
+.dd-steps{left:0;top:81.667%;width:100%;height:18.333%}
+.dd-boat{width:15%;height:6.667%;z-index:1}
+.dd-boat>*{position:absolute;display:block}
+.dd-dona{inset:0;width:100%;height:100%}
+.dd-flame{left:16.667%;top:-30%;width:66.667%;height:100%;opacity:0;transform-origin:50% 65%;transform:scale(.3)}
+.dd-ref{left:30%;top:80%;width:40%;height:170%;border-radius:50%;opacity:0;background:radial-gradient(50% 50% at 50% 20%,rgba(255,196,106,.55),rgba(255,196,106,0))}
+.dd-more{opacity:0}
+.dd-name{left:6%;right:6%;top:18%;z-index:2;text-align:center;opacity:0;transform:translateY(10px);
+  font:400 clamp(1.3rem,6.6cqw,1.9rem)/1.15 var(--display,Georgia,serif);color:#FFE3A6;text-shadow:0 0 18px rgba(255,180,90,.55),0 2px 6px rgba(0,0,0,.5);text-wrap:balance}
+.dd-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:3;border-radius:18px}
+.dd-tap:focus-visible{outline:2px solid var(--dd-accent);outline-offset:4px}
+
+.dd-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(8,14,34,.62);box-shadow:0 0 0 1px rgba(255,244,226,.3);
+  font-family:var(--serif,Georgia,serif);font-size:1.1rem;color:var(--dd-ink);pointer-events:none;transition:opacity .3s ease;z-index:5}
+.dd-pulse{width:8px;height:8px;border-radius:50%;background:var(--dd-accent);animation:ddPulse 2.4s ease-out infinite}
+@keyframes ddPulse{0%{box-shadow:0 0 0 0 rgba(242,181,68,.6)}70%,100%{box-shadow:0 0 0 12px rgba(242,181,68,0)}}
+.dd-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.dd-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(0,0,0,.3);color:var(--dd-ink);border:1px solid rgba(255,244,226,.35)}
+.dd-ctrl:focus-visible{outline:2px solid var(--dd-accent);outline-offset:2px}
+
+/* stages */
+.env.dd[class*="s-"]{cursor:default}
+.env.dd[class*="s-"] :is(.dd-prompt,.dd-ctrls){opacity:0}
+.env.dd.s-lit .dd-first :is(.dd-flame,.dd-ref){opacity:1;transform:none;transition:opacity .35s ease,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.env.dd.s-float .dd-boat{opacity:1;transform:translate(calc(var(--dx) * 1cqw),calc(var(--dy) * 1cqw)) scale(var(--s));
+  transition:transform var(--dur) cubic-bezier(.25,.55,.3,1) var(--d),opacity .4s ease var(--d)}
+.env.dd.s-float .dd-more :is(.dd-flame,.dd-ref){opacity:1;transform:none}
+.env.dd.s-float .dd-flame{animation:ddFlick 1.6s ease-in-out infinite alternate}
+@keyframes ddFlick{from{transform:scale(1) rotate(-2deg)}to{transform:scale(.92,1.06) rotate(2deg)}}
+.env.dd.s-name .dd-name{opacity:1;transform:none;transition:opacity .8s ease,transform 1s ease}
+.env.dd.s-lift>.dd-stage{transform:translateY(-4%) scale(1.06);opacity:0}
+.env.dd.s-lift>.dd-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: every dona afloat and lit, the name shown, no movement */
+.env.dd.s-set .dd-boat{opacity:1;transform:translate(calc(var(--dx) * 1cqw),calc(var(--dy) * 1cqw)) scale(var(--s))}
+.env.dd.s-set :is(.dd-flame,.dd-ref){opacity:1;transform:none}
+.env.dd.s-set .dd-name{opacity:1;transform:none}
+.env.dd.s-fade{opacity:0;transition:opacity .5s ease}
+.env.dd.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .dd-pulse{animation:none}
+  .env.dd :is(.dd-stage,.dd-plaque,.dd-boat,.dd-flame,.dd-ref,.dd-name){transition:none!important;animation:none!important}
+}

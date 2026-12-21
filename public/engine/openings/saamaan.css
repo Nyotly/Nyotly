@@ -1,0 +1,70 @@
+/* NYOTLY Invitation Engine — "Saamaan" opening (openings/saamaan.js): the first moving box opened in a new home.
+   Every layer is a full-stage picture (400 x 600 units, scripts/art/saamaan_boxes.py), so hinge lines are percentages of
+   the stage: box B's top face is y 282..300 (47%..50%), its tape ends at x 264 (66%), the fairy lights start at x 8 (2%).
+   Only transform and opacity move. */
+.env.sm{--sm-ink:#3A2A20;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:linear-gradient(180deg,#F8EEDF,#EAD7BC);transition:opacity .5s ease}
+.env.sm>.sm-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin:6px 0 clamp(6px,1.6vh,14px);padding:9px 22px 8px;z-index:1;
+  background:#F3E3C7;border-radius:6px;box-shadow:0 0 0 1px rgba(168,118,66,.45),0 10px 18px -12px rgba(80,50,20,.6);text-align:center;transform:rotate(-1.2deg);transition:opacity .4s ease,transform .6s ease}
+.env.sm>.sm-plaque::before{content:"";position:absolute;left:50%;top:-7px;width:44px;height:14px;transform:translateX(-50%) rotate(2deg);background:rgba(235,215,174,.92)}
+.sm-hi{font-family:"Tiro Devanagari Hindi","Mukta",serif;font-size:clamp(1rem,4.2vw,1.3rem);line-height:1.15;color:#B8402E}
+.sm-kick{font:700 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.18em;text-transform:uppercase;color:var(--sm-ink)}
+
+.env.sm>.sm-stage{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:18px;width:min(90vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;
+  box-shadow:0 26px 44px -26px rgba(80,50,20,.6);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.sm-stage>*{position:absolute;display:block}
+.sm-l{inset:0;width:100%;height:100%;pointer-events:none}
+.sm-tape{transform-origin:66% 48.5%}
+.sm-lid{transform-origin:50% 50%}
+.sm-flaps{transform-origin:50% 48.5%;transform:scaleY(0)}
+.sm-flap{transform-origin:50% 50%;transform:scaleY(0)}
+.sm-wire{transform-origin:2% 10%;transform:scaleX(0)}
+.sm-glow{opacity:0}
+.sm-rise{left:0;top:0;width:100%;height:50%;overflow:hidden;pointer-events:none}
+.sm-card{position:absolute;left:18%;width:64%;top:30cqw;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:1.4cqw;padding:5cqw 3cqw 4.4cqw;text-align:center;
+  background:#F3E3C7;border-radius:3cqw;box-shadow:0 0 0 .5cqw #C8955A,0 4cqw 6cqw -3cqw rgba(80,50,20,.55);
+  transform-origin:50% 100%;transform:translateY(33cqw) scale(.5)}
+.sm-hole{position:absolute;left:5cqw;top:4.4cqw;width:3.2cqw;height:3.2cqw;border-radius:50%;background:#FBF4EA;box-shadow:inset 0 0 0 .4cqw #A87642}
+.sm-stamp{font:700 2.6cqw/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.22em;text-transform:uppercase;color:#B8402E}
+.sm-names{font:700 calc(8.5cqw * var(--k,1))/1.1 "Kalam",var(--display,cursive);color:var(--sm-ink);white-space:nowrap}
+.sm-line{font:500 3.6cqw/1.2 var(--display,Georgia,serif);color:#7A5230}
+.sm-line:empty{display:none}
+.sm-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;border-radius:18px}
+.sm-tap:focus-visible{outline:2px solid #B8402E;outline-offset:4px}
+
+.sm-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(58,42,32,.72);
+  font-family:var(--display,Georgia,serif);font-size:1.08rem;color:#FBF4EA;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.sm-pulse{width:8px;height:8px;border-radius:50%;background:#F0BE55;animation:smPulse 2.4s ease-out infinite}
+@keyframes smPulse{0%{box-shadow:0 0 0 0 rgba(240,190,85,.6)}70%,100%{box-shadow:0 0 0 12px rgba(240,190,85,0)}}
+.sm-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
+.sm-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(251,244,234,.85);color:var(--sm-ink);border:1px solid rgba(58,42,32,.3)}
+.sm-ctrl:focus-visible{outline:2px solid #B8402E;outline-offset:2px}
+
+/* stages */
+.env.sm[class*="s-"]{cursor:default}
+.env.sm[class*="s-"] :is(.sm-prompt,.sm-ctrls){opacity:0}
+.env.sm.s-peel .sm-tape{transform:scaleX(0);opacity:0;transition:transform .45s cubic-bezier(.5,0,.6,1),opacity .2s ease .32s}
+.env.sm.s-open .sm-lid{transform:scaleY(0);transition:transform .22s cubic-bezier(.5,0,.9,.6)}
+.env.sm.s-open .sm-flaps{transform:none;transition:transform .5s cubic-bezier(.2,1.6,.4,1) .12s}
+.env.sm.s-open .sm-flap{transform:none;transition:transform .42s cubic-bezier(.3,1.4,.5,1) .18s}
+.env.sm.s-rise .sm-card{transform:none;transition:transform 1s cubic-bezier(.25,1.25,.4,1)}
+.env.sm.s-cat .sm-cat{transform:translateY(-9.667%);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.env.sm.s-lights .sm-wire{transform:none;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.env.sm.s-glow .sm-glow{opacity:1;transition:opacity .5s ease;animation:smTwinkle 1.8s ease-in-out .6s infinite alternate}
+@keyframes smTwinkle{to{opacity:.72}}
+.env.sm.s-lift>.sm-stage{transform:translateY(-4%) scale(1.05);opacity:0}
+.env.sm.s-lift>.sm-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: shown open, with the label and the lights on */
+.env.sm.s-set :is(.sm-tape,.sm-lid){opacity:0}
+.env.sm.s-set :is(.sm-flaps,.sm-flap,.sm-wire,.sm-card){transform:none}
+.env.sm.s-set .sm-cat{transform:translateY(-9.667%)}
+.env.sm.s-set .sm-glow{opacity:1}
+.env.sm.s-fade{opacity:0;transition:opacity .5s ease}
+.env.sm.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .sm-pulse{animation:none}
+  .env.sm :is(.sm-stage,.sm-plaque,.sm-l,.sm-card){transition:none!important;animation:none!important}
+}

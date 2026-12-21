@@ -31,6 +31,22 @@ import sideA from './side-a-birthday-001/config.js';      // design studio batch
 import barkat from './barkat-housewarming-001/config.js';  // design studio batch 8
 import akshar from './akshar-baby-001/config.js';         // design studio batch 9
 import hatheli from './hatheli-wedding-001/config.js';    // design studio batch 10
+import purna from './purna-kalash-puja-001/config.js';   // design studio batch 11
+import patang from './patang-birthday-001/config.js';     // design studio batch 12
+import gathbandhan from './gathbandhan-wedding-001/config.js';    // design studio batch 12
+import khidki from './khidki-housewarming-001/config.js';    // design studio batch 13
+import jhoola from './jhoola-baby-001/config.js';    // design studio batch 14
+import deepdaan from './deepdaan-puja-001/config.js';    // design studio batch 15
+import thapa from './thapa-haldi-wedding-001/config.js';    // design studio batch 16
+import inaam from './inaam-birthday-001/config.js';       // design studio, 21 Dec
+import saamaan from './saamaan-housewarming-001/config.js';  // design studio, 21 Dec
+import khilona from './khilona-baby-001/config.js';        // design studio, 21 Dec
+import havan from './havan-puja-001/config.js';            // design studio, 21 Dec
+import mandap from './mandap-wedding-001/config.js';       // design studio, 21 Dec
+import tasveer from './tasveer-birthday-001/config.js';    // design studio, 21 Dec
+import dehleez from './dehleez-housewarming-001/config.js'; // design studio, 21 Dec
+import { config as bulbule } from './bulbule-baby-001/config.js';
+import { config as tulsi } from './tulsi-puja-001/config.js';
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -83,7 +99,23 @@ export const templates = {
   [sideA.id]: withEngineFeatures(sideA),
   [barkat.id]: withEngineFeatures(barkat),
   [akshar.id]: withEngineFeatures(akshar),
-  [hatheli.id]: withEngineFeatures(hatheli)
+  [hatheli.id]: withEngineFeatures(hatheli),
+  [purna.id]: withEngineFeatures(purna),
+  [patang.id]: withEngineFeatures(patang),
+  [gathbandhan.id]: withEngineFeatures(gathbandhan),
+  [khidki.id]: withEngineFeatures(khidki),
+  [jhoola.id]: withEngineFeatures(jhoola),
+  [deepdaan.id]: withEngineFeatures(deepdaan),
+  [thapa.id]: withEngineFeatures(thapa),
+  [inaam.id]: withEngineFeatures(inaam),
+  [saamaan.id]: withEngineFeatures(saamaan),
+  [khilona.id]: withEngineFeatures(khilona),
+  [havan.id]: withEngineFeatures(havan),
+  [mandap.id]: withEngineFeatures(mandap),
+  [tasveer.id]: withEngineFeatures(tasveer),
+  [dehleez.id]: withEngineFeatures(dehleez),
+  [bulbule.id]: withEngineFeatures(bulbule),
+  [tulsi.id]: withEngineFeatures(tulsi)
 };
 
 export function getTemplate(id) {

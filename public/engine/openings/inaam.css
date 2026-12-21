@@ -1,0 +1,77 @@
+/* NYOTLY Invitation Engine — "Inaam" opening (openings/inaam.js): a toy claw machine wins the birthday prize. Stage units
+   400 x 600, glass 320 x 308 at (40, 96) (see scripts/art/inaam_claw.py). Positions are those units as percentages; the
+   claw and the capsule move by percentages of their own size. Only transform and opacity move. */
+.env.ia{--ia-ink:#FFF7F0;--ia-accent:#FFC93C;--ia-plaque:#FFF9F2;--ia-plaque-ink:#6B4CE6;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:radial-gradient(80% 60% at 50% 42%,#7C64F0,#2A1E6A 85%);transition:opacity .5s ease}
+.env.ia>.ia-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin:6px 0 clamp(6px,1.6vh,14px);padding:9px 24px 8px;z-index:1;
+  background:var(--ia-plaque);border-radius:999px;box-shadow:0 0 0 2px #FF5D8F,0 12px 20px -12px rgba(20,10,60,.6);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.ia-hi{font-family:"Tiro Devanagari Hindi","Mukta",serif;font-size:clamp(1.05rem,4.4vw,1.35rem);line-height:1.15;color:#FF5D8F}
+.ia-kick{font:800 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.18em;text-transform:uppercase;color:var(--ia-plaque-ink)}
+
+.env.ia>.ia-stage{position:relative;isolation:isolate;container-type:inline-size;width:min(88vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;
+  transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.ia-stage>*{position:absolute;display:block}
+.ia-front{inset:0;width:100%;height:100%;filter:drop-shadow(0 24px 30px rgba(10,6,40,.55));pointer-events:none}
+.ia-win{left:10%;top:16%;width:80%;height:51.333%;overflow:hidden}
+.ia-win>*{position:absolute;display:block}
+.ia-back,.ia-glass{inset:0;width:100%;height:100%}
+.ia-pile{left:0;top:66.234%;width:100%;height:33.766%}
+.ia-cap{left:43.125%;top:66.234%;width:13.75%;height:14.286%}
+.ia-claw{left:40.625%;top:2.597%;width:18.75%;height:23.377%}
+.ia-claw>*{position:absolute;display:block}
+.ia-cable{left:45%;bottom:100%;width:10%;height:583.33%}
+.ia-head{left:0;top:0;width:100%;height:55.556%}
+.ia-prong{top:44.444%;width:26.667%;height:55.556%;transform-origin:50% 5%}
+.ia-pl{left:20%;transform:rotate(30deg)}
+.ia-pr{left:53.333%;transform:scaleX(-1) rotate(30deg)}
+.ia-prize{left:15%;right:15%;top:34%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 14px 18px;text-align:center;
+  border-radius:22px;background:#FFF9F2;box-shadow:0 0 0 4px #FFC93C,0 0 0 8px #FF5D8F,0 24px 40px -12px rgba(20,10,60,.7);
+  opacity:0;transform:translateY(42cqw) scale(.12)}
+.ia-kick2{font:800 clamp(.6rem,2.8cqw,.74rem)/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:#3CC8B4}
+.ia-name{font:400 calc(13cqw * var(--k,1))/1 var(--display,"Fredoka",sans-serif);color:#6B4CE6;white-space:nowrap}
+.ia-line{font:700 clamp(.8rem,4cqw,1.05rem)/1.2 var(--ui-font,system-ui,sans-serif);color:#FF5D8F}
+.ia-line:empty{display:none}
+.ia-confetti{inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.ia-confetti i{position:absolute;left:calc(3% + var(--i) * 4.3%);top:-3%;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0}
+.ia-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;border-radius:24px}
+.ia-tap:focus-visible{outline:2px solid #FFC93C;outline-offset:4px}
+
+.ia-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(20,12,60,.6);box-shadow:0 0 0 1px rgba(255,247,240,.35);
+  font-family:var(--serif,Georgia,serif);font-size:1.1rem;color:var(--ia-ink);pointer-events:none;transition:opacity .3s ease;z-index:6}
+.ia-pulse{width:8px;height:8px;border-radius:50%;background:#FFC93C;animation:iaPulse 2.4s ease-out infinite}
+@keyframes iaPulse{0%{box-shadow:0 0 0 0 rgba(255,201,60,.6)}70%,100%{box-shadow:0 0 0 12px rgba(255,201,60,0)}}
+.ia-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
+.ia-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:700 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(20,12,60,.4);color:var(--ia-ink);border:1px solid rgba(255,247,240,.4)}
+.ia-ctrl:focus-visible{outline:2px solid #FFC93C;outline-offset:2px}
+
+/* stages (claw: 1 unit down = 1.389% of its height; capsule: 2.273% of its size) */
+.env.ia[class*="s-"]{cursor:default}
+.env.ia[class*="s-"] :is(.ia-prompt,.ia-ctrls){opacity:0}
+.env.ia.s-down .ia-claw{transform:translateY(236.1%);transition:transform .95s cubic-bezier(.45,.05,.55,.95)}
+.env.ia.s-grab .ia-pl{transform:rotate(10deg);transition:transform .25s ease}
+.env.ia.s-grab .ia-pr{transform:scaleX(-1) rotate(10deg);transition:transform .25s ease}
+.env.ia.s-up .ia-claw{transform:translateY(0);transition:transform .9s cubic-bezier(.45,.05,.55,.95)}
+.env.ia.s-up .ia-cap{transform:translateY(-386.4%);transition:transform .9s cubic-bezier(.45,.05,.55,.95)}
+.env.ia.s-across .ia-claw{transform:translateX(195%);transition:transform .8s cubic-bezier(.45,.05,.55,.95)}
+.env.ia.s-across .ia-cap{transform:translate(265.9%,-386.4%);transition:transform .8s cubic-bezier(.45,.05,.55,.95)}
+.env.ia.s-drop :is(.ia-pl){transform:rotate(30deg)}
+.env.ia.s-drop .ia-pr{transform:scaleX(-1) rotate(30deg)}
+.env.ia.s-drop .ia-cap{transform:translate(265.9%,286.4%);transition:transform .5s cubic-bezier(.5,0,.9,.6)}
+.env.ia.s-prize .ia-prize{opacity:1;transform:none;transition:opacity .2s ease,transform .7s cubic-bezier(.2,1.5,.4,1)}
+.env.ia.s-confetti .ia-confetti i{animation:iaFall 1.9s cubic-bezier(.3,.6,.5,1) calc(var(--i) * 45ms) forwards}
+@keyframes iaFall{0%{opacity:0;transform:translateY(0) rotate(0)}12%{opacity:1}100%{opacity:1;transform:translateY(150cqw) rotate(calc(var(--i) * 70deg + 240deg))}}
+.env.ia.s-lift>.ia-stage{transform:translateY(-4%) scale(1.05);opacity:0}
+.env.ia.s-lift>.ia-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: the prize card shown, no movement */
+.env.ia.s-set .ia-prize{opacity:1;transform:none}
+.env.ia.s-set .ia-cap{opacity:0}
+.env.ia.s-fade{opacity:0;transition:opacity .5s ease}
+.env.ia.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .ia-pulse{animation:none}
+  .env.ia :is(.ia-stage,.ia-plaque,.ia-claw,.ia-cap,.ia-prong,.ia-prize){transition:none!important;animation:none!important}
+}
