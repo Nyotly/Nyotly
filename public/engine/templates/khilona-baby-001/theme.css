@@ -1,0 +1,120 @@
+/* Khilona (khilona-baby-001): a baby's welcome told with lacquered wooden toys. Ivory pages, turned-wood rings in lacquer
+   red, saffron, yellow, green and blue between the parts, cards like painted wooden boards, the finished stacker on the
+   cover. Type: Bree Serif (titles) · Urbanist (text); Devanagari in Tiro Devanagari Hindi. */
+[data-theme="khilona-baby-001"]{
+  --milk:#FFF8EE; --oxide:#B81E32; --oxide-d:#86131F; --ochre:#F6C21C; --brass:#2F6DB5; --leaf:#2F7D40; --ink:#2E2420; --ink-soft:#5E4B40;
+  --wood:#EBCB97; --wood-l:#F7E7CB;
+  --display:"Bree Serif","Tiro Devanagari Hindi",Georgia,serif; --serif:var(--display); --ui-font:"Urbanist","Noto Sans Devanagari",system-ui,sans-serif; --body-font:var(--ui-font);
+  --hand:var(--display);
+  --page-bg:var(--milk); --card-bg:#FFFCF6; --gold:var(--brass);
+}
+body[data-theme="khilona-baby-001"]{background:var(--milk)}
+[data-theme="khilona-baby-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1.02rem;line-height:1.65;
+  background:radial-gradient(70% 24% at 0 4%,rgba(246,194,28,.14),transparent 70%),radial-gradient(70% 24% at 100% 0,rgba(47,109,181,.1),transparent 70%),var(--milk)}
+[data-theme="khilona-baby-001"] .demo-badge{background:var(--brass);color:#fff;font-family:var(--ui-font);font-weight:700}
+[data-theme="khilona-baby-001"] .inv a:not([class]){color:var(--oxide)}
+[data-theme="khilona-baby-001"] :is(.cover-arch,.orn){display:none}
+[data-theme="khilona-baby-001"] [lang="hi"]{font-family:"Tiro Devanagari Hindi",var(--display)}
+
+/* ── a row of turned-wood rings above each part ── */
+[data-theme="khilona-baby-001"] .sec{max-width:640px;margin:0 auto;position:relative}
+[data-theme="khilona-baby-001"] .sec:not(.sec-cover){padding-top:clamp(54px,11vw,80px)}
+[data-theme="khilona-baby-001"] .sec:not(.sec-cover)::before{content:"";position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(176px,50vw);height:22px;background:url(/engine/templates/khilona-baby-001/assets/band.svg) center/contain no-repeat}
+[data-theme="khilona-baby-001"] .eyebrow{margin:0 0 8px;font-family:var(--ui-font);font-size:.74rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+[data-theme="khilona-baby-001"] .sec-title{font-family:var(--display);font-weight:400;font-size:clamp(2rem,8.4vw,2.9rem);line-height:1.12;color:var(--ink);text-wrap:balance}
+[data-theme="khilona-baby-001"] h3{font-family:var(--display);font-weight:400;color:var(--ink)}
+[data-theme="khilona-baby-001"] .sec-head::after{content:"";display:block;width:72px;height:6px;margin:14px auto 0;border-radius:6px;background:linear-gradient(90deg,#D7263D 0 20%,#F28C1E 20% 40%,#F6C21C 40% 60%,#3E9B4F 60% 80%,#2F6DB5 80%)}
+
+/* ── the cover: the finished stacker, the baby's name in lacquer red ── */
+[data-theme="khilona-baby-001"] .sec-cover{background:none;position:relative}
+[data-theme="khilona-baby-001"] .sec-cover .cover-inner{max-width:520px;padding-left:clamp(18px,6vw,36px);padding-right:clamp(18px,6vw,36px)}
+[data-theme="khilona-baby-001"] .cover-content{gap:6px}
+[data-theme="khilona-baby-001"] .cover-content::before{content:"";order:-1;display:block;width:min(34vw,140px);aspect-ratio:200/260;margin:40px auto 12px;background:url(/engine/templates/khilona-baby-001/assets/stacker.svg) center/contain no-repeat;filter:drop-shadow(0 12px 12px rgba(80,50,20,.2))}
+[data-theme="khilona-baby-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.78rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--brass)}
+[data-theme="khilona-baby-001"] .cover-names{font-family:var(--display);font-weight:400;font-size:clamp(3.6rem,18vw,6rem);line-height:1;color:var(--oxide);text-wrap:balance;text-align:center;overflow-wrap:normal}
+[data-theme="khilona-baby-001"] .cover-sub{margin:10px auto 0;padding:5px 18px;border-radius:999px;background:var(--wood);font-family:var(--display);font-style:normal;font-size:clamp(1.1rem,4.6vw,1.35rem);color:var(--ink);width:fit-content;box-shadow:inset 0 -3px 0 rgba(150,100,50,.25)}
+[data-theme="khilona-baby-001"] .cover-msg{margin:14px auto 4px;max-width:30ch;font-size:1.02rem;line-height:1.6;color:var(--ink-soft)}
+[data-theme="khilona-baby-001"] .cover-date{margin:6px 0 0;font-family:var(--display);font-size:clamp(1.35rem,5.8vw,1.75rem);line-height:1.2;color:var(--ink)}
+[data-theme="khilona-baby-001"] :is(.cover-time,.cover-city){font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+[data-theme="khilona-baby-001"] .sec-cover .cal-links{color:var(--oxide)}
+[data-theme="khilona-baby-001"] .sec-cover .cal-links :is(a,button){color:inherit}
+[data-theme="khilona-baby-001"] .scroll-cue{color:var(--oxide)}
+
+/* ── the invitation: a painted wooden board with a red top edge and a blue bottom edge ── */
+[data-theme="khilona-baby-001"] .invite-card{max-width:440px;padding:clamp(40px,9vw,54px) clamp(22px,6vw,36px) clamp(32px,7vw,44px);color:var(--ink);background:linear-gradient(180deg,var(--wood-l),#F3DCB2);border-radius:22px;
+  box-shadow:inset 0 10px 0 #D7263D,inset 0 -10px 0 #2F6DB5,0 22px 34px -24px rgba(80,50,20,.55)}
+[data-theme="khilona-baby-001"] .invite-blessing{font-family:"Tiro Devanagari Hindi",var(--display);color:var(--oxide)}
+[data-theme="khilona-baby-001"] .invite-greeting{font-family:var(--ui-font);font-weight:600;font-size:1.05rem;color:var(--ink-soft)}
+[data-theme="khilona-baby-001"] .invite-hosts{font-weight:800;color:var(--ink)}
+[data-theme="khilona-baby-001"] .invite-names{font-family:var(--display);font-size:clamp(2.6rem,12vw,3.4rem);line-height:1.1;color:var(--oxide);text-align:center}
+[data-theme="khilona-baby-001"] .invite-msg{font-size:1rem;color:var(--ink-soft)}
+
+/* ── the countdown: turned-wood beads, one lacquer colour each ── */
+[data-theme="khilona-baby-001"] .cd-grid{gap:clamp(6px,2vw,12px)}
+[data-theme="khilona-baby-001"] .cd-cell{padding:16px 4px 12px;border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--c,#D7263D) 85%,#fff),var(--c,#D7263D) 22%,color-mix(in srgb,var(--c,#D7263D) 82%,#000));
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 10px 18px -14px rgba(80,50,20,.8)}
+[data-theme="khilona-baby-001"] .cd-cell:nth-child(4n+2){--c:#B4640C}
+[data-theme="khilona-baby-001"] .cd-cell:nth-child(4n+3){--c:#2F7D40}
+[data-theme="khilona-baby-001"] .cd-cell:nth-child(4n+4){--c:#2F6DB5}
+[data-theme="khilona-baby-001"] .cd-cell b{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+[data-theme="khilona-baby-001"] .cd-cell span{margin-top:4px;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+[data-theme="khilona-baby-001"] .cd-done{font-family:var(--display);font-size:1.6rem;color:var(--oxide)}
+
+[data-theme="khilona-baby-001"] :is(.evs,.vn-card,.info-item){background:#FFFCF6;box-shadow:0 0 0 2px rgba(235,203,151,.9),0 16px 26px -20px rgba(80,50,20,.5);border-radius:22px}
+[data-theme="khilona-baby-001"] .evs{--tone:var(--oxide);--tone-ink:var(--ink);--tone-soft:rgba(184,30,50,.06);color:var(--ink);position:relative;overflow:hidden}
+[data-theme="khilona-baby-001"] .evs::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,#D7263D 0 20%,#F28C1E 20% 40%,#F6C21C 40% 60%,#3E9B4F 60% 80%,#2F6DB5 80%)}
+[data-theme="khilona-baby-001"] .evs-body{padding:30px 20px 20px}
+[data-theme="khilona-baby-001"] .evs-when{color:var(--brass);letter-spacing:.18em}
+[data-theme="khilona-baby-001"] .evs-name{font-family:var(--display);font-size:clamp(1.7rem,7.4vw,2.2rem);color:var(--ink)}
+[data-theme="khilona-baby-001"] .evs-time{color:var(--oxide);font-weight:800}
+[data-theme="khilona-baby-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
+[data-theme="khilona-baby-001"] .evs-dress{background:rgba(246,194,28,.22);color:var(--ink)}
+[data-theme="khilona-baby-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--oxide)}
+[data-theme="khilona-baby-001"] .evs-list{gap:18px}
+
+[data-theme="khilona-baby-001"] .vn-map-box{border-radius:22px;box-shadow:0 0 0 2px rgba(235,203,151,.9)}
+[data-theme="khilona-baby-001"] .vn-label{font-size:.7rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+[data-theme="khilona-baby-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-size:1.6rem;color:var(--ink)}
+[data-theme="khilona-baby-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
+[data-theme="khilona-baby-001"] .vn-tab{background:rgba(47,109,181,.1);color:var(--brass)}
+[data-theme="khilona-baby-001"] .vn-tab[aria-selected="true"]{background:var(--brass);color:#fff}
+
+[data-theme="khilona-baby-001"] .info-intro{color:var(--ink-soft)}
+[data-theme="khilona-baby-001"] .info-item{padding:20px 12px 16px}
+[data-theme="khilona-baby-001"] .info-ico{color:#fff;background:var(--oxide);box-shadow:none}
+[data-theme="khilona-baby-001"] .info-item:nth-child(4n+2) .info-ico{background:#B4640C}
+[data-theme="khilona-baby-001"] .info-item:nth-child(4n+3) .info-ico{background:var(--leaf)}
+[data-theme="khilona-baby-001"] .info-item:nth-child(4n+4) .info-ico{background:var(--brass)}
+[data-theme="khilona-baby-001"] .info-item b{font-family:var(--display);font-size:1.05rem;color:var(--ink)}
+[data-theme="khilona-baby-001"] .info-item>span:not(.info-ico){font-size:.94rem;line-height:1.5;color:var(--ink-soft)}
+
+[data-theme="khilona-baby-001"] .btn{background:var(--oxide);color:#fff;font-family:var(--ui-font);font-weight:800;letter-spacing:.02em;border-radius:999px;box-shadow:0 4px 0 var(--oxide-d),0 12px 20px -14px rgba(80,50,20,.8)}
+[data-theme="khilona-baby-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
+
+/* ── RSVP: a big lacquered bead ── */
+[data-theme="khilona-baby-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
+[data-theme="khilona-baby-001"] .rsvp-seal{width:134px;height:134px;margin-top:20px;margin-bottom:22px;border-radius:50%;
+  background:radial-gradient(circle at 36% 30%,#F26A7E,#D7263D 45%,#8E1426 100%);box-shadow:0 0 0 8px #F6C21C,0 0 0 12px #2F6DB5,0 24px 28px -10px rgba(80,50,20,.55)}
+[data-theme="khilona-baby-001"] .rsvp-seal span{font-family:var(--display);font-size:1.25rem;color:#fff;background:none;padding:0;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+[data-theme="khilona-baby-001"] .rsvp-seal:hover{transform:scale(1.04)}
+[data-theme="khilona-baby-001"] .rsvp-hint{font-family:var(--ui-font);font-weight:600;color:var(--ink-soft)}
+[data-theme="khilona-baby-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FFFCF6;border-radius:22px;box-shadow:0 0 0 2px rgba(235,203,151,.9),0 18px 30px -20px rgba(80,50,20,.5)}
+[data-theme="khilona-baby-001"] .rsvp-form :is(label,legend){color:var(--ink)}
+[data-theme="khilona-baby-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(46,36,32,.25);border-radius:12px}
+[data-theme="khilona-baby-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+[data-theme="khilona-baby-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(46,36,32,.18);color:var(--ink);border-radius:12px}
+[data-theme="khilona-baby-001"] .opt input{accent-color:var(--oxide)}
+[data-theme="khilona-baby-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-size:1.9rem;color:var(--oxide)}
+[data-theme="khilona-baby-001"] .btn-text{color:var(--oxide)}
+
+/* ── the last part: the stacker again ── */
+[data-theme="khilona-baby-001"] .closing-title::before{content:"";display:block;width:min(20vw,84px);aspect-ratio:200/260;margin:0 auto 14px;background:url(/engine/templates/khilona-baby-001/assets/stacker.svg) center/contain no-repeat}
+[data-theme="khilona-baby-001"] .closing-title{font-family:var(--display);font-size:clamp(2rem,9vw,2.8rem);line-height:1.12;color:var(--oxide);text-wrap:balance}
+[data-theme="khilona-baby-001"] .closing-msg{color:var(--ink-soft);max-width:32ch}
+[data-theme="khilona-baby-001"] .closing-sig{font-family:var(--display);font-size:1.5rem;color:var(--brass)}
+[data-theme="khilona-baby-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
+[data-theme="khilona-baby-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
+
+body[data-theme="khilona-baby-001"] .music-ctl{background:var(--brass);color:#fff;box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
+body[data-theme="khilona-baby-001"] .music-btn{color:#fff}
+body[data-theme="khilona-baby-001"] .music-eq i{background:var(--ochre)}

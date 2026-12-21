@@ -183,4 +183,12 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
         + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
+# ── Khilona (baby): the nursery with the rings stacked, the ball on top and the elephant on the rug ──
+P = 'khilona-baby-001/assets/'
+defs = ''
+body = ''
+for L_ in ['room.svg', 'ring1.svg', 'ring2.svg', 'ring3.svg', 'ring4.svg', 'ring5.svg', 'ball.svg']:
+    body += nest(read(P + L_), 0, -96, 800, 1200)
+body += nest(read(P + 'elephant.svg'), 18, -132, 800, 1200)
+open(os.path.join(out, 'khilona-baby.svg'), 'w').write(wrap(defs, body))
 print('ok')
