@@ -46,6 +46,7 @@ import mandap from './mandap-wedding-001/config.js';       // design studio, 21 
 import tasveer from './tasveer-birthday-001/config.js';    // design studio, 21 Dec
 import dehleez from './dehleez-housewarming-001/config.js'; // design studio, 21 Dec
 import { config as bulbule } from './bulbule-baby-001/config.js';
+import { config as tulsi } from './tulsi-puja-001/config.js';
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -113,7 +114,8 @@ export const templates = {
   [mandap.id]: withEngineFeatures(mandap),
   [tasveer.id]: withEngineFeatures(tasveer),
   [dehleez.id]: withEngineFeatures(dehleez),
-  [bulbule.id]: withEngineFeatures(bulbule)
+  [bulbule.id]: withEngineFeatures(bulbule),
+  [tulsi.id]: withEngineFeatures(tulsi)
 };
 
 export function getTemplate(id) {

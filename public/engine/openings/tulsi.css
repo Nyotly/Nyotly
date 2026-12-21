@@ -1,0 +1,78 @@
+/* NYOTLY Invitation Engine — "Tulsi" opening (openings/tulsi.js): water for the tulsi at sunrise.
+   Every layer is a full-stage picture (400 x 600 units, 1 unit = .25cqw) drawn in its final place; the closed places
+   are transforms with pivots in % of the stage: the lota turns about the hand's grip (288, 96) = 72% 16%, the plant
+   about its base (200, 346) = 50% 57.67%, the flame about the wick (200, 497) = 50% 82.83%. The sun starts 132 units
+   (22%) lower, behind the wall. Water leaves the lota's mouth at (252, 121) = 63% 20.17%. Only transform and opacity move. */
+.env.tl{--tl-ink:#3A2418;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:linear-gradient(180deg,#2E3560,#7A5E7E);transition:opacity .5s ease}
+.env.tl::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#F3B07A,#FBE3C2);opacity:0;transition:opacity 2.6s ease}
+.env.tl>.tl-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin:6px 0 clamp(6px,1.6vh,14px);padding:9px 24px 8px;z-index:1;
+  background:#FFF4E2;border-radius:999px;box-shadow:0 0 0 3px #FFF7EA,0 0 0 5px #C4532E,0 10px 18px -12px rgba(30,20,40,.6);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.tl-hi{font-family:"Tiro Devanagari Hindi","Mukta",serif;font-size:clamp(1rem,4.2vw,1.3rem);line-height:1.15;color:#94381C}
+.tl-kick{font:700 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.18em;text-transform:uppercase;color:var(--tl-ink)}
+
+.env.tl>.tl-stage{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:20px;width:min(90vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;
+  box-shadow:0 26px 44px -26px rgba(20,10,30,.6);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.tl-stage>*{position:absolute;display:block}
+.tl-l{inset:0;width:100%;height:100%;pointer-events:none}
+.tl-warm{opacity:0}
+.tl-sun{transform:translateY(22%)}
+.tl-plant{transform-origin:50% 57.67%;transform:rotate(-4deg) scaleY(.95)}
+.tl-flame{transform-origin:50% 82.83%;transform:scale(.2);opacity:0}
+.tl-lota{transform-origin:72% 16%;transform:rotate(80deg)}
+
+/* the plaque on the vrindavan's face: x 132..268, y 370..480 */
+.tl-plq{left:33%;width:34%;top:61.667%;height:18.333%;box-sizing:border-box;padding:2cqw 2cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;text-align:center;pointer-events:none}
+.tl-say,.tl-name,.tl-line{opacity:0}
+.tl-say{font:700 2.1cqw/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.18em;text-transform:uppercase;color:var(--tl-ink)}
+.tl-name{font:600 calc(6.2cqw * var(--k,1))/1.08 var(--display,Georgia,serif);color:#94381C;text-wrap:balance;overflow-wrap:anywhere}
+.tl-line{font:600 2.7cqw/1.25 var(--ui-font,system-ui,sans-serif);color:var(--tl-ink)}
+.tl-line:empty{display:none}
+
+/* water from the lota's mouth onto the tulsi */
+.tl-water{left:63%;top:20.17%;width:0;height:0;pointer-events:none}
+.tl-water i{position:absolute;left:-.6cqw;top:0;width:1.3cqw;height:2.8cqw;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;opacity:0;
+  background:linear-gradient(180deg,#E8F6FF,#9FD3F2);box-shadow:0 0 .6cqw rgba(255,255,255,.7)}
+
+.tl-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;border-radius:20px}
+.tl-tap:focus-visible{outline:2px solid #FFD45C;outline-offset:4px}
+
+.tl-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(58,36,24,.8);
+  font-family:var(--display,Georgia,serif);font-size:1.1rem;color:#FFF4E2;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.tl-pulse{width:8px;height:8px;border-radius:50%;background:#FFD45C;animation:tlPulse 2.4s ease-out infinite}
+@keyframes tlPulse{0%{box-shadow:0 0 0 0 rgba(255,212,92,.6)}70%,100%{box-shadow:0 0 0 12px rgba(255,212,92,0)}}
+.tl-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
+.tl-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(255,244,226,.9);color:var(--tl-ink);border:1px solid rgba(58,36,24,.3)}
+.tl-ctrl:focus-visible{outline:2px solid #FFD45C;outline-offset:2px}
+
+/* stages */
+.env.tl[class*="s-"]{cursor:default}
+.env.tl[class*="s-"] :is(.tl-prompt,.tl-ctrls){opacity:0}
+.env.tl.s-pour .tl-lota{transform:none;transition:transform .9s cubic-bezier(.45,0,.25,1)}
+.env.tl.s-water .tl-water i{animation:tlDrop .62s var(--dl) linear 4}
+@keyframes tlDrop{0%{opacity:0;transform:translate(0,0) scaleY(.7)}15%{opacity:.95}85%{opacity:.9}100%{opacity:0;transform:translate(-1cqw,27cqw) scaleY(1.25)}}
+.env.tl.s-water .tl-plant{transform:none;transition:transform 1.6s cubic-bezier(.3,.6,.3,1) .5s}
+.env.tl.s-sun .tl-sun{transform:none;transition:transform 2.8s cubic-bezier(.25,.6,.35,1)}
+.env.tl.s-sun .tl-warm{opacity:1;transition:opacity 2.6s ease}
+.env.tl.s-sun::before{opacity:1}
+.env.tl.s-diya .tl-flame{opacity:1;transform:none;transition:opacity .5s ease,transform .7s cubic-bezier(.3,1.5,.5,1)}
+.env.tl.s-diya:not(.s-lift) .tl-flame{animation:tlFlick 1.6s .8s ease-in-out infinite}
+@keyframes tlFlick{0%,100%{transform:none}35%{transform:scale(1.04,.96) rotate(-1.5deg)}70%{transform:scale(.97,1.05) rotate(1deg)}}
+.env.tl.s-name :is(.tl-say,.tl-name,.tl-line){opacity:1;transition:opacity .8s ease}
+.env.tl.s-name .tl-name{transition-delay:.25s}
+.env.tl.s-name .tl-line{transition-delay:.5s}
+.env.tl.s-lift>.tl-stage{transform:translateY(-4%) scale(1.05);opacity:0}
+.env.tl.s-lift>.tl-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: shown at sunrise, the plaque filled */
+.env.tl.s-set :is(.tl-lota,.tl-plant,.tl-sun,.tl-flame){transform:none}
+.env.tl.s-set :is(.tl-warm,.tl-flame,.tl-say,.tl-name,.tl-line){opacity:1}
+.env.tl.s-set::before{opacity:1}
+.env.tl.s-fade{opacity:0;transition:opacity .5s ease}
+.env.tl.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .tl-pulse{animation:none}
+  .env.tl::before,.env.tl :is(.tl-stage,.tl-plaque,.tl-l,.tl-say,.tl-name,.tl-line,.tl-water i){transition:none!important;animation:none!important}
+}
