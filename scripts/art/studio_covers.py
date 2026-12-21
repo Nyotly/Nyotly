@@ -183,4 +183,11 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
         + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
+# ── Mandap (wedding): the mandap dressed with its marigold strings and its lanterns lit ──
+P = 'mandap-wedding-001/assets/'
+defs = ''
+body = ''
+for L_ in ['scene.svg'] + [f'string{n}.svg' for n in range(1, 10)] + ['glow.svg']:
+    body += nest(read(P + L_), 0, 0, 800, 1200)
+open(os.path.join(out, 'mandap-wedding.svg'), 'w').write(wrap(defs, body))
 print('ok')
