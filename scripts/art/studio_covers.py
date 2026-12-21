@@ -195,4 +195,26 @@ body = (f'<rect width="{W}" height="{H}" fill="#C9780E"/><rect width="{W}" heigh
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>'
         + ''.join(nest(read(P + 'band.svg'), x, 0, 240, 36) for x in range(0, W, 240)))
 open(os.path.join(out, 'purna-kalash.svg'), 'w').write(wrap(defs, body))
+# Patang: a kite high over the rooftops on a clear afternoon, a tail of paper flags, two friends' kites, the terrace below
+P = 'patang-birthday-001/assets/'
+defs = ('<linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5CB6E8"/><stop offset=".45" stop-color="#A9DDF4"/>'
+        '<stop offset=".7" stop-color="#E4F3F6"/><stop offset=".86" stop-color="#FFE6C2"/><stop offset="1" stop-color="#F6D2A4"/></linearGradient>'
+        '<radialGradient id="psun" cx="78%" cy="12%" r="30%"><stop offset="0" stop-color="#FFF6D6" stop-opacity=".95"/><stop offset=".2" stop-color="#FFECB4" stop-opacity=".5"/><stop offset="1" stop-color="#FFECB4" stop-opacity="0"/></radialGradient>')
+flag_cols = ['#E8457A', '#F2B705', '#3E8FD8', '#5BB36A', '#F07A2A', '#9A5BD6']
+tx, ty = 418, 452
+tail = f'M{tx} {ty}'; flags = ''
+for i in range(6):
+    fx = tx - (i + 1) * 9 + 6 * __import__('math').sin(i * .8); fy = ty + (i + 1) * 40
+    tail += f' L{fx:.1f} {fy:.1f}'
+    flags += f'<path d="M{fx - 18:.1f} {fy:.1f} L{fx + 18:.1f} {fy:.1f} L{fx:.1f} {fy + 37:.1f} Z" fill="{flag_cols[i]}"/>'
+body = (f'<rect width="{W}" height="{H}" fill="url(#psky)"/><rect width="{W}" height="{H}" fill="url(#psun)"/>'
+        + nest(read(P + 'cloud.svg'), -40, 250, 330, 121) + nest(read(P + 'cloud.svg'), 470, 120, 280, 103)
+        + nest(read(P + 'skyline.svg'), -200, 640, 1200, 360)
+        + f'<path d="M150 214 Q90 600 -20 1010" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/><path d="M676 170 Q740 560 820 1010" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>'
+        + nest(read(P + 'kite-green.svg'), 110, 120, 80, 96) + nest(read(P + 'kite-blue.svg'), 646, 100, 60, 72)
+        + f'<path d="{tail}" fill="none" stroke="#5A3A1A" stroke-width="1.6" opacity=".7"/>{flags}'
+        + f'<path d="M418 452 Q520 900 560 905" fill="none" stroke="#E8457A" stroke-width="2.2"/>'
+        + f'<g transform="rotate(8 410 340)">' + nest(read(P + 'kite.svg'), 310, 220, 200, 240) + '</g>'
+        + nest(read(P + 'parapet.svg'), -40, 820, 880, 319) + nest(read(P + 'charkhi.svg'), 470, 840, 200, 150))
+open(os.path.join(out, 'patang-birthday.svg'), 'w').write(wrap(defs, body))
 print('ok')

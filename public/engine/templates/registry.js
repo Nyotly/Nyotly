@@ -32,6 +32,7 @@ import barkat from './barkat-housewarming-001/config.js';  // design studio batc
 import akshar from './akshar-baby-001/config.js';         // design studio batch 9
 import hatheli from './hatheli-wedding-001/config.js';    // design studio batch 10
 import purna from './purna-kalash-puja-001/config.js';   // design studio batch 11
+import patang from './patang-birthday-001/config.js';     // design studio batch 12
 import { musicSection } from '../music/library.js';
 
 // Engine-standard features every template inherits without extra work.
@@ -85,7 +86,8 @@ export const templates = {
   [barkat.id]: withEngineFeatures(barkat),
   [akshar.id]: withEngineFeatures(akshar),
   [hatheli.id]: withEngineFeatures(hatheli),
-  [purna.id]: withEngineFeatures(purna)
+  [purna.id]: withEngineFeatures(purna),
+  [patang.id]: withEngineFeatures(patang)
 };
 
 export function getTemplate(id) {
