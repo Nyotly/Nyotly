@@ -183,4 +183,13 @@ body = (f'<rect width="{W}" height="{H}" fill="url(#hgr)"/>{sprigs}'
         + f'<g transform="rotate(28 650 330)">' + nest(read(P + 'cone.svg'), 600, 200, 92, 176) + '</g>'
         + f'<rect width="{W}" height="{H}" fill="url(#vg)"/>')
 open(os.path.join(out, 'hatheli-wedding.svg'), 'w').write(wrap(defs, body))
+# ── Bulbule (baby): the pastel bathroom, the tub heaped with foam, the duck and bubbles drifting up ──
+P = 'bulbule-baby-001/assets/'
+defs = ''
+body = ''
+for L_ in ['room.svg', 'duck.svg', 'foam.svg']:
+    body += nest(read(P + L_), 0, -100, 800, 1200)
+for (bx, by, bs) in [(120, 360, 92), (250, 250, 64), (420, 300, 118), (560, 200, 72), (640, 380, 54), (330, 120, 44), (470, 470, 40), (180, 520, 36)]:
+    body += nest(read(P + 'bubble.svg'), bx, by, bs, bs)
+open(os.path.join(out, 'bulbule-baby.svg'), 'w').write(wrap(defs, body))
 print('ok')
