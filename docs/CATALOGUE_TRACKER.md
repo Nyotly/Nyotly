@@ -4,12 +4,12 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 
 | Category | Listings | Had a design before | New designs needed | Built | Live now | Still to do |
 |---|---|---|---|---|---|---|
-| wedding | 19 | 3 | 16 | 6 | 3 | 10 |
+| wedding | 19 | 3 | 16 | 9 | 3 | 7 |
 | birthday | 17 | 4 | 13 | 0 | 4 | 13 |
 | puja | 36 | 5 | 31 | 31 | 36 | 0 |
 | festivals | 33 | 5 | 28 | 28 | 33 | 0 |
-| baby | 23 | 15 | 8 | 1 | 15 | 7 |
-| education | 40 | 0 | 40 | 38 | 10 | 2 |
+| baby | 23 | 15 | 8 | 4 | 15 | 4 |
+| education | 40 | 0 | 40 | 39 | 20 | 1 |
 | housewarming | 15 | 4 | 11 | 0 | 4 | 11 |
 | corporate | 29 | 0 | 29 | 0 | 0 | 29 |
 | parties | 24 | 2 | 22 | 0 | 2 | 22 |
@@ -19,7 +19,7 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | seasonal | 19 | 3 | 16 | 0 | 3 | 16 |
 | religions-international | 17 | 0 | 17 | 0 | 0 | 17 |
 | personal | 13 | 0 | 13 | 0 | 0 | 13 |
-| **Total** | 338 | 44 | 294 | 104 | 113 | 190 |
+| **Total** | 338 | 44 | 294 | 111 | 123 | 183 |
 
 ## wedding
 
@@ -29,17 +29,17 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Engagement Ceremony | /occasions/wedding/engagement | engagement-001 | Built, in checks |
 | Roka Ceremony | /occasions/wedding/roka | roka-001 | Built, in checks |
 | Sagai | /occasions/wedding/sagai | sagai-001 | Built, in checks |
-| Ring Ceremony | /occasions/wedding/ring-ceremony | - | To do |
+| Ring Ceremony | /occasions/wedding/ring-ceremony | ring-ceremony-001 | Built, in checks |
 | Wedding Functions | /occasions/wedding/wedding-functions | - | To do |
 | Haldi Ceremony | /occasions/wedding/haldi | thapa-haldi-wedding-001 | Live |
 | Mehendi Ceremony | /occasions/wedding/mehendi | hatheli-wedding-001 | Live |
 | Sangeet Night | /occasions/wedding/sangeet | sangeet-001 | Built, in checks |
 | Cocktail Party | /occasions/wedding/wedding-cocktail | wedding-cocktail-001 | Built, in checks |
-| Wedding Reception | /occasions/wedding/reception | - | To do |
+| Wedding Reception | /occasions/wedding/reception | reception-001 | Built, in checks |
 | Bridal Shower | /occasions/wedding/bridal-shower | - | To do |
 | Bachelor Party | /occasions/wedding/bachelor-party | - | To do |
 | Bachelorette Party | /occasions/wedding/bachelorette-party | bachelorette-party-001 | Built, in checks |
-| Anniversary | /occasions/wedding/wedding-anniversary | - | To do |
+| Anniversary | /occasions/wedding/wedding-anniversary | wedding-anniversary-001 | Built, in checks |
 | Silver Jubilee Anniversary | /occasions/wedding/silver-jubilee | - | To do |
 | Golden Jubilee Anniversary | /occasions/wedding/golden-jubilee | - | To do |
 | Vow Renewal | /occasions/wedding/vow-renewal | - | To do |
@@ -154,14 +154,14 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Godh Bharai | /occasions/baby/godh-bharai | jhoola-baby-001 | Live |
 | Seemantham | /occasions/baby/seemantham | kangan-baby-001 | Live |
 | Valaikappu | /occasions/baby/valaikappu | valaikappu-001 | Built, in checks |
-| Gender Reveal | /occasions/baby/gender-reveal | - | To do |
+| Gender Reveal | /occasions/baby/gender-reveal | gender-reveal-001 | Built, in checks |
 | Baby Naming Ceremony | /occasions/baby/naming-ceremony | khilona-baby-001 | Live |
 | Namkaran | /occasions/baby/naamkaran | akshar-baby-001 | Live |
 | Cradle Ceremony | /occasions/baby/cradle-ceremony | moon-cradle-baby-001 | Live |
-| Annaprashan | /occasions/baby/annaprashan | - | To do |
+| Annaprashan | /occasions/baby/annaprashan | annaprashan-001 | Built, in checks |
 | First Rice Ceremony | /occasions/baby/first-rice | - | To do |
 | Mundan Ceremony | /occasions/baby/mundan | - | To do |
-| First Haircut | /occasions/baby/first-haircut | - | To do |
+| First Haircut | /occasions/baby/first-haircut | first-haircut-001 | Built, in checks |
 | Baby Welcome Party | /occasions/baby/baby-welcome-party | kantha-baby-001 | Live |
 | First Birthday | /occasions/baby/first-birthday | birthday | Live |
 | Baby’s First Steps | /occasions/baby/first-steps | nanhe-kadam-baby-001 | Live |
@@ -193,21 +193,21 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | School Farewell | /occasions/education/school-farewell | school-farewell-001 | Built, in checks |
 | Freshers’ Party | /occasions/education/freshers-party | freshers-party-001 | Built, in checks |
 | School Picnic | /occasions/education/school-picnic | school-picnic-001 | Built, in checks |
-| Educational Excursion | /occasions/education/educational-excursion | educational-excursion-001 | Built, in checks |
-| Science Exhibition | /occasions/education/science-exhibition | science-exhibition-001 | Built, in checks |
-| Art & Craft Exhibition | /occasions/education/art-craft-exhibition | art-craft-exhibition-001 | Built, in checks |
-| Book Fair | /occasions/education/book-fair | book-fair-001 | Built, in checks |
-| Talent Show | /occasions/education/talent-show | talent-show-001 | Built, in checks |
+| Educational Excursion | /occasions/education/educational-excursion | educational-excursion-001 | Live |
+| Science Exhibition | /occasions/education/science-exhibition | science-exhibition-001 | Live |
+| Art & Craft Exhibition | /occasions/education/art-craft-exhibition | art-craft-exhibition-001 | Live |
+| Book Fair | /occasions/education/book-fair | book-fair-001 | Live |
+| Talent Show | /occasions/education/talent-show | talent-show-001 | Live |
 | Dance Recital | /occasions/education/dance-recital | dance-recital-001 | Built, in checks |
 | Music Recital | /occasions/education/music-recital | music-recital-001 | Built, in checks |
 | Fancy Dress Competition | /occasions/education/fancy-dress | fancy-dress-001 | Built, in checks |
 | Colour Day | /occasions/education/colour-day | colour-day-001 | Built, in checks |
 | Fruit & Vegetable Day | /occasions/education/fruit-vegetable-day | fruit-vegetable-day-001 | Built, in checks |
-| Little Chef Day | /occasions/education/little-chef-day | little-chef-day-001 | Built, in checks |
-| Storytelling Day | /occasions/education/storytelling-day | storytelling-day-001 | Built, in checks |
-| Reading Day | /occasions/education/reading-day | reading-day-001 | Built, in checks |
-| Environment Day | /occasions/education/environment-day | environment-day-001 | Built, in checks |
-| Annual Sports Meet | /occasions/education/annual-sports-meet | annual-sports-meet-001 | Built, in checks |
+| Little Chef Day | /occasions/education/little-chef-day | little-chef-day-001 | Live |
+| Storytelling Day | /occasions/education/storytelling-day | storytelling-day-001 | Live |
+| Reading Day | /occasions/education/reading-day | reading-day-001 | Live |
+| Environment Day | /occasions/education/environment-day | environment-day-001 | Live |
+| Annual Sports Meet | /occasions/education/annual-sports-meet | annual-sports-meet-001 | Live |
 | Prize Distribution | /occasions/education/prize-distribution | prize-distribution-001 | Built, in checks |
 | Cultural Fest | /occasions/education/cultural-fest | cultural-fest-001 | Built, in checks |
 | School Foundation Day | /occasions/education/school-foundation-day | school-foundation-day-001 | Built, in checks |
@@ -216,7 +216,7 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Workshop & Seminar | /occasions/education/education-workshop | education-workshop-001 | Built, in checks |
 | Alumni Reunion | /occasions/education/alumni-reunion | alumni-reunion-001 | Built, in checks |
 | College Fest | /occasions/education/college-fest | college-fest-001 | Built, in checks |
-| College Farewell | /occasions/education/college-farewell | - | To do |
+| College Farewell | /occasions/education/college-farewell | college-farewell-001 | Built, in checks |
 | College Freshers’ Party | /occasions/education/college-freshers | - | To do |
 
 ## housewarming

@@ -1,0 +1,32 @@
+@import url(/engine/kit.css);
+/* Notes Take Wing: a printed score. Mist blue paper, blue-black ink, walnut wood; Libre Bodoni is the face of engraved music. */
+[data-theme="music-recital-001"]{--bg:#E9EFF5;--card:#F8FAFC;--ink:#27304A;--soft:#4C5876;--main:#6B3A20;--main-d:#43210F;--accent:#D07A32;--title:#27304A;--name:#6B3A20;--r:4px;--rb:6px;--tw:500;--track:-.01em;--name-size:clamp(2.7rem,12.5vw,4.4rem);--art-h:57svh;--art-pos:50% 100%;
+  --display:"Libre Bodoni",Georgia,serif;--body:"Karla",system-ui,sans-serif;--divider:url(/engine/templates/music-recital-001/assets/divider.svg);--dw:250px;--dh:50px;
+  --staff:repeating-linear-gradient(#8A9AB5 0 1px,transparent 1px 9px)}
+[data-theme="music-recital-001"] :is(.cover-sub,.cover-date,.closing-sig,.evs-when){font-family:var(--display);font-style:italic;font-weight:500}
+[data-theme="music-recital-001"] .cover-sub{font-size:clamp(1.2rem,5.2vw,1.5rem)}[data-theme="music-recital-001"] .evs-when{font-size:1rem}
+[data-theme="music-recital-001"] .scroll-cue{display:none}
+/* the invitation is a page of the score: staff at head and foot, a double bar line at the end */
+[data-theme="music-recital-001"] .invite-card{position:relative;padding-top:92px;padding-bottom:92px;border-radius:0;box-shadow:0 22px 34px -26px #27304A,5px 5px 0 #C9D5E2}
+[data-theme="music-recital-001"] .invite-card::before,[data-theme="music-recital-001"] .invite-card::after{content:"";display:block;position:absolute;left:22px;right:22px;top:30px;bottom:auto;inset-inline:22px;width:auto;height:37px;background:var(--staff);border:0;border-right:5px double #27304A;border-left:1px solid #27304A;transform:none;opacity:1}
+[data-theme="music-recital-001"] .invite-card::after{top:auto;bottom:30px}
+/* walnut countdown */
+[data-theme="music-recital-001"] .cd-grid{background:repeating-linear-gradient(1deg,rgba(30,12,3,.2) 0 1px,transparent 1px 7px,rgba(30,12,3,.12) 7px 9px,transparent 9px 16px),linear-gradient(#743F22,#512A14);border-radius:8px;box-shadow:0 18px 26px -20px #27304A;padding:12px 0}
+[data-theme="music-recital-001"] .cd-cell+.cd-cell{border-left:1px solid rgba(255,255,255,.28)}
+/* programme rows end like bars of music */
+[data-theme="music-recital-001"] .evs-list{border-top:0!important;border-left:1px solid #27304A;border-right:6px double #27304A}
+[data-theme="music-recital-001"] .evs{border-bottom:0!important}[data-theme="music-recital-001"] .evs-body{padding:18px 16px 14px!important;grid-template-columns:78px 1fr!important}
+[data-theme="music-recital-001"] .evs+.evs::before{content:"";display:block;height:37px;background:var(--staff)}
+[data-theme="music-recital-001"] .sec-rsvp{max-width:none;background:#CFDBE8}[data-theme="music-recital-001"] .sec-rsvp>*{max-width:600px;margin-inline:auto}[data-theme="music-recital-001"] .sec-rsvp :is(.rsvp-note,.rsvp-deadline,.rsvp-hint){color:#38425E}
+/* the seal is a note lying on its side */
+[data-theme="music-recital-001"] .rsvp-seal{border-radius:50%;rotate:-14deg;scale:1.16 .9;box-shadow:0 0 0 5px #CFDBE8,0 0 0 7px #6B3A20}[data-theme="music-recital-001"] .rsvp-seal span{rotate:14deg;scale:.86 1.1}
+/* opening */
+body[data-theme="music-recital-001"] .env.sc{--sc-bg:#43210F;--sc-ink:#27304A;--sc-accent:#E9A45C;--sc-name:#6B3A20;--sc-say:8.6%;--sc-size:11.6cqw;--sc-weight:500;--sc-pill:#27304A;--sc-pill-ink:#fff}
+.sc .mr-bow{transform:none}.sc:not(.s-go) .mr-bow{animation:mrRest 4.5s ease-in-out infinite}@keyframes mrRest{50%{transform:translateX(-7px)}}
+.sc.s-play .mr-bow{transform:translateX(-96px);animation:mrBow 2.7s cubic-bezier(.45,.05,.45,.95) both}
+@keyframes mrBow{0%{transform:none}30%{transform:translateX(-215px)}60%{transform:translateX(-20px)}100%{transform:translateX(-96px)}}
+.sc .mr-x{transform:translateX(var(--x))}.sc .mr-y{transform:translateY(var(--y))}.sc .mr-s{transform:scale(.2) rotate(40deg);opacity:0}
+.sc.s-fly .mr-x{transform:none;transition:transform 1.25s calc(var(--i)*170ms) cubic-bezier(.55,0,.35,1)}
+.sc.s-fly .mr-y{transform:none;transition:transform 1.25s calc(var(--i)*170ms) cubic-bezier(.15,.75,.3,1.12)}
+.sc.s-fly .mr-s{transform:none;opacity:1;transition:transform 1.25s calc(var(--i)*170ms) cubic-bezier(.2,.8,.3,1),opacity .25s calc(var(--i)*170ms)}
+.sc.s-hop .mr-s{animation:mrHop 1.9s calc(var(--i)*230ms) ease-in-out infinite}@keyframes mrHop{0%,24%,100%{transform:none}12%{transform:translateY(-5px) rotate(-4deg)}}

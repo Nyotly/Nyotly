@@ -1,0 +1,29 @@
+@import url(/engine/kit.css);
+/* Ribbon and Ghungroo: aubergine and coral on a light peach page; Yeseva One has the curve and weight of a dancer's line. */
+[data-theme="dance-recital-001"]{--bg:#FFF3EE;--card:#FFFFFF;--ink:#3B1238;--soft:#6B4566;--main:#7A2460;--main-d:#3B1238;--accent:#F2644B;--title:#3B1238;--name:#B52D3F;--r:18px;--track:0;--name-size:clamp(2.8rem,13.4vw,4.6rem);--art-h:54svh;--art-pos:50% 40%;
+  --display:"Yeseva One",Georgia,serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/dance-recital-001/assets/divider.svg);--dw:230px;--dh:42px}
+.inv[data-lcover=split]:is([data-theme="dance-recital-001"] *) .k-art{-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+[data-theme="dance-recital-001"] .scroll-cue{display:none}
+/* the countdown is the stage itself: aubergine with a coral ribbon along both edges */
+[data-theme="dance-recital-001"] .sec-countdown{max-width:none;padding-top:46px;padding-bottom:50px;color:#FFE9DE;background:radial-gradient(60% 90% at 50% 100%,#8E3566,transparent),#3B1238;border-block:9px solid #F2644B}
+[data-theme="dance-recital-001"] .sec-countdown::before{display:none!important}
+[data-theme="dance-recital-001"] .sec-countdown :is(.sec-title,.cd-cell,.eyebrow){color:#FFE9DE}[data-theme="dance-recital-001"] .sec-countdown .cd-cell b{color:#FFB59C}
+[data-theme="dance-recital-001"] .sec-countdown .cd-cell+.cd-cell{border-color:rgba(255,233,222,.3)}
+[data-theme="dance-recital-001"] .evs:nth-child(1) .evs-body::before{background:#B52D3F}[data-theme="dance-recital-001"] .evs:nth-child(2) .evs-body::before{background:#7A2460}[data-theme="dance-recital-001"] .evs:nth-child(3) .evs-body::before{background:#3B1238}
+[data-theme="dance-recital-001"] .invite-card{border-radius:140px 18px 140px 18px;padding-block:52px;box-shadow:inset 0 0 0 2px #F2A08D,0 26px 44px -34px #3B1238}
+[data-theme="dance-recital-001"] .info-ico{background:#B52D3F}
+[data-theme="dance-recital-001"] .sec-rsvp{max-width:none;background:#FFDCCD}[data-theme="dance-recital-001"] .sec-rsvp :is(.rsvp-note,.rsvp-deadline,.rsvp-hint){color:#54304F}
+[data-theme="dance-recital-001"] .rsvp-seal{background:#B52D3F;border-radius:62% 38% 58% 42%/44% 60% 40% 56%;box-shadow:0 0 0 5px #FFDCCD,0 0 0 8px #B52D3F}
+/* opening */
+body[data-theme="dance-recital-001"] .env.sc{--sc-bg:#3B1238;--sc-ink:#FFE9DE;--sc-say-ink:#3B1238;--sc-accent:#FFC46B;--sc-name:#8E1F3B;--sc-say:10%;--sc-size:12.4cqw;--sc-pill:#3B1238;--sc-pill-ink:#FFF3EE}
+.sc .dr-lit{opacity:var(--p)}
+.sc .dr-dl{transform:translateX(calc(var(--p)*-88px))}.sc .dr-dr{transform:translateX(calc(var(--p)*88px))}
+.sc .dr-b{opacity:calc(var(--p)*88 + 5.5 - var(--i))}
+.sc .dr-h{animation:drPath 1s linear paused;animation-delay:calc(var(--p)*-.9999s)}
+.sc:not(.s-begun):not(.is-down) .dr-h{animation:drWait 3s ease-in-out infinite}@keyframes drWait{50%{transform:translateX(7px) rotate(5deg)}}
+.sc .dr-d{transform-origin:50% 100%;transform:rotate(calc((1 - var(--p))*-2.5deg))}
+.sc.s-bow .dr-d{transform:rotate(1.5deg);transition:transform 2.6s ease-in-out}
+/*path*/@keyframes drPath{0.0%{transform:translate(0px,0px)}2.3%{transform:translate(53px,-1px)}4.6%{transform:translate(111px,-5px)}6.9%{transform:translate(167px,-12px)}9.2%{transform:translate(213px,-24px)}11.5%{transform:translate(245px,-37px)}13.8%{transform:translate(258px,-52px)}16.1%{transform:translate(251px,-67px)}18.4%{transform:translate(227px,-80px)}20.7%{transform:translate(187px,-92px)}23.0%{transform:translate(139px,-101px)}25.3%{transform:translate(88px,-107px)}27.6%{transform:translate(40px,-109px)}29.9%{transform:translate(2px,-109px)}32.2%{transform:translate(-22px,-107px)}34.5%{transform:translate(-29px,-105px)}36.8%{transform:translate(-19px,-102px)}39.1%{transform:translate(5px,-101px)}41.4%{transform:translate(42px,-102px)}43.7%{transform:translate(85px,-105px)}46.0%{transform:translate(129px,-111px)}48.3%{transform:translate(168px,-120px)}50.6%{transform:translate(197px,-131px)}52.9%{transform:translate(214px,-143px)}55.2%{transform:translate(217px,-156px)}57.5%{transform:translate(205px,-169px)}59.8%{transform:translate(182px,-180px)}62.1%{transform:translate(149px,-189px)}64.4%{transform:translate(113px,-196px)}66.7%{transform:translate(77px,-201px)}69.0%{transform:translate(46px,-204px)}71.3%{transform:translate(24px,-205px)}73.6%{transform:translate(13px,-205px)}75.9%{transform:translate(14px,-205px)}78.2%{transform:translate(26px,-205px)}80.5%{transform:translate(48px,-207px)}82.8%{transform:translate(75px,-211px)}85.1%{transform:translate(104px,-216px)}87.4%{transform:translate(133px,-230px)}89.7%{transform:translate(153px,-255px)}92.0%{transform:translate(160px,-283px)}94.3%{transform:translate(157px,-308px)}96.6%{transform:translate(151px,-326px)}98.9%{transform:translate(148px,-336px)}}.sc.s-go .dr-h{transform:translate(148px,-337px)}/*end*/
+.dr-pet i{left:calc(var(--r)*100%);top:-4%;width:3.2cqw;height:3.2cqw;border-radius:80% 10% 80% 30%;background:#F2644B}.dr-pet i:nth-child(3n){background:#fff}.dr-pet i:nth-child(3n+1){background:#B93A66}
+.sc.s-bow .dr-pet i{animation:drFall calc(3s + var(--r)*2s) calc(var(--q)*1.2s) ease-in both}
+@keyframes drFall{0%{opacity:0;transform:none}12%{opacity:.95}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*50cqw),106cqh) rotate(calc(var(--r)*640deg))}}

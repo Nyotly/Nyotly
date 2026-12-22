@@ -1,0 +1,37 @@
+@import url(/engine/kit.css);
+/* Sign My Shirt: white cotton, stitched seams, a button placket down the programme, felt-pen colours; Permanent Marker is what the pens write. */
+[data-theme="school-farewell-001"]{--bg:#FFFFFF;--card:#FFFFFF;--ink:#1C2B5A;--soft:#46547C;--main:#1B4DC0;--main-d:#143A92;--accent:#E22B3C;--title:#1C2B5A;--name:#C81E30;--line:#C4D2E6;--r:14px;--tw:400;--track:0;--name-size:clamp(2.4rem,11.4vw,4rem);--name-size-wide:clamp(2.8rem,4.6vw,4.6rem);--art-h:50svh;--art-pos:60% 50%;
+  --display:"Permanent Marker",cursive;--body:"Karla",system-ui,sans-serif;--divider:url(/engine/templates/school-farewell-001/assets/divider.svg);--dw:210px;--dh:36px}
+[data-theme="school-farewell-001"] .cover-names{transform:rotate(-2deg)}
+[data-theme="school-farewell-001"] .cover-sub{color:#0A7341}
+/* seams */
+[data-theme="school-farewell-001"] .cover-inner::before{content:"";position:absolute;left:0;right:0;top:calc(var(--art-h) + 5px);border-top:2px dashed #A9BCD8}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="school-farewell-001"] .cover-inner::before{display:none}}
+[data-theme="school-farewell-001"] :is(.invite-card,.vn-card){box-shadow:0 0 0 1px #C4D2E6,0 22px 36px -30px #1C2B5A;outline:1.5px dashed #A9BCD8;outline-offset:-9px}
+[data-theme="school-farewell-001"] .invite-names{color:#C81E30;transform:rotate(-1.5deg)}
+[data-theme="school-farewell-001"] .sec-countdown{max-width:none;background:#FFE08A}[data-theme="school-farewell-001"] .sec-countdown::before,[data-theme="school-farewell-001"] .sec-rsvp::before{display:none!important}
+[data-theme="school-farewell-001"] .sec-countdown .eyebrow{color:#1C2B5A}
+[data-theme="school-farewell-001"] .cd-cell:nth-child(1){background:#C81E30;transform:rotate(-2deg)}[data-theme="school-farewell-001"] .cd-cell:nth-child(2){background:#1B4DC0;transform:rotate(1.4deg)}[data-theme="school-farewell-001"] .cd-cell:nth-child(3){background:#0A7341;transform:rotate(-1deg)}[data-theme="school-farewell-001"] .cd-cell:nth-child(4){background:#7A2BB4;transform:rotate(2deg)}
+/* the programme hangs on the shirt's placket: a stitched strip with a button for every part */
+[data-theme="school-farewell-001"] .evs-list{position:relative}
+[data-theme="school-farewell-001"] .evs::before{left:0!important;top:0!important;bottom:0!important;width:32px;box-sizing:border-box;border:solid #C4D2E6!important;border-width:0 1.5px!important;background:linear-gradient(90deg,transparent 4px,#C4D2E6 4px 5px,transparent 5px 26px,#C4D2E6 26px 27px,transparent 27px),#F4F8FD;display:block!important}
+[data-theme="school-farewell-001"] .evs::after{left:5px!important;top:3px!important;width:22px!important;height:22px!important;background:radial-gradient(circle 1.8px at 38% 38%,#6E83A6 98%,transparent),radial-gradient(circle 1.8px at 62% 38%,#6E83A6 98%,transparent),radial-gradient(circle 1.8px at 38% 62%,#6E83A6 98%,transparent),radial-gradient(circle 1.8px at 62% 62%,#6E83A6 98%,transparent),#fff!important;box-shadow:0 0 0 1.5px #A9BCD8,0 3px 5px rgba(28,43,90,.25)!important}
+[data-theme="school-farewell-001"] .evs:nth-child(1) .evs-name{color:#C81E30}[data-theme="school-farewell-001"] .evs:nth-child(2) .evs-name{color:#0A7341}[data-theme="school-farewell-001"] .evs:nth-child(3) .evs-name{color:#7A2BB4}
+[data-theme="school-farewell-001"] .info-item{border-radius:18px!important;box-shadow:inset 0 0 0 2.5px var(--c)}
+[data-theme="school-farewell-001"] .info-item:nth-child(1){--c:#C81E30}[data-theme="school-farewell-001"] .info-item:nth-child(2){--c:#1B4DC0}[data-theme="school-farewell-001"] .info-item:nth-child(3){--c:#0A7341}[data-theme="school-farewell-001"] .info-item:nth-child(4){--c:#7A2BB4}
+[data-theme="school-farewell-001"] .info-ico{background:var(--c)}
+[data-theme="school-farewell-001"] .sec-rsvp{max-width:none;background:#DDF3F9}
+[data-theme="school-farewell-001"] .rsvp-seal{border-radius:12px 12px 50% 50%/12px 12px 34% 34%;background:#1E3F9E;box-shadow:0 0 0 4px #F2B632;height:118px;width:104px}
+/* opening */
+body[data-theme="school-farewell-001"] .env.sc{--sc-bg:#BFE6F0;--sc-ink:#1C2B5A;--sc-accent:#F2B632;--sc-name:#B81A2B;--sc-say:5.4%;--sc-size:10cqw;--sc-weight:400;--sc-pill:#1C2B5A;--sc-pill-ink:#fff}
+.sc .sc-pic svg .hang{transform-origin:50% 0%}.sc:not(.s-begun) .hang{animation:sfSway 5s ease-in-out infinite alternate}@keyframes sfSway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+.sc.s-go .hang{animation:sfNod 1.6s ease-out both}@keyframes sfNod{20%{transform:rotate(1.6deg)}50%{transform:rotate(-1.1deg)}78%{transform:rotate(.5deg)}100%{transform:none}}
+.sc .sg .s,.sc .crowd .s{opacity:0}
+.sc:has(.p0.on) .q0 .s,.sc:has(.p1.on) .q1 .s,.sc:has(.p2.on) .q2 .s,.sc:has(.p3.on) .q3 .s{opacity:1;transition:opacity .08s calc(.24s + var(--i)*.085s)}
+.sc.s-crowd .crowd .s{opacity:1;transition:opacity .12s calc(var(--i)*60ms)}
+.sc .sc-pic svg .pen{transform-origin:50% 5%}
+.sc .p0{--x:7px;--y:-240px;--u:29px;--v:-203px}.sc .p1{--x:47px;--y:-91px;--u:92px;--v:-56px}.sc .p2{--x:-115px;--y:-78px;--u:-76px;--v:-34px}.sc .p3{--x:-69px;--y:-258px;--u:-63px;--v:-138px}
+.sc .pen.on{animation:sfWrite 1.15s cubic-bezier(.4,.1,.4,1) both}
+@keyframes sfWrite{0%{transform:none}20%{transform:translate(var(--x),var(--y)) rotate(206deg)}28%{transform:translate(calc(var(--x) + 14px),calc(var(--y) - 24px)) rotate(212deg)}36%{transform:translate(calc(var(--x) + 26px),calc(var(--y) + 2px)) rotate(204deg)}46%{transform:translate(calc(var(--x) + 48px),calc(var(--y) - 14px)) rotate(212deg)}56%{transform:translate(calc(var(--x) + 70px),var(--y)) rotate(206deg)}72%{transform:translate(var(--u),var(--v)) rotate(210deg)}100%{transform:none}}
+.sc .pen:not(.on){animation:sfHop 3.6s ease-in-out infinite}.sc .p1:not(.on){animation-delay:-.9s}.sc .p2:not(.on){animation-delay:-1.8s}.sc .p3:not(.on){animation-delay:-2.7s}@keyframes sfHop{0%,76%,100%{transform:none}88%{transform:translateY(-9px)}}
+@media (min-aspect-ratio:53/100) and (max-aspect-ratio:3/4){body[data-theme="school-farewell-001"] .env.sc{--sc-say:3%;--sc-size:8.6cqw}}

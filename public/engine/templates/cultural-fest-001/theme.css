@@ -1,0 +1,38 @@
+@import url(/engine/kit.css);
+/* Block Print Poster: turmeric cloth, indigo ink, madder. Rozha One is heavy like letters cut in wood. */
+[data-theme="cultural-fest-001"]{--bg:#FFC93C;--card:#FFFBF0;--ink:#23256B;--soft:#3B3C74;--main:#A31A28;--main-d:#23256B;--accent:#F0467E;--title:#23256B;--r:6px;--rb:4px;--seal:50%;--track:0;
+  --name-size:clamp(2.7rem,12.4vw,4.2rem);--display:"Rozha One",Georgia,serif;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/cultural-fest-001/assets/divider.svg);--dw:250px;--dh:44px}
+body[data-theme="cultural-fest-001"] .inv .cover-inner{padding-top:28svh}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="cultural-fest-001"] .inv .cover-inner{padding-top:15svh}}
+[data-theme="cultural-fest-001"] .cover-content{gap:4px}
+[data-theme="cultural-fest-001"] .invite-card{border:3px solid #23256B;outline:3px solid #A31A28;outline-offset:5px;box-shadow:none;margin-inline:auto}
+/* coloured cloth bands */
+[data-theme="cultural-fest-001"] :is(.sec-countdown,.sec-venue,.sec-rsvp){max-width:none;border-block:14px solid;border-image:repeating-linear-gradient(90deg,#23256B 0 14px,#F0467E 14px 20px,#23256B 20px 34px,#FFFBF0 34px 40px) 14}
+[data-theme="cultural-fest-001"] .sec-countdown{background:#157A5A;--title:#fff;--ink:#fff}
+[data-theme="cultural-fest-001"] .sec-countdown .eyebrow{color:#fff}
+[data-theme="cultural-fest-001"] .cd-cell{border:3px solid #23256B;border-radius:4px;box-shadow:4px 4px 0 #23256B}
+[data-theme="cultural-fest-001"] .cd-cell:nth-child(1){background:#A31A28}[data-theme="cultural-fest-001"] .cd-cell:nth-child(2){background:#FFC93C;color:#23256B}[data-theme="cultural-fest-001"] .cd-cell:nth-child(3){background:#23256B;border-color:#FFFBF0}[data-theme="cultural-fest-001"] .cd-cell:nth-child(4){background:#FFFBF0;color:#A31A28}
+[data-theme="cultural-fest-001"] .sec-venue{background:#FFE9AE}
+[data-theme="cultural-fest-001"] .sec-rsvp{background:#FFFBF0}
+[data-theme="cultural-fest-001"] .evs{border:3px solid #23256B;box-shadow:6px 6px 0 var(--sh,#A31A28)}
+[data-theme="cultural-fest-001"] .evs:nth-child(2){--sh:#157A5A}[data-theme="cultural-fest-001"] .evs:nth-child(3){--sh:#F0467E}[data-theme="cultural-fest-001"] .evs:nth-child(4){--sh:#23256B}
+[data-theme="cultural-fest-001"] .evs-time{border-radius:3px;border:3px solid #23256B}
+[data-theme="cultural-fest-001"] .info-item{--note:#FFFBF0;border:2px solid #23256B;box-shadow:none}
+[data-theme="cultural-fest-001"] .info-item:nth-child(2) .info-ico{background:#157A5A}[data-theme="cultural-fest-001"] .info-item:nth-child(3) .info-ico{background:#23256B}[data-theme="cultural-fest-001"] .info-item:nth-child(4) .info-ico{background:#B3225A}
+[data-theme="cultural-fest-001"] .rsvp-seal{box-shadow:0 0 0 4px #FFFBF0,0 0 0 8px #23256B,0 0 0 13px #FFC93C,0 0 0 16px #23256B}
+/* opening: pieces lie loose on the cloth, then fly home */
+body[data-theme="cultural-fest-001"] .env.sc{--sc-bg:#23256B;--sc-ink:#23256B;--sc-accent:#F0467E;--sc-name:#A31A28;--sc-say:8.6%;--sc-size:12.4cqw;--sc-pill:#23256B;--sc-pill-ink:#fff}
+body[data-theme="cultural-fest-001"] .sc-kick{max-width:16em}
+.sc .cf-p{transition:transform .85s cubic-bezier(.2,1.25,.4,1) var(--d,0s),opacity .3s ease var(--d,0s)}
+.sc .cf-rays{opacity:0;transform:scale(.2);transition:transform .9s .8s cubic-bezier(.2,.9,.3,1),opacity .4s .8s ease}
+.sc .cf-sun{transform:translate(0,4px) scale(.3) rotate(-90deg);opacity:0;--d:.02s}
+.sc .cf-mask{transform:translate(-52px,-26px) rotate(-17deg) scale(.86);--d:.16s}
+.sc .cf-hl{transform:translate(180px,54px) rotate(52deg);--d:.3s}.sc .cf-hr{transform:translate(18px,-176px) rotate(-38deg);--d:.36s}
+.sc .cf-dhol{transform:translate(-44px,24px) rotate(15deg) scale(.9);--d:.48s}
+.sc .cf-pal{transform:translate(20px,246px) rotate(-60deg) scale(1.15);--d:.62s}.sc .cf-mike{transform:translate(-66px,186px) rotate(60deg) scale(1.15);--d:.7s}
+.sc .cf-bell{transform:translate(44px,-420px) rotate(9deg) scale(.8);--d:.8s}
+.sc :is(.cf-l0,.cf-l1,.cf-l2,.cf-l3){transform:scale(0);--d:.9s}
+.sc :is(.cf-f0,.cf-f1){transform:scale(0);--d:1.02s}.sc .cf-ghost{transition:opacity .3s ease}
+.sc.s-fly .cf-p{transform:none;opacity:1}.sc.s-fly .cf-rays{opacity:1;transform:none}.sc.s-fly .cf-ghost{opacity:0}
+.sc.s-beat .cf-dhol{animation:cfBeat .46s ease-out 4}.sc.s-beat .cf-f2{animation:cfBeat .46s ease-out 4}
+@keyframes cfBeat{0%,100%{transform:none}25%{transform:scale(1.045)}}

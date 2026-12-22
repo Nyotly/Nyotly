@@ -1,0 +1,38 @@
+@import url(/engine/kit.css);
+/* Unzip the Morning: the kingfisher's own colours, aqua and orange, on a pale morning sky. Stitched badges and canvas tapes. */
+[data-theme="summer-camp-001"]{--bg:#E9FAFB;--card:#FFFFFF;--ink:#0E3640;--soft:#365B64;--main:#00697A;--main-d:#0A4B57;--accent:#FF8A2B;--title:#0A4B57;--r:18px;--track:0;--cover-at:12svh;
+  --name-size:clamp(2.7rem,12vw,4rem);--display:"Paytone One",system-ui,sans-serif;--body:"Outfit",system-ui,sans-serif;--divider:url(/engine/templates/summer-camp-001/assets/divider.svg);--dw:240px;--dh:42px}
+[data-theme="summer-camp-001"] .cover-names{color:#B8420A}
+[data-theme="summer-camp-001"] .cover-heading{color:#00697A}
+[data-theme="summer-camp-001"] .cover-msg{color:var(--ink)}
+/* the letter hangs like a tent label: orange canvas edge with a stitch */
+[data-theme="summer-camp-001"] .invite-card{border:10px solid #FF8A2B;outline:2px dashed #fff;outline-offset:-7px;box-shadow:0 18px 34px -24px #0e3640}
+/* canvas sections start and end with a zip */
+[data-theme="summer-camp-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;position:relative;border-block:14px solid #0F7F90;border-image:none}
+[data-theme="summer-camp-001"] :is(.sec-countdown,.sec-rsvp)::after{content:"";position:absolute;inset:-14px 0;pointer-events:none;background:repeating-linear-gradient(90deg,#fff 0 4px,transparent 4px 8px) 0 4px/100% 6px no-repeat,repeating-linear-gradient(90deg,#fff 0 4px,transparent 4px 8px) 0 calc(100% - 4px)/100% 6px no-repeat}
+[data-theme="summer-camp-001"] .sec-countdown{background:#FFB45C;--title:#4A1E06}
+[data-theme="summer-camp-001"] .sec-countdown .eyebrow{color:#4A1E06}
+body[data-theme="summer-camp-001"] .inv .cd-cell{box-shadow:0 0 0 4px var(--b),0 6px 0 3px rgba(122,46,8,.28);background:var(--b);outline:2px dashed rgba(255,255,255,.95);outline-offset:-6px;color:#fff;--b:#00697A}
+.invbody[data-theme="summer-camp-001"] .inv .cd-cell b,[data-theme="summer-camp-001"] .inv .cd-cell b{color:inherit}
+body[data-theme="summer-camp-001"] .inv .cd-cell:nth-child(2){--b:#FFD23F;color:#4A1E06;outline-color:#4A1E06}body[data-theme="summer-camp-001"] .inv .cd-cell:nth-child(3){--b:#1F7347}body[data-theme="summer-camp-001"] .inv .cd-cell:nth-child(4){--b:#C9265E}
+/* camp passes in four colours */
+[data-theme="summer-camp-001"] .evs:nth-child(1){--stub:#00697A}[data-theme="summer-camp-001"] .evs:nth-child(2){--stub:#B8420A}[data-theme="summer-camp-001"] .evs:nth-child(3){--stub:#B8245A}[data-theme="summer-camp-001"] .evs:nth-child(4){--stub:#1F7347}
+[data-theme="summer-camp-001"] .evs-body::before{background:var(--stub)!important}
+[data-theme="summer-camp-001"] .evs-name{color:var(--stub)}
+[data-theme="summer-camp-001"] .info-item{border:2px dashed #0F9FB0;box-shadow:none}
+[data-theme="summer-camp-001"] .info-item:nth-child(2) .info-ico{background:#B8420A}[data-theme="summer-camp-001"] .info-item:nth-child(3) .info-ico{background:#1F7347}[data-theme="summer-camp-001"] .info-item:nth-child(4) .info-ico{background:#B8245A}
+[data-theme="summer-camp-001"] .sec-rsvp{background:#C8F0F3}
+[data-theme="summer-camp-001"] .rsvp-seal{background:#FFD23F;color:#4A1E06;outline:2px dashed #4A1E06;outline-offset:-9px;box-shadow:0 0 0 5px #fff,0 8px 0 4px rgba(10,75,87,.25)}
+/* opening */
+body[data-theme="summer-camp-001"] .env.sc{--sc-bg:#F1701A;--sc-ink:#4A1E06;--sc-say-ink:#0A4B57;--sc-accent:#E03A72;--sc-name:#A83A06;--sc-say:9%;--sc-size:12cqw;--sc-pill:#0A4B57;--sc-pill-ink:#fff}
+body[data-theme="summer-camp-001"] .env.sc>.sc-plaque{padding:9px 16px;margin-top:6px;border-radius:5px;background:#E9FDFF;color:#0A4B57;outline:1.5px dashed #0F7F90;outline-offset:-4px;box-shadow:0 2px 3px rgba(122,46,8,.4)}
+.sc :is(.sm-fl,.sm-fr){transform-origin:200px -20px;transition:transform .85s cubic-bezier(.45,.05,.4,1)}
+.sc .sm-zip{transition:transform .95s cubic-bezier(.45,.05,.4,1),opacity .2s .8s ease}
+.sc:not(.s-begun) .sm-zip{animation:smZip 3.6s ease-in-out infinite}@keyframes smZip{50%{transform:translateY(-9px)}}
+.sc.s-zip .sm-zip{transform:translateY(-590px);opacity:0}
+.sc.s-zip .sm-fl{transform:rotate(15deg)}.sc.s-zip .sm-fr{transform:rotate(-15deg)}
+.sc.s-wide .sm-fl{transform:translateX(-250px) rotate(20deg)}.sc.s-wide .sm-fr{transform:translateX(250px) rotate(-20deg)}
+.sc .sm-roll{opacity:0}.sc.s-wide .sm-roll{opacity:1;transition:opacity .4s .55s ease}
+.sc .sm-canoe{transform:translateX(150px)}.sc.s-wide .sm-canoe{transform:none;transition:transform 2.6s .2s cubic-bezier(.2,.7,.3,1)}
+.sc .sm-kite{transform:translateY(90px);opacity:0}.sc.s-wide .sm-kite{transform:none;opacity:1;transition:transform 1.4s .1s cubic-bezier(.2,1.2,.4,1),opacity .4s .1s ease}.sc.s-wide .sm-k1{transition-delay:.35s}
+.sc .sm-bird{transform:translate(120px,-130px) rotate(-16deg);opacity:0}.sc.s-day .sm-bird{transform:none;opacity:1;transition:transform .8s cubic-bezier(.2,1,.3,1),opacity .2s ease}

@@ -68,3 +68,13 @@ parent-orientation-001
 parent-teacher-meeting-001
 parents-day-001
 grandparents-day-001
+educational-excursion-001
+science-exhibition-001
+art-craft-exhibition-001
+book-fair-001
+talent-show-001
+little-chef-day-001
+storytelling-day-001
+reading-day-001
+environment-day-001
+annual-sports-meet-001
