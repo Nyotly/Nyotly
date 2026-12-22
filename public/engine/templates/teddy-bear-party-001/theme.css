@@ -1,0 +1,27 @@
+@import url(/engine/kit.css);
+/* Button and Zip: honey page, cornflower gingham, strawberry buttons. Chelsea Market looks cut out of felt. */
+[data-theme="teddy-bear-party-001"]{--bg:#FFDC8C;--card:#FFFAEE;--ink:#4A2410;--soft:#6A3E22;--main:#234E99;--main-d:#1A3B75;--accent:#E8465A;--title:#8A3A12;--name:#234E99;--line:#4a241033;--r:20px;
+  --display:"Chelsea Market","Nunito Sans",sans-serif;--body:"Nunito Sans",system-ui,sans-serif;--divider:url(/engine/templates/teddy-bear-party-001/assets/divider.svg);--dw:230px;--dh:38px;--art-h:52svh;--art-pos:50% 80%;--name-size:clamp(2.4rem,11vw,3.6rem);--name-size-wide:clamp(3rem,5vw,4.8rem);
+  --ging:linear-gradient(90deg,#2F62B880 50%,#0000 50%) 0 0/44px 44px,linear-gradient(#2F62B880 50%,#0000 50%) 0 0/44px 44px,#FFF9EC}
+[data-theme="teddy-bear-party-001"] .inv .sec-title{font-size:clamp(1.8rem,8vw,2.5rem)}[data-theme="teddy-bear-party-001"] .cover-heading{text-transform:none;letter-spacing:0;font-size:1.02rem;font-weight:700}
+/* a felt label sewn on gingham */
+[data-theme="teddy-bear-party-001"] .sec-invite{max-width:none;background:var(--ging);padding-top:76px;padding-bottom:76px;--divider:none;--dh:0px}[data-theme="teddy-bear-party-001"] .inv .sec-invite::before{margin:0}
+[data-theme="teddy-bear-party-001"] :is(.invite-card,.inv .evs,.vn-card){box-shadow:0 0 0 7px var(--card),0 12px 0 5px #4a241026;border:2.5px dashed #C98A45;border-radius:22px}
+[data-theme="teddy-bear-party-001"] .invite-card{max-width:420px;margin-inline:auto}[data-theme="teddy-bear-party-001"] .invite-names{font-size:clamp(1.8rem,8vw,2.4rem)}
+[data-theme="teddy-bear-party-001"] .cd-cell{background:#EBA03C;color:#3A1A08;border-radius:46% 46% 40% 40%/30% 30% 34% 34%;border:0;box-shadow:inset 0 10px 0 #FFC861,inset 0 -8px 0 #C9761E55;padding:22px 4px 16px}
+[data-theme="teddy-bear-party-001"] .evs-list{gap:34px}[data-theme="teddy-bear-party-001"] .evs-dress{background:#DCEAFF}
+[data-theme="teddy-bear-party-001"] .inv .evs{overflow:visible}[data-theme="teddy-bear-party-001"] .inv .evs::before{content:"";position:absolute;z-index:1;top:-20px;left:50%;margin-left:-17px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 36% 36%,#8E1F33 2.5px,#0000 3px),radial-gradient(circle at 64% 36%,#8E1F33 2.5px,#0000 3px),radial-gradient(circle at 36% 64%,#8E1F33 2.5px,#0000 3px),radial-gradient(circle at 64% 64%,#8E1F33 2.5px,#0000 3px),radial-gradient(circle,#E8465A 58%,#F5808E 60% 66%,#E8465A 68%);box-shadow:0 3px 0 #A8243C}
+[data-theme="teddy-bear-party-001"] .evs-body{padding-top:28px}
+[data-theme="teddy-bear-party-001"] .sec-info{max-width:none;background:#CFE4FF;--soft:#4F3524}[data-theme="teddy-bear-party-001"] .sec-info>*{max-width:620px;margin-inline:auto}[data-theme="teddy-bear-party-001"] .inv .info-item{border-bottom:2.5px dashed #2F62B866}
+/* the reply is a paw */
+[data-theme="teddy-bear-party-001"] .rsvp-seal{width:190px;height:180px;border-radius:0;box-shadow:none;color:#fff;background:radial-gradient(ellipse 21px 27px at 18% 40%,#8A5333 97%,#0000),radial-gradient(ellipse 22px 29px at 38% 17%,#8A5333 97%,#0000),radial-gradient(ellipse 22px 29px at 62% 17%,#8A5333 97%,#0000),radial-gradient(ellipse 21px 27px at 82% 40%,#8A5333 97%,#0000),radial-gradient(ellipse 60px 50px at 50% 70%,#8A5333 98%,#0000)}
+[data-theme="teddy-bear-party-001"] .rsvp-seal span{font-size:1.4rem;translate:0 36px}
+/* opening */
+body[data-theme="teddy-bear-party-001"] .env.sc{--sc-bg:#9CC0F2;--sc-ink:#4A2410;--sc-accent:#E8465A;--sc-name:#234E99;--sc-say:8%;--sc-size:12cqw;--sc-pill:#234E99;--sc-pill-ink:#fff}
+body[data-theme="teddy-bear-party-001"] .sc-name{line-height:1;text-shadow:0 0 .12em #fff,0 0 .12em #fff,0 .05em 0 #fff}body[data-theme="teddy-bear-party-001"] :is(.sc-sk,.sc-line,.sc-kick){font-weight:800}
+.sc .tdOpen{transform:scale(calc(.02 + var(--p)*.98),var(--p));transform-origin:50% 3%}.sc .tdZip{transform:translateY(calc(var(--p)*214px))}
+.sc[data-act=pull]:not(.is-down,.s-begun) .tdZip{animation:tdTug 2.8s ease-in-out infinite}@keyframes tdTug{0%,60%,100%{transform:none}75%{transform:translateY(12px)}}
+.sc .tdKid{transform:translateY(50px) scale(0);transform-origin:50% 90%}.sc.s-kid .tdKid{transform:none;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.sc .tdS{transform:translateY(120px) scale(.3);opacity:0;transform-origin:50% 100%}.sc.s-pals .tdS{transform:none;opacity:1;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .2s}.sc.s-pals .q1{transition-delay:.12s}.sc.s-pals .q2{transition-delay:.24s}.sc.s-pals .q3{transition-delay:.36s}.sc.s-pals .q4{transition-delay:.5s}
+.sc .tdWave{transform-origin:50% 100%}.sc.s-pals .tdWave{animation:tdWave .55s .7s ease-in-out infinite alternate}.sc.s-pals :is(.v1,.v2){animation-delay:.9s}@keyframes tdWave{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+.sc .tdCl{animation:tdDrift 14s ease-in-out infinite alternate}@keyframes tdDrift{to{transform:translateX(22px)}}

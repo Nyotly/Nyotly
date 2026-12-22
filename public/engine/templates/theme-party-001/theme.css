@@ -1,0 +1,32 @@
+@import url(/engine/kit.css);
+/* Superhit: poster-ink orange, purple and lime. Chango is the fattest, friendliest letter on a 1975 hoarding. */
+[data-theme="theme-party-001"]{--bg:#FFA53A;--card:#FFF1D6;--ink:#2A0A57;--soft:#431C73;--main:#4B148F;--main-d:#2A0A57;--accent:#C6F032;--title:#4B148F;--name:#4B148F;--line:#4b148f40;--r:20px;--track:-.01em;
+  --display:"Chango","Familjen Grotesk",sans-serif;--body:"Familjen Grotesk",system-ui,sans-serif;--divider:url(/engine/templates/theme-party-001/assets/divider.svg);--dw:230px;--dh:38px;--art-h:54svh;--art-pos:50% 30%;--name-size:clamp(2.6rem,12.4vw,4rem);--name-size-wide:clamp(3.4rem,5.6vw,5.4rem);
+  --ray:repeating-conic-gradient(from 0deg at 50% 50%,#4B148F 0 9deg,#5E22AE 9deg 18deg)}
+[data-theme="theme-party-001"] .cover-names{line-height:.98;text-shadow:.035em .035em 0 #FFF1D6,.075em .075em 0 #FF4F8B}
+[data-theme="theme-party-001"] .sec-title{font-size:clamp(1.6rem,7vw,2.3rem)}
+.inv[data-lhead=badge][data-lcover=split] .cover-inner{position:relative}
+[data-theme="theme-party-001"] .sec-title{border-radius:999px!important;color:#C6F032!important;rotate:-2deg;box-shadow:5px 6px 0 #FF4F8B}
+/* the invitation is a printed poster with a thick border */
+[data-theme="theme-party-001"] .invite-card{border-radius:6px;background:#FFF1D6;box-shadow:inset 0 0 0 10px #FFF1D6,inset 0 0 0 15px #FF7A1A,inset 0 0 0 20px #FF4F8B,inset 0 0 0 25px #4B148F,0 22px 30px -18px #2A0A5799;padding:52px 40px;rotate:1deg}
+[data-theme="theme-party-001"] .invite-names{font-size:clamp(1.7rem,7.8vw,2.3rem)}
+[data-theme="theme-party-001"] :is(.sec-countdown,.sec-info){max-width:none;background:var(--ray);--soft:#F3E6FF;--ink:#2A0A57}[data-theme="theme-party-001"] :is(.sec-countdown,.sec-info)>*{max-width:600px;margin-inline:auto}
+[data-theme="theme-party-001"] :is(.sec-countdown,.sec-info) .sec-title{background:#C6F032;color:#2A0A57!important}
+[data-theme="theme-party-001"] .cd-cell{color:#2A0A57;border-radius:14px;box-shadow:0 6px 0 #1B0540}[data-theme="theme-party-001"] .cd-cell:nth-child(1){background:#C6F032}[data-theme="theme-party-001"] .cd-cell:nth-child(2){background:#FFB52E}[data-theme="theme-party-001"] .cd-cell:nth-child(3){background:#FF8DB4}[data-theme="theme-party-001"] .cd-cell:nth-child(4){background:#FFF1D6}
+/* the programme is a strip of film */
+[data-theme="theme-party-001"] .inv .evs-list{background:repeating-linear-gradient(#0000 0 9px,#FFF1D6 9px 21px,#0000 21px 30px) 9px 0/12px 100% no-repeat,repeating-linear-gradient(#0000 0 9px,#FFF1D6 9px 21px,#0000 21px 30px) calc(100% - 9px) 0/12px 100% no-repeat,#2A0A57;border-radius:8px;padding:18px 30px}
+[data-theme="theme-party-001"] .inv .evs{background:#4B148F;border-radius:10px;border:0!important}[data-theme="theme-party-001"] .inv .evs+.evs{margin-top:12px}
+[data-theme="theme-party-001"] .inv .evs .evs-name{color:#C6F032;font-size:clamp(1.2rem,5.4vw,1.55rem)}[data-theme="theme-party-001"] .inv .evs .evs-time{color:#FFB52E}[data-theme="theme-party-001"] .inv .evs-dress{background:#FFB52E;color:#2A0A57}
+[data-theme="theme-party-001"] .info-item{--soft:#431C73;background:#FFF1D6}[data-theme="theme-party-001"] .info-item:nth-child(2){background:#FFC1D6}[data-theme="theme-party-001"] .info-item:nth-child(3){background:#DDF78A}[data-theme="theme-party-001"] .info-item:nth-child(4){background:#FFCF7A}
+[data-theme="theme-party-001"] .rsvp-seal{width:158px;height:158px;box-shadow:none;background:#4B148F;color:#C6F032;border-radius:0;clip-path:polygon(50% 0,59% 13%,72% 5%,75% 20%,91% 19%,87% 34%,100% 42%,89% 53%,97% 67%,82% 71%,82% 87%,67% 84%,58% 98%,47% 87%,33% 95%,28% 80%,12% 80%,15% 65%,1% 57%,12% 46%,4% 31%,19% 28%,20% 12%,35% 15%)}
+[data-theme="theme-party-001"] .closing-title{font-size:clamp(1.7rem,7.6vw,2.4rem)}
+/* opening */
+body[data-theme="theme-party-001"] .env.sc{--sc-bg:#2A0A57;--sc-ink:#FFF1D6;--sc-accent:#C6F032;--sc-name:#C6F032;--sc-say:9%;--sc-size:12.4cqw;--sc-pill:#2A0A57}
+body[data-theme="theme-party-001"] .env.sc>.sc-plaque{color:#C6F032;background:#4B148F;padding:9px 20px 11px;border-radius:99px;rotate:-2deg}body[data-theme="theme-party-001"] .sc-kick{font:400 1.5rem/1 "Chango",sans-serif;letter-spacing:0;text-transform:none}
+body[data-theme="theme-party-001"] .sc-name{line-height:.98;letter-spacing:-.01em;text-shadow:.04em .04em 0 #FF4F8B,.08em .08em 0 #2A0A57}
+.sc .tpH{transition:transform 1.25s cubic-bezier(.6,-.12,.25,1)}.sc.s-tear .tpL{transform:translateX(-101%) rotate(-5deg)}.sc.s-tear .tpR{transform:translateX(101%) rotate(4deg)}
+.sc .tpE{opacity:0}.sc.s-tear .tpE{opacity:1}
+.sc .tpRays{animation:tpSpin 60s linear infinite}@keyframes tpSpin{to{transform:rotate(360deg)}}
+.sc .tpSun{transform:scale(.3)}.sc .tpCam{transform:translateY(60px) scale(.7);transform-origin:50% 100%}.sc :is(.tpBoot,.tpD){transform:scale(0) rotate(-40deg)}.sc .tpBoot{transform-origin:50% 100%}.sc .b1{transform:translateX(-160px)}.sc .b2{transform:translateX(160px)}
+.sc.s-tear .tpSun{transform:none;transition:transform 1s .2s cubic-bezier(.2,1.4,.4,1)}.sc.s-roll .tpCam{transform:none;transition:transform .8s cubic-bezier(.2,1.5,.4,1)}.sc.s-roll .tpReel{animation:tpSpin 3s linear infinite}
+.sc.s-pop :is(.tpBoot,.tpD){transform:none;transition:transform .6s calc(var(--d,0)*70ms) cubic-bezier(.2,1.6,.4,1)}

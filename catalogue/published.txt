@@ -169,3 +169,14 @@ cocktail-party-001
 dinner-party-001
 pool-party-001
 garden-party-001
+dealer-meet-001
+channel-partner-meet-001
+press-conference-001
+media-launch-001
+inauguration-ceremony-001
+client-appreciation-001
+recruitment-drive-001
+office-celebration-001
+office-farewell-001
+office-retirement-001
+renovated-home-celebration-001

@@ -10,16 +10,16 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | festivals | 33 | 5 | 28 | 28 | 33 | 0 |
 | baby | 23 | 15 | 8 | 8 | 23 | 0 |
 | education | 40 | 0 | 40 | 40 | 40 | 0 |
-| housewarming | 15 | 4 | 11 | 10 | 14 | 1 |
-| corporate | 29 | 0 | 29 | 26 | 19 | 3 |
-| parties | 24 | 2 | 22 | 8 | 7 | 14 |
-| entertainment | 22 | 0 | 22 | 0 | 0 | 22 |
+| housewarming | 15 | 4 | 11 | 11 | 15 | 0 |
+| corporate | 29 | 0 | 29 | 29 | 29 | 0 |
+| parties | 24 | 2 | 22 | 21 | 7 | 1 |
+| entertainment | 22 | 0 | 22 | 5 | 0 | 17 |
 | achievements | 16 | 3 | 13 | 0 | 3 | 13 |
 | community | 15 | 0 | 15 | 0 | 0 | 15 |
 | seasonal | 19 | 3 | 16 | 0 | 3 | 16 |
 | religions-international | 17 | 0 | 17 | 0 | 0 | 17 |
 | personal | 13 | 0 | 13 | 0 | 0 | 13 |
-| **Total** | 338 | 44 | 294 | 180 | 214 | 114 |
+| **Total** | 338 | 44 | 294 | 202 | 225 | 92 |
 
 ## wedding
 
@@ -237,7 +237,7 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Real Estate Project Launch | /occasions/housewarming/real-estate-launch | real-estate-launch-001 | Live |
 | Office Relocation | /occasions/housewarming/office-relocation | office-relocation-001 | Live |
 | New Studio Opening | /occasions/housewarming/studio-opening | studio-opening-001 | Live |
-| Renovation Celebration | /occasions/housewarming/renovated-home-celebration | - | To do |
+| Renovation Celebration | /occasions/housewarming/renovated-home-celebration | renovated-home-celebration-001 | Live |
 
 ## corporate
 
@@ -262,16 +262,16 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Business Seminar | /occasions/corporate/seminar | seminar-001 | Live |
 | Trade Show | /occasions/corporate/trade-show | trade-show-001 | Live |
 | Exhibition | /occasions/corporate/exhibition | exhibition-001 | Live |
-| Dealer Meet | /occasions/corporate/dealer-meet | dealer-meet-001 | Built, in checks |
-| Channel Partner Meet | /occasions/corporate/channel-partner-meet | channel-partner-meet-001 | Built, in checks |
-| Press Conference | /occasions/corporate/press-conference | press-conference-001 | Built, in checks |
-| Media Launch | /occasions/corporate/media-launch | media-launch-001 | Built, in checks |
-| Inauguration Ceremony | /occasions/corporate/inauguration-ceremony | - | To do |
-| Client Appreciation Event | /occasions/corporate/client-appreciation | - | To do |
-| Recruitment Drive | /occasions/corporate/recruitment-drive | recruitment-drive-001 | Built, in checks |
-| Office Celebration | /occasions/corporate/office-celebration | office-celebration-001 | Built, in checks |
-| Farewell Party | /occasions/corporate/office-farewell | office-farewell-001 | Built, in checks |
-| Retirement Celebration | /occasions/corporate/office-retirement | - | To do |
+| Dealer Meet | /occasions/corporate/dealer-meet | dealer-meet-001 | Live |
+| Channel Partner Meet | /occasions/corporate/channel-partner-meet | channel-partner-meet-001 | Live |
+| Press Conference | /occasions/corporate/press-conference | press-conference-001 | Live |
+| Media Launch | /occasions/corporate/media-launch | media-launch-001 | Live |
+| Inauguration Ceremony | /occasions/corporate/inauguration-ceremony | inauguration-ceremony-001 | Live |
+| Client Appreciation Event | /occasions/corporate/client-appreciation | client-appreciation-001 | Live |
+| Recruitment Drive | /occasions/corporate/recruitment-drive | recruitment-drive-001 | Live |
+| Office Celebration | /occasions/corporate/office-celebration | office-celebration-001 | Live |
+| Farewell Party | /occasions/corporate/office-farewell | office-farewell-001 | Live |
+| Retirement Celebration | /occasions/corporate/office-retirement | office-retirement-001 | Live |
 
 ## parties
 
@@ -285,34 +285,34 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Garden Party | /occasions/parties/garden-party | garden-party-001 | Live |
 | Rooftop Party | /occasions/parties/rooftop-party | rooftop-party-001 | Built, in checks |
 | Theme Party | /occasions/parties/theme-party | theme-party-001 | Built, in checks |
-| Costume Party | /occasions/parties/costume-party | - | To do |
-| Pyjama Party | /occasions/parties/pyjama-party | - | To do |
-| Teddy Bear Party | /occasions/parties/teddy-bear-party | - | To do |
+| Costume Party | /occasions/parties/costume-party | costume-party-001 | Built, in checks |
+| Pyjama Party | /occasions/parties/pyjama-party | pyjama-party-001 | Built, in checks |
+| Teddy Bear Party | /occasions/parties/teddy-bear-party | teddy-bear-party-001 | Built, in checks |
 | Surprise Party | /occasions/parties/surprise-party | surprise-party-001 | Built, in checks |
-| Friends Reunion | /occasions/parties/friends-reunion | - | To do |
-| School Reunion | /occasions/parties/school-reunion | - | To do |
-| College Reunion | /occasions/parties/college-reunion | - | To do |
+| Friends Reunion | /occasions/parties/friends-reunion | friends-reunion-001 | Built, in checks |
+| School Reunion | /occasions/parties/school-reunion | school-reunion-001 | Built, in checks |
+| College Reunion | /occasions/parties/college-reunion | college-reunion-001 | Built, in checks |
 | Alumni Reunion | /occasions/parties/alumni-reunion | education | Live |
-| Weekend Get-together | /occasions/parties/get-together | - | To do |
-| Family Dinner | /occasions/parties/family-dinner | - | To do |
-| Community Party | /occasions/parties/community-party | - | To do |
-| Picnic Gathering | /occasions/parties/picnic-gathering | - | To do |
-| BBQ Party | /occasions/parties/bbq-party | - | To do |
+| Weekend Get-together | /occasions/parties/get-together | get-together-001 | Built, in checks |
+| Family Dinner | /occasions/parties/family-dinner | family-dinner-001 | Built, in checks |
+| Community Party | /occasions/parties/community-party | community-party-001 | Built, in checks |
+| Picnic Gathering | /occasions/parties/picnic-gathering | picnic-gathering-001 | Built, in checks |
+| BBQ Party | /occasions/parties/bbq-party | bbq-party-001 | Built, in checks |
 | Brunch Party | /occasions/parties/brunch-party | - | To do |
-| Game Night | /occasions/parties/game-night | - | To do |
-| Movie Night | /occasions/parties/movie-night | - | To do |
+| Game Night | /occasions/parties/game-night | game-night-001 | Built, in checks |
+| Movie Night | /occasions/parties/movie-night | movie-night-001 | Built, in checks |
 
 ## entertainment
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
-| Concert | /occasions/entertainment/music-concert | - | To do |
-| Live Music Event | /occasions/entertainment/live-music | - | To do |
-| DJ Night | /occasions/entertainment/dj-night | - | To do |
+| Concert | /occasions/entertainment/music-concert | music-concert-001 | Built, in checks |
+| Live Music Event | /occasions/entertainment/live-music | live-music-001 | Built, in checks |
+| DJ Night | /occasions/entertainment/dj-night | dj-night-001 | Built, in checks |
 | Music Festival | /occasions/entertainment/music-festival | - | To do |
 | Dance Performance | /occasions/entertainment/dance-performance | - | To do |
-| Theatre Performance | /occasions/entertainment/theatre-performance | - | To do |
-| Fashion Show | /occasions/entertainment/fashion-show | - | To do |
+| Theatre Performance | /occasions/entertainment/theatre-performance | theatre-performance-001 | Built, in checks |
+| Fashion Show | /occasions/entertainment/fashion-show | fashion-show-001 | Built, in checks |
 | Art Exhibition | /occasions/entertainment/art-exhibition | - | To do |
 | Photography Exhibition | /occasions/entertainment/photography-exhibition | - | To do |
 | Film Screening | /occasions/entertainment/film-screening | - | To do |
