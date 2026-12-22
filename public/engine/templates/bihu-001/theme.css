@@ -1,0 +1,41 @@
+@import url(/engine/kit.css);
+/* Gamosa and Dhol: white cotton woven in red, tea green beside it. Everything on the page is squared to the loom: no round corners. */
+[data-theme="bihu-001"]{--bg:#FFFDF8;--card:#FFFFFF;--ink:#241512;--soft:#5B4640;--main:#B5121B;--main-d:#7E0B10;--accent:#2F6B3A;--title:#B5121B;--line:#E7CFC6;--r:0px;--rb:0;--tw:400;--track:0;
+  --display:"Bree Serif","Noto Serif Bengali",serif;--body:"Hind Siliguri",system-ui,sans-serif;--divider:url(/engine/templates/bihu-001/assets/divider.svg);--dw:230px;--dh:42px;--name-size:clamp(2.2rem,10.4vw,3.6rem);
+  --weave:url(/engine/templates/bihu-001/assets/weave.svg);--cotton:repeating-linear-gradient(0deg,rgba(233,223,207,.4) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(233,223,207,.36) 0 1px,transparent 1px 4px)}
+[data-theme="bihu-001"] [lang="as"]{font-family:"Noto Serif Bengali","Hind Siliguri",serif;font-weight:600}
+[data-theme="bihu-001"] .inv{font-size:1.07rem;background:var(--cotton),var(--bg)}
+[data-theme="bihu-001"] .cover-msg{max-width:27ch}
+/* the invitation is a small gamosa */
+[data-theme="bihu-001"] .invite-card{padding-top:78px;padding-bottom:78px;box-shadow:0 20px 34px -28px #241512,inset 0 0 0 1px #EFDDD4;background:var(--weave) 0 14px/60px 44px repeat-x,var(--weave) 0 calc(100% - 14px)/60px 44px repeat-x,linear-gradient(#B5121B,#B5121B) 0 14px/100% 44px no-repeat,linear-gradient(#B5121B,#B5121B) 0 calc(100% - 14px)/100% 44px no-repeat,var(--cotton),#fff}
+[data-theme="bihu-001"] .invite-blessing{font-size:1.45rem}
+/* red woven bands */
+[data-theme="bihu-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;padding-top:104px;background:var(--weave) 50% 0/60px 44px repeat-x,linear-gradient(#B5121B,#B5121B) 0 0/100% 44px no-repeat,#EEF4E6}
+[data-theme="bihu-001"] .cd-grid{border-radius:0}
+[data-theme="bihu-001"] .inv[data-lcount=strip] .cd-grid{background:#2F6B3A}
+[data-theme="bihu-001"] .inv[data-lcards=list] .evs-list{border-top:6px double var(--main)}
+[data-theme="bihu-001"] .inv[data-lcards=list] .evs{border-bottom:2px solid var(--main)}
+[data-theme="bihu-001"] .evs-dress{background:#E3EFDC}
+[data-theme="bihu-001"] .info-item{box-shadow:none;border:1px solid #E7CFC6;border-top:5px solid var(--main)}
+[data-theme="bihu-001"] .info-ico{background:#2F6B3A;border-radius:0;transform:rotate(45deg) scale(.86)}[data-theme="bihu-001"] .info-ico svg{transform:rotate(-45deg)}
+[data-theme="bihu-001"] .rsvp-seal{border-radius:50%;background:repeating-conic-gradient(#C99A4C 0 3deg,#EBCB86 3deg 9deg);box-shadow:inset 0 0 0 7px #B5121B,0 12px 20px -14px #000;position:relative;isolation:isolate}
+[data-theme="bihu-001"] .rsvp-seal::before{content:"";position:absolute;inset:18%;border-radius:50%;background:#B5121B;z-index:-1}
+/* opening */
+body[data-theme="bihu-001"] .env.sc{--sc-bg:#24502E;--sc-ink:#17331F;--sc-accent:#C4161C;--sc-hi:#A80F17;--sc-name:#B5121B;--sc-say-ink:#3A1512;--sc-say:7.4%;--sc-size:9.2cqw;--sc-pill:rgba(126,11,16,.94);--sc-pill-ink:#FFFDF8}
+body[data-theme="bihu-001"] .sc-hi{font-family:"Noto Serif Bengali",serif;font-weight:600;font-size:1.4rem}
+body[data-theme="bihu-001"] .sc-prompt i{background:#FFD9A0}
+body[data-theme="bihu-001"] .sc-say{left:23%;right:23%}
+body[data-theme="bihu-001"] .sc-sk{letter-spacing:.1em}
+.sc .gam{transform:translateY(-440px)}.sc.s-gamosa .gam{transform:none;transition:transform 1.25s cubic-bezier(.25,1.12,.35,1)}
+.sc .wave{opacity:0}
+.sc:not(.s-go) .dhol{animation:bhIdle 3.4s ease-in-out infinite}@keyframes bhIdle{0%,84%,100%{transform:none}90%{transform:scale(1.025)}}
+.sc.s-go .dhol{animation:bhBeat .42s ease-out 4 both}@keyframes bhBeat{0%{transform:none}22%{transform:scale(1.07,.95) rotate(-1.2deg)}60%{transform:scale(.985,1.02) rotate(.6deg)}100%{transform:none}}
+.sc.s-go .wave{animation:bhWave .42s ease-out 4 both}.sc .sc-pic svg .wl{transform-origin:100% 50%}.sc .sc-pic svg .wr{transform-origin:0 50%}
+@keyframes bhWave{0%{opacity:0;transform:scale(.7)}30%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+.sc .sc-pic svg .pepa{transform-origin:0 100%}.sc.s-go .pepa{animation:bhPepa 1.7s .3s ease-in-out both}@keyframes bhPepa{20%{transform:rotate(-7deg)}40%{transform:rotate(-2deg)}60%{transform:rotate(-7deg)}100%{transform:none}}
+.sc.s-gamosa .japi{animation:bhJapi 1.9s cubic-bezier(.3,0,.2,1) both}@keyframes bhJapi{to{transform:rotate(360deg)}}
+.sc .sc-pic svg .kp{transform-origin:50% 0;animation:bhKp 5s ease-in-out infinite alternate}@keyframes bhKp{from{transform:rotate(-1.2deg)}to{transform:rotate(1.6deg)}}
+.bhPhul i{left:calc(var(--r)*17%);top:-4%;width:2.6cqw;height:3cqw;border-radius:60% 60% 50% 50%;background:#E58FC0}.bhPhul i:nth-child(even){left:calc(83% + var(--r)*16%);background:#F9D3E8}
+.sc.s-dance .bhPhul i{animation:bhFall calc(2.8s + var(--r)*2s) calc(var(--q)*1.4s) ease-in both}
+@keyframes bhFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.95;transform:translate(calc((var(--q) - .5)*14cqw),96cqh) rotate(calc(var(--r)*600deg))}}
+[data-theme="bihu-001"] .sec-cover .scroll-cue{display:none}

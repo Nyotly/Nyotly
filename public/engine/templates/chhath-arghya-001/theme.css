@@ -1,0 +1,37 @@
+@import url(/engine/kit.css);
+/* Dhalta aur Ugta Suraj: dawn peach, plum and violet, wide horizons; Laila's soft Devanagari-shaped curves. */
+[data-theme="chhath-arghya-001"]{--bg:#FFF0E2;--card:#FFFAF4;--ink:#33165A;--soft:#5B3F6E;--main:#8A2A57;--main-d:#5E1A44;--accent:#F0652B;--title:#5A1F6B;--r:20px;--tw:700;
+  --display:"Laila","Tiro Devanagari Hindi",Georgia,serif;--body:"Anek Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/chhath-arghya-001/assets/divider.svg);--dw:230px;--dh:38px;--cover-at:11svh;--name-size:clamp(2.4rem,10.8vw,3.9rem);--path:solid;--seal:120px 120px 14px 14px}
+[data-theme="chhath-arghya-001"] .sec-cover .cal-links{margin-top:0}
+[data-theme="chhath-arghya-001"] .scroll-cue{display:none}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="chhath-arghya-001"] .inv:not(.inv-story,[data-lcover=frame]) .k-wide{width:100%;object-position:100% 60%}body[data-theme="chhath-arghya-001"] .inv:not(.inv-story,[data-lcover=frame]) .cover-inner{padding-bottom:36svh}}
+/* the invitation card is the horizon: sun above, water below */
+[data-theme="chhath-arghya-001"] .invite-card{max-width:480px;border-radius:230px 230px 18px 18px;padding-top:112px;padding-bottom:84px;box-shadow:none;background:radial-gradient(circle at 50% 74px,#FFC24A 0 27px,rgba(255,154,60,.35) 28px 38px,transparent 39px),linear-gradient(transparent calc(100% - 50px),#F2A08C calc(100% - 50px) calc(100% - 36px),#B3638F calc(100% - 36px) calc(100% - 20px),#6B3F8E calc(100% - 20px)),linear-gradient(#FFE3C4,#FFFAF4 60%)}
+/* night: countdown · morning: reply */
+[data-theme="chhath-arghya-001"] .sec-countdown{max-width:none;--title:#FFD98A;--line:rgba(255,220,170,.4);color:#FFF3E4;background:radial-gradient(circle at 14% 24%,#fff 0 1px,transparent 1.7px),radial-gradient(circle at 82% 18%,#FFE9A0 0 1.4px,transparent 2px),radial-gradient(circle at 66% 40%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 30% 60%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 92% 66%,#fff 0 1px,transparent 1.6px),linear-gradient(#0B0E33,#2B2A6B 74%,#6B3F8E)}
+[data-theme="chhath-arghya-001"] .sec-countdown .cd-cell{color:#FFF3E4!important}
+[data-theme="chhath-arghya-001"] .sec-rsvp{max-width:none;background:linear-gradient(#FFF0E2,#FFD9B0 45%,#FFC58F)}
+[data-theme="chhath-arghya-001"] .rsvp-seal{background:linear-gradient(#A83254,#5E1A44);color:#FFE7B8;box-shadow:0 0 0 6px #FFD39F,0 0 0 9px #E2571F}
+/* path: two setting suns, night lamp, two rising ones */
+[data-theme="chhath-arghya-001"] .inv[data-lcards=path] .evs::before{border-left-color:#C9678A}
+[data-theme="chhath-arghya-001"] .inv[data-lcards=path] .evs::after{background:linear-gradient(#FF9A3C 55%,#5A2468 55%)}
+[data-theme="chhath-arghya-001"] .inv[data-lcards=path] .evs:nth-child(2)::after{background:radial-gradient(circle,#FFE08A 0 22%,#1B2159 26%)}
+[data-theme="chhath-arghya-001"] .inv[data-lcards=path] .evs:nth-child(3)::after{background:linear-gradient(#FFD75E 55%,#F2A08C 55%)}
+[data-theme="chhath-arghya-001"] .inv[data-lcards=path] .evs:nth-child(4)::after{background:#FFB53A}
+[data-theme="chhath-arghya-001"] .info-item{--note:#FFE0C2}[data-theme="chhath-arghya-001"] .info-item:nth-child(even){--note:#EBDDF3}
+/* opening: --p is the sun's way down */
+body[data-theme="chhath-arghya-001"] .env.sc{--sc-bg:#241046;--sc-ink:#FFF3E4;--sc-accent:#FFC24A;--sc-name:#FFF0C4;--sc-pill:rgba(30,13,43,.9);--sc-say:8.5%;--sc-size:12.5cqw;--sc-weight:700;--sc-hi:#FFE08A}
+body[data-theme="chhath-arghya-001"] .sc-hi{font-family:"Laila",serif;font-weight:700;font-size:1.65rem}
+.sc .ar-set{transform:translateY(calc(var(--p)*215px))}
+.sc .ar-refl{opacity:calc(1 - var(--p));transform:scaleX(calc(1 - var(--p)*.5))}
+.sc .ar-night{opacity:calc((var(--p) - .25)*1.34)}
+.sc .ar-dawn{opacity:0}.sc .ar-rise{transform:translateY(190px)}
+.sc.s-dawn .ar-dawn{opacity:1;transition:opacity 1.9s ease}
+.sc.s-dawn .ar-rise{transform:none;transition:transform 2.3s .25s cubic-bezier(.2,.6,.3,1)}
+.sc .ar-l{opacity:0;transform:translate(-14px,70px)}
+.sc.s-night .ar-l{opacity:1;transform:none;transition:transform 1.7s cubic-bezier(.2,.7,.3,1),opacity .5s ease}
+.sc.s-night .l1{transition-delay:.35s}.sc.s-night .l2{transition-delay:.2s}.sc.s-night .l3{transition-delay:.1s}.sc.s-night .l5{transition-delay:.28s}.sc.s-night .l6{transition-delay:.16s}
+.sc .ar-boat{animation:arBoat 16s ease-in-out infinite}@keyframes arBoat{50%{transform:translateX(18px)}}
+.ar-spark i{left:calc(20% + var(--r)*60%);top:calc(60% + var(--q)*20%);width:1.2cqw;height:1.2cqw;border-radius:50%;background:#FFE9A8}
+.sc.s-dawn .ar-spark i{animation:arUp calc(2s + var(--r)*1.6s) calc(.6s + var(--q)*1.4s) ease-out both}
+@keyframes arUp{0%{opacity:0;transform:none}25%{opacity:.9}100%{opacity:0;transform:translateY(-22cqh) scale(.3)}}

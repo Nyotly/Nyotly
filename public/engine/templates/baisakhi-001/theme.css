@@ -1,0 +1,40 @@
+@import url(/engine/kit.css);
+/* Sone di Fasal: ripe wheat, turquoise sky and phulkari red; Rozha One's heavy strokes like a painted mela board. */
+[data-theme="baisakhi-001"]{--bg:#FFF0C2;--card:#FFFAE8;--ink:#2B2118;--soft:#5C4A33;--main:#0B5F68;--main-d:#07454C;--accent:#F2B019;--title:#9C1449;--r:6px;--tw:400;--rb:6px;
+  --display:"Rozha One","Baloo Paaji 2",Georgia,serif;--body:"Mukta Mahee",system-ui,sans-serif;--divider:url(/engine/templates/baisakhi-001/assets/divider.svg);--dw:230px;--dh:44px;--seal:14px;--hem:url(/engine/templates/baisakhi-001/assets/border.svg)}
+[data-theme="baisakhi-001"] :lang(pa){font-family:"Baloo Paaji 2",sans-serif;font-weight:700}
+[data-theme="baisakhi-001"] .invite-blessing{font-family:"Baloo Paaji 2",sans-serif;font-weight:700;color:#9C1449;font-size:1.3rem;line-height:1.35}
+/* phulkari hems */
+[data-theme="baisakhi-001"] .invite-card{border-top:34px solid;border-bottom:34px solid;border-image:var(--hem) 0 0 round;border-color:transparent;background:var(--hem) top/136px 34px repeat-x border-box,var(--hem) bottom/136px 34px repeat-x border-box,var(--card);border-image:none;border-radius:0;box-shadow:0 26px 40px -30px #5e3a0c}
+[data-theme="baisakhi-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;background:var(--hem) top/120px 30px repeat-x,var(--hem) bottom/120px 30px repeat-x,#0B5F68;padding-top:78px;padding-bottom:84px;--title:#FFD866;--soft:#E3F3EE;--line:rgba(255,255,255,.3);color:#fff;text-align:center}
+[data-theme="baisakhi-001"] :is(.sec-countdown,.sec-rsvp)>*{max-width:600px;margin-left:auto;margin-right:auto}
+[data-theme="baisakhi-001"] :is(.sec-countdown,.sec-rsvp)::before{margin-left:auto!important;margin-right:auto!important;background-position:50%!important}
+[data-theme="baisakhi-001"] :is(.sec-countdown,.sec-rsvp) :is(.sec-head,.sec-title),[data-theme="baisakhi-001"] .sec-rsvp :is(.rsvp-note,.rsvp-deadline){text-align:center!important;margin-left:auto;margin-right:auto;border:0}
+[data-theme="baisakhi-001"] .cd-cell{background:#F2B019;color:#2B2118;border-radius:4px;box-shadow:0 5px 0 #A3163F}
+[data-theme="baisakhi-001"] .rsvp-seal{background:#A3163F;color:#FFE79C;box-shadow:0 0 0 5px #0B5F68,0 0 0 9px #F2B019}
+[data-theme="baisakhi-001"] .sec-rsvp :is(.rsvp-form,.rsvp-thanks){--soft:#5C4A33;--title:#9C1449;--line:rgba(43,33,24,.2)}
+[data-theme="baisakhi-001"] .inv[data-lcards=ticket] .evs:nth-child(2) .evs-body::before{background:#A3163F}
+[data-theme="baisakhi-001"] .inv[data-lcards=ticket] .evs:nth-child(3) .evs-body::before{background:#8A4B08}
+[data-theme="baisakhi-001"] .info-item:nth-child(even) .info-ico{background:#A3163F}
+[data-theme="baisakhi-001"] .info-ico{border-radius:8px}
+/* opening */
+body[data-theme="baisakhi-001"] .env.sc{--sc-bg:#0A5A64;--sc-ink:#FFFAE8;--sc-accent:#FFD866;--sc-name:#FFE79C;--sc-pill:rgba(7,56,62,.88);--sc-say:9.5%;--sc-size:12.5cqw;--sc-weight:400;--sc-hi:#FFE79C}
+body[data-theme="baisakhi-001"] .sc-hi{font-family:"Baloo Paaji 2",sans-serif;font-weight:700;font-size:2rem;line-height:1.15}
+.sc .sc-pic svg .bk-w{transform-origin:0 900px;transition:transform 1.9s cubic-bezier(.3,.1,.15,1)}.sc .sc-pic svg .bk-w.rt{transform-origin:400px 900px}
+.sc .sc-pic svg .w2:not(.x){animation:bkSway 7s ease-in-out infinite}
+@keyframes bkSway{50%{transform:rotate(1.1deg)}}
+.sc.s-go .sc-pic svg .bk-w{animation:none}
+.sc.s-gust .w0.lf{transform:translateX(-300px) rotate(-16deg)}.sc.s-gust .w0.rt{transform:translateX(300px) rotate(16deg)}
+.sc.s-gust .w1.lf{transform:translateX(-250px) rotate(-14deg)}.sc.s-gust .w1.rt{transform:translateX(250px) rotate(14deg)}
+.sc.s-gust .w2.lf{transform:translate(-150px,44px) rotate(-9deg)}.sc.s-gust .w2.rt{transform:translate(150px,44px) rotate(9deg)}
+.sc.s-gust .w1{transition-delay:.12s}.sc.s-gust .w2{transition-delay:.24s}
+.sc .bk-b1,.sc .bk-b2{opacity:0;transform:translate(0,190px) scale(1.5)}
+.sc.s-gust .bk-b1{opacity:1;transform:translate(-46px,-44px);transition:transform 2.6s cubic-bezier(.2,.6,.3,1),opacity .3s}
+.sc.s-gust .bk-b2{opacity:1;transform:translate(56px,-34px);transition:transform 3s cubic-bezier(.2,.6,.3,1),opacity .3s}
+.sc.s-beat .bk-dhol{animation:bkBeat .42s ease-out 7 both}.sc .sc-pic svg .bk-st{transform-origin:100% 100%}.sc.s-beat .bk-st{animation:bkHit .42s ease-in-out 7 both}
+@keyframes bkBeat{0%,100%{transform:none}25%{transform:scale(1.025) rotate(-.7deg)}}
+@keyframes bkHit{0%,100%{transform:none}50%{transform:rotate(9deg)}}
+.sc .sc-pic svg .bk-flag{transform-origin:0 50%;animation:bkFlag 4s ease-in-out infinite}@keyframes bkFlag{50%{transform:scaleX(.9) skewY(3deg)}}
+.bk-chaff i{left:-4%;top:calc(30% + var(--q)*62%);width:2.4cqw;height:.9cqw;border-radius:80% 20%;background:#FFE08A}.bk-chaff i:nth-child(3n){background:#D39A2A;width:3.2cqw}
+.sc.s-gust .bk-chaff i{animation:bkBlow calc(1.1s + var(--r)*1.5s) calc(var(--q)*.5s + var(--r)*1.3s) cubic-bezier(.4,0,.7,1) both}
+@keyframes bkBlow{0%{opacity:0;transform:none}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(112cqw,calc((var(--r) - .8)*46cqh)) rotate(560deg)}}

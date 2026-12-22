@@ -1,0 +1,41 @@
+@import url(/engine/kit.css);
+/* First Sight: dark teak, konna yellow and kasavu cloth. Manjari is a Kerala typeface with round, calm letters. */
+[data-theme="vishu-001"]{--bg:#2A130A;--card:#3B1D10;--ink:#FFF4DA;--soft:#E9D3AE;--main:#FFD23F;--main-d:#FFE08A;--on:#331705;--accent:#C08A2A;--title:#FFDF73;--line:#7A4A24;--r:14px;--tw:700;--track:0;
+  --display:"Manjari","Noto Serif Malayalam",sans-serif;--body:"Mulish",system-ui,sans-serif;--divider:url(/engine/templates/vishu-001/assets/divider.svg);--dw:190px;--dh:57px;--cover-at:15.5svh;--name-size:clamp(2.3rem,10.6vw,3.6rem);
+  --kasavu:linear-gradient(#C98B22,#FFDD6B 45%,#C98B22)}
+[data-theme="vishu-001"] [lang="ml"]{font-family:"Noto Serif Malayalam","Manjari",serif}
+[data-theme="vishu-001"] .cover-names{padding-top:.12em}
+[data-theme="vishu-001"] .cover-msg{max-width:30ch}
+/* the invitation is written on a kasavu mundu */
+[data-theme="vishu-001"] .invite-card{--ink:#3A1B0A;--soft:#6A4527;--title:#7A3B06;--name:#7A3B06;--main:#8A4B06;color:var(--ink);border-radius:2px;box-shadow:0 24px 40px -26px #000;padding-top:62px;padding-bottom:66px;
+  background:var(--kasavu) 0 14px/100% 20px no-repeat,var(--kasavu) 0 40px/100% 3px no-repeat,var(--kasavu) 0 calc(100% - 14px)/100% 20px no-repeat,var(--kasavu) 0 calc(100% - 40px)/100% 3px no-repeat,repeating-linear-gradient(90deg,rgba(150,110,50,.07) 0 1px,transparent 1px 4px),#FFF9EA}
+/* countdown: gold coins */
+[data-theme="vishu-001"] .inv[data-lcount=round] .cd-cell,.inv[data-lcount=round]:is([data-theme="vishu-001"] *) .cd-cell{background:radial-gradient(circle at 36% 30%,#FFEFA8,#F2BE36 58%,#C98B22);color:#331705;box-shadow:inset 0 0 0 3px #A8701A,inset 0 0 0 6px #FFE68A,0 12px 18px -12px #000}
+[data-theme="vishu-001"] .inv .cd-cell b{color:#331705}
+[data-theme="vishu-001"] .sec-countdown,[data-theme="vishu-001"] .sec-rsvp{max-width:none;background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 1px,transparent 1px 58px),linear-gradient(#1C0B05,#24100A)}
+[data-theme="vishu-001"] .inv[data-lcards=list] .evs-list{border-top:3px solid #C98B22}
+[data-theme="vishu-001"] .evs-dress{background:#5A2E16}
+[data-theme="vishu-001"] .inv[data-linfo=chips] .info-item{border-radius:999px 60px 60px 999px}
+[data-theme="vishu-001"] .rsvp-seal{background:radial-gradient(circle at 36% 30%,#FFEFA8,#F2BE36 58%,#C98B22);box-shadow:inset 0 0 0 5px #A8701A,inset 0 0 0 8px #FFE68A,0 16px 26px -14px #000}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="vishu-001"] .inv:not(.inv-story) .k-art{width:100%;object-position:0 100%}}
+/* opening */
+body[data-theme="vishu-001"] .env.sc{--sc-bg:#1C0B05;--sc-ink:#FFF4DA;--sc-accent:#FFD23F;--sc-name:#FFDF73;--sc-hi:#FFD23F;--sc-say:9.5%;--sc-size:11cqw;--sc-weight:700;--sc-pill:rgba(24,8,4,.84)}
+body[data-theme="vishu-001"] .sc-hi{font-family:"Noto Serif Malayalam",serif;font-size:1.6rem}
+body[data-theme="vishu-001"] .sc-say{left:15%;right:15%}
+.sc .seam{opacity:.75;animation:vsSeam 4.2s ease-in-out infinite}@keyframes vsSeam{50%{opacity:.25}}
+.sc .dawn{opacity:.35}.sc .sc-pic .flame{transform-origin:50% 90%}.sc .flame{transform:scale(.4)}
+.sc.s-go .seam{animation:none;opacity:1}
+.sc.s-go .up{transform:translateY(-620px);animation:vsUp 2s cubic-bezier(.45,.05,.3,1) both}
+.sc.s-go .lo{transform:translateY(480px);animation:vsLo 2s cubic-bezier(.45,.05,.3,1) both}
+.sc.s-go .seam{transform:translateY(480px);animation:vsLo 2s cubic-bezier(.45,.05,.3,1) both}
+@keyframes vsUp{0%{transform:none}24%{transform:translateY(-58px)}42%{transform:translateY(-9px)}100%{transform:translateY(-620px)}}
+@keyframes vsLo{0%{transform:none}24%{transform:translateY(24px)}42%{transform:translateY(4px)}100%{transform:translateY(480px)}}
+.sc .veil{opacity:.72}.sc.s-go .veil{opacity:0;transition:opacity 1.8s .3s ease}
+.sc.s-lit .flame{transform:none;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.sc.s-gold .dawn{opacity:1;transition:opacity 1.6s ease}
+.sc .sc-pic svg .kn{transform-origin:50% 0}.sc.s-gold .kn{animation:vsSway 5s ease-in-out infinite alternate}@keyframes vsSway{from{transform:none}to{transform:rotate(1.6deg)}}
+.vsPetals i{left:calc(var(--r)*100%);top:-4%;width:3cqw;height:3.4cqw;border-radius:60% 60% 50% 50%;background:#FFD93A}.vsPetals i:nth-child(3n){background:#F2B200}
+.sc.s-gold .vsPetals i{animation:vsFall calc(3s + var(--r)*2.4s) calc(var(--q)*1.8s) ease-in both}
+@keyframes vsFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*8cqw),108cqh) rotate(calc(var(--r)*640deg))}}
+.vsPetals i:nth-child(odd){left:calc(var(--r)*13%)}.vsPetals i:nth-child(even){left:calc(84% + var(--r)*13%)}
+@media (max-width:899px){[data-theme="vishu-001"] .sec-cover .scroll-cue{display:none}}

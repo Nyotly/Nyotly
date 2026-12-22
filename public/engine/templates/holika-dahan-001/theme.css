@@ -1,0 +1,32 @@
+@import url(/engine/kit.css);
+/* Phalgun Fire: charcoal and wood, one ember colour, moonlight for the words; Inknut Antiqua like a woodcut poster. */
+[data-theme="holika-dahan-001"]{--bg:#171116;--card:#241A1E;--ink:#FBEEDA;--soft:#D8C3B2;--main:#FFB13C;--main-d:#F0912A;--on:#2B1108;--accent:#E8431A;--title:#FBE9C2;--name:#FFD08A;--r:4px;--rb:6px;--tw:600;--track:0;--name-size:clamp(2.1rem,9.6vw,3.5rem);--name-size-wide:clamp(2.6rem,4vw,4rem);
+  --display:"Inknut Antiqua",serif;--body:"Mukta",system-ui,sans-serif;--divider:url(/engine/templates/holika-dahan-001/assets/divider.svg);--dw:210px;--dh:42px;--art-h:50svh;--art-pos:44% 100%;--seal:50% 50% 46% 54%/62% 60% 40% 38%}
+[data-theme="holika-dahan-001"] .cover-names{line-height:1.22}
+[data-theme="holika-dahan-001"] :is(.sec-title,.closing-title){line-height:1.35;font-size:clamp(1.6rem,6.8vw,2.3rem)}
+[data-theme="holika-dahan-001"] .cover-date{font-size:clamp(1.12rem,4.8vw,1.45rem);line-height:1.5}
+/* the invitation: a sheet lit by fire from below */
+[data-theme="holika-dahan-001"] .inv .invite-card{background:linear-gradient(#2A1C20 30%,#6B2412 78%,#A8400F);box-shadow:inset 0 0 0 1px rgba(255,177,60,.4),0 30px 90px -20px rgba(232,67,26,.55);--soft:#F6E2CC;padding-bottom:54px}
+[data-theme="holika-dahan-001"] .sec-countdown{max-width:none;background:linear-gradient(#171116,#2B161A)}
+[data-theme="holika-dahan-001"] .sec-countdown :is(.sec-head,.cd-grid){max-width:560px;margin-inline:auto}
+[data-theme="holika-dahan-001"] .inv[data-lcount=strip] .cd-grid{background:linear-gradient(90deg,#FFD34E,#FF9A2E 60%,#F47A2A)}
+[data-theme="holika-dahan-001"] .sec-events{max-width:none;background:#2B161A}[data-theme="holika-dahan-001"] .sec-events>*{max-width:600px;margin-inline:auto}
+[data-theme="holika-dahan-001"] .inv[data-lcards=list] .evs-list{border-top:3px solid #E8431A}
+[data-theme="holika-dahan-001"] .evs-name{font-size:clamp(1.2rem,5.2vw,1.55rem);line-height:1.4}
+[data-theme="holika-dahan-001"] .info-ico{background:none;color:#FFB13C;box-shadow:inset 0 0 0 2px #E8431A;border-radius:50% 50% 46% 54%/62% 60% 40% 38%}
+[data-theme="holika-dahan-001"] .sec-rsvp{max-width:none;background:radial-gradient(70% 60% at 50% 100%,rgba(232,67,26,.42),transparent)}[data-theme="holika-dahan-001"] .sec-rsvp>*{max-width:600px;margin-inline:auto}
+[data-theme="holika-dahan-001"] .rsvp-seal{background:radial-gradient(circle at 50% 76%,#FFF0A0,#FFB13C 46%,#FF8A2E)}
+[data-theme="holika-dahan-001"] .sec-rsvp .rsvp-seal{max-width:none}
+/* opening: --p is how far the fire has climbed */
+body[data-theme="holika-dahan-001"] .env.sc{--sc-bg:#0C0A12;--sc-ink:#FBEEDA;--sc-accent:#FFB13C;--sc-name:#FFE2AE;--sc-weight:600;--sc-say:9.5%;--sc-size:9.6cqw;--sc-pill:rgba(12,10,18,.88)}
+body[data-theme="holika-dahan-001"] .env.sc .sc-hi{font-size:1.7rem}body[data-theme="holika-dahan-001"] .sc-name{line-height:1.25}
+.sc .blaze{transform-origin:50% 100%;transform:scale(calc(.12 + var(--p)*.88),calc(.02 + var(--p)*.98));opacity:min(1,calc(var(--p)*5))}
+.sc .ember{opacity:calc(var(--p)*.96)}.sc .wash{opacity:calc(.04 + var(--p)*.96)}
+.sc .fl{transform-origin:50% 100%}
+.sc.is-down .fl,.sc.s-go .fl{animation:hdLick .62s ease-in-out infinite alternate}
+.sc.is-down .f2,.sc.s-go .f2{animation-duration:.47s;animation-delay:-.2s}.sc.is-down .f3,.sc.s-go .f3{animation-duration:.36s;animation-delay:-.1s}
+@keyframes hdLick{from{transform:scale(1.03,.95) skewX(1.5deg)}to{transform:scale(.97,1.05) skewX(-1.5deg)}}
+.sc.s-sparks .hdspark i{animation:hdUp calc(1.6s + var(--r)*2s) calc(var(--q)*1.8s) ease-out 2 both}
+.hdspark i{left:calc(50% + (var(--r) - .5)*44cqw);top:calc(56% + var(--q)*10%);width:calc(.8cqw + var(--q)*1cqw);aspect-ratio:1;border-radius:50%;background:#FFD34E}.hdspark i:nth-child(3n){background:#FF8A1E}
+@keyframes hdUp{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*60cqw),-52cqh) scale(.4)}}
+[data-theme="holika-dahan-001"] :is(.invite-names,.vn-card h3){line-height:1.35}

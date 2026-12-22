@@ -1,0 +1,42 @@
+@import url(/engine/kit.css);
+/* Kai Po Che: cut kite paper on a January sky. Mogra comes from Gujarati shop lettering. */
+[data-theme="uttarayan-001"]{--bg:#EAF6FB;--card:#FFFFFF;--ink:#17324F;--soft:#3F5870;--main:#125390;--main-d:#0C3D6E;--accent:#E63B2E;--title:#C2261A;--name:#C2261A;--line:rgba(23,50,79,.16);--r:4px;--rb:4px;--track:0;--art-h:54svh;
+  --display:"Mogra","Mukta Vaani",cursive;--body:"Mukta Vaani",system-ui,sans-serif;--divider:url(/engine/templates/uttarayan-001/assets/divider.svg);--dw:220px;--dh:44px;--name-size:clamp(2.6rem,12vw,4.4rem);
+  --cutp:polygon(0 0,100% 0,100% calc(100% - 9px),94% 100%,86% calc(100% - 7px),77% 100%,68% calc(100% - 8px),58% 100%,49% calc(100% - 6px),39% 100%,30% calc(100% - 8px),21% 100%,12% calc(100% - 7px),5% 100%,0 calc(100% - 8px))}
+[data-theme="uttarayan-001"] .cover-heading{letter-spacing:.06em;text-transform:none;font-size:1.02rem}
+[data-theme="uttarayan-001"] .inv[data-lcover=split] .cover-inner{padding-top:calc(var(--art-h) + 12px)}
+/* the invitation: a yellow paper sheet with a kite's bow and spine pressed into it */
+[data-theme="uttarayan-001"] .invite-card{position:relative;background:#FFC21F;--soft:#3B3010;--ink:#17324F;--main:#0C3D6E;--name:#A81D12;--line:transparent;border-radius:0;clip-path:var(--cutp);padding-bottom:58px}
+[data-theme="uttarayan-001"] .invite-card::before{content:"";position:absolute;inset:0;border:0;opacity:1;background:linear-gradient(135deg,#F0569B 0 46px,transparent 47px),linear-gradient(225deg,#1F9E6B 0 46px,transparent 47px)}
+[data-theme="uttarayan-001"] .invite-card::after{display:none}[data-theme="uttarayan-001"] .invite-in{position:relative;padding-top:22px}
+/* countdown: four kites */
+[data-theme="uttarayan-001"] .sec-countdown{max-width:none;padding-bottom:70px;background:#BFE4F5;clip-path:polygon(0 16px,22% 0,48% 14px,76% 2px,100% 18px,100% calc(100% - 12px),70% 100%,41% calc(100% - 14px),16% 100%,0 calc(100% - 10px))}
+[data-theme="uttarayan-001"] .cd-grid{max-width:440px;margin-inline:auto;gap:8px}
+[data-theme="uttarayan-001"] .inv[data-lcount=round] .cd-cell{position:relative;isolation:isolate;aspect-ratio:auto;min-height:124px;justify-content:flex-start;border-radius:0;background:none;box-shadow:none}
+[data-theme="uttarayan-001"] .cd-cell::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:88px;height:92px;margin-left:-44px;background:linear-gradient(#FFC21F 0 34%,#FFF 34%);clip-path:polygon(50% 0,100% 47%,50% 94%,60% 100%,40% 100%,50% 94%,0 47%)}
+[data-theme="uttarayan-001"] .cd-cell:nth-child(2)::before{background:linear-gradient(#F0569B 0 34%,#FFF 34%)}[data-theme="uttarayan-001"] .cd-cell:nth-child(3)::before{background:linear-gradient(#3CC08A 0 34%,#FFF 34%)}[data-theme="uttarayan-001"] .cd-cell:nth-child(4)::before{background:linear-gradient(#FF8A5C 0 34%,#FFF 34%)}
+[data-theme="uttarayan-001"] .inv .cd-cell b{margin-top:29px;font-size:1.5rem;color:#17324F}[data-theme="uttarayan-001"] .cd-cell span{margin-top:auto;color:#17324F}
+/* programme: paper slips with a coloured kite corner */
+[data-theme="uttarayan-001"] .evs{--k:#F0569B;box-shadow:3px 5px 0 rgba(23,50,79,.14)}[data-theme="uttarayan-001"] .evs:nth-child(2){--k:#FFC21F}[data-theme="uttarayan-001"] .evs:nth-child(3){--k:#FF8A5C}[data-theme="uttarayan-001"] .evs:nth-child(4){--k:#3CC08A}
+[data-theme="uttarayan-001"] .evs::after{content:"";position:absolute;right:0;top:0;width:58px;height:58px;background:linear-gradient(225deg,var(--k) 0 50%,transparent 51%)}
+[data-theme="uttarayan-001"] .inv[data-lcards=tag] .evs-time{border-radius:3px}
+[data-theme="uttarayan-001"] .evs-dress{background:#FFF0C2}
+[data-theme="uttarayan-001"] .info-item:nth-child(1){--note:#FFE08A}[data-theme="uttarayan-001"] .info-item:nth-child(2){--note:#FFC9DF}[data-theme="uttarayan-001"] .info-item:nth-child(3){--note:#BFECD6}[data-theme="uttarayan-001"] .info-item:nth-child(4){--note:#FFD3BF}
+[data-theme="uttarayan-001"] .info-item>span:not(.info-ico){color:#2C425A}
+[data-theme="uttarayan-001"] .rsvp-seal{width:150px;height:158px;border-radius:0;box-shadow:none;background:linear-gradient(#FFC21F 0 30%,#C2261A 30%);clip-path:polygon(50% 0,100% 46%,50% 92%,60% 100%,40% 100%,50% 92%,0 46%)}
+/* opening: the string pays out and our kite climbs along it (both inside one tilted group) */
+body[data-theme="uttarayan-001"] .env.sc{--sc-bg:#2F86BD;--sc-ink:#0F2A45;--sc-accent:#E63B2E;--sc-name:#B21F14;--sc-hi:#0F2A45;--sc-say:8.4%;--sc-size:11.4cqw;--sc-pill:#0F2A45;--sc-pill-ink:#fff}
+[data-theme="uttarayan-001"] .sc .mj{transform-origin:50% 100%;transform:scaleY(calc(.24 + var(--p)*.76))}
+[data-theme="uttarayan-001"] .sc .fly{transform:translateY(calc(-92px - var(--p)*271px)) scale(calc(1 - var(--p)*.24))}
+[data-theme="uttarayan-001"] .sc .ours{transform-origin:50% 90%;animation:utRock 3.4s ease-in-out infinite}@keyframes utRock{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+[data-theme="uttarayan-001"] .sc .firki{transform:scaleY(calc(1 - var(--p)*.12))}
+[data-theme="uttarayan-001"] .sc .sway{animation:utRock 5s ease-in-out infinite}[data-theme="uttarayan-001"] .sc .s1{animation-delay:-2s}[data-theme="uttarayan-001"] .sc .s2{animation-delay:-3.4s}
+[data-theme="uttarayan-001"] .sc :is(.cut,.shout){opacity:0;transform:scale(.1)}[data-theme="uttarayan-001"] .sc .more{opacity:0;transform:translateY(90px)}
+[data-theme="uttarayan-001"] .sc.s-cross .ours{animation:utCross .42s ease-in-out both}@keyframes utCross{0%{transform:none}50%{transform:translate(-18px,16px) rotate(-16deg)}100%{transform:none}}
+[data-theme="uttarayan-001"] .sc.s-cut .ours{animation:utRock 2.6s ease-in-out infinite}
+[data-theme="uttarayan-001"] .sc.s-cut .cut{animation:utSnap .7s ease-out}@keyframes utSnap{0%{opacity:1;transform:scale(.1)}40%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.5)}}
+[data-theme="uttarayan-001"] .sc.s-cut .low{opacity:0;transform:translateY(60px);transition:transform .7s ease-in,opacity .5s .2s}
+[data-theme="uttarayan-001"] .sc.s-cut .rival{transform:translate(-190px,150px) rotate(-38deg);transition:transform 3.4s cubic-bezier(.3,.1,.6,1)}
+[data-theme="uttarayan-001"] .sc.s-shout .shout{opacity:1;transform:none;transition:transform .5s cubic-bezier(.2,1.8,.4,1),opacity .15s}
+[data-theme="uttarayan-001"] .sc.s-more .more{opacity:1;transform:none;transition:transform 1.6s cubic-bezier(.2,.8,.3,1),opacity .8s}
+[data-theme="uttarayan-001"] .sc-hi{font-family:"Mukta Vaani",sans-serif;font-weight:700}

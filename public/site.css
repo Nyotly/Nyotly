@@ -553,7 +553,7 @@ body{overflow-x:clip}
 .fmt-cards-sec .fmt-media{padding:10px 0}
 
 /* ═════════ Occasion catalogue ═════════ */
-.occ-search{margin-top:18px}.occ-hero #occ-sub+.occ-search{margin-top:18px}
+.occ-search{margin-top:18px}.occ-hero #occ-sub+.occ-search{display:block;margin-top:18px}
 .occ-main{padding:22px var(--gutter) 70px}
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .cat-card{position:relative;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow);text-decoration:none;transition:transform .35s var(--ease)}
@@ -2757,3 +2757,4 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 .lb-for{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:8px auto 0;font-size:.82rem;font-weight:600;color:#6c5a62}.lb-for[hidden]{display:none}
 .lb-for select{min-height:38px;max-width:64vw;padding:0 34px 0 14px;border-radius:999px;border:1.5px solid #D9C7A6;background:#fff;color:var(--char);font:600 .9rem/1 var(--sans,inherit)}
 @media (prefers-reduced-motion:reduce){.oz-pic img{transition:none}}
+@media (max-width:480px){.lt-beads:has(.lt-bead:nth-child(8)) .lt-bead:not([aria-selected="true"]) span{opacity:0}}

@@ -1,0 +1,36 @@
+@import url(/engine/kit.css);
+/* Ring Round the Garbo: rani pink page, plum cloth, peacock and marigold thread, silver mirrors; Kumar One is a Gujarati sign letter. */
+[data-theme="garba-001"]{--bg:#FFE3EF;--card:#FFFFFF;--ink:#3D0A33;--soft:#6A3459;--main:#A60F62;--main-d:#7E0D55;--accent:#FFC928;--title:#7E0D55;--name:#7E0D55;--r:16px;--name-size:clamp(2.1rem,9.8vw,3.5rem);--name-size-wide:clamp(2.6rem,4vw,4rem);--track:0;
+  --display:"Kumar One",serif;--body:"Hind Vadodara",system-ui,sans-serif;--divider:url(/engine/templates/garba-001/assets/divider.svg);--dw:220px;--dh:44px}
+[data-theme="garba-001"] .cover-names{line-height:1.3}[data-theme="garba-001"] :is(.sec-title,.closing-title,.invite-names){font-size:clamp(1.55rem,6.8vw,2.3rem);line-height:1.4}
+[data-theme="garba-001"] :is(.cover-date,.closing-sig){font-family:var(--body);font-weight:700}
+[data-theme="garba-001"] .invite-blessing{font-family:var(--display);font-size:1.6rem;line-height:1.5}
+[data-theme="garba-001"] .sec-cover{--ink:#FFF3E0;--soft:#FBD3E6;--main:#FFD04A;--name:#FFD04A;--title:#FFD04A;color:#FFF3E0;background:#7E0D55}
+[data-theme="garba-001"] .inv[data-lcover=frame] .cover-inner{padding-top:4svh;padding-bottom:18svh}
+/* the odhni: scalloped, stitched, with a mirror at each corner */
+[data-theme="garba-001"] .inv .invite-card{--m:radial-gradient(circle at 50% 50%,#fff 0 3px,#A9C4D4 4px 7px,#FFC928 8px 12px,transparent 13px);border-radius:0;padding-top:60px;padding-bottom:60px;box-shadow:0 0 0 5px #0B7F79,0 0 0 10px #D31F34,0 0 0 13px #FFC928;background:var(--m) 10px 10px/30px 30px no-repeat,var(--m) calc(100% - 10px) 10px/30px 30px no-repeat,var(--m) 10px calc(100% - 10px)/30px 30px no-repeat,var(--m) calc(100% - 10px) calc(100% - 10px)/30px 30px no-repeat,#FFF9F2}
+/* bandhani bands */
+[data-theme="garba-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;--ink:#FFF3E0;--soft:#FBD3E6;--main:#FFD04A;--on:#4A0838;--title:#FFF3E0;color:#FFF3E0;background:radial-gradient(circle,rgba(255,156,200,.32) 0 1.4px,transparent 2px) 0 0/22px 22px,radial-gradient(circle,rgba(255,201,40,.42) 0 1.6px,transparent 2.2px) 11px 11px/44px 44px,#7E0D55;border-block:9px solid #0B7F79;box-shadow:inset 0 5px #D31F34,inset 0 -5px #D31F34}
+/* each number is a mirror stitched on with thread */
+[data-theme="garba-001"] .inv[data-lcount=round] .cd-cell{background:linear-gradient(135deg,#FFFFFF,#D3E4EE 55%,#F7FCFF);color:#3D0A33;box-shadow:0 0 0 5px #7E0D55,0 0 0 9px #FFC928}
+[data-theme="garba-001"] .inv[data-lcount=round] .cd-cell b{color:#A60F62;font-size:clamp(1.15rem,5vw,1.7rem);line-height:1.3}[data-theme="garba-001"] .cd-grid{gap:20px}
+[data-theme="garba-001"] .evs-name{font-size:clamp(1.15rem,5vw,1.45rem);line-height:1.45}
+[data-theme="garba-001"] .inv[data-lcards=ticket] .evs:nth-child(3n+2) .evs-body::before{background:#0A6F6A}[data-theme="garba-001"] .inv[data-lcards=ticket] .evs:nth-child(3n) .evs-body::before{background:#5D1C9E}
+[data-theme="garba-001"] .info-item{border-radius:0;border-top:8px solid var(--q,#E3126E)}[data-theme="garba-001"] .info-item:nth-child(4n+2){--q:#0B7F79}[data-theme="garba-001"] .info-item:nth-child(4n+3){--q:#6A22B0}[data-theme="garba-001"] .info-item:nth-child(4n){--q:#F26A1B}[data-theme="garba-001"] .info-item{--note:#fff}
+[data-theme="garba-001"] .rsvp-seal{background:linear-gradient(135deg,#fff,#CFE1EC 55%,#F7FCFF);color:#7E0D55;box-shadow:0 0 0 6px #7E0D55,0 0 0 15px #FFC928,0 0 0 18px #E3126E}[data-theme="garba-001"] .rsvp-seal span{font-size:1.05rem}
+/* opening */
+body[data-theme="garba-001"] .env.sc{--sc-bg:#2B0424;--sc-ink:#FFF3E0;--sc-accent:#FFD04A;--sc-name:#FFD04A;--sc-say:9.6%;--sc-size:10cqw;--sc-pill:rgba(43,4,36,.9)}
+body[data-theme="garba-001"] .env.sc .sc-hi{font-family:"Kumar One",serif;font-size:1.55rem;line-height:1.4}body[data-theme="garba-001"] .sc-name{line-height:1.22}body[data-theme="garba-001"] .env.sc>.sc-plaque{top:max(80px,10svh)}
+.sc .rg{transform-origin:200px 502px}.sc .rays{opacity:0;transform:scale(.3)}.sc .halo{opacity:.3}
+.sc .dn{transform:scale(.8)}
+.sc:not(.s-go) .halo{animation:gbBreathe 3.8s ease-in-out infinite}@keyframes gbBreathe{0%,100%{opacity:.26}50%{opacity:.5}}
+/* anticlockwise, the inner ring quickest; skirts open as they start */
+.sc.s-turn .r0{transform:rotate(-225deg);transition:transform 5.6s cubic-bezier(.3,.05,.2,1)}
+.sc.s-turn .r1{transform:rotate(-138.5deg);transition:transform 5.8s cubic-bezier(.3,.05,.2,1)}
+.sc.s-turn .r2{transform:rotate(-80deg);transition:transform 6s cubic-bezier(.3,.05,.2,1)}
+.sc.s-turn .dn{transform:none;transition:transform .9s .1s cubic-bezier(.3,1.5,.5,1)}
+.sc.s-light .halo{opacity:1;transition:opacity 1s ease}.sc.s-light .rays{opacity:1;transform:none;transition:opacity .9s ease,transform 1.3s cubic-bezier(.2,.8,.3,1)}
+.sc.s-light .gbglint i{animation:gbGlint calc(.8s + var(--q)*.9s) calc(var(--r)*2.6s) ease-in-out 2 both}
+.gbglint i{left:calc(var(--q)*96%);top:calc(30% + var(--r)*54%);width:calc(3cqw + var(--q)*4cqw);aspect-ratio:1;background:#fff;clip-path:polygon(50% 0,55% 45%,100% 50%,55% 55%,50% 100%,45% 55%,0 50%,45% 45%)}
+@keyframes gbGlint{0%,100%{opacity:0;transform:scale(.1)}50%{opacity:1;transform:rotate(30deg)}}
+[data-theme="garba-001"] .vn-card h3{line-height:1.4;font-size:1.3rem}

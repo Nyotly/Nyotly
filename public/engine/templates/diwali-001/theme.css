@@ -1,0 +1,33 @@
+@import url(/engine/kit.css);
+/* Five Houses, One Night: deep violet dark with amber windows; the page is the lane after the lamps are lit. */
+[data-theme="diwali-001"]{--bg:#1B0F3A;--card:#2A1852;--ink:#FFF4E2;--soft:#D9CBEA;--main:#FFC23D;--main-d:#FFB02E;--on:#2A1238;--accent:#FF8A4A;--title:#FFE3A8;--name:#FFD98A;--r:14px;--name-size:clamp(2.6rem,12vw,4.2rem);
+  --display:"Gloock",serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/diwali-001/assets/divider.svg);--dw:250px;--dh:46px;--cover-at:calc(9svh + 62px)}
+[data-theme="diwali-001"] .invite-blessing{font-family:"Tiro Devanagari Marathi","Tiro Devanagari Hindi",serif;font-size:1.5rem}
+/* the invitation is a lit wada window */
+[data-theme="diwali-001"] .inv .invite-card{background:linear-gradient(#FFE9B0,#FFC566);border-radius:220px 220px 6px 6px;padding-top:88px;padding-bottom:48px;box-shadow:0 0 0 7px #3A2167,0 0 0 9px #8A5CB0,0 0 90px 4px rgba(255,150,60,.4);--ink:#3A1238;--main:#8A2A12;--name:#6B1748;color:#3A1238}
+[data-theme="diwali-001"] .inv .invite-card :is(.invite-request,.invite-msg){color:#54263F}
+[data-theme="diwali-001"] .sec-countdown{max-width:none;background:linear-gradient(#1B0F3A,#3A1D5E 50%,#1B0F3A)}
+[data-theme="diwali-001"] .cd-cell b{text-shadow:0 0 24px rgba(255,160,60,.55)}
+/* each part of the evening is a diya on a string */
+[data-theme="diwali-001"] .inv[data-lcards=path] .evs::before{border-left:2px solid #6B4A97}
+[data-theme="diwali-001"] .inv[data-lcards=path] .evs::after{left:-5px;top:-8px;width:40px;height:40px;box-shadow:none;background:#1B0F3A url(/engine/templates/diwali-001/assets/divider.svg) 50% 78%/330px auto no-repeat}
+/* a row of houses to step into: info cards with a gabled top */
+[data-theme="diwali-001"] .info-item{border-radius:4px;border-top:6px solid #8A5CB0;background:linear-gradient(#33205F,#2A1852)}
+[data-theme="diwali-001"] .info-ico{border-radius:18px 18px 3px 3px;box-shadow:0 0 26px rgba(255,170,60,.45)}
+[data-theme="diwali-001"] .sec-rsvp{max-width:none;background:radial-gradient(60% 46% at 50% 74%,rgba(255,140,60,.34),transparent)}
+[data-theme="diwali-001"] .rsvp-seal{background:radial-gradient(#FFE9A8,#FFC23D 60%,#FF9A3A)}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="diwali-001"] .inv:not(.inv-story) .k-wide{width:100%;object-position:0 100%}}
+/* opening */
+body[data-theme="diwali-001"] .env.sc{--sc-bg:#0F0828;--sc-accent:#FFC23D;--sc-name:#FFE0A0;--sc-say:11%;--sc-size:12cqw;--sc-pill:rgba(18,9,42,.86)}
+.env.sc .sc-hi[lang=mr]{font-family:"Tiro Devanagari Marathi","Tiro Devanagari Hindi",serif;font-size:1.5rem}
+.sc .lit,.sc .lanelit,.sc .far,.sc .dawn{opacity:0}.sc .rang{opacity:.5}
+.sc .lit .kd{transform-origin:50% 0}
+.sc .touch.on+.lit{opacity:1;animation:dwOn 1s ease both}
+@keyframes dwOn{0%{opacity:0}18%{opacity:.6}28%{opacity:.35}100%{opacity:1}}
+.sc .touch.on+.lit .kd{animation:dwSway 4.5s ease-in-out infinite}
+@keyframes dwSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.sc.s-lane :is(.lanelit,.rang){opacity:1;transition:opacity .9s ease}
+.sc.s-town :is(.far,.dawn){opacity:1;transition:opacity 1.4s ease}
+.sc.s-town .dwspark i{animation:dwTw calc(1.5s + var(--q)*1.3s) calc(var(--r)*2.4s) ease-in-out 2 both}
+.dwspark i{left:calc(var(--q)*100%);top:calc(5% + var(--r)*36%);width:calc(3cqw + var(--q)*3cqw);aspect-ratio:1;background:#FFE7A8;clip-path:polygon(50% 0,54% 46%,100% 50%,54% 54%,50% 100%,46% 54%,0 50%,46% 46%)}.dwspark i:nth-child(3n){background:#FF9FC4}
+@keyframes dwTw{0%,100%{opacity:0;transform:scale(.2)}50%{opacity:.95;transform:none}}

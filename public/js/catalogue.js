@@ -4,7 +4,7 @@ import { lookCard } from './cards.js';
 import { namesPanel } from './names.js';
 import { mountToran } from './toran.js';
 import { designs, occasions, occasionLabel, categoryOf, activeProducts, productName } from '/engine/catalogue.js';
-import { tagOf } from '/engine/occasions.js';
+import { tagOf, OCC } from '/engine/occasions.js';
 
 const params = new URLSearchParams(location.search);
 const q = document.getElementById('q'), grid = document.getElementById('grid'), count = document.getElementById('count');
@@ -53,7 +53,7 @@ function subList() {
   const list = occ === 'all' ? [] : [...new Set(designs.filter(d => inOcc(d, occ)).flatMap(d => d.for))].filter(s => names4.has(s)).map(s => [s, names4.get(s)]).sort((a, b) => a[1].localeCompare(b[1]));
   pickBox.hidden = list.length < 2;
   if (sub && names4.size && !list.some(([s]) => s === sub)) { if (names4.has(sub)) list.push([sub, names4.get(sub)]); else sub = ''; }
-  pick.replaceChildren(h('option', { value: '', text: 'All occasions' }), ...list.map(([s, n]) => h('option', { value: s, text: n, selected: s === sub })));
+  pick.replaceChildren(h('option', { value: '', text: `All in ${OCC[occ]?.[2] || 'this group'}` }), ...list.map(([s, n]) => h('option', { value: s, text: n, selected: s === sub })));
 }
 
 document.getElementById('xa-search')?.addEventListener('submit', e => { e.preventDefault(); clearTimeout(t); sync(); render(); q.blur(); if (q.value.trim()) window.nyTrack?.('search', { q: q.value.trim(), n: grid.querySelectorAll('.lc').length }); });

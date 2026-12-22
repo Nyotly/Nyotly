@@ -180,3 +180,8 @@ body[data-theme]{background:var(--bg)}
 [data-theme] .share-row .btn:not(:first-child){background:none;color:var(--main);box-shadow:inset 0 0 0 2px var(--main)}
 [data-theme] :is(.share-status,.made-with){color:var(--soft)}
 body[data-theme] .music-ctl{background:var(--main-d,var(--main));color:var(--on)}body[data-theme] .music-btn{color:var(--on)}body[data-theme] .music-eq i{background:var(--on)}
+
+/* the cue would print over the artwork at the foot of these covers */
+body[data-theme] .inv:is([data-lcover=full],[data-lcover=frame]) .scroll-cue{display:none}
+/* on phones the music button is just the button: its title would cover the date or the city */
+@media (max-width:700px){body[data-theme]:has(.inv[data-lcover]) .music-ctl .music-title{display:none}}
