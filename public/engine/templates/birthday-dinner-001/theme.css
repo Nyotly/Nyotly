@@ -1,0 +1,32 @@
+@import url(/engine/kit.css);
+/* Table for Twelve: oxblood walls, ivory linen, brass and coral flowers. Gloock reads like a good menu; Karla keeps it friendly. */
+[data-theme="birthday-dinner-001"]{--bg:#4A0C18;--card:#5C1322;--ink:#FBF3E6;--soft:#EBD3C6;--main:#F2C983;--main-d:#F2C983;--on:#3A0710;--accent:#E3B565;--title:#FBF3E6;--name:#F7D79C;--line:#f2c98352;--r:6px;--rb:4px;
+  --display:"Gloock",Georgia,serif;--body:"Karla",system-ui,sans-serif;--divider:url(/engine/templates/birthday-dinner-001/assets/divider.svg);--dw:210px;--dh:38px;--art-h:50svh;--art-pos:50% 50%;--name-size:clamp(3.2rem,16vw,5.2rem);--name-size-wide:clamp(4rem,7vw,6.8rem)}
+[data-theme="birthday-dinner-001"] .cover-heading{text-transform:none;letter-spacing:.01em;font-size:1.02rem}
+[data-theme="birthday-dinner-001"] .cover-names{line-height:1}
+/* ivory card for the words of the host and for the menu */
+[data-theme="birthday-dinner-001"] :is(.invite-card,.evs-list){--card:#FBF3E6;--ink:#3A0710;--soft:#6A3B3C;--main:#8E1B33;--name:#8E1B33;--title:#5A0F1C;--on:#fff;--line:#b982358c;color:var(--ink);background:linear-gradient(#FFFDF7,#F7EBD8)}
+[data-theme="birthday-dinner-001"] .invite-card{box-shadow:inset 0 0 0 7px #FCF6EB,inset 0 0 0 8.5px #B98235,0 26px 40px -24px #000}
+[data-theme="birthday-dinner-001"] .invite-hosts{font:400 1.6rem/1.2 var(--display)}
+body[data-theme="birthday-dinner-001"] .inv:not(.inv-story) .evs-list,[data-theme="birthday-dinner-001"] .evs-list{display:grid!important;gap:0!important;max-width:470px!important;margin-inline:auto;padding:26px 14px;box-shadow:inset 0 0 0 7px #FCF6EB,inset 0 0 0 8.5px #B98235,0 26px 40px -24px #000}
+[data-theme="birthday-dinner-001"] .evs{max-width:none!important;width:100%;background:none;box-shadow:none;text-align:center}
+[data-theme="birthday-dinner-001"] .evs-body{align-items:center;padding:16px 14px 12px}
+[data-theme="birthday-dinner-001"] .evs+.evs::before{content:"";display:block;width:170px;height:30px;margin:4px auto 0;background:var(--divider) center/contain no-repeat}
+[data-theme="birthday-dinner-001"] .evs-dress{background:#F3DFCB}
+/* countdown as a brass numeral, notes as a ruled list, a coral wax seal */
+[data-theme="birthday-dinner-001"] .sec-countdown .cd-cell:first-child b{color:#F2C983}
+[data-theme="birthday-dinner-001"] .sec-venue{max-width:none;background:#38070F}[data-theme="birthday-dinner-001"] .sec-venue>*{max-width:600px;margin-inline:auto}
+[data-theme="birthday-dinner-001"] .info-item b{font:400 1.25rem/1.25 var(--display)}
+[data-theme="birthday-dinner-001"] .rsvp-seal{background:radial-gradient(circle at 40% 34%,#F0826B,#C24A45 70%);color:#2E050C;box-shadow:0 0 0 5px var(--bg),0 0 0 7px #E3B565}
+/* opening: the name is set on the menu card (its middle is y 392-585 of the picture) */
+.env.sc:has(.bdcloche){--u:max(.25cqw,.12195cqh);--sc-bg:#24050B;--sc-ink:#FBF3E6;--sc-accent:#F2C983;--sc-say-ink:#5A0F1C;--sc-name:#8E1B33;--sc-pill:#24050B;--sc-say:49.27%;--sc-size:calc(50*max(.25cqw,.12195cqh))}
+.sc:has(.bdcloche) .sc-say{left:calc(50cqw - 98*max(.25cqw,.12195cqh));right:calc(50cqw - 98*max(.25cqw,.12195cqh));gap:calc(5*max(.25cqw,.12195cqh))}
+.sc:has(.bdcloche) .sc-sk{letter-spacing:.06em;text-transform:none}.sc:has(.bdcloche) .sc-name{line-height:1.02}
+.sc .bdcloche{transform:translateY(calc(var(--p)*-250px)) rotate(calc(var(--p)*-4deg))}
+.sc.s-go .bdcloche{transform:translateY(-860px) rotate(-16deg);transition:transform .9s cubic-bezier(.5,0,.75,.4)}
+.sc .bdcard{transform-origin:50% 100%;transform:scale(.4)}.sc.s-rise .bdcard{transform:none;transition:transform .85s cubic-bezier(.25,1.45,.45,1)}
+.sc .bdglow{opacity:calc(var(--p)*.9)}
+.sc .bdflame{transform-origin:50% 100%;animation:bdFlick 2.8s ease-in-out infinite}.sc .bdf1{animation-delay:-1.1s}.sc .bdf2{animation-delay:-2s}@keyframes bdFlick{0%,100%{transform:none}40%{transform:scale(.94,1.07)}70%{transform:scale(1.05,.95)}}
+.bdbits i{left:50%;top:70%;width:2.2cqw;height:1.6cqw;background:#F2C983}.bdbits i:nth-child(3n){background:#F0826B;border-radius:60% 20%;width:2.8cqw;height:2.2cqw}.bdbits i:nth-child(3n+1){background:#FFF3DC;border-radius:50%;width:1.6cqw}
+.sc.s-cheer .bdbits i{animation:bdBurst calc(1.9s + var(--r)*1.2s) calc(var(--q)*.3s) cubic-bezier(.15,.7,.4,1) both}
+@keyframes bdBurst{0%{opacity:0;transform:none}8%{opacity:1}50%{opacity:1;transform:translate(calc((var(--r) - .5)*110cqw),calc(-24cqh - var(--q)*40cqh)) rotate(300deg)}100%{opacity:0;transform:translate(calc((var(--r) - .5)*125cqw),30cqh) rotate(720deg)}}

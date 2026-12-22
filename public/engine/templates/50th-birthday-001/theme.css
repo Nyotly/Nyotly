@@ -1,0 +1,34 @@
+@import url(/engine/kit.css);
+/* Half Century: a day-night match. Pitch green, floodlight amber, cream number plates; Staatliches like stencilled scoreboard letters. */
+[data-theme="50th-birthday-001"]{--bg:#0B3A2C;--card:#0F4837;--ink:#F2F0E4;--soft:#C6D8CB;--main:#F6C445;--main-d:#F6C445;--on:#10251E;--accent:#F6C445;--title:#FFFDF2;--name:#F6C445;--r:8px;--rb:8px;--seal:50%;--track:.02em;
+  --display:"Staatliches","Oswald",Impact,sans-serif;--body:"Barlow",system-ui,sans-serif;--divider:url(/engine/templates/50th-birthday-001/assets/divider.svg);--dw:220px;--dh:40px;--name-size:clamp(4rem,20vw,6.4rem);--name-size-wide:clamp(5rem,9vw,8rem)}
+[data-theme="50th-birthday-001"] .cover-names{line-height:.92}
+[data-theme="50th-birthday-001"] .cover-sub{font:400 clamp(1.5rem,6.6vw,2rem)/1.1 var(--display);letter-spacing:.03em}
+[data-theme="50th-birthday-001"] .sec-title{font-size:clamp(2.4rem,11vw,3.4rem);line-height:1}
+/* countdown: number plates hung on the board */
+[data-theme="50th-birthday-001"] .cd-cell{position:relative;overflow:visible;background:linear-gradient(#FFFDF2 49.4%,#cfc9b4 49.4% 50.6%,#F2ECD8 50.6%);color:#10251E;box-shadow:0 0 0 4px #051a14}
+[data-theme="50th-birthday-001"] .cd-cell::before{content:"";position:absolute;top:-9px;left:24%;right:24%;height:14px;border:solid #C9C3AE;border-width:0 3px}
+[data-theme="50th-birthday-001"] .cd-cell b{font-size:clamp(2.3rem,11vw,3.4rem)}[data-theme="50th-birthday-001"] .cd-cell span{color:#10251E}
+/* order of play: the scoreboard itself */
+[data-theme="50th-birthday-001"] .evs-list{background:#082A20!important;color:var(--ink)!important;border:9px solid #6a523a;border-radius:10px!important}
+.inv[data-lcards=panel] .evs-list>.evs+.evs{border-top:1px solid #F6C4454d}
+body[data-theme="50th-birthday-001"] .inv[data-lcards] .evs :is(.evs-name,.evs-venue,.evs-desc,.evs-when){color:var(--ink)}body[data-theme="50th-birthday-001"] .inv[data-lcards] .evs :is(.evs-time,.evs-link,.cal-compact,.cal-compact button){color:var(--main)}
+body[data-theme="50th-birthday-001"] .inv[data-lcards] .evs-dress{background:#F2F0E4!important;color:#10251E!important}
+[data-theme="50th-birthday-001"] .evs-name{font-size:clamp(1.8rem,8vw,2.3rem);line-height:1.05}[data-theme="50th-birthday-001"] .evs-time{font:400 1.25rem/1.3 var(--display);letter-spacing:.03em}
+[data-theme="50th-birthday-001"] :is(.invite-hosts,.info-item b){font:400 1.45rem/1.12 var(--display);letter-spacing:.02em}
+/* mown stripes behind the team notes, a leather ball to reply with */
+[data-theme="50th-birthday-001"] .sec-info{max-width:none;background:repeating-linear-gradient(90deg,#0F4634 0 60px,#0B3A2C 60px 120px)}[data-theme="50th-birthday-001"] .sec-info>*{max-width:600px;margin-inline:auto}
+[data-theme="50th-birthday-001"] .info-item{background:#082A20}
+[data-theme="50th-birthday-001"] .rsvp-seal{background:radial-gradient(circle at 34% 28%,#D2412F,#96201A 78%);color:#fff;box-shadow:0 0 0 5px var(--bg),0 14px 24px -10px #000}
+[data-theme="50th-birthday-001"] .rsvp-seal span{position:relative;font-size:1.6rem}
+/* opening */
+.env.sc:has(.sbd){--sc-bg:#04161C;--sc-ink:#F2F0E4;--sc-accent:#F6C445;--sc-name:#FFE28A;--sc-pill:#06211A;--sc-say:8.54%;--sc-size:calc(74*max(.25cqw,.12195cqh))}
+.sc:has(.sbd) .sc-say{gap:0}.sc:has(.sbd) .sc-name{line-height:.94}.sc:has(.sbd) .sc-line{font:400 calc(24*max(.25cqw,.12195cqh))/1.2 var(--display);letter-spacing:.04em}
+.sc .sbnew{transform:scaleY(0);transform-origin:50% 0}.sc .sbold{transform-origin:50% 0}
+.sc .sbd.on .sbold{transform:scaleY(0);transition:transform .2s ease-in}.sc .sbd.on .sbnew{transform:none;transition:transform .5s .2s cubic-bezier(.3,1.7,.5,1)}
+.sc .sbd:not(.on) .sbold{animation:sbSway 4s ease-in-out infinite}.sc .sbd1:not(.on) .sbold{animation-delay:-2s}@keyframes sbSway{50%{transform:scaleY(.965)}}
+.sc :is(.sblight,.sbbeam){opacity:0}.sc.s-lights .sblight{opacity:1;transition:opacity .35s}.sc.s-lights .sbbeam{opacity:1;transition:opacity .9s .1s}.sc.s-lights .sbdusk{opacity:.25;transition:opacity 1s}
+.sc.s-crowd .sbfans{animation:sbUp .62s ease-in-out 5}.sc.s-crowd .f1{animation-delay:.14s}.sc.s-crowd .f2{animation-delay:.28s}@keyframes sbUp{50%{transform:translateY(-7px)}}
+.sc .sbfw{transform:scale(0);opacity:0}.sc.s-fire .sbfw{transform:none;opacity:1;transition:transform .9s cubic-bezier(.1,.8,.3,1),opacity .2s}.sc.s-fire .w1{transition-delay:.25s}.sc.s-fire .w2{transition-delay:.5s}
+.sbbits i{left:calc(var(--r)*100%);top:-3%;width:2.2cqw;height:3.4cqw;background:#F6C445}.sbbits i:nth-child(3n){background:#F2F0E4}.sbbits i:nth-child(3n+1){background:#E8663C}
+.sc.s-fire .sbbits i{animation:sbFall calc(2.4s + var(--r)*1.6s) calc(var(--q)*1.1s) linear both}@keyframes sbFall{0%{opacity:0}8%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*30cqw),106cqh) rotate(calc(200deg + var(--r)*700deg))}}

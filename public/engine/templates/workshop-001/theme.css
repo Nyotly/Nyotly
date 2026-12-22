@@ -1,0 +1,35 @@
+@import url(/engine/kit.css);
+/* Whiteboard: a white board with a dot grid, one green marker, graphite and two colours of sticky note. */
+[data-theme="workshop-001"]{--bg:#FFFFFF;--card:#FFFFFF;--ink:#20282B;--soft:#4C585C;--main:#0C7A4C;--main-d:#075E3A;--accent:#0C8A55;--title:#20282B;--r:8px;--rb:8px;--tw:800;--track:-.02em;--seal:10px 10px 34px 10px;
+  --display:"Bricolage Grotesque",sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--divider:url(/engine/templates/workshop-001/assets/divider.svg);--dw:190px;--dh:32px}
+[data-theme="workshop-001"] .inv{background:radial-gradient(circle,#CBD9D2 1px,transparent 1.4px) 0 0/22px 22px #fff}
+[data-theme="workshop-001"] .cover-heading{display:inline-block;padding:5px 12px;background:#C7EBD5;color:#075E3A;letter-spacing:0;text-transform:none;font-size:1rem;border-radius:4px}
+[data-theme="workshop-001"] .eyebrow{letter-spacing:0;text-transform:none;font-size:.95rem}
+[data-theme="workshop-001"] .inv .sec-head{border-bottom:0;padding-bottom:0}
+[data-theme="workshop-001"] .sec-title{font-size:clamp(2.1rem,9.6vw,3.1rem);line-height:1.04}
+/* the letter is a framed whiteboard with a pen tray */
+[data-theme="workshop-001"] .invite-card{max-width:500px;border:9px solid #C3CBCC;border-bottom-width:16px;border-radius:10px;box-shadow:inset 0 0 0 1px #8F999B,0 22px 34px -26px #20282B}
+[data-theme="workshop-001"] .sec-countdown{max-width:none;background:#E2F4E9}
+[data-theme="workshop-001"] .sec-countdown>*{max-width:600px;margin-inline:auto}
+[data-theme="workshop-001"] .cd-cell{border-radius:4px 4px 18px 4px}
+[data-theme="workshop-001"] .evs{border:2.5px solid #20282B;box-shadow:none;border-radius:14px 10px 16px 9px}
+[data-theme="workshop-001"] .evs-time{border-radius:5px!important}
+[data-theme="workshop-001"] .vn-card,[data-theme="workshop-001"] .vn-map-box{box-shadow:inset 0 0 0 2.5px #20282B}
+[data-theme="workshop-001"] .info-item{border-radius:3px 3px 22px 3px}
+[data-theme="workshop-001"] .info-item:nth-child(4n+1),[data-theme="workshop-001"] .info-item:nth-child(4n){--note:#FBE58A;--soft:#4A4630}[data-theme="workshop-001"] .info-item:nth-child(4n+2),[data-theme="workshop-001"] .info-item:nth-child(4n+3){--note:#C7EBD5;--soft:#31483C}
+[data-theme="workshop-001"] .info-ico{background:none;color:#20282B}
+[data-theme="workshop-001"] .rsvp-seal{box-shadow:0 14px 20px -14px #20282B;border:0}
+/* opening: the board-coloured sheet and the marker both follow the finger, so the line appears at the tip */
+body[data-theme="workshop-001"] .env.sc{--sc-bg:#DDE7E2;--sc-ink:#20282B;--sc-accent:#0C7A4C;--sc-name:#0A6B42;--sc-say:9.5%;--sc-size:12cqw;--sc-weight:800;--sc-pill:#20282B;--sc-pill-ink:#fff}
+body[data-theme="workshop-001"] .env.sc .sc-prompt i{background:#35D08C}
+@media (min-aspect-ratio:54/100){body[data-theme="workshop-001"] .env.sc{--sc-say:5%;--sc-size:10.6cqw}}
+.sc .wipe{transform:translateX(calc(var(--p)*268px))}
+.sc .marker{transform-origin:66px 392px;transform:translate(calc(var(--p)*268px),calc(sin(var(--p)*540deg)*-66px))}
+.sc .nd{transform:scale(clamp(0,(var(--p) - var(--at))*7,1))}.sc .n0{--at:.14}.sc .n1{--at:.46}.sc .n2{--at:.78}.sc .n3{--at:.857}
+.sc .stk{opacity:0;transform:translateY(-34px) rotate(9deg) scale(1.3)}
+.sc.s-drawn .marker{transform:translate(56px,144px) rotate(62deg);transition:transform .8s cubic-bezier(.5,0,.2,1)}
+.sc.s-notes .stk{opacity:1;transform:none;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .2s ease}
+.sc.s-notes .k1{transition-delay:.14s}.sc.s-notes .k2{transition-delay:.28s}.sc.s-notes .k3{transition-delay:.42s}
+.sc:not(.is-down,.s-go) .marker{animation:wbHint 3.4s ease-in-out infinite}
+@keyframes wbHint{0%,70%,100%{translate:0 0}82%{translate:7px -5px}}
+@media (prefers-reduced-motion:reduce){.sc.s-notes .stk{opacity:1;transform:none}}

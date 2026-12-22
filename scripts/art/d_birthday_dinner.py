@@ -1,0 +1,63 @@
+"""Birthday dinner (birthday-dinner-001): a corner table by candlelight; the guest lifts the brass cloche and a menu card with the name stands up on the plate."""
+import os, sys; sys.path.insert(0, os.path.dirname(__file__)); from kit import *
+OUT = os.path.join(os.path.dirname(__file__), '../../public/engine/templates/birthday-dinner-001/assets/'); os.makedirs(OUT, exist_ok=True)
+OX, WINE, IV, BR = '#4A0C18', '#7A1B2B', '#FBF3E6', ('#7E4F12', '#F7DC9A', '#C08A35')
+def brass(a, ang=0): return a.lin(BR[0], BR[2], BR[1], BR[2], BR[0], a=ang)
+def ranunculus(a, r, c=('#FFD3C2', '#F0826B', '#C24A45')):   # a round, many-petalled flower
+    return a.sym(''.join(circ(*pt(r * .62, i * 45), r * .46, c[2] if i % 2 else c[1]) for i in range(8)) + ''.join(circ(*pt(r * .4, i * 60 + 20), r * .42, c[1] if i % 2 else c[0]) for i in range(6)) + circ(0, 0, r * .5, c[0]) + ''.join(circ(0, 0, r * k, 'none', stroke=c[1], sw=r * .06) for k in (.42, .3, .18)) + circ(0, 0, r * .1, c[2]))
+def taper(a, h=150, i=0):   # a tall candle in a brass holder, standing on (0,0)
+    return ell(0, 1, 26, 5, '#3a0a10', o=.35) + ell(0, -3, 22, 5, brass(a)) + rect(-3.4, -38, 6.8, 34, brass(a)) + ell(0, -22, 8, 3.4, brass(a)) + path('M-11-44Q0-32 11-44Z', brass(a)) + ell(0, -44, 11, 2.8, BR[1]) + rect(-5, -h, 10, h - 45, a.lin('#D8C7AE', '#FFFBF0', '#E6D8C2', a=0), 2) + at(0, -h - 6, glow(a, 92, '#FFC873', .75)) + line(f'M0 {-h}v-6', '#3a2a22', 1.4) + g(f'bdflame bdf{i}', at(0, -h - 3, flame(26, ('#F08A2C', '#FFC65A', '#FFF7DC'))))
+def coupe(a, h=96, c='#F2A65A'):
+    return ell(0, 0, 17, 3.4, '#fff', o=.75) + line(f'M0 0V{-h*.55}', '#fff', 2.2, o=.75) + path(f'M-25 {-h}Q-24 {-h*.58} 0 {-h*.55}Q24 {-h*.58} 25 {-h}Z', '#fff', o=.28) + path(f'M-24 {-h*.9}Q-21 {-h*.6} 0 {-h*.57}Q21 {-h*.6} 24 {-h*.9}Z', c, o=.85) + ell(0, -h * .9, 24, 3.6, '#FFD9A0', o=.9) + ell(0, -h, 25, 3.8, 'none', stroke='#fff', sw=1.2, so=.8) + line(f'M-16 {-h*.84}Q-14 {-h*.68}-7 {-h*.62}', '#fff', 1.8, o=.8)
+def cloche(a, w=252):   # polished brass dome, rim on y=0
+    r = w / 2; h = r * 1.02; f = a.lin(('#6B3F10', 0), ('#C08A35', .16), ('#FFF0C4', .3), ('#D9A650', .42), ('#A8701F', .66), ('#F3CF82', .86), ('#7E4F12', 1), a=0)
+    o = path(f'M{-r} -8C{-r} {-h*.72} {-r*.56} {-h} 0 {-h}C{r*.56} {-h} {r} {-h*.72} {r} -8Z', f) + path(f'M{-r} -8C{-r} {-h*.72} {-r*.56} {-h} 0 {-h}C{r*.56} {-h} {r} {-h*.72} {r} -8Z', a.lin(('#FFF6DA', 0, .5), ('#C08A35', .45, 0), ('#4A1A0A', 1, .5)))
+    o += path(f'M{-r*.72} -26C{-r*.74} {-h*.56} {-r*.52} {-h*.8} {-r*.3} {-h*.88}C{-r*.48} {-h*.66} {-r*.56} {-h*.44} {-r*.54} -26Z', '#FFFBEA', o=.72) + line(f'M{r*.8} -30Q{r*.78} {-h*.56} {r*.52} {-h*.78}', '#FFF0C4', 4, o=.6) + ell(r * .16, -30, r * .5, 12, OX, o=.22)
+    o += rect(-r - 9, -12, w + 18, 13, f, 6) + rect(-r - 6, -10, w + 12, 3, '#FFF3D0', 1.5, o=.6)
+    return o + path(f'M-13 {-h+3}Q-6 {-h-5}-5 {-h-13}H5Q6 {-h-5} 13 {-h+3}Z', brass(a)) + circ(0, -h - 24, 14, a.rad('#FFF3D0', '#C08A35', cx=.35, cy=.3, r=.8))
+def card(a):   # the menu card, standing on (0,0): 236 x 312
+    rr = lambda i, c, w: rect(-118 + i, -312 + i, 236 - 2 * i, 312 - 2 * i, 'none', 5, stroke=c, sw=w)
+    fork = lambda s: line('M0 26V-2M-5-22V-10Q-5-3 0-2Q5-3 5-10V-22M0-22V-6', '#A8701F', 2.2) if s else line('M0 26V0', '#A8701F', 2.6) + path('M-1.4 2V-23Q7-17 5 2Z', '#A8701F')
+    o = rect(-114, -308, 236, 312, '#2a050b', 5, o=.4) + rect(-118, -312, 236, 312, a.lin('#FFFDF7', IV, '#F0E2CB'), 5) + rr(9, '#B98235', 1.6) + rr(14, '#B98235', .7)
+    o += at(-9, -268, fork(1), s=.8, r=-14) + at(9, -268, fork(0), s=.8, r=14) + line('M-86-262H-30M30-262H86', '#B98235', 1)
+    return o + line('M-86-50H-22M22-50H86', '#B98235', 1) + at(0, -50, ranunculus(a, 13)) + at(-17, -50, leaf(14, 4.5, '#6E8B57', '#3F5B36'), r=-90) + at(17, -50, leaf(14, 4.5, '#6E8B57', '#3F5B36'), r=90) + ''.join(line(f'M{-w} {y}H{w}', '#CDB48C', 1.8) for y, w in ((-30, 34),))
+def vase(a):
+    o = ''.join(line(f'M0-34Q{x*.5} {y*.6} {x} {y}', '#55713F', 2) for x, y in ((-20, -78), (4, -98), (24, -74))) + ''.join(at(x, y, leaf(20, 6, '#7E9B62', '#43603A'), r=q) for x, y, q in ((-10, -56, -50), (12, -58, 48), (2, -70, 10)))
+    return ell(0, 1, 22, 4, '#3a0a10', o=.35) + o + at(-20, -80, ranunculus(a, 15)) + at(24, -76, ranunculus(a, 14, ('#FFF3E0', '#F6CFA0', '#D99A5B'))) + at(3, -100, ranunculus(a, 18, ('#F78F86', '#C93A4E', '#8E1B33'))) + path('M-8-40H8Q8-30 15-20Q20 0 0 0Q-20 0-15-20Q-8-30-8-40Z', a.lin('#2F6F6A', '#7FC3B8', '#235450', a=0))
+def scene(a):
+    a.add(rect(0, 0, 400, 820, a.lin('#2B060E', '#5A1020', '#7A1B2B')))
+    a.add(''.join(rect(x, 0, 1.4, 470, '#8E2A3A', o=.4) for x in range(10, 400, 20)))
+    for x in (-28, 200, 428): a.add(path(f'M{x-88} 480V312A88 88 0 0 1 {x+88} 312V480Z', a.lin('#3A0813', '#651425')), path(f'M{x-88} 480V312A88 88 0 0 1 {x+88} 312V480M{x-80} 480V312A80 80 0 0 1 {x+80} 312V480', 'none', stroke='#C08A35', sw=1.6, so=.75))
+    a.add(at(200, 330, glow(a, 210, '#FFB866', .42)))
+    for x in (86, 314): a.add(at(x, 318, rect(-3, 0, 6, 34, brass(a)) + circ(0, 36, 6, brass(a)) + path('M-15 0L-10-32H10L15 0Z', a.lin('#FFF6D8', '#FFD48A')) + at(0, -14, glow(a, 78, '#FFD08A', .8))))
+    a.add(''.join(path(f'M{i*50-25} 640V436Q{i*50-25} 408 {i*50} 408Q{i*50+25} 408 {i*50+25} 436V640Z', a.lin('#5A0F1C', '#B8354A', '#6B1424', a=0)) for i in range(9)), rect(0, 520, 400, 80, a.lin(('#2B060E', 0, 0), ('#2B060E', 1, .6))))
+    a.add(path('M-10 584H410V820H-10Z', a.lin('#FFF9EE', '#EFE0C8')), path('M-10 584H410V596H-10Z', '#fff', o=.7), ''.join(path(f'M{x} 700Q{x+q} 760 {x+q*1.6} 820H{x+q*1.6+26}Q{x+q+12} 760 {x+9} 700Z', '#CDB79A', o=.32) for x, q in ((20, -14), (86, -8), (150, -4), (236, 4), (300, 8), (366, 14))), path('M-10 690Q200 722 410 690', 'none', stroke='#B98235', sw=1.4, so=.7), path('M-10 697Q200 729 410 697', 'none', stroke='#B98235', sw=.7, so=.7))
+    a.add(at(40, 618, taper(a, 178, 0)), at(360, 618, taper(a, 178, 1)), at(82, 612, taper(a, 122, 2)))
+    a.add(at(322, 622, coupe(a, 92)))
+    a.add(ell(200, 656, 164, 25, '#8a6a4a', o=.3), ell(200, 648, 158, 24, a.lin('#FFFFFF', '#E3D3BC')), ell(200, 645, 147, 20, 'none', stroke='#C08A35', sw=2), ell(200, 645, 124, 15, a.lin('#D9C5A8', '#FFFDF7')))
+    a.add(g('bdglow', at(200, 480, glow(a, 230, '#FFE3A0', .75))), g('bdcard', at(200, 648, card(a))), g('bdcloche', at(200, 648, cloche(a))))
+    a.add(at(58, 700, vase(a), s=1.05), at(318, 716, rect(-46, -8, 92, 17, '#8a6a4a', 4, o=.25) + path('M-48-14L44-20L50 4L-42 10Z', a.lin('#B8354A', '#7A1B2B')) + path('M-48-14L44-20L45-14L-47-8Z', '#D9566A') + rect(-6, -20, 15, 28, brass(a, 90), 5, t='rotate(-4)')))
+def cutlery(a, k, h=190):   # seen from above, centred on (0,0)
+    b = brass(a); y = h / 2
+    if k == 'fork': return path(f'M-3 {y}Q0 {y+4} 3 {y}L2 {-y+62}Q10 {-y+52} 9.5 {-y+36}V{-y}H6.6V{-y+34}H4.6V{-y}H1.4V{-y+34}H-1.4V{-y}H-4.6V{-y+34}H-6.6V{-y}H-9.5V{-y+36}Q-10 {-y+52}-2 {-y+62}Z', b)
+    if k == 'knife': return path(f'M-3.4 {y}Q0 {y+4} 3.4 {y}V{-y+88}H8V{-y+20}Q7 {-y}-3.4 {-y}Z', b)
+    return path(f'M-3 {y}Q0 {y+4} 3 {y}L2 {-y+52}H-2Z', b) + ell(0, -y + 28, 12, 28, b) + ell(-2, -y + 26, 7, 20, '#FFF3D0', o=.45)
+def plate(a, r, c=('#FFFFFF', '#EADBC4')): return circ(5, 9, r, '#1f0409', o=.4) + circ(0, 0, r, a.rad((c[0], 0), (c[0], .7), (c[1], 1))) + circ(0, 0, r * .95, 'none', stroke='#C08A35', sw=2.4) + circ(0, 0, r * .7, a.rad(('#F3E6D2', 0), ('#FFFDF7', 1))) + circ(0, 0, r * .7, 'none', stroke='#DCC7A6', sw=1)
+def tart(a, r=66):   # berry tart from above with one lit candle
+    o = circ(3, 6, r, '#6b4a30', o=.3) + ring(26, r * .93, circ(0, 0, r * .12, '#C9873F')) + circ(0, 0, r * .95, '#D99A4E') + circ(0, 0, r * .82, a.rad('#FFF6E0', '#FBE0B4'))
+    for k, (n, q, s, c) in enumerate(((15, .66, .125, ('#E8455A', '#8E1229')), (11, .45, .12, ('#7A2A6A', '#3E1038')), (6, .23, .12, ('#F2607A', '#A3183A')))): o += ring(n, r * q, circ(0, 0, r * s, a.rad(c[0], c[1], cx=.35, cy=.3, r=.8)) + circ(-r * s * .3, -r * s * .35, r * s * .2, '#fff', o=.7), k * 9)
+    o += ring(8, r * .56, leaf(r * .17, r * .055, '#8FB36A', '#4E7440'), 10, 60)
+    return o + at(0, 0, glow(a, 74, '#FFD27A', .75)) + circ(0, 0, 6, '#FFFBF0') + circ(0, 0, 6, 'none', stroke='#E3A09A', sw=1.6) + at(0, 4, flame(24, ('#F08A2C', '#FFC65A', '#FFF7DC')))
+def glasstop(a, r, c): return circ(4, 8, r, '#1f0409', o=.35) + circ(0, 0, r, '#fff', o=.28) + circ(0, 0, r * .84, a.rad(c, '#C9682E', cx=.4, cy=.35, r=.8)) + circ(0, 0, r, 'none', stroke='#fff', sw=2, so=.8) + path(f'M{-r*.6} {-r*.2}A{r*.64} {r*.64} 0 0 1 {-r*.1} {-r*.62}', 'none', stroke='#fff', sw=3, so=.7, cap='round')
+def cover(a):   # the place that is kept for you, from above
+    a.add(rect(0, 0, 400, 480, a.rad('#8E2134', '#4A0C18', cx=.5, cy=.5, r=.8)), rect(0, 0, 400, 480, a.tile(8, 8, line('M0 0H8M0 4H8', '#fff', .5, o=.07) + line('M2 0V8M6 0V8', '#000', .5, o=.12))))
+    a.add(line('M0 16H400M0 464H400', '#C08A35', 1.4), line('M0 22H400M0 458H400', '#C08A35', .6))
+    a.add(at(208, 248, plate(a, 128)), at(208, 248, tart(a, 74)), at(42, 262, path('M-30-104H30V104H-30Z', '#1f0409', o=.3, t='translate(4 7)') + path('M-30-104H30V104H-30Z', a.lin('#FFFDF7', '#E9D9C0', a=0)) + line('M-10-104V104M12-104V104', '#CDB79A', 1.4) + line('M-30-92H30M-30 92H30', '#B8354A', 3)), at(42, 262, cutlery(a, 'fork', 176)))
+    a.add(at(349, 262, cutlery(a, 'knife')), at(377, 268, cutlery(a, 'spoon', 176)), at(336, 84, glasstop(a, 34, '#FFC27A')), at(392, 122, glasstop(a, 24, '#F6E6CF')))
+    a.add(at(66, 76, circ(4, 7, 40, '#1f0409', o=.35) + circ(0, 0, 40, a.rad('#7FC3B8', '#235450', cx=.4, cy=.35, r=.8)) + ''.join(at(*pt(34, t), leaf(26, 8, '#7E9B62', '#43603A'), r=t + 90) for t in range(0, 360, 60)) + at(-14, -8, ranunculus(a, 20)) + at(16, -12, ranunculus(a, 18, ('#FFF3E0', '#F6CFA0', '#D99A5B'))) + at(3, 16, ranunculus(a, 21, ('#F78F86', '#C93A4E', '#8E1B33')))))
+    for x, y in ((200, 62), (150, 440), (262, 436)): a.add(at(x, y, glow(a, 60, '#FFC873', .7) + circ(0, 0, 13, brass(a)) + circ(0, 0, 9.5, '#FFF6E0') + at(0, 5, flame(17, ('#F08A2C', '#FFC65A', '#FFF7DC')))))
+    for x, y, r in ((116, 118, 20), (300, 128, -30), (110, 392, 70), (322, 396, 140), (232, 100, 100), (206, 408, 10)): a.add(at(x, y, leaf(17, 6, '#7E9B62', '#43603A'), r=r))
+    for x, y in ((128, 104), (290, 112), (330, 410), (92, 408)): a.add(at(x, y, circ(1.5, 3, 5, '#1f0409', o=.4) + circ(0, 0, 5, a.rad('#F2607A', '#8E1229', cx=.35, cy=.3, r=.8))))
+a = Art(); scene(a); a.save(OUT + 'scene.svg')
+a = Art(400, 480); cover(a); a.save(OUT + 'cover.svg')
+a = Art(220, 40); a.add(line('M8 20H82M138 20H212', '#E3B565', 1.4), at(110, 20, ranunculus(a, 12)), at(97, 20, leaf(16, 5, '#7E9B62', '#43603A'), r=-90), at(123, 20, leaf(16, 5, '#7E9B62', '#43603A'), r=90)); a.save(OUT + 'divider.svg')

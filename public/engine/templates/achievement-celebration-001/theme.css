@@ -1,0 +1,44 @@
+@import url(/engine/kit.css);
+/* Flag on the Summit: snow white, vermilion and the thin red lines of a contour map; Big Shoulders in tall capitals like a race banner. */
+[data-theme="achievement-celebration-001"]{--topo:url(/engine/templates/achievement-celebration-001/assets/topo.svg);
+  --bg:#FBFCFD;--card:#FFFFFF;--ink:#1B2A3A;--soft:#465666;--main:#BC3216;--main-d:#1B2A3A;--accent:#D63C1E;--title:#1B2A3A;--name:#BC3216;--r:10px;--rb:6px;--tw:900;--track:.005em;--art-h:52svh;--art-pos:50% 70%;--name-size:clamp(3.8rem,19vw,6rem);--name-size-wide:clamp(5rem,9vw,8.4rem);--path:dashed;
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='12' fill='%231B2A3A'/%3E%3Cpath d='M8 19V5h9l-2.4 3.2L17 11.500H10V19z' fill='%23FFC53A'/%3E%3C/svg%3E");
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif;--body:"Albert Sans",system-ui,sans-serif;--divider:url(/engine/templates/achievement-celebration-001/assets/divider.svg);--dw:220px;--dh:38px}
+[data-theme="achievement-celebration-001"] :is(.cover-names,.sec-title,.invite-names,.closing-title,.evs-name){text-transform:uppercase;line-height:.96}
+[data-theme="achievement-celebration-001"] .sec-title{font-size:clamp(2.5rem,11.5vw,3.6rem)}
+[data-theme="achievement-celebration-001"] .cover-date{text-transform:uppercase;font-size:clamp(1.55rem,6.8vw,2.1rem)}
+[data-theme="achievement-celebration-001"] .closing-title{font-size:clamp(3rem,14vw,4.6rem)}
+[data-theme="achievement-celebration-001"] .invite-card{border-radius:0;box-shadow:none;border-top:3px solid #1B2A3A;border-bottom:3px solid #1B2A3A;background:#FBFCFD}
+[data-theme="achievement-celebration-001"] .invite-names{font-size:clamp(2.7rem,12vw,3.8rem)}
+/* the countdown is a block of vermilion sky with the map lines in it */
+[data-theme="achievement-celebration-001"] .sec-countdown{max-width:none;position:relative;background:#C2371A;--ink:#fff;--soft:#fff;--main:#fff;--title:#fff;--line:rgba(255,255,255,.4);isolation:isolate;overflow:hidden}
+[data-theme="achievement-celebration-001"] .sec-countdown::after{content:"";position:absolute;inset:0;z-index:-1;max-width:none;background:var(--topo) 0 0/cover;filter:brightness(0) invert(1);opacity:.55}
+[data-theme="achievement-celebration-001"] .sec-countdown:not(.sec-cover)::before{display:none}
+[data-theme="achievement-celebration-001"] .sec-countdown>*{max-width:560px;margin-inline:auto}
+[data-theme="achievement-celebration-001"] .inv .sec-countdown .cd-cell:first-child b{color:#FFD56A}
+[data-theme="achievement-celebration-001"] .sec-info{background:var(--topo) 100% 0/640px no-repeat}
+[data-theme="achievement-celebration-001"] .inv .info-item{border-radius:10px}
+[data-theme="achievement-celebration-001"] .sec-rsvp{max-width:none;background:#E9F0F5}
+[data-theme="achievement-celebration-001"] .sec-rsvp>*{max-width:560px;margin-inline:auto}
+[data-theme="achievement-celebration-001"] .rsvp-seal{width:150px;height:108px;border-radius:0;color:#1B2A3A;background:#FFC53A;box-shadow:none;clip-path:polygon(0 0,100% 0,84% 50%,100% 100%,0 100%)}
+[data-theme="achievement-celebration-001"] .rsvp-seal span{font-size:1.7rem;padding-right:14px}
+/* opening */
+body[data-theme="achievement-celebration-001"] .env.sc{--sc-bg:#C9D8E4;--sc-ink:#1B2A3A;--sc-accent:#FFC53A;--sc-say-ink:#fff;--sc-name:#fff;--sc-say:7%;--sc-size:17cqw;--sc-weight:900;--sc-pill:#1B2A3A;--sc-pill-ink:#fff}
+.sc:has(.acflag) .sc-name{text-transform:uppercase;line-height:.92}
+@media (max-height:700px){body[data-theme="achievement-celebration-001"] .env.sc{--sc-say:3%;--sc-size:15cqw}}
+.sc .acd{opacity:calc((var(--p) - var(--t))*40)}
+.sc .acl{opacity:calc((var(--p) - var(--t))*14)}
+.sc .acc{transform-origin:0 50%}
+.sc:not(.s-begun) .acc{animation:acWave 3.4s ease-in-out infinite}
+@keyframes acWave{0%,100%{transform:none}50%{transform:scaleX(.9) skewY(3deg)}}
+.sc.s-top .acc{transform:scale(1.18);transition:transform .8s cubic-bezier(.2,1.9,.4,1)}
+.sc .acsky{transform:scale(.9)}.sc.s-sky .acsky{transform:scale(15);transition:transform 1.15s cubic-bezier(.6,0,.3,1)}
+.sc .acrings{opacity:0}.sc.s-sky .acrings{opacity:1;transition:opacity .8s .7s ease}
+.sc .acw{opacity:0}.sc.s-sky .acw{animation:acRing 2.2s calc(var(--k,0)*.35s) ease-out both}.sc .acw1{--k:1}.sc .acw2{--k:2}
+@keyframes acRing{0%{opacity:0;transform:scale(.4)}15%{opacity:.9}100%{opacity:0;transform:scale(5)}}
+.sc .accl{transform:translateX(-10px)}.sc.s-top .accl{transform:translateX(14px);transition:transform 5s ease-out}
+.sc.s-sky .acbits i{animation:acFall calc(2.6s + var(--r)*1.8s) calc(var(--q)*1.1s) ease-in both}
+.acbits i{left:calc(var(--r)*100%);top:-3%;width:2.6cqw;height:1.5cqw;background:#fff}.acbits i:nth-child(3n){background:#FFC53A}.acbits i:nth-child(4n){background:#1B2A3A}
+@keyframes acFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*36cqw),82cqh) rotate(calc(var(--r)*900deg))}}
+.sc .acflag{transform-origin:0 0;transform:translate(calc(84px + 192px*clamp(0,(var(--p) - 0.000)/0.294,1) + -138px*clamp(0,(var(--p) - 0.294)/0.225,1) + 124px*clamp(0,(var(--p) - 0.520)/0.209,1) + -84px*clamp(0,(var(--p) - 0.728)/0.154,1) + 36px*clamp(0,(var(--p) - 0.882)/0.118,1)),calc(690px + -84px*clamp(0,(var(--p) - 0.000)/0.294,1) + -82px*clamp(0,(var(--p) - 0.294)/0.225,1) + -82px*clamp(0,(var(--p) - 0.520)/0.209,1) + -70px*clamp(0,(var(--p) - 0.728)/0.154,1) + -76px*clamp(0,(var(--p) - 0.882)/0.118,1)))}
+@media (max-width:700px) and (max-height:700px){[data-theme="achievement-celebration-001"]{--art-h:48svh;--art-pos:50% 12%}}

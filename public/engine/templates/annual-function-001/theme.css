@@ -1,0 +1,35 @@
+@import url(/engine/kit.css);
+/* The Wall Turns: flat violet and teal tiles, no gradients. Unbounded is wide and round like stage lettering. */
+[data-theme="annual-function-001"]{--bg:#F6F2FF;--card:#FFFFFF;--ink:#1D0E42;--soft:#54477A;--main:#5423BF;--main-d:#2C1460;--accent:#0FB3A3;--title:#2C1460;--line:#D3C4F5;--r:4px;--rb:4px;--tw:600;--track:-.03em;--name-size:clamp(1.9rem,9vw,3rem);--name-size-wide:clamp(2.4rem,3.9vw,4rem);--art-h:50svh;--art-pos:50% 0;
+  --display:"Unbounded",system-ui,sans-serif;--body:"Be Vietnam Pro",system-ui,sans-serif;--divider:url(/engine/templates/annual-function-001/assets/divider.svg);--dw:240px;--dh:24px;--seal:4px}
+[data-theme="annual-function-001"] .sec-title{font-size:clamp(1.55rem,6.6vw,2.2rem)}
+[data-theme="annual-function-001"] :is(.eyebrow,.cover-heading){letter-spacing:.01em;text-transform:none;font-size:.95rem}
+[data-theme="annual-function-001"] .cover-date{font-size:clamp(1.05rem,4.6vw,1.4rem)}
+/* countdown: four tiles of the wall */
+[data-theme="annual-function-001"] .cd-grid{gap:6px}
+[data-theme="annual-function-001"] .cd-cell{aspect-ratio:1;justify-content:center;padding:4px;background:radial-gradient(circle,#7B4BE0 2px,transparent 2.4px) 0 0/14px 14px,#5423BF}
+[data-theme="annual-function-001"] .cd-cell b{font-size:clamp(1.35rem,6.4vw,2.1rem)}
+[data-theme="annual-function-001"] .cd-cell:nth-child(2){background:#0FB3A3;color:#160A33}[data-theme="annual-function-001"] .cd-cell:nth-child(3){background:#CDB4FF;color:#1D0E42}[data-theme="annual-function-001"] .cd-cell:nth-child(4){background:#2C1460}
+/* programme on a dark stage */
+[data-theme="annual-function-001"] .sec-events{max-width:none;background:#160A33}
+[data-theme="annual-function-001"] .sec-events>*{max-width:600px;margin-left:auto;margin-right:auto}
+[data-theme="annual-function-001"] .sec-events .sec-head{border-color:#4B2E93!important}[data-theme="annual-function-001"] .sec-events .sec-title{color:#fff}[data-theme="annual-function-001"] .sec-events .eyebrow{color:#B4F5E8}
+[data-theme="annual-function-001"] .evs{border-left:8px solid #0FB3A3;box-shadow:none}[data-theme="annual-function-001"] .evs:nth-child(even){border-left-color:#8B5BEF}
+[data-theme="annual-function-001"] .evs-time{border-radius:3px!important;background:#B4F5E8!important;color:#160A33!important}[data-theme="annual-function-001"] .evs:nth-child(even) .evs-time{background:#CDB4FF!important}
+[data-theme="annual-function-001"] .evs-name{font-size:clamp(1.12rem,5vw,1.45rem)}
+[data-theme="annual-function-001"] :is(.vn-card h3,.venue-name){font-size:1.2rem}
+[data-theme="annual-function-001"] .invite-card{border-top:12px solid #0FB3A3}[data-theme="annual-function-001"] .invite-names{font-size:clamp(1.6rem,7vw,2.2rem)}
+[data-theme="annual-function-001"] .info-item{box-shadow:none;align-items:flex-start;text-align:left;padding:18px 16px}
+[data-theme="annual-function-001"] .info-item:nth-child(4n+1){background:#CDEFEA}[data-theme="annual-function-001"] .info-item:nth-child(4n+2){background:#E3D6FF}[data-theme="annual-function-001"] .info-item:nth-child(4n+3){background:#E3D6FF}[data-theme="annual-function-001"] .info-item:nth-child(4n+4){background:#CDEFEA}
+[data-theme="annual-function-001"] .info-item>span:not(.info-ico){color:#40336A}[data-theme="annual-function-001"] .info-ico{border-radius:4px;background:#2C1460}
+[data-theme="annual-function-001"] .rsvp-seal{box-shadow:0 0 0 6px var(--bg),0 0 0 12px #0FB3A3}[data-theme="annual-function-001"] .rsvp-seal span{font-size:1.05rem}
+[data-theme="annual-function-001"] .closing-title{font-size:clamp(1.6rem,7vw,2.3rem)}
+/* opening */
+body[data-theme="annual-function-001"] .env.sc{--sc-bg:#160A33;--sc-ink:#fff;--sc-accent:#B4F5E8;--sc-name:#fff;--sc-say:15.5%;--sc-size:9.6cqw;--sc-weight:600;--sc-pill:#fff;--sc-pill-ink:#1D0E42}
+.sc .af-f{transform:scaleX(0)}.sc .af-lit{opacity:0}
+.sc .af-hint{animation:afWake 3.6s ease-in-out infinite}.sc.s-go .af-hint{animation:none;opacity:0;transition:opacity .15s .25s}
+@keyframes afWake{0%,100%{opacity:1}50%{opacity:.45}}
+.sc.s-go .af-b{transform:scaleX(0);transition:transform .2s var(--d) ease-in}
+.sc.s-go .af-f{transform:none;transition:transform .32s calc(var(--d) + 200ms) cubic-bezier(.2,1.4,.5,1)}
+.sc.s-lit .af-lit{opacity:1;transition:opacity .9s ease}
+body[data-theme="annual-function-001"] .env.sc .sc-prompt i{background:#0FB3A3}

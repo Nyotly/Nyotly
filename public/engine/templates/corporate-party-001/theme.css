@@ -1,0 +1,45 @@
+@import url(/engine/kit.css);
+/* Lights Off, Ball Down: office cobalt and stationery white, then orange when the lights go. Bricolage is heavy and a bit off-beat. */
+[data-theme="corporate-party-001"]{--bg:#F3F6FF;--card:#FFFFFF;--ink:#0B1450;--soft:#3F4A85;--main:#1F48CF;--main-d:#0B1450;--accent:#FF7A1A;--title:#0B1450;--line:#BFCDF8;--r:14px;--rb:10px;--tw:800;--track:-.035em;--name-size:clamp(2.9rem,14vw,4.8rem);--name-size-wide:clamp(3.6rem,6vw,6.2rem);--art-h:50svh;--art-pos:50% 40%;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;--divider:url(/engine/templates/corporate-party-001/assets/divider.svg);--dw:180px;--dh:30px;--seal:26px}
+[data-theme="corporate-party-001"] .cover-names{line-height:.95}
+[data-theme="corporate-party-001"] :is(.eyebrow,.cover-heading){letter-spacing:0;text-transform:none;font-size:1rem}
+[data-theme="corporate-party-001"] .cover-heading{padding:5px 14px;border-radius:99px;background:#0B1450;color:#fff}
+[data-theme="corporate-party-001"] .sec-title{font-size:clamp(2.2rem,10vw,3.4rem);line-height:1}
+/* invitation as an ID card on its strap */
+[data-theme="corporate-party-001"] .invite-card{position:relative;margin-top:54px;padding-top:86px;background:radial-gradient(#fff,#fff) 50% 20px/64px 12px no-repeat,linear-gradient(#1F48CF,#1F48CF) 0 0/100% 54px no-repeat,#fff;border-radius:22px;overflow:visible}
+[data-theme="corporate-party-001"] .invite-card::before{content:"";position:absolute;left:50%;top:-54px;width:34px;height:76px;margin-left:-17px;background:repeating-linear-gradient(#FF7A1A 0 12px,#FF9A4D 12px 15px);opacity:1;border:0;inset-inline-end:auto}
+/* countdown and party plan on the dance floor */
+[data-theme="corporate-party-001"] .sec-countdown{max-width:none;color:#fff;background:conic-gradient(#2453E6 25%,#1A3BB0 0 50%,#2453E6 0 75%,#1A3BB0 0) 0 0/88px 88px}
+[data-theme="corporate-party-001"] .sec-countdown::before{filter:brightness(0) invert(1)}
+[data-theme="corporate-party-001"] .sec-countdown :is(.sec-title,.eyebrow,.cd-cell,.cd-cell b,.cd-cell span){color:#fff!important}
+[data-theme="corporate-party-001"] .sec-countdown>*{max-width:600px;margin-inline:auto}
+[data-theme="corporate-party-001"] .evs:nth-child(3n+1) .evs-time{background:#FF7A1A;color:#0B1450}[data-theme="corporate-party-001"] .evs:nth-child(3n) .evs-time{background:#0B1450}
+[data-theme="corporate-party-001"] .evs-time{transform:rotate(-2deg)}
+[data-theme="corporate-party-001"] .info-item{border-radius:18px!important}[data-theme="corporate-party-001"] .info-item:nth-child(even) .info-ico{background:#FF7A1A;color:#0B1450}
+[data-theme="corporate-party-001"] .sec-closing{max-width:none;background:#0B1450;--soft:#D5DEFF;--main:#FFB070;--on:#0B1450;--title:#fff;color:#fff}
+[data-theme="corporate-party-001"] .sec-closing::before{filter:brightness(0) invert(1)}
+/* opening */
+body[data-theme="corporate-party-001"] .env.sc{--sc-bg:#0B1450;--sc-ink:#0B1450;--sc-say-ink:#fff;--sc-accent:#FF7A1A;--sc-name:#fff;--sc-say:27.5%;--sc-size:12cqw;--sc-weight:800;--sc-pill:#0B1450;--sc-pill-ink:#fff}
+body[data-theme="corporate-party-001"] .sc-sk{color:#FFB070;letter-spacing:0;text-transform:none;font-size:max(14px,4.2cqw)}body[data-theme="corporate-party-001"] .sc-name{line-height:.98;letter-spacing:-.035em}
+@media (max-aspect-ratio:3/4){body[data-theme="corporate-party-001"] .env.sc{--sc-bg:#D2DEFF}}
+@media (min-aspect-ratio:3/4){body[data-theme="corporate-party-001"] .sc-plaque{padding-top:16px}}
+.sc .cp-cord{transform:translateY(calc(var(--p)*62px));transform-origin:50% 0}
+.sc:not(.is-down,.s-begun) .cp-cord{animation:cpSway 3.8s ease-in-out infinite}@keyframes cpSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.sc .cp-night{opacity:calc(var(--p)*.4)}
+.sc :is(.cp-beams,.cp-floor,.cp-dots,.cp-screen,.cp-spk,.cp-gl){opacity:0}
+.sc .cp-ball{transform:translateY(-270px)}.sc .cp-hat{transform:scale(0);transform-origin:50% 100%}.sc .cp-chair+.cp-screen{opacity:0}
+.sc .cp-night~.cp-chair{opacity:0}
+.sc.s-go .cp-night{opacity:1;transition:opacity .55s ease}.sc.s-go .cp-night~.cp-chair{opacity:1;transition:opacity .55s ease}
+.sc.s-go .cp-lamp{transform:translateY(-460px);transition:transform .75s .1s cubic-bezier(.6,-.2,.7,.4)}.sc.s-go .cp-cord{transform:none;transition:transform .2s ease-out}
+.sc.s-ball .cp-ball{transform:none;transition:transform .95s cubic-bezier(.2,1.25,.4,1)}
+.sc.s-disco :is(.cp-beams,.cp-floor,.cp-dots,.cp-screen,.cp-spk,.cp-gl){opacity:1;transition:opacity .4s ease}
+.sc.s-disco .cp-hat{transform:none;transition:transform .5s .2s cubic-bezier(.3,1.7,.5,1)}
+.sc.s-disco .cp-beams{transform-origin:200px 148px;transform-box:view-box;animation:cpSwing 3.4s ease-in-out infinite alternate}.sc.s-disco .cp-b2{animation-direction:alternate-reverse}
+@keyframes cpSwing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.sc.s-disco .cp-eq{transform-origin:50% 100%;animation:cpEq .42s ease-in-out infinite alternate}.sc .cp-e1{animation-delay:-.13s!important}.sc .cp-e2{animation-delay:-.29s!important}.sc .cp-e3{animation-delay:-.37s!important}@keyframes cpEq{from{transform:scaleY(.42)}}
+.sc.s-disco .cp-cone{animation:cpEq2 .42s ease-in-out infinite alternate}@keyframes cpEq2{to{transform:scale(1.1)}}
+.sc.s-disco .cp-chair{transform-origin:50% 100%;animation:cpChair .84s ease-in-out infinite alternate}@keyframes cpChair{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+.sc.s-disco .cp-gl{animation:cpGl 1.3s ease-in-out infinite alternate}.sc .cp-g2{animation-delay:-.7s!important}@keyframes cpGl{from{transform:scale(.45)}}
+.cp-conf i{left:calc(var(--r)*100%);top:-4%;width:2.6cqw;height:1.5cqw;background:#FF7A1A}.cp-conf i:nth-child(3n){background:#fff}.cp-conf i:nth-child(3n+1){background:#86A4FF}
+.sc.s-disco .cp-conf i{animation:cpFall calc(2.6s + var(--q)*1.8s) calc(var(--q)*1s) ease-in both}@keyframes cpFall{0%{opacity:0}8%{opacity:1}100%{opacity:1;transform:translate(calc((var(--q) - .5)*30cqw),108cqh) rotate(calc(var(--r)*900deg))}}

@@ -1,0 +1,35 @@
+@import url(/engine/kit.css);
+/* The Long View: midnight blue and one mint light, ruled like a star map. */
+[data-theme="investor-meet-001"]{--bg:#081329;--card:#0F2145;--ink:#F1F7FF;--soft:#C3D2EA;--main:#7CF0C8;--on:#06142B;--main-d:#7CF0C8;--accent:#7CF0C8;--title:#F1F7FF;--line:#2F4C7C;--r:10px;--rb:8px;--tw:600;--track:-.02em;--name-size:clamp(2.8rem,13vw,4.4rem);--name-size-wide:clamp(3.6rem,6.4vw,6.6rem);--cover-at:10.5svh;--art-pos:50% 100%;
+  --display:"Familjen Grotesk",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/investor-meet-001/assets/divider.svg);--dw:200px;--dh:37px}
+[data-theme="investor-meet-001"] .nm-l{--nm:1em}[data-theme="investor-meet-001"] .nm-xl{--nm:.86em}
+[data-theme="investor-meet-001"] :is(.eyebrow,.cover-heading){letter-spacing:.01em;text-transform:none;font-size:1rem}
+[data-theme="investor-meet-001"] .sec-head{border-bottom:1px solid #2F4C7C!important}
+@media (max-aspect-ratio:1/1){body[data-theme="investor-meet-001"] .inv .sec-cover{min-height:max(100svh,800px)}}
+/* star-map rings behind the countdown */
+[data-theme="investor-meet-001"] .sec-countdown{max-width:none;background:radial-gradient(circle at 50% 46%,transparent 0 119px,#24406D 120px 121px,transparent 122px 179px,#1D3560 180px 181px,transparent 182px 249px,#182E55 250px 251px,transparent 252px)}
+[data-theme="investor-meet-001"] .sec-countdown>*{max-width:560px;margin-left:auto;margin-right:auto}
+[data-theme="investor-meet-001"] .sec-countdown .sec-head{border-bottom:0!important;text-align:center}[data-theme="investor-meet-001"] .sec-countdown :is(.sec-title,.eyebrow){text-align:center!important}[data-theme="investor-meet-001"] .sec-countdown.sec::before{margin-left:auto!important;margin-right:auto!important}
+[data-theme="investor-meet-001"] .cd-grid{margin-left:auto;margin-right:auto}
+/* programme: stars on one line */
+[data-theme="investor-meet-001"] .inv{--path:solid}
+.inv[data-lcards=path]:is([data-theme="investor-meet-001"] *) .evs::before{border-left-width:1.5px;left:15px}
+.inv[data-lcards=path]:is([data-theme="investor-meet-001"] *) .evs::after{border-radius:0;box-shadow:none;background:#E4FFF5;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);left:0;top:0;width:31px;height:31px}
+[data-theme="investor-meet-001"] .invite-card{background:linear-gradient(165deg,#17325C,#0F2145 60%)}
+[data-theme="investor-meet-001"] .info-item{align-items:flex-start;text-align:left;padding:18px 16px;border-radius:2px;box-shadow:none;border-top:2px solid #7CF0C8;background:#0F2145}
+[data-theme="investor-meet-001"] .info-ico{background:none;color:#7CF0C8;border:1px solid #3C5F96}
+[data-theme="investor-meet-001"] .rsvp-seal{box-shadow:0 0 0 9px #081329,0 0 0 10px #7CF0C8,0 0 0 22px #081329,0 0 0 23px #2F4C7C;margin-top:18px;margin-bottom:26px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="investor-meet-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:60px}}
+/* opening */
+body[data-theme="investor-meet-001"] .env.sc{--sc-bg:#030815;--sc-ink:#F1F7FF;--sc-accent:#7CF0C8;--sc-name:#fff;--sc-say:12%;--sc-size:13cqw;--sc-weight:600;--sc-pill:#F1F7FF;--sc-pill-ink:#081329}
+body[data-theme="investor-meet-001"] :is(.sc-sk,.sc-kick){letter-spacing:.02em;text-transform:none;font-size:.95rem}
+body[data-theme="investor-meet-001"] .env.sc .sc-prompt i{background:#17805F}
+.sc .im-seg{transform:scale(clamp(0,var(--p)*6 - var(--i),1))}
+.sc .im-star{opacity:clamp(0,(var(--p)*6 + .3 - var(--i))*4,1);transform:scale(calc(.4 + clamp(0,(var(--p)*6 + .3 - var(--i))*4,1)*.6))}
+.sc .im-drop{opacity:clamp(0,(var(--p)*6 - var(--i))*2,1)}
+.sc .im-kin{opacity:0}.sc.s-kin .im-kin{opacity:1;transition:opacity 1s ease}
+.sc .im-halo{animation:imHalo 2.6s ease-out infinite}@keyframes imHalo{0%{transform:scale(.8);opacity:.9}80%,100%{transform:scale(1.7);opacity:0}}
+.sc.s-go .im-halo{animation:none;opacity:0}.sc.s-go .im-lead{opacity:0;transition:opacity .5s ease}
+.sc .im-turn{transform-origin:200px 640px;transform:rotate(calc(var(--p)*7deg))}
+/* lead */
+.sc .im-lead{transform:translate(calc(clamp(0,var(--p)*6 - 0,1)*48px + clamp(0,var(--p)*6 - 1,1)*46px + clamp(0,var(--p)*6 - 2,1)*48px + clamp(0,var(--p)*6 - 3,1)*48px + clamp(0,var(--p)*6 - 4,1)*52px + clamp(0,var(--p)*6 - 5,1)*54px),calc(clamp(0,var(--p)*6 - 0,1)*-46px + clamp(0,var(--p)*6 - 1,1)*20px + clamp(0,var(--p)*6 - 2,1)*-78px + clamp(0,var(--p)*6 - 3,1)*22px + clamp(0,var(--p)*6 - 4,1)*-92px + clamp(0,var(--p)*6 - 5,1)*-62px))}

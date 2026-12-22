@@ -10,16 +10,16 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | festivals | 33 | 5 | 28 | 28 | 33 | 0 |
 | baby | 23 | 15 | 8 | 8 | 23 | 0 |
 | education | 40 | 0 | 40 | 40 | 40 | 0 |
-| housewarming | 15 | 4 | 11 | 9 | 4 | 2 |
-| corporate | 29 | 0 | 29 | 14 | 0 | 15 |
-| parties | 24 | 2 | 22 | 0 | 2 | 22 |
+| housewarming | 15 | 4 | 11 | 10 | 13 | 1 |
+| corporate | 29 | 0 | 29 | 15 | 0 | 14 |
+| parties | 24 | 2 | 22 | 1 | 2 | 21 |
 | entertainment | 22 | 0 | 22 | 0 | 0 | 22 |
 | achievements | 16 | 3 | 13 | 0 | 3 | 13 |
 | community | 15 | 0 | 15 | 0 | 0 | 15 |
 | seasonal | 19 | 3 | 16 | 0 | 3 | 16 |
 | religions-international | 17 | 0 | 17 | 0 | 0 | 17 |
 | personal | 13 | 0 | 13 | 0 | 0 | 13 |
-| **Total** | 338 | 44 | 294 | 159 | 167 | 135 |
+| **Total** | 338 | 44 | 294 | 162 | 176 | 132 |
 
 ## wedding
 
@@ -226,17 +226,17 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Housewarming | /occasions/housewarming/new-home-celebration | dehleez-housewarming-001 | Live |
 | Griha Pravesh | /occasions/housewarming/griha-pravesh | barkat-housewarming-001 | Live |
 | Vastu Shanti | /occasions/housewarming/vastu-shanti | green-threshold-housewarming-001 | Live |
-| Home Blessing | /occasions/housewarming/home-blessing | home-blessing-001 | Built, in checks |
+| Home Blessing | /occasions/housewarming/home-blessing | home-blessing-001 | Live |
 | New Home Celebration | /occasions/housewarming/new-apartment-celebration | khidki-housewarming-001 | Live |
-| Office Inauguration | /occasions/housewarming/office-inauguration | office-inauguration-001 | Built, in checks |
-| Shop Opening | /occasions/housewarming/shop-opening | shop-opening-001 | Built, in checks |
-| Showroom Launch | /occasions/housewarming/showroom-launch | showroom-launch-001 | Built, in checks |
-| Restaurant Opening | /occasions/housewarming/restaurant-opening | restaurant-opening-001 | Built, in checks |
-| Business Inauguration | /occasions/housewarming/business-inauguration | business-inauguration-001 | Built, in checks |
-| Property Launch | /occasions/housewarming/property-launch | property-launch-001 | Built, in checks |
-| Real Estate Project Launch | /occasions/housewarming/real-estate-launch | real-estate-launch-001 | Built, in checks |
-| Office Relocation | /occasions/housewarming/office-relocation | office-relocation-001 | Built, in checks |
-| New Studio Opening | /occasions/housewarming/studio-opening | - | To do |
+| Office Inauguration | /occasions/housewarming/office-inauguration | office-inauguration-001 | Live |
+| Shop Opening | /occasions/housewarming/shop-opening | shop-opening-001 | Live |
+| Showroom Launch | /occasions/housewarming/showroom-launch | showroom-launch-001 | Live |
+| Restaurant Opening | /occasions/housewarming/restaurant-opening | restaurant-opening-001 | Live |
+| Business Inauguration | /occasions/housewarming/business-inauguration | business-inauguration-001 | Live |
+| Property Launch | /occasions/housewarming/property-launch | property-launch-001 | Live |
+| Real Estate Project Launch | /occasions/housewarming/real-estate-launch | real-estate-launch-001 | Live |
+| Office Relocation | /occasions/housewarming/office-relocation | office-relocation-001 | Live |
+| New Studio Opening | /occasions/housewarming/studio-opening | studio-opening-001 | Built, in checks |
 | Renovation Celebration | /occasions/housewarming/renovated-home-celebration | - | To do |
 
 ## corporate
@@ -259,7 +259,7 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Employee Recognition | /occasions/corporate/employee-appreciation | - | To do |
 | Team Building Event | /occasions/corporate/team-building | - | To do |
 | Training Workshop | /occasions/corporate/workshop | workshop-001 | Built, in checks |
-| Business Seminar | /occasions/corporate/seminar | - | To do |
+| Business Seminar | /occasions/corporate/seminar | seminar-001 | Built, in checks |
 | Trade Show | /occasions/corporate/trade-show | - | To do |
 | Exhibition | /occasions/corporate/exhibition | - | To do |
 | Dealer Meet | /occasions/corporate/dealer-meet | - | To do |
@@ -277,7 +277,7 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
-| Private Party | /occasions/parties/private-party | - | To do |
+| Private Party | /occasions/parties/private-party | private-party-001 | Built, in checks |
 | Cocktail Party | /occasions/parties/cocktail-party | - | To do |
 | Dinner Party | /occasions/parties/dinner-party | - | To do |
 | House Party | /occasions/parties/house-party | pehli-chaabi-housewarming-001 | Live |

@@ -1,0 +1,40 @@
+@import url(/engine/kit.css);
+/* Group Chat: lilac wall, lime bubbles, black ink; everything on the page is a message. */
+[data-theme="teen-birthday-001"]{--bg:#DCCCFF;--card:#FFFFFF;--ink:#15101F;--soft:#463A5E;--main:#4A22B8;--main-d:#15101F;--accent:#CDFF3A;--title:#15101F;--r:22px;--tw:800;--track:-.02em;--art-h:50svh;--name-size:clamp(3.4rem,18vw,5.2rem);--name-size-wide:clamp(4.6rem,9vw,8rem);
+  --display:"Bricolage Grotesque","DM Sans",sans-serif;--body:"DM Sans",system-ui,sans-serif;--divider:url(/engine/templates/teen-birthday-001/assets/divider.svg);--dw:150px;--dh:34px}
+[data-theme="teen-birthday-001"] .inv .sec-head{border:0;padding:0}
+[data-theme="teen-birthday-001"] .sec-title{font-size:clamp(2.4rem,11vw,3.4rem);line-height:1}
+[data-theme="teen-birthday-001"] .inv .cover-inner{border-radius:28px 28px 28px 4px}
+[data-theme="teen-birthday-001"] .cover-sub{justify-self:center;align-self:center;display:inline-block;padding:.25em .9em .3em;border-radius:18px 18px 4px 18px;background:#CDFF3A;color:#15101F;font-weight:700}
+[data-theme="teen-birthday-001"] .cover-date{color:#15101F}
+/* hello: a white message on a black screen */
+[data-theme="teen-birthday-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;background:#15101F;--title:#CDFF3A;--soft:#D9CFEE;color:#fff}
+[data-theme="teen-birthday-001"] :is(.sec-countdown,.sec-rsvp)>*{max-width:560px;margin-left:auto;margin-right:auto}
+[data-theme="teen-birthday-001"] .invite-card{border-radius:26px 26px 26px 4px;box-shadow:none}
+[data-theme="teen-birthday-001"] .invite-names{font-size:clamp(3rem,15vw,4.2rem);line-height:1}
+[data-theme="teen-birthday-001"] .cd-cell{background:#2B2140;color:#fff;border-radius:20px 20px 20px 4px}[data-theme="teen-birthday-001"] .cd-cell:nth-child(even){border-radius:20px 20px 4px 20px;background:#CDFF3A;color:#15101F}
+/* the plan is a chat: grey, lime, grey; left, right, left */
+[data-theme="teen-birthday-001"] .inv .evs-list{display:grid;gap:14px;max-width:560px}
+[data-theme="teen-birthday-001"] .inv .evs{width:90%;max-width:none;box-shadow:none;border-radius:26px 26px 26px 4px;text-align:left}
+[data-theme="teen-birthday-001"] .evs-body{align-items:flex-start}[data-theme="teen-birthday-001"] .evs-actions{justify-content:flex-start}
+[data-theme="teen-birthday-001"] .inv .evs:nth-child(even){justify-self:end;border-radius:26px 26px 4px 26px;background:#CDFF3A;--soft:#2E2A1C;--main:#3A169C}
+[data-theme="teen-birthday-001"] .info-item{--note:#CDFF3A}[data-theme="teen-birthday-001"] .info-item:nth-child(2){--note:#FFC2E0}[data-theme="teen-birthday-001"] .info-item:nth-child(3){--note:#FFD9BD}[data-theme="teen-birthday-001"] .info-item:nth-child(4){--note:#FFFFFF}
+[data-theme="teen-birthday-001"] .info-ico{background:#15101F;color:#CDFF3A}
+[data-theme="teen-birthday-001"] .btn{background:#15101F;color:#CDFF3A}[data-theme="teen-birthday-001"] :is(.btn-line,.btn-ghost,.share-row .btn:not(:first-child)){background:none;color:#15101F;box-shadow:inset 0 0 0 2px #15101F}
+[data-theme="teen-birthday-001"]{--seal:46% 46% 46% 8%}
+[data-theme="teen-birthday-001"] .rsvp-seal{background:#CDFF3A;color:#15101F;box-shadow:0 0 0 6px #15101F,0 0 0 9px #B79BFF}
+[data-theme="teen-birthday-001"] :is(.rsvp-form,.rsvp-thanks){--soft:#463A5E;--title:#15101F}
+body[data-theme="teen-birthday-001"] .music-ctl{--on:#CDFF3A}
+/* opening */
+body[data-theme="teen-birthday-001"] .env.sc{--sc-bg:#1B1230;--sc-ink:#F1E8FF;--sc-accent:#CDFF3A;--sc-name:#15101F;--sc-say-ink:#15101F;--sc-say:8%;--sc-size:11.8cqw;--sc-weight:800;--sc-pill:#CDFF3A;--sc-pill-ink:#15101F}
+body[data-theme="teen-birthday-001"] .sc-prompt i{background:#4A22B8}
+.sc :is(.tn-wall,.tn-led,.tn-desk){opacity:0}.sc .tn-glow{animation:tnBreathe 5s ease-in-out infinite}@keyframes tnBreathe{50%{opacity:.55}}
+.sc .tn-b{opacity:0;transform:scale(.2) translateY(20px)}.sc .sc-pic svg :is(.tn-b1,.tn-b3){transform-origin:0 100%}.sc .sc-pic svg :is(.tn-b0,.tn-b2){transform-origin:100% 100%}
+.sc.s-c0 .tn-b0,.sc.s-c1 .tn-b1,.sc.s-c2 .tn-b2,.sc.s-c3 .tn-b3{opacity:1;transform:none;transition:transform .5s cubic-bezier(.3,1.8,.5,1),opacity .12s}
+.sc.s-led .tn-led{opacity:1;animation:tnFlick .5s linear both}@keyframes tnFlick{0%{opacity:0}18%{opacity:1}30%{opacity:.2}48%{opacity:1}60%{opacity:.5}100%{opacity:1}}
+.sc.s-led :is(.tn-wall,.tn-desk){opacity:1;transition:opacity .8s .15s ease}.sc.s-led .tn-dark{opacity:0;transition:opacity .8s .15s ease}
+.sc:not(.s-begun) .tn-phone{animation:tnBuzz 3.4s linear infinite}@keyframes tnBuzz{0%,84%,100%{transform:none}86%,90%,94%{transform:translateX(-2px)}88%,92%,96%{transform:translateX(2px)}}
+.tn-hearts i{left:calc(12% + var(--r)*76%);bottom:18%;width:6cqw;height:4.6cqw;border-radius:2.2cqw 2.2cqw 2.2cqw .3cqw;background:#CDFF3A}.tn-hearts i:nth-child(3n){background:#FF6FB5;width:4cqw;height:4cqw;border-radius:50%}.tn-hearts i:nth-child(3n+1){background:#fff;border-radius:2.2cqw 2.2cqw .3cqw 2.2cqw}
+.sc.s-led .tn-hearts i{animation:tnRise calc(2.6s + var(--r)*2s) calc(var(--q)*1.8s) ease-out both}
+@keyframes tnRise{0%{opacity:0;transform:scale(.3)}15%{opacity:1;transform:translateY(-10cqh)}70%{opacity:.9}100%{opacity:0;transform:translate(calc((var(--q) - .5)*24cqw),-64cqh) rotate(calc((var(--q) - .5)*60deg))}}
+@media (min-aspect-ratio:9/16){body[data-theme="teen-birthday-001"] .env.sc{--sc-size:11cqw}}
