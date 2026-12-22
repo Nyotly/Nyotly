@@ -99,9 +99,9 @@ export async function getCatalogue(env: Env, ctx?: ExecutionContext, fresh = fal
   const hit = await cache.match(key);
   if (hit) {
     const old = await hit.json() as Catalogue;
-    if (Date.now() - Date.parse(old.generatedAt) < TTL * 1000) return old;
-    const known = new Set(old.templates.map(t => t.id));   // a design was published after this copy was made: fetch now, or its page would say “not found”
-    if (ctx && !fresh && index.every(d => known.has(d.id))) { ctx.waitUntil(build(env).then(save).catch(() => {})); return old; }   // the visitor never waits for the database
+    const known = new Set(old.templates.map(t => t.id)), whole = index.every(d => known.has(d.id));   // not whole: a design is being published; its page must not say “not found” for long
+    if (Date.now() - Date.parse(old.generatedAt) < (whole ? TTL : 10) * 1000) return old;
+    if (ctx && !fresh && whole) { ctx.waitUntil(build(env).then(save).catch(() => {})); return old; }   // the visitor never waits for the database
   }
   const data = await build(env), put = save(data).catch(() => {});
   ctx ? ctx.waitUntil(put) : await put;

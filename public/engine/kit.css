@@ -184,4 +184,4 @@ body[data-theme] .music-ctl{background:var(--main-d,var(--main));color:var(--on)
 /* the cue would print over the artwork at the foot of these covers */
 body[data-theme] .inv:is([data-lcover=full],[data-lcover=frame]) .scroll-cue{display:none}
 /* on phones the music button is just the button: its title would cover the date or the city */
-@media (max-width:700px){body[data-theme]:has(.inv[data-lcover]) .music-ctl .music-title{display:none}}
+@media (max-width:700px){body[data-theme]:has(.inv[data-lcover]) .music-ctl :is(.music-title,.music-eq,.music-btn~.music-btn){display:none}body[data-theme]:has(.inv[data-lcover]) .music-ctl{padding:3px}}

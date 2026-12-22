@@ -1,0 +1,29 @@
+@import url(/engine/kit.css);
+/* Shagun Da Thaal: mustard khaddar and phulkari pink, darn-stitched borders. Yeseva One: round and proud, like a shop sign in Hall Bazaar. */
+[data-theme="roka-001"]{--bg:#FFE6A8;--card:#FFF6DC;--ink:#4A0A24;--soft:#6E2A3E;--main:#A80F48;--main-d:#7D0A35;--accent:#E0701A;--title:#A80F48;--r:10px;--art-h:52svh;--art-pos:50% 45%;--name-size:clamp(2.9rem,13.5vw,4.6rem);
+  --display:"Yeseva One",Georgia,serif;--body:"Mukta Mahee",system-ui,sans-serif;--divider:url(/engine/templates/roka-001/assets/divider.svg);--dw:210px;--dh:50px;--seal:14px}
+[data-theme="roka-001"] [lang="pa"]{font-family:"Mukta Mahee",sans-serif;font-weight:700;font-size:1.6rem}
+[data-theme="roka-001"] .sec-cover{background:url(/engine/templates/roka-001/assets/border.svg) 0 100%/132px 33px repeat-x}
+[data-theme="roka-001"] .invite-card{padding-top:64px;padding-bottom:62px;background:url(/engine/templates/roka-001/assets/border.svg) 0 0/132px 33px repeat-x,url(/engine/templates/roka-001/assets/border.svg) 0 100%/132px 33px repeat-x,var(--card);border-radius:4px}
+[data-theme="roka-001"] .inv .evs-list{border:0;padding:44px 0 18px;background:url(/engine/templates/roka-001/assets/border.svg) 0 0/132px 33px repeat-x,var(--main);border-radius:4px}
+[data-theme="roka-001"] .evs .evs-time{color:#FFD460}
+[data-theme="roka-001"] .cd-cell b{color:#FFD460}
+[data-theme="roka-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;background:url(/engine/templates/roka-001/assets/border.svg) 0 0/132px 33px repeat-x,url(/engine/templates/roka-001/assets/border.svg) 0 100%/132px 33px repeat-x,#F9BE45;padding-top:78px;padding-bottom:84px;--soft:#5A1830}
+[data-theme="roka-001"] :is(.sec-countdown,.sec-rsvp) .eyebrow{color:#7D0A35}
+[data-theme="roka-001"] .info-item{border-radius:999px 30px 30px 999px;box-shadow:inset 0 0 0 2px #F0B84A}
+[data-theme="roka-001"] .rsvp-seal{transform:rotate(45deg) scale(.86);box-shadow:0 0 0 5px #F9BE45,0 0 0 9px #A80F48,0 0 0 12px #F9BE45,0 0 0 14px #D9560B}[data-theme="roka-001"] .rsvp-seal span{transform:rotate(-45deg);font-size:1.4rem}
+[data-theme="roka-001"] .rsvp-hint{margin-top:18px}
+/* opening */
+body[data-theme="roka-001"] .env.sc{--sc-bg:#7D0A35;--sc-ink:#5A0A2A;--sc-accent:#A80F48;--sc-name:#8E0C3D;--sc-say:8.6%;--sc-size:13.5cqw;--sc-pill:#7D0A35;--sc-pill-ink:#FFF4DC}
+body[data-theme="roka-001"] .sc-hi{font-family:"Mukta Mahee",sans-serif;font-weight:700;font-size:2.3rem;line-height:1.15}
+body[data-theme="roka-001"] .sc-prompt i{background:#FFC93C}
+@media (max-height:700px){body[data-theme="roka-001"] .env.sc>.sc-prompt{bottom:5px;padding:9px 18px}}
+.sc .item{transition:transform .95s cubic-bezier(.35,.9,.3,1),opacity .3s .5s ease}
+.sc .item:not(.on){animation:rkBob 4.6s ease-in-out infinite}.sc .i2:not(.on){animation-delay:-1.5s}.sc .i3:not(.on){animation-delay:-3s}
+@keyframes rkBob{50%{transform:translateY(-5px)}}
+.sc .i1.on{transform:translate(44px,-194px)}.sc .i2.on{transform:translate(-122px,-234px)}.sc .i3.on{transform:translateY(-190px) scale(1.5,.6);opacity:0}
+.sc-pic .phu{transform-origin:50% 100%}.sc-pic .phd{transform-origin:50% 0}
+.sc :is(.phu,.phd){transform:scaleY(0);transition:transform .75s .35s cubic-bezier(.3,1.25,.45,1)}.sc .phd{transition-delay:.6s}
+.sc:has(.i3.on) :is(.phu,.phd){transform:none}
+.sc .phm{opacity:1}.sc .gl{opacity:0}.sc.s-gold .gl{opacity:1;transition:opacity 1.2s ease}
+.sc .gm{transform:scale(0) rotate(-90deg)}.sc.s-gen .gm{transform:none;transition:transform .6s calc(var(--n)*32ms) cubic-bezier(.2,1.5,.4,1)}

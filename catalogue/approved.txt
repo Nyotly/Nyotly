@@ -93,3 +93,8 @@ cultural-fest-001
 school-foundation-day-001
 summer-camp-001
 winter-camp-001
+engagement-001
+roka-001
+sagai-001
+ring-ceremony-001
+wedding-functions-001

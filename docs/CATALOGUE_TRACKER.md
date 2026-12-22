@@ -4,12 +4,12 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 
 | Category | Listings | Had a design before | New designs needed | Built | Live now | Still to do |
 |---|---|---|---|---|---|---|
-| wedding | 19 | 3 | 16 | 9 | 3 | 7 |
-| birthday | 17 | 4 | 13 | 0 | 4 | 13 |
+| wedding | 19 | 3 | 16 | 14 | 3 | 2 |
+| birthday | 17 | 4 | 13 | 2 | 4 | 11 |
 | puja | 36 | 5 | 31 | 31 | 36 | 0 |
 | festivals | 33 | 5 | 28 | 28 | 33 | 0 |
-| baby | 23 | 15 | 8 | 4 | 15 | 4 |
-| education | 40 | 0 | 40 | 39 | 20 | 1 |
+| baby | 23 | 15 | 8 | 8 | 15 | 0 |
+| education | 40 | 0 | 40 | 40 | 35 | 0 |
 | housewarming | 15 | 4 | 11 | 0 | 4 | 11 |
 | corporate | 29 | 0 | 29 | 0 | 0 | 29 |
 | parties | 24 | 2 | 22 | 0 | 2 | 22 |
@@ -19,7 +19,7 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | seasonal | 19 | 3 | 16 | 0 | 3 | 16 |
 | religions-international | 17 | 0 | 17 | 0 | 0 | 17 |
 | personal | 13 | 0 | 13 | 0 | 0 | 13 |
-| **Total** | 338 | 44 | 294 | 111 | 123 | 183 |
+| **Total** | 338 | 44 | 294 | 123 | 138 | 171 |
 
 ## wedding
 
@@ -30,18 +30,18 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Roka Ceremony | /occasions/wedding/roka | roka-001 | Built, in checks |
 | Sagai | /occasions/wedding/sagai | sagai-001 | Built, in checks |
 | Ring Ceremony | /occasions/wedding/ring-ceremony | ring-ceremony-001 | Built, in checks |
-| Wedding Functions | /occasions/wedding/wedding-functions | - | To do |
+| Wedding Functions | /occasions/wedding/wedding-functions | wedding-functions-001 | Built, in checks |
 | Haldi Ceremony | /occasions/wedding/haldi | thapa-haldi-wedding-001 | Live |
 | Mehendi Ceremony | /occasions/wedding/mehendi | hatheli-wedding-001 | Live |
 | Sangeet Night | /occasions/wedding/sangeet | sangeet-001 | Built, in checks |
 | Cocktail Party | /occasions/wedding/wedding-cocktail | wedding-cocktail-001 | Built, in checks |
 | Wedding Reception | /occasions/wedding/reception | reception-001 | Built, in checks |
-| Bridal Shower | /occasions/wedding/bridal-shower | - | To do |
-| Bachelor Party | /occasions/wedding/bachelor-party | - | To do |
+| Bridal Shower | /occasions/wedding/bridal-shower | bridal-shower-001 | Built, in checks |
+| Bachelor Party | /occasions/wedding/bachelor-party | bachelor-party-001 | Built, in checks |
 | Bachelorette Party | /occasions/wedding/bachelorette-party | bachelorette-party-001 | Built, in checks |
 | Anniversary | /occasions/wedding/wedding-anniversary | wedding-anniversary-001 | Built, in checks |
-| Silver Jubilee Anniversary | /occasions/wedding/silver-jubilee | - | To do |
-| Golden Jubilee Anniversary | /occasions/wedding/golden-jubilee | - | To do |
+| Silver Jubilee Anniversary | /occasions/wedding/silver-jubilee | silver-jubilee-001 | Built, in checks |
+| Golden Jubilee Anniversary | /occasions/wedding/golden-jubilee | golden-jubilee-001 | Built, in checks |
 | Vow Renewal | /occasions/wedding/vow-renewal | - | To do |
 | Couple Celebration | /occasions/wedding/couple-celebration | - | To do |
 
@@ -50,9 +50,9 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Listing | Address | Design | Status |
 |---|---|---|---|
 | Birthday | /occasions/birthday/adult-birthday | side-a-birthday-001 | Live |
-| First Birthday | /occasions/birthday/first-birthday | - | To do |
+| First Birthday | /occasions/birthday/first-birthday | first-birthday-001 | Built, in checks |
 | Kids Birthday | /occasions/birthday/kids-birthday | patang-birthday-001 | Live |
-| Teen Birthday | /occasions/birthday/teen-birthday | - | To do |
+| Teen Birthday | /occasions/birthday/teen-birthday | teen-birthday-001 | Built, in checks |
 | 18th Birthday | /occasions/birthday/18th-birthday | - | To do |
 | 21st Birthday | /occasions/birthday/21st-birthday | - | To do |
 | 25th Birthday | /occasions/birthday/25th-birthday | - | To do |
@@ -159,8 +159,8 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Namkaran | /occasions/baby/naamkaran | akshar-baby-001 | Live |
 | Cradle Ceremony | /occasions/baby/cradle-ceremony | moon-cradle-baby-001 | Live |
 | Annaprashan | /occasions/baby/annaprashan | annaprashan-001 | Built, in checks |
-| First Rice Ceremony | /occasions/baby/first-rice | - | To do |
-| Mundan Ceremony | /occasions/baby/mundan | - | To do |
+| First Rice Ceremony | /occasions/baby/first-rice | first-rice-001 | Built, in checks |
+| Mundan Ceremony | /occasions/baby/mundan | mundan-001 | Built, in checks |
 | First Haircut | /occasions/baby/first-haircut | first-haircut-001 | Built, in checks |
 | Baby Welcome Party | /occasions/baby/baby-welcome-party | kantha-baby-001 | Live |
 | First Birthday | /occasions/baby/first-birthday | birthday | Live |
@@ -169,8 +169,8 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Christening | /occasions/baby/christening | religions-international | Live |
 | First Communion | /occasions/baby/first-holy-communion | religions-international | Live |
 | Confirmation | /occasions/baby/confirmation | religions-international | Live |
-| Family Reunion | /occasions/baby/family-reunion | - | To do |
-| Family Get-together | /occasions/baby/family-get-together | - | To do |
+| Family Reunion | /occasions/baby/family-reunion | family-reunion-001 | Built, in checks |
+| Family Get-together | /occasions/baby/family-get-together | family-get-together-001 | Built, in checks |
 | Grandparents’ Day | /occasions/baby/grandparents-day | education | Live |
 | Parents’ Day | /occasions/baby/parents-day | education | Live |
 
@@ -188,36 +188,36 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Parent-Teacher Meeting | /occasions/education/parent-teacher-meeting | parent-teacher-meeting-001 | Live |
 | Parents’ Day | /occasions/education/parents-day | parents-day-001 | Live |
 | Grandparents’ Day | /occasions/education/grandparents-day | grandparents-day-001 | Live |
-| Children’s Day | /occasions/education/childrens-day | childrens-day-001 | Built, in checks |
-| Teachers’ Day | /occasions/education/teachers-day | teachers-day-001 | Built, in checks |
-| School Farewell | /occasions/education/school-farewell | school-farewell-001 | Built, in checks |
-| Freshers’ Party | /occasions/education/freshers-party | freshers-party-001 | Built, in checks |
-| School Picnic | /occasions/education/school-picnic | school-picnic-001 | Built, in checks |
+| Children’s Day | /occasions/education/childrens-day | childrens-day-001 | Live |
+| Teachers’ Day | /occasions/education/teachers-day | teachers-day-001 | Live |
+| School Farewell | /occasions/education/school-farewell | school-farewell-001 | Live |
+| Freshers’ Party | /occasions/education/freshers-party | freshers-party-001 | Live |
+| School Picnic | /occasions/education/school-picnic | school-picnic-001 | Live |
 | Educational Excursion | /occasions/education/educational-excursion | educational-excursion-001 | Live |
 | Science Exhibition | /occasions/education/science-exhibition | science-exhibition-001 | Live |
 | Art & Craft Exhibition | /occasions/education/art-craft-exhibition | art-craft-exhibition-001 | Live |
 | Book Fair | /occasions/education/book-fair | book-fair-001 | Live |
 | Talent Show | /occasions/education/talent-show | talent-show-001 | Live |
-| Dance Recital | /occasions/education/dance-recital | dance-recital-001 | Built, in checks |
-| Music Recital | /occasions/education/music-recital | music-recital-001 | Built, in checks |
-| Fancy Dress Competition | /occasions/education/fancy-dress | fancy-dress-001 | Built, in checks |
-| Colour Day | /occasions/education/colour-day | colour-day-001 | Built, in checks |
-| Fruit & Vegetable Day | /occasions/education/fruit-vegetable-day | fruit-vegetable-day-001 | Built, in checks |
+| Dance Recital | /occasions/education/dance-recital | dance-recital-001 | Live |
+| Music Recital | /occasions/education/music-recital | music-recital-001 | Live |
+| Fancy Dress Competition | /occasions/education/fancy-dress | fancy-dress-001 | Live |
+| Colour Day | /occasions/education/colour-day | colour-day-001 | Live |
+| Fruit & Vegetable Day | /occasions/education/fruit-vegetable-day | fruit-vegetable-day-001 | Live |
 | Little Chef Day | /occasions/education/little-chef-day | little-chef-day-001 | Live |
 | Storytelling Day | /occasions/education/storytelling-day | storytelling-day-001 | Live |
 | Reading Day | /occasions/education/reading-day | reading-day-001 | Live |
 | Environment Day | /occasions/education/environment-day | environment-day-001 | Live |
 | Annual Sports Meet | /occasions/education/annual-sports-meet | annual-sports-meet-001 | Live |
-| Prize Distribution | /occasions/education/prize-distribution | prize-distribution-001 | Built, in checks |
-| Cultural Fest | /occasions/education/cultural-fest | cultural-fest-001 | Built, in checks |
-| School Foundation Day | /occasions/education/school-foundation-day | school-foundation-day-001 | Built, in checks |
-| Summer Camp | /occasions/education/summer-camp | summer-camp-001 | Built, in checks |
-| Winter Camp | /occasions/education/winter-camp | winter-camp-001 | Built, in checks |
+| Prize Distribution | /occasions/education/prize-distribution | prize-distribution-001 | Live |
+| Cultural Fest | /occasions/education/cultural-fest | cultural-fest-001 | Live |
+| School Foundation Day | /occasions/education/school-foundation-day | school-foundation-day-001 | Live |
+| Summer Camp | /occasions/education/summer-camp | summer-camp-001 | Live |
+| Winter Camp | /occasions/education/winter-camp | winter-camp-001 | Live |
 | Workshop & Seminar | /occasions/education/education-workshop | education-workshop-001 | Built, in checks |
 | Alumni Reunion | /occasions/education/alumni-reunion | alumni-reunion-001 | Built, in checks |
 | College Fest | /occasions/education/college-fest | college-fest-001 | Built, in checks |
 | College Farewell | /occasions/education/college-farewell | college-farewell-001 | Built, in checks |
-| College Freshers’ Party | /occasions/education/college-freshers | - | To do |
+| College Freshers’ Party | /occasions/education/college-freshers | college-freshers-001 | Built, in checks |
 
 ## housewarming
 
