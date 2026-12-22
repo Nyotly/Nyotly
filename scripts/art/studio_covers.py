@@ -381,4 +381,11 @@ body += nest("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' v
 for i in range(7):
     body += f"<ellipse cx='{502 - i * 1.2:.1f}' cy='{150 + i * 26}' rx='3.4' ry='7' fill='#DDF1FF' opacity='.9'/>"
 open(os.path.join(out, 'tulsi-puja.svg'), 'w').write(wrap(defs, body))
+# Gathri: the knotted bandhani bundle on the indigo dhurrie (no card, no name)
+P = 'gathri-birthday-001/assets/'
+defs = ''
+body = ''
+for L_ in ['base.svg', 'flap-top.svg', 'flap-right.svg', 'flap-bottom.svg', 'flap-left.svg', 'knot.svg']:
+    body += nest(read(P + L_), 0, -100, 800, 1200)
+open(os.path.join(out, 'gathri-birthday.svg'), 'w').write(wrap(defs, body))
 print('ok')

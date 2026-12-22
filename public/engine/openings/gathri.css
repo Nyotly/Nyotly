@@ -1,0 +1,73 @@
+/* NYOTLY Invitation Engine — "Gathri" opening (openings/gathri.js): a bandhani gift bundle untied, seen from above.
+   Every layer is a full-stage picture (400 x 600 units, 1 unit = .25cqw) drawn in its final place: folded, the bundle is
+   the square x 100..300, y 200..400; each corner turns open about its own edge of the square (top 33.333%, right 75%,
+   bottom 66.667%, left 25%); the card is x 112..288, y 236..344; the knot sits on (200, 300) = 50% 50%.
+   Only transform and opacity move. */
+.env.gt{--gt-ink:#2A1A20;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 40%,#2F3E73,#121A38);transition:opacity .5s ease}
+.env.gt>.gt-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0 clamp(6px,1.6vh,14px);padding:8px 24px 9px;z-index:1;
+  background:#FFF7EA;border-radius:8px;box-shadow:0 0 0 2px #F6C21C,0 0 0 5px #C8102E,0 10px 18px -12px rgba(0,0,0,.6);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.gt-hi{font-family:"Sarpanch","Tiro Devanagari Hindi",sans-serif;font-weight:700;font-size:clamp(1rem,4.2vw,1.3rem);line-height:1.2;color:#A10D26}
+.gt-kick{font:700 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--gt-ink)}
+
+.env.gt>.gt-stage{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:16px;width:min(90vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;
+  box-shadow:0 26px 44px -26px rgba(0,0,0,.7);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.gt-stage>*{position:absolute;display:block}
+.gt-l{inset:0;width:100%;height:100%;pointer-events:none}
+.gt-flap{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gt-f-top{transform-origin:50% 33.333%}.gt-f-right{transform-origin:75% 50%}.gt-f-bottom{transform-origin:50% 66.667%}.gt-f-left{transform-origin:25% 50%}
+.gt-knot{transform-origin:50% 50%}
+
+/* the card inside: the name and the date go on in code */
+.gt-card{left:28%;width:44%;top:39.333%;height:18%;box-sizing:border-box;padding:1.6cqw 3cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;text-align:center;pointer-events:none;opacity:0}
+.gt-chi{font-family:"Sarpanch","Tiro Devanagari Hindi",sans-serif;font-weight:700;font-size:4cqw;line-height:1.15;color:#A10D26}
+.gt-ckick{font:700 2.2cqw/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:#2F3E73}
+.gt-name{font:400 calc(9cqw * var(--k,1))/1.05 var(--display,system-ui,sans-serif);color:#C8102E;white-space:nowrap}
+.gt-when{font:600 2.6cqw/1.2 var(--ui-font,system-ui,sans-serif);color:var(--gt-ink)}
+.gt-when:empty{display:none}
+
+/* confetti from the middle of the bundle */
+.gt-conf{inset:0;pointer-events:none}
+.gt-conf i{position:absolute;left:50%;top:50%;width:2.6cqw;height:1.4cqw;margin:-.7cqw 0 0 -1.3cqw;border-radius:.3cqw;background:var(--c);opacity:0}
+
+.gt-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;border-radius:16px}
+.gt-tap:focus-visible{outline:2px solid #F6C21C;outline-offset:4px}
+
+.gt-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,247,234,.95);
+  font-family:var(--display,system-ui,sans-serif);font-size:1.1rem;color:#121A38;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.gt-pulse{width:8px;height:8px;border-radius:50%;background:#C8102E;animation:gtPulse 2.4s ease-out infinite}
+@keyframes gtPulse{0%{box-shadow:0 0 0 0 rgba(200,16,46,.6)}70%,100%{box-shadow:0 0 0 12px rgba(200,16,46,0)}}
+.gt-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
+.gt-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(255,247,234,.93);color:var(--gt-ink);border:1px solid rgba(42,26,32,.3)}
+.gt-ctrl:focus-visible{outline:2px solid #F6C21C;outline-offset:2px}
+
+/* stages */
+.env.gt[class*="s-"]{cursor:default}
+.env.gt[class*="s-"] :is(.gt-prompt,.gt-ctrls){opacity:0}
+.env.gt.s-untie .gt-knot{opacity:0;transform:scale(.3) rotate(120deg);transition:opacity .45s ease .1s,transform .55s cubic-bezier(.5,0,.6,1)}
+.env.gt.s-untie .gt-f-top{animation:gtOpenX .75s var(--d) cubic-bezier(.4,0,.3,1) both}
+.env.gt.s-untie .gt-f-bottom{animation:gtOpenXb .75s var(--d) cubic-bezier(.4,0,.3,1) both}
+.env.gt.s-untie .gt-f-right{animation:gtOpenY .75s var(--d) cubic-bezier(.4,0,.3,1) both}
+.env.gt.s-untie .gt-f-left{animation:gtOpenYl .75s var(--d) cubic-bezier(.4,0,.3,1) both}
+@keyframes gtOpenX{from{transform:perspective(900px) rotateX(0)}to{transform:perspective(900px) rotateX(-180deg)}}
+@keyframes gtOpenXb{from{transform:perspective(900px) rotateX(0)}to{transform:perspective(900px) rotateX(180deg)}}
+@keyframes gtOpenY{from{transform:perspective(900px) rotateY(0)}to{transform:perspective(900px) rotateY(-180deg)}}
+@keyframes gtOpenYl{from{transform:perspective(900px) rotateY(0)}to{transform:perspective(900px) rotateY(180deg)}}
+.env.gt.s-card .gt-card{opacity:1;animation:gtPop .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes gtPop{from{transform:scale(.85)}to{transform:none}}
+.env.gt.s-card .gt-conf i{animation:gtConf 1.4s var(--dl) cubic-bezier(.2,.7,.4,1) both}
+@keyframes gtConf{0%{opacity:1;transform:translate(0,0) rotate(0)}80%{opacity:1}100%{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--r))}}
+.env.gt.s-lift>.gt-stage{transform:translateY(-4%) scale(1.05);opacity:0}
+.env.gt.s-lift>.gt-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: shown open, with the name */
+.env.gt.s-set :is(.gt-knot,.gt-flap){opacity:0}
+.env.gt.s-set .gt-card{opacity:1}
+.env.gt.s-fade{opacity:0;transition:opacity .5s ease}
+.env.gt.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .gt-pulse{animation:none}
+  .env.gt :is(.gt-stage,.gt-plaque,.gt-l,.gt-card,.gt-conf i){transition:none!important;animation:none!important}
+}

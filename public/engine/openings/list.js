@@ -34,5 +34,6 @@ export const OPENINGS = {
   tasveer: ['/engine/openings/tasveer.js', 'mountTasveer'],
   dehleez: ['/engine/openings/dehleez.js', 'mountDehleez'],
   bulbule: ['/engine/openings/bulbule.js', 'mountBulbule'],
-  tulsi: ['/engine/openings/tulsi.js', 'mountTulsi']
+  tulsi: ['/engine/openings/tulsi.js', 'mountTulsi'],
+  gathri: ['/engine/openings/gathri.js', 'mountGathri']
 };
