@@ -8,7 +8,8 @@ import { weddingSchema } from '../../library/wedding.js';
 // strings on the cover, garlands that swing in above the parts, a save-the-date sealed with a paper band that the guest
 // tears open, a painted still life for each function, a dress code drawn as a rack of outfits that take each function's
 // colours, and the RSVP reply sealed into a little red envelope once it is sent.
-// Artwork: original, painted by scripts/art/mohar_paint.py (envelope, seal, thread, card, mandap, functions, garland).
+// Artwork: original, painted by scripts/art/mohar_paint.py (envelope, thread, card, mandap, functions, garland); the wax seal,
+// paper fibres, bead strings and petals by scripts/art/mohar_real.py (the seal from Amit's own Heirloom master set, recoloured).
 
 const A = '/engine/templates/mohar-wedding-001/assets/';
 const G = { cls: 'mh-garland', src: A + 'garland-800.webp', srcset: `${A}garland-800.webp 800w, ${A}garland.webp 1200w`, sizes: '(min-width: 700px) 640px, 100vw' };
@@ -39,7 +40,7 @@ export const config = {
   opening: {
     type: 'mohar',
     back: A + 'env-back.svg', card: A + 'card.webp', pocket: A + 'env-pocket.webp', flap: A + 'env-flap.webp', flapIn: A + 'env-flapin.webp',
-    thread: A + 'thread.svg', sealL: A + 'seal-l.svg', sealR: A + 'seal-r.svg',
+    thread: A + 'thread.svg', sealL: A + 'seal-l.webp', sealR: A + 'seal-r.webp',
     note: 'for you, with love', kicker: 'A letter for you', kickerHi: '॥ शुभ विवाह ॥', cardKick: 'The wedding of', joiner: 'weds',
     prompt: 'Tap the seal to open',
     label: 'Invitation: a letter sealed with wax'
@@ -49,7 +50,7 @@ export const config = {
   sectionOrder: ['cover', 'invite', 'countdown', 'couple', 'story', 'family', 'events', 'venue', 'stay', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Counting down to', couple: 'The couple', story: 'Our story', family: 'With blessings', events: 'The celebrations', venue: 'Where', stay: 'For our guests', gallery: 'Moments to treasure', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'Kindly reply' },
   assets: {
-    seal: A + 'seal.svg', band: A + 'band.svg', edge: A + 'edge.svg',
+    seal: A + 'seal.webp', band: A + 'band.svg', edge: A + 'edge.svg',
     hero: { alt: 'A watercolour mandap under strings of marigolds', w: 1000, h: 1150 },
     'ev-haldi': { alt: 'A brass urli of turmeric with marigolds', w: 800, h: 600 },
     'ev-mehendi': { alt: 'Henna cones, a bowl of henna and bangles', w: 800, h: 600 },

@@ -333,7 +333,7 @@ def edge():
 if __name__ == '__main__':
     which = sys.argv[1:] or ['vector', 'hero', 'events', 'garland']
     if 'vector' in which:
-        save('env-back.svg', env_back()); save('thread.svg', thread()); seal_halves(); save('band.svg', band()); save('edge.svg', edge())
+        save('env-back.svg', env_back()); save('thread.svg', thread()); save('band.svg', band())   # the seal halves come from mohar_real.py; save('edge.svg', edge())
         # the paper layers are painted with filters, which phones (iPhone Safari above all) paint very slowly, so they ship
         # as ready-made pictures: 600 x 900 for the envelope, 800 x 1200 for the card that carries the names
         for name, art, scale, q in (('env-pocket', env_pocket(), 1.5, 70), ('env-flap', env_flap(), 1.5, 72), ('env-flapin', env_flap(True), 1.5, 70), ('card', card(), 2, 74)):
