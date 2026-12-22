@@ -134,6 +134,21 @@ const RACK = `<svg class="mh-rack-art" viewBox="0 0 400 250" aria-hidden="true">
  <path d="M314 74 V214" stroke="var(--c3)" stroke-width="2"/></g>
 </svg>`;
 
+const BEADS = '/engine/templates/mohar-wedding-001/assets/beads';
+const PETALS = ['/engine/templates/mohar-wedding-001/assets/petal-1.webp', '/engine/templates/mohar-wedding-001/assets/petal-2.webp', '/engine/templates/mohar-wedding-001/assets/petal-3.webp', '/engine/templates/mohar-wedding-001/assets/petal-4.webp'];
+
+// a few rose petals drift down over the page (not in a still picture, not with reduced motion; eight at most)
+function petals(root, content, still) {
+  if (still || reduce() || document.querySelector('.mh-petals')) return;
+  const layer = h('div', { class: 'mh-petals', 'aria-hidden': 'true' });
+  for (let i = 0; i < 8; i++) {
+    const el = h('i'); const r = (k) => ((Math.sin((i + 1) * 12.9898 * k) * 43758.5453) % 1 + 1) % 1;
+    el.style.cssText = `--x:${Math.round(r(1) * 96)}%;--s:${Math.round(16 + r(2) * 14)}px;--t:${(11 + r(3) * 9).toFixed(1)}s;--d:${(-r(4) * 18).toFixed(1)}s;--w:${Math.round((r(5) - .5) * 120)}px;--p:url(${PETALS[i % 4]})`;
+    layer.append(el);
+  }
+  document.body.append(layer);
+}
+
 function parseDate(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)) : null; }
 
 function saveTheDate(root, content, still) {
@@ -145,12 +160,15 @@ function saveTheDate(root, content, still) {
     h('span', { class: 'mh-band mh-b1', 'aria-hidden': 'true' }, h('span', { text: 'Save' })), h('span', { class: 'mh-band mh-b2', 'aria-hidden': 'true' }, h('span', { text: 'the date' })));
   const hint = h('p', { class: 'mh-hint', text: 'Tap to tear it open' });
   const box = h('div', { class: 'mh-std' }, h('p', { class: 'mh-std-k', text: 'Mark your calendar' }), tear, hint);
+  const beadSrc = BEADS;
+  const beads = h('div', { class: 'mh-beads', 'aria-hidden': 'true' }, ...[0, 1].map(() => h('img', { src: beadSrc + '-800.webp', srcset: `${beadSrc}-800.webp 800w, ${beadSrc}.webp 1600w`, sizes: '(min-width: 640px) 820px, 130vw', alt: '', width: '1600', height: '260', loading: 'lazy', decoding: 'async' })));
   const open = () => { if (box.classList.contains('torn')) return; box.classList.add('torn'); hint.textContent = `${wd}, ${day} ${mon} ${yr}`; document.dispatchEvent(new CustomEvent('nyotly:ev', { detail: { k: 'save-date' } })); };
   tear.addEventListener('click', open);
   let x0 = null; tear.addEventListener('pointerdown', e => { x0 = e.clientX; }); tear.addEventListener('pointermove', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 24) { open(); x0 = null; } });
   if (still) box.classList.add('torn');
   const head = host.querySelector('.sec-head');
   head ? head.after(box) : host.prepend(box);
+  box.after(beads);
 }
 
 function dressCode(root, content, still) {
@@ -187,5 +205,5 @@ function sealedReply(root) {
 export function enhance(root, { config, content, still } = {}) {
   if (!root || !content) return;
   loadCss(CSS);
-  for (const part of [saveTheDate, dressCode, sealedReply]) { try { part(root, content, still); } catch { /* a touch that cannot run leaves the page as it is */ } }
+  for (const part of [saveTheDate, dressCode, sealedReply, petals]) { try { part(root, content, still); } catch { /* a touch that cannot run leaves the page as it is */ } }
 }
