@@ -381,4 +381,14 @@ body += nest("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' v
 for i in range(7):
     body += f"<ellipse cx='{502 - i * 1.2:.1f}' cy='{150 + i * 26}' rx='3.4' ry='7' fill='#DDF1FF' opacity='.9'/>"
 open(os.path.join(out, 'tulsi-puja.svg'), 'w').write(wrap(defs, body))
+# Dabba: the box of mithai with its lid pushed up and away, the sweets and a card with a lotus showing
+P = 'dabba-birthday-001/assets/'
+defs = ''
+lotus = ''.join(f"<ellipse cx='200' cy='296' rx='6.5' ry='15.6' fill='{c}' transform='rotate({a_} 200 309)'/>" for a_, c in [(-50, '#F25C97'), (50, '#F25C97'), (-25, '#D6246E'), (25, '#D6246E'), (0, '#D6246E')])
+lotus += "<path d='M179 312 q21 10 42 0' stroke='#B8862B' stroke-width='2' fill='none' stroke-linecap='round'/>"
+body = nest(read(P + 'tray.svg'), 0, -120, 800, 1200)
+body += f"<svg x='0' y='-120' width='800' height='1200' viewBox='0 0 400 600'>{lotus}</svg>"
+for L_ in ['taken-laddoo.svg', 'taken-katli.svg']: body += nest(read(P + L_), 0, -120, 800, 1200)
+body += f"<g transform='translate(150 -770) rotate(-9 400 1000)'>" + nest(read(P + 'lid.svg'), 0, -120, 800, 1200) + "</g>"
+open(os.path.join(out, 'dabba-birthday.svg'), 'w').write(wrap(defs, body))
 print('ok')

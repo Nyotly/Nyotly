@@ -1,0 +1,80 @@
+/* NYOTLY Invitation Engine — "Dabba" opening (openings/dabba.js): a box of mithai opened on a birthday, seen from above.
+   Every layer is a full-stage picture (400 x 600 units, 1 unit = .25cqw) drawn in its final place: the lid label is
+   x 120..280, y 170..290; the card in the tray is x 110..290, y 252..368; the laddoo that is taken out is centred on
+   (200, 148) = 50% 24.67%, the katli on (257.5, 408) = 64.38% 68%. Only transform and opacity move. */
+.env.db{--db-ink:#3B1424;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 40%,#135855,#062625);transition:opacity .5s ease}
+.env.db>.db-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0 clamp(6px,1.6vh,14px);padding:8px 24px 9px;z-index:1;
+  background:#FFF6E4;border-radius:999px;box-shadow:0 0 0 2px #E9B949,0 0 0 5px #D6246E,0 10px 18px -12px rgba(0,0,0,.6);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.db-hi{font-family:"Amita","Tiro Devanagari Hindi",serif;font-weight:700;font-size:clamp(1rem,4.2vw,1.3rem);line-height:1.2;color:#B0185A}
+.db-kick{font:700 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--db-ink)}
+
+.env.db>.db-stage{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:16px;width:min(90vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;
+  box-shadow:0 26px 44px -26px rgba(0,0,0,.7);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.db-stage>*{position:absolute;display:block}
+.db-l{inset:0;width:100%;height:100%;pointer-events:none}
+.db-ta{transform-origin:50% 24.67%}
+.db-tb{transform-origin:64.38% 68%}
+
+/* the card in the tray: the name and the date go on in code */
+.db-card{left:27.5%;width:45%;top:42%;height:19.333%;box-sizing:border-box;padding:2cqw 3cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8cqw;text-align:center;pointer-events:none}
+.db-ckick{font:700 2.2cqw/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:#85590C}
+.db-name{font:italic 600 calc(8.4cqw * var(--k,1))/1.05 var(--display,Georgia,serif);color:#B0185A;white-space:nowrap}
+.db-when{font:600 2.7cqw/1.2 var(--ui-font,system-ui,sans-serif);color:var(--db-ink)}
+.db-when:empty{display:none}
+
+/* the lid with its label and the string; it lifts away as one piece */
+.db-lid{inset:0;transform-origin:50% 0;pointer-events:none}
+.db-lid>.db-l{position:absolute}
+.db-string{transform-origin:71.25% 66.667%}
+.db-label{position:absolute;left:30%;width:40%;top:28.333%;height:20%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqw;text-align:center}
+.db-lhi{font-family:"Amita","Tiro Devanagari Hindi",serif;font-weight:700;font-size:9.6cqw;line-height:1.1;color:#B0185A}
+.db-lkick{font:700 2.2cqw/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.18em;text-transform:uppercase;color:#7A4A0A}
+
+/* glints on the silver leaf */
+.db-glints{inset:0;pointer-events:none}
+.db-glints i{position:absolute;left:var(--x);top:var(--y);width:4.2cqw;height:4.2cqw;margin:-2.1cqw 0 0 -2.1cqw;opacity:0;
+  background:radial-gradient(circle,#fff 0 12%,transparent 13%),linear-gradient(#fff,#fff) 50% 50%/8% 100% no-repeat,linear-gradient(#fff,#fff) 50% 50%/100% 8% no-repeat;border-radius:50%}
+
+/* the caption */
+.db-cap{left:50%;top:4.6%;transform:translateX(-50%);margin:0;padding:1.4cqw 4.4cqw;border-radius:999px;background:#FFF6E4;box-shadow:0 0 0 .5cqw #D6246E;
+  display:flex;align-items:baseline;gap:2cqw;white-space:nowrap;opacity:0;pointer-events:none;font:600 3.4cqw/1.25 var(--ui-font,system-ui,sans-serif);color:var(--db-ink)}
+.db-cap [lang="hi"]{font-family:"Amita","Tiro Devanagari Hindi",serif;font-weight:700;font-size:4.2cqw;color:#B0185A}
+
+.db-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;border-radius:16px}
+.db-tap:focus-visible{outline:2px solid #E9B949;outline-offset:4px}
+
+.db-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,246,228,.95);
+  font-family:var(--display,Georgia,serif);font-size:1.1rem;color:#6E0F3A;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.db-pulse{width:8px;height:8px;border-radius:50%;background:#D6246E;animation:dbPulse 2.4s ease-out infinite}
+@keyframes dbPulse{0%{box-shadow:0 0 0 0 rgba(214,36,110,.55)}70%,100%{box-shadow:0 0 0 12px rgba(214,36,110,0)}}
+.db-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
+.db-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(255,246,228,.93);color:var(--db-ink);border:1px solid rgba(59,20,36,.3)}
+.db-ctrl:focus-visible{outline:2px solid #E9B949;outline-offset:2px}
+
+/* stages */
+.env.db[class*="s-"]{cursor:default}
+.env.db[class*="s-"] :is(.db-prompt,.db-ctrls){opacity:0}
+.env.db.s-untie .db-string{transform:translate(6%,9%) rotate(9deg);opacity:0;transition:transform .7s cubic-bezier(.5,0,.6,1),opacity .45s ease .25s}
+.env.db.s-open .db-lid{transform:translateY(-104%) rotate(-7deg);transition:transform 1.15s cubic-bezier(.55,0,.25,1)}
+.env.db.s-shine .db-glints i{animation:dbGlint .9s var(--dl) ease-in-out both}
+@keyframes dbGlint{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.env.db.s-take .db-cap{opacity:1;transition:opacity .5s ease}
+.env.db.s-take .db-ta{animation:dbTakeA 1.6s .2s cubic-bezier(.4,0,.3,1) both}
+.env.db.s-take .db-tb{animation:dbTakeB 1.6s .9s cubic-bezier(.4,0,.3,1) both}
+@keyframes dbTakeA{0%{transform:none}35%{transform:translate(0,-2%) scale(1.22)}100%{transform:translate(-30%,-34%) scale(1.5) rotate(-20deg);opacity:0}}
+@keyframes dbTakeB{0%{transform:none}35%{transform:translate(0,-2%) scale(1.2) rotate(8deg)}100%{transform:translate(32%,40%) scale(1.5) rotate(40deg);opacity:0}}
+.env.db.s-lift>.db-stage{transform:translateY(-4%) scale(1.05);opacity:0}
+.env.db.s-lift>.db-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: shown open, with the name and the caption */
+.env.db.s-set :is(.db-lid,.db-string){opacity:0}
+.env.db.s-set .db-cap{opacity:1}
+.env.db.s-fade{opacity:0;transition:opacity .5s ease}
+.env.db.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .db-pulse{animation:none}
+  .env.db :is(.db-stage,.db-plaque,.db-l,.db-lid,.db-cap,.db-glints i){transition:none!important;animation:none!important}
+}
