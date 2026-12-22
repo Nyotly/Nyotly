@@ -381,4 +381,12 @@ body += nest("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' v
 for i in range(7):
     body += f"<ellipse cx='{502 - i * 1.2:.1f}' cy='{150 + i * 26}' rx='3.4' ry='7' fill='#DDF1FF' opacity='.9'/>"
 open(os.path.join(out, 'tulsi-puja.svg'), 'w').write(wrap(defs, body))
+# Pasand: the first-rice thali on the mint mat, the ring of light on the book (no plaque, no name)
+P = 'pasand-baby-001/assets/'
+defs = '<radialGradient id="psh" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#FFE29A" stop-opacity=".85"/><stop offset=".85" stop-color="#FFE29A" stop-opacity=".3"/><stop offset="1" stop-color="#FFE29A" stop-opacity="0"/></radialGradient>'
+body = nest(read(P + 'base.svg'), -40, -96, 880, 1320)
+body += '<circle cx="400" cy="265" r="92" fill="url(#psh)"/><circle cx="400" cy="265" r="62" fill="none" stroke="#F27B6B" stroke-width="5"/>'
+for L_ in ['book.svg', 'pen.svg', 'coins.svg', 'bangle.svg', 'soil.svg', 'damru.svg']:
+    body += nest(read(P + L_), -40, -96, 880, 1320)
+open(os.path.join(out, 'pasand-baby.svg'), 'w').write(wrap(defs, body))
 print('ok')

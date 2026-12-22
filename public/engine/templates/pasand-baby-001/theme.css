@@ -1,0 +1,115 @@
+/* Pasand (pasand-baby-001): a baby's first rice and first pick. Cream pages on a mint woven mat with coral, butter
+   yellow and silver, the six little things from the thali between the parts, cards edged like the coral-stitched plaque,
+   the thali on the cover, a silver katori for the RSVP. Type: Grandstander (titles, the name) · Varela Round (text);
+   Devanagari in Amiko. */
+[data-theme="pasand-baby-001"]{
+  --milk:#FFF9EE; --oxide:#B83E2E; --oxide-d:#8A2A1E; --ochre:#FFE29A; --brass:#9A5A10; --leaf:#2F6B5A; --ink:#2E2A3A; --ink-soft:#544E62;
+  --pink:#F27B6B; --peacock:#2F6B5A; --mint:#CFEBDD;
+  --display:"Grandstander","Amiko",system-ui,sans-serif; --serif:var(--display); --ui-font:"Varela Round","Amiko",system-ui,sans-serif; --body-font:var(--ui-font);
+  --hand:var(--display);
+  --page-bg:var(--milk); --card-bg:#FFFDF8; --gold:var(--brass);
+}
+body[data-theme="pasand-baby-001"]{background:var(--milk)}
+[data-theme="pasand-baby-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1rem;line-height:1.65;
+  background:radial-gradient(90% 26% at 50% 0,rgba(159,208,184,.3),transparent 72%),radial-gradient(60% 22% at 100% 60%,rgba(242,123,107,.08),transparent 70%),var(--milk)}
+[data-theme="pasand-baby-001"] .demo-badge{background:var(--oxide-d);color:var(--milk);font-family:var(--ui-font);font-weight:700}
+[data-theme="pasand-baby-001"] .inv a:not([class]){color:var(--oxide)}
+[data-theme="pasand-baby-001"] :is(.cover-arch,.orn){display:none}
+[data-theme="pasand-baby-001"] [lang="hi"]{font-family:"Amiko",var(--display)}
+
+/* ── the six little things from the thali above each part ── */
+[data-theme="pasand-baby-001"] .sec{max-width:640px;margin:0 auto;position:relative}
+[data-theme="pasand-baby-001"] .sec:not(.sec-cover){padding-top:clamp(56px,11vw,82px)}
+[data-theme="pasand-baby-001"] .sec:not(.sec-cover)::before{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(210px,56vw);height:30px;background:url(/engine/templates/pasand-baby-001/assets/band.svg) center/contain no-repeat}
+[data-theme="pasand-baby-001"] .eyebrow{margin:0 0 8px;font-family:var(--ui-font);font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--peacock)}
+[data-theme="pasand-baby-001"] .sec-title{font-family:var(--display);font-weight:600;font-size:clamp(2rem,8.4vw,2.9rem);line-height:1.12;color:var(--ink);text-wrap:balance}
+[data-theme="pasand-baby-001"] h3{font-family:var(--display);font-weight:600;color:var(--ink)}
+[data-theme="pasand-baby-001"] .sec-head::after{content:"";display:block;width:84px;height:10px;margin:14px auto 0;
+  background:radial-gradient(circle,var(--pink) 0 2.4px,transparent 2.8px) 0 50%/14px 10px repeat-x}
+
+/* ── the cover: the thali with everything on it, the name in coral ── */
+[data-theme="pasand-baby-001"] .sec-cover{background:none;position:relative}
+[data-theme="pasand-baby-001"] .sec-cover .cover-inner{max-width:520px;padding-left:clamp(18px,6vw,36px);padding-right:clamp(18px,6vw,36px)}
+[data-theme="pasand-baby-001"] .cover-content{gap:6px}
+[data-theme="pasand-baby-001"] .cover-content::before{content:"";order:-1;display:block;width:min(46vw,190px);aspect-ratio:1;margin:30px auto 12px;background:url(/engine/templates/pasand-baby-001/assets/emblem.svg) center/contain no-repeat;filter:drop-shadow(0 12px 12px rgba(36,69,58,.2))}
+[data-theme="pasand-baby-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.78rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--peacock)}
+[data-theme="pasand-baby-001"] .cover-names{font-family:var(--display);font-style:normal;font-weight:700;font-size:clamp(3.2rem,15vw,5.2rem);line-height:1.04;color:var(--oxide);text-wrap:balance;text-align:center;overflow-wrap:normal}
+[data-theme="pasand-baby-001"] .cover-sub{margin:4px 0 0;font-family:var(--display);font-style:normal;font-size:clamp(1.25rem,5.2vw,1.55rem);color:var(--brass)}
+[data-theme="pasand-baby-001"] .cover-msg{margin:12px auto 4px;max-width:30ch;font-size:1.02rem;line-height:1.6;color:var(--ink-soft)}
+[data-theme="pasand-baby-001"] .cover-date{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(1.35rem,5.8vw,1.75rem);line-height:1.2;color:var(--ink)}
+[data-theme="pasand-baby-001"] :is(.cover-time,.cover-city){font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+[data-theme="pasand-baby-001"] .sec-cover .cal-links{color:var(--oxide)}
+[data-theme="pasand-baby-001"] .sec-cover .cal-links :is(a,button){color:inherit}
+[data-theme="pasand-baby-001"] .scroll-cue{color:var(--oxide)}
+
+/* ── the invitation: the cream plaque with its coral stitching on the mint mat ── */
+[data-theme="pasand-baby-001"] .invite-card{max-width:440px;margin-left:auto;margin-right:auto;padding:clamp(40px,9vw,54px) clamp(22px,6vw,36px) clamp(32px,7vw,44px);color:var(--ink);background:#FFF9EE;border-radius:16px;
+  box-shadow:inset 0 0 0 7px #FFF9EE,inset 0 0 0 8.5px var(--pink),0 0 0 10px var(--mint),0 0 0 13px var(--pink),0 26px 36px -20px rgba(36,69,58,.45)}
+[data-theme="pasand-baby-001"] .invite-blessing{font-family:"Amiko",var(--display);color:var(--oxide)}
+[data-theme="pasand-baby-001"] .invite-greeting{font-family:var(--ui-font);font-weight:600;font-size:1.05rem;color:var(--ink-soft)}
+[data-theme="pasand-baby-001"] .invite-hosts{font-weight:700;color:var(--ink)}
+[data-theme="pasand-baby-001"] .invite-names{font-family:var(--display);font-style:normal;font-weight:700;font-size:clamp(2.4rem,11vw,3.2rem);line-height:1.1;color:var(--oxide);text-align:center}
+[data-theme="pasand-baby-001"] .invite-msg{font-size:1rem;color:var(--ink-soft)}
+
+/* ── the countdown: four silver coins ── */
+[data-theme="pasand-baby-001"] .cd-grid{gap:clamp(8px,2.4vw,14px)}
+[data-theme="pasand-baby-001"] .cd-cell{position:relative;padding:18px 4px 12px;border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 38% 32%,#FFFFFF,#E3E6EB 58%,#C3C8D0);box-shadow:inset 0 0 0 4px #F7F8FA,inset 0 0 0 5px #AEB4BD,0 12px 18px -14px rgba(36,69,58,.8)}
+[data-theme="pasand-baby-001"] .cd-cell::before{content:"";position:absolute;left:50%;top:6px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--pink)}
+[data-theme="pasand-baby-001"] .cd-cell b{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums;font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.1;color:var(--oxide)}
+[data-theme="pasand-baby-001"] .cd-cell span{margin-top:4px;font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+[data-theme="pasand-baby-001"] .cd-done{font-family:var(--display);font-size:1.6rem;color:var(--oxide)}
+
+[data-theme="pasand-baby-001"] :is(.evs,.vn-card,.info-item){background:#FFFCF6;box-shadow:0 0 0 1.5px rgba(242,123,107,.55),0 16px 26px -20px rgba(36,69,58,.45);border-radius:12px}
+[data-theme="pasand-baby-001"] .evs{--tone:var(--oxide);--tone-ink:var(--ink);--tone-soft:rgba(184,62,46,.06);color:var(--ink);position:relative;overflow:hidden}
+[data-theme="pasand-baby-001"] .evs::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:radial-gradient(circle,var(--ochre) 0 1.8px,transparent 2.2px) 0 3px/14px 10px repeat-x,var(--pink)}
+[data-theme="pasand-baby-001"] .evs-body{padding:30px 20px 20px}
+[data-theme="pasand-baby-001"] .evs-when{color:var(--peacock);letter-spacing:.18em}
+[data-theme="pasand-baby-001"] .evs-name{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,7.4vw,2.2rem);color:var(--ink)}
+[data-theme="pasand-baby-001"] .evs-time{color:var(--oxide);font-weight:700}
+[data-theme="pasand-baby-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
+[data-theme="pasand-baby-001"] .evs-dress{background:rgba(255,226,154,.45);color:var(--ink)}
+[data-theme="pasand-baby-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--oxide)}
+[data-theme="pasand-baby-001"] .evs-list{gap:18px}
+
+[data-theme="pasand-baby-001"] .vn-map-box{border-radius:12px;box-shadow:0 0 0 1.5px rgba(242,123,107,.55)}
+[data-theme="pasand-baby-001"] .vn-label{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--peacock)}
+[data-theme="pasand-baby-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-weight:600;font-size:1.6rem;color:var(--ink)}
+[data-theme="pasand-baby-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
+[data-theme="pasand-baby-001"] .vn-tab{background:rgba(184,62,46,.08);color:var(--oxide)}
+[data-theme="pasand-baby-001"] .vn-tab[aria-selected="true"]{background:var(--oxide);color:var(--milk)}
+
+[data-theme="pasand-baby-001"] .info-intro{color:var(--ink-soft)}
+[data-theme="pasand-baby-001"] .info-item{padding:20px 12px 16px}
+[data-theme="pasand-baby-001"] .info-ico{color:var(--oxide);box-shadow:inset 0 0 0 2px rgba(242,123,107,.7)}
+[data-theme="pasand-baby-001"] .info-item b{font-family:var(--ui-font);font-weight:700;font-size:.98rem;color:var(--ink)}
+[data-theme="pasand-baby-001"] .info-item>span:not(.info-ico){font-size:.92rem;line-height:1.5;color:var(--ink-soft)}
+
+[data-theme="pasand-baby-001"] .btn{background:var(--oxide);color:var(--milk);font-family:var(--ui-font);font-weight:700;letter-spacing:.03em;box-shadow:0 4px 0 var(--oxide-d),0 12px 20px -14px rgba(90,30,20,.8)}
+[data-theme="pasand-baby-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
+
+/* ── RSVP: a silver katori of kheer ── */
+[data-theme="pasand-baby-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
+[data-theme="pasand-baby-001"] .rsvp-seal{width:138px;height:138px;border-radius:50%;background:radial-gradient(circle,#FFF2D8 0 56%,#F7F8FA 57% 62%,#C3C8D0 63% 70%,#E3E6EB 71%);
+  box-shadow:inset 0 0 0 3px #AEB4BD,0 16px 26px -14px rgba(36,69,58,.55)}
+[data-theme="pasand-baby-001"] .rsvp-seal span{font-family:var(--display);font-style:normal;font-weight:700;font-size:1.05rem;color:var(--oxide);background:none;padding:0}
+[data-theme="pasand-baby-001"] .rsvp-hint{font-family:var(--ui-font);font-weight:600;color:var(--ink-soft)}
+[data-theme="pasand-baby-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FFFCF6;border-radius:12px;box-shadow:0 0 0 1.5px rgba(242,123,107,.55),0 18px 30px -20px rgba(36,69,58,.45)}
+[data-theme="pasand-baby-001"] .rsvp-form :is(label,legend){color:var(--ink)}
+[data-theme="pasand-baby-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(46,42,58,.25)}
+[data-theme="pasand-baby-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--oxide);outline-offset:1px}
+[data-theme="pasand-baby-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(46,42,58,.18);color:var(--ink)}
+[data-theme="pasand-baby-001"] .opt input{accent-color:var(--oxide)}
+[data-theme="pasand-baby-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-style:normal;font-weight:700;font-size:1.9rem;color:var(--oxide)}
+[data-theme="pasand-baby-001"] .btn-text{color:var(--oxide)}
+
+/* ── the last part: the thali again ── */
+[data-theme="pasand-baby-001"] .closing-title::before{content:"";display:block;width:min(26vw,104px);aspect-ratio:1;margin:0 auto 16px;background:url(/engine/templates/pasand-baby-001/assets/emblem.svg) center/contain no-repeat}
+[data-theme="pasand-baby-001"] .closing-title{font-family:var(--display);font-style:normal;font-weight:700;font-size:clamp(2.1rem,9.6vw,3rem);line-height:1.12;color:var(--oxide);text-wrap:balance}
+[data-theme="pasand-baby-001"] .closing-msg{color:var(--ink-soft);max-width:32ch}
+[data-theme="pasand-baby-001"] .closing-sig{font-family:var(--display);font-style:italic;font-size:1.5rem;color:var(--ink)}
+[data-theme="pasand-baby-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
+[data-theme="pasand-baby-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
+
+body[data-theme="pasand-baby-001"] .music-ctl{background:var(--leaf);color:var(--milk);box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
+body[data-theme="pasand-baby-001"] .music-btn{color:var(--milk)}
+body[data-theme="pasand-baby-001"] .music-eq i{background:var(--ochre)}

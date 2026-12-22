@@ -1,0 +1,74 @@
+/* NYOTLY Invitation Engine — "Pasand" opening (openings/pasand.js): a baby's first-rice thali, seen from above. Every
+   layer is a full-stage picture (400 x 600 units, 1 unit = .25cqw) drawn in its final place: the thali is centred on
+   (200, 262); the six things sit round it (their pivots are set in code); the names plaque is x 70..330, y 450..560.
+   The ring of light is moved with translate in cqw. Only transform and opacity move. */
+.env.ps{--ps-ink:#2E2A3A;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 40%,#5E8E78,#24453A);transition:opacity .5s ease}
+.env.ps>.ps-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0 clamp(6px,1.6vh,14px);padding:8px 24px 9px;z-index:1;
+  background:#FFF9EE;border-radius:999px;box-shadow:0 0 0 2px #FFE29A,0 0 0 5px #F27B6B,0 10px 18px -12px rgba(0,0,0,.6);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.ps-hi{font-family:"Amiko","Tiro Devanagari Hindi",sans-serif;font-weight:700;font-size:clamp(1rem,4.2vw,1.25rem);line-height:1.25;color:#B83E2E}
+.ps-kick{font:700 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--ps-ink)}
+
+.env.ps>.ps-stage{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:16px;width:min(90vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;
+  box-shadow:0 26px 44px -26px rgba(0,0,0,.7);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.ps-stage>*{position:absolute;display:block}
+.ps-l{inset:0;width:100%;height:100%;pointer-events:none}
+.ps-it{transition:opacity .5s ease}
+
+/* the ring of light that goes round the thali */
+.ps-halo{left:0;top:0;width:22cqw;height:22cqw;margin:-11cqw 0 0 -11cqw;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(255,226,154,.85) 0 42%,rgba(255,226,154,.35) 60%,rgba(255,226,154,0) 72%);box-shadow:0 0 0 .6cqw rgba(242,123,107,.85);transition:transform .12s ease-out,opacity .2s ease}
+
+/* the plaque on the mat: the question before the tap, then the baby's name and the date */
+.ps-plq{left:17.5%;width:65%;top:75%;height:18.333%;box-sizing:border-box;padding:2.4cqw 4cqw;display:grid;place-items:center;text-align:center;pointer-events:none}
+.ps-pre,.ps-post{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:1.2cqw;transition:opacity .7s ease}
+.ps-post{opacity:0}
+.ps-phi{font-family:"Amiko","Tiro Devanagari Hindi",sans-serif;font-weight:700;font-size:6.2cqw;line-height:1.15;color:#B83E2E}
+.ps-pkick{font:700 2.4cqw/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--ps-ink)}
+.ps-name{font:700 calc(9cqw * var(--k,1))/1.05 var(--display,system-ui,sans-serif);color:#B83E2E;white-space:nowrap}
+.ps-when{font:600 2.8cqw/1.2 var(--ui-font,system-ui,sans-serif);color:var(--ps-ink)}
+.ps-when:empty{display:none}
+
+/* the caption that says what the pick means */
+.ps-cap{left:50%;top:4.4%;transform:translateX(-50%);margin:0;padding:1.6cqw 4.6cqw;border-radius:999px;background:#FFF9EE;box-shadow:0 0 0 .5cqw #F27B6B;
+  font:700 3.5cqw/1.25 var(--ui-font,system-ui,sans-serif);color:var(--ps-ink);white-space:nowrap;opacity:0;pointer-events:none}
+
+.ps-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;border-radius:16px}
+.ps-tap:focus-visible{outline:2px solid #FFE29A;outline-offset:4px}
+
+.ps-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,249,238,.95);
+  font-family:var(--display,system-ui,sans-serif);font-weight:600;font-size:1.05rem;color:#24453A;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.ps-pulse{width:8px;height:8px;border-radius:50%;background:#F27B6B;animation:psPulse 2.4s ease-out infinite}
+@keyframes psPulse{0%{box-shadow:0 0 0 0 rgba(242,123,107,.6)}70%,100%{box-shadow:0 0 0 12px rgba(242,123,107,0)}}
+.ps-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
+.ps-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(255,249,238,.93);color:var(--ps-ink);border:1px solid rgba(46,42,58,.3)}
+.ps-ctrl:focus-visible{outline:2px solid #FFE29A;outline-offset:2px}
+
+/* stages */
+.env.ps[class*="s-"]{cursor:default}
+.env.ps[class*="s-"] :is(.ps-prompt,.ps-ctrls){opacity:0}
+.env.ps.s-go .ps-halo{opacity:1;transition:opacity .2s ease}
+.env.ps.s-pick .ps-it:not(.ps-chosen){opacity:.35}
+.env.ps.s-pick .ps-chosen{animation:psLift .8s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes psLift{from{transform:none}to{transform:translateY(-1.5%) scale(1.55) rotate(-6deg)}}
+.env.ps.s-pick .ps-halo{animation:psRing 1.4s ease-in-out infinite}
+@keyframes psRing{0%,100%{opacity:1}50%{opacity:.45}}
+.env.ps.s-pick .ps-cap{opacity:1;transition:opacity .5s ease .3s}
+.env.ps.s-name .ps-pre{opacity:0}
+.env.ps.s-name .ps-post{opacity:1}
+.env.ps.s-lift>.ps-stage{transform:translateY(-4%) scale(1.05);opacity:0}
+.env.ps.s-lift>.ps-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: shown with the pick lifted, the caption and the name */
+.env.ps.s-set .ps-it:not(.ps-chosen){opacity:.35}
+.env.ps.s-set .ps-chosen{transform:translateY(-1.5%) scale(1.55) rotate(-6deg)}
+.env.ps.s-set :is(.ps-halo,.ps-cap,.ps-post){opacity:1}
+.env.ps.s-set .ps-pre{opacity:0}
+.env.ps.s-fade{opacity:0;transition:opacity .5s ease}
+.env.ps.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .ps-pulse{animation:none}
+  .env.ps :is(.ps-stage,.ps-plaque,.ps-l,.ps-pre,.ps-post,.ps-cap,.ps-halo){transition:none!important;animation:none!important}
+}
