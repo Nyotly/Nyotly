@@ -1,0 +1,22 @@
+@import url(/engine/kit.css);
+/* First Word: burgundy and stage grey, large editorial serif, sound-wave rules. */
+[data-theme="seminar-001"]{--bg:#ECE9E8;--card:#FFFFFF;--ink:#2B2527;--soft:#5A5053;--main:#7E1F38;--main-d:#4B0E20;--accent:#A9405A;--title:#2B2527;--name:#7E1F38;--r:2px;--tw:400;--track:-.01em;
+  --display:"Instrument Serif",Georgia,serif;--body:"Instrument Sans",system-ui,sans-serif;--divider:url(/engine/templates/seminar-001/assets/divider.svg);--dw:200px;--dh:34px;--name-size:clamp(3.2rem,15.5vw,5.2rem);--name-size-wide:clamp(4rem,7vw,7rem)}
+[data-theme="seminar-001"] .cover-names{line-height:.96}
+[data-theme="seminar-001"] .sec-title{font-size:clamp(2.5rem,11vw,3.8rem);line-height:1}
+[data-theme="seminar-001"] .invite-card{border-top:6px solid #7E1F38}
+[data-theme="seminar-001"] .evs-name{font-size:clamp(1.8rem,7.6vw,2.3rem);line-height:1.05}
+[data-theme="seminar-001"] .sec-info,[data-theme="seminar-001"] .sec-closing{max-width:none;background:#FFFFFF}
+[data-theme="seminar-001"] .sec-countdown{max-width:none;background:#DCD7D6}
+[data-theme="seminar-001"] .info-ico{border-radius:50%}
+/* opening */
+body[data-theme="seminar-001"] .env.sc{--sc-bg:#4B0E20;--sc-ink:#2B2527;--sc-accent:#E8586F;--sc-name:#7E1F38;--sc-say:9.5%;--sc-size:15cqw;--sc-pill:rgba(43,14,24,.9);--sc-pill-ink:#fff}
+.sc .rg{transform-origin:200px 478px;opacity:0;transform:scale(.12)}
+.sc :is(.tp,.dotm){opacity:0}.sc .tp{transform:scale(.2)}.sc :is(.pool,.beam){opacity:.25}
+.sc:not(.s-go) .dotm{animation:smDot 2.8s ease-in-out infinite}@keyframes smDot{50%{opacity:.8}}
+.sc.s-mic .dotm{opacity:1}.sc.s-mic :is(.pool,.beam){opacity:1;transition:opacity .9s ease}
+.sc.s-rings .rg{opacity:1;transform:none;transition:transform 1.5s cubic-bezier(.16,1,.3,1),opacity .5s ease}.sc.s-rings .r1{transition-delay:.18s}.sc.s-rings .r2{transition-delay:.36s}
+.sc.s-topics .tp{opacity:1;transform:none;transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .25s ease}
+.sc.s-topics .t1{transition-delay:.1s}.sc.s-topics .t2{transition-delay:.2s}.sc.s-topics .t3{transition-delay:.3s}.sc.s-topics .t4{transition-delay:.4s}
+[data-theme="seminar-001"] .inv .sec:not(.sec-cover)::before{margin-left:-20px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="seminar-001"] .inv .cover-names{font-size:clamp(4.4rem,7vw,7rem)}}

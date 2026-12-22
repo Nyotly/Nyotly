@@ -1,0 +1,37 @@
+@import url(/engine/kit.css);
+/* Wisteria Gate: petal white, lilac, leaf green and a little lemon. Rozha One has the thick-and-thin of an old flower catalogue. */
+[data-theme="garden-party-001"]{--bg:#FBF8FF;--card:#FFFFFF;--ink:#1F3A2A;--soft:#46604F;--main:#5E3A9E;--main-d:#2C6B41;--accent:#8CBF6A;--title:#1F5A36;--name:#5E3A9E;--line:#8a5fcb40;--r:20px;--path:solid;--mark:#FFD84D;
+  --display:"Rozha One",Georgia,serif;--body:"Alegreya Sans",system-ui,sans-serif;--divider:url(/engine/templates/garden-party-001/assets/divider.svg);--dw:230px;--dh:40px;--name-size:clamp(2.8rem,13.4vw,4.2rem);--name-size-wide:clamp(4rem,6.6vw,6.6rem);
+  --hedge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 26'%3E%3Cpath d='M0 26V12Q8 0 18 8Q30-4 42 8Q52 0 60 12V26Z' fill='%232C6B41'/%3E%3C/svg%3E")}
+[data-theme="garden-party-001"] .inv{font-size:1.12rem}
+[data-theme="garden-party-001"] .cover-names{line-height:.98}[data-theme="garden-party-001"] .cover-heading{text-transform:none;letter-spacing:0;font-size:1.16rem;color:#2C6B41}
+/* the letter looks out through the arch */
+[data-theme="garden-party-001"] .invite-card{border-radius:240px 240px 20px 20px;padding:92px 34px 44px;background:#fff;box-shadow:0 0 0 1.5px #BF9BEB,0 0 0 9px #FBF8FF,0 0 0 22px #2C6B41,0 0 0 24px #8CBF6A;margin-block:34px 30px}
+[data-theme="garden-party-001"] .invite-hosts{font:400 1.45rem/1.2 var(--display);color:#1F5A36}
+/* green hedge bands */
+[data-theme="garden-party-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;position:relative;margin-top:40px;background:#2C6B41;--title:#fff;--ink:#fff;--soft:#EFF6E4;--accent:#BF9BEB}
+[data-theme="garden-party-001"] :is(.sec-countdown,.sec-rsvp)::after{content:"";position:absolute;left:0;right:0;top:-25px;height:26px;background:var(--hedge) 50% 100%/60px 26px repeat-x}
+[data-theme="garden-party-001"] :is(.sec-countdown,.sec-rsvp)>*{max-width:580px;margin-inline:auto}[data-theme="garden-party-001"] .inv :is(.sec-countdown,.sec-rsvp)::before{display:none}
+[data-theme="garden-party-001"] .inv .sec-countdown .cd-grid{background:#FBF8FF;border-radius:99px;padding:8px 14px}[data-theme="garden-party-001"] .inv .sec-countdown .cd-cell{color:#1F3A2A}[data-theme="garden-party-001"] .sec-countdown .cd-cell b{color:#5E3A9E}
+[data-theme="garden-party-001"] :is(.rsvp-form,.rsvp-thanks){--ink:#1F3A2A;--soft:#46604F;--title:#1F5A36}
+/* stops on the path are daisies */
+[data-theme="garden-party-001"] .inv .evs::after{left:0;top:0;width:32px;height:32px;box-shadow:none;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Ccircle r='20' fill='%23FBF8FF'/%3E%3Cg fill='%23fff' stroke='%238A5FCB'%3E%3Cellipse cy='-11' rx='4.6' ry='7.5'/%3E%3Cellipse cy='-11' rx='4.6' ry='7.5' transform='rotate(45)'/%3E%3Cellipse cy='-11' rx='4.6' ry='7.5' transform='rotate(90)'/%3E%3Cellipse cy='-11' rx='4.6' ry='7.5' transform='rotate(135)'/%3E%3Cellipse cy='-11' rx='4.6' ry='7.5' transform='rotate(180)'/%3E%3Cellipse cy='-11' rx='4.6' ry='7.5' transform='rotate(225)'/%3E%3Cellipse cy='-11' rx='4.6' ry='7.5' transform='rotate(270)'/%3E%3Cellipse cy='-11' rx='4.6' ry='7.5' transform='rotate(315)'/%3E%3C/g%3E%3Ccircle r='6' fill='%23FFD84D'/%3E%3C/svg%3E") center/contain no-repeat}
+[data-theme="garden-party-001"] .evs-dress{background:#EFE4FF}
+[data-theme="garden-party-001"] .info-item:nth-child(4n+1),[data-theme="garden-party-001"] .info-item:nth-child(4n){background:#EFE4FF}[data-theme="garden-party-001"] .info-item:nth-child(4n+2),[data-theme="garden-party-001"] .info-item:nth-child(4n+3){background:#E6F3D8}[data-theme="garden-party-001"] .info-ico{background:#2C6B41}
+[data-theme="garden-party-001"] .info-item b{font:400 1.25rem/1.25 var(--display);color:#1F5A36}
+/* reply: a slice of lemon */
+[data-theme="garden-party-001"] .rsvp-seal{width:150px;height:150px;color:#1F3A2A;box-shadow:0 16px 24px -12px #0e2e1d;background:radial-gradient(circle,#FFFBE0 0 37px,transparent 38px 61px,#FFFBE0 62px 68px,#FFC928 69px),repeating-conic-gradient(#FFFBE0 0 4deg,#FFE469 4.5deg 44.5deg,#FFFBE0 45deg)}
+/* opening */
+body[data-theme="garden-party-001"] .env.sc{--sc-bg:#D9E7DA;--sc-ink:#1F3A2A;--sc-accent:#FFD84D;--sc-name:#5E3A9E;--sc-say:6.4%;--sc-size:15cqw;--sc-pill:#1F3A2A;--sc-pill-ink:#fff}
+body[data-theme="garden-party-001"] .sc-name{line-height:.95}
+.sc .gpLeafL{transform-origin:66px 706px;transform:scaleX(calc(1 - var(--p)*.8)) skewY(calc(var(--p)*5deg))}.sc .gpLeafR{transform-origin:334px 706px;transform:scaleX(calc(1 - var(--p)*.8)) skewY(calc(var(--p)*-5deg))}
+.sc.s-open .gpLeafL{transform:scaleX(.13) skewY(7deg);transition:transform .5s ease-out}.sc.s-open .gpLeafR{transform:scaleX(.13) skewY(-7deg);transition:transform .5s ease-out}
+.sc .gpMist{opacity:calc(1 - var(--p)*.6)}.sc.s-open .gpMist{opacity:0;transition:opacity .8s ease}
+.sc .gpBloom{transform-origin:50% 0;transform:scale(.62)}.sc.s-bloom .gpBloom{transform:none;transition:transform 1s cubic-bezier(.3,1.5,.5,1)}.sc.s-bloom .b1{transition-delay:.12s}.sc.s-bloom .b2{transition-delay:.24s}.sc.s-bloom .b3{transition-delay:.36s}
+.sc:not(.s-go) .gpBloom{animation:gpSway 6s ease-in-out infinite alternate}.sc .b1,.sc .b3{animation-delay:-3s!important}@keyframes gpSway{0%{transform:scale(.62) rotate(-3deg)}100%{transform:scale(.62) rotate(3deg)}}
+.sc .gpFly{opacity:0;transform:translate(0,120px) scale(.2)}.sc .y0{transform:translate(80px,240px) scale(.2)}.sc .y1{transform:translate(-68px,220px) scale(.2)}
+.sc.s-fly .gpFly{opacity:1;transform:none;transition:transform 1.8s cubic-bezier(.2,.7,.3,1),opacity .4s}.sc.s-fly .y1{transition-delay:.15s}.sc.s-fly .y2{transition-delay:.3s}.sc.s-fly .y3{transition-delay:.4s}.sc.s-fly .y4{transition-delay:.55s}
+.sc.s-fly .gpW{animation:gpFlap .5s ease-in-out infinite alternate}.sc.s-fly .y1 .gpW,.sc.s-fly .y3 .gpW{animation-duration:.62s}@keyframes gpFlap{to{transform:scaleX(.35)}}
+.gpPet i{left:calc(var(--r)*100%);top:22%;width:2.6cqw;height:2cqw;border-radius:70% 20% 70% 20%;background:#BF9BEB}.gpPet i:nth-child(3n){background:#EFE0FF}
+.sc.s-bloom .gpPet i{animation:gpDrift calc(3s + var(--q)*2s) calc(var(--r)*1s) ease-in both}
+@keyframes gpDrift{0%{opacity:0;transform:none}15%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--q) - .5)*44cqw),72cqh) rotate(calc(var(--r)*600deg))}}

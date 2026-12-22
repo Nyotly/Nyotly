@@ -1,0 +1,21 @@
+@import url(/engine/kit.css);
+/* Behind the Lines: black gallery, white labels, one orange; barcode stripes between the parts. */
+[data-theme="exhibition-001"]{--bg:#121212;--card:#1F1E1D;--ink:#F6F6F4;--soft:#C4C2BE;--main:#FF7A2E;--on:#121212;--main-d:#FFA064;--accent:#FF7A2E;--title:#F6F6F4;--r:0px;--tw:700;--track:-.02em;
+  --display:"Syne","Work Sans",sans-serif;--body:"Work Sans",system-ui,sans-serif;--divider:url(/engine/templates/exhibition-001/assets/divider.svg);--dw:200px;--dh:25px;--art-h:56svh;--name-size:clamp(2.8rem,12.4vw,4.6rem)}
+/* the invitation and the programme are printed like wall labels */
+[data-theme="exhibition-001"] .invite-card{--ink:#121212;--soft:#474542;--main:#A83C00;--title:#121212;--name:#121212;background:#F6F6F4;color:#121212;border-top:8px solid #FF7A2E;box-shadow:none}
+[data-theme="exhibition-001"] .evs-list{--main:#F6F6F4;--on:#121212;border-left:8px solid #FF7A2E}
+[data-theme="exhibition-001"] .evs-time{font-weight:700}
+[data-theme="exhibition-001"] .sec-info{max-width:none;background:#1F1E1D}
+[data-theme="exhibition-001"] .inv[data-linfo=list] .info-item{border-bottom-color:#4a4845}
+[data-theme="exhibition-001"] .inv .cd-cell:first-child b{letter-spacing:-.05em}
+[data-theme="exhibition-001"] .inv .cd-cell:first-child span{margin-top:.9em}
+/* opening */
+body[data-theme="exhibition-001"] .env.sc{--sc-bg:#0B0B0B;--sc-ink:#F6F6F4;--sc-accent:#FF7A2E;--sc-name:#FFFFFF;--sc-say:7.4%;--sc-size:12.6cqw;--sc-weight:700;--sc-pill:rgba(10,10,10,.96)}
+.sc .pl1{transform:translateX(calc(var(--p)*-101%))}.sc .pl2{transform:translateX(calc(var(--p)*var(--p)*-101%))}
+.sc .pr1{transform:translateX(calc(var(--p)*101%))}.sc .pr2{transform:translateX(calc(var(--p)*var(--p)*101%))}
+.sc .pc{transform:translateX(calc(var(--p)*182%))}
+.sc .hand{transform:translateX(calc(var(--p)*278px))}
+.sc:not(.s-begun) .hand{animation:exNudge 3.2s ease-in-out infinite}@keyframes exNudge{0%,60%,100%{translate:0 0}78%{translate:12px 0}}
+.sc .beams{opacity:0}.sc.s-lamps .beams{opacity:1;transition:opacity .9s ease}
+body[data-theme="exhibition-001"] .env.sc>.sc-plaque{padding:12px 22px 11px;background:#121212;border-bottom:4px solid #FF7A2E}

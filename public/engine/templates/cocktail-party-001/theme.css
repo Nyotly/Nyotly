@@ -1,0 +1,40 @@
+@import url(/engine/kit.css);
+/* Shake Up a Sunset: teal, tangerine, mustard and rust. Caprasimo, a soft fat serif from the record sleeves of the seventies. */
+[data-theme="cocktail-party-001"]{--bg:#FFF1D6;--card:#FFFAEE;--ink:#0A3A40;--soft:#2C5559;--main:#B23412;--main-d:#0C4E55;--accent:#F9A72B;--title:#0E5C62;--name:#B23412;--line:#0e5c6240;--r:22px;--track:-.01em;
+  --display:"Caprasimo",Georgia,serif;--body:"Outfit",system-ui,sans-serif;--divider:url(/engine/templates/cocktail-party-001/assets/divider.svg);--dw:230px;--dh:38px;--art-h:52svh;--art-pos:50% 60%;--name-size:clamp(3.2rem,16vw,5rem);--name-size-wide:clamp(4.4rem,7.6vw,7.4rem);
+  --stripes:repeating-linear-gradient(#C8401F 0 9px,#F0702A 9px 18px,#F9A72B 18px 27px,#FFE3AE 27px 36px)}
+[data-theme="cocktail-party-001"] .cover-names{line-height:.94}
+[data-theme="cocktail-party-001"] .cover-heading{text-transform:none;letter-spacing:.01em;font-size:1.05rem;color:var(--title)}
+/* the letter is an arched window with a striped sun at its foot */
+[data-theme="cocktail-party-001"] .invite-card{border-radius:230px 230px 22px 22px;padding:86px 34px 96px;background:radial-gradient(circle at 50% 100%,#FFFAEE 0 20px,#F9A72B 20.5px 36px,#F0702A 36.5px 52px,#C8401F 52.5px 68px,transparent 68.5px),#FFFAEE;box-shadow:0 0 0 8px #F9A72B,0 0 0 16px #F0702A,0 0 0 24px #C8401F;margin:26px auto}
+[data-theme="cocktail-party-001"] .invite-hosts{font:400 1.45rem/1.2 var(--display);color:var(--title)}
+/* the bar wall */
+[data-theme="cocktail-party-001"] :is(.sec-countdown,.sec-info){max-width:none;background:#0E5C62;--title:#FFE3AE;--soft:#FFF1D6}
+[data-theme="cocktail-party-001"] .sec-countdown>*{max-width:560px;margin-inline:auto}
+[data-theme="cocktail-party-001"] .sec-info>*{max-width:620px;margin-inline:auto}
+[data-theme="cocktail-party-001"] .sec-countdown .cd-cell{background:#FFFAEE!important;box-shadow:inset 0 0 0 5px #F0702A,inset 0 0 0 9px #FFFAEE,inset 0 0 0 11px #F9A72B!important}[data-theme="cocktail-party-001"] .sec-countdown .cd-cell b{color:#B23412!important}
+[data-theme="cocktail-party-001"] .sec-info .info-item{--soft:#2C5559;--ink:#0A3A40;border-radius:20px}
+[data-theme="cocktail-party-001"] .info-item:nth-child(4n+1){--note:#FFE3AE}[data-theme="cocktail-party-001"] .info-item:nth-child(4n+2){--note:#FFC985}[data-theme="cocktail-party-001"] .info-item:nth-child(4n+3){--note:#BFE3DB}[data-theme="cocktail-party-001"] .info-item:nth-child(4n){--note:#FFF1D6}
+[data-theme="cocktail-party-001"] .evs:nth-child(3n+2) .evs-body::before{background:#0E5C62}[data-theme="cocktail-party-001"] .evs:nth-child(3n) .evs-body::before{background:#F9A72B}[data-theme="cocktail-party-001"] .evs:nth-child(3n) .evs-time{color:#0A3A40}
+[data-theme="cocktail-party-001"] .evs-dress{background:#FFE3AE}
+/* reply: an orange wheel */
+[data-theme="cocktail-party-001"] .rsvp-seal{width:154px;height:154px;color:#0A3A40;box-shadow:none;background:radial-gradient(circle,#FFFAEE 0 37px,transparent 38px 62px,#FFE9B8 63px 70px,#F0702A 71px),repeating-conic-gradient(from -2deg,#FFE9B8 0 4deg,#FFA62E 4.5deg 44.5deg,#FFE9B8 45deg)}
+[data-theme="cocktail-party-001"] .sec-closing{max-width:none;padding-bottom:110px;background:var(--stripes) 0 100%/100% 36px no-repeat}
+/* opening */
+body[data-theme="cocktail-party-001"] .env.sc{--sc-bg:#0A464C;--sc-ink:#FFF1D6;--sc-accent:#F9A72B;--sc-name:#FFE3AE;--sc-say:9.5%;--sc-size:17cqw;--sc-pill:#0A3A40}
+body[data-theme="cocktail-party-001"] .sc-name{line-height:.95;letter-spacing:-.01em}
+.sc .cpShaker{transform-origin:124px 560px;transform:translateY(calc(min(var(--p)*5,1)*-46px + sin(var(--p)*1440deg)*30px)) rotate(calc(sin(var(--p)*1440deg)*13deg))}
+/* browsers without sin(): the shaker simply lifts and leans with the finger */
+@supports not (transform:rotate(calc(sin(1deg)*1deg))){.sc .cpShaker{transform:translateY(calc(var(--p)*-60px)) rotate(calc(var(--p)*14deg))}}
+.sc:not(.is-down):not(.s-go) .cpShaker{transition:transform .3s ease}
+.sc.s-tip .cpShaker{transform:translate(40px,-168px) rotate(114deg);transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.sc.s-sun .cpShaker{transform:none;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.sc.s-tip .cpCap{transform:translate(-30px,-60px) rotate(-40deg);opacity:0;transition:transform .35s ease,opacity .3s ease}.sc.s-sun .cpCap{transform:none;opacity:1;transition:transform .4s .6s ease,opacity .3s .6s ease}
+.sc .cpStream{transform-origin:50% 0;transform:scaleY(0)}.sc.s-pour .cpStream{transform:none;transition:transform .25s ease-in}.sc.s-sun .cpStream{transform:translateY(60%) scaleY(0);opacity:0;transition:transform .25s ease-in,opacity .25s}
+.sc .cpLiq{transform:translateY(104%)}.sc.s-pour .cpLiq{transform:none;transition:transform 1.3s .2s cubic-bezier(.35,0,.6,1)}
+.sc :is(.cpWheel,.cpMint){opacity:0;transform:translateY(-120px) rotate(-120deg)}.sc.s-sun :is(.cpWheel,.cpMint){opacity:1;transform:none;transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+.sc .cpArc{transform-origin:200px 680px;transform:scale(0)}.sc.s-sun .cpArc{transform:none;transition:transform .9s cubic-bezier(.25,1.3,.45,1)}.sc.s-sun .a1{transition-delay:.09s}.sc.s-sun .a2{transition-delay:.18s}.sc.s-sun .a3{transition-delay:.27s}
+.sc .cpGlow{opacity:0}.sc.s-sun .cpGlow{opacity:1;transition:opacity 1s ease}
+.cpFizz i{left:calc(8% + var(--r)*84%);top:80%;width:calc(1.4cqw + var(--q)*2.4cqw);aspect-ratio:1;border-radius:50%;background:#FFE3AE}.cpFizz i:nth-child(3n){background:#F9A72B}
+.sc.s-sun .cpFizz i{animation:cpRise calc(2.2s + var(--q)*1.8s) calc(var(--r)*.9s) ease-out both}
+@keyframes cpRise{0%{opacity:0;transform:none}15%{opacity:.9}100%{opacity:0;transform:translate(calc((var(--q) - .5)*16cqw),-62cqh)}}

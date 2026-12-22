@@ -5,21 +5,21 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Category | Listings | Had a design before | New designs needed | Built | Live now | Still to do |
 |---|---|---|---|---|---|---|
 | wedding | 19 | 3 | 16 | 16 | 19 | 0 |
-| birthday | 17 | 4 | 13 | 13 | 4 | 0 |
+| birthday | 17 | 4 | 13 | 13 | 17 | 0 |
 | puja | 36 | 5 | 31 | 31 | 36 | 0 |
 | festivals | 33 | 5 | 28 | 28 | 33 | 0 |
 | baby | 23 | 15 | 8 | 8 | 23 | 0 |
 | education | 40 | 0 | 40 | 40 | 40 | 0 |
 | housewarming | 15 | 4 | 11 | 10 | 13 | 1 |
-| corporate | 29 | 0 | 29 | 15 | 0 | 14 |
-| parties | 24 | 2 | 22 | 1 | 2 | 21 |
+| corporate | 29 | 0 | 29 | 19 | 14 | 10 |
+| parties | 24 | 2 | 22 | 4 | 2 | 18 |
 | entertainment | 22 | 0 | 22 | 0 | 0 | 22 |
 | achievements | 16 | 3 | 13 | 0 | 3 | 13 |
 | community | 15 | 0 | 15 | 0 | 0 | 15 |
 | seasonal | 19 | 3 | 16 | 0 | 3 | 16 |
 | religions-international | 17 | 0 | 17 | 0 | 0 | 17 |
 | personal | 13 | 0 | 13 | 0 | 0 | 13 |
-| **Total** | 338 | 44 | 294 | 162 | 176 | 132 |
+| **Total** | 338 | 44 | 294 | 169 | 203 | 125 |
 
 ## wedding
 
@@ -50,22 +50,22 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Listing | Address | Design | Status |
 |---|---|---|---|
 | Birthday | /occasions/birthday/adult-birthday | side-a-birthday-001 | Live |
-| First Birthday | /occasions/birthday/first-birthday | first-birthday-001 | Built, in checks |
+| First Birthday | /occasions/birthday/first-birthday | first-birthday-001 | Live |
 | Kids Birthday | /occasions/birthday/kids-birthday | patang-birthday-001 | Live |
-| Teen Birthday | /occasions/birthday/teen-birthday | teen-birthday-001 | Built, in checks |
-| 18th Birthday | /occasions/birthday/18th-birthday | 18th-birthday-001 | Built, in checks |
-| 21st Birthday | /occasions/birthday/21st-birthday | 21st-birthday-001 | Built, in checks |
-| 25th Birthday | /occasions/birthday/25th-birthday | 25th-birthday-001 | Built, in checks |
-| 30th Birthday | /occasions/birthday/30th-birthday | 30th-birthday-001 | Built, in checks |
+| Teen Birthday | /occasions/birthday/teen-birthday | teen-birthday-001 | Live |
+| 18th Birthday | /occasions/birthday/18th-birthday | 18th-birthday-001 | Live |
+| 21st Birthday | /occasions/birthday/21st-birthday | 21st-birthday-001 | Live |
+| 25th Birthday | /occasions/birthday/25th-birthday | 25th-birthday-001 | Live |
+| 30th Birthday | /occasions/birthday/30th-birthday | 30th-birthday-001 | Live |
 | 40th Birthday | /occasions/birthday/40th-birthday | safar-birthday-001 | Live |
-| 50th Birthday | /occasions/birthday/50th-birthday | 50th-birthday-001 | Built, in checks |
-| 60th Birthday | /occasions/birthday/60th-birthday | 60th-birthday-001 | Built, in checks |
-| Surprise Birthday Party | /occasions/birthday/surprise-birthday | surprise-birthday-001 | Built, in checks |
-| Birthday Dinner | /occasions/birthday/birthday-dinner | birthday-dinner-001 | Built, in checks |
+| 50th Birthday | /occasions/birthday/50th-birthday | 50th-birthday-001 | Live |
+| 60th Birthday | /occasions/birthday/60th-birthday | 60th-birthday-001 | Live |
+| Surprise Birthday Party | /occasions/birthday/surprise-birthday | surprise-birthday-001 | Live |
+| Birthday Dinner | /occasions/birthday/birthday-dinner | birthday-dinner-001 | Live |
 | Milestone Celebration | /occasions/birthday/milestone-birthday | tasveer-birthday-001 | Live |
-| Retirement Party | /occasions/birthday/retirement-party | retirement-party-001 | Built, in checks |
-| Farewell Celebration | /occasions/birthday/farewell-party | farewell-party-001 | Built, in checks |
-| Personal Achievement Celebration | /occasions/birthday/achievement-celebration | achievement-celebration-001 | Built, in checks |
+| Retirement Party | /occasions/birthday/retirement-party | retirement-party-001 | Live |
+| Farewell Celebration | /occasions/birthday/farewell-party | farewell-party-001 | Live |
+| Personal Achievement Celebration | /occasions/birthday/achievement-celebration | achievement-celebration-001 | Live |
 
 ## puja
 
@@ -243,25 +243,25 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
-| Corporate Conference | /occasions/corporate/conference | conference-001 | Built, in checks |
-| Business Summit | /occasions/corporate/business-summit | business-summit-001 | Built, in checks |
-| Product Launch | /occasions/corporate/product-launch | product-launch-001 | Built, in checks |
-| Brand Launch | /occasions/corporate/brand-launch | brand-launch-001 | Built, in checks |
-| Company Anniversary | /occasions/corporate/company-anniversary | company-anniversary-001 | Built, in checks |
-| Annual Day | /occasions/corporate/annual-function | annual-function-001 | Built, in checks |
-| Annual General Meeting | /occasions/corporate/annual-general-meeting | annual-general-meeting-001 | Built, in checks |
-| Board Meeting | /occasions/corporate/board-meeting | board-meeting-001 | Built, in checks |
-| Investor Meet | /occasions/corporate/investor-meet | investor-meet-001 | Built, in checks |
-| Networking Event | /occasions/corporate/networking-event | networking-event-001 | Built, in checks |
-| Business Dinner | /occasions/corporate/business-dinner | business-dinner-001 | Built, in checks |
-| Corporate Party | /occasions/corporate/corporate-party | corporate-party-001 | Built, in checks |
-| Awards Night | /occasions/corporate/awards-night | awards-night-001 | Built, in checks |
-| Employee Recognition | /occasions/corporate/employee-appreciation | - | To do |
-| Team Building Event | /occasions/corporate/team-building | - | To do |
-| Training Workshop | /occasions/corporate/workshop | workshop-001 | Built, in checks |
+| Corporate Conference | /occasions/corporate/conference | conference-001 | Live |
+| Business Summit | /occasions/corporate/business-summit | business-summit-001 | Live |
+| Product Launch | /occasions/corporate/product-launch | product-launch-001 | Live |
+| Brand Launch | /occasions/corporate/brand-launch | brand-launch-001 | Live |
+| Company Anniversary | /occasions/corporate/company-anniversary | company-anniversary-001 | Live |
+| Annual Day | /occasions/corporate/annual-function | annual-function-001 | Live |
+| Annual General Meeting | /occasions/corporate/annual-general-meeting | annual-general-meeting-001 | Live |
+| Board Meeting | /occasions/corporate/board-meeting | board-meeting-001 | Live |
+| Investor Meet | /occasions/corporate/investor-meet | investor-meet-001 | Live |
+| Networking Event | /occasions/corporate/networking-event | networking-event-001 | Live |
+| Business Dinner | /occasions/corporate/business-dinner | business-dinner-001 | Live |
+| Corporate Party | /occasions/corporate/corporate-party | corporate-party-001 | Live |
+| Awards Night | /occasions/corporate/awards-night | awards-night-001 | Live |
+| Employee Recognition | /occasions/corporate/employee-appreciation | employee-appreciation-001 | Built, in checks |
+| Team Building Event | /occasions/corporate/team-building | team-building-001 | Built, in checks |
+| Training Workshop | /occasions/corporate/workshop | workshop-001 | Live |
 | Business Seminar | /occasions/corporate/seminar | seminar-001 | Built, in checks |
-| Trade Show | /occasions/corporate/trade-show | - | To do |
-| Exhibition | /occasions/corporate/exhibition | - | To do |
+| Trade Show | /occasions/corporate/trade-show | trade-show-001 | Built, in checks |
+| Exhibition | /occasions/corporate/exhibition | exhibition-001 | Built, in checks |
 | Dealer Meet | /occasions/corporate/dealer-meet | - | To do |
 | Channel Partner Meet | /occasions/corporate/channel-partner-meet | - | To do |
 | Press Conference | /occasions/corporate/press-conference | - | To do |
@@ -278,10 +278,10 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Listing | Address | Design | Status |
 |---|---|---|---|
 | Private Party | /occasions/parties/private-party | private-party-001 | Built, in checks |
-| Cocktail Party | /occasions/parties/cocktail-party | - | To do |
-| Dinner Party | /occasions/parties/dinner-party | - | To do |
+| Cocktail Party | /occasions/parties/cocktail-party | cocktail-party-001 | Built, in checks |
+| Dinner Party | /occasions/parties/dinner-party | dinner-party-001 | Built, in checks |
 | House Party | /occasions/parties/house-party | pehli-chaabi-housewarming-001 | Live |
-| Pool Party | /occasions/parties/pool-party | - | To do |
+| Pool Party | /occasions/parties/pool-party | pool-party-001 | Built, in checks |
 | Garden Party | /occasions/parties/garden-party | - | To do |
 | Rooftop Party | /occasions/parties/rooftop-party | - | To do |
 | Theme Party | /occasions/parties/theme-party | - | To do |

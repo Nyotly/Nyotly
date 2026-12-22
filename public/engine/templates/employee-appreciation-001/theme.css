@@ -1,0 +1,20 @@
+@import url(/engine/kit.css);
+/* Wall of Thanks: sunshine yellow page, teal ink, everything stuck up like a note. */
+[data-theme="employee-appreciation-001"]{--bg:#FFD34D;--card:#FFFFFF;--ink:#12403F;--soft:#2E504E;--main:#0B5B5E;--main-d:#063F41;--accent:#F47E40;--title:#0B4A4D;--r:4px;--tw:700;
+  --display:"Grandstander","Nunito Sans",sans-serif;--body:"Nunito Sans",system-ui,sans-serif;--divider:url(/engine/templates/employee-appreciation-001/assets/divider.svg);--dw:220px;--dh:37px;--art-h:53svh;--name-size:clamp(2.2rem,10.3vw,4.3rem)}
+[data-theme="employee-appreciation-001"] :is(.evs,.invite-card,.vn-card){box-shadow:0 14px 18px -14px rgba(120,76,0,.7)}
+[data-theme="employee-appreciation-001"] .invite-card{position:relative;transform:rotate(-1deg);overflow:visible}
+[data-theme="employee-appreciation-001"] .invite-card::before{content:"";position:absolute;left:50%;top:-13px;width:96px;height:26px;margin-left:-48px;background:rgba(244,126,64,.85);transform:rotate(-2deg)}
+[data-theme="employee-appreciation-001"] .evs:nth-child(odd){transform:rotate(-.9deg)}[data-theme="employee-appreciation-001"] .evs:nth-child(even){transform:rotate(.9deg);background:#E6F8F2}
+[data-theme="employee-appreciation-001"] .info-item:nth-child(4n+1){--note:#FFFFFF}[data-theme="employee-appreciation-001"] .info-item:nth-child(4n+2){--note:#C9F0E4}[data-theme="employee-appreciation-001"] .info-item:nth-child(4n+3){--note:#FFE0CB}[data-theme="employee-appreciation-001"] .info-item:nth-child(4n){--note:#FFF6D2}
+[data-theme="employee-appreciation-001"] .sec-countdown{max-width:none;background:#0B5B5E}
+[data-theme="employee-appreciation-001"] .sec-countdown .sec-title{color:#FFD34D}
+[data-theme="employee-appreciation-001"] .sec-closing{max-width:none;background:#FFFFFF}
+/* opening */
+body[data-theme="employee-appreciation-001"] .env.sc{--sc-bg:#063F41;--sc-ink:#FFFFFF;--sc-accent:#FFD34D;--sc-say:9.5%;--sc-size:10cqw;--sc-weight:700;--sc-pill:rgba(4,48,50,.92)}
+.sc .heart{transform-origin:200px 380px}
+.sc .nt{transform:translate(var(--x),var(--y)) rotate(var(--t));transition:transform .85s cubic-bezier(.25,1.25,.4,1)}.sc .nt.on{transform:none}
+.sc .lights,.sc .aura{opacity:0}
+.sc .nt.n0:not(.on){animation:eaPeek 5s ease-in-out infinite}@keyframes eaPeek{0%,70%,100%{translate:0 0}80%{translate:0 -5px}}
+.sc.s-full .heart{animation:eaBeat .9s ease-in-out .05s}@keyframes eaBeat{30%{transform:scale(1.05)}55%{transform:scale(.99)}75%{transform:scale(1.03)}}
+.sc.s-glow :is(.lights,.aura){opacity:1;transition:opacity .9s ease}
