@@ -381,4 +381,12 @@ body += nest("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' v
 for i in range(7):
     body += f"<ellipse cx='{502 - i * 1.2:.1f}' cy='{150 + i * 26}' rx='3.4' ry='7' fill='#DDF1FF' opacity='.9'/>"
 open(os.path.join(out, 'tulsi-puja.svg'), 'w').write(wrap(defs, body))
+# ── Kanjak (puja, Kanya Pujan): the red chunri with the eight leaf plates served round the brass thali, the diya lit ──
+P = 'kanjak-puja-001/assets/'
+defs = ''
+body = nest(read(P + 'mat.svg'), 0, 0, 800, 1200)
+for (px, py, pr) in [(85, 112, -12), (200, 112, 8), (315, 112, -20), (315, 232, 15), (315, 352, -6), (200, 352, 22), (85, 352, -16), (85, 232, 10)]:
+    body += f'<g transform="translate({2 * px} {2 * py}) rotate({pr})">' + nest(read(P + 'food.svg'), -110, -110, 220, 220) + '</g>'
+body += nest(read(P + 'flame.svg'), 360, 360, 80, 120)
+open(os.path.join(out, 'kanjak-puja.svg'), 'w').write(wrap(defs, body))
 print('ok')

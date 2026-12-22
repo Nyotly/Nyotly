@@ -1,0 +1,65 @@
+/* NYOTLY Invitation Engine — "Kanjak" opening (openings/kanjak.js): nine plates for Kanya Pujan on a red chunri. The
+   stage is 400 x 600 units (1 unit = .25cqw); the plates sit at x 85, 200, 315 and y 112, 232, 352 with the brass thali
+   in the middle; each serving is a 110-unit picture centred on its plate; the diya's flame is a 40 x 60 picture whose
+   base is the wick on (200, 236); the card is x 40..360, y 438..570. Only transform and opacity move. */
+.env.kj{--kj-ink:#3B1A12;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 40%,#7A0D16,#2E0307);transition:opacity .5s ease}
+.env.kj>.kj-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0 clamp(6px,1.6vh,14px);padding:8px 24px 9px;z-index:1;
+  background:#FFF6EA;border-radius:999px;box-shadow:0 0 0 2px #E8B23A,0 10px 18px -12px rgba(0,0,0,.7);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.kj-hi{font-family:"Modak","Tiro Devanagari Hindi",serif;font-weight:400;font-size:clamp(1.05rem,4.4vw,1.3rem);line-height:1.1;color:#A50E1A}
+.kj-kick{font:700 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--kj-ink)}
+
+.env.kj>.kj-stage{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:16px;width:min(90vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;
+  box-shadow:0 26px 44px -26px rgba(0,0,0,.8);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.kj-stage>*{position:absolute;display:block}
+.kj-mat{inset:0;width:100%;height:100%;pointer-events:none}
+.kj-food{width:27.5%;height:18.333%;transform:rotate(var(--r));pointer-events:none}
+.kj-food>img{display:block;width:100%;height:100%;opacity:0;transform:translateY(-22%) scale(1.18)}
+.kj-flame{left:45%;top:30%;width:10%;height:10%;transform-origin:50% 93%;opacity:0;transform:scale(.3)}
+
+/* the card: the puja's name first, then the hosts' names and the date */
+.kj-card{left:10%;width:80%;top:73%;height:22%;box-sizing:border-box;padding:2cqw 5cqw;display:grid;place-items:center;text-align:center;pointer-events:none;
+  background:#FFF6EA;border-radius:3.5cqw;box-shadow:0 0 0 1cqw #E8B23A,0 0 0 1.4cqw #8E0B16,0 3cqw 5cqw -2cqw rgba(40,0,5,.6)}
+.kj-cpre,.kj-cpost{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:1.2cqw;transition:opacity .6s ease}
+.kj-cpost{opacity:0}
+.kj-chi{font-family:"Modak","Tiro Devanagari Hindi",serif;font-weight:400;font-size:8.4cqw;line-height:1.05;color:#A50E1A}
+.kj-ckick{font:700 2.5cqw/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:#8E0B16}
+.kj-names{font:400 calc(7cqw * var(--k,1))/1.08 var(--display,serif);color:var(--kj-ink);white-space:nowrap}
+.kj-when{font:700 2.9cqw/1.2 var(--ui-font,system-ui,sans-serif);color:#6A3A2C}
+.kj-when:empty{display:none}
+
+.kj-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;border-radius:16px}
+.kj-tap:focus-visible{outline:2px solid #E8B23A;outline-offset:4px}
+
+.kj-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,246,234,.96);
+  font-family:var(--ui-font,system-ui,sans-serif);font-weight:700;font-size:1.02rem;color:#3B1A12;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.kj-pulse{width:8px;height:8px;border-radius:50%;background:#E8B23A;animation:kjPulse 2.4s ease-out infinite}
+@keyframes kjPulse{0%{box-shadow:0 0 0 0 rgba(232,178,58,.7)}70%,100%{box-shadow:0 0 0 12px rgba(232,178,58,0)}}
+.kj-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
+.kj-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(255,246,234,.94);color:#3B1A12;border:1px solid rgba(59,26,18,.3)}
+.kj-ctrl:focus-visible{outline:2px solid #E8B23A;outline-offset:2px}
+
+/* stages */
+.env.kj[class*="s-"]{cursor:default}
+.env.kj[class*="s-"] :is(.kj-prompt,.kj-ctrls){opacity:0}
+.env.kj.s-light .kj-flame{opacity:1;transform:none;transition:opacity .3s ease,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.env.kj.s-light .kj-flame{animation:kjFlick 1.4s .5s ease-in-out infinite alternate}
+@keyframes kjFlick{0%{transform:scale(1,1)}40%{transform:scale(.95,1.06)}100%{transform:scale(1.03,.97)}}
+.env.kj.s-serve .kj-food>img{opacity:1;transform:none;transition:opacity .25s ease var(--d),transform .5s cubic-bezier(.3,1.5,.5,1) var(--d)}
+.env.kj.s-name .kj-cpre{opacity:0}
+.env.kj.s-name .kj-cpost{opacity:1}
+.env.kj.s-lift>.kj-stage{transform:translateY(-4%) scale(1.05);opacity:0}
+.env.kj.s-lift>.kj-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: served and lit, with the card */
+.env.kj.s-set :is(.kj-flame,.kj-food>img){opacity:1;transform:none}
+.env.kj.s-set .kj-cpre{opacity:0}
+.env.kj.s-set .kj-cpost{opacity:1}
+.env.kj.s-fade{opacity:0;transition:opacity .5s ease}
+.env.kj.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .kj-pulse{animation:none}
+  .env.kj :is(.kj-stage,.kj-plaque,.kj-flame,.kj-food>img,.kj-cpre,.kj-cpost){transition:none!important;animation:none!important}
+}
