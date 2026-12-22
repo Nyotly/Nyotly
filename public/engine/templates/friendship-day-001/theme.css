@@ -1,0 +1,41 @@
+@import url(/engine/kit.css);
+/* Five Threads: lilac paper, denim and five loud threads; photos with tape and a plait running down the plan. */
+[data-theme="friendship-day-001"]{--bg:#F1ECFF;--card:#FFFFFF;--ink:#221A4D;--soft:#4F4777;--main:#5130C4;--main-d:#221A4D;--accent:#FF4F8B;--title:#221A4D;--name:#C81C5E;--r:18px;--tw:400;
+  --display:"Bagel Fat One","Tiro Devanagari Hindi",sans-serif;--body:"DM Sans",system-ui,sans-serif;--divider:url(/engine/templates/friendship-day-001/assets/divider.svg);--dw:200px;--dh:36px;--name-size:clamp(2.7rem,12.6vw,4.4rem);--track:0}
+@media (max-width:899px){[data-theme="friendship-day-001"] .inv[data-lcover=frame] .cover-inner{padding:27svh 50px 76px}[data-theme="friendship-day-001"] .inv[data-lcover=frame] .sec-cover{justify-content:flex-start}[data-theme="friendship-day-001"] .scroll-cue{display:none}}
+/* the note is a jeans pocket with double stitching */
+[data-theme="friendship-day-001"] .invite-card{--ink:#fff;--soft:#EAF0FF;--main:#FFE04A;--name:#FFE04A;color:#fff;border-radius:10px 10px 90px 90px;padding:44px 34px 70px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),#2C4A8C;box-shadow:none;outline:2.5px dashed #F2A03D;outline-offset:-11px;position:relative}
+[data-theme="friendship-day-001"] .sec-countdown{max-width:none;background:#FFE04A}
+[data-theme="friendship-day-001"] .sec-countdown>*{max-width:560px;margin-inline:auto}
+/* four beads, four colours */
+[data-theme="friendship-day-001"] .inv[data-lcount=round] .cd-cell{box-shadow:inset 0 0 0 7px var(--b,#FF4F8B),0 5px 0 rgba(34,26,77,.22)}[data-theme="friendship-day-001"] .inv[data-lcount=round] .cd-cell b{color:#221A4D}
+[data-theme="friendship-day-001"] .cd-cell:nth-child(2){--b:#FF9F1C}[data-theme="friendship-day-001"] .cd-cell:nth-child(3){--b:#1FC7B6}[data-theme="friendship-day-001"] .cd-cell:nth-child(4){--b:#8A6BFF}
+/* the plan hangs on the finished band */
+[data-theme="friendship-day-001"] .inv[data-lcards=path] .evs-list{background:url(/engine/templates/friendship-day-001/assets/braid.svg) 0 0/30px auto repeat-y;padding-block:6px}
+[data-theme="friendship-day-001"] .inv[data-lcards=path] .evs::before{display:none}
+[data-theme="friendship-day-001"] .inv[data-lcards=path] .evs::after{width:30px;height:30px;left:-3px;top:0;background:url(/engine/templates/friendship-day-001/assets/smiley.svg) center/contain no-repeat;box-shadow:0 0 0 4px #F1ECFF}
+/* the rules are four instant photos */
+[data-theme="friendship-day-001"] .info-item{border-radius:3px;padding:0 0 18px;overflow:visible;box-shadow:0 12px 22px -14px rgba(34,26,77,.6);border:8px solid #fff}
+[data-theme="friendship-day-001"] .info-ico{width:100%;height:74px;border-radius:0;background:#C81C5E}
+[data-theme="friendship-day-001"] .info-item:nth-child(1){transform:rotate(-1.6deg)}[data-theme="friendship-day-001"] .info-item:nth-child(2){transform:rotate(1.2deg)}[data-theme="friendship-day-001"] .info-item:nth-child(3){transform:rotate(1.4deg)}[data-theme="friendship-day-001"] .info-item:nth-child(4){transform:rotate(-1deg)}
+[data-theme="friendship-day-001"] .info-item:nth-child(2) .info-ico{background:#0B7F74}[data-theme="friendship-day-001"] .info-item:nth-child(3) .info-ico{background:#5130C4}[data-theme="friendship-day-001"] .info-item:nth-child(4) .info-ico{background:#2C4A8C}
+[data-theme="friendship-day-001"] .sec-rsvp{max-width:none;background:#BFF1EA}[data-theme="friendship-day-001"] .sec-rsvp>*{max-width:560px;margin-inline:auto}
+[data-theme="friendship-day-001"] .rsvp-seal{background:#C81C5E;width:138px;height:138px;box-shadow:0 0 0 6px #BFF1EA,0 0 0 12px #FFE04A,0 0 0 18px #1FA897,0 0 0 24px #8A6BFF;margin-block:28px 30px}
+/* opening */
+body[data-theme="friendship-day-001"] .env.sc{--sc-bg:#1C3368;--sc-ink:#FFFFFF;--sc-hi:#FFE04A;--sc-accent:#FFE04A;--sc-name:#FFE04A;--sc-say:8%;--sc-size:11.8cqw;--sc-weight:400;--sc-pill:rgba(20,18,58,.94)}
+.sc .fd-s{opacity:0}
+.sc-pic svg:has(.t0.on) .s0,.sc-pic svg:has(.t1.on) .s1,.sc-pic svg:has(.t2.on) .s2,.sc-pic svg:has(.t3.on) .s3,.sc-pic svg:has(.t4.on) .s4{opacity:1;transition:opacity .16s linear var(--d)}
+.sc-pic svg .fd-l{transform-box:view-box;transform-origin:200px 252px}
+.sc-pic svg:has(.t0.on) .l0,.sc-pic svg:has(.t1.on) .l1,.sc-pic svg:has(.t2.on) .l2,.sc-pic svg:has(.t3.on) .l3,.sc-pic svg:has(.t4.on) .l4{opacity:0;transform:scale(.12,.96);transition:transform .55s cubic-bezier(.5,0,.3,1),opacity .2s linear .38s}
+.sc:not(.s-begun) .fd-t{animation:fdNod 5s ease-in-out infinite}.sc .t1{animation-delay:-1s!important}.sc .t2{animation-delay:-2s!important}.sc .t3{animation-delay:-3s!important}.sc .t4{animation-delay:-4s!important}
+@keyframes fdNod{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+.sc .fd-t.on{opacity:0;transform:translateY(46px) scale(.7);transition:transform .5s cubic-bezier(.5,0,.7,.4),opacity .3s linear .2s}
+.sc :is(.fd-tail,.fd-ch,.fd-d){opacity:0}.sc .fd-tail{transform:translateY(-14px)}.sc .fd-ch{transform:scale(.1) rotate(-120deg)}
+.sc.s-charm .fd-tail{opacity:1;transform:none;transition:all .35s ease}
+.sc.s-charm .fd-ch{opacity:1;transform:none;transition:transform .7s cubic-bezier(.3,1.7,.5,1),opacity .15s linear}
+.sc .p0{transform:translate(-240px,-30px) rotate(-40deg)}.sc .p1{transform:translate(240px,0) rotate(40deg)}.sc .p2{transform:translate(-240px,70px) rotate(30deg)}
+.sc.s-photos .fd-p{transform:none;transition:transform .75s cubic-bezier(.2,1.15,.4,1)}.sc.s-photos .p1{transition-delay:.14s}.sc.s-photos .p2{transition-delay:.28s}
+.sc.s-doodle .fd-d{opacity:1;transition:opacity .5s ease}
+.fd-bits i{left:49%;top:49%;width:2.4cqw;height:2.4cqw;border-radius:50%;background:#FF4F8B}.fd-bits i:nth-child(3n){background:#FFE04A;border-radius:3px}.fd-bits i:nth-child(3n+1){background:#1FC7B6}.fd-bits i:nth-child(5n){background:#8A6BFF}
+.sc.s-charm .fd-bits i{animation:fdPop calc(1.1s + var(--q)*.9s) calc(var(--r)*.15s) cubic-bezier(.1,.7,.4,1) both}
+@keyframes fdPop{0%{opacity:0;transform:scale(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--r)*360deg)) translate(calc(22cqw + var(--q)*34cqw))}}

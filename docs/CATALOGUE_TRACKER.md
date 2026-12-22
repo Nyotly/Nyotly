@@ -6,10 +6,10 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 |---|---|---|---|---|---|---|
 | wedding | 19 | 3 | 16 | 0 | 3 | 16 |
 | birthday | 17 | 4 | 13 | 0 | 4 | 13 |
-| puja | 36 | 5 | 31 | 31 | 5 | 0 |
-| festivals | 33 | 5 | 28 | 4 | 5 | 24 |
+| puja | 36 | 5 | 31 | 31 | 36 | 0 |
+| festivals | 33 | 5 | 28 | 28 | 25 | 0 |
 | baby | 23 | 15 | 8 | 0 | 15 | 8 |
-| education | 40 | 0 | 40 | 0 | 0 | 40 |
+| education | 40 | 0 | 40 | 26 | 0 | 14 |
 | housewarming | 15 | 4 | 11 | 0 | 4 | 11 |
 | corporate | 29 | 0 | 29 | 0 | 0 | 29 |
 | parties | 24 | 2 | 22 | 0 | 2 | 22 |
@@ -19,7 +19,7 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | seasonal | 19 | 3 | 16 | 0 | 3 | 16 |
 | religions-international | 17 | 0 | 17 | 0 | 0 | 17 |
 | personal | 13 | 0 | 13 | 0 | 0 | 13 |
-| **Total** | 338 | 44 | 294 | 35 | 44 | 259 |
+| **Total** | 338 | 44 | 294 | 85 | 95 | 209 |
 
 ## wedding
 
@@ -71,80 +71,80 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
-| Ganesh Chaturthi | /occasions/puja/ganesh-chaturthi | ganesh-chaturthi-001 | Built, in checks |
-| Ganpati Sthapana | /occasions/puja/ganpati-sthapana | ganpati-sthapana-001 | Built, in checks |
-| Ganpati Darshan | /occasions/puja/ganpati-darshan | ganpati-darshan-001 | Built, in checks |
-| Ganpati Visarjan | /occasions/puja/ganpati-visarjan | ganpati-visarjan-001 | Built, in checks |
+| Ganesh Chaturthi | /occasions/puja/ganesh-chaturthi | ganesh-chaturthi-001 | Live |
+| Ganpati Sthapana | /occasions/puja/ganpati-sthapana | ganpati-sthapana-001 | Live |
+| Ganpati Darshan | /occasions/puja/ganpati-darshan | ganpati-darshan-001 | Live |
+| Ganpati Visarjan | /occasions/puja/ganpati-visarjan | ganpati-visarjan-001 | Live |
 | Satyanarayan Katha | /occasions/puja/satyanarayan-katha | purna-kalash-puja-001 | Live |
 | Griha Puja | /occasions/puja/griha-puja | aangan-kolam-puja-001 | Live |
 | Vastu Shanti Puja | /occasions/puja/vastu-puja | havan-puja-001 | Live |
-| Mata Ki Chowki | /occasions/puja/mata-ki-chowki | mata-ki-chowki-001 | Built, in checks |
-| Jagran | /occasions/puja/jagran | jagran-001 | Built, in checks |
-| Bhajan Sandhya | /occasions/puja/bhajan-sandhya | bhajan-sandhya-001 | Built, in checks |
-| Sunderkand Path | /occasions/puja/sundarkand-path | sundarkand-path-001 | Built, in checks |
-| Ram Katha | /occasions/puja/ram-katha | ram-katha-001 | Built, in checks |
+| Mata Ki Chowki | /occasions/puja/mata-ki-chowki | mata-ki-chowki-001 | Live |
+| Jagran | /occasions/puja/jagran | jagran-001 | Live |
+| Bhajan Sandhya | /occasions/puja/bhajan-sandhya | bhajan-sandhya-001 | Live |
+| Sunderkand Path | /occasions/puja/sundarkand-path | sundarkand-path-001 | Live |
+| Ram Katha | /occasions/puja/ram-katha | ram-katha-001 | Live |
 | Bhagwat Katha | /occasions/puja/bhagwat-katha | pothi-path-puja-001 | Live |
-| Sundarkand & Hanuman Chalisa | /occasions/puja/hanuman-chalisa | hanuman-chalisa-001 | Built, in checks |
-| Ram Navami | /occasions/puja/ram-navami | ram-navami-001 | Built, in checks |
-| Janmashtami | /occasions/puja/janmashtami | janmashtami-001 | Built, in checks |
-| Mahashivratri | /occasions/puja/mahashivratri | mahashivratri-001 | Built, in checks |
-| Hanuman Jayanti | /occasions/puja/hanuman-jayanti | hanuman-jayanti-001 | Built, in checks |
-| Navratri Puja | /occasions/puja/navratri | navratri-001 | Built, in checks |
-| Durga Puja | /occasions/puja/durga-puja | durga-puja-001 | Built, in checks |
-| Saraswati Puja | /occasions/puja/saraswati-puja | saraswati-puja-001 | Built, in checks |
-| Lakshmi Puja | /occasions/puja/lakshmi-puja | lakshmi-puja-001 | Built, in checks |
-| Vishwakarma Puja | /occasions/puja/vishwakarma-puja | vishwakarma-puja-001 | Built, in checks |
-| Akhand Ramayan Path | /occasions/puja/akhand-ramayan-path | akhand-ramayan-path-001 | Built, in checks |
-| Temple Anniversary | /occasions/puja/temple-anniversary | temple-anniversary-001 | Built, in checks |
-| Spiritual Retreat | /occasions/puja/spiritual-retreat | spiritual-retreat-001 | Built, in checks |
+| Sundarkand & Hanuman Chalisa | /occasions/puja/hanuman-chalisa | hanuman-chalisa-001 | Live |
+| Ram Navami | /occasions/puja/ram-navami | ram-navami-001 | Live |
+| Janmashtami | /occasions/puja/janmashtami | janmashtami-001 | Live |
+| Mahashivratri | /occasions/puja/mahashivratri | mahashivratri-001 | Live |
+| Hanuman Jayanti | /occasions/puja/hanuman-jayanti | hanuman-jayanti-001 | Live |
+| Navratri Puja | /occasions/puja/navratri | navratri-001 | Live |
+| Durga Puja | /occasions/puja/durga-puja | durga-puja-001 | Live |
+| Saraswati Puja | /occasions/puja/saraswati-puja | saraswati-puja-001 | Live |
+| Lakshmi Puja | /occasions/puja/lakshmi-puja | lakshmi-puja-001 | Live |
+| Vishwakarma Puja | /occasions/puja/vishwakarma-puja | vishwakarma-puja-001 | Live |
+| Akhand Ramayan Path | /occasions/puja/akhand-ramayan-path | akhand-ramayan-path-001 | Live |
+| Temple Anniversary | /occasions/puja/temple-anniversary | temple-anniversary-001 | Live |
+| Spiritual Retreat | /occasions/puja/spiritual-retreat | spiritual-retreat-001 | Live |
 | Satsang | /occasions/puja/satsang | tulsi-puja-001 | Live |
-| Jain Paryushan | /occasions/puja/paryushan | paryushan-001 | Built, in checks |
-| Mahavir Jayanti | /occasions/puja/mahavir-jayanti | mahavir-jayanti-001 | Built, in checks |
-| Buddha Purnima | /occasions/puja/buddha-purnima | buddha-purnima-001 | Built, in checks |
-| Gurpurab | /occasions/puja/gurpurab | gurpurab-001 | Built, in checks |
-| Eid al-Fitr | /occasions/puja/eid-al-fitr | eid-al-fitr-001 | Built, in checks |
-| Eid al-Adha | /occasions/puja/eid-al-adha | eid-al-adha-001 | Built, in checks |
-| Milad-un-Nabi | /occasions/puja/milad-un-nabi | milad-un-nabi-001 | Built, in checks |
-| Christmas Prayer & Church Gatherings | /occasions/puja/christmas-service | christmas-service-001 | Built, in checks |
-| Easter Church Gatherings | /occasions/puja/easter-service | easter-service-001 | Built, in checks |
+| Jain Paryushan | /occasions/puja/paryushan | paryushan-001 | Live |
+| Mahavir Jayanti | /occasions/puja/mahavir-jayanti | mahavir-jayanti-001 | Live |
+| Buddha Purnima | /occasions/puja/buddha-purnima | buddha-purnima-001 | Live |
+| Gurpurab | /occasions/puja/gurpurab | gurpurab-001 | Live |
+| Eid al-Fitr | /occasions/puja/eid-al-fitr | eid-al-fitr-001 | Live |
+| Eid al-Adha | /occasions/puja/eid-al-adha | eid-al-adha-001 | Live |
+| Milad-un-Nabi | /occasions/puja/milad-un-nabi | milad-un-nabi-001 | Live |
+| Christmas Prayer & Church Gatherings | /occasions/puja/christmas-service | christmas-service-001 | Live |
+| Easter Church Gatherings | /occasions/puja/easter-service | easter-service-001 | Live |
 
 ## festivals
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
-| Diwali Celebrations | /occasions/festivals/diwali | diwali-001 | Built, in checks |
-| Holi Party | /occasions/festivals/holi | - | To do |
-| Holika Dahan | /occasions/festivals/holika-dahan | - | To do |
-| Rang Panchami | /occasions/festivals/rang-panchami | - | To do |
-| Navratri & Garba Night | /occasions/festivals/garba | - | To do |
-| Dandiya Night | /occasions/festivals/dandiya | dandiya-001 | Built, in checks |
-| Dussehra | /occasions/festivals/dussehra | - | To do |
-| Makar Sankranti | /occasions/festivals/makar-sankranti | - | To do |
-| Uttarayan | /occasions/festivals/uttarayan | - | To do |
-| Lohri | /occasions/festivals/lohri | - | To do |
-| Baisakhi | /occasions/festivals/baisakhi | baisakhi-001 | Built, in checks |
-| Chhath Puja | /occasions/festivals/chhath-puja | - | To do |
-| Chhath Arghya Gathering | /occasions/festivals/chhath-arghya | - | To do |
-| Onam | /occasions/festivals/onam | - | To do |
-| Pongal | /occasions/festivals/pongal | - | To do |
-| Vishu | /occasions/festivals/vishu | - | To do |
-| Ugadi | /occasions/festivals/ugadi | - | To do |
-| Gudi Padwa | /occasions/festivals/gudi-padwa | - | To do |
-| Bihu | /occasions/festivals/bihu | - | To do |
-| Teej | /occasions/festivals/teej | - | To do |
+| Diwali Celebrations | /occasions/festivals/diwali | diwali-001 | Live |
+| Holi Party | /occasions/festivals/holi | holi-001 | Live |
+| Holika Dahan | /occasions/festivals/holika-dahan | holika-dahan-001 | Live |
+| Rang Panchami | /occasions/festivals/rang-panchami | rang-panchami-001 | Live |
+| Navratri & Garba Night | /occasions/festivals/garba | garba-001 | Live |
+| Dandiya Night | /occasions/festivals/dandiya | dandiya-001 | Live |
+| Dussehra | /occasions/festivals/dussehra | dussehra-001 | Live |
+| Makar Sankranti | /occasions/festivals/makar-sankranti | makar-sankranti-001 | Live |
+| Uttarayan | /occasions/festivals/uttarayan | uttarayan-001 | Live |
+| Lohri | /occasions/festivals/lohri | lohri-001 | Live |
+| Baisakhi | /occasions/festivals/baisakhi | baisakhi-001 | Live |
+| Chhath Puja | /occasions/festivals/chhath-puja | chhath-puja-001 | Live |
+| Chhath Arghya Gathering | /occasions/festivals/chhath-arghya | chhath-arghya-001 | Live |
+| Onam | /occasions/festivals/onam | onam-001 | Live |
+| Pongal | /occasions/festivals/pongal | pongal-001 | Live |
+| Vishu | /occasions/festivals/vishu | vishu-001 | Live |
+| Ugadi | /occasions/festivals/ugadi | ugadi-001 | Live |
+| Gudi Padwa | /occasions/festivals/gudi-padwa | gudi-padwa-001 | Live |
+| Bihu | /occasions/festivals/bihu | bihu-001 | Live |
+| Teej | /occasions/festivals/teej | teej-001 | Live |
 | Hartalika Teej | /occasions/festivals/hartalika-teej | hartalika-teej-001 | Built, in checks |
-| Karwa Chauth | /occasions/festivals/karwa-chauth | - | To do |
-| Raksha Bandhan | /occasions/festivals/raksha-bandhan | - | To do |
-| Bhai Dooj | /occasions/festivals/bhai-dooj | - | To do |
-| Janmashtami Dahi Handi | /occasions/festivals/dahi-handi | - | To do |
-| Independence Day | /occasions/festivals/independence-day | - | To do |
-| Republic Day | /occasions/festivals/republic-day | - | To do |
+| Karwa Chauth | /occasions/festivals/karwa-chauth | karwa-chauth-001 | Built, in checks |
+| Raksha Bandhan | /occasions/festivals/raksha-bandhan | raksha-bandhan-001 | Built, in checks |
+| Bhai Dooj | /occasions/festivals/bhai-dooj | bhai-dooj-001 | Built, in checks |
+| Janmashtami Dahi Handi | /occasions/festivals/dahi-handi | dahi-handi-001 | Built, in checks |
+| Independence Day | /occasions/festivals/independence-day | independence-day-001 | Built, in checks |
+| Republic Day | /occasions/festivals/republic-day | republic-day-001 | Built, in checks |
 | Children’s Day Celebrations | /occasions/festivals/childrens-day | education | Live |
 | Teacher’s Day Celebrations | /occasions/festivals/teachers-day | education | Live |
 | Women’s Day Celebrations | /occasions/festivals/international-womens-day | seasonal | Live |
 | Mother’s Day | /occasions/festivals/mothers-day | seasonal | Live |
 | Father’s Day | /occasions/festivals/fathers-day | seasonal | Live |
-| Friendship Day | /occasions/festivals/friendship-day | - | To do |
+| Friendship Day | /occasions/festivals/friendship-day | friendship-day-001 | Built, in checks |
 
 ## baby
 
@@ -178,39 +178,39 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
-| School Annual Day | /occasions/education/school-annual-day | - | To do |
-| Sports Day | /occasions/education/sports-day | - | To do |
-| Graduation Day | /occasions/education/graduation-ceremony | - | To do |
-| Kindergarten Graduation | /occasions/education/kindergarten-graduation | - | To do |
-| Convocation | /occasions/education/convocation | - | To do |
-| School Admission Open House | /occasions/education/school-open-house | - | To do |
-| Parent Orientation | /occasions/education/parent-orientation | - | To do |
-| Parent-Teacher Meeting | /occasions/education/parent-teacher-meeting | - | To do |
-| Parents’ Day | /occasions/education/parents-day | - | To do |
-| Grandparents’ Day | /occasions/education/grandparents-day | - | To do |
-| Children’s Day | /occasions/education/childrens-day | - | To do |
-| Teachers’ Day | /occasions/education/teachers-day | - | To do |
-| School Farewell | /occasions/education/school-farewell | - | To do |
+| School Annual Day | /occasions/education/school-annual-day | school-annual-day-001 | Built, in checks |
+| Sports Day | /occasions/education/sports-day | sports-day-001 | Built, in checks |
+| Graduation Day | /occasions/education/graduation-ceremony | graduation-ceremony-001 | Built, in checks |
+| Kindergarten Graduation | /occasions/education/kindergarten-graduation | kindergarten-graduation-001 | Built, in checks |
+| Convocation | /occasions/education/convocation | convocation-001 | Built, in checks |
+| School Admission Open House | /occasions/education/school-open-house | school-open-house-001 | Built, in checks |
+| Parent Orientation | /occasions/education/parent-orientation | parent-orientation-001 | Built, in checks |
+| Parent-Teacher Meeting | /occasions/education/parent-teacher-meeting | parent-teacher-meeting-001 | Built, in checks |
+| Parents’ Day | /occasions/education/parents-day | parents-day-001 | Built, in checks |
+| Grandparents’ Day | /occasions/education/grandparents-day | grandparents-day-001 | Built, in checks |
+| Children’s Day | /occasions/education/childrens-day | childrens-day-001 | Built, in checks |
+| Teachers’ Day | /occasions/education/teachers-day | teachers-day-001 | Built, in checks |
+| School Farewell | /occasions/education/school-farewell | school-farewell-001 | Built, in checks |
 | Freshers’ Party | /occasions/education/freshers-party | - | To do |
 | School Picnic | /occasions/education/school-picnic | - | To do |
-| Educational Excursion | /occasions/education/educational-excursion | - | To do |
-| Science Exhibition | /occasions/education/science-exhibition | - | To do |
-| Art & Craft Exhibition | /occasions/education/art-craft-exhibition | - | To do |
-| Book Fair | /occasions/education/book-fair | - | To do |
+| Educational Excursion | /occasions/education/educational-excursion | educational-excursion-001 | Built, in checks |
+| Science Exhibition | /occasions/education/science-exhibition | science-exhibition-001 | Built, in checks |
+| Art & Craft Exhibition | /occasions/education/art-craft-exhibition | art-craft-exhibition-001 | Built, in checks |
+| Book Fair | /occasions/education/book-fair | book-fair-001 | Built, in checks |
 | Talent Show | /occasions/education/talent-show | - | To do |
-| Dance Recital | /occasions/education/dance-recital | - | To do |
-| Music Recital | /occasions/education/music-recital | - | To do |
-| Fancy Dress Competition | /occasions/education/fancy-dress | - | To do |
+| Dance Recital | /occasions/education/dance-recital | dance-recital-001 | Built, in checks |
+| Music Recital | /occasions/education/music-recital | music-recital-001 | Built, in checks |
+| Fancy Dress Competition | /occasions/education/fancy-dress | fancy-dress-001 | Built, in checks |
 | Colour Day | /occasions/education/colour-day | - | To do |
 | Fruit & Vegetable Day | /occasions/education/fruit-vegetable-day | - | To do |
-| Little Chef Day | /occasions/education/little-chef-day | - | To do |
-| Storytelling Day | /occasions/education/storytelling-day | - | To do |
-| Reading Day | /occasions/education/reading-day | - | To do |
+| Little Chef Day | /occasions/education/little-chef-day | little-chef-day-001 | Built, in checks |
+| Storytelling Day | /occasions/education/storytelling-day | storytelling-day-001 | Built, in checks |
+| Reading Day | /occasions/education/reading-day | reading-day-001 | Built, in checks |
 | Environment Day | /occasions/education/environment-day | - | To do |
 | Annual Sports Meet | /occasions/education/annual-sports-meet | - | To do |
-| Prize Distribution | /occasions/education/prize-distribution | - | To do |
-| Cultural Fest | /occasions/education/cultural-fest | - | To do |
-| School Foundation Day | /occasions/education/school-foundation-day | - | To do |
+| Prize Distribution | /occasions/education/prize-distribution | prize-distribution-001 | Built, in checks |
+| Cultural Fest | /occasions/education/cultural-fest | cultural-fest-001 | Built, in checks |
+| School Foundation Day | /occasions/education/school-foundation-day | school-foundation-day-001 | Built, in checks |
 | Summer Camp | /occasions/education/summer-camp | - | To do |
 | Winter Camp | /occasions/education/winter-camp | - | To do |
 | Workshop & Seminar | /occasions/education/education-workshop | - | To do |

@@ -54,6 +54,10 @@ for j,n in enumerate((8,9)):
 W.save(o+'.png')
 import os
 [os.remove(f'{o}-{n}.png') for n in range(1,10)]`]);
+    try {   // what the server would refuse
+      const { validateContent } = await import('../../public/engine/schema.js'), t = (await import('../../public/engine/templates/' + id + '/config.js')).default;
+      for (const e of validateContent(t.schema, t.demoContent || t.demo).errors.slice(0, 5)) E.push('server refuses ' + e.path + ': ' + e.message);
+    } catch (e) { E.push('config cannot be read: ' + e.message); }
     const U = [...new Set(E)]; bad += U.length ? 1 : 0; console.log(`${U.length ? 'FIX ' : 'PASS'} ${id}${U.map(x => '\n     · ' + x.slice(0, 420)).join('')}`);
   };
   let i = 0; await Promise.all(Array.from({ length: Math.min(+(process.env.J || 2), ids.length) }, async () => { while (i < ids.length) await one(ids[i++]); })); await b.close(); process.exitCode = bad ? 1 : 0;

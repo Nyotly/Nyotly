@@ -50,3 +50,11 @@ ugadi-001
 gudi-padwa-001
 bihu-001
 teej-001
+republic-day-001
+karwa-chauth-001
+raksha-bandhan-001
+bhai-dooj-001
+hartalika-teej-001
+dahi-handi-001
+friendship-day-001
+independence-day-001

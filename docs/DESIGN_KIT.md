@@ -41,3 +41,6 @@ Look up what the occasion means, who celebrates it, what is done, and the right 
 
 ## 5 · Check
 The preview server runs at http://localhost:8790. `export NODE_PATH=$(npm root -g)`; `python3 scripts/art/d_<slug>.py`; quick look: `node scripts/art/view.cjs <svg> /tmp/<slug>.png 400 820`; full test: `node scripts/art/check.cjs <slug>-001` (about 15 s; fix everything it reports) and then **open `/tmp/sheets/<slug>-001.png` and look critically**: is the art beautiful and balanced, does anything overlap or float, is the name readable, does the small phone work, does the laptop look designed, is the page more than a template? Improve until you would buy it. Expect two or three rounds per design. Do not commit, do not run build-registry, do not start servers, do not touch other folders.
+
+- **Icons for `info`** must be one of: dress, parking, stay, transport, weather, food, kids, camera, clock, accessible, gift, diet, medical, essentials, etiquette, contact, info. `check.cjs` now also runs the server's own validation on the demo content.
+- On phones the kit shows only the music button (no title) and hides the "Scroll down" cue on `full` and `frame` covers.
