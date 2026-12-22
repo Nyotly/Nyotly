@@ -381,4 +381,11 @@ body += nest("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' v
 for i in range(7):
     body += f"<ellipse cx='{502 - i * 1.2:.1f}' cy='{150 + i * 26}' rx='3.4' ry='7' fill='#DDF1FF' opacity='.9'/>"
 open(os.path.join(out, 'tulsi-puja.svg'), 'w').write(wrap(defs, body))
+# Dhoop: the lit incense on the chowki under the carved arch, the smoke rising and gathering (no name)
+P = 'dhoop-puja-001/assets/'
+defs = ''
+body = ''
+for L_ in ['room.svg', 'glow.svg', 'flame.svg', 'cloud.svg', 'wisp1.svg', 'wisp2.svg', 'wisp3.svg']:
+    body += nest(read(P + L_), -100, -260, 1000, 1500)
+open(os.path.join(out, 'dhoop-puja.svg'), 'w').write(wrap(defs, body))
 print('ok')
