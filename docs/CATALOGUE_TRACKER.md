@@ -7,9 +7,9 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | wedding | 19 | 3 | 16 | 0 | 3 | 16 |
 | birthday | 17 | 4 | 13 | 0 | 4 | 13 |
 | puja | 36 | 5 | 31 | 31 | 36 | 0 |
-| festivals | 33 | 5 | 28 | 28 | 25 | 0 |
+| festivals | 33 | 5 | 28 | 28 | 33 | 0 |
 | baby | 23 | 15 | 8 | 0 | 15 | 8 |
-| education | 40 | 0 | 40 | 26 | 0 | 14 |
+| education | 40 | 0 | 40 | 35 | 0 | 5 |
 | housewarming | 15 | 4 | 11 | 0 | 4 | 11 |
 | corporate | 29 | 0 | 29 | 0 | 0 | 29 |
 | parties | 24 | 2 | 22 | 0 | 2 | 22 |
@@ -19,7 +19,7 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | seasonal | 19 | 3 | 16 | 0 | 3 | 16 |
 | religions-international | 17 | 0 | 17 | 0 | 0 | 17 |
 | personal | 13 | 0 | 13 | 0 | 0 | 13 |
-| **Total** | 338 | 44 | 294 | 85 | 95 | 209 |
+| **Total** | 338 | 44 | 294 | 94 | 103 | 200 |
 
 ## wedding
 
@@ -132,19 +132,19 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Gudi Padwa | /occasions/festivals/gudi-padwa | gudi-padwa-001 | Live |
 | Bihu | /occasions/festivals/bihu | bihu-001 | Live |
 | Teej | /occasions/festivals/teej | teej-001 | Live |
-| Hartalika Teej | /occasions/festivals/hartalika-teej | hartalika-teej-001 | Built, in checks |
-| Karwa Chauth | /occasions/festivals/karwa-chauth | karwa-chauth-001 | Built, in checks |
-| Raksha Bandhan | /occasions/festivals/raksha-bandhan | raksha-bandhan-001 | Built, in checks |
-| Bhai Dooj | /occasions/festivals/bhai-dooj | bhai-dooj-001 | Built, in checks |
-| Janmashtami Dahi Handi | /occasions/festivals/dahi-handi | dahi-handi-001 | Built, in checks |
-| Independence Day | /occasions/festivals/independence-day | independence-day-001 | Built, in checks |
-| Republic Day | /occasions/festivals/republic-day | republic-day-001 | Built, in checks |
+| Hartalika Teej | /occasions/festivals/hartalika-teej | hartalika-teej-001 | Live |
+| Karwa Chauth | /occasions/festivals/karwa-chauth | karwa-chauth-001 | Live |
+| Raksha Bandhan | /occasions/festivals/raksha-bandhan | raksha-bandhan-001 | Live |
+| Bhai Dooj | /occasions/festivals/bhai-dooj | bhai-dooj-001 | Live |
+| Janmashtami Dahi Handi | /occasions/festivals/dahi-handi | dahi-handi-001 | Live |
+| Independence Day | /occasions/festivals/independence-day | independence-day-001 | Live |
+| Republic Day | /occasions/festivals/republic-day | republic-day-001 | Live |
 | Children’s Day Celebrations | /occasions/festivals/childrens-day | education | Live |
 | Teacher’s Day Celebrations | /occasions/festivals/teachers-day | education | Live |
 | Women’s Day Celebrations | /occasions/festivals/international-womens-day | seasonal | Live |
 | Mother’s Day | /occasions/festivals/mothers-day | seasonal | Live |
 | Father’s Day | /occasions/festivals/fathers-day | seasonal | Live |
-| Friendship Day | /occasions/festivals/friendship-day | friendship-day-001 | Built, in checks |
+| Friendship Day | /occasions/festivals/friendship-day | friendship-day-001 | Live |
 
 ## baby
 
@@ -191,29 +191,29 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Children’s Day | /occasions/education/childrens-day | childrens-day-001 | Built, in checks |
 | Teachers’ Day | /occasions/education/teachers-day | teachers-day-001 | Built, in checks |
 | School Farewell | /occasions/education/school-farewell | school-farewell-001 | Built, in checks |
-| Freshers’ Party | /occasions/education/freshers-party | - | To do |
-| School Picnic | /occasions/education/school-picnic | - | To do |
+| Freshers’ Party | /occasions/education/freshers-party | freshers-party-001 | Built, in checks |
+| School Picnic | /occasions/education/school-picnic | school-picnic-001 | Built, in checks |
 | Educational Excursion | /occasions/education/educational-excursion | educational-excursion-001 | Built, in checks |
 | Science Exhibition | /occasions/education/science-exhibition | science-exhibition-001 | Built, in checks |
 | Art & Craft Exhibition | /occasions/education/art-craft-exhibition | art-craft-exhibition-001 | Built, in checks |
 | Book Fair | /occasions/education/book-fair | book-fair-001 | Built, in checks |
-| Talent Show | /occasions/education/talent-show | - | To do |
+| Talent Show | /occasions/education/talent-show | talent-show-001 | Built, in checks |
 | Dance Recital | /occasions/education/dance-recital | dance-recital-001 | Built, in checks |
 | Music Recital | /occasions/education/music-recital | music-recital-001 | Built, in checks |
 | Fancy Dress Competition | /occasions/education/fancy-dress | fancy-dress-001 | Built, in checks |
-| Colour Day | /occasions/education/colour-day | - | To do |
-| Fruit & Vegetable Day | /occasions/education/fruit-vegetable-day | - | To do |
+| Colour Day | /occasions/education/colour-day | colour-day-001 | Built, in checks |
+| Fruit & Vegetable Day | /occasions/education/fruit-vegetable-day | fruit-vegetable-day-001 | Built, in checks |
 | Little Chef Day | /occasions/education/little-chef-day | little-chef-day-001 | Built, in checks |
 | Storytelling Day | /occasions/education/storytelling-day | storytelling-day-001 | Built, in checks |
 | Reading Day | /occasions/education/reading-day | reading-day-001 | Built, in checks |
-| Environment Day | /occasions/education/environment-day | - | To do |
-| Annual Sports Meet | /occasions/education/annual-sports-meet | - | To do |
+| Environment Day | /occasions/education/environment-day | environment-day-001 | Built, in checks |
+| Annual Sports Meet | /occasions/education/annual-sports-meet | annual-sports-meet-001 | Built, in checks |
 | Prize Distribution | /occasions/education/prize-distribution | prize-distribution-001 | Built, in checks |
 | Cultural Fest | /occasions/education/cultural-fest | cultural-fest-001 | Built, in checks |
 | School Foundation Day | /occasions/education/school-foundation-day | school-foundation-day-001 | Built, in checks |
-| Summer Camp | /occasions/education/summer-camp | - | To do |
+| Summer Camp | /occasions/education/summer-camp | summer-camp-001 | Built, in checks |
 | Winter Camp | /occasions/education/winter-camp | - | To do |
-| Workshop & Seminar | /occasions/education/education-workshop | - | To do |
+| Workshop & Seminar | /occasions/education/education-workshop | education-workshop-001 | Built, in checks |
 | Alumni Reunion | /occasions/education/alumni-reunion | - | To do |
 | College Fest | /occasions/education/college-fest | - | To do |
 | College Farewell | /occasions/education/college-farewell | - | To do |

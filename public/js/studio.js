@@ -10,13 +10,14 @@ import { openCreate } from './create.js';
 
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const LAUNCH = ['wedding', 'birthday', 'housewarming', 'puja', 'baby', 'christmas', 'new-years-eve'];     // display order of the launch categories
+const LAUNCH = ['wedding', 'birthday', 'housewarming', 'puja', 'baby', 'festivals', 'education', 'corporate', 'parties', 'entertainment', 'achievements', 'community', 'seasonal', 'religions-international', 'personal', 'christmas', 'new-years-eve'];     // display order of the categories
+const MOTIF = new Set(['wedding', 'birthday', 'housewarming', 'puja', 'baby', 'christmas', 'new-years-eve']);
 const OPENING = { envelope: 'Envelope opening', flaps: 'Envelope opening', door: 'Door opening', glitter: 'Scratch-glitter opening', curtain: 'Curtain opening', tree: 'Light-the-tree opening', ribbon: 'Untie-the-ribbon opening', bauble: 'Bauble opening', clock: 'Midnight clock opening', chandelier: 'Chandelier opening', fireworks: 'Fireworks opening', wish: 'Blow-out-the-candles opening', key: 'Turn-the-key opening', petals: 'Petal-offering opening', bangles: 'Stacking-bangles opening', steps: 'Little-footsteps opening', ghanti: 'Temple-bell opening', blueprint: 'Draw-the-house opening', sky: 'Sky-lantern opening', lori: 'Rock-the-cradle opening' };
 
 /* designs grouped by occasion category (catalogue keys → categories, e.g. baby-shower → baby) */
 const live = designs.filter(d => d.status === 'available');
 const byCat = cat => live.filter(d => d.category === cat);
-const cats = LAUNCH.filter(c => occasions.some(o => o.category === c));      // only categories that are active on the site
+const cats = LAUNCH.filter(c => occasions.some(o => o.category === c) && (MOTIF.has(c) || byCat(c).length));      // only categories that are active on the site
 
 let names = {};                                                               // category → official name (from the catalogue API)
 const nameOf = c => names[c] || occasions.find(o => o.category === c)?.label || c;
@@ -48,7 +49,7 @@ function renderOccasions() {
       h('span', { class: 'cs-tab', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }),
       h('span', { class: 'cs-card-txt' }, h('b', { class: 'cs-occ-name', text: nameOf(c) }), h('small', { class: 'cs-occ-meta', text: meta }),
         soon ? null : h('span', { class: 'cs-go', 'aria-hidden': 'true' }, 'Draw this card', icon('M5 12h13M13 6l6 6-6 6'))),
-      h('img', { class: 'cs-motif', src: `/img/occasions/motif/${c}.svg`, alt: '', width: '96', height: '96', loading: 'lazy', decoding: 'async' }),
+      h('img', { class: 'cs-motif', src: MOTIF.has(c) ? `/img/occasions/motif/${c}.svg` : `/img/occasions/${c}-300.webp`, alt: '', width: '96', height: '96', loading: 'lazy', decoding: 'async' }),
       artFor(c, ds)
     ];
     const li = h('li', { class: `cs-card cs-c-${c}${soon ? ' is-soon' : ''}`, style: `--i:${i};--n:${cats.length}` });
@@ -63,9 +64,19 @@ function renderOccasions() {
 }
 
 /* ── screen 2 · designs ── */
-let io;
+let io, wants = '', subNames = {};
+/* a category with many occasions (Diwali, Lohri, Onam …) gets a small menu above its designs */
+function pickFor(cat, all) {
+  let box = $('cs-pick'); const subs = [...new Set(all.flatMap(d => d.for || []))].filter(s => subNames[s]).sort((a, b) => subNames[a].localeCompare(subNames[b]));
+  if (subs.length < 3) { box?.remove(); wants = ''; return all; }
+  if (!subs.includes(wants)) wants = '';
+  if (!box) { box = h('label', { id: 'cs-pick', class: 'cs-pick' }); $('cs-stage').before(box); }
+  box.replaceChildren(h('span', { text: 'What is it for?' }), h('select', { onchange: e => { wants = e.target.value; renderDesigns(cat); } },
+    h('option', { value: '', text: 'Show all' }), ...subs.map(s => h('option', { value: s, text: subNames[s], selected: s === wants }))));
+  return wants ? all.filter(d => d.for?.includes(wants)) : all;
+}
 function renderDesigns(cat) {
-  const list = byCat(cat), stage = $('cs-stage'), dots = $('cs-dots');
+  const list = pickFor(cat, byCat(cat)), stage = $('cs-stage'), dots = $('cs-dots');
   $('cs-occ-name').textContent = nameOf(cat);
   io?.disconnect();
   if (!list.length) {
@@ -92,7 +103,7 @@ function renderDesigns(cat) {
             h('a', { class: 'cs-btn cs-btn-ghost', href: d.previewUrl }, 'Preview'),
             h('button', { type: 'button', class: 'cs-btn cs-btn-wine', onclick: e => choose(d, cat, e.currentTarget) }, 'Choose this design')))));
   })));
-  dots.replaceChildren(...(list.length > 1 ? list.map((d, i) => h('i', { 'data-i': i })) : []));
+  dots.replaceChildren(...(list.length > 1 && list.length < 13 ? list.map((d, i) => h('i', { 'data-i': i })) : []));
   const rail = $('cs-rail');
   if ('IntersectionObserver' in window && list.length > 1) {
     io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const i = [...rail.children].indexOf(en.target); dots.querySelectorAll('i').forEach((x, k) => x.classList.toggle('on', k === i)); rail.querySelectorAll('.cs-d').forEach((x, k) => x.classList.toggle('is-focus', k === i)); } }), { root: rail, threshold: .6 });
@@ -135,7 +146,8 @@ document.documentElement.classList.add('cs-ready');
 fetch('/api/catalogue').then(r => r.ok ? r.json() : null).then(j => {
   if (!j?.categories) return;
   names = Object.fromEntries(j.categories.filter(c => !c.parent).map(c => [c.slug, c.name]));
+  subNames = Object.fromEntries((j.occasions || []).map(o => [o.slug, o.name]));
   renderOccasions();
-  const seg = location.pathname.split('/')[2]; if (cats.includes(seg)) { $('cs-occ-name').textContent = nameOf(seg); document.title = `Choose your ${nameOf(seg)} design · NYOTLY`; }
+  const seg = location.pathname.split('/')[2]; if (cats.includes(seg)) { renderDesigns(seg); $('cs-occ-name').textContent = nameOf(seg); document.title = `Choose your ${nameOf(seg)} design · NYOTLY`; }
 }).catch(() => {});
 if (!live.length) toast('Designs are loading — please refresh in a moment.');

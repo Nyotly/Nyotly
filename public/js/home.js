@@ -514,7 +514,7 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
   if (!list.length) { sec.hidden = true; return; }
   const deck = document.getElementById('xs-deck'), strip = document.getElementById('xs-strip'), n = list.length;
   const $ = id => document.getElementById(id);
-  const ACC = { wedding: '#8D233D', engagement: '#8D233D', birthday: '#5B2A86', housewarming: '#1F6B4A', puja: '#B0531A', baby: '#2F5A8F', christmas: '#1E3B2C', 'new-years-eve': '#8C6A26' };
+  const ACC = { wedding: '#8D233D', engagement: '#8D233D', birthday: '#5B2A86', housewarming: '#1F6B4A', puja: '#B0531A', baby: '#2F5A8F', festivals: '#8C2350', education: '#1C5F6D', christmas: '#1E3B2C', 'new-years-eve': '#8C6A26' };
   const src = d => `/img/designs/${d.id}-phone-400.webp`;
   const fb = e => { const i = e.target; if (!i.dataset.fb) { i.dataset.fb = 1; i.removeAttribute('srcset'); const d = list[+i.dataset.k]; i.src = `${d.cover}-400.webp`; } };
   const cards = list.map((d, k) => h('a', { class: 'xs-card', href: d.detailUrl, 'aria-label': `${d.name} — ${occasionLabel(d.occasion)} invitation`, draggable: 'false' },

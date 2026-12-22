@@ -1,0 +1,36 @@
+@import url(/engine/kit.css);
+/* Ten Good Minutes: ruled paper, blue ink, four sticky notes; Kalam's pen strokes with Atkinson Hyperlegible for the facts. */
+[data-theme="parent-teacher-meeting-001"]{--bg:#FAFCFF;--card:#FFFFFF;--ink:#1A2B5E;--soft:#45547F;--main:#1D3E9E;--main-d:#152E78;--accent:#FFE36B;--title:#1D3E9E;--name:#1D3E9E;--r:6px;--tw:700;--track:-.01em;--cover-at:11svh;--name-size:clamp(3rem,15vw,5rem);
+  --display:"Kalam",cursive;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--divider:url(/engine/templates/parent-teacher-meeting-001/assets/divider.svg);--dw:210px;--dh:35px;--seal:4px}
+[data-theme="parent-teacher-meeting-001"] .cover-heading{align-self:center;justify-self:center;padding:3px 14px 2px;background:#FFE36B;color:#1A2B5E;letter-spacing:.02em;text-transform:none;font-size:1rem;transform:rotate(-1.5deg)}
+[data-theme="parent-teacher-meeting-001"] .scroll-cue{display:none}
+/* the page is one long sheet: faint ruling and a red margin line */
+[data-theme="parent-teacher-meeting-001"] .inv{background:linear-gradient(90deg,transparent 15px,rgba(240,127,147,.6) 15px 16px,transparent 16px 19px,rgba(240,127,147,.6) 19px 20px,transparent 20px),repeating-linear-gradient(#FAFCFF 0 31px,#D9E5F8 31px 32px)}
+[data-theme="parent-teacher-meeting-001"] .sec:not(.sec-cover){padding-left:34px;padding-right:22px}
+[data-theme="parent-teacher-meeting-001"] :is(.invite-card,.evs,.vn-card,.faq){box-shadow:0 0 0 1.5px #8FA8E3,0 14px 22px -18px #1A2B5E}
+[data-theme="parent-teacher-meeting-001"] .invite-card{border-radius:4px 26px 6px 22px/18px 5px 24px 6px}
+[data-theme="parent-teacher-meeting-001"] .sec-head{border-bottom:0!important;padding-bottom:0!important}
+[data-theme="parent-teacher-meeting-001"] .sec-title{text-decoration:underline;text-decoration-color:#FFD83B;text-decoration-thickness:.22em;text-underline-offset:.04em;text-decoration-skip-ink:none}
+[data-theme="parent-teacher-meeting-001"] .cd-cell+.cd-cell{border-left:2px dashed #8FA8E3!important}
+[data-theme="parent-teacher-meeting-001"] .evs-list{gap:26px}
+[data-theme="parent-teacher-meeting-001"] .evs-time{border-radius:3px!important;background:#FFE36B!important;color:#1A2B5E!important;transform:rotate(-1.6deg)}
+[data-theme="parent-teacher-meeting-001"] .evs:nth-child(2) .evs-time{background:#FFA9C0!important;transform:rotate(1.2deg)}[data-theme="parent-teacher-meeting-001"] .evs:nth-child(3) .evs-time{background:#9FE8CB!important}
+[data-theme="parent-teacher-meeting-001"] .info-list{gap:18px 14px}
+[data-theme="parent-teacher-meeting-001"] .info-item{--soft:#2E3C68;border-bottom-right-radius:22px 12px}
+[data-theme="parent-teacher-meeting-001"] .info-item:nth-child(1){background:#FFE88A}[data-theme="parent-teacher-meeting-001"] .info-item:nth-child(2){background:#FFBACD}[data-theme="parent-teacher-meeting-001"] .info-item:nth-child(3){background:#B1EED6}[data-theme="parent-teacher-meeting-001"] .info-item:nth-child(4){background:#BBE0FF}
+[data-theme="parent-teacher-meeting-001"] .info-item b{font-family:Kalam,cursive;font-size:1.2rem}
+[data-theme="parent-teacher-meeting-001"] .info-ico{background:none;color:#1D3E9E}
+[data-theme="parent-teacher-meeting-001"] .faq{background:#fff;border-radius:6px;padding-left:16px;padding-right:16px}
+[data-theme="parent-teacher-meeting-001"] .rsvp-seal{background:#FFE36B;color:#1A2B5E;box-shadow:0 16px 20px -14px #1A2B5E;border-bottom-right-radius:34px 16px;transform:rotate(-3deg)}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="parent-teacher-meeting-001"] .inv:not(.inv-story,[data-lcover=frame]) .k-wide{width:100%}
+  [data-theme="parent-teacher-meeting-001"] .inv{background:repeating-linear-gradient(#FAFCFF 0 31px,#D9E5F8 31px 32px)}}
+/* opening */
+body[data-theme="parent-teacher-meeting-001"] .env.sc{--sc-bg:#DCE8FB;--sc-ink:#1D3E9E;--sc-accent:#FFD83B;--sc-name:#1D3E9E;--sc-say:7.4%;--sc-size:15cqw;--sc-weight:700;--sc-pill:#1D3E9E;--sc-pill-ink:#fff}
+.sc .sc-pic svg .st{transform-origin:50% 0}
+.sc .st.on{opacity:0;transform:translate(26px,-54px) rotate(-16deg) scale(1.06,.5);transition:transform .62s cubic-bezier(.5,0,.6,1),opacity .3s .34s}.sc :is(.st0,.st2).on{transform:translate(-26px,-54px) rotate(14deg) scale(1.06,.5)}
+.sc .st0:not(.on){animation:pmLift 5s ease-in-out infinite}@keyframes pmLift{0%,70%,100%{transform:none}82%{transform:scaleY(.955) rotate(-.8deg)}}
+.sc .chL{transform:translateX(-14px)}.sc .chR{transform:translateX(16px)}
+.sc.s-sit .chL{transform:translateX(18px);transition:transform .7s cubic-bezier(.2,.9,.3,1)}.sc.s-sit .chR{transform:translateX(-20px);transition:transform .7s .12s cubic-bezier(.2,.9,.3,1)}
+.sc .sc-pic svg :is(.chC,.tk){transform-origin:50% 100%}.sc .chC{transform:scale(0)}.sc.s-child .chC{transform:none;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.sc .tk{opacity:0;transform:scale(.4)}.sc.s-tick .tk{opacity:1;transform:none;transition:transform .5s cubic-bezier(.3,1.9,.5,1),opacity .15s}
+.sc.s-tick .air{transform:translate(14px,-26px) rotate(-6deg);transition:transform 1.6s ease-out}

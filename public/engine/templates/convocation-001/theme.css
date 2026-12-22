@@ -1,0 +1,34 @@
+@import url(/engine/kit.css);
+/* The Mace and the Hall: black-maroon, carpet red and blush stone; Libre Caslon is the letter of printed degrees and statutes. */
+[data-theme="convocation-001"]{--bg:#1D0A11;--card:#2C121B;--ink:#F8ECE6;--soft:#DCC4BE;--main:#F3B59B;--main-d:#F3B59B;--on:#2A0B13;--accent:#A3172E;--title:#FBEFE9;--r:2px;--rb:2px;--tw:400;--track:.002em;--line:rgba(243,181,155,.34);
+  --display:"Libre Caslon Display","Libre Caslon Text",Georgia,serif;--body:"Spectral",Georgia,serif;--divider:url(/engine/templates/convocation-001/assets/divider.svg);--dw:230px;--dh:42px;--name-size:clamp(2.9rem,13.4vw,4.6rem);--name-size-wide:clamp(3.4rem,5.4vw,5.4rem);--art-h:53svh;--seal:50%}
+[data-theme="convocation-001"] .inv{font-weight:500;font-size:1.08rem}
+[data-theme="convocation-001"] .sec-title{font-size:clamp(2.2rem,9vw,3.1rem)}
+[data-theme="convocation-001"] .inv[data-lcover=split] .cover-inner{padding-top:calc(var(--art-h) + 30px)}
+[data-theme="convocation-001"] .inv[data-lcover=split] .k-art{border-bottom:5px double #C98478}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="convocation-001"] .inv[data-lcover=split]:not(.inv-story) .k-art{border:0;border-left:5px double #C98478}body[data-theme="convocation-001"] .inv[data-lcover=split]:not(.inv-story) .cover-inner{padding-top:60px}}
+/* the card of invitation: engraved double rule with cut corners */
+[data-theme="convocation-001"] .invite-card{background:radial-gradient(circle at 0 0,var(--bg) 17px,#C98478 17.6px 18.6px,transparent 19px) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,var(--bg) 17px,#C98478 17.6px 18.6px,transparent 19px) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,var(--bg) 17px,#C98478 17.6px 18.6px,transparent 19px) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,var(--bg) 17px,#C98478 17.6px 18.6px,transparent 19px) 100% 100%/51% 51% no-repeat,var(--card);box-shadow:none;padding-block:46px}
+[data-theme="convocation-001"] .invite-blessing{font-size:1.5rem}
+/* the order of the ceremony is the red carpet itself */
+[data-theme="convocation-001"] .inv[data-lcards=panel] .evs-list{background:linear-gradient(90deg,#6E0E20,#8E1529 12% 88%,#6E0E20);color:#fff;--on:#fff;border-radius:0;box-shadow:inset 9px 0 0 -6px #F1C9B4,inset -9px 0 0 -6px #F1C9B4;padding:14px 12px}
+[data-theme="convocation-001"] .inv[data-lcards=panel] .evs-time{color:#FFD9C8;font-size:1.06rem}
+[data-theme="convocation-001"] .inv[data-lcards=panel] .evs-dress{background:#FFE9DF;color:#5A0F1C}
+[data-theme="convocation-001"] .sec-countdown{max-width:none;background:#A3172E linear-gradient(#8E1529,#6E0E20);--main:#fff;--soft:#fff;--line:rgba(255,255,255,.35)}
+[data-theme="convocation-001"] .sec-countdown:not(.sec-cover)::before{display:none}
+[data-theme="convocation-001"] .rsvp-seal{background:radial-gradient(circle at 38% 30%,#C4283F,#8E1529 70%);color:#fff;box-shadow:0 0 0 5px var(--bg),0 0 0 6px #C98478,0 0 0 10px var(--bg),0 0 0 11px #C98478}
+/* opening */
+body[data-theme="convocation-001"] .env.sc{--sc-bg:#14060B;--sc-ink:#F8ECE6;--sc-accent:#F3B59B;--sc-name:#FFE6DA;--sc-say:8.4%;--sc-size:12.4cqw;--sc-pill:#2A0B13}
+[data-theme="convocation-001"] .sc :is(.fan,.wlit,.spill,.ring){opacity:0}[data-theme="convocation-001"] .sc .sch{opacity:0;transform:translateY(26px)}
+body[data-theme] .sc .sc-pic svg .carpet{transform:scaleY(0);transform-origin:50% 0}
+body[data-theme] .sc .sc-pic svg .dl{transform-origin:0 50%}body[data-theme] .sc .sc-pic svg .dr{transform-origin:100% 50%}
+[data-theme="convocation-001"] .sc:not(.s-begun) .mace{animation:cvWait 4.2s ease-in-out infinite}@keyframes cvWait{0%,60%,100%{transform:none}80%{transform:translateY(-6px)}}
+[data-theme="convocation-001"] .sc.s-go .mace{animation:cvKnock 1.2s linear both}
+@keyframes cvKnock{0%{transform:none}16%{transform:translateY(-34px);animation-timing-function:cubic-bezier(.6,0,1,.6)}26%{transform:none}28%{transform:none}46%{transform:translateY(-34px);animation-timing-function:cubic-bezier(.6,0,1,.6)}56%{transform:none}60%{transform:none}80%{transform:translateY(-46px);animation-timing-function:cubic-bezier(.6,0,1,.6)}91%,100%{transform:none}}
+[data-theme="convocation-001"] .sc.s-go .ring{animation:cvRing 1.2s linear both}
+@keyframes cvRing{0%,25%{opacity:0;transform:scale(.6)}27%{opacity:.9;transform:scale(.7)}50%{opacity:0;transform:scale(1.7)}54%{opacity:0;transform:scale(.6)}57%{opacity:.9;transform:scale(.7)}80%{opacity:0;transform:scale(1.7)}89%{opacity:0;transform:scale(.6)}92%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(1.6)}}
+[data-theme="convocation-001"] .sc.s-lit :is(.fan,.wlit){opacity:1;transition:opacity .5s ease}[data-theme="convocation-001"] .sc.s-lit .w1{transition-delay:.18s}
+[data-theme="convocation-001"] .sc.s-open .dl,[data-theme="convocation-001"] .sc.s-open .dr{transform:scaleX(.17);transition:transform 1.3s cubic-bezier(.45,0,.2,1)}
+[data-theme="convocation-001"] .sc.s-open .spill{opacity:1;transition:opacity 1.1s .25s ease}
+body[data-theme] .sc.s-carpet .sc-pic svg .carpet{transform:none;transition:transform .9s cubic-bezier(.3,.7,.3,1)}
+[data-theme="convocation-001"] .sc.s-proc .sch{opacity:1;transform:none;transition:opacity .6s ease,transform 1.3s cubic-bezier(.2,.7,.3,1)}[data-theme="convocation-001"] .sc.s-proc .p1{transition-delay:.3s}[data-theme="convocation-001"] .sc.s-proc .p2{transition-delay:.6s}

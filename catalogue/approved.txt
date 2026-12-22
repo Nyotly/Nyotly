@@ -58,3 +58,13 @@ hartalika-teej-001
 dahi-handi-001
 friendship-day-001
 independence-day-001
+school-annual-day-001
+sports-day-001
+graduation-ceremony-001
+kindergarten-graduation-001
+convocation-001
+school-open-house-001
+parent-orientation-001
+parent-teacher-meeting-001
+parents-day-001
+grandparents-day-001

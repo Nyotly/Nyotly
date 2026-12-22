@@ -184,6 +184,20 @@
 .cs-card .cs-go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 14px;width:max-content;border-radius:99px;background:#FFF6E6;color:#3B0614;font:700 .74rem/1 var(--sans);opacity:0;transition:opacity .3s}
 .cs-card .cs-go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
 .cs-card:last-of-type .cs-go,.cs-card:hover .cs-go,.cs-card .cs-occ-a:focus-visible .cs-go{opacity:1}
+.cs-c-christmas{--bg:linear-gradient(160deg,#2C5E42,#14301F)}
+.cs-c-new-years-eve{--bg:linear-gradient(160deg,#2A2F52,#12142B)}
+.cs-c-festivals{--bg:linear-gradient(160deg,#A8325F,#651638)}
+.cs-c-education{--bg:linear-gradient(160deg,#2B7C8C,#124651)}
+.cs-c-corporate{--bg:linear-gradient(160deg,#465468,#222C3A)}
+.cs-c-parties{--bg:linear-gradient(160deg,#C2476B,#7A1F3F)}
+.cs-c-entertainment{--bg:linear-gradient(160deg,#7A3B86,#43194D)}
+.cs-c-achievements{--bg:linear-gradient(160deg,#A8842F,#5F4712)}
+.cs-c-community{--bg:linear-gradient(160deg,#4C8562,#234B34)}
+.cs-c-seasonal{--bg:linear-gradient(160deg,#5580A6,#28486A)}
+.cs-c-religions-international{--bg:linear-gradient(160deg,#77664F,#40362A)}
+.cs-c-personal{--bg:linear-gradient(160deg,#A45B52,#5E2B26)}
+.cs-pick{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 16px 14px;color:var(--muted);font-size:.9rem}
+.cs-pick select{font:600 1rem/1 var(--sans);color:var(--ink);background:#fff;border:1px solid rgba(183,138,66,.5);border-radius:999px;padding:11px 16px;max-width:62vw}
 .cs-motif{position:absolute;right:14px;top:10px;width:54px;height:54px;padding:5px;border-radius:50%;background:#FFF9EE;box-shadow:0 0 0 2px rgba(228,201,142,.7),0 6px 12px rgba(0,0,0,.25)}
 .cs-card .cs-art{position:absolute;right:16px;bottom:48px;width:46%;height:52%;z-index:1}
 .cs-card .cs-ph{box-shadow:0 0 0 2px rgba(255,246,230,.8),0 10px 18px -8px rgba(0,0,0,.6)}

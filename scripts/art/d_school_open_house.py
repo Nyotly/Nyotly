@@ -1,0 +1,71 @@
+"""School admission open house (school-open-house-001): a yellow school behind a sliding gate; each window that lights shows a room."""
+import os, sys; sys.path.insert(0, os.path.dirname(__file__)); from kit import *
+OUT = os.path.join(os.path.dirname(__file__), '../../public/engine/templates/school-open-house-001/assets/')
+G, DG, Y, INK = '#2FA866', '#0F5A3A', '#FFCB3D', '#12402D'
+# ── what is going on in each room (drawn around 0,0, about 30 wide) ──
+def globe(): return circ(0, -3, 10, '#3FA9DC') + path('M-7 -8q5 -4 7 0q-1 5 -5 5zM1 -3q6 -2 8 2q-2 6 -6 6q-3 -3 -2 -8z', '#5DBB63') + line('M9 -13A13 13 0 0 1 5 9', '#E4572E', 1.8) + line('M0 9V14M-6 15H6', '#E4572E', 2.4)
+def flask(): return path('M-4 -14H4V-5L11 10Q12 14 8 14H-8Q-12 14 -11 10L-4 -5Z', '#E6F7FF', stroke='#3A7CA5', sw=1.4) + path('M-7 3H7L10 10Q11 13 8 13H-8Q-11 13 -10 10Z', '#F0589B') + circ(-2, 7, 1.6, '#fff', o=.8) + circ(3, 5, 1.1, '#fff', o=.8) + circ(1, -18, 2, '#F0589B') + circ(4, -22, 1.4, '#F0589B')
+def notes(): return line('M-6 9V-10L8 -13V6', '#5B4FC4', 2.4) + path('M-6 -10L8 -13V-8L-6 -5Z', '#5B4FC4') + ell(-9, 9, 4.2, 3.2, '#5B4FC4') + ell(5, 6, 4.2, 3.2, '#5B4FC4')
+def books(): return rect(-12, 9, 24, 6, '#E4572E', 1) + rect(-10, 3, 21, 6, '#2F8FD0', 1) + rect(-12, -3, 22, 6, '#2FA866', 1) + at(2, -4, path('M0 0Q-7 -5 -13 -2V-12Q-7 -15 0 -9Q7 -15 13 -12V-2Q7 -5 0 0Z', '#fff', stroke='#8A6BD1', sw=1.6))
+def ball(): return circ(0, 1, 11, '#F07A2B') + line('M-11 1H11M0 -10V12M-8 -7Q-1 1 -8 9M8 -7Q1 1 8 9', '#8A3A0C', 1.3)
+def palette_(): return path('M-13 0C-13 -12 11 -14 13 -2C14 5 5 3 4 7C3 12 -13 13 -13 0Z', '#F3D2A2', stroke='#B9824A', sw=1) + circ(-7, -3, 2.6, '#E4405F') + circ(-1, -7, 2.6, '#2F8FD0') + circ(6, -5, 2.6, '#FFB400') + circ(-6, 5, 2.6, '#2FA866') + line('M2 14L13 -14', '#7A4B2A', 2)
+def plant(): return path('M-7 5H7L5 15H-5Z', '#D9633A') + at(0, 5, leaf(17, 5), r=-34) + at(0, 5, leaf(17, 5), r=34) + at(0, 5, leaf(21, 5, '#5CC07A', '#2F8F55'))
+def abacus(): return rect(-13, -13, 26, 27, 'none', 2, stroke='#A9632B', sw=2.4) + ''.join(line(f'M-12 {y}H12', '#A9632B', 1) + ''.join(circ(x, y, 2.7, c) for x in xs) for y, c, xs in ((-6, '#E4405F', (-8, -3, 8)), (1, '#2F8FD0', (-8, 3, 8)), (8, '#2FA866', (-3, 3, 8))))
+ROOMS = [globe, flask, notes, books, palette_, ball, plant, abacus]
+def window(a, i, lit, w=42, h=56):
+    f = a.lin('#2E7F86', '#1C5964'); o = rect(-w/2 - 4, -h - 4, w + 8, h + 8, '#fff', 3) + rect(-w/2, -h, w, h, f) + path(f'M{-w/2} {-h}H{w*.1}L{-w/2} {-h*.4}Z', '#fff', o=.14)
+    room = rect(-w/2, -h, w, h, a.lin('#FFF9D8', '#FFE27A')) + at(0, -h * .46, ROOMS[i]())
+    o += room if lit else g(f'win w{i}', room, st=f'--i:{i}')
+    return o + rect(-w/2 - 5, 3, w + 10, 6, '#fff', 2) + rect(-w/2 - 5, 8, w + 10, 2.4, '#D98E12', o=.6)
+def awning(a, w=54): n = 6; return ''.join(path(f'M{-w/2+i*w/n+3} 0H{-w/2+(i+1)*w/n-(3 if i==n-1 else 0)}L{-w/2+(i+1)*w/n} 12a{w/n/2} 5 0 0 1 {-w/n} 0Z', '#fff' if i % 2 else G) for i in range(n))
+def school(a, lit=False):   # stands on (0,0); about 330 wide, 330 high
+    wall, sh = a.lin('#FFD95E', '#FFC22E'), '#E39A12'; o = ell(0, 3, 190, 9, '#0F5A3A', o=.25)
+    o += rect(-164, -238, 328, 238, wall) + rect(-172, -250, 344, 16, '#fff', 3) + rect(-164, -234, 328, 6, sh, o=.35) + rect(-164, -122, 328, 9, '#fff') + rect(-164, -113, 328, 4, sh, o=.4) + rect(-164, -14, 328, 14, '#E9A322')
+    o += ''.join(rect(x, -258, 10, 10, '#fff', 1) for x in range(-164, 160, 22) if abs(x + 5) > 56)
+    for i, (x, y) in enumerate(((-138, -140), (-83, -140), (83, -140), (138, -140), (-138, -30), (-83, -30), (83, -30), (138, -30))): o += at(x, y, window(a, i, lit)) + (at(x, y - 66, awning(a, 56)) if y > -100 else '')
+    # tower with the clock
+    o += rect(-48, -292, 96, 292, a.lin('#FFE27F', '#FFCB45')) + rect(44, -292, 4, 292, sh, o=.4) + path('M-58 -292L0 -344L58 -292Z', a.lin('#36B874', '#1F8A52')) + rect(-60, -295, 120, 9, '#fff', 3) + rect(-48, -286, 96, 4, sh, o=.35)
+    o += line('M0 -344V-374', '#7A8F86', 2.4) + g('flag', path('M1 -373C12 -378 19 -367 32 -372V-354C19 -349 12 -360 1 -355Z', '#F0589B') + path('M1 -367C12 -372 19 -361 32 -366V-361C19 -356 12 -367 1 -362Z', '#fff'))
+    o += circ(0, -248, 27, '#fff') + circ(0, -248, 23, '#F6FFF9', stroke=G, sw=3) + ''.join(at(*pt(18, i * 30), circ(0, 0, 1.7 if i % 3 else 2.6, INK), 1) for i in range(12)).replace('<g transform="translate(', '<g transform="translate(0 -248) translate(') + g('hands', line('M0 -248L-9 -254', INK, 3.2) + line('M0 -248V-264', INK, 2.4) + circ(0, -248, 2.6, '#E4572E'))
+    o += rect(-30, -196, 60, 50, '#fff', 3) + rect(-26, -192, 52, 42, a.lin('#2E7F86', '#1C5964')) + (lambda r: r if lit else g('win w8', r, st='--i:8'))(rect(-26, -192, 52, 42, '#FFF0A8') + ''.join(at(-15 + 15 * i, -178, line('M0 -14V0', '#8A8', .8) + star5(6, c)) for i, c in enumerate(('#E4572E', '#2F8FD0', '#F0589B'))) + rect(-20, -163, 40, 4, '#A9632B')) + line('M0 -192V-150', '#fff', 2.4)
+    o += rect(-40, -128, 80, 20, DG, 4) + ''.join(circ(-28 + i * 8, -118, 2, '#FFE27F') for i in range(8))
+    o += path('M-32 0V-70A32 32 0 0 1 32 -70V0Z', '#fff') + path('M-27 0V-69A27 27 0 0 1 27 -69V0Z', a.lin('#FFF3B0', '#FFD76A')) + line('M-14 -88L0 -69L14 -88M0 -69V-96', '#fff', 2)
+    door = lambda s: path(f'M0 0V-62H{s*27}V0Z', a.lin('#D9633A', '#B4431E')) + rect(min(s * 6, s * 21), -52, 15, 20, '#FFE9A8', 2) + circ(s * 5, -26, 2, '#FFE27F')
+    o += ''.join((at(-27 * s, 0, path(f'M0 0V-62L{-s*13} -58V5Z', a.lin('#D9633A', '#A33A18'))) if lit else g('dr dr' + ('r' if s > 0 else 'l'), door(s))) for s in (-1, 1))
+    return o + rect(-42, -3, 84, 7, '#fff', 2) + rect(-50, 3, 100, 7, '#E8EFE2', 2)
+def pinwheel(a, r, c, st=0): return line(f'M0 0V{r*3}', '#fff', 2.4) + g('spin', ''.join(at(0, 0, path(f'M0 0L{r*.9} {-r*.5}Q{r*.4} {-r*1.25} 0 {-r}Z', c) + path(f'M0 0L0 {-r}L{r*.45} {-r*.55}Z', '#fff', o=.45), r=i * 90) for i in range(4)) + circ(0, 0, r, '#fff', fo=0)) + circ(0, 0, r * .16, '#fff', stroke=DG, sw=1)
+def blob_tree(a, h, c=('#58BE6E', '#2C9A58')): return rect(-h * .035, -h * .42, h * .07, h * .42, '#9A6A3C', 2) + path(f'M0 {-h}C{h*.34} {-h} {h*.4} {-h*.62} {h*.28} {-h*.42}C{h*.18} {-h*.26} {-h*.18} {-h*.26} {-h*.28} {-h*.42}C{-h*.4} {-h*.62} {-h*.34} {-h} 0 {-h}Z', a.lin(*c, a=30)) + line(f'M0 {-h*.36}V{-h*.72}M0 {-h*.5}L{h*.12} {-h*.62}M0 {-h*.44}L{-h*.12} {-h*.57}', '#1F7A45', 2, o=.45)
+def flower(c, h=20): return line(f'M0 0V{-h}', '#1F8A52', 2) + at(0, -2, leaf(h * .5, 3, '#58BE6E', '#1F8A52'), r=50) + at(0, -h, ring(6, 0, ell(0, -4, 2.8, 4.4, c)) + circ(0, 0, 2.6, '#FFF3B0'))
+def bunt(a, w, sag, n): return bunting(a, w, 0, sag, n, ('#F0589B', '#fff', '#2F8FD0', G, '#F07A2B'))
+def gate(a):   # 240 wide, 128 high, from (0,0) up; a wheeled school gate
+    m = a.lin('#1C8A58', '#0F5A3A'); o = ''
+    o += ''.join(rect(8 + i * 17.2, -118 - 9 * math.sin(math.pi * i / 13), 5, 112 + 9 * math.sin(math.pi * i / 13), m, 2) + circ(10.5 + i * 17.2, -121 - 9 * math.sin(math.pi * i / 13), 4, Y) for i in range(14))
+    o += ''.join(rect(0, y, 240, 8, m, 3) for y in (-102, -58, -14)) + rect(0, -108, 7, 104, m, 2) + rect(233, -108, 7, 104, m, 2)
+    pencil_ = lambda c: rect(-4.5, -30, 9, 24, c) + path('M-4.5 -6L0 5L4.5 -6Z', '#FFE4BD') + path('M-1.6 1L0 5L1.6 1Z', INK) + rect(-4.5, -35, 9, 6, '#F58CA6', 2)
+    o += circ(120, -56, 35, Y) + circ(120, -56, 30, '#fff') + at(120, -48, path('M0 12Q-12 3 -24 7V-14Q-12 -18 0 -9Q12 -18 24 -14V7Q12 3 0 12Z', G) + line('M0 -9V12', '#fff', 2) + line('M-19 -7Q-11 -9 -5 -4M-19 0Q-11 -2 -5 3M19 -7Q11 -9 5 -4M19 0Q11 -2 5 3', '#fff', 1.6)) + at(120, -62, circ(0, -8, 6.5, '#F07A2B') + at(0, -8, ring(9, 9, path('M-1.3 0L0 -4L1.3 0Z', '#F07A2B'))))
+    return o + ''.join(circ(x, -2, 7, '#33433B') + circ(x, -2, 2.6, '#C9D6CF') for x in (24, 216)) + rect(3, -72, 6, 26, '#fff', 3)
+def ground(a, W, y, y2): return path(f'M0 {y}Q100 {y-10} 200 {y}T400 {y}V{y2}H0Z', a.lin('#9ADB6E', '#5FBF60'))
+def hop(a, x, y, w, h, n, c): return at(x, y, rect(-w/2, -h/2, w, h, 'none', 3, stroke='#fff', sw=2.4) + f'<text x="0" y="{h*.27:.1f}" font-family="Bricolage Grotesque,Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="{h*.72:.1f}" text-anchor="middle" fill="{c}">{n}</text>')
+def scene(a):
+    a.add(rect(0, 0, 400, 820, a.lin(('#BDEBF5', 0), ('#E4F8EA', .32), ('#FBFBD2', .62))), at(338, 262, sun(a, 24, ('#FFF6C9', '#FFD23F'))), g('drift', at(66, 268, cloud(86)), at(352, 224, cloud(62, o=.75))))
+    a.add(path('M0 470Q60 420 130 452T270 440T400 462V600H0Z', '#BFE8B0'), *(at(x, 574, blob_tree(a, h)) for x, h in ((14, 190), (386, 200), (46, 130), (356, 126))))
+    a.add(ground(a, 400, 572, 820), at(200, 582, school(a)), g('bnt', at(38, 334, at(0, 0, bunt(a, 114, 12, 6), r=-3)), at(248, 328, at(0, 0, bunt(a, 114, 12, 6), r=3))))
+    a.add(path('M168 594H232L306 700H94Z', '#F7E4B8'), path('M168 594H175L108 700H94ZM232 594H225L292 700H306Z', '#fff', o=.8))
+    for n, x, y, w, h in ((8, 200, 606, 30, 12), (7, 215, 621, 26, 14), (6, 186, 621, 26, 14), (5, 200, 638, 32, 17), (4, 219, 657, 33, 18), (3, 184, 657, 33, 18), (2, 200, 679, 40, 22)): a.add(hop(a, x, y, w, h, n, ('#E4572E', '#2F8FD0', '#D83C84')[n % 3]))
+    for i, (x, y, s) in enumerate(((118, 624, .8), (282, 624, .8), (88, 652, 1), (312, 652, 1))): a.add(g(f'grow', at(x, y, pinwheel(a, 13, ('#F0589B', '#2F8FD0', '#F07A2B', '#7A5BD0')[i]), s=s), st=f'--i:{i}'))
+    # pavement and road, wall, gate
+    a.add(rect(0, 690, 400, 130, a.lin('#E9F0E4', '#CBDACB')), rect(0, 690, 400, 7, '#fff'), path('M0 748H400V820H0Z', '#7E958B'), rect(0, 744, 400, 8, '#fff'), *(rect(x, 744, 24, 8, Y) for x in range(8, 400, 48)), *(rect(x, 793, 44, 5, '#fff', 2, o=.85) for x in range(10, 400, 78)))
+    for x, w in ((0, 46), (354, 46)): a.add(rect(x, 612, w, 80, a.lin('#fff', '#E1EEDF')), rect(x, 606, w, 9, G, 2), *(rect(x + 7 + i * 17, 628, 7, 48, '#CFE5D2', 3) for i in range(3)))
+    a.add(*(at(x, 692, flower(c, 22)) for x, c in ((6, '#F0589B'), (20, '#FFB400'), (33, '#F07A2B'), (366, '#FFB400'), (380, '#F0589B'), (393, '#F07A2B'))))
+    a.add(rect(46, 691, 354, 5, '#5D7268', 2))
+    def pillar(x): return rect(x, 566, 38, 128, a.lin('#FFE27F', '#FFC63A', a=0)) + rect(x - 5, 558, 48, 11, '#fff', 3) + rect(x - 3, 684, 44, 10, '#fff', 2) + rect(x + 30, 569, 8, 115, '#E39A12', o=.3) + circ(x + 19, 546, 12, a.rad('#fff', '#FFF0B0')) + rect(x + 13, 554, 12, 6, DG, 2)
+    a.add(pillar(44), pillar(318), at(63, 625, rect(-14, -17, 28, 34, '#fff', 3) + rect(-10, -12, 20, 5, G, 1) + line('M-9 0H9M-9 6H6', '#8FB5A0', 2)))
+    a.add(g('gate', at(80, 692, gate(a))))
+def cover(a):
+    a.add(rect(0, 0, 400, 480, a.lin(('#BDEBF5', 0), ('#E9F9E6', .6), ('#FBFBD2', 1))), at(60, 70, cloud(90)), at(352, 46, cloud(64, o=.8)), at(338, 104, sun(a, 20, ('#FFF6C9', '#FFD23F'))), *(at(x, 404, blob_tree(a, h)) for x, h in ((4, 200), (398, 214))), ground(a, 400, 400, 480))
+    a.add(at(200, 408, school(a, True), s=.96), at(32, 166, at(0, 0, bunt(a, 122, 13, 7), r=-3)), at(247, 160, at(0, 0, bunt(a, 122, 13, 7), r=3)))
+    a.add(path('M170 416H230L286 480H114Z', '#F7E4B8'), path('M170 416H176L128 480H114ZM230 416H224L272 480H286Z', '#fff', o=.8), *(hop(a, x, y, w, h, n, c) for n, x, y, w, h, c in ((3, 200, 427, 30, 12, '#D83C84'), (2, 200, 443, 36, 15, '#2F8FD0'), (1, 200, 462, 42, 18, '#E4572E'))))
+    a.add(at(66, 470, line('M-24 0L-12 -76M24 0L12 -76', '#A9632B', 5) + rect(-34, -78, 68, 54, '#A9632B', 4) + rect(-29, -73, 58, 44, '#1F6B4C', 2) + ''.join(line(f'M-20 {y}l3 3l5 -6', Y, 2) + line(f'M-6 {y}H{x}', '#fff', 2.2) for y, x in ((-62, 19), (-51, 14), (-40, 21)))))
+    a.add(*(at(x, y, pinwheel(a, 14, c)) for x, y, c in ((318, 424, '#F0589B'), (352, 414, '#2F8FD0'), (118, 420, '#F07A2B'), (285, 418, '#7A5BD0'))), *(at(x, 474, flower(c, h)) for x, c, h in ((302, '#F0589B', 20), (318, '#FFB400', 26), (335, '#F07A2B', 20), (352, '#F0589B', 27), (370, '#FFB400', 21), (386, '#F07A2B', 26), (18, '#FFB400', 24), (30, '#F0589B', 18), (108, '#FFB400', 18))))
+for n, f, h in (('scene', scene, 820), ('cover', cover, 480)): a = Art(400, h); f(a); a.save(OUT + n + '.svg')
+a = Art(240, 40); a.add(line('M4 32H236', '#0F5A3A', 2), *(at(x, 14, pinwheel(a, 9, c), s=.8) for x, c in ((60, '#F0589B'), (180, '#2F8FD0'))), *(at(x, 32, flower(c, 16)) for x, c in ((82, '#FFB400'), (158, '#F07A2B'))), at(120, 32, path('M-16 0V-14L0 -27L16 -14V0Z', Y) + path('M-20 -13L0 -29L20 -13', 'none', stroke=G, sw=4, join='round', cap='round') + path('M-5 0V-8a5 5 0 0 1 10 0V0Z', '#D9633A'))); a.save(OUT + 'divider.svg')

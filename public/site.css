@@ -264,8 +264,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .page-hero{padding:clamp(28px,5vw,64px) 0 clamp(18px,3vw,32px);background:radial-gradient(60% 80% at 90% 0,rgba(228,201,142,.35),transparent 70%),linear-gradient(180deg,#FBF5EC,var(--ivory))}
 .page-hero h1{font-family:var(--serif);font-weight:400;color:var(--burg);font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.05}
 .page-hero p{color:var(--muted);max-width:52ch;margin-top:10px}
-.crumbs{display:flex;gap:6px;font-size:.82rem;color:var(--muted);margin-bottom:10px}
-.crumbs a{color:var(--muted)}
+.crumbs{line-height:1.6;font-size:.82rem;color:var(--muted);margin-bottom:10px}
+.crumbs>*{margin-right:6px}.crumbs a{color:var(--muted)}
 .toolbar{display:flex;flex-direction:column;gap:14px;margin-top:22px}
 .search{position:relative;max-width:520px}
 .search .ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}

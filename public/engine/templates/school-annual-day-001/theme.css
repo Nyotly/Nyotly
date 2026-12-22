@@ -1,0 +1,30 @@
+@import url(/engine/kit.css);
+/* Paper Theatre: poster colours of a craft room; Lilita One is as chunky as a letter cut from card. */
+[data-theme="school-annual-day-001"]{--bg:#E6F5FD;--card:#fff;--ink:#14264D;--soft:#435377;--main:#1E4FA8;--main-d:#143A80;--accent:#FFC52E;--title:#C92A24;--r:14px;--track:.005em;
+  --display:"Lilita One","Baloo 2",sans-serif;--body:"Nunito",system-ui,sans-serif;--divider:url(/engine/templates/school-annual-day-001/assets/divider.svg);--dw:230px;--dh:42px;--seal:50% 50% 50% 50%/50%}
+[data-theme="school-annual-day-001"] .inv[data-lcover=card] .cover-inner{border-top:7px solid #FFC52E;box-shadow:0 6px 0 #B9DDEF,0 26px 40px -28px #14264D}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="school-annual-day-001"] .inv[data-lcover=card] .cover-inner{border:0}}
+/* paper shapes: cards lie on the page with a hard little shadow */
+[data-theme="school-annual-day-001"] :is(.invite-card,.vn-card){box-shadow:0 5px 0 #B9DDEF}
+[data-theme="school-annual-day-001"] .invite-card{border:2px dashed #1E4FA8;outline:9px solid #fff}
+/* the evening: a sun-yellow stage with a scalloped valance */
+[data-theme="school-annual-day-001"] .sec-events{max-width:none;position:relative;background:#FFD766;--soft:#4B4630;padding-top:104px}
+[data-theme="school-annual-day-001"] .sec-events::after{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:linear-gradient(#DE3B34 20px,transparent 0),radial-gradient(circle at 50% 20px,#DE3B34 20px,#fff 20.6px 23px,transparent 23.6px) 50% 0/46px 46px repeat-x}
+[data-theme="school-annual-day-001"] .sec-events .eyebrow{color:#14264D}[data-theme="school-annual-day-001"] .sec-events .sec-title{color:#B3211C}
+[data-theme="school-annual-day-001"] .evs-list>.evs:nth-child(even){--main:#B82620}[data-theme="school-annual-day-001"] .evs-list>.evs{--soft:#435377}
+[data-theme="school-annual-day-001"] .info-item{border-radius:4px;background:#fff;border-top:9px solid #FFC52E}
+[data-theme="school-annual-day-001"] .info-item:nth-child(2){border-color:#F27CA2}[data-theme="school-annual-day-001"] .info-item:nth-child(3){border-color:#4BAA5B}[data-theme="school-annual-day-001"] .info-item:nth-child(4){border-color:#DE3B34}
+[data-theme="school-annual-day-001"] .sec-closing{max-width:none;background:#fff}
+/* opening: the rope and the curtain follow the finger, then the set arrives piece by piece */
+body[data-theme="school-annual-day-001"] .env.sc{--sc-bg:#0F2D66;--sc-ink:#fff;--sc-accent:#FFD34F;--sc-name:#FFD34F;--sc-say:8.6%;--sc-size:10.8cqw;--sc-pill:rgba(8,24,60,.9)}
+[data-theme="school-annual-day-001"] .sc .rope{transform:translateY(calc(var(--p)*104px))}[data-theme="school-annual-day-001"] .sc .curt{transform:translateY(calc(var(--p)*-97%))}
+[data-theme="school-annual-day-001"] .sc:not(.s-begun) .rope{animation:sadBob 3.6s ease-in-out infinite}@keyframes sadBob{50%{transform:translateY(9px)}}
+[data-theme="school-annual-day-001"] .sc .p-hill,[data-theme="school-annual-day-001"] .sc .p-tree,[data-theme="school-annual-day-001"] .sc .p-rain{transform:translateY(300px)}[data-theme="school-annual-day-001"] .sc .p-sun,[data-theme="school-annual-day-001"] .sc .p-cl{transform:translateY(-260px)}[data-theme="school-annual-day-001"] .sc .p-doll{transform:translateY(190px)}[data-theme="school-annual-day-001"] .sc :is(.p-beam,.p-foot){opacity:0}
+[data-theme="school-annual-day-001"] .sc.s-set :is(.p-hill,.p-tree,.p-rain,.p-sun,.p-cl){transform:none;transition:transform .85s cubic-bezier(.3,1.35,.5,1)}
+[data-theme="school-annual-day-001"] .sc.s-set .h2{transition-delay:.12s}[data-theme="school-annual-day-001"] .sc.s-set .p-tree{transition-delay:.3s}[data-theme="school-annual-day-001"] .sc.s-set .p-rain{transition-delay:.4s}[data-theme="school-annual-day-001"] .sc.s-set .c1{transition-delay:.2s}[data-theme="school-annual-day-001"] .sc.s-set .c2{transition-delay:.35s}
+body[data-theme] .sc.s-set .rope{transform:translateY(-440px);transition:transform .9s cubic-bezier(.5,0,.7,.4)}
+[data-theme="school-annual-day-001"] .sc.s-kids .p-doll{transform:none;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+[data-theme="school-annual-day-001"] .sc.s-lights :is(.p-beam,.p-foot){opacity:1;transition:opacity .7s ease}
+[data-theme="school-annual-day-001"] .sc.s-lights .sad-conf i{animation:sadFall calc(2.4s + var(--r)*1.6s) calc(var(--q)*1s) ease-in both}
+[data-theme="school-annual-day-001"] .sad-conf i{left:calc(12% + var(--r)*76%);top:27%;width:2.6cqw;height:1.7cqw;background:#FFC52E}[data-theme="school-annual-day-001"] .sad-conf i:nth-child(3n){background:#DE3B34}[data-theme="school-annual-day-001"] .sad-conf i:nth-child(3n+1){background:#fff;border-radius:50%;width:2cqw;height:2cqw}[data-theme="school-annual-day-001"] .sad-conf i:nth-child(5n){background:#3E9BD6}
+@keyframes sadFall{0%{opacity:0;transform:none}8%,75%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*24cqw),50cqh) rotate(calc(var(--r)*900deg))}}
