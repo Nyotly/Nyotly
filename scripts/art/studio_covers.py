@@ -381,4 +381,20 @@ body += nest("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' v
 for i in range(7):
     body += f"<ellipse cx='{502 - i * 1.2:.1f}' cy='{150 + i * 26}' rx='3.4' ry='7' fill='#DDF1FF' opacity='.9'/>"
 open(os.path.join(out, 'tulsi-puja.svg'), 'w').write(wrap(defs, body))
+# ── Naya Pata (housewarming): the city map, the moving truck halfway along the dotted route, the pin on the new home ──
+P = 'naya-pata-housewarming-001/assets/'
+defs = ''
+body = nest(read(P + 'map.svg'), 0, -60, 800, 1200)
+route = [(40, 390), (210, 390), (210, 260), (320, 260), (320, 150)]
+run = 0.0
+for (ax, ay), (bx, by) in zip(route, route[1:]):
+    L = ((bx - ax) ** 2 + (by - ay) ** 2) ** .5
+    for k in range(int(L // 13)):
+        if run + 13 * k > 228: break
+        if run or k:
+            body += f"<circle cx='{2 * (ax + (bx - ax) * 13 * k / L):.1f}' cy='{2 * (ay + (by - ay) * 13 * k / L) - 60:.1f}' r='5' fill='#E4573D' stroke='#FFFFFF' stroke-width='2'/>"
+    run += L
+body += '<g transform="translate(340 -120) rotate(-90 80 720)">' + nest(read(P + 'truck.svg'), 0, -60, 800, 1200) + '</g>'
+body += nest(read(P + 'pin.svg'), 0, -60, 800, 1200)
+open(os.path.join(out, 'naya-pata-housewarming.svg'), 'w').write(wrap(defs, body))
 print('ok')
