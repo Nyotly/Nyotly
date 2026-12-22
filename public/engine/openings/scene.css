@@ -37,4 +37,5 @@
 @media (min-aspect-ratio:400/820) and (max-aspect-ratio:3/4){
   .sc-pic svg{position:absolute;left:0;top:calc((100cqh - 205cqw)/2);height:205cqw!important;transition:translate 1s cubic-bezier(.3,0,.2,1)}
   .env.sc.s-name .sc-pic svg{translate:0 calc((205cqw - 100cqh)/2)}
+  .sc-say{top:0;margin-top:calc(var(--sc-say,14%)*2.05)} /* measured on the picture (205cqw tall), not on the screen */
 }

@@ -40,5 +40,5 @@ body[data-theme="art-craft-exhibition-001"] .env.sc{--sc-bg:#F1F2F7;--sc-ink:#1B
 .sc .ac-lit{opacity:0}.sc.s-lit .ac-lit{opacity:1;transition:opacity .9s ease}
 .sc .ac-spl{transform:scale(0)}.sc.s-lit .ac-spl{transform:none;transition:transform .4s calc(var(--i)*70ms) cubic-bezier(.2,1.8,.5,1)}
 /* short phones and laptops crop the picture: lift the name */
-@media (min-aspect-ratio:9/16){body[data-theme="art-craft-exhibition-001"] .env.sc{--sc-say:3%;--sc-size:9cqw}}
+@media (min-aspect-ratio:9/16){body[data-theme="art-craft-exhibition-001"] .env.sc{--sc-size:9cqw}}
 @media (min-aspect-ratio:9/16){body[data-theme="art-craft-exhibition-001"] .env.sc>.sc-prompt{bottom:8px}}

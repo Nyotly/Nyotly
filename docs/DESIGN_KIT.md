@@ -44,3 +44,5 @@ The preview server runs at http://localhost:8790. `export NODE_PATH=$(npm root -
 
 - **Icons for `info`** must be one of: dress, parking, stay, transport, weather, food, kids, camera, clock, accessible, gift, diet, medical, essentials, etiquette, contact, info. `check.cjs` now also runs the server's own validation on the demo content.
 - On phones the kit shows only the music button (no title) and hides the "Scroll down" cue on `full` and `frame` covers.
+
+**Name in the opening (`--sc-say`).** Give it as a plain percentage of the 820-unit picture height (y / 8.2). The kit keeps it on the same spot of the picture on every screen: short phones tilt the picture down when the name appears, and laptops show the picture whole. Do not add your own media queries or `calc()` for it. Text may sit inside a card or scroll in the art.

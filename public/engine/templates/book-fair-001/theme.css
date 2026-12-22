@@ -37,4 +37,4 @@ body[data-theme="book-fair-001"] .env.sc{--sc-bg:#12807C;--sc-ink:#fff;--sc-acce
 .sc.s-sky .bf-sky{opacity:1;transform:none;transition:transform 1.4s calc(var(--i)*120ms) cubic-bezier(.2,.9,.3,1),opacity .5s calc(var(--i)*120ms)}
 .sc.s-up .bf-halo{opacity:1;transition:opacity 1.2s ease .3s}
 /* short phones and laptops crop the picture: lift the name */
-@media (min-aspect-ratio:9/16){body[data-theme="book-fair-001"] .env.sc{--sc-say:4.4%;--sc-size:11cqw}}
+@media (min-aspect-ratio:9/16){body[data-theme="book-fair-001"] .env.sc{--sc-size:11cqw}}

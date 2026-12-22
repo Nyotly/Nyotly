@@ -45,5 +45,5 @@ body[data-theme="talent-show-001"] .env.sc{--sc-bg:#C2147A;--sc-ink:#fff;--sc-ac
 .sc.s-star .tb-conf i{animation:tbFall calc(2.4s + var(--r)*1.8s) calc(var(--q)*1.6s) linear both}
 @keyframes tbFall{0%{opacity:0;transform:none}8%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*30cqw),104cqh) rotate(calc(var(--r)*1080deg))}}
 /* short phones and laptops crop the picture: lift the name */
-@media (min-aspect-ratio:9/16){body[data-theme="talent-show-001"] .env.sc{--sc-say:3.4%;--sc-size:9cqw}}
+@media (min-aspect-ratio:9/16){body[data-theme="talent-show-001"] .env.sc{--sc-size:9cqw}}
 @media (min-aspect-ratio:9/16){body[data-theme="talent-show-001"] .env.sc>.sc-prompt{bottom:8px}}

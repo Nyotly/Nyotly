@@ -39,4 +39,4 @@ body[data-theme="science-exhibition-001"] .env.sc{--sc-bg:#234A9C;--sc-ink:#fff;
 .sc .lb-atom{animation:lbAtom 26s linear infinite}@keyframes lbAtom{to{transform:rotate(360deg)}}
 @media (max-width:899px){[data-theme="science-exhibition-001"] .scroll-cue{display:none}}
 /* short phones and laptops crop the picture: lift the name */
-@media (min-aspect-ratio:9/16){body[data-theme="science-exhibition-001"] .env.sc{--sc-say:3%;--sc-size:9cqw}}
+@media (min-aspect-ratio:9/16){body[data-theme="science-exhibition-001"] .env.sc{--sc-size:9cqw}}
