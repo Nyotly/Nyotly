@@ -381,4 +381,10 @@ body += nest("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' v
 for i in range(7):
     body += f"<ellipse cx='{502 - i * 1.2:.1f}' cy='{150 + i * 26}' rx='3.4' ry='7' fill='#DDF1FF' opacity='.9'/>"
 open(os.path.join(out, 'tulsi-puja.svg'), 'w').write(wrap(defs, body))
+# Joota: the groom's mojaris on the carpet's medallion, the pink dupatta just sweeping in from the left (no note, no names)
+P = 'joota-wedding-001/assets/'
+defs = ''
+body = nest(read(P + 'carpet.svg'), -40, -166, 880, 1320) + nest(read(P + 'shoes.svg'), -40, -166, 880, 1320)
+body += '<g transform="translate(-470 40) rotate(6 400 500)">' + nest(read(P + 'dupatta.svg'), -40, -166, 880, 1320) + '</g>'
+open(os.path.join(out, 'joota-wedding.svg'), 'w').write(wrap(defs, body))
 print('ok')

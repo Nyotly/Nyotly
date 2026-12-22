@@ -1,0 +1,132 @@
+/* Joota (joota-wedding-001): a wedding told through joota chupai, the bride's sisters stealing the groom's shoes. Cream
+   pages with maroon, rani pink and gold, a little pair of mojaris between two bows above each part, cards edged like the
+   ransom note's pink tape, the mojaris on their medallion on the cover. Type: Abril Fatface (titles, names) · Rethink
+   Sans (text) · Patrick Hand (the handwritten notes); Devanagari in Tillana. */
+[data-theme="joota-wedding-001"]{
+  --milk:#FFF8F0; --oxide:#7A1630; --oxide-d:#4E0C1E; --ochre:#D9A84A; --brass:#8A5E14; --leaf:#3E7A34; --ink:#3A0C1A; --ink-soft:#6A4A52;
+  --kumkum:#E0457B; --rice:#FFF6E8;
+  --display:"Abril Fatface","Tillana",Georgia,serif; --serif:var(--display); --ui-font:"Rethink Sans","Noto Sans Devanagari",system-ui,sans-serif; --body-font:var(--ui-font);
+  --hand:"Patrick Hand","Comic Sans MS",cursive;
+  --page-bg:var(--milk); --card-bg:#FFFCF8; --gold:var(--brass);
+}
+body[data-theme="joota-wedding-001"]{background:var(--milk)}
+[data-theme="joota-wedding-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1.02rem;line-height:1.65;
+  background:radial-gradient(80% 24% at 50% 0,rgba(217,168,74,.16),transparent 72%),radial-gradient(60% 20% at 0 55%,rgba(224,69,123,.05),transparent 70%),var(--milk)}
+[data-theme="joota-wedding-001"] .demo-badge{background:var(--oxide);color:#fff;font-family:var(--ui-font);font-weight:700}
+[data-theme="joota-wedding-001"] .inv a:not([class]){color:var(--oxide)}
+[data-theme="joota-wedding-001"] :is(.cover-arch,.orn){display:none}
+[data-theme="joota-wedding-001"] [lang="hi"]{font-family:"Tillana",var(--display)}
+
+/* ── a pair of mojaris between two bows above each part ── */
+[data-theme="joota-wedding-001"] .sec{max-width:640px;margin:0 auto;position:relative}
+[data-theme="joota-wedding-001"] .sec:not(.sec-cover){padding-top:clamp(56px,11vw,82px)}
+[data-theme="joota-wedding-001"] .sec:not(.sec-cover)::before{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(220px,58vw);height:32px;background:url(/engine/templates/joota-wedding-001/assets/band.svg) center/contain no-repeat}
+[data-theme="joota-wedding-001"] .eyebrow{margin:0 0 8px;font-family:var(--ui-font);font-size:.76rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+[data-theme="joota-wedding-001"] .sec-title{font-family:var(--display);font-weight:400;font-size:clamp(2rem,8.4vw,2.9rem);line-height:1.1;color:var(--ink);text-wrap:balance}
+[data-theme="joota-wedding-001"] h3{font-family:var(--display);font-weight:400;color:var(--ink)}
+[data-theme="joota-wedding-001"] .sec-head::after{content:"";display:block;width:90px;height:8px;margin:14px auto 0;
+  background:radial-gradient(circle,var(--kumkum) 0 2px,transparent 2.4px) 0 50%/12.86px 8px repeat-x}
+
+/* ── the cover: the mojaris on their medallion, the names in maroon ── */
+[data-theme="joota-wedding-001"] .sec-cover{background:none;position:relative}
+[data-theme="joota-wedding-001"] .sec-cover .cover-inner{max-width:540px;padding-left:clamp(18px,6vw,36px);padding-right:clamp(18px,6vw,36px)}
+[data-theme="joota-wedding-001"] .cover-content{gap:6px}
+[data-theme="joota-wedding-001"] .cover-content::before{content:"";order:-1;display:block;width:min(48vw,200px);aspect-ratio:240/260;margin:34px auto 10px;background:url(/engine/templates/joota-wedding-001/assets/emblem.svg) center/contain no-repeat;filter:drop-shadow(0 12px 14px rgba(78,12,30,.2))}
+[data-theme="joota-wedding-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.8rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+[data-theme="joota-wedding-001"] .cover-names{font-family:var(--display);font-style:normal;font-weight:400;font-size:clamp(3rem,14vw,4.8rem);line-height:1.04;color:var(--oxide);text-wrap:balance;text-align:center}
+[data-theme="joota-wedding-001"] :is(.cover-names,.invite-names) .amp{font-style:normal;color:var(--ochre);font-size:.5em;margin:0 .2em}
+[data-theme="joota-wedding-001"] :is(.cover-sub,.cover-msg){color:var(--ink-soft)}
+[data-theme="joota-wedding-001"] .cover-msg{margin:14px auto 4px;max-width:30ch;font-size:1.02rem;line-height:1.6}
+[data-theme="joota-wedding-001"] .cover-date{margin:6px 0 0;font-family:var(--display);font-size:clamp(1.35rem,5.8vw,1.75rem);line-height:1.2;color:var(--ink)}
+[data-theme="joota-wedding-001"] :is(.cover-time,.cover-city){font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+[data-theme="joota-wedding-001"] .sec-cover .cal-links{color:var(--oxide)}
+[data-theme="joota-wedding-001"] .sec-cover .cal-links :is(a,button){color:inherit}
+[data-theme="joota-wedding-001"] .scroll-cue{color:var(--oxide)}
+
+/* ── the invitation: a cream note on maroon, with a strip of pink tape ── */
+[data-theme="joota-wedding-001"] .invite-card{max-width:440px;margin-left:auto;margin-right:auto;padding:clamp(40px,9vw,54px) clamp(22px,6vw,36px) clamp(34px,7vw,46px);color:var(--ink);background:var(--rice);border-radius:10px;
+  box-shadow:inset 0 0 0 1.5px var(--kumkum),0 0 0 9px var(--oxide),0 0 0 11px var(--ochre),0 26px 36px -20px rgba(78,12,30,.55)}
+[data-theme="joota-wedding-001"] .invite-blessing{font-family:"Tillana",var(--display);color:var(--oxide)}
+[data-theme="joota-wedding-001"] .invite-greeting{font-family:var(--ui-font);font-weight:600;font-size:1.05rem;color:var(--ink-soft)}
+[data-theme="joota-wedding-001"] .invite-hosts{font-weight:700;color:var(--ink)}
+[data-theme="joota-wedding-001"] .invite-names{font-family:var(--display);font-style:normal;font-size:clamp(2.4rem,11vw,3.2rem);line-height:1.1;color:var(--oxide);text-align:center}
+[data-theme="joota-wedding-001"] .invite-msg{font-size:1rem;color:var(--ink-soft)}
+
+/* ── the countdown: four cream tiles with a pink dot ── */
+[data-theme="joota-wedding-001"] .cd-grid{gap:clamp(6px,2vw,12px)}
+[data-theme="joota-wedding-001"] .cd-cell{position:relative;padding:20px 4px 12px;border-radius:12px;background:var(--rice);box-shadow:inset 0 0 0 1.5px rgba(224,69,123,.55),0 0 0 4px var(--oxide),0 10px 18px -14px rgba(78,12,30,.8)}
+[data-theme="joota-wedding-001"] .cd-cell::before{content:"";position:absolute;left:50%;top:7px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--kumkum)}
+[data-theme="joota-wedding-001"] .cd-cell b{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.1;color:var(--oxide)}
+[data-theme="joota-wedding-001"] .cd-cell span{margin-top:4px;font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+[data-theme="joota-wedding-001"] .cd-done{font-family:var(--display);font-size:1.6rem;color:var(--oxide)}
+
+/* ── the couple ── */
+[data-theme="joota-wedding-001"] .cp-portrait{background:var(--rice);box-shadow:0 0 0 4px var(--rice),0 0 0 6px var(--oxide),0 16px 28px -20px rgba(78,12,30,.5)}
+[data-theme="joota-wedding-001"] .cp-initial{font-family:var(--display);font-style:normal;color:var(--oxide);font-size:3rem}
+[data-theme="joota-wedding-001"] .cp-person figcaption b{font-family:var(--display);font-style:normal;font-weight:400;font-size:2rem;color:var(--oxide)}
+[data-theme="joota-wedding-001"] .cp-person figcaption{color:var(--ink-soft)}
+[data-theme="joota-wedding-001"] .cp-amp{font-family:var(--display);font-style:normal;color:var(--ochre)}
+
+[data-theme="joota-wedding-001"] :is(.evs,.vn-card,.info-item){background:#FFFCF6;box-shadow:0 0 0 1.5px rgba(224,69,123,.35),0 16px 26px -20px rgba(78,12,30,.5);border-radius:14px}
+[data-theme="joota-wedding-001"] .evs{--tone:var(--oxide);--tone-ink:var(--ink);--tone-soft:rgba(122,22,48,.06);color:var(--ink);position:relative;overflow:hidden}
+[data-theme="joota-wedding-001"] .evs::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:radial-gradient(circle,var(--rice) 0 1.8px,transparent 2.2px) 0 3px/14px 10px repeat-x,var(--oxide)}
+[data-theme="joota-wedding-001"] .evs-body{padding:30px 20px 20px}
+[data-theme="joota-wedding-001"] .evs-when{color:var(--brass);letter-spacing:.18em}
+[data-theme="joota-wedding-001"] .evs-name{font-family:var(--display);font-size:clamp(1.7rem,7.4vw,2.2rem);color:var(--ink)}
+[data-theme="joota-wedding-001"] .evs-time{color:var(--oxide);font-weight:700}
+[data-theme="joota-wedding-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
+[data-theme="joota-wedding-001"] .evs-dress{background:rgba(217,168,74,.22);color:var(--ink)}
+[data-theme="joota-wedding-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--oxide)}
+[data-theme="joota-wedding-001"] .evs-list{gap:18px}
+
+[data-theme="joota-wedding-001"] .vn-map-box{border-radius:14px;box-shadow:0 0 0 1.5px rgba(224,69,123,.35)}
+[data-theme="joota-wedding-001"] .vn-label{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+[data-theme="joota-wedding-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-size:1.6rem;color:var(--ink)}
+[data-theme="joota-wedding-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
+[data-theme="joota-wedding-001"] .vn-tab{background:rgba(122,22,48,.08);color:var(--oxide)}
+[data-theme="joota-wedding-001"] .vn-tab[aria-selected="true"]{background:var(--oxide);color:#fff}
+
+[data-theme="joota-wedding-001"] .info-intro{color:var(--ink-soft)}
+[data-theme="joota-wedding-001"] .info-item{padding:20px 12px 16px}
+[data-theme="joota-wedding-001"] .info-ico{color:#fff;background:var(--oxide);box-shadow:0 0 0 3px var(--rice),0 0 0 4.5px rgba(224,69,123,.5)}
+[data-theme="joota-wedding-001"] .info-item:nth-child(4n+2) .info-ico{background:var(--brass)}
+[data-theme="joota-wedding-001"] .info-item:nth-child(4n+3) .info-ico{background:var(--leaf)}
+[data-theme="joota-wedding-001"] .info-item:nth-child(4n+4) .info-ico{background:var(--ink)}
+[data-theme="joota-wedding-001"] .info-item b{font-family:var(--display);font-size:1.1rem;color:var(--ink)}
+[data-theme="joota-wedding-001"] .info-item>span:not(.info-ico){font-size:.94rem;line-height:1.5;color:var(--ink-soft)}
+
+[data-theme="joota-wedding-001"] .btn{background:var(--oxide);color:#fff;font-family:var(--ui-font);font-weight:700;letter-spacing:.02em;border-radius:999px;box-shadow:0 4px 0 var(--oxide-d),0 12px 20px -14px rgba(78,12,30,.8)}
+[data-theme="joota-wedding-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
+
+/* ── RSVP: a pink wax seal with a gold rim ── */
+[data-theme="joota-wedding-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
+[data-theme="joota-wedding-001"] .rsvp-seal{width:134px;height:134px;margin-top:22px;margin-bottom:22px;border-radius:50%;background:radial-gradient(circle,#F7A8C4 0 46%,#E0457B 47% 66%,#D9A84A 67% 71%,#B02A5C 72%);box-shadow:inset 0 0 0 3px #9C7024,0 16px 26px -14px rgba(78,12,30,.6)}
+[data-theme="joota-wedding-001"] .rsvp-seal span{font-family:var(--display);font-size:1.25rem;color:#3A1A14;background:rgba(255,246,230,.88);padding:2px 10px;border-radius:999px}
+[data-theme="joota-wedding-001"] .rsvp-seal:hover{transform:scale(1.04)}
+[data-theme="joota-wedding-001"] .rsvp-hint{font-family:var(--ui-font);font-weight:600;color:var(--ink-soft)}
+[data-theme="joota-wedding-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FFFCF6;border-radius:14px;box-shadow:0 0 0 1.5px rgba(224,69,123,.35),0 18px 30px -20px rgba(78,12,30,.5)}
+[data-theme="joota-wedding-001"] .rsvp-form :is(label,legend){color:var(--ink)}
+[data-theme="joota-wedding-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(58,26,20,.25);border-radius:10px}
+[data-theme="joota-wedding-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+[data-theme="joota-wedding-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(58,26,20,.18);color:var(--ink);border-radius:10px}
+[data-theme="joota-wedding-001"] .opt input{accent-color:var(--oxide)}
+[data-theme="joota-wedding-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-size:1.9rem;color:var(--oxide)}
+[data-theme="joota-wedding-001"] .btn-text{color:var(--oxide)}
+
+/* ── the last part: the mojaris again ── */
+[data-theme="joota-wedding-001"] .closing-mono{font-family:var(--display);font-style:normal;color:var(--oxide)}
+[data-theme="joota-wedding-001"] .closing-title::before{content:"";display:block;width:min(28vw,116px);aspect-ratio:240/260;margin:0 auto 14px;background:url(/engine/templates/joota-wedding-001/assets/emblem.svg) center/contain no-repeat}
+[data-theme="joota-wedding-001"] .closing-title{font-family:var(--display);font-size:clamp(2rem,9vw,2.8rem);line-height:1.12;color:var(--oxide);text-wrap:balance}
+[data-theme="joota-wedding-001"] :is(.closing-msg,.closing-couple){color:var(--ink-soft);max-width:32ch}
+[data-theme="joota-wedding-001"] .closing-sig{font-family:var(--display);font-style:normal;font-size:1.6rem;color:var(--brass)}
+[data-theme="joota-wedding-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
+[data-theme="joota-wedding-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
+
+body[data-theme="joota-wedding-001"] .music-ctl{background:var(--oxide);color:#fff;box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
+body[data-theme="joota-wedding-001"] .music-btn{color:#fff}
+body[data-theme="joota-wedding-001"] .music-eq i{background:var(--ochre)}
+
+/* the invitation card gets a strip of pink tape, like the ransom note */
+[data-theme="joota-wedding-001"] .invite-card{position:relative}
+[data-theme="joota-wedding-001"] .invite-card::before{content:"";position:absolute;left:50%;top:-14px;width:96px;height:26px;transform:translateX(-50%) rotate(-3deg);background:rgba(247,168,196,.9);box-shadow:0 2px 4px rgba(78,12,30,.15)}
+[data-theme="joota-wedding-001"] .invite-msg{font-family:var(--hand);font-size:1.2rem;line-height:1.45}
