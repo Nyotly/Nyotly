@@ -4,12 +4,12 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 
 | Category | Listings | Had a design before | New designs needed | Built | Live now | Still to do |
 |---|---|---|---|---|---|---|
-| wedding | 19 | 3 | 16 | 0 | 3 | 16 |
+| wedding | 19 | 3 | 16 | 6 | 3 | 10 |
 | birthday | 17 | 4 | 13 | 0 | 4 | 13 |
 | puja | 36 | 5 | 31 | 31 | 36 | 0 |
 | festivals | 33 | 5 | 28 | 28 | 33 | 0 |
-| baby | 23 | 15 | 8 | 0 | 15 | 8 |
-| education | 40 | 0 | 40 | 35 | 0 | 5 |
+| baby | 23 | 15 | 8 | 1 | 15 | 7 |
+| education | 40 | 0 | 40 | 38 | 10 | 2 |
 | housewarming | 15 | 4 | 11 | 0 | 4 | 11 |
 | corporate | 29 | 0 | 29 | 0 | 0 | 29 |
 | parties | 24 | 2 | 22 | 0 | 2 | 22 |
@@ -19,26 +19,26 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | seasonal | 19 | 3 | 16 | 0 | 3 | 16 |
 | religions-international | 17 | 0 | 17 | 0 | 0 | 17 |
 | personal | 13 | 0 | 13 | 0 | 0 | 13 |
-| **Total** | 338 | 44 | 294 | 94 | 103 | 200 |
+| **Total** | 338 | 44 | 294 | 104 | 113 | 190 |
 
 ## wedding
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
 | Marriage & Wedding | /occasions/wedding/wedding-celebration | heirloom-wedding-001 | Live |
-| Engagement Ceremony | /occasions/wedding/engagement | - | To do |
-| Roka Ceremony | /occasions/wedding/roka | - | To do |
-| Sagai | /occasions/wedding/sagai | - | To do |
+| Engagement Ceremony | /occasions/wedding/engagement | engagement-001 | Built, in checks |
+| Roka Ceremony | /occasions/wedding/roka | roka-001 | Built, in checks |
+| Sagai | /occasions/wedding/sagai | sagai-001 | Built, in checks |
 | Ring Ceremony | /occasions/wedding/ring-ceremony | - | To do |
 | Wedding Functions | /occasions/wedding/wedding-functions | - | To do |
 | Haldi Ceremony | /occasions/wedding/haldi | thapa-haldi-wedding-001 | Live |
 | Mehendi Ceremony | /occasions/wedding/mehendi | hatheli-wedding-001 | Live |
-| Sangeet Night | /occasions/wedding/sangeet | - | To do |
-| Cocktail Party | /occasions/wedding/wedding-cocktail | - | To do |
+| Sangeet Night | /occasions/wedding/sangeet | sangeet-001 | Built, in checks |
+| Cocktail Party | /occasions/wedding/wedding-cocktail | wedding-cocktail-001 | Built, in checks |
 | Wedding Reception | /occasions/wedding/reception | - | To do |
 | Bridal Shower | /occasions/wedding/bridal-shower | - | To do |
 | Bachelor Party | /occasions/wedding/bachelor-party | - | To do |
-| Bachelorette Party | /occasions/wedding/bachelorette-party | - | To do |
+| Bachelorette Party | /occasions/wedding/bachelorette-party | bachelorette-party-001 | Built, in checks |
 | Anniversary | /occasions/wedding/wedding-anniversary | - | To do |
 | Silver Jubilee Anniversary | /occasions/wedding/silver-jubilee | - | To do |
 | Golden Jubilee Anniversary | /occasions/wedding/golden-jubilee | - | To do |
@@ -153,7 +153,7 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Baby Shower | /occasions/baby/baby-shower | bulbule-baby-001 | Live |
 | Godh Bharai | /occasions/baby/godh-bharai | jhoola-baby-001 | Live |
 | Seemantham | /occasions/baby/seemantham | kangan-baby-001 | Live |
-| Valaikappu | /occasions/baby/valaikappu | - | To do |
+| Valaikappu | /occasions/baby/valaikappu | valaikappu-001 | Built, in checks |
 | Gender Reveal | /occasions/baby/gender-reveal | - | To do |
 | Baby Naming Ceremony | /occasions/baby/naming-ceremony | khilona-baby-001 | Live |
 | Namkaran | /occasions/baby/naamkaran | akshar-baby-001 | Live |
@@ -178,16 +178,16 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
-| School Annual Day | /occasions/education/school-annual-day | school-annual-day-001 | Built, in checks |
-| Sports Day | /occasions/education/sports-day | sports-day-001 | Built, in checks |
-| Graduation Day | /occasions/education/graduation-ceremony | graduation-ceremony-001 | Built, in checks |
-| Kindergarten Graduation | /occasions/education/kindergarten-graduation | kindergarten-graduation-001 | Built, in checks |
-| Convocation | /occasions/education/convocation | convocation-001 | Built, in checks |
-| School Admission Open House | /occasions/education/school-open-house | school-open-house-001 | Built, in checks |
-| Parent Orientation | /occasions/education/parent-orientation | parent-orientation-001 | Built, in checks |
-| Parent-Teacher Meeting | /occasions/education/parent-teacher-meeting | parent-teacher-meeting-001 | Built, in checks |
-| Parents’ Day | /occasions/education/parents-day | parents-day-001 | Built, in checks |
-| Grandparents’ Day | /occasions/education/grandparents-day | grandparents-day-001 | Built, in checks |
+| School Annual Day | /occasions/education/school-annual-day | school-annual-day-001 | Live |
+| Sports Day | /occasions/education/sports-day | sports-day-001 | Live |
+| Graduation Day | /occasions/education/graduation-ceremony | graduation-ceremony-001 | Live |
+| Kindergarten Graduation | /occasions/education/kindergarten-graduation | kindergarten-graduation-001 | Live |
+| Convocation | /occasions/education/convocation | convocation-001 | Live |
+| School Admission Open House | /occasions/education/school-open-house | school-open-house-001 | Live |
+| Parent Orientation | /occasions/education/parent-orientation | parent-orientation-001 | Live |
+| Parent-Teacher Meeting | /occasions/education/parent-teacher-meeting | parent-teacher-meeting-001 | Live |
+| Parents’ Day | /occasions/education/parents-day | parents-day-001 | Live |
+| Grandparents’ Day | /occasions/education/grandparents-day | grandparents-day-001 | Live |
 | Children’s Day | /occasions/education/childrens-day | childrens-day-001 | Built, in checks |
 | Teachers’ Day | /occasions/education/teachers-day | teachers-day-001 | Built, in checks |
 | School Farewell | /occasions/education/school-farewell | school-farewell-001 | Built, in checks |
@@ -212,10 +212,10 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Cultural Fest | /occasions/education/cultural-fest | cultural-fest-001 | Built, in checks |
 | School Foundation Day | /occasions/education/school-foundation-day | school-foundation-day-001 | Built, in checks |
 | Summer Camp | /occasions/education/summer-camp | summer-camp-001 | Built, in checks |
-| Winter Camp | /occasions/education/winter-camp | - | To do |
+| Winter Camp | /occasions/education/winter-camp | winter-camp-001 | Built, in checks |
 | Workshop & Seminar | /occasions/education/education-workshop | education-workshop-001 | Built, in checks |
-| Alumni Reunion | /occasions/education/alumni-reunion | - | To do |
-| College Fest | /occasions/education/college-fest | - | To do |
+| Alumni Reunion | /occasions/education/alumni-reunion | alumni-reunion-001 | Built, in checks |
+| College Fest | /occasions/education/college-fest | college-fest-001 | Built, in checks |
 | College Farewell | /occasions/education/college-farewell | - | To do |
 | College Freshers’ Party | /occasions/education/college-freshers | - | To do |
 

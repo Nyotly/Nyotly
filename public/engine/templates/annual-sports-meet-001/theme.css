@@ -1,0 +1,43 @@
+@import url(/engine/kit.css);
+/* Light the Cauldron: cool daylight page, stadium ink and flame orange; Teko stands tall like a scoreboard. */
+[data-theme="annual-sports-meet-001"]{--bg:#EDF1FA;--card:#FFFFFF;--ink:#0E1430;--soft:#434C72;--main:#B53F08;--main-d:#0E1430;--accent:#FF7A1A;--title:#0E1430;--r:4px;--rb:4px;--tw:600;--track:.005em;
+  --display:"Teko","Archivo",sans-serif;--body:"Archivo",system-ui,sans-serif;--divider:url(/engine/templates/annual-sports-meet-001/assets/divider.svg);--dw:200px;--dh:29px;--name-size:clamp(3.4rem,16vw,5.4rem);--name-size-wide:clamp(4.6rem,7.4vw,7.4rem);--art-h:52svh;--art-pos:50% 60%;--seal:4px}
+[data-theme="annual-sports-meet-001"] :is(.cover-names,.sec-title,.invite-names,.closing-title){text-transform:uppercase;line-height:.88}
+[data-theme="annual-sports-meet-001"] .sec-title{font-size:clamp(2.7rem,12.5vw,3.9rem)}[data-theme="annual-sports-meet-001"] .closing-title{font-size:clamp(3rem,14vw,4.4rem)}
+[data-theme="annual-sports-meet-001"] .cover-date{font-size:clamp(1.6rem,7vw,2.1rem)}
+[data-theme="annual-sports-meet-001"] .inv[data-lcover=split] .k-art{-webkit-mask:none;mask:none;border-bottom:8px solid #FF7A1A}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="annual-sports-meet-001"] .inv[data-lcover=split] .k-art{border-bottom:0;border-left:12px solid #FF7A1A}}
+[data-theme="annual-sports-meet-001"] .inv[data-lhead=left] .sec-head{border-bottom:0;padding-bottom:0}
+/* the invitation on the tartan, lanes running through */
+[data-theme="annual-sports-meet-001"] .sec-invite{max-width:none;background:repeating-linear-gradient(98deg,transparent 0 62px,#FFE3CC 62px 65px),#C2480F}[data-theme="annual-sports-meet-001"] .sec-invite::before{display:none!important}
+[data-theme="annual-sports-meet-001"] .sec-invite{padding-bottom:clamp(50px,11vw,76px)}
+[data-theme="annual-sports-meet-001"] .invite-card{border-top:12px solid #0E1430;box-shadow:0 26px 40px -20px #3A1206}[data-theme="annual-sports-meet-001"] .invite-names{font-size:clamp(2.7rem,12vw,3.6rem)}
+/* countdown: the scoreboard */
+[data-theme="annual-sports-meet-001"] .sec-countdown{max-width:none;background:radial-gradient(circle at 50% 0,rgba(255,241,207,.24),transparent 60%),#0E1430;--title:#fff;--ink:#fff;--main:#FF9A4A}
+[data-theme="annual-sports-meet-001"] .sec-countdown>*{max-width:600px;margin-inline:auto}[data-theme="annual-sports-meet-001"] .sec-countdown::before{display:none!important}
+[data-theme="annual-sports-meet-001"] .inv[data-lcount=big] .cd-grid{max-width:400px;padding:22px 18px 16px;background:radial-gradient(circle,#26347A 1.2px,transparent 1.7px) 0 0/8px 8px,#080C20;border:6px solid #2F3C7C;border-radius:6px}
+[data-theme="annual-sports-meet-001"] .cd-cell b{color:#FFC27A;font-size:clamp(2.4rem,11vw,3.2rem);line-height:.9}[data-theme="annual-sports-meet-001"] .inv[data-lcount=big] .cd-cell:first-child b{color:#FF9A4A;font-size:clamp(7rem,34vw,10rem);line-height:.78}
+/* tickets */
+[data-theme="annual-sports-meet-001"] .inv[data-lcards=ticket] .evs-body::before{background:#0E1430;border-right:0}[data-theme="annual-sports-meet-001"] .inv[data-lcards=ticket] .evs:nth-child(even) .evs-body::before{background:#B53F08}
+[data-theme="annual-sports-meet-001"] .evs-name{font-size:clamp(1.8rem,7.6vw,2.3rem);line-height:.95}[data-theme="annual-sports-meet-001"] .evs-when{color:#B53F08}
+[data-theme="annual-sports-meet-001"] .vn-card h3{font-size:1.9rem;line-height:1}
+[data-theme="annual-sports-meet-001"] .info-ico{border-radius:4px;background:#0E1430;color:#FFC27A}[data-theme="annual-sports-meet-001"] .info-item b{font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.05}
+[data-theme="annual-sports-meet-001"] .sec-rsvp{max-width:none;background:linear-gradient(#FF8A2E,#FF7A1A);--soft:#0E1430;--title:#0E1430}[data-theme="annual-sports-meet-001"] .sec-rsvp::before{display:none!important}
+[data-theme="annual-sports-meet-001"] .sec-rsvp>*{max-width:600px;margin-inline:auto}[data-theme="annual-sports-meet-001"] .sec-rsvp .rsvp-seal{background:#0E1430;--bg:#FF7F22;--accent:#0E1430}[data-theme="annual-sports-meet-001"] .sec-rsvp .eyebrow{color:#0E1430}
+[data-theme="annual-sports-meet-001"] .sec-rsvp :is(.rsvp-form,.rsvp-thanks){--soft:#434C72}
+/* opening */
+body[data-theme="annual-sports-meet-001"] .env.sc{--sc-bg:#0A0F26;--sc-ink:#fff;--sc-accent:#FF9A3A;--sc-name:#FFD9A8;--sc-say:8.6%;--sc-size:17.5cqw;--sc-weight:600;--sc-pill:#FF8A2E;--sc-pill-ink:#0E1430}
+body[data-theme="annual-sports-meet-001"] .sc-prompt i{background:#0E1430}
+[data-theme="annual-sports-meet-001"] .sc-name{text-transform:uppercase;line-height:.86;margin-top:1cqw}[data-theme="annual-sports-meet-001"] .sc-line{font-weight:600}
+.sc :is(.rg,.flood,.beams,.gl,.day){opacity:0}.sc .fire{transform:scale(.3,0);transform-origin:50% 100%}
+.sc .tf{transform-origin:50% 70%;animation:smLick 1.1s ease-in-out infinite}@keyframes smLick{0%,100%{transform:none}30%{transform:scale(.94,1.08)}65%{transform:scale(1.05,.95) rotate(2deg)}}
+.sc .arm{transform:translate(34px,46px)}
+.sc.s-reach .arm{transform:translate(-36px,-34px) rotate(-7deg);transform-origin:80% 100%;transition:transform .75s cubic-bezier(.4,0,.2,1)}
+.sc.s-rings .arm{transform:translate(120px,210px);transform-origin:80% 100%;transition:transform .9s cubic-bezier(.5,0,.6,1)}
+.sc.s-fire .fire{transform:none;animation:smWhoosh .8s cubic-bezier(.2,.9,.3,1) both,smBurn 1.3s .8s ease-in-out infinite}.sc.s-fire .gl{opacity:1;transition:opacity .7s}
+@keyframes smWhoosh{0%{transform:scale(.3,0)}55%{transform:scale(1.14,1.22)}100%{transform:none}}@keyframes smBurn{0%,100%{transform:none}33%{transform:scale(.97,1.05)}66%{transform:scale(1.03,.96)}}
+.sc.s-rings .rg{opacity:1;transition:opacity .3s}.sc.s-rings .n1{transition-delay:.16s}.sc.s-rings .n2{transition-delay:.32s}.sc.s-rings .n3{transition-delay:.48s}.sc.s-rings .n4{transition-delay:.64s}.sc.s-rings .n5{transition-delay:.8s}
+.sc.s-flood :is(.flood,.beams,.day){opacity:1;animation:smStrike .5s steps(1,end) both}@keyframes smStrike{0%{opacity:0}20%{opacity:.7}40%{opacity:.2}70%{opacity:1}}
+.smEmber i{left:calc(34% + var(--r)*32%);top:58%;width:1.3cqw;height:1.3cqw;border-radius:50%;background:#FFC27A}.smEmber i:nth-child(3n){background:#FF7A1A}
+.sc.s-fire .smEmber i{animation:smRise calc(1.8s + var(--q)*1.8s) calc(var(--r)*1.6s) ease-out both}
+@keyframes smRise{0%{opacity:0}12%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*46cqw),-34cqh) scale(.4)}}

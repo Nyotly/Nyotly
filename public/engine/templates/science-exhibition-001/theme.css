@@ -1,0 +1,42 @@
+@import url(/engine/kit.css);
+/* Light the Bulb: lab navy with neon liquids on clean pale-blue pages; Unbounded's round capitals like a science museum sign. */
+[data-theme="science-exhibition-001"]{--bg:#EDF6FF;--card:#FFFFFF;--ink:#12225A;--soft:#435380;--main:#1D3F9E;--main-d:#12225A;--accent:#35E0F2;--title:#17307A;--r:18px;--tw:700;--track:-.02em;--name-size:clamp(2.2rem,10.4vw,3.6rem);--name-size-wide:clamp(2.8rem,4.2vw,4.2rem);
+  --display:"Unbounded","Sora",sans-serif;--body:"Sora",system-ui,sans-serif;--divider:url(/engine/templates/science-exhibition-001/assets/divider.svg);--dw:210px;--dh:42px;--seal:42% 42% 46% 46%/50% 50% 40% 40%;--cover-at:17svh}
+body[data-theme="science-exhibition-001"] .sec-title{font-size:clamp(1.6rem,6.8vw,2.3rem)}
+/* first screen and the two dark bands: night-lab colours */
+[data-theme="science-exhibition-001"] :is(.sec-cover,.sec-countdown,.sec-rsvp){--ink:#FFFFFF;--soft:#D5E3FF;--main:#6FEBF8;--on:#12225A;--title:#FFFFFF;--name:#FFE36B;--line:rgba(255,255,255,.3);color:#fff}
+[data-theme="science-exhibition-001"] .sec-cover{background:#17307A}
+[data-theme="science-exhibition-001"] .cover-inner{padding-bottom:max(240px,30svh)}
+[data-theme="science-exhibition-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;background:linear-gradient(rgba(143,180,255,.12) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(143,180,255,.12) 1px,transparent 1px) 0 0/22px 22px,#17307A}
+[data-theme="science-exhibition-001"] :is(.sec-countdown,.sec-rsvp)>*{max-width:600px;margin-left:auto;margin-right:auto}
+[data-theme="science-exhibition-001"] .rsvp-form,[data-theme="science-exhibition-001"] .rsvp-thanks{--ink:#12225A;--soft:#435380;--main:#1D3F9E;--on:#fff;--title:#17307A}
+/* countdown: round flasks, each with its own liquid */
+.inv[data-lcount=round] .sec-countdown .cd-cell{--lq:#35E0F2;color:#12225A;background:linear-gradient(#fff 0 52%,var(--lq) 52%);box-shadow:inset 0 0 0 3px #fff,0 0 0 2px #9DB8E8}
+.inv[data-lcount=round] .sec-countdown .cd-cell:nth-child(2){--lq:#FF9AD2}.inv[data-lcount=round] .sec-countdown .cd-cell:nth-child(3){--lq:#FFD93B}.inv[data-lcount=round] .sec-countdown .cd-cell:nth-child(4){--lq:#6BEF8F}
+.inv[data-lcount=round] .sec-countdown .cd-cell b{color:#12225A;font-size:clamp(1.15rem,5.4vw,1.8rem);line-height:1.35}
+[data-theme="science-exhibition-001"] .cd-cell span{font-size:.7rem;font-weight:700}
+/* labels on the bench: neon edge per card */
+[data-theme="science-exhibition-001"] .evs{--nx:#17B4DE;border-left:8px solid var(--nx)}[data-theme="science-exhibition-001"] .evs:nth-child(2){--nx:#FF5FB8}[data-theme="science-exhibition-001"] .evs:nth-child(3){--nx:#FFC61A}
+[data-theme="science-exhibition-001"] .evs-name{font-size:clamp(1.2rem,5.2vw,1.5rem)}
+[data-theme="science-exhibition-001"] :is(.vn-card h3,.venue-name){font-size:1.2rem}[data-theme="science-exhibition-001"] .invite-names{font-size:clamp(1.6rem,7.4vw,2.2rem)}
+[data-theme="science-exhibition-001"] .invite-card{box-shadow:0 0 0 3px #17307A,8px 8px 0 3px #35E0F2}
+[data-theme="science-exhibition-001"] .info-item:nth-child(1) .info-ico{background:#35E0F2}[data-theme="science-exhibition-001"] .info-item:nth-child(2) .info-ico{background:#FF9AD2}[data-theme="science-exhibition-001"] .info-item:nth-child(3) .info-ico{background:#FFD93B}[data-theme="science-exhibition-001"] .info-item:nth-child(4) .info-ico{background:#6BEF8F}[data-theme="science-exhibition-001"] .info-item .info-ico{color:#12225A}
+[data-theme="science-exhibition-001"] .rsvp-seal{background:#FFD93B;color:#12225A;box-shadow:0 0 0 5px #17307A,0 0 0 8px #fff,0 0 50px 14px rgba(255,217,59,.45)}
+[data-theme="science-exhibition-001"] .closing-title{font-size:clamp(1.6rem,7vw,2.3rem)}
+/* opening */
+body[data-theme="science-exhibition-001"] .env.sc{--sc-bg:#234A9C;--sc-ink:#fff;--sc-accent:#FFD93B;--sc-name:#FFE873;--sc-say:7.6%;--sc-size:10cqw;--sc-weight:700;--sc-pill:#fff;--sc-pill-ink:#12225A}
+.sc .lb-flame{transform:scale(calc(.34 + var(--p)*.7));animation:lbFlick 2.2s ease-in-out infinite}.sc .sc-pic svg .lb-flame{transform-origin:50% 100%}
+@keyframes lbFlick{50%{opacity:.78}}
+.sc .lb-bub{opacity:calc(var(--p)*4)}
+.sc .lb-b{animation:lbUp 1.1s calc(var(--d)*-1.1s) ease-in infinite}@keyframes lbUp{0%{transform:translateY(4px) scale(.5);opacity:0}30%{opacity:1}100%{transform:translateY(-17px) scale(1.1);opacity:0}}
+.sc .lb-s0{opacity:calc(var(--p)*5 - .6)}.sc .lb-s1{opacity:calc(var(--p)*4 - 1.3)}.sc .lb-s2{opacity:calc(var(--p)*5 - 2.9)}
+.sc .lb-wheel{transform:rotate(calc((var(--p)*var(--p))*900deg))}
+.sc.s-go .lb-wheel{transform:rotate(900deg);animation:lbSpin .9s linear infinite}@keyframes lbSpin{from{transform:rotate(900deg)}to{transform:rotate(1260deg)}}
+.sc .lb-on{opacity:calc(var(--p)*3 - 2.6)}.sc :is(.lb-glow,.lb-rays){opacity:0}
+.sc.s-lit .lb-on{opacity:1}.sc.s-lit .lb-glow{opacity:1;transition:opacity .5s ease}
+.sc .lb-rays{transform:scale(.6)}.sc.s-lit .lb-rays{opacity:1;transform:none;transition:transform .7s cubic-bezier(.3,1.7,.5,1),opacity .3s}
+.sc.s-rays .lb-rays{transform:rotate(26deg);transition:transform 4s linear}
+.sc .lb-atom{animation:lbAtom 26s linear infinite}@keyframes lbAtom{to{transform:rotate(360deg)}}
+@media (max-width:899px){[data-theme="science-exhibition-001"] .scroll-cue{display:none}}
+/* short phones and laptops crop the picture: lift the name */
+@media (min-aspect-ratio:9/16){body[data-theme="science-exhibition-001"] .env.sc{--sc-say:3%;--sc-size:9cqw}}

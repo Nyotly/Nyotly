@@ -1,3 +1,4 @@
+import { index } from '../public/engine/templates/index.js';
 import { GUIDES } from './guides';
 // Occasion catalogue: read from Supabase (server key), assembled once and cached at the edge.
 import type { Env } from './worker';
@@ -99,7 +100,8 @@ export async function getCatalogue(env: Env, ctx?: ExecutionContext, fresh = fal
   if (hit) {
     const old = await hit.json() as Catalogue;
     if (Date.now() - Date.parse(old.generatedAt) < TTL * 1000) return old;
-    if (ctx && !fresh) { ctx.waitUntil(build(env).then(save).catch(() => {})); return old; }   // the visitor never waits for the database
+    const known = new Set(old.templates.map(t => t.id));   // a design was published after this copy was made: fetch now, or its page would say “not found”
+    if (ctx && !fresh && index.every(d => known.has(d.id))) { ctx.waitUntil(build(env).then(save).catch(() => {})); return old; }   // the visitor never waits for the database
   }
   const data = await build(env), put = save(data).catch(() => {});
   ctx ? ctx.waitUntil(put) : await put;

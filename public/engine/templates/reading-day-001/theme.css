@@ -1,0 +1,36 @@
+@import url(/engine/kit.css);
+/* The Page Tree: leaf-white pages, forest ink and one red ribbon that runs down the page as a bookmark. */
+[data-theme="reading-day-001"]{--bg:#F1F8EE;--card:#FFFFFF;--ink:#17402F;--soft:#3F5F50;--main:#1F6B52;--main-d:#17402F;--accent:#D8452F;--title:#17402F;--r:6px;--rb:6px;--line:rgba(23,64,47,.2);
+  --display:"Young Serif",Georgia,serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--divider:url(/engine/templates/reading-day-001/assets/divider.svg);--dw:210px;--dh:35px;--name-size:clamp(2.7rem,12vw,4.2rem);--art-h:57svh;--seal:4px 4px 50% 50%}
+[data-theme="reading-day-001"] .inv[data-lcover=split] .k-art{-webkit-mask:none;mask:none;border-bottom:8px solid #17402F}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="reading-day-001"] .inv[data-lcover=split] .k-art{border-bottom:0;border-right:10px solid #17402F}}
+[data-theme="reading-day-001"] .inv[data-lhead=left] .sec-head{border-bottom:0;padding-bottom:0}
+[data-theme="reading-day-001"] .sec-title{padding-left:18px;border-left:9px solid #D8452F}
+/* the invitation: a page between two others, with a ribbon over the edge */
+[data-theme="reading-day-001"] .sec-invite{max-width:none;background:#1F6B52 repeating-linear-gradient(90deg,#1B6049 0 18px,transparent 18px 36px)}[data-theme="reading-day-001"] .sec-invite::before{display:none!important}
+[data-theme="reading-day-001"] .sec-invite{padding-bottom:clamp(50px,11vw,76px)}
+[data-theme="reading-day-001"] .invite-card{position:relative;border-radius:3px 12px 12px 3px;box-shadow:inset 16px 0 18px -16px rgba(23,64,47,.5),4px 4px 0 #DCEBDA,5px 5px 0 #7FA48F,9px 9px 0 #fff,10px 10px 0 #7FA48F,0 30px 40px -18px #0C2A1E;padding-top:64px}
+[data-theme="reading-day-001"] .invite-card::after{content:"";position:absolute;right:30px;top:-12px;width:26px;height:74px;background:#D8452F;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+/* countdown: ruled like a library slip */
+[data-theme="reading-day-001"] .inv[data-lcount=line] .cd-grid{background:repeating-linear-gradient(#fff 0 27px,#D5E6D6 27px 28px);border:2px solid #17402F;border-top-width:14px;padding:12px 0}
+[data-theme="reading-day-001"] .inv[data-lcount=line] .cd-cell b{color:#B5341F}
+/* contents page: chapter numbers */
+[data-theme="reading-day-001"] .evs-list{counter-reset:ch}
+[data-theme="reading-day-001"] .evs{counter-increment:ch}[data-theme="reading-day-001"] .evs-name::before{content:"Chapter " counter(ch);display:block;font:700 .84rem/1.6 var(--body);color:#B5341F}
+[data-theme="reading-day-001"] .info-item{align-items:flex-start;text-align:left;padding:18px 14px;background:repeating-linear-gradient(#fff 0 25px,#E3EFE3 25px 26px);border-left:3px double #D8452F}
+[data-theme="reading-day-001"] .info-ico{border-radius:6px}
+[data-theme="reading-day-001"] .sec-rsvp{max-width:none;background:#CDE9A8}[data-theme="reading-day-001"] .sec-rsvp>*{max-width:600px;margin-inline:auto}[data-theme="reading-day-001"] .sec-rsvp .rsvp-seal{--bg:#CDE9A8}
+[data-theme="reading-day-001"] .sec-rsvp{--soft:#2C4C3C}
+/* opening */
+body[data-theme="reading-day-001"] .env.sc{--sc-bg:#1F6B52;--sc-ink:#17402F;--sc-accent:#D8452F;--sc-name:#17402F;--sc-say:9.5%;--sc-size:10.5cqw;--sc-pill:#17402F;--sc-pill-ink:#fff}
+[data-theme="reading-day-001"] .sc-kick{letter-spacing:.03em;text-transform:none;font-size:1.02rem;font-weight:700}[data-theme="reading-day-001"] .sc-sk{letter-spacing:.04em;text-transform:none;font-size:4cqw}
+.sc .rib{transform:translateY(calc(var(--p)*52px))}
+[data-theme="reading-day-001"] .sc:not(.s-begun) .rib{animation:rdSway 3.6s ease-in-out infinite}@keyframes rdSway{50%{transform:translateY(7px)}}
+.sc .glow{opacity:var(--p)}
+.sc .lf{transform:scale(0);transform-origin:50% 100%}
+.sc .lt{opacity:calc(var(--p)*3 - var(--d,.4)*2);transform:translate(var(--x,0),calc(var(--y,250px) - var(--p)*46px)) scale(.7)}
+.sc .t0{--x:50px;--y:250px;--d:.1}.sc .t1{--x:-40px;--y:264px;--d:.3}.sc .t2{--x:2px;--y:288px;--d:.5}.sc .t3{--x:36px;--y:190px;--d:.7}.sc .t4{--x:-30px;--y:194px;--d:.8}.sc .t5{--x:30px;--y:178px;--d:.4}.sc .t6{--x:-20px;--y:208px;--d:.6}.sc .t7{--x:-94px;--y:148px;--d:.9}.sc .t8{--x:94px;--y:142px;--d:.95}
+.sc.s-fly .lt{opacity:1;transform:none;transition:transform 1.5s cubic-bezier(.2,.75,.25,1),opacity .3s}
+.sc.s-fly .t1,.sc.s-fly .t5{transition-delay:.12s}.sc.s-fly .t2,.sc.s-fly .t6{transition-delay:.24s}.sc.s-fly .t3,.sc.s-fly .t7{transition-delay:.36s}.sc.s-fly .t4,.sc.s-fly .t8{transition-delay:.48s}
+.sc.s-leaf .lf{transform:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.sc.s-leaf .q1{transition-delay:.1s}.sc.s-leaf .q2{transition-delay:.2s}.sc.s-leaf .q3{transition-delay:.3s}.sc.s-leaf .q4{transition-delay:.4s}.sc.s-leaf .q5{transition-delay:.5s}.sc.s-leaf .q6{transition-delay:.6s}.sc.s-leaf .q7{transition-delay:.7s}.sc.s-leaf .q8{transition-delay:.8s}

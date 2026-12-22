@@ -1,0 +1,38 @@
+@import url(/engine/kit.css);
+/* One Seed, One Shower: leaf-tinted recycled paper above, real soil below. The page goes down through the ground as you scroll. */
+[data-theme="environment-day-001"]{--bg:#E4F2DC;--card:#F8FCF3;--ink:#24381F;--soft:#45593C;--main:#2C6A35;--main-d:#1D4A25;--accent:#C98B55;--title:#24562C;--r:14px;
+  --display:"Caprasimo",Georgia,serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/environment-day-001/assets/divider.svg);--dw:230px;--dh:50px;--name-size:clamp(2.5rem,11.4vw,3.9rem);--cover-at:9svh;--art-pos:50% 100%;--seal:58% 42% 55% 45%/48% 56% 44% 52%;
+  --fleck:radial-gradient(ellipse 5px 1px at 20% 30%,rgba(91,58,32,.22),transparent),radial-gradient(ellipse 1px 5px at 70% 60%,rgba(60,110,71,.2),transparent),radial-gradient(ellipse 4px 1px at 45% 85%,rgba(255,255,255,.45),transparent)}
+[data-theme="environment-day-001"] .inv{background:var(--fleck),var(--bg);background-size:90px 90px,130px 130px,70px 70px,auto}
+[data-theme="environment-day-001"] .cover-msg{max-width:28ch;margin-block:4px}
+[data-theme="environment-day-001"] .sec-cover{min-height:max(100svh,760px)}
+[data-theme="environment-day-001"] .sec-cover .scroll-cue{display:none}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="environment-day-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{width:44%;margin:0 auto;padding:13svh 0 0}body[data-theme="environment-day-001"] .inv[data-lcover=full]:not(.inv-story) .sec-cover{justify-content:flex-start}}
+/* topsoil: the invitation is a seed packet lying in the earth */
+[data-theme="environment-day-001"] .sec-invite{max-width:none;background:var(--fleck),#7A4A28;background-size:90px 90px,130px 130px,70px 70px,auto}[data-theme="environment-day-001"] .sec-invite::before{display:none!important}
+[data-theme="environment-day-001"] .sec-invite{padding-bottom:clamp(50px,11vw,76px)}
+[data-theme="environment-day-001"] .invite-card{border-radius:4px;border-top:26px solid #5FA94E;border-bottom:10px solid #5FA94E;box-shadow:0 24px 34px -14px #2B170A;position:relative;clip-path:polygon(0 8px,3% 0,6% 8px,9% 0,12% 8px,15% 0,18% 8px,21% 0,24% 8px,27% 0,30% 8px,33% 0,36% 8px,39% 0,42% 8px,45% 0,48% 8px,51% 0,54% 8px,57% 0,60% 8px,63% 0,66% 8px,69% 0,72% 8px,75% 0,78% 8px,81% 0,84% 8px,87% 0,90% 8px,93% 0,96% 8px,100% 0,100% 100%,0 100%)}
+/* programme: a root with a node for each stop */
+[data-theme="environment-day-001"] .inv[data-lcards=path] .evs{--path:solid}[data-theme="environment-day-001"] .inv[data-lcards=path] .evs::before{border-color:#B98350;border-radius:40% 0 0 40%}
+[data-theme="environment-day-001"] .inv[data-lcards=path] .evs::after{border-radius:0 70% 0 70%;background:#5FA94E}[data-theme="environment-day-001"] .evs:first-child::after{border-radius:60% 40% 60% 40%!important;background:#D99A3C!important}
+[data-theme="environment-day-001"] .evs-dress{background:#CBE5B9}
+[data-theme="environment-day-001"] .inv[data-lcount=strip] .cd-grid{border-radius:14px 40px 14px 40px;background:#2C6A35}
+[data-theme="environment-day-001"] .inv[data-linfo=chips] .info-item{border-radius:8px 34px 8px 34px;padding:14px 26px 14px 14px}[data-theme="environment-day-001"] .info-ico{border-radius:0 60% 0 60%}
+[data-theme="environment-day-001"] .sec-rsvp{max-width:none;background:var(--fleck),#F0D2AC;background-size:90px 90px,130px 130px,70px 70px,auto;--soft:#4F3A22;--title:#5B3417}[data-theme="environment-day-001"] .sec-rsvp .rsvp-seal{--bg:#F0D2AC;--accent:#7A4A28}[data-theme="environment-day-001"] .sec-rsvp .rsvp-form{--title:#24562C}
+/* opening */
+body[data-theme="environment-day-001"] .env.sc{--sc-bg:#7A4A28;--sc-ink:#24381F;--sc-accent:#8FCDE6;--sc-name:#24562C;--sc-say:9%;--sc-size:11cqw;--sc-pill:#24562C;--sc-pill-ink:#fff}
+[data-theme="environment-day-001"] .sc-kick{letter-spacing:.03em;text-transform:none;font-size:1.05rem;font-weight:700}[data-theme="environment-day-001"] .sc-sk{letter-spacing:.03em;text-transform:none;font-size:4cqw}[data-theme="environment-day-001"] .sc-line{font-weight:600}
+.sc .roots{transform:scale(calc(.1 + var(--p)*.9),calc(var(--p)*1));transform-origin:50% 0}
+.sc .seed{transform:scale(calc(1 - var(--p)*.45));opacity:calc(1.9 - var(--p)*1.9)}
+.sc .sprout{transform:scale(calc(min(1,var(--p)*1.5)));transform-origin:50% 100%}
+.sc .tree{transform:scale(0);opacity:0;transform-origin:50% 100%}.sc .bd{opacity:0}.sc .fl{transform:scale(0);transform-origin:50% 100%}
+.sc .rain{opacity:0}.sc.is-down .rain,.sc.s-begun .rain{opacity:1}
+.sc.s-begun .dr{animation:edRain .62s linear infinite}.sc .d1{animation-delay:-.1s!important}.sc .d2{animation-delay:-.35s!important}.sc .d3{animation-delay:-.2s!important}.sc .d4{animation-delay:-.5s!important}.sc .d5{animation-delay:-.42s!important}
+@keyframes edRain{0%{transform:translateY(-26px)}100%{transform:translateY(46px)}}
+[data-theme="environment-day-001"] .sc:not(.s-go) .cl{animation:edDrift 7s ease-in-out infinite}@keyframes edDrift{50%{transform:translateX(9px)}}
+.sc.s-go .rain{opacity:0;transition:opacity .3s}.sc.s-go .cl{opacity:0;transform:translateX(-120px);transition:transform 1s ease-in,opacity .7s}
+.sc.s-tree .tree{transform:none;opacity:1;transition:transform 1.1s cubic-bezier(.25,1.35,.45,1),opacity .25s}.sc.s-tree .sprout{opacity:0;transition:opacity .4s .2s}
+.sc.s-tree .fl{transform:none;transition:transform .5s .8s cubic-bezier(.3,1.6,.5,1)}.sc.s-tree .f1{transition-delay:1s}
+.sc.s-birds .bd{opacity:1;animation:edFly 1.1s cubic-bezier(.2,.7,.3,1) both}.sc .b0{--fx:-150px}.sc .b1{--fx:150px}.sc .b2{--fx:-190px}.sc .b3{--fx:170px}
+.sc.s-birds .b1{animation-delay:.15s}.sc.s-birds .b2{animation-delay:.35s}.sc.s-birds .b3{animation-delay:.5s}
+@keyframes edFly{0%{opacity:0;transform:translate(var(--fx),-90px) rotate(-14deg)}15%{opacity:1}40%{transform:translate(calc(var(--fx)*.55),-20px) rotate(10deg)}70%{transform:translate(calc(var(--fx)*.2),-24px) rotate(-8deg)}100%{opacity:1;transform:none}}

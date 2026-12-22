@@ -1,0 +1,53 @@
+"""Annual Sports Meet (annual-sports-meet-001): a night stadium from above; the runner's torch lights the cauldron and the stands light ring by ring."""
+import os, sys; sys.path.insert(0, os.path.dirname(__file__)); from kit import *
+OUT = os.path.join(os.path.dirname(__file__), '../../public/engine/templates/annual-sports-meet-001/assets/')
+INK, OR, HOT = '#0E1430', '#FF7A1A', ('#E8430E', '#FF8A1F', '#FFE08A')
+def fire(h, n=0): return ''.join(at(x * h, 0, flame(h * s, HOT), r=r) for x, s, r in ((-.24, .62, -9), (.25, .66, 9), (-.1, .84, -4), (.12, .78, 5), (0, 1, 0)))
+def tier(cx, cy, rx, ry, f): return ell(cx, cy, rx, ry, f)
+def el(cx, cy, rx, ry, c, w, dash, **k): return ell(cx, cy, rx, ry, 'none', stroke=c, sw=w, dash=dash, cap='round', **k)
+def floodlight(a, h=100, s=1):   # a mast with a lamp head, stands on (0,0)
+    m = line(f'M-5 0L-2 {-h}M5 0L2 {-h}', '#5F6C99', 2) + ''.join(line(f'M-4 {-h*k/6:.0f}L4 {-h*(k+1)/6:.0f}', '#5F6C99', 1) for k in range(6))
+    return m + rect(-21, -h - 24, 42, 27, '#29335E', 3) + ''.join(circ(-14 + i * 9.4, -h - 17 + j * 12, 3.6, '#5F6C99') for i in range(4) for j in range(2))
+def lamps(a, h=100): return at(0, -h - 11, glow(a, 62, '#FFF6DC', .95)) + ''.join(circ(-14 + i * 9.4, -h - 17 + j * 12, 3.8, '#FFFDF2') for i in range(4) for j in range(2))
+def cauldron(a, w=176):   # the dish; its rim centre is (0,0)
+    m = a.lin('#7B2A07', '#F0701A', '#FFC07A', '#D9540F', '#6B2206', a=0)
+    return path(f'M{-w*.5} 0C{-w*.44} {w*.24} {-w*.2} {w*.34} {-w*.1} {w*.36}L{-w*.13} {w*.46}H{w*.13}L{w*.1} {w*.36}C{w*.2} {w*.34} {w*.44} {w*.24} {w*.5} 0Z', m) + ell(0, 0, w * .5, w * .085, '#FFB36B') + ell(0, 1, w * .455, w * .066, '#3A1206') + line(f'M{-w*.42} {w*.12}Q0 {w*.28} {w*.42} {w*.12}', '#FFE0BC', 2, o=.7) \
+        + ''.join(path(f'M{x*w-5} {w*.16+(.36-abs(x))*w*.13:.1f}l5 6l5 -6v6l-5 6l-5 -6z', '#FFE0BC', o=.85) for x in (-.27, -.16, -.05, .06, .17, .28))
+def plinth(a, h, w=104): return path(f'M{-w*.3} 0H{w*.3}L{w*.5} {h}H{-w*.5}Z', a.lin('#1B2450', '#4A5A9A', '#273163', '#141B3E', a=0)) + ''.join(path(f'M{-w*(.3+.2*y/h)*.66:.1f} {y}L0 {y+15}L{w*(.3+.2*y/h)*.66:.1f} {y}V{y+8}L0 {y+23}L{-w*(.3+.2*y/h)*.66:.1f} {y+8}Z', OR, o=round(1 - y / h * .7, 2)) for y in range(16, int(h) - 30, 30)) + rect(-w * .34, -4, w * .68, 9, '#6E7FC4', 2)
+def torch_arm(a, skin=('#C98A5E', '#8F5630')):   # a runner's fist round a torch; the torch mouth is (0,0)
+    m = a.lin('#8C97BF', '#FFFFFF', '#A9B4D8', '#6B76A2', a=0); f = a.lin(skin[0], skin[1], a=20)
+    o = path('M-14 0H14L7 118H-7Z', m) + path('M-17 -2H17L14 16H-14Z', OR) + ''.join(rect(-12 + i * .5, 24 + i * 7, 24 - i, 2.4, OR) for i in range(4))
+    o += at(16, 98, path('M-10 -14C6 -12 18 -2 30 14L96 116L52 140L2 44C-8 32 -14 6 -10 -14Z', f) + at(33, 42, rect(-18, -9, 36, 19, '#FFFFFF', 5) + rect(-18, -3, 36, 6, OR), r=-30))
+    return o + ''.join(rect(-17, 74 + i * 11.4, 33 - abs(i - 1.2) * 2, 12.4, f, 6, stroke='#7A4526', sw=.9) for i in range(4)) + path('M14 76C20 64 10 60 3 66L-8 74C-13 79 -8 86 -1 83L10 80Z', f, stroke='#7A4526', sw=.9)
+def scene(a):
+    cx, cy = 200, 470; a.add(rect(0, 0, 400, 820, a.lin('#121B45', '#26347A', '#5A4A8C')), stars(a, 46, 400, 230)); a.add(at(-10, 0, skyline(a, 420, 352, '#1B2558', '#F7B267', 9, 74)))
+    for x, h in ((36, 96), (364, 96), (118, 66), (282, 66)): a.add(at(x, 344 if h > 70 else 318, floodlight(a, h)))
+    a.add(g('flood', *(at(x, 344 if h > 70 else 318, lamps(a, h), s=1) for x, h in ((36, 96), (364, 96), (118, 66), (282, 66)))))
+    T = ((322, 188, '#0E1535'), (300, 172, '#27326B'), (278, 154, '#1D275A'), (256, 137, '#27326B'), (234, 120, '#1D275A'), (212, 103, '#141C45'))
+    for i, (rx, ry, c) in enumerate(T): a.add(ell(cx, cy, rx, ry, c))
+    for i, (rx, ry, c) in enumerate(T[1:5]): a.add(*(el(cx, cy, rx - 5 - j * 7, ry - 4 - j * 5.6, k, 3.4, d, o=.42) for j, (k, d) in enumerate((('#FF9A4A', '.1 11 .1 17'), ('#7C8BD0', '.1 9 .1 14'), ('#FFFFFF', '.1 15 .1 21')))))
+    a.add(ell(cx, cy, 206, 97, '#C2480F'), *(ell(cx, cy, 206 - i * 11, 97 - i * 6.6, 'none', stroke='#FFE3CC', sw=1.3, o=.85) for i in range(1, 6)), ell(cx, cy, 151, 64, '#1F6A4A'))
+    fc = a.clip(ell(cx, cy, 150, 63, '#000')); a.add(f'<g clip-path="{fc}">', *(path(f'M{x} 390L{x-14} 550h30L{x+14} 390Z', '#2A8059') for x in range(50, 370, 56)), '</g>', ell(cx, cy, 34, 13, 'none', stroke='#DFF3E6', sw=1.4, o=.7), line(f'M{cx} {cy-63}V{cy+63}', '#DFF3E6', 1.4, o=.7))
+    a.add(g('day', ell(cx, cy, 206, 97, a.rad(('#FFF3D6', 0, .55), ('#FFB066', .8, .25), ('#FF8A1F', 1, .1)))))
+    for i, (rx, ry, c) in enumerate(T[::-1]): a.add(g(f'rg n{i}', el(cx, cy, rx - 1, ry - 1, '#FFB45E', 9, '.1 13', o=.28), el(cx, cy, rx - 1, ry - 1, '#FFF1CF', 3.6, '.1 13'), *([] if i in (0, 5) else [el(cx, cy, rx - 12, ry - 9.6, k, 3.6, d) for k, d in (('#FF8A1F', '.1 11 .1 17'), ('#FFFFFF', '.1 15 .1 21'))])))
+    a.add(g('beams', *(path(f'M{x-14} {y}L{x2} 520L{x3} 440L{x+14} {y}Z', a.lin(('#FFF6DC', 0, .5), ('#FFF6DC', 1, 0))) for x, y, x2, x3 in ((36, 240, 120, 300), (364, 240, 280, 100)))))
+    a.add(path('M0 634Q200 690 400 634V820H0Z', a.lin('#141C45', '#090D22')), line('M0 634Q200 690 400 634', OR, 5), line('M0 646Q200 702 400 646', '#FFC48F', 1.4), *(line(f'M{200+x} {668-abs(x)*.13:.0f}L{200+x*1.5} 820', '#2A3570', 1.6) for x in range(-180, 181, 30)))
+    a.add(g('gl', at(200, 470, glow(a, 210, '#FF9A3A', .85))), at(200, 592, plinth(a, 228)), at(200, 510, cauldron(a)), g('fire', at(200, 514, fire(150))), at(200, 510, path('M-80 1C-70 16 70 16 80 1C84 5 84 8 88 0C70 20 -70 20 -88 0C-84 8 -84 5 -80 1Z', '#FFB36B')))
+    a.add(g('arm', at(306, 566, g('tf', at(0, 0, glow(a, 52, '#FFB04A', .7) + fire(44))) + torch_arm(a), r=-9)))
+def hurdle(a, w=120): h = w * .62; return line(f'M{-w*.42} 0V{-h}M{w*.42} 0V{-h}M{-w*.42} 0L{-w*.5} {w*.08}M{w*.42} 0L{w*.5} {w*.08}', '#D8DEF2', w * .035) + ''.join(path(f'M{-w/2+k*w/6:.1f} {-h-w*.06:.1f}h{w/6:.1f}v{w*.15:.1f}h{-w/6:.1f}z', INK if k % 2 else '#FFFFFF') for k in range(6)) + rect(-w / 2, -h - w * .06, w, w * .15, 'none', stroke=INK, sw=1)
+def cover(a):   # home straight under full lights: hurdles, lanes, the fire at the end
+    vx, vy = 200, 262; a.add(rect(0, 0, 400, 480, a.lin('#121B45', '#2C3C8C', '#7A4F92')), stars(a, 40, 400, 120))
+    r = a.rng
+    for s in (1, -1):
+        X = lambda x: vx + s * x
+        for k in range(7): y0, y1 = 96 + k * 34, 130 + k * 34; a.add(path(f'M{X(62)} {vy-46+k*7}L{X(206)} {y0}V{y1}L{X(62)} {vy-39+k*7}Z', ('#27326B', '#1D275A')[k % 2]), *(line(f'M{X(62+q*3)} {vy-42+k*7-q}L{X(208)} {y0+10+q*12}', c, 3.6, dash=d) for q, (c, d) in enumerate((('#FF9A4A', '.1 12 .1 19'), ('#FFFFFF', '.1 16 .1 23')))))
+        a.add(line(f'M{X(62)} {vy-48}L{X(206)} 92', '#FFF1CF', 4, dash='.1 9'), at(X(112), 176, floodlight(a, 92) + lamps(a, 92)), at(X(164), 134, '' if s else ''))
+    a.add(rect(0, 300, 400, 190, '#1F6A4A'), path('M138 262H262V300H138Z', '#27326B'), path(f'M150 {vy+10}H250L470 480H-70Z', a.lin('#D9591A', '#F06A1C')), path(f'M0 330L150 {vy+10}L-70 480H0Z', '#1F6A4A', o=0))
+    for k in range(6): t = k / 5; a.add(path(f'M{150+100*t-.4:.1f} {vy+10}L{-70+540*t-2.6:.1f} 480h5.2L{150+100*t+.4:.1f} {vy+10}Z', '#FFF1E2'))
+    a.add(at(200, 200, glow(a, 190, '#FF9A3A', .9)), at(200, vy - 6, plinth(a, 26, 60)), at(200, vy - 34, cauldron(a, 96)), at(200, vy - 32, fire(128)))
+    for i, (y, w, x) in enumerate(((306, 26, 0), (330, 37, 0), (366, 54, 0), (424, 82, 0))):
+        for lane in (-1, 1): u = (y - vy - 10) / (480 - vy - 10); lw = 20 + 88 * u; a.add(at(200 + lane * 1 * lw, y, ell(0, 2, w * .5, w * .05, '#5A1D05', o=.4) + hurdle(a, w)))
+    a.add(at(200, 448, path('M-20 14L-14 -34H14L20 14Z', '#4A5A9A') + at(-9, -22, path('M-9 16L-2 -10H9L12 16Z', OR, stroke=INK, sw=1)) + at(11, -6, path('M-9 16L-2 -10H9L12 16Z', '#fff', stroke=INK, sw=1)) + line('M0 -34V14', '#D8DEF2', 3)))
+a = Art(400, 820); scene(a); a.save(OUT + 'scene.svg')
+a = Art(400, 480); cover(a); a.save(OUT + 'cover.svg')
+a = Art(240, 34); a.add(*(path(f'M{10+i*10} {30-i*7}H{150+i*18}L{158+i*18} {24-i*7}H{12+i*10}Z', c) for i, c in enumerate(('#FF7A1A', '#C2480F', '#26347A'))), at(228, 32, fire(30))); a.save(OUT + 'divider.svg')

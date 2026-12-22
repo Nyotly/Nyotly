@@ -1,0 +1,37 @@
+@import url(/engine/kit.css);
+/* Three Stamps: rucksack khaki, stamp red and stamp blue on cool map paper; Bitter's sturdy slab like a printed guidebook. */
+[data-theme="educational-excursion-001"]{--bg:#F5F9F2;--card:#FFFFFF;--ink:#15305F;--soft:#44587C;--main:#1F4E9E;--main-d:#15305F;--accent:#C8332B;--title:#15305F;--r:12px;--tw:800;--track:-.015em;--name-size:clamp(2.6rem,12vw,4rem);
+  --display:"Bitter",Georgia,serif;--body:"Work Sans",system-ui,sans-serif;--divider:url(/engine/templates/educational-excursion-001/assets/divider.svg);--dw:200px;--dh:38px;--seal:16px;--path:dashed}
+[data-theme="educational-excursion-001"] .cover-heading{color:#B02A23}
+/* the invitation is the passport page: blue cover edge, stitched fold, machine line */
+[data-theme="educational-excursion-001"] .invite-card{border:8px solid #15305F;border-top-width:22px;border-radius:16px;box-shadow:0 18px 30px -24px #15305F;background:repeating-radial-gradient(circle at 50% -20%,transparent 0 13px,rgba(31,78,158,.07) 13px 14px),#fff}
+[data-theme="educational-excursion-001"] .invite-card::after{content:"<<<1<2<3<<<SEE<ASK<SKETCH<<<";content:"<<<1<2<3<<<SEE<ASK<SKETCH<<<" / "";display:block;margin-top:18px;overflow:hidden;white-space:nowrap;font:700 .8rem/1 "Courier New",monospace;letter-spacing:.06em;color:#44587C}
+[data-theme="educational-excursion-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;background:repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 2px,transparent 2px 5px),#D6C586;box-shadow:inset 0 9px 0 -7px #FFF8DA,inset 0 -9px 0 -7px #FFF8DA}
+[data-theme="educational-excursion-001"] :is(.sec-countdown,.sec-rsvp)>*{max-width:600px;margin-left:auto;margin-right:auto}
+[data-theme="educational-excursion-001"] .inv .sec-countdown.sec::before,[data-theme="educational-excursion-001"] .inv .sec-rsvp.sec::before{margin-left:auto;background-position:50%}
+[data-theme="educational-excursion-001"] :is(.sec-countdown,.sec-rsvp) :is(.sec-head,.sec-title,.rsvp-note,.rsvp-deadline){text-align:center;border:0;margin-left:auto;color:#15305F}
+/* three stops, three inks: numbered stamps on the route */
+[data-theme="educational-excursion-001"] .evs-list{counter-reset:stop}
+[data-theme="educational-excursion-001"] .evs .evs-body{padding-left:66px;padding-bottom:30px}
+[data-theme="educational-excursion-001"] .evs{counter-increment:stop;--ink3:#C8332B}[data-theme="educational-excursion-001"] .evs:nth-child(2){--ink3:#1F4E9E}[data-theme="educational-excursion-001"] .evs:nth-child(3){--ink3:#1E7A55}[data-theme="educational-excursion-001"] .evs:nth-child(4){--ink3:#8A3E8F}
+.inv[data-lcards=path] .evs.evs::after{content:counter(stop);left:0;top:0;width:46px;height:46px;box-sizing:border-box;display:grid;place-items:center;background:#fff;border:3px solid var(--ink3);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px var(--ink3),0 0 0 4px var(--bg);color:var(--ink3);font:800 1.2rem/1 var(--display);transform:rotate(-8deg)}
+.inv[data-lcards=path] .evs.evs:nth-child(even)::after{border-radius:9px;transform:rotate(7deg)}
+.inv[data-lcards=path] .evs.evs::before{left:21px;border-color:#D3A52A}
+[data-theme="educational-excursion-001"] .info-ico{background:#fff;color:#C8332B;border:2px solid #C8332B;transform:rotate(-6deg)}[data-theme="educational-excursion-001"] .info-item:nth-child(even) .info-ico{color:#1F4E9E;border-color:#1F4E9E;border-radius:9px;transform:rotate(5deg)}
+[data-theme="educational-excursion-001"] .rsvp-seal{background:#C8332B;transform:rotate(-5deg);box-shadow:0 0 0 5px #D6C586,0 0 0 8px #C8332B}
+/* opening */
+body[data-theme="educational-excursion-001"] .env.sc{--sc-bg:#CBE6F3;--sc-ink:#15305F;--sc-accent:#E7B93A;--sc-name:#15305F;--sc-say:10%;--sc-size:11cqw;--sc-weight:800;--sc-pill:#15305F;--sc-pill-ink:#fff}
+.sc .xs-bob{animation:xsBob 3.6s ease-in-out infinite}@keyframes xsBob{50%{transform:translateY(-9px)}}
+.sc.s-begun .xs-bob{animation:none}
+.sc .xs-sh{opacity:.8}.sc.s-go .xs-sh{opacity:0;transition:opacity .2s}
+.sc.s-go .xs-tool{opacity:0;animation:xsHop 2.3s linear both}
+.sc .sc-pic svg .xs-tool{transform-origin:50% 100%}
+@keyframes xsHop{0%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.3,0,.4,1)}9%{transform:translate(0,-46px) rotate(-6deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}18%{transform:translate(0,34px)}22%{transform:translate(0,34px);animation-timing-function:cubic-bezier(.3,0,.3,1)}37%{transform:translate(-68px,-150px) rotate(-9deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}46%{transform:translate(-68px,-96px) rotate(4deg)}50%{transform:translate(-68px,-96px) rotate(4deg);animation-timing-function:cubic-bezier(.3,0,.3,1)}65%{transform:translate(110px,-262px) rotate(9deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}73%{transform:translate(110px,-204px) rotate(-3deg)}77%{opacity:1;transform:translate(110px,-204px) rotate(-3deg);animation-timing-function:ease-in}100%{opacity:0;transform:translate(330px,-330px) rotate(28deg)}}
+.sc .xs-mk{opacity:0}
+.sc.s-a .xs-m0,.sc.s-b .xs-m1,.sc.s-c .xs-m2{opacity:1;animation:xsInk .32s ease-out}
+@keyframes xsInk{0%{opacity:.4;transform:scale(1.1)}60%{opacity:1;transform:scale(.97)}100%{transform:none}}
+.sc .xs-needle{transform:rotate(-38deg);transition:transform 1.6s cubic-bezier(.3,1.9,.4,1)}.sc.s-c .xs-needle{transform:rotate(14deg)}
+.sc.s-drive .xs-bus{transform:translate(106px,-278px);animation:xsBus 3.3s linear both}
+@keyframes xsBus{0.0%{transform:translate(0px,0px) scaleX(1)}7.1%{transform:translate(31px,-14px) scaleX(1)}14.3%{transform:translate(72px,-24px) scaleX(1)}21.4%{transform:translate(147px,-42px) scaleX(1)}28.6%{transform:translate(202px,-63px) scaleX(1)}35.6%{transform:translate(222px,-92px) scaleX(1)}35.7%{transform:translate(222px,-92px) scaleX(-1)}42.9%{transform:translate(195px,-121px) scaleX(-1)}50.0%{transform:translate(131px,-130px) scaleX(-1)}57.1%{transform:translate(66px,-136px) scaleX(-1)}64.3%{transform:translate(-8px,-161px) scaleX(-1)}71.3%{transform:translate(-48px,-209px) scaleX(-1)}71.4%{transform:translate(-48px,-209px) scaleX(1)}78.6%{transform:translate(-38px,-259px) scaleX(1)}85.7%{transform:translate(15px,-293px) scaleX(1)}92.9%{transform:translate(68px,-295px) scaleX(1)}100.0%{transform:translate(106px,-278px) scaleX(1)}}
+/* short phones and laptops crop the picture: lift the name */
+@media (min-aspect-ratio:9/16){body[data-theme="educational-excursion-001"] .env.sc{--sc-say:4%;--sc-size:10cqw}}
