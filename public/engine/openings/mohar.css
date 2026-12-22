@@ -1,0 +1,140 @@
+/* NYOTLY Invitation Engine — "Mohar" (openings/mohar.js): a letter on handmade paper, sealed with wax. Every opening
+   layer is a full-stage picture (400 x 600 units, 1 unit = .25cqw) drawn in its final place: the envelope's flap is
+   hinged along y 18 (3%), its point on (200, 354); the seal sits on (200, 330) = 50% 55%; the card is x 36..364,
+   y 60..560. Below the opening: the torn-open save-the-date, the dress code rack and the sealed RSVP reply.
+   Only transform and opacity move. */
+.env.mh{--mh-ink:#3A1A22;--mh-verm:#B3122B;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 38%,#F4E9DA,#D9C6AE);transition:opacity .6s ease}
+.env.mh>.mh-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0 clamp(6px,1.6vh,14px);z-index:1;text-align:center;transition:opacity .4s ease,transform .6s ease}
+.mh-hi{font-family:"Martel","Tiro Devanagari Hindi",serif;font-weight:600;font-size:clamp(.95rem,4vw,1.15rem);line-height:1.3;color:var(--mh-verm)}
+.mh-kick{font:500 clamp(.66rem,2.7vw,.78rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.28em;text-transform:uppercase;color:var(--mh-ink)}
+
+.env.mh>.mh-stage{position:relative;isolation:isolate;container-type:inline-size;perspective:1100px;width:min(88vw,420px,calc((100svh - 170px) * 2 / 3));aspect-ratio:2/3;
+  transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .6s ease .1s}
+.mh-stage>*{position:absolute;display:block}
+.mh-l{inset:0;width:100%;height:100%;pointer-events:none}
+.mh-back,.mh-pocket{filter:drop-shadow(0 4cqw 6cqw rgba(60,30,20,.28))}
+.mh-cardw{inset:0;pointer-events:none}
+.mh-cardw>.mh-card{position:absolute;inset:0;width:100%;height:100%}
+.mh-flapw{inset:0;transform-origin:50% 3%;transform-style:preserve-3d;pointer-events:none}
+.mh-flapw>*{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mh-flapin{transform:rotateY(180deg)}
+.mh-note{left:20%;right:20%;top:24%;text-align:center;font:400 7.2cqw/1 var(--script,"Mrs Saint Delafield",cursive);color:#A8862F;opacity:.9}
+.mh-seal{transform-origin:50% 55%}
+
+/* the words on the card: written in once the guest has tapped */
+.mh-words{position:absolute;left:12%;right:12%;top:51%;height:36%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;text-align:center}
+.mh-words>*{opacity:0;transform:translateY(2cqw)}
+.mh-ck{font:500 2.3cqw/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.32em;text-transform:uppercase;color:#8A6118}
+.mh-n{font:400 calc(10cqw * var(--k,1))/1.04 var(--display,serif);color:var(--mh-ink);white-space:nowrap}
+.mh-j{font:400 7cqw/1 var(--script,"Mrs Saint Delafield",cursive);font-style:normal;color:var(--mh-verm);margin:-1cqw 0}
+.mh-words.one .mh-j,.mh-words.one .mh-n:empty{display:none}
+.mh-when{margin-top:2cqw;font:500 2.5cqw/1.3 var(--ui-font,system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#6A4A3C}
+.mh-when:empty{display:none}
+
+.mh-tap{left:36%;top:46%;width:28%;height:19%;margin:0;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5}
+.mh-tap:focus-visible{outline:2px solid var(--mh-verm);outline-offset:4px}
+.mh-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(24px,calc(env(safe-area-inset-bottom) + 16px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,251,244,.95);box-shadow:0 8px 22px -12px rgba(60,30,20,.5);
+  font:500 1rem/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;color:var(--mh-ink);pointer-events:none;transition:opacity .3s ease;z-index:6}
+.mh-pulse{width:8px;height:8px;border-radius:50%;background:var(--mh-verm);animation:mhPulse 2.4s ease-out infinite}
+@keyframes mhPulse{0%{box-shadow:0 0 0 0 rgba(179,18,43,.55)}70%,100%{box-shadow:0 0 0 12px rgba(179,18,43,0)}}
+.mh-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
+.mh-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:500 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.04em;
+  background:rgba(255,251,244,.92);color:var(--mh-ink);border:1px solid rgba(58,26,34,.22)}
+.mh-ctrl:focus-visible{outline:2px solid var(--mh-verm);outline-offset:2px}
+/* the seal breathes a little, so the guest knows where to tap */
+.env.mh:not([class*="s-"]) .mh-seal{animation:mhBreathe 2.8s ease-in-out infinite}
+@keyframes mhBreathe{0%,100%{transform:none}50%{transform:scale(1.035)}}
+
+/* stages */
+.env.mh[class*="s-"]{cursor:default}
+.env.mh[class*="s-"] :is(.mh-prompt,.mh-ctrls){opacity:0}
+.env.mh.s-press .mh-seal{transform:scale(.93);transition:transform .18s ease-out}
+.env.mh.s-crack .mh-sl{transform:translate(-14cqw,70cqw) rotate(-48deg);opacity:0;transition:transform .9s cubic-bezier(.45,0,.9,.55),opacity .3s ease .6s}
+.env.mh.s-crack .mh-sr{transform:translate(12cqw,74cqw) rotate(40deg);opacity:0;transition:transform .95s cubic-bezier(.45,0,.9,.55),opacity .3s ease .65s}
+.env.mh.s-crack .mh-thread{transform:translateY(40cqw);opacity:0;transition:transform .8s cubic-bezier(.5,0,.9,.6),opacity .4s ease .3s}
+.env.mh.s-open .mh-flapw{transform:rotateX(180deg);transition:transform 1s cubic-bezier(.55,.05,.3,1)}
+.env.mh.s-rise .mh-cardw{transform:translateY(-4%) scale(1.03);transition:transform 1.1s cubic-bezier(.3,.9,.3,1)}
+.env.mh.s-rise :is(.mh-pocket,.mh-back){transform:translateY(62%);opacity:0;transition:transform 1.1s cubic-bezier(.5,0,.6,1),opacity .6s ease .45s}
+.env.mh.s-rise .mh-flapw{opacity:0;transition:transform 1s cubic-bezier(.55,.05,.3,1),opacity .3s ease}
+.env.mh.s-name .mh-words>*{opacity:1;transform:none;transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.3,1)}
+.env.mh.s-name .mh-words>:nth-child(2){transition-delay:.25s}
+.env.mh.s-name .mh-words>:nth-child(3){transition-delay:.6s}
+.env.mh.s-name .mh-words>:nth-child(4){transition-delay:.85s}
+.env.mh.s-name .mh-words>:nth-child(5){transition-delay:1.25s}
+.env.mh.s-lift>.mh-stage{transform:translateY(-5%) scale(1.06);opacity:0}
+.env.mh.s-lift>.mh-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: the card shown, written */
+.env.mh.s-set :is(.mh-seal,.mh-thread,.mh-flapw,.mh-pocket,.mh-back){opacity:0}
+.env.mh.s-set .mh-words>*{opacity:1;transform:none}
+.env.mh.s-fade{opacity:0;transition:opacity .5s ease}
+.env.mh.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .mh-pulse{animation:none}
+  .env.mh .mh-seal{animation:none!important}
+  .env.mh :is(.mh-stage,.mh-plaque,.mh-l,.mh-cardw,.mh-flapw,.mh-words>*){transition:none!important;animation:none!important}
+}
+
+/* ── the save-the-date, sealed with a perforated band that tears open ── */
+.mh-std{max-width:360px;margin:6px auto 30px;text-align:center}
+.mh-std-k{margin:0 0 14px;font:500 .74rem/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.3em;text-transform:uppercase;color:var(--brass,#8A6118)}
+.mh-tear{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:0;padding:0;border:0;border-radius:14px;cursor:pointer;overflow:visible;background:none;-webkit-tap-highlight-color:transparent;perspective:700px}
+.mh-tear:focus-visible{outline:2px solid var(--oxide,#B3122B);outline-offset:4px}
+.mh-date{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;color:#FFF6E6;
+  background:radial-gradient(120% 90% at 30% 20%,#D8354A,#9A0F24 70%);box-shadow:inset 0 0 0 1.5px rgba(240,213,138,.85),inset 0 0 0 7px #9A0F24,inset 0 0 0 8px rgba(240,213,138,.6),0 18px 30px -18px rgba(110,10,24,.6)}
+.mh-dw{font:500 .74rem/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.3em;text-transform:uppercase;color:#F0D58A}
+.mh-dd{font:400 clamp(3.6rem,17vw,4.6rem)/1 var(--display,serif);color:#FFF6E6;text-shadow:0 2px 0 rgba(90,8,20,.5)}
+.mh-dm{font:400 clamp(1.15rem,5vw,1.4rem)/1.2 var(--display,serif);letter-spacing:.06em;color:#F0D58A}
+.mh-band{position:absolute;top:0;bottom:0;width:50.6%;display:grid;place-items:center;background:#FBF6EE;
+  box-shadow:inset 0 0 0 1px rgba(201,151,58,.55),0 10px 20px -14px rgba(60,30,20,.5);transition:transform .9s cubic-bezier(.3,.1,.3,1),opacity .5s ease .45s}
+.mh-band span{font:400 clamp(1.5rem,6.4vw,1.9rem)/1 var(--display,serif);color:var(--ink,#3A1A22)}
+.mh-b1{left:0;border-radius:14px 0 0 14px;transform-origin:0 100%;
+  clip-path:polygon(0 0,100% 0,97% 6%,100% 12%,97% 18%,100% 24%,97% 30%,100% 36%,97% 42%,100% 48%,97% 54%,100% 60%,97% 66%,100% 72%,97% 78%,100% 84%,97% 90%,100% 96%,98% 100%,0 100%)}
+.mh-b2{right:0;border-radius:0 14px 14px 0;transform-origin:100% 100%;
+  clip-path:polygon(2% 0,100% 0,100% 100%,0 100%,3% 94%,0 88%,3% 82%,0 76%,3% 70%,0 64%,3% 58%,0 52%,3% 46%,0 40%,3% 34%,0 28%,3% 22%,0 16%,3% 10%,0 4%)}
+.mh-b1 span{margin-left:12%}.mh-b2 span{margin-right:10%}
+.mh-std.torn .mh-b1{transform:translate(-26%,24%) rotate(-24deg);opacity:0}
+.mh-std.torn .mh-b2{transform:translate(26%,30%) rotate(22deg);opacity:0}
+.mh-std:not(.torn) .mh-tear{animation:mhNudge 3.6s ease-in-out 1.2s infinite}
+@keyframes mhNudge{0%,86%,100%{transform:none}90%{transform:rotate(-1.2deg)}94%{transform:rotate(1deg)}}
+.mh-hint{margin:12px 0 0;font:500 .9rem/1.4 var(--ui-font,system-ui,sans-serif);color:var(--ink-soft,#6A4A3C)}
+.mh-std.torn .mh-hint{font-family:var(--display,serif);font-size:1.15rem;color:var(--ink,#3A1A22)}
+
+/* ── dress code: a rack of outfits that take the colours of each function's dress code ── */
+.sec-dress{text-align:center}
+.mh-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px auto 18px;max-width:440px}
+.mh-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(58,26,34,.2);background:#FFFCF6;color:var(--ink,#3A1A22);
+  font:500 .9rem/1 var(--ui-font,system-ui,sans-serif);cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease}
+.mh-chip[aria-pressed="true"]{background:var(--ink,#3A1A22);color:#FFF6E6;border-color:transparent}
+.mh-chip:focus-visible{outline:2px solid var(--oxide,#B3122B);outline-offset:2px}
+.mh-sw{width:14px;height:14px;border-radius:50%;background:var(--s);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.mh-rack{max-width:420px;margin:0 auto}
+.mh-rack-art{display:block;width:100%;height:auto;overflow:visible}
+.mh-rack-art :is(path,circle){transition:fill .7s ease}
+.mh-g{transform-box:fill-box;transform-origin:50% 0}
+.mh-rack.swing .mh-g{animation:mhSway 1.6s var(--d) cubic-bezier(.3,.6,.3,1)}
+@keyframes mhSway{0%{transform:rotate(0)}20%{transform:rotate(4deg)}45%{transform:rotate(-3deg)}70%{transform:rotate(1.5deg)}100%{transform:none}}
+.mh-dnote{margin:14px auto 0;max-width:34ch;font:400 1rem/1.5 var(--ui-font,system-ui,sans-serif);color:var(--ink-soft,#6A4A3C)}
+.mh-dnote b{font-family:var(--display,serif);font-weight:400;font-size:1.15rem;color:var(--ink,#3A1A22)}
+
+/* ── the RSVP reply, sealed into a little envelope once it is sent ── */
+.mh-sent{position:relative;display:block;width:150px;height:100px;margin:0 auto 18px}
+.mh-sent>span{position:absolute;display:block}
+.mh-sent-card{left:16px;right:16px;top:-6px;height:84px;border-radius:4px;background:#FFFCF6;box-shadow:inset 0 0 0 1px rgba(201,151,58,.6);
+  background-image:linear-gradient(rgba(58,26,34,.18) 1px,transparent 1px);background-size:100% 12px;background-position:0 22px}
+.mh-sent-pocket{left:0;right:0;bottom:0;height:70px;border-radius:0 0 6px 6px;background:#B3122B;clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%)}
+.mh-sent-flap{left:0;right:0;top:30px;height:52px;background:#9A0F24;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:rotateX(180deg);backface-visibility:visible}
+.mh-sent-seal{left:61px;top:58px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#E8566A,#8E0B1F 70%);box-shadow:0 2px 0 rgba(60,8,16,.5),inset 0 0 0 3px rgba(122,10,28,.6);opacity:0}
+.mh-sent.go .mh-sent-card{animation:mhSlip .7s .1s cubic-bezier(.5,0,.4,1) both}
+.mh-sent.go .mh-sent-flap{animation:mhFold .6s .7s cubic-bezier(.5,0,.4,1) both}
+.mh-sent.go .mh-sent-seal{animation:mhStamp .45s 1.25s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes mhSlip{from{transform:translateY(-40px)}to{transform:translateY(22px)}}
+@keyframes mhFold{from{transform:rotateX(180deg)}to{transform:none}}
+@keyframes mhStamp{from{opacity:0;transform:scale(1.8)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .mh-std .mh-band,.mh-std:not(.torn) .mh-tear,.mh-rack.swing .mh-g{transition:none!important;animation:none!important}
+  .mh-sent .mh-sent-card{transform:translateY(22px)} .mh-sent .mh-sent-flap{transform:none} .mh-sent .mh-sent-seal{opacity:1}
+  .mh-sent.go>span{animation:none!important}
+}

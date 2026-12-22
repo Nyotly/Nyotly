@@ -98,6 +98,8 @@ async function main() {
   // ?still (used by the 'your names' thumbnails): no scroll-driven story, so the cover is always what shows first
   const still = mode === 'preview' && new URLSearchParams(location.search).has('still');
   if (still) view.el.querySelector('.demo-badge')?.remove();
+  // page touches of the design's own (an opening module may export enhance: run once the page is drawn, with or without the opening)
+  openingMod.then(m => m.enhance?.(view.el, { config, content, still }), () => {});
   if (config.layout === 'story' && !still && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('story-js');
     import('/js/dist/story.js').then(m => m.playStory(view.el, config)).catch(() => document.documentElement.classList.remove('story-js'));

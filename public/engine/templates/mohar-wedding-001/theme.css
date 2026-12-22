@@ -1,0 +1,155 @@
+/* Mohar (mohar-wedding-001): a wedding that arrives as a letter and reads like a book of watercolours. Warm handmade
+   paper, vermilion, old gold and marigold; each part begins on a torn paper edge and the parts alternate between paper and
+   a blush wash; marigold garlands swing in above some parts; the cover is the painted mandap under the names; the
+   functions each have a painting; the RSVP is a wax seal. Type: Bellefair (titles, names) · Mrs Saint Delafield (the
+   handwritten words) · Albert Sans (text); Devanagari in Martel. */
+[data-theme="mohar-wedding-001"]{
+  --milk:#FBF6EE; --blush:#F7EADF; --oxide:#B3122B; --oxide-d:#7A0A1C; --ochre:#C9973A; --brass:#8A6118; --leaf:#5E8A3E; --marigold:#EF8F1E; --ink:#3A1A22; --ink-soft:#6A4A4E;
+  --display:"Bellefair","Martel",Georgia,serif; --serif:var(--display); --ui-font:"Albert Sans","Noto Sans Devanagari",system-ui,sans-serif; --body-font:var(--ui-font);
+  --script:"Mrs Saint Delafield","Brush Script MT",cursive; --hand:var(--script);
+  --page-bg:var(--milk); --card-bg:#FFFCF7; --gold:var(--brass);
+}
+body[data-theme="mohar-wedding-001"]{background:var(--milk)}
+[data-theme="mohar-wedding-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1rem;line-height:1.7;background:var(--milk)}
+[data-theme="mohar-wedding-001"] .demo-badge{background:var(--ink);color:#FFF6E6;font-family:var(--ui-font);font-weight:500;letter-spacing:.04em}
+[data-theme="mohar-wedding-001"] .inv a:not([class]){color:var(--oxide)}
+[data-theme="mohar-wedding-001"] :is(.cover-arch,.orn){display:none}
+[data-theme="mohar-wedding-001"] [lang="hi"]{font-family:"Martel",var(--display)}
+
+/* ── parts: each begins on a torn paper edge; every other part is a blush wash ── */
+[data-theme="mohar-wedding-001"] .sec{max-width:none;margin:0;position:relative;padding-left:max(20px,calc((100% - 600px) / 2));padding-right:max(20px,calc((100% - 600px) / 2))}
+[data-theme="mohar-wedding-001"] .sec:not(.sec-cover){padding-top:clamp(64px,13vw,96px);padding-bottom:clamp(44px,9vw,64px)}
+[data-theme="mohar-wedding-001"] .sec.has-decor:not(.sec-cover){padding-top:clamp(118px,28vw,170px)}
+[data-theme="mohar-wedding-001"] .sec:not(.sec-cover)::before{content:"";position:absolute;left:0;right:0;top:-1px;height:22px;background:var(--milk);
+  -webkit-mask:url(/engine/templates/mohar-wedding-001/assets/edge.svg) center bottom/1200px 22px repeat-x;mask:url(/engine/templates/mohar-wedding-001/assets/edge.svg) center bottom/1200px 22px repeat-x;transform:scaleY(-1)}
+[data-theme="mohar-wedding-001"] .sec:nth-of-type(even):not(.sec-cover){background:var(--blush)}
+[data-theme="mohar-wedding-001"] .sec:nth-of-type(even):not(.sec-cover)::before{background:var(--milk)}
+[data-theme="mohar-wedding-001"] .sec:nth-of-type(odd):not(.sec-cover)::before{background:var(--blush)}
+[data-theme="mohar-wedding-001"] .sec-head{text-align:center}
+[data-theme="mohar-wedding-001"] .eyebrow{margin:0 0 6px;font-family:var(--ui-font);font-size:.74rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--brass)}
+[data-theme="mohar-wedding-001"] .sec-title{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,9vw,3rem);line-height:1.08;color:var(--ink);text-wrap:balance}
+[data-theme="mohar-wedding-001"] h3{font-family:var(--display);font-weight:400;color:var(--ink)}
+[data-theme="mohar-wedding-001"] .sec-head::after{content:"";display:block;width:min(200px,54vw);height:28px;margin:12px auto 0;background:url(/engine/templates/mohar-wedding-001/assets/band.svg) center/contain no-repeat}
+
+/* the garlands swing in above the countdown, the functions and the RSVP */
+[data-theme="mohar-wedding-001"] .sec-decor{overflow:visible;z-index:1}
+[data-theme="mohar-wedding-001"] .mh-garland{left:50%;top:-8px;width:min(100%,640px);height:auto;transform:translateX(-50%);transform-origin:50% 0}
+.js-reveal [data-theme="mohar-wedding-001"] .sec:not(.in) .mh-garland{transform:translate(-50%,-30%) rotate(-2deg);opacity:0}
+.js-reveal [data-theme="mohar-wedding-001"] .sec.in .mh-garland{transition:transform 1.3s cubic-bezier(.3,1.5,.5,1),opacity .5s ease}
+
+/* ── the cover: the names on paper, the painted mandap beneath ── */
+[data-theme="mohar-wedding-001"] .sec-cover{background:var(--milk);position:relative;padding-bottom:calc(min(100vw,600px) * 1.06)}
+[data-theme="mohar-wedding-001"] .sec-cover .sec-decor{z-index:0}
+[data-theme="mohar-wedding-001"] .mh-hero{left:50%;bottom:0;width:min(100%,600px);height:auto;transform:translateX(-50%)}
+[data-theme="mohar-wedding-001"] .sec-cover .cover-inner{position:relative;z-index:1;max-width:540px;margin:0 auto;padding:clamp(48px,12vw,84px) clamp(18px,6vw,36px) 0}
+[data-theme="mohar-wedding-001"] .cover-content{gap:4px}
+[data-theme="mohar-wedding-001"] .cover-heading{margin:0 0 4px;font-family:var(--ui-font);font-size:.76rem;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--brass)}
+[data-theme="mohar-wedding-001"] .cover-names{font-family:var(--display);font-style:normal;font-weight:400;font-size:clamp(3rem,14.5vw,5rem);line-height:1;color:var(--ink);text-align:center;display:flex;flex-direction:column;align-items:center}
+[data-theme="mohar-wedding-001"] :is(.cover-names,.invite-names) .amp{font-family:var(--script);font-style:normal;color:var(--oxide);font-size:.62em;line-height:.9;margin:.04em 0}
+[data-theme="mohar-wedding-001"] .cover-sub{color:var(--ink-soft)}
+[data-theme="mohar-wedding-001"] .cover-msg{margin:12px auto 2px;max-width:28ch;font-size:1rem;line-height:1.6;color:var(--ink-soft)}
+[data-theme="mohar-wedding-001"] .cover-date{margin:8px 0 0;font-family:var(--display);font-size:clamp(1.3rem,5.6vw,1.65rem);line-height:1.2;color:var(--ink)}
+[data-theme="mohar-wedding-001"] :is(.cover-time,.cover-city){font-size:.74rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
+[data-theme="mohar-wedding-001"] .sec-cover .cal-links{color:var(--oxide)}
+[data-theme="mohar-wedding-001"] .sec-cover .cal-links :is(a,button){color:inherit}
+[data-theme="mohar-wedding-001"] .scroll-cue{position:absolute;z-index:2;color:var(--ink)}
+
+/* ── the invitation: a letter on deckled paper, sealed in the corner ── */
+[data-theme="mohar-wedding-001"] .invite-card{position:relative;max-width:460px;margin-left:auto;margin-right:auto;padding:clamp(44px,10vw,60px) clamp(24px,7vw,40px) clamp(36px,8vw,48px);color:var(--ink);background:#FFFCF7;border-radius:3px;
+  box-shadow:0 1px 0 rgba(58,26,34,.06),0 22px 40px -26px rgba(58,26,34,.5);clip-path:polygon(0 1%,3% 0,7% 1%,12% 0,18% .8%,24% 0,31% 1%,38% 0,45% .7%,52% 0,60% 1%,68% 0,75% .8%,83% 0,90% 1%,96% 0,100% 1%,99% 8%,100% 16%,99.2% 25%,100% 34%,99% 43%,100% 52%,99.3% 61%,100% 70%,99% 79%,100% 88%,99.2% 95%,100% 99%,96% 100%,90% 99.2%,83% 100%,76% 99%,69% 100%,61% 99.3%,53% 100%,45% 99%,37% 100%,29% 99.2%,21% 100%,13% 99%,6% 100%,0 99%,.8% 91%,0 82%,1% 73%,0 64%,.8% 55%,0 46%,1% 37%,0 28%,.8% 19%,0 10%)}
+[data-theme="mohar-wedding-001"] .invite-card::after{content:"";position:absolute;right:18px;top:16px;width:52px;height:52px;background:url(/engine/templates/mohar-wedding-001/assets/seal.svg) center/contain no-repeat;transform:rotate(-12deg);opacity:.95}
+[data-theme="mohar-wedding-001"] .invite-blessing{font-family:"Martel",var(--display);color:var(--oxide)}
+[data-theme="mohar-wedding-001"] .invite-greeting{font-family:var(--script);font-size:2rem;line-height:1.1;color:var(--oxide)}
+[data-theme="mohar-wedding-001"] .invite-hosts{font-weight:600;color:var(--ink)}
+[data-theme="mohar-wedding-001"] .invite-names{font-family:var(--display);font-style:normal;font-size:clamp(2.4rem,11vw,3.2rem);line-height:1.04;color:var(--ink);text-align:center}
+[data-theme="mohar-wedding-001"] .invite-msg{font-size:1rem;color:var(--ink-soft)}
+
+/* ── the countdown: four little paper tags on a red thread ── */
+[data-theme="mohar-wedding-001"] .cd-grid{gap:clamp(8px,2.4vw,14px);position:relative;padding-top:22px}
+[data-theme="mohar-wedding-001"] .cd-grid::before{content:"";position:absolute;left:4%;right:4%;top:6px;height:2px;background:var(--oxide);border-radius:2px}
+[data-theme="mohar-wedding-001"] .cd-cell{position:relative;padding:22px 4px 12px;border-radius:4px 4px 14px 14px;background:#FFFCF7;box-shadow:0 0 0 1px rgba(201,151,58,.45),0 14px 22px -16px rgba(58,26,34,.55);transform-origin:50% -16px}
+[data-theme="mohar-wedding-001"] .cd-cell::before{content:"";position:absolute;left:50%;top:8px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--milk);box-shadow:inset 0 0 0 1.5px var(--ochre)}
+[data-theme="mohar-wedding-001"] .cd-cell::after{content:"";position:absolute;left:50%;top:-16px;width:2px;height:24px;margin-left:-1px;background:var(--oxide)}
+[data-theme="mohar-wedding-001"] .cd-cell b{font-family:var(--display);font-weight:400;font-variant-numeric:tabular-nums;font-size:clamp(2rem,9vw,2.7rem);line-height:1.1;color:var(--ink)}
+[data-theme="mohar-wedding-001"] .cd-cell span{margin-top:2px;font-size:.64rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.js-reveal [data-theme="mohar-wedding-001"] .sec-countdown.in .cd-cell{animation:mhTag 1.6s calc(var(--i,0) * 90ms) cubic-bezier(.3,.6,.3,1) both}
+@keyframes mhTag{0%{transform:rotate(9deg)}30%{transform:rotate(-6deg)}60%{transform:rotate(3deg)}100%{transform:none}}
+[data-theme="mohar-wedding-001"] .cd-done{font-family:var(--display);font-size:1.6rem;color:var(--oxide)}
+
+/* ── the couple ── */
+[data-theme="mohar-wedding-001"] .cp-portrait{background:#FFFCF7;box-shadow:0 0 0 6px #FFFCF7,0 0 0 7px rgba(201,151,58,.6),0 18px 30px -20px rgba(58,26,34,.5)}
+[data-theme="mohar-wedding-001"] .cp-initial{font-family:var(--display);font-style:normal;color:var(--oxide);font-size:3.2rem}
+[data-theme="mohar-wedding-001"] .cp-person figcaption b{font-family:var(--display);font-style:normal;font-weight:400;font-size:2.1rem;color:var(--ink)}
+[data-theme="mohar-wedding-001"] .cp-person figcaption{color:var(--ink-soft)}
+[data-theme="mohar-wedding-001"] .cp-amp{font-family:var(--script);font-style:normal;color:var(--oxide);font-size:2.6rem}
+
+/* ── the functions: a painting, then the words, like pages of a sketchbook ── */
+[data-theme="mohar-wedding-001"] .evs-list{gap:30px}
+[data-theme="mohar-wedding-001"] .evs{--tone:var(--oxide);--tone-ink:var(--ink);--tone-soft:rgba(179,18,43,.05);color:var(--ink);background:transparent;box-shadow:none;border-radius:0;overflow:visible;text-align:center}
+[data-theme="mohar-wedding-001"] .evs-classic .evs-media{background:transparent;border-radius:0;box-shadow:none;max-width:420px;margin:0 auto;aspect-ratio:4/3;overflow:visible}
+[data-theme="mohar-wedding-001"] .evs-classic .evs-media img{mix-blend-mode:multiply;border-radius:0;object-fit:contain}
+[data-theme="mohar-wedding-001"] .evs-body{padding:2px 12px 0}
+[data-theme="mohar-wedding-001"] .evs-when{color:var(--brass);letter-spacing:.24em;font-weight:500}
+[data-theme="mohar-wedding-001"] .evs-name{font-family:var(--display);font-weight:400;font-size:clamp(2rem,8.4vw,2.6rem);line-height:1.05;color:var(--ink)}
+[data-theme="mohar-wedding-001"] .evs-name::after{content:"";display:block;width:42px;height:2px;margin:10px auto 0;background:var(--oxide);border-radius:2px}
+[data-theme="mohar-wedding-001"] .evs-time{color:var(--oxide);font-weight:600}
+[data-theme="mohar-wedding-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
+[data-theme="mohar-wedding-001"] .evs-desc{max-width:34ch;margin-left:auto;margin-right:auto}
+[data-theme="mohar-wedding-001"] .evs-dress{background:rgba(201,151,58,.16);color:var(--ink);border-radius:999px}
+[data-theme="mohar-wedding-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--oxide)}
+@media (min-width:700px){
+  [data-theme="mohar-wedding-001"] .evs{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;text-align:left}
+  [data-theme="mohar-wedding-001"] .evs:nth-child(even) .evs-media{order:2}
+  [data-theme="mohar-wedding-001"] .evs-name::after{margin-left:0}
+  [data-theme="mohar-wedding-001"] .evs-desc{margin-left:0}
+}
+
+/* ── where, good to know ── */
+[data-theme="mohar-wedding-001"] .vn-map-box{border-radius:6px;box-shadow:0 0 0 6px #FFFCF7,0 0 0 7px rgba(201,151,58,.5)}
+[data-theme="mohar-wedding-001"] .vn-label{font-size:.72rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--brass)}
+[data-theme="mohar-wedding-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-weight:400;font-size:1.7rem;color:var(--ink)}
+[data-theme="mohar-wedding-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
+[data-theme="mohar-wedding-001"] .vn-card{background:#FFFCF7;border-radius:4px;box-shadow:0 18px 30px -24px rgba(58,26,34,.5)}
+[data-theme="mohar-wedding-001"] .vn-tab{background:rgba(179,18,43,.07);color:var(--oxide)}
+[data-theme="mohar-wedding-001"] .vn-tab[aria-selected="true"]{background:var(--oxide);color:#FFF6E6}
+[data-theme="mohar-wedding-001"] .info-intro{color:var(--ink-soft)}
+[data-theme="mohar-wedding-001"] .info-item{padding:22px 14px 18px;background:#FFFCF7;border-radius:4px;box-shadow:0 0 0 1px rgba(201,151,58,.35),0 14px 24px -20px rgba(58,26,34,.5)}
+[data-theme="mohar-wedding-001"] .info-ico{color:var(--oxide);background:transparent;box-shadow:inset 0 0 0 1.5px rgba(179,18,43,.45)}
+[data-theme="mohar-wedding-001"] .info-item b{font-family:var(--display);font-weight:400;font-size:1.25rem;color:var(--ink)}
+[data-theme="mohar-wedding-001"] .info-item>span:not(.info-ico){font-size:.94rem;line-height:1.55;color:var(--ink-soft)}
+
+[data-theme="mohar-wedding-001"] .btn{background:var(--oxide);color:#FFF6E6;font-family:var(--ui-font);font-weight:500;letter-spacing:.06em;border-radius:999px;box-shadow:0 12px 22px -14px rgba(122,10,28,.8)}
+[data-theme="mohar-wedding-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 1.5px var(--oxide)}
+
+/* ── RSVP: a wax seal to break, and the reply sealed in an envelope ── */
+[data-theme="mohar-wedding-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
+[data-theme="mohar-wedding-001"] .rsvp-seal{width:138px;height:138px;margin-top:20px;margin-bottom:20px;border-radius:50%;background:url(/engine/templates/mohar-wedding-001/assets/seal.svg) center/100% no-repeat;box-shadow:none;filter:drop-shadow(0 14px 16px rgba(110,10,24,.35));transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+[data-theme="mohar-wedding-001"] .rsvp-seal span{font-family:var(--display);font-size:1.2rem;letter-spacing:.12em;color:#FFF6E6;background:rgba(122,10,28,.75);padding:2px 12px;border-radius:999px;transform:translateY(46px)}
+[data-theme="mohar-wedding-001"] .rsvp-seal:hover{transform:scale(1.05) rotate(-4deg)}
+[data-theme="mohar-wedding-001"] .rsvp-hint{font-family:var(--ui-font);color:var(--ink-soft)}
+[data-theme="mohar-wedding-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FFFCF7;border-radius:4px;box-shadow:0 0 0 1px rgba(201,151,58,.35),0 22px 36px -24px rgba(58,26,34,.5)}
+[data-theme="mohar-wedding-001"] .rsvp-form :is(label,legend){color:var(--ink)}
+[data-theme="mohar-wedding-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(58,26,34,.22);border-radius:8px}
+[data-theme="mohar-wedding-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--oxide);outline-offset:1px}
+[data-theme="mohar-wedding-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(58,26,34,.16);color:var(--ink);border-radius:8px}
+[data-theme="mohar-wedding-001"] .opt input{accent-color:var(--oxide)}
+[data-theme="mohar-wedding-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-weight:400;font-size:1.9rem;color:var(--oxide)}
+[data-theme="mohar-wedding-001"] .btn-text{color:var(--oxide)}
+
+/* ── moments to treasure: photos pinned like keepsakes ── */
+[data-theme="mohar-wedding-001"] .gal-item{background:#FFFCF7;padding:8px 8px 26px;border-radius:2px;box-shadow:0 16px 26px -18px rgba(58,26,34,.55)}
+[data-theme="mohar-wedding-001"] .gal-item:nth-child(odd){transform:rotate(-1.6deg)}
+[data-theme="mohar-wedding-001"] .gal-item:nth-child(even){transform:rotate(1.4deg)}
+
+/* ── the last part: the seal ── */
+[data-theme="mohar-wedding-001"] .closing-mono{font-family:var(--display);font-style:normal;color:var(--oxide)}
+[data-theme="mohar-wedding-001"] .closing-title::before{content:"";display:block;width:min(24vw,96px);aspect-ratio:1;margin:0 auto 14px;background:url(/engine/templates/mohar-wedding-001/assets/seal.svg) center/contain no-repeat}
+[data-theme="mohar-wedding-001"] .closing-title{font-family:var(--display);font-weight:400;font-size:clamp(2rem,9vw,2.8rem);line-height:1.1;color:var(--ink);text-wrap:balance}
+[data-theme="mohar-wedding-001"] :is(.closing-msg,.closing-couple){color:var(--ink-soft);max-width:32ch}
+[data-theme="mohar-wedding-001"] .closing-sig{font-family:var(--script);font-style:normal;font-size:2.6rem;line-height:1.1;color:var(--oxide)}
+[data-theme="mohar-wedding-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 1.5px var(--oxide)}
+[data-theme="mohar-wedding-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
+
+body[data-theme="mohar-wedding-001"] .music-ctl{background:var(--oxide);color:#FFF6E6;box-shadow:0 10px 26px -12px rgba(0,0,0,.45)}
+body[data-theme="mohar-wedding-001"] .music-btn{color:#FFF6E6}
+body[data-theme="mohar-wedding-001"] .music-eq i{background:#F0D58A}

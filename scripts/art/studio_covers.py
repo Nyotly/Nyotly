@@ -381,4 +381,11 @@ body += nest("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' v
 for i in range(7):
     body += f"<ellipse cx='{502 - i * 1.2:.1f}' cy='{150 + i * 26}' rx='3.4' ry='7' fill='#DDF1FF' opacity='.9'/>"
 open(os.path.join(out, 'tulsi-puja.svg'), 'w').write(wrap(defs, body))
+# ── Mohar (wedding): the handmade-paper envelope tied with red silk and sealed with vermilion wax, on warm paper ──
+P = 'mohar-wedding-001/assets/'
+defs = "<radialGradient id='mhbg' cx='.5' cy='.42' r='.75'><stop offset='0' stop-color='#F4E9DA'/><stop offset='1' stop-color='#D9C6AE'/></radialGradient>"
+body = "<rect width='800' height='1000' fill='url(#mhbg)'/>"
+for L_ in ['env-back.svg', 'card.svg', 'env-pocket.svg', 'env-flap.svg', 'thread.svg', 'seal-l.svg', 'seal-r.svg']:
+    body += nest(read(P + L_), 100, 50, 600, 900)
+open(os.path.join(out, 'mohar-wedding.svg'), 'w').write(wrap(defs, body))
 print('ok')
