@@ -46,6 +46,7 @@ import mandap from './mandap-wedding-001/config.js';       // design studio, 21 
 import tasveer from './tasveer-birthday-001/config.js';    // design studio, 21 Dec
 import dehleez from './dehleez-housewarming-001/config.js'; // design studio, 21 Dec
 import { config as bulbule } from './bulbule-baby-001/config.js';
+import { config as ubaal } from './ubaal-housewarming-001/config.js';
 import { config as tulsi } from './tulsi-puja-001/config.js';
 import { withEngineFeatures } from './setup.js';
 
@@ -99,7 +100,8 @@ export const templates = {
   [tasveer.id]: withEngineFeatures(tasveer),
   [dehleez.id]: withEngineFeatures(dehleez),
   [bulbule.id]: withEngineFeatures(bulbule),
-  [tulsi.id]: withEngineFeatures(tulsi)
+  [tulsi.id]: withEngineFeatures(tulsi),
+  [ubaal.id]: withEngineFeatures(ubaal)
 };
 
 export function getTemplate(id) {

@@ -381,4 +381,15 @@ body += nest("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' v
 for i in range(7):
     body += f"<ellipse cx='{502 - i * 1.2:.1f}' cy='{150 + i * 26}' rx='3.4' ry='7' fill='#DDF1FF' opacity='.9'/>"
 open(os.path.join(out, 'tulsi-puja.svg'), 'w').write(wrap(defs, body))
+# Ubaal: the kitchen on the first morning, the fire high, steam rising and the milk spilling over the brass pot (no nameplate)
+P = 'ubaal-housewarming-001/assets/'
+defs = '<radialGradient id="stm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".6" stop-color="#FFFFFF" stop-opacity=".45"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>'
+wall_ = read(P + 'wall.svg')
+wall_ = re.sub(r"<rect x='100' y='98'.*?(?=<g transform='translate\(78 262\))", '', wall_, flags=re.S)   # no empty nameplate on the cover
+body = nest(wall_, -40, -300, 880, 1320)
+for L_ in ['fire-high.svg', 'pot.svg', 'foam.svg', 'spill.svg']:
+    body += nest(read(P + L_), -40, -300, 880, 1320)
+for (x, y, r) in [(360, 250, 70), (450, 190, 90), (395, 110, 80), (480, 60, 70), (330, 160, 55)]:
+    body += f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#stm)"/>'
+open(os.path.join(out, 'ubaal-housewarming.svg'), 'w').write(wrap(defs, body))
 print('ok')

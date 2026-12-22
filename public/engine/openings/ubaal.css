@@ -1,68 +1,83 @@
-/* NYOTLY Invitation Engine — "Ubaal" opening (openings/ubaal.js): a brass pot of milk on a stove in a new kitchen; the
-   milk boils over. A design recolours it with --ub-* on its theme. Only transform and opacity move. */
-.env.ub{--ub-wall:#5A2416;--ub-wall-d:#1E0E08;--ub-ink:#FBF3E2;--ub-accent:#E3A93E;--ub-plaque:#F6EAD0;--ub-plaque-ink:#5A2416;--ub-slab:#2A2522;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
-  background:var(--ub-wall-d);transition:opacity .5s ease}
-.env.ub>:is(.ub-wall,.ub-toran,.ub-slab){pointer-events:none}
-.env.ub>.ub-wall{inset:0;background:var(--ub-tile,none) 0 0/64px 64px;opacity:.55;
-  -webkit-mask-image:radial-gradient(85% 70% at 50% 48%,#000 25%,rgba(0,0,0,.35) 75%,transparent);mask-image:radial-gradient(85% 70% at 50% 48%,#000 25%,rgba(0,0,0,.35) 75%,transparent)}
-.env.ub>.ub-wall::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 46% at 50% 58%,rgba(255,190,110,.22),transparent 70%)}
-.env.ub>.ub-toran{left:0;right:0;top:0;height:46px;background:var(--ub-toran-img,none) 0 0/80px 46px repeat-x;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
-.env.ub>.ub-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 0 clamp(18px,5vh,40px);padding:12px 22px 10px;
-  background:var(--ub-plaque);border-radius:4px;box-shadow:0 0 0 3px #B98A3E,0 14px 22px -12px rgba(0,0,0,.7);text-align:center;transition:opacity .4s ease,transform .6s ease}
-.ub-hi{font-family:"Kurale","Tiro Devanagari Hindi",serif;font-size:clamp(1.1rem,4.6vw,1.4rem);line-height:1.15;color:var(--ub-plaque-ink)}
-.ub-kick{font:700 clamp(.66rem,2.7vw,.8rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.22em;text-transform:uppercase;color:#6B4A1C;max-width:26ch}
-.env.ub>.ub-stage{position:relative;isolation:isolate;width:min(80vw,420px)}
-.ub-pot{position:relative;display:block;width:100%;aspect-ratio:400/330;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
-  transition:transform .7s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
-.ub-pot:focus-visible{outline:2px solid var(--ub-accent);outline-offset:12px;border-radius:8px}
-.ub-pot>*{position:absolute;left:0;width:100%;height:auto;display:block}
-.ub-stove{top:66%;left:-6%;width:112%}
-.ub-flame{top:70.5%;transform-origin:50% 90%;transform:scale(.4,.1);opacity:0;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .2s ease}
-.ub-glow{top:62%;left:22%;width:56%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,80,.55),transparent);opacity:0;transition:opacity .8s ease}
-.ub-back,.ub-milk,.ub-foam,.ub-front,.ub-spillwrap{top:0}
-.ub-foam{transform:translateY(18%) scaleY(.6);transform-origin:50% 40%;opacity:0;transition:transform .9s cubic-bezier(.3,1.1,.4,1),opacity .35s ease}
-.ub-milk{transition:transform 1s ease}
-.ub-spillwrap{overflow:hidden;height:100%;clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.4,0,.3,1)}
-.ub-spill{width:100%;height:auto;display:block}
-.ub-front{filter:drop-shadow(0 18px 16px rgba(0,0,0,.45))}
-.ub-steam{top:-8%;left:30%;width:40%;height:40%;opacity:0;transition:opacity .8s ease}
-.ub-steam i{position:absolute;bottom:0;width:22%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent);filter:blur(6px);animation:ubSteam 2.6s ease-in infinite}
-.ub-steam i:nth-child(1){left:6%;animation-delay:-.4s}.ub-steam i:nth-child(2){left:40%;animation-delay:-1.3s}.ub-steam i:nth-child(3){left:72%;animation-delay:-2.1s}
-@keyframes ubSteam{0%{transform:translateY(30%) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-70%) scale(1.4);opacity:0}}
-.env.ub>.ub-stage>.ub-slab{position:absolute;left:calc(50% - 50vw - 2px);right:calc(50% - 50vw - 2px);top:88%;height:60vh;z-index:-1;background:linear-gradient(180deg,#3B342F,var(--ub-slab) 18%,#120F0D);
-  box-shadow:0 -1px 0 rgba(255,255,255,.12)}
+/* NYOTLY Invitation Engine — "Ubaal" opening (openings/ubaal.js): the first milk boiled in a new home, side view. Every
+   layer is a full-stage picture (400 x 600 units, 1 unit = .25cqw) drawn in its final place: the pot's rim is centred on
+   (200, 300) = 50% 50%; the milk foam grows up from y 304 (50.67%); the spill runs down from y 297 (49.5%); the fire sits
+   at y 490 (81.67%); the nameplate is x 96..304, y 92..196. Only transform and opacity move. */
+.env.ub{--ub-ink:#3A2414;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 40%,#7E2E1E,#3A140C);transition:opacity .5s ease}
+.env.ub>.ub-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0 clamp(6px,1.6vh,14px);padding:8px 24px 9px;z-index:1;
+  background:#FBF5E8;border-radius:8px;box-shadow:0 0 0 2px #D9A53A,0 0 0 5px #8A5A34,0 10px 18px -12px rgba(0,0,0,.6);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.ub-hi{font-family:"Sumana","Tiro Devanagari Hindi",serif;font-weight:700;font-size:clamp(1rem,4.2vw,1.3rem);line-height:1.2;color:#9C2A18}
+.ub-kick{font:700 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--ub-ink)}
 
-.ub-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(46px,calc(env(safe-area-inset-bottom) + 34px));width:max-content;max-width:calc(100% - 32px);margin:0;
-  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(20,8,4,.6);box-shadow:0 0 0 1px rgba(251,243,226,.28);
-  font-family:var(--serif,Georgia,serif);font-size:1.12rem;color:var(--ub-ink);pointer-events:none;transition:opacity .3s ease;z-index:2}
-.ub-pulse{width:8px;height:8px;border-radius:50%;background:var(--ub-accent);animation:ubPulse 2.4s ease-out infinite}
-@keyframes ubPulse{0%{box-shadow:0 0 0 0 rgba(227,169,62,.6)}70%,100%{box-shadow:0 0 0 12px rgba(227,169,62,0)}}
-.ub-ctrls{position:absolute;top:max(54px,calc(env(safe-area-inset-top) + 50px));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:3}
+.env.ub>.ub-stage{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:16px;width:min(90vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;
+  box-shadow:0 26px 44px -26px rgba(0,0,0,.7);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.ub-stage>*{position:absolute;display:block}
+.ub-l{inset:0;width:100%;height:100%;pointer-events:none}
+.ub-fire{transform-origin:50% 81.67%;animation:ubFlick 1.4s ease-in-out infinite}
+.ub-fire2{transform-origin:50% 81.67%;opacity:0;transform:scale(.7)}
+@keyframes ubFlick{0%,100%{transform:none}50%{transform:scale(1.04,1.08)}}
+.ub-foam{transform-origin:50% 50.67%;opacity:0;transform:scale(.88,.08)}
+.ub-spill{transform-origin:50% 49.5%;opacity:0;transform:scaleY(.05)}
+
+/* the bubbles on the milk and the steam above it */
+.ub-bub,.ub-steam{inset:0;pointer-events:none}
+.ub-bub i{position:absolute;left:var(--x);top:49.6%;width:2.6cqw;height:2.6cqw;margin:-1.3cqw 0 0 -1.3cqw;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 .3cqw #E2D6BC;opacity:0;transform:scale(.2)}
+.ub-steam i{position:absolute;left:var(--x);top:40%;width:13cqw;height:13cqw;margin-left:-6.5cqw;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(255,255,255,.95) 0 30%,rgba(255,255,255,.5) 55%,rgba(255,255,255,0) 70%)}
+
+/* the nameplate on the wall: the line before the tap, then the family's names and the date */
+.ub-plate{left:27%;width:46%;top:17.333%;height:13.333%;box-sizing:border-box;padding:1cqw 2cqw;display:grid;place-items:center;text-align:center;pointer-events:none}
+.ub-pre,.ub-post{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:.8cqw;transition:opacity .7s ease}
+.ub-post{opacity:0}
+.ub-phi{font-family:"Sumana","Tiro Devanagari Hindi",serif;font-weight:700;font-size:7.4cqw;line-height:1.1;color:#9C2A18}
+.ub-pkick{font:700 2.3cqw/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:var(--ub-ink)}
+.ub-names{font:italic 600 calc(7cqw * var(--k,1))/1.1 var(--display,Georgia,serif);color:#7A2A14;white-space:nowrap}
+.ub-when{font:600 2.7cqw/1.2 var(--ui-font,system-ui,sans-serif);color:var(--ub-ink)}
+.ub-when:empty{display:none}
+
+/* the caption under the nameplate */
+.ub-cap{left:50%;top:35.5%;transform:translateX(-50%);margin:0;padding:1.3cqw 4cqw;border-radius:999px;background:#FBF5E8;box-shadow:0 0 0 .5cqw #D9A53A;
+  display:flex;align-items:baseline;gap:2cqw;white-space:nowrap;opacity:0;pointer-events:none;font:600 3.2cqw/1.25 var(--ui-font,system-ui,sans-serif);color:var(--ub-ink)}
+.ub-cap [lang="hi"]{font-family:"Sumana","Tiro Devanagari Hindi",serif;font-weight:700;font-size:4cqw;color:#9C2A18}
+
+.ub-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;border-radius:16px}
+.ub-tap:focus-visible{outline:2px solid #D9A53A;outline-offset:4px}
+
+.ub-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(251,245,232,.95);
+  font-family:var(--display,Georgia,serif);font-size:1.1rem;color:#5E2010;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.ub-pulse{width:8px;height:8px;border-radius:50%;background:#F29A1D;animation:ubPulse 2.4s ease-out infinite}
+@keyframes ubPulse{0%{box-shadow:0 0 0 0 rgba(242,154,29,.6)}70%,100%{box-shadow:0 0 0 12px rgba(242,154,29,0)}}
+.ub-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
 .ub-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
-  background:rgba(0,0,0,.35);color:var(--ub-ink);border:1px solid rgba(251,243,226,.35)}
-.ub-ctrl:focus-visible{outline:2px solid var(--ub-accent);outline-offset:2px}
+  background:rgba(251,245,232,.93);color:var(--ub-ink);border:1px solid rgba(58,36,20,.3)}
+.ub-ctrl:focus-visible{outline:2px solid #D9A53A;outline-offset:2px}
 
 /* stages */
 .env.ub[class*="s-"]{cursor:default}
 .env.ub[class*="s-"] :is(.ub-prompt,.ub-ctrls){opacity:0}
-.env.ub.s-light .ub-flame{opacity:1;transform:none;animation:ubFlick .18s ease-in-out .45s infinite alternate}
-@keyframes ubFlick{to{transform:scale(1.04,.92)}}
-.env.ub.s-light .ub-glow{opacity:1}
-.env.ub.s-steam .ub-steam{opacity:1}
-.env.ub.s-steam .ub-milk{transform:translateY(-2%)}
-.env.ub.s-rise .ub-foam{opacity:1;transform:none}
-.env.ub.s-spill .ub-spillwrap{clip-path:inset(0 0 0 0)}
-.env.ub.s-lift>.ub-stage{transform:translateY(-6%) scale(1.5);opacity:0;transition:transform .7s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.env.ub.s-lit .ub-fire2{opacity:1;transform:none;transition:opacity .6s ease,transform .9s cubic-bezier(.3,1.3,.5,1)}
+.env.ub.s-lit .ub-fire2{animation:ubFlick 1.1s .9s ease-in-out infinite}
+.env.ub.s-boil .ub-bub i{animation:ubBub .7s var(--dl) ease-out infinite}
+@keyframes ubBub{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+.env.ub.s-boil .ub-steam i{animation:ubSteam 2.6s var(--dl) ease-out infinite}
+@keyframes ubSteam{0%{opacity:0;transform:translateY(0) scale(.5)}25%{opacity:.85}100%{opacity:0;transform:translateY(-34cqw) scale(1.6)}}
+.env.ub.s-rise .ub-foam{opacity:1;transform:none;transition:opacity .3s ease,transform 1.2s cubic-bezier(.3,1.25,.5,1)}
+.env.ub.s-rise .ub-bub{opacity:0;transition:opacity .4s ease}
+.env.ub.s-spill .ub-spill{opacity:1;transform:none;transition:opacity .2s ease,transform 1.1s cubic-bezier(.4,0,.4,1)}
+.env.ub.s-name .ub-pre{opacity:0}
+.env.ub.s-name .ub-post{opacity:1}
+.env.ub.s-name .ub-cap{opacity:1;transition:opacity .6s ease .5s}
+.env.ub.s-lift>.ub-stage{transform:translateY(-4%) scale(1.05);opacity:0}
 .env.ub.s-lift>.ub-plaque{opacity:0;transform:translateY(-20px)}
-.env.ub.s-boiled .ub-foam{opacity:1;transform:none}
-.env.ub.s-boiled .ub-spillwrap{clip-path:inset(0 0 0 0)}
-.env.ub.s-boiled .ub-flame{opacity:1;transform:none}
+/* reduced motion: shown boiled over, with the names and the caption */
+.env.ub.s-set :is(.ub-fire2,.ub-foam,.ub-spill){opacity:1;transform:none}
+.env.ub.s-set .ub-pre{opacity:0}
+.env.ub.s-set :is(.ub-post,.ub-cap){opacity:1}
 .env.ub.s-fade{opacity:0;transition:opacity .5s ease}
 .env.ub.s-done{opacity:0;pointer-events:none}
 
 @media (prefers-reduced-motion:reduce){
-  .ub-pulse,.ub-steam i{animation:none}
-  .env.ub :is(.ub-pot,.ub-flame,.ub-foam,.ub-spillwrap,.ub-milk,.ub-plaque,.ub-stage){transition:none}
-  .env.ub .ub-flame{animation:none!important}
+  .ub-pulse{animation:none}
+  .env.ub :is(.ub-stage,.ub-plaque,.ub-l,.ub-pre,.ub-post,.ub-cap,.ub-bub i,.ub-steam i){transition:none!important;animation:none!important}
 }

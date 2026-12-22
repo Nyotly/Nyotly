@@ -1,9 +1,12 @@
-// NYOTLY Invitation Engine — "Ubaal" opening: the first milk boiled over in a new kitchen (doodh ubalna, a housewarming
-// ritual for plenty in the home).
-// Closed: a brass pot of milk on an unlit stove against a tiled kitchen wall, a toran above, a small plaque with the
-// kicker (never the names). Tap (or Enter / Space) → the burner lights, steam begins, the milk rises over the rim as a
-// cloud of foam and runs down the pot, then the kitchen lifts away and the invitation is underneath. Music starts in the
-// same tap. Skip · Escape · reduced motion (the milk is shown boiled over, then a fade). Only transform and opacity move.
+// NYOTLY Invitation Engine — "Ubaal" opening: a housewarming told through the first thing done in a new kitchen. Milk is
+// boiled in a new brass pot until it rises and spills over, for plenty in the home (paal kaachal, doodh ubaalna). Closed:
+// a lime-washed kitchen wall with a mango-leaf toran and a wooden nameplate that reads "नया घर · A new home" (never the
+// names), a new clay chulha with a low fire, and the brass pot of milk with mango leaves at its neck. A plaque above the
+// stage carries the kicker. Tap (or Enter / Space) → the fire rises, the milk starts to bubble and steam, then swells over
+// the rim in a foamy dome and runs down the pot; a caption says the home should always overflow, and the nameplate shows
+// the family's names and the date; the kitchen gives way to the invitation. Music starts in the same tap.
+// Skip · Escape · reduced motion (shown boiled over with the names, then a fade). Every layer is a full-stage picture drawn
+// in its final place (scripts/art/ubaal_milk.py). Only transform and opacity move.
 import { h } from '../render.js';
 
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,56 +14,59 @@ const CSS = '/engine/openings/ubaal.css';
 
 function loadCss(href) {
   return new Promise(res => {
-    if ([...document.styleSheets].some(s => s.href && s.href.endsWith(href))) return res();
+    if ([...document.styleSheets].some(x => x.href && x.href.endsWith(href))) return res();
     const l = h('link', { rel: 'stylesheet', href }); l.onload = l.onerror = () => res(); document.head.append(l);
   });
 }
 
 /**
- * opts: { config, music }
- * config.opening: { type: 'ubaal', back, milk, foam, front, spill, stove, flame, tile, toran: '<svg urls>', kicker, kickerHi, prompt, label }
+ * opts: { config, music, names, dateText }
+ * config.opening: { type: 'ubaal', wall, fire, fireHigh, milk, pot, foam, spill, kicker, kickerHi, plateHi, plateKick,
+ *                   caption, captionHi, prompt, label }
  */
 export function mountUbaal(opts) {
   const { config, music } = opts;
   const o = config.opening || {};
+  const names = (opts.names || []).map(n => String(n || '').trim()).filter(Boolean).join(' & ');
+  const when = String(opts.dateText || '').trim();
 
   const soundBtn = h('button', { type: 'button', class: 'ub-ctrl ub-sound', 'aria-pressed': String(!!music?.wanted) }, music?.wanted ? '♪ Music on' : '♪ Music off');
   if (!music?.enabled) soundBtn.hidden = true;
   const skip = h('button', { type: 'button', class: 'ub-ctrl ub-skip' }, 'Skip');
-  const img = (cls, src, w, ht) => src ? h('img', { class: cls, src, alt: '', width: String(w), height: String(ht), decoding: 'async' }) : h('span', { class: cls });
+  const layer = (cls, src) => src ? h('img', { class: 'ub-l ' + cls, src, alt: '', width: '400', height: '600', decoding: 'async' }) : h('span', { class: 'ub-l ' + cls });
 
-  const pot = h('button', { type: 'button', class: 'ub-pot', 'aria-label': o.prompt || 'Light the stove' },
-    img('ub-stove', o.stove, 400, 120),
-    img('ub-flame', o.flame, 400, 80),
-    h('span', { class: 'ub-glow', 'aria-hidden': 'true' }),
-    img('ub-back', o.back, 400, 300),
-    img('ub-milk', o.milk, 400, 300),
-    img('ub-foam', o.foam, 400, 300),
-    img('ub-front', o.front, 400, 300),
-    h('span', { class: 'ub-spillwrap', 'aria-hidden': 'true' }, img('ub-spill', o.spill, 400, 300)),
-    h('span', { class: 'ub-steam', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')));
+  const nameEl = h('b', { class: 'ub-names' }), whenEl = h('span', { class: 'ub-when' });
+  const plate = h('div', { class: 'ub-plate', 'aria-hidden': 'true' },
+    h('div', { class: 'ub-pre' }, o.plateHi ? h('span', { class: 'ub-phi', lang: 'hi', text: o.plateHi }) : null, h('span', { class: 'ub-pkick', text: o.plateKick || 'A new home' })),
+    h('div', { class: 'ub-post' }, nameEl, whenEl));
+  const bubbles = h('div', { class: 'ub-bub', 'aria-hidden': 'true' },
+    ...[[44, 0], [49, 220], [54, 90], [58, 300], [41.5, 160], [51.5, 380], [47, 470], [56, 540]].map(([x, d]) => h('i', { style: `--x:${x}%;--dl:${d}ms` })));
+  const steam = h('div', { class: 'ub-steam', 'aria-hidden': 'true' },
+    ...[[44, 0], [52, 500], [58, 1000], [47, 1500], [55, 2000]].map(([x, d]) => h('i', { style: `--x:${x}%;--dl:${d}ms` })));
+  const cap = h('p', { class: 'ub-cap', 'aria-hidden': 'true' },
+    o.captionHi ? h('span', { lang: 'hi', text: o.captionHi }) : null, h('span', { text: o.caption || 'May this home always overflow' }));
+  const tap = h('button', { type: 'button', class: 'ub-tap', 'aria-label': o.prompt || 'Light the fire and boil the milk' });
 
-  const overlay = h('div', { class: 'env ub', role: 'dialog', 'aria-modal': 'true', 'aria-label': o.label || 'Invitation: the first milk in our new kitchen' },
-    h('div', { class: 'ub-wall', 'aria-hidden': 'true' }),
-    h('div', { class: 'ub-toran', 'aria-hidden': 'true' }),
+  const overlay = h('div', { class: 'env ub', role: 'dialog', 'aria-modal': 'true', 'aria-label': o.label || 'Invitation: the first milk boiled in a new home' },
     h('div', { class: 'ub-plaque' },
       o.kickerHi ? h('span', { class: 'ub-hi', lang: 'hi', text: o.kickerHi }) : null,
       h('b', { class: 'ub-kick', text: o.kicker || 'An invitation' })),
-    h('div', { class: 'ub-stage' }, pot, h('div', { class: 'ub-slab', 'aria-hidden': 'true' })),
-    h('p', { class: 'ub-prompt' }, h('span', { class: 'ub-pulse', 'aria-hidden': 'true' }), o.prompt || 'Tap to light the stove'),
+    h('div', { class: 'ub-stage' },
+      layer('ub-wall', o.wall), layer('ub-fire', o.fire), layer('ub-fire2', o.fireHigh), layer('ub-milk', o.milk), bubbles,
+      layer('ub-pot', o.pot), layer('ub-foam', o.foam), layer('ub-spill', o.spill), steam, plate, cap, tap),
+    h('p', { class: 'ub-prompt' }, h('span', { class: 'ub-pulse', 'aria-hidden': 'true' }), o.prompt || 'Tap to boil the milk'),
     h('div', { class: 'ub-ctrls' }, soundBtn, skip));
-  if (o.tile) overlay.style.setProperty('--ub-tile', `url("${o.tile}")`);
-  if (o.toran) overlay.style.setProperty('--ub-toran-img', `url("${o.toran}")`);
 
   soundBtn.addEventListener('click', e => { e.stopPropagation(); const on = !music.wanted; music.setWanted(on); soundBtn.setAttribute('aria-pressed', String(on)); soundBtn.textContent = on ? '♪ Music on' : '♪ Music off'; });
 
   return loadCss(CSS).then(() => new Promise(resolve => {
     document.documentElement.classList.add('env-lock');
     document.body.append(overlay);
-    requestAnimationFrame(() => pot.focus({ preventScroll: true, focusVisible: false }));
+    requestAnimationFrame(() => tap.focus({ preventScroll: true, focusVisible: false }));
     let started = false, closed = false;
     const timers = [];
-    const set = s => overlay.classList.add('s-' + s);
+    const set = c => overlay.classList.add('s-' + c);
+    const at = (ms, c) => timers.push(setTimeout(() => set(c), ms));
     const finish = fast => {
       if (closed) return; closed = true;
       timers.forEach(clearTimeout);
@@ -69,16 +75,19 @@ export function mountUbaal(opts) {
     };
     const open = () => {
       if (started) return; started = true;
-      music?.start();                                    // same user gesture
-      if (reduce()) { set('boiled'); timers.push(setTimeout(() => set('fade'), 900)); timers.push(setTimeout(() => finish(false), 1500)); return; }
-      set('light');                                      // the burner catches
-      timers.push(setTimeout(() => set('steam'), 500));  // the milk warms
-      timers.push(setTimeout(() => set('rise'), 1200));  // and rises over the rim
-      timers.push(setTimeout(() => set('spill'), 1750)); // and runs down the pot: plenty
-      timers.push(setTimeout(() => set('lift'), 3300));  // the kitchen lifts away
-      timers.push(setTimeout(() => finish(false), 3950));
+      music?.start();                                   // same user gesture
+      nameEl.textContent = names; whenEl.textContent = when;   // the names exist only once the guest taps
+      nameEl.style.setProperty('--k', String(Math.min(1, 12 / Math.max(1, [...names].length))));
+      if (reduce()) { set('set'); at(2800, 'fade'); timers.push(setTimeout(() => finish(false), 3400)); return; }
+      set('lit');                                       // the fire rises
+      at(700, 'boil');                                  // bubbles and steam
+      at(1900, 'rise');                                 // the milk swells over the rim
+      at(2900, 'spill');                                // and runs down the pot
+      at(3500, 'name');                                 // the family's names on the nameplate; the caption
+      at(7200, 'lift');
+      timers.push(setTimeout(() => finish(false), 7800));
     };
-    pot.addEventListener('click', e => { e.stopPropagation(); open(); });
+    tap.addEventListener('click', e => { e.stopPropagation(); open(); });
     overlay.addEventListener('click', e => { if (!started && !e.target.closest('.ub-ctrls')) open(); });
     skip.addEventListener('click', e => { e.stopPropagation(); if (!started) music?.start(); started = true; finish(true); });
     overlay.addEventListener('keydown', e => { if (e.key === 'Escape') { started = true; finish(true); } });
