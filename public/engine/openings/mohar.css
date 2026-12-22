@@ -13,10 +13,14 @@
   transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .6s ease .1s}
 .mh-stage>*{position:absolute;display:block}
 .mh-l{inset:0;width:100%;height:100%;pointer-events:none}
-.mh-back,.mh-pocket{filter:drop-shadow(0 4cqw 6cqw rgba(60,30,20,.28))}
+/* the envelope's shadow is a plain gradient under it (a filter on a moving picture is slow to paint on phones) */
+.mh-shadow{left:4%;right:4%;top:22%;bottom:-3%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,30,20,.30),rgba(60,30,20,0));pointer-events:none;transition:opacity .6s ease .3s}
+.env.mh.s-rise .mh-shadow,.env.mh.s-set .mh-shadow{opacity:0}
+.mh-l{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .mh-cardw{inset:0;pointer-events:none}
 .mh-cardw>.mh-card{position:absolute;inset:0;width:100%;height:100%}
-.mh-flapw{inset:0;transform-origin:50% 3%;transform-style:preserve-3d;pointer-events:none}
+.mh-flapw{inset:0;transform-origin:50% 3%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;pointer-events:none}
+.env.mh:not(.s-done) :is(.mh-flapw,.mh-cardw,.mh-pocket,.mh-back,.mh-seal,.mh-thread){will-change:transform,opacity}
 .mh-flapw>*{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .mh-flapin{transform:rotateY(180deg)}
 .mh-note{left:20%;right:20%;top:24%;text-align:center;font:400 7.2cqw/1 var(--script,"Mrs Saint Delafield",cursive);color:#A8862F;opacity:.9}

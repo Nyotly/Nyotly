@@ -4,10 +4,10 @@ public/engine/templates/mohar-wedding-001/assets/:
 
   opening (vector, 400 x 600 stage, every layer drawn in its final place):
     env-back.svg     the inside of the envelope, a red-and-gold lehariya lining
-    env-pocket.svg   the envelope's front: left, right and bottom flaps of handmade cotton paper with deckled edges
-    env-flap.svg     the top flap, its point on (200, 354), hinged along y 18
-    env-flapin.svg   the top flap seen from inside (the lining), drawn upside down so it reads right once turned
-    card.svg         the card inside: cream paper with a painted mandap at the top (names come from the page)
+    env-pocket.webp  the envelope's front: left, right and bottom flaps of handmade cotton paper with deckled edges
+    env-flap.webp    the top flap, its point on (200, 354), hinged along y 18
+    env-flapin.webp  the top flap seen from inside (the lining), drawn upside down so it reads right once turned
+    card.webp        the card inside: cream paper with a painted mandap at the top (names come from the page)
     seal-l.svg, seal-r.svg   the two halves of the vermilion wax seal on (200, 330), split along a jagged crack
   page (painted, webp, transparent edges; each also as -800):
     hero.webp        a watercolour mandap with marigold strings, brass lamps, banana plants, steps and rangoli
@@ -333,8 +333,14 @@ def edge():
 if __name__ == '__main__':
     which = sys.argv[1:] or ['vector', 'hero', 'events', 'garland']
     if 'vector' in which:
-        save('env-back.svg', env_back()); save('env-pocket.svg', env_pocket()); save('env-flap.svg', env_flap()); save('env-flapin.svg', env_flap(True))
-        save('card.svg', card()); save('thread.svg', thread()); seal_halves(); save('band.svg', band()); save('edge.svg', edge())
+        save('env-back.svg', env_back()); save('thread.svg', thread()); seal_halves(); save('band.svg', band()); save('edge.svg', edge())
+        # the paper layers are painted with filters, which phones (iPhone Safari above all) paint very slowly, so they ship
+        # as ready-made pictures: 600 x 900 for the envelope, 800 x 1200 for the card that carries the names
+        for name, art, scale, q in (('env-pocket', env_pocket(), 1.5, 70), ('env-flap', env_flap(), 1.5, 72), ('env-flapin', env_flap(True), 1.5, 70), ('card', card(), 2, 74)):
+            src = f'{TMP}/{name}.svg'; open(src, 'w').write(art.replace("width='400' height='600'", f"width='{int(400 * scale)}' height='{int(600 * scale)}'", 1))
+            subprocess.run(['node', '/tmp/fc/rr.mjs', src, f'{TMP}/{name}.png'], check=True)
+            Image.open(f'{TMP}/{name}.png').convert('RGBA').save(os.path.join(OUT, f'{name}.webp'), quality=q, method=6)
+            print(name, os.path.getsize(os.path.join(OUT, f'{name}.webp')))
     if 'hero' in which: hero()
     if 'events' in which: ev_haldi(); ev_mehendi(); ev_sangeet(); ev_phere(); ev_reception()
     if 'garland' in which: garland()

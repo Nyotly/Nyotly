@@ -49,7 +49,7 @@ export function mountMohar(opts) {
       o.kickerHi ? h('span', { class: 'mh-hi', lang: 'hi', text: o.kickerHi }) : null,
       h('b', { class: 'mh-kick', text: o.kicker || 'A letter for you' })),
     h('div', { class: 'mh-stage' },
-      layer('mh-back', o.back), h('div', { class: 'mh-cardw' }, layer('mh-card', o.card), words), layer('mh-pocket', o.pocket),
+      h('span', { class: 'mh-shadow', 'aria-hidden': 'true' }), layer('mh-back', o.back), h('div', { class: 'mh-cardw' }, layer('mh-card', o.card), words), layer('mh-pocket', o.pocket),
       flap, layer('mh-thread', o.thread), layer('mh-seal mh-sl', o.sealL), layer('mh-seal mh-sr', o.sealR), tap),
     h('p', { class: 'mh-prompt' }, h('span', { class: 'mh-pulse', 'aria-hidden': 'true' }), o.prompt || 'Tap the seal to open'),
     h('div', { class: 'mh-ctrls' }, soundBtn, skip));
@@ -72,6 +72,7 @@ export function mountMohar(opts) {
     };
     const open = () => {
       if (started) return; started = true;
+      setTimeout(() => finish(true), 8000);           // a last net: the letter always gives way to the invitation
       music?.start();                                   // same user gesture
       nA.textContent = a; nB.textContent = b; fit(nA, a, 9); fit(nB, b, 9);   // the names exist only once the guest taps
       whenEl.textContent = [when, city].filter(Boolean).join(' · ');
@@ -85,8 +86,15 @@ export function mountMohar(opts) {
       at(5600, 'lift');
       timers.push(setTimeout(() => finish(false), 6200));
     };
-    tap.addEventListener('click', e => { e.stopPropagation(); open(); });
-    overlay.addEventListener('click', e => { if (!started && !e.target.closest('.mh-ctrls')) open(); });
+    // a tap anywhere opens the letter; once it is opening, another tap goes straight to the invitation, so nothing can hold
+    // the guest on the envelope
+    let t0 = 0;
+    const go = e => {
+      if (e.target.closest?.('.mh-ctrls')) return;
+      if (!started) { t0 = Date.now(); open(); } else if (Date.now() - t0 > 700) finish(true);
+    };
+    tap.addEventListener('click', e => { e.stopPropagation(); go(e); });
+    overlay.addEventListener('click', go);
     skip.addEventListener('click', e => { e.stopPropagation(); if (!started) music?.start(); started = true; finish(true); });
     overlay.addEventListener('keydown', e => { if (e.key === 'Escape') { started = true; finish(true); } });
   }));

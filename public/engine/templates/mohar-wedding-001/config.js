@@ -38,7 +38,7 @@ export const config = {
 
   opening: {
     type: 'mohar',
-    back: A + 'env-back.svg', card: A + 'card.svg', pocket: A + 'env-pocket.svg', flap: A + 'env-flap.svg', flapIn: A + 'env-flapin.svg',
+    back: A + 'env-back.svg', card: A + 'card.webp', pocket: A + 'env-pocket.webp', flap: A + 'env-flap.webp', flapIn: A + 'env-flapin.webp',
     thread: A + 'thread.svg', sealL: A + 'seal-l.svg', sealR: A + 'seal-r.svg',
     note: 'for you, with love', kicker: 'A letter for you', kickerHi: '॥ शुभ विवाह ॥', cardKick: 'The wedding of', joiner: 'weds',
     prompt: 'Tap the seal to open',

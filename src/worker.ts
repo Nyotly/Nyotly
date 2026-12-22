@@ -424,7 +424,7 @@ function openingPreloads(templateId: string): string {
   }
   if (o.type === 'mohar') {   // the envelope's flap and front, plus the opening's own stylesheet (the seal and thread are small)
     const ok = (u: unknown): u is string => typeof u === 'string' && /^\/engine\/templates\/[a-z0-9\/.-]+$/.test(u);
-    imgs.push(...[o.flap, o.pocket].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
+    imgs.push(...[o.flap, o.pocket, o.card].filter(ok).map((u: string) => `<link rel="preload" as="image" href="${u}" fetchpriority="high">`));
     imgs.push('<link rel="preload" as="style" href="/engine/openings/mohar.css">');
   }
   if (o.type === 'safar') imgs.push('<link rel="preload" as="style" href="/engine/openings/safar.css">');   // the departure board is built in code; only its stylesheet
