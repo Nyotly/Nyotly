@@ -381,4 +381,11 @@ body += nest("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' v
 for i in range(7):
     body += f"<ellipse cx='{502 - i * 1.2:.1f}' cy='{150 + i * 26}' rx='3.4' ry='7' fill='#DDF1FF' opacity='.9'/>"
 open(os.path.join(out, 'tulsi-puja.svg'), 'w').write(wrap(defs, body))
+# ── Saptapadi (wedding): the mandap floor from above, the fire high and all seven pairs of footprints round it ──
+P = 'saptapadi-wedding-001/assets/'
+defs = ''
+body = ''
+for L_ in ['floor.svg', 'fire-high.svg'] + [f'step{k}.svg' for k in range(1, 8)]:
+    body += nest(read(P + L_), 0, -40, 800, 1200)
+open(os.path.join(out, 'saptapadi-wedding.svg'), 'w').write(wrap(defs, body))
 print('ok')

@@ -1,0 +1,81 @@
+/* NYOTLY Invitation Engine — "Saptapadi" opening (openings/saptapadi.js): seven pairs of footprints round the sacred
+   fire, seen from above. Every layer is a full-stage picture (400 x 600 units, 1 unit = .25cqw) drawn in its final place;
+   the fire's centre (200, 250) = 50% 41.667%; the names plaque is x 70..330, y 448..560. Each pair of footprints pops in
+   about its own centre (step pivots from scripts/art/saptapadi_steps.py). Only transform and opacity move. */
+.env.sp{--sp-ink:#3A1A14;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 40%,#5E0E15,#2A0509);transition:opacity .5s ease}
+.env.sp>.sp-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin:6px 0 clamp(6px,1.6vh,14px);padding:9px 24px 8px;z-index:1;
+  background:#FFF6E6;border-radius:6px;box-shadow:0 0 0 2px #C8102E,0 0 0 5px #FFF6E6,0 0 0 6px #F29A1D,0 10px 18px -12px rgba(0,0,0,.6);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.sp-hi{font-family:"Tiro Devanagari Hindi","Mukta",serif;font-size:clamp(1rem,4.2vw,1.3rem);line-height:1.15;color:#A3141F}
+.sp-kick{font:700 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.18em;text-transform:uppercase;color:var(--sp-ink)}
+
+.env.sp>.sp-stage{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:16px;width:min(90vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;
+  box-shadow:0 26px 44px -26px rgba(0,0,0,.7);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.sp-stage>*{position:absolute;display:block}
+.sp-l{inset:0;width:100%;height:100%;pointer-events:none}
+.sp-fire{transform-origin:50% 41.667%;animation:spBreathe 2.2s ease-in-out infinite}
+.sp-fire2{transform-origin:50% 41.667%;opacity:0;transform:scale(.7)}
+@keyframes spBreathe{0%,100%{transform:none}50%{transform:scale(1.06) rotate(4deg)}}
+.sp-step{opacity:0;transform:scale(1.25)}
+.sp-s1{transform-origin:34.98% 63.74%}.sp-s2{transform-origin:19.93% 50.22%}.sp-s3{transform-origin:20.33% 32.3%}.sp-s4{transform-origin:35.97% 19.2%}
+.sp-s5{transform-origin:58.82% 17.64%}.sp-s6{transform-origin:77.14% 28.42%}.sp-s7{transform-origin:81.51% 46.01%}
+
+/* the plaque on the floor (x 70..330, y 448..560): the line before the tap, then the names and the date */
+.sp-plq{left:17.5%;width:65%;top:74.667%;height:18.667%;box-sizing:border-box;padding:2.4cqw 4cqw;display:grid;place-items:center;text-align:center;pointer-events:none}
+.sp-pre,.sp-post{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:1.2cqw;transition:opacity .7s ease}
+.sp-post{opacity:0}
+.sp-phi{font-family:"Tiro Devanagari Hindi","Mukta",serif;font-size:7cqw;line-height:1.1;color:#A3141F}
+.sp-pkick{font:700 2.3cqw/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:var(--sp-ink)}
+.sp-names{font:italic 500 calc(8cqw * var(--k,1))/1.1 var(--display,Georgia,serif);color:#8E1A22;white-space:nowrap}
+.sp-when{font:600 2.8cqw/1.2 var(--ui-font,system-ui,sans-serif);color:var(--sp-ink)}
+.sp-when:empty{display:none}
+
+/* the caption that names each step's promise */
+.sp-cap{left:50%;top:5.4%;transform:translateX(-50%);margin:0;padding:1.6cqw 4cqw;border-radius:999px;background:#FFF6E6;box-shadow:0 0 0 .5cqw rgba(200,16,46,.6);
+  font:600 3.4cqw/1.2 var(--ui-font,system-ui,sans-serif);color:var(--sp-ink);white-space:nowrap;opacity:0;pointer-events:none}
+.sp-cap:empty{display:none}
+.sp-cap.sp-cap-in{animation:spCap .45s ease-out both}
+@keyframes spCap{from{opacity:0;transform:translate(-50%,-30%)}to{opacity:1;transform:translateX(-50%)}}
+
+/* rose and marigold petals that fall onto the floor once the steps are taken */
+.sp-petals{inset:0;pointer-events:none}
+.sp-petals i{position:absolute;left:var(--x);top:var(--y);width:3.4cqw;height:2.4cqw;border-radius:60% 40% 60% 40%;background:#F29A1D;opacity:0}
+.sp-petals i.sp-rose{background:#D8264A}
+
+.sp-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;border-radius:16px}
+.sp-tap:focus-visible{outline:2px solid #F29A1D;outline-offset:4px}
+
+.sp-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,246,230,.94);
+  font-family:var(--display,Georgia,serif);font-size:1.1rem;color:#5E0E15;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.sp-pulse{width:8px;height:8px;border-radius:50%;background:#C8102E;animation:spPulse 2.4s ease-out infinite}
+@keyframes spPulse{0%{box-shadow:0 0 0 0 rgba(200,16,46,.55)}70%,100%{box-shadow:0 0 0 12px rgba(200,16,46,0)}}
+.sp-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
+.sp-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(255,246,230,.92);color:var(--sp-ink);border:1px solid rgba(58,26,20,.3)}
+.sp-ctrl:focus-visible{outline:2px solid #F29A1D;outline-offset:2px}
+
+/* stages */
+.env.sp[class*="s-"]{cursor:default}
+.env.sp[class*="s-"] :is(.sp-prompt,.sp-ctrls){opacity:0}
+.env.sp.s-go .sp-step{animation:spStep .5s var(--d) cubic-bezier(.3,1.4,.5,1) both}
+@keyframes spStep{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}
+.env.sp.s-lit .sp-fire2{opacity:1;transform:none;transition:opacity .8s ease,transform 1s cubic-bezier(.3,1.3,.5,1)}
+.env.sp.s-lit .sp-petals i{animation:spFall 1.3s var(--dl) cubic-bezier(.3,.6,.4,1) both}
+@keyframes spFall{0%{opacity:0;transform:translateY(-8cqw) scale(1.8) rotate(var(--r))}30%{opacity:.95}100%{opacity:.9;transform:rotate(calc(var(--r) + 40deg))}}
+.env.sp.s-name :is(.sp-pre){opacity:0}
+.env.sp.s-name .sp-post{opacity:1}
+.env.sp.s-lift>.sp-stage{transform:translateY(-4%) scale(1.05);opacity:0}
+.env.sp.s-lift>.sp-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: shown with all seven steps, the fire high and the names */
+.env.sp.s-set :is(.sp-step,.sp-fire2){opacity:1;transform:none}
+.env.sp.s-set .sp-pre{opacity:0}
+.env.sp.s-set :is(.sp-post,.sp-cap){opacity:1}
+.env.sp.s-set .sp-petals i{opacity:.9;transform:rotate(var(--r))}
+.env.sp.s-fade{opacity:0;transition:opacity .5s ease}
+.env.sp.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .sp-pulse{animation:none}
+  .env.sp :is(.sp-stage,.sp-plaque,.sp-l,.sp-pre,.sp-post,.sp-cap,.sp-petals i){transition:none!important;animation:none!important}
+}
