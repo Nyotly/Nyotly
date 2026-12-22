@@ -1,0 +1,38 @@
+@import url(/engine/kit.css);
+/* Everything in Its Place: cobalt cutting mat, squared paper, drawing-office marks. Lexend was made to be easy to read; Atkinson Hyperlegible keeps it company. */
+[data-theme="education-workshop-001"]{--bg:#F4F7FF;--card:#FFFFFF;--ink:#0B1B66;--soft:#3E4A80;--main:#1D3FD2;--main-d:#142C9F;--accent:#FFC02B;--title:#0B1B66;--line:#B9C7F2;--r:4px;--rb:6px;--tw:600;--track:-.025em;--name-size:clamp(2.3rem,10.6vw,3.6rem);--name-size-wide:clamp(3rem,4.8vw,4.8rem);--art-h:52svh;--art-pos:50% 50%;
+  --display:"Lexend",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--divider:url(/engine/templates/education-workshop-001/assets/divider.svg);--dw:210px;--dh:35px;--seal:8px}
+[data-theme="education-workshop-001"] .inv{background:linear-gradient(#DDE6FF 1px,transparent 1px) 0 0/29px 29px,linear-gradient(90deg,#DDE6FF 1px,transparent 1px) 0 0/29px 29px,#F4F7FF}
+[data-theme="education-workshop-001"] :is(.eyebrow,.cover-heading){letter-spacing:.02em;text-transform:none;font-size:.98rem;font-weight:700}
+[data-theme="education-workshop-001"] .sec-head{border-bottom-color:#0B1B66!important}
+/* registration marks on every panel */
+[data-theme="education-workshop-001"] :is(.invite-card,.vn-card){--m:#E23F1C;box-shadow:none;border:1.5px solid #1D3FD2;overflow:visible;background:#fff}
+[data-theme="education-workshop-001"] .invite-card::before{content:"";position:absolute;inset:-14px;pointer-events:none;background:linear-gradient(#E23F1C,#E23F1C) 0 13px/27px 2px,linear-gradient(#E23F1C,#E23F1C) 13px 0/2px 27px,linear-gradient(#E23F1C,#E23F1C) 100% 13px/27px 2px,linear-gradient(#E23F1C,#E23F1C) calc(100% - 13px) 0/2px 27px,linear-gradient(#E23F1C,#E23F1C) 0 calc(100% - 13px)/27px 2px,linear-gradient(#E23F1C,#E23F1C) 13px 100%/2px 27px,linear-gradient(#E23F1C,#E23F1C) 100% calc(100% - 13px)/27px 2px,linear-gradient(#E23F1C,#E23F1C) calc(100% - 13px) 100%/2px 27px;background-repeat:no-repeat}
+[data-theme="education-workshop-001"] .invite-in>*{text-align:left;margin-left:0;margin-right:auto}
+/* the countdown is a ruler */
+[data-theme="education-workshop-001"] .cd-grid{background:repeating-linear-gradient(90deg,#0B1B66 0 1.5px,transparent 1.5px 9px) 8px 0/100% 9px no-repeat,repeating-linear-gradient(90deg,#0B1B66 0 1.5px,transparent 1.5px 45px) 8px 0/100% 17px no-repeat,#FFC93C!important;padding:22px 0 6px!important;border-radius:5px!important;box-shadow:0 14px 22px -16px #0B1B66}
+[data-theme="education-workshop-001"] .cd-cell{color:#0B1B66}
+/* programme: a white sheet laid on the squares */
+[data-theme="education-workshop-001"] .evs-list{background:#fff;padding:0 16px;box-shadow:0 0 0 1px var(--line)}
+[data-theme="education-workshop-001"] .evs-time{color:#C2330F}
+[data-theme="education-workshop-001"] .info-item{align-items:flex-start;text-align:left;border-radius:4px;box-shadow:none;padding:16px 16px 18px}
+[data-theme="education-workshop-001"] .info-item:nth-child(1){background:#FFE08A}[data-theme="education-workshop-001"] .info-item:nth-child(2){background:#FFD3DF}[data-theme="education-workshop-001"] .info-item:nth-child(3){background:#B9F5E3}[data-theme="education-workshop-001"] .info-item:nth-child(4){background:#D3DEFF}
+[data-theme="education-workshop-001"] .info-item>span:not(.info-ico){color:#26326B}[data-theme="education-workshop-001"] .info-ico{border-radius:4px;background:#0B1B66}
+[data-theme="education-workshop-001"] .sec-rsvp{max-width:none;background:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px) 0 0/29px 29px,linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px) 0 0/29px 29px,#1D3FD2}
+[data-theme="education-workshop-001"] .sec-rsvp::before{display:none!important}
+[data-theme="education-workshop-001"] .sec-rsvp :is(.sec-title,.eyebrow,.rsvp-note,.rsvp-deadline,.rsvp-hint){color:#fff}
+[data-theme="education-workshop-001"] .sec-rsvp>*{max-width:560px;margin-left:auto;margin-right:auto}[data-theme="education-workshop-001"] .sec-rsvp .sec-head{border-color:rgba(255,255,255,.5)!important}
+[data-theme="education-workshop-001"] .rsvp-seal{background:#FFC93C;color:#0B1B66;box-shadow:0 0 0 6px #1D3FD2,0 0 0 7.5px #fff}
+/* opening */
+body[data-theme="education-workshop-001"] .env.sc{--sc-bg:#142C9F;--sc-ink:#fff;--sc-accent:#FFC93C;--sc-name:#fff;--sc-say:7.4%;--sc-size:10.4cqw;--sc-weight:600;--sc-pill:#0B1B66;--sc-pill-ink:#fff}
+.sc .ws-lines,.sc .ws-idea{opacity:0}
+.sc .ws-t,.sc .ws-c,.sc .ws-b{transition:transform .8s cubic-bezier(.3,.85,.25,1)}
+.sc .t0:not(.on){transform:translate(108px,-96px) rotate(66deg)}
+.sc .t1:not(.on){transform:translate(208px,-176px) rotate(24deg)}
+.sc .t2:not(.on){transform:translate(-8px,28px) rotate(-19deg)}
+.sc .t3:not(.on){transform:translate(-98px,-24px) rotate(-38deg)}
+.sc:not(.s-grid) .c0{transform:translate(98px,250px) rotate(17deg)}.sc:not(.s-grid) .c1{transform:translate(-246px,20px) rotate(-14deg)}
+.sc:not(.s-grid) .b0{transform:translate(4px,-54px)}.sc:not(.s-grid) .b1{transform:translate(12px,-20px) rotate(70deg)}.sc:not(.s-grid) .b2{transform:translate(226px,-226px) rotate(-40deg)}.sc:not(.s-grid) .b3{transform:translate(-132px,18px)}.sc:not(.s-grid) .b4{transform:translate(110px,20px) rotate(28deg)}.sc:not(.s-grid) .b5{transform:translate(-90px,-292px) rotate(118deg)}.sc:not(.s-grid) .b6{transform:translate(-246px,-150px) rotate(24deg)}.sc:not(.s-grid) .b7{transform:translate(8px,-86px)}
+.sc.s-grid .ws-lines{opacity:1;transition:opacity .5s .5s ease}
+.sc.s-idea .ws-idea{opacity:1;transform:none;transition:opacity .5s ease,transform .7s cubic-bezier(.3,1.6,.5,1)}.sc:not(.s-idea) .ws-idea{transform:scale(.5)}
+@media (min-aspect-ratio:53/100){body[data-theme="education-workshop-001"] .sc .sc-pic svg{height:auto;aspect-ratio:400/820;margin-top:-10%}} /* short screens and laptops: keep the top of the picture, so the line below the name stays clear */

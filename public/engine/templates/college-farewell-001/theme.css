@@ -1,0 +1,37 @@
+@import url(/engine/kit.css);
+/* Last Evening on the Terrace: indigo night, bulb light and peach. Shrikhand, drawn in India after hand-painted signs, sings the name. */
+[data-theme="college-farewell-001"]{--bg:#1A1740;--card:#262157;--ink:#FFF1E2;--soft:#D9CDE6;--main:#FFC58F;--main-d:#FFC58F;--on:#241A4A;--accent:#FFE29A;--title:#FFD9A8;--name:#FFE29A;--line:#4A4288;--r:18px;--tw:400;--track:.005em;--name-size:clamp(2.8rem,13.6vw,4.6rem);--name-size-wide:clamp(3.6rem,6vw,6rem);--cover-at:17svh;
+  --display:"Shrikhand","Rubik",serif;--body:"Rubik",system-ui,sans-serif;--divider:url(/engine/templates/college-farewell-001/assets/divider.svg);--dw:240px;--dh:44px;--mark:#FFE29A;--path:solid}
+[data-theme="college-farewell-001"] :is(.eyebrow,.cover-heading){text-transform:none;letter-spacing:.01em;font-size:1.02rem;font-weight:500;color:#FFB48A}
+[data-theme="college-farewell-001"] .k-art{object-position:50% 100%}
+[data-theme="college-farewell-001"] .cover-msg{color:#EDE2F2}
+[data-theme="college-farewell-001"] .invite-card{border-radius:18px;background:linear-gradient(180deg,#C2577A 0,#8A4080 30%,#47307A 66%,#2A2460);box-shadow:none;--soft:#FBEBF2;--main:#FFE9C9}
+[data-theme="college-farewell-001"] .invite-names{color:#FFE29A}
+[data-theme="college-farewell-001"] .invite-card{background:linear-gradient(180deg,#8E3F72,#5E3479 45%,#2F2766)}
+/* countdown: four lit bulbs on a wire */
+[data-theme="college-farewell-001"] .cd-grid{position:relative;padding-top:20px}
+[data-theme="college-farewell-001"] .cd-grid::before{content:"";position:absolute;left:-60px;right:-60px;top:2px;border-top:2px solid #8E7FC0}
+.inv[data-lcount=round] .sec-countdown .cd-cell.cd-cell{overflow:visible;background:radial-gradient(circle at 50% 60%,#FFF6D6,#FFD98A 70%,#FFC46E);color:#3A2050;box-shadow:0 0 34px rgba(255,196,110,.5)}
+.inv[data-lcount=round] .sec-countdown .cd-cell b{color:#3A2050}
+[data-theme="college-farewell-001"] .cd-cell::before{content:"";position:absolute;left:50%;top:-18px;width:18px;height:20px;margin-left:-9px;background:#8E7FC0;border-radius:3px 3px 0 0}
+[data-theme="college-farewell-001"] .cd-cell{position:relative}
+/* the evening hangs on one wire */
+.inv[data-lcards=path] .evs.evs::before{border-left:2px solid #8E7FC0;left:14px}
+.inv[data-lcards=path] .evs.evs::after{border-radius:50% 50% 48% 48%/42% 42% 58% 58%;height:27px;width:21px;left:5px;background:radial-gradient(circle at 50% 60%,#FFF6D6,#FFD98A);box-shadow:0 0 18px 4px rgba(255,196,110,.5)}
+.inv[data-lcards=path] .evs:nth-child(1) .evs-name{color:#FFB48A}.inv[data-lcards=path] .evs:nth-child(3) .evs-name{color:#F6A9C4}
+[data-theme="college-farewell-001"] .evs-dress{background:#3A3176;color:#FFF1E2}
+/* notes: brick parapet */
+[data-theme="college-farewell-001"] .sec-info{max-width:none;--card:#2A2055;background:linear-gradient(rgba(38,20,66,.5),rgba(38,20,66,.5)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='44'%3E%3Cpath d='M0 1H52M0 23H52M1 0V22M27 22V44' stroke='%235A3050' stroke-width='2.4'/%3E%3C/svg%3E"),#8A4456;border-top:12px solid #C98E74}
+[data-theme="college-farewell-001"] .sec-info::before{display:none!important}
+[data-theme="college-farewell-001"] .rsvp-seal{background:#2B9E95;background:#FFC58F;box-shadow:0 0 0 6px #1A1740,0 0 44px 14px rgba(255,180,110,.45)}
+/* opening */
+body[data-theme="college-farewell-001"] .env.sc{--sc-bg:#1A1740;--sc-ink:#4A1E48;--sc-say-ink:#FFF1E2;--sc-accent:#FFD27A;--sc-name:#FFE29A;--sc-say:7%;--sc-size:13.6cqw;--sc-weight:400;--sc-pill:#2C1B4E;--sc-pill-ink:#fff}
+.sc .fw-dusk{opacity:calc(var(--p)*2)}.sc .fw-night{opacity:calc(var(--p)*2 - 1)}.sc .fw-dark{opacity:calc(var(--p)*1.25 - .25)}
+.sc .fw-cl{opacity:calc(1 - var(--p))}
+.sc .fw-sun{transform:translateY(calc(var(--p)*290px))}
+.sc:not(.s-begun) .fw-bob{animation:fwBob 4s ease-in-out infinite}@keyframes fwBob{50%{transform:translateY(9px)}}
+.sc :is(.fw-win,.fw-warm,.fw-steam,.fw-b){opacity:0}
+.sc.s-city .fw-win{opacity:1;transition:opacity .7s ease}
+.sc.s-bulbs .fw-b{opacity:1;transition:opacity .16s calc(var(--i)*42ms) ease}
+.sc.s-bulbs :is(.fw-warm,.fw-steam){opacity:1;transition:opacity 1s .4s ease}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="college-farewell-001"] .inv:not(.inv-story) .cover-inner{padding-top:40px;padding-bottom:250px}}

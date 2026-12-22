@@ -1,0 +1,35 @@
+@import url(/engine/kit.css);
+/* Valaiyosai: mango-yellow Kanjivaram with an arakku border, green silk and brass; Arima writes both Tamil and English. */
+[data-theme="valaikappu-001"]{--bg:#FFE79E;--card:#FFF9E3;--ink:#3B0D14;--soft:#66323A;--main:#A3122B;--main-d:#0A4D30;--accent:#0F6B41;--title:#8A0C22;--r:20px;--tw:700;
+  --display:"Arima","Catamaran",serif;--body:"Catamaran",system-ui,sans-serif;--divider:url(/engine/templates/valaikappu-001/assets/divider.svg);--dw:240px;--dh:38px;--art-pos:50% 40%;--art-h:54svh}
+[data-theme="valaikappu-001"] :lang(ta){font-family:"Arima","Catamaran",serif;font-weight:700}
+[data-theme="valaikappu-001"] .cover-heading{color:#0B5733}
+/* the korvai (temple) edge of a Kanjivaram, used wherever two colours meet */
+[data-theme="valaikappu-001"] .invite-card{border-radius:0;padding-top:58px;padding-bottom:58px;box-shadow:0 24px 40px -30px #3B0D14;--z:conic-gradient(from 135deg at 50% 0,#A3122B 90deg,transparent 0);--y:conic-gradient(from -45deg at 50% 100%,#A3122B 90deg,transparent 0);
+  background:linear-gradient(#F3C24B,#F3C24B) 0 6px/100% 3px no-repeat,linear-gradient(#F3C24B,#F3C24B) 0 calc(100% - 6px)/100% 3px no-repeat,linear-gradient(#A3122B,#A3122B) 0 0/100% 18px no-repeat,linear-gradient(#A3122B,#A3122B) 0 100%/100% 18px no-repeat,var(--z) 0 18px/20px 10px repeat-x,var(--y) 0 calc(100% - 18px)/20px 10px repeat-x,#FFF9E3}
+[data-theme="valaikappu-001"] .sec-countdown{max-width:none;background:conic-gradient(from 135deg at 50% 0,#FFE79E 90deg,transparent 0) 0 0/20px 10px repeat-x,#0F6B41;--title:#FFE9A8;--soft:#E9F4E4;--bg:#0F6B41;--divider:none;--dh:4px}
+[data-theme="valaikappu-001"] .sec-countdown .eyebrow{color:#FFE9A8}
+/* each number sits inside a pair of glass bangles */
+[data-theme="valaikappu-001"] .inv[data-lcount=round] .cd-cell{background:#FFF9E3;box-shadow:inset 0 0 0 4px #C9122F,inset 0 0 0 6px #FFE08A,inset 0 0 0 10px #0E8A4A}
+[data-theme="valaikappu-001"] .inv[data-lcards=panel] .evs-list{border-radius:0;border:3px solid #F3C24B;outline:9px solid #A3122B;padding:14px 0}
+[data-theme="valaikappu-001"] .rsvp-seal{box-shadow:0 0 0 5px var(--bg),0 0 0 9px #0E8A4A,0 0 0 11px #FFE79E,0 0 0 15px #C9122F}
+/* opening */
+body[data-theme="valaikappu-001"] .env.sc{--sc-bg:#0A4D30;--sc-ink:#5A0716;--sc-accent:#FFD65A;--sc-hi:#8A0C22;--sc-name:#8A0C22;--sc-say:9%;--sc-size:13cqw;--sc-weight:700;--sc-pill:#5A0716;--sc-pill-ink:#FFF3CC}
+[data-theme="valaikappu-001"] .sc-hi{font-size:1.75rem;line-height:1.25}
+.sc .bk,.sc .ft{transition:transform 1s cubic-bezier(.35,.9,.3,1)}
+.sc .f0.on,.sc-pic:has(.f0.on) .b0{transform:translate(-7px,-262px) rotate(90deg)}
+.sc .f1.on,.sc-pic:has(.f1.on) .b1{transform:translate(-60px,-244px) rotate(90deg)}
+.sc .f2.on,.sc-pic:has(.f2.on) .b2{transform:translate(-106px,-262px) rotate(90deg)}
+.sc .f3.on,.sc-pic:has(.f3.on) .b3{transform:translate(90px,-296px) rotate(90deg)}
+.sc .f4.on,.sc-pic:has(.f4.on) .b4{transform:translate(41px,-296px) rotate(90deg)}
+.sc .vsh{transition:opacity .5s ease}
+.sc-pic:has(.f0.on) .h0,.sc-pic:has(.f1.on) .h1,.sc-pic:has(.f2.on) .h2,.sc-pic:has(.f3.on) .h3,.sc-pic:has(.f4.on) .h4{opacity:0}
+/* the elders light the lamp first, so it burns as soon as the neem bangle moves */
+.sc-pic:has(.f0.on) .halo{opacity:1;transition:opacity .9s ease}.sc-pic:has(.f0.on) .flame{transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.sc .ring{opacity:0}.sc .halo{opacity:.25}.sc .flame{transform:scale(0);transform-origin:50% 100%}
+.sc.s-lit .halo{opacity:1;transition:opacity .9s ease}.sc.s-lit .flame{transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.sc.s-ring .ring{animation:vkRing 1.5s ease-out both}.sc.s-ring .r2{animation-delay:.28s}.sc.s-ring .r3{animation-delay:.56s}
+@keyframes vkRing{0%{opacity:0;transform:scale(.6)}25%{opacity:.8}100%{opacity:0;transform:scale(3.1)}}
+.sc.s-lit .vkfall i{animation:vkFall calc(3s + var(--r)*2s) calc(var(--q)*1.3s) ease-in both}
+.vkfall i{left:calc(var(--r)*100%);top:-4%;width:3cqw;height:2.2cqw;border-radius:70% 20% 70% 20%;background:#FFFDF2}.vkfall i:nth-child(3n){background:#D62F50}
+@keyframes vkFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*36cqw),108cqh) rotate(calc(var(--r)*640deg))}}

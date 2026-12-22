@@ -1,0 +1,35 @@
+@import url(/engine/kit.css);
+/* Choroonu Lamp: deep temple green, unbleached mundu cloth and a thin gold line; Baloo Chettan 2 and Manjari are Malayalam faces with round, friendly English. */
+[data-theme="first-rice-001"]{--bg:#F6F3E4;--card:#FFFEF8;--ink:#16301F;--soft:#46594B;--main:#1D6B3C;--main-d:#0E3A25;--accent:#C9992C;--title:#134428;--r:18px;--tw:700;
+  --display:"Baloo Chettan 2","Manjari",sans-serif;--body:"Manjari",system-ui,sans-serif;--divider:url(/engine/templates/first-rice-001/assets/divider.svg);--dw:230px;--dh:42px;--art-h:50svh;--art-pos:50% 50%;--name-size:clamp(4rem,21vw,6rem);--mark:radial-gradient(circle,#FFFEF8 0 26%,#1D6B3C 28% 60%,#C9992C 62%)}
+[data-theme="first-rice-001"] :lang(ml){font-family:"Baloo Chettan 2","Manjari",sans-serif;font-weight:600}
+[data-theme="first-rice-001"] .inv{background:repeating-linear-gradient(90deg,rgba(29,107,60,.035) 0 1px,transparent 1px 5px),#F6F3E4}
+/* phone: words left-aligned under a gold hem */
+[data-theme="first-rice-001"] .inv[data-lcover=split] .k-art{border-bottom:8px solid #C9992C}
+[data-theme="first-rice-001"] .cover-content{align-items:flex-start;text-align:left}[data-theme="first-rice-001"] :is(.cover-names,.cover-msg){text-align:left;margin-left:0}
+[data-theme="first-rice-001"] .cover-heading{letter-spacing:.03em;text-transform:none;font-size:1.05rem}
+[data-theme="first-rice-001"] .cover-content :is(.cal-links,.cal-links *){text-align:left;justify-content:flex-start;margin-left:0}
+/* invitation: a half-open banana leaf */
+[data-theme="first-rice-001"] .invite-card{max-width:480px;padding:58px 34px 50px;border-radius:120px 26px 120px 26px;box-shadow:0 26px 40px -30px #0E3A25,inset 0 0 0 2px #C9992C;background:linear-gradient(90deg,transparent 0),repeating-linear-gradient(112deg,transparent 0 15px,rgba(203,231,160,.09) 15px 16px),linear-gradient(150deg,#247A46,#134428);--ink:#fff;--soft:#EAF4E2;--main:#FFE39A;--title:#fff;color:#fff}
+/* countdown on the dark temple wall, with small lamps along the shelf */
+[data-theme="first-rice-001"] .sec-countdown{max-width:none;--title:#FFE39A;--soft:#EAF4E2;--line:#5E7F69;--divider:none;--dh:0px;padding-block:60px 74px;background:radial-gradient(ellipse 5px 9px at 50% 8px,#FFE9A8 40%,rgba(255,166,43,.7) 70%,transparent) 0 calc(100% - 20px)/40px 22px repeat-x,linear-gradient(#C48A24,#C48A24) 0 calc(100% - 16px)/100% 4px no-repeat,#0E3A25}
+[data-theme="first-rice-001"] .sec-countdown .cd-grid{margin-left:auto;margin-right:auto}
+[data-theme="first-rice-001"] .sec-countdown .sec-head{max-width:560px;margin-inline:auto}
+[data-theme="first-rice-001"] .inv[data-lcount=strip] .sec-countdown .cd-grid{background:#FFFEF8;box-shadow:inset 0 5px #C9992C,inset 0 -5px #C9992C;padding:12px 0 10px;border-radius:0}
+[data-theme="first-rice-001"] .inv[data-lcount=strip] .sec-countdown .cd-cell{color:#134428}
+[data-theme="first-rice-001"] .info-item{border-radius:34px 8px 34px 8px}
+[data-theme="first-rice-001"] .rsvp-seal{border-radius:62px 14px 62px 14px}
+/* opening */
+body[data-theme="first-rice-001"] .env.sc{--sc-bg:#0A2A1A;--sc-ink:#F6F3E4;--sc-accent:#FFD36B;--sc-name:#FFE39A;--sc-say:8%;--sc-size:21cqw;--sc-weight:700;--sc-pill:#F6F3E4;--sc-pill-ink:#134428}
+[data-theme="first-rice-001"] .sc-prompt i{background:#C9992C}
+[data-theme="first-rice-001"] .sc-hi{font-size:2rem;line-height:1.25}
+.sc .vm,.sc .flames,.sc .sheen,.sc .hill,.sc .gr{opacity:0}.sc .dawn{opacity:.2}
+.sc .flames .flame{transform:scale(0);transform-origin:50% 100%}
+.sc.s-lamp :is(.flames,.sheen){opacity:1;transition:opacity .7s ease}.sc.s-lamp .flames .flame{transform:none;transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.sc.s-wall .vm{opacity:1;transition:opacity .5s ease}.sc.s-wall .v3{transition-delay:.12s}.sc.s-wall .v2{transition-delay:.26s}.sc.s-wall .v1{transition-delay:.4s}.sc.s-wall .v0{transition-delay:.54s}
+.sc.s-wall .dawn{opacity:1;transition:opacity 1.4s ease}
+.sc .hill{transform:scale(.3,.1);transform-origin:50% 90%}.sc.s-rice .hill{opacity:1;transform:none;transition:transform 1.5s .5s cubic-bezier(.2,.8,.3,1),opacity .3s .5s}
+.sc.s-rice .gr{animation:frX .85s var(--gd) linear both}.sc.s-rice .gy{animation:frY .85s var(--gd) linear both}
+@keyframes frX{0%{opacity:0;transform:none}8%,88%{opacity:1}100%{opacity:0;transform:translateX(var(--gx))}}
+@keyframes frY{0%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.5,1)}38%{transform:translateY(-58px) rotate(140deg);animation-timing-function:cubic-bezier(.5,0,.8,.4)}100%{transform:translateY(var(--gy)) rotate(420deg)}}
+[data-theme="first-rice-001"] .sec-cover .cal-links::before{text-align:left}

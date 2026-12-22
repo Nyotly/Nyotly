@@ -4,14 +4,14 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 
 | Category | Listings | Had a design before | New designs needed | Built | Live now | Still to do |
 |---|---|---|---|---|---|---|
-| wedding | 19 | 3 | 16 | 14 | 3 | 2 |
-| birthday | 17 | 4 | 13 | 2 | 4 | 11 |
+| wedding | 19 | 3 | 16 | 16 | 8 | 0 |
+| birthday | 17 | 4 | 13 | 9 | 4 | 4 |
 | puja | 36 | 5 | 31 | 31 | 36 | 0 |
 | festivals | 33 | 5 | 28 | 28 | 33 | 0 |
 | baby | 23 | 15 | 8 | 8 | 15 | 0 |
 | education | 40 | 0 | 40 | 40 | 35 | 0 |
-| housewarming | 15 | 4 | 11 | 0 | 4 | 11 |
-| corporate | 29 | 0 | 29 | 0 | 0 | 29 |
+| housewarming | 15 | 4 | 11 | 3 | 4 | 8 |
+| corporate | 29 | 0 | 29 | 5 | 0 | 24 |
 | parties | 24 | 2 | 22 | 0 | 2 | 22 |
 | entertainment | 22 | 0 | 22 | 0 | 0 | 22 |
 | achievements | 16 | 3 | 13 | 0 | 3 | 13 |
@@ -19,18 +19,18 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | seasonal | 19 | 3 | 16 | 0 | 3 | 16 |
 | religions-international | 17 | 0 | 17 | 0 | 0 | 17 |
 | personal | 13 | 0 | 13 | 0 | 0 | 13 |
-| **Total** | 338 | 44 | 294 | 123 | 138 | 171 |
+| **Total** | 338 | 44 | 294 | 140 | 143 | 154 |
 
 ## wedding
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
 | Marriage & Wedding | /occasions/wedding/wedding-celebration | heirloom-wedding-001 | Live |
-| Engagement Ceremony | /occasions/wedding/engagement | engagement-001 | Built, in checks |
-| Roka Ceremony | /occasions/wedding/roka | roka-001 | Built, in checks |
-| Sagai | /occasions/wedding/sagai | sagai-001 | Built, in checks |
-| Ring Ceremony | /occasions/wedding/ring-ceremony | ring-ceremony-001 | Built, in checks |
-| Wedding Functions | /occasions/wedding/wedding-functions | wedding-functions-001 | Built, in checks |
+| Engagement Ceremony | /occasions/wedding/engagement | engagement-001 | Live |
+| Roka Ceremony | /occasions/wedding/roka | roka-001 | Live |
+| Sagai | /occasions/wedding/sagai | sagai-001 | Live |
+| Ring Ceremony | /occasions/wedding/ring-ceremony | ring-ceremony-001 | Live |
+| Wedding Functions | /occasions/wedding/wedding-functions | wedding-functions-001 | Live |
 | Haldi Ceremony | /occasions/wedding/haldi | thapa-haldi-wedding-001 | Live |
 | Mehendi Ceremony | /occasions/wedding/mehendi | hatheli-wedding-001 | Live |
 | Sangeet Night | /occasions/wedding/sangeet | sangeet-001 | Built, in checks |
@@ -42,8 +42,8 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Anniversary | /occasions/wedding/wedding-anniversary | wedding-anniversary-001 | Built, in checks |
 | Silver Jubilee Anniversary | /occasions/wedding/silver-jubilee | silver-jubilee-001 | Built, in checks |
 | Golden Jubilee Anniversary | /occasions/wedding/golden-jubilee | golden-jubilee-001 | Built, in checks |
-| Vow Renewal | /occasions/wedding/vow-renewal | - | To do |
-| Couple Celebration | /occasions/wedding/couple-celebration | - | To do |
+| Vow Renewal | /occasions/wedding/vow-renewal | vow-renewal-001 | Built, in checks |
+| Couple Celebration | /occasions/wedding/couple-celebration | couple-celebration-001 | Built, in checks |
 
 ## birthday
 
@@ -53,18 +53,18 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | First Birthday | /occasions/birthday/first-birthday | first-birthday-001 | Built, in checks |
 | Kids Birthday | /occasions/birthday/kids-birthday | patang-birthday-001 | Live |
 | Teen Birthday | /occasions/birthday/teen-birthday | teen-birthday-001 | Built, in checks |
-| 18th Birthday | /occasions/birthday/18th-birthday | - | To do |
-| 21st Birthday | /occasions/birthday/21st-birthday | - | To do |
+| 18th Birthday | /occasions/birthday/18th-birthday | 18th-birthday-001 | Built, in checks |
+| 21st Birthday | /occasions/birthday/21st-birthday | 21st-birthday-001 | Built, in checks |
 | 25th Birthday | /occasions/birthday/25th-birthday | - | To do |
-| 30th Birthday | /occasions/birthday/30th-birthday | - | To do |
+| 30th Birthday | /occasions/birthday/30th-birthday | 30th-birthday-001 | Built, in checks |
 | 40th Birthday | /occasions/birthday/40th-birthday | safar-birthday-001 | Live |
-| 50th Birthday | /occasions/birthday/50th-birthday | - | To do |
-| 60th Birthday | /occasions/birthday/60th-birthday | - | To do |
+| 50th Birthday | /occasions/birthday/50th-birthday | 50th-birthday-001 | Built, in checks |
+| 60th Birthday | /occasions/birthday/60th-birthday | 60th-birthday-001 | Built, in checks |
 | Surprise Birthday Party | /occasions/birthday/surprise-birthday | - | To do |
 | Birthday Dinner | /occasions/birthday/birthday-dinner | - | To do |
 | Milestone Celebration | /occasions/birthday/milestone-birthday | tasveer-birthday-001 | Live |
-| Retirement Party | /occasions/birthday/retirement-party | - | To do |
-| Farewell Celebration | /occasions/birthday/farewell-party | - | To do |
+| Retirement Party | /occasions/birthday/retirement-party | retirement-party-001 | Built, in checks |
+| Farewell Celebration | /occasions/birthday/farewell-party | farewell-party-001 | Built, in checks |
 | Personal Achievement Celebration | /occasions/birthday/achievement-celebration | - | To do |
 
 ## puja
@@ -226,13 +226,13 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Housewarming | /occasions/housewarming/new-home-celebration | dehleez-housewarming-001 | Live |
 | Griha Pravesh | /occasions/housewarming/griha-pravesh | barkat-housewarming-001 | Live |
 | Vastu Shanti | /occasions/housewarming/vastu-shanti | green-threshold-housewarming-001 | Live |
-| Home Blessing | /occasions/housewarming/home-blessing | - | To do |
+| Home Blessing | /occasions/housewarming/home-blessing | home-blessing-001 | Built, in checks |
 | New Home Celebration | /occasions/housewarming/new-apartment-celebration | khidki-housewarming-001 | Live |
-| Office Inauguration | /occasions/housewarming/office-inauguration | - | To do |
+| Office Inauguration | /occasions/housewarming/office-inauguration | office-inauguration-001 | Built, in checks |
 | Shop Opening | /occasions/housewarming/shop-opening | - | To do |
 | Showroom Launch | /occasions/housewarming/showroom-launch | - | To do |
 | Restaurant Opening | /occasions/housewarming/restaurant-opening | - | To do |
-| Business Inauguration | /occasions/housewarming/business-inauguration | - | To do |
+| Business Inauguration | /occasions/housewarming/business-inauguration | business-inauguration-001 | Built, in checks |
 | Property Launch | /occasions/housewarming/property-launch | - | To do |
 | Real Estate Project Launch | /occasions/housewarming/real-estate-launch | - | To do |
 | Office Relocation | /occasions/housewarming/office-relocation | - | To do |
@@ -243,13 +243,13 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
-| Corporate Conference | /occasions/corporate/conference | - | To do |
-| Business Summit | /occasions/corporate/business-summit | - | To do |
-| Product Launch | /occasions/corporate/product-launch | - | To do |
+| Corporate Conference | /occasions/corporate/conference | conference-001 | Built, in checks |
+| Business Summit | /occasions/corporate/business-summit | business-summit-001 | Built, in checks |
+| Product Launch | /occasions/corporate/product-launch | product-launch-001 | Built, in checks |
 | Brand Launch | /occasions/corporate/brand-launch | - | To do |
 | Company Anniversary | /occasions/corporate/company-anniversary | - | To do |
-| Annual Day | /occasions/corporate/annual-function | - | To do |
-| Annual General Meeting | /occasions/corporate/annual-general-meeting | - | To do |
+| Annual Day | /occasions/corporate/annual-function | annual-function-001 | Built, in checks |
+| Annual General Meeting | /occasions/corporate/annual-general-meeting | annual-general-meeting-001 | Built, in checks |
 | Board Meeting | /occasions/corporate/board-meeting | - | To do |
 | Investor Meet | /occasions/corporate/investor-meet | - | To do |
 | Networking Event | /occasions/corporate/networking-event | - | To do |

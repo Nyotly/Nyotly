@@ -1,0 +1,33 @@
+@import url(/engine/kit.css);
+/* Dholak & Peacock: plum night, peacock panels, marquee-bulb gold; Rozha One like an old film-song poster. */
+[data-theme="sangeet-001"]{--bg:#4B0B3A;--card:#063F48;--ink:#FFF3E2;--soft:#F0D3E0;--main:#FFD166;--main-d:#FFD166;--on:#3D0A2E;--accent:#FF6FA8;--title:#FFE3A0;--name:#FFD166;--line:rgba(255,209,102,.34);--r:14px;
+  --display:"Rozha One",Georgia,serif;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/sangeet-001/assets/divider.svg);--dw:230px;--dh:44px;--art-h:54svh;--art-pos:50% 62%;--name-size:clamp(3rem,14.5vw,4.8rem)}
+[data-theme="sangeet-001"] .inv{background:radial-gradient(circle,rgba(245,163,203,.13) 1.6px,transparent 2px) 0 0/30px 30px,#4B0B3A}
+[data-theme="sangeet-001"] .cover-names .amp{color:#FF8FBC}
+/* a bulb-lit border, like the front of the stage */
+[data-theme="sangeet-001"] .invite-card{border-radius:22px;background:radial-gradient(circle,#FFEDB8 2.6px,rgba(255,178,74,.4) 3.4px,transparent 6px) 0 0/18px 18px,#0A545A;padding:15px;box-shadow:0 0 0 2px #C08A2A,0 26px 50px -24px #1d0316}
+[data-theme="sangeet-001"] .invite-in{background:#063F48;border-radius:12px;padding:32px 20px}
+[data-theme="sangeet-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;background:linear-gradient(#0A5A62,#063B44);box-shadow:inset 0 3px #C08A2A,inset 0 -3px #C08A2A;margin-top:26px;margin-bottom:26px}
+[data-theme="sangeet-001"] .cd-cell{background:#4B0B3A;color:#FFD166;box-shadow:0 0 0 2px #FFD166,0 0 22px rgba(255,209,102,.25)}
+[data-theme="sangeet-001"] .cd-cell span{color:#FFF3E2}
+[data-theme="sangeet-001"] .evs{--tone:#FFD166}
+[data-theme="sangeet-001"] .evs:nth-child(2) .evs-body::before{background:#FF9FC4}[data-theme="sangeet-001"] .evs:nth-child(3) .evs-body::before{background:#5FE0D2}
+[data-theme="sangeet-001"] .evs-dress{background:#4B0B3A}
+[data-theme="sangeet-001"] .rsvp-seal{box-shadow:0 0 0 6px #063B44,0 0 0 8px #FF6FA8}
+/* opening */
+body[data-theme="sangeet-001"] .env.sc{--sc-bg:#2A0420;--sc-accent:#FFD166;--sc-say:8.5%;--sc-size:12.6cqw}
+.sc .row,.sc .halo{opacity:0}
+.sc:has(.h0.on) .w0,.sc:has(.h1.on) .w1,.sc:has(.h2.on) .w2,.sc.s-go .row{opacity:1;transition:opacity .45s ease-out}
+.sc .beat{opacity:0}
+.sc .b0{animation:sgIdle 2.6s ease-out infinite}.sc .b1{animation:sgIdle 2.6s 1.3s ease-out infinite}
+.sc:has(.h0.on) .b0,.sc:has(.h1.on) .b1{animation:sgBeat .7s ease-out both}
+@keyframes sgIdle{0%{opacity:0;transform:scale(.6)}25%{opacity:.65}80%,100%{opacity:0;transform:scale(1.35)}}
+@keyframes sgBeat{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(2.6)}}
+.sc .h2.on .bells{animation:sgShake .6s ease-in-out}
+@keyframes sgShake{20%{transform:rotate(-7deg)}45%{transform:rotate(6deg)}70%{transform:rotate(-3deg)}}
+.sc .dup{opacity:0;transform:translate(60%,-34%) rotate(-38deg) scale(.5)}
+.sc.s-dup .dup{opacity:1;transform:none;transition:transform 1.25s cubic-bezier(.2,1.15,.35,1),opacity .35s ease}
+.sc.s-halo .halo{opacity:1;transition:opacity 1s ease}
+.sgSeq i{left:calc(var(--r)*100%);top:calc(28% + var(--q)*30%);width:2.1cqw;height:2.1cqw;border-radius:50%;background:radial-gradient(circle,#FFFBE8 20%,#FFD166 60%)}.sgSeq i:nth-child(3n){background:#FF8FBC}.sgSeq i:nth-child(4n){background:#5FE0D2}
+.sc.s-dup .sgSeq i{animation:sgFly calc(1.8s + var(--q)*1.6s) calc(var(--r)*1s) ease-out both}
+@keyframes sgFly{0%{opacity:0;transform:translateY(16cqh) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*46cqw),-26cqh) scale(1)}}

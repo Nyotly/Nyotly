@@ -1,0 +1,46 @@
+@import url(/engine/kit.css);
+/* Rip It Down: three riso inks (fluorescent pink, blue, yellow) and nothing else. Dela Gothic One is as heavy as a wall poster. */
+[data-theme="college-fest-001"]{--bg:#FFE600;--card:#FFFFFF;--ink:#1B1258;--soft:#332A78;--main:#2A1FC4;--main-d:#1B1292;--accent:#FF3D8B;--title:#1B1258;--name:#2A1FC4;--line:#2A1FC4;--r:0px;--rb:0px;--tw:400;--track:-.02em;--name-size:clamp(2.7rem,13.4vw,4.6rem);--name-size-wide:clamp(3.6rem,6.4vw,6.4rem);--art-h:54svh;--art-pos:50% 30%;
+  --display:"Dela Gothic One","Hanken Grotesk",sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;--divider:url(/engine/templates/college-fest-001/assets/divider.svg);--dw:230px;--dh:36px;
+  --pdots:radial-gradient(circle,#FF3D8B 30%,transparent 33%) 0 0/12px 12px;--bdots:radial-gradient(circle,#2A1FC4 26%,transparent 30%) 0 0/12px 12px}
+.inv[data-lcover=poster] :is(.k-art.k-art){-webkit-mask:none;mask:none}
+[data-theme="college-fest-001"] :is(.eyebrow,.cover-heading){text-transform:none;letter-spacing:0;font-size:1.05rem;font-weight:800;color:#1B1258}
+/* print a little out of register */
+[data-theme="college-fest-001"] .cover-names{line-height:.98;transform:rotate(-3deg);text-shadow:.055em .05em 0 #FF8DBB}
+[data-theme="college-fest-001"] .cover-sub{margin-top:12px}
+.inv[data-lhead=badge] .sec-title.sec-title{padding:.3em .6em .34em;transform:rotate(-1.6deg);box-shadow:7px 7px 0 #FF3D8B}
+/* a pasted bill: white sheet, torn bottom edge */
+[data-theme="college-fest-001"] .invite-card{box-shadow:none;padding-bottom:64px;transform:rotate(-.8deg);background:linear-gradient(#fff,#fff);-webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 18px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0) 0 100%/23px 18.5px repeat-x;mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 18px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0) 0 100%/23px 18.5px repeat-x}
+[data-theme="college-fest-001"] .invite-names{color:#2A1FC4;text-shadow:.055em .05em 0 #FF9CC4}
+[data-theme="college-fest-001"] .sec-countdown{max-width:none;background:linear-gradient(#FF8DBB 0 0);--ink:#1B1258}
+[data-theme="college-fest-001"] .sec-countdown{background:linear-gradient(transparent 62%,#FF8DBB 88%),radial-gradient(circle,#fff 26%,transparent 30%) 0 0/14px 14px,#FF8DBB}
+[data-theme="college-fest-001"] .sec-countdown .sec-title{box-shadow:7px 7px 0 #FFE600}
+.inv[data-lcount=big] .sec-countdown .cd-cell:first-child b{color:#1B1258;text-shadow:.045em .04em 0 #FFE600}
+.inv[data-lcount=big] .sec-countdown .cd-cell:first-child{background:#FF8DBB}.inv[data-lcount=big] .sec-countdown .cd-cell{background:#FF8DBB}
+[data-theme="college-fest-001"] .sec-countdown::before{display:none!important}
+/* tickets in turn: blue, dark pink, black-violet */
+[data-theme="college-fest-001"] .evs{--tk:#2A1FC4;border-radius:0!important}
+[data-theme="college-fest-001"] .evs:nth-child(2){--tk:#C4005A}[data-theme="college-fest-001"] .evs:nth-child(3){--tk:#1B1258}[data-theme="college-fest-001"] .evs:nth-child(4){--tk:#6A0F8E}
+.inv[data-lcards=ticket] .evs-body.evs-body::before{background:var(--tk)}
+[data-theme="college-fest-001"] .evs-name{font-size:clamp(1.22rem,5.2vw,1.5rem);color:var(--tk)}
+[data-theme="college-fest-001"] .evs-dress{background:#FFE600}
+[data-theme="college-fest-001"] .info-item{--note:#fff;border-radius:0}[data-theme="college-fest-001"] .info-item:nth-child(2){--note:#FFC2DA}[data-theme="college-fest-001"] .info-item:nth-child(3){--note:#D6D2FF}
+[data-theme="college-fest-001"] .info-ico{border-radius:0;transform:rotate(-6deg)}
+[data-theme="college-fest-001"] .sec-rsvp{max-width:none;background:#2A1FC4}
+[data-theme="college-fest-001"] .sec-rsvp::before{display:none!important}[data-theme="college-fest-001"] .sec-rsvp :is(.eyebrow,.rsvp-note,.rsvp-deadline,.rsvp-hint){color:#fff}
+[data-theme="college-fest-001"] .sec-rsvp .sec-title{background:#FFE600;color:#1B1258}
+[data-theme="college-fest-001"] .rsvp-seal{background:#FFE600;color:#1B1258;box-shadow:none;width:140px;height:140px;border-radius:0;clip-path:polygon(50% 0,60% 14%,75% 7%,78% 23%,94% 25%,87% 40%,100% 50%,87% 60%,94% 75%,78% 77%,75% 93%,60% 86%,50% 100%,40% 86%,25% 93%,22% 77%,6% 75%,13% 60%,0 50%,13% 40%,6% 25%,22% 23%,25% 7%,40% 14%)}
+/* opening */
+body[data-theme="college-fest-001"] .env.sc{--sc-bg:#0F0A33;--sc-ink:#fff;--sc-say-ink:#1B1258;--sc-accent:#FFE600;--sc-name:#2A1FC4;--sc-say:7.6%;--sc-size:12.4cqw;--sc-weight:400;--sc-pill:#1B1258;--sc-pill-ink:#fff}
+body[data-theme="college-fest-001"] .sc-plaque{padding:7px 14px;background:#1B1258;transform:rotate(-2deg)}
+.sc .sc-pic svg .cf-low{transform-origin:12% 100%;transform:translateY(calc(var(--p)*230px)) rotate(calc(var(--p)*-9deg))}
+.sc .sc-pic svg .cf-curl{transform-origin:100% 0}.sc:not(.is-down) .cf-curl{animation:cfFlap 3.2s ease-in-out infinite}@keyframes cfFlap{50%{transform:rotate(-9deg) scale(1.12)}}
+.sc.s-rip .sc-pic svg .cf-low{transform:translate(-90px,980px) rotate(-34deg);transition:transform .8s cubic-bezier(.5,0,.9,.6)}
+.sc.s-rip .sc-pic svg .cf-top{transform:translate(120px,1000px) rotate(48deg);transition:transform 1s .16s cubic-bezier(.5,0,.9,.6)}
+.sc .cf-in{transform:scale(.86)}.sc.s-show .cf-in{transform:none;transition:transform .7s cubic-bezier(.3,1.7,.5,1)}.sc .sc-pic svg .i2{transform-origin:50% 100%}
+.sc.s-rip .cf-bits i{animation:cfFall calc(1.6s + var(--r)*1.6s) calc(var(--q)*.5s) ease-in both}
+.cf-bits i{left:calc(var(--r)*100%);top:22%;width:4cqw;height:3cqw;background:#FF3D8B;clip-path:polygon(0 12%,60% 0,100% 40%,78% 100%,16% 82%)}.cf-bits i:nth-child(3n){background:#fff}
+@keyframes cfFall{0%{opacity:0;transform:none}8%{opacity:1}100%{opacity:1;transform:translate(calc((var(--q) - .5)*50cqw),90cqh) rotate(calc(var(--r)*900deg))}}
+@media (min-aspect-ratio:53/100){body[data-theme="college-fest-001"] .env.sc{--sc-say:7%;--sc-size:11cqw}}
+[data-theme="college-fest-001"] .cover-date{font-size:clamp(1.02rem,4.5vw,1.4rem)}
+@media (min-aspect-ratio:53/100){body[data-theme="college-fest-001"] .sc .sc-pic svg{height:auto;aspect-ratio:400/820}} /* short screens and laptops: keep the top of the picture, so the line below the name stays clear */

@@ -1,0 +1,27 @@
+@import url(/engine/kit.css);
+/* Lal Alpona: alta red, shola white and silver, nothing else; Atma was drawn for Bengali and is soft and childlike in English too. */
+[data-theme="annaprashan-001"]{--bg:#FBFAF8;--card:#FFFFFF;--ink:#2A1416;--soft:#5A4A4D;--main:#B5121B;--main-d:#7E0A12;--accent:#A9B0BB;--title:#A80F18;--line:#CDD2DA;--r:14px;--tw:600;
+  --display:"Atma","Hind Siliguri",sans-serif;--body:"Hind Siliguri",system-ui,sans-serif;--divider:url(/engine/templates/annaprashan-001/assets/divider.svg);--dw:250px;--dh:44px;--name-size:clamp(4rem,20vw,6.4rem)}
+[data-theme="annaprashan-001"] :lang(bn){font-family:"Atma","Hind Siliguri",sans-serif;font-weight:600}
+[data-theme="annaprashan-001"] .invite-blessing{font-size:1.6rem}
+/* white words on the red floor */
+[data-theme="annaprashan-001"] .sec-cover{background:#A80F18;color:#fff;--soft:#FFE9E4;--main:#FFFFFF;--title:#FFFFFF;--ink:#FFFFFF}
+[data-theme="annaprashan-001"] .inv[data-lcover=frame] .cover-inner{padding:23svh clamp(52px,15vw,96px) 20svh}
+[data-theme="annaprashan-001"] .cover-msg{max-width:24ch}
+/* invitation: a lal-paar cotton saree fold */
+[data-theme="annaprashan-001"] .invite-card{border-radius:0;box-shadow:0 26px 44px -34px #2A1416,inset 0 0 0 1px #E3E5EA;background:linear-gradient(90deg,#B5121B 0 14px,transparent 14px 19px,#B5121B 19px 21px,transparent 21px calc(100% - 21px),#B5121B calc(100% - 21px) calc(100% - 19px),transparent calc(100% - 19px) calc(100% - 14px),#B5121B calc(100% - 14px)),#fff;padding-left:46px;padding-right:46px}
+/* countdown on the polished red floor, alpona scallops above and below */
+[data-theme="annaprashan-001"] .sec-countdown{max-width:none;--title:#fff;--main:#fff;--ink:#fff;--line:rgba(255,255,255,.5);--divider:none;--dh:0px;padding-block:64px;background:radial-gradient(circle at 50% 0,#FBFAF8 9px,transparent 9.6px) 0 0/22px 14px repeat-x,radial-gradient(circle at 50% 100%,#FBFAF8 9px,transparent 9.6px) 0 100%/22px 14px repeat-x,radial-gradient(circle,#fff 1.6px,transparent 2px) 0 20px/22px 6px repeat-x,radial-gradient(circle,#fff 1.6px,transparent 2px) 0 calc(100% - 20px)/22px 6px repeat-x,#B0121A}
+[data-theme="annaprashan-001"] .inv[data-lcards=list] .evs-list{border-top:6px double #B5121B}
+[data-theme="annaprashan-001"] .info-ico{background:linear-gradient(140deg,#EEF1F5,#C6CCD5 60%,#A9B0BB);color:#7E0A12}
+[data-theme="annaprashan-001"] .rsvp-seal{box-shadow:0 0 0 5px var(--bg),0 0 0 8px #B5121B,0 0 0 13px var(--bg),0 0 0 15px #A9B0BB}
+/* opening */
+body[data-theme="annaprashan-001"] .env.sc{--sc-bg:#7E0A12;--sc-ink:#2A1416;--sc-accent:#E8343C;--sc-hi:#A80F18;--sc-name:#A80F18;--sc-say:8.5%;--sc-size:19cqw;--sc-weight:600;--sc-pill:#FFFDF8;--sc-pill-ink:#7E0A12}
+[data-theme="annaprashan-001"] .sc-hi{font-size:2.2rem;line-height:1.15}
+.sc .bloom,.sc .grand{opacity:0;transform:scale(.1)}
+.sc .it{transition:transform .7s cubic-bezier(.3,1.7,.5,1)}.sc .it.on{transform:translateY(-9px) scale(1.06)}
+.sc-pic:has(.t0.on) .w0,.sc-pic:has(.t1.on) .w1,.sc-pic:has(.t2.on) .w2,.sc-pic:has(.t3.on) .w3,.sc.s-grand .grand{opacity:1;transform:none;transition:transform 1.1s cubic-bezier(.2,.9,.3,1),opacity .4s ease}
+.sc .shine{opacity:0}.sc.s-grand .shine{opacity:1;transition:opacity 1.2s ease}
+.sc .topor{transform-origin:50% 90%}.sc:not(.s-begun) .topor{animation:apNod 5.5s ease-in-out infinite}@keyframes apNod{50%{transform:rotate(3deg)}}
+.sc.s-spoon .spoon{transform:translate(-16px,-44px) rotate(-12deg);transition:transform 1.3s cubic-bezier(.3,1.2,.4,1)}
+[data-theme="annaprashan-001"] .sc-ctrl{background:#8E0B14;color:#fff}

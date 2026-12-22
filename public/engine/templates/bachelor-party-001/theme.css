@@ -1,0 +1,42 @@
+@import url(/engine/kit.css);
+/* Desert Highway: sand, tangerine and deep teal; Shrikhand like a hand-painted highway board. */
+[data-theme="bachelor-party-001"]{--bg:#FFEFD8;--card:#FFF9EE;--ink:#2A1622;--soft:#5F4148;--main:#0B5560;--main-d:#07303E;--accent:#FF8A3D;--title:#A83A1A;--name:#A83A1A;--line:rgba(42,22,34,.2);--r:14px;--rb:10px;--track:0;
+  --display:"Shrikhand","Rubik",Georgia,serif;--body:"Barlow",system-ui,sans-serif;--divider:url(/engine/templates/bachelor-party-001/assets/divider.svg);--dw:240px;--dh:36px;--art-h:50svh;--art-pos:62% 100%;--name-size:clamp(4rem,20vw,6.4rem);--name-size-wide:clamp(5rem,9vw,9rem)}
+[data-theme="bachelor-party-001"] .inv{font-size:1.08rem;line-height:1.55}
+[data-theme="bachelor-party-001"] .cover-names{line-height:.95;transform:rotate(-4deg);margin:8px 0 12px;text-shadow:2px 2px #FFC46B,4px 4px #FF8A3D}
+[data-theme="bachelor-party-001"] .sec:not(.sec-cover)::before{max-width:none}
+/* invitation: a painted highway milestone */
+[data-theme="bachelor-party-001"] .invite-card{border-radius:180px 180px 10px 10px;padding-top:92px;background:linear-gradient(#FFC46B 0 66px,#2A1622 66px 70px,#FFF9EE 70px);box-shadow:0 0 0 3px #2A1622,8px 10px 0 3px rgba(42,22,34,.18)}
+/* sunset band behind the countdown: an odometer */
+[data-theme="bachelor-party-001"] .sec-countdown{max-width:none;background:linear-gradient(#07303E,#0F5C68 45%,#9A3F55 88%,#C4553A);--divider:none;padding-block:44px 64px}
+[data-theme="bachelor-party-001"] .sec-countdown::before{display:none!important}
+[data-theme="bachelor-party-001"] .sec-countdown .sec-title{color:#FFE3B0;text-align:center}[data-theme="bachelor-party-001"] .sec-countdown .sec-head{border:0;padding:0}
+[data-theme="bachelor-party-001"] .cd-grid{background:#1C1016!important;box-shadow:0 0 0 3px #F6E3C6,0 0 0 6px #1C1016;max-width:480px;margin-inline:auto}
+[data-theme="bachelor-party-001"] .cd-cell+.cd-cell{border-left:2px solid #4A3440}[data-theme="bachelor-party-001"] .cd-cell b{color:#FFC46B}
+/* the programme runs along a real road */
+[data-theme="bachelor-party-001"] .evs-list>.evs::before{left:3px!important;top:0!important;bottom:0!important;width:26px;border:0!important;background:repeating-linear-gradient(#FFF1CF 0 12px,transparent 12px 24px) 50% 0/3px 100% no-repeat,#33222E;display:block!important}
+[data-theme="bachelor-party-001"] .evs-list>.evs:first-child::before{border-radius:13px 13px 0 0}[data-theme="bachelor-party-001"] .evs-list>.evs:last-child::before{border-radius:0 0 13px 13px}
+[data-theme="bachelor-party-001"] .evs-list>.evs::after{box-shadow:0 0 0 3px #FFF1CF;background:radial-gradient(circle,#fff 24%,#FF6A2E 28%)}
+[data-theme="bachelor-party-001"] .evs-dress{background:#FFDDAE}
+[data-theme="bachelor-party-001"] .info-ico{background:#FF8A3D;color:#2A1622}
+[data-theme="bachelor-party-001"] .sec-rsvp{max-width:none;background:#FFDDAE}
+[data-theme="bachelor-party-001"] .sec-rsvp>*{max-width:600px;margin-inline:auto}
+/* reply: the car's own steering wheel boss */
+[data-theme="bachelor-party-001"] .rsvp-seal{box-shadow:0 0 0 5px #F6E3C6,0 0 0 8px #2A1622,0 0 0 18px #F6E3C6,0 0 0 20px #2A1622;margin-block:22px 30px;transform:none}
+[data-theme="bachelor-party-001"] :is(.sec-closing,.closing-title,.closing-msg){text-align:center}
+/* opening */
+body[data-theme="bachelor-party-001"] .env.sc{--sc-bg:#140A12;--sc-ink:#FFF6E6;--sc-accent:#FFC46B;--sc-name:#FFD58A;--sc-say:9.5%;--sc-size:19cqw}
+[data-theme="bachelor-party-001"] .sc-name{transform:rotate(-4deg);text-shadow:.6cqw .6cqw #C4421F;margin:1cqw 0 2cqw}
+.sc .knob{transform:translateY(calc(var(--p)*96px))}
+.sc .stick{transform-origin:50% 100%;transform:scaleY(calc(1 - var(--p)*.73))}
+.sc:not(.s-begun) .knob{animation:bpNudge 3.4s ease-in-out infinite}@keyframes bpNudge{0%,70%,100%{transform:none}84%{transform:translateY(7px)}}
+.sc .dash{transform-origin:200px 408px;transform:scale(calc(1 + var(--p)*.6))}
+.sc.s-drive .dash{animation:bpRoad .42s linear infinite}@keyframes bpRoad{from{transform:scale(1)}to{transform:scale(1.6)}}
+.sc :is(.night,.beam,.neon,.gl,.dial){opacity:0}
+.sc .sign{transform-origin:12% 100%;transform:scale(.6)}
+.sc.s-drive .sign{transform:none;transition:transform 2.6s cubic-bezier(.3,.1,.3,1)}
+.sc .ndl{transform:rotate(calc(var(--p)*40deg))}.sc.s-drive .ndl{transform:rotate(190deg);transition:transform 1.8s cubic-bezier(.2,.9,.3,1)}
+.sc.s-dusk .night{opacity:1;transition:opacity 1.7s ease}.sc.s-dusk .sun{transform:translateY(46px);transition:transform 2.6s ease-out}
+.sc.s-dusk :is(.beam,.gl,.dial){opacity:1;transition:opacity .8s ease .5s}
+.sc.s-neon .neon{opacity:1;animation:bpFlick .9s linear}
+@keyframes bpFlick{0%{opacity:0}8%{opacity:1}14%{opacity:.1}30%{opacity:.1}36%{opacity:.9}44%{opacity:.3}60%,100%{opacity:1}}
