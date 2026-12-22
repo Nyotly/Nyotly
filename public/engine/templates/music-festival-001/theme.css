@@ -1,0 +1,46 @@
+@import url(/engine/kit.css);
+/* Orange Orchard: flat screen-print colour, orange, pink and leaf green with plum ink; Bagel Fat One is round and ripe. */
+[data-theme="music-festival-001"]{--bg:#FFE1D2;--card:#FFF7EA;--ink:#4A0D33;--soft:#6B2147;--main:#B01C5C;--main-d:#4A0D33;--on:#FFF7EA;--accent:#FF7A1F;--title:#4A0D33;--name:#4A0D33;--r:24px;--track:-.015em;--name-size:clamp(4rem,20vw,6rem);--name-size-wide:clamp(5rem,9.4vw,9.5rem);--art-pos:50% 100%;--cover-at:9svh;
+  --display:"Bagel Fat One",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;--divider:url(/engine/templates/music-festival-001/assets/divider.svg);--dw:230px;--dh:44px}
+[data-theme="music-festival-001"] .cover-names{line-height:.84}
+[data-theme="music-festival-001"] :is(.eyebrow,.cover-heading){text-transform:none;letter-spacing:0;font-size:1.06rem;font-weight:700}
+[data-theme="music-festival-001"] .sec-cover{--main:#4A0D33;--soft:#4A0D33}
+[data-theme="music-festival-001"] .cover-msg{max-width:27ch;font-weight:600}
+[data-theme="music-festival-001"] :is(.sec-title,.closing-title){font-size:clamp(2.4rem,11vw,3.7rem);line-height:.96}
+[data-theme="music-festival-001"] .invite-card{border-radius:36px;box-shadow:0 0 0 7px #FF7A1F}
+[data-theme="music-festival-001"] .invite-names{font-size:clamp(2.8rem,13vw,4rem);line-height:.9;color:#B01C5C}
+/* countdown: four orange slices on the orchard green */
+[data-theme="music-festival-001"] .sec-countdown{max-width:none;background:#0D4A38;--title:#FFF0D2}
+[data-theme="music-festival-001"] .sec-countdown>*{max-width:560px;margin-left:auto;margin-right:auto}
+[data-theme="music-festival-001"] .sec-countdown::before{display:none!important}
+.inv[data-lcount=round] .cd-cell.cd-cell{color:#4A0D33;box-shadow:none;background:radial-gradient(circle closest-side,#FFF0D2 0 62%,#0000 62.5% 83%,#FFF0D2 83.5% 90%,#FF7A1F 90.5% 99%,#0000 100%),repeating-conic-gradient(from 3deg,#FFB03A 0 30deg,#FFF0D2 30deg 36deg)}
+.inv[data-lcount=round] .cd-cell.cd-cell b{color:#4A0D33;font-size:clamp(1.25rem,5.6vw,2rem);line-height:1}.inv[data-lcount=round] .cd-cell.cd-cell span{font-size:.66rem}
+.inv[data-lcount=round] .cd-grid.cd-grid{gap:6px}
+/* one colour a day */
+[data-theme="music-festival-001"] .evs{box-shadow:none;border-radius:24px}
+[data-theme="music-festival-001"] .evs:nth-child(1){background:#FFC24A}[data-theme="music-festival-001"] .evs:nth-child(2){background:#FF8FB4}[data-theme="music-festival-001"] .evs:nth-child(3){background:#9FD9A6}
+[data-theme="music-festival-001"] .evs{--main:#4A0D33;--soft:#4A0D33}
+.inv[data-lcards=tag] .evs .evs-time.evs-time{color:#FFF7EA}
+[data-theme="music-festival-001"] .evs-dress{background:#4A0D33;color:#FFF7EA}
+[data-theme="music-festival-001"] .evs-name{font-size:clamp(1.8rem,8vw,2.4rem);line-height:1}
+[data-theme="music-festival-001"] .info-ico{background:#1F7A4D}
+.inv[data-linfo=chips] .info-item.info-item{border-radius:32px;box-shadow:none}
+[data-theme="music-festival-001"] .sec-rsvp{max-width:none;background:repeating-conic-gradient(from 0deg at 50% 100%,#FF9A4A 0 7deg,#FFA95C 7deg 14deg);--soft:#4A0D33;--main:#4A0D33}
+[data-theme="music-festival-001"] .sec-rsvp>*{max-width:560px;margin-left:auto;margin-right:auto}
+[data-theme="music-festival-001"] :is(.rsvp-form,.rsvp-thanks){--soft:#6B2147;--main:#B01C5C}
+[data-theme="music-festival-001"] .rsvp-seal{width:158px;height:158px;color:#4A0D33;background:radial-gradient(circle closest-side,#FFF0D2 0 44%,#0000 44.5% 82%,#FFF0D2 82.5% 90%,#FF6A10 90.5%),repeating-conic-gradient(from 3deg,#FFB03A 0 30deg,#FFF0D2 30deg 36deg);box-shadow:none}
+[data-theme="music-festival-001"] .rsvp-seal span{font-size:1.15rem}
+/* opening */
+body[data-theme="music-festival-001"] .env.sc{--sc-bg:#C2356F;--sc-ink:#4A0D33;--sc-accent:#FF7A1F;--sc-name:#4A0D33;--sc-say:7%;--sc-size:18.5cqw;--sc-pill:#4A0D33;--sc-pill-ink:#FFF7EA}
+body[data-theme="music-festival-001"] .sc-name{line-height:.86}
+@media (min-aspect-ratio:3/4){body[data-theme="music-festival-001"] .env.sc>.sc-plaque{color:#FFF7EA;top:18px}}
+.sc .mf-on,.sc .mf-bm{opacity:0}.sc .mf-w:has(.mf-s.on) .mf-bm{opacity:1;transition:opacity .7s ease}.sc .mf-s.on .mf-on{opacity:1;transition:opacity .45s ease}
+.sc .mf-s{transform-origin:50% 100%}.sc .mf-s.on{animation:mfPop .6s cubic-bezier(.3,1.4,.5,1)}@keyframes mfPop{0%{transform:none}40%{transform:scale(1.09)}100%{transform:none}}
+.sc:not(.s-begun) .s1{animation:mfAsk 3.8s ease-in-out infinite}@keyframes mfAsk{0%,66%,100%{transform:none}80%{transform:scale(1.05)}}
+.sc .mf-wl{opacity:0}.sc.s-wheel .mf-wl{opacity:1;transition:opacity .6s ease}.sc.s-wheel .mf-wheel{animation:mfTurn 14s linear infinite}@keyframes mfTurn{to{transform:rotate(360deg)}}
+.sc.s-sun .mf-sun{transform:rotate(36deg);transition:transform 4s cubic-bezier(.2,.6,.3,1)}
+/* the words keep to the sky: the land always has its own room below them */
+@media (max-width:899px),(max-aspect-ratio:1/1){.inv[data-lcover=full] .sec-cover .cover-inner.cover-inner{padding-top:8svh;padding-bottom:300px}[data-theme="music-festival-001"] .cover-content{gap:4px}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="music-festival-001"] .inv:not(.inv-story) .sec-cover.sec-cover{justify-content:flex-start}body[data-theme="music-festival-001"] .inv:not(.inv-story) .sec-cover .cover-inner{padding-top:9svh}}
+/* long names: shrink a little more, so a long single word is not broken in the middle */
+.env.sc:has(.mf-s) .sc-name{font-size:calc(var(--sc-size)*min(1,var(--k,1)*var(--k,1)*1.08))!important}

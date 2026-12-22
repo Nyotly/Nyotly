@@ -2123,6 +2123,8 @@ section[hidden]{display:none!important}
 @media (max-width:860px){
   .bnav{transition:--bx .65s cubic-bezier(.3,.7,.3,1)}
   .bnav::after{-webkit-mask:radial-gradient(circle 31px at var(--bx) -6px,transparent 30px,#000 31px);mask:radial-gradient(circle 31px at var(--bx) -6px,transparent 30px,#000 31px)}}
+/* No tab is current (occasion pages, for example): no coin, so no notch either */
+@media (max-width:860px){.bnav:not(.has-coin)::after{-webkit-mask:none;mask:none}}
 /* Bottom menu: full width, edge to edge */
 @media (max-width:860px){
   .bnav{left:0!important;right:0!important;bottom:0!important;padding:6px 4px calc(6px + env(safe-area-inset-bottom))!important;border-radius:22px 22px 0 0}

@@ -1,0 +1,42 @@
+@import url(/engine/kit.css);
+/* Six Beams: arena black, ultraviolet and hot red; very tall condensed capitals like a tour poster, six lines everywhere. */
+[data-theme="music-concert-001"]{--bg:#09060F;--card:#171028;--ink:#F6F2FF;--soft:#C3B8DA;--main:#FF5F69;--main-d:#FF5F69;--on:#14040A;--accent:#9A6BFF;--title:#F6F2FF;--name:#F6F2FF;--line:#3D2F5E;--r:0px;--rb:0px;--tw:900;--track:-.005em;--name-size:clamp(5.2rem,27vw,8.6rem);--name-size-wide:clamp(6rem,11.5vw,11rem);--art-h:50svh;--art-pos:50% 60%;
+  --display:"Saira Extra Condensed",Impact,sans-serif;--body:"Saira Semi Condensed",system-ui,sans-serif;--divider:url(/engine/templates/music-concert-001/assets/divider.svg);--dw:260px;--dh:36px;--seal:0;
+  --beams:repeating-linear-gradient(90deg,#FF2B3D 0 2px,transparent 2px 6px,#7A3CFF 6px 8px,transparent 8px 12px)}
+[data-theme="music-concert-001"] :is(.cover-names,.sec-title,.closing-title,.invite-names,.evs-name,.vn-card h3){text-transform:uppercase}
+[data-theme="music-concert-001"] .cover-names{line-height:.82;margin:6px 0}
+[data-theme="music-concert-001"] :is(.eyebrow,.cover-heading){letter-spacing:.03em;text-transform:none;font-size:1.05rem}
+[data-theme="music-concert-001"] .cover-date{font-size:clamp(1.7rem,7.4vw,2.3rem);text-transform:uppercase;color:#FF5F69}
+[data-theme="music-concert-001"] :is(.sec-title,.closing-title){font-size:clamp(3.4rem,16vw,5.4rem);line-height:.86}
+.inv[data-lhead=left] .sec-head.sec-head{border:0;padding:0}
+[data-theme="music-concert-001"] .invite-card{max-width:560px;border-left:6px solid #FF2B3D;box-shadow:none;background:linear-gradient(100deg,#251447,#120C20)}
+[data-theme="music-concert-001"] .invite-in>*{text-align:left;margin-left:0;margin-right:auto}
+[data-theme="music-concert-001"] .invite-names{font-size:clamp(3.4rem,16vw,5rem);line-height:.86;color:#FF5F69}
+[data-theme="music-concert-001"] .sec-countdown{max-width:none;background:radial-gradient(80% 90% at 80% 100%,rgba(255,43,61,.5),transparent 70%),linear-gradient(160deg,#2A1160,#4A1DA8)}
+[data-theme="music-concert-001"] .sec-countdown>*{max-width:560px;margin-left:auto;margin-right:auto}
+.inv[data-lcount=big] .cd-grid.cd-grid{margin-left:auto;margin-right:auto}
+.inv[data-lcount=big] .cd-cell.cd-cell b,.inv[data-lcount=big] .cd-cell.cd-cell:first-child b{color:#fff}
+.inv[data-lcount=big] .cd-cell.cd-cell:first-child b{font-size:clamp(9rem,46vw,14rem);line-height:.78}.inv[data-lcount=big] .cd-cell.cd-cell:not(:first-child) b{font-size:clamp(3rem,13vw,4rem);line-height:1}
+/* running order: the last act is the headline */
+.inv[data-lcards=list] .evs-list.evs-list{border-top:4px solid #FF2B3D}
+[data-theme="music-concert-001"] .evs-name{font-size:clamp(2.2rem,10vw,3rem);line-height:.92}
+[data-theme="music-concert-001"] .evs:last-child .evs-name{font-size:clamp(3.4rem,16vw,5rem);line-height:.84;color:#FF5F69}
+[data-theme="music-concert-001"] .evs-dress{background:#2A1160;color:#F6F2FF}
+[data-theme="music-concert-001"] .info-ico{border-radius:0;background:#4A1DA8;color:#fff}
+[data-theme="music-concert-001"] .info-item b{font-size:1.15rem}
+[data-theme="music-concert-001"] .sec-rsvp{max-width:none;background:#E01930;--ink:#fff;--soft:#fff;--main:#fff;--on:#B00F24;--title:#fff;--line:#fff}
+[data-theme="music-concert-001"] .sec-rsvp>*{max-width:560px;margin-left:auto;margin-right:auto}
+[data-theme="music-concert-001"] .sec-rsvp::before{background:repeating-linear-gradient(#fff 0 2px,transparent 2px 7px) 0 0/100% 37px no-repeat!important}
+[data-theme="music-concert-001"] :is(.rsvp-form,.rsvp-thanks){--ink:#F6F2FF;--soft:#C3B8DA;--main:#FF5F69;--on:#14040A;--title:#F6F2FF}
+[data-theme="music-concert-001"] .rsvp-seal{width:210px;height:92px;background:#09060F;color:#fff;box-shadow:8px 8px 0 #7A0A1C}[data-theme="music-concert-001"] .rsvp-seal span{font-size:2.3rem;color:#fff}
+[data-theme="music-concert-001"] .closing-sig{font-size:2rem;text-transform:uppercase}
+/* opening */
+body[data-theme="music-concert-001"] .env.sc{--sc-bg:#09060F;--sc-ink:#F6F2FF;--sc-accent:#FF2B3D;--sc-name:#fff;--sc-say:7.6%;--sc-size:23cqw;--sc-weight:900;--sc-pill:#F6F2FF;--sc-pill-ink:#14040A}
+body[data-theme="music-concert-001"] .sc-name{text-transform:uppercase;line-height:.84}
+.sc .mc-pick{transform:translateX(calc(var(--p)*238px))}
+.sc:not(.s-begun,.is-down) .mc-nudge{animation:mcNudge 3.6s ease-in-out infinite}@keyframes mcNudge{0%,62%,100%{transform:none}78%{transform:translateX(16px) rotate(-7deg)}}
+.sc .mc-beam,.sc .mc-hot{opacity:calc((var(--p) - .2 - var(--i)*.085)*12)}
+.sc .mc-tiers,.sc .mc-crowd{opacity:.16}.sc.s-arena :is(.mc-tiers,.mc-crowd){opacity:1;transition:opacity .9s ease}
+.sc.s-arena .mc-neck{opacity:0;transition:opacity .8s ease}
+.sc.s-go .mc-pick{opacity:0;transform:translate(330px,-60px) rotate(40deg);transition:transform .6s ease-in,opacity .5s .1s linear}
+.sc.s-ring .mc-beam{animation:mcRing .9s calc(var(--i)*.04s) ease-out 1}@keyframes mcRing{0%{transform:translateX(0)}15%{transform:translateX(5px)}35%{transform:translateX(-4px)}60%{transform:translateX(2px)}100%{transform:none}}

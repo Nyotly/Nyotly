@@ -12,14 +12,14 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | education | 40 | 0 | 40 | 40 | 40 | 0 |
 | housewarming | 15 | 4 | 11 | 11 | 15 | 0 |
 | corporate | 29 | 0 | 29 | 29 | 29 | 0 |
-| parties | 24 | 2 | 22 | 21 | 7 | 1 |
-| entertainment | 22 | 0 | 22 | 5 | 0 | 17 |
+| parties | 24 | 2 | 22 | 22 | 24 | 0 |
+| entertainment | 22 | 0 | 22 | 10 | 0 | 12 |
 | achievements | 16 | 3 | 13 | 0 | 3 | 13 |
 | community | 15 | 0 | 15 | 0 | 0 | 15 |
-| seasonal | 19 | 3 | 16 | 0 | 3 | 16 |
-| religions-international | 17 | 0 | 17 | 0 | 0 | 17 |
-| personal | 13 | 0 | 13 | 0 | 0 | 13 |
-| **Total** | 338 | 44 | 294 | 202 | 225 | 92 |
+| seasonal | 19 | 3 | 16 | 3 | 3 | 13 |
+| religions-international | 17 | 0 | 17 | 8 | 0 | 9 |
+| personal | 13 | 0 | 13 | 4 | 0 | 9 |
+| **Total** | 338 | 44 | 294 | 223 | 242 | 71 |
 
 ## wedding
 
@@ -283,24 +283,24 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | House Party | /occasions/parties/house-party | pehli-chaabi-housewarming-001 | Live |
 | Pool Party | /occasions/parties/pool-party | pool-party-001 | Live |
 | Garden Party | /occasions/parties/garden-party | garden-party-001 | Live |
-| Rooftop Party | /occasions/parties/rooftop-party | rooftop-party-001 | Built, in checks |
-| Theme Party | /occasions/parties/theme-party | theme-party-001 | Built, in checks |
-| Costume Party | /occasions/parties/costume-party | costume-party-001 | Built, in checks |
-| Pyjama Party | /occasions/parties/pyjama-party | pyjama-party-001 | Built, in checks |
-| Teddy Bear Party | /occasions/parties/teddy-bear-party | teddy-bear-party-001 | Built, in checks |
-| Surprise Party | /occasions/parties/surprise-party | surprise-party-001 | Built, in checks |
-| Friends Reunion | /occasions/parties/friends-reunion | friends-reunion-001 | Built, in checks |
-| School Reunion | /occasions/parties/school-reunion | school-reunion-001 | Built, in checks |
-| College Reunion | /occasions/parties/college-reunion | college-reunion-001 | Built, in checks |
+| Rooftop Party | /occasions/parties/rooftop-party | rooftop-party-001 | Live |
+| Theme Party | /occasions/parties/theme-party | theme-party-001 | Live |
+| Costume Party | /occasions/parties/costume-party | costume-party-001 | Live |
+| Pyjama Party | /occasions/parties/pyjama-party | pyjama-party-001 | Live |
+| Teddy Bear Party | /occasions/parties/teddy-bear-party | teddy-bear-party-001 | Live |
+| Surprise Party | /occasions/parties/surprise-party | surprise-party-001 | Live |
+| Friends Reunion | /occasions/parties/friends-reunion | friends-reunion-001 | Live |
+| School Reunion | /occasions/parties/school-reunion | school-reunion-001 | Live |
+| College Reunion | /occasions/parties/college-reunion | college-reunion-001 | Live |
 | Alumni Reunion | /occasions/parties/alumni-reunion | education | Live |
-| Weekend Get-together | /occasions/parties/get-together | get-together-001 | Built, in checks |
-| Family Dinner | /occasions/parties/family-dinner | family-dinner-001 | Built, in checks |
-| Community Party | /occasions/parties/community-party | community-party-001 | Built, in checks |
-| Picnic Gathering | /occasions/parties/picnic-gathering | picnic-gathering-001 | Built, in checks |
-| BBQ Party | /occasions/parties/bbq-party | bbq-party-001 | Built, in checks |
-| Brunch Party | /occasions/parties/brunch-party | - | To do |
-| Game Night | /occasions/parties/game-night | game-night-001 | Built, in checks |
-| Movie Night | /occasions/parties/movie-night | movie-night-001 | Built, in checks |
+| Weekend Get-together | /occasions/parties/get-together | get-together-001 | Live |
+| Family Dinner | /occasions/parties/family-dinner | family-dinner-001 | Live |
+| Community Party | /occasions/parties/community-party | community-party-001 | Live |
+| Picnic Gathering | /occasions/parties/picnic-gathering | picnic-gathering-001 | Live |
+| BBQ Party | /occasions/parties/bbq-party | bbq-party-001 | Live |
+| Brunch Party | /occasions/parties/brunch-party | brunch-party-001 | Live |
+| Game Night | /occasions/parties/game-night | game-night-001 | Live |
+| Movie Night | /occasions/parties/movie-night | movie-night-001 | Live |
 
 ## entertainment
 
@@ -309,13 +309,13 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Concert | /occasions/entertainment/music-concert | music-concert-001 | Built, in checks |
 | Live Music Event | /occasions/entertainment/live-music | live-music-001 | Built, in checks |
 | DJ Night | /occasions/entertainment/dj-night | dj-night-001 | Built, in checks |
-| Music Festival | /occasions/entertainment/music-festival | - | To do |
-| Dance Performance | /occasions/entertainment/dance-performance | - | To do |
+| Music Festival | /occasions/entertainment/music-festival | music-festival-001 | Built, in checks |
+| Dance Performance | /occasions/entertainment/dance-performance | dance-performance-001 | Built, in checks |
 | Theatre Performance | /occasions/entertainment/theatre-performance | theatre-performance-001 | Built, in checks |
 | Fashion Show | /occasions/entertainment/fashion-show | fashion-show-001 | Built, in checks |
-| Art Exhibition | /occasions/entertainment/art-exhibition | - | To do |
-| Photography Exhibition | /occasions/entertainment/photography-exhibition | - | To do |
-| Film Screening | /occasions/entertainment/film-screening | - | To do |
+| Art Exhibition | /occasions/entertainment/art-exhibition | art-exhibition-001 | Built, in checks |
+| Photography Exhibition | /occasions/entertainment/photography-exhibition | photography-exhibition-001 | Built, in checks |
+| Film Screening | /occasions/entertainment/film-screening | film-screening-001 | Built, in checks |
 | Comedy Show | /occasions/entertainment/comedy-show | - | To do |
 | Poetry Evening | /occasions/entertainment/poetry-evening | - | To do |
 | Cultural Performance | /occasions/entertainment/cultural-programme | - | To do |
@@ -378,12 +378,12 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Christmas Eve | /occasions/seasonal/christmas-eve | manor-christmas-001 | Live |
 | New Year’s Eve | /occasions/seasonal/new-years-eve | midnight-gold-nye-001 | Live |
 | New Year’s Day | /occasions/seasonal/new-years-day | - | To do |
-| Valentine’s Day | /occasions/seasonal/valentines-day-celebration | - | To do |
+| Valentine’s Day | /occasions/seasonal/valentines-day-celebration | valentines-day-celebration-001 | Built, in checks |
 | Easter | /occasions/seasonal/easter | - | To do |
 | Thanksgiving | /occasions/seasonal/thanksgiving | - | To do |
-| Halloween | /occasions/seasonal/halloween | - | To do |
+| Halloween | /occasions/seasonal/halloween | halloween-001 | Built, in checks |
 | St. Patrick’s Day | /occasions/seasonal/st-patricks-day | - | To do |
-| Mother’s Day | /occasions/seasonal/mothers-day | - | To do |
+| Mother’s Day | /occasions/seasonal/mothers-day | mothers-day-001 | Built, in checks |
 | Father’s Day | /occasions/seasonal/fathers-day | - | To do |
 | International Women’s Day | /occasions/seasonal/international-womens-day | - | To do |
 | Lunar New Year | /occasions/seasonal/lunar-new-year | - | To do |
@@ -398,23 +398,23 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
-| Muslim Wedding / Nikah | /occasions/religions-international/nikah | - | To do |
-| Walima | /occasions/religions-international/walima | - | To do |
+| Muslim Wedding / Nikah | /occasions/religions-international/nikah | nikah-001 | Built, in checks |
+| Walima | /occasions/religions-international/walima | walima-001 | Built, in checks |
 | Aqiqah | /occasions/religions-international/aqiqah | - | To do |
 | Islamic Naming Ceremony | /occasions/religions-international/islamic-naming | - | To do |
-| Christian Wedding | /occasions/religions-international/christian-wedding | - | To do |
+| Christian Wedding | /occasions/religions-international/christian-wedding | christian-wedding-001 | Built, in checks |
 | Church Wedding | /occasions/religions-international/church-wedding | - | To do |
-| Baptism | /occasions/religions-international/baptism | - | To do |
+| Baptism | /occasions/religions-international/baptism | baptism-001 | Built, in checks |
 | Christening | /occasions/religions-international/christening | - | To do |
 | First Holy Communion | /occasions/religions-international/first-holy-communion | - | To do |
 | Confirmation | /occasions/religions-international/confirmation | - | To do |
 | Bar Mitzvah | /occasions/religions-international/bar-mitzvah | - | To do |
 | Bat Mitzvah | /occasions/religions-international/bat-mitzvah | - | To do |
 | Jewish Wedding | /occasions/religions-international/jewish-wedding | - | To do |
-| Buddhist Wedding | /occasions/religions-international/buddhist-wedding | - | To do |
-| Jain Wedding | /occasions/religions-international/jain-wedding | - | To do |
-| Sikh Wedding / Anand Karaj | /occasions/religions-international/anand-karaj | - | To do |
-| Interfaith Wedding | /occasions/religions-international/interfaith-wedding | - | To do |
+| Buddhist Wedding | /occasions/religions-international/buddhist-wedding | buddhist-wedding-001 | Built, in checks |
+| Jain Wedding | /occasions/religions-international/jain-wedding | jain-wedding-001 | Built, in checks |
+| Sikh Wedding / Anand Karaj | /occasions/religions-international/anand-karaj | anand-karaj-001 | Built, in checks |
+| Interfaith Wedding | /occasions/religions-international/interfaith-wedding | interfaith-wedding-001 | Built, in checks |
 
 ## personal
 
@@ -427,9 +427,9 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Reunion Announcement | /occasions/personal/reunion-announcement | - | To do |
 | Long-distance Reunion | /occasions/personal/long-distance-reunion | - | To do |
 | Friendship Celebration | /occasions/personal/friendship-celebration | - | To do |
-| Pet Birthday | /occasions/personal/pet-birthday | - | To do |
+| Pet Birthday | /occasions/personal/pet-birthday | pet-birthday-001 | Built, in checks |
 | Pet Adoption Celebration | /occasions/personal/pet-adoption | - | To do |
-| Memorial Gathering | /occasions/personal/memorial-gathering | - | To do |
+| Memorial Gathering | /occasions/personal/memorial-gathering | memorial-gathering-001 | Built, in checks |
 | Celebration of Life | /occasions/personal/celebration-of-life | - | To do |
-| Thank-you Gathering | /occasions/personal/thank-you-gathering | - | To do |
-| Custom Special Occasion | /occasions/personal/custom-occasion | - | To do |
+| Thank-you Gathering | /occasions/personal/thank-you-gathering | thank-you-gathering-001 | Built, in checks |
+| Custom Special Occasion | /occasions/personal/custom-occasion | custom-occasion-001 | Built, in checks |

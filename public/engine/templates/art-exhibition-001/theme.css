@@ -1,0 +1,34 @@
+@import url(/engine/kit.css);
+/* Hang It Straight: white gallery walls, black Gloock like a wall text, colour only where the painting is. */
+[data-theme="art-exhibition-001"]{--bg:#FBFAF8;--card:#FFFFFF;--ink:#1C1D26;--soft:#4E4F59;--main:#26357F;--main-d:#1E2A66;--accent:#F2B33D;--title:#1C1D26;--line:#1c1d2626;--r:0px;--rb:0px;--seal:0;
+  --display:"Gloock",Georgia,serif;--body:"Hanken Grotesk",system-ui,sans-serif;--name-size:clamp(3.4rem,16vw,5.4rem);--name-size-wide:clamp(4.4rem,7vw,7.6rem);--art-h:52svh;--art-pos:60% 40%}
+/* the first words are the wall label beside the picture */
+[data-theme="art-exhibition-001"] .cover-content{align-items:flex-start;text-align:left}
+[data-theme="art-exhibition-001"] :is(.cover-names,.cover-heading,.cover-sub,.cover-msg,.cover-date){text-align:left;margin-left:0}
+[data-theme="art-exhibition-001"] .cover-names{line-height:.98}
+[data-theme="art-exhibition-001"] .cover-heading{text-transform:none;letter-spacing:0;font-size:1rem}
+[data-theme="art-exhibition-001"] .inv[data-lcover=card] .cover-inner{box-shadow:0 1px 0 #d8d4cb,0 24px 44px -26px rgba(40,34,24,.55)}
+[data-theme="art-exhibition-001"] .sec-title{font-size:clamp(2.3rem,10vw,3.4rem)}
+[data-theme="art-exhibition-001"] .inv[data-lhead=left] .sec-head{border-bottom:0;padding-bottom:0}
+[data-theme="art-exhibition-001"] .inv[data-lhead=left] .sec-title::after{content:"";display:block;width:76px;height:10px;margin-top:14px;background:linear-gradient(90deg,#26357F 0 40%,#D8372B 40% 70%,#F2B33D 70%)}
+/* framed works on the wall */
+[data-theme="art-exhibition-001"] .invite-card{border:10px solid #5B3A22;outline:1px solid #8A6240;box-shadow:inset 0 0 0 6px #EFE6D5,0 26px 34px -22px rgba(40,34,24,.6);padding-top:46px;padding-bottom:46px}
+[data-theme="art-exhibition-001"] .sec-countdown{max-width:none;background:#26357F;--title:#fff;--ink:#fff;--main:#F6C869}
+[data-theme="art-exhibition-001"] .sec-countdown .cd-cell:first-child b{font-size:clamp(7rem,36vw,12rem)}
+[data-theme="art-exhibition-001"] .evs{text-align:left;box-shadow:0 1px 0 #d8d4cb,0 18px 30px -24px rgba(40,34,24,.6);border-top:8px solid #D8372B}
+[data-theme="art-exhibition-001"] .evs:nth-child(2){border-top-color:#F2B33D}[data-theme="art-exhibition-001"] .evs:nth-child(3){border-top-color:#26357F}
+[data-theme="art-exhibition-001"] .evs-body{align-items:flex-start}[data-theme="art-exhibition-001"] .evs-actions{justify-content:flex-start}
+[data-theme="art-exhibition-001"] .info-item:nth-child(1){--note:#FBE3AE}[data-theme="art-exhibition-001"] .info-item:nth-child(2){--note:#FAD3CB}[data-theme="art-exhibition-001"] .info-item:nth-child(3){--note:#D6DDF5}[data-theme="art-exhibition-001"] .info-item:nth-child(4){--note:#DCE8D3}
+[data-theme="art-exhibition-001"] .rsvp-seal{background:#C22E23;box-shadow:0 0 0 6px #FBFAF8,0 0 0 9px #5B3A22}
+[data-theme="art-exhibition-001"] .sec-countdown .sec-title::after{background:linear-gradient(90deg,#fff 0 40%,#EE7446 40% 70%,#F2B33D 70%)!important}
+/* opening */
+.env.sc:has(.ae-pic)>.sc-plaque{top:max(84px,13svh)}
+.env.sc:has(.ae-pic){--sc-bg:#E4E1DB;--sc-ink:#1C1D26;--sc-accent:#D8372B;--sc-name:#1C1D26;--sc-say:8.6%;--sc-size:15cqw;--sc-pill:rgba(28,29,38,.93);--sc-pill-ink:#fff}
+.sc .ae-pic{transform-origin:200px 262px;transform:rotate(calc((1 - var(--p))*9deg))}
+.sc .ae-col{opacity:clamp(0,calc((var(--p) - var(--k))*6),1)}
+.sc .ae-bub{transform:translateX(calc((1 - var(--p))*-14px))}
+.sc .ae-floor{opacity:0}.sc.s-glow .ae-floor{opacity:1;transition:opacity 1.2s ease}
+.sc.s-level .ae-pic{animation:aeSettle .9s ease-out both}
+@keyframes aeSettle{0%{transform:rotate(0)}25%{transform:rotate(-1.4deg)}55%{transform:rotate(.7deg)}80%{transform:rotate(-.25deg)}100%{transform:rotate(0)}}
+.sc:not(.s-begun) .ae-pic{animation:aeHang 5s ease-in-out infinite}
+@keyframes aeHang{0%,100%{transform:rotate(9deg)}50%{transform:rotate(8.2deg)}}
