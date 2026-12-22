@@ -1,0 +1,17 @@
+@import url(/engine/kit.css);
+/* Open Doors: white and mint corridor, navy doors, four floor lines that guide the way down the page. */
+[data-theme="recruitment-drive-001"]{--bg:#F4FAF7;--card:#FFFFFF;--ink:#14305C;--soft:#3B5273;--main:#0B6346;--main-d:#084A35;--accent:#FFC845;--title:#14305C;--r:8px;--tw:700;--track:-.02em;--rb:8px;--seal:10px 10px 4px 4px;
+  --display:"Familjen Grotesk","Figtree",sans-serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/recruitment-drive-001/assets/divider.svg);--dw:88px;--dh:37px;--art-h:50svh;--name-size:clamp(2.6rem,12vw,4.6rem);--lines:linear-gradient(90deg,#FFC845 25%,#4C9BE8 0 50%,#FF7A59 0 75%,#39B27F 0)}
+[data-theme="recruitment-drive-001"] .invite-card{position:relative;border-radius:8px;overflow:hidden;padding-top:44px}
+[data-theme="recruitment-drive-001"] .invite-card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--lines)}
+[data-theme="recruitment-drive-001"] .sec-countdown{max-width:none;background:#14305C}[data-theme="recruitment-drive-001"] .sec-countdown::before{display:none!important}
+[data-theme="recruitment-drive-001"] .sec-countdown .sec-title{color:#fff}[data-theme="recruitment-drive-001"] .sec-countdown>*{max-width:600px;margin-inline:auto}
+[data-theme="recruitment-drive-001"] .cd-grid{border-radius:10px}
+[data-theme="recruitment-drive-001"] .evs:nth-child(1){--main:#14305C}[data-theme="recruitment-drive-001"] .evs:nth-child(3){--main:#A83A1D}
+[data-theme="recruitment-drive-001"] .sec-info{max-width:none;background:#D3F3E3}[data-theme="recruitment-drive-001"] .sec-info>*{max-width:600px;margin-inline:auto}[data-theme="recruitment-drive-001"] .sec-info::before{width:min(600px,100%)!important;max-width:600px!important;margin-inline:auto!important}
+[data-theme="recruitment-drive-001"] .sec-closing{border-top:10px solid;border-image:var(--lines) 1;max-width:none}[data-theme="recruitment-drive-001"] .sec-closing::before{display:none!important}
+/* opening */
+body[data-theme="recruitment-drive-001"] .env.sc{--sc-bg:#BCE8D3;--sc-ink:#14305C;--sc-accent:#FFC845;--sc-name:#14305C;--sc-say:11%;--sc-size:12cqw;--sc-weight:700;--sc-pill:#14305C;--sc-pill-ink:#fff}
+.sc .dr .leaf{transform-origin:0 50%;transition:transform .8s cubic-bezier(.35,0,.15,1)}.sc .dr.on .leaf{transform:scaleX(.13) skewY(-9deg)}
+.sc .dr :is(.lamp,.spill){opacity:0;transition:opacity .6s ease .15s}.sc .dr.on :is(.lamp,.spill){opacity:1}
+.sc .dr .gap{opacity:.25}.sc .dr.d0:not(.on) .gap{animation:rdGap 3.6s ease-in-out infinite}@keyframes rdGap{50%{opacity:1}}

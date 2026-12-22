@@ -10,16 +10,16 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | festivals | 33 | 5 | 28 | 28 | 33 | 0 |
 | baby | 23 | 15 | 8 | 8 | 23 | 0 |
 | education | 40 | 0 | 40 | 40 | 40 | 0 |
-| housewarming | 15 | 4 | 11 | 10 | 13 | 1 |
-| corporate | 29 | 0 | 29 | 19 | 14 | 10 |
-| parties | 24 | 2 | 22 | 4 | 2 | 18 |
+| housewarming | 15 | 4 | 11 | 10 | 14 | 1 |
+| corporate | 29 | 0 | 29 | 26 | 19 | 3 |
+| parties | 24 | 2 | 22 | 8 | 7 | 14 |
 | entertainment | 22 | 0 | 22 | 0 | 0 | 22 |
 | achievements | 16 | 3 | 13 | 0 | 3 | 13 |
 | community | 15 | 0 | 15 | 0 | 0 | 15 |
 | seasonal | 19 | 3 | 16 | 0 | 3 | 16 |
 | religions-international | 17 | 0 | 17 | 0 | 0 | 17 |
 | personal | 13 | 0 | 13 | 0 | 0 | 13 |
-| **Total** | 338 | 44 | 294 | 169 | 203 | 125 |
+| **Total** | 338 | 44 | 294 | 180 | 214 | 114 |
 
 ## wedding
 
@@ -236,7 +236,7 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Property Launch | /occasions/housewarming/property-launch | property-launch-001 | Live |
 | Real Estate Project Launch | /occasions/housewarming/real-estate-launch | real-estate-launch-001 | Live |
 | Office Relocation | /occasions/housewarming/office-relocation | office-relocation-001 | Live |
-| New Studio Opening | /occasions/housewarming/studio-opening | studio-opening-001 | Built, in checks |
+| New Studio Opening | /occasions/housewarming/studio-opening | studio-opening-001 | Live |
 | Renovation Celebration | /occasions/housewarming/renovated-home-celebration | - | To do |
 
 ## corporate
@@ -256,39 +256,39 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Business Dinner | /occasions/corporate/business-dinner | business-dinner-001 | Live |
 | Corporate Party | /occasions/corporate/corporate-party | corporate-party-001 | Live |
 | Awards Night | /occasions/corporate/awards-night | awards-night-001 | Live |
-| Employee Recognition | /occasions/corporate/employee-appreciation | employee-appreciation-001 | Built, in checks |
-| Team Building Event | /occasions/corporate/team-building | team-building-001 | Built, in checks |
+| Employee Recognition | /occasions/corporate/employee-appreciation | employee-appreciation-001 | Live |
+| Team Building Event | /occasions/corporate/team-building | team-building-001 | Live |
 | Training Workshop | /occasions/corporate/workshop | workshop-001 | Live |
-| Business Seminar | /occasions/corporate/seminar | seminar-001 | Built, in checks |
-| Trade Show | /occasions/corporate/trade-show | trade-show-001 | Built, in checks |
-| Exhibition | /occasions/corporate/exhibition | exhibition-001 | Built, in checks |
-| Dealer Meet | /occasions/corporate/dealer-meet | - | To do |
-| Channel Partner Meet | /occasions/corporate/channel-partner-meet | - | To do |
-| Press Conference | /occasions/corporate/press-conference | - | To do |
-| Media Launch | /occasions/corporate/media-launch | - | To do |
+| Business Seminar | /occasions/corporate/seminar | seminar-001 | Live |
+| Trade Show | /occasions/corporate/trade-show | trade-show-001 | Live |
+| Exhibition | /occasions/corporate/exhibition | exhibition-001 | Live |
+| Dealer Meet | /occasions/corporate/dealer-meet | dealer-meet-001 | Built, in checks |
+| Channel Partner Meet | /occasions/corporate/channel-partner-meet | channel-partner-meet-001 | Built, in checks |
+| Press Conference | /occasions/corporate/press-conference | press-conference-001 | Built, in checks |
+| Media Launch | /occasions/corporate/media-launch | media-launch-001 | Built, in checks |
 | Inauguration Ceremony | /occasions/corporate/inauguration-ceremony | - | To do |
 | Client Appreciation Event | /occasions/corporate/client-appreciation | - | To do |
-| Recruitment Drive | /occasions/corporate/recruitment-drive | - | To do |
-| Office Celebration | /occasions/corporate/office-celebration | - | To do |
-| Farewell Party | /occasions/corporate/office-farewell | - | To do |
+| Recruitment Drive | /occasions/corporate/recruitment-drive | recruitment-drive-001 | Built, in checks |
+| Office Celebration | /occasions/corporate/office-celebration | office-celebration-001 | Built, in checks |
+| Farewell Party | /occasions/corporate/office-farewell | office-farewell-001 | Built, in checks |
 | Retirement Celebration | /occasions/corporate/office-retirement | - | To do |
 
 ## parties
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
-| Private Party | /occasions/parties/private-party | private-party-001 | Built, in checks |
-| Cocktail Party | /occasions/parties/cocktail-party | cocktail-party-001 | Built, in checks |
-| Dinner Party | /occasions/parties/dinner-party | dinner-party-001 | Built, in checks |
+| Private Party | /occasions/parties/private-party | private-party-001 | Live |
+| Cocktail Party | /occasions/parties/cocktail-party | cocktail-party-001 | Live |
+| Dinner Party | /occasions/parties/dinner-party | dinner-party-001 | Live |
 | House Party | /occasions/parties/house-party | pehli-chaabi-housewarming-001 | Live |
-| Pool Party | /occasions/parties/pool-party | pool-party-001 | Built, in checks |
-| Garden Party | /occasions/parties/garden-party | - | To do |
-| Rooftop Party | /occasions/parties/rooftop-party | - | To do |
-| Theme Party | /occasions/parties/theme-party | - | To do |
+| Pool Party | /occasions/parties/pool-party | pool-party-001 | Live |
+| Garden Party | /occasions/parties/garden-party | garden-party-001 | Live |
+| Rooftop Party | /occasions/parties/rooftop-party | rooftop-party-001 | Built, in checks |
+| Theme Party | /occasions/parties/theme-party | theme-party-001 | Built, in checks |
 | Costume Party | /occasions/parties/costume-party | - | To do |
 | Pyjama Party | /occasions/parties/pyjama-party | - | To do |
 | Teddy Bear Party | /occasions/parties/teddy-bear-party | - | To do |
-| Surprise Party | /occasions/parties/surprise-party | - | To do |
+| Surprise Party | /occasions/parties/surprise-party | surprise-party-001 | Built, in checks |
 | Friends Reunion | /occasions/parties/friends-reunion | - | To do |
 | School Reunion | /occasions/parties/school-reunion | - | To do |
 | College Reunion | /occasions/parties/college-reunion | - | To do |

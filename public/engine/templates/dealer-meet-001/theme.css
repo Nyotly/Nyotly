@@ -1,0 +1,30 @@
+@import url(/engine/kit.css);
+/* All Roads In: highway signs. Deep teal, sign yellow, condensed road lettering. */
+[data-theme="dealer-meet-001"]{--bg:#F1F6F3;--card:#FFFFFF;--ink:#0A2E31;--soft:#3F5E60;--main:#07565A;--main-d:#043B3E;--accent:#FFC629;--title:#07454A;--r:12px;--rb:8px;--tw:700;--track:0;--seal:14px;--name-size:clamp(3.2rem,15vw,5rem);
+  --display:"Barlow Condensed",sans-serif;--body:"Barlow",system-ui,sans-serif;--divider:url(/engine/templates/dealer-meet-001/assets/divider.svg);--dw:210px;--dh:35px;--art-h:50svh;--art-pos:50% 40%;--mark:#FFC629}
+[data-theme="dealer-meet-001"] .cover-heading{display:inline-block;padding:.3em .8em;border-radius:6px;background:#FFC629;color:#0A2E31;letter-spacing:.04em;font-size:.9rem}
+[data-theme="dealer-meet-001"] .sec-title{font-size:clamp(2.3rem,10.5vw,3.3rem);line-height:1}
+[data-theme="dealer-meet-001"] .inv .sec-head{border-bottom:0;padding-bottom:0}
+/* the invitation as a road sign */
+[data-theme="dealer-meet-001"] .invite-card{background:#075A4E;border-radius:18px;box-shadow:inset 0 0 0 6px #075A4E,inset 0 0 0 9px #fff;--soft:#E2F1EB;--main:#FFC629;--name:#FFC629;color:#fff;padding-block:40px}
+/* the programme as a road */
+[data-theme="dealer-meet-001"] .evs-list .evs::before{left:2px;width:27px;top:12px;bottom:-14px;border:0;background:linear-gradient(#fff 55%,transparent 0) 50% 0/2px 22px repeat-y,#24474B}
+[data-theme="dealer-meet-001"] .inv[data-lcards=path] .evs:last-child::before{display:block;bottom:0;border-radius:0 0 14px 14px}
+[data-theme="dealer-meet-001"] .evs::after{box-shadow:0 0 0 4px #24474B!important}
+[data-theme="dealer-meet-001"] .sec-countdown .cd-grid{background:#07454A;box-shadow:inset 0 0 0 4px #07454A,inset 0 0 0 6px #FFC629}
+[data-theme="dealer-meet-001"] .sec-countdown .cd-cell b{color:#FFC629;font-size:clamp(2.3rem,10vw,3.2rem)}
+[data-theme="dealer-meet-001"] .sec-rsvp{background:#FFC629;box-shadow:0 0 0 100vmax #FFC629;clip-path:inset(0 -100vmax);--soft:#33413A;--accent:#07454A;--bg:#FFC629}
+[data-theme="dealer-meet-001"] .inv .sec-rsvp.sec::before{display:none}
+/* opening */
+body[data-theme="dealer-meet-001"] .env.sc{--sc-bg:#052C30;--sc-ink:#fff;--sc-accent:#FFC629;--sc-name:#FFC629;--sc-say:11%;--sc-size:12cqw;--sc-weight:700;--sc-pill:#FFC629;--sc-pill-ink:#0A2E31}
+body[data-theme="dealer-meet-001"] .sc-prompt i{background:#07565A}
+.sc .dlRoute{transform:scaleX(0);transform-origin:100% 50%}
+.sc :is(.dlPin,.dlHalo,.dlRing,.dlSky){opacity:0}.sc .dlPin{transform:scale(.4)}
+.sc.s-routes .dlPin{opacity:1;transform:none;transition:opacity .4s var(--w) ease,transform .5s var(--w) cubic-bezier(.3,1.5,.5,1)}
+.sc.s-routes .dlRoute{transform:none;transition:transform .9s calc(.15s + var(--w)) cubic-bezier(.5,0,.3,1)}
+.sc.s-drive .dlTruck{transform:translateX(var(--d));transition:transform 1.5s var(--w) cubic-bezier(.4,0,.2,1)}
+.sc.s-hub :is(.dlHalo,.dlRing,.dlSky){opacity:1;transition:opacity .7s ease}
+.sc:not(.s-go) .dlSky{animation:dlIdle 4s ease-in-out infinite}@keyframes dlIdle{50%{opacity:.4}}
+
+/* phone: keep the opening line clear of the white border of the sign */
+@media(max-width:600px){[data-theme="dealer-meet-001"] .sc-kick{display:block;margin-top:22px}}
