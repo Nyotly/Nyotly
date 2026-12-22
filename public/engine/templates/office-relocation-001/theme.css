@@ -1,0 +1,34 @@
+@import url(/engine/kit.css);
+/* On the Move: concrete grey, slate and removal-van orange; Barlow Condensed like street and floor signs. */
+[data-theme="office-relocation-001"]{--bg:#F7F4EF;--card:#FFFFFF;--ink:#23272D;--soft:#4E555F;--main:#B8420A;--main-d:#2C3138;--accent:#F2641C;--title:#23272D;--r:8px;--rb:8px;--tw:700;--track:0;--line:#2C313830;
+  --display:"Barlow Condensed","Barlow",sans-serif;--body:"Barlow",system-ui,sans-serif;--divider:url(/engine/templates/office-relocation-001/assets/divider.svg);--dw:220px;--dh:38px;--seal:14px;--art-h:52svh;--art-pos:50% 86%;--path:dashed;
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -34 28 40'%3E%3Cpath d='M0 4C-11-11-13-15-13-20A13 13 0 0 1 13-20C13-15 11-11 0 4Z' fill='%23F2641C'/%3E%3Ccircle cy='-20' r='5' fill='%23fff'/%3E%3C/svg%3E")}
+[data-theme="office-relocation-001"] .inv[data-lhead=badge] .sec-title{background:#2C3138;color:#fff;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(1.6rem,7vw,2.2rem);border-left:10px solid #F2641C}
+[data-theme="office-relocation-001"] .cover-names{text-transform:uppercase;line-height:.98}
+/* the invitation is a carton with tape */
+[data-theme="office-relocation-001"] .invite-card{background:linear-gradient(90deg,transparent calc(50% - 26px),#F6E4C4 calc(50% - 26px) calc(50% + 26px),transparent calc(50% + 26px)) 0 0/100% 20px no-repeat,#EBC08C;padding-top:52px;box-shadow:inset 0 -6px 0 #D29A5C,0 20px 30px -22px #2C3138;border-radius:4px;--soft:#4B3216;--main:#8A2F04}
+[data-theme="office-relocation-001"] .cd-cell{background:#2C3138;border-top:5px solid #F2641C}
+[data-theme="office-relocation-001"] .inv[data-lcards=path] .evs::after{border-radius:0;box-shadow:none;background-color:var(--bg);width:27px;height:34px;left:2px;top:-4px}
+[data-theme="office-relocation-001"] .sec-info{max-width:none;background:#E4E6EA;--soft:#444B54;--divider:none}
+[data-theme="office-relocation-001"] .info-ico{background:#2C3138;border-radius:8px}
+[data-theme="office-relocation-001"] .sec-closing{max-width:none;background:linear-gradient(#0000 calc(100% - 8px),#F2641C 0)}
+/* opening */
+body[data-theme="office-relocation-001"] .env.sc{--sc-bg:#4B535F;--sc-ink:#23272D;--sc-accent:#F2641C;--sc-name:#23272D;--sc-pill:#23272D;--sc-pill-ink:#fff;--sc-say:9.5%;--sc-size:12.5cqw;--sc-weight:700}
+body[data-theme="office-relocation-001"] .sc-name{text-transform:uppercase;line-height:1}
+.sc .world,.sc .tiles,.sc:has(.trolley) .dash{transform:translateX(calc(var(--p)*-304px))}
+.sc .farc{transform:translateX(calc(var(--p)*-90px))}
+.sc .route{transform:translateX(calc(var(--p)*276px))}
+.sc .van{transform:translateX(calc(var(--p)*270px))}
+.sc .whl{transform:rotate(calc(var(--p)*1240deg))}
+.sc .trolley{transform:translateX(calc(var(--p)*-14px))}
+.sc .plant{transform-origin:50% 100%}
+.sc:not(.s-begun) .plant{animation:mvPlant 3.8s ease-in-out infinite}
+@keyframes mvPlant{50%{transform:rotate(-2.4deg)}}
+.sc.s-light .plant{animation:mvStop .9s ease-out both}
+@keyframes mvStop{0%{transform:rotate(9deg)}35%{transform:rotate(-6deg)}70%{transform:rotate(3deg)}100%{transform:none}}
+.sc .nlit{opacity:0}.sc.s-light .nlit{opacity:1;transition:opacity .7s}
+.sc.s-doors .dl{transform:translateX(-25px)}.sc.s-doors .dr{transform:translateX(25px)}
+.sc.s-doors :is(.dl,.dr){transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+.mvbits i{left:calc(46% + var(--r)*46%);top:42%;width:2.4cqw;height:1.3cqw;background:#F2641C}.mvbits i:nth-child(3n){background:#fff}.mvbits i:nth-child(3n+1){background:#2C3138}
+.sc.s-doors .mvbits i{animation:mvPop calc(1.5s + var(--q)*.9s) cubic-bezier(.2,.7,.5,1) both}
+@keyframes mvPop{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:0;transform:translate(calc((var(--r) - .5)*50cqw),calc(6cqh + var(--q)*34cqh)) rotate(calc(var(--q)*900deg))}}

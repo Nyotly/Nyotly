@@ -4,7 +4,7 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 
 | Category | Listings | Had a design before | New designs needed | Built | Live now | Still to do |
 |---|---|---|---|---|---|---|
-| wedding | 19 | 3 | 16 | 16 | 13 | 0 |
+| wedding | 19 | 3 | 16 | 16 | 19 | 0 |
 | birthday | 17 | 4 | 13 | 13 | 4 | 0 |
 | puja | 36 | 5 | 31 | 31 | 36 | 0 |
 | festivals | 33 | 5 | 28 | 28 | 33 | 0 |
@@ -19,7 +19,7 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | seasonal | 19 | 3 | 16 | 0 | 3 | 16 |
 | religions-international | 17 | 0 | 17 | 0 | 0 | 17 |
 | personal | 13 | 0 | 13 | 0 | 0 | 13 |
-| **Total** | 338 | 44 | 294 | 159 | 161 | 135 |
+| **Total** | 338 | 44 | 294 | 159 | 167 | 135 |
 
 ## wedding
 
@@ -38,12 +38,12 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Wedding Reception | /occasions/wedding/reception | reception-001 | Live |
 | Bridal Shower | /occasions/wedding/bridal-shower | bridal-shower-001 | Live |
 | Bachelor Party | /occasions/wedding/bachelor-party | bachelor-party-001 | Live |
-| Bachelorette Party | /occasions/wedding/bachelorette-party | bachelorette-party-001 | Built, in checks |
-| Anniversary | /occasions/wedding/wedding-anniversary | wedding-anniversary-001 | Built, in checks |
-| Silver Jubilee Anniversary | /occasions/wedding/silver-jubilee | silver-jubilee-001 | Built, in checks |
-| Golden Jubilee Anniversary | /occasions/wedding/golden-jubilee | golden-jubilee-001 | Built, in checks |
-| Vow Renewal | /occasions/wedding/vow-renewal | vow-renewal-001 | Built, in checks |
-| Couple Celebration | /occasions/wedding/couple-celebration | couple-celebration-001 | Built, in checks |
+| Bachelorette Party | /occasions/wedding/bachelorette-party | bachelorette-party-001 | Live |
+| Anniversary | /occasions/wedding/wedding-anniversary | wedding-anniversary-001 | Live |
+| Silver Jubilee Anniversary | /occasions/wedding/silver-jubilee | silver-jubilee-001 | Live |
+| Golden Jubilee Anniversary | /occasions/wedding/golden-jubilee | golden-jubilee-001 | Live |
+| Vow Renewal | /occasions/wedding/vow-renewal | vow-renewal-001 | Live |
+| Couple Celebration | /occasions/wedding/couple-celebration | couple-celebration-001 | Live |
 
 ## birthday
 

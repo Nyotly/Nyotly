@@ -1,0 +1,36 @@
+@import url(/engine/kit.css);
+/* Shubh Labh: ledger paper, red cloth with yellow stitches, deep teal desk; a plain modern face so any brand name sits well. */
+[data-theme="business-inauguration-001"]{--bg:#FBF5E6;--card:#FFFDF6;--ink:#2B1512;--soft:#5E443D;--main:#A5161D;--main-d:#7A0C12;--accent:#D79A2A;--title:#12383A;--name:#A5161D;--r:6px;--rb:6px;--tw:700;--track:-.01em;--line:#8FA9AE99;
+  --display:"Anek Latin","Hind",sans-serif;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/business-inauguration-001/assets/divider.svg);--dw:200px;--dh:34px;--seal:10px;--art-pos:50% 35%;--name-size:clamp(2.4rem,11vw,3.8rem)}
+/* the page is a ledger leaf: double red margin line */
+[data-theme="business-inauguration-001"] .inv{background:linear-gradient(90deg,transparent 9px,#D8595B66 9px 10px,transparent 10px 13px,#D8595B66 13px 14px,transparent 14px) var(--bg)}
+[data-theme="business-inauguration-001"] .sec-cover{background:#12383A}
+[data-theme="business-inauguration-001"] .cover-inner{border-top:7px solid var(--main)}
+[data-theme="business-inauguration-001"] .invite-card{color:#FFF3DC;background:repeating-linear-gradient(45deg,#7E0E1466 0 1px,transparent 1px 13px),repeating-linear-gradient(-45deg,#7E0E1466 0 1px,transparent 1px 13px),#A5161D;box-shadow:0 24px 40px -26px #2B1512;outline:2px dashed #F0B94A;outline-offset:-12px}
+[data-theme="business-inauguration-001"] .invite-card :is(.invite-blessing,.invite-names,.invite-request,.invite-msg,.invite-hosts,.invite-greeting,.amp){color:#FFF3DC}
+[data-theme="business-inauguration-001"] .invite-card .invite-blessing{color:#FFD98A;font-size:1.5rem}
+[data-theme="business-inauguration-001"] .sec-countdown .cd-grid{outline:1.5px dashed #F0B94A;outline-offset:-6px;padding:10px 0}
+[data-theme="business-inauguration-001"] .evs-list{background:repeating-linear-gradient(#0000 0 31px,#8FA9AE30 31px 32px)}
+[data-theme="business-inauguration-001"] .sec-rsvp{max-width:none;background:#12383A;--title:#FFF3DC;--soft:#D9E3DC;--divider:none;--line:#ffffff40}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="business-inauguration-001"] .scroll-cue{color:#FFF3DC}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="business-inauguration-001"] .sec-cover{background:var(--bg)}body[data-theme="business-inauguration-001"] .cover-inner{border-top:0}}
+/* opening */
+body[data-theme="business-inauguration-001"] .env.sc{--sc-bg:#0A2527;--sc-ink:#FFF3DC;--sc-accent:#FFD98A;--sc-name:#FFF3DC;--sc-say:10%;--sc-size:11cqw;--sc-weight:700}
+.sc .block{transform:translateY(-62px);animation:blkHover 5s ease-in-out infinite}
+@keyframes blkHover{50%{transform:translateY(-70px)}}
+.sc .blkshade{opacity:.45;transform:scale(.86)}
+.sc .mark,.sc .sheen{opacity:0}
+.sc.s-go .block{animation:none;transform:none;transition:transform .33s cubic-bezier(.6,0,.9,.6)}
+.sc.s-go .blkshade{opacity:.9;transform:scale(1);transition:transform .33s ease-in,opacity .33s}
+.sc.s-print .mark{opacity:1}
+.sc.s-lift .block{transform:translateY(-330px);opacity:0;transition:transform .9s cubic-bezier(.3,.1,.2,1),opacity .45s .3s}
+.sc.s-lift .blkshade{opacity:0;transform:scale(.7);transition:transform .5s,opacity .4s}
+.sc:has(.blkshade) .flame{transform:scale(0);transform-origin:50% 100%}
+.sc.s-lit:has(.blkshade) .flame{transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.sc.s-lit .sheen{opacity:1;transition:opacity 1s}
+.sc .newkeys{transform-origin:20% 10%}
+.sc.s-lit .newkeys{animation:blkKeys .9s ease-out both}
+@keyframes blkKeys{0%{transform:none}25%{transform:rotate(9deg)}55%{transform:rotate(-5deg)}100%{transform:none}}
+.blkbits i{left:50%;top:57%;width:1.7cqw;height:1.7cqw;border-radius:50%;background:#C81E27}.blkbits i:nth-child(3n){background:#FFB02E}
+.sc.s-print .blkbits i{animation:blkDust calc(.8s + var(--r)*.7s) ease-out both}
+@keyframes blkDust{0%{opacity:.9;transform:translate(calc((var(--r) - .5)*60cqw),0)}100%{opacity:0;transform:translate(calc((var(--r) - .5)*108cqw),calc((var(--q) - .65)*30cqw)) scale(.4)}}

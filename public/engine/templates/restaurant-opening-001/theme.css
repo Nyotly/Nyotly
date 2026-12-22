@@ -1,0 +1,31 @@
+@import url(/engine/kit.css);
+/* Ring for Service: tomato, olive and cream cement tiles; Yeseva One like a café window, the programme set as a menu. */
+[data-theme="restaurant-opening-001"]{--bg:#FFF6E6;--card:#FFFDF7;--ink:#2E2115;--soft:#5E4C3A;--main:#B02E1A;--main-d:#343C1A;--accent:#7A8436;--title:#3E4720;--name:#B02E1A;--r:8px;
+  --display:"Yeseva One",Georgia,serif;--body:"Karla",system-ui,sans-serif;--divider:url(/engine/templates/restaurant-opening-001/assets/divider.svg);--dw:210px;--dh:38px;--name-size:clamp(2.6rem,11.8vw,4.3rem);--note:#fff}
+/* invitation: a napkin with a woven red edge */
+[data-theme="restaurant-opening-001"] .invite-card{border-radius:2px;background:linear-gradient(90deg,#D9412B 0 5px,transparent 5px 10px,#D9412B 10px 12px,transparent 12px calc(100% - 12px),#D9412B calc(100% - 12px) calc(100% - 10px),transparent calc(100% - 10px) calc(100% - 5px),#D9412B calc(100% - 5px)),#FFFDF7}
+/* the countdown is four plates on an olive table */
+[data-theme="restaurant-opening-001"] .sec-countdown{max-width:none;background:#3E4720}[data-theme="restaurant-opening-001"] .sec-countdown .sec-title{color:#FFF3DC}
+[data-theme="restaurant-opening-001"] .inv[data-lcount=round] .cd-cell{background:radial-gradient(circle,#FFFDF7 56%,#EADDC2 58%,#fff 62%);box-shadow:0 8px 14px -6px rgba(0,0,0,.5),inset 0 0 0 2px #7A8436}
+/* menu rows: double rule above, dotted lines between */
+[data-theme="restaurant-opening-001"] .inv[data-lcards=list] .evs-list{border-top:5px double #B02E1A;border-bottom:5px double #B02E1A}
+[data-theme="restaurant-opening-001"] .inv[data-lcards=list] .evs{border-bottom:2px dotted #7A8436}[data-theme="restaurant-opening-001"] .inv[data-lcards=list] .evs:last-child{border-bottom:0}
+/* kitchen order tickets */
+[data-theme="restaurant-opening-001"] .info-item{border-top:9px solid #7A8436;padding-bottom:26px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),95% 100%,90% calc(100% - 8px),85% 100%,80% calc(100% - 8px),75% 100%,70% calc(100% - 8px),65% 100%,60% calc(100% - 8px),55% 100%,50% calc(100% - 8px),45% 100%,40% calc(100% - 8px),35% 100%,30% calc(100% - 8px),25% 100%,20% calc(100% - 8px),15% 100%,10% calc(100% - 8px),5% 100%,0 calc(100% - 8px))}
+[data-theme="restaurant-opening-001"] .sec-info{max-width:none;background:#F3DDB4}
+/* opening */
+body[data-theme="restaurant-opening-001"] .env.sc{--sc-bg:#2A3014;--sc-ink:#FFF3DC;--sc-pill:rgba(38,20,14,.92);--sc-accent:#FF8A62;--sc-name:#FFF3DC;--sc-say:7.5%;--sc-size:11.5cqw}
+.sc :is(.neon,.warm,.steam,.ding){opacity:0}
+.sc .fire{transform-origin:50% 100%;transform:scale(.62,.24);opacity:.9}
+.sc .pl{transform:translateX(-170px)}.sc .pr{transform:translateX(170px)}.sc .pc{transform:translateY(-14px) scale(.7);opacity:0}
+.sc .knob{animation:roHint 4.6s ease-in-out infinite}@keyframes roHint{0%,86%,100%{transform:none}93%{transform:translateY(5px)}}
+.sc.s-go .knob{animation:roPress .5s ease both}@keyframes roPress{30%{transform:translateY(8px)}100%{transform:none}}
+.sc .bell{transform-origin:50% 100%}.sc.s-go .bell{animation:roShake .7s ease both}
+@keyframes roShake{0%,100%{transform:none}15%{transform:rotate(-3deg)}35%{transform:rotate(3deg)}55%{transform:rotate(-2deg)}75%{transform:rotate(1deg)}}
+.sc.s-go .ding{animation:roDing .9s ease-out both}@keyframes roDing{0%{opacity:0;transform:scale(.7)}30%{opacity:1}100%{opacity:0;transform:scale(1.35)}}
+.sc.s-fire .fire{transform:none;opacity:1;transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.sc.s-fire .warm{opacity:1;transition:opacity .7s ease}.sc.s-fire .dim{opacity:0;transition:opacity .9s ease}
+.sc.s-plates :is(.pl,.pr,.pc){transform:none;opacity:1;transition:transform .75s cubic-bezier(.2,.9,.3,1.06),opacity .3s ease}.sc.s-plates .pr{transition-delay:.12s}.sc.s-plates .pc{transition-delay:.24s}
+.sc.s-neon .neon{opacity:1;animation:roNeon .8s steps(1,end) both}
+@keyframes roNeon{0%{opacity:.1}12%{opacity:1}22%{opacity:.15}40%{opacity:.9}52%{opacity:.3}64%,100%{opacity:1}}
+.sc.s-neon .steam{opacity:.8;transform:translateY(-6px);transition:opacity 1.4s ease,transform 2.6s ease-out}

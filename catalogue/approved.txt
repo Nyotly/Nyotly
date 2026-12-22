@@ -122,3 +122,12 @@ silver-jubilee-001
 golden-jubilee-001
 vow-renewal-001
 couple-celebration-001
+home-blessing-001
+office-inauguration-001
+shop-opening-001
+business-inauguration-001
+restaurant-opening-001
+showroom-launch-001
+property-launch-001
+real-estate-launch-001
+office-relocation-001
