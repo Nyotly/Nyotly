@@ -381,4 +381,11 @@ body += nest("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' v
 for i in range(7):
     body += f"<ellipse cx='{502 - i * 1.2:.1f}' cy='{150 + i * 26}' rx='3.4' ry='7' fill='#DDF1FF' opacity='.9'/>"
 open(os.path.join(out, 'tulsi-puja.svg'), 'w').write(wrap(defs, body))
+# ── Kalire (wedding): the chooda across the phulkari, the three golden kaleere, the loose leaf on the middle one ──
+P = 'kalire-wedding-001/assets/'
+defs = ''
+body = nest(read(P + 'bg.svg'), 0, 0, 800, 1200)
+for L_ in ['kalira-l.svg', 'kalira-c.svg', 'kalira-r.svg', 'chooda.svg', 'leaf.svg']:
+    body += nest(read(P + L_), -100, -20, 1000, 1500)
+open(os.path.join(out, 'kalire-wedding.svg'), 'w').write(wrap(defs, body))
 print('ok')

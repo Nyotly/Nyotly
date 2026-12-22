@@ -1,0 +1,78 @@
+/* NYOTLY Invitation Engine — "Kalire" opening (openings/kalire.js): golden kaleere on a chooda over a maroon phulkari.
+   Every layer is a full-stage picture (400 x 600 units, 1 unit = .25cqw) drawn in its final place: the kaleere hang from
+   (96, 78), (200, 78) and (304, 78) = 24% / 50% / 76%, 13%, and swing about those points; the loose leaf's centre is on
+   (200, 352) = 50% 58.667% and falls 84 units to rest on the top edge of the card (x 40..360, y 440..572).
+   Only transform and opacity move. */
+.env.kl{--kl-ink:#3D0816;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 40%,#6E1430,#1E0007);transition:opacity .5s ease}
+.env.kl>.kl-plaque{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0 clamp(6px,1.6vh,14px);padding:8px 24px 9px;z-index:1;
+  background:#FFF8EC;border-radius:999px;box-shadow:0 0 0 2px #D9A63A,0 10px 18px -12px rgba(0,0,0,.7);text-align:center;transition:opacity .4s ease,transform .6s ease}
+.kl-hi{font-family:"Mukta Mahee","Noto Sans Gurmukhi",sans-serif;font-weight:700;font-size:clamp(1rem,4.2vw,1.25rem);line-height:1.2;color:#9A1430}
+.kl-kick{font:700 clamp(.62rem,2.6vw,.76rem)/1.25 var(--ui-font,system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--kl-ink)}
+
+.env.kl>.kl-stage{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:16px;width:min(90vw,420px,calc((100svh - 190px) * 2 / 3));aspect-ratio:2/3;
+  box-shadow:0 26px 44px -26px rgba(0,0,0,.8);transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .55s ease .1s}
+.kl-stage>*{position:absolute;display:block}
+.kl-l{inset:0;width:100%;height:100%;pointer-events:none}
+.kl-kl{transform-origin:24% 13%}
+.kl-kc{transform-origin:50% 13%}
+.kl-kr{transform-origin:76% 13%}
+.kl-leafw{inset:0;pointer-events:none;transform-origin:50% 13%;z-index:2}
+.kl-leaf{transform-origin:50% 58.667%}
+
+/* the card: the ceremony first, then where the leaf fell, the couple's names and the date */
+.kl-card{left:10%;width:80%;top:73.333%;height:22%;box-sizing:border-box;padding:6cqw 5cqw 2cqw;display:grid;place-items:center;text-align:center;pointer-events:none;
+  background:#FFF8EC;border-radius:3.5cqw;box-shadow:0 0 0 1cqw #D9A63A,0 0 0 1.5cqw #7C0B1C,0 3cqw 5cqw -2cqw rgba(30,0,7,.7)}
+.kl-cpre,.kl-cpost{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:1cqw;transition:opacity .6s ease}
+.kl-cpost{opacity:0}
+.kl-chi{font-family:"Mukta Mahee","Noto Sans Gurmukhi",sans-serif;font-weight:700;font-size:7cqw;line-height:1.1;color:#9A1430}
+.kl-fell{font:600 italic 3cqw/1.2 var(--display,serif);color:#8C6418}
+.kl-ckick{font:700 2.4cqw/1.2 var(--ui-font,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:#7C0B1C}
+.kl-names{font:700 calc(7.4cqw * var(--k,1))/1.1 var(--display,serif);color:var(--kl-ink);white-space:nowrap}
+.kl-when{font:700 2.8cqw/1.2 var(--ui-font,system-ui,sans-serif);color:#6A3442}
+.kl-when:empty{display:none}
+
+.kl-tap{inset:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;border-radius:16px}
+.kl-tap:focus-visible{outline:2px solid #D9A63A;outline-offset:4px}
+
+.kl-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));width:max-content;max-width:calc(100% - 32px);margin:0;
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,248,236,.96);
+  font-family:var(--ui-font,system-ui,sans-serif);font-weight:700;font-size:1.02rem;color:#3D0816;pointer-events:none;transition:opacity .3s ease;z-index:6}
+.kl-pulse{width:8px;height:8px;border-radius:50%;background:#D9A63A;animation:klPulse 2.4s ease-out infinite}
+@keyframes klPulse{0%{box-shadow:0 0 0 0 rgba(217,166,58,.7)}70%,100%{box-shadow:0 0 0 12px rgba(217,166,58,0)}}
+.kl-ctrls{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease;z-index:7}
+.kl-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;font:600 .85rem/1 var(--ui-font,system-ui,sans-serif);letter-spacing:.02em;
+  background:rgba(255,248,236,.94);color:#3D0816;border:1px solid rgba(61,8,22,.3)}
+.kl-ctrl:focus-visible{outline:2px solid #D9A63A;outline-offset:2px}
+
+/* stages: the kaleere swing, the middle one hardest; the leaf goes with it, comes loose and falls */
+.env.kl[class*="s-"]{cursor:default}
+.env.kl[class*="s-"] :is(.kl-prompt,.kl-ctrls){opacity:0}
+.env.kl.s-shake .kl-kc{animation:klSwing 2.6s ease-in-out both}
+.env.kl.s-shake .kl-kl{animation:klSwing 2.4s .08s ease-in-out both reverse}
+.env.kl.s-shake .kl-kr{animation:klSwingS 2.3s .14s ease-in-out both}
+@keyframes klSwing{0%{transform:none}12%{transform:rotate(9deg)}30%{transform:rotate(-7deg)}47%{transform:rotate(5deg)}63%{transform:rotate(-3.5deg)}79%{transform:rotate(2deg)}100%{transform:none}}
+@keyframes klSwingS{0%{transform:none}14%{transform:rotate(-7deg)}33%{transform:rotate(6deg)}52%{transform:rotate(-4deg)}70%{transform:rotate(2.5deg)}100%{transform:none}}
+.env.kl.s-shake .kl-leafw{animation:klLoose 546ms ease-in-out both}
+@keyframes klLoose{0%{transform:none}57%{transform:rotate(9deg)}100%{transform:rotate(1deg)}}
+.env.kl.s-shake .kl-leaf{animation:klFall 1.05s .55s both}
+@keyframes klFall{
+  0%{transform:none;animation-timing-function:cubic-bezier(.45,0,.9,.6)}
+  70%{transform:translate(-2cqw,21cqw) rotate(230deg);animation-timing-function:cubic-bezier(.2,.8,.4,1)}
+  84%{transform:translate(-1cqw,19cqw) rotate(215deg);animation-timing-function:ease-in}
+  100%{transform:translate(-1.2cqw,21cqw) rotate(205deg)}}
+.env.kl.s-name .kl-cpre{opacity:0}
+.env.kl.s-name .kl-cpost{opacity:1}
+.env.kl.s-lift>.kl-stage{transform:translateY(-4%) scale(1.05);opacity:0}
+.env.kl.s-lift>.kl-plaque{opacity:0;transform:translateY(-20px)}
+/* reduced motion: the leaf on the card, the names shown */
+.env.kl.s-set .kl-leaf{transform:translate(-1.2cqw,21cqw) rotate(205deg)}
+.env.kl.s-set .kl-cpre{opacity:0}
+.env.kl.s-set .kl-cpost{opacity:1}
+.env.kl.s-fade{opacity:0;transition:opacity .5s ease}
+.env.kl.s-done{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .kl-pulse{animation:none}
+  .env.kl :is(.kl-stage,.kl-plaque,.kl-l,.kl-leafw,.kl-cpre,.kl-cpost){transition:none!important;animation:none!important}
+}
