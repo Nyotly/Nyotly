@@ -2,7 +2,7 @@
 import { h, reduceMotion, observeReveal } from './site.js';
 const occHref = s => ({ christmas: '/christmas', 'new-years-eve': '/new-years-eve' })[s] || `/occasions/${s}`; // seasonal occasions open their own festive page
 import { Motion } from '/motion/motion.js';
-import { designs, occasionLabel, productName, occasions as occasionsList } from '/engine/catalogue.js';
+import { designs, mix, occasionLabel, productName, occasions as occasionsList } from '/engine/catalogue.js';
 
 /* ── Living Envelope (hero) ── */
 if (document.getElementById('hv')) {
@@ -56,8 +56,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
   let chips = [], R = 400, step = .2, W = 0, H = 0, cy = 0, phi = 0, sel = -1, raf = 0, auto = 0, touched = false;
   const SHORTN = { wedding: 'Wedding', birthday: 'Birthday', housewarming: 'Housewarming', puja: 'Puja', baby: 'Baby & Kids', christmas: 'Christmas', 'new-years-eve': 'New Year’s Eve' };
   const chipName = c => SHORTN[c.slug] || c.name.split(' & ')[0];
-  const catOf = d => (occasionsList.find(o => o.key === d.occasion) || {}).category || d.occasion;
-  const designsFor = slug => designs.filter(d => d.status === 'available' && catOf(d) === slug);
+  const designsFor = slug => designs.filter(d => d.status === 'available' && d.category === slug);
 
   function build() {
     list.replaceChildren(...cats.map((c, k) => h('li', {}, h('a', { class: 'od-chip', href: occHref(c.slug), 'data-k': k, draggable: 'false' },
@@ -369,10 +368,7 @@ if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});
    Built from the live catalogue, so new designs appear automatically. Pauses on hover/focus and off-screen; still for reduced motion. ── */
 (() => {
   const wall = document.getElementById('hx-wall'); if (!wall) return;
-  const live = designs.filter(d => d.status === 'available'); if (live.length < 3) return;
-  // interleave occasions so neighbouring screens differ
-  const byOcc = {}; live.forEach(d => (byOcc[d.occasion] ||= []).push(d));
-  const mixed = []; for (let k = 0; mixed.length < live.length; k++) Object.values(byOcc).forEach(l => { if (l[k]) mixed.push(l[k]); });
+  const mixed = mix(24); if (mixed.length < 3) return;   // neighbouring screens come from different occasions
   const card = (d, hidden) => h('li', hidden ? { 'aria-hidden': 'true' } : {}, h('a', { class: 'hx-card', href: d.detailUrl, tabindex: hidden ? '-1' : null, 'aria-label': hidden ? null : `${d.name} — ${occasionLabel(d.occasion)} invitation` },
     h('img', { src: `${d.phone}-400.webp`, alt: '', width: '400', height: '866', loading: 'lazy', decoding: 'async' }),
     h('span', {}, h('b', { text: d.name }), h('small', { text: occasionLabel(d.occasion) }))));
@@ -420,8 +416,7 @@ if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});
   const $k = sec.querySelector('#fg-kicker'), $q = sec.querySelector('#fg-quote'), $n = sec.querySelector('#fg-count'), $cta = sec.querySelector('#fg-cta'), info = sec.querySelector('.fg-info');
   const N = items.length, still = reduceMotion.matches;
   // real counts: published designs of an active product, per occasion category
-  const catOf = key => occasionsList.find(o => o.key === key)?.category;
-  const count = cat => designs.filter(d => d.status === 'available' && catOf(d.occasion) === cat).length;
+  const count = cat => designs.filter(d => d.status === 'available' && d.category === cat).length;
   const data = items.map(li => { const n = count(li.dataset.cat); return { ...li.dataset, n,
     href: n ? `/invitations?occasion=${li.dataset.key}` : occHref(li.dataset.cat) }; });
   items.forEach((li, i) => li.querySelector('.fg-card').href = data[i].href);
@@ -515,12 +510,11 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
    screen "develops" like a photograph. Auto-turns while on screen until the visitor touches it. */
 (() => {
   const sec = document.querySelector('.ex-sec'); if (!sec) return;
-  const list = designs.filter(d => d.status === 'available');
+  const list = mix(24);
   if (!list.length) { sec.hidden = true; return; }
   const deck = document.getElementById('xs-deck'), strip = document.getElementById('xs-strip'), n = list.length;
   const $ = id => document.getElementById(id);
   const ACC = { wedding: '#8D233D', engagement: '#8D233D', birthday: '#5B2A86', housewarming: '#1F6B4A', puja: '#B0531A', baby: '#2F5A8F', christmas: '#1E3B2C', 'new-years-eve': '#8C6A26' };
-  const catOf = key => occasionsList.find(o => o.key === key)?.category;
   const src = d => `/img/designs/${d.id}-phone-400.webp`;
   const fb = e => { const i = e.target; if (!i.dataset.fb) { i.dataset.fb = 1; i.removeAttribute('srcset'); const d = list[+i.dataset.k]; i.src = `${d.cover}-400.webp`; } };
   const cards = list.map((d, k) => h('a', { class: 'xs-card', href: d.detailUrl, 'aria-label': `${d.name} — ${occasionLabel(d.occasion)} invitation`, draggable: 'false' },
@@ -557,7 +551,7 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
     $('xs-meta').textContent = [occasionLabel(d.occasion), d.style].filter(Boolean).join(' · ');
     $('xs-sum').textContent = d.summary || '';
     $('xs-try').href = d.previewUrl; $('xs-more').href = d.detailUrl;
-    sec.style.setProperty('--ex-accent', ACC[catOf(d.occasion)] || ACC.wedding);
+    sec.style.setProperty('--ex-accent', ACC[d.category] || ACC.wedding);
     thumbs.forEach((t, k) => t.firstChild.setAttribute('aria-current', k === cur ? 'true' : 'false'));
     const t = thumbs[cur]; strip.scrollTo({ left: t.offsetLeft - strip.clientWidth / 2 + t.offsetWidth / 2, behavior: RM() ? 'auto' : 'smooth' });
     if (!RM()) { copy.classList.remove('is-wipe'); void copy.offsetWidth; copy.classList.add('is-wipe'); }
@@ -605,9 +599,9 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
   new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { near = true; fetchNear(); io.disconnect(); } }, { rootMargin: '600px 0px' }).observe(sec);
   layout(); info(); develop();
   // honest note about occasions without published designs yet
-  const have = new Set(list.map(d => catOf(d.occasion)));
+  const have = new Set(list.map(d => d.category));
   const waiting = occasionsList.filter(o => !have.has(o.category)).map(o => o.label);
-  sec.querySelector('.ex-soon').textContent = waiting.length ? `New ${waiting.join(', ')} collections are being designed now.` : '';
+  sec.querySelector('.ex-soon').textContent = designs.length > n ? `A selection of ${n} from our ${designs.length} designs.` : waiting.length ? `New ${waiting.join(', ')} collections are being designed now.` : '';
 })();
 
 /* Section labels as letter tiles (HOW IT WORKS style): tiles flip into place when the label arrives (replays each visit) */

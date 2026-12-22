@@ -1,0 +1,39 @@
+@import url(/engine/kit.css);
+/* Sargam Sandhya: evening lilac, plum and a little brass. Amita's pen strokes feel like a handwritten song book. */
+[data-theme="bhajan-sandhya-001"]{--bg:#F3EAF8;--card:#FFFBFE;--ink:#2F1740;--soft:#604A70;--main:#5B2470;--main-d:#3A1450;--accent:#D9A33A;--title:#5B2470;--r:18px;--tw:700;--track:0;
+  --display:"Amita","Hind",serif;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/bhajan-sandhya-001/assets/divider.svg);--dw:210px;--dh:36px;--name-size:clamp(2.3rem,10.4vw,3.8rem);--art-h:52svh;--art-pos:50% 60%;--seal:50% 50% 50% 50%/42% 42% 58% 58%}
+[data-theme="bhajan-sandhya-001"] :is(.cover-names,.sec-title,.closing-title,.evs-name){line-height:1.35}
+@media (max-aspect-ratio:1/1),(max-width:899px){[data-theme="bhajan-sandhya-001"] .cover-inner{border-top:5px solid #D9A33A}}
+[data-theme="bhajan-sandhya-001"] .cover-date{font-family:var(--body);font-weight:600}
+/* the countdown is the keyboard: ivory keys with black ones between them */
+[data-theme="bhajan-sandhya-001"] .inv[data-lcount=strip] .cd-grid{position:relative;background:#4A1610;padding:12px 10px 12px;gap:3px;border-radius:12px;box-shadow:inset 0 0 0 2px #D9A33A,0 18px 30px -22px #2F1740}
+[data-theme="bhajan-sandhya-001"] .inv[data-lcount=strip] .cd-cell{background:linear-gradient(#EFE3D2,#FFFDF6 30%,#fff);color:var(--ink);border-radius:2px 2px 7px 7px;padding:60px 4px 12px}
+[data-theme="bhajan-sandhya-001"] .cd-cell b{color:var(--main)}
+[data-theme="bhajan-sandhya-001"] .cd-cell{position:relative}[data-theme="bhajan-sandhya-001"] .cd-cell+.cd-cell::before{content:"";position:absolute;left:-14px;top:0;width:25px;height:50px;border-radius:0 0 4px 4px;background:linear-gradient(#5A4B63,#160A1C);z-index:1}
+/* the programme sits on the gaddi cloth */
+[data-theme="bhajan-sandhya-001"] .sec-events{max-width:none;background:linear-gradient(#E3D1EE,#E9DAF2)}
+[data-theme="bhajan-sandhya-001"] .evs{box-shadow:inset 0 0 0 1px var(--line),0 14px 22px -20px #2F1740;background:var(--card)}
+[data-theme="bhajan-sandhya-001"] .evs:nth-child(even) .evs-time{background:#A02B62}
+[data-theme="bhajan-sandhya-001"] .info-item{--note:#FFF3D2;border-top:3px solid #D9A33A}[data-theme="bhajan-sandhya-001"] .info-item:nth-child(4n+2),[data-theme="bhajan-sandhya-001"] .info-item:nth-child(4n+3){--note:#FBE0EA}
+[data-theme="bhajan-sandhya-001"] .sec-closing{max-width:none;background:linear-gradient(#F3EAF8,#E3CDEF)}
+/* opening */
+body[data-theme="bhajan-sandhya-001"] .env.sc{--sc-bg:#1E1040;--sc-accent:#FFD36B;--sc-name:#FFE3A0;--sc-say:8.6%;--sc-size:9.2cqw;--sc-weight:700;--sc-hi:#FFE3A0;--sc-pill:rgba(28,10,48,.72)}
+body[data-theme="bhajan-sandhya-001"] .sc-name{line-height:1.3}body[data-theme="bhajan-sandhya-001"] .sc-hi{font-size:1.6rem}
+[data-theme="bhajan-sandhya-001"] .sc .k .cue,[data-theme="bhajan-sandhya-001"] .sc .k .gold{opacity:0}
+[data-theme="bhajan-sandhya-001"] .sc .k0:not(.on) .cue,[data-theme="bhajan-sandhya-001"] .sc .k0.on~.k1:not(.on) .cue,[data-theme="bhajan-sandhya-001"] .sc .k1.on~.k2:not(.on) .cue,[data-theme="bhajan-sandhya-001"] .sc .k2.on~.k3:not(.on) .cue,[data-theme="bhajan-sandhya-001"] .sc .k3.on~.k4:not(.on) .cue{animation:bsCue 1.5s ease-in-out infinite both}
+@keyframes bsCue{0%,100%{opacity:.25;transform:scale(.86)}50%{opacity:1;transform:scale(1.06)}}
+[data-theme="bhajan-sandhya-001"] .sc .k.on,[data-theme="bhajan-sandhya-001"] .sc.s-dha .k5,[data-theme="bhajan-sandhya-001"] .sc.s-ni .k6,[data-theme="bhajan-sandhya-001"] .sc.s-sa .k7{animation:bsKey .5s ease both}[data-theme="bhajan-sandhya-001"] .sc .k.on .gold,[data-theme="bhajan-sandhya-001"] .sc.s-dha .k5 .gold,[data-theme="bhajan-sandhya-001"] .sc.s-ni .k6 .gold,[data-theme="bhajan-sandhya-001"] .sc.s-sa .k7 .gold{opacity:1;transition:opacity .25s}
+[data-theme="bhajan-sandhya-001"] .sc:not(.s-dha) .k:is(.k5,.k6,.k7){animation:none}
+@keyframes bsKey{0%,100%{transform:none}35%{transform:translateY(6px)}}
+[data-theme="bhajan-sandhya-001"] .sc .n{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.35) rotate(-160deg)}
+[data-theme="bhajan-sandhya-001"] .sc .k0.on~.n0,[data-theme="bhajan-sandhya-001"] .sc .k1.on~.n1,[data-theme="bhajan-sandhya-001"] .sc .k2.on~.n2,[data-theme="bhajan-sandhya-001"] .sc .k3.on~.n3,[data-theme="bhajan-sandhya-001"] .sc .k4.on~.n4,[data-theme="bhajan-sandhya-001"] .sc.s-dha .n5,[data-theme="bhajan-sandhya-001"] .sc.s-ni .n6,[data-theme="bhajan-sandhya-001"] .sc.s-sa .n7{opacity:1;transform:none;transition:transform 1.1s cubic-bezier(.2,.75,.25,1),opacity .2s}
+[data-theme="bhajan-sandhya-001"] .sc:not(.s-dha) :is(.n5),[data-theme="bhajan-sandhya-001"] .sc:not(.s-ni) .n6,[data-theme="bhajan-sandhya-001"] .sc:not(.s-sa) .n7{opacity:0!important}
+[data-theme="bhajan-sandhya-001"] .sc .bellows{transform-origin:50% 100%!important}[data-theme="bhajan-sandhya-001"] .sc.s-begun .bellows{animation:bsPump 1.3s ease-in-out infinite}
+@keyframes bsPump{0%,100%{transform:none}50%{transform:scaleY(.9)}}
+[data-theme="bhajan-sandhya-001"] .sc .lamp{opacity:.35}[data-theme="bhajan-sandhya-001"] .sc .moon{opacity:.4;transform:scale(.8)}
+[data-theme="bhajan-sandhya-001"] .sc.s-glow .lamp,[data-theme="bhajan-sandhya-001"] .sc.s-glow .moon{opacity:1;transform:none;transition:opacity .9s,transform 1.2s}
+[data-theme="bhajan-sandhya-001"] .sc.s-glow .jh0{animation:bsJhA .42s 3 ease-in-out}[data-theme="bhajan-sandhya-001"] .sc.s-glow .jh1{animation:bsJhB .42s 3 ease-in-out}
+@keyframes bsJhA{50%{transform:translateX(3px)}}@keyframes bsJhB{50%{transform:translateX(-3px)}}
+[data-theme="bhajan-sandhya-001"] .sc.s-glow .bs-petals i{animation:bsRise calc(2.8s + var(--r)*2s) calc(var(--q)*1.6s) ease-out both}
+.bs-petals i{left:calc(var(--r)*100%);bottom:16%;width:2.8cqw;height:2.2cqw;border-radius:70% 20% 70% 20%;background:#FFC83A}.bs-petals i:nth-child(3n){background:#F58CA6}
+@keyframes bsRise{0%{opacity:0;transform:none}15%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--q) - .5)*30cqw),-62cqh) rotate(calc(var(--r)*600deg))}}

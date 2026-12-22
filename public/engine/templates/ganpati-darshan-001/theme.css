@@ -1,0 +1,36 @@
+@import url(/engine/kit.css);
+/* Mandal Lights: night blue, rows of coloured bulbs, Khand's tall letters like a painted mandal banner. */
+[data-theme="ganpati-darshan-001"]{--bg:#0B1238;--card:#18215C;--ink:#F4F2FF;--soft:#C7CCF2;--main:#FFC24A;--on:#1B1033;--main-d:#A3163A;--accent:#FF4F8B;--title:#FFFFFF;--name:#FFD98A;--r:8px;--rb:8px;--tw:700;--track:.01em;--line:rgba(160,175,255,.3);
+  --display:"Khand","Mukta",sans-serif;--body:"Mukta",system-ui,sans-serif;--divider:url(/engine/templates/ganpati-darshan-001/assets/divider.svg);--dw:260px;--dh:40px;--cover-at:8svh;--name-size:clamp(2.9rem,13.4vw,5rem);
+  --bulbs:radial-gradient(circle,#FFF3C4 0 2.4px,rgba(255,194,74,.55) 3px,transparent 9px) 0 0/44px 20px repeat-x,radial-gradient(circle,#FFE0EC 0 2.4px,rgba(255,79,139,.6) 3px,transparent 9px) 22px 0/44px 20px repeat-x}
+body[data-theme="ganpati-darshan-001"] .music-ctl{--on:#fff}
+[data-theme="ganpati-darshan-001"] .cover-names{line-height:.95}
+[data-theme="ganpati-darshan-001"] .sec-title{font-size:clamp(2.3rem,10vw,3.2rem);line-height:1}
+/* a string of bulbs along the top and bottom of the lit bands */
+[data-theme="ganpati-darshan-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;position:relative;background:#1D2A72}
+[data-theme="ganpati-darshan-001"] :is(.sec-countdown,.sec-rsvp)::after{content:"";position:absolute;left:0;right:0;top:4px;height:20px;background:var(--bulbs)}
+/* the invitation is the mandal's board, framed in bulbs */
+[data-theme="ganpati-darshan-001"] .inv .invite-card{border-radius:10px;background:#8E1B3E;--soft:#FFE1EA;--main:#FFD98A;--ink:#fff;color:#fff;position:relative;padding:46px 34px;box-shadow:0 0 0 3px #FFC24A,0 0 46px -6px rgba(255,79,139,.6)}
+[data-theme="ganpati-darshan-001"] .inv .invite-card::before,[data-theme="ganpati-darshan-001"] .inv .invite-card::after{content:"";position:absolute;left:8px;right:8px;top:8px;height:20px;background:var(--bulbs);pointer-events:none}
+[data-theme="ganpati-darshan-001"] .inv .invite-card::after{top:auto;bottom:8px}
+/* darshan passes: every stub in another bulb colour */
+[data-theme="ganpati-darshan-001"] .evs{background:#F4F2FF;color:#1B1033;--ink:#1B1033;--soft:#454066;--title:#1B1033;--card:#F4F2FF;--main:#A3163A;--on:#fff}
+[data-theme="ganpati-darshan-001"] .evs:nth-child(2){--main:#0F6365}[data-theme="ganpati-darshan-001"] .evs:nth-child(3){--main:#9A3E08}[data-theme="ganpati-darshan-001"] .evs:nth-child(4){--main:#3A3796}
+[data-theme="ganpati-darshan-001"] .evs-time{font-family:var(--display);font-size:1.2rem;line-height:1.15}
+[data-theme="ganpati-darshan-001"] .cd-cell b{font-size:clamp(2.6rem,12vw,3.6rem);line-height:1}
+[data-theme="ganpati-darshan-001"] .rsvp-seal{box-shadow:0 0 0 5px #1D2A72,0 0 0 8px #FF4F8B,0 0 44px rgba(255,194,74,.5)}
+/* opening */
+body[data-theme="ganpati-darshan-001"] .env.sc{--sc-bg:#070B26;--sc-ink:#FFFFFF;--sc-accent:#FFD98A;--sc-name:#FFD98A;--sc-say:9%;--sc-size:15cqw;--sc-weight:700;--sc-pill:rgba(6,9,34,.86)}
+[data-theme="ganpati-darshan-001"] .sc-name{line-height:.92}
+.env.sc .ghanta{transform-origin:50% 0}.env.sc:not(.s-go) .ghanta{animation:gdIdle 5s ease-in-out infinite}
+@keyframes gdIdle{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+.env.sc.s-go .ghanta{animation:gdRing 2.6s ease-out both}
+@keyframes gdRing{0%{transform:none}10%{transform:rotate(20deg)}26%{transform:rotate(-17deg)}42%{transform:rotate(12deg)}58%{transform:rotate(-8deg)}76%{transform:rotate(4deg)}100%{transform:none}}
+.env.sc .toll{opacity:0}.env.sc.s-go .toll{animation:gdToll 1.5s ease-out both}.env.sc.s-go .t2{animation-delay:.45s}
+@keyframes gdToll{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(3.4)}}
+.env.sc .row{opacity:0}
+.env.sc.s-r0 .r0,.env.sc.s-r1 .r1,.env.sc.s-r2 .r2,.env.sc.s-r3 .r3,.env.sc.s-r4 .r4{opacity:1;animation:gdOn .5s steps(1) both}
+@keyframes gdOn{0%{opacity:.9}20%{opacity:.15}40%{opacity:1}60%{opacity:.4}80%,100%{opacity:1}}
+.env.sc .beam,.env.sc .halo,.env.sc .glowin{opacity:0}.env.sc .flame{opacity:0;transform:scale(0);transform-origin:50% 100%}
+.env.sc.s-lit :is(.beam,.halo,.glowin){opacity:1;transition:opacity .9s ease}.env.sc.s-lit .dusk{opacity:0;transition:opacity .9s ease}
+.env.sc.s-lit .flame{opacity:1;transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}

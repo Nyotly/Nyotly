@@ -1,0 +1,37 @@
+@import url(/engine/kit.css);
+/* Dhak in the Kash Field: white and alta red like a lal-paar sari, with the blue of a Sharat sky; Tiro Bangla for both scripts. */
+[data-theme="durga-puja-001"]{--bg:#F6FBFE;--card:#FFFFFF;--ink:#26141A;--soft:#5A4850;--main:#B8102B;--main-d:#7E0A1C;--accent:#F0701E;--title:#A60E27;--line:rgba(184,16,43,.26);--r:14px;--track:0;
+  --display:"Tiro Bangla",serif;--body:"Hind Siliguri",system-ui,sans-serif;--divider:url(/engine/templates/durga-puja-001/assets/divider.svg);--dw:230px;--dh:39px;--rb:999px;--art-pos:50% 0}
+[data-theme="durga-puja-001"] [lang="hi"],[data-theme="durga-puja-001"] [lang="bn"],[data-theme="durga-puja-001"] .invite-blessing{font-family:"Tiro Bangla",serif}
+[data-theme="durga-puja-001"] .sc-hi{font-size:1.5rem}
+/* the lal-paar border: a thick red band and a thin one */
+[data-theme="durga-puja-001"] .invite-card{border-radius:0;border-top:18px solid var(--main);border-bottom:18px solid var(--main);box-shadow:inset 0 5px 0 #fff,inset 0 8px 0 var(--main),inset 0 -5px 0 #fff,inset 0 -8px 0 var(--main),0 22px 40px -30px rgba(38,20,26,.6)}
+[data-theme="durga-puja-001"] .sec-title{border-radius:0;padding:.24em 1em .26em}
+[data-theme="durga-puja-001"] .sec-countdown{max-width:none;background:linear-gradient(#BDE2F6,#F6FBFE)}
+[data-theme="durga-puja-001"] .cd-cell{box-shadow:inset 0 0 0 2px #B8102B,inset 0 0 0 6px #fff,inset 0 0 0 7px #B8102B!important}
+[data-theme="durga-puja-001"] .evs{border-radius:0;border-left:12px solid var(--main);box-shadow:inset 3px 0 0 #fff,inset 5px 0 0 var(--main),0 14px 26px -20px rgba(38,20,26,.55)}
+[data-theme="durga-puja-001"] .sec-info{max-width:none;background:linear-gradient(#F6FBFE,#D3ECFA 40%,#D3ECFA 70%,#F6FBFE)}[data-theme="durga-puja-001"] .sec-info>*{max-width:600px;margin-inline:auto}
+[data-theme="durga-puja-001"] .info-item{box-shadow:none}
+/* the reply: alta drawn on white, a dot in a ring */
+[data-theme="durga-puja-001"] .rsvp-seal{box-shadow:0 0 0 6px #F6FBFE,0 0 0 9px #B8102B,0 0 0 17px #F6FBFE,0 0 0 18.5px #B8102B;margin-top:44px;margin-bottom:34px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="durga-puja-001"]{--art-pos:50% 50%}}
+/* opening */
+body[data-theme="durga-puja-001"] .env.sc{--sc-bg:#5FAFDC;--sc-accent:#F0701E;--sc-name:#A60E27;--sc-hi:#A60E27;--sc-say:8.2%;--sc-size:10.2cqw;--sc-ink:#3A1119;--sc-pill:rgba(94,10,24,.9);--sc-pill-ink:#fff}
+.sc :is(.ma,.fume,.agun,.taal){opacity:0}
+.sc .ma{transform:translateY(34px)}.sc .taal{transform:scale(.3)}.sc .sc-pic .agun{transform-origin:50% 86%;transform:scale(.2)}
+.sc .sc-pic .fume{transform-origin:50% 100%;transform:scale(.45,.25)}
+.sc .m0{animation:dpDrift 9s ease-in-out infinite alternate}@keyframes dpDrift{to{transform:translateX(12px)}}
+.sc :is(.dhak,.kathi,.taal){pointer-events:none}
+.sc .ht0.on~.dk0,.sc .ht1.on~.dk1{animation:dpThump .62s ease-out both}@keyframes dpThump{0%,40%,100%{transform:none}18%,58%{transform:scale(1.07) translateY(-3px)}}
+.sc .ht0.on~.kt0,.sc .ht1.on~.kt1{animation:dpBeat .62s ease-in-out both}@keyframes dpBeat{0%,36%,76%,100%{transform:none}16%,56%{transform:rotate(-9deg)}}
+.sc .ht0.on~.tl0,.sc .ht1.on~.tl1{animation:dpRing .7s ease-out 2 both}@keyframes dpRing{0%{opacity:0;transform:scale(.3)}25%{opacity:.95}100%{opacity:0;transform:scale(1.5)}}
+.sc .dhun.on~.agun{opacity:1;transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.sc.s-smoke .fume{opacity:.95;transform:none;transition:transform 1.5s cubic-bezier(.2,.7,.3,1),opacity .5s}
+.sc.s-part .m0{animation:none;opacity:0;transform:translateX(-230px);transition:transform 1.9s cubic-bezier(.5,0,.3,1),opacity 1.5s .3s}
+.sc.s-part .m1{opacity:0;transform:translateX(230px);transition:transform 1.9s cubic-bezier(.5,0,.3,1),opacity 1.5s .3s}
+.sc.s-part .m2{transform:translateY(120px) scale(.8);transition:transform 1.9s cubic-bezier(.5,0,.3,1)}
+.sc.s-ma .ma{opacity:1;transform:none;transition:transform 1.8s cubic-bezier(.2,.7,.2,1),opacity 1.3s}
+.sc.s-ma .fume{opacity:0;transform:scale(1.25,1.15);transition:transform 1.6s ease-out,opacity 1.3s .2s}
+.sc.s-ma .dps i{animation:dpFall calc(3s + var(--r)*2s) calc(var(--q)*1.6s) ease-in both}
+.dps i{left:calc(var(--r)*100%);top:-4%;width:4cqw;height:4cqw;border-radius:50%;background:radial-gradient(circle,#F0701E 0 22%,transparent 23%),conic-gradient(#fff 0 40deg,transparent 0 60deg,#fff 0 100deg,transparent 0 120deg,#fff 0 160deg,transparent 0 180deg,#fff 0 220deg,transparent 0 240deg,#fff 0 280deg,transparent 0 300deg,#fff 0 340deg,transparent 0)}
+@keyframes dpFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.95;transform:translate(calc((var(--q) - .5)*30cqw),108cqh) rotate(calc(var(--r)*540deg))}}

@@ -1,0 +1,37 @@
+@import url(/engine/kit.css);
+/* Vyaspeeth: young-leaf green with saffron, like a pandal dressed in mango leaves. Vesper Libre was drawn for Indian book pages. */
+[data-theme="ram-katha-001"]{--bg:#F2F7E4;--card:#FCFEF5;--ink:#1C3320;--soft:#46593F;--main:#1F5A2E;--main-d:#123C1C;--accent:#E8701E;--title:#1F5A2E;--r:14px;--tw:700;--track:-.005em;
+  --display:"Vesper Libre",serif;--body:"Noto Sans",system-ui,sans-serif;--divider:url(/engine/templates/ram-katha-001/assets/divider.svg);--dw:224px;--dh:42px;--name-size:clamp(2rem,9.2vw,3.4rem);--name-size-wide:clamp(2.8rem,3.7vw,3.8rem);--seal:14px}
+[data-theme="ram-katha-001"] :is(.cover-heading,.evs-time,.eyebrow){color:#A53C08}
+[data-theme="ram-katha-001"] .cover-heading{font:700 1.15rem/1.3 var(--display);letter-spacing:.02em;text-transform:none}
+[data-theme="ram-katha-001"] .sec-cover .rk-wide{display:none}
+[data-theme="ram-katha-001"] .inv[data-lcover=frame] .sec-cover{justify-content:flex-start}
+[data-theme="ram-katha-001"] .inv[data-lcover=frame] .cover-inner{padding:12.5svh 38px 90px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="ram-katha-001"] .sec-cover .rk-tall{display:none}[data-theme="ram-katha-001"] .sec-cover .rk-wide{display:block}
+  body[data-theme="ram-katha-001"] .inv[data-lcover=frame]:not(.inv-story) .sec-cover{width:100%;max-width:none;justify-content:flex-start}
+  body[data-theme="ram-katha-001"] .inv[data-lcover=frame] .k-art{object-fit:cover;object-position:50% 100%}
+  body[data-theme="ram-katha-001"] .inv[data-lcover=frame] .cover-inner{padding-top:12svh;max-width:760px}
+  body[data-theme="ram-katha-001"] .inv[data-lcover=frame] .cover-msg{max-width:46ch}}
+[data-theme="ram-katha-001"] .sec-cover .scroll-cue{display:none}
+/* pages of the pothi: red rule margins */
+[data-theme="ram-katha-001"] .invite-card{border-radius:3px;box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 8px var(--card),inset 0 0 0 9px #C3272B,0 18px 30px -26px #1C3320}
+[data-theme="ram-katha-001"] .sec-countdown{max-width:none;background:linear-gradient(90deg,rgba(12,46,24,.35),rgba(125,176,90,.12) 50%,rgba(12,46,24,.35)) 0 0/26px 100%,#1F5A2E;color:#fff;--title:#FFE3A0;--ink:#fff;--main:#FFC24A;--soft:#E4EFD2}
+[data-theme="ram-katha-001"] .sec-countdown:not(.sec-cover)::before{display:none}[data-theme="ram-katha-001"] .sec-countdown .eyebrow{color:#FFE3A0}
+[data-theme="ram-katha-001"] .inv[data-lcards=list] .evs-list{border-top:3px solid #E8701E}
+[data-theme="ram-katha-001"] .inv[data-lcards=list] .evs-when{color:var(--main);font-weight:700}
+[data-theme="ram-katha-001"] .info-item{border-radius:14px 14px 50px 14px;background:#E3EFC8}[data-theme="ram-katha-001"] .info-item:nth-child(even){border-radius:14px 14px 14px 50px;background:#FFE9CC}
+[data-theme="ram-katha-001"] .sec-closing{max-width:none;background:#FFE9CC}[data-theme="ram-katha-001"] .closing-title{color:#A53C08}
+/* opening */
+body[data-theme="ram-katha-001"] .env.sc{--sc-bg:#0F2E19;--sc-accent:#FFB02E;--sc-name:#FFE9A8;--sc-say:8.4%;--sc-size:10.6cqw;--sc-weight:700;--sc-hi:#FFD98A;--sc-pill:rgba(10,34,18,.8)}
+[data-theme="ram-katha-001"] .sc .raj-lit,[data-theme="ram-katha-001"] .sc .pgl,[data-theme="ram-katha-001"] .sc .str-b,[data-theme="ram-katha-001"] .sc .trail{opacity:0}[data-theme="ram-katha-001"] .sc .dawn{opacity:.4;transform:scale(.7)}
+[data-theme="ram-katha-001"] .sc:not(.s-go) .knot{animation:rkSway 5s ease-in-out infinite}@keyframes rkSway{50%{transform:rotate(7deg)}}
+[data-theme="ram-katha-001"] .sc.s-go:not(.s-shoot) .arw{transform:translateY(30px);transition:transform .36s cubic-bezier(.3,.6,.4,1)}
+[data-theme="ram-katha-001"] .sc.s-go:not(.s-shoot) .str-b{opacity:1}[data-theme="ram-katha-001"] .sc.s-go:not(.s-shoot) .str-a{opacity:0}
+[data-theme="ram-katha-001"] .sc.s-shoot .arw{transform:translateY(-250px);opacity:0;transition:transform .24s linear,opacity .1s .2s}
+[data-theme="ram-katha-001"] .sc.s-shoot .trail{animation:rkTrail .8s ease-out both}@keyframes rkTrail{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+[data-theme="ram-katha-001"] .sc.s-open .knot{transform:scale(1.7) rotate(80deg);opacity:0;transition:transform .7s ease-out,opacity .6s ease-in}
+[data-theme="ram-katha-001"] .sc.s-open .st{transform:translateX(var(--sx));transition:transform 1.25s var(--sd) cubic-bezier(.35,.9,.3,1)}
+[data-theme="ram-katha-001"] .sc.s-raj .raj-lit,[data-theme="ram-katha-001"] .sc.s-raj .pgl{opacity:1;transition:opacity 1.1s ease}[data-theme="ram-katha-001"] .sc.s-raj .dawn{opacity:1;transform:none;transition:opacity 1s,transform 1.6s ease-out}
+[data-theme="ram-katha-001"] .sc.s-open .rk-leaves i{animation:rkFall calc(2.4s + var(--r)*2s) calc(var(--q)*1.2s) ease-in both}
+.rk-leaves i{left:calc(10% + var(--r)*80%);top:26%;width:3cqw;height:2.2cqw;border-radius:80% 10% 80% 10%;background:#FFB02E}.rk-leaves i:nth-child(3n){background:#7DB05A}.rk-leaves i:nth-child(4n){background:#E8501E}
+@keyframes rkFall{0%{opacity:0;transform:none}10%{opacity:1}80%{opacity:.9}100%{opacity:0;transform:translate(calc((var(--q) - .5)*50cqw),66cqh) rotate(calc(var(--r)*700deg))}}

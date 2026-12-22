@@ -14,9 +14,8 @@ const LAUNCH = ['wedding', 'birthday', 'housewarming', 'puja', 'baby', 'christma
 const OPENING = { envelope: 'Envelope opening', flaps: 'Envelope opening', door: 'Door opening', glitter: 'Scratch-glitter opening', curtain: 'Curtain opening', tree: 'Light-the-tree opening', ribbon: 'Untie-the-ribbon opening', bauble: 'Bauble opening', clock: 'Midnight clock opening', chandelier: 'Chandelier opening', fireworks: 'Fireworks opening', wish: 'Blow-out-the-candles opening', key: 'Turn-the-key opening', petals: 'Petal-offering opening', bangles: 'Stacking-bangles opening', steps: 'Little-footsteps opening', ghanti: 'Temple-bell opening', blueprint: 'Draw-the-house opening', sky: 'Sky-lantern opening', lori: 'Rock-the-cradle opening' };
 
 /* designs grouped by occasion category (catalogue keys → categories, e.g. baby-shower → baby) */
-const catOf = key => occasions.find(o => o.key === key)?.category || key;
 const live = designs.filter(d => d.status === 'available');
-const byCat = cat => live.filter(d => catOf(d.occasion) === cat);
+const byCat = cat => live.filter(d => d.category === cat);
 const cats = LAUNCH.filter(c => occasions.some(o => o.category === c));      // only categories that are active on the site
 
 let names = {};                                                               // category → official name (from the catalogue API)

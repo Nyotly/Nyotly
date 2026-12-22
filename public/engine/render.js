@@ -67,6 +67,11 @@ export function nameSpan(name, extra, who) {
   return h('span', { class: [fit, extra].filter(Boolean).join(' ') || null, style: `--w:${Math.max(4, longest)}`, text: n, 'data-nm': who || null, 'data-nm-x': who && extra ? extra : null });
 }
 
+/* The language of a short line in its own script, so it gets the right letters and screen readers say it properly. */
+const SCRIPTS = [['hi', /[\u0900-\u097F]/], ['ur', /[\u0600-\u06FF]/], ['bn', /[\u0980-\u09FF]/], ['pa', /[\u0A00-\u0A7F]/], ['gu', /[\u0A80-\u0AFF]/], ['ta', /[\u0B80-\u0BFF]/], ['te', /[\u0C00-\u0C7F]/], ['kn', /[\u0C80-\u0CFF]/], ['ml', /[\u0D00-\u0D7F]/], ['he', /[\u0590-\u05FF]/]];
+let blessingLang = null;
+const scriptLang = t => blessingLang || SCRIPTS.find(([, re]) => re.test(t))?.[0] || 'en';
+
 /* Add to calendar: Google Calendar link + .ics file (Apple Calendar, Outlook, Android). */
 const icsDate = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 const icsText = t => String(t || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
@@ -298,7 +303,7 @@ const sections = {
     const memberList = (title, list) => list.length ? h('div', { class: 'fam-members' }, title ? h('h3', { text: title }) : null,
       h('ul', {}, list.map(m => h('li', { class: 'fam-m' }, img(ctx.image(m.photo), '96px', 'fam-photo', m.name), h('b', { text: m.name }), m.relation ? h('span', { text: m.relation }) : null)))) : null;
     return h('section', { class: 'sec sec-family' },
-      c.blessing ? h('p', { class: 'blessing', lang: 'hi', text: c.blessing }) : null,
+      c.blessing ? h('p', { class: 'blessing', lang: scriptLang(c.blessing), text: c.blessing }) : null,
       secHead(c.title),
       para(c.intro, 'fam-intro'),
       h('div', { class: 'fam-grid' }, col(c.brideTitle, c.brideFamily), col(c.groomTitle, c.groomFamily)),
@@ -316,7 +321,7 @@ const sections = {
       h('div', { class: 'invite-card' },
         archFrame(),
         h('div', { class: 'invite-in' },
-          c.blessing ? h('p', { class: 'invite-blessing', lang: 'hi', text: c.blessing }) : null,
+          c.blessing ? h('p', { class: 'invite-blessing', lang: scriptLang(c.blessing), text: c.blessing }) : null,
           c.greeting ? h('p', { class: 'invite-greeting', text: c.greeting }) : null,
           c.verse ? h('p', { class: 'invite-verse', text: c.verse }) : null,
           c.hosts ? h('p', { class: 'invite-hosts', text: c.hosts }) : null,
@@ -572,6 +577,8 @@ export function renderInvitation(opts) {
   const { config, content } = opts;
   const ctx = { ...opts, image: opts.image || defaultImageResolver(config), cleanups: [] };
   const root = h('article', { class: config.layout === 'story' ? 'inv inv-story' : 'inv', 'data-template': config.id });
+  blessingLang = config.blessingLang || null;
+  for (const k in config.look || {}) root.dataset['l' + k] = config.look[k];   // layout choices of kit designs (kit.css)
   if (opts.isDemo) root.append(h('p', { class: 'demo-badge', text: 'Demo invitation · sample content' }));
   let anchored = false;
   const sceneOf = key => (config.scenes || []).find(sc => sc.sections?.includes(key));

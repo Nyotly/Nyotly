@@ -1,0 +1,34 @@
+@import url(/engine/kit.css);
+/* Twenty-Four Hours: a hand-ruled manuscript; straw paper, vermilion and lamp-black, Eczar's cut strokes for both scripts. */
+[data-theme="akhand-ramayan-path-001"]{--bg:#F1DFB0;--card:#FAF0CF;--ink:#1E1410;--soft:#54382A;--main:#9A2015;--main-d:#1E1410;--on:#FFF3D2;--accent:#D98B22;--title:#9A2015;--name:#1E1410;--r:0px;--rb:0px;--tw:600;--name-size:clamp(2.2rem,10vw,3.4rem);
+  --display:"Eczar","Tiro Devanagari Hindi",serif;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/akhand-ramayan-path-001/assets/divider.svg);--dw:240px;--dh:40px;--seal:0;--line:rgba(30,20,16,.45)}
+/* ruled margins down the whole page, as on a folio */
+[data-theme="akhand-ramayan-path-001"] .inv{background:linear-gradient(90deg,#A8261A 0 9px,#1E1410 9px 11px,transparent 11px 15px,#A8261A 15px 16px,transparent 16px calc(100% - 16px),#A8261A calc(100% - 16px) calc(100% - 15px),transparent calc(100% - 15px) calc(100% - 11px),#1E1410 calc(100% - 11px) calc(100% - 9px),#A8261A calc(100% - 9px)),#F1DFB0}
+[data-theme="akhand-ramayan-path-001"] .sec-cover{background:#EED9A6}
+[data-theme="akhand-ramayan-path-001"] .inv[data-lcover=frame] .cover-inner{padding:20svh clamp(60px,16vw,84px) 23svh}
+[data-theme="akhand-ramayan-path-001"] .cover-heading{font:600 1.5rem/1.3 "Eczar",serif;letter-spacing:0}
+[data-theme="akhand-ramayan-path-001"] .scroll-cue{display:none}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="akhand-ramayan-path-001"] .inv[data-lcover=frame]:not(.inv-story) .sec-cover{width:max(500px,58svh);box-shadow:0 0 0 100vmax #7A1A12;clip-path:inset(0 -100vmax)}}
+/* the invitation: double-ruled text block with red initial line */
+[data-theme="akhand-ramayan-path-001"] .inv .invite-card{border:2px solid #1E1410;box-shadow:inset 0 0 0 4px #FAF0CF,inset 0 0 0 6px #A8261A;background:#FAF0CF}
+[data-theme="akhand-ramayan-path-001"] .sec-invite :is(.invite-blessing){font-family:"Eczar",serif}
+/* the count sits on the night side of the wheel */
+[data-theme="akhand-ramayan-path-001"] .sec-countdown{max-width:none;--ink:#FBEDB8;--title:#FBEDB8;color:#FBEDB8;background:linear-gradient(#A8261A 0 6px,#1E1410 6px 8px,transparent 8px calc(100% - 8px),#1E1410 calc(100% - 8px) calc(100% - 6px),#A8261A calc(100% - 6px)),radial-gradient(circle at 50% 60%,#33386C,#17204A 75%)}
+[data-theme="akhand-ramayan-path-001"] .sec-countdown::before{filter:brightness(0) invert(.86) sepia(.5)}
+[data-theme="akhand-ramayan-path-001"] .inv[data-lcount=big] .sec-countdown .cd-cell:first-child b,[data-theme="akhand-ramayan-path-001"] .sec-countdown .cd-cell b{color:#F2B632}
+[data-theme="akhand-ramayan-path-001"] .inv[data-linfo=chips] .info-item{border-radius:0;box-shadow:inset 5px 0 0 #A8261A,inset 0 0 0 1px var(--line);padding-left:18px}
+[data-theme="akhand-ramayan-path-001"] .info-ico{border-radius:0}
+[data-theme="akhand-ramayan-path-001"] .rsvp-seal{outline:2px solid #1E1410;outline-offset:9px;margin-bottom:22px}
+/* opening */
+body[data-theme="akhand-ramayan-path-001"] .env.sc{--sc-bg:#C9A763;--sc-ink:#1E1410;--sc-accent:#F2B632;--sc-hi:#9A2015;--sc-name:#9A2015;--sc-say:9.5%;--sc-size:10.4cqw;--sc-weight:600;--sc-pill:rgba(30,20,16,.93);--sc-pill-ink:#FFF3D2}
+.sc:has(.chakra) .sc-say{left:15%;right:15%}.sc:has(.chakra) .sc-kick{max-width:20em;letter-spacing:.12em}
+.env.sc .sc-pic svg :is(g.chakra,g.page){transform-box:view-box;transform-origin:0 0}
+.sc .chakra{transform:rotate(calc(var(--p)*-360deg))}
+.sc .hr{opacity:calc(var(--p)*25 - var(--h))}
+.sc .raat{opacity:calc(2.2 - 3.4*max(var(--p)*2 - 1,1 - var(--p)*2))}
+.sc .suraj{transform:translateY(calc((1 - max(var(--p)*2 - 1,1 - var(--p)*2))*130px))}
+.sc .halo{opacity:0}.sc.s-full .halo{opacity:1;transition:opacity 1.2s ease}
+.sc .page{--t:clamp(0,var(--p)*6 - var(--k),1);transform:scaleX(calc(1 - 2*var(--t)))}
+.sc .p0{--k:0}.sc .p1{--k:1}.sc .p2{--k:2}.sc .p3{--k:3}.sc .p4{--k:4}.sc .p5{--k:5}
+.sc .bal{opacity:calc(1 - var(--p)*13)}
+.env.sc .sc-pic svg g.jyot{transform-origin:50% 100%}.sc .jyot{animation:arJyot 1.9s ease-in-out infinite}@keyframes arJyot{40%{transform:scale(.95,1.05)}70%{transform:scale(1.04,.96)}}

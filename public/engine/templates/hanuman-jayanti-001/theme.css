@@ -1,0 +1,34 @@
+@import url(/engine/kit.css);
+/* Sun Like a Fruit: sindoor sunrise on warm peach; Rozha One's heavy strokes carry the strength. */
+[data-theme="hanuman-jayanti-001"]{--bg:#FFF1E3;--card:#FFFAF3;--ink:#3A0F1E;--soft:#6E3A3C;--main:#B81F0D;--main-d:#7A1408;--accent:#FF8A1E;--title:#A51A0A;--r:8px;--track:0;
+  --display:"Rozha One","Mukta",serif;--body:"Mukta",system-ui,sans-serif;--divider:url(/engine/templates/hanuman-jayanti-001/assets/divider.svg);--dw:250px;--dh:42px;--note:#FFD9A8}
+[data-theme="hanuman-jayanti-001"] [lang="hi"]{font-family:"Rozha One","Mukta",serif}
+[data-theme="hanuman-jayanti-001"] .cover-names{line-height:1.08}
+[data-theme="hanuman-jayanti-001"] .invite-card{background:linear-gradient(#FFFAF3,#FFE9CF);border-left:10px solid #E2470F;box-shadow:none}
+/* the count: one rising sun with the days in it */
+[data-theme="hanuman-jayanti-001"] .sec-countdown{max-width:none;background:linear-gradient(#4E0F35,#A51F2C 45%,#E8602A)}
+[data-theme="hanuman-jayanti-001"] .sec-countdown .sec-title{color:#FFE2A6}[data-theme="hanuman-jayanti-001"] .sec-countdown .sec-head{border-color:rgba(255,226,166,.5)}
+[data-theme="hanuman-jayanti-001"] .cd-cell,[data-theme="hanuman-jayanti-001"] .cd-cell b{color:#fff!important}
+[data-theme="hanuman-jayanti-001"] .cd-cell:first-child{justify-self:center;width:min(64vw,250px);aspect-ratio:1;border-radius:50%;justify-content:center;background:radial-gradient(circle at 40% 32%,#D93A17,#B81F0D 60%,#96150A);box-shadow:0 0 0 10px rgba(255,200,102,.24),0 0 0 24px rgba(255,200,102,.13)}
+[data-theme="hanuman-jayanti-001"] .cd-cell:first-child b{font-size:clamp(4.2rem,20vw,6rem)!important}
+[data-theme="hanuman-jayanti-001"] .cd-cell:not(:first-child){background:#7A1408;border-radius:8px;padding:10px 4px;margin-top:22px}
+/* the programme is a hanging saffron flag */
+[data-theme="hanuman-jayanti-001"] .evs-list{--main:#B0310A;background:linear-gradient(170deg,#A51A0A,#BC3A08)!important;border-radius:0!important;padding:14px 6px 78px!important;-webkit-mask:none;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 58px),0 100%)}
+[data-theme="hanuman-jayanti-001"] .sec-events .evs-list{border-top:10px solid #5E2A06}
+[data-theme="hanuman-jayanti-001"] .evs-time{color:#FFE2A6!important}
+[data-theme="hanuman-jayanti-001"] .sec-info{max-width:none;background:#FFE4C6}[data-theme="hanuman-jayanti-001"] .sec-info>*{max-width:600px;margin-inline:auto}
+[data-theme="hanuman-jayanti-001"] .sec-rsvp :is(.rsvp-note,.rsvp-deadline,.sec-title){text-align:center;margin-inline:auto}[data-theme="hanuman-jayanti-001"] .sec-rsvp::before{margin-inline:auto!important;background-position:50% 50%!important}
+/* opening */
+body[data-theme="hanuman-jayanti-001"] .env.sc{--sc-bg:#1D1038;--sc-accent:#FFC24A;--sc-name:#FFE9B4;--sc-hi:#FFC766;--sc-say:7.5%;--sc-size:11.4cqw;--sc-ink:#FFEEDA}
+.sc .sun{transform:translateY(calc((1 - var(--p))*196px))}.sc .day{opacity:var(--p)}.sc .dusk{opacity:calc(1 - var(--p)*.92)}
+.sc .rays{opacity:0;transform:scale(.7)}.sc :is(.shine,.buti,.birds){opacity:0}
+.sc .sc-pic .dhwaj{transform-origin:0 50%;transform:scaleX(.14) skewY(12deg)}
+.sc.s-go .dusk{opacity:0;transition:opacity .9s}
+.sc.s-flag .sc-pic .dhwaj{transform:none;transition:transform 1.1s cubic-bezier(.3,1.5,.5,1)}
+.sc.s-flag .rays{opacity:1;transform:none;transition:transform 1.4s cubic-bezier(.2,.8,.3,1),opacity .8s}
+.sc.s-flag .birds{opacity:1;transition:opacity 1s}
+.sc.s-shine .shine{opacity:1;animation:hjGlint 1.8s ease-out 2 both}@keyframes hjGlint{0%{opacity:0;transform:scale(.2) rotate(-40deg)}40%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:none}}
+.sc.s-herbs .buti{opacity:1;transition:opacity 1.2s}
+.sc.s-shine .hjp i{animation:hjFall calc(2.8s + var(--r)*2s) calc(var(--q)*1.4s) ease-in both}
+.hjp i{left:calc(var(--r)*100%);top:-4%;width:3.2cqw;height:2.5cqw;border-radius:70% 20% 70% 20%;background:#FFC24A}.hjp i:nth-child(3n){background:#FF6A2A}
+@keyframes hjFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*40cqw),108cqh) rotate(calc(var(--r)*720deg))}}

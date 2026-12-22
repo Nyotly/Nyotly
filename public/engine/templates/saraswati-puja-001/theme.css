@@ -1,0 +1,23 @@
+@import url(/engine/kit.css);
+/* Veena in Bloom: mustard yellow, white and ink blue; Laila's round strokes sit well beside Devanagari. */
+[data-theme="saraswati-puja-001"]{--bg:#FFFDF2;--card:#FFFFFF;--ink:#1B2B4B;--soft:#46536F;--main:#1F3F7A;--main-d:#142A55;--accent:#F2B705;--title:#1F3F7A;--r:18px;--tw:600;--name-size:clamp(2.2rem,10vw,3.6rem);
+  --display:"Laila","Tiro Devanagari Hindi",serif;--body:"Mulish",system-ui,sans-serif;--divider:url(/engine/templates/saraswati-puja-001/assets/divider.svg);--dw:220px;--dh:44px;--seal:50% 50% 50% 50%/62% 62% 38% 38%;--note:#FFF1B0}
+[data-theme="saraswati-puja-001"] .inv[data-lcover=card] .cover-inner{border-top:5px solid #F2B705}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="saraswati-puja-001"] .inv[data-lcover=card]:not(.inv-story) .cover-inner{border-top:0}}
+/* the four strings of the veena run under each heading band */
+[data-theme="saraswati-puja-001"] :is(.sec-countdown,.sec-info){max-width:none;background:#FFE680}
+[data-theme="saraswati-puja-001"] :is(.sec-countdown,.sec-info)::after{content:"";display:block;height:19px;margin:34px auto 0;max-width:520px;background:repeating-linear-gradient(#1F3F7A 0 1px,transparent 1px 6px);opacity:.55}
+[data-theme="saraswati-puja-001"] .sec-countdown .cd-cell+.cd-cell{border-left-color:#B98200}
+[data-theme="saraswati-puja-001"] .evs{border-left:5px solid #F2B705;border-radius:6px 18px 18px 6px}
+[data-theme="saraswati-puja-001"] .sec-rsvp{max-width:none;background:linear-gradient(#FFFDF2,#FFF1B0)}
+[data-theme="saraswati-puja-001"] .sec-closing{max-width:none;background:#FFF1B0}
+/* opening */
+body[data-theme="saraswati-puja-001"] .env.sc{--sc-bg:#FFE680;--sc-ink:#3B2A08;--sc-accent:#FFD21F;--sc-hi:#A8330F;--sc-name:#1F3F7A;--sc-say:15%;--sc-size:11.5cqw;--sc-weight:700;--sc-pill:rgba(27,43,75,.88);--sc-pill-ink:#FFFDF2}
+.sc .wav{opacity:0;transform:scaleX(0)}.sc .blm{transform:scale(0) rotate(-90deg)}.env.sc .sc-pic svg g.pal{transform-origin:50% 100%}.sc .pal{transform:scale(.42)}
+.sc .swan{animation:svDrift 9s ease-in-out infinite}@keyframes svDrift{50%{transform:translateX(9px)}}
+.sc.s-pluck .str{animation:svStr .16s ease-in-out 9 alternate}.sc.s-pluck .r1{animation-delay:.07s}.sc.s-pluck .r2{animation-delay:.14s}.sc.s-pluck .r3{animation-delay:.21s}
+@keyframes svStr{from{transform:translateY(-1.6px)}to{transform:translateY(1.6px)}}
+.sc.s-flow .wav{opacity:1;transform:none;transition:transform 1.3s cubic-bezier(.2,.8,.3,1),opacity .4s ease}.sc.s-flow .w1{transition-delay:.12s}.sc.s-flow .w2{transition-delay:.24s}.sc.s-flow .w3{transition-delay:.36s}
+.sc.s-bloom :is(.blm,.pal){transform:none;transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.sc.s-bloom :is(.e1,.d1){transition-delay:.12s}.sc.s-bloom :is(.e2,.d2){transition-delay:.24s}.sc.s-bloom :is(.e3,.d3){transition-delay:.36s}.sc.s-bloom .e4{transition-delay:.48s}.sc.s-bloom .e5{transition-delay:.6s}
+.sc[data-act=tap]:has(.blm) .sc-sk{letter-spacing:.1em}

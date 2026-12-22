@@ -3,7 +3,7 @@
 // never send to the server, and is passed to the API only in an Authorization header.
 // Manual save: edits stay a local draft until "Save changes" publishes a new version.
 import { makeBook } from './book.js';
-import { getTemplate } from './templates/registry.js';
+import { loadTemplate } from './templates/setup.js';
 import { validateContent, newId } from './schema.js';
 import { renderInvitation, defaultImageResolver, h, namesText } from './render.js';
 import { stepsFor, pathsOf } from './builder/steps.js';
@@ -557,7 +557,7 @@ async function main() {
   if (r.status === 429) return fatal('Too many attempts', 'Please wait a few minutes and try again.');
   if (!r.ok) return fatal('Something went wrong', 'Please try again in a moment.');
   const d = await r.json();
-  const config = getTemplate(d.templateId);
+  const config = await loadTemplate(d.templateId);
   if (!config) return fatal('Design unavailable', 'Please contact NYOTLY support.');
   const base = validateContent(config.schema, d.content || {}).value;
   S = { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, paid: d.paymentStatus !== 'unpaid', price: d.price, payments: d.payments || null, memberOffer: d.memberOffer || null, isDemo: d.isDemo, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
@@ -847,7 +847,7 @@ function builderMain(d) {
       h('aside', { class: 'bd-side', 'aria-label': 'Live preview' }, h('p', { class: 'bd-side-k', text: 'Live preview' }), h('div', { class: 'bd-phone' }, S.live))),
     h('nav', { class: 'bd-nav', 'aria-label': 'Builder navigation' }, S.back,
       h('button', { type: 'button', class: 'bd-nav-prev', onclick: async () => { await flushDraft(); openPreview(); } }, 'Preview'), S.next)].filter(Boolean));
-  document.body.dataset.theme = '';
+  delete document.body.dataset.theme;
   addEventListener('beforeunload', e => { if (JSON.stringify(S.draft) !== S.savedJson) { flushDraft(); e.preventDefault(); e.returnValue = ''; } });
   // keep the focused field above the keyboard and the navigation bar
   document.addEventListener('focusin', e => { if (e.target.matches('input, textarea, select')) setTimeout(() => e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 260); });
@@ -856,8 +856,8 @@ function builderMain(d) {
 }
 
 /* Buy → /build#new=<design>: step 1 runs before anything exists; Next creates the private draft invitation, then continues. */
-function newInvitation(hp) {
-  const config = getTemplate(hp.get('new') || '');
+async function newInvitation(hp) {
+  const config = await loadTemplate(hp.get('new') || '');
   if (!config) return fatal('Design not found', 'Please choose a design from the collection.');
   const clean = v => String(v || '').replace(/[<>]/g, '').trim().slice(0, 30);
   const base = validateContent(config.schema, { cover: { partnerA: clean(hp.get('a')), partnerB: clean(hp.get('b')) } }).value;

@@ -1,0 +1,30 @@
+@import url(/engine/kit.css);
+/* Bappa at the Door: a lime-washed turquoise wall, a vermilion door frame, brass studs. Yatra One, like hand-painted Marathi signs. */
+[data-theme="ganpati-sthapana-001"]{--bg:#E9F7F3;--card:#FFFFFF;--ink:#0B3A3C;--soft:#34595A;--main:#B42A12;--main-d:#0A5F62;--accent:#F2A71B;--title:#0A5F62;--name:#B42A12;--r:6px;--tw:400;--rb:6px;--seal:14px;
+  --display:"Yatra One","Hind",cursive;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/ganpati-sthapana-001/assets/divider.svg);--dw:236px;--dh:46px}
+/* the words sit on a door frame of their own: vermilion, yellow line, brass studs */
+[data-theme="ganpati-sthapana-001"] .inv .invite-card{border:14px solid #B42A12;box-shadow:inset 0 0 0 3px #F2B632,0 0 0 2px #7A1608;
+  background:#fff;border-radius:4px}
+[data-theme="ganpati-sthapana-001"] .cover-inner{border-top:10px solid #B42A12;outline:0}
+[data-theme="ganpati-sthapana-001"] .sec-countdown,[data-theme="ganpati-sthapana-001"] .sec-info{max-width:none;background:#CDEBE4}
+[data-theme="ganpati-sthapana-001"] .sec-rsvp{max-width:none;background:#0A5F62;--title:#FFD98A;--soft:#DDF2EC;--ink:#F2FBF8;color:#F2FBF8}
+[data-theme="ganpati-sthapana-001"] .sec-rsvp .eyebrow{color:#FFD98A}
+[data-theme="ganpati-sthapana-001"] .sec-rsvp :is(.rsvp-form,.rsvp-thanks){--ink:#0B3A3C;--soft:#34595A;--title:#0A5F62}
+[data-theme="ganpati-sthapana-001"] .rsvp-seal{box-shadow:0 0 0 4px #0A5F62,0 0 0 7px #F2A71B}
+[data-theme="ganpati-sthapana-001"] .cd-cell{border-bottom:5px solid #F2A71B}
+[data-theme="ganpati-sthapana-001"] .evs{border-left:6px solid #17A398}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="ganpati-sthapana-001"] .cover-inner{border-top:0}}
+/* opening */
+body[data-theme="ganpati-sthapana-001"] .env.sc{--sc-bg:#0A4B4E;--sc-ink:#FFFFFF;--sc-accent:#FFD98A;--sc-name:#FFFFFF;--sc-say:11%;--sc-size:12cqw;--sc-pill:rgba(6,42,44,.82)}
+[data-theme="ganpati-sthapana-001"] .sc-line{color:#fff}
+.env.sc .cloth{transform-origin:50% 0;transform:translateY(calc(var(--p)*-190px)) rotate(calc(var(--p)*-5deg)) scale(calc(1 - var(--p)*.24),calc(1 - var(--p)*.1))}
+.env.sc.s-open .cloth{transform:translate(60px,-760px) rotate(-24deg) scale(.6,.9);transition:transform .95s cubic-bezier(.5,0,.75,.5)}
+.env.sc .lit{opacity:0}.env.sc.s-lit .lit{opacity:1;transition:opacity 1s ease}
+.env.sc .beat{opacity:0;transform:scale(.3)}.env.sc:not(.s-go) .beat{animation:gsBeat 3.6s ease-out infinite}.env.sc:not(.s-go) .b2{animation-delay:.5s}
+.env.sc.s-dhol .beat{animation:gsBeat .8s ease-out 5}.env.sc.s-dhol .b2{animation-delay:.2s}
+@keyframes gsBeat{0%{opacity:.85;transform:scale(.45)}60%,100%{opacity:0;transform:scale(1.7)}}
+.env.sc.s-dhol .drum{animation:gsHit .4s ease-in-out 10}.env.sc.s-dhol .d2{animation-delay:.2s}
+@keyframes gsHit{40%{transform:translateY(-3px) rotate(-2deg)}}
+.env.sc.s-lit .gsPet i{animation:gsFall calc(2.4s + var(--r)*2s) calc(var(--q)*1.2s) ease-in both}
+.gsPet i{left:calc(var(--r)*100%);top:-4%;width:3.4cqw;height:2.4cqw;border-radius:70% 20% 70% 20%;background:#FFC83A}.gsPet i:nth-child(3n){background:#F0475A}.gsPet i:nth-child(4n){background:#FFF6DC}
+@keyframes gsFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*40cqw),108cqh) rotate(calc(var(--r)*720deg))}}

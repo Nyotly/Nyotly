@@ -1,0 +1,435 @@
+# Catalogue tracker
+
+Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on nyotly.com with a working preview; a listing is never marked live for a database row alone.
+
+| Category | Listings | Had a design before | New designs needed | Built | Live now | Still to do |
+|---|---|---|---|---|---|---|
+| wedding | 19 | 3 | 16 | 0 | 3 | 16 |
+| birthday | 17 | 4 | 13 | 0 | 4 | 13 |
+| puja | 36 | 5 | 31 | 31 | 5 | 0 |
+| festivals | 33 | 5 | 28 | 4 | 5 | 24 |
+| baby | 23 | 15 | 8 | 0 | 15 | 8 |
+| education | 40 | 0 | 40 | 0 | 0 | 40 |
+| housewarming | 15 | 4 | 11 | 0 | 4 | 11 |
+| corporate | 29 | 0 | 29 | 0 | 0 | 29 |
+| parties | 24 | 2 | 22 | 0 | 2 | 22 |
+| entertainment | 22 | 0 | 22 | 0 | 0 | 22 |
+| achievements | 16 | 3 | 13 | 0 | 3 | 13 |
+| community | 15 | 0 | 15 | 0 | 0 | 15 |
+| seasonal | 19 | 3 | 16 | 0 | 3 | 16 |
+| religions-international | 17 | 0 | 17 | 0 | 0 | 17 |
+| personal | 13 | 0 | 13 | 0 | 0 | 13 |
+| **Total** | 338 | 44 | 294 | 35 | 44 | 259 |
+
+## wedding
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| Marriage & Wedding | /occasions/wedding/wedding-celebration | heirloom-wedding-001 | Live |
+| Engagement Ceremony | /occasions/wedding/engagement | - | To do |
+| Roka Ceremony | /occasions/wedding/roka | - | To do |
+| Sagai | /occasions/wedding/sagai | - | To do |
+| Ring Ceremony | /occasions/wedding/ring-ceremony | - | To do |
+| Wedding Functions | /occasions/wedding/wedding-functions | - | To do |
+| Haldi Ceremony | /occasions/wedding/haldi | thapa-haldi-wedding-001 | Live |
+| Mehendi Ceremony | /occasions/wedding/mehendi | hatheli-wedding-001 | Live |
+| Sangeet Night | /occasions/wedding/sangeet | - | To do |
+| Cocktail Party | /occasions/wedding/wedding-cocktail | - | To do |
+| Wedding Reception | /occasions/wedding/reception | - | To do |
+| Bridal Shower | /occasions/wedding/bridal-shower | - | To do |
+| Bachelor Party | /occasions/wedding/bachelor-party | - | To do |
+| Bachelorette Party | /occasions/wedding/bachelorette-party | - | To do |
+| Anniversary | /occasions/wedding/wedding-anniversary | - | To do |
+| Silver Jubilee Anniversary | /occasions/wedding/silver-jubilee | - | To do |
+| Golden Jubilee Anniversary | /occasions/wedding/golden-jubilee | - | To do |
+| Vow Renewal | /occasions/wedding/vow-renewal | - | To do |
+| Couple Celebration | /occasions/wedding/couple-celebration | - | To do |
+
+## birthday
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| Birthday | /occasions/birthday/adult-birthday | side-a-birthday-001 | Live |
+| First Birthday | /occasions/birthday/first-birthday | - | To do |
+| Kids Birthday | /occasions/birthday/kids-birthday | patang-birthday-001 | Live |
+| Teen Birthday | /occasions/birthday/teen-birthday | - | To do |
+| 18th Birthday | /occasions/birthday/18th-birthday | - | To do |
+| 21st Birthday | /occasions/birthday/21st-birthday | - | To do |
+| 25th Birthday | /occasions/birthday/25th-birthday | - | To do |
+| 30th Birthday | /occasions/birthday/30th-birthday | - | To do |
+| 40th Birthday | /occasions/birthday/40th-birthday | safar-birthday-001 | Live |
+| 50th Birthday | /occasions/birthday/50th-birthday | - | To do |
+| 60th Birthday | /occasions/birthday/60th-birthday | - | To do |
+| Surprise Birthday Party | /occasions/birthday/surprise-birthday | - | To do |
+| Birthday Dinner | /occasions/birthday/birthday-dinner | - | To do |
+| Milestone Celebration | /occasions/birthday/milestone-birthday | tasveer-birthday-001 | Live |
+| Retirement Party | /occasions/birthday/retirement-party | - | To do |
+| Farewell Celebration | /occasions/birthday/farewell-party | - | To do |
+| Personal Achievement Celebration | /occasions/birthday/achievement-celebration | - | To do |
+
+## puja
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| Ganesh Chaturthi | /occasions/puja/ganesh-chaturthi | ganesh-chaturthi-001 | Built, in checks |
+| Ganpati Sthapana | /occasions/puja/ganpati-sthapana | ganpati-sthapana-001 | Built, in checks |
+| Ganpati Darshan | /occasions/puja/ganpati-darshan | ganpati-darshan-001 | Built, in checks |
+| Ganpati Visarjan | /occasions/puja/ganpati-visarjan | ganpati-visarjan-001 | Built, in checks |
+| Satyanarayan Katha | /occasions/puja/satyanarayan-katha | purna-kalash-puja-001 | Live |
+| Griha Puja | /occasions/puja/griha-puja | aangan-kolam-puja-001 | Live |
+| Vastu Shanti Puja | /occasions/puja/vastu-puja | havan-puja-001 | Live |
+| Mata Ki Chowki | /occasions/puja/mata-ki-chowki | mata-ki-chowki-001 | Built, in checks |
+| Jagran | /occasions/puja/jagran | jagran-001 | Built, in checks |
+| Bhajan Sandhya | /occasions/puja/bhajan-sandhya | bhajan-sandhya-001 | Built, in checks |
+| Sunderkand Path | /occasions/puja/sundarkand-path | sundarkand-path-001 | Built, in checks |
+| Ram Katha | /occasions/puja/ram-katha | ram-katha-001 | Built, in checks |
+| Bhagwat Katha | /occasions/puja/bhagwat-katha | pothi-path-puja-001 | Live |
+| Sundarkand & Hanuman Chalisa | /occasions/puja/hanuman-chalisa | hanuman-chalisa-001 | Built, in checks |
+| Ram Navami | /occasions/puja/ram-navami | ram-navami-001 | Built, in checks |
+| Janmashtami | /occasions/puja/janmashtami | janmashtami-001 | Built, in checks |
+| Mahashivratri | /occasions/puja/mahashivratri | mahashivratri-001 | Built, in checks |
+| Hanuman Jayanti | /occasions/puja/hanuman-jayanti | hanuman-jayanti-001 | Built, in checks |
+| Navratri Puja | /occasions/puja/navratri | navratri-001 | Built, in checks |
+| Durga Puja | /occasions/puja/durga-puja | durga-puja-001 | Built, in checks |
+| Saraswati Puja | /occasions/puja/saraswati-puja | saraswati-puja-001 | Built, in checks |
+| Lakshmi Puja | /occasions/puja/lakshmi-puja | lakshmi-puja-001 | Built, in checks |
+| Vishwakarma Puja | /occasions/puja/vishwakarma-puja | vishwakarma-puja-001 | Built, in checks |
+| Akhand Ramayan Path | /occasions/puja/akhand-ramayan-path | akhand-ramayan-path-001 | Built, in checks |
+| Temple Anniversary | /occasions/puja/temple-anniversary | temple-anniversary-001 | Built, in checks |
+| Spiritual Retreat | /occasions/puja/spiritual-retreat | spiritual-retreat-001 | Built, in checks |
+| Satsang | /occasions/puja/satsang | tulsi-puja-001 | Live |
+| Jain Paryushan | /occasions/puja/paryushan | paryushan-001 | Built, in checks |
+| Mahavir Jayanti | /occasions/puja/mahavir-jayanti | mahavir-jayanti-001 | Built, in checks |
+| Buddha Purnima | /occasions/puja/buddha-purnima | buddha-purnima-001 | Built, in checks |
+| Gurpurab | /occasions/puja/gurpurab | gurpurab-001 | Built, in checks |
+| Eid al-Fitr | /occasions/puja/eid-al-fitr | eid-al-fitr-001 | Built, in checks |
+| Eid al-Adha | /occasions/puja/eid-al-adha | eid-al-adha-001 | Built, in checks |
+| Milad-un-Nabi | /occasions/puja/milad-un-nabi | milad-un-nabi-001 | Built, in checks |
+| Christmas Prayer & Church Gatherings | /occasions/puja/christmas-service | christmas-service-001 | Built, in checks |
+| Easter Church Gatherings | /occasions/puja/easter-service | easter-service-001 | Built, in checks |
+
+## festivals
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| Diwali Celebrations | /occasions/festivals/diwali | diwali-001 | Built, in checks |
+| Holi Party | /occasions/festivals/holi | - | To do |
+| Holika Dahan | /occasions/festivals/holika-dahan | - | To do |
+| Rang Panchami | /occasions/festivals/rang-panchami | - | To do |
+| Navratri & Garba Night | /occasions/festivals/garba | - | To do |
+| Dandiya Night | /occasions/festivals/dandiya | dandiya-001 | Built, in checks |
+| Dussehra | /occasions/festivals/dussehra | - | To do |
+| Makar Sankranti | /occasions/festivals/makar-sankranti | - | To do |
+| Uttarayan | /occasions/festivals/uttarayan | - | To do |
+| Lohri | /occasions/festivals/lohri | - | To do |
+| Baisakhi | /occasions/festivals/baisakhi | baisakhi-001 | Built, in checks |
+| Chhath Puja | /occasions/festivals/chhath-puja | - | To do |
+| Chhath Arghya Gathering | /occasions/festivals/chhath-arghya | - | To do |
+| Onam | /occasions/festivals/onam | - | To do |
+| Pongal | /occasions/festivals/pongal | - | To do |
+| Vishu | /occasions/festivals/vishu | - | To do |
+| Ugadi | /occasions/festivals/ugadi | - | To do |
+| Gudi Padwa | /occasions/festivals/gudi-padwa | - | To do |
+| Bihu | /occasions/festivals/bihu | - | To do |
+| Teej | /occasions/festivals/teej | - | To do |
+| Hartalika Teej | /occasions/festivals/hartalika-teej | hartalika-teej-001 | Built, in checks |
+| Karwa Chauth | /occasions/festivals/karwa-chauth | - | To do |
+| Raksha Bandhan | /occasions/festivals/raksha-bandhan | - | To do |
+| Bhai Dooj | /occasions/festivals/bhai-dooj | - | To do |
+| Janmashtami Dahi Handi | /occasions/festivals/dahi-handi | - | To do |
+| Independence Day | /occasions/festivals/independence-day | - | To do |
+| Republic Day | /occasions/festivals/republic-day | - | To do |
+| Children’s Day Celebrations | /occasions/festivals/childrens-day | education | Live |
+| Teacher’s Day Celebrations | /occasions/festivals/teachers-day | education | Live |
+| Women’s Day Celebrations | /occasions/festivals/international-womens-day | seasonal | Live |
+| Mother’s Day | /occasions/festivals/mothers-day | seasonal | Live |
+| Father’s Day | /occasions/festivals/fathers-day | seasonal | Live |
+| Friendship Day | /occasions/festivals/friendship-day | - | To do |
+
+## baby
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| Baby Shower | /occasions/baby/baby-shower | bulbule-baby-001 | Live |
+| Godh Bharai | /occasions/baby/godh-bharai | jhoola-baby-001 | Live |
+| Seemantham | /occasions/baby/seemantham | kangan-baby-001 | Live |
+| Valaikappu | /occasions/baby/valaikappu | - | To do |
+| Gender Reveal | /occasions/baby/gender-reveal | - | To do |
+| Baby Naming Ceremony | /occasions/baby/naming-ceremony | khilona-baby-001 | Live |
+| Namkaran | /occasions/baby/naamkaran | akshar-baby-001 | Live |
+| Cradle Ceremony | /occasions/baby/cradle-ceremony | moon-cradle-baby-001 | Live |
+| Annaprashan | /occasions/baby/annaprashan | - | To do |
+| First Rice Ceremony | /occasions/baby/first-rice | - | To do |
+| Mundan Ceremony | /occasions/baby/mundan | - | To do |
+| First Haircut | /occasions/baby/first-haircut | - | To do |
+| Baby Welcome Party | /occasions/baby/baby-welcome-party | kantha-baby-001 | Live |
+| First Birthday | /occasions/baby/first-birthday | birthday | Live |
+| Baby’s First Steps | /occasions/baby/first-steps | nanhe-kadam-baby-001 | Live |
+| Baptism | /occasions/baby/baptism | religions-international | Live |
+| Christening | /occasions/baby/christening | religions-international | Live |
+| First Communion | /occasions/baby/first-holy-communion | religions-international | Live |
+| Confirmation | /occasions/baby/confirmation | religions-international | Live |
+| Family Reunion | /occasions/baby/family-reunion | - | To do |
+| Family Get-together | /occasions/baby/family-get-together | - | To do |
+| Grandparents’ Day | /occasions/baby/grandparents-day | education | Live |
+| Parents’ Day | /occasions/baby/parents-day | education | Live |
+
+## education
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| School Annual Day | /occasions/education/school-annual-day | - | To do |
+| Sports Day | /occasions/education/sports-day | - | To do |
+| Graduation Day | /occasions/education/graduation-ceremony | - | To do |
+| Kindergarten Graduation | /occasions/education/kindergarten-graduation | - | To do |
+| Convocation | /occasions/education/convocation | - | To do |
+| School Admission Open House | /occasions/education/school-open-house | - | To do |
+| Parent Orientation | /occasions/education/parent-orientation | - | To do |
+| Parent-Teacher Meeting | /occasions/education/parent-teacher-meeting | - | To do |
+| Parents’ Day | /occasions/education/parents-day | - | To do |
+| Grandparents’ Day | /occasions/education/grandparents-day | - | To do |
+| Children’s Day | /occasions/education/childrens-day | - | To do |
+| Teachers’ Day | /occasions/education/teachers-day | - | To do |
+| School Farewell | /occasions/education/school-farewell | - | To do |
+| Freshers’ Party | /occasions/education/freshers-party | - | To do |
+| School Picnic | /occasions/education/school-picnic | - | To do |
+| Educational Excursion | /occasions/education/educational-excursion | - | To do |
+| Science Exhibition | /occasions/education/science-exhibition | - | To do |
+| Art & Craft Exhibition | /occasions/education/art-craft-exhibition | - | To do |
+| Book Fair | /occasions/education/book-fair | - | To do |
+| Talent Show | /occasions/education/talent-show | - | To do |
+| Dance Recital | /occasions/education/dance-recital | - | To do |
+| Music Recital | /occasions/education/music-recital | - | To do |
+| Fancy Dress Competition | /occasions/education/fancy-dress | - | To do |
+| Colour Day | /occasions/education/colour-day | - | To do |
+| Fruit & Vegetable Day | /occasions/education/fruit-vegetable-day | - | To do |
+| Little Chef Day | /occasions/education/little-chef-day | - | To do |
+| Storytelling Day | /occasions/education/storytelling-day | - | To do |
+| Reading Day | /occasions/education/reading-day | - | To do |
+| Environment Day | /occasions/education/environment-day | - | To do |
+| Annual Sports Meet | /occasions/education/annual-sports-meet | - | To do |
+| Prize Distribution | /occasions/education/prize-distribution | - | To do |
+| Cultural Fest | /occasions/education/cultural-fest | - | To do |
+| School Foundation Day | /occasions/education/school-foundation-day | - | To do |
+| Summer Camp | /occasions/education/summer-camp | - | To do |
+| Winter Camp | /occasions/education/winter-camp | - | To do |
+| Workshop & Seminar | /occasions/education/education-workshop | - | To do |
+| Alumni Reunion | /occasions/education/alumni-reunion | - | To do |
+| College Fest | /occasions/education/college-fest | - | To do |
+| College Farewell | /occasions/education/college-farewell | - | To do |
+| College Freshers’ Party | /occasions/education/college-freshers | - | To do |
+
+## housewarming
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| Housewarming | /occasions/housewarming/new-home-celebration | dehleez-housewarming-001 | Live |
+| Griha Pravesh | /occasions/housewarming/griha-pravesh | barkat-housewarming-001 | Live |
+| Vastu Shanti | /occasions/housewarming/vastu-shanti | green-threshold-housewarming-001 | Live |
+| Home Blessing | /occasions/housewarming/home-blessing | - | To do |
+| New Home Celebration | /occasions/housewarming/new-apartment-celebration | khidki-housewarming-001 | Live |
+| Office Inauguration | /occasions/housewarming/office-inauguration | - | To do |
+| Shop Opening | /occasions/housewarming/shop-opening | - | To do |
+| Showroom Launch | /occasions/housewarming/showroom-launch | - | To do |
+| Restaurant Opening | /occasions/housewarming/restaurant-opening | - | To do |
+| Business Inauguration | /occasions/housewarming/business-inauguration | - | To do |
+| Property Launch | /occasions/housewarming/property-launch | - | To do |
+| Real Estate Project Launch | /occasions/housewarming/real-estate-launch | - | To do |
+| Office Relocation | /occasions/housewarming/office-relocation | - | To do |
+| New Studio Opening | /occasions/housewarming/studio-opening | - | To do |
+| Renovation Celebration | /occasions/housewarming/renovated-home-celebration | - | To do |
+
+## corporate
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| Corporate Conference | /occasions/corporate/conference | - | To do |
+| Business Summit | /occasions/corporate/business-summit | - | To do |
+| Product Launch | /occasions/corporate/product-launch | - | To do |
+| Brand Launch | /occasions/corporate/brand-launch | - | To do |
+| Company Anniversary | /occasions/corporate/company-anniversary | - | To do |
+| Annual Day | /occasions/corporate/annual-function | - | To do |
+| Annual General Meeting | /occasions/corporate/annual-general-meeting | - | To do |
+| Board Meeting | /occasions/corporate/board-meeting | - | To do |
+| Investor Meet | /occasions/corporate/investor-meet | - | To do |
+| Networking Event | /occasions/corporate/networking-event | - | To do |
+| Business Dinner | /occasions/corporate/business-dinner | - | To do |
+| Corporate Party | /occasions/corporate/corporate-party | - | To do |
+| Awards Night | /occasions/corporate/awards-night | - | To do |
+| Employee Recognition | /occasions/corporate/employee-appreciation | - | To do |
+| Team Building Event | /occasions/corporate/team-building | - | To do |
+| Training Workshop | /occasions/corporate/workshop | - | To do |
+| Business Seminar | /occasions/corporate/seminar | - | To do |
+| Trade Show | /occasions/corporate/trade-show | - | To do |
+| Exhibition | /occasions/corporate/exhibition | - | To do |
+| Dealer Meet | /occasions/corporate/dealer-meet | - | To do |
+| Channel Partner Meet | /occasions/corporate/channel-partner-meet | - | To do |
+| Press Conference | /occasions/corporate/press-conference | - | To do |
+| Media Launch | /occasions/corporate/media-launch | - | To do |
+| Inauguration Ceremony | /occasions/corporate/inauguration-ceremony | - | To do |
+| Client Appreciation Event | /occasions/corporate/client-appreciation | - | To do |
+| Recruitment Drive | /occasions/corporate/recruitment-drive | - | To do |
+| Office Celebration | /occasions/corporate/office-celebration | - | To do |
+| Farewell Party | /occasions/corporate/office-farewell | - | To do |
+| Retirement Celebration | /occasions/corporate/office-retirement | - | To do |
+
+## parties
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| Private Party | /occasions/parties/private-party | - | To do |
+| Cocktail Party | /occasions/parties/cocktail-party | - | To do |
+| Dinner Party | /occasions/parties/dinner-party | - | To do |
+| House Party | /occasions/parties/house-party | pehli-chaabi-housewarming-001 | Live |
+| Pool Party | /occasions/parties/pool-party | - | To do |
+| Garden Party | /occasions/parties/garden-party | - | To do |
+| Rooftop Party | /occasions/parties/rooftop-party | - | To do |
+| Theme Party | /occasions/parties/theme-party | - | To do |
+| Costume Party | /occasions/parties/costume-party | - | To do |
+| Pyjama Party | /occasions/parties/pyjama-party | - | To do |
+| Teddy Bear Party | /occasions/parties/teddy-bear-party | - | To do |
+| Surprise Party | /occasions/parties/surprise-party | - | To do |
+| Friends Reunion | /occasions/parties/friends-reunion | - | To do |
+| School Reunion | /occasions/parties/school-reunion | - | To do |
+| College Reunion | /occasions/parties/college-reunion | - | To do |
+| Alumni Reunion | /occasions/parties/alumni-reunion | education | Live |
+| Weekend Get-together | /occasions/parties/get-together | - | To do |
+| Family Dinner | /occasions/parties/family-dinner | - | To do |
+| Community Party | /occasions/parties/community-party | - | To do |
+| Picnic Gathering | /occasions/parties/picnic-gathering | - | To do |
+| BBQ Party | /occasions/parties/bbq-party | - | To do |
+| Brunch Party | /occasions/parties/brunch-party | - | To do |
+| Game Night | /occasions/parties/game-night | - | To do |
+| Movie Night | /occasions/parties/movie-night | - | To do |
+
+## entertainment
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| Concert | /occasions/entertainment/music-concert | - | To do |
+| Live Music Event | /occasions/entertainment/live-music | - | To do |
+| DJ Night | /occasions/entertainment/dj-night | - | To do |
+| Music Festival | /occasions/entertainment/music-festival | - | To do |
+| Dance Performance | /occasions/entertainment/dance-performance | - | To do |
+| Theatre Performance | /occasions/entertainment/theatre-performance | - | To do |
+| Fashion Show | /occasions/entertainment/fashion-show | - | To do |
+| Art Exhibition | /occasions/entertainment/art-exhibition | - | To do |
+| Photography Exhibition | /occasions/entertainment/photography-exhibition | - | To do |
+| Film Screening | /occasions/entertainment/film-screening | - | To do |
+| Comedy Show | /occasions/entertainment/comedy-show | - | To do |
+| Poetry Evening | /occasions/entertainment/poetry-evening | - | To do |
+| Cultural Performance | /occasions/entertainment/cultural-programme | - | To do |
+| Food Festival | /occasions/entertainment/food-festival | - | To do |
+| Mocktail Event | /occasions/entertainment/mocktail-event | - | To do |
+| Restaurant Special Event | /occasions/entertainment/restaurant-event | - | To do |
+| Celebrity Meet & Greet | /occasions/entertainment/meet-and-greet | - | To do |
+| Influencer Meet-up | /occasions/entertainment/influencer-meetup | - | To do |
+| Fitness Event | /occasions/entertainment/fitness-event | - | To do |
+| Yoga Retreat | /occasions/entertainment/yoga-retreat | - | To do |
+| Wellness Workshop | /occasions/entertainment/wellness-workshop | - | To do |
+| Marathon & Charity Run | /occasions/entertainment/charity-run | - | To do |
+
+## achievements
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| Graduation Celebration | /occasions/achievements/graduation-party | - | To do |
+| Degree Completion | /occasions/achievements/degree-completion | - | To do |
+| Academic Achievement | /occasions/achievements/academic-achievement-celebration | - | To do |
+| Award Ceremony | /occasions/achievements/award-ceremony | - | To do |
+| Scholarship Celebration | /occasions/achievements/scholarship-celebration | - | To do |
+| Job Promotion Celebration | /occasions/achievements/job-promotion | - | To do |
+| New Job Celebration | /occasions/achievements/new-job | - | To do |
+| Retirement | /occasions/achievements/retirement | birthday/retirement-party | Live |
+| Farewell | /occasions/achievements/farewell | birthday/farewell-party | Live |
+| Professional Certification | /occasions/achievements/professional-certification | - | To do |
+| Business Achievement | /occasions/achievements/business-achievement | - | To do |
+| Sports Achievement | /occasions/achievements/sports-achievement | - | To do |
+| Competition Winner Celebration | /occasions/achievements/competition-winner | - | To do |
+| Book Launch | /occasions/achievements/book-launch | - | To do |
+| Art Launch | /occasions/achievements/art-launch | - | To do |
+| Personal Milestone Celebration | /occasions/achievements/personal-milestone | birthday/achievement-celebration | Live |
+
+## community
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| Charity Gala | /occasions/community/charity-gala | - | To do |
+| Fundraising Event | /occasions/community/fundraising-event | - | To do |
+| Charity Dinner | /occasions/community/charity-dinner | - | To do |
+| NGO Event | /occasions/community/ngo-event | - | To do |
+| Community Gathering | /occasions/community/community-gathering | - | To do |
+| Cultural Association Event | /occasions/community/cultural-association | - | To do |
+| Society Annual Function | /occasions/community/society-annual-function | - | To do |
+| Residential Society Meeting | /occasions/community/society-meeting | - | To do |
+| Community Festival | /occasions/community/community-festival | - | To do |
+| Blood Donation Camp | /occasions/community/blood-donation-camp | - | To do |
+| Awareness Campaign | /occasions/community/awareness-campaign | - | To do |
+| Volunteer Appreciation | /occasions/community/volunteer-appreciation | - | To do |
+| Social Welfare Event | /occasions/community/social-welfare | - | To do |
+| Religious Community Gathering | /occasions/community/religious-gathering | - | To do |
+| Public Meeting | /occasions/community/public-meeting | - | To do |
+
+## seasonal
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| Christmas | /occasions/seasonal/christmas | enchanted-christmas-001 | Live |
+| Christmas Eve | /occasions/seasonal/christmas-eve | manor-christmas-001 | Live |
+| New Year’s Eve | /occasions/seasonal/new-years-eve | midnight-gold-nye-001 | Live |
+| New Year’s Day | /occasions/seasonal/new-years-day | - | To do |
+| Valentine’s Day | /occasions/seasonal/valentines-day-celebration | - | To do |
+| Easter | /occasions/seasonal/easter | - | To do |
+| Thanksgiving | /occasions/seasonal/thanksgiving | - | To do |
+| Halloween | /occasions/seasonal/halloween | - | To do |
+| St. Patrick’s Day | /occasions/seasonal/st-patricks-day | - | To do |
+| Mother’s Day | /occasions/seasonal/mothers-day | - | To do |
+| Father’s Day | /occasions/seasonal/fathers-day | - | To do |
+| International Women’s Day | /occasions/seasonal/international-womens-day | - | To do |
+| Lunar New Year | /occasions/seasonal/lunar-new-year | - | To do |
+| Mid-Autumn Festival | /occasions/seasonal/mid-autumn-festival | - | To do |
+| Hanukkah | /occasions/seasonal/hanukkah | - | To do |
+| Oktoberfest | /occasions/seasonal/oktoberfest | - | To do |
+| Carnival | /occasions/seasonal/carnival | - | To do |
+| Spring Festival | /occasions/seasonal/spring-festival | - | To do |
+| Summer Celebration | /occasions/seasonal/summer-celebration | - | To do |
+
+## religions-international
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| Muslim Wedding / Nikah | /occasions/religions-international/nikah | - | To do |
+| Walima | /occasions/religions-international/walima | - | To do |
+| Aqiqah | /occasions/religions-international/aqiqah | - | To do |
+| Islamic Naming Ceremony | /occasions/religions-international/islamic-naming | - | To do |
+| Christian Wedding | /occasions/religions-international/christian-wedding | - | To do |
+| Church Wedding | /occasions/religions-international/church-wedding | - | To do |
+| Baptism | /occasions/religions-international/baptism | - | To do |
+| Christening | /occasions/religions-international/christening | - | To do |
+| First Holy Communion | /occasions/religions-international/first-holy-communion | - | To do |
+| Confirmation | /occasions/religions-international/confirmation | - | To do |
+| Bar Mitzvah | /occasions/religions-international/bar-mitzvah | - | To do |
+| Bat Mitzvah | /occasions/religions-international/bat-mitzvah | - | To do |
+| Jewish Wedding | /occasions/religions-international/jewish-wedding | - | To do |
+| Buddhist Wedding | /occasions/religions-international/buddhist-wedding | - | To do |
+| Jain Wedding | /occasions/religions-international/jain-wedding | - | To do |
+| Sikh Wedding / Anand Karaj | /occasions/religions-international/anand-karaj | - | To do |
+| Interfaith Wedding | /occasions/religions-international/interfaith-wedding | - | To do |
+
+## personal
+
+| Listing | Address | Design | Status |
+|---|---|---|---|
+| Save the Date | /occasions/personal/save-the-date | - | To do |
+| Personal Announcement | /occasions/personal/personal-announcement | - | To do |
+| Special Dinner | /occasions/personal/special-dinner | - | To do |
+| Surprise Celebration | /occasions/personal/surprise-celebration | - | To do |
+| Reunion Announcement | /occasions/personal/reunion-announcement | - | To do |
+| Long-distance Reunion | /occasions/personal/long-distance-reunion | - | To do |
+| Friendship Celebration | /occasions/personal/friendship-celebration | - | To do |
+| Pet Birthday | /occasions/personal/pet-birthday | - | To do |
+| Pet Adoption Celebration | /occasions/personal/pet-adoption | - | To do |
+| Memorial Gathering | /occasions/personal/memorial-gathering | - | To do |
+| Celebration of Life | /occasions/personal/celebration-of-life | - | To do |
+| Thank-you Gathering | /occasions/personal/thank-you-gathering | - | To do |
+| Custom Special Occasion | /occasions/personal/custom-occasion | - | To do |

@@ -1,0 +1,34 @@
+@import url(/engine/kit.css);
+/* Surya Tilak: noon yellow, clear sky, the blue of the Sarayu. Yatra One comes from hand-painted signs on Indian trains and ghats. */
+[data-theme="ram-navami-001"]{--bg:#FFF9E0;--card:#FFFFFF;--ink:#17384A;--soft:#435E6B;--main:#1D5F80;--main-d:#123F57;--accent:#F2A81E;--title:#B03A0A;--r:20px;--tw:400;--track:0;
+  --display:"Yatra One","Sarala",serif;--body:"Sarala",system-ui,sans-serif;--divider:url(/engine/templates/ram-navami-001/assets/divider.svg);--dw:230px;--dh:50px;--name-size:clamp(2.7rem,12.4vw,4.5rem);--art-h:55svh;--art-pos:50% 70%;
+  --seal:50%;--rn-arch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath d='M0 0H40V2C38 10 32 8 30 13C27 12 23 14 20 19C17 14 13 12 10 13C8 8 2 10 0 2Z' fill='%23FFD84A'/%3E%3C/svg%3E")}
+@media (max-aspect-ratio:1/1),(max-width:899px){[data-theme="ram-navami-001"] .inv[data-lcover=split] .cover-inner{position:relative}
+  [data-theme="ram-navami-001"] .inv[data-lcover=split] .cover-inner::before{content:"";position:absolute;left:50%;top:var(--art-h);width:100vw;height:6px;transform:translateX(-50%);background:linear-gradient(#E8501E 0 3px,#FFD84A 3px)}}
+[data-theme="ram-navami-001"] :is(.cover-heading,.eyebrow){color:#A53C08}
+/* yellow bands with a scalloped canopy edge */
+[data-theme="ram-navami-001"] .sec-countdown{max-width:none;background:#FFE57A;--card:#FFF9E0;--soft:#4A4A22}
+[data-theme="ram-navami-001"] .sec-countdown+.sec{background:var(--rn-arch) 50% 0/40px 20px repeat-x;max-width:none}
+[data-theme="ram-navami-001"] .sec-countdown .cd-cell{box-shadow:inset 0 0 0 3px #F2951C,0 0 0 5px #FFF3B0}[data-theme="ram-navami-001"] .sec-countdown .cd-cell b{color:#B03A0A}
+[data-theme="ram-navami-001"] .sec-countdown{--divider:none;--dh:0px}
+[data-theme="ram-navami-001"] .inv[data-lcards=panel] .evs-list{background:linear-gradient(#2A7FA3,#1D5F80 30%,#174F6C);border-radius:120px 120px 20px 20px;padding-top:56px;box-shadow:0 0 0 4px var(--bg),0 0 0 7px #F2A81E}
+[data-theme="ram-navami-001"] .inv[data-lcards=panel] .evs .evs-time{color:#FFE57A}[data-theme="ram-navami-001"] .inv[data-lcards=panel] .evs-dress{background:#FFE57A;color:#17384A}
+[data-theme="ram-navami-001"] .invite-card{border-radius:180px 180px 20px 20px;padding-top:76px;box-shadow:inset 0 0 0 2px #F2A81E,inset 0 0 0 7px #fff,inset 0 0 0 8px #F7D27A}
+[data-theme="ram-navami-001"] .info-item{border-radius:60px 60px 16px 16px;padding-top:22px}[data-theme="ram-navami-001"] .info-ico{background:#FFD84A;color:#7A2A06}
+[data-theme="ram-navami-001"] .rsvp-seal{background:#FFD84A;color:#7A2A06;box-shadow:0 0 0 5px var(--bg),0 0 0 8px #F2951C}
+[data-theme="ram-navami-001"] .sec-closing{max-width:none;background:linear-gradient(#FFF9E0,#D5EEF2)}
+/* opening */
+body[data-theme="ram-navami-001"] .env.sc{--sc-bg:#1D5F80;--sc-ink:#17384A;--sc-accent:#FFC12E;--sc-name:#A62F06;--sc-say:7.8%;--sc-size:10.2cqw;--sc-hi:#A62F06;--sc-pill:rgba(18,63,87,.92);--sc-pill-ink:#FFF9E0}
+@media (min-aspect-ratio:3/4){body[data-theme="ram-navami-001"] .env.sc{--sc-bg:#174F6C}}
+[data-theme="ram-navami-001"] .sc .sx{transform:translateX(128px)}[data-theme="ram-navami-001"] .sc .sy{transform:translateY(128px) scale(.82)}
+[data-theme="ram-navami-001"] .sc.s-go .sx{transform:none;transition:transform 1.25s cubic-bezier(.45,.05,.55,.95)}[data-theme="ram-navami-001"] .sc.s-go .sy{transform:none;transition:transform 1.25s cubic-bezier(.1,.6,.35,1)}
+[data-theme="ram-navami-001"] .sc.s-go .rot{animation:rnTurn 60s linear infinite}@keyframes rnTurn{to{transform:rotate(360deg)}}
+[data-theme="ram-navami-001"] .sc .ray{opacity:0;transform:scaleY(.1);transform-origin:50% 0!important}[data-theme="ram-navami-001"] .sc .tilak{opacity:0;transform:scale(.2)}
+[data-theme="ram-navami-001"] .sc.s-ray .ray{opacity:1;transform:none;transition:opacity .35s,transform .6s cubic-bezier(.3,.8,.4,1)}
+[data-theme="ram-navami-001"] .sc.s-bells .tilak{opacity:1;transform:none;transition:opacity .5s,transform .8s cubic-bezier(.3,1.6,.5,1)}
+[data-theme="ram-navami-001"] .sc .jh{transform-origin:50% -20%!important;animation:rnRock 5.6s ease-in-out infinite}@keyframes rnRock{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+[data-theme="ram-navami-001"] .sc.s-bells .jh{animation:rnRockBig 2.8s ease-in-out infinite}@keyframes rnRockBig{0%,100%{transform:none}25%{transform:rotate(3deg)}75%{transform:rotate(-3deg)}}
+[data-theme="ram-navami-001"] .sc .gh{transform-origin:50% 0!important}[data-theme="ram-navami-001"] .sc.s-bells .gh{animation:rnBell .5s 7 ease-in-out}@keyframes rnBell{0%,100%{transform:none}25%{transform:rotate(15deg)}75%{transform:rotate(-15deg)}}
+[data-theme="ram-navami-001"] .sc.s-bells .rn-petals i{animation:rnFall calc(2.6s + var(--r)*2s) calc(var(--q)*1.5s) ease-in both}
+.rn-petals i{left:calc(var(--r)*100%);top:-4%;width:3.1cqw;height:2.4cqw;border-radius:70% 20% 70% 20%;background:#FFB01E}.rn-petals i:nth-child(3n){background:#F2602A}.rn-petals i:nth-child(4n){background:#fff}
+@keyframes rnFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*36cqw),108cqh) rotate(calc(var(--r)*700deg))}}

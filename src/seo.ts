@@ -1,24 +1,24 @@
 // NYOTLY SEO: server-rendered content for crawlers (and a faster, stable first paint for people), structured data, llms.txt.
 // Everything here is generated from the live catalogue (database: what is published) + the design definitions (code).
 // Facts only: real names, real prices (INR), real features. No reviews, ratings or claims are generated.
-import { getTemplate } from '../public/engine/templates/registry.js';
+import { index } from '../public/engine/templates/index.js';
+import { categoryOf, labelOf, tagOf } from '../public/engine/occasions.js';
 import type { Catalogue } from './catalogue';
 
 export const SITE = 'https://nyotly.com';
-const LABEL: Record<string, string> = { wedding: 'Wedding', birthday: 'Birthday', housewarming: 'Housewarming', puja: 'Puja & Ceremonies', 'baby-shower': 'Baby Celebration', baby: 'Baby Celebration', christmas: 'Christmas', 'new-years-eve': 'New Year’s Eve' };
-const CATEGORY_OF: Record<string, string> = { wedding: 'wedding', birthday: 'birthday', housewarming: 'housewarming', puja: 'puja', 'baby-shower': 'baby', baby: 'baby', christmas: 'christmas', 'new-years-eve': 'new-years-eve' };
+const BY_ID = new Map((index as any[]).map(d => [d.id, d]));
+const label = labelOf;
 export const esc = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ld = (o: unknown) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
-export interface Design { id: string; name: string; occasion: string; category: string; occasionLabel: string; style: string; summary: string; opens?: string; features: string[]; price: number; cover: string; phone: string; url: string; previewUrl: string; buyUrl: string; opening?: string }
+export interface Design { id: string; name: string; occasion: string; category: string; occasionLabel: string; tag: string; style: string; summary: string; opens?: string; features: string[]; kind: string; for: string[]; price: number; cover: string; phone: string; url: string; previewUrl: string; buyUrl: string; opening?: string }
 
 /** Published designs of an active product that exist in code, in admin order. */
 export function liveDesigns(c: Catalogue): Design[] {
   const active = new Set(c.products.filter(p => p.status === 'active').map(p => p.id));
   return c.templates.filter(t => t.status === 'published' && active.has(t.product)).sort((a, b) => a.sort - b.sort).map(t => {
-    const cfg = getTemplate(t.id) as any; if (!cfg) return null;
-    const k = cfg.catalogue || {};
-    return { id: t.id, name: cfg.name, occasion: cfg.occasion, category: CATEGORY_OF[cfg.occasion] || cfg.occasion, occasionLabel: LABEL[cfg.occasion] || 'Celebration', style: k.style || '',
+    const k = BY_ID.get(t.id); if (!k) return null;
+    return { id: t.id, name: k.name, occasion: k.occasion, category: categoryOf(k.occasion), occasionLabel: label(k.occasion), tag: tagOf(k), kind: k.titleSuffix || '', for: k.for || [], style: k.style || '',
       summary: k.summary || '', features: k.features || [], price: t.price || k.price || 499, cover: k.cover, phone: `/img/designs/${t.id}-phone`, opening: k.opening || '', opens: k.opens || '',
       url: `${SITE}/invitations/${t.id}`, previewUrl: `/preview/${t.id}`, buyUrl: `/build#new=${t.id}` } as Design;
   }).filter(Boolean) as Design[];
@@ -37,7 +37,8 @@ export const graph = (...nodes: unknown[]) => ld({ '@context': 'https://schema.o
 
 /* ───────── design (product) page ───────── */
 /** "Safar Birthday Invitation", "Mithila Wedding Invitation": the name with its occasion, never the same word twice */
-const kindOf = (d: Design) => { const k = d.occasionLabel.replace(' & Ceremonies', ''); return d.name.toLowerCase().includes(k.split(' ')[0].toLowerCase()) ? 'Invitation' : `${k} Invitation`; };
+const cap = (s: string) => s.replace(/^./, x => x.toUpperCase()).replace(/ invitation$/, ' Invitation');
+const kindOf = (d: Design) => { if (d.kind) return cap(d.kind); const k = d.occasionLabel; return d.name.toLowerCase().includes(k.split(' ')[0].toLowerCase()) ? 'Invitation' : `${k} Invitation`; };
 export const fullName = (d: Design) => `${d.name} ${kindOf(d)}`;
 /** Shortens at a word, never in the middle of one. */
 export const cut = (s: string, n: number) => { const t = s.replace(/\s+/g, ' ').trim(); return t.length <= n ? t : t.slice(0, n - 1).replace(/[\s,;:.–—-]+\S*$/, '') + '…'; };
@@ -48,9 +49,9 @@ export function designMeta(d: Design) {
 }
 export function designHTML(d: Design, more: Design[] = [], suits: string[] = []): string {
   return `<div class="detail">
-  <div class="detail-media"><img src="${esc(d.cover)}.webp" srcset="${esc(d.cover)}-400.webp 400w, ${esc(d.cover)}.webp 800w" sizes="(min-width:900px) 480px, 92vw" alt="${esc(`${d.name} — ${d.occasionLabel.toLowerCase()} invitation design`)}" width="800" height="1000" fetchpriority="high"><figure class="detail-inside"><img src="${esc(d.phone)}-400.webp" alt="${esc(`Inside the ${d.name} invitation, as guests see it on a phone`)}" width="400" height="866" loading="lazy"><figcaption>Inside, on a guest’s phone</figcaption></figure></div>
+  <div class="detail-media"><img src="${esc(d.cover)}.webp" srcset="${esc(d.cover)}-400.webp 400w, ${esc(d.cover)}.webp 800w" sizes="(min-width:900px) 480px, 92vw" alt="${esc(`${d.name} — ${d.tag} invitation design`)}" width="800" height="1000" fetchpriority="high"><figure class="detail-inside"><img src="${esc(d.phone)}-400.webp" alt="${esc(`Inside the ${d.name} invitation, as guests see it on a phone`)}" width="400" height="866" loading="lazy"><figcaption>Inside, on a guest’s phone</figcaption></figure></div>
   <div class="detail-copy">
-    <p class="meta">${esc(d.occasionLabel)} · ${esc(d.style)}</p>
+    <p class="meta">${esc(d.tag)} · ${esc(d.style)}</p>
     <h1>${esc(d.name)} <span class="detail-kind">${esc(kindOf(d))}</span></h1>
     <p class="summary">${esc(d.summary)}</p>
     ${d.features.length ? `<ul class="feat-list">${d.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
@@ -61,7 +62,7 @@ export function designHTML(d: Design, more: Design[] = [], suits: string[] = [])
     <div class="notice"><b>Pay once, edit any time. </b>Try the full demo free. Enter your names and date, pay ₹${d.price}, then add everything else and change it as often as you like.</div>
   </div>
 </div>${more.length ? `
-<section class="detail-more" aria-labelledby="more-h"><h2 class="occ-h2" id="more-h">More ${esc(d.occasionLabel.replace(' & Ceremonies', '').toLowerCase().replace('christmas', 'Christmas').replace('new year’s eve', 'New Year’s Eve'))} invitations</h2><div class="lb-grid occ-ssr">${more.map((x, i) => cardHTML(x, i + 4)).join('')}</div><p><a href="${['christmas', 'new-years-eve'].includes(d.category) ? '/' + d.category : '/occasions/' + esc(d.category)}">See all of them</a></p></section>` : ''}`;
+<section class="detail-more" aria-labelledby="more-h"><h2 class="occ-h2" id="more-h">${d.kind && d.for.length ? 'You may also like' : `More ${esc(d.occasionLabel.toLowerCase().replace('christmas', 'Christmas').replace('new year’s eve', 'New Year’s Eve'))} invitations`}</h2><div class="lb-grid occ-ssr">${more.map((x, i) => cardHTML(x, i + 4)).join('')}</div><p><a href="${['christmas', 'new-years-eve'].includes(d.category) ? '/' + d.category : '/occasions/' + esc(d.category)}">See all of them</a></p></section>` : ''}`;
 }
 export function designLD(d: Design) {
   const crumbs = breadcrumbs([['Home', '/'], ['Invitations', '/invitations'], [d.occasionLabel, `/occasions/${d.category}`], [d.name, d.url]]);
@@ -75,8 +76,8 @@ export function designLD(d: Design) {
 const OPENS: Record<string, string> = { envelope: 'Opens like an envelope', doors: 'Temple doors open', curtain: 'A curtain rises', glitter: 'Glitter reveal', flaps: 'Folded card opens', gatefold: 'Gatefold opens', tree: 'Light the tree', ribbon: 'Untie the ribbon', bauble: 'Tap the bauble', clock: 'The clock strikes twelve', chandelier: 'Light the chandelier', fireworks: 'Fireworks over the city', wish: 'Blow out the candles', key: 'Turn the first key', petals: 'An offering of petals', bangles: 'Bangles stack and shine', steps: 'Little footsteps walk in', ghanti: 'Ring the temple bell', blueprint: 'The new home is drawn', sky: 'Light the sky lantern', lori: 'Rock the moon cradle' };
 export function cardHTML(d: Design, i = 0): string {
   const line = d.opens || OPENS[d.opening || ''], open = line ? `<p class="lc-open">${esc(line)}</p>` : '';
-  return `<article class="lc" data-id="${esc(d.id)}" style="--i:${i % 2}"><div class="lc-card"><div class="lc-face"><span class="lc-frame dcard-screen lc-screen"><img src="${esc(d.phone)}-400.webp" alt="${esc(`${d.name} — ${d.occasionLabel} invitation design`)}" width="400" height="866" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"></span><a class="lc-pv" href="${esc(d.previewUrl)}" aria-label="Live preview of ${esc(d.name)}"><span aria-hidden="true" class="lc-eye"></span>Live preview</a></div><span class="lc-back" aria-hidden="true"><b>N</b></span></div>
-<div class="lc-body"><h3><a class="lc-link" href="/invitations/${esc(d.id)}">${esc(d.name)}</a></h3><p class="lc-meta">${esc(d.occasionLabel)} · ${esc(d.style)}</p>${open}<p class="lc-row"><b class="lc-price">₹${d.price}</b><span class="lc-go" aria-hidden="true">→</span></p></div></article>`;
+  return `<article class="lc" data-id="${esc(d.id)}" style="--i:${i % 2}"><div class="lc-card"><div class="lc-face"><span class="lc-frame dcard-screen lc-screen"><img src="${esc(d.phone)}-400.webp" alt="${esc(`${d.name} — ${d.tag} invitation design`)}" width="400" height="866" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"></span><a class="lc-pv" href="${esc(d.previewUrl)}" aria-label="Live preview of ${esc(d.name)}"><span aria-hidden="true" class="lc-eye"></span>Live preview</a></div><span class="lc-back" aria-hidden="true"><b>N</b></span></div>
+<div class="lc-body"><h3><a class="lc-link" href="/invitations/${esc(d.id)}">${esc(d.name)}</a></h3><p class="lc-meta">${esc(d.tag)} · ${esc(d.style)}</p>${open}<p class="lc-row"><b class="lc-price">₹${d.price}</b><span class="lc-go" aria-hidden="true">→</span></p></div></article>`;
 }
 
 /* ───────── occasion landing pages: original content for categories that have live designs ───────── */
@@ -199,11 +200,11 @@ export function llmsTxt(c: Catalogue): string {
 - Social: Instagram https://www.instagram.com/nyotly/ · YouTube https://www.youtube.com/@Nyotlyofficial
 
 ## Designs
-${ds.map(d => `- [${d.name}](${d.url}): ${d.occasionLabel}, ${d.style}. ${d.summary} ₹${d.price}.`).join('\n')}
+${ds.map(d => `- [${d.name}](${d.url}): ${d.tag}, ${d.style}. ${d.summary} ₹${d.price}.`).join('\n')}
 
 ## Pages
 - [All designs](${SITE}/invitations)
-${[...new Set(ds.map(d => d.category))].filter(k => OCCASION_CONTENT[k]).map(k => `- [${OCCASION_CONTENT[k].h1}](${SITE}/occasions/${k})`).join('\n')}
+${c.categories.filter(x => !x.parent && ds.some(d => d.category === x.slug)).map(x => `- [${OCCASION_CONTENT[x.slug]?.h1 || `${x.name} invitations`}](${SITE}/occasions/${x.slug})${x.description ? `: ${x.description}` : ''}`).join('\n')}
 - [Pricing](${SITE}/pricing)
 - [Features: Manage My Invitation](${SITE}/features): every dashboard feature explained — guests, RSVP, reminders, analytics, event-day check-in, memories, helpers
 - [How it works & FAQs](${SITE}/help)

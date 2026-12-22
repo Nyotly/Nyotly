@@ -1,0 +1,37 @@
+@import url(/engine/kit.css);
+/* Sarovar Deepmala: midnight blue, basanti and lamp gold; sturdy Punjabi signboard letters. */
+[data-theme="gurpurab-001"]{--bg:#FFF8E3;--card:#FFFDF5;--ink:#1C2347;--soft:#4F5270;--main:#17265E;--main-d:#0E1842;--accent:#F7B916;--title:#17265E;--r:12px;--tw:700;
+  --display:"Vesper Libre","Noto Serif Gurmukhi",Georgia,serif;--body:"Mukta Mahee",system-ui,sans-serif;--divider:url(/engine/templates/gurpurab-001/assets/divider.svg);--dw:240px;--dh:48px;--name-size:clamp(2.3rem,10.4vw,3.8rem)}
+[data-theme="gurpurab-001"] .cover-heading{color:#8A4B00;letter-spacing:.1em;font-size:.95rem}
+[data-theme="gurpurab-001"] .invite-blessing{font-family:"Noto Serif Gurmukhi",serif;font-size:1.35rem;color:#8A4B00}
+/* the invitation is a basanti cloth with a gold and blue hem */
+[data-theme="gurpurab-001"] .invite-card{border-radius:4px;background:linear-gradient(#FFD75E,#F9C32E);--soft:#33335A;--title:#17265E;box-shadow:inset 0 0 0 8px #F7B916,inset 0 0 0 10px #17265E,inset 0 0 0 12px #FFE48A;padding-block:52px 48px}
+[data-theme="gurpurab-001"] .invite-card .invite-blessing{color:#17265E}
+/* night bands: countdown and reply */
+[data-theme="gurpurab-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;background:radial-gradient(circle at 12% 22%,#FFE9A0 0 1.2px,transparent 1.8px),radial-gradient(circle at 84% 34%,#FFE9A0 0 1.4px,transparent 2px),radial-gradient(circle at 70% 12%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 28% 74%,#fff 0 1px,transparent 1.6px),linear-gradient(#0F1A4A,#1F2F73);--title:#FFD75E;--soft:#DDE0F5;color:#F6F4FF}
+[data-theme="gurpurab-001"] .cd-cell{background:#F7B916;color:#17265E;border-radius:46px 46px 8px 8px;padding-top:22px}
+[data-theme="gurpurab-001"] .inv[data-lcards=tag] .evs{border-top:4px solid #F7B916}
+[data-theme="gurpurab-001"] .inv[data-lcards=tag] .evs-time{background:#17265E;color:#FFE48A;border-radius:8px;top:-20px}
+[data-theme="gurpurab-001"] .info-item{--note:#FFE9A8}[data-theme="gurpurab-001"] .info-item:nth-child(even){--note:#DFE4F7}
+[data-theme="gurpurab-001"] .sec-rsvp .rsvp-form{--soft:#4F5270;--title:#17265E}
+[data-theme="gurpurab-001"] .sec-rsvp .rsvp-thanks{--soft:#4F5270;--title:#17265E}
+[data-theme="gurpurab-001"] .rsvp-seal{background:radial-gradient(circle,#FFE48A,#F7B916);color:#17265E;box-shadow:0 0 0 6px #17265E,0 0 0 8px #F7B916,0 0 46px 14px rgba(247,185,22,.35)}
+[data-theme="gurpurab-001"] .closing-title{font-size:clamp(1.7rem,7vw,2.4rem)}
+/* opening */
+body[data-theme="gurpurab-001"] .env.sc{--sc-bg:#0C1540;--sc-ink:#F6F4FF;--sc-accent:#F7B916;--sc-hi:#FFD75E;--sc-name:#FFD75E;--sc-pill:rgba(12,21,64,.86);--sc-say:9%;--sc-size:15cqw;--sc-weight:700}
+body[data-theme="gurpurab-001"] .sc-hi{font-family:"Noto Serif Gurmukhi",serif;font-weight:600;font-size:1.7rem}
+.sc .sc-pic .gp-d .flame{transform-origin:50% 72%;transform:scale(0);opacity:0}
+.sc .gp-d.on .flame{transform:none;opacity:1;transition:transform .55s cubic-bezier(.3,1.7,.5,1),opacity .2s ease}
+.sc .gp-pool{opacity:0;transform:scale(.4)}.sc .gp-d.on .gp-pool{opacity:1;transform:none;transition:opacity .6s ease,transform .8s ease}
+.sc .gp-l{opacity:0}
+.sc :is(.d0.on ~ .gp-l0,.d1.on ~ .gp-l1,.d2.on ~ .gp-l2,.d3.on ~ .gp-l3,.d4.on ~ .gp-l4){opacity:1;transition:opacity .9s .15s ease}
+.sc .gp-lit{opacity:0}.sc.s-lit .gp-lit{opacity:1;transition:opacity 1.4s ease}
+.sc.s-lit .gp-dim{opacity:0;transition:opacity 1.4s ease}
+.sc .sc-pic .gp-flag{transform-origin:0 50%;animation:gpFlag 5s ease-in-out infinite}
+@keyframes gpFlag{50%{transform:scaleX(.93) skewY(2deg)}}
+.sc .gp-fw{opacity:0;transform:scale(.1)}
+.sc.s-sky .gp-fw{opacity:1;transform:none;transition:transform 1.1s cubic-bezier(.1,.8,.3,1),opacity .3s ease}
+.sc.s-sky .f1{transition-delay:.35s}.sc.s-sky .f2{transition-delay:.7s}.sc.s-sky .f3{transition-delay:1.05s}
+.gp-sparks i{left:calc(var(--r)*100%);top:calc(24% + var(--q)*26%);width:1.1cqw;height:1.1cqw;border-radius:50%;background:#FFE48A}
+.sc.s-sky .gp-sparks i{animation:gpSpark calc(1.6s + var(--r)*1.4s) calc(.5s + var(--q)*1.6s) ease-in both}
+@keyframes gpSpark{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translateY(16cqh) scale(.4)}}

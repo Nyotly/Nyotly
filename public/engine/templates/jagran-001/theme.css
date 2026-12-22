@@ -1,0 +1,36 @@
+@import url(/engine/kit.css);
+/* Jaagti Raat: the page itself is the night. It begins at midnight blue, warms section by section and ends in daylight. */
+[data-theme="jagran-001"]{--bg:#141044;--card:#221C5E;--ink:#F6F1FF;--soft:#CFCBF0;--main:#FFC24A;--on:#1C1238;--main-d:#3A1450;--accent:#FFC24A;--title:#FFE3A0;--name:#FFE3A0;--r:18px;--tw:600;--line:rgba(180,176,240,.32);--path:solid;--art-h:57svh;
+  --display:"Eczar","Tiro Devanagari Hindi",serif;--body:"Anek Latin",system-ui,sans-serif;--divider:url(/engine/templates/jagran-001/assets/divider.svg);--dw:240px;--dh:40px}
+body[data-theme="jagran-001"] .music-ctl{--on:#FFE3A0}
+[data-theme="jagran-001"] .invite-card{background:none;box-shadow:none;padding-inline:8px}
+/* the sky changes as the guest reads on */
+[data-theme="jagran-001"] .sec-countdown{max-width:none;background:linear-gradient(#141044,#1E1760);background-color:#1A1452}
+[data-theme="jagran-001"] .sec-events{max-width:none;background-color:#1E1760}
+[data-theme="jagran-001"] .sec-venue{max-width:none;background:linear-gradient(#1E1760,#331D66);background-color:#291A63;--card:#2C1F66}
+[data-theme="jagran-001"] .sec-info{max-width:none;background:linear-gradient(#331D66,#4C2263);background-color:#3F2065;--card:#4A2A70;--soft:#E4D8F4}
+[data-theme="jagran-001"] .sec-rsvp{max-width:none;background:linear-gradient(#4C2263,#6E2A5E);background-color:#5C2661;--card:#5A2A68;--soft:#F1DCEB}
+[data-theme="jagran-001"] .sec-closing{max-width:none;background:linear-gradient(#FFB08A,#FFE3A0 60%,#FFF3D6);background-color:#FFE3A0;--ink:#3A1450;--soft:#4F2A58;--main:#6A1F55;--on:#fff;--title:#5A1748;color:#3A1450;padding-top:80px}
+[data-theme="jagran-001"] .sec-closing :is(.closing-inner,.share-row,.closing-msg){margin-inline:auto}
+/* each hour of the night has its own mark: jyot, song, late moon, sunrise */
+[data-theme="jagran-001"] .inv .evs-list{max-width:460px;margin-inline:auto}
+[data-theme="jagran-001"] .inv .evs::before{border-left:4px solid var(--seg,#4B49A6)}
+[data-theme="jagran-001"] .inv .evs::after{box-shadow:0 0 0 5px #1E1760;background:#FFC24A}
+[data-theme="jagran-001"] .inv .evs:nth-child(1){--seg:#6C6AD0}
+[data-theme="jagran-001"] .inv .evs:nth-child(2)::after{background:#8F95FF}[data-theme="jagran-001"] .inv .evs:nth-child(2){--seg:#7A5CC0}
+[data-theme="jagran-001"] .inv .evs:nth-child(3)::after{background:radial-gradient(circle at 74% 38%,#1E1760 0 44%,transparent 46%),#E9EAFB}[data-theme="jagran-001"] .inv .evs:nth-child(3){--seg:#D9738A}
+[data-theme="jagran-001"] .inv .evs:nth-child(4)::after{background:radial-gradient(circle,#FFF6D0 0 34%,#FF9A5A 40%)}
+[data-theme="jagran-001"] .cd-cell:first-child b{line-height:.9}
+[data-theme="jagran-001"] .rsvp-seal{box-shadow:0 0 0 5px #5C2661,0 0 0 7px #FFC24A,0 0 50px rgba(255,194,74,.55)}
+/* opening: everything follows --p, from nine in the evening (0) to sunrise (1) */
+body[data-theme="jagran-001"] .env.sc{--sc-bg:#0A0B30;--sc-ink:#FFFFFF;--sc-accent:#FFE3A0;--sc-name:#FFF3D0;--sc-say:11%;--sc-size:12.5cqw;--sc-weight:600;--sc-pill:rgba(14,10,46,.88)}
+.env.sc .moon{transform-box:view-box;transform-origin:200px 372px;transform:translateY(-38px) rotate(calc(-76deg + var(--p)*204deg));opacity:calc((1 - var(--p))*6)}
+.env.sc .tara{opacity:calc(1.15 - var(--p)*1.5)}
+.env.sc .st1{animation:jgTwinkle 5s ease-in-out infinite}@keyframes jgTwinkle{50%{opacity:.6}}
+.env.sc :is(.dawn,.hday,.haze){opacity:calc(var(--p)*2.1 - 1.1)}
+.env.sc .nightfall{opacity:calc(1.9 - var(--p)*1.9)}
+.env.sc .ssun{opacity:calc(var(--p)*4 - 2.8);transform:translateY(calc((1 - var(--p))*150px - 70px))}
+.env.sc .jot{transform-origin:50% 100%;transform:scale(calc(.3 + var(--p)*.7))}
+.env.sc :is(.jg,.pool){opacity:calc(.3 + var(--p)*.7);transform:scale(calc(.55 + var(--p)*.45))}
+.env.sc .rays{opacity:0;transform:scale(.3)}
+.env.sc.s-rays .rays{opacity:1;transform:none;transition:transform 1.8s cubic-bezier(.15,.8,.3,1),opacity .9s ease}

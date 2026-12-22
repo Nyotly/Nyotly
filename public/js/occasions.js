@@ -2,6 +2,7 @@
 // Data comes from the server (database-driven, edge-cached), embedded in the page.
 import { h, icon, observeReveal } from './site.js';
 import { namesPanel } from './names.js';
+import { OCC } from '/engine/occasions.js';
 import { designs as engineDesigns, productName } from '/engine/catalogue.js';
 import { lookCard } from './cards.js';
 import { ritual, lifeThread } from './rituals.js';
@@ -87,22 +88,31 @@ function viewIndex() {
   sub.textContent = 'Find the perfect invitation for every special moment — from Indian traditions to celebrations around the world.';
   const info = c => ({ occasions: countIn(c.slug), designs: designsFor({ occasions: [...new Set(catTree(c.slug).flatMap(s => inCat(s).map(o => o.slug)))] }).length });
   const pop = POPULAR.map(s => occBy.get(s)).filter(Boolean);
-  app.replaceChildren(lifeThread(topCats, info),
+  const now = new Date(), names = [0, 1].map(k => new Date(now.getFullYear(), now.getMonth() + k, 1).toLocaleString('en', { month: 'long' }).toLowerCase());
+  const have = new Set(liveDesigns.flatMap(d => [...d.for, ...(C.templateOccasions[d.id] || [])]));
+  const soon = C.occasions.filter(o => have.has(o.slug) && (o.season || []).some(m => names.includes(m)))
+    .sort((a, b) => names.indexOf(a.season.find(m => names.includes(m))) - names.indexOf(b.season.find(m => names.includes(m))) || a.season.length - b.season.length).slice(0, 12);
+  app.replaceChildren(lifeThread(topCats.filter(c => c.featured && c.image), info),
+    soon.length ? h('section', { class: 'occ-block occ-pop' }, h('h2', { class: 'occ-h2', text: 'Coming up this season' }), h('div', { class: 'rt-chips' }, soon.map(o => chip(o)))) : '',
     pop.length ? h('section', { class: 'occ-block occ-pop' }, h('h2', { class: 'occ-h2', text: 'Families often look for' }), h('div', { class: 'rt-chips' }, pop.map(o => chip(o)))) : '',
     h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: 'All occasion categories' }), h('div', { class: 'cat-grid cat-mini' }, topCats.map(catCard))));
 }
 
+const keyOf = slug => Object.keys(OCC).find(k => OCC[k][0] === slug) || slug;
 /* designs as a sideways lookbook strip, so the section stays one screen tall */
-function designStrip(list, cat) {
+function designStrip(list, cat, total = list.length) {
   if (!list.length) return designsBlock(list, `${cat.name} designs are on their way`, UPCOMING);
   return h('div', { class: 'rt-strip-wrap' },
     h('div', { class: `rt-strip${list.length < 3 ? ' is-few' : ''}` }, list.map((d, i) => lookCard(d, i))),
+    total > list.length ? h('p', { class: 'oz-all' }, h('a', { class: 'btn btn-wine', href: `/invitations?occasion=${keyOf(cat.slug)}` }, `See all ${total} designs`)) : '',
     list.length < 3 ? h('p', { class: 'occ-note rt-few' }, `${list.length === 1 ? 'One live design' : `${list.length} live designs`} so far — new ones are being made. `, h('a', { href: '/invitations', text: 'See every design' }), ', each can be personalised for this occasion.') : '');
 }
 
 function viewCategory(cat) {
+  const made = 'made' in app.dataset;   // the server already made this page: only complete the breadcrumb
   const parent = cat.parent ? catBy.get(cat.parent) : null;
   crumbs.append(...(parent ? [h('span', { 'aria-hidden': 'true', text: '/' }), h('a', { href: `/occasions/${parent.slug}`, text: parent.name })] : []), h('span', { 'aria-hidden': 'true', text: '/' }), h('span', { 'aria-current': 'page', text: cat.name }));
+  if (made) return;
   sub.textContent = cat.description || '';
   const kids = childrenOf(cat.slug);
   const blocks = [];
@@ -112,7 +122,7 @@ function viewCategory(cat) {
   if (own.length) blocks.push(h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: cat.slug === 'wedding' ? 'Wedding functions' : 'Occasions' }), h('div', { class: r ? 'rt-chips' : 'chips-wrap' }, own.map(o => chip(o, cat.slug)))));
   kids.forEach(k => blocks.push(h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2' }, h('a', { href: `/occasions/${k.slug}`, text: k.name })), h('div', { class: 'chips-wrap' }, inCat(k.slug).map(o => chip(o, k.slug))))));
   const ds = designsFor({ occasions: [...new Set(catTree(cat.slug).flatMap(s => inCat(s).map(o => o.slug)))] });
-  blocks.push(h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: 'Invitation designs' }), r ? designStrip(ds, cat) : designsBlock(ds, `${cat.name} designs are on their way`, UPCOMING)));
+  blocks.push(h('section', { class: 'occ-block' }, h('h2', { class: 'occ-h2', text: 'Invitation designs' }), r ? designStrip(ds.slice(0, 12), cat, ds.length) : designsBlock(ds, `${cat.name} designs are on their way`, UPCOMING)));
   if (r && cat.slug !== 'wedding') blocks.push(included(cat.slug), howItWorks(cat.slug, ds, liveDesigns));
   if (!cat.parent && cat.slug !== 'wedding') { const g = giftNote(cat.slug, 'category'); if (g) blocks.push(g); }
   if (cat.slug === 'wedding') {
@@ -137,6 +147,7 @@ function clampSeo() {
 
 function viewOccasion(cat, o) {
   crumbs.append(h('span', { 'aria-hidden': 'true', text: '/' }), h('a', { href: `/occasions/${cat.slug}`, text: cat.name }), h('span', { 'aria-hidden': 'true', text: '/' }), h('span', { 'aria-current': 'page', text: o.name }));
+  if ('made' in app.dataset) return;
   sub.textContent = o.description || `Create a beautiful digital ${o.name} invitation — personalise it, share one link and collect RSVPs.`;
   const parents = Object.entries(C.functions).filter(([, fs]) => fs.includes(o.slug)).map(([p]) => p);
   const fns = (C.functions[o.slug] || []).map(s => occBy.get(s)).filter(Boolean);

@@ -1,0 +1,34 @@
+@import url(/engine/kit.css);
+/* First Breath: mist, river blue and sage; plain wide letters, thin lines and a lot of air. */
+[data-theme="spiritual-retreat-001"]{--bg:#EEF3EF;--card:#F8FAF7;--ink:#1E3A40;--soft:#46605F;--main:#28596B;--main-d:#1B4252;--accent:#7FA08C;--title:#28596B;--r:4px;--track:.02em;--rb:4px;
+  --display:"Tenor Sans",Candara,sans-serif;--body:"Karla",system-ui,sans-serif;--divider:url(/engine/templates/spiritual-retreat-001/assets/divider.svg);--dw:190px;--dh:36px;--name-size:clamp(2.4rem,11vw,3.9rem);--cover-at:13svh}
+[data-theme="spiritual-retreat-001"] .cover-msg{max-width:29ch}
+[data-theme="spiritual-retreat-001"] .cover-heading{letter-spacing:.26em}
+[data-theme="spiritual-retreat-001"] .invite-card{background:none;box-shadow:none;max-width:560px;padding-inline:0}
+[data-theme="spiritual-retreat-001"] .invite-names{font-size:clamp(1.9rem,8vw,2.5rem)}
+/* the countdown floats in the river */
+[data-theme="spiritual-retreat-001"] .sec-countdown{max-width:none;background:linear-gradient(#EEF3EF,#CFE0DF 38%,#BFD5D7 70%,#EEF3EF);--soft:#33504F}
+[data-theme="spiritual-retreat-001"] .sec-countdown>*{max-width:600px;margin-inline:auto}
+[data-theme="spiritual-retreat-001"] .evs-list{border-top-width:1px}
+[data-theme="spiritual-retreat-001"] .info-ico{background:none;color:var(--main);box-shadow:inset 0 0 0 1.5px var(--main),inset 0 0 0 5px var(--bg),inset 0 0 0 6px color-mix(in srgb,var(--main) 34%,var(--bg))}
+[data-theme="spiritual-retreat-001"] .rsvp-seal{box-shadow:0 0 0 9px var(--bg),0 0 0 10px var(--main),0 0 0 21px var(--bg),0 0 0 22px color-mix(in srgb,var(--main) 45%,var(--bg)),0 0 0 36px var(--bg),0 0 0 37px color-mix(in srgb,var(--main) 20%,var(--bg));margin-block:40px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="spiritual-retreat-001"] .inv:not(.inv-story) .cover-inner{padding-top:60px}}
+/* opening */
+body[data-theme="spiritual-retreat-001"] .env.sc{--sc-bg:#A9C3C9;--sc-ink:#173C49;--sc-accent:#28596B;--sc-name:#173C49;--sc-pill:rgba(247,250,247,.9);--sc-pill-ink:#173C49;--sc-say:12%;--sc-size:12cqw}
+.sc .rt-breath{transform:scale(calc(.3 + var(--p)*.7))}
+.sc .rt-air{animation:rtIdle 6s ease-in-out infinite}
+@keyframes rtIdle{50%{transform:scale(1.045)}}
+.sc:is(.is-down,.s-go) .rt-air{animation:none}
+.sc .rt-sun{transform:translateY(calc((1 - var(--p))*110px))}
+.sc .rt-ml{transform:translateX(calc(var(--p)*-78%));opacity:calc(1 - var(--p)*.82)}
+.sc .rt-mr{transform:translateX(calc(var(--p)*78%));opacity:calc(1 - var(--p)*.82)}
+.sc .rt-md{transform:translateY(calc(var(--p)*34%));opacity:calc(1 - var(--p))}
+.sc .rt-out{opacity:0}
+.sc .rt-birds{opacity:0;transform:translate(-90px,40px)}
+.sc.s-out .rt-air{opacity:0;transform:scale(1.5);transition:opacity 1.5s ease,transform 1.9s cubic-bezier(.2,.7,.3,1)}
+.sc.s-out .rt-out{animation:rtOut 2.2s cubic-bezier(.15,.7,.3,1) both}
+@keyframes rtOut{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.3)}}
+.sc.s-birds .rt-birds{opacity:1;transform:none;transition:opacity .8s ease,transform 3s cubic-bezier(.2,.6,.3,1)}
+[data-theme="spiritual-retreat-001"] .inv[data-lhead=left] :is(.sec-rsvp,.sec-closing)::before{margin-inline:auto;background-position:50% 50%}
+[data-theme="spiritual-retreat-001"] .inv[data-lhead=left] .sec-rsvp :is(.sec-head,.rsvp-note,.rsvp-deadline){text-align:center;margin-inline:auto;border:0}
+[data-theme="spiritual-retreat-001"] .inv[data-lcards=list] .evs-list{border-top:0}

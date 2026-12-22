@@ -2,11 +2,11 @@
 // Matches come only from LIVE designs (catalogue.js). Counts are real, nothing is sponsored.
 import { h, reduceMotion } from './site.js';
 import { Motion } from '/motion/motion.js';
-import { occasions, designs, occasionLabel } from '/engine/catalogue.js';
+import { occasions, designs, occasionLabel, categoryOf } from '/engine/catalogue.js';
+import { tagOf } from '/engine/occasions.js';
 import { openCreate } from './create.js';
 
 const live = designs.filter(d => d.status === 'available');
-const planned = designs.filter(d => d.status === 'planned');
 const NS = 'http://www.w3.org/2000/svg';
 const svg = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
 const ico = d => { const e = svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); d.split('|').forEach(p => e.append(svg('path', { d: p }))); return e; };
@@ -24,7 +24,7 @@ const MUSTS = {
 const STEPS = [
   { key: 'occasion', q: 'What are we celebrating?', hint: 'Pick one — it takes its place in your chart.', weight: 3,
     opts: occasions.map(o => ({ v: o.key, label: o.label.replace(' & Rituals', '').replace(' Celebration', ''), icon: o.icon })),
-    test: (d, v) => d.occasion === v, chip: v => occasionLabel(v) },
+    test: (d, v) => d.category === categoryOf(v), chip: v => occasionLabel(v) },
   { key: 'feel', q: 'How should it feel?', hint: 'Pick the mood your guests should feel when it opens.', weight: 2,
     opts: [['Royal', 'Royal & regal', 'M4 18h16l-1.5-9-4 3.5L12 6l-2.5 6.5-4-3.5zM4 21h16'], ['Traditional', 'Sacred & traditional', 'M12 3c2 2.4 2 5.4 0 8-2-2.6-2-5.6 0-8zM5 21V12h14v9M9 21v-5h6v5M3 12h18'],
       ['Cinematic', 'Cinematic & dramatic', 'M4 5h16v14H4zM4 9h16M8 5l-2 4M13 5l-2 4M18 5l-2 4'], ['Floral', 'Floral & romantic', 'M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 6V3M12 12v9M9 9H5a4 4 0 0 0 7 3M15 9h4a4 4 0 0 1-7 3'],
@@ -51,7 +51,7 @@ const strict = () => live.filter(d => fits(d));
 function scored() {
   const list = asked(), total = list.reduce((n, s) => n + s.weight, 0) || 1;
   return live.map(d => { const hit = list.filter(s => s.test(d, A[s.key])); return { d, hit, miss: list.filter(s => !hit.includes(s)), score: hit.reduce((n, s) => n + s.weight, 0) / total }; })
-    .filter(r => !A.occasion || r.d.occasion === A.occasion || !live.some(d => d.occasion === A.occasion))   // never show another occasion's design as a "match"
+    .filter(r => !A.occasion || r.d.category === categoryOf(A.occasion) || !live.some(d => d.category === categoryOf(A.occasion)))   // never show another occasion's design as a "match"
     .sort((a, b) => b.score - a.score || a.d.sort - b.d.sort);
 }
 
@@ -203,8 +203,7 @@ $('fd-again').addEventListener('click', startOver);
 function reveal() {
   syncUrl(true);
   const list = scored(), perfect = list.filter(r => !r.miss.length), occ = A.occasion;
-  const noneForOcc = occ && !live.some(d => d.occasion === occ);
-  const soon = planned.filter(d => d.occasion === occ);
+  const noneForOcc = occ && !live.some(d => d.category === categoryOf(occ));
   const shown = noneForOcc ? live.map(d => ({ d, hit: [], miss: [], score: 0 })) : list;
   fd.hidden = true; res.hidden = false;
   const title = $('fd-res-title');
@@ -212,7 +211,7 @@ function reveal() {
     noneForOcc ? '' : h('em', { text: occ ? occasionLabel(occ).toLowerCase() + '.' : 'celebration.' }));
   renderChips($('fd-res-chips'));
   $('fd-res-note').textContent = noneForOcc
-    ? `We’re crafting ${soon.length ? soon.map(d => d.name).join(', ') : 'new designs'} right now. Meanwhile, these live designs can be adapted for any celebration.`
+    ? `We’re crafting new designs right now. Meanwhile, these live designs can be adapted for any celebration.`
     : perfect.length ? `${perfect.length} design${perfect.length > 1 ? 's match' : ' matches'} everything you chose.` : 'No design matches every answer yet — here are the closest, with what matches.';
   $('fd-cards').replaceChildren(...shown.map((r, i) => {
     const d = r.d, pct = Math.round(r.score * 100), isPerfect = !r.miss.length && !noneForOcc;
@@ -222,7 +221,7 @@ function reveal() {
         h('span', { class: 'fd-holo', 'aria-hidden': 'true' })),
       h('div', { class: 'fd-info' },
         h('span', { class: 'fd-badge' + (isPerfect ? ' is-perfect' : ''), text: noneForOcc ? 'Live design' : isPerfect ? (i === 0 ? '★ Best match' : 'Perfect match') : `${pct}% match` }),
-        h('h2', { text: d.name }), h('p', { class: 'fd-meta', text: `${occasionLabel(d.occasion)} · ${d.style}` }),
+        h('h2', { text: d.name }), h('p', { class: 'fd-meta', text: `${tagOf(d)} · ${d.style}` }),
         r.hit.length || r.miss.length ? h('ul', { class: 'fd-why' }, ...r.hit.map(s => h('li', { class: 'ok', text: s.chip(A[s.key]) })), ...r.miss.map(s => h('li', { class: 'no', text: s.chip(A[s.key]) }))) : h('p', { class: 'fd-sum', text: d.summary }),
         h('div', { class: 'fd-card-btns' }, h('a', { class: 'fd-btn fd-btn-ghost', href: d.previewUrl }, 'Preview'), h('button', { type: 'button', class: 'fd-btn fd-btn-buy', onclick: () => openCreate(d) }, `Buy ₹${d.price || 499}`))));
   }));

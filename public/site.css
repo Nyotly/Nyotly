@@ -553,7 +553,7 @@ body{overflow-x:clip}
 .fmt-cards-sec .fmt-media{padding:10px 0}
 
 /* ═════════ Occasion catalogue ═════════ */
-.occ-search{margin-top:18px}
+.occ-search{margin-top:18px}.occ-hero #occ-sub+.occ-search{margin-top:18px}
 .occ-main{padding:22px var(--gutter) 70px}
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .cat-card{position:relative;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow);text-decoration:none;transition:transform .35s var(--ease)}
@@ -2727,3 +2727,33 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 @media (max-width:700px){.wd-arch{display:none}}   /* on a phone its lights would run through the words */
 .price-amount[style] span{display:block;margin-top:2px;line-height:1.35}
 @media (max-width:480px){.lt-bead span{font-size:.64rem}}
+
+/* ═════ Category and occasion pages made on the server (src/occasion-pages.ts) ═════ */
+.oz-block{margin-top:clamp(26px,4vw,44px)}
+.oz-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,150px),1fr));gap:18px 14px}
+.oz-tile{display:block;text-decoration:none;color:var(--char);text-align:center}
+.oz-pic{display:block;aspect-ratio:1;border-radius:50% 50% 14px 14px;overflow:hidden;background:#F3E9DA;box-shadow:0 14px 26px -18px rgba(80,20,40,.6)}
+.oz-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transition:transform .6s var(--ease)}
+.oz-tile b{display:block;margin-top:9px;font-weight:600;font-size:.9rem;line-height:1.25}
+@media (hover:hover){.oz-tile:hover img{transform:scale(1.07)}.oz-tile:hover b{color:var(--burg)}}
+.oz-tile:focus-visible{outline:2px solid var(--burg);outline-offset:4px;border-radius:14px}
+.oz-more{margin-top:18px}.oz-more summary{list-style:none;cursor:pointer;width:max-content;max-width:100%;margin:0 auto;min-height:44px;display:flex;align-items:center;padding:0 22px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--burg);color:var(--burg);font-weight:600}
+.oz-more summary::-webkit-details-marker{display:none}.oz-more[open] summary{display:none}
+.oz-all{text-align:center;margin:22px 0 0}
+.oz-words{max-width:760px;padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(20px,3vw,36px)}
+.oz-lead-copy p{margin:.5em 0}.oz-lead-copy .cta-row{margin:18px 0 0}
+.occ-block .oz-all,.rt-strip-wrap .oz-all{margin-bottom:30px}
+.oz-words h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,5vw,2rem);color:var(--burg);line-height:1.2;margin-top:1.1em}
+.prose .oz-tips{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.prose .oz-tips li{list-style:none;margin:0;padding:13px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px #ECDFC9}
+@media (min-width:760px){.prose .oz-tips{grid-template-columns:repeat(3,1fr)}}
+.oz-rel{padding-bottom:clamp(36px,5vw,64px)}
+.oz-lead{display:grid;justify-items:center;gap:22px;margin-top:22px}
+.oz-screen{display:block;width:min(62vw,250px);border-radius:32px;padding:7px;background:linear-gradient(160deg,#3a0e1c,#650D25);box-shadow:0 34px 60px -30px rgba(80,20,40,.75)}
+.oz-screen img{display:block;width:100%;height:auto;aspect-ratio:400/866;object-fit:cover;border-radius:26px;background:#F3E9DA}
+.oz-lead-copy{max-width:52ch}.oz-lead-copy h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,7vw,3rem);line-height:1.08;color:var(--burg);margin:.15em 0 .3em}
+.oz-opens{color:#5b4a52}.oz-price b{font-size:1.35rem;color:var(--burg)}.oz-det{margin-top:10px}.oz-det a{color:var(--wine);display:inline-flex;min-height:32px;align-items:center}
+@media (min-width:900px){.oz-lead{grid-template-columns:auto 1fr;gap:clamp(40px,6vw,88px);align-items:center;justify-items:start;margin:26px auto 0;max-width:980px}.oz-screen{width:290px}}
+.lb-for{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:8px auto 0;font-size:.82rem;font-weight:600;color:#6c5a62}.lb-for[hidden]{display:none}
+.lb-for select{min-height:38px;max-width:64vw;padding:0 34px 0 14px;border-radius:999px;border:1.5px solid #D9C7A6;background:#fff;color:var(--char);font:600 .9rem/1 var(--sans,inherit)}
+@media (prefers-reduced-motion:reduce){.oz-pic img{transition:none}}

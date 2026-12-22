@@ -1,5 +1,6 @@
 // Every opening: type → [file, function]. Loaded one at a time, by the design that uses it.
 export const OPENINGS = {
+  scene: ['/engine/openings/scene.js', 'mountScene'],   // the design kit's opening: any picture, any ritual
   envelope: ['/engine/envelope.js', 'mountEnvelope'],
   door: ['/engine/openings/door.js', 'mountDoor'],
   glitter: ['/engine/openings/glitter.js', 'mountGlitter'],

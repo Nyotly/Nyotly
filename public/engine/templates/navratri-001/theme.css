@@ -1,0 +1,50 @@
+@import url(/engine/kit.css);
+/* Nine Shoots, Nine Colours: lime-washed wall, geru red, and the nine colours of 2027 as a ribbon; Arima's leaf-like strokes. */
+[data-theme="navratri-001"]{--bg:#FFF8EA;--card:#FFFDF8;--ink:#3D1610;--soft:#6D4338;--main:#A3271A;--main-d:#6E1C10;--accent:#F5B81F;--title:#A3271A;--r:18px;--tw:700;--track:-.005em;
+  --d1:#F5B81F;--d2:#2E8B47;--d3:#8A8F98;--d4:#F07A1D;--d5:#fff;--d6:#CF2030;--d7:#2447B5;--d8:#E8599A;--d9:#7A3E9D;
+  --nine:var(--d1) 0 11.11%,var(--d2) 0 22.22%,var(--d3) 0 33.33%,var(--d4) 0 44.44%,var(--d5) 0 55.55%,var(--d6) 0 66.66%,var(--d7) 0 77.77%,var(--d8) 0 88.88%,var(--d9) 0;
+  --display:"Arima","Catamaran",sans-serif;--body:"Catamaran",system-ui,sans-serif;--divider:url(/engine/templates/navratri-001/assets/divider.svg);--dw:252px;--dh:33px;--name-size:clamp(2.2rem,10vw,3.6rem)}
+[data-theme="navratri-001"] .cover-inner{padding-top:12svh!important;padding-bottom:23svh!important}
+[data-theme="navratri-001"] .scroll-cue{display:none}
+[data-theme="navratri-001"] .invite-card{border-radius:24px;padding-top:58px;box-shadow:0 0 0 1px var(--line);background:linear-gradient(90deg,var(--nine)) top/100% 14px no-repeat,var(--card);overflow:hidden}
+[data-theme="navratri-001"] .sec-countdown{max-width:none;background:linear-gradient(#B5452A,#7A2616)}
+[data-theme="navratri-001"] .sec-countdown :is(.sec-title){color:#FFF1DA}
+[data-theme="navratri-001"] .sec-countdown::before{background-color:#FFF8EA;border-radius:99px;box-sizing:content-box;padding:0;outline:7px solid #FFF8EA}
+[data-theme="navratri-001"] .cd-cell{background:#FFF8EA;color:#3D1610;border-bottom:7px solid var(--d1)}
+[data-theme="navratri-001"] .cd-cell:nth-child(2){border-color:var(--d2)}[data-theme="navratri-001"] .cd-cell:nth-child(3){border-color:var(--d4)}[data-theme="navratri-001"] .cd-cell:nth-child(4){border-color:var(--d8)}
+[data-theme="navratri-001"] .evs{border-left:9px solid var(--d1)!important}[data-theme="navratri-001"] .evs:nth-child(2){border-left-color:var(--d2)!important}[data-theme="navratri-001"] .evs:nth-child(3){border-left-color:var(--d8)!important}
+/* the nine days as strips of cloth on a line */
+[data-theme="navratri-001"] .custom-text{display:grid;gap:0;max-width:430px;margin:8px auto 0;text-align:left}
+[data-theme="navratri-001"] .custom-text p{margin:0;padding:11px 20px;font-weight:700;color:#fff;background:var(--d1);clip-path:polygon(0 0,100% 0,calc(100% - 13px) 50%,100% 100%,0 100%)}
+[data-theme="navratri-001"] .custom-text p:nth-child(1){color:#3D1610}
+[data-theme="navratri-001"] .custom-text p:nth-child(2){background:#257A3C}
+[data-theme="navratri-001"] .custom-text p:nth-child(3){background:#666B74}
+[data-theme="navratri-001"] .custom-text p:nth-child(4){background:var(--d4);color:#3D1610}
+[data-theme="navratri-001"] .custom-text p:nth-child(5){background:#fff;color:#3D1610;border:1px solid #E7D9BF}
+[data-theme="navratri-001"] .custom-text p:nth-child(6){background:var(--d6)}
+[data-theme="navratri-001"] .custom-text p:nth-child(7){background:var(--d7)}
+[data-theme="navratri-001"] .custom-text p:nth-child(8){background:#F58DBB;color:#3D1610}
+[data-theme="navratri-001"] .custom-text p:nth-child(9){background:var(--d9)}
+[data-theme="navratri-001"] .custom-text p:nth-child(n+10){background:none;clip-path:none;color:var(--soft);font-weight:500;text-align:center;padding:14px 6px 0}
+[data-theme="navratri-001"] .sec-rsvp{max-width:none;background:#FBE9C6}
+[data-theme="navratri-001"] .rsvp-seal{box-shadow:0 0 0 5px #FBE9C6,0 0 0 13px transparent;position:relative;isolation:isolate}
+[data-theme="navratri-001"] .rsvp-seal::before{content:"";position:absolute;inset:-13px;border-radius:50%;z-index:-1;background:radial-gradient(circle,#FBE9C6 0 66px,transparent 67px),conic-gradient(var(--nine));box-shadow:0 0 0 1px #E3C98F}
+[data-theme="navratri-001"] .rsvp-seal::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:var(--main)}
+[data-theme="navratri-001"] .rsvp-seal{background:none}
+/* wide screens: the frame keeps its shape between nine hanging cloths */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  body[data-theme="navratri-001"] .inv[data-lcover=frame]:not(.inv-story) .sec-cover{width:100%;min-height:100svh;background:linear-gradient(90deg,rgba(60,15,8,.22),transparent 8% 92%,rgba(60,15,8,.22)),repeating-linear-gradient(90deg,rgba(40,8,4,.2) 0,transparent 1.1vw,rgba(255,255,255,.14) 1.9vw,transparent 2.6vw,rgba(40,8,4,.2) 3.7vw),linear-gradient(90deg,var(--nine))}
+  body[data-theme="navratri-001"] .inv .k-art{left:calc(50% - 29svh);width:58svh;box-shadow:0 0 60px rgba(60,15,8,.45)}
+  body[data-theme="navratri-001"] .inv .cover-inner{width:44svh!important;max-width:none;padding-inline:0!important}
+  body[data-theme="navratri-001"] .inv:not(.inv-story) .cover-names{font-size:6.4svh}
+  body[data-theme="navratri-001"] .inv .cover-date{font-size:2.5svh!important}
+}
+/* opening */
+body[data-theme="navratri-001"] .env.sc{--sc-bg:#4A130B;--sc-accent:#A3271A;--sc-name:#A3271A;--sc-hi:#A3271A;--sc-say:10.5%;--sc-size:12.4cqw;--sc-weight:700;--sc-ink:#4A1A10;--sc-pill:rgba(74,19,11,.88);--sc-pill-ink:#FFF1DA}
+.sc .halo{opacity:0}.sc .sc-pic .jau{transform-origin:50% 100%;transform:scaleY(.06)}
+.sc .din{transform:scale(0) rotate(-70deg)}.sc .flame{transform:scale(.55)}.sc .sc-pic .flame{transform-origin:50% 88%}
+.sc.s-grow .jau{transform:none;transition:transform 1.7s cubic-bezier(.2,.8,.3,1)}
+.sc.s-grow :is(.j1,.k2){transition-delay:.12s}.sc.s-grow :is(.j4,.k0){transition-delay:.22s}.sc.s-grow :is(.j0,.k3){transition-delay:.34s}.sc.s-grow .j5{transition-delay:.42s}
+.sc.s-bloom .din{transform:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.sc.s-bloom .d1{transition-delay:.13s}.sc.s-bloom .d2{transition-delay:.26s}.sc.s-bloom .d3{transition-delay:.39s}.sc.s-bloom .d4{transition-delay:.52s}.sc.s-bloom .d5{transition-delay:.65s}.sc.s-bloom .d6{transition-delay:.78s}.sc.s-bloom .d7{transition-delay:.91s}.sc.s-bloom .d8{transition-delay:1.04s}
+.sc.s-lit .halo{opacity:1;transition:opacity 1s}.sc.s-lit .flame{transform:none;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}

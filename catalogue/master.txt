@@ -1,0 +1,355 @@
+# NYOTLY occasion master list (owner's brief, 22 Dec 2026). One line per listed subcategory, in the owner's order.
+# name | occasion slug | = existing design that already fits  /  > slug whose primary listing is elsewhere  /  (empty) needs a new design
+[wedding] Weddings & Relationships
+Marriage & Wedding | wedding-celebration | = heirloom-wedding-001
+Engagement Ceremony | engagement |
+Roka Ceremony | roka |
+Sagai | sagai |
+Ring Ceremony | ring-ceremony |
+Wedding Functions | wedding-functions |
+Haldi Ceremony | haldi | = thapa-haldi-wedding-001
+Mehendi Ceremony | mehendi | = hatheli-wedding-001
+Sangeet Night | sangeet |
+Cocktail Party | wedding-cocktail |
+Wedding Reception | reception |
+Bridal Shower | bridal-shower |
+Bachelor Party | bachelor-party |
+Bachelorette Party | bachelorette-party |
+Anniversary | wedding-anniversary |
+Silver Jubilee Anniversary | silver-jubilee |
+Golden Jubilee Anniversary | golden-jubilee |
+Vow Renewal | vow-renewal |
+Couple Celebration | couple-celebration |
+[birthday] Birthdays & Personal Milestones
+Birthday | adult-birthday | = side-a-birthday-001
+First Birthday | first-birthday |
+Kids Birthday | kids-birthday | = patang-birthday-001
+Teen Birthday | teen-birthday |
+18th Birthday | 18th-birthday |
+21st Birthday | 21st-birthday |
+25th Birthday | 25th-birthday |
+30th Birthday | 30th-birthday |
+40th Birthday | 40th-birthday | = safar-birthday-001
+50th Birthday | 50th-birthday |
+60th Birthday | 60th-birthday |
+Surprise Birthday Party | surprise-birthday |
+Birthday Dinner | birthday-dinner |
+Milestone Celebration | milestone-birthday | = tasveer-birthday-001
+Retirement Party | retirement-party |
+Farewell Celebration | farewell-party |
+Personal Achievement Celebration | achievement-celebration |
+[puja] Religious & Spiritual Ceremonies
+Ganesh Chaturthi | ganesh-chaturthi |
+Ganpati Sthapana | ganpati-sthapana |
+Ganpati Darshan | ganpati-darshan |
+Ganpati Visarjan | ganpati-visarjan |
+Satyanarayan Katha | satyanarayan-katha | = purna-kalash-puja-001
+Griha Puja | griha-puja | = aangan-kolam-puja-001
+Vastu Shanti Puja | vastu-puja | = havan-puja-001
+Mata Ki Chowki | mata-ki-chowki |
+Jagran | jagran |
+Bhajan Sandhya | bhajan-sandhya |
+Sunderkand Path | sundarkand-path |
+Ram Katha | ram-katha |
+Bhagwat Katha | bhagwat-katha | = pothi-path-puja-001
+Sundarkand & Hanuman Chalisa | hanuman-chalisa |
+Ram Navami | ram-navami |
+Janmashtami | janmashtami |
+Mahashivratri | mahashivratri |
+Hanuman Jayanti | hanuman-jayanti |
+Navratri Puja | navratri |
+Durga Puja | durga-puja |
+Saraswati Puja | saraswati-puja |
+Lakshmi Puja | lakshmi-puja |
+Vishwakarma Puja | vishwakarma-puja |
+Akhand Ramayan Path | akhand-ramayan-path |
+Temple Anniversary | temple-anniversary |
+Spiritual Retreat | spiritual-retreat |
+Satsang | satsang | = tulsi-puja-001
+Jain Paryushan | paryushan |
+Mahavir Jayanti | mahavir-jayanti |
+Buddha Purnima | buddha-purnima |
+Gurpurab | gurpurab |
+Eid al-Fitr | eid-al-fitr |
+Eid al-Adha | eid-al-adha |
+Milad-un-Nabi | milad-un-nabi |
+Christmas Prayer & Church Gatherings | christmas-service |
+Easter Church Gatherings | easter-service |
+[festivals] Festivals & Cultural Celebrations
+Diwali Celebrations | diwali |
+Holi Party | holi |
+Holika Dahan | holika-dahan |
+Rang Panchami | rang-panchami |
+Navratri & Garba Night | garba |
+Dandiya Night | dandiya |
+Dussehra | dussehra |
+Makar Sankranti | makar-sankranti |
+Uttarayan | uttarayan |
+Lohri | lohri |
+Baisakhi | baisakhi |
+Chhath Puja | chhath-puja |
+Chhath Arghya Gathering | chhath-arghya |
+Onam | onam |
+Pongal | pongal |
+Vishu | vishu |
+Ugadi | ugadi |
+Gudi Padwa | gudi-padwa |
+Bihu | bihu |
+Teej | teej |
+Hartalika Teej | hartalika-teej |
+Karwa Chauth | karwa-chauth |
+Raksha Bandhan | raksha-bandhan |
+Bhai Dooj | bhai-dooj |
+Janmashtami Dahi Handi | dahi-handi |
+Independence Day | independence-day |
+Republic Day | republic-day |
+Children’s Day Celebrations | childrens-day | > education
+Teacher’s Day Celebrations | teachers-day | > education
+Women’s Day Celebrations | international-womens-day | > seasonal
+Mother’s Day | mothers-day | > seasonal
+Father’s Day | fathers-day | > seasonal
+Friendship Day | friendship-day |
+[baby] Baby & Family Celebrations
+Baby Shower | baby-shower | = bulbule-baby-001
+Godh Bharai | godh-bharai | = jhoola-baby-001
+Seemantham | seemantham | = kangan-baby-001
+Valaikappu | valaikappu |
+Gender Reveal | gender-reveal |
+Baby Naming Ceremony | naming-ceremony | = khilona-baby-001
+Namkaran | naamkaran | = akshar-baby-001
+Cradle Ceremony | cradle-ceremony | = moon-cradle-baby-001
+Annaprashan | annaprashan |
+First Rice Ceremony | first-rice |
+Mundan Ceremony | mundan |
+First Haircut | first-haircut |
+Baby Welcome Party | baby-welcome-party | = kantha-baby-001
+First Birthday | first-birthday | > birthday
+Baby’s First Steps | first-steps | = nanhe-kadam-baby-001
+Baptism | baptism | > religions-international
+Christening | christening | > religions-international
+First Communion | first-holy-communion | > religions-international
+Confirmation | confirmation | > religions-international
+Family Reunion | family-reunion |
+Family Get-together | family-get-together |
+Grandparents’ Day | grandparents-day | > education
+Parents’ Day | parents-day | > education
+[education] School, Preschool & Education
+School Annual Day | school-annual-day |
+Sports Day | sports-day |
+Graduation Day | graduation-ceremony |
+Kindergarten Graduation | kindergarten-graduation |
+Convocation | convocation |
+School Admission Open House | school-open-house |
+Parent Orientation | parent-orientation |
+Parent-Teacher Meeting | parent-teacher-meeting |
+Parents’ Day | parents-day |
+Grandparents’ Day | grandparents-day |
+Children’s Day | childrens-day |
+Teachers’ Day | teachers-day |
+School Farewell | school-farewell |
+Freshers’ Party | freshers-party |
+School Picnic | school-picnic |
+Educational Excursion | educational-excursion |
+Science Exhibition | science-exhibition |
+Art & Craft Exhibition | art-craft-exhibition |
+Book Fair | book-fair |
+Talent Show | talent-show |
+Dance Recital | dance-recital |
+Music Recital | music-recital |
+Fancy Dress Competition | fancy-dress |
+Colour Day | colour-day |
+Fruit & Vegetable Day | fruit-vegetable-day |
+Little Chef Day | little-chef-day |
+Storytelling Day | storytelling-day |
+Reading Day | reading-day |
+Environment Day | environment-day |
+Annual Sports Meet | annual-sports-meet |
+Prize Distribution | prize-distribution |
+Cultural Fest | cultural-fest |
+School Foundation Day | school-foundation-day |
+Summer Camp | summer-camp |
+Winter Camp | winter-camp |
+Workshop & Seminar | education-workshop |
+Alumni Reunion | alumni-reunion |
+College Fest | college-fest |
+College Farewell | college-farewell |
+College Freshers’ Party | college-freshers |
+[housewarming] Home, Property & New Beginnings
+Housewarming | new-home-celebration | = dehleez-housewarming-001
+Griha Pravesh | griha-pravesh | = barkat-housewarming-001
+Vastu Shanti | vastu-shanti | = green-threshold-housewarming-001
+Home Blessing | home-blessing |
+New Home Celebration | new-apartment-celebration | = khidki-housewarming-001
+Office Inauguration | office-inauguration |
+Shop Opening | shop-opening |
+Showroom Launch | showroom-launch |
+Restaurant Opening | restaurant-opening |
+Business Inauguration | business-inauguration |
+Property Launch | property-launch |
+Real Estate Project Launch | real-estate-launch |
+Office Relocation | office-relocation |
+New Studio Opening | studio-opening |
+Renovation Celebration | renovated-home-celebration |
+[corporate] Corporate & Business Events
+Corporate Conference | conference |
+Business Summit | business-summit |
+Product Launch | product-launch |
+Brand Launch | brand-launch |
+Company Anniversary | company-anniversary |
+Annual Day | annual-function |
+Annual General Meeting | annual-general-meeting |
+Board Meeting | board-meeting |
+Investor Meet | investor-meet |
+Networking Event | networking-event |
+Business Dinner | business-dinner |
+Corporate Party | corporate-party |
+Awards Night | awards-night |
+Employee Recognition | employee-appreciation |
+Team Building Event | team-building |
+Training Workshop | workshop |
+Business Seminar | seminar |
+Trade Show | trade-show |
+Exhibition | exhibition |
+Dealer Meet | dealer-meet |
+Channel Partner Meet | channel-partner-meet |
+Press Conference | press-conference |
+Media Launch | media-launch |
+Inauguration Ceremony | inauguration-ceremony |
+Client Appreciation Event | client-appreciation |
+Recruitment Drive | recruitment-drive |
+Office Celebration | office-celebration |
+Farewell Party | office-farewell |
+Retirement Celebration | office-retirement |
+[parties] Parties & Social Gatherings
+Private Party | private-party |
+Cocktail Party | cocktail-party |
+Dinner Party | dinner-party |
+House Party | house-party | = pehli-chaabi-housewarming-001
+Pool Party | pool-party |
+Garden Party | garden-party |
+Rooftop Party | rooftop-party |
+Theme Party | theme-party |
+Costume Party | costume-party |
+Pyjama Party | pyjama-party |
+Teddy Bear Party | teddy-bear-party |
+Surprise Party | surprise-party |
+Friends Reunion | friends-reunion |
+School Reunion | school-reunion |
+College Reunion | college-reunion |
+Alumni Reunion | alumni-reunion | > education
+Weekend Get-together | get-together |
+Family Dinner | family-dinner |
+Community Party | community-party |
+Picnic Gathering | picnic-gathering |
+BBQ Party | bbq-party |
+Brunch Party | brunch-party |
+Game Night | game-night |
+Movie Night | movie-night |
+[entertainment] Entertainment, Arts & Lifestyle
+Concert | music-concert |
+Live Music Event | live-music |
+DJ Night | dj-night |
+Music Festival | music-festival |
+Dance Performance | dance-performance |
+Theatre Performance | theatre-performance |
+Fashion Show | fashion-show |
+Art Exhibition | art-exhibition |
+Photography Exhibition | photography-exhibition |
+Film Screening | film-screening |
+Comedy Show | comedy-show |
+Poetry Evening | poetry-evening |
+Cultural Performance | cultural-programme |
+Food Festival | food-festival |
+Mocktail Event | mocktail-event |
+Restaurant Special Event | restaurant-event |
+Celebrity Meet & Greet | meet-and-greet |
+Influencer Meet-up | influencer-meetup |
+Fitness Event | fitness-event |
+Yoga Retreat | yoga-retreat |
+Wellness Workshop | wellness-workshop |
+Marathon & Charity Run | charity-run |
+[achievements] Achievements & Professional Milestones
+Graduation Celebration | graduation-party |
+Degree Completion | degree-completion |
+Academic Achievement | academic-achievement-celebration |
+Award Ceremony | award-ceremony |
+Scholarship Celebration | scholarship-celebration |
+Job Promotion Celebration | job-promotion |
+New Job Celebration | new-job |
+Retirement | retirement | > birthday/retirement-party
+Farewell | farewell | > birthday/farewell-party
+Professional Certification | professional-certification |
+Business Achievement | business-achievement |
+Sports Achievement | sports-achievement |
+Competition Winner Celebration | competition-winner |
+Book Launch | book-launch |
+Art Launch | art-launch |
+Personal Milestone Celebration | personal-milestone | > birthday/achievement-celebration
+[community] Charity, Community & Social Causes
+Charity Gala | charity-gala |
+Fundraising Event | fundraising-event |
+Charity Dinner | charity-dinner |
+NGO Event | ngo-event |
+Community Gathering | community-gathering |
+Cultural Association Event | cultural-association |
+Society Annual Function | society-annual-function |
+Residential Society Meeting | society-meeting |
+Community Festival | community-festival |
+Blood Donation Camp | blood-donation-camp |
+Awareness Campaign | awareness-campaign |
+Volunteer Appreciation | volunteer-appreciation |
+Social Welfare Event | social-welfare |
+Religious Community Gathering | religious-gathering |
+Public Meeting | public-meeting |
+[seasonal] Seasonal & International Holidays
+Christmas | christmas | = enchanted-christmas-001
+Christmas Eve | christmas-eve | = manor-christmas-001
+New Year’s Eve | new-years-eve | = midnight-gold-nye-001
+New Year’s Day | new-years-day |
+Valentine’s Day | valentines-day-celebration |
+Easter | easter |
+Thanksgiving | thanksgiving |
+Halloween | halloween |
+St. Patrick’s Day | st-patricks-day |
+Mother’s Day | mothers-day |
+Father’s Day | fathers-day |
+International Women’s Day | international-womens-day |
+Lunar New Year | lunar-new-year |
+Mid-Autumn Festival | mid-autumn-festival |
+Hanukkah | hanukkah |
+Oktoberfest | oktoberfest |
+Carnival | carnival |
+Spring Festival | spring-festival |
+Summer Celebration | summer-celebration |
+[religions-international] Other Religions & International Ceremonies
+Muslim Wedding / Nikah | nikah |
+Walima | walima |
+Aqiqah | aqiqah |
+Islamic Naming Ceremony | islamic-naming |
+Christian Wedding | christian-wedding |
+Church Wedding | church-wedding |
+Baptism | baptism |
+Christening | christening |
+First Holy Communion | first-holy-communion |
+Confirmation | confirmation |
+Bar Mitzvah | bar-mitzvah |
+Bat Mitzvah | bat-mitzvah |
+Jewish Wedding | jewish-wedding |
+Buddhist Wedding | buddhist-wedding |
+Jain Wedding | jain-wedding |
+Sikh Wedding / Anand Karaj | anand-karaj |
+Interfaith Wedding | interfaith-wedding |
+[personal] Other Personal & Special Occasions
+Save the Date | save-the-date |
+Personal Announcement | personal-announcement |
+Special Dinner | special-dinner |
+Surprise Celebration | surprise-celebration |
+Reunion Announcement | reunion-announcement |
+Long-distance Reunion | long-distance-reunion |
+Friendship Celebration | friendship-celebration |
+Pet Birthday | pet-birthday |
+Pet Adoption Celebration | pet-adoption |
+Memorial Gathering | memorial-gathering |
+Celebration of Life | celebration-of-life |
+Thank-you Gathering | thank-you-gathering |
+Custom Special Occasion | custom-occasion |

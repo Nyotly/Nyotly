@@ -1,6 +1,7 @@
 // /hub — account-free customer hub: invitations on this device, favourites, recently viewed, private-link opener
 import { h, toast } from './site.js';
-import { designs, getDesign, favourites, recent, occasionLabel } from '/engine/catalogue.js';
+import { designs, getDesign, favourites, recent } from '/engine/catalogue.js';
+import { tagOf } from '/engine/occasions.js';
 
 const $ = id => document.getElementById(id);
 
@@ -12,10 +13,10 @@ const badge = (el, n) => { if (!el) return; el.hidden = !n; el.textContent = n >
 function phoneCard(d, onRemove) {
   const live = d.status === 'available';
   return h('li', { class: 'hb-ph' },
-    h('a', { href: live ? d.detailUrl : `/invitations?occasion=${d.occasion}`, 'aria-label': `${d.name} — ${occasionLabel(d.occasion)}` },
+    h('a', { href: live ? d.detailUrl : `/invitations?occasion=${d.occasion}`, 'aria-label': `${d.name} — ${tagOf(d)}` },
       h('span', { class: 'cm-phone hb-phone' }, h('img', { src: live ? `${d.phone}-400.webp` : `${d.cover}-400.webp`, alt: '', width: '400', height: live ? '866' : '500', loading: 'lazy', decoding: 'async', class: live ? '' : 'is-cover', onerror: e => { e.target.src = `${d.cover}-400.webp`; e.target.classList.add('is-cover'); } })),
       live ? null : h('span', { class: 'hb-soon', text: 'Soon' })),
-    h('p', { class: 'hb-ph-name' }, h('b', { text: d.name }), h('small', { text: `${occasionLabel(d.occasion)} · ${d.style}` })),
+    h('p', { class: 'hb-ph-name' }, h('b', { text: d.name }), h('small', { text: `${tagOf(d)} · ${d.style}` })),
     h('div', { class: 'hb-ph-acts' },
       live ? h('a', { href: d.previewUrl, class: 'hb-mini' }, 'Preview') : null,
       onRemove ? h('button', { type: 'button', class: 'hb-mini hb-heart', 'aria-label': `Remove ${d.name} from favourites`, title: 'Remove from favourites', onclick: onRemove }, '♥') : null));

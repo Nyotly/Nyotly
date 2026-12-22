@@ -1,0 +1,33 @@
+@import url(/engine/kit.css);
+/* Star Window: Advent purple and rose, stained-glass blue, stone lilac. IM Fell is the letter of old prayer books. */
+[data-theme="christmas-service-001"]{--bg:#F1EEF8;--card:#FFFFFF;--ink:#21133F;--soft:#54466F;--main:#4E2A8C;--main-d:#331A62;--accent:#D9902A;--title:#331A62;--r:10px;--tw:400;--track:0;
+  --display:"IM Fell Double Pica",serif;--body:"Alegreya Sans",system-ui,sans-serif;--divider:url(/engine/templates/christmas-service-001/assets/divider.svg);--dw:220px;--dh:40px;--name-size:clamp(2.5rem,11.6vw,4rem);--art-h:58svh;--seal:50%}
+[data-theme="christmas-service-001"] .inv{font-size:1.1rem}
+[data-theme="christmas-service-001"] :is(.invite-blessing,.blessing)[lang]{font-family:var(--display);font-style:italic;font-size:1.5rem;color:#A8386A}
+[data-theme="christmas-service-001"] .cover-heading{color:#A8386A;letter-spacing:.1em}
+/* invitation card with a lancet head */
+[data-theme="christmas-service-001"] .invite-card{border-radius:0;padding-top:104px;background:linear-gradient(#fff,#fff) content-box,#fff;background:#fff;clip-path:polygon(0 92px,6% 68px,14% 48px,24% 31px,36% 14px,50% 0,64% 14px,76% 31px,86% 48px,94% 68px,100% 92px,100% 100%,0 100%);box-shadow:none;border-bottom:8px solid #C9BCE8}
+/* countdown under coloured glass */
+[data-theme="christmas-service-001"] .cd-cell:nth-child(1){background:#4E2A8C}[data-theme="christmas-service-001"] .cd-cell:nth-child(2){background:#234FA8}[data-theme="christmas-service-001"] .cd-cell:nth-child(3){background:#A8386A}[data-theme="christmas-service-001"] .cd-cell:nth-child(4){background:#4E2A8C}
+[data-theme="christmas-service-001"] .cd-cell{border-radius:50% 50% 6px 6px/42% 42% 6px 6px;padding-top:30px;box-shadow:inset 0 0 0 3px #15102B,inset 0 0 0 5px rgba(255,255,255,.3)}
+/* the programme is the hymn board by the pulpit */
+[data-theme="christmas-service-001"] .inv[data-lcards=panel] .evs-list{position:relative;margin-top:44px;padding:14px 0 10px;border-radius:4px;background:linear-gradient(90deg,#3A2114,#5A3521 12%,#4A2A1A 50%,#5A3521 88%,#3A2114);box-shadow:inset 0 0 0 3px #2A170D,inset 0 0 0 5px #8A5A38,0 22px 34px -22px #21133F}
+[data-theme="christmas-service-001"] .inv[data-lcards=panel] .evs-list::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px;background:#4A2A1A;clip-path:polygon(0 100%,50% 0,100% 100%)}
+[data-theme="christmas-service-001"] .inv[data-lcards=panel] .evs .evs-time{order:-1;justify-self:center;align-self:center;padding:2px 14px;border-radius:3px;background:#FFF9EC;color:#2A170D;font-size:1.12rem;letter-spacing:.03em;box-shadow:0 2px 0 #C9B58E}
+[data-theme="christmas-service-001"] .inv[data-lcards=panel] .evs-body{display:flex;flex-direction:column}
+[data-theme="christmas-service-001"] .inv[data-lcards=panel] .evs-dress{background:#FFF9EC;color:#2A170D}
+[data-theme="christmas-service-001"] .sec-rsvp{max-width:none;background:#E3DBF3}
+[data-theme="christmas-service-001"] .rsvp-seal{background:radial-gradient(circle at 40% 35%,#7D4CC4,#4E2A8C 60%,#331A62)}
+/* opening */
+body[data-theme="christmas-service-001"] .env.sc{--sc-bg:#0C0820;--sc-ink:#EFEAFB;--sc-accent:#F6CB74;--sc-name:#FFF6DF;--sc-say:9%;--sc-size:12cqw;--sc-weight:400;--sc-pill:rgba(12,8,32,.86)}
+body[data-theme="christmas-service-001"] .sc-hi{font-family:var(--display);font-style:italic;font-size:1.45rem}
+.sc .cdl .fl{opacity:0}.sc .cdl.on .fl{opacity:1;transition:opacity .6s ease}
+.sc .cdl:not(.on){animation:csWait 3.6s ease-in-out infinite}@keyframes csWait{50%{opacity:.86}}
+.sc :is(.spill,.beam,.warm,.back){opacity:0}.sc .dim{opacity:.7}
+.sc:has(.c2.on) .warm{opacity:.6;transition:opacity 1s ease}
+.sc.s-go .warm{opacity:1;transition:opacity 1s ease}
+.sc.s-glass .dim{opacity:0;transition:opacity 1.2s ease}.sc.s-glass .back{opacity:1;transition:opacity 1.4s ease}
+.sc.s-floor :is(.spill,.beam){opacity:1;transition:opacity 1.5s ease}
+.csMotes i{left:calc(12% + var(--r)*76%);top:calc(40% + var(--q)*40%);width:1.1cqw;height:1.1cqw;border-radius:50%;background:#FFE3A8}
+.sc.s-floor .csMotes i{animation:csRise calc(3s + var(--r)*2s) calc(var(--q)*.8s) ease-out both}
+@keyframes csRise{0%{opacity:0;transform:none}30%{opacity:.85}100%{opacity:0;transform:translateY(-24cqh)}}

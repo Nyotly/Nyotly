@@ -1,0 +1,63 @@
+"""Ram Katha (ram-katha-001): the vyaspeeth with its pothi; an arrow from the bow on its crest opens the garlands on Ayodhya."""
+import os, sys; sys.path.insert(0, os.path.dirname(__file__)); from kit import *
+OUT = os.path.join(os.path.dirname(__file__), '../../public/engine/templates/ram-katha-001/assets/')
+def dome(r, c, tip='#E0A02E'): return path(f'M{-r} 0C{-r*1.22} {-r*.62} {-r*.42} {-r*1.02} 0 {-r*1.5}C{r*.42} {-r*1.02} {r*1.22} {-r*.62} {r} 0Z', c) + line(f'M0 {-r*1.46}V{-r*1.86}', tip, 1.4) + circ(0, -r * 1.62, r * .09, tip)
+def ayodhya(a, c=('#FFF3D6', '#E9BE7C', '#C98A44'), roof=('#FFB35A', '#D9641E'), win='#8A4A1E', flag='#E8501E'):   # palace on the ghats, base (0,0), about 280 wide
+    f = a.lin(c[1], c[0], c[1], a=0); rf = a.lin(roof[1], roof[0], roof[1], a=0); o = ''
+    def block(x, w, h, floors, d=None, y=0):
+        n = max(1, int(w / 13)); s = rect(x - w / 2, y - h, w, h, f)
+        for k in range(floors): fy = y - h + 7 + k * (h - 6) / floors; s += ''.join(at(x - w / 2 + (i + .5) * w / n, fy + 15, path(pointed(6.4, 13), win)) for i in range(n)) + rect(x - w / 2 - 1.5, fy - 7, w + 3, 3, c[2])
+        return s + (at(x, y - h - 2, dome(d, rf)) if d else '')
+    o += block(-122, 34, 62, 2, 14) + block(122, 34, 62, 2, 14) + block(-84, 46, 84, 3, 17) + block(84, 46, 84, 3, 17) + block(0, 64, 146, 5, 27) + block(-44, 34, 112, 4, 13) + block(44, 34, 112, 4, 13)
+    o += at(0, 0, path(cusped(34, 52, 5), roof[1])) + at(0, 0, path(cusped(26, 45, 5), win))
+    for x, y in ((-122, -94), (122, -94), (0, -198)): o += g('pat', at(x, y, line('M0 8V-14', c[2], 1.4) + path('M0 -14L17 -9L0 -3Z', flag)))
+    return o + ''.join(rect(-146 - 7 * i, i * 5, 292 + 14 * i, 5.4, (c[0], c[1])[i % 2]) for i in range(4))
+def strand(a, l, k=0): return a.sym(line(f'M0 0V{l}', '#5B3A1C', 1) + ''.join(at(0, 10 + 21 * i - 7 * (k % 2), marigold(a, 11.5, (('#FFC83A', '#F08A14', '#C9560C'), ('#FF9A3C', '#E8651E', '#A8380E'))[k % 2]) if (i + k) % 4 else marigold(a, 11.5, ('#FFFDF0', '#F6EBC4', '#DCC788'))) for i in range(int(l / 21))))
+def bow(a, w=210):   # Shri Ram's bow, aimed upwards; grip at (0,0), string below
+    h = w * .24; m = a.lin('#9A5A10', '#FFE79A', '#D9942B', '#9A5A10', a=0)
+    d = f'M{-w*.5} {h*.86}C{-w*.485} {h*.5} {-w*.42} {h*.62} {-w*.36} {h*.36}C{-w*.27} {-h*.08} {-w*.13} {-h*.3} 0 0C{w*.13} {-h*.3} {w*.27} {-h*.08} {w*.36} {h*.36}C{w*.42} {h*.62} {w*.485} {h*.5} {w*.5} {h*.86}'
+    s = g('str-a', line(f'M{-w*.48} {h*.74}L{w*.48} {h*.74}', '#FFF6DC', 1.6)) + g('str-b', line(f'M{-w*.48} {h*.74}L0 {h*1.36}L{w*.48} {h*.74}', '#FFF6DC', 1.6))
+    return s + line(d, '#6B3A0C', w * .046) + line(d, m, w * .035) + rect(-w * .055, -h * .16, w * .11, h * .3, '#B9261E', 4) + ''.join(rect(-w * .055 + i * w * .022, -h * .16, w * .008, h * .3, '#FFD36B') for i in (1, 2, 3)) + ''.join(circ(s_ * w * .5, h * .86, w * .02, m) + circ(s_ * w * .27, h * .02, w * .016, '#C3272B') for s_ in (-1, 1))
+def arrow(a, l=130):   # points up, its nock on (0,0)
+    return line(f'M0 0V{-l*.86}', '#7A4414', 3.4) + line(f'M-.7 0V{-l*.86}', '#E9B872', 1) + path(f'M0 {-l}L{l*.07} {-l*.83}L0 {-l*.87}L{-l*.07} {-l*.83}Z', a.lin('#FFFBE6', '#E0A02E')) + ''.join(path(f'M0 {-l*.04-k*6}L{s*9} {-l*.0-k*6+4}V{-l*.12-k*6+4}L0 {-l*.18-k*6}Z', ('#E8501E', '#FFB02E')[k % 2]) for k in range(3) for s in (-1, 1))
+def carved(a, w, h): return a.tile(w, h, path(f'M{w/2} {h*.1}Q{w*.9} {h*.5} {w/2} {h*.9}Q{w*.1} {h*.5} {w/2} {h*.1}Z', 'none', stroke='#F6D36B', sw=1.2, so=.8) + at(w / 2, h * .5, ring(6, 0, petal(h * .22, h * .08, '#F6D36B', o=.75))) + circ(0, h / 2, 1.6, '#F6D36B') + circ(w, h / 2, 1.6, '#F6D36B'))
+def peeth(a):   # the storyteller's seat; floor on (0,0), 300 wide, 236 high
+    wd = a.lin('#5B2A12', '#B8692E', '#8A4419', '#4E220E', a=0); o = shadow(176, 16, .4)
+    o += path('M-112 -96V-176C-112 -212 -70 -214 -52 -228C-34 -240 -20 -244 0 -250C20 -244 34 -240 52 -228C70 -214 112 -212 112 -176V-96Z', wd, stroke='#F6D36B', sw=2) + path('M-96 -96V-170C-96 -196 -62 -198 -46 -212C-30 -224 -18 -226 0 -232C18 -226 30 -224 46 -212C62 -198 96 -196 96 -170V-96Z', a.lin('#F58A2E', '#D4531A')) + path('M-96 -96V-170C-96 -196 -62 -198 -46 -212C-30 -224 -18 -226 0 -232C18 -226 30 -224 46 -212C62 -198 96 -196 96 -170V-96Z', a.tile(24, 24, at(12, 12, ring(4, 1, petal(6, 2.2, '#FFE08A', o=.55)))))
+    for s in (-1, 1): o += at(s * 128, -92, rect(-9, -56, 18, 58, wd, 3) + ell(0, -58, 13, 6, '#F6D36B') + circ(0, -68, 9, a.rad('#FFF1B8', '#C98B22', cx=.35, cy=.3)))
+    o += path('M-122 -92Q-122 -124 -92 -124H92Q122 -124 122 -92Z', a.lin('#FFFDF4', '#E9DDBF')) + ''.join(g('', at(s * 86, -112, ell(0, 0, 32, 19, a.lin('#4E9A4A', '#1F5A2E')) + ell(s * 22, 0, 7, 17, '#F6D36B') + ell(s * 22, 0, 4, 11, '#C3272B'))).replace(' class=""', '') for s in (-1, 1))
+    o += rect(-150, -96, 300, 18, wd, 4) + rect(-150, -96, 300, 3, '#F6D36B', 2) + rect(-142, -78, 284, 62, wd) + rect(-142, -78, 284, 62, carved(a, 35.5, 62)) + rect(-154, -18, 308, 18, wd, 4) + rect(-154, -18, 308, 2.4, '#F6D36B')
+    return o + path('M-112 -98H112V-66' + ''.join(f'q-7 9 -14 0' for _ in range(16)) + 'Z', a.lin('#FFFDF4', '#F3E3BC')) + line('M-112 -72H112', '#E8501E', 2.4) + line('M-112 -77H112', '#3E8E41', 1.4)
+def pothi(a, w=130):   # the Manas on a folding stand, garlanded; stands on (0,0)
+    st = a.lin('#8A4419', '#D98B45', '#7A3A14', a=0)
+    o = path(f'M{-w*.42} {-w*.36}L{w*.24} 0H{w*.36}L{-w*.28} {-w*.4}Z', st) + path(f'M{w*.42} {-w*.36}L{-w*.24} 0H{-w*.36}L{w*.28} {-w*.4}Z', st)
+    return o + at(0, -w * .3, g('pgl', glow(a, w * .8, '#FFE79A', .8)) + book_open(a, w, '#FFFBEA', '#C3272B')) + at(0, -w * .37, garland(a, -w * .46, -w * .04, w * .46, -w * .04, w * .13, 14, lambda i: marigold(a, w * .038)))
+def cloth(a, W, y0, y1):   # pleated green pandal cloth
+    return rect(0, y0, W, y1 - y0, a.lin('#1D5230', '#2F7440', '#1A4A2B')) + ''.join(rect(x, y0, 20, y1 - y0, a.lin(('#0C2E18', 0, .42), ('#7DB05A', .5, .16), ('#0C2E18', 1, .42), a=0)) for x in range(0, W, 20)) + rect(0, y0, W, y1 - y0, a.tile(40, 44, at(20, 22, ring(3, 1, petal(5, 2, '#F6D36B', o=.5), -90)) + circ(0, 0, 1.2, '#F6D36B', o=.5)))
+def scene(a):
+    a.add(cloth(a, 400, 0, 560), rect(0, 556, 400, 264, a.lin('#5E2A12', '#C46A2C', '#6B2F12')), ''.join(line(f'M{200+(x-200)*.8} 556L{200+(x-200)*2.2} 820', '#3E1A08', 1.4, o=.4) for x in range(-20, 440, 40)))
+    ap = cusped(268, 322, 9); a.add(at(200, 562, path(cusped(300, 344, 9), a.lin('#7A3A14', '#D98B45', '#8A4419', a=20), stroke='#F6D36B', sw=2.4)))
+    cl = a.clip(path(ap, '#fff', t='translate(200 562)')); inside = rect(60, 230, 280, 340, a.lin('#7CC0C9', '#F3E0A8', '#FFC065')) + at(200, 420, g('dawn', glow(a, 190, '#FFF1B8', .9), circ(0, 0, 64, '#FFF3C4', o=.9)))
+    inside += rect(60, 500, 280, 70, a.lin('#F6CF8A', '#4AA39A')) + ''.join(line(f'M{x} {y}h{w}', '#FFF6DC', 1.4, o=.7) for x, y, w in ((84, 524, 40), (160, 532, 30), (250, 526, 46), (120, 542, 26), (222, 544, 38))) + at(200, 488, g('raj', ayodhya(a))) + at(200, 488, g('raj-lit', ayodhya(a, ('#FFF0C4', '#FFCB6B', '#C9761E'), ('#FF9A3C', '#D9480E'), win='#FFFDE0')))
+    n = 7; inside += ''.join(g(f'st st{"lr"[s]}', at(200 + (-1, 1)[s] * (10 + 20.5 * i), 214, strand(a, 380, i + s)), st=f'--sx:{(-1, 1)[s]*(134-3*(n-i)-(10+20.5*i))*.93:.0f}px;--sd:{i*.045:.2f}s') for i in reversed(range(n)) for s in (0, 1))
+    a.add(f'<g clip-path="{cl}">{inside}</g>')
+    a.add(g('knot', at(200, 250, ring(12, 8, a.sym(leaf(30, 9)), 0) + marigold(a, 25, ('#FF9A3C', '#E8501E', '#A8300E')) + at(0, 0, lotus_top(a, 15, ('#FFFDF0', '#FFE08A', '#F0B23A'))))))
+    a.add(g('trail', at(200, 0, path('M-2.4 470L0 264L2.4 470Z', a.lin(('#FFF6DC', 0, .95), ('#FFE08A', 1, 0))))))
+    a.add(at(200, 730, peeth(a)))
+    a.add(at(200, 474, bow(a, 236)), g('arw', at(200, 516, arrow(a, 118))))
+    a.add(at(200, 716, pothi(a, 150)))
+    for x in (45, 355): a.add(at(x, 766, kalash(a, 104)))
+    a.add(toran(a, 400, 8, 12, 15))
+def frame(a, W, H, wide=False):   # the open pandal: leaves and garlands all round, Ayodhya pale behind the words
+    C = W / 2; a.add(rect(0, 0, W, H, '#F2F7E4'))
+    PAL = ayodhya(a, ('#EAF1D3', '#DDE8BC', '#C6D79C'), ('#E3ECC4', '#CFDDA6'), '#BFD292', '#F0B27A')
+    a.add(*((at(C + s * 380, H - 74, PAL, s=.8) for s in (-1, 1)) if wide else ()), at(C, H - (96 if not wide else 78), PAL, s=1.12 if not wide else 1.1), ell(C, H - 40, W * .7, 62, '#DCE9BC'), rect(0, H - 44, W, 44, '#DCE9BC'))
+    m = 16 if not wide else 22; a.add(path(f'M{m} {H}V{m+60}Q{m} {m} {m+60} {m}H{W-m-60}Q{W-m} {m} {W-m} {m+60}V{H}', 'none', stroke='#D9821E', sw=2), path(f'M{m+6} {H}V{m+62}Q{m+6} {m+6} {m+62} {m+6}H{W-m-62}Q{W-m-6} {m+6} {W-m-6} {m+62}V{H}', 'none', stroke='#2F7034', sw=1))
+    for s, x in ((1, 22 if not wide else 70), (-1, W - (22 if not wide else 70))): a.add(at(x, H - 6, banana_plant(a, 262 if not wide else 520), sx=s))
+    for x in ((9, W - 9) if not wide else (12, 40, W - 40, W - 12)): a.add(at(x, 18, strand(a, 480 if not wide else 360)))
+    n = 13 if not wide else 36; a.add(garland(a, 0, 4, C, 4, 34, n, lambda i: marigold(a, 10)), garland(a, C, 4, W, 4, 34, n, lambda i: marigold(a, 10)), garland(a, 0, 20, C, 20, 34, n, lambda i: at(0, 0, a.sym(leaf(-24, 6.5)))), garland(a, C, 20, W, 20, 34, n, lambda i: at(0, 0, a.sym(leaf(-24, 6.5)))), at(C, 12, marigold(a, 18, ('#FF9A3C', '#E8501E', '#A8300E'))))
+    a.add(at(C, H - 16, pothi(a, 138)))
+    if wide: a.add(*(at(C + s * 250, H - 14, lamp_samai(a, 170)) for s in (-1, 1)))
+    for s in (-1, 1): a.add(at(C + s * (112 if not wide else 140), H - 12, diya(a, 40)))
+for n, W, H, f in (('scene', 400, 820, scene), ('cover', 400, 820, frame), ('cover-wide', 1440, 860, lambda a: frame(a, 1440, 860, True))): a = Art(W, H); f(a) if n != 'cover' else frame(a, W, H); a.save(OUT + n + '.svg')
+a = Art(240, 44); a.add(at(120, 13, bow(a, 124).replace('class="str-b"', 'opacity="0"').replace('#FFF6DC', '#7A4414')), *(at(x, 24, a.sym(leaf(18, 5)), r=r) for x, r in ((40, -90), (24, -90), (200, 90), (216, 90))), *(at(x, 24, marigold(a, 6)) for x in (46, 194))); a.save(OUT + 'divider.svg')

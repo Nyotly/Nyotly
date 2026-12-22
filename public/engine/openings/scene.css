@@ -1,0 +1,35 @@
+/* NYOTLY "scene" opening (openings/scene.js): the frame around a design's own picture. The design sets the --sc-* values and
+   the movements of the picture's parts in its theme.css. The picture is drawn on 400 × 820; the stage fills a phone screen and
+   becomes a tall card on wide ones. 1cqw = 1% of the stage's width. */
+.env.sc{--sc-bg:#1d120d;--sc-ink:#fff6e6;--sc-pill:rgba(20,10,8,.62);--sc-accent:#f2c14e;--p:0;background:var(--sc-bg);display:grid;place-items:center;transition:opacity .5s ease}
+.env.sc>.sc-stage{position:absolute;inset:0;margin:auto;overflow:hidden;container-type:size;isolation:isolate;transition:transform .7s cubic-bezier(.5,0,.3,1),opacity .55s ease}
+@media (min-aspect-ratio:3/4){.env.sc>.sc-stage{width:min(56svh,520px);height:min(92svh,900px);border-radius:22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}}
+.sc-stage>*{position:absolute}
+.sc-pic{inset:0}.sc-pic svg{display:block;width:100%;height:100%}
+:where(.sc-pic svg g[class]){transform-box:fill-box;transform-origin:center}
+.sc-pic [data-o="svg"]{transform-box:view-box}
+.sc-bits{inset:0;pointer-events:none;overflow:hidden}
+.sc-bits i{position:absolute;opacity:0}
+.sc-tap{inset:0;width:100%;height:100%;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none;border-radius:inherit}
+.sc[data-act=tap] .sc-tap,.sc[data-act=each] .sc-tap{touch-action:manipulation}
+.sc-tap:focus-visible{outline:3px solid var(--sc-accent);outline-offset:-6px}
+.env.sc>.sc-plaque{top:max(66px,calc(env(safe-area-inset-top) + 58px));left:50%;translate:-50% 0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;width:max-content;max-width:min(88%,420px);text-align:center;color:var(--sc-ink);pointer-events:none;transition:opacity .4s ease,transform .5s ease}
+.sc-hi{font-family:"Tiro Devanagari Hindi","Noto Serif Devanagari",var(--display,serif);font-size:1.25rem;line-height:1.3;color:var(--sc-hi,var(--sc-accent))}
+.sc-kick{font:600 .74rem/1.4 var(--ui-font,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase}
+.env.sc>.sc-prompt{left:50%;translate:-50% 0;bottom:max(30px,calc(env(safe-area-inset-bottom) + 22px));z-index:3;margin:0;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 32px);padding:11px 20px;border-radius:999px;background:var(--sc-pill);color:var(--sc-pill-ink,var(--sc-ink));font:600 1rem/1.25 var(--ui-font,system-ui,sans-serif);pointer-events:none;transition:opacity .3s ease}
+.sc-prompt i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--sc-accent);animation:scPulse 2.2s ease-out infinite}
+@keyframes scPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.45}}
+.env.sc>.sc-ctrls{top:max(12px,env(safe-area-inset-top));left:12px;right:12px;z-index:4;display:flex;justify-content:space-between;pointer-events:none;transition:opacity .3s ease}
+.sc-ctrl{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--sc-pill);color:var(--sc-pill-ink,var(--sc-ink));font:600 .85rem/1 var(--ui-font,system-ui,sans-serif)}
+.sc-skip{margin-left:auto}
+.sc-ctrl:focus-visible{outline:2px solid var(--sc-accent);outline-offset:2px}
+.sc-say{left:7%;right:7%;top:var(--sc-say,14%);display:flex;flex-direction:column;align-items:center;gap:1.6cqw;text-align:center;color:var(--sc-say-ink,var(--sc-ink));opacity:0;transform:translateY(5cqw);pointer-events:none}
+.sc-sk{font:600 max(11px,2.9cqw)/1.35 var(--ui-font,system-ui,sans-serif);letter-spacing:.2em;text-transform:uppercase}
+.sc-name{font-family:var(--display,Georgia,serif);font-weight:var(--sc-weight,400);font-size:calc(var(--sc-size,13cqw) * var(--k,1));line-height:1.1;text-wrap:balance;overflow-wrap:break-word;max-width:100%;color:var(--sc-name,var(--sc-accent))}
+.sc-line{font:500 max(13px,4cqw)/1.35 var(--ui-font,system-ui,sans-serif)}.sc-line:empty{display:none}
+.env.sc.s-begun>.sc-ctrls{opacity:0}.env.sc.s-begun>.sc-plaque{opacity:.0;transform:translateY(-10px)}
+.env.sc.s-go{cursor:default}.env.sc.s-go>:is(.sc-prompt,.sc-ctrls,.sc-plaque){opacity:0}
+.env.sc.s-name .sc-say{opacity:1;transform:none;transition:opacity .8s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+.env.sc.s-leave>.sc-stage{transform:scale(1.06);opacity:0}
+.env.sc.s-done{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.env.sc *{animation:none!important;transition:none!important}}
