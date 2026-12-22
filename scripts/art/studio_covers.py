@@ -381,4 +381,11 @@ body += nest("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='600' v
 for i in range(7):
     body += f"<ellipse cx='{502 - i * 1.2:.1f}' cy='{150 + i * 26}' rx='3.4' ry='7' fill='#DDF1FF' opacity='.9'/>"
 open(os.path.join(out, 'tulsi-puja.svg'), 'w').write(wrap(defs, body))
+# ── Lekh (baby, Chhathi): the night room, the red bahi closed on the rehal, the diya lit, the pen in the inkpot ──
+P = 'lekh-baby-001/assets/'
+defs = ''
+body = ''
+for L_ in ['room.svg', 'cover.svg', 'pen.svg', 'inkpot.svg', 'glow.svg', 'flame.svg']:
+    body += nest(read(P + L_), 0, -150, 800, 1200)
+open(os.path.join(out, 'lekh-baby.svg'), 'w').write(wrap(defs, body))
 print('ok')

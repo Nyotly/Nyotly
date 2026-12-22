@@ -1,0 +1,117 @@
+/* Lekh (lekh-baby-001): a Chhathi told as the book in which the baby's fortune is written on the sixth night. Cream
+   pages with night indigo, bahi red and turmeric gold, ruled faintly like the pages of a bahi, a small pen with ink dots
+   between the parts, cards like bahi pages with a red edge, the closed red bahi on the cover, night-indigo countdown
+   tiles with a gold rule and a red bahi seal for the RSVP. Type: Alegreya (titles) · Alegreya Sans (text) · Amita (the
+   name, the hand and Devanagari). */
+[data-theme="lekh-baby-001"]{
+  --milk:#FBF3E2; --oxide:#A8231B; --oxide-d:#761711; --coral:#B3261E; --ochre:#E2A42B; --brass:#7A5512; --leaf:#1D1F3E; --ink:#2A1F3D; --ink-soft:#574C5C;
+  --pink:var(--coral); --peacock:#2C2F66;
+  --display:"Alegreya","Amita",Georgia,serif; --serif:var(--display); --ui-font:"Alegreya Sans","Noto Sans Devanagari",system-ui,sans-serif; --body-font:var(--ui-font);
+  --hand:"Amita",var(--display);
+  --page-bg:var(--milk); --card-bg:#FFFAF0; --gold:var(--brass);
+}
+body[data-theme="lekh-baby-001"]{background:var(--milk)}
+[data-theme="lekh-baby-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1rem;line-height:1.65;
+  background:linear-gradient(rgba(179,38,30,.05) 1px,transparent 1px) 0 0/100% 34px,
+    radial-gradient(90% 26% at 50% 0,rgba(29,31,62,.10),transparent 72%),var(--milk)}
+[data-theme="lekh-baby-001"] .demo-badge{background:var(--ink);color:var(--milk);font-family:var(--ui-font);font-weight:700}
+[data-theme="lekh-baby-001"] .inv a:not([class]){color:var(--oxide)}
+[data-theme="lekh-baby-001"] :is(.cover-arch,.orn){display:none}
+[data-theme="lekh-baby-001"] [lang="hi"]{font-family:"Amita",var(--display)}
+
+/* ── a pen with ink dots above each part ── */
+[data-theme="lekh-baby-001"] .sec{max-width:640px;margin:0 auto;position:relative}
+[data-theme="lekh-baby-001"] .sec:not(.sec-cover){padding-top:clamp(56px,11vw,82px)}
+[data-theme="lekh-baby-001"] .sec:not(.sec-cover)::before{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(220px,58vw);height:32px;background:url(/engine/templates/lekh-baby-001/assets/band.svg) center/contain no-repeat}
+[data-theme="lekh-baby-001"] .eyebrow{margin:0 0 8px;font-family:var(--ui-font);font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--peacock)}
+[data-theme="lekh-baby-001"] .sec-title{font-family:var(--display);font-weight:700;font-size:clamp(2rem,8.4vw,2.8rem);line-height:1.1;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+[data-theme="lekh-baby-001"] h3{font-family:var(--display);font-weight:700;color:var(--ink)}
+[data-theme="lekh-baby-001"] .sec-head::after{content:"";display:block;width:84px;height:8px;margin:14px auto 0;
+  background:radial-gradient(circle,var(--coral) 0 2.2px,transparent 2.6px) 0 50%/12px 8px repeat-x}
+
+/* ── the cover: the closed red bahi with the pen and the diya, the name in the hand ── */
+[data-theme="lekh-baby-001"] .sec-cover{background:none;position:relative}
+[data-theme="lekh-baby-001"] .sec-cover .cover-inner{max-width:520px;padding-left:clamp(18px,6vw,36px);padding-right:clamp(18px,6vw,36px)}
+[data-theme="lekh-baby-001"] .cover-content{gap:6px}
+[data-theme="lekh-baby-001"] .cover-content::before{content:"";order:-1;display:block;width:min(48vw,196px);aspect-ratio:1;margin:30px auto 10px;background:url(/engine/templates/lekh-baby-001/assets/emblem.svg) center/contain no-repeat;filter:drop-shadow(0 14px 14px rgba(29,31,62,.3))}
+[data-theme="lekh-baby-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.78rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--peacock)}
+[data-theme="lekh-baby-001"] .cover-names{font-family:var(--hand);font-style:normal;font-weight:700;font-size:clamp(3rem,14vw,4.8rem);line-height:1.2;color:var(--oxide);text-wrap:balance;text-align:center;overflow-wrap:normal}
+[data-theme="lekh-baby-001"] .cover-sub{margin:4px 0 0;font-family:var(--display);font-style:normal;font-weight:600;font-size:clamp(1.2rem,5vw,1.5rem);color:var(--brass)}
+[data-theme="lekh-baby-001"] .cover-msg{margin:12px auto 4px;max-width:30ch;font-size:1.02rem;line-height:1.6;color:var(--ink-soft)}
+[data-theme="lekh-baby-001"] .cover-date{margin:6px 0 0;font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,5.8vw,1.75rem);line-height:1.2;color:var(--ink)}
+[data-theme="lekh-baby-001"] :is(.cover-time,.cover-city){font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+[data-theme="lekh-baby-001"] .sec-cover .cal-links{color:var(--oxide)}
+[data-theme="lekh-baby-001"] .sec-cover .cal-links :is(a,button){color:inherit}
+[data-theme="lekh-baby-001"] .scroll-cue{color:var(--oxide)}
+
+/* ── the invitation: a bahi page with a red edge and red margin rules ── */
+[data-theme="lekh-baby-001"] .invite-card{max-width:440px;margin-left:auto;margin-right:auto;padding:clamp(44px,9vw,56px) clamp(22px,6vw,36px) clamp(32px,7vw,44px);color:var(--ink);border-radius:14px;
+  background:linear-gradient(var(--coral),var(--coral)) top/100% 12px no-repeat,linear-gradient(90deg,transparent 18px,rgba(200,38,28,.45) 18px 19px,transparent 19px 23px,rgba(200,38,28,.45) 23px 24px,transparent 24px),#FFFAF0;
+  box-shadow:inset 0 0 0 1.5px rgba(29,31,62,.12),0 0 0 8px #FFFAF0,0 0 0 9.5px rgba(226,164,43,.9),0 26px 36px -20px rgba(29,31,62,.45)}
+[data-theme="lekh-baby-001"] .invite-blessing{font-family:"Amita",var(--display);color:var(--oxide)}
+[data-theme="lekh-baby-001"] .invite-greeting{font-family:var(--ui-font);font-weight:700;font-size:1.05rem;color:var(--ink-soft)}
+[data-theme="lekh-baby-001"] .invite-hosts{font-weight:700;color:var(--ink)}
+[data-theme="lekh-baby-001"] .invite-names{font-family:var(--hand);font-style:normal;font-weight:700;font-size:clamp(2.3rem,10vw,3.1rem);line-height:1.2;color:var(--oxide);text-align:center}
+[data-theme="lekh-baby-001"] .invite-msg{font-size:1rem;color:var(--ink-soft)}
+
+/* ── the countdown: four night-indigo tiles with a gold rule ── */
+[data-theme="lekh-baby-001"] .cd-grid{gap:clamp(8px,2.4vw,14px)}
+[data-theme="lekh-baby-001"] .cd-cell{position:relative;padding:16px 4px 12px;border-radius:10px;background:#1D1F3E;box-shadow:inset 0 0 0 3px #1D1F3E,inset 0 0 0 4.2px #E2A42B,0 12px 18px -14px rgba(15,16,40,.8)}
+[data-theme="lekh-baby-001"] .cd-cell b{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.1;color:#FFFAF0}
+[data-theme="lekh-baby-001"] .cd-cell span{margin-top:4px;font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E9B949}
+[data-theme="lekh-baby-001"] .cd-done{font-family:var(--display);font-weight:700;font-size:1.6rem;color:var(--oxide)}
+
+[data-theme="lekh-baby-001"] :is(.evs,.vn-card,.info-item){background:#FFFAF0;box-shadow:0 0 0 1.5px rgba(29,31,62,.12),0 16px 26px -20px rgba(29,31,62,.45);border-radius:12px}
+[data-theme="lekh-baby-001"] .evs{--tone:var(--oxide);--tone-ink:var(--ink);--tone-soft:rgba(179,38,30,.07);color:var(--ink);position:relative;overflow:hidden}
+[data-theme="lekh-baby-001"] .evs::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--coral)}
+[data-theme="lekh-baby-001"] .evs-body{padding:28px 20px 20px}
+[data-theme="lekh-baby-001"] .evs-when{color:var(--peacock);letter-spacing:.18em}
+[data-theme="lekh-baby-001"] .evs-name{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,7vw,2.1rem);color:var(--ink)}
+[data-theme="lekh-baby-001"] .evs-time{color:var(--oxide);font-weight:700}
+[data-theme="lekh-baby-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
+[data-theme="lekh-baby-001"] .evs-dress{background:rgba(233,185,73,.26);color:var(--ink)}
+[data-theme="lekh-baby-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--oxide)}
+[data-theme="lekh-baby-001"] .evs-list{gap:18px}
+
+[data-theme="lekh-baby-001"] .vn-map-box{border-radius:12px;box-shadow:0 0 0 1.5px rgba(29,31,62,.15)}
+[data-theme="lekh-baby-001"] .vn-label{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--peacock)}
+[data-theme="lekh-baby-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--ink)}
+[data-theme="lekh-baby-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
+[data-theme="lekh-baby-001"] .vn-tab{background:rgba(179,38,30,.1);color:var(--oxide)}
+[data-theme="lekh-baby-001"] .vn-tab[aria-selected="true"]{background:var(--oxide);color:#FFFAF0}
+
+[data-theme="lekh-baby-001"] .info-intro{color:var(--ink-soft)}
+[data-theme="lekh-baby-001"] .info-item{padding:20px 12px 16px}
+[data-theme="lekh-baby-001"] .info-ico{color:var(--oxide);box-shadow:inset 0 0 0 2px rgba(179,38,30,.55)}
+[data-theme="lekh-baby-001"] .info-item b{font-family:var(--ui-font);font-weight:700;font-size:.98rem;color:var(--ink)}
+[data-theme="lekh-baby-001"] .info-item>span:not(.info-ico){font-size:.92rem;line-height:1.5;color:var(--ink-soft)}
+
+[data-theme="lekh-baby-001"] .btn{background:var(--oxide);color:#FFFAF0;font-family:var(--ui-font);font-weight:700;letter-spacing:.03em;box-shadow:0 4px 0 var(--oxide-d),0 12px 20px -14px rgba(60,20,10,.8)}
+[data-theme="lekh-baby-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
+
+/* ── RSVP: a red bahi seal ── */
+[data-theme="lekh-baby-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
+[data-theme="lekh-baby-001"] .rsvp-seal{width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,#FBF3E2 0 54%,#E2A42B 55% 60%,#B3261E 61%);
+  box-shadow:inset 0 0 0 3px #E2A42B,0 16px 26px -14px rgba(29,31,62,.55)}
+[data-theme="lekh-baby-001"] .rsvp-seal span{font-family:var(--hand);font-style:normal;font-weight:700;font-size:1.02rem;color:var(--oxide);background:none;padding:0}
+[data-theme="lekh-baby-001"] .rsvp-hint{font-family:var(--ui-font);font-weight:700;color:var(--ink-soft)}
+[data-theme="lekh-baby-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FFFAF0;border-radius:12px;box-shadow:0 0 0 1.5px rgba(29,31,62,.12),0 18px 30px -20px rgba(29,31,62,.45)}
+[data-theme="lekh-baby-001"] .rsvp-form :is(label,legend){color:var(--ink)}
+[data-theme="lekh-baby-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(29,31,62,.25)}
+[data-theme="lekh-baby-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--oxide);outline-offset:1px}
+[data-theme="lekh-baby-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(29,31,62,.18);color:var(--ink)}
+[data-theme="lekh-baby-001"] .opt input{accent-color:var(--oxide)}
+[data-theme="lekh-baby-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-style:normal;font-weight:700;font-size:1.8rem;color:var(--oxide)}
+[data-theme="lekh-baby-001"] .btn-text{color:var(--oxide)}
+
+/* ── the last part: the bahi again ── */
+[data-theme="lekh-baby-001"] .closing-title::before{content:"";display:block;width:min(26vw,104px);aspect-ratio:1;margin:0 auto 16px;background:url(/engine/templates/lekh-baby-001/assets/emblem.svg) center/contain no-repeat}
+[data-theme="lekh-baby-001"] .closing-title{font-family:var(--display);font-style:normal;font-weight:700;font-size:clamp(2rem,9vw,2.8rem);line-height:1.1;color:var(--oxide);text-wrap:balance}
+[data-theme="lekh-baby-001"] .closing-msg{color:var(--ink-soft);max-width:32ch}
+[data-theme="lekh-baby-001"] .closing-sig{font-family:var(--display);font-style:normal;font-weight:700;font-size:1.45rem;color:var(--ink)}
+[data-theme="lekh-baby-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
+[data-theme="lekh-baby-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
+
+body[data-theme="lekh-baby-001"] .music-ctl{background:#1D1F3E;color:#FFFAF0;box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
+body[data-theme="lekh-baby-001"] .music-btn{color:#FFFAF0}
+body[data-theme="lekh-baby-001"] .music-eq i{background:var(--ochre)}
