@@ -118,9 +118,9 @@ if (root && svg) {
     still(); const from = rot; if (reduceMotion.matches || Math.abs(to - from) < .001) { rot = to; place(); done?.(); return; }
     let t0 = 0; const step = now => { t0 ||= now; const t = Math.min(1, (now - t0) / ms); rot = from + (to - from) * (1 - (1 - t) ** 3); if (t < 1) { place(); raf = requestAnimationFrame(step); } else { rot = to; place(); raf = 0; done?.(); } }; raf = requestAnimationFrame(step);
   }
-  /** Until someone touches it the whole wheel drifts slowly, one turn in about a minute and a half. */
+  /** Until someone touches it the whole wheel drifts slowly, one turn in about two minutes. */
   let drift = !reduceMotion.matches, seen = false, over = false;
-  function roll() { still(); if (!drift || !seen || cat) return; let last = 0; const step = now => { if (!drift || !seen || cat) { raf = 0; return; } if (last && !over && !document.hidden) { rot += Math.min(50, now - last) / 5200; place(); if (laid !== key()) cards(true, true); } last = now; raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); }
+  function roll() { still(); if (!drift || !seen || cat) return; let last = 0; const step = now => { if (!drift || !seen || cat) { raf = 0; return; } if (last && !over && !document.hidden) { rot += Math.min(50, now - last) / 7200; place(); if (laid !== key()) cards(true, true); } last = now; raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); }
   const key = () => cat ? `${cat}/${sub || ''}` : picked;
   const stop = () => { if (drift) { drift = false; still(); } };
   /** The middle of the wheel: what is chosen, and the way inside. */
@@ -144,7 +144,7 @@ if (root && svg) {
   }
   const focusBack = kb => { if (kb) svg.querySelector('a')?.focus({ preventScroll: true }); };
   /** Make the piece at place v the chosen one, and bring it to the top. */
-  function pick(v, ms = 620) {
+  function pick(v, ms = 850) {
     const it = list[mod(v, list.length)]; if (cat) sub = it.key || null; else { picked = it.key; chosen = true; sub = null; }
     if (laid !== key()) cards(true); spin(v, ms);   // the designs are ready while the wheel is still settling
   }
@@ -171,13 +171,13 @@ if (root && svg) {
   });
   const drop = e => { if (!hold || e.pointerId !== hold.id) return; const g = hold; hold = null; clearTimeout(peek); root.classList.remove('is-held');
     if (!g.on) { if (g.moving && e.type === 'pointercancel') pick(Math.round(rot), 300); return; }
-    turn = Date.now() + 350; const [t0, r0] = g.trail[0] || [0, rot], t = e.timeStamp, v = t - (g.trail.at(-1)?.[0] || 0) < 90 && t > t0 ? (rot - r0) / (t - t0) : 0, go = Math.max(-n * 1.2, Math.min(n * 1.2, v * 330)); pick(Math.round(rot + go), 520 + Math.min(900, Math.abs(go) * 130)); };
+    turn = Date.now() + 350; const [t0, r0] = g.trail[0] || [0, rot], t = e.timeStamp, v = t - (g.trail.at(-1)?.[0] || 0) < 90 && t > t0 ? (rot - r0) / (t - t0) : 0, go = Math.max(-n * .8, Math.min(n * .8, v * 250)); pick(Math.round(rot + go), 700 + Math.min(1300, Math.abs(go) * 190)); };
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop); svg.addEventListener('dragstart', e => e.preventDefault());
 
   root.classList.add('is-on'); draw(false); cards(false);
   let w = svg.clientWidth; new ResizeObserver(() => { if (Math.abs(svg.clientWidth - w) > 1) { w = svg.clientWidth; draw(false); } }).observe(svg);
   document.fonts?.ready.then(() => draw(false));
-  if ('IntersectionObserver' in window && !reduceMotion.matches) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); if (!cat && drift) { rot = -4; draw(false); spin(0, 1500, roll); } cards(true); } }, { threshold: .35 }); io.observe(svg);
+  if ('IntersectionObserver' in window && !reduceMotion.matches) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); if (!cat && drift) { rot = -4; draw(false); spin(0, 2000, roll); } cards(true); } }, { threshold: .35 }); io.observe(svg);
     new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && !raf) roll(); }, { threshold: .2 }).observe(svg); }
   const load = async () => {
     try {
