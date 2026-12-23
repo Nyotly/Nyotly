@@ -10,6 +10,8 @@
     // and serve invitation routes. Static files are still served by Assets.
     "run_worker_first": true
   },
+  // Photos people upload: a private R2 bucket (10 GB free; the Worker stops new uploads at 8 GB, see src/store.ts)
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "nyotly-media" }],
   "vars": {
     "SUPABASE_URL": "https://zawgipgklbbeequvgwxw.supabase.co"
   },

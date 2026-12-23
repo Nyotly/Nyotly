@@ -1,5 +1,6 @@
 // NYOTLY — one invitation's management workspace (/api/my/inv/<slug>/…). The caller has already resolved the
 // session and confirmed it may open this invitation; every handler below still checks the role's permission.
+import { getFile } from './store';
 import { type H, type PEnv, type Session, type Role, type Inv, can, audit, signKey, randomKey, respOf, rsvpSummary, functionCounts, fnNamesOf, cleanSettings, publicSettings, studioSettings, maskMobile, ROLE_LABEL, MEALS, normMobile } from './platform';
 
 type Json = Record<string, unknown>;
@@ -363,8 +364,8 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
       const p = (await h.rows<any>(env, `memory_photos?id=eq.${id}&invitation_id=eq.${inv.id}&select=path,thumb_path,mime&limit=1`))[0];
       if (!p) return h.err(404, 'Not found');
       const thumb = sub === 't' && p.thumb_path;
-      const r = await h.sb(env, `/storage/v1/object/authenticated/invitation-media/${thumb ? p.thumb_path : p.path}`);
-      return r.ok ? new Response(r.body, { headers: { 'Content-Type': thumb ? 'image/webp' : p.mime, 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'" } }) : h.err(404, 'Not found');
+      const body = await getFile(env, thumb ? p.thumb_path : p.path);
+      return body ? new Response(body, { headers: { 'Content-Type': thumb ? 'image/webp' : p.mime, 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'" } }) : h.err(404, 'Not found');
     }
     if (m === 'GET') {
       const deny = need('view'); if (deny) return deny;

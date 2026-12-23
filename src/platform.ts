@@ -8,7 +8,7 @@
 // (falls back to RATE_SALT). Changing that secret would invalidate every guest link and stored mobile hash.
 
 type Json = Record<string, unknown>;
-export interface PEnv { SUPABASE_URL: string; SUPABASE_SECRET_KEY: string; RATE_SALT: string; CUSTOMER_SECRET?: string; RAZORPAY_KEY_ID?: string }
+export interface PEnv { MEDIA?: R2Bucket; SUPABASE_URL: string; SUPABASE_SECRET_KEY: string; RATE_SALT: string; CUSTOMER_SECRET?: string; RAZORPAY_KEY_ID?: string }
 export interface Inv { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string; payment_status: string }
 
 /** Helpers shared with worker.ts (injected so the modules stay independent). */

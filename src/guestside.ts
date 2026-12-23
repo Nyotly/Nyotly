@@ -2,6 +2,7 @@
 // party size within the guest's allowance, per-function answers, meals, host questions, change history),
 // invitation analytics beacons, wishes, guest photos and the memories feed.
 // Guests never need an account. A personal link only reveals that guest's own name, greeting and reply.
+import { putFile, getFile, roomForPhotos, FULL } from './store';
 import { type H, type PEnv, type Inv, openKey, publicSettings, MEALS, fnNamesOf, respOf } from './platform';
 
 type Json = Record<string, unknown>;
@@ -195,9 +196,9 @@ export async function postPhoto(env: PEnv, h: H, req: Request, inv: Inv & { sett
   if (thumbF instanceof File && thumbF.size <= 2 * 1024 * 1024) { thumb = new Uint8Array(await thumbF.arrayBuffer()); if (sniff(thumb) !== 'image/webp') thumb = null; }
   const id = crypto.randomUUID(), ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as Record<string, string>)[mime];
   const path = `memories/${inv.id}/${id}.${ext}`, thumbPath = thumb ? `memories/${inv.id}/${id}-800.webp` : null;
-  const up = await h.sb(env, `/storage/v1/object/invitation-media/${path}`, { method: 'POST', body: bytes, headers: { 'Content-Type': mime, 'x-upsert': 'false' } });
-  if (!up.ok) return h.err(500, 'Upload failed. Please try again.');
-  if (thumb && thumbPath) await h.sb(env, `/storage/v1/object/invitation-media/${thumbPath}`, { method: 'POST', body: thumb, headers: { 'Content-Type': 'image/webp', 'x-upsert': 'false' } });
+  if (!(await roomForPhotos(env, bytes.length + (thumb?.length || 0)))) return h.err(507, FULL);
+  if (!(await putFile(env, path, bytes, mime))) return h.err(500, 'Upload failed. Please try again.');
+  if (thumb && thumbPath) await putFile(env, thumbPath, thumb, 'image/webp');
   const ins = await h.sb(env, '/rest/v1/memory_photos', { method: 'POST', body: JSON.stringify({ id, invitation_id: inv.id, guest_id: guest.id, uploader: guest.name, path, thumb_path: thumbPath, mime, bytes: bytes.length }) }, 'return=minimal');
   return ins.ok ? h.json({ ok: true, pending: true }, 201) : h.err(500, 'Upload failed. Please try again.');
 }
@@ -220,8 +221,8 @@ export async function memoryPhoto(env: PEnv, h: H, req: Request, id: string, isL
   const inv = (await h.rows<any>(env, `invitations?id=eq.${p.invitation_id}&status=eq.active&select=payment_status,settings&limit=1`))[0];
   if (!inv || !isLive(inv) || !publicSettings(inv.settings).memories.show) return h.err(404, 'Not found');
   const thumb = new URL(req.url).searchParams.get('s') === 't' && p.thumb_path;
-  const r = await h.sb(env, `/storage/v1/object/authenticated/invitation-media/${thumb ? p.thumb_path : p.path}`);
-  if (!r.ok) return h.err(404, 'Not found');
-  return new Response(r.body, { headers: { 'Content-Type': thumb ? 'image/webp' : p.mime, 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'", 'Cross-Origin-Resource-Policy': 'same-origin' } });
+  const body = await getFile(env, thumb ? p.thumb_path : p.path);
+  if (!body) return h.err(404, 'Not found');
+  return new Response(body, { headers: { 'Content-Type': thumb ? 'image/webp' : p.mime, 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'", 'Cross-Origin-Resource-Policy': 'same-origin' } });
 }
 export { MEALS };

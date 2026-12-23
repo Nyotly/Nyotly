@@ -2,8 +2,8 @@
 // what has expired and deletes the records in one transaction; this job first removes the uploaded files from storage.
 // Runs from the nightly cron. Logs only counts — never names, numbers or links.
 import type { Env } from './worker';
+import { deleteFiles } from './store';
 
-const BUCKET = 'invitation-media';
 const H = (env: Env) => ({ apikey: env.SUPABASE_SECRET_KEY, Authorization: `Bearer ${env.SUPABASE_SECRET_KEY}`, 'Content-Type': 'application/json' });
 
 export async function expireInvitations(env: Env): Promise<{ removed: number; files: number }> {
@@ -17,8 +17,7 @@ export async function expireInvitations(env: Env): Promise<{ removed: number; fi
   let files = 0;
   for (let i = 0; i < paths.length; i += 100) {
     const batch = paths.slice(i, i + 100);
-    const d = await fetch(`${env.SUPABASE_URL}/storage/v1/object/${BUCKET}`, { method: 'DELETE', headers: H(env), body: JSON.stringify({ prefixes: batch }) });
-    if (!d.ok) { console.log('expiry: storage step failed', d.status); return { removed: 0, files }; }
+    if (!(await deleteFiles(env, batch))) { console.log('expiry: storage step failed'); return { removed: 0, files }; }
     files += batch.length;
   }
   const done = await call(true);

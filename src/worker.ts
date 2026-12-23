@@ -10,6 +10,7 @@ import { categoryHub, occasionPage, designsIn, designsOf, coverageHTML, coverage
 import { getCatalogue, pageText, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
 import { collect, serverEvent, prune } from './analytics';
 import { expireInvitations } from './expiry';
+import { putFile, getFile, deleteFiles, roomForPhotos, FULL } from './store';
 import { MJ, offerPrice, publicKey } from './partner';
 import { PLANS, planOf, upgradeCost } from '../public/engine/studio/plan.js';
 import { createCheckout, memberOffer, verifyCheckout, razorpayWebhook, reconcileOrders, paymentsOn, payMode, quote, paidPlan } from './payments';
@@ -21,6 +22,7 @@ import { liveDesigns, designMeta, designHTML, designLD, cardHTML, OCCASION_CONTE
 
 export interface Env {
   ASSETS: Fetcher;
+  MEDIA?: R2Bucket;                    // photos (Cloudflare R2); without it photos stay in Supabase Storage
   SUPABASE_URL: string;
   SUPABASE_SECRET_KEY: string;
   RATE_SALT: string;
@@ -34,7 +36,6 @@ export interface Env {
 }
 
 type Json = Record<string, unknown>;
-const BUCKET = 'invitation-media';
 const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{1,58}[a-z0-9])$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const TOKEN_RE = /^[A-Za-z0-9_-]{43}$/;
@@ -264,9 +265,9 @@ function sniffImage(b: Uint8Array): string | null {
 const extOf = (mime: string) => ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as Record<string, string>)[mime];
 
 async function streamObject(env: Env, path: string, mime: string, cacheControl: string): Promise<Response> {
-  const r = await sb(env, `/storage/v1/object/authenticated/${BUCKET}/${path}`);
-  if (!r.ok) return err(404, 'Not found');
-  return withHeaders(new Response(r.body, { headers: { 'Content-Type': mime, 'Cache-Control': cacheControl } }), { 'Content-Security-Policy': "default-src 'none'", 'Cross-Origin-Resource-Policy': 'same-origin' });
+  const body = await getFile(env, path);
+  if (!body) return err(404, 'Not found');
+  return withHeaders(new Response(body, { headers: { 'Content-Type': mime, 'Cache-Control': cacheControl } }), { 'Content-Security-Policy': "default-src 'none'", 'Cross-Origin-Resource-Policy': 'same-origin' });
 }
 
 // ───────── route handlers ─────────
@@ -688,13 +689,13 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
         thumbBytes = new Uint8Array(await thumbF.arrayBuffer());
         if (sniffImage(thumbBytes) !== 'image/webp') thumbBytes = null;
       }
+      if (!(await roomForPhotos(env, bytes.length + (thumbBytes?.length || 0)))) return err(507, FULL);
       const w = Number(form.get('width')), h = Number(form.get('height'));
       const mediaId = crypto.randomUUID();
       const path = `${inv.id}/${mediaId}.${extOf(mime)}`;
       const thumbPath = thumbBytes ? `${inv.id}/${mediaId}-800.webp` : null;
-      const up = await sb(env, `/storage/v1/object/${BUCKET}/${path}`, { method: 'POST', body: bytes, headers: { 'Content-Type': mime, 'x-upsert': 'false' } });
-      if (!up.ok) return err(500, 'Upload failed. Please try again.');
-      if (thumbBytes && thumbPath) await sb(env, `/storage/v1/object/${BUCKET}/${thumbPath}`, { method: 'POST', body: thumbBytes, headers: { 'Content-Type': 'image/webp', 'x-upsert': 'false' } });
+      if (!(await putFile(env, path, bytes, mime))) return err(500, 'Upload failed. Please try again.');
+      if (thumbBytes && thumbPath) await putFile(env, thumbPath, thumbBytes, 'image/webp');
       const ins = await sb(env, '/rest/v1/media', { method: 'POST', body: JSON.stringify({
         id: mediaId, invitation_id: inv.id, path, thumb_path: thumbPath, mime, bytes: bytes.length,
         width: Number.isInteger(w) && w > 0 && w <= 10000 ? w : null, height: Number.isInteger(h) && h > 0 && h <= 10000 ? h : null }) }, 'return=minimal');
@@ -707,7 +708,7 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
       const m = await rows<{ path: string; thumb_path: string | null }>(env, `media?id=eq.${id}&invitation_id=eq.${inv.id}&deleted_at=is.null&select=path,thumb_path&limit=1`);
       if (!m[0]) return err(404, 'Not found');
       await sb(env, `/rest/v1/media?id=eq.${id}&invitation_id=eq.${inv.id}`, { method: 'PATCH', body: JSON.stringify({ deleted_at: new Date().toISOString() }) }, 'return=minimal');
-      await sb(env, `/storage/v1/object/${BUCKET}`, { method: 'DELETE', body: JSON.stringify({ prefixes: [m[0].path, m[0].thumb_path].filter(Boolean) }) });
+      await deleteFiles(env, [m[0].path, m[0].thumb_path || '']);
       return json({ ok: true });
     }
   }

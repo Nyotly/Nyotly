@@ -85,9 +85,12 @@ function memoriesSection({ root, slug, guest, settings }) {
     const file = h('input', { type: 'file', id: 'mem-file', accept: 'image/jpeg,image/png,image/webp' });
     file.addEventListener('change', async () => {
       const f = file.files?.[0]; if (!f) return;
-      if (f.size > 8 * 1024 * 1024) { status.textContent = 'Please choose a photo under 8 MB.'; status.className = 'rsvp-status err'; return; }
+      if (f.size > 25 * 1024 * 1024) { status.textContent = 'Please choose a photo under 25 MB.'; status.className = 'rsvp-status err'; return; }
       status.className = 'rsvp-status'; status.textContent = 'Uploading…';
-      const fd = new FormData(); fd.append('g', guest.token); fd.append('file', f);
+      // made smaller on the phone first: about 300 KB instead of several MB, and its hidden location data is removed
+      let small = null; try { small = await thumb(f, 1600, .84, true); } catch {}
+      if (!small && f.size > 8 * 1024 * 1024) { status.textContent = 'Please choose a photo under 8 MB.'; status.className = 'rsvp-status err'; return; }
+      const fd = new FormData(); fd.append('g', guest.token); fd.append('file', small || f, 'photo');
       try { const t = await thumb(f); if (t) fd.append('thumb', t, 'thumb.webp'); } catch {}
       try {
         const r = await fetch(`/api/i/${encodeURIComponent(slug)}/photo`, { method: 'POST', body: fd });
@@ -109,10 +112,11 @@ function memoriesSection({ root, slug, guest, settings }) {
   }).catch(() => {});
 }
 
-async function thumb(f) {
-  const bmp = await createImageBitmap(f);
-  const s = Math.min(1, 800 / Math.max(bmp.width, bmp.height));
+async function thumb(f, max = 800, q = .82, jpeg = false) {
+  const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' });
+  const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
   const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-  return new Promise(res => c.toBlob(b => res(b && b.type === 'image/webp' ? b : null), 'image/webp', .82));
+  const webp = await new Promise(res => c.toBlob(b => res(b && b.type === 'image/webp' ? b : null), 'image/webp', q));
+  return webp || !jpeg ? webp : new Promise(res => c.toBlob(b => res(b && b.type === 'image/jpeg' ? b : null), 'image/jpeg', q));   // older iPhones cannot make WebP
 }
