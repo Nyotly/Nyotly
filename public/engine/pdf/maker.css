@@ -31,3 +31,8 @@
 @media (prefers-reduced-motion:reduce){.pm-page,.pm-page.is-out,.pm-mini{transition:none;animation:none}}
 #pdf{scroll-margin-top:64px}
 .pm-f .pm-up{display:inline-flex}
+/* occasions, and the small suggestions under a box */
+.pm-kits{gap:7px}.pm-kits button{padding:0 13px;font-size:.86rem}
+.pm-sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pm-sug button{min-height:36px;padding:0 12px;border:1px solid #dcc9a3;border-radius:99px;background:#fbf4e7;color:var(--char);font:600 .8rem/1.2 var(--sans);cursor:pointer}.pm-sug [aria-pressed=true]{background:#f3e1c4;border-color:var(--gold);color:var(--burg)}
+@media (pointer:coarse){.pm-sug button{min-height:40px}}
+.pm-sub{margin:10px 0 -4px;padding-top:12px;border-top:1px solid rgba(183,138,66,.35);color:var(--burg);font-size:1rem}.pm-moves{display:flex;gap:20px}.pm-hint{padding:10px 12px;border-radius:12px;background:#f7eedf}

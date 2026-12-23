@@ -2761,6 +2761,6 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 .price-table table{width:100%;border-collapse:collapse;font-size:.92rem}.price-table th,.price-table td{padding:12px;text-align:left;border-bottom:1px solid rgba(183,138,66,.22)}
 .price-table thead th{font-size:.74rem;color:#8A6420}.price-table tbody th{font-weight:600}
 /* free PDF invitation on Home: three real pages from the maker, fanned like cards */
-.pdf-fan{min-height:clamp(330px,34vw,430px);isolation:isolate}.pdf-fan img{grid-area:1/1;height:clamp(300px,31vw,390px);width:auto;border-radius:9px;box-shadow:0 18px 34px -16px rgba(80,20,30,.5);transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.pdf-sec{padding-top:calc(var(--sec-y)*.7);padding-bottom:calc(var(--sec-y)*.7)}.pdf-sec .fmt-grid{gap:clamp(18px,4vw,64px)}@media (max-width:700px){.pdf-sec .fmt-grid{gap:12px}.pdf-sec .pdf-fan{min-height:196px}.pdf-sec .pdf-fan img{height:186px}.pdf-sec .lead{font-size:1rem}}.pdf-fan{min-height:clamp(240px,26vw,330px);isolation:isolate}.pdf-fan img{grid-area:1/1;height:clamp(220px,23vw,290px);width:auto;border-radius:9px;box-shadow:0 18px 34px -16px rgba(80,20,30,.5);transition:transform .5s cubic-bezier(.2,.8,.3,1)}
 .pdf-fan img:nth-child(1){transform:translateX(-46%) rotate(-9deg)}.pdf-fan img:nth-child(2){transform:translateX(46%) rotate(9deg)}.pdf-fan:hover img:nth-child(1){transform:translateX(-56%) rotate(-11deg)}.pdf-fan:hover img:nth-child(2){transform:translateX(56%) rotate(11deg)}
 @media (prefers-reduced-motion:reduce){.pdf-fan img{transition:none}}

@@ -183,7 +183,7 @@ export function llmsTxt(c: Catalogue, more: { coverage: string; guides: string }
 - Occasions with live designs: ${[...new Set(ds.map(d => d.occasionLabel))].join(', ')}.
 - Catalogue: ${ds.length} live designs, each with its own artwork and opening.
 - Two ways to begin: personalise a ready design, or design your own from a blank page in NYOTLY Studio (free to design, pay to publish, same price): ${SITE}/create-your-own-invitation
-- Free PDF invitation maker: ${SITE}/free-pdf-invitation. 25 designs, a page for functions, tappable map and WhatsApp reply buttons, no sign-up. Free; every page carries a small NYOTLY mark. Made on the visitor's own device; it does not count replies and cannot be changed after sending.
+- Free PDF invitation maker: ${SITE}/free-pdf-invitation. 13 occasions (wedding, engagement, Nikah, birthday, Griha Pravesh, puja, Naamkaran, Mundan, Godh Bharai, anniversary, Diwali, shop opening, prayer meeting), each with its own wording, family page, programme and notes for guests; tappable map and WhatsApp reply buttons, no sign-up. Free; every page carries a small NYOTLY mark. Made on the visitor's own device; it does not count replies and cannot be changed after sending.
 - NYOTLY does not sell printed cards or video invitations.
 - How it works: choose a design → a guided builder asks for names, dates, functions and venues step by step → preview → publish and share one link. Owners can keep editing after publishing; no account is needed (a private editing link is used).
 - After purchase: a published invitation link for guests, and the owner dashboard "My Invitations" (nyotly.com/my-invitations; sign in with the checkout mobile number and the Order ID, no password or account). Full feature guide: https://nyotly.com/features
