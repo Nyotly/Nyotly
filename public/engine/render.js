@@ -216,7 +216,7 @@ function scratchDate(at, o) {
   return h('div', { class: 'sd' }, h('div', { class: 'sd-row' }, cells), status);
 }
 
-const sections = {
+export const sections = {
   cover(c, ctx) {
     const when = eventInstant(c.date, c.time, ctx.config.timezoneOffset);
     return h('section', { class: 'sec sec-cover', id: 'cover' },

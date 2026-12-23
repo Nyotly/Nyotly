@@ -545,6 +545,18 @@ async function save() {
   finally { S.saving = false; S.saveBtns.forEach(b => { b.textContent = 'Save changes'; }); changed(true); }
 }
 
+/* ───────── buying an invitation made in the Studio: a clear summary, then the same verified payment as every design ───────── */
+function studioCheckout() {
+  const c = S.base.cover, back = `/studio${location.hash.replace(/&.*$/, '')}`;
+  app.replaceChildren(h('main', { class: 'ed-main sc-buy', style: 'max-width:560px;margin:0 auto;padding:7vh 20px 60px' },
+    h('p', { class: 'ed-kicker', text: 'Your own design' }), h('h1', { style: 'font:400 clamp(2rem,7vw,2.8rem)/1.1 "Instrument Serif",serif;margin:.2em 0 .4em', text: namesText(c) || 'Your invitation' }),
+    h('div', { class: 'ed-card' }, h('p', {}, h('b', { text: S.config.occasion === 'wedding' ? 'Wedding invitation website' : 'Invitation website' })),
+      h('ul', { class: 'ed-list' }, ['Designed by you in NYOTLY Studio', `${S.base.studio.doc.secs.filter(s => !s.hide).length} sections, ready for phones and computers`, 'Your own link, guest replies, maps and music', 'Edit any time after publishing'].map(t => h('li', { text: t }))), S.price ? h('p', { class: 'ed-price' }, h('b', { text: `₹${S.price}` }), ' one-time · inclusive of applicable taxes') : null),
+    h('div', { class: 'ed-row' }, h('button', { type: 'button', class: 'ed-btn ed-publish', onclick: openPublish }, S.price ? `Buy & publish · ₹${S.price}` : 'Buy & publish'), h('a', { class: 'ed-btn ed-btn-quiet', href: back }, 'Back to the Studio')),
+    h('p', { class: 'ed-muted', text: 'Guests can open your invitation only after the payment is confirmed.' })));
+  openPublish();
+}
+
 /* ───────── boot ───────── */
 async function main() {
   const hp = new URLSearchParams(location.hash.slice(1));
@@ -559,22 +571,26 @@ async function main() {
   const d = await r.json();
   const config = await loadTemplate(d.templateId);
   if (!config) return fatal('Design unavailable', 'Please contact NYOTLY support.');
+  const studio = !!config.studio, tools = studio && hp.has('tools');   // made from scratch: edited in the Studio; only its payment and its replies & links open here
+  if (studio && !tools && !(hp.has('pay') && d.paymentStatus === 'unpaid')) { location.replace(`/studio${location.hash.replace(/&.*$/, '')}`); return; }
   const base = validateContent(config.schema, d.content || {}).value;
   S = { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, paid: d.paymentStatus !== 'unpaid', price: d.price, payments: d.payments || null, memberOffer: d.memberOffer || null, isDemo: d.isDemo, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
         touched: new Set(), showAllErrors: false, saving: false, backupKey: `nyotly-draft-${d.slug}` };
 
   S.rev = d.draftRev || 0;
   if (d.draft) S.draft = validateContent(config.schema, d.draft).value;   // unpublished work from the guided builder
-  rememberInvite(d, config);
+  if (studio && !tools) return studioCheckout();
+  if (!studio) rememberInvite(d, config);
   if (document.body.dataset.mode === 'builder') return builderMain(d);
   const backup = store.get(S.backupKey);
   const c = base.cover;
   S.statusEl = h('span', { class: 'ed-status saved', role: 'status', 'aria-live': 'polite', text: 'All changes saved' });
+  if (tools) S.tab = 'responses';
   const saveTop = h('button', { type: 'button', class: 'ed-btn ed-save', disabled: true, onclick: save }, 'Save changes');
   const saveBottom = h('button', { type: 'button', class: 'ed-btn ed-save', disabled: true, onclick: save }, 'Save changes');
   S.saveBtns = [saveTop, saveBottom];
   S.tabs = h('nav', { class: 'ed-tabs', 'aria-label': 'Invitation sections', role: 'tablist' },
-    [...config.schema.sections.map(s => [s.key, s.label]), ['responses', 'Responses'], ['security', 'Links & security']].map(([k, l]) =>
+    [...(tools ? [] : config.schema.sections.map(s => [s.key, s.label])), ['responses', 'Responses'], ['security', 'Links & security']].map(([k, l]) =>
       h('button', { type: 'button', role: 'tab', 'data-tab': k, 'data-sec': k, onclick: () => { S.tab = k; renderPanel(); S.panel.focus({ preventScroll: true }); scrollTo({ top: 0 }); } }, l)));
   S.panel = h('section', { class: 'ed-panel', tabindex: '-1', 'aria-live': 'off' });
 

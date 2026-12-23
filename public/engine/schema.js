@@ -2,6 +2,8 @@
 // Shared by the browser editor and the Cloudflare Worker (server is authoritative).
 // Pure functions only: no DOM, no network.
 
+import { cleanDoc, syncContent } from './studio/model.js';
+
 const MAPS_HOSTS = ['google.com', 'www.google.com', 'maps.google.com', 'maps.app.goo.gl', 'goo.gl', 'g.co'];
 const IMAGE_REF = /^(media:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|asset:[a-z0-9-]{1,40})$/;
 
@@ -91,6 +93,8 @@ function checkField(f, raw, path, out) {
       if (f.minItems && arr.length < f.minItems) err(`${f.label}: add at least ${f.minItems}.`);
       return arr.slice(0, f.maxItems).map((item, i) => checkGroup(f.itemFields, item && typeof item === 'object' ? item : {}, `${path}.${i}`, out));
     }
+    case 'studio':   // a from-scratch design (NYOTLY Studio): rebuilt from known keys and values only
+      return cleanDoc(raw, out);
     default:
       err(`Unknown field type for ${f.label}.`);
       return null;
@@ -117,6 +121,7 @@ export function validateContent(schema, input) {
     if (s.toggleable) group.show = raw.show === undefined ? true : raw.show === true;
     value[s.key] = group;
   }
+  if (value.studio) syncContent(value);
   return { value, errors: out.errors, imageRefs: [...out.imageRefs] };
 }
 

@@ -49,7 +49,8 @@ const SECURITY_HEADERS: Record<string, string> = {
   'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob: https://zawgipgklbbeequvgwxw.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://zawgipgklbbeequvgwxw.supabase.co; frame-src 'self' https://maps.google.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
 };
 /** Invitation pages may be framed by NYOTLY's own pages (homepage live demo) — never by other sites. */
-const FRAMEABLE: Record<string, string> = { 'X-Frame-Options': 'SAMEORIGIN', 'Content-Security-Policy': SECURITY_HEADERS['Content-Security-Policy'].replace("frame-ancestors 'none'", "frame-ancestors 'self'") };
+const FRAMEABLE: Record<string, string> = { 'X-Frame-Options': 'SAMEORIGIN', 'Content-Security-Policy': SECURITY_HEADERS['Content-Security-Policy'].replace("frame-ancestors 'none'", "frame-ancestors 'self'")
+  .replace("frame-src 'self'", "frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com") };   // an owner's video, loaded only after a guest taps it
 /** Editor pages (/build, /manage) also allow Razorpay Checkout (script, iframe, API) and the Payment Request API for it. */
 const CSP_BASE = SECURITY_HEADERS['Content-Security-Policy'];
 const PAYABLE: Record<string, string> = {
@@ -571,7 +572,7 @@ async function apiCreate(env: Env, req: Request): Promise<Response> {
   const t = await sb(env, '/rest/v1/owner_tokens', { method: 'POST', body: JSON.stringify({ invitation_id: inv.id, token_hash: await sha256Hex(token) }) });
   if (!t.ok) return err(500, 'Could not create the invitation. Please try again.');
   const origin = new URL(req.url).origin;
-  return json({ slug: inv.slug, ownerUrl: `${origin}/manage#t=${token}`, guestUrl: `${origin}/i/${inv.slug}`, name: [a, c2].filter(Boolean).join(" & "), design: config.name }, 201);
+  return json({ slug: inv.slug, ownerUrl: `${origin}/${config.studio ? 'studio' : 'manage'}#t=${token}`, guestUrl: `${origin}/i/${inv.slug}`, name: [a, c2].filter(Boolean).join(" & "), design: config.name }, 201);
 }
 
 async function apiManage(env: Env, req: Request, sub: string[]): Promise<Response> {
@@ -611,6 +612,23 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
       ? err(409, 'This invitation was changed on another device. Reload to continue with the latest version.')
       : err(500, 'Could not save. Please try again.');
     return json({ ok: true, rev: res.data, savedAt: new Date().toISOString() });
+  }
+
+  // /api/manage/history → earlier versions of a from-scratch design (private, newest 20)
+  if (what === 'history' && config.studio) {
+    if (req.method === 'GET' && !id) return json({ items: (await rows<any>(env, `draft_snapshots?invitation_id=eq.${inv.id}&select=id,label,created_at&order=created_at.desc&limit=20`)).map(x => ({ id: x.id, label: x.label, at: x.created_at })) });
+    if (req.method === 'GET' && id && UUID_RE.test(id)) {
+      const s = (await rows<any>(env, `draft_snapshots?id=eq.${id}&invitation_id=eq.${inv.id}&select=content&limit=1`))[0];
+      return s ? json({ content: validateContent(config.schema, s.content).value }) : err(404, 'Not found');
+    }
+    if (req.method === 'POST' && !id) {
+      if (!(await rateLimit(env, 'history', inv.id, 60, 3600))) return err(429, 'Please wait a moment.');
+      let b: any; try { b = await req.json(); } catch { b = {}; }
+      const dr = (await rows<any>(env, `invitations?id=eq.${inv.id}&select=draft&limit=1`))[0], content = dr?.draft ?? await loadContent(env, inv);
+      const r = await rpc<string>(env, 'keep_draft_snapshot', { p_invitation_id: inv.id, p_content: content, p_label: String(b?.label || '').replace(/[^\w ,.]/g, '').slice(0, 60) });
+      return r.ok ? json({ ok: true }) : err(500, 'This version could not be kept.');
+    }
+    return err(405, 'Method not allowed');
   }
 
   // PUT /api/manage/content → validate, then publish a new version
@@ -707,7 +725,7 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
     const token = newToken();
     const res = await rpc(env, 'rotate_owner_token', { p_invitation_id: inv.id, p_new_hash: await sha256Hex(token) });
     if (!res.ok) return err(500, 'Could not create a new link. Please try again.');
-    return json({ ok: true, manageUrl: `${origin}/manage#t=${token}` });
+    return json({ ok: true, manageUrl: `${origin}/${config.studio ? 'studio' : 'manage'}#t=${token}` });
   }
 
   return err(404, 'Not found');
@@ -990,7 +1008,7 @@ export default {
       }
       // /create/<occasion> is the same Studio page (the script reads the path); kept out of search, /create itself is indexable
       if (parts[0] === 'create' && parts.length === 2 && /^[a-z-]{2,30}$/.test(parts[1])) return withHeaders(await withPartials(env, req, ctx, await servePage(env, req, 'create')), { 'X-Robots-Tag': 'noindex, follow' });
-      if (['build', 'manage', 'hub', 'my-invites'].includes(parts[0] || '') && parts.length === 1) return withHeaders(await withPartials(env, req, ctx, await env.ASSETS.fetch(req)), { 'X-Robots-Tag': 'noindex, nofollow', ...(parts[0] === 'build' || parts[0] === 'manage' ? PAYABLE : {}) });
+      if (['build', 'manage', 'studio', 'hub', 'my-invites'].includes(parts[0] || '') && parts.length === 1) return withHeaders(await withPartials(env, req, ctx, await env.ASSETS.fetch(req)), { 'X-Robots-Tag': 'noindex, nofollow', ...(parts[0] === 'build' || parts[0] === 'manage' ? PAYABLE : {}) });
       if (parts[0] === 'partials') return err(404, 'Not found');
       // template addresses that are not pages of their own
       if (parts.length === 1 && ({ design: 1, journal: 1, guide: 1 } as Record<string, number>)[parts[0]]) return Response.redirect(new URL(({ design: '/invitations', journal: '/blog', guide: '/guides' } as Record<string, string>)[parts[0]], req.url).toString(), 301);

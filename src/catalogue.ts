@@ -58,7 +58,7 @@ export async function pageText(env: Env, ctx: ExecutionContext, table: 'occasion
 async function build(env: Env): Promise<Catalogue> {
   const [products, tpls, cats, occs, links, aliases, trads, otrad, fns, tocc, ttrad] = await Promise.all([
     get<any>(env, 'products?select=id,name,status,sort&order=sort'),
-    get<any>(env, 'templates?select=id,status,product_id,sort,created_at,price_inr&order=sort'),
+    get<any>(env, 'templates?select=id,status,product_id,sort,created_at,price_inr&id=not.like.studio-*&order=sort'),
     get<any>(env, 'occasion_categories?is_active=eq.true&select=id,slug,name,description,icon,image_url,parent_id,sort,is_featured,seo_title&order=sort'),
     get<any>(env, 'occasions?is_active=eq.true&select=id,slug,name,description,kind,primary_category_id,supports_age,sort,seo_title,season&order=sort'),
     all(env, 'occasion_category_links?select=occasion_id,category_id,sort&order=sort,occasion_id,category_id'),

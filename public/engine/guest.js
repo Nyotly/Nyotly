@@ -19,10 +19,38 @@ function fail(title, text) {
 }
 
 function loadCss(href) {
+  if (!href) return Promise.resolve();
   return new Promise(res => {
     if (document.querySelector(`link[rel="stylesheet"][href="${href}"]`)) return res();   // a rel=preload hint for the same file is not a loaded stylesheet
     const l = h('link', { rel: 'stylesheet', href }); l.onload = l.onerror = () => res(); document.head.append(l);
   });
+}
+
+/* ───── Invitations made from scratch (NYOTLY Studio) ───── */
+/** The Studio's preview: the editor (same site, the page that frames this one) hands over the unsaved design. */
+function fromStudio() {
+  if (parent === window) return Promise.resolve(null);
+  return new Promise(res => {
+    const t = setTimeout(() => res(null), 15000);
+    addEventListener('message', e => { if (e.origin === location.origin && e.source === parent && e.data?.type === 'nyotly:studio') { clearTimeout(t); res(e.data); } });
+    parent.postMessage('nyotly:studio-ready', location.origin);
+  });
+}
+async function studioPage({ config, content, slug = null, mode, guest = null, settings = null, isDemo = false, media = null, play = true }) {
+  document.body.dataset.theme = config.id;
+  const [{ renderStudio, animate, fontsUrl }, { mountStudioOpening }, { cleanDoc }] = await Promise.all([import('./studio/render.js'), import('./studio/opening.js'), import('./studio/model.js')]);
+  content = { ...content, studio: { ...content.studio, doc: cleanDoc(content.studio?.doc) } };
+  const doc = content.studio.doc; await Promise.all([loadCss(config.theme.stylesheet), loadCss(fontsUrl(doc, content))]);
+  document.title = `${namesText(content.cover) || 'Invitation'} · ${config.titleSuffix || 'Invitation'}`; document.querySelector('meta[name=theme-color]')?.setAttribute('content', doc.pal[0]);
+  const image = media ? ref => ref?.startsWith('media:') ? (media[ref.slice(6)] ? { src: media[ref.slice(6)], alt: '' } : null) : null : undefined;
+  const view = renderStudio({ config, content, image, isDemo, shareUrl: slug ? `${location.origin}/i/${slug}` : location.href, rsvp: rsvpSection({ slug, mode, guest, settings }) });
+  app.replaceChildren(view.el);
+  if (mode === 'live') mountExtras({ root: view.el, slug, guest, settings, isDemo });
+  const music = createMusic(config, content), warm = () => (window.requestIdleCallback || setTimeout)(() => music.prepare(), { timeout: 2500 });
+  document.readyState === 'complete' ? warm() : addEventListener('load', warm, { once: true });
+  document.addEventListener('nyotly:video', () => { if (music.state === 'playing') music.pause(); });
+  if (play && !new URLSearchParams(location.search).has('open')) await mountStudioOpening({ music, content });
+  animate(view.el); document.dispatchEvent(new CustomEvent('nyotly:opened')); mountMusicControls(music);
 }
 
 async function main() {
@@ -32,6 +60,7 @@ async function main() {
     config = await loadTemplate(parts[1] || '');
     if (!config) return fail('Design not found', 'This invitation design does not exist.');
     content = config.demo; mode = 'preview';
+    if (config.studio) { const m = await fromStudio(); if (!m) return fail('Design not found', 'This invitation design does not exist.'); return studioPage({ config, content: m.content, mode, media: m.media, play: m.play }); }
     // "See every design with your names": a preview can show a visitor's names (from the link, or live from the NYOTLY page
     // that frames it). Nothing is saved — this only changes what this browser tab shows.
     const qs = new URLSearchParams(location.search), clean = v => String(v || '').replace(/[<>]/g, '').trim().slice(0, 30);
@@ -61,6 +90,7 @@ async function main() {
     }
   } else return fail('Invitation not found', 'Please check the link you were sent.');
 
+  if (config.studio) return studioPage({ config, content, slug, mode, guest, settings, isDemo });
   document.body.dataset.theme = config.id;
   // only this design's opening is downloaded; it travels alongside the styles
   const type = Object.hasOwn(OPENINGS, config.opening?.type || '') ? config.opening.type : 'envelope';

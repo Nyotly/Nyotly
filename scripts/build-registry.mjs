@@ -24,6 +24,7 @@ export const templateIds = [...all.keys()];
 const rows = [];
 for (const d of ids) {
   const t = (await import(pathToFileURL(`${dir}/${d}/config.js`))).default, k = t.catalogue;
+  if (t.studio) continue;   // made from scratch in the Studio: sold, but never a card in the collection
   if (t.id !== d) throw new Error(`${d}: id is ${t.id}`);
   const label = t.schema.sections.find(x => x.key === 'cover')?.fields.find(f => f.key === 'partnerA')?.label;
   rows.push(JSON.stringify({ id: t.id, name: t.name, occasion: t.occasion, for: k.for, titleSuffix: k.for ? t.titleSuffix : undefined, style: k.style, summary: k.summary, features: k.features, cover: k.cover, price: k.price ?? null, opening: k.opening, opens: k.opens, single: !!t.singleName || undefined, nameLabel: label, palette: k.palette }));
