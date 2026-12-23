@@ -39,7 +39,7 @@ const iconFor = (slug, cat) => WORDS.find(([r]) => r.test(slug))?.[1] || CAT_ICO
 
 const root = document.getElementById('ow'), svg = document.getElementById('ow-ring');
 if (root && svg) {
-  const $ = id => document.getElementById(id), hub = $('ow-hub'), back = $('ow-back'), prev = $('ow-prev'), next = $('ow-next'), row = $('ow-cards'), title = $('ow-title'), all = $('ow-all'), say = $('ow-say');
+  const $ = id => document.getElementById(id), hub = $('ow-hub'), back = $('ow-back'), prev = $('ow-prev'), next = $('ow-next'), row = $('ow-cards'), title = $('ow-title'), all = $('ow-all'), say = $('ow-say'), chips = $('ow-chips');
   const NS = 'http://www.w3.org/2000/svg', s = (t, a = {}, ...kids) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); e.append(...kids); return e; };
   const ready = designs.filter(d => d.status === 'available'), inCat = c => ready.filter(d => inCategory(d, c));
   let cats = round([...root.querySelectorAll('.ow-links a')].map(a => a.dataset.slug)), live = null, cat = null, page = 0, sub = null, picked = cats[0], turn = 0, chosen = false;
@@ -89,7 +89,8 @@ if (root && svg) {
         if (best) { g.setAttribute('transform', `translate(${(cx * (1 - k) + best[0]).toFixed(1)} ${(cy * (1 - k) + best[1]).toFixed(1)}) scale(${k})`); return; } }
     });
     svg.classList.remove('is-in'); if (motion && !reduceMotion.matches) { void svg.getBoundingClientRect(); svg.classList.add('is-in'); }
-    const p = pages(); back.hidden = !cat; prev.hidden = next.hidden = p < 2;
+    const p = pages(); back.hidden = !cat; prev.hidden = next.hidden = cat ? p < 2 : false; root.classList.toggle('is-top', !cat);
+    prev.setAttribute('aria-label', cat ? 'Previous occasions' : 'Previous celebration'); next.setAttribute('aria-label', cat ? 'More occasions' : 'Next celebration');
     centre();
   }
   /** The middle of the wheel: what is chosen, and the way inside. */
@@ -104,6 +105,10 @@ if (root && svg) {
     const o = sub && live?.occasions.find(x => x.slug === sub), l = o ? madeFor(sub) : inCat(cat || picked), name = o ? o.name : NAME[cat || picked];
     title.textContent = name; all.href = o ? subHref(o) : catHref(cat || picked);
     all.firstChild.textContent = l.length === 1 ? 'See this design ' : `See all ${l.length} `; say.textContent = `${name}: ${l.length} design${l.length === 1 ? '' : 's'}`;
+    // its occasions in a row, seen without going inside the wheel
+    const list = cat ? [] : subsOf(picked); chips.hidden = list.length < 2;
+    if (!chips.hidden && chips.dataset.c !== picked) { chips.dataset.c = picked; chips.scrollLeft = 0; chips.replaceChildren(...list.map(x => h('li', {}, h('a', { href: subHref(x), 'data-k': x.slug }, nameOf(x))))); }
+    chips.querySelectorAll('a').forEach(a => a.dataset.k === sub ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     row.replaceChildren(...l.slice(0, 10).map((d, i) => h('li', { style: `--i:${i}` }, h('a', { href: `/invitations/${d.id}` }, h('img', { src: `${d.cover}-400.webp`, alt: '', width: '400', height: '500', loading: 'lazy', decoding: 'async' }), h('span', { text: d.name })))));
     row.scrollLeft = 0; row.classList.remove('is-in'); if (motion && !reduceMotion.matches) { void row.offsetWidth; row.classList.add('is-in'); }
   }
@@ -116,8 +121,11 @@ if (root && svg) {
   const inside = kb => { cat = picked; sub = null; page = 0; draw(true); focusBack(kb); };
   const mark = k => svg.querySelectorAll('.ow-i').forEach(a => a.dataset.k === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   const home = kb => { if (!cat) return; cat = sub = null; page = 0; draw(true); cards(true); if (kb) svg.querySelector('[aria-current]')?.focus({ preventScroll: true }); };
-  const flip = d => { const p = pages(); page = (page + d + p) % p; draw(true); };
+  const flip = d => {
+    if (!cat) { picked = cats[(cats.indexOf(picked) + d + cats.length) % cats.length]; chosen = true; sub = null; mark(picked); centre(); cards(true); return; }
+    const p = pages(); page = (page + d + p) % p; draw(true); };
   svg.addEventListener('click', e => { const a = e.target.closest('.ow-i'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (Date.now() < turn) return; choose(a.dataset.k, e.detail === 0); });
+  chips.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); sub = sub === a.dataset.k ? null : a.dataset.k; cards(true); });
   back.addEventListener('click', e => home(e.detail === 0)); hub.addEventListener('click', e => cat ? home(e.detail === 0) : inside(e.detail === 0));
   prev.addEventListener('click', () => flip(-1)); next.addEventListener('click', () => flip(1));
   root.addEventListener('keydown', e => {
@@ -127,7 +135,7 @@ if (root && svg) {
   });
   // a swipe across the wheel turns to the next occasions
   let x0 = null, y0 = 0; svg.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
-  addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(e.clientY - y0) * 1.4) { turn = Date.now() + 350; if (pages() > 1) flip(dx < 0 ? 1 : -1); } });
+  addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(e.clientY - y0) * 1.4) { turn = Date.now() + 350; if (!cat || pages() > 1) flip(dx < 0 ? 1 : -1); } });
   addEventListener('pointercancel', () => { x0 = null; }); svg.addEventListener('dragstart', e => e.preventDefault());
 
   root.classList.add('is-on'); draw(false); cards(false);
@@ -138,7 +146,7 @@ if (root && svg) {
     try {
       const c = await (await fetch('/api/catalogue')).json(); live = c;
       const l = round(c.categories.filter(x => !x.parent && inCat(x.slug).length).sort((a, b) => a.sort - b.sort).map(x => x.slug));
-      if (l.length && l.join() !== cats.join() && !cat) { cats = l; draw(false); cards(false); } else if (!cat) centre();
+      if (l.length && l.join() !== cats.join() && !cat) { cats = l; draw(false); cards(false); } else if (!cat) { centre(); cards(false); }
     } catch { /* the seventeen celebrations still work; their pages list every occasion */ }
   };
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '900px' }).observe(root);

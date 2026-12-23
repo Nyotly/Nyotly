@@ -2714,6 +2714,10 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 .ow-btn[hidden]{display:none}.ow-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .ow-btn:focus-visible{outline:2px solid var(--burg);outline-offset:3px}
 .ow-back{left:0;top:0;padding:0 14px 0 9px}.ow-prev{left:4px;bottom:0}.ow-next{right:4px;bottom:0;background:var(--burg);color:#fff;box-shadow:none}
+.is-top :is(.ow-prev,.ow-next) svg{rotate:90deg}.is-top .ow-next{background:#FFFDF8;color:var(--burg);box-shadow:0 0 0 1px #D8C79F}
+.ow-chips{list-style:none;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutter) * -1) 4px;padding:3px var(--gutter)}.ow-chips::-webkit-scrollbar{display:none}.ow-chips[hidden]{display:none}
+.ow-chips li{flex:none}.ow-chips a{display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;background:#FFFDF8;box-shadow:inset 0 0 0 1px #D8C79F;color:var(--char);font:600 .86rem/1 var(--sans);text-decoration:none;white-space:nowrap}
+.ow-chips a[aria-current]{background:var(--burg);color:#fff;box-shadow:none}.ow-chips a:focus-visible{outline:2px solid var(--burg);outline-offset:2px}
 .ow-show{width:100%;min-width:0}
 .ow-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .ow-title{margin:0;font:400 clamp(1.45rem,6vw,2.2rem)/1.1 var(--serif);color:var(--burg);text-wrap:balance}
@@ -2729,5 +2733,5 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 @keyframes ow-open{from{opacity:0;transform:rotate(calc(var(--a) * -.12 - 14deg)) scale(.82)}}
 .ow-cards.is-in li{animation:ow-card .45s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 45ms) backwards}
 @keyframes ow-card{from{opacity:0;transform:translateX(26px)}}
-@media (min-width:1000px){.ow{grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:clamp(36px,5vw,76px);align-items:center}.ow-wheel{width:100%;margin:0}
+@media (min-width:1000px){.ow-chips{margin:0 0 8px;padding:3px 2px;-webkit-mask:linear-gradient(90deg,#000 92%,transparent);mask:linear-gradient(90deg,#000 92%,transparent)}.ow{grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:clamp(36px,5vw,76px);align-items:center}.ow-wheel{width:100%;margin:0}
   .ow-cards{margin:0;padding:6px 2px 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;overflow:visible}.ow-cards li{width:auto}.ow-cards li:nth-child(n+7){display:none}.ow-cards img{aspect-ratio:1/1;object-position:50% 20%}}
