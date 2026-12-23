@@ -15,7 +15,7 @@
 | Earlier versions | `/api/manage/history` in `src/worker.ts`, table `draft_snapshots` (newest 20) |
 
 - Functional sections (RSVP, map, countdown, functions, gallery…) are the same section renderers used by every ready-made design.
-- `studio-wedding-001` (₹999) and `studio-celebration-001` (₹499) are the two products behind it. Any id starting `studio-` is left out of the catalogue, sitemap and design pages.
+- `studio-wedding-001` (₹999) and `studio-celebration-001` (₹499) are the two products behind it. Exactly these two ids are left out of the catalogue, sitemap and design pages.
 - Payment, publishing, ownership and guest access are the existing ones: a guest link opens only when the server has verified payment.
 - **Add artwork:** add it to `scripts/art/studio_art.py`, run it, and it appears in the library with its category and search words. Original or licensed artwork only. No National Flag, Ashoka chakra, State Emblem or Red Cross.
 - **Tests:** `tests/studio.test.mjs`, and the Studio cases in `tests/server.test.mjs`.

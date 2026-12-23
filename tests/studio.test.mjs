@@ -33,3 +33,7 @@ test('the server keeps the Studio document through validation, for both prices',
     assert.ok(v.studio.doc.secs.some(s => s.k === 'rsvp')); assert.equal(v.rsvp.show, true); assert.ok(Object.keys(KINDS).length >= 18);
   }
 });
+test('only the two Studio products are kept out of the catalogue, never a real design such as studio-opening-001', async () => {
+  const src = (await import('node:fs')).readFileSync('src/catalogue.ts', 'utf8'); assert.match(src, /id=not\.in\.\(studio-wedding-001,studio-celebration-001\)/); assert.doesNotMatch(src, /not\.like\.studio/);
+  assert.ok(!getTemplate('studio-opening-001').studio);
+});
