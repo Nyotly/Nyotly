@@ -14,12 +14,12 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | corporate | 29 | 0 | 29 | 29 | 29 | 0 |
 | parties | 24 | 2 | 22 | 22 | 24 | 0 |
 | entertainment | 22 | 0 | 22 | 10 | 10 | 12 |
-| achievements | 16 | 3 | 13 | 3 | 3 | 10 |
-| community | 15 | 0 | 15 | 1 | 0 | 14 |
-| seasonal | 19 | 3 | 16 | 6 | 3 | 10 |
-| religions-international | 17 | 0 | 17 | 9 | 0 | 8 |
-| personal | 13 | 0 | 13 | 5 | 0 | 8 |
-| **Total** | 338 | 44 | 294 | 232 | 252 | 62 |
+| achievements | 16 | 3 | 13 | 3 | 6 | 10 |
+| community | 15 | 0 | 15 | 2 | 2 | 13 |
+| seasonal | 19 | 3 | 16 | 6 | 9 | 10 |
+| religions-international | 17 | 0 | 17 | 9 | 9 | 8 |
+| personal | 13 | 0 | 13 | 5 | 5 | 8 |
+| **Total** | 338 | 44 | 294 | 233 | 277 | 61 |
 
 ## wedding
 
@@ -333,10 +333,10 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
-| Graduation Celebration | /occasions/achievements/graduation-party | graduation-party-001 | Built, in checks |
+| Graduation Celebration | /occasions/achievements/graduation-party | graduation-party-001 | Live |
 | Degree Completion | /occasions/achievements/degree-completion | - | To do |
 | Academic Achievement | /occasions/achievements/academic-achievement-celebration | - | To do |
-| Award Ceremony | /occasions/achievements/award-ceremony | award-ceremony-001 | Built, in checks |
+| Award Ceremony | /occasions/achievements/award-ceremony | award-ceremony-001 | Live |
 | Scholarship Celebration | /occasions/achievements/scholarship-celebration | - | To do |
 | Job Promotion Celebration | /occasions/achievements/job-promotion | - | To do |
 | New Job Celebration | /occasions/achievements/new-job | - | To do |
@@ -346,7 +346,7 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Business Achievement | /occasions/achievements/business-achievement | - | To do |
 | Sports Achievement | /occasions/achievements/sports-achievement | - | To do |
 | Competition Winner Celebration | /occasions/achievements/competition-winner | - | To do |
-| Book Launch | /occasions/achievements/book-launch | book-launch-001 | Built, in checks |
+| Book Launch | /occasions/achievements/book-launch | book-launch-001 | Live |
 | Art Launch | /occasions/achievements/art-launch | - | To do |
 | Personal Milestone Celebration | /occasions/achievements/personal-milestone | birthday/achievement-celebration | Live |
 
@@ -360,10 +360,10 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | NGO Event | /occasions/community/ngo-event | - | To do |
 | Community Gathering | /occasions/community/community-gathering | - | To do |
 | Cultural Association Event | /occasions/community/cultural-association | - | To do |
-| Society Annual Function | /occasions/community/society-annual-function | society-annual-function-001 | Built, in checks |
+| Society Annual Function | /occasions/community/society-annual-function | society-annual-function-001 | Live |
 | Residential Society Meeting | /occasions/community/society-meeting | - | To do |
 | Community Festival | /occasions/community/community-festival | - | To do |
-| Blood Donation Camp | /occasions/community/blood-donation-camp | - | To do |
+| Blood Donation Camp | /occasions/community/blood-donation-camp | blood-donation-camp-001 | Live |
 | Awareness Campaign | /occasions/community/awareness-campaign | - | To do |
 | Volunteer Appreciation | /occasions/community/volunteer-appreciation | - | To do |
 | Social Welfare Event | /occasions/community/social-welfare | - | To do |
@@ -377,15 +377,15 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 | Christmas | /occasions/seasonal/christmas | enchanted-christmas-001 | Live |
 | Christmas Eve | /occasions/seasonal/christmas-eve | manor-christmas-001 | Live |
 | New Year’s Eve | /occasions/seasonal/new-years-eve | midnight-gold-nye-001 | Live |
-| New Year’s Day | /occasions/seasonal/new-years-day | new-years-day-001 | Built, in checks |
-| Valentine’s Day | /occasions/seasonal/valentines-day-celebration | valentines-day-celebration-001 | Built, in checks |
+| New Year’s Day | /occasions/seasonal/new-years-day | new-years-day-001 | Live |
+| Valentine’s Day | /occasions/seasonal/valentines-day-celebration | valentines-day-celebration-001 | Live |
 | Easter | /occasions/seasonal/easter | - | To do |
 | Thanksgiving | /occasions/seasonal/thanksgiving | - | To do |
-| Halloween | /occasions/seasonal/halloween | halloween-001 | Built, in checks |
+| Halloween | /occasions/seasonal/halloween | halloween-001 | Live |
 | St. Patrick’s Day | /occasions/seasonal/st-patricks-day | - | To do |
-| Mother’s Day | /occasions/seasonal/mothers-day | mothers-day-001 | Built, in checks |
-| Father’s Day | /occasions/seasonal/fathers-day | fathers-day-001 | Built, in checks |
-| International Women’s Day | /occasions/seasonal/international-womens-day | international-womens-day-001 | Built, in checks |
+| Mother’s Day | /occasions/seasonal/mothers-day | mothers-day-001 | Live |
+| Father’s Day | /occasions/seasonal/fathers-day | fathers-day-001 | Live |
+| International Women’s Day | /occasions/seasonal/international-womens-day | international-womens-day-001 | Live |
 | Lunar New Year | /occasions/seasonal/lunar-new-year | - | To do |
 | Mid-Autumn Festival | /occasions/seasonal/mid-autumn-festival | - | To do |
 | Hanukkah | /occasions/seasonal/hanukkah | - | To do |
@@ -398,38 +398,38 @@ Made by `python3 scripts/catalogue-status.py --md`. "Live" means published on ny
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
-| Muslim Wedding / Nikah | /occasions/religions-international/nikah | nikah-001 | Built, in checks |
-| Walima | /occasions/religions-international/walima | walima-001 | Built, in checks |
+| Muslim Wedding / Nikah | /occasions/religions-international/nikah | nikah-001 | Live |
+| Walima | /occasions/religions-international/walima | walima-001 | Live |
 | Aqiqah | /occasions/religions-international/aqiqah | - | To do |
 | Islamic Naming Ceremony | /occasions/religions-international/islamic-naming | - | To do |
-| Christian Wedding | /occasions/religions-international/christian-wedding | christian-wedding-001 | Built, in checks |
-| Church Wedding | /occasions/religions-international/church-wedding | church-wedding-001 | Built, in checks |
-| Baptism | /occasions/religions-international/baptism | baptism-001 | Built, in checks |
+| Christian Wedding | /occasions/religions-international/christian-wedding | christian-wedding-001 | Live |
+| Church Wedding | /occasions/religions-international/church-wedding | church-wedding-001 | Live |
+| Baptism | /occasions/religions-international/baptism | baptism-001 | Live |
 | Christening | /occasions/religions-international/christening | - | To do |
 | First Holy Communion | /occasions/religions-international/first-holy-communion | - | To do |
 | Confirmation | /occasions/religions-international/confirmation | - | To do |
 | Bar Mitzvah | /occasions/religions-international/bar-mitzvah | - | To do |
 | Bat Mitzvah | /occasions/religions-international/bat-mitzvah | - | To do |
 | Jewish Wedding | /occasions/religions-international/jewish-wedding | - | To do |
-| Buddhist Wedding | /occasions/religions-international/buddhist-wedding | buddhist-wedding-001 | Built, in checks |
-| Jain Wedding | /occasions/religions-international/jain-wedding | jain-wedding-001 | Built, in checks |
-| Sikh Wedding / Anand Karaj | /occasions/religions-international/anand-karaj | anand-karaj-001 | Built, in checks |
-| Interfaith Wedding | /occasions/religions-international/interfaith-wedding | interfaith-wedding-001 | Built, in checks |
+| Buddhist Wedding | /occasions/religions-international/buddhist-wedding | buddhist-wedding-001 | Live |
+| Jain Wedding | /occasions/religions-international/jain-wedding | jain-wedding-001 | Live |
+| Sikh Wedding / Anand Karaj | /occasions/religions-international/anand-karaj | anand-karaj-001 | Live |
+| Interfaith Wedding | /occasions/religions-international/interfaith-wedding | interfaith-wedding-001 | Live |
 
 ## personal
 
 | Listing | Address | Design | Status |
 |---|---|---|---|
-| Save the Date | /occasions/personal/save-the-date | save-the-date-001 | Built, in checks |
+| Save the Date | /occasions/personal/save-the-date | save-the-date-001 | Live |
 | Personal Announcement | /occasions/personal/personal-announcement | - | To do |
 | Special Dinner | /occasions/personal/special-dinner | - | To do |
 | Surprise Celebration | /occasions/personal/surprise-celebration | - | To do |
 | Reunion Announcement | /occasions/personal/reunion-announcement | - | To do |
 | Long-distance Reunion | /occasions/personal/long-distance-reunion | - | To do |
 | Friendship Celebration | /occasions/personal/friendship-celebration | - | To do |
-| Pet Birthday | /occasions/personal/pet-birthday | pet-birthday-001 | Built, in checks |
+| Pet Birthday | /occasions/personal/pet-birthday | pet-birthday-001 | Live |
 | Pet Adoption Celebration | /occasions/personal/pet-adoption | - | To do |
-| Memorial Gathering | /occasions/personal/memorial-gathering | memorial-gathering-001 | Built, in checks |
+| Memorial Gathering | /occasions/personal/memorial-gathering | memorial-gathering-001 | Live |
 | Celebration of Life | /occasions/personal/celebration-of-life | - | To do |
-| Thank-you Gathering | /occasions/personal/thank-you-gathering | thank-you-gathering-001 | Built, in checks |
-| Custom Special Occasion | /occasions/personal/custom-occasion | custom-occasion-001 | Built, in checks |
+| Thank-you Gathering | /occasions/personal/thank-you-gathering | thank-you-gathering-001 | Live |
+| Custom Special Occasion | /occasions/personal/custom-occasion | custom-occasion-001 | Live |

@@ -8,3 +8,5 @@ Make these 25 next; leave the other 61 occasions for later (a few at a time, or 
 - P5 halloween, award-ceremony, book-launch, society-annual-function, blood-donation-camp
 
 Then the final report. PDF and video invitations are to be discussed after that.
+
+Status 23 Dec 2026: all 25 are live (281 designs). Report: docs/CATALOGUE_FINAL_REPORT.md
