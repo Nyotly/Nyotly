@@ -548,11 +548,12 @@ async function save() {
 /* ───────── buying an invitation made in the Studio: a clear summary, then the same verified payment as every design ───────── */
 function studioCheckout() {
   const c = S.base.cover, back = `/studio${location.hash.replace(/&.*$/, '')}`;
+  if (isDirty() || !S.base.studio?.doc?.secs?.length) { location.replace(back); return; }   // not yet sent for publishing: the Studio checks it first
   app.replaceChildren(h('main', { class: 'ed-main sc-buy', style: 'max-width:560px;margin:0 auto;padding:7vh 20px 60px' },
     h('p', { class: 'ed-kicker', text: 'Your own design' }), h('h1', { style: 'font:400 clamp(2rem,7vw,2.8rem)/1.1 "Instrument Serif",serif;margin:.2em 0 .4em', text: namesText(c) || 'Your invitation' }),
     h('div', { class: 'ed-card' }, h('p', {}, h('b', { text: S.config.occasion === 'wedding' ? 'Wedding invitation website' : 'Invitation website' })),
       h('ul', { class: 'ed-list' }, ['Designed by you in NYOTLY Studio', `${S.base.studio.doc.secs.filter(s => !s.hide).length} sections, ready for phones and computers`, 'Your own link, guest replies, maps and music', 'Edit any time after publishing'].map(t => h('li', { text: t }))), S.price ? h('p', { class: 'ed-price' }, h('b', { text: `₹${S.price}` }), ' one-time · inclusive of applicable taxes') : null),
-    h('div', { class: 'ed-row' }, h('button', { type: 'button', class: 'ed-btn ed-publish', onclick: openPublish }, S.price ? `Buy & publish · ₹${S.price}` : 'Buy & publish'), h('a', { class: 'ed-btn ed-btn-quiet', href: back }, 'Back to the Studio')),
+    h('div', { class: 'ed-row', style: 'margin:18px 0 12px' }, h('button', { type: 'button', class: 'ed-btn ed-publish', onclick: openPublish }, S.price ? `Buy & publish · ₹${S.price}` : 'Buy & publish'), h('a', { class: 'ed-btn ed-btn-quiet', href: back }, 'Back to the Studio')),
     h('p', { class: 'ed-muted', text: 'Guests can open your invitation only after the payment is confirmed.' })));
   openPublish();
 }
