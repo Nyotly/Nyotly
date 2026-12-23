@@ -287,4 +287,24 @@
 @keyframes wp-turn2{0%,42%{transform:none}50%,100%{transform:rotateY(-110deg)}}
 @keyframes wp-read{0%,58%{color:#9A9093}60%,100%{color:#2F8FD8}}
 @keyframes wp-reply{0%,66%{opacity:0;transform:translateY(10px) scale(.8)}72%,94%{opacity:1;transform:none}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.two-c *{animation:none!important}.ws-roll{transform:none}.wp-msg,.wp-reply{opacity:1}.ws-tag{opacity:1}.wp-plane,.ws-tap,.ws-note{display:none}}
+/* video card: a strip of film runs past while the wedding film turns into the customer's scroll */
+.two-vid{grid-column:1/-1;flex-direction:row;background:linear-gradient(150deg,#14110F,#2A1D16 60%,#3B2416);color:#F8EEDC;box-shadow:0 24px 44px -30px rgba(20,12,8,.9)}
+.two-vid .two-stage{flex:0 0 42%;height:auto;min-height:180px;background:radial-gradient(80% 70% at 50% 50%,rgba(201,147,44,.22),transparent 70%)}
+.two-vid .two-k{background:#C9932C;color:#1B120C}.two-vid .two-t{color:#FFF6E6}.two-vid .two-p{color:rgba(248,238,220,.82)}.two-vid .two-pr{color:#F2CF8E}
+.two-vid .two-go{background:linear-gradient(180deg,#F3D49A,#D6A65A);color:#3B0914}
+.wv{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:8px}
+.wv-reel{width:16px;align-self:stretch;background:radial-gradient(circle,rgba(255,236,200,.55) 0 3px,transparent 3.5px) 50% 0/16px 18px repeat-y,#0B0806;animation:wv-run 1.6s linear infinite}
+.wv-reel2{animation-direction:reverse}
+.wv-frame{position:relative;width:min(62%,150px);aspect-ratio:9/14;border-radius:12px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.55),0 0 0 2px rgba(201,147,44,.55)}
+.wv-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wv-film{animation:wv-drift 9s ease-in-out infinite}
+.wv-scroll{opacity:0;animation:wv-reveal 9s ease-in-out infinite}
+.wv-bar{position:absolute;left:8px;right:8px;bottom:8px;height:3px;border-radius:3px;background:rgba(255,255,255,.3)}.wv-bar i{display:block;height:100%;width:0;border-radius:3px;background:#F3D49A;animation:wv-prog 9s linear infinite}
+.wv-hd{position:absolute;top:7px;right:7px;padding:2px 6px;border-radius:5px;font:800 .55rem/1.2 var(--sans,Manrope,sans-serif);letter-spacing:.08em;background:rgba(20,12,8,.7);color:#F3D49A}
+@keyframes wv-run{to{background-position:50% 18px,0 0}}
+@keyframes wv-drift{0%{transform:scale(1.12) translateY(4%)}55%{transform:scale(1) translateY(-3%)}100%{transform:scale(1) translateY(-3%)}}
+@keyframes wv-reveal{0%,48%{opacity:0;clip-path:inset(0 0 100% 0)}62%{opacity:1;clip-path:inset(0 0 0 0)}92%{opacity:1;clip-path:inset(0)}100%{opacity:0;clip-path:inset(0)}}
+@keyframes wv-prog{to{width:100%}}
+@media (min-width:820px){.two{grid-template-columns:1fr 1fr 1fr}.two-vid{grid-column:auto;flex-direction:column}.two-vid .two-stage{flex:none;height:250px}.wv-frame{width:150px}}
+@media (max-width:420px){.two-vid .two-stage{flex-basis:40%;min-height:190px}.two-vid .two-txt{padding:14px 12px 16px}}
+@media (prefers-reduced-motion:reduce){.two-c *{animation:none!important}.wv-scroll{opacity:1;clip-path:none}.ws-roll{transform:none}.wp-msg,.wp-reply{opacity:1}.ws-tag{opacity:1}.wp-plane,.ws-tap,.ws-note{display:none}}

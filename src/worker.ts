@@ -1035,7 +1035,8 @@ export default {
       }
       // /create/<occasion> is the same Studio page (the script reads the path); kept out of search, /create itself is indexable
       if (parts[0] === 'create' && parts.length === 2 && /^[a-z-]{2,30}$/.test(parts[1])) return withHeaders(await withPartials(env, req, ctx, await servePage(env, req, 'create')), { 'X-Robots-Tag': 'noindex, follow' });
-      if (['build', 'manage', 'studio', 'hub', 'my-invites', 'video-invitation'].includes(parts[0] || '') && parts.length === 1) return withHeaders(await withPartials(env, req, ctx, await env.ASSETS.fetch(req)), { 'X-Robots-Tag': 'noindex, nofollow', ...(['build', 'manage', 'video-invitation'].includes(parts[0]!) ? PAYABLE : {}) });
+      if (['build', 'manage', 'studio', 'hub', 'my-invites'].includes(parts[0] || '') && parts.length === 1) return withHeaders(await withPartials(env, req, ctx, await env.ASSETS.fetch(req)), { 'X-Robots-Tag': 'noindex, nofollow', ...(['build', 'manage'].includes(parts[0]!) ? PAYABLE : {}) });
+      if (parts[0] === 'video-invitation' && parts.length === 1) return withHeaders(await withPartials(env, req, ctx, await env.ASSETS.fetch(req)), PAYABLE);
       if (parts[0] === 'partials') return err(404, 'Not found');
       // template addresses that are not pages of their own
       if (parts.length === 1 && ({ design: 1, journal: 1, guide: 1 } as Record<string, number>)[parts[0]]) return Response.redirect(new URL(({ design: '/invitations', journal: '/blog', guide: '/guides' } as Record<string, string>)[parts[0]], req.url).toString(), 301);
