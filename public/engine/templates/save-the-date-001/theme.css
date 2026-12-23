@@ -1,0 +1,35 @@
+@import url(/engine/kit.css);
+/* Hill Station Stamp: four flat inks (brick, teal, apricot, cream) like an old railway poster. Josefin Sans, drawn from the 1920s. */
+[data-theme="save-the-date-001"]{--bg:#FBEFD6;--card:#FFF9EC;--ink:#12383B;--soft:#3F5F60;--main:#A93E23;--main-d:#0F4347;--accent:#F0B67A;--title:#0F4347;--name:#0F4347;--line:rgba(15,67,71,.22);--r:4px;--tw:700;--track:.02em;--art-h:52svh;--art-pos:50% 40%;--name-size:clamp(1.7rem,8vw,2.4rem);--name-size-wide:clamp(2.2rem,3vw,3rem);
+  --display:"Josefin Sans","Century Gothic",sans-serif;--body:"Karla",system-ui,sans-serif;--divider:url(/engine/templates/save-the-date-001/assets/divider.svg);--dw:240px;--dh:42px}
+[data-theme="save-the-date-001"] :is(.sec-title,.closing-title){text-transform:uppercase;letter-spacing:.04em}
+/* the date is the hero: a stamped block, with the names under it */
+[data-theme="save-the-date-001"] .cover-content{display:flex;flex-direction:column;align-items:center}
+[data-theme="save-the-date-001"] .inv .sec-cover .cover-inner{border-top:12px solid #A93E23}
+[data-theme="save-the-date-001"] .cover-heading{order:-3;font-size:1rem;letter-spacing:.24em}
+[data-theme="save-the-date-001"] .cover-sub{order:-2;margin:6px 0 4px;font-family:var(--display);font-weight:700;font-size:clamp(3.9rem,20vw,5.6rem);line-height:.95;letter-spacing:-.03em;color:#A93E23;padding-top:.14em}
+[data-theme="save-the-date-001"] .cover-names{order:-1;text-transform:uppercase;letter-spacing:.06em;border-block:3px solid #0F4347;padding:.42em .5em .24em;line-height:1.12}
+[data-theme="save-the-date-001"] .cover-names .amp{font-size:.8em}
+[data-theme="save-the-date-001"] .cover-date{font-size:1.15rem}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="save-the-date-001"] .cover-sub{font-size:clamp(6rem,11.5vw,11rem)}[data-theme="save-the-date-001"] .inv .sec-cover .cover-inner{border-top:0}}
+[data-theme="save-the-date-001"] .sec-countdown{max-width:none;background:#1F6A6B;color:#fff;--title:#FBEFD6;--divider:none;--dh:0px;border-block:10px solid #F0B67A}
+[data-theme="save-the-date-001"] .cd-grid{border-radius:0!important;border:3px solid #FBEFD6}
+[data-theme="save-the-date-001"] .cd-cell b{padding-top:.12em}
+[data-theme="save-the-date-001"] .info-item{--note:#FFF9EC;border-top:8px solid #1F6A6B;padding-top:20px}[data-theme="save-the-date-001"] .info-item:nth-child(even){border-top-color:#A93E23}
+[data-theme="save-the-date-001"] .info-item:last-child:nth-child(odd){grid-column:1/-1}
+[data-theme="save-the-date-001"] .rsvp-seal{background:#FFF9EC;color:#A93E23;box-shadow:inset 0 0 0 3px #A93E23,inset 0 0 0 7px #FFF9EC,inset 0 0 0 8.5px #A93E23;transform:rotate(-8deg)}
+[data-theme="save-the-date-001"] .sec-closing{max-width:none;background:#0F4347;--title:#FBEFD6;--soft:#D8E6DA;--main:#F0B67A;--on:#0F4347;--ink:#FBEFD6;color:#FBEFD6;--divider:none;--dh:0px}
+/* opening */
+body[data-theme="save-the-date-001"] .env.sc{--sc-bg:#0A3033;--sc-ink:#FBEFD6;--sc-accent:#F0B67A;--sc-name:#FBEFD6;--sc-say:8.6%;--sc-size:10.5cqw;--sc-weight:700;--sc-pill:rgba(126,42,26,.95)}
+[data-theme="save-the-date-001"] .sc-name{text-transform:uppercase;letter-spacing:.03em}
+.sc:not(.s-begun) .sdstamp{animation:sdHover 4.6s ease-in-out infinite}@keyframes sdHover{50%{transform:translateY(-8px)}}
+.sc.s-go .sdstamp{transform:translateY(-46px) scale(1.04);transition:transform .24s ease-out}
+.sc.s-press .sdstamp{transform:translateY(20px) scale(.95);transition:transform .2s cubic-bezier(.6,0,1,.6)}
+.sc.s-ink .sdstamp{transform:translate(330px,-330px) rotate(28deg);transition:transform .95s .1s cubic-bezier(.5,0,.6,1)}
+.sc .sdmark{opacity:0}.sc.s-ink .sdmark{opacity:1;transition:opacity .3s .14s}
+body[data-theme="save-the-date-001"] .env.sc.s-ink .sc-say{opacity:1;transform:none;transition:opacity .3s .14s}
+[data-theme="save-the-date-001"] .env.sc :is(.sc-sk,.sc-name){opacity:0;transform:translateY(4cqw)}[data-theme="save-the-date-001"] .env.sc.s-name :is(.sc-sk,.sc-name){opacity:1;transform:none;transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+[data-theme="save-the-date-001"] .env.sc .sc-line{position:absolute;top:66.6cqw;left:50%;width:39cqw;translate:-50% -50%;rotate:-8deg;font-family:var(--display);font-weight:700;font-size:9.6cqw;line-height:.95;padding-top:.16em;letter-spacing:-.02em;color:#A93E23}
+.sc .sdtrain{transform:translateX(-46px)}.sc.s-go .sdtrain{transform:translateX(16px);transition:transform 5.5s cubic-bezier(.2,.3,.4,1)}
+.sdSnow i{left:calc(var(--r)*100%);top:-3%;width:calc(1cqw + var(--q)*1.2cqw);aspect-ratio:1;border-radius:50%;background:#FBEFD6}
+.sc.s-name .sdSnow i{animation:sdFall calc(4s + var(--q)*2.4s) calc(var(--r)*1.2s) linear both}@keyframes sdFall{0%{opacity:0;transform:none}10%{opacity:.95}100%{opacity:.8;transform:translate(calc((var(--q) - .5)*30cqw),108cqh)}}

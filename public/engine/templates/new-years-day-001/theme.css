@@ -1,0 +1,24 @@
+@import url(/engine/kit.css);
+/* First Page: white paper, coral dawn and frost blue; Red Hat Display like the numerals of a tear-off calendar. */
+[data-theme="new-years-day-001"]{--bg:#FFFFFF;--card:#FFFFFF;--ink:#1F3A57;--soft:#48607A;--main:#C23A27;--main-d:#8E2416;--accent:#F2553F;--title:#1F3A57;--line:#C9DCE4;--r:8px;--tw:800;--track:-.02em;--cover-at:11.5svh;--name-size:clamp(2.5rem,11.4vw,4rem);
+  --display:"Red Hat Display",system-ui,sans-serif;--body:"Red Hat Text",system-ui,sans-serif;--divider:url(/engine/templates/new-years-day-001/assets/divider.svg);--dw:220px;--dh:38px}
+[data-theme="new-years-day-001"] .invite-card{border-top:16px solid #F2553F;border-radius:8px 8px 3px 3px;box-shadow:0 3px 0 -1px #fff,0 4px 0 -1px #C9DCE4,0 8px 0 -3px #fff,0 9px 0 -3px #C9DCE4,0 26px 36px -26px #1F3A57,inset 0 0 0 1px #C9DCE4}
+/* countdown: four little tear-off pages on a frosty morning */
+[data-theme="new-years-day-001"] .sec-countdown{max-width:none;background:linear-gradient(#DDF1F4,#F1FAFB)}
+[data-theme="new-years-day-001"] .inv .cd-cell{background:#fff;color:#1F3A57;border-top:11px solid #F2553F;border-radius:6px 6px 2px 2px;box-shadow:0 2px 0 #fff,0 3px 0 #B5D3DB,0 6px 0 -1px #fff,0 7px 0 -1px #B5D3DB,0 18px 20px -14px #1F3A5788}
+[data-theme="new-years-day-001"] .inv .evs-list{border-top-color:#F2553F}
+[data-theme="new-years-day-001"] .info-item{background:#FFF1EA;box-shadow:none}
+[data-theme="new-years-day-001"] .sec-rsvp{max-width:none;background:linear-gradient(#FFFFFF,#FFD9C8 70%,#FFE9DE)}
+[data-theme="new-years-day-001"] .rsvp-seal{background:linear-gradient(#E2513D,#B93321);box-shadow:0 0 0 12px #f2553f2e,0 0 0 26px #f2553f1c;margin-block:34px}
+/* opening */
+body[data-theme="new-years-day-001"] .env.sc{--sc-bg:#DDEBF2;--sc-ink:#1F3A57;--sc-accent:#F2553F;--sc-name:#1F3A57;--sc-say:5.5%;--sc-size:10.5cqw;--sc-weight:800;--sc-pill:rgba(31,42,82,.94);--sc-pill-ink:#fff}
+.sc .old{transform-origin:0 0;transform:translate(calc(var(--p)*6px),calc(var(--p)*64px)) rotate(calc(var(--p)*7deg))}
+.sc.s-torn .old{transform:translate(60px,900px) rotate(34deg);transition:transform 1.15s cubic-bezier(.5,.02,.8,.6)}
+.sc .stub{opacity:0}.sc.s-torn .stub{opacity:1}
+.sc .morn,.sc .ray{opacity:0}.sc .sol{transform:translateY(74px)}
+.sc .flock{opacity:0;transform:translate(-30px,40px) scale(.6)}
+.sc .steam{animation:nySteam 5s ease-in-out infinite}@keyframes nySteam{50%{transform:translateY(-5px);opacity:.45}}
+.sc.s-dawn .sol{transform:none;transition:transform 1.8s cubic-bezier(.2,.8,.3,1)}
+.sc.s-dawn .morn{opacity:1;transition:opacity 1.8s ease}
+.sc.s-dawn .ray{opacity:1;transition:opacity 1.4s .7s ease}
+.sc.s-fly .flock{opacity:1;transform:none;transition:opacity .6s ease,transform 2s cubic-bezier(.2,.8,.3,1)}

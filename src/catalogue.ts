@@ -3,7 +3,7 @@ import { GUIDES } from './guides';
 // Occasion catalogue: read from Supabase (server key), assembled once and cached at the edge.
 import type { Env } from './worker';
 import { liveDesigns, OCCASION_CONTENT, SITE } from './seo';
-import { indexableUrls } from './occasion-pages';
+import { designsIn, indexableUrls } from './occasion-pages';
 
 export interface Cat { slug: string; name: string; description: string | null; icon: string | null; image: string | null; parent: string | null; sort: number; featured: boolean; text?: boolean }
 export interface Occ { slug: string; name: string; description: string | null; kind: string; primary: string | null; categories: string[]; aliases: string[]; traditions: string[]; supportsAge: boolean; sort: number; season?: string[]; text?: boolean }
@@ -157,7 +157,7 @@ export function sitemapXml(c: Catalogue): string {
   const urls = ['', 'invitations', 'create', 'occasions', 'finder', 'pricing', 'features', 'about', 'help', 'contact', 'terms', 'privacy', 'refund-policy', 'delivery-policy'].map(u => `${SITE}/${u}`.replace(/\/$/, '/'));
   urls.push(`${SITE}/guides`, ...GUIDES.map(g => `${SITE}/guides/${g.slug}`));
   for (const d of ds) urls.push(d.url);
-  for (const k of new Set(ds.map(d => d.category))) if ((OCCASION_CONTENT[k] || c.categories.some(x => x.slug === k && x.text)) && k !== 'christmas' && k !== 'new-years-eve') urls.push(`${SITE}/occasions/${k}`);
+  for (const k of new Set([...ds.map(d => d.category), ...c.categories.filter(x => !x.parent && designsIn(c, ds, x.slug).length).map(x => x.slug)])) if ((OCCASION_CONTENT[k] || c.categories.some(x => x.slug === k && x.text)) && k !== 'christmas' && k !== 'new-years-eve') urls.push(`${SITE}/occasions/${k}`);
   for (const k of ['christmas', 'new-years-eve']) if (ds.some(d => d.category === k)) urls.push(`${SITE}/${k}`);   // seasonal collection pages
   urls.push(...indexableUrls(c, ds));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(urls)].map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;

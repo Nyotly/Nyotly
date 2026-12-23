@@ -1,0 +1,35 @@
+@import url(/engine/kit.css);
+/* Marble & Rose: white marble, emerald and rose stone inlay. Bellefair, a fine engraved roman; Amiri for the Bismillah. */
+[data-theme="nikah-001"]{--bg:#FBF8F5;--card:#FFFFFF;--ink:#12392F;--soft:#45605A;--main:#1B5E49;--main-d:#0F4536;--accent:#C9536E;--title:#0F4536;--name:#0F4536;--r:4px;--line:rgba(27,94,73,.2);--cover-at:13svh;--name-size:clamp(3rem,14vw,4.8rem);
+  --display:"Bellefair",Georgia,serif;--body:"Hanken Grotesk",system-ui,sans-serif;--divider:url(/engine/templates/nikah-001/assets/divider.svg);--dw:230px;--dh:38px;
+  --inlay:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='22'%3E%3Cpath d='M0 11Q15 0 30 11T60 11' fill='none' stroke='%231F6B52' stroke-width='1.3'/%3E%3Cg fill='%23338463'%3E%3Cellipse cx='15' cy='11' rx='6' ry='2' transform='rotate(35 15 11)'/%3E%3Cellipse cx='45' cy='11' rx='6' ry='2' transform='rotate(-35 45 11)'/%3E%3C/g%3E%3Cg fill='%23C9536E'%3E%3Ccircle cx='30' cy='6.6' r='2.6'/%3E%3Ccircle cx='34.2' cy='9.6' r='2.6'/%3E%3Ccircle cx='32.6' cy='14.5' r='2.6'/%3E%3Ccircle cx='27.4' cy='14.5' r='2.6'/%3E%3Ccircle cx='25.8' cy='9.6' r='2.6'/%3E%3C/g%3E%3Ccircle cx='30' cy='11' r='1.7' fill='%23F3D9A0'/%3E%3Ccircle cx='0' cy='11' r='2.2' fill='%23C9536E'/%3E%3Ccircle cx='60' cy='11' r='2.2' fill='%23C9536E'/%3E%3C/svg%3E")}
+[data-theme="nikah-001"] [lang="ar"]{font-family:"Amiri",serif;font-size:1.72rem;line-height:1.7;letter-spacing:0}
+[data-theme="nikah-001"] .cover-names .amp,[data-theme="nikah-001"] .invite-names .amp{color:#B23E5B}
+[data-theme="nikah-001"] .cover-date{position:relative;padding-top:12px;margin-top:10px}[data-theme="nikah-001"] .cover-date::before{content:"";position:absolute;top:0;left:50%;width:44px;border-top:1.5px solid #B08A3E;transform:translateX(-50%)}
+/* a carved marble panel: hairline of gold, band of inlay */
+[data-theme="nikah-001"] .invite-card{position:relative;max-width:480px;padding:62px clamp(20px,6vw,38px) 58px;border-radius:0;background:var(--inlay) 50% 14px/60px 22px repeat-x content-box,#fff;background:#fff;box-shadow:inset 0 0 0 1px #B08A3E,inset 0 0 0 5px #fff,inset 0 0 0 7px #1F6B52,0 30px 50px -36px rgba(15,69,54,.55)}
+[data-theme="nikah-001"] .invite-card::before,[data-theme="nikah-001"] .invite-card::after{content:"";position:absolute;left:18px;right:18px;height:22px;background:var(--inlay) 50% 0/60px 22px repeat-x}[data-theme="nikah-001"] .invite-card::before{top:20px}[data-theme="nikah-001"] .invite-card::after{bottom:20px}
+[data-theme="nikah-001"] .evs{border-radius:150px 150px 4px 4px;box-shadow:inset 0 0 0 1px rgba(176,138,62,.75),inset 0 0 0 6px #fff,inset 0 0 0 7px rgba(27,94,73,.28)}
+[data-theme="nikah-001"] .evs-body{padding:50px 26px 22px}[data-theme="nikah-001"] .evs-dress{background:#FBE9E6}
+[data-theme="nikah-001"] .sec-events{max-width:none;background:linear-gradient(#FBF8F5,#F8E4DF 12% 88%,#FBF8F5)}
+[data-theme="nikah-001"] .sec-countdown{max-width:none;margin-block:30px;padding-block:74px 70px;background:var(--inlay) 50% 12px/60px 22px repeat-x,var(--inlay) 50% calc(100% - 12px)/60px 22px repeat-x,#0F4536;--title:#fff;--ink:#fff;--soft:#DDEBE4;--main:#F5D9DC;--line:rgba(255,255,255,.3)}
+[data-theme="nikah-001"] .inv .sec-countdown::before{display:none}
+[data-theme="nikah-001"] .info-ico{background:#FBE3E1;color:#8F2C48}
+[data-theme="nikah-001"] .fam-col{border-radius:4px;border-top:3px solid #C9536E}
+[data-theme="nikah-001"] .rsvp-seal{background:radial-gradient(circle at 38% 30%,#DE7C92,#B23E5B 60%,#8F2C48);background-color:#A83753;box-shadow:0 0 0 5px var(--bg),0 0 0 6px #B08A3E,0 14px 24px -10px rgba(143,44,72,.6)}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="nikah-001"] .inv:not(.inv-story) .cover-inner{margin:0 auto;width:min(100%,620px);padding:9svh 20px 34svh}body[data-theme="nikah-001"] .inv:not(.inv-story) .cover-names{font-size:min(7.6svh,4.4rem)}body[data-theme="nikah-001"] .inv:not(.inv-story) .cover-names{line-height:1}}
+/* opening */
+body[data-theme="nikah-001"] .env.sc{--sc-bg:#D9CFC8;--sc-ink:#12392F;--sc-accent:#C9536E;--sc-name:#0F4536;--sc-hi:#0F4536;--sc-say:9.4%;--sc-size:11.6cqw;--sc-pill:rgba(15,69,54,.93);--sc-pill-ink:#fff}
+body[data-theme="nikah-001"] .sc-hi{font-family:"Amiri",serif;font-size:1.4rem;line-height:1.45;padding-bottom:.26em}
+.sc .st{transform-origin:50% 0}.sc:not(.s-go) .st{animation:nkSway 7s calc(var(--j)*-.5s) ease-in-out infinite}@keyframes nkSway{50%{transform:rotate(.55deg)}}
+.sc.s-part .st{transform:translateX(var(--dx)) rotate(var(--rr));transition:transform 1.9s calc(var(--j)*45ms) cubic-bezier(.55,.02,.2,1)}
+.sc .sunG{opacity:.35}.sc.s-part .sunG{opacity:1;transition:opacity 2s ease}
+.sc .gard{transform:scale(1.05);transform-origin:50% 100%}.sc.s-part .gard{transform:none;transition:transform 2.6s ease-out}
+.sc .ink{opacity:0}.sc.s-sign .ink{opacity:1;transition:opacity .16s calc(var(--i)*110ms) linear}
+.sc .pna{transform:translate(8px,-34px)}.sc .pnb{transform:translate(8px,-34px)}
+.sc.s-sign .pen{transform:translateX(48px);animation:nkWrite 1.15s cubic-bezier(.4,.1,.6,1) both}
+@keyframes nkWrite{0%{transform:translate(0,-6px)}12%{transform:translate(4px,0)}24%{transform:translate(10px,-7px)}36%{transform:translate(16px,0)}50%{transform:translate(23px,-6px)}64%{transform:translate(31px,0)}80%{transform:translate(40px,-4px)}100%{transform:translateX(48px)}}
+.sc .bl{transform:scale(0) rotate(-60deg)}.sc.s-bloom .bl{transform:none;transition:transform .8s calc(var(--i)*70ms) cubic-bezier(.3,1.4,.5,1)}
+.nkPetal i{left:calc(12% + var(--r)*76%);top:24%;width:2.7cqw;height:2.1cqw;border-radius:80% 20% 80% 20%;background:#E88FA0}.nkPetal i:nth-child(3n){background:#FBE3E1}.nkPetal i:nth-child(4n){background:#C9536E}
+.sc.s-part .nkPetal i{animation:nkFall calc(2.8s + var(--r)*2s) calc(.3s + var(--q)*1.6s) ease-in both}
+@keyframes nkFall{0%{opacity:0;transform:none}15%{opacity:1}85%{opacity:.9}100%{opacity:0;transform:translate(calc((var(--q) - .5)*30cqw),58cqh) rotate(calc(200deg + var(--r)*400deg))}}

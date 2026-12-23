@@ -4,7 +4,7 @@
 import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
 import { OPENINGS } from '../public/engine/openings/list.js';
-import { categoryHub, occasionPage, designsOf } from './occasion-pages';
+import { categoryHub, occasionPage, designsIn, designsOf } from './occasion-pages';
 import { getCatalogue, pageText, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
 import { collect, serverEvent, prune } from './analytics';
 import { expireInvitations } from './expiry';
@@ -872,7 +872,7 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
   // Landing content only where there is something real to show: a top category with live designs.
   const ds = liveDesigns(cat);
   const top = route.kind === 'category' && !(route as any).cat.parent ? (route as any).cat.slug as string : null;
-  const mine = top ? ds.filter(d => d.category === top) : [];
+  const mine = !top ? [] : OCCASION_CONTENT[top] ? ds.filter(d => d.category === top) : designsIn(cat, ds, top);
   const content = top && mine.length ? OCCASION_CONTENT[top] : null;
   // every other category, and every occasion with a live design: words from the database, page made on the server
   const text = content || route.kind === 'missing' || route.kind === 'index' || route.kind === 'tradition' ? null
@@ -882,7 +882,7 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
   const indexable = route.kind === 'index' || !!content || !!made;
   let rw = new HTMLRewriter();
   if (route.kind === 'index') {   // the hub must link to every occasion page without JavaScript
-    const cards = cat.categories.filter(c => !c.parent && ds.some(d => d.category === c.slug)).sort((a, b) => a.sort - b.sort).map(c => { const l = ds.filter(d => d.category === c.slug);
+    const cards = cat.categories.filter(c => !c.parent && designsIn(cat, ds, c.slug).length).sort((a, b) => a.sort - b.sort).map(c => { const l = OCCASION_CONTENT[c.slug] ? ds.filter(d => d.category === c.slug) : designsIn(cat, ds, c.slug);
       return `<li><a href="${FEST[c.slug] || `/occasions/${esc(c.slug)}`}"><b>${esc(OCCASION_CONTENT[c.slug]?.h1 || `${c.name} Invitations`)}</b></a><span>${l.length} designs from ₹${Math.min(...l.map(d => d.price))}: ${esc(l.slice(0, 4).map(d => d.name).join(', '))}</span></li>`; }).join('');
     rw = rw.on('section#occ-app', { element(e) { e.setInnerContent(`<ul class="occ-hub">${cards}</ul>`, { html: true });
       e.after(`<section class="wrap occ-seo prose"><h2>One link for any celebration</h2><p>NYOTLY makes interactive digital invitations: small websites that open like a real card, show the date, programme and venue, and collect RSVPs. Choose the occasion, preview a design free, add your names and share one link on WhatsApp. Weddings are ₹999 per invitation; every other occasion is ₹499.</p></section>`, { html: true }); } })

@@ -1,0 +1,33 @@
+@import url(/engine/kit.css);
+/* Rose Window: limestone, ruby carpet, cobalt and amber glass. Goudy Bookletter 1911, the roman of printed orders of service. */
+[data-theme="church-wedding-001"]{--bg:#F6F3EF;--card:#FFFFFF;--ink:#2B2238;--soft:#5A5164;--main:#8E1733;--main-d:#5F0E22;--accent:#C98A1E;--title:#2B2238;--name:#7A1029;--r:3px;--line:rgba(43,34,56,.2);--name-size:clamp(2.5rem,11.4vw,3.9rem);
+  --display:"Goudy Bookletter 1911",Georgia,serif;--body:"Source Sans 3",system-ui,sans-serif;--divider:url(/engine/templates/church-wedding-001/assets/divider.svg);--dw:240px;--dh:40px;
+  --glass:linear-gradient(90deg,#8E1733 0 10%,#2B2238 10% 10.6%,#2A55B0 10.6% 22%,#2B2238 22% 22.6%,#EFA92B 22.6% 29%,#2B2238 29% 29.6%,#2B8A6C 29.6% 41%,#2B2238 41% 41.6%,#B3203F 41.6% 52%,#2B2238 52% 52.6%,#6E9BF0 52.6% 61%,#2B2238 61% 61.6%,#7A4AA0 61.6% 72%,#2B2238 72% 72.6%,#EFA92B 72.6% 80%,#2B2238 80% 80.6%,#2A55B0 80.6% 91%,#2B2238 91% 91.6%,#B3203F 91.6%)}
+[data-theme="church-wedding-001"] .cover-names .amp,[data-theme="church-wedding-001"] .invite-names .amp{color:#2A55B0}
+[data-theme="church-wedding-001"] .inv[data-lcover=frame] .cover-inner{padding:19svh clamp(48px,14vw,90px) 18svh}.inv[data-lcover=frame] .cover-content{gap:7px}
+[data-theme="church-wedding-001"] .cal-links :is(a,button){letter-spacing:.02em;text-transform:none;font-size:.86rem}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="church-wedding-001"] .inv[data-lcover=frame]:not(.inv-story) .cover-inner{max-width:min(56svh,520px);padding:20svh 0 17svh}body[data-theme="church-wedding-001"] .inv:not(.inv-story) .cover-names{font-size:min(8.4svh,4.6rem)}}
+/* the invitation under its own pointed arch */
+[data-theme="church-wedding-001"] .invite-card{max-width:470px;padding:150px clamp(24px,8vw,48px) 44px;border-radius:0;background:none;box-shadow:none;position:relative;isolation:isolate}
+[data-theme="church-wedding-001"] .invite-card::before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 230' preserveAspectRatio='none'%3E%3Cpath d='M2 230C4 130 96 38 200 4C304 38 396 130 398 230Z' fill='%23fff'/%3E%3Cpath d='M2 230C4 130 96 38 200 4C304 38 396 130 398 230' fill='none' stroke='%23A89F98' stroke-width='2'/%3E%3Cpath d='M14 230C16 138 104 50 200 18C296 50 384 138 386 230' fill='none' stroke='%23D8CFC6' stroke-width='3'/%3E%3C/svg%3E") 50% 0/100% 200px no-repeat,linear-gradient(90deg,#A89F98 0 2px,#fff 2px 11px,#D8CFC6 11px 14px,#fff 14px calc(100% - 14px),#D8CFC6 calc(100% - 14px) calc(100% - 11px),#fff calc(100% - 11px) calc(100% - 2px),#A89F98 calc(100% - 2px)) 0 199px/100% calc(100% - 199px) no-repeat;filter:drop-shadow(0 18px 20px rgba(43,34,56,.14))}
+[data-theme="church-wedding-001"] .invite-blessing{font:400 1.3rem/1.45 var(--display);max-width:20ch;color:#2A4C9C}
+[data-theme="church-wedding-001"] .sec-countdown{max-width:none;background:var(--glass) 0 0/100% 12px no-repeat,var(--glass) 0 100%/100% 12px no-repeat,#2B2238;--title:#fff;--ink:#fff;--soft:#E2DCEB;--main:#FFD27A}
+[data-theme="church-wedding-001"] .inv .sec-countdown::before{display:none}[data-theme="church-wedding-001"] .sec-countdown{padding-block:72px 66px}
+[data-theme="church-wedding-001"] .inv[data-lcards=list] .evs-list{border-top:3px double #2B2238;border-bottom:3px double #2B2238}[data-theme="church-wedding-001"] .inv[data-lcards=list] .evs:last-child{border-bottom:0}
+[data-theme="church-wedding-001"] .evs-dress{background:#EBE4F0}
+[data-theme="church-wedding-001"] .info-ico{background:#2A4C9C}[data-theme="church-wedding-001"] .info-item:nth-child(2) .info-ico{background:#8E1733}[data-theme="church-wedding-001"] .info-item:nth-child(3) .info-ico{background:#1F6B53}[data-theme="church-wedding-001"] .info-item:nth-child(4) .info-ico{background:#69408C}
+[data-theme="church-wedding-001"] .fam-col{border-top:5px solid #2A55B0}[data-theme="church-wedding-001"] .fam-col+.fam-col{border-top-color:#B3203F}
+[data-theme="church-wedding-001"] .cd-cell b{font-family:var(--body);font-weight:400;letter-spacing:-.02em}
+/* the reply button is a small rose window */
+[data-theme="church-wedding-001"] .rsvp-seal{width:140px;height:140px;background:radial-gradient(circle,#7A1029 0 46%,#F1ECE4 47% 50%,#0000 51%),repeating-conic-gradient(#F1ECE4 0 2deg,#0000 2deg 30deg),conic-gradient(#B3203F 30deg,#2A55B0 0 60deg,#EFA92B 0 90deg,#2B8A6C 0 120deg,#B3203F 0 150deg,#2A55B0 0 180deg,#EFA92B 0 210deg,#7A4AA0 0 240deg,#B3203F 0 270deg,#2A55B0 0 300deg,#EFA92B 0 330deg,#2B8A6C 0);background-color:#7A1029;box-shadow:0 0 0 4px #F1ECE4,0 0 0 6px #A89F98,0 14px 26px -10px rgba(43,34,56,.6)}
+/* opening: every bay stands at its own distance --d; the walk brings each one nearer */
+body[data-theme="church-wedding-001"] .env.sc{--sc-bg:#6F6770;--sc-ink:#2B2238;--sc-accent:#EFA92B;--sc-name:#7A1029;--sc-say:7.6%;--sc-size:12.6cqw;--sc-pill:rgba(43,34,56,.93);--sc-pill-ink:#fff}
+.sc .sc-pic .z{transform-origin:200px 470px;transform:scale(calc(1/max(.14,var(--d) - var(--p)*1.5)));opacity:calc((var(--d) - var(--p)*1.5 - .2)*6)}
+.sc .p1{--d:.94}.sc .a1{--d:1}.sc .p2{--d:1.25}.sc .a2{--d:1.5}.sc .p3{--d:1.72}.sc .a3{--d:2}.sc .p4{--d:2.36}
+.sc .sc-pic :is(.bk,.fl0){--d:2.93;transform:scale(calc(1.43/(2.93 - var(--p)*1.5)));opacity:1}
+.sc :is(.pools,.beams){opacity:0}.sc .winglow{opacity:.1}.sc .dim{opacity:calc(1 - var(--p)*.5)}
+.sc.s-light .dim{opacity:0;transition:opacity 1.1s ease}.sc.s-light .winglow{opacity:1;transition:opacity 1.4s ease}
+.sc.s-beams .beams{opacity:1;transition:opacity 1.4s ease}.sc.s-beams .pools{opacity:1;transition:opacity 1.6s .2s ease}
+.sc .fl{transform-origin:50% 100%;animation:chFl 2.6s ease-in-out infinite}@keyframes chFl{50%{transform:scale(.92,1.08)}}
+.chMote i{left:calc(20% + var(--r)*60%);top:calc(48% + var(--q)*36%);width:1.1cqw;height:1.1cqw;border-radius:50%;background:#FFF6D8}
+.sc.s-beams .chMote i{animation:chMote calc(3s + var(--r)*2s) calc(var(--q)*1.2s) ease-out both}@keyframes chMote{0%{opacity:0;transform:none}35%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--r) - .5)*12cqw),-16cqh)}}

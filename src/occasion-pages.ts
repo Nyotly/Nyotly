@@ -17,17 +17,23 @@ export function designsOf(c: Catalogue, ds: Design[], slug: string): Design[] {
 /** The occasions of a category that have at least one live design. */
 export const openOccasions = (c: Catalogue, ds: Design[], cat: string) => c.occasions.filter(o => (o.primary === cat) && designsOf(c, ds, o.slug).length).sort((a, b) => a.sort - b.sort);
 
+/** Designs to show for a category: filed under it, or made for one of its occasions (a nikah is filed under weddings and belongs on the faiths page too). */
+export function designsIn(c: Catalogue, ds: Design[], cat: string): Design[] {
+  const own = new Set(c.occasions.filter(o => o.primary === cat).map(o => o.slug));
+  return ds.filter(d => d.category === cat || d.for.some(s => own.has(s)));
+}
+
 const paras = (t: string | null) => (t || '').split('||').map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
 const tile = (o: Occ, d: Design, i: number) => `<li><a class="oz-tile" href="${esc(occUrl(o))}"><span class="oz-pic"><img src="${esc(d.cover)}-400.webp" alt="" width="400" height="500" loading="${i < 6 ? 'eager' : 'lazy'}" decoding="async"></span><b>${esc(o.name)}</b></a></li>`;
 const tiles = (c: Catalogue, ds: Design[], list: Occ[], from = 0) => `<ul class="oz-tiles">${list.map((o, i) => tile(o, designsOf(c, ds, o.slug)[0], i + from)).join('')}</ul>`;
 const itemList = (name: string, items: [string, string][]) => ({ '@type': 'ItemList', name, numberOfItems: items.length, itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, url: u.startsWith('http') ? u : SITE + u })) });
 
 export function categoryHub(c: Catalogue, cat: Cat, ds: Design[], t: PageText, kinds = true) {
-  const mine = ds.filter(d => d.category === cat.slug), open = openOccasions(c, ds, cat.slug), first = open.slice(0, 12), rest = open.slice(12), all = `/invitations?occasion=${keyOf(cat.slug)}`;
-  const seen = new Set(first.map(o => designsOf(c, ds, o.slug)[0].id)), picks = [...mine.filter(d => !seen.has(d.id)), ...mine.filter(d => seen.has(d.id))].slice(0, 4);
+  const filed = ds.filter(d => d.category === cat.slug), big = filed.length > 12, mine = big ? filed : designsIn(c, ds, cat.slug), open = openOccasions(c, ds, cat.slug), first = open.slice(0, 12), rest = open.slice(12), all = `/invitations?occasion=${keyOf(cat.slug)}`;
+  const seen = new Set(first.map(o => designsOf(c, ds, o.slug)[0].id)), picks = [...mine.filter(d => !seen.has(d.id)), ...mine.filter(d => seen.has(d.id))].slice(0, big ? 4 : 24);
   return {
     app: `${kinds && open.length ? `<section class="oz-block"><h2 class="occ-h2">Choose your occasion</h2>${tiles(c, ds, first)}${rest.length ? `<details class="oz-more"><summary>Show ${rest.length} more occasions</summary>${tiles(c, ds, rest, 12)}</details>` : ''}</section>` : ''}
-      <section class="oz-block"><h2 class="occ-h2">${mine.length > 4 ? 'A few to open right now' : 'Invitation designs'}</h2><div class="lb-grid occ-ssr">${picks.map((d, i) => cardHTML(d, i + 6)).join('')}</div>${mine.length > 4 ? `<p class="oz-all"><a class="btn btn-wine" href="${esc(all)}">See all ${mine.length} designs</a></p>` : ''}</section>`,
+      <section class="oz-block"><h2 class="occ-h2">${big ? 'A few to open right now' : 'Invitation designs'}</h2><div class="lb-grid occ-ssr">${picks.map((d, i) => cardHTML(d, i + 6)).join('')}</div>${big ? `<p class="oz-all"><a class="btn btn-wine" href="${esc(all)}">See all ${mine.length} designs</a></p>` : ''}</section>`,
     after: `<section class="wrap oz-words prose">${paras(t.intro)}<p class="occ-seo-links">See also: <a href="/occasions">all occasions</a> · <a href="/pricing">pricing</a> · <a href="/help">how it works &amp; FAQs</a></p></section>`,
     ld: graph(ORG, breadcrumbs([['Home', '/'], ['Occasions', '/occasions'], [t.h1 || cat.name, catUrl(cat.slug)]]), itemList(t.h1 || cat.name, open.map(o => [o.name, occUrl(o)])))
   };

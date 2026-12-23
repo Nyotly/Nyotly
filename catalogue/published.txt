@@ -197,3 +197,13 @@ community-party-001
 picnic-gathering-001
 bbq-party-001
 brunch-party-001
+music-concert-001
+live-music-001
+dj-night-001
+music-festival-001
+dance-performance-001
+theatre-performance-001
+fashion-show-001
+art-exhibition-001
+photography-exhibition-001
+film-screening-001

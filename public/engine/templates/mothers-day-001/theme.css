@@ -1,0 +1,26 @@
+@import url(/engine/kit.css);
+/* Every Letter She Kept: peach wall, rosewood, carnations and writing paper; Rufina's cut serifs like engraved stationery. */
+[data-theme="mothers-day-001"]{--bg:#FFEFE4;--card:#FFFBF6;--ink:#43181C;--soft:#74453F;--main:#8E2F37;--main-d:#5E1D25;--accent:#E58A78;--title:#7C2C30;--r:6px;--tw:700;--rb:8px;--art-h:52svh;--art-pos:50% 78%;
+  --display:"Rufina",Georgia,serif;--body:"Nunito Sans",system-ui,sans-serif;--divider:url(/engine/templates/mothers-day-001/assets/divider.svg);--dw:220px;--dh:40px}
+/* every panel is a letter: ruled paper with a margin line, the programme cards are envelopes with an open flap */
+[data-theme="mothers-day-001"] .invite-card{background:linear-gradient(90deg,transparent 27px,#E9A09A 27px 28px,transparent 28px),repeating-linear-gradient(transparent 0 31px,#F3DACB 31px 32px),#FFFDF9;box-shadow:0 22px 34px -26px #5e1d25,0 0 0 1px #F0D3C4;padding-left:clamp(38px,10vw,50px)}
+[data-theme="mothers-day-001"] .evs-list{gap:22px}
+[data-theme="mothers-day-001"] .evs{overflow:hidden;background:#FFFBF6;box-shadow:0 18px 28px -24px #5e1d25,0 0 0 1px #EBC7B6}
+[data-theme="mothers-day-001"] .evs-body{padding-top:74px}
+[data-theme="mothers-day-001"] .evs::before{content:"";position:absolute;left:0;right:0;top:0;height:58px;background:#F6C9BC;clip-path:polygon(0 0,100% 0,50% 100%)}
+[data-theme="mothers-day-001"] .evs:nth-child(2)::before{background:#F9D7A8}[data-theme="mothers-day-001"] .evs:nth-child(3)::before{background:#D5E2CB}
+[data-theme="mothers-day-001"] .evs::after{content:"";position:absolute;left:50%;top:38px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle,#C8485F 45%,#A8324A 48%);box-shadow:0 2px 4px #5e1d2555}
+[data-theme="mothers-day-001"] .sec-countdown{max-width:none;background:#7C2C30;--title:#FFE3D2;--line:#ffffff40}
+[data-theme="mothers-day-001"] .sec-countdown .cd-cell{color:#FFE9DC}
+[data-theme="mothers-day-001"] .sec-rsvp{max-width:none;background:#FBD6C3}
+[data-theme="mothers-day-001"] .rsvp-seal{border-radius:47% 53% 51% 49%/52% 48% 52% 48%;background:radial-gradient(circle at 38% 30%,#C8485F,#8E2440 70%);box-shadow:0 8px 16px -8px #5e1d25,inset 0 0 0 9px #ffffff14,inset 0 0 0 11px #5e1d2555}
+/* opening */
+body[data-theme="mothers-day-001"] .env.sc{--sc-bg:#F3C1AA;--sc-ink:#5E1D25;--sc-accent:#C8485F;--sc-name:#7C2C30;--sc-say:8.5%;--sc-size:11.5cqw;--sc-weight:700;--sc-pill:rgba(94,29,37,.92);--sc-pill-ink:#FFF3EA}
+.sc .mglow{opacity:0}
+.sc .steam{animation:mdSteam 5s ease-in-out infinite}@keyframes mdSteam{50%{transform:translateY(-5px);opacity:.5}}
+.sc .drawer{transform:translateY(calc(var(--p)*96px)) scale(calc(1 + var(--p)*.05))}
+.sc .ml{transform:translateY(calc(74px - var(--p)*62px))}
+.sc.s-rise .ml{transition:transform 1s cubic-bezier(.2,1.2,.4,1)}
+.sc.s-rise .m1{transform:translate(-26px,-30px) rotate(-8deg)}.sc.s-rise .m2{transform:translate(26px,-34px) rotate(8deg)}
+.sc.s-rise .m3{transform:translate(-14px,-44px) rotate(-3deg);transition-delay:.12s}.sc.s-rise .m4{transform:translate(14px,-26px);transition-delay:.2s}.sc.s-rise .m5{transform:translate(0,-2px);transition-delay:.28s}
+.sc.s-shine .mglow{opacity:1;transition:opacity 1.2s ease}

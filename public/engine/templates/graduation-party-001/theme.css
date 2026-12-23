@@ -1,0 +1,42 @@
+@import url(/engine/kit.css);
+/* Hats Off: coral sunburst, navy cloth, butter light. Shrikhand leans forward like a hand-painted party banner. */
+[data-theme="graduation-party-001"]{--bg:#FFF6EA;--card:#FFFDF8;--ink:#17213F;--soft:#474E68;--main:#B8351F;--main-d:#1B2A52;--accent:#FFC857;--title:#1B2A52;--name:#B8351F;--r:10px;--rb:10px;--track:.005em;--art-h:47svh;--art-pos:50% 60%;
+  --display:"Shrikhand",Georgia,serif;--body:"Work Sans",system-ui,sans-serif;--divider:url(/engine/templates/graduation-party-001/assets/divider.svg);--dw:210px;--dh:40px;--name-size:clamp(2.8rem,13vw,4.4rem)}
+[data-theme="graduation-party-001"] .inv[data-lcover=card] .sec-cover{background:#1B2A52}
+[data-theme="graduation-party-001"] .inv[data-lcover=card] .cover-inner{border-radius:4px;margin-top:calc(var(--art-h) - 6px);padding-top:26px;box-shadow:0 0 0 6px #FFC857,0 26px 50px -20px #0a1024}
+[data-theme="graduation-party-001"] .scroll-cue{color:#FFF6EA}
+[data-theme="graduation-party-001"] .cover-heading{text-transform:none;letter-spacing:0;font-size:1.05rem;color:#1B2A52}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="graduation-party-001"] .inv[data-lcover=card]:not(.inv-story) .sec-cover{background:#FFF6EA}body[data-theme="graduation-party-001"] .inv[data-lcover=card]:not(.inv-story) .cover-inner{box-shadow:none}[data-theme="graduation-party-001"] .scroll-cue{color:#B8351F}}
+/* the letter is a polaroid with a strip of tape */
+[data-theme="graduation-party-001"] .invite-card{position:relative;overflow:visible;border-radius:3px;margin-top:16px;padding-bottom:58px;transform:rotate(-1.2deg);box-shadow:0 0 0 1px #E8DAC4,0 24px 34px -20px #17213F99}
+[data-theme="graduation-party-001"] .invite-card::before{content:"";position:absolute;inset:auto;left:50%;top:-14px;width:120px;height:28px;margin-left:-60px;border:0;background:#FFC857e6;transform:rotate(2deg)}
+[data-theme="graduation-party-001"] .sec-countdown{max-width:none;background:repeating-conic-gradient(from 0deg at 50% 42%,#B8351F 0 10deg,#AB2F1B 10deg 20deg);--title:#FFF6EA;--main:#FFC857}
+[data-theme="graduation-party-001"] .sec-countdown::before{display:none!important}
+[data-theme="graduation-party-001"] .sec-countdown .cd-cell{color:#FFF6EA}
+[data-theme="graduation-party-001"] .sec-countdown .cd-cell:not(:first-child) b{color:#FFF6EA}
+[data-theme="graduation-party-001"] .inv[data-lcards=panel] .evs-list{background:#1B2A52;box-shadow:inset 0 6px 0 #FFC857;padding-top:14px}
+[data-theme="graduation-party-001"] .inv[data-lcards=panel] .evs-time{color:#FFC857}
+[data-theme="graduation-party-001"] .info-item{--note:#fff;border-radius:3px;box-shadow:0 0 0 1px #E8DAC4,0 14px 18px -14px #17213F}
+[data-theme="graduation-party-001"] .info-ico{border-radius:3px;width:100%;height:64px;background:#BFE3DC;color:#1B2A52}
+[data-theme="graduation-party-001"] .info-item:nth-child(4n+2) .info-ico{background:#FFD98C}[data-theme="graduation-party-001"] .info-item:nth-child(4n+3) .info-ico{background:#1B2A52;color:#FFF6EA}[data-theme="graduation-party-001"] .info-item:nth-child(4n) .info-ico{background:#F7B3A4}
+/* the reply: a mortarboard seen from above */
+[data-theme="graduation-party-001"] .rsvp-seal{width:112px;height:112px;margin:28px auto 34px;border-radius:6px;transform:rotate(45deg);background:#1B2A52;box-shadow:inset 0 0 0 5px #1B2A52,inset 0 0 0 6px #6F86C2,8px 8px 0 #FFC857}
+[data-theme="graduation-party-001"] .rsvp-seal::after{display:none}[data-theme="graduation-party-001"] .rsvp-seal span{display:inline-block;transform:rotate(-45deg);font-size:1.5rem}
+/* opening */
+body[data-theme="graduation-party-001"] .env.sc{--sc-bg:#1B2A52;--sc-ink:#FFF6EA;--sc-accent:#FFC857;--sc-name:#FFF6EA;--sc-say:11.5%;--sc-size:14.5cqw;--sc-pill:#101A38;--sc-pill-ink:#fff}
+body[data-theme="graduation-party-001"] .sc-line{font-weight:600}
+.sc .gpCap{transform:translateY(calc(var(--p)*-150px)) rotate(calc(var(--p)*-14deg))}
+.sc:not(.s-begun):not(.is-down) .gpHand{animation:gpUp 1.8s ease-in-out infinite}@keyframes gpUp{0%{opacity:0;transform:translateY(14px)}50%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.sc .gpHand{opacity:calc(.9 - var(--p)*3)}
+.sc .gpCSh{opacity:calc(1 - var(--p))}
+.sc .gpGlow{opacity:0}.sc .gpP{opacity:0;transform:translateY(170px) scale(.4)}
+.sc .gpS{transform:scale(0)}.sc .gpS0{transform-origin:12% 100%}.sc .gpS1{transform-origin:88% 100%}
+.sc.s-fly .gpCap{transform:translateY(-660px) rotate(-190deg);transition:transform .7s cubic-bezier(.2,.6,.5,1)}
+.sc.s-pop .gpP{opacity:1;transform:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .15s}.sc.s-pop .gpP1{transition-delay:.12s}.sc.s-pop .gpP2{transition-delay:.24s}
+.sc.s-pop .gpGlow{opacity:1;transition:opacity .8s}
+.sc.s-land .gpCap.gpCap{transform:translate(6px,-196px) rotate(-369deg) scale(.86);transition:transform .75s cubic-bezier(.4,0,.5,1.25)}
+.sc.s-pow .gpS{transform:none;transition:transform .5s cubic-bezier(.2,1.4,.5,1)}
+.gpBits i{left:50%;top:62%;width:2.8cqw;height:1.5cqw;background:#FFC857}.gpBits i:nth-child(4n+1){background:#FFF6EA;border-radius:50%;width:2cqw;height:2cqw}.gpBits i:nth-child(4n+2){background:#1B2A52}.gpBits i:nth-child(4n+3){background:#7CC6B8}
+.sc.s-pow .gpBits i{animation:gpBang calc(2s + var(--r)*1.4s) calc(var(--q)*.25s) cubic-bezier(.15,.7,.4,1) both}
+@keyframes gpBang{0%{opacity:0;transform:none}6%{opacity:1}45%{opacity:1;transform:translate(calc((var(--r) - .5)*112cqw),calc(-8cqh - var(--q)*48cqh)) rotate(400deg)}100%{opacity:0;transform:translate(calc((var(--r) - .5)*130cqw),36cqh) rotate(900deg)}}
+[data-theme="graduation-party-001"] .nm-xxl{--nm:.46em}

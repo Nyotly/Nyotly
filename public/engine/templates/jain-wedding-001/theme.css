@@ -1,0 +1,28 @@
+@import url(/engine/kit.css);
+/* Marble Lotus: white marble carved in low relief, one strong vermilion, a line of brass. Bellefair, drawn like cut stone. */
+[data-theme="jain-wedding-001"]{--bg:#F8F5F3;--card:#FFFFFF;--ink:#3A1712;--soft:#70504A;--main:#9C2B1A;--main-d:#6E170F;--accent:#D9A45A;--title:#8A2416;--name:#9C2B1A;--line:rgba(120,50,35,.2);--r:14px;--track:.01em;--cover-at:13svh;--name-size:clamp(3.4rem,17vw,5.2rem);--name-size-wide:clamp(4.4rem,7vw,7rem);
+  --display:"Bellefair",Georgia,serif;--body:"Commissioner",system-ui,sans-serif;--divider:url(/engine/templates/jain-wedding-001/assets/divider.svg);--dw:240px;--dh:42px;--seal:50% 50% 14px 14px/62% 62% 14px 14px}
+[data-theme="jain-wedding-001"] .cover-names{line-height:.95}[data-theme="jain-wedding-001"] .cover-names .amp{color:#B07A2E}
+/* a niche cut into marble */
+[data-theme="jain-wedding-001"] .invite-card{border-radius:50% 50% 10px 10px/24% 24% 10px 10px;padding-top:84px;background:linear-gradient(#fff,#FBF8F6);box-shadow:inset 0 0 0 1px #E0D0C4,inset 0 0 0 9px #F8F1EA,inset 0 0 0 10px #D9C3B4,0 2px 0 #E0D0C4,0 24px 40px -28px rgba(80,30,20,.5)}
+[data-theme="jain-wedding-001"] .cd-cell{background:linear-gradient(#fff,#F3EAE3);color:#8A2416;border-radius:50% 50% 8px 8px/38% 38% 8px 8px;padding:24px 4px 12px;box-shadow:inset 0 0 0 1px #DCC8BA,inset 0 0 0 5px #fff,inset 0 0 0 6px #E0D0C4,0 12px 18px -14px rgba(80,30,20,.5)}
+[data-theme="jain-wedding-001"] .inv[data-lcards=panel] .evs-list{background:radial-gradient(circle at 50% 30%,#B23A24,#7F1E12);box-shadow:0 0 0 5px #F8F5F3,0 0 0 6px #D9A45A}
+[data-theme="jain-wedding-001"] .evs .evs-dress{background:#FFF1E6;color:#6E170F}
+[data-theme="jain-wedding-001"] .evs .evs-name{font-size:clamp(1.8rem,7.6vw,2.3rem)}
+[data-theme="jain-wedding-001"] :is(.fam-col,.vn-card,.rsvp-form,.rsvp-thanks){box-shadow:inset 0 0 0 1px #E0D0C4,inset 0 0 0 6px #fff,inset 0 0 0 7px #EDE0D6}
+[data-theme="jain-wedding-001"] .fam-col p{white-space:pre-line}
+[data-theme="jain-wedding-001"] .info-ico{background:#23602F}
+[data-theme="jain-wedding-001"] .sec-rsvp{max-width:none;background:linear-gradient(#EFE4DC,#F8F1EA);border-block:1px solid #D9C3B4;outline:4px solid #fff;outline-offset:-6px}
+/* opening */
+body[data-theme="jain-wedding-001"] .env.sc{--sc-bg:#4E0F09;--sc-ink:#FFF3E8;--sc-accent:#F6CC86;--sc-name:#FFFFFF;--sc-say:9.2%;--sc-size:16cqw;--sc-pill:rgba(62,12,7,.94)}
+.sc-pic .jd{opacity:.74}
+.sc .jd5{opacity:clamp(0,.74*(1 - var(--p)*4),.74)}.sc .jd4{opacity:clamp(0,.74*(1.7 - var(--p)*4),.74)}.sc .jd3{opacity:clamp(0,.74*(2.4 - var(--p)*4),.74)}.sc .jd2{opacity:clamp(0,.74*(3.2 - var(--p)*4),.74)}.sc .jd1{opacity:clamp(0,.74*(4 - var(--p)*4),.74)}
+.sc .jw4{transform:rotate(calc(var(--p)*22.5deg))}.sc .jw3{transform:rotate(calc(-25.714deg + var(--p)*25.714deg))}.sc .jw2{transform:rotate(calc(18deg - var(--p)*18deg))}.sc .jw5{transform:scale(calc(.9 + var(--p)*.1))}
+.sc .jwglow{opacity:calc(.35 + var(--p)*.5);animation:jwBreath 5s ease-in-out infinite}@keyframes jwBreath{50%{transform:scale(1.12)}}
+.sc.s-glow .jwglow{opacity:.5;animation:none;transition:opacity 1s ease}
+.sc .jwhalo{opacity:calc(var(--p)*.5)}.sc.s-glow .jwhalo{opacity:1;transition:opacity 1.2s ease}
+.sc .jwf{transform:scale(0);transform-origin:50% 88%}.sc.s-lamps .jwf{transform:none;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.jwPet i{left:calc(var(--r)*100%);top:-4%;width:calc(2.4cqw + var(--q)*1.8cqw);aspect-ratio:1.4;border-radius:70% 20% 70% 20%;background:#FFF9F2}.jwPet i:nth-child(3n){background:#F0A03C}.jwPet i:nth-child(4n){background:#F07A5C}
+.sc.s-glow .jwPet i{animation:jwFall calc(3.4s + var(--q)*2.2s) calc(var(--r)*1.2s) ease-in both}
+@keyframes jwFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.95;transform:translate(calc((var(--q) - .5)*40cqw),108cqh) rotate(calc(var(--r)*720deg))}}
+@media (min-aspect-ratio:3/4){body[data-theme="jain-wedding-001"] .env.sc>.sc-plaque{top:calc(4svh + 62px)}}

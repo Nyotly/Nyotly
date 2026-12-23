@@ -1,0 +1,38 @@
+@import url(/engine/kit.css);
+/* Boo Bungalow: midnight violet and pumpkin orange. Spicy Rice has the wobble of a hand-cut paper sign. */
+[data-theme="halloween-001"]{--bg:#1D0F36;--card:#2E1A52;--ink:#FFF1DC;--soft:#D9C8EE;--main:#FF9A3D;--on:#2A0F2E;--main-d:#FF9A3D;--accent:#7450A8;--title:#FFC36B;--line:#5A3D88;--r:18px;--rb:14px;--name-size:clamp(3.2rem,15vw,5rem);--name-size-wide:clamp(3.8rem,6.4vw,6.4rem);
+  --display:"Spicy Rice",cursive;--body:"Quicksand",system-ui,sans-serif;--divider:url(/engine/templates/halloween-001/assets/divider.svg);--dw:240px;--dh:44px}
+[data-theme="halloween-001"] .inv{font-weight:500}
+[data-theme="halloween-001"] :is(.eyebrow,.cover-heading){letter-spacing:.02em;text-transform:none;font-size:1.05rem}
+[data-theme="halloween-001"] .cover-names{color:#FFA24A;text-shadow:0 3px 0 #7E2F12}
+@media (max-width:899px){[data-theme="halloween-001"] .sec-cover .cover-inner{--cover-at:13svh;padding-bottom:30svh}}
+/* the note pinned to the door: a scalloped, moth-eaten edge */
+[data-theme="halloween-001"] .invite-card{--card:#FFE9C6;--ink:#2A0F2E;--soft:#5B3A56;--main:#A33A08;--title:#2A0F2E;color:#2A0F2E;background:#FFE9C6;box-shadow:none;padding-bottom:64px;-webkit-mask:radial-gradient(circle 17px at 50% 100%,transparent 97%,#000) 50% 100%/38px 100%;mask:radial-gradient(circle 17px at 50% 100%,transparent 97%,#000) 50% 100%/38px 100%;border-radius:18px 18px 0 0}
+[data-theme="halloween-001"] .sec-countdown{max-width:none;background:radial-gradient(circle at 50% 46%,#FFE9B8 0 130px,#FFB45A 170px,#7A2F6E 172px,#3B1C66 330px,#1D0F36 480px)}
+[data-theme="halloween-001"] .sec-countdown::before{margin-bottom:0!important}
+[data-theme="halloween-001"] .sec-countdown .cd-cell:first-child :is(b,span){color:#7A2505}
+[data-theme="halloween-001"] .evs:nth-child(even){--card:#43246E}
+[data-theme="halloween-001"] .evs:nth-child(odd) .evs-time{transform:rotate(-2deg)}[data-theme="halloween-001"] .evs:nth-child(even) .evs-time{transform:rotate(2deg)}
+[data-theme="halloween-001"] .info-item{--note:#FFB45A;--ink:#2A0F2E;--soft:#4A2140;color:#2A0F2E}[data-theme="halloween-001"] .info-item:nth-child(even){--note:#C9B2F2}[data-theme="halloween-001"] .info-ico{background:#2A0F2E;color:#FFC36B}
+[data-theme="halloween-001"] .rsvp-seal{--seal:47% 47% 45% 45%/52% 52% 48% 48%;background:radial-gradient(ellipse at 50% 50%,transparent 0 24%,rgba(126,47,18,.35) 25% 26%,transparent 27% 46%,rgba(126,47,18,.35) 47% 48%,transparent 49%),#FF9A3D;box-shadow:0 0 0 5px var(--bg),0 0 34px 8px rgba(255,154,61,.5)}
+/* opening */
+body[data-theme="halloween-001"] .env.sc{--sc-bg:#160A2A;--sc-ink:#FFF1DC;--sc-accent:#FF9A3D;--sc-name:#FFB45A;--sc-say:8.6%;--sc-size:14cqw;--sc-pill:#FFE9C6;--sc-pill-ink:#2A0F2E}
+.sc .hw-win,.sc .hw-face,.sc .hw-warm,.sc .hw-halo,.sc .hw-floor,.sc .hw-cut{opacity:0}
+.sc .hw-cut{transform:scale(.2)}.sc .hw-boo{transform:translateY(34px) scale(.8);opacity:0}
+.sc .hw-bat{opacity:0;transform:scale(.2)}
+.sc .hw-bat.b0{transform:translate(120px,130px) scale(.2)}.sc .hw-bat.b1{transform:translate(30px,130px) scale(.2)}.sc .hw-bat.b2{transform:translate(-90px,120px) scale(.2)}.sc .hw-bat.b3{transform:translate(-120px,60px) scale(.2)}.sc .hw-bat.b4{transform:translate(120px,70px) scale(.2)}.sc .hw-bat.b5{transform:translate(-40px,120px) scale(.2)}.sc .hw-bat.b6{transform:translate(120px,240px) scale(.2)}.sc .hw-bat.b7{transform:translate(-120px,240px) scale(.2)}
+.sc:not(.s-begun) .hw-chalk{animation:hwChalk 3.4s ease-in-out infinite}@keyframes hwChalk{50%{opacity:.45}}
+.sc.s-cut .hw-cut{opacity:1;transform:none;transition:transform .45s cubic-bezier(.3,1.7,.5,1),opacity .15s}
+.sc.s-cut .hw-cut.c1{transition-delay:.22s}.sc.s-cut .hw-cut.c2{transition-delay:.44s}.sc.s-cut .hw-cut.c3{transition-delay:.66s}
+.sc.s-cut .hw-chalk{opacity:0;transition:opacity .5s .5s}
+.sc.s-glow :is(.hw-warm,.hw-halo,.hw-floor){opacity:1;transition:opacity .7s ease}
+.sc.s-wake :is(.hw-win,.hw-face){opacity:1;transition:opacity .16s}
+.sc.s-wake .hw-win.w4{transition-delay:.1s}.sc.s-wake .hw-win.w2{transition-delay:.3s}.sc.s-wake .hw-win.w0{transition-delay:.5s}.sc.s-wake .hw-win.w3{transition-delay:.65s}.sc.s-wake .hw-win.w1{transition-delay:.85s}.sc.s-wake .hw-face.f1{transition-delay:.4s}.sc.s-wake .hw-face.f2{transition-delay:.7s}
+.sc.s-wake .hw-boo{transform:none;opacity:1;transition:transform .8s 1s cubic-bezier(.3,1.5,.5,1),opacity .3s 1s}
+.sc.s-wake .hw-bat{opacity:1;transform:none;transition:transform 1.5s cubic-bezier(.2,.7,.3,1),opacity .3s}
+.sc.s-wake .hw-bats{animation:hwFlap 2.6s 1.2s ease-in-out infinite}@keyframes hwFlap{50%{transform:translateY(7px)}}
+.hw-sparks i{left:calc(34% + var(--r)*32%);top:66%;width:1.3cqw;height:1.3cqw;border-radius:50%;background:#FFD24A}.hw-sparks i:nth-child(3n){background:#FF8A2A}
+.sc.s-glow .hw-sparks i{animation:hwSpark calc(1.8s + var(--q)*1.6s) calc(var(--q)*1.6s) ease-out both}@keyframes hwSpark{0%{opacity:0}15%{opacity:1}100%{opacity:0;transform:translate(calc((var(--r) - .5)*60cqw),calc(-20cqh - var(--q)*22cqh))}}
+/* the countdown is written on the full moon */
+[data-theme="halloween-001"] .sec-countdown{background:radial-gradient(circle at 50% 50%,#FFF0C8 0 150px,#FFC87A 310px,#7A2F6E 313px,#3B1C66 560px,#1D0F36 720px)}
+[data-theme="halloween-001"] .sec-countdown :is(.sec-title,.cd-done){color:#5A1C10}[data-theme="halloween-001"] .sec-countdown .cd-cell{color:#4A1A14}

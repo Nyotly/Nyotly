@@ -1,0 +1,27 @@
+@import url(/engine/kit.css);
+/* Lights in Every Flat: night blue and bulb yellow. Bagel Fat One is as round and friendly as a building notice made by the children. */
+[data-theme="society-annual-function-001"]{--bg:#EAF2FF;--card:#FFFFFF;--ink:#0E2350;--soft:#45577F;--main:#1C4DA8;--on:#fff;--main-d:#0E2350;--accent:#FFC21F;--title:#123A86;--line:#C3D5F5;--r:16px;--rb:12px;--name-size:clamp(2.8rem,13vw,4.5rem);--name-size-wide:clamp(3.2rem,5.4vw,5.4rem);--art-h:54svh;
+  --display:"Bagel Fat One","Hind",sans-serif;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/society-annual-function-001/assets/divider.svg);--dw:240px;--dh:48px}
+[data-theme="society-annual-function-001"] :is(.eyebrow,.cover-heading){letter-spacing:.01em;text-transform:none;font-size:1.08rem}
+/* the letter is a notice on the society board, held by two pins */
+[data-theme="society-annual-function-001"] .invite-card{border-radius:4px;box-shadow:0 0 0 12px #2F66C9,0 0 0 15px #FFC21F,0 24px 30px -14px rgba(14,35,80,.5);background:radial-gradient(circle at 18px 18px,#E4603A 0 7px,transparent 8px),radial-gradient(circle at calc(100% - 18px) 18px,#E4603A 0 7px,transparent 8px),#fff}
+[data-theme="society-annual-function-001"] .sec-countdown{max-width:none;margin-top:34px;--ink:#fff;--title:#FFD64A;--bg:#123A86;background:linear-gradient(#0B1F52,#1C4DA8)}
+/* four lit windows */
+[data-theme="society-annual-function-001"] .cd-cell{border-radius:8px 8px 2px 2px!important;background:linear-gradient(#FFF0A6,#FFC21F)!important;color:#0E2350!important;box-shadow:0 0 26px rgba(255,194,31,.55),0 7px 0 -1px #E8F0FF!important}[data-theme="society-annual-function-001"] .cd-cell b{color:#0E2350!important}
+[data-theme="society-annual-function-001"] .evs:nth-child(even){--main:#A8391A}
+[data-theme="society-annual-function-001"] .evs-dress{background:#FFE58A}
+[data-theme="society-annual-function-001"] .sec-info{max-width:none;background:#FFD64A}[data-theme="society-annual-function-001"] .info-item{border-radius:14px!important;box-shadow:none}[data-theme="society-annual-function-001"] .info-ico{border-radius:10px}
+[data-theme="society-annual-function-001"] .sec-info .info-list{margin-inline:auto}
+/* the reply button is a door bell */
+[data-theme="society-annual-function-001"] .rsvp-seal{--seal:20px;background:radial-gradient(circle,#FFD64A 0 36px,#D99A00 37px 40px,transparent 41px),linear-gradient(#fff,#D9E5FB);color:#0E2350;box-shadow:0 0 0 2px #9DB8E8,0 14px 20px -10px rgba(14,35,80,.5)}
+/* opening */
+body[data-theme="society-annual-function-001"] .env.sc{--sc-bg:#081A45;--sc-ink:#fff;--sc-accent:#FFC21F;--sc-name:#FFD64A;--sc-say:8.4%;--sc-size:11.4cqw;--sc-pill:#FFD64A;--sc-pill-ink:#0E2350}
+body[data-theme="society-annual-function-001"] .sc-prompt i{background:#1C4DA8}
+.sc :is(.sf-on,.sf-rest,.sf-spot,.sf-bulbs .bulb){opacity:0}.sc .sf-hint{opacity:0}
+.sc .sf-bal:not(.on) .sf-hint{animation:sfHint 3s ease-in-out infinite}.sc .sf-bal.b1 .sf-hint{animation-delay:.5s!important}.sc .sf-bal.b2 .sf-hint{animation-delay:1s!important}.sc .sf-bal.b3 .sf-hint{animation-delay:1.5s!important}.sc .sf-bal.b4 .sf-hint{animation-delay:2s!important}@keyframes sfHint{0%,100%{opacity:.18}50%{opacity:.9}}
+.sc .sf-bal.on .sf-on{opacity:1;animation:sfFlick .5s linear}@keyframes sfFlick{0%{opacity:0}20%{opacity:.8}32%{opacity:.15}55%{opacity:1}68%{opacity:.5}100%{opacity:1}}
+.sc.s-all .sf-rest{opacity:1;transition:opacity .25s}.sc.s-all g:nth-of-type(2n) .sf-rest{transition-delay:.2s}.sc.s-all g:nth-of-type(3n) .sf-rest{transition-delay:.4s}
+.sc.s-stage .sf-dark{opacity:0;transition:opacity .5s}.sc.s-stage :is(.sf-spot,.sf-bulbs .bulb){opacity:1;transition:opacity .5s}
+.sc .sf-spot{transform-origin:50% 0}.sc.s-party .sf-spot{animation:sfSwing 3s ease-in-out infinite alternate}@keyframes sfSwing{0%{transform:rotate(-6deg)}100%{transform:rotate(9deg)}}
+.sf-conf i{left:calc(var(--r)*100%);top:-3%;width:1.9cqw;height:3cqw;border-radius:1px;background:#FFC21F}.sf-conf i:nth-child(3n){background:#FF7A59}.sf-conf i:nth-child(4n){background:#8FD0FF}
+.sc.s-party .sf-conf i{animation:sfConf calc(2.4s + var(--q)*2s) calc(var(--q)*1.2s) linear both}@keyframes sfConf{0%{opacity:0}8%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*30cqw),106cqh) rotate(calc(var(--r)*1300deg))}}

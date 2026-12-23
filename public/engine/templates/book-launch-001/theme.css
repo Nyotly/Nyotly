@@ -1,0 +1,37 @@
+@import url(/engine/kit.css);
+/* The Last Key: ivory paper, ink and typewriter teal. Gloock for the cover title, Special Elite for what the machine types. */
+[data-theme="book-launch-001"]{--bg:#FBF6E9;--card:#FFFDF6;--ink:#16262B;--soft:#4B5A5C;--main:#125C5F;--on:#FFFDF4;--main-d:#0A3A3E;--accent:#C96F4A;--title:#0E4346;--line:#D9C9A2;--r:4px;--rb:5px;--name-size:clamp(2.5rem,11.6vw,4rem);--name-size-wide:clamp(3rem,5vw,5rem);
+  --display:"Gloock",Georgia,serif;--body:"Literata",Georgia,serif;--divider:url(/engine/templates/book-launch-001/assets/divider.svg);--dw:200px;--dh:40px;--path:solid}
+[data-theme="book-launch-001"] :is(.eyebrow,.cover-heading,.evs-time,.evs-when,.vn-label,.rsvp-deadline,.cd-cell span){font-family:"Special Elite","Courier New",monospace!important;letter-spacing:0;text-transform:none;font-weight:400!important}
+[data-theme="book-launch-001"] :is(.eyebrow,.cover-heading){font-size:1.1rem;color:#9A4524}
+/* the title page: a sheet with a red margin rule and typewriter lines */
+[data-theme="book-launch-001"] .invite-card{border-radius:0;text-align:left;padding-left:clamp(50px,13vw,64px);background:linear-gradient(90deg,transparent 34px,#E3A78C 34px 35.5px,transparent 35.5px),repeating-linear-gradient(#FFFDF6 0 31px,#E7E1CC 31px 32px);box-shadow:0 1px 0 #D9C9A2,5px 6px 0 -1px #FFFDF6,5px 6px 0 0 #D9C9A2,10px 12px 0 -1px #FFFDF6,10px 12px 0 0 #D9C9A2}
+[data-theme="book-launch-001"] .invite-in{align-items:flex-start;text-align:left}[data-theme="book-launch-001"] .invite-names{text-align:left}
+[data-theme="book-launch-001"] .invite-in>*{text-align:left}
+[data-theme="book-launch-001"] .cd-grid{border-radius:0!important;background:linear-gradient(90deg,#083033 0 12px,#125C5F 12px)!important;box-shadow:inset 0 0 0 5px #125C5F,inset 0 0 0 6px #E9D9AE,5px 5px 0 #F4EBD6,5px 5px 0 1px #C9B78F}
+[data-theme="book-launch-001"] .sec-events{max-width:none;background:#F1E6CD}[data-theme="book-launch-001"] .sec-events .sec-head{max-width:500px;margin-inline:auto}
+[data-theme="book-launch-001"] .evs-list{counter-reset:ch}[data-theme="book-launch-001"] .evs{counter-increment:ch}
+[data-theme="book-launch-001"] .evs::before{border-left:1.5px solid #9DB3AE!important;left:17px!important}
+[data-theme="book-launch-001"] .evs::after{content:counter(ch)!important;left:0!important;top:0!important;width:34px!important;height:34px!important;display:grid;place-items:center;font:400 1.05rem/1 "Special Elite",monospace;color:#16262B;background:#FFFDF4!important;box-shadow:inset 0 0 0 3px #A3AAA6,0 3px 0 #16262B,0 0 0 4px #F1E6CD!important}
+[data-theme="book-launch-001"] .evs-body{padding-left:54px!important}
+[data-theme="book-launch-001"] .info-item{border-top:6px solid #125C5F}[data-theme="book-launch-001"] .info-item:nth-child(2){border-color:#C96F4A}[data-theme="book-launch-001"] .info-item:nth-child(3){border-color:#E2B65C}[data-theme="book-launch-001"] .info-item:nth-child(4){border-color:#2A4C66}
+[data-theme="book-launch-001"] .info-ico{background:#16262B}
+[data-theme="book-launch-001"] .rsvp-seal{color:#16262B;background:radial-gradient(circle at 42% 34%,#FFFDF4,#E8DDC2);box-shadow:0 0 0 7px #A3AAA6,0 0 0 8px #5E6B6E,0 10px 0 6px #16262B}
+[data-theme="book-launch-001"] .rsvp-seal span{font-family:"Special Elite",monospace}
+/* opening */
+body[data-theme="book-launch-001"] .env.sc{--sc-bg:#E3D2AC;--sc-ink:#16262B;--sc-say-ink:#F4EBD6;--sc-accent:#C96F4A;--sc-name:#FFF6DC;--sc-say:25.4%;--sc-size:9.6cqw;--sc-pill:#16262B;--sc-pill-ink:#FFFDF4}
+body[data-theme="book-launch-001"] .sc-say{left:31.5%;right:25.5%;gap:2cqw}body[data-theme="book-launch-001"] .sc-sk{letter-spacing:.02em;text-transform:none;font:400 max(12px,3.3cqw)/1.3 "Special Elite",monospace;color:#E9D9AE}body[data-theme="book-launch-001"] .sc-line{font:500 max(12px,3.4cqw)/1.35 "Literata",serif}
+body[data-theme="book-launch-001"] .sc-kick{font:400 1.1rem/1.4 "Special Elite",monospace;letter-spacing:0;text-transform:none}
+.sc .bl-t{opacity:0}.sc .bl-k{transition:transform .16s}
+.sc .bl-k.on{transform:translateY(7px) scale(.93)}
+.sc:has(.k0.on) .bl-t.t0,.sc:has(.k1.on) .bl-t.t1,.sc:has(.k2.on) .bl-t.t2,.sc:has(.k3.on) .bl-t.t3,.sc:has(.k4.on) .bl-t.t4{opacity:1}
+.sc:not(.s-begun) .bl-k{animation:blHint 3.6s ease-in-out infinite}.sc .bl-k.k1{animation-delay:.18s!important}.sc .bl-k.k2{animation-delay:.36s!important}.sc .bl-k.k3{animation-delay:.54s!important}.sc .bl-k.k4{animation-delay:.72s!important}
+@keyframes blHint{0%,14%,100%{transform:none}7%{transform:translateY(5px)}}
+.sc .bl-book{transform:translateY(330px);opacity:0}
+.sc.s-out .bl-sheet{transform:translateY(-560px) rotate(-5deg);transition:transform .9s cubic-bezier(.6,0,.9,.6)}
+.sc.s-book .bl-book{transform:none;opacity:1;transition:transform 1.15s cubic-bezier(.2,.9,.25,1.04),opacity .01s}
+.bl-dust i{left:calc(16% + var(--r)*68%);top:55%;width:2.6cqw;height:3.4cqw;background:#FFFDF6;box-shadow:inset 0 0 0 1px #D9C9A2;border-radius:1px}
+.sc.s-dust .bl-dust i{animation:blFly calc(2.2s + var(--q)*1.6s) calc(var(--q)*.6s) ease-out both}
+@keyframes blFly{0%{opacity:0}12%{opacity:1}100%{opacity:0;transform:translate(calc((var(--r) - .5)*110cqw),calc(-14cqh - var(--q)*40cqh)) rotate(calc((var(--q) - .5)*500deg))}}
+body[data-theme="book-launch-001"] .env.sc{--sc-size:8cqw}
+[data-theme="book-launch-001"] .rsvp-seal{margin-bottom:22px}

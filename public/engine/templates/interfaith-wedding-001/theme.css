@@ -1,0 +1,39 @@
+@import url(/engine/kit.css);
+/* Two Rivers, One Cloth: teal for one family, rust for the other, always in equal measure. Gloock for an editorial, bookish voice. */
+[data-theme="interfaith-wedding-001"]{--bg:#F4F6F1;--card:#FFFFFF;--ink:#12302F;--soft:#48615F;--main:#145B5C;--main-d:#0C3F41;--accent:#C4562F;--title:#145B5C;--name:#12403F;--line:rgba(20,91,92,.2);--r:6px;--track:-.005em;--art-h:47svh;--art-pos:50% 45%;--name-size:clamp(3.2rem,15vw,5rem);--name-size-wide:clamp(4.4rem,6.6vw,7rem);
+  --display:"Gloock",Georgia,serif;--body:"Instrument Sans",system-ui,sans-serif;--divider:url(/engine/templates/interfaith-wedding-001/assets/divider.svg);--dw:200px;--dh:36px;--seal:50% 0;
+  --band:repeating-linear-gradient(90deg,#145B5C 0 18px,#C4562F 18px 36px)}
+[data-theme="interfaith-wedding-001"] :is(.cover-names,.invite-names) .amp{color:#B54A27;font-style:normal}
+[data-theme="interfaith-wedding-001"] .inv[data-lcover=split] .k-art{border-bottom:10px solid;border-image:var(--band) 10}
+/* the woven border of the cloth */
+[data-theme="interfaith-wedding-001"] .invite-card{position:relative;padding:58px 30px;box-shadow:0 30px 44px -34px rgba(18,48,47,.6)}
+[data-theme="interfaith-wedding-001"] .invite-card::before,[data-theme="interfaith-wedding-001"] .invite-card::after{content:"";position:absolute;left:0;right:0;height:24px;background:conic-gradient(#145B5C 25%,#F1C9A6 0 50%,#C4562F 0 75%,#BFE0D9 0) 50% 0/24px 24px}
+[data-theme="interfaith-wedding-001"] .invite-card::before{top:0}[data-theme="interfaith-wedding-001"] .invite-card::after{bottom:0}
+[data-theme="interfaith-wedding-001"] .fam-col{border-radius:0;padding:26px 16px 22px;box-shadow:none;background:#145B5C;--title:#fff;--soft:#E0F0EC}[data-theme="interfaith-wedding-001"] .fam-col+.fam-col{background:#A8452A;--soft:#FFEDE0}
+[data-theme="interfaith-wedding-001"] .fam-col p{white-space:pre-line}[data-theme="interfaith-wedding-001"] .fam-col h3{font-size:1.5rem}
+[data-theme="interfaith-wedding-001"] :is(.fam-cols,.fam-grid,.family-cols){gap:0}
+/* two streams run down the programme */
+[data-theme="interfaith-wedding-001"] .inv[data-lcards=path] .evs::before{left:11px;border-left:5px solid #145B5C;border-right:5px solid #C4562F;width:0;box-sizing:content-box;top:18px}
+[data-theme="interfaith-wedding-001"] .inv[data-lcards=path] .evs::after{background:linear-gradient(90deg,#145B5C 50%,#C4562F 50%);left:4px;border:4px solid #fff;box-shadow:0 0 0 2px #145B5C;box-sizing:border-box;width:25px;height:25px}
+[data-theme="interfaith-wedding-001"] .evs:nth-child(even) .evs-time{color:#A8452A}
+[data-theme="interfaith-wedding-001"] .evs .evs-dress{background:#FBE6D5}
+[data-theme="interfaith-wedding-001"] .sec-countdown{max-width:none;background:#FBE9DB}[data-theme="interfaith-wedding-001"] .sec-countdown .cd-cell:nth-child(even) b{color:#A8452A}
+[data-theme="interfaith-wedding-001"] .info-item{border-radius:0;border-top:4px solid #145B5C}[data-theme="interfaith-wedding-001"] .info-item:is(:nth-child(4n+2),:nth-child(4n+3)){border-top-color:#C4562F}[data-theme="interfaith-wedding-001"] .info-item:is(:nth-child(4n+2),:nth-child(4n+3)) .info-ico{background:#A8452A}
+[data-theme="interfaith-wedding-001"] .sec-rsvp{max-width:none;position:relative;background:#0F4A4C;color:#fff;--title:#fff;--soft:#D8ECE7;--main:#F3B98E;--ink:#fff;--divider:none;--dh:0px;padding-top:80px;padding-bottom:80px}
+[data-theme="interfaith-wedding-001"] .sec-rsvp::after{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--band)}
+[data-theme="interfaith-wedding-001"] .rsvp-seal{border-radius:50%;background:#C4562F;background:linear-gradient(90deg,#9C3D22 0 100%);color:#fff;box-shadow:0 0 0 6px #0F4A4C,0 0 0 9px #8CC7C0}
+[data-theme="interfaith-wedding-001"] :is(.rsvp-form,.rsvp-thanks){--ink:#12302F;--soft:#48615F;--title:#145B5C;--main:#145B5C}
+/* opening: rows arrive from the middle outward, one from each side in turn */
+body[data-theme="interfaith-wedding-001"] .env.sc{--sc-bg:#062526;--sc-ink:#F4F6F1;--sc-accent:#F3B98E;--sc-name:#FFFFFF;--sc-say:9%;--sc-size:14.5cqw;--sc-pill:rgba(4,25,26,.9)}
+.sc .w0{--w:0}.sc .w1{--w:1}.sc .w2{--w:2}.sc .w3{--w:3}.sc .w4{--w:4}.sc .w5{--w:5}
+.sc .wf{--in:clamp(0,(1 - var(--p))*2.2 + var(--w)*.24 - 1.2,1);transform:translateX(calc(var(--in)*-420px))}.sc .wr{transform:translateX(calc(var(--in)*420px))}
+.sc .wsh{opacity:clamp(0,(var(--p) - var(--w)*.1 - .3)*3,1)}
+.sc .wvshut{transform:translateX(calc(var(--p)*262px))}
+.sc:not(.is-down) :is(.wf,.wvshut){transition:transform .5s ease-out}
+.sc.s-go .wf{transform:none;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.sc.s-woven .wvshut,.sc.s-ring .wvshut{transform:translateX(420px);transition:transform .7s ease-in}
+.sc .wvring{opacity:0;transform:scale(.4) rotate(-50deg)}.sc.s-ring .wvring{opacity:1;transform:none;transition:transform 1.1s cubic-bezier(.2,1.3,.4,1),opacity .4s}
+.wvPet i{left:calc(var(--r)*100%);top:-4%;width:calc(2.2cqw + var(--q)*1.6cqw);aspect-ratio:1.5;border-radius:80% 15% 80% 15%;background:#F3B98E}.wvPet i:nth-child(even){background:#CDEBE4}
+.sc.s-ring .wvPet i{animation:wvFall calc(3.4s + var(--q)*2.2s) calc(var(--r)*1.1s) ease-in both}
+@keyframes wvFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.95;transform:translate(calc((var(--q) - .5)*44cqw),108cqh) rotate(calc(var(--r)*720deg))}}
+[data-theme="interfaith-wedding-001"] .faq{padding:4px 16px}
