@@ -1,0 +1,24 @@
+name: Set up photo storage (R2)
+
+# Run by hand once: creates the private R2 bucket the Worker keeps photos in. Safe to run again.
+on:
+  workflow_dispatch:
+
+jobs:
+  r2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Create the bucket if it is missing
+        run: |
+          npx wrangler r2 bucket list | tee list.txt
+          grep -q "nyotly-media" list.txt || npx wrangler r2 bucket create nyotly-media
+          npx wrangler r2 bucket list
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
