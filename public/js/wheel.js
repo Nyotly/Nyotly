@@ -1,6 +1,6 @@
 // Home · "What Are We Celebrating?" — the Occasion Wheel. A ring of all 17 kinds of celebration around the NYOTLY mark. One tap chooses a
-// celebration and shows its designs; a second tap on it, or on the centre, goes inside and turns the ring into that celebration's own occasions (Weddings → Engagement, Haldi, Sangeet …), eight to a turn, and lays its real
-// designs out as cards. Built from the live catalogue; the plain links in index.html work without it. Styles: .ow-* in site.css.
+// celebration and shows its designs; a second tap on it, or on the centre, goes inside and turns the ring into that celebration's own occasions (Weddings → Engagement, Haldi, Sangeet …), eight at a time, and lays its real
+// designs out as cards. The wheel turns like a real one: it drifts slowly until touched, follows a finger, glides on and settles with one piece at the top. Built from the live catalogue; the plain links in index.html work without it. Styles: .ow-* in site.css.
 import { h, reduceMotion } from './site.js';
 import { designs, inCategory } from '/engine/catalogue.js';
 
@@ -39,10 +39,10 @@ const iconFor = (slug, cat) => WORDS.find(([r]) => r.test(slug))?.[1] || CAT_ICO
 
 const root = document.getElementById('ow'), svg = document.getElementById('ow-ring');
 if (root && svg) {
-  const $ = id => document.getElementById(id), hub = $('ow-hub'), back = $('ow-back'), prev = $('ow-prev'), next = $('ow-next'), row = $('ow-cards'), title = $('ow-title'), all = $('ow-all'), say = $('ow-say'), chips = $('ow-chips');
+  const $ = id => document.getElementById(id), hub = $('ow-hub'), back = $('ow-back'), row = $('ow-cards'), title = $('ow-title'), all = $('ow-all'), say = $('ow-say'), chips = $('ow-chips');
   const NS = 'http://www.w3.org/2000/svg', s = (t, a = {}, ...kids) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); e.append(...kids); return e; };
   const ready = designs.filter(d => d.status === 'available'), inCat = c => ready.filter(d => inCategory(d, c));
-  let cats = round([...root.querySelectorAll('.ow-links a')].map(a => a.dataset.slug)), live = null, cat = null, page = 0, sub = null, picked = cats[0], turn = 0, chosen = false;
+  let cats = round([...root.querySelectorAll('.ow-links a')].map(a => a.dataset.slug)), live = null, cat = null, sub = null, picked = cats[0], turn = 0, chosen = false;
 
   const madeFor = o => { const has = d => (d.for || []).includes(o), l = ready.filter(d => has(d) || (live?.templateOccasions[d.id] || []).includes(o)); return [...l.filter(has), ...l.filter(d => !has(d))]; };
   const memo = new Map();
@@ -56,48 +56,74 @@ if (root && svg) {
   const subHref = o => `/occasions/${o.primary && o.categories.includes(o.primary) ? o.primary : o.categories[0]}/${o.slug}`;
   const split = t => { if (t.length < 9 || !t.includes(' ')) return [t]; const w = t.split(' '); let best = [t], len = 99; for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), m = Math.max(a.length, b.length); if (m < len) { len = m; best = [a, b]; } } return best; };
 
-  /** What the ring shows now: the 17 celebrations, or up to eight occasions of one of them. */
+  /** Everything on the ring: the 17 celebrations, or all occasions of one of them (eight are seen at a time; more arrive as it turns). */
   function items() {
-    if (!cat) return cats.map(c => ({ key: c, text: NAME[c] || c, icon: CAT_ICON[c] || 'star', href: catHref(c), on: c === picked, label: `${NAME[c] || c}` }));
-    const l = subsOf(cat), few = l.length < 5, list = few ? l : l.slice(page * 8, page * 8 + 8);
-    return [...(few ? [{ key: '', text: `All ${NAME[cat]}`, icon: 'grid', href: catHref(cat), on: !sub }] : []), ...list.map(o => ({ key: o.slug, text: nameOf(o), icon: iconFor(o.slug, cat), href: subHref(o), on: sub === o.slug }))];
+    if (!cat) return cats.map(c => ({ key: c, text: NAME[c] || c, icon: CAT_ICON[c] || 'star', href: catHref(c) }));
+    const l = subsOf(cat);
+    return [...(l.length < 5 ? [{ key: '', text: `All ${NAME[cat]}`, icon: 'grid', href: catHref(cat) }] : []), ...l.map(o => ({ key: o.slug, text: nameOf(o), icon: iconFor(o.slug, cat), href: subHref(o) }))];
   }
-  const pages = () => cat ? Math.max(1, Math.ceil(subsOf(cat).length / 8)) : 1;
+
+  /* rot: which piece is at the top, in pieces (2.5 = half way between the third and the fourth). The pieces turn; their words stay upright. */
+  let list = [], n = 0, rot = 0, W = [], G = {}, fits = new Map();
+  const mod = (a, b) => ((a % b) + b) % b, topItem = () => list[mod(Math.round(rot), list.length)];
 
   function draw(motion) {
-    const list = items(), n = list.length, S = svg.clientWidth || 360, C = S / 2, R = C - 2, r = S * (n > 10 ? .222 : .245), arc = 2 * Math.PI / n, gap = n > 10 ? 2.5 : S * .012, big = n <= 10;
+    list = items(); n = Math.min(list.length, cat ? 8 : 99); const S = svg.clientWidth || 360, C = S / 2, R = C - 2, r = S * (n > 10 ? .222 : .245), arc = 2 * Math.PI / n, gap = n > 10 ? 2.5 : S * .012, big = n <= 10;
     svg.setAttribute('viewBox', `0 0 ${S} ${S}`); hub.style.setProperty('--d', `${(r * 2 - S * .045).toFixed(1)}px`);
-    const pt = (q, a) => `${(C + q * Math.sin(a)).toFixed(2)} ${(C - q * Math.cos(a)).toFixed(2)}`, fs = big ? Math.max(12.5, Math.min(17, S * .034)) : Math.max(10.8, Math.min(15, S * .0305)), ic = big ? Math.min(34, S * .068) : Math.min(28, S * .055);
-    svg.replaceChildren(...list.map((it, i) => {
-      const m = i * arc, a = m - arc / 2, b = m + arc / 2, go = gap / 2 / R, gi = gap / 2 / r, lines = big ? split(it.text) : [it.text], large = arc > Math.PI ? 1 : 0, f = big && Math.max(...lines.map(t => t.length)) > 11 ? fs * .9 : fs;
-      const shape = s('path', { class: 'ow-w', d: `M${pt(R, a + go)}A${R} ${R} 0 ${large} 1 ${pt(R, b - go)}L${pt(r, b - gi)}A${r} ${r} 0 ${large} 0 ${pt(r, a + gi)}z` });
-      // seventeen narrow pieces: near the top and bottom the word sits at the wide outer end
-      const up = Math.cos(m) > .55 && !big, mid = big ? (R + r) / 2 + S * .012 : Math.abs(Math.cos(m)) > .55 ? R * .79 : R * .745, x = C + mid * Math.sin(m), y = C - mid * Math.cos(m), hText = lines.length * fs * 1.16, tot = ic + 6 + hText, y0 = y - tot / 2;
-      const iy = up ? y0 + hText + 6 : y0, ty = (up ? y0 : y0 + ic + 6) + fs * .86;
-      const g = s('a', { class: 'ow-i', href: it.href, 'data-k': it.key, 'aria-label': it.text, style: `--i:${i};--a:${(m * 57.2958).toFixed(1)}deg`, ...(it.on ? { 'aria-current': 'true' } : {}) }, shape,
-        s('g', { class: 'ow-t' }, s('path', { class: 'ow-ic', d: I[it.icon], transform: `translate(${(x - ic / 2).toFixed(1)} ${iy.toFixed(1)}) scale(${(ic / 24).toFixed(3)})` }),
-          ...lines.map((t, k) => { const e = s('text', { x: x.toFixed(1), y: (ty + k * fs * 1.16).toFixed(1), 'font-size': f.toFixed(1), 'text-anchor': 'middle' }); e.textContent = t; return e; })));
-      return g;
-    }));
-    // no word may touch the edge of its piece: move it a little, then make it slightly smaller
-    svg.querySelectorAll('.ow-t').forEach((g, i) => {
-      const bx = [...g.querySelectorAll('text')].map(t => t.getBBox()), m = i * arc; if (!bx[0]?.width) return;
-      const cx = bx[0].x + bx[0].width / 2, cy = bx[0].y;
-      const out = (dx, dy, k) => Math.max(...bx.flatMap(b => [[b.x, b.y + 3], [b.x + b.width, b.y + 3], [b.x, b.y + b.height - 3], [b.x + b.width, b.y + b.height - 3]].map(([x, y]) => { const X = cx + (x - cx) * k + dx - C, Y = cy + (y - cy) * k + dy - C, q = Math.hypot(X, Y); let t = Math.atan2(X, -Y) - m; t = Math.atan2(Math.sin(t), Math.cos(t)); return Math.max((Math.abs(t) - arc / 2) * q, q - R, r - q) + (big ? 5 : 2.5); })));
-      if (out(0, 0, 1) <= 0) return;
-      for (const k of [1, .95, .9, .85, .8]) { let best = null; for (let dx = -26; dx <= 26; dx += 2) for (let dy = -26; dy <= 26; dy += 2) if (out(dx, dy, k) <= 0 && (!best || Math.hypot(dx, dy) < Math.hypot(...best))) best = [dx, dy];
-        if (best) { g.setAttribute('transform', `translate(${(cx * (1 - k) + best[0]).toFixed(1)} ${(cy * (1 - k) + best[1]).toFixed(1)}) scale(${k})`); return; } }
-    });
+    G = { S, C, R, r, arc, big, fs: big ? Math.max(12.5, Math.min(17, S * .034)) : Math.max(10.8, Math.min(15, S * .0305)), ic: big ? Math.min(34, S * .068) : Math.min(28, S * .055) }; fits.clear();
+    const pt = (q, a) => `${(C + q * Math.sin(a)).toFixed(2)} ${(C - q * Math.cos(a)).toFixed(2)}`, a = -arc / 2, b = arc / 2, go = gap / 2 / R, gi = gap / 2 / r, large = arc > Math.PI ? 1 : 0;
+    const piece = `M${pt(R, a + go)}A${R} ${R} 0 ${large} 1 ${pt(R, b - go)}L${pt(r, b - gi)}A${r} ${r} 0 ${large} 0 ${pt(r, a + gi)}z`;
+    W = Array.from({ length: n }, () => { const shape = s('path', { class: 'ow-w', d: piece }), icon = s('path', { class: 'ow-ic' }), words = s('g'), el = s('a', { class: 'ow-i' }, shape, s('g', { class: 'ow-t' }, icon, words)); return { el, shape, icon, words, v: null }; });
+    const probe = G.probe = s('text', { 'font-size': '100', 'text-anchor': 'middle', visibility: 'hidden' }); svg.replaceChildren(s('g', { class: 'ow-i' }, probe), ...W.map(w => w.el));
+    probe.textContent = 'Ag'; const bb = probe.getBBox(); G.asc = -bb.y / 100; G.high = bb.height / 100;
+    place(); back.hidden = !cat; root.classList.toggle('is-top', !cat); centre();
     svg.classList.remove('is-in'); if (motion && !reduceMotion.matches) { void svg.getBoundingClientRect(); svg.classList.add('is-in'); }
-    const p = pages(); back.hidden = !cat; prev.hidden = next.hidden = cat ? p < 2 : false; root.classList.toggle('is-top', !cat);
-    prev.setAttribute('aria-label', cat ? 'Previous occasions' : 'Previous celebration'); next.setAttribute('aria-label', cat ? 'More occasions' : 'Next celebration');
-    centre();
   }
+  /** Where the words and the picture of one piece go when it rests in one place of the ring: no word may touch the edge of its piece. */
+  function fit(it, slot) {
+    const id = `${it.key}|${slot}`; if (fits.has(id)) return fits.get(id);
+    const { S, C, R, r, arc, big, fs, ic } = G, m = slot * arc, lines = big ? split(it.text) : [it.text], f = big && Math.max(...lines.map(t => t.length)) > 11 ? fs * .9 : fs;
+    // seventeen narrow pieces: near the top and bottom the word sits at the wide outer end
+    const up = Math.cos(m) > .55 && !big, mid = big ? (R + r) / 2 + S * .012 : Math.abs(Math.cos(m)) > .55 ? R * .79 : R * .745, x = C + mid * Math.sin(m), y = C - mid * Math.cos(m), hText = lines.length * fs * 1.16, y0 = y - (ic + 6 + hText) / 2;
+    const iy = (up ? y0 + hText + 6 : y0) + ic / 2, ty = (up ? y0 : y0 + ic + 6) + fs * .86;
+    const bx = lines.map((t, k) => { G.probe.textContent = t; const w = G.probe.getBBox().width * f / 100; return { x: x - w / 2, y: ty + k * fs * 1.16 - G.asc * f, width: w, height: G.high * f }; }), cy = bx[0].y;
+    const out = (dx, dy, k) => { let top = -99; for (const b of bx) for (const X0 of [b.x, b.x + b.width]) for (const Y0 of [b.y + 3, b.y + b.height - 3]) { const X = x + (X0 - x) * k + dx - C, Y = cy + (Y0 - cy) * k + dy - C, q = Math.hypot(X, Y); let t = Math.atan2(X, -Y) - m; t = Math.atan2(Math.sin(t), Math.cos(t)); top = Math.max(top, (Math.abs(t) - arc / 2) * q, q - R, r - q); } return top + (big ? 5 : 2.5); };
+    let k = 1, d = [0, 0];
+    if (out(0, 0, 1) > 0) find: for (k of [1, .95, .9, .85, .8, .74]) { let best = null; for (let dx = -26; dx <= 26; dx += 2) for (let dy = -26; dy <= 26; dy += 2) { const far = Math.hypot(dx, dy); if ((!best || far < best[2]) && out(dx, dy, k) <= 0) best = [dx, dy, far]; } if (best) { d = best; break find; } }
+    const polar = (px, py) => { const X = x + (px - x) * k + d[0] - C, Y = cy + (py - cy) * k + d[1] - C; let t = Math.atan2(X, -Y) - m; return [Math.hypot(X, Y), Math.atan2(Math.sin(t), Math.cos(t))]; };
+    const v = { k, w: polar(x, ty), i: polar(x, iy) }; fits.set(id, v); return v;
+  }
+  /** Put every piece where the wheel now stands. */
+  function place() {
+    const { C, arc, fs, ic, big } = G, L = list.length;
+    W.forEach((w, j) => {
+      const v = j + n * Math.round((rot - j) / n), p = v - rot, it = list[mod(v, L)];
+      if (w.v !== v) {                                                    // a new occasion comes round at the bottom
+        const first = w.v === null, same = !first && mod(w.v, L) === mod(v, L); w.v = v; w.el.style.setProperty('--i', Math.round(mod(p, n))); w.el.style.setProperty('--a', `${(p * arc * 57.3).toFixed(1)}deg`);
+        if (!same) { const lines = big ? split(it.text) : [it.text], f = big && Math.max(...lines.map(t => t.length)) > 11 ? fs * .9 : fs; w.it = it; w.el.setAttribute('href', it.href); w.el.dataset.k = it.key; w.el.setAttribute('aria-label', it.text); w.icon.setAttribute('d', I[it.icon]);
+          w.words.replaceChildren(...lines.map((t, k) => { const e = s('text', { x: 0, y: (k * fs * 1.16).toFixed(1), 'font-size': f.toFixed(1), 'text-anchor': 'middle' }); e.textContent = t; return e; })); }
+      }
+      const lo = Math.floor(p + 1e-6), t = Math.max(0, p - lo), A = fit(it, mod(lo, n)), B = t < .002 ? A : fit(it, mod(lo + 1, n)), mix = (a, b) => a + (b - a) * t, m = p * arc, k = mix(A.k, B.k);
+      const at = key => { const q = mix(A[key][0], B[key][0]), g = m + mix(A[key][1], B[key][1]); return [C + q * Math.sin(g), C - q * Math.cos(g)]; }, [tx, ty] = at('w'), [ix, iy] = at('i'), z = ic / 24 * k;
+      w.shape.setAttribute('transform', `rotate(${(m * 57.29578).toFixed(2)} ${C} ${C})`); w.words.setAttribute('transform', `translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${k.toFixed(3)})`); w.icon.setAttribute('transform', `translate(${(ix - 12 * z).toFixed(1)} ${(iy - 12 * z).toFixed(1)}) scale(${z.toFixed(3)})`);
+      const on = cat ? sub === it.key || (!sub && !it.key) : picked === it.key; if (on !== w.on || !w.el.hasAttribute('data-on')) { w.on = on; w.el.dataset.on = +on; on ? w.el.setAttribute('aria-current', 'true') : w.el.removeAttribute('aria-current'); }
+    });
+  }
+  /* turning */
+  let raf = 0; const still = () => { cancelAnimationFrame(raf); raf = 0; };
+  function spin(to, ms, done) {
+    still(); const from = rot; if (reduceMotion.matches || Math.abs(to - from) < .001) { rot = to; place(); done?.(); return; }
+    let t0 = 0; const step = now => { t0 ||= now; const t = Math.min(1, (now - t0) / ms); rot = from + (to - from) * (1 - (1 - t) ** 3); if (t < 1) { place(); raf = requestAnimationFrame(step); } else { rot = to; place(); raf = 0; done?.(); } }; raf = requestAnimationFrame(step);
+  }
+  /** Until someone touches it the whole wheel drifts slowly, one turn in about a minute and a half. */
+  let drift = !reduceMotion.matches, seen = false, over = false;
+  function roll() { still(); if (!drift || !seen || cat) return; let last = 0; const step = now => { if (!drift || !seen || cat) { raf = 0; return; } if (last && !over && !document.hidden) { rot += Math.min(50, now - last) / 5200; place(); } last = now; raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); }
+  const stop = () => { if (drift) { drift = false; still(); } };
   /** The middle of the wheel: what is chosen, and the way inside. */
   function centre() {
-    const p = pages(), inside = !cat && chosen ? subsOf(picked).length : 0, go = inside > 1;
+    const inside = !cat && chosen ? subsOf(picked).length : 0, go = inside > 1;
     hub.replaceChildren(...[cat || chosen ? null : h('img', { src: '/icon-192.png', alt: '', width: '192', height: '192' }), h('b', { text: cat ? NAME[cat] : chosen ? NAME[picked] : 'Choose your occasion' }),
-      h('span', { text: cat ? (p > 1 ? `${page + 1} of ${p}` : `${inCat(cat).length} designs`) : !chosen ? `${cats.length} celebrations` : go ? `${inside} occasions` : `${inCat(picked).length} designs` }), go ? h('em', {}, 'Go inside') : null].filter(Boolean));
+      h('span', { text: cat ? `${subsOf(cat).length} occasions` : !chosen ? `${cats.length} celebrations` : go ? `${inside} occasions` : `${inCat(picked).length} designs` }), go ? h('em', {}, 'Go inside') : null].filter(Boolean));
     hub.classList.toggle('is-sub', !!cat || chosen); hub.disabled = !cat && !go; hub.setAttribute('aria-label', cat ? `${NAME[cat]}. Back to all celebrations` : go ? `${NAME[picked]}: go inside to its ${inside} occasions` : 'Choose your occasion');
   }
   /** The cards under the wheel: real designs of whatever is chosen. */
@@ -113,40 +139,47 @@ if (root && svg) {
     row.scrollLeft = 0; row.classList.remove('is-in'); if (motion && !reduceMotion.matches) { void row.offsetWidth; row.classList.add('is-in'); }
   }
   const focusBack = kb => { if (kb) svg.querySelector('a')?.focus({ preventScroll: true }); };
-  function choose(k, kb) {
-    if (cat) { sub = k || null; mark(k); cards(true); return; }
-    if (chosen && k === picked && subsOf(k).length > 1) { inside(kb); return; }      // the second tap goes in
-    picked = k; chosen = true; sub = null; mark(k); centre(); cards(true);
+  /** Make the piece at place v the chosen one, and bring it to the top. */
+  function pick(v, ms = 620) {
+    const it = list[mod(v, list.length)], was = cat ? sub : chosen && picked; if (cat) sub = it.key || null; else { picked = it.key; chosen = true; sub = null; centre(); }
+    spin(v, ms); if (was !== (cat ? sub : picked)) cards(true);
   }
-  const inside = kb => { cat = picked; sub = null; page = 0; draw(true); focusBack(kb); };
-  const mark = k => svg.querySelectorAll('.ow-i').forEach(a => a.dataset.k === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  const home = kb => { if (!cat) return; cat = sub = null; page = 0; draw(true); cards(true); if (kb) svg.querySelector('[aria-current]')?.focus({ preventScroll: true }); };
-  const flip = d => {
-    if (!cat) { picked = cats[(cats.indexOf(picked) + d + cats.length) % cats.length]; chosen = true; sub = null; mark(picked); centre(); cards(true); return; }
-    const p = pages(); page = (page + d + p) % p; draw(true); };
-  svg.addEventListener('click', e => { const a = e.target.closest('.ow-i'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (Date.now() < turn) return; choose(a.dataset.k, e.detail === 0); });
-  chips.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); sub = sub === a.dataset.k ? null : a.dataset.k; cards(true); });
+  function inside(kb) { stop(); still(); cat = picked; sub = null; rot = 0; draw(true); focusBack(kb); }
+  function home(kb) { if (!cat) return; still(); cat = sub = null; rot = Math.max(0, cats.indexOf(picked)); draw(true); cards(true); if (kb) svg.querySelector('[aria-current]')?.focus({ preventScroll: true }); }
+  svg.addEventListener('click', e => { const a = e.target.closest('a.ow-i'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (Date.now() < turn) return; stop();
+    const w = W.find(x => x.el === a); if (!cat && chosen && w.it.key === picked && subsOf(picked).length > 1) { inside(e.detail === 0); return; }   // the second tap goes in
+    pick(w.v); });
+  chips.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); stop(); sub = sub === a.dataset.k ? null : a.dataset.k; cards(true); });
   back.addEventListener('click', e => home(e.detail === 0)); hub.addEventListener('click', e => cat ? home(e.detail === 0) : inside(e.detail === 0));
-  prev.addEventListener('click', () => flip(-1)); next.addEventListener('click', () => flip(1));
   root.addEventListener('keydown', e => {
     if (e.key === 'Escape' && cat) { home(true); return; }
-    const l = [...svg.querySelectorAll('.ow-i')], i = l.indexOf(document.activeElement); if (i < 0) return;
-    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); l[(i + d + l.length) % l.length].focus({ preventScroll: true }); }
+    const w = W.find(x => x.el === document.activeElement), d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!w || !d) return;
+    e.preventDefault(); stop(); const v = w.v + d; pick(v, 380); W.find(x => mod(x.v - v, n) === 0)?.el.focus({ preventScroll: true });
   });
-  // a swipe across the wheel turns to the next occasions
-  let x0 = null, y0 = 0; svg.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
-  addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(e.clientY - y0) * 1.4) { turn = Date.now() + 350; if (!cat || pages() > 1) flip(dx < 0 ? 1 : -1); } });
-  addEventListener('pointercancel', () => { x0 = null; }); svg.addEventListener('dragstart', e => e.preventDefault());
+  svg.addEventListener('focusin', e => { if (e.target.matches?.(':focus-visible')) stop(); });
+  svg.addEventListener('pointerenter', e => { over = e.pointerType === 'mouse'; }); svg.addEventListener('pointerleave', () => { over = false; });
+  // a finger (or the mouse) turns the wheel; up and down still scrolls the page
+  let hold = null; const angle = e => { const b = svg.getBoundingClientRect(); return Math.atan2(e.clientX - b.left - b.width / 2, b.top + b.height / 2 - e.clientY); };
+  svg.addEventListener('pointerdown', e => { if (e.button || !e.isPrimary) return; const moving = raf && !drift; stop(); still(); hold = { id: e.pointerId, x: e.clientX, y: e.clientY, a: angle(e), on: false, moving, trail: [] }; });
+  addEventListener('pointermove', e => {
+    if (!hold || e.pointerId !== hold.id) return; if (!hold.on) { if (Math.hypot(e.clientX - hold.x, e.clientY - hold.y) < 7) return; hold.on = true; hold.a = angle(e); root.classList.add('is-held'); try { svg.setPointerCapture(e.pointerId); } catch { /* already gone */ } }
+    const a = angle(e); let d = a - hold.a; d = Math.atan2(Math.sin(d), Math.cos(d)); hold.a = a; rot -= d / G.arc; hold.trail.push([e.timeStamp, rot]); if (hold.trail.length > 6) hold.trail.shift(); place();
+  });
+  const drop = e => { if (!hold || e.pointerId !== hold.id) return; const g = hold; hold = null; root.classList.remove('is-held');
+    if (!g.on) { if (g.moving && e.type === 'pointercancel') pick(Math.round(rot), 300); return; }
+    turn = Date.now() + 350; const [t0, r0] = g.trail[0] || [0, rot], t = e.timeStamp, v = t - (g.trail.at(-1)?.[0] || 0) < 90 && t > t0 ? (rot - r0) / (t - t0) : 0, go = Math.max(-n * 1.2, Math.min(n * 1.2, v * 330)); pick(Math.round(rot + go), 520 + Math.min(900, Math.abs(go) * 130)); };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop); svg.addEventListener('dragstart', e => e.preventDefault());
 
   root.classList.add('is-on'); draw(false); cards(false);
   let w = svg.clientWidth; new ResizeObserver(() => { if (Math.abs(svg.clientWidth - w) > 1) { w = svg.clientWidth; draw(false); } }).observe(svg);
   document.fonts?.ready.then(() => draw(false));
-  if ('IntersectionObserver' in window && !reduceMotion.matches) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); if (!cat) draw(true); cards(true); } }, { threshold: .35 }); io.observe(svg); }
+  if ('IntersectionObserver' in window && !reduceMotion.matches) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); if (!cat && drift) { rot = -4; draw(false); spin(0, 1500, roll); } cards(true); } }, { threshold: .35 }); io.observe(svg);
+    new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && !raf) roll(); }, { threshold: .2 }).observe(svg); }
   const load = async () => {
     try {
       const c = await (await fetch('/api/catalogue')).json(); live = c;
       const l = round(c.categories.filter(x => !x.parent && inCat(x.slug).length).sort((a, b) => a.sort - b.sort).map(x => x.slug));
-      if (l.length && l.join() !== cats.join() && !cat) { cats = l; draw(false); cards(false); } else if (!cat) { centre(); cards(false); }
+      if (l.length && l.join() !== cats.join() && !cat) { cats = l; still(); rot = 0; draw(false); cards(false); roll(); } else if (!cat) { centre(); cards(false); }
     } catch { /* the seventeen celebrations still work; their pages list every occasion */ }
   };
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '900px' }).observe(root);
