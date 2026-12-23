@@ -23,3 +23,6 @@
 - **Add artwork:** add it to `scripts/art/studio_art.py`, run it, and it appears in the library with its category and search words. Original or licensed artwork only. No National Flag, Ashoka chakra, State Emblem or Red Cross.
 - **Tests:** `tests/studio.test.mjs`, and the Studio cases in `tests/server.test.mjs`.
 - **Roll back:** revert the release commit. The database change is additive and can stay.
+
+## Free PDF invitation (`/free-pdf-invitation`)
+Made entirely in the visitor's browser, so it costs nothing to run and no personal detail is uploaded. `public/engine/pdf/paint.js` draws the pages on canvas from the Studio looks; `file.js` writes the PDF (one picture per page plus tappable links); `maker.js` is the page. NYOTLY's mark is on every page and its logo band on the last one.

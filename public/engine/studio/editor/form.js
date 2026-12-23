@@ -2,9 +2,10 @@
 import { isSafeMapsUrl, newId } from '../../schema.js';
 import { S, commit, loadMedia, pick, thumbOf, toast, upload } from './core.js';
 import { btn, h, note } from './ui.js';
+import { FUNCTIONS } from '../ideas.js';
 
 const MAIN = { events: ['title', 'items', 'timer'], venue: ['title', 'name', 'address', 'mapsUrl', 'photo', 'note'], rsvp: ['title', 'note', 'deadline', 'allowGuestCount', 'maxGuests', 'askEvents', 'askDiet'], family: ['title', 'blessing', 'brideTitle', 'brideFamily', 'groomTitle', 'groomFamily', 'hosts', 'message'], couple: ['title', 'photoA', 'nameA', 'bioA', 'photoB', 'nameB', 'bioB'], story: ['title', 'intro', 'milestones', 'video'], stay: ['title', 'intro', 'hotels', 'pickup'], gallery: ['title', 'items'], closing: ['title', 'message', 'signature', 'share'], cover: ['partnerA', 'partnerB', 'date', 'time', 'city'], item: ['name', 'date', 'start', 'end', 'venue', 'description', 'dressCode', 'mapsUrl', 'photo', 'title', 'when', 'text', 'icon', 'phone', 'role', 'address', 'caption', 'url', 'q', 'a', 'label', 'whatsapp', 'side', 'relation', 'rsvp', 'times', 'route'] };
-export const FUNCTIONS = { wedding: ['Roka', 'Engagement', 'Haldi', 'Mehendi', 'Sangeet', 'Wedding Ceremony', 'Reception'], birthday: ['Party', 'Cake cutting', 'Dinner', 'Games'], puja: ['Sthapana', 'Puja', 'Aarti', 'Prasad'], festivals: ['Puja', 'Celebration', 'Dinner'], housewarming: ['Griha Pravesh', 'Havan', 'Lunch'], baby: ['Ceremony', 'Lunch', 'Games'], corporate: ['Registration', 'Keynote', 'Panel', 'Networking dinner'], education: ['Welcome', 'Performances', 'Prize giving'], other: ['Ceremony', 'Lunch', 'Dinner', 'Party'] };
+export { FUNCTIONS };
 let n = 0;
 export function field(f, obj, redraw) {
   const id = `fx${++n}`, val = obj[f.key], set = v => { obj[f.key] = v; commit(`f-${id}`); }, lab = h('label', { for: id, text: f.label + (f.required ? ' *' : '') }), hint = f.help ? h('small', { text: f.help }) : '', err = h('p', { class: 'sx-err', hidden: true, role: 'alert' });

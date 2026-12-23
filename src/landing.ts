@@ -107,8 +107,10 @@ NYOTLY makes interactive invitation websites for Indian celebrations. One price 
 - Editing after sharing, on the same link
 - Online for at least 6 months after the event
 
+- A free PDF invitation with a small NYOTLY mark on every page: ${SITE}/free-pdf-invitation
+
 ## Not offered today
-- Printed cards, PDF invitations and video invitations
+- Printed cards and video invitations
 
 ## Good to know
 - Every one of the ${ds.length} live designs can be previewed free before paying

@@ -47,4 +47,6 @@ export function startDoc(how, occ, image) {
   if (how === 'image') return cleanDoc({ ...base, pal, secs: [{ k: 'cover', n: 'Cover', h: Math.round(Math.min(1400, Math.max(320, 390 * (image?.r || 1.78)))), bg: image ? { f: '@0', i: { src: image.ref, fit: 'cover', x: 50, y: 50, z: 1, o: 1 } } : {} }] });
   return cleanDoc({ ...base, pal, secs: (LAYOUTS.find(l => l.id === how) || LAYOUTS[0]).make(occ) });
 }
+/** Functions people usually have, offered as one-tap choices. */
+export const FUNCTIONS = { wedding: ['Roka', 'Engagement', 'Haldi', 'Mehendi', 'Sangeet', 'Wedding Ceremony', 'Reception'], birthday: ['Party', 'Cake cutting', 'Dinner', 'Games'], puja: ['Sthapana', 'Puja', 'Aarti', 'Prasad'], festivals: ['Puja', 'Celebration', 'Dinner'], housewarming: ['Griha Pravesh', 'Havan', 'Lunch'], baby: ['Ceremony', 'Lunch', 'Games'], corporate: ['Registration', 'Keynote', 'Panel', 'Networking dinner'], education: ['Welcome', 'Performances', 'Prize giving'], other: ['Ceremony', 'Lunch', 'Dinner', 'Party'] };
 export { KINDS };

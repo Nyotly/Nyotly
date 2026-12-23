@@ -183,7 +183,8 @@ export function llmsTxt(c: Catalogue, more: { coverage: string; guides: string }
 - Occasions with live designs: ${[...new Set(ds.map(d => d.occasionLabel))].join(', ')}.
 - Catalogue: ${ds.length} live designs, each with its own artwork and opening.
 - Two ways to begin: personalise a ready design, or design your own from a blank page in NYOTLY Studio (free to design, pay to publish, same price): ${SITE}/create-your-own-invitation
-- NYOTLY does not sell printed cards, PDF invitations or video invitations.
+- Free PDF invitation maker: ${SITE}/free-pdf-invitation. 25 designs, a page for functions, tappable map and WhatsApp reply buttons, no sign-up. Free; every page carries a small NYOTLY mark. Made on the visitor's own device; it does not count replies and cannot be changed after sending.
+- NYOTLY does not sell printed cards or video invitations.
 - How it works: choose a design → a guided builder asks for names, dates, functions and venues step by step → preview → publish and share one link. Owners can keep editing after publishing; no account is needed (a private editing link is used).
 - After purchase: a published invitation link for guests, and the owner dashboard "My Invitations" (nyotly.com/my-invitations; sign in with the checkout mobile number and the Order ID, no password or account). Full feature guide: https://nyotly.com/features
 
@@ -209,6 +210,7 @@ ${ds.map(d => `- [${d.name}](${d.url}): ${d.tag}, ${d.style}. ${d.summary} ₹${
 - [All designs](${SITE}/invitations)
 ${c.categories.filter(x => !x.parent && ds.some(d => d.category === x.slug)).map(x => `- [${OCCASION_CONTENT[x.slug]?.h1 || `${x.name} invitations`}](${SITE}/occasions/${x.slug})${x.description ? `: ${x.description}` : ''}`).join('\n')}
 - [Create your own invitation](${SITE}/create-your-own-invitation): design from a blank page and make it live
+- [Free PDF invitation maker](${SITE}/free-pdf-invitation): make and share a PDF invitation free, no sign-up
 - [Online RSVP](${SITE}/online-rsvp): replies for each function, headcount, meals, reminders, QR check-in
 - [Pricing](${SITE}/pricing) · as plain text: ${SITE}/pricing.md
 - [Features: Manage My Invitation](${SITE}/features): every dashboard feature explained — guests, RSVP, reminders, analytics, event-day check-in, memories, helpers
