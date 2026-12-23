@@ -168,6 +168,12 @@ export function publicSettings(settings: any) {
     memories: { wishesOpen: m.wishesOpen !== false, photosOpen: !!m.photosOpen, show: !!m.show, thankYou: typeof m.thankYou === 'string' ? m.thankYou : '', announcement: typeof m.announcement === 'string' ? m.announcement : '', videoUrl: typeof m.videoUrl === 'string' ? m.videoUrl : '', archived: !!m.archived },
   };
 }
+/** An invitation made in the Studio: guests can add photos only when that is part of its design (and so of its price). It is then on
+ *  until the host switches it off. Ready designs are not affected. */
+export function studioSettings(settings: any, content: any) {
+  const doc = content?.studio?.doc; if (!doc) return settings;
+  return { ...(settings || {}), memories: { ...(settings?.memories || {}), photosOpen: doc.gp === true && settings?.memories?.photosOpen !== false } };
+}
 /** Validate host settings from the dashboard; anything unknown is dropped. */
 export function cleanSettings(input: any, prev: any) {
   const t = (v: unknown, n: number) => typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000B-\u001F\u007F<>]/g, '').trim().slice(0, n) : '';

@@ -11,7 +11,7 @@ const env = { SUPABASE_URL: 'https://db.test', SUPABASE_SECRET_KEY: 'x', RATE_SA
   ASSETS: { fetch: async () => new Response('', { status: 404 }) } };
 const id = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const INV = [['victim-wedding', 1], ['victim-second', 2], ['attacker-card', 3]];
-let db, calls, rzpState, fail;
+let db, calls, rzpState, fail, rzpPay;
 const J = (d, s = 200) => new Response(JSON.stringify(d), { status: s });
 // just enough of PostgREST: col=eq./in./is./gt., order ignored, limit + offset, max 1,000 rows like production
 function query(table, url) {
@@ -25,6 +25,8 @@ globalThis.fetch = async (u, init = {}) => {
   const url = new URL(String(u.url || u)), m = init.method || 'GET', p = url.pathname; calls.push(`${m} ${url.host}${p}`);
   if (url.host === 'api.razorpay.com') {
     if (rzpState === 'down') return J({}, 503);
+    if (m === 'POST' && p.endsWith('/orders')) { const b = JSON.parse(init.body); return J({ id: `order_NEW${b.amount}XX`, amount: b.amount }); }
+    if (rzpPay && !p.endsWith('/payments')) return p.endsWith('/capture') ? J({ status: 'captured' }) : J(rzpPay);
     const pay = { id: 'pay_AAAAAA1', order_id: 'order_VICTIM1', amount: 99900, currency: 'INR', status: rzpState, contact: '+919811111111' };
     return p.endsWith('/payments') ? J({ items: rzpState === 'none' ? [] : [pay] }) : J(pay);
   }
@@ -43,7 +45,7 @@ globalThis.fetch = async (u, init = {}) => {
 const call = (path, { body, cookie, method, headers } = {}) => worker.fetch(new Request(`https://nyotly.com${path}`, { method: method || (body ? 'POST' : 'GET'), body: body && (typeof body === 'string' ? body : JSON.stringify(body)), headers: { Origin: 'https://nyotly.com', 'CF-Connecting-IP': '1.2.3.4', ...(cookie ? { Cookie: cookie } : {}), ...headers } }), env, { waitUntil() {}, passThroughOnException() {} });
 const ORDER = { v1: 'NY-1111-1111-1111', v2: 'NY-2222-2222-2222', atk: 'NY-3333-3333-3333' };
 async function reset() {
-  calls = []; rzpState = 'captured'; fail = null; store.clear();
+  calls = []; rzpState = 'captured'; fail = null; rzpPay = null; store.clear();
   db = { hits: {}, _h: {}, customer_sessions: [], admin_audit_log: [], invitation_audit: [], guests: [], rsvps: [], checkins: [], invitation_events: [], wishes: [], memory_photos: [], reminders: [], collaborators: [], templates: [], orders: [],
     invitations: INV.map(([slug, n]) => ({ id: id(n), slug, template_id: 'ivory-floral-wedding-001', status: 'active', payment_status: 'paid', is_demo: false, published_version: 1, settings: {}, updated_at: '2026-12-01' })), invitation_versions: INV.map(([, n]) => ({ id: id(50 + n), invitation_id: id(n), version: 1, content: { cover: { partnerA: 'A', partnerB: 'B', date: '2027-02-01' } } })) };
   const { mobileHash } = await import(pathToFileURL(out2)); const vic = await mobileHash(env, '+919811111111');
@@ -145,4 +147,35 @@ test('Studio history: an owner sees only the versions of their own invitation', 
 });
 test('Studio: a from-scratch invitation that is not paid never opens for guests', async () => {
   await studioSetup(); db.invitations[0].payment_status = 'unpaid'; const r = await call('/api/i/victim-wedding'); assert.ok(r.status >= 400 || !(await r.json()).content);
+});
+
+// ── NYOTLY Studio: the price follows the photos, and the server decides it ──
+const M = 'media:00000000-0000-4000-8000-000000000077', page = (n, more = {}) => ({ cover: { partnerA: 'A', partnerB: 'B', date: '2027-02-01', time: '18:00', city: 'Pune' }, rsvp: { maxGuests: 4 }, studio: { doc: { occ: 'corporate', ...more, secs: [{ k: 'cover', bg: { i: { src: M } }, objs: [] }, { k: 'free', bg: n > 1 ? { i: { src: M } } : {}, objs: [] }, { k: 'rsvp', objs: [] }] } } });
+const buySetup = async (content, paid) => { const as = await studioSetup(); db.media = [{ id: M.slice(6), invitation_id: id(1), deleted_at: null }]; db.orders = []; Object.assign(db.invitations[0], { payment_status: paid ? 'paid' : 'unpaid', published_version: 1, draft: null });
+  db.invitation_versions = [{ id: id(51), invitation_id: id(1), version: 1, content }]; if (paid) db.orders = [{ id: id(101), invitation_id: id(1), status: 'paid', mode: 'live', plan: paid, provider_order_id: 'order_FIRST1', amount_paise: [0, 49900, 99900, 199900][paid] }]; return as; };
+const buy = (as, body = {}) => call('/api/manage/checkout', { ...as(), body });
+test('Studio price: card ₹499, own photos ₹999, guest photos ₹1999, whatever the browser says', async () => {
+  for (const [c, amount, plan] of [[page(1), 49900, 1], [page(2), 99900, 2], [page(1, { gp: true }), 199900, 3]]) {
+    const as = await buySetup(c), r = await buy(as, { price: 1, plan: 1, upgrade: 2 }), j = await r.json(); assert.equal(r.status, 200, JSON.stringify(j)); assert.equal(j.amount, amount); assert.equal(db.orders[0].plan, plan); assert.equal(db.orders[0].amount_paise, amount); }
+});
+test('Studio price: a price set by the admin covers everything', async () => {
+  const as = await buySetup(page(2)); db.templates = [{ id: 'studio-wedding-001', price_inr: 99 }]; const j = await (await buy(as)).json(); assert.equal(j.amount, 9900); assert.equal(db.orders[0].plan, undefined);
+});
+test('Studio: a paid invitation cannot go above its level until the difference is paid', async () => {
+  const as = await buySetup(page(1), 1), put = c => call('/api/manage/content', { ...as(), method: 'PUT', body: { content: c, baseVersion: 1 } });
+  assert.notEqual((await put(page(1))).status, 402);
+  const no = await put(page(2)), j = await no.json(); assert.equal(no.status, 402); assert.equal(j.code, 'upgrade'); assert.match(j.error, /₹500/);
+  assert.equal((await buy(as)).status, 409); assert.equal((await buy(as, { upgrade: 1 })).status, 409);
+  const o = await (await buy(as, { upgrade: 2 })).json(); assert.equal(o.amount, 50000); assert.equal(db.orders[1].plan, 2);
+  db.orders[1].status = 'paid'; assert.notEqual((await put(page(2))).status, 402); assert.equal((await put(page(1, { gp: true }))).status, 402); assert.equal((await buy(as, { upgrade: 2 })).status, 409);
+  db.orders = []; assert.notEqual((await put(page(1, { gp: true }))).status, 402, 'activated by the admin: everything included');
+});
+test('Studio: an upgrade is captured; a stray second full payment is not', async () => {
+  for (const [paise, taken] of [[50000, true], [99900, false]]) {
+    await buySetup(page(1), 1); db.orders.push({ id: id(102), invitation_id: id(1), status: 'created', mode: 'live', plan: 2, provider_order_id: 'order_VICTIM1', amount_paise: paise, currency: 'INR', created_at: new Date().toISOString() });
+    rzpPay = { id: 'pay_AAAAAA1', order_id: 'order_VICTIM1', amount: paise, currency: 'INR', status: 'authorized' }; assert.equal((await hook()).status, 200); assert.equal(db.orders[1].status, taken ? 'paid' : 'created'); }
+});
+test('Studio: guests can add photos only when that is part of the design', async () => {
+  const seen = async (c, set = {}) => { await buySetup(c, 3); db.invitations[0].settings = set; const r = await call('/api/i/victim-wedding/photo', { body: {} }); return (await r.json()).error; };
+  assert.match(await seen(page(2), { memories: { photosOpen: true } }), /not open/); assert.doesNotMatch(await seen(page(1, { gp: true })), /not open/); assert.match(await seen(page(1, { gp: true }), { memories: { photosOpen: false } }), /not open/);
 });

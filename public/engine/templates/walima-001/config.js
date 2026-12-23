@@ -3,7 +3,7 @@ import { design } from '../../kit.js';
 // opens, then the dough-sealed lid of the deg lifts. "Dawat-e-Walima" is written in Urdu. No figures. Art: scripts/art/d_walima.py.
 // Demo date: Sunday 5 December 2027, the evening after a nikah on Saturday 4 December (Rajab 1449; clear of Ramzan and Muharram).
 export const config = design({
-  id: 'walima-001', name: 'Dastarkhwan', occasion: 'wedding', wedding: true, price: 499, for: ['walima'], titleSuffix: 'Walima invitation',
+  id: 'walima-001', name: 'Dastarkhwan', occasion: 'wedding', wedding: true, price: 999, for: ['walima'], titleSuffix: 'Walima invitation',
   card: { opens: 'Unroll the dastarkhwan', style: 'Traditional', palette: 'royal',
     summary: 'A Walima invitation: guests pull a rolled dastarkhwan open, the dishes are laid one by one, and the seal of the biryani deg is lifted under the lanterns.',
     features: ['Unrolling dastarkhwan opening', 'Original courtyard and feast artwork', 'Dawat-e-Walima in Urdu', 'Reception and dinner timings', 'Both families named', 'Countdown to dinner', 'Venue with Google Maps', 'Guest RSVP', 'Elegant music'] },

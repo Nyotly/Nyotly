@@ -26,8 +26,8 @@ test('blank is blank; starter layouts are valid for every occasion', () => {
   const b = blankDoc(); assert.equal(b.secs.length, 1); assert.equal(b.secs[0].objs.length, 0);
   for (const occ of new Set(PALETTES.flatMap(p => p.occ || p.o || []))) for (const l of LAYOUTS) { const d = startDoc(l.id || l.k || l[0], occ); assert.ok(d.secs.length > 1); assert.deepEqual(cleanDoc(d), JSON.parse(JSON.stringify(d))); }
 });
-test('the server keeps the Studio document through validation, for both prices', () => {
-  for (const [t, price] of [['studio-wedding-001', 999], ['studio-celebration-001', 499]]) {
+test('the server keeps the Studio document through validation, for both kinds', () => {
+  for (const [t, price] of [['studio-wedding-001', 499], ['studio-celebration-001', 499]]) {
     const c = getTemplate(t); assert.ok(c); assert.equal(c.catalogue.price, price);
     const v = validateContent(c.schema, { cover: { partnerA: 'A', partnerB: 'B', date: '2027-02-14' }, studio: { doc: startDoc('classic', 'wedding') } }).value;
     assert.ok(v.studio.doc.secs.some(s => s.k === 'rsvp')); assert.equal(v.rsvp.show, true); assert.ok(Object.keys(KINDS).length >= 18);

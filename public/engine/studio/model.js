@@ -143,7 +143,7 @@ export function cleanDoc(raw, out) {
   const pal = PALETTE.map((c, i) => { const v = color(d.pal?.[i]); return v && v[0] === '#' ? v.slice(0, 7) : c; });
   const op = d.open && typeof d.open === 'object' ? d.open : {}, am = d.amb && typeof d.amb === 'object' ? d.amb : {}, fo = d.fonts && typeof d.fonts === 'object' ? d.fonts : {};
   return {
-    v: DOC_V, occ: str(d.occ, 24).replace(/[^a-z0-9-]/g, '') || 'other', pal, fonts: { h: FONT[fo.h] ? fo.h : 'cormorant', b: FONT[fo.b] ? fo.b : 'manrope' },
+    v: DOC_V, occ: str(d.occ, 24).replace(/[^a-z0-9-]/g, '') || 'other', ...(d.gp === true ? { gp: true } : {}), pal, fonts: { h: FONT[fo.h] ? fo.h : 'cormorant', b: FONT[fo.b] ? fo.b : 'manrope' },
     ...(typeof d.look === 'string' && /^[a-z0-9-]{2,24}$/.test(d.look) ? { look: d.look } : {}),
     saved: (Array.isArray(d.saved) ? d.saved : []).map(c => color(c)).filter(c => c && c[0] === '#').slice(0, 24),
     open: { t: one(op.t, OPENS, 'none'), c: color(op.c, '@3') || '@3', c2: color(op.c2, '@4') || '@4', s: str(op.s, 40), m: str(op.m, 8), x: one(op.x, PAPERS, 'plain'), e: one(op.e, EMBLEMS, 'letters'), sh: one(op.sh, SEALS, 'poured') },

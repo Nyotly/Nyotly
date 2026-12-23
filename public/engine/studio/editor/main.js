@@ -10,12 +10,14 @@ import { openingStage } from './first.js';
 import { duplicate, keys, order, remove } from './actions.js';
 import { review } from './check.js';
 import { LAYOUTS, sectionPreset, startDoc } from '../ideas.js';
+import { PLAN_PRICE } from '../../prices.js';
+import { PLANS, planOf, upgradeCost } from '../plan.js';
 
 const app = document.getElementById('sx'), phone = () => innerWidth < 900, WED = 'studio-wedding-001', OTHER = 'studio-celebration-001';
 const say = (title, text, ...more) => app.replaceChildren(h('div', { class: 'sx-say-page' }, h('img', { src: '/seal.webp', alt: '', width: 72, height: 72 }), h('h1', { text: title }), h('p', { text }), ...more, h('p', {}, h('a', { href: '/create' }, 'Back to Create'))));
 
 /* ───── start: occasion, names, and how to begin ───── */
-const OCC = [['wedding', 'Wedding'], ['birthday', 'Birthday'], ['puja', 'Puja & religious'], ['festivals', 'Festival'], ['housewarming', 'Housewarming'], ['baby', 'Baby'], ['parties', 'Party'], ['education', 'School'], ['corporate', 'Work event'], ['other', 'Something else']];
+const OCC = [['wedding', 'Wedding'], ['birthday', 'Birthday'], ['puja', 'Puja & religious'], ['festivals', 'Festival'], ['housewarming', 'Housewarming'], ['baby', 'Baby'], ['parties', 'Party'], ['education', 'School or college function'], ['corporate', 'Work event'], ['other', 'Something else']];
 function start() {
   const f = { occ: OCC.some(o => o[0] === hp.get('occasion')) ? hp.get('occasion') : 'wedding', how: 'blank', file: null }, err = h('p', { class: 'sx-err', role: 'alert', hidden: true }), box = h('main', { class: 'st-start' });
   const a = h('input', { id: 'sa', maxlength: 30, autocomplete: 'off', required: '' }), b = h('input', { id: 'sb', maxlength: 30, autocomplete: 'off' }), d = h('input', { id: 'sd', type: 'date', min: new Date(Date.now() - 864e5).toISOString().slice(0, 10) }), la = h('label', { for: 'sa' }), lb = h('label', { for: 'sb' });
@@ -28,7 +30,7 @@ function start() {
   const form = h('form', { novalidate: '', onsubmit: async e => { e.preventDefault(); const fail = (m, el) => { err.textContent = m; err.hidden = false; el?.focus(); go.disabled = false; go.firstChild.textContent = 'Open the Studio'; };
     if (!a.value.trim()) return fail(f.occ === 'wedding' ? 'Please enter the first name.' : 'Please enter a name.', a); if (f.occ === 'wedding' && !b.value.trim()) return fail('Please enter the second name too.', b); err.hidden = true; go.disabled = true; go.firstChild.textContent = 'Setting out your page…';
     try { await create(f, a.value.trim(), b.value.trim(), d.value); } catch (x) { fail(x.message || 'Something went wrong. Please try again.'); } } },
-    h('fieldset', {}, h('legend', {}, 'What are you celebrating?'), occ), h('fieldset', { class: 'st-names' }, h('legend', {}, 'Who is it for?'), h('div', {}, la, a), h('div', {}, lb, b), h('div', {}, h('label', { for: 'sd' }, 'Date (you can add it later)'), d)), h('fieldset', {}, h('legend', {}, 'How would you like to begin?'), ways), err, h('div', { class: 'st-go' }, go, h('p', { class: 'sx-note', text: 'Free to design. No account needed. You pay only when you publish: ₹999 for weddings, ₹499 for everything else.' })));
+    h('fieldset', {}, h('legend', {}, 'What are you celebrating?'), occ), h('fieldset', { class: 'st-names' }, h('legend', {}, 'Who is it for?'), h('div', {}, la, a), h('div', {}, lb, b), h('div', {}, h('label', { for: 'sd' }, 'Date (you can add it later)'), d)), h('fieldset', {}, h('legend', {}, 'How would you like to begin?'), ways), err, h('div', { class: 'st-go' }, go, h('div', { class: 'st-fee' }, h('p', { class: 'sx-note', text: 'Free to design, no account needed. You pay once, when you publish. The price depends on photos:' }), h('ul', { class: 'sx-plans is-plain' }, [1, 2, 3].map(n => h('li', {}, h('span', {}, h('b', { text: PLANS[n].name }), h('small', { text: PLANS[n].text })), h('strong', { text: `₹${PLAN_PRICE[n]}` })))))));
   box.append(h('header', {}, h('a', { href: '/create', class: 'st-back' }, icon('back'), 'Create'), h('img', { src: '/icon-192.png', alt: 'NYOTLY', width: 44, height: 44 })), h('h1', { text: 'Create your own invitation' }), h('p', { class: 'st-lede', text: 'Start with a blank canvas and build it your way: colours, artwork, photos, music and a real RSVP.' }), form); app.replaceChildren(box); document.body.classList.add('is-start');
 }
 async function create(f, a, b, date) {
@@ -43,7 +45,7 @@ async function open(tok) {
   if (tok) (await import('./core.js')).useToken(tok); let r; try { r = await api(''); } catch { return say('No connection', 'Please check your internet and open this page again.'); }
   if (r.status === 401 && slugSession) return location.replace('/my-invitations'); if (r.status === 401) return say('This link does not work any more', 'It may have been replaced by a newer private link. You can also open your invitation from My Hub with your Order ID.'); if (!r.ok) return say('One moment', r.status === 429 ? 'Too many tries. Please wait a few minutes.' : 'Something went wrong. Please try again shortly.');
   const d = await r.json(), config = await loadTemplate(d.templateId); if (!config?.studio) return location.replace(`/manage${location.hash}`);
-  Object.assign(S, { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, rev: d.draftRev || 0, paid: d.paymentStatus !== 'unpaid', price: d.price, payments: d.payments, media: d.media || [], savedAt: d.draftSavedAt });
+  Object.assign(S, { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, rev: d.draftRev || 0, paid: d.paymentStatus !== 'unpaid', flat: d.flatPrice || null, have: d.paidPlan || 0, payments: d.payments, media: d.media || [], savedAt: d.draftSavedAt });
   S.c = validateContent(config.schema, d.draft || d.content || {}).value; const begin = store.get(`nyotly-studio-start-${d.slug}`); let image = null;
   if (begin && !doc().secs.length) { if (startFile) try { const m = await upload(startFile); image = { ref: m.ref, r: m.r }; } catch (e) { setTimeout(() => toast(e.message, 'bad'), 1500); } S.c.studio.doc = startDoc(begin.how, begin.occ, image); S.c.music.enabled = false; fresh = begin.how; store.del(`nyotly-studio-start-${d.slug}`); }
   if (!doc().secs.length) S.c.studio.doc = startDoc('blank', config.id === WED ? 'wedding' : 'other');
@@ -60,7 +62,7 @@ let fresh = '', tool = null, panel, side, sheet, bar, ui = {};
 async function shell() {
   document.body.classList.remove('is-start'); const cv = h('div', { class: 'sx-stage' });
   ui.save = h('span', { class: 'sx-save', role: 'status', 'aria-live': 'polite' }); ui.undo = btn('Undo', undo, { icon: 'undo' }); ui.redo = btn('Redo', redo, { icon: 'redo' }); ui.zoom = h('button', { type: 'button', class: 'sx-b sx-pc', title: 'Fit to screen', onclick: zoomFit }, '100%');
-  ui.pub = h('button', { type: 'button', class: 'sx-b is-main', onclick: publish }, S.paid ? 'Update' : 'Publish');
+  ui.pub = h('button', { type: 'button', class: 'sx-b is-main', onclick: publish }, h('span', { text: S.paid ? 'Update' : 'Publish' }), ui.cost = h('span', { class: 'sx-pc' }));
   const more = h('details', { class: 'sx-menu' }, h('summary', { 'aria-label': 'More', title: 'More' }, icon('more')), h('div', {}, ...[['Save now', () => saveNow()], ['Earlier versions', versions], S.paid ? ['Copy guest link', () => copyText(S.guestUrl, 'Guest link copied.')] : null, ['Copy my private link', () => copyText(location.href, 'Copied. Keep this link safe: anyone who has it can edit your invitation.')], S.paid ? ['Guest replies & links', () => { location.href = `/manage${location.hash}&tools=1`; }] : null, ['Keyboard shortcuts', shortcuts], ['Ask us on WhatsApp', () => window.open('https://wa.me/919307449339', '_blank', 'noopener')], ['My Hub', async () => { await flush(); location.href = '/my-invites'; }]].filter(Boolean).map(([t, f]) => h('button', { type: 'button', onclick: () => { more.open = false; f(); } }, t))));
   addEventListener('pointerdown', e => { if (more.open && !more.contains(e.target)) more.open = false; });
   panel = h('div', { class: 'sx-scroll' }); side = h('div', { class: 'sx-scroll' }); sheet = h('aside', { class: 'sx-panel', 'aria-label': 'Tools', hidden: true }, h('div', { class: 'sx-panel-h' }, h('h2', {}), btn('Close', () => openTool(null), { icon: 'close' })), panel); bar = h('div', { class: 'sx-ctx', hidden: true, role: 'toolbar', 'aria-label': 'Chosen object' });
@@ -72,7 +74,14 @@ async function shell() {
   await mountCanvas(cv); keys(); changed(); drawSide(); if (fresh && fresh !== 'image') openTool('looks'); else if (!phone()) openTool(doc().secs[0].objs.length ? 'text' : 'art');
   let wide = !phone(); addEventListener('resize', () => { if (wide !== !phone()) { wide = !phone(); drawSide(); chosen(); } });
 }
-function changed() { ui.undo.disabled = !canUndo(); ui.redo.disabled = !canRedo(); if (['sections', 'layers'].includes(tool)) drawTool(); }
+/* The price follows the design: it is on the Publish button, and a step up is said at once. */
+const priceNow = () => S.flat ?? PLAN_PRICE[planOf(S.c)], owes = () => S.paid ? upgradeCost(S.have, planOf(S.c)) : 0; let level = 0;
+function showPrice() {
+  const p = planOf(S.c), was = level; level = p; ui.cost.textContent = S.paid ? (owes() ? ` · ₹${owes()}` : '') : ` · ₹${priceNow()}`;
+  if (!was || p <= was || S.flat || S.paid && p <= S.have || p === 3) return;
+  setTimeout(() => toast(S.paid ? `Photos after the card are part of “${PLANS[p].name}”: ₹${owes()} more when you update.` : `Photos after the card: the price is now ₹${priceNow()}.`, '', ['See prices', publish]), 900);
+}
+function changed() { showPrice(); ui.undo.disabled = !canUndo(); ui.redo.disabled = !canRedo(); if (['sections', 'layers'].includes(tool)) drawTool(); }
 let lastSec = '';
 function chosen() {
   drawSide(); const l = objs(); if (tool === 'layers' || tool === 'sections' || tool === 'back2' && lastSec !== S.sec) drawTool(); lastSec = S.sec;
@@ -117,12 +126,17 @@ export async function preview() {
 async function publish() {
   const v = validateContent(S.config.schema, S.c), list = review(v.errors), must = list.filter(x => x.must); if (count() === 0 && doc().secs.every(s => !s.st)) return toast('Your page is still empty. Add some words or artwork first.');
   const open = x => { d.close(); if (x.id) { select([x.id]); showSel(); } else if (x.sec) { S.sel = []; S.sec = x.sec; emit('select'); scrollToSec(x.sec); if (phone()) emit('inspect'); } else openTool('details'); };
-  const msg = h('p', { class: 'sx-err', role: 'alert', hidden: true }), goBtn = h('button', { type: 'button', class: 'sx-b is-main is-wide', disabled: !!must.length, onclick: async () => { goBtn.disabled = true; goBtn.textContent = 'One moment…'; const fail = m => { msg.textContent = m; msg.hidden = false; goBtn.disabled = false; goBtn.textContent = S.paid ? 'Update for guests' : 'Continue to payment'; };
-    if (!(await flush())) return fail('Your latest changes could not be saved. Please check your connection and try again.'); await keepPoint(S.paid ? 'Published' : 'Before publishing');
+  const msg = h('p', { class: 'sx-err', role: 'alert', hidden: true }), goBtn = h('button', { type: 'button', class: 'sx-b is-main is-wide', disabled: !!must.length, onclick: async () => { goBtn.disabled = true; goBtn.textContent = 'One moment…'; const fail = m => { msg.textContent = m; msg.hidden = false; goBtn.disabled = false; label(); };
+    if (!(await flush())) return fail('Your latest changes could not be saved. Please check your connection and try again.'); await keepPoint(S.paid ? 'Published' : 'Before publishing'); if (owes()) { location.href = `/manage${location.hash.replace(/&.*$/, '')}&upgrade=${planOf(S.c)}`; return; }
     const [r, j] = await sendJson('/content', 'PUT', { content: S.c, baseVersion: S.version, draftRev: S.rev }).catch(() => [{ ok: false }, {}]); if (!r.ok) return fail(j.errors?.[0]?.message || j.error || 'This could not be published. Please try again.');
-    S.version = j.version; if (j.draftRev != null) S.rev = j.draftRev; S.saved = JSON.stringify(S.c); if (S.paid) { d.close(); toast('Published. Guests now see this version.', 'good', ['Copy guest link', () => copyText(S.guestUrl, 'Guest link copied.')]); } else location.href = `/manage${location.hash.replace(/&.*$/, '')}&pay=1`; } }, S.paid ? 'Update for guests' : 'Continue to payment');
+    S.version = j.version; if (j.draftRev != null) S.rev = j.draftRev; S.saved = JSON.stringify(S.c); if (S.paid) { d.close(); toast('Published. Guests now see this version.', 'good', ['Copy guest link', () => copyText(S.guestUrl, 'Guest link copied.')]); } else location.href = `/manage${location.hash.replace(/&.*$/, '')}&pay=1`; } });
+  const label = () => { goBtn.textContent = owes() ? `Pay ₹${owes()} and update` : S.paid ? 'Update for guests' : `Continue to payment · ₹${priceNow()}`; }; label();
+  const plans = h('div', { class: 'sx-plans', role: 'group', 'aria-label': 'Price' }), drawPlans = () => { const p = planOf(S.c); label();
+    plans.replaceChildren(...[1, 2, 3].map(n => h('div', { class: n === p ? 'is-on' : '' }, h('span', {}, h('b', { text: PLANS[n].name }), h('small', { text: PLANS[n].text }), n === p ? h('em', { text: S.paid && S.have >= n ? 'Included' : 'Your invitation now' }) : ''), h('strong', { text: S.paid && S.have >= n ? 'Paid' : `₹${S.paid ? upgradeCost(S.have, n) : PLAN_PRICE[n]}` }))),
+      h('label', { class: 'sx-gp' }, h('input', { type: 'checkbox', checked: !!doc().gp, onchange: e => { if (e.target.checked) doc().gp = true; else delete doc().gp; commit(); drawPlans(); plans.querySelector('input').focus(); } }), h('span', {}, 'Let guests add their photos', h('small', { text: 'Guests you send a personal link to can add photos. You approve each one before others see it.' }))),
+      p === 2 ? note('To pay less, keep photos on your card only and take them off the other sections.') : ''); }; if (!S.flat) drawPlans();
   const kind = S.config.id === WED ? 'Wedding invitation' : 'Invitation'; const d = dialog(S.paid ? 'Update your invitation' : 'Ready to publish?', ...[must.length ? h('div', { class: 'sx-check-l is-must' }, h('b', { text: 'Please complete first' }), ...must.map(x => h('button', { type: 'button', onclick: () => open(x) }, x.text))) : '', list.length > must.length ? h('details', { class: 'sx-check-l', open: list.length - must.length < 5 }, h('summary', { text: `Worth a look (${list.length - must.length})` }), ...list.filter(x => !x.must).slice(0, 20).map(x => h('button', { type: 'button', onclick: () => open(x) }, x.text))) : must.length ? '' : note('Everything looks good.'),
-    S.paid ? note('Guests see your changes as soon as you update.') : h('div', { class: 'sx-buy' }, h('p', {}, h('span', { text: `${kind} website, your own design` }), h('b', { text: S.price ? `₹${S.price}` : '' })), h('ul', {}, ['One payment, taxes included', 'Your own link to share on WhatsApp', 'Guest replies, maps, countdown and music', 'Edit any time after publishing'].map(t => h('li', { text: t })))), msg, goBtn, btn('Preview first', () => { d.close(); preview(); }, { cls: 'is-wide' })].filter(Boolean));
+    S.paid ? note('Guests see your changes as soon as you update.') : h('div', { class: 'sx-buy' }, h('p', {}, h('span', { text: `${kind} website, your own design` }), S.flat ? h('b', { text: `₹${S.flat}` }) : ''), h('ul', {}, ['One payment, taxes included', 'Your own link to share on WhatsApp', 'Guest replies, maps, countdown and music', 'Edit any time after publishing'].map(t => h('li', { text: t })))), S.flat ? '' : plans, msg, goBtn, btn('Preview first', () => { d.close(); preview(); }, { cls: 'is-wide' })].filter(Boolean));
 }
 addEventListener('beforeunload', e => { if (S.ready && S.save && S.save !== 'saved' && JSON.stringify(S.c) !== S.saved) { e.preventDefault(); e.returnValue = ''; } });
 /^[A-Za-z0-9_-]{43}$/.test(token) || slugSession ? open() : hp.get('t') ? say('This link is not complete', 'Please open the full private link you saved, or find your invitation in My Hub.') : start();

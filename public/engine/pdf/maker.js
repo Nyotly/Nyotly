@@ -65,7 +65,7 @@ async function make() {
     const share = navigator.canShare?.({ files: [file] }), pic = h('canvas', { class: 'pm-mini', 'aria-hidden': 'true' }); paint(pic, list[0], 300);
     done.replaceChildren(h('button', { type: 'button', class: 'pm-x', 'aria-label': 'Close', onclick: () => done.close() }, '×'), pic, h('h2', { id: 'pm-dt', text: 'Your invitation is ready' }), h('p', {}, `${out.length} pages · ${(file.size / 1048576).toFixed(1)} MB · free`),
       share ? h('button', { type: 'button', class: 'pm-go', onclick: () => navigator.share({ files: [file], title: `${names} · Invitation` }).catch(() => {}) }, h('b', { text: 'Share on WhatsApp' })) : '', h('a', { class: share ? 'pm-line' : 'pm-go', href: last, download: file.name }, h('b', { text: 'Save the PDF' })),
-      h('p', { class: 'pm-more' }, 'Want replies counted, music, and changes after sharing? ', h('a', { href: `/invitations${d.occ === 'wedding' ? '?occasion=wedding' : ''}` }, `See invitation websites, ₹${d.occ === 'wedding' ? 999 : 499}`))); done.showModal();
+      h('p', { class: 'pm-more' }, 'Want replies counted, music, and changes after sharing? ', h('a', { href: `/invitations${d.occ === 'wedding' ? '?occasion=wedding' : ''}` }, d.occ === 'wedding' ? 'See invitation websites, ₹999' : 'See invitation websites, from ₹299'))); done.showModal();
   } catch (e) { console.error(e); go.after(h('p', { class: 'pm-bad', role: 'alert', text: 'The PDF could not be made on this phone. Please try again, or remove the photo.' })); }
   go.disabled = false; go.firstChild.textContent = 'Make my free PDF';
 }

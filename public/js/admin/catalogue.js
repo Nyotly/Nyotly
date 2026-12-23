@@ -1,6 +1,8 @@
 // Command Centre · Catalogue & invitations — the original catalogue admin tools, moved here unchanged in behaviour.
 // Every write uses the admin's own signed-in session; Row Level Security allows it only for admins.
 import { $, rest, write, toast, U } from './core.js';
+import { index } from '/engine/templates/index.js';
+import { PRICE } from '/engine/prices.js';
 
 const slugify = s => s.normalize('NFKD').replace(/[\u0300-\u036f’']/g, '').replace(/&/g, 'and').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 let current = null;                                    // { section, sub, panel } being shown
@@ -211,15 +213,16 @@ function viewInvites(p) {
 }
 
 /* Prices — what customers pay for each design. Checkout reads this from the database at the moment of payment. */
-const STD_PRICE = 499, WEDDING_PRICE = 999;   // built-in prices (weddings ₹999, everything else ₹499); a blank box means "use the standard price"
-const stdOf = t => t.occasion === 'wedding' ? WEDDING_PRICE : STD_PRICE;
+const stdPrice = new Map(index.map(d => [d.id, d.price]));   // the price list is engine/prices.js; a blank box means "use the standard price"
+const stdOf = t => stdPrice.get(t.id) ?? (t.occasion === 'wedding' ? PRICE.wedding : PRICE.standard);
+const TIERS = `weddings ₹${PRICE.wedding}, corporate and big functions ₹${PRICE.big}, small events and regional festivals ₹${PRICE.small}, everything else ₹${PRICE.standard}; designs made in the Studio ₹499, ₹999 or ₹1999 by photos (a price set here for “Made by you” covers everything)`;
 function viewPrices(p) {
   const list = [...D.tpls].sort((a, b) => a.sort - b.sort);
   const eff = t => t.price_inr ?? stdOf(t);
   const valid = v => Number.isInteger(v) && v >= 1 && v <= 100000;
   p.append($('h2', { class: 'ed-h2', text: 'Prices' }),
-    $('p', { class: 'ed-muted', text: `The price a customer pays for each design, in rupees, inclusive of taxes. Leave a box empty to use the standard price: ₹${WEDDING_PRICE} for weddings, ₹${STD_PRICE} for everything else. Payment always charges the price saved here at that moment; design pages show the new price within about 2 minutes. Orders already paid are never changed.` }));
-  const all = $('input', { type: 'number', min: '1', max: '100000', step: '1', inputmode: 'numeric', placeholder: String(STD_PRICE), 'aria-label': 'Price for every design', style: 'max-width:120px' });
+    $('p', { class: 'ed-muted', text: `The price a customer pays for each design, in rupees, inclusive of taxes. Leave a box empty to use the standard price: ${TIERS}. Payment always charges the price saved here at that moment; design pages show the new price within about 2 minutes. Orders already paid are never changed.` }));
+  const all = $('input', { type: 'number', min: '1', max: '100000', step: '1', inputmode: 'numeric', placeholder: String(PRICE.standard), 'aria-label': 'Price for every design', style: 'max-width:120px' });
   p.append($('article', { class: 'ed-item adm-row adm-line' },
     $('div', { class: 'adm-grow' }, $('b', { text: 'Set every design to one price' }), $('small', { class: 'ed-muted', text: 'Useful for an offer. You can still change single designs afterwards.' })),
     $('span', { text: '₹' }), all,
@@ -229,7 +232,7 @@ function viewPrices(p) {
       act(() => write('templates?id=not.is.null', 'PATCH', { price_inr: v }), `Every design is now ₹${v}`);
     } }, 'Apply to all'),
     $('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => {
-      if (!confirm(`Put every design back to the standard price (weddings ₹${WEDDING_PRICE}, everything else ₹${STD_PRICE})?`)) return;
+      if (!confirm(`Put every design back to the standard price (${TIERS})?`)) return;
       act(() => write('templates?id=not.is.null', 'PATCH', { price_inr: null }), `Every design is back to its standard price`);
     } }, 'Reset all to standard')));
   for (const t of list) {

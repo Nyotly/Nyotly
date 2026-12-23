@@ -18,7 +18,8 @@
 | Earlier versions | `/api/manage/history` in `src/worker.ts`, table `draft_snapshots` (newest 20) |
 
 - Functional sections (RSVP, map, countdown, functions, gallery…) are the same section renderers used by every ready-made design.
-- `studio-wedding-001` (₹999) and `studio-celebration-001` (₹499) are the two products behind it. Exactly these two ids are left out of the catalogue, sitemap and design pages.
+- **Price by photos** (`studio/plan.js`, amounts in `engine/prices.js`): 1 card only ₹499, 2 own photos anywhere ₹999, 3 guests add photos (`doc.gp`) ₹1999. The server works it out from the saved design, keeps the level in `orders.plan`, refuses to publish above the level bought (402 `upgrade`) and sells only the difference (`POST checkout { upgrade }`).
+- `studio-wedding-001` and `studio-celebration-001` are the two products behind it. Exactly these two ids are left out of the catalogue, sitemap and design pages.
 - Payment, publishing, ownership and guest access are the existing ones: a guest link opens only when the server has verified payment.
 - **Add artwork:** add it to `scripts/art/studio_art.py`, run it, and it appears in the library with its category and search words. Original or licensed artwork only. No National Flag, Ashoka chakra, State Emblem or Red Cross.
 - **Tests:** `tests/studio.test.mjs`, and the Studio cases in `tests/server.test.mjs`.

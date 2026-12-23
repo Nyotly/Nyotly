@@ -14,7 +14,7 @@ export const LANDINGS: Landing[] = [
     path: 'create-your-own-invitation', eyebrow: 'NYOTLY Studio',
     title: 'Create Your Own Invitation Online and Make It Live · NYOTLY',
     h1: 'Create your own invitation, from a blank page to a live link',
-    description: 'Design your own invitation website: colours, lettering, artwork, photos, music, functions, map and RSVP. Free to design; pay ₹499, or ₹999 for a wedding, to publish.',
+    description: 'Design your own invitation website: colours, lettering, artwork, photos, music, functions, map and RSVP. Free to design; pay once to publish: from ₹499.',
     lede: 'NYOTLY Studio is an online invitation maker. You design every page yourself, see it exactly as a guest will, and publish it as a website with its own link, map, countdown and RSVP. Designing is free; you pay once, when you publish.',
     cta: [['/studio', 'Start designing free'], ['/invitations', 'Or choose a ready design']],
     shot: { src: '/img/landing/studio', w: 1280, h: 800, alt: 'NYOTLY Studio: an invitation being designed, with sections and artwork beside it' },
@@ -29,10 +29,10 @@ export const LANDINGS: Landing[] = [
 <h2>What can I use in my design?</h2>
 ${table(['In the Studio', 'What you get'], [['Artwork', `More than ${art} pieces: flowers, frames, lamps, festive and Indian motifs`], ['Lettering', `${FONTS.length} font families, including Indian scripts`], ['Colours', `${PALETTES.length} palettes, and any colour you choose`], ['Textures and patterns', `${tex} to put behind a page`], ['Openings', 'Envelope, wax seal, stage curtain, doors or scroll'], ['Movement', 'Petals, marigolds, sparkles, lanterns, confetti and more'], ['Working sections', 'Functions, map, countdown, gallery, story, travel, questions, RSVP'], ['Your own', 'Photos, logo and pictures you upload']])}
 <h2>Ready design or your own: which should I choose?</h2>
-${table(['', 'Ready design', 'Your own design'], [['Best if you', 'Want it finished today', 'Have a clear idea or a family style'], ['You change', 'Words, dates, photos, venues, music', 'Everything, on every page'], ['Price for a wedding', '₹999 once', '₹999 once'], ['Price for other occasions', '₹499 once', '₹499 once'], ['RSVP and dashboard', 'Included', 'Included']])}
+${table(['', 'Ready design', 'Your own design'], [['Best if you', 'Want it finished today', 'Have a clear idea or a family style'], ['You change', 'Words, dates, photos, venues, music', 'Everything, on every page'], ['Price, paid once', 'By the event: ₹299 to ₹1999', 'By photos: ₹499, ₹999 or ₹1999'], ['RSVP and dashboard', 'Included', 'Included']])}
 <h2>Common questions</h2>
 <h3>Do I need design experience?</h3><p>No. Start from a layout, change the colours and the words, and stop when you like it. Every step can be undone, and earlier versions are kept.</p>
-<h3>Is it free?</h3><p>Designing and previewing are free. Publishing costs ₹999 for a wedding and ₹499 for any other occasion, once for that event. There is no subscription.</p>
+<h3>Is it free?</h3><p>Designing and previewing are free. You pay once, when you publish, for any occasion: ₹499 with photos on the card only, ₹999 with your own photos anywhere, ₹1999 when guests can add photos too. If you add photos later, you pay only the difference. There is no subscription.</p>
 <h3>Can I change it after it is live?</h3><p>Yes. Edit it and save; guests see the new version on the same link.</p>
 <h3>What do I get after publishing?</h3><p>The guest link and a private dashboard, My Invitations, with guests, <a href="/online-rsvp">RSVP replies</a>, WhatsApp reminders and event-day check-in.</p>`
   },
@@ -83,21 +83,15 @@ export function landingLD(l: Landing): string {
 
 /** Prices as plain text, for people and tools that read files. The amounts come from the live designs. */
 export function pricingMd(ds: Design[]): string {
-  const of = (wed: boolean) => [...new Set(ds.filter(d => (d.price === 999) === wed).map(d => d.price))].map(p => `₹${p}`).join(' / ');
+  const names = (p: number) => [...new Set(ds.filter(d => d.price === p).map(d => d.tag))].sort().join(', ');
   return `# NYOTLY prices
 
 NYOTLY makes interactive invitation websites for Indian celebrations. One price for one event, paid once. No subscription. Prices are in Indian rupees and include applicable taxes.
 
-## Wedding invitation website
-- Price: ${of(true)} once
-- For: weddings, whatever the tradition, with all functions on one link
-
-## Invitation website for any other occasion
-- Price: ${of(false)} once
-- For: birthdays, Griha Pravesh, pujas, festivals, baby celebrations, school, college, office and community events, parties and more
+${[...new Set(ds.map(d => d.price))].sort((a, b) => b - a).map(p => `## ₹${p} once per event\n- For: ${names(p)}`).join('\n\n')}
 
 ## Design your own (NYOTLY Studio)
-- Price: free to design and preview; the same ${of(true)} (wedding) or ${of(false)} (other occasions) when you publish
+- Price: free to design and preview; for any occasion, ₹499 with photos on the card only, ₹999 with your own photos anywhere, ₹1999 when guests can add photos too
 
 ## Included with every invitation
 - A guest link that opens in any phone browser; guests need no app and no login

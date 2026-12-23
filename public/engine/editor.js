@@ -2,6 +2,7 @@
 // Access: /manage#t=<secret>. The token stays in the URL fragment, which browsers
 // never send to the server, and is passed to the API only in an Authorization header.
 // Manual save: edits stay a local draft until "Save changes" publishes a new version.
+import { PLANS, planOf, upgradeCost } from './studio/plan.js';
 import { makeBook } from './book.js';
 import { loadTemplate } from './templates/setup.js';
 import { validateContent, newId } from './schema.js';
@@ -400,7 +401,7 @@ function memberField(id, onPrice) {
 }
 const priceLine = (el, tail) => el.replaceChildren(...[S.member ? h('s', { class: 'mj-was', text: `₹${S.price}` }) : null, h('b', { text: `₹${payPrice()}` }), tail].filter(Boolean));
 
-async function payNow(dlg, btn, msg, mobile = '') {
+async function payNow(dlg, btn, msg, mobile = '', up = null) {   // up: { plan, done } moves a paid Studio invitation up a level
   // Our <dialog> sits in the browser's top layer, above everything — it must close before Razorpay's window opens,
   // so from then on messages appear as toasts.
   const say = (t, kind = '') => { msg.textContent = t; msg.className = 'ed-paymsg' + (kind ? ' ' + kind : ''); msg.hidden = !t; };
@@ -408,7 +409,7 @@ async function payNow(dlg, btn, msg, mobile = '') {
   const done = () => { btn.disabled = false; btn.textContent = label; };
   try {
     await loadRazorpay();
-    const r = await api('/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mobile, ...(S.member ? { memberMobile: S.member.mobile } : {}) }) });
+    const r = await api('/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mobile, ...(S.member ? { memberMobile: S.member.mobile } : {}), ...(up ? { upgrade: up.plan } : {}) }) });
     const o = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(o.error || 'Could not start the payment. Please try again.');
     globalThis.nyTrack?.('checkout_start', { d: S.config?.id, price: payPrice() || 0, step: 'razorpay' });
@@ -420,13 +421,14 @@ async function payNow(dlg, btn, msg, mobile = '') {
       handler: async (res) => {
         // A neutral "confirming" screen first; the celebration plays only once the server has verified the payment.
         const start = gated();
-        const cel = await import('./builder/celebrate.js').then(m => m.open({ config: S.config, draft: S.draft, guestUrl: S.guestUrl, price: payPrice(), start })).catch(() => null);
+        const cel = up ? null : await import('./builder/celebrate.js').then(m => m.open({ config: S.config, draft: S.draft, guestUrl: S.guestUrl, price: payPrice(), start })).catch(() => null);
         if (!cel) toast('Confirming your payment… please keep this page open.');
         try {
           const v = await api('/checkout/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(res) });
           const j = await v.json().catch(() => ({}));
           if (v.status === 202 && j.pending) { cel?.close(); toast(j.error, 'bad'); return; }
           if (!v.ok || !j.ok) throw new Error(j.error || 'We could not confirm the payment yet. If money was taken, it will be matched automatically or refunded.');
+          if (up && j.published) return up.done();
           if (j.published) {
             if (start) { await flushDraft(); store.set(`nyotly-step-${S.slug}`, S.steps[1]?.id); if (!S.isNew) history.replaceState(null, '', `#t=${token}&s=${S.steps[1]?.id || ''}`); }
             if (cel) cel.success({ orderRef: j.orderRef, receipt: j.receipt, mobile: mobile ? prettyMobile(mobile) : '' }); else { toast(start ? 'Payment received — now add your details. 🎉' : 'Payment received — your invitation is now live for guests! 🎉', 'good'); paidDialog(j.orderRef); }
@@ -552,10 +554,23 @@ function studioCheckout() {
   app.replaceChildren(h('main', { class: 'ed-main sc-buy', style: 'max-width:560px;margin:0 auto;padding:7vh 20px 60px' },
     h('p', { class: 'ed-kicker', text: 'Your own design' }), h('h1', { style: 'font:400 clamp(2rem,7vw,2.8rem)/1.1 "Instrument Serif",serif;margin:.2em 0 .4em', text: namesText(c) || 'Your invitation' }),
     h('div', { class: 'ed-card' }, h('p', {}, h('b', { text: S.config.occasion === 'wedding' ? 'Wedding invitation website' : 'Invitation website' })),
-      h('ul', { class: 'ed-list' }, ['Designed by you in NYOTLY Studio', `${S.base.studio.doc.secs.filter(s => !s.hide).length} sections, ready for phones and computers`, 'Your own link, guest replies, maps and music', 'Edit any time after publishing'].map(t => h('li', { text: t }))), S.price ? h('p', { class: 'ed-price' }, h('b', { text: `₹${S.price}` }), ' one-time · inclusive of applicable taxes') : null),
+      h('ul', { class: 'ed-list' }, ['Designed by you in NYOTLY Studio', `${PLANS[planOf(S.base)].name}: ${PLANS[planOf(S.base)].text.toLowerCase()}`, `${S.base.studio.doc.secs.filter(s => !s.hide).length} sections, ready for phones and computers`, 'Your own link, guest replies, maps and music', 'Edit any time after publishing'].map(t => h('li', { text: t }))), S.price ? h('p', { class: 'ed-price' }, h('b', { text: `₹${S.price}` }), ' one-time · inclusive of applicable taxes') : null),
     h('div', { class: 'ed-row', style: 'margin:18px 0 12px' }, h('button', { type: 'button', class: 'ed-btn ed-publish', onclick: openPublish }, S.price ? `Buy & publish · ₹${S.price}` : 'Buy & publish'), h('a', { class: 'ed-btn ed-btn-quiet', href: back }, 'Back to the Studio')),
     h('p', { class: 'ed-muted', text: 'Guests can open your invitation only after the payment is confirmed.' })));
   openPublish();
+}
+
+/* a paid Studio invitation that now uses more photos: only the difference is paid, then the Studio publishes the change */
+function studioUpgrade(want) {
+  const have = S.paidPlan, back = `/studio${location.hash.replace(/&.*$/, '')}`, cost = upgradeCost(have, want);
+  if (!cost) { location.replace(back); return; }
+  S.price = cost; const msg = h('p', { class: 'ed-paymsg', role: 'status', 'aria-live': 'polite', hidden: true });
+  const pay = h('button', { type: 'button', class: 'ed-btn ed-publish', disabled: !S.payments, onclick: () => payNow(null, pay, msg, '', { plan: want, done: () => { toast('Payment received. Taking you back to your design…', 'good'); setTimeout(() => location.replace(back), 1600); } }) }, `Pay ₹${cost}`);
+  app.replaceChildren(h('main', { class: 'ed-main sc-buy', style: 'max-width:560px;margin:0 auto;padding:7vh 20px 60px' },
+    h('p', { class: 'ed-kicker', text: 'Add to your invitation' }), h('h1', { style: 'font:400 clamp(2rem,7vw,2.8rem)/1.1 "Instrument Serif",serif;margin:.2em 0 .4em', text: PLANS[want].name }),
+    h('div', { class: 'ed-card' }, h('p', { text: `${PLANS[want].text}. You have already paid for “${PLANS[have].name}”, so you pay only the difference.` }), h('p', { class: 'ed-price' }, h('b', { text: `₹${cost}` }), ' one-time · inclusive of applicable taxes'), S.payments ? payTerms() : null),
+    msg, h('div', { class: 'ed-row', style: 'margin:18px 0 12px' }, pay, h('a', { class: 'ed-btn ed-btn-quiet', href: back }, 'Back to the Studio')),
+    h('p', { class: 'ed-muted', text: 'After the payment, press “Update” in the Studio and guests will see your new version.' })));
 }
 
 /* ───────── boot ───────── */
@@ -573,13 +588,15 @@ async function main() {
   const config = await loadTemplate(d.templateId);
   if (!config) return fatal('Design unavailable', 'Please contact NYOTLY support.');
   const studio = !!config.studio, tools = studio && hp.has('tools');   // made from scratch: edited in the Studio; only its payment and its replies & links open here
-  if (studio && !tools && !(hp.has('pay') && d.paymentStatus === 'unpaid')) { location.replace(`/studio${location.hash.replace(/&.*$/, '')}`); return; }
+  const upTo = studio && d.paymentStatus !== 'unpaid' && [2, 3].includes(+hp.get('upgrade')) ? +hp.get('upgrade') : 0;
+  if (studio && !tools && !upTo && !(hp.has('pay') && d.paymentStatus === 'unpaid')) { location.replace(`/studio${location.hash.replace(/&.*$/, '')}`); return; }
   const base = validateContent(config.schema, d.content || {}).value;
-  S = { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, paid: d.paymentStatus !== 'unpaid', price: d.price, payments: d.payments || null, memberOffer: d.memberOffer || null, isDemo: d.isDemo, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
+  S = { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, paid: d.paymentStatus !== 'unpaid', price: d.price, paidPlan: d.paidPlan || 3, payments: d.payments || null, memberOffer: d.memberOffer || null, isDemo: d.isDemo, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
         touched: new Set(), showAllErrors: false, saving: false, backupKey: `nyotly-draft-${d.slug}` };
 
   S.rev = d.draftRev || 0;
   if (d.draft) S.draft = validateContent(config.schema, d.draft).value;   // unpublished work from the guided builder
+  if (upTo) return studioUpgrade(upTo);
   if (studio && !tools) return studioCheckout();
   if (!studio) rememberInvite(d, config);
   if (document.body.dataset.mode === 'builder') return builderMain(d);

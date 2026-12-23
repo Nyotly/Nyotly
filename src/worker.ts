@@ -11,8 +11,9 @@ import { getCatalogue, pageText, resolve, seo, sitemapXml, siteData, FORMAT_TO_P
 import { collect, serverEvent, prune } from './analytics';
 import { expireInvitations } from './expiry';
 import { MJ, offerPrice, publicKey } from './partner';
-import { createCheckout, memberOffer, verifyCheckout, razorpayWebhook, reconcileOrders, paymentsOn, payMode, priceFor } from './payments';
-import { apiMy, type H, sessionFrom, access, can, publicSettings, normOrderRef, normMobile, mobileHash } from './platform';
+import { PLANS, planOf, upgradeCost } from '../public/engine/studio/plan.js';
+import { createCheckout, memberOffer, verifyCheckout, razorpayWebhook, reconcileOrders, paymentsOn, payMode, quote, paidPlan } from './payments';
+import { apiMy, type H, sessionFrom, access, can, publicSettings, studioSettings, normOrderRef, normMobile, mobileHash } from './platform';
 import { guestFromToken, guestPayload, logRequest, submitRsvp, beacon, postWish, postPhoto, memories, memoryPhoto } from './guestside';
 import { GUIDES, guideBySlug, guideUrl, guideHTML, guidesIndexHTML, guideLD } from './guides';
 import { getJournal, blogHome, categoryPage, authorPage, articlePage, feedXml, journalUrls, supersededGuides, type PageOut } from './journal';
@@ -454,7 +455,7 @@ async function guestPage(env: Env, req: Request, slug: string, ctx?: ExecutionCo
   if (!inv) { try { if ((await rows<any>(env, `invitations?slug=eq.${slug}&status=eq.archived&select=id&limit=1`))[0]) return endedPage(env, req); } catch { /* fall through */ } }
   if (known && !inv) return new Response(page.body, { status: 404, headers: page.headers });   // the page itself says “Invitation not found”
   if (!inv || !content || !isLive(inv)) return page;
-  const settings = await loadSettings(env, inv.id);
+  const settings = studioSettings(await loadSettings(env, inv.id), content);
   // personal link: /i/<slug>/<token> — greets the guest by name and prefills their RSVP. A wrong or revoked token
   // simply shows the general invitation (never an error that would confirm anything about the link).
   let guest: Json | null = null, guestId: string | null = null;
@@ -485,7 +486,7 @@ async function apiPublic(env: Env, req: Request, slug: string, action: string | 
   if (!isLive(inv)) return err(403, 'This invitation has not been published yet.', { code: 'not_published' });
 
   if (!action && req.method === 'GET') return json({ templateId: inv.template_id, isDemo: inv.is_demo, content });
-  const withSettings = async () => ({ ...inv, settings: await loadSettings(env, inv.id) });
+  const withSettings = async () => ({ ...inv, settings: studioSettings(await loadSettings(env, inv.id), content) });
   if (action === 'rsvp' && req.method === 'POST') {
     const res = await submitRsvp(env, H_, req, await withSettings(), content, ctx);
     if (res.ok && !inv.is_demo) ctx?.waitUntil(serverEvent(env, 'rsvp_submit', { design: inv.template_id }).catch(() => {}));
@@ -591,8 +592,8 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
     const content = await loadContent(env, inv);
     const media = await rows(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&select=id,width,height,bytes,created_at&order=created_at.desc&limit=${MAX_MEDIA_PER_INVITATION}`);
     const dr = (await rows<any>(env, `invitations?id=eq.${inv.id}&select=draft,draft_rev,draft_saved_at&limit=1`))[0] || {};
-    const price = (await priceFor(env as any, inv.template_id, config)) || null, special = price ? offerPrice(inv.template_id, price) : null;
-    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price, memberOffer: special ? { price: special, percent: MJ.percent } : null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
+    const q = await quote(env as any, inv, config), price = q.price || null, bought = config.studio && inv.payment_status !== 'unpaid' ? await paidPlan(env as any, inv.id) : null, special = price ? offerPrice(inv.template_id, price) : null;
+    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price, ...(config.studio ? { flatPrice: q.plan ? null : price, paidPlan: bought } : {}), memberOffer: special ? { price: special, percent: MJ.percent } : null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
       draft: dr.draft ?? null, draftRev: dr.draft_rev ?? 0, draftSavedAt: dr.draft_saved_at ?? null });
   }
 
@@ -646,6 +647,10 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
     if (mediaIds.length) {
       const owned = await rows<{ id: string }>(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&id=in.(${mediaIds.join(',')})&select=id`);
       if (owned.length !== new Set(mediaIds).size) return err(422, 'One of the photos is no longer available. Please re-upload it.');
+    }
+    if (config.studio && inv.payment_status !== 'unpaid') {   // a paid Studio invitation keeps to the level that was bought
+      const need = planOf(value), have = await paidPlan(env as any, inv.id);
+      if (need > have) return err(402, `This version uses “${PLANS[need]!.name}”. Pay ₹${upgradeCost(have, need)} more to add it, or take those photos off.`, { code: 'upgrade', plan: need });
     }
     const res = await rpc<number>(env, 'publish_invitation_version', { p_invitation_id: inv.id, p_content: value, p_base_version: b.baseVersion });
     if (!res.ok) return res.error?.includes('version_conflict')
@@ -869,7 +874,7 @@ async function journalPage(env: Env, req: Request, ctx: ExecutionContext, lang: 
 async function invitationsPage(env: Env, req: Request, ctx: ExecutionContext): Promise<Response> {
   const ds = liveDesigns(await getCatalogue(env, ctx));
   const page = await withPartials(env, req, ctx, await env.ASSETS.fetch(new Request(new URL('/invitations', req.url).toString(), { headers: req.headers })));
-  const m = { title: `${ds.length} Digital Invitation Designs for Indian Celebrations · NYOTLY`, description: `${ds.length} interactive invitation designs: weddings, festivals, pujas, birthdays, school, office and community events. Preview any design free; from ₹499.`, canonical: `${SITE}/invitations` };
+  const m = { title: `${ds.length} Digital Invitation Designs for Indian Celebrations · NYOTLY`, description: `${ds.length} interactive invitation designs: weddings, festivals, pujas, birthdays, school, office and community events. Preview any design free; from ₹299.`, canonical: `${SITE}/invitations` };
   const out = dedupeCanonical(metaRewriter(m)
     .on('#grid', { element(e) { e.setInnerContent(ds.slice(0, 24).map((d, i) => cardHTML(d, i)).join(''), { html: true }); } })
     .on('#count', { element(e) { e.setInnerContent(`${ds.length} live designs`); } })
@@ -918,7 +923,7 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
     const cards = cat.categories.filter(c => !c.parent && designsIn(cat, ds, c.slug).length).sort((a, b) => a.sort - b.sort).map(c => { const l = OCCASION_CONTENT[c.slug] ? ds.filter(d => d.category === c.slug) : designsIn(cat, ds, c.slug);
       return `<li><a href="${FEST[c.slug] || `/occasions/${esc(c.slug)}`}"><b>${esc(OCCASION_CONTENT[c.slug]?.h1 || `${c.name} Invitations`)}</b></a><span>${l.length} designs from ₹${Math.min(...l.map(d => d.price))}: ${esc(l.slice(0, 4).map(d => d.name).join(', '))}</span></li>`; }).join('');
     rw = rw.on('section#occ-app', { element(e) { e.setInnerContent(`<ul class="occ-hub">${cards}</ul>`, { html: true });
-      e.after(coverageHTML(cat, ds) + `<section class="wrap occ-seo prose"><h2>One link for any celebration</h2><p>NYOTLY makes interactive digital invitations: small websites that open like a real card, show the date, programme and venue, and collect RSVPs. Choose the occasion, preview a design free, add your names and share one link on WhatsApp. Weddings are ₹999 per invitation; every other occasion is ₹499.</p></section>`, { html: true }); } })
+      e.after(coverageHTML(cat, ds) + `<section class="wrap occ-seo prose"><h2>One link for any celebration</h2><p>NYOTLY makes interactive digital invitations: small websites that open like a real card, show the date, programme and venue, and collect RSVPs. Choose the occasion, preview a design free, add your names and share one link on WhatsApp. You pay once per event: ₹1999 for corporate events and big school functions, concerts and launches; ₹999 for a wedding; ₹499 for most other occasions; ₹299 for small events and regional festivals.</p></section>`, { html: true }); } })
       .on('head', { element(e) { e.append(graph(ORG, breadcrumbs([['Home', '/'], ['Occasions', '/occasions']])), { html: true }); } });
   }
   if (made && text) {

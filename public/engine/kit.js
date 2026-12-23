@@ -3,6 +3,7 @@
 // Guide: docs/DESIGN_KIT.md
 import { celebrationSchema } from './library/celebration.js';
 import { weddingSchema } from './library/wedding.js';
+import { priceOf } from './prices.js';
 
 const ORDER = ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'stay', 'contacts', 'faq', 'custom', 'rsvp', 'closing'];
 const HEAD = { countdown: 'Counting down', events: 'The programme', venue: 'Where', family: 'Our hosts', gallery: 'Moments', info: 'Good to know', stay: 'Your stay', contacts: 'For any help', faq: 'Questions & answers', rsvp: 'Will you join us?', closing: 'See you there' };
@@ -40,7 +41,7 @@ export function design(d) {
   return {
     id: d.id, name: d.name, occasion: d.occasion, version: 1, timezoneOffset: '+05:30', layout: 'classic',
     singleName: single, slugWord: d.slugWord || d.for[0], titleSuffix: d.titleSuffix,
-    catalogue: { for: d.for, opening: 'moment', cover: `/img/designs/${d.id}`, formats: ['Invitation website'], price: d.price ?? 499, ...d.card },
+    catalogue: { for: d.for, opening: 'moment', cover: `/img/designs/${d.id}`, formats: ['Invitation website'], price: d.price ?? priceOf(d.for[0], !!d.wedding), ...d.card },
     theme: { stylesheet: `/engine/templates/${d.id}/theme.css`, fonts: `https://fonts.googleapis.com/css2?${d.fonts.map(f => 'family=' + f.replace(/ /g, '+')).join('&')}&display=swap`, palette: d.palette },
     look: { cover: 'poster', cards: 'plain', head: 'center', count: 'tiles', info: 'grid', ...d.look },
     opening: { ...SCENE, ...d.opening, scene: art(d.opening.scene || 'scene.svg') },

@@ -1,6 +1,6 @@
 // NYOTLY — one invitation's management workspace (/api/my/inv/<slug>/…). The caller has already resolved the
 // session and confirmed it may open this invitation; every handler below still checks the role's permission.
-import { type H, type PEnv, type Session, type Role, type Inv, can, audit, signKey, randomKey, respOf, rsvpSummary, functionCounts, fnNamesOf, cleanSettings, publicSettings, maskMobile, ROLE_LABEL, MEALS, normMobile } from './platform';
+import { type H, type PEnv, type Session, type Role, type Inv, can, audit, signKey, randomKey, respOf, rsvpSummary, functionCounts, fnNamesOf, cleanSettings, publicSettings, studioSettings, maskMobile, ROLE_LABEL, MEALS, normMobile } from './platform';
 
 type Json = Record<string, unknown>;
 type Acc = { inv: Inv & { settings: any; updated_at: string }; role: Role };
@@ -57,6 +57,7 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
   const body = async (max = 64_000): Promise<any> => { if ((Number(req.headers.get('Content-Length')) || 0) > max) return null; return req.json().catch(() => null); };
   const content: any = await h.loadContent(env, inv) || {};
   const cfg = h.getTemplate(inv.template_id);
+  const noPhotos = content.studio?.doc && !content.studio.doc.gp ? { photosInStudio: true } : {};   // guest photos are added in the Studio
   const fnNames = fnNamesOf(content);
   const log = (action: string, detail?: Json) => audit(env, h, inv.id, s.actor, action, detail);
 
@@ -88,7 +89,7 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
         visits: events.length, uniqueVisitors, repeatVisits: Math.max(0, events.length - uniqueVisitors), checkedIn: checks.reduce((a, c) => a + c.arrived, 0), wishesPending: wishesP.length, photosPending: photosP.length },
       rsvp: sum, functionCounts: functionCounts(rsvps, fnNames), lastVisit: events[0]?.created_at || null,
       reminders, insights: insights({ guests, rsvps, sum, byGuest, deadline: content.rsvp?.deadline, date: content.cover?.date, fnNames, settings: inv.settings }),
-      settings: can(role, 'settings') ? { ...publicSettings(inv.settings), rsvpNotify: !!inv.settings?.rsvp?.notify, tables: inv.settings?.tables || [] } : null,
+      settings: can(role, 'settings') ? { ...publicSettings(studioSettings(inv.settings, content)), ...noPhotos, rsvpNotify: !!inv.settings?.rsvp?.notify, tables: inv.settings?.tables || [] } : null,
     });
   }
 
@@ -240,14 +241,15 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
   // ── settings (RSVP options, memories, tables) ──
   if (what === 'settings') {
     const deny = need('settings'); if (deny) return deny;
-    if (m === 'GET') return h.json({ ...publicSettings(inv.settings), rsvpNotify: !!inv.settings?.rsvp?.notify, tables: inv.settings?.tables || [] });
+    if (m === 'GET') return h.json({ ...publicSettings(studioSettings(inv.settings, content)), ...noPhotos, rsvpNotify: !!inv.settings?.rsvp?.notify, tables: inv.settings?.tables || [] });
     if (m === 'PUT') {
       const b = await body(); if (!b) return h.err(400, 'Invalid data.');
       const next = cleanSettings(b, inv.settings);
+      if ('photosInStudio' in noPhotos && next.memories) delete next.memories.photosOpen;   // not a choice yet, so it is on once guest photos are added
       const r = await h.sb(env, `/rest/v1/invitations?id=eq.${inv.id}`, { method: 'PATCH', body: JSON.stringify({ settings: next }) }, 'return=minimal');
       if (!r.ok) return h.err(500, 'Could not save. Please try again.');
       await log('settings_changed', { parts: Object.keys(b).filter(k => ['rsvp', 'memories', 'tables'].includes(k)) });
-      return h.json({ ok: true, settings: { ...publicSettings(next), rsvpNotify: !!next.rsvp?.notify, tables: next.tables || [] } });
+      return h.json({ ok: true, settings: { ...publicSettings(studioSettings(next, content)), ...noPhotos, rsvpNotify: !!next.rsvp?.notify, tables: next.tables || [] } });
     }
   }
 

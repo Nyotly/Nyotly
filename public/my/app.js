@@ -874,7 +874,7 @@ async function memories(pane, ws) {
       h('figcaption', { class: 'my-small', text: `${x.uploader || 'Guest'} · ${x.status === 'pending' ? 'Waiting' : x.status === 'approved' ? 'Shown' : 'Hidden'}` }),
       mod ? h('div', { class: 'row' }, x.status !== 'approved' ? h('button', { type: 'button', class: 'btn btn-sm', onclick: () => setSt('photos', x, 'approved') }, 'Show') : null, x.status !== 'hidden' ? h('button', { type: 'button', class: 'btn btn-q btn-sm', onclick: () => setSt('photos', x, 'hidden') }, 'Hide') : null) : null)) : [h('p', { class: 'empty', text: 'No photos yet.' })]));
   }
-  let set = null; if (can('settings')) set = (await api(P('/settings'))).memories;
+  let set = null; if (can('settings')) { const s = await api(P('/settings')); set = { ...s.memories, inStudio: s.photosInStudio }; }
   pane.replaceChildren(h('div', { class: 'stack' },
     set ? memSettings(set) : null,
     h('div', { class: 'card' }, h('h2', { class: 'my-h3', text: 'Wishes' }), h('p', { class: 'my-muted', text: 'Guests’ wishes stay private until you choose “Show”.' }), wishEl),
@@ -883,7 +883,8 @@ async function memories(pane, ws) {
 }
 function memSettings(m) {
   const c = (id, label, v, help) => { const el = h('input', { type: 'checkbox', id, checked: v }); return [el, h('label', { class: 'chk' }, el, h('span', {}, label, help ? h('span', { class: 'my-small', style: 'display:block', text: help }) : null))]; };
-  const [wo, woL] = c('m-wo', 'Guests can send wishes', m.wishesOpen), [po, poL] = c('m-po', 'Guests can share photos', m.photosOpen, 'Personal links only'), [sh, shL] = c('m-sh', 'Show the memories section on the invitation', m.show, 'Shows approved wishes and photos to everyone with the link'), [ar, arL] = c('m-ar', 'Archive: close RSVP', m.archived, removeOn(state.ws) ? `The invitation stays online until ${fmtDate(removeOn(state.ws))}` : 'The invitation stays online for 6 months after the event');
+  const [wo, woL] = c('m-wo', 'Guests can send wishes', m.wishesOpen), [po, poL] = c('m-po', 'Guests can share photos', m.photosOpen, m.inStudio ? 'To add this, open your design in the Studio, press Update and choose Guest photos' : 'Personal links only'), [sh, shL] = c('m-sh', 'Show the memories section on the invitation', m.show, 'Shows approved wishes and photos to everyone with the link'), [ar, arL] = c('m-ar', 'Archive: close RSVP', m.archived, removeOn(state.ws) ? `The invitation stays online until ${fmtDate(removeOn(state.ws))}` : 'The invitation stays online for 6 months after the event');
+  po.disabled = !!m.inStudio;
   const ty = h('textarea', { id: 'm-ty', maxlength: '1000', rows: '3', placeholder: 'Thank you for celebrating with us…' }, m.thankYou || '');
   const an = h('input', { id: 'm-an', maxlength: '600', value: m.announcement || '', placeholder: 'e.g. Photos from the wedding are now up!' });
   const vu = h('input', { id: 'm-vu', type: 'url', maxlength: '300', value: m.videoUrl || '', placeholder: 'YouTube or Google Drive link' });

@@ -179,7 +179,7 @@ export function llmsTxt(c: Catalogue, more: { coverage: string; guides: string }
 > NYOTLY (nyotly.com) makes interactive digital invitation websites for Indian celebrations. Each invitation is a personal web page shared as one link (for example on WhatsApp), with an animated opening, event schedule, venue maps, countdown, photo gallery, music that plays only when a guest taps, and RSVP.
 
 ## Facts
-- Product: Interactive Invitation Website. Price: ₹999 for a wedding invitation and ₹499 for every other occasion (INR, per event, inclusive of applicable taxes). Previewing every design is free; payment is needed only to publish.
+- Product: Interactive Invitation Website. Price: ₹1999 for corporate events and big school functions, concerts and launches; ₹999 for a wedding; ₹499 for most other occasions; ₹299 for small events and regional festivals. An invitation you design yourself from a blank page is ₹499 with photos on the card only, ₹999 with your own photos anywhere, ₹1999 when guests can add photos too (INR, per event, inclusive of applicable taxes). Previewing every design is free; payment is needed only to publish.
 - Occasions with live designs: ${[...new Set(ds.map(d => d.occasionLabel))].join(', ')}.
 - Catalogue: ${ds.length} live designs, each with its own artwork and opening.
 - Two ways to begin: personalise a ready design, or design your own from a blank page in NYOTLY Studio (free to design, pay to publish, same price): ${SITE}/create-your-own-invitation
