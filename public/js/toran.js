@@ -17,7 +17,8 @@ export function mountToran(items, { onPick, label = 'Occasions', current = null 
   const ot = h('div', { class: 'ot', style: `--n:${items.length}` }, track);
   const prev = h('button', { type: 'button', class: 'ot-nav ot-prev', 'aria-label': 'Previous', hidden: true }, svgIcon('M15 5l-7 7 7 7'));
   const next = h('button', { type: 'button', class: 'ot-nav ot-next', 'aria-label': 'Next', hidden: true }, svgIcon('M9 5l7 7-7 7'));
-  const wrap = h('div', { class: 'ot-wrap' }, prev, ot, next);
+  const bar = h('i'), prog = h('p', { class: 'ot-prog', 'aria-hidden': 'true', hidden: true }, h('span', { text: `${items.length} celebrations` }), h('span', { class: 'ot-bar' }, bar));   // how far along the garland you are
+  const wrap = h('div', { class: 'ot-wrap' }, prev, ot, next, prog);
 
   function draw() {   // swags of marigolds between the hanging points, mango leaves at each point
     const W = track.clientWidth; if (!W) return;
@@ -41,6 +42,7 @@ export function mountToran(items, { onPick, label = 'Occasions', current = null 
   const edges = () => {
     const more = ot.scrollWidth > ot.clientWidth + 2, l = ot.scrollLeft > 4, r = ot.scrollLeft + ot.clientWidth < ot.scrollWidth - 4;
     wrap.classList.toggle('more-l', more && l); wrap.classList.toggle('more-r', more && r); prev.hidden = !(more && l); next.hidden = !(more && r);
+    prog.hidden = !more; const w = ot.clientWidth / ot.scrollWidth; bar.style.width = `${w * 100}%`; bar.style.left = `${ot.scrollLeft / ot.scrollWidth * 100}%`;
   };
   const step = d => ot.scrollBy({ left: d * Math.max(ot.clientWidth * .8, 160), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
   ot.addEventListener('scroll', edges, { passive: true });
@@ -61,7 +63,7 @@ export function mountToran(items, { onPick, label = 'Occasions', current = null 
     row.querySelectorAll('.ot-swing').forEach((s, k) => s.animate([
       { transform: 'translateY(-130%)', opacity: 0 }, { transform: 'translateY(9%)', opacity: 1, offset: .55 },
       { transform: 'translateY(-4%)', offset: .75 }, { transform: 'translateY(1.5%)', offset: .9 }, { transform: 'translateY(0)', opacity: 1 }],
-      { duration: 1100, delay: 120 + k * 110, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'backwards' }).finished.then(() => swing(s, k % 2 ? -7 : 7)));
+      { duration: 1100, delay: 120 + Math.min(k, 6) * 110, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'backwards' }).finished.then(() => swing(s, k % 2 ? -7 : 7)));
   }, { threshold: .3 }).observe(ot);
   let lx = null;
   const breeze = (x, y) => {

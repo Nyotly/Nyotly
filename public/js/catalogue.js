@@ -3,7 +3,7 @@ import { h } from './site.js';
 import { lookCard } from './cards.js';
 import { namesPanel } from './names.js';
 import { mountToran } from './toran.js';
-import { designs, occasions, occasionLabel, categoryOf, activeProducts, productName } from '/engine/catalogue.js';
+import { designs, occasions, shortName, inCategory, occasionLabel, categoryOf, activeProducts, productName } from '/engine/catalogue.js';
 import { tagOf, OCC } from '/engine/occasions.js';
 
 const params = new URLSearchParams(location.search);
@@ -16,7 +16,7 @@ const keyFor = v => occasions.find(o => o.key === v || o.category === categoryOf
 let occ = keyFor(params.get('occasion')) || 'all';
 let sub = params.get('for') || '';                       // one occasion inside the category, e.g. annaprashan
 let shown = 24;                                          // cards on the page; more arrive as the visitor reaches the end
-const inOcc = (d, k) => k === 'all' || d.category === categoryOf(k);
+const inOcc = (d, k) => k === 'all' || inCategory(d, categoryOf(k));
 let names4 = new Map(), tagged = {};                     // occasion slug → name, design → occasions (from /api/catalogue)
 const suits = (d, s) => d.for.includes(s) || (tagged[d.id] || []).includes(s);
 let sty = params.get('style') || 'all';
@@ -58,11 +58,10 @@ function subList() {
 
 document.getElementById('xa-search')?.addEventListener('submit', e => { e.preventDefault(); clearTimeout(t); sync(); render(); q.blur(); if (q.value.trim()) window.nyTrack?.('search', { q: q.value.trim(), n: grid.querySelectorAll('.lc').length }); });
 /* ── the toran: occasions hang from a marigold garland; tap one to filter (tap again for all) ── */
-const MOTIF = new Set(['wedding', 'birthday', 'housewarming', 'puja', 'baby', 'christmas', 'new-years-eve']);
-const HANG = ['new-years-eve', 'christmas', 'baby', 'festivals', 'puja', 'housewarming', 'birthday', 'wedding'];   // the garland holds seven; every category is in the bar below it
-const toranItems = occasions.filter(o => o.key !== 'other' && designs.some(d => d.category === o.category))
-  .sort((a, b) => HANG.indexOf(b.category) - HANG.indexOf(a.category)).filter((o, i) => HANG.includes(o.category) || i < 7).slice(0, 7)
-  .map(o => ({ key: o.key, name: short(o), img: MOTIF.has(o.category) ? `/img/occasions/motif/${o.category}.svg` : `/img/occasions/${o.category}-300.webp`, href: `/invitations?occasion=${o.key}` }));
+const HANG = Object.keys(shortName);   // every category with designs hangs on the garland, in this order
+const toranItems = occasions.filter(o => o.key !== 'other' && designs.some(d => inCategory(d, o.category)))
+  .sort((a, b) => HANG.indexOf(a.category) - HANG.indexOf(b.category))
+  .map(o => ({ key: o.key, name: shortName[o.category] || short(o), img: `/img/occasions/motif/${o.category}.svg`, href: `/invitations?occasion=${o.key}` }));
 const toran = toranItems.length > 1 ? mountToran(toranItems, { current: occ, label: 'Browse by occasion', onPick: k => { occ = occ === k ? 'all' : k; sub = ''; fmt = null; sync(); renderFilters(); toran.setCurrent(occ); render(true); } }) : null;
 if (toran) {
   toran.classList.add('lb-toran');

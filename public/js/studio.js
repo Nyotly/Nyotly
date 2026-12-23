@@ -5,18 +5,18 @@
 // Occasion names come from the live catalogue (/api/catalogue); designs, prices and availability from catalogue.js.
 // Nothing here is duplicated product data. Browser back/forward work between the screens (history.pushState).
 import { h, icon, toast } from './site.js';
-import { occasions, designs } from '/engine/catalogue.js';
+import { occasions, designs, shortName, inCategory } from '/engine/catalogue.js';
 import { openCreate } from './create.js';
 
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LAUNCH = ['wedding', 'birthday', 'housewarming', 'puja', 'baby', 'festivals', 'education', 'corporate', 'parties', 'entertainment', 'achievements', 'community', 'seasonal', 'religions-international', 'personal', 'christmas', 'new-years-eve'];     // display order of the categories
-const MOTIF = new Set(['wedding', 'birthday', 'housewarming', 'puja', 'baby', 'christmas', 'new-years-eve']);
+const MOTIF = new Set(Object.keys(shortName));
 const OPENING = { envelope: 'Envelope opening', flaps: 'Envelope opening', door: 'Door opening', glitter: 'Scratch-glitter opening', curtain: 'Curtain opening', tree: 'Light-the-tree opening', ribbon: 'Untie-the-ribbon opening', bauble: 'Bauble opening', clock: 'Midnight clock opening', chandelier: 'Chandelier opening', fireworks: 'Fireworks opening', wish: 'Blow-out-the-candles opening', key: 'Turn-the-key opening', petals: 'Petal-offering opening', bangles: 'Stacking-bangles opening', steps: 'Little-footsteps opening', ghanti: 'Temple-bell opening', blueprint: 'Draw-the-house opening', sky: 'Sky-lantern opening', lori: 'Rock-the-cradle opening' };
 
 /* designs grouped by occasion category (catalogue keys → categories, e.g. baby-shower → baby) */
 const live = designs.filter(d => d.status === 'available');
-const byCat = cat => live.filter(d => d.category === cat);
+const byCat = cat => live.filter(d => inCategory(d, cat));
 const cats = LAUNCH.filter(c => occasions.some(o => o.category === c) && (MOTIF.has(c) || byCat(c).length));      // only categories that are active on the site
 
 let names = {};                                                               // category → official name (from the catalogue API)

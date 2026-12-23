@@ -2,7 +2,7 @@
 // Single source of truth for visibility is the database (products, templates, categories),
 // delivered by the server in #nyotly-site-data. The design index (generated) defines what exists.
 import { index } from './templates/index.js';
-import { OCC, categoryOf, labelOf } from './occasions.js';
+import { OCC, categoryOf, labelOf, inCategory } from './occasions.js';
 
 /* ── site data from the server (falls back to safe launch defaults) ── */
 const SITE = (() => {
@@ -38,8 +38,11 @@ const ALL_OCCASIONS = [
 ];
 const activeCats = new Set(SITE.categories);
 export const occasions = ALL_OCCASIONS.filter(o => activeCats.has(o.category));
+/** One or two words for a category: medallions, the home wheel, filters. Every category here has its own picture in /img/occasions/motif/. */
+export const shortName = { wedding: 'Weddings', birthday: 'Birthdays', puja: 'Pujas & Faith', festivals: 'Festivals', baby: 'Baby & Family', education: 'School & College', housewarming: 'New Home', christmas: 'Christmas', 'new-years-eve': 'New Year’s Eve',
+  corporate: 'Corporate', parties: 'Parties', entertainment: 'Shows & Arts', achievements: 'Achievements', community: 'Community', seasonal: 'Holidays', 'religions-international': 'World Faiths', personal: 'Personal' };
 export const occasionLabel = k => OCC[k] ? labelOf(k) : ALL_OCCASIONS.find(o => o.category === k)?.label || 'Celebration';
-export { categoryOf };
+export { categoryOf, inCategory };
 
 /* ── designs ──
    available = in the design index, published in the database, product active */
