@@ -97,6 +97,15 @@ export function objNode(o, ctx) {
   return el;
 }
 
+/** A picture for a function that has no photo yet: NYOTLY's own artwork, chosen by the function's name. A name ending in ! is line art, drawn in the design's colour. */
+const FNART = [[/mehe?n?di|henna/, 'peacock-feathers'], [/haldi|pithi|ubtan/, 'bouquet-marigold'], [/sangeet|garba|dandiya|dance|dhol/, 'dhol'], [/cocktail/, 'icon-glass!'], [/engage|sagai|ring|roka|tilak/, 'rings'], [/baraat/, 'elephant'], [/vida+i|doli/, 'doli'], [/nikah|walima|iftar|eid/, 'lantern'], [/cake|birthday/, 'cake'], [/game|play/, 'teddy'], [/diwali|aarti|deep|lakshmi/, 'diya'], [/bhog|prasad|lunch|dinner|feast|meal/, 'icon-dine!'], [/puja|pooja|havan|sthapana|griha|katha|path|muhurt/, 'kalash'], [/reception/, 'bouquet-burgundy'], [/wedding|vivah|shaadi|phera/, 'doli'], [/prize|award/, 'trophy'], [/graduat|convocation/, 'grad-cap'], [/class|school|registration|exhibition/, 'books'], [/keynote|panel|talk|perform|speech|welcome|concert/, 'mic!'], [/network|conference/, 'network!'], [/baby|naming|naamkaran|cradle/, 'moon-cloud'], [/party/, 'balloons']];
+const REST = { birthday: ['balloons', 'gift', 'party-hat'], baby: ['moon-cloud', 'stork', 'teddy'], corporate: ['skyline!', 'network!', 'mic!'], education: ['books', 'grad-cap', 'trophy'], puja: ['lotus-pond-marigold', 'kalash', 'diya'], festivals: ['diya', 'lotus-pond-marigold', 'lantern'] };
+export function functionArt(name, i = 0, occ = '') { const n = String(name || '').toLowerCase(), rest = REST[occ] || ['bouquet-blush', 'lotus-pond-blush', 'bouquet-ivory']; return FNART.find(([r]) => r.test(n))?.[1] || rest[i % rest.length]; }
+function artPanel(name, i, occ) {
+  const a = functionArt(name, i, occ), line = a.endsWith('!'), src = `/engine/studio/art/${a.replace('!', '')}.svg`, m = `url("${src}") center/contain no-repeat`;
+  return h('div', { class: 'evs-media evs-drawn', 'aria-hidden': 'true' }, line ? css(h('i'), { background: 'var(--main)', '-webkit-mask': m, mask: m }) : h('img', { src, alt: '', loading: 'lazy', decoding: 'async', draggable: 'false' }));
+}
+
 const EDGE = { curve: ['M0 100C25 0 75 0 100 100z', '100%'], slant: ['M0 100L100 0V100z', '100%'], wave: ['M0 100V50C12 0 38 0 50 50S88 100 100 50V100z', '64'], scallop: ['M0 100A50 100 0 0 1 100 100z', '26'], arch: ['M0 100C0 62 14 62 24 44C30 30 44 32 50 0C56 32 70 30 76 44C86 62 100 62 100 100z', '40'], torn: ['M0 100V46L7 58L13 40L21 55L28 34L37 52L45 42L52 60L61 38L68 50L77 30L84 54L92 44L100 46V100z', '118'] };
 export function bgNode(g, ctx) {
   const el = h('div', { class: 'st-bg', 'aria-hidden': 'true' }), layer = (cls, o) => { const n = css(h('i', { class: cls }), o); el.append(n); return n; }, b = g || {};
@@ -126,8 +135,9 @@ export function blockNode(sec, ctx) {
     if (key === 'events' && !c.items.length) part = null;
   }
   if (!part) return null;
+  if (key === 'events' && st.cards === 'photo') part.querySelectorAll('.evs').forEach((el, i) => { if (!el.querySelector('.evs-media')) el.prepend(artPanel(el.querySelector('.evs-name')?.textContent, i, ctx.doc.occ)); });
   part.id = sec.k === 'function' ? `f-${sec.id}` : key; if (st.nohead || sec.k === 'function') part.querySelector('.sec-head')?.remove();
-  const inv = h('div', { class: 'inv' }, part); for (const [k, d] of [['cards', 'plain'], ['count', 'tiles'], ['info', 'grid'], ['head', 'center']]) inv.dataset['l' + k] = st[k] || d;
+  const inv = h('div', { class: 'inv' }, part); for (const [k, d] of [['cards', 'plain'], ['shot', 'arch'], ['count', 'tiles'], ['info', 'grid'], ['head', 'center']]) inv.dataset['l' + k] = st[k] || d;
   const box = h('div', { class: 'st-block', 'data-theme': 'studio' }, inv), t = (k, v) => box.style.setProperty(k, v);
   t('--bg', 'transparent'); t('--card', col(st.card || '@1')); t('--ink', col(st.ink || '@2')); t('--soft', `color-mix(in srgb,${col(st.ink || '@2')} 78%,transparent)`); t('--main', col(st.main || '@3')); t('--on', col(st.on || '@1')); t('--accent', col(st.line || '@4')); t('--title', col(st.title || st.ink || '@2')); t('--line', `color-mix(in srgb,${col(st.line || '@4')} 46%,transparent)`);
   t('--r', `${st.rad ?? 14}px`); t('--display', st.fh ? stackOf(familiesFor(st.fh, words)) : 'var(--fh)'); t('--body', st.fb ? stackOf(familiesFor(st.fb, words)) : 'var(--fb)'); if (st.z && st.z !== 1) box.style.setProperty('zoom', st.z);

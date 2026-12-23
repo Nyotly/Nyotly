@@ -159,7 +159,7 @@ function eventSpotlight(c, items, ctx) {
       const when = `${fmtDate(e.at, { weekday: 'long', day: 'numeric', month: 'long' })}`;
       const time = `${timeOf(e.at)}${e.endAt ? ' – ' + timeOf(e.endAt) : ''}`;
       const media = res ? h('div', { class: 'evs-media' }, img(res, '(min-width: 700px) 600px, 92vw', null, e.name)) : (style === 'photo' || style === 'arch' ? h('div', { class: 'evs-media evs-media-empty', 'aria-hidden': 'true' }) : null);
-      return h('article', { class: `evs evs-${style} tone-${tone}${res ? ' has-photo' : ''}` },
+      return h('article', { class: `evs evs-${style} tone-${tone}${res ? ' has-photo' : ''}`, 'data-ev': e.id || null },
         media,
         h('div', { class: 'evs-body' },
           h('p', { class: 'evs-when', text: when }),

@@ -31,12 +31,12 @@ export function sectionPreset(k, occ = 'other', more = {}) {
   }[k]?.() || {};
   return newSection(k, { ...o, ...more });
 }
-const S = (k, occ, more) => sectionPreset(k, occ, more), CARD = { bg: { f: '@1' } };
+const S = (k, occ, more) => sectionPreset(k, occ, more), CARD = { bg: { f: '@1' } }, SIDE = { st: { cards: 'photo' } };
 /** The simple starting layouts: structure only, in the owner's palette. */
 export const LAYOUTS = [
-  { id: 'classic', name: 'Classic', text: 'Cover, message, countdown, functions, venue, RSVP', make: o => [S('cover', o), S('message', o, CARD), S('countdown', o), S('events', o, CARD), S('venue', o), S('rsvp', o, CARD), S('closing', o)] },
-  { id: 'photo', name: 'Photo story', text: 'A place for your photos, story, gallery, RSVP', make: o => [S('cover', o), S(WED(o) ? 'couple' : 'message', o, CARD), S('story', o), S('gallery', o, CARD), S('events', o), S('venue', o, CARD), S('rsvp', o), S('closing', o, CARD)] },
-  { id: 'functions', name: 'Many functions', text: 'Hosts, every function, travel, dress code, RSVP', make: o => [S('cover', o), S('family', o, CARD), S('events', o), S('venue', o, CARD), S('info', o), S('stay', o, CARD), S('contacts', o), S('rsvp', o, CARD), S('closing', o)] },
+  { id: 'classic', name: 'Classic', text: 'Cover, message, countdown, functions, venue, RSVP', make: o => [S('cover', o), S('message', o, CARD), S('countdown', o), S('events', o, { ...CARD, ...SIDE }), S('venue', o), S('rsvp', o, CARD), S('closing', o)] },
+  { id: 'photo', name: 'Photo story', text: 'A place for your photos, story, gallery, RSVP', make: o => [S('cover', o), S(WED(o) ? 'couple' : 'message', o, CARD), S('story', o), S('gallery', o, CARD), S('events', o, SIDE), S('venue', o, CARD), S('rsvp', o), S('closing', o, CARD)] },
+  { id: 'functions', name: 'Many functions', text: 'Hosts, every function, travel, dress code, RSVP', make: o => [S('cover', o), S('family', o, CARD), S('events', o, SIDE), S('venue', o, CARD), S('info', o), S('stay', o, CARD), S('contacts', o), S('rsvp', o, CARD), S('closing', o)] },
   { id: 'short', name: 'Short & simple', text: 'One cover, the venue and an RSVP', make: o => [S('cover', o), S('venue', o, CARD), S('rsvp', o)] }
 ];
 export const palettesFor = occ => [...PALETTES].sort((a, b) => b.o.includes(occ) - a.o.includes(occ));

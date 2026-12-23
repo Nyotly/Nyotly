@@ -9,6 +9,7 @@
 | Openings (big letter, envelope, gift, seal, curtain, doors, scroll), wax seal | `public/engine/studio/opening.js` |
 | Ready looks (colours, lettering, artwork on the owner's own words; what a look brings is marked `lk`) | `public/engine/studio/looks.js` |
 | The dial, the live phone, dragging colours and wax | `public/engine/studio/editor/first.js` |
+| Functions with a photo beside the words (`st.cards: photo`, shapes in `st.shot`), and the drawing shown when there is no photo | `functionArt` in `public/engine/studio/render.js`, tiles in `editor/form.js` |
 | Palettes, font pairs, starter layouts | `public/engine/studio/ideas.js` |
 | Lettering (52 families, only used ones load) | `public/engine/studio/fonts.js` |
 | Artwork, textures, patterns | `public/engine/studio/{art,tex}`, index `library.json`, made by `scripts/art/studio_art.py` |

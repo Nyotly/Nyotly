@@ -57,3 +57,8 @@ test('openings: old invitations keep theirs, unknown papers and seals are refuse
   const o = cleanDoc({ open: { t: 'letter', x: '../x', e: 'url(', sh: 'constructor' } }).open; assert.deepEqual([o.t, o.x, o.e, o.sh], ['letter', 'plain', 'letters', 'poured']);
   for (const p of PAPERS.slice(1)) assert.ok(fs.existsSync(new URL(`../public/engine/studio/tex/p-${p}.svg`, import.meta.url)), p);
 });
+test('functions: the photo style is kept, bad values are dropped, and new pages use it', () => {
+  const d = cleanDoc({ secs: [{ k: 'events', st: { cards: 'photo', shot: 'petal' } }, { k: 'function', st: { cards: 'photo', shot: '"><script>' } }] });
+  assert.deepEqual([d.secs[0].st.cards, d.secs[0].st.shot, d.secs[1].st.shot], ['photo', 'petal', undefined]);
+  assert.equal(startDoc('classic', 'wedding').secs.find(s => s.k === 'events').st.cards, 'photo');
+});

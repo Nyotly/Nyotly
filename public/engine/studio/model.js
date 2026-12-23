@@ -33,7 +33,7 @@ export const KINDS = {
   closing: { name: 'Thank you', block: 'closing', one: 1, h: 120 }
 };
 export const LOOKS = {
-  cards: ['plain', 'ticket', 'path', 'list', 'panel', 'tag'], count: ['tiles', 'line', 'round', 'strip', 'big'], info: ['grid', 'list', 'notes', 'chips'], head: ['center', 'left', 'badge'], timer: ['classic', 'flip', 'rings', 'minimal', 'flap']
+  cards: ['plain', 'ticket', 'path', 'list', 'panel', 'tag', 'photo'], shot: ['arch', 'soft', 'oval', 'petal'], count: ['tiles', 'line', 'round', 'strip', 'big'], info: ['grid', 'list', 'notes', 'chips'], head: ['center', 'left', 'badge'], timer: ['classic', 'flip', 'rings', 'minimal', 'flap']
 };
 export const FX = ['none', 'fade', 'up', 'down', 'left', 'right', 'zoom', 'drop', 'reveal', 'blur', 'turn', 'write'];
 export const LOOPS = ['none', 'float', 'sway', 'pulse', 'twinkle', 'spin', 'drift', 'swing'];

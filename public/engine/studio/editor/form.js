@@ -35,12 +35,20 @@ function list(f, obj, redraw) {
   }
   return box;
 }
+/** One tile per function: tap it to put a photo beside that function. */
+function shots(c, draw) {
+  const secs = S.c.studio.doc.secs.filter(s => ['events', 'function'].includes(s.k)), off = secs.filter(s => s.st?.cards !== 'photo');
+  return h('div', { class: 'sx-shots' }, h('p', { class: 'sx-cap', text: 'Photo beside each function' }), h('div', {}, c.items.map(it => {
+    const has = it.photo?.startsWith('media:'), im = has ? h('img', { alt: '' }) : h('i', { text: '+' }), t = h('span', { text: it.name || 'Function' }); if (has) thumbOf(it.photo.slice(6)).then(u => { if (u) im.src = u; });
+    return h('button', { type: 'button', 'aria-label': `${has ? 'Change' : 'Add'} the photo for ${it.name || 'this function'}`, onclick: async e => { const b = e.currentTarget, [f] = await pick(); if (!f) return; b.disabled = true; t.textContent = 'Uploading…'; try { const m = await upload(f); await loadMedia(m.id); it.photo = m.ref; for (const s of off) (s.st ||= {}).cards = 'photo'; commit(); draw(); } catch (x) { toast(x.message, 'bad'); b.disabled = false; t.textContent = it.name || 'Function'; } } }, h('b', {}, im), t);
+  })), off.length ? btn('Show pictures beside the words', () => { for (const s of off) (s.st ||= {}).cards = 'photo'; commit(); draw(); }, { icon: 'photo', text: 1, cls: 'is-wide' }) : h('small', { text: 'No photo yet? Guests see our drawing for that function.' }));
+}
 /** The form for one part of the invitation, e.g. 'venue'. only: a single function by its id. */
 export function details(key, only) {
   const sec = S.config.schema.sections.find(s => s.key === key), box = h('div', { class: 'sx-form' }); if (!sec) return box; const c = S.c[key] ||= {};
   const draw = () => { const y = box.closest('.sx-scroll')?.scrollTop;
     if (only) { const f = sec.fields.find(x => x.key === 'items'), it = c.items?.find(x => x.id === only); box.replaceChildren(...(it ? group(f.itemFields, it, MAIN.item, draw) : [note('This function was removed. Choose another one.')])); }
-    else box.replaceChildren(...group(sec.fields.filter(f => !(key === 'events' && f.key === 'layout')), c, MAIN[key] || sec.fields.map(f => f.key), draw), key === 'rsvp' ? note('Want to ask your own questions, set a guest limit or send personal links? After publishing, open your dashboard in My Hub.') : '');
+    else box.replaceChildren(key === 'events' && c.items?.length ? shots(c, draw) : '', ...group(sec.fields.filter(f => !(key === 'events' && f.key === 'layout')), c, MAIN[key] || sec.fields.map(f => f.key), draw), key === 'rsvp' ? note('Want to ask your own questions, set a guest limit or send personal links? After publishing, open your dashboard in My Hub.') : '');
     if (y) box.closest('.sx-scroll').scrollTop = y; };
   draw(); return box;
 }
