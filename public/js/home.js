@@ -2,7 +2,7 @@
 import { h, reduceMotion, observeReveal } from './site.js';
 const occHref = s => ({ christmas: '/christmas', 'new-years-eve': '/new-years-eve' })[s] || `/occasions/${s}`; // seasonal occasions open their own festive page
 import { Motion } from '/motion/motion.js';
-import { designs, mix, occasionLabel, productName, occasions as occasionsList, shortName, inCategory } from '/engine/catalogue.js';
+import { designs, mix, occasionLabel, productName, occasions as occasionsList } from '/engine/catalogue.js';
 
 /* ── Living Envelope (hero) ── */
 if (document.getElementById('hv')) {
@@ -43,137 +43,8 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.ma
 
 } // end hero envelope
 
-/* ── Occasion Dial (see site.css): chips sit on a large circle under the stage; the wheel turns by drag (with momentum and
-   snap), arrows, keys, a tap on a chip, or on its own every few seconds until someone touches it. It is endless: after the last
-   occasion comes the first again. The stage deals out real
-   designs of the chosen occasion. Works for any number of occasions. ── */
-(() => {
-  const dial = document.getElementById('od-dial'), list = document.getElementById('od-chips'); if (!dial || !list) return;
-  const ringSvg = document.getElementById('od-ring'), fan = document.getElementById('od-fan');
-  const $name = document.getElementById('od-name'), $desc = document.getElementById('od-desc'), $go = document.getElementById('od-go'), $goT = document.getElementById('od-go-t'), $count = document.getElementById('od-count');
-  const prev = document.getElementById('od-prev'), next = document.getElementById('od-next');
-  const NS = 'http://www.w3.org/2000/svg';
-  let cats = [...list.querySelectorAll('.od-chip')].map(a => ({ slug: a.dataset.slug, name: a.querySelector('span').textContent, description: a.dataset.desc || '', image: a.querySelector('img').getAttribute('src') }));
-  let chips = [], R = 400, step = .2, W = 0, H = 0, cy = 0, phi = 0, sel = -1, raf = 0, auto = 0, touched = false;
-  const chipName = c => shortName[c.slug] || c.name.split(' & ')[0];
-  const picOf = c => shortName[c.slug] ? `/img/occasions/motif/${c.slug}.svg` : c.image;
-  const mod = k => (k % cats.length + cats.length) % cats.length;
-  const near = k => { const n = cats.length, d = mod(k - Math.round(phi / step)); return Math.round(phi / step) + (d > n / 2 ? d - n : d); };   // the same chip, by the shorter way round
-  const designsFor = slug => designs.filter(d => d.status === 'available' && inCategory(d, slug));
-
-  function build() {
-    list.replaceChildren(...cats.map((c, k) => h('li', {}, h('a', { class: 'od-chip', href: occHref(c.slug), 'data-k': k, draggable: 'false' },
-      h('img', { src: picOf(c) || '/img/occasions/motif/wedding.svg', alt: '', width: '300', height: '300', loading: 'lazy', decoding: 'async', draggable: 'false' }), h('span', { text: chipName(c) })))));
-    chips = [...list.children]; measure(); sel = -1; select(at(), false);
-  }
-  function measure() {
-    W = dial.clientWidth; H = dial.clientHeight; const cs = parseFloat(getComputedStyle(dial).getPropertyValue('--cs')) || 70;
-    R = Math.max(W * 1.15, 480); step = (cs * 1.75) / R; cy = R + cs * .75;   // circle centre sits below the dial
-    // the ring: a gold circle with tick marks, turned with the wheel
-    ringSvg.setAttribute('viewBox', `0 0 ${W} ${H}`); ringSvg.replaceChildren();
-    const g = document.createElementNS(NS, 'g'); g.id = 'od-ticks';
-    const ring = document.createElementNS(NS, 'circle'); Object.entries({ cx: W / 2, cy, r: R, fill: 'none', stroke: '#C99A48', 'stroke-opacity': '.55', 'stroke-width': '1.2' }).forEach(([k, v]) => ring.setAttribute(k, v));
-    const ring2 = ring.cloneNode(); ring2.setAttribute('r', R - 10); ring2.setAttribute('stroke-opacity', '.25'); ring2.setAttribute('stroke-dasharray', '1 6');
-    for (let a = -60; a <= 60; a += 1.5) { const t = document.createElementNS(NS, 'line'); const big = Math.round(a / 1.5) % 4 === 0;
-      Object.entries({ x1: W / 2, y1: cy - R + 3, x2: W / 2, y2: cy - R + (big ? 11 : 7), stroke: '#B78A42', 'stroke-opacity': big ? '.7' : '.35', 'stroke-width': '1', transform: `rotate(${a} ${W / 2} ${cy})` }).forEach(([k, v]) => t.setAttribute(k, v)); g.append(t); }
-    ringSvg.append(ring, ring2, g); place();
-  }
-  function place() {
-    const n = cats.length;
-    chips.forEach((li, k) => {
-      let q = (k - phi / step) % n; if (q > n / 2) q -= n; if (q < -n / 2) q += n;
-      const a = q * step, x = W / 2 + R * Math.sin(a), y = cy - R * Math.cos(a) + 14;
-      const d = Math.abs(a) / step, sc = Math.max(.72, 1.22 - d * .2), op = Math.max(0, 1 - Math.max(0, Math.abs(x - W / 2) - W * .32) / (W * .2));
-      li.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(a * 57.3 * .6).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-      li.style.opacity = op.toFixed(3); li.style.zIndex = String(100 - Math.round(d * 10)); li.style.visibility = op < .02 ? 'hidden' : '';
-    });
-    const t = document.getElementById('od-ticks'); if (t) t.setAttribute('transform', `rotate(${(-((phi / step) % 4) * step * 57.2958).toFixed(3)} ${W / 2} ${cy})`);
-  }
-  // ── the stage ──
-  let dealT = 0;
-  function select(k, animate = true) {
-    k = mod(k); if (k === sel) return; sel = k;
-    chips.forEach((li, i) => li.firstChild.setAttribute('aria-current', i === k ? 'true' : 'false'));
-    const c = cats[k], ds = designsFor(c.slug);
-    $go.href = occHref(c.slug);
-    document.getElementById('od-stage').dataset.o = c.slug;
-    $goT.textContent = ds.length ? `See ${ds.length} design${ds.length > 1 ? 's' : ''}` : 'Explore';
-    $count.textContent = `${String(k + 1).padStart(2, '0')} / ${String(cats.length).padStart(2, '0')}`;
-    const swap = () => { $name.textContent = chipName(c); $desc.textContent = c.description || ''; };
-    if (!animate || reduceMotion.matches) { swap(); deal(ds, c, false); return; }
-    // the name rolls like a counter: old one up and out, new one up from below
-    $name.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-60%)', opacity: 0 }], { duration: 220, easing: 'ease-in' }).finished.then(() => {
-      swap(); $name.animate([{ transform: 'translateY(70%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
-    });
-    $desc.animate([{ opacity: .2 }, { opacity: 1 }], { duration: 600 });
-    clearTimeout(dealT); dealT = setTimeout(() => deal(ds, c, true), 120);
-  }
-  function deal(ds, c, animate) {   // real phone screens of this occasion, dealt from the dial into a fan
-    const imgs = (ds.length ? ds.slice(0, 3).map(d => ({ src: `${d.phone}-400.webp`, alt: d.name })) : [{ src: picOf(c), alt: '' }]);
-    const old = [...fan.children];
-    if (animate) old.forEach((im, i) => im.animate([{ opacity: 1 }, { transform: `translate(-50%, 60%) rotate(${(i - 1) * 30}deg) scale(.4)`, opacity: 0 }], { duration: 320, easing: 'ease-in', fill: 'forwards' }).finished.then(() => im.remove()));
-    else old.forEach(im => im.remove());
-    const n = imgs.length, mid = (n - 1) / 2, wide = fan.clientWidth;
-    imgs.forEach((m, i) => {
-      const im = h('img', { src: m.src, alt: '', width: '400', height: '866', decoding: 'async' });
-      const rot = (i - mid) * 11, dx = (i - mid) * Math.min(wide * .26, 70), lift = Math.abs(i - mid) * 10;
-      const end = `translate(calc(-50% + ${dx}px), ${lift}px) rotate(${rot}deg)`;
-      im.style.transform = end; im.style.zIndex = String(10 - Math.abs(i - mid) * 2);
-      if (!ds.length) { im.style.aspectRatio = '1'; im.style.borderRadius = '50%'; im.style.border = '0'; im.style.bottom = '18%'; }
-      fan.append(im);
-      if (animate) im.animate([{ transform: `translate(-50%, 140%) rotate(0deg) scale(.5)`, opacity: 0 }, { transform: end, opacity: 1 }],
-        { duration: 700, delay: 140 + Math.abs(i - mid) * 90 + i * 30, easing: 'cubic-bezier(.2,.9,.25,1.15)', fill: 'backwards' });
-    });
-  }
-  // ── turning ──
-    function glide(to, ms = 650) {
-    cancelAnimationFrame(raf); const from = phi, t0 = performance.now();
-    if (reduceMotion.matches) { phi = to; place(); select(Math.round(phi / step)); return; }
-    const tick = now => { const t = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - t, 3); phi = from + (to - from) * e; place(); select(Math.round(phi / step)); if (t < 1) raf = requestAnimationFrame(tick); };
-    raf = requestAnimationFrame(tick);
-  }
-  const at = () => Math.round(phi / step), go = k => glide(k * step);
-  const stopAuto = () => { touched = true; clearInterval(auto); };
-  prev.addEventListener('click', () => { stopAuto(); go(at() - 1); });
-  next.addEventListener('click', () => { stopAuto(); go(at() + 1); });
-  dial.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { stopAuto(); go(at() + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { stopAuto(); go(at() - 1); e.preventDefault(); } });
-  // drag with momentum; a tap on a side chip turns to it, a tap on the chosen chip opens its page
-  let down = null, moved = 0, vx = 0, lt = 0, lxp = 0;
-  dial.addEventListener('pointerdown', e => { if (e.target.closest('.od-nav')) return; stopAuto(); cancelAnimationFrame(raf); down = { x: e.clientX, phi }; moved = 0; vx = 0; lt = performance.now(); lxp = e.clientX; });
-  addEventListener('pointermove', e => {
-    if (!down) return; const dx = e.clientX - down.x; moved = Math.max(moved, Math.abs(dx));
-    if (moved > 6) { dial.classList.add('is-drag'); const now = performance.now(); vx = (e.clientX - lxp) / Math.max(8, now - lt); lt = now; lxp = e.clientX;
-      phi = down.phi - dx / R; place(); select(at()); }
-  });
-  addEventListener('pointerup', () => {
-    if (!down) return; down = null; dial.classList.remove('is-drag');
-    if (moved > 6) { const fling = -vx * 260 / R; go(Math.round((phi + fling) / step)); }
-  });
-  list.addEventListener('click', e => {
-    const a = e.target.closest('.od-chip'); if (!a) return;
-    if (moved > 6) { e.preventDefault(); return; }               // it was a drag
-    const k = +a.dataset.k; if (k !== sel) { e.preventDefault(); stopAuto(); go(near(k)); }
-  });
-  list.addEventListener('dragstart', e => e.preventDefault());
-  // turns on its own while on screen, until someone touches it
-  if (!reduceMotion.matches && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => {
-    clearInterval(auto); if (e.isIntersecting && !touched) auto = setInterval(() => { if (!document.hidden) go(at() + 1); }, 3600);
-  }, { threshold: .4 }).observe(dial);
-  dial.tabIndex = 0; dial.setAttribute('aria-roledescription', 'occasion wheel'); dial.setAttribute('aria-label', 'Occasions — use the arrow keys to turn');
-
-  new ResizeObserver(() => { measure(); phi = sel * step; place(); }).observe(dial);
-  build();
-  // every live category that has designs (any number) with their descriptions
-  (window.requestIdleCallback || setTimeout)(async () => {
-    try {
-      const c = await (await fetch('/api/catalogue')).json();
-      const live = c.categories.filter(x => !x.parent && designsFor(x.slug).length).sort((a, b) => a.sort - b.sort);
-      if (!live.length) return;
-      cats = live.map(x => ({ slug: x.slug, name: x.name, description: x.description || '', image: x.image || `/img/occasions/${x.slug}-300.webp` }));
-      const was = $go.getAttribute('href'), k = Math.max(0, cats.findIndex(x => occHref(x.slug) === was)); phi = k * step; build();
-    } catch { /* keep the built-in list */ }
-  }, { timeout: 2500 });
-})();
+/* ── The Occasion Wheel ── */
+import './wheel.js';
 
 /* ── Occasions toran (see site.css): the garland is drawn to the real width; medallions drop in on their threads,
    and swing like wind chimes when a finger or pointer sweeps across. Occasions come from the live category list. ── */
