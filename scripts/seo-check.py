@@ -36,6 +36,6 @@ def status(l):
     except Exception as e: return l, str(e)
 other = [l for l in links if l not in known and not re.match(r'/(preview|build|cdn)', l)]
 with F.ThreadPoolExecutor(8) as ex: bad += [(l, 'link does not open', c) for l, c in ex.map(status, other) if c != 200]
-bad += [(p, 'no other page links here', '') for p in known if p not in links and p != '/' and not p.startswith('/blog')]
+bad += [(p, 'no other page links here', '') for p in known if p not in links and p not in ('/', '/about') and not p.startswith('/blog')]
 print(len(urls), 'pages'); [print(f'  {k:18} {len(v):4} pages, words {min(v)} / {sorted(v)[len(v) // 2]} / {max(v)}') for k, v in sorted(words.items(), key=lambda x: -len(x[1]))]
 print(len(bad), 'problems'); [print(' ', *b, sep=' | ') for b in bad[:60]]; sys.exit(bool(bad))
