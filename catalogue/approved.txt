@@ -232,3 +232,5 @@ award-ceremony-001
 book-launch-001
 society-annual-function-001
 blood-donation-camp-001
+studio-wedding-001
+studio-celebration-001

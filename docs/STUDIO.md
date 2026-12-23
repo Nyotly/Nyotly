@@ -1,0 +1,22 @@
+# NYOTLY Studio: invitations made from scratch (`/studio`)
+
+**One document, one renderer.** A design is plain data (`content.studio.doc`), never HTML or script. `public/engine/studio/model.js` rebuilds every document from an allow-list (`cleanDoc`) in the browser and again in the Worker; `render.js` draws it on the canvas, in the preview and on the published page, so all three match.
+
+| Piece | Where |
+|---|---|
+| Document model, limits, allow-lists | `public/engine/studio/model.js` (30 sections, 450 objects, 150 KB) |
+| Drawing, entrances, ambient motion | `public/engine/studio/render.js`, `studio.css` |
+| Openings (envelope, seal, curtain, doors, scroll) | `public/engine/studio/opening.js` |
+| Palettes, font pairs, starter layouts | `public/engine/studio/ideas.js` |
+| Lettering (52 families, only used ones load) | `public/engine/studio/fonts.js` |
+| Artwork, textures, patterns | `public/engine/studio/{art,tex}`, index `library.json`, made by `scripts/art/studio_art.py` |
+| Editor | `public/studio.html`, `public/engine/studio/editor/` |
+| Payment summary, replies and links | `/manage#t=…&pay=1` and `&tools=1` (`public/engine/editor.js`) |
+| Earlier versions | `/api/manage/history` in `src/worker.ts`, table `draft_snapshots` (newest 20) |
+
+- Functional sections (RSVP, map, countdown, functions, gallery…) are the same section renderers used by every ready-made design.
+- `studio-wedding-001` (₹999) and `studio-celebration-001` (₹499) are the two products behind it. Any id starting `studio-` is left out of the catalogue, sitemap and design pages.
+- Payment, publishing, ownership and guest access are the existing ones: a guest link opens only when the server has verified payment.
+- **Add artwork:** add it to `scripts/art/studio_art.py`, run it, and it appears in the library with its category and search words. Original or licensed artwork only. No National Flag, Ashoka chakra, State Emblem or Red Cross.
+- **Tests:** `tests/studio.test.mjs`, and the Studio cases in `tests/server.test.mjs`.
+- **Roll back:** revert the release commit. The database change is additive and can stay.

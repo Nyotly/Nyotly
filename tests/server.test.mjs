@@ -128,3 +128,21 @@ test('a host cannot touch another host’s guests or replies', async () => {
   assert.ok(!calls.some(c => c.startsWith('DELETE')));
   assert.equal((await call(`${G}/guests/${id(5001)}/reply`, { body: { response: 'yes', count: 1 } })).status, 401);
 });
+
+// ── NYOTLY Studio: earlier versions of a private draft ──
+const studioSetup = async () => { await reset(); const { createHash } = await import('node:crypto'), T = 'S'.repeat(43), O = 'Z'.repeat(43), sha = t => createHash('sha256').update(t).digest('hex');
+  db.invitations[0].template_id = 'studio-wedding-001'; db.invitations[2].template_id = 'studio-wedding-001'; db.invitation_versions = [];
+  db.owner_tokens = [{ id: id(801), invitation_id: id(1), token_hash: sha(T), revoked_at: null }, { id: id(802), invitation_id: id(3), token_hash: sha(O), revoked_at: null }];
+  db.draft_snapshots = [{ id: id(8001), invitation_id: id(1), label: 'Mine', content: { cover: { partnerA: 'A', partnerB: 'B' } }, created_at: '2026-12-01T00:00:00Z' }, { id: id(8003), invitation_id: id(3), label: 'Theirs', content: {}, created_at: '2026-12-01T00:00:00Z' }];
+  return t => ({ headers: { Authorization: `Bearer ${t === 'other' ? O : t === 'bad' ? 'Q'.repeat(43) : T}` } }); };
+test('Studio history: an owner sees only the versions of their own invitation', async () => {
+  const as = await studioSetup();
+  const l = await (await call('/api/manage/history', as())).json(); assert.deepEqual(l.items.map(x => x.label), ['Mine']);
+  assert.equal((await call(`/api/manage/history/${id(8001)}`, as())).status, 200);
+  assert.equal((await call(`/api/manage/history/${id(8003)}`, as())).status, 404);
+  assert.equal((await call(`/api/manage/history/${id(8001)}`, as('other'))).status, 404);
+  assert.equal((await call('/api/manage/history', as('bad'))).status, 401); assert.equal((await call('/api/manage/history')).status, 401);
+});
+test('Studio: a from-scratch invitation that is not paid never opens for guests', async () => {
+  await studioSetup(); db.invitations[0].payment_status = 'unpaid'; const r = await call('/api/i/victim-wedding'); assert.ok(r.status >= 400 || !(await r.json()).content);
+});

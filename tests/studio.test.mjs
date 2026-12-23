@@ -1,0 +1,35 @@
+// NYOTLY Studio: a design is data, never code, and nobody reaches another person's draft. Run: npm test
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { cleanDoc, blankDoc, safeUrl, videoOf, KINDS, LIMIT } from '../public/engine/studio/model.js';
+import { LAYOUTS, PALETTES, startDoc } from '../public/engine/studio/ideas.js';
+import { validateContent } from '../public/engine/schema.js';
+import { getTemplate } from '../public/engine/templates/registry.js';
+
+test('hostile documents are reduced to safe data', () => {
+  const evil = { secs: [{ k: '__proto__', h: 1e9, bg: { f: 'url(javascript:1)', i: { src: 'https://evil.test/x.png' }, t: { id: '../../x' } }, objs: [
+    { t: 'text', s: '<img src=x onerror=alert(1)>', c: 'red;background:url(//evil)', f: 'x"}body{', onclick: 'x', x: NaN, z: 1e9 }, { t: 'art', src: '/etc/passwd' }, { t: 'img', src: 'https://evil.test/a.png' }, { t: 'script', s: 'x' },
+    { t: 'btn', s: 'Go', act: 'link', url: 'javascript:alert(1)' }] }], pal: ['red', '#fff"'], constructor: { x: 1 } };
+  const d = cleanDoc(evil), s = d.secs[0], j = JSON.stringify(d);
+  assert.equal(s.k, 'free'); assert.ok(s.h <= 3000); assert.deepEqual(s.objs.map(o => o.t), ['text', 'btn']);
+  for (const bad of ['javascript:', 'evil.test', 'onclick', 'url(', '..', 'body{']) assert.ok(!j.includes(bad), bad);
+  assert.ok(s.objs[0].z <= 220); assert.equal(s.objs[1].url, undefined);
+});
+test('a document cannot grow without limit, and cleaning is stable', () => {
+  const d = cleanDoc({ secs: Array.from({ length: 200 }, () => ({ k: 'free', objs: Array.from({ length: 500 }, () => ({ t: 'text', s: 'a' })) })) });
+  assert.ok(d.secs.length <= LIMIT.secs); assert.ok(d.secs.reduce((n, s) => n + s.objs.length, 0) <= LIMIT.total); assert.deepEqual(cleanDoc(d), d);
+});
+test('only https links, and only YouTube or Vimeo play on the page', () => {
+  assert.equal(safeUrl('http://a.com'), ''); assert.equal(safeUrl('https://u:p@a.com'), ''); assert.equal(safeUrl('data:text/html,x'), '');
+  assert.match(videoOf('https://youtu.be/dQw4w9WgXcQ').src, /youtube-nocookie/); assert.equal(videoOf('https://evil.test/embed').src, undefined);
+});
+test('blank is blank; starter layouts are valid for every occasion', () => {
+  const b = blankDoc(); assert.equal(b.secs.length, 1); assert.equal(b.secs[0].objs.length, 0);
+  for (const occ of new Set(PALETTES.flatMap(p => p.occ || p.o || []))) for (const l of LAYOUTS) { const d = startDoc(l.id || l.k || l[0], occ); assert.ok(d.secs.length > 1); assert.deepEqual(cleanDoc(d), JSON.parse(JSON.stringify(d))); }
+});
+test('the server keeps the Studio document through validation, for both prices', () => {
+  for (const [t, price] of [['studio-wedding-001', 999], ['studio-celebration-001', 499]]) {
+    const c = getTemplate(t); assert.ok(c); assert.equal(c.catalogue.price, price);
+    const v = validateContent(c.schema, { cover: { partnerA: 'A', partnerB: 'B', date: '2027-02-14' }, studio: { doc: startDoc('classic', 'wedding') } }).value;
+    assert.ok(v.studio.doc.secs.some(s => s.k === 'rsvp')); assert.equal(v.rsvp.show, true); assert.ok(Object.keys(KINDS).length >= 18);
+  }
+});

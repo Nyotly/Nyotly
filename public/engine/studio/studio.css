@@ -104,3 +104,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
 .so-scroll.is-open .so-paper{clip-path:inset(0 -8% 0 -8%)}.so-scroll.is-open .so-rod{transform:translateY(max(-31svh,-220px))}.so-scroll.is-open .so-rod.b{transform:translateY(min(31svh,220px))}
 .so-scroll .so-seal{position:absolute}
 @media (prefers-reduced-motion:reduce){.so,.so *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+/* page furniture: the music control keeps its own colours whatever palette the owner chose; petals step back while a guest is typing */
+body[data-theme^="studio-"] .music-ctl{background:rgba(41,24,32,.88);color:#F6E7C6}body[data-theme^="studio-"] .music-btn{color:#F6E7C6}body[data-theme^="studio-"] .music-eq i{background:#E4C98E}
+.st-amb{transition:opacity .4s}body:has(:is(input,textarea,select):focus) .st-amb{opacity:0}
+.st-block .opt{padding-left:12px;padding-right:12px}

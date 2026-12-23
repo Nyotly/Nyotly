@@ -80,8 +80,8 @@ form?.addEventListener('submit', e => {
   e.preventDefault();
   let u; try { u = new URL(input.value.trim()); } catch { msg.textContent = 'Please paste the full link, starting with https://'; return; }
   const t = new URLSearchParams(u.hash.slice(1)).get('t');
-  if (u.origin !== location.origin || u.pathname !== '/manage' || !/^[A-Za-z0-9_-]{43}$/.test(t || '')) { msg.textContent = 'That doesn’t look like a NYOTLY private editing link.'; return; }
-  input.value = ''; location.href = `/manage#t=${t}`;
+  if (u.origin !== location.origin || !['/manage', '/studio'].includes(u.pathname) || !/^[A-Za-z0-9_-]{43}$/.test(t || '')) { msg.textContent = 'That doesn’t look like a NYOTLY private editing link.'; return; }
+  input.value = ''; location.href = `${u.pathname}#t=${t}`;
 });
 
 /* ===== the writing desk ===== */
