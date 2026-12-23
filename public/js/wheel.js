@@ -1,5 +1,5 @@
-// Home · "What Are We Celebrating?" — the Occasion Wheel. A ring of all 17 kinds of celebration around the NYOTLY mark; choosing one
-// turns the ring into that celebration's own occasions (Weddings → Engagement, Haldi, Sangeet …), eight to a turn, and lays its real
+// Home · "What Are We Celebrating?" — the Occasion Wheel. A ring of all 17 kinds of celebration around the NYOTLY mark. One tap chooses a
+// celebration and shows its designs; a second tap on it, or on the centre, goes inside and turns the ring into that celebration's own occasions (Weddings → Engagement, Haldi, Sangeet …), eight to a turn, and lays its real
 // designs out as cards. Built from the live catalogue; the plain links in index.html work without it. Styles: .ow-* in site.css.
 import { h, reduceMotion } from './site.js';
 import { designs, inCategory } from '/engine/catalogue.js';
@@ -42,7 +42,7 @@ if (root && svg) {
   const $ = id => document.getElementById(id), hub = $('ow-hub'), back = $('ow-back'), prev = $('ow-prev'), next = $('ow-next'), row = $('ow-cards'), title = $('ow-title'), all = $('ow-all'), say = $('ow-say');
   const NS = 'http://www.w3.org/2000/svg', s = (t, a = {}, ...kids) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); e.append(...kids); return e; };
   const ready = designs.filter(d => d.status === 'available'), inCat = c => ready.filter(d => inCategory(d, c));
-  let cats = round([...root.querySelectorAll('.ow-links a')].map(a => a.dataset.slug)), live = null, cat = null, page = 0, sub = null, picked = cats[0], turn = 0;
+  let cats = round([...root.querySelectorAll('.ow-links a')].map(a => a.dataset.slug)), live = null, cat = null, page = 0, sub = null, picked = cats[0], turn = 0, chosen = false;
 
   const madeFor = o => { const has = d => (d.for || []).includes(o), l = ready.filter(d => has(d) || (live?.templateOccasions[d.id] || []).includes(o)); return [...l.filter(has), ...l.filter(d => !has(d))]; };
   const memo = new Map();
@@ -90,8 +90,14 @@ if (root && svg) {
     });
     svg.classList.remove('is-in'); if (motion && !reduceMotion.matches) { void svg.getBoundingClientRect(); svg.classList.add('is-in'); }
     const p = pages(); back.hidden = !cat; prev.hidden = next.hidden = p < 2;
-    hub.replaceChildren(...[cat ? null : h('img', { src: '/icon-192.png', alt: '', width: '192', height: '192' }), h('b', { text: cat ? NAME[cat] : 'Choose your occasion' }), h('span', { text: !cat ? `${cats.length} celebrations` : p > 1 ? `${page + 1} of ${p}` : `${inCat(cat).length} designs` })].filter(Boolean));
-    hub.classList.toggle('is-sub', !!cat);
+    centre();
+  }
+  /** The middle of the wheel: what is chosen, and the way inside. */
+  function centre() {
+    const p = pages(), inside = !cat && chosen ? subsOf(picked).length : 0, go = inside > 1;
+    hub.replaceChildren(...[cat || chosen ? null : h('img', { src: '/icon-192.png', alt: '', width: '192', height: '192' }), h('b', { text: cat ? NAME[cat] : chosen ? NAME[picked] : 'Choose your occasion' }),
+      h('span', { text: cat ? (p > 1 ? `${page + 1} of ${p}` : `${inCat(cat).length} designs`) : !chosen ? `${cats.length} celebrations` : go ? `${inside} occasions` : `${inCat(picked).length} designs` }), go ? h('em', {}, 'Go inside') : null].filter(Boolean));
+    hub.classList.toggle('is-sub', !!cat || chosen); hub.disabled = !cat && !go; hub.setAttribute('aria-label', cat ? `${NAME[cat]}. Back to all celebrations` : go ? `${NAME[picked]}: go inside to its ${inside} occasions` : 'Choose your occasion');
   }
   /** The cards under the wheel: real designs of whatever is chosen. */
   function cards(motion) {
@@ -103,14 +109,16 @@ if (root && svg) {
   }
   const focusBack = kb => { if (kb) svg.querySelector('a')?.focus({ preventScroll: true }); };
   function choose(k, kb) {
-    if (!cat) { picked = k; sub = null; if (subsOf(k).length > 1) { cat = k; page = 0; draw(true); focusBack(kb); } else mark(k); } else { sub = k || null; mark(k); }
-    cards(true);
+    if (cat) { sub = k || null; mark(k); cards(true); return; }
+    if (chosen && k === picked && subsOf(k).length > 1) { inside(kb); return; }      // the second tap goes in
+    picked = k; chosen = true; sub = null; mark(k); centre(); cards(true);
   }
+  const inside = kb => { cat = picked; sub = null; page = 0; draw(true); focusBack(kb); };
   const mark = k => svg.querySelectorAll('.ow-i').forEach(a => a.dataset.k === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   const home = kb => { if (!cat) return; cat = sub = null; page = 0; draw(true); cards(true); if (kb) svg.querySelector('[aria-current]')?.focus({ preventScroll: true }); };
   const flip = d => { const p = pages(); page = (page + d + p) % p; draw(true); };
   svg.addEventListener('click', e => { const a = e.target.closest('.ow-i'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (Date.now() < turn) return; choose(a.dataset.k, e.detail === 0); });
-  back.addEventListener('click', e => home(e.detail === 0)); hub.addEventListener('click', () => home(false));
+  back.addEventListener('click', e => home(e.detail === 0)); hub.addEventListener('click', e => cat ? home(e.detail === 0) : inside(e.detail === 0));
   prev.addEventListener('click', () => flip(-1)); next.addEventListener('click', () => flip(1));
   root.addEventListener('keydown', e => {
     if (e.key === 'Escape' && cat) { home(true); return; }
@@ -130,7 +138,7 @@ if (root && svg) {
     try {
       const c = await (await fetch('/api/catalogue')).json(); live = c;
       const l = round(c.categories.filter(x => !x.parent && inCat(x.slug).length).sort((a, b) => a.sort - b.sort).map(x => x.slug));
-      if (l.length && l.join() !== cats.join() && !cat) { cats = l; draw(false); cards(false); }
+      if (l.length && l.join() !== cats.join() && !cat) { cats = l; draw(false); cards(false); } else if (!cat) centre();
     } catch { /* the seventeen celebrations still work; their pages list every occasion */ }
   };
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '900px' }).observe(root);

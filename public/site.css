@@ -2702,12 +2702,14 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 @media (hover:hover){.ow-i:hover .ow-w{fill:#FBF1DD;stroke:var(--gold)}}
 .ow-i[aria-current] .ow-w{fill:var(--burg);stroke:var(--gold)}.ow-i[aria-current] .ow-ic{stroke:var(--champ)}.ow-i[aria-current] text{fill:#FFF7EA}
 .ow-i:focus-visible .ow-w{stroke:var(--burg);stroke-width:3}
-.ow-hub{position:absolute;left:50%;top:50%;width:var(--d,40%);height:var(--d,40%);transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:0 8%;
+.ow-hub{position:absolute;left:50%;top:50%;width:var(--d,40%);height:var(--d,40%);transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:0 8%;border:0;color:inherit;
   background:#FFFDF8;box-shadow:0 0 0 1px #E6DABB,0 0 0 clamp(5px,1.5vw,9px) #F3EBD9,0 0 0 clamp(6px,1.75vw,10px) #DCCDA6}
-.ow-hub img{width:34%;height:auto;border-radius:50%}
+.ow-hub img{flex:none;width:calc(var(--d)*.36);height:calc(var(--d)*.36);object-fit:contain;border-radius:50%}
+.ow-hub em{margin-top:5px;padding:8px 13px;border-radius:99px;background:var(--burg);color:#fff;font:700 .8rem/1 var(--sans);white-space:nowrap}
+.ow-hub:focus-visible{outline:3px solid var(--burg);outline-offset:3px}
 .ow-hub b{font:400 clamp(1.05rem,4.6vw,1.6rem)/1.05 var(--serif);color:var(--burg);text-wrap:balance}
 .ow-hub span{font:700 .78rem/1.2 var(--sans);white-space:nowrap;color:#80591C}
-.ow-hub.is-sub{cursor:pointer}.ow-hub.is-sub b{font-size:clamp(1.35rem,6vw,2rem)}
+.ow-hub:not(:disabled){cursor:pointer}.ow-hub.is-sub b{font-size:clamp(1.35rem,6vw,2rem)}
 .ow-btn{position:absolute;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;height:44px;padding:0;border:0;border-radius:99px;background:#FFFDF8;color:var(--burg);box-shadow:0 0 0 1px #D8C79F;font:700 .88rem/1 var(--sans);cursor:pointer}
 .ow-btn[hidden]{display:none}.ow-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .ow-btn:focus-visible{outline:2px solid var(--burg);outline-offset:3px}
@@ -2720,7 +2722,7 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 .ow-cards li{flex:none;width:clamp(112px,31vw,150px);scroll-snap-align:start}
 .ow-cards a{display:block;text-decoration:none;color:var(--char)}
 .ow-cards img{width:100%;height:auto;aspect-ratio:8/9;object-fit:cover;border-radius:12px;background:#F1E6D0;box-shadow:0 0 0 1px rgba(183,138,66,.3)}
-.ow-cards span{display:block;margin-top:7px;font:600 .82rem/1.25 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ow-cards span{display:block;margin-top:6px;font:600 .82rem/1.5 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ow-cards a:focus-visible{outline:2px solid var(--burg);outline-offset:3px;border-radius:12px}
 /* the pieces of the ring open one after another, like a hand fan */
 .is-in .ow-i{transform-box:view-box;transform-origin:50% 50%;animation:ow-open .55s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 22ms) backwards}
