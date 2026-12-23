@@ -25,3 +25,5 @@ export const SMALL = new Set(list(`
 export const priceOf = (occasion, wedding = false) => BIG.has(occasion) ? PRICE.big : SMALL.has(occasion) ? PRICE.small : wedding ? PRICE.wedding : PRICE.standard;
 /** Designed from scratch in the Studio: level 1, 2 or 3 by what is used (studio/plan.js). */
 export const PLAN_PRICE = [0, 499, 999, 1999];
+/** Video invitations: made on the customer's phone; the clean HD file after a verified payment. */
+export const VIDEO_PRICE = 499;

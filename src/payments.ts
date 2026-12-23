@@ -37,19 +37,19 @@ const err = (status: number, message: string, extra: Json = {}) => json({ error:
 export const paymentsOn = (env: PayEnv) => !!(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET && /^rzp_(test|live)_/.test(env.RAZORPAY_KEY_ID));
 export const payMode = (env: PayEnv): 'test' | 'live' => (env.RAZORPAY_KEY_ID || '').startsWith('rzp_live_') ? 'live' : 'test';
 
-async function hmacHex(secret: string, msg: string): Promise<string> {
+export async function hmacHex(secret: string, msg: string): Promise<string> {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(msg));
   return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 /** Constant-time comparison of two hex strings. */
-function sameHex(a: string, b: string): boolean {
+export function sameHex(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return d === 0;
 }
 
-function rzp(env: PayEnv, path: string, init: RequestInit = {}): Promise<Response> {
+export function rzp(env: PayEnv, path: string, init: RequestInit = {}): Promise<Response> {
   const auth = btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`);
   return fetch(`https://api.razorpay.com/v1${path}`, { ...init, headers: { Authorization: `Basic ${auth}`, 'Content-Type': 'application/json', ...(init.headers || {}) } });
 }

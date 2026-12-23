@@ -10,6 +10,7 @@ import { categoryHub, occasionPage, designsIn, designsOf, coverageHTML, coverage
 import { getCatalogue, pageText, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
 import { collect, serverEvent, prune } from './analytics';
 import { expireInvitations } from './expiry';
+import { videoApi, reconcileVideo } from './video';
 import { putFile, getFile, deleteFiles, roomForPhotos, FULL } from './store';
 import { MJ, offerPrice, publicKey } from './partner';
 import { PLANS, planOf, upgradeCost } from '../public/engine/studio/plan.js';
@@ -962,7 +963,8 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
 const NIGHTLY = '30 21 * * *';   // 03:00 India time — must match wrangler.jsonc
 export default {
   async scheduled(ev: ScheduledController, env: Env, ctx: ExecutionContext) {
-    if (env.SUPABASE_SECRET_KEY) ctx.waitUntil(reconcileOrders(env, paidEvent(env)).catch(() => {}));   // every 15 minutes: payments whose confirmation never reached us
+    if (env.SUPABASE_SECRET_KEY) ctx.waitUntil(reconcileOrders(env, paidEvent(env)).catch(() => {}));
+    if (env.SUPABASE_SECRET_KEY) ctx.waitUntil(reconcileVideo(env).catch(() => 0));   // every 15 minutes: payments whose confirmation never reached us
     if (ev.cron !== NIGHTLY) return;
     if (env.SUPABASE_SECRET_KEY) ctx.waitUntil(rpc(env, 'housekeeping', {}).then(() => {}, () => {}));
     if (env.SUPABASE_SECRET_KEY) ctx.waitUntil(prune(env));                     // nightly: analytics older than 90 days → daily totals only
@@ -991,6 +993,7 @@ export default {
         if (parts[1] === 'admin' && parts[2] === 'signin' && parts.length === 3) return await adminSignin(env, req);
         if (parts[1] === 'admin' && parts[2] === 'order-mobile' && parts.length === 3) return await adminOrderMobile(env, req);
         if (parts[1] === 'partner' && parts[2] === 'mithilajodi' && parts[3] === 'key' && parts.length === 4 && req.method === 'GET') return json({ alg: 'Ed25519', x: await publicKey(env as any) }, 200, { 'Cache-Control': 'public, max-age=300' });
+        if (parts[1] === 'video' && ['checkout', 'verify', 'status'].includes(parts[2] || '') && parts.length === 3) { if (!(await rateLimit(env, 'video', clientIp(req), 30, 3600))) return err(429, 'Too many tries. Please wait a little.'); return await videoApi(env, req, parts[2]!); }
         if (parts[1] === 'razorpay' && parts[2] === 'webhook' && parts.length === 3) return await razorpayWebhook(env, req, paidEvent(env));
         if (parts[1] === 'catalogue' && req.method === 'GET') return json(await getCatalogue(env, ctx), 200, { 'Cache-Control': 'public, max-age=60' });
         return err(404, 'Not found');
@@ -1032,7 +1035,7 @@ export default {
       }
       // /create/<occasion> is the same Studio page (the script reads the path); kept out of search, /create itself is indexable
       if (parts[0] === 'create' && parts.length === 2 && /^[a-z-]{2,30}$/.test(parts[1])) return withHeaders(await withPartials(env, req, ctx, await servePage(env, req, 'create')), { 'X-Robots-Tag': 'noindex, follow' });
-      if (['build', 'manage', 'studio', 'hub', 'my-invites'].includes(parts[0] || '') && parts.length === 1) return withHeaders(await withPartials(env, req, ctx, await env.ASSETS.fetch(req)), { 'X-Robots-Tag': 'noindex, nofollow', ...(parts[0] === 'build' || parts[0] === 'manage' ? PAYABLE : {}) });
+      if (['build', 'manage', 'studio', 'hub', 'my-invites', 'video-invitation'].includes(parts[0] || '') && parts.length === 1) return withHeaders(await withPartials(env, req, ctx, await env.ASSETS.fetch(req)), { 'X-Robots-Tag': 'noindex, nofollow', ...(['build', 'manage', 'video-invitation'].includes(parts[0]!) ? PAYABLE : {}) });
       if (parts[0] === 'partials') return err(404, 'Not found');
       // template addresses that are not pages of their own
       if (parts.length === 1 && ({ design: 1, journal: 1, guide: 1 } as Record<string, number>)[parts[0]]) return Response.redirect(new URL(({ design: '/invitations', journal: '/blog', guide: '/guides' } as Record<string, string>)[parts[0]], req.url).toString(), 301);
