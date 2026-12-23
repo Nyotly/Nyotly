@@ -75,6 +75,16 @@ export const KITS = [
     msgTitle: 'Seek the blessings', msg: 'Please join us with your family for the puja and the aarti, and take prasad with us. Your presence will make the occasion complete.',
     reply: 'Jai Shri Krishna! We received your puja invitation. We will be there.', sign: 'Gupta Parivar' },
 
+  { id: 'ganesh-chaturthi', n: 'Ganesh Chaturthi', occ: 'puja', looks: ['genda-subah', 'mandir', 'diya-raat', 'mithila', 'naya-ghar'],
+    names: [['a', 'Family or mandal name', 'The Patil Family']], tops: ['॥ गणपति बप्पा मोरया ॥', SHLOKA, 'Ganpati Bappa Morya!', ''], lead: 'Bappa is coming home! Come for darshan and aarti with',
+    ask: [['days', 'Bappa stays for', '1½ days', ['1½ days', '3 days', '5 days', '7 days', '10 days']]], sub: d => `Ganesh Chaturthi${d.x?.days ? ` · ${d.x.days}` : ''}`,
+    people: { title: 'Your hosts', art: 'kalash', rows: [['host', 'Hosted by', 'Mrs. Sneha & Mr. Sunil Patil'], ['await', 'Awaiting you', 'Aai, Baba, Rohit, Pooja & little Isha', 1]] },
+    multi: true, fns: [['Ganpati Sthapana', 'om!', 0], ['Aarti, morning & evening', 'temple-bell!', 0], ['Mahaprasad', 'icon-dine!', 0], ['Ganesh Visarjan', 'lotus-pond-marigold', 1]],
+    chips: ['Ganpati Aagman', 'Satyanarayan Puja', 'Gauri Puja', 'Bhajan Sandhya', 'Atharvashirsha Path', 'Uttar Puja'],
+    notes: { food: 'Mahaprasad from 1:00 PM on every day', note: 'Darshan open from 7 AM to 10 PM', park: 'Parking in the society compound', help: 'Rohit Patil · 98765 43210' },
+    msgTitle: 'Ganpati Bappa Morya!', msg: 'Bappa is coming home! We warmly invite you and your family for darshan, aarti and mahaprasad, and to seek his blessings with us.',
+    reply: 'Ganpati Bappa Morya! We received your invitation. We will come for darshan.', sign: 'The Patil Family', when: 'Ganpati Sthapana', where: 'Darshan at' },
+
   { id: 'naamkaran', n: 'Naamkaran', occ: 'baby', looks: ['lori', 'teddy', 'aasman', 'phoolwari', 'baagh'],
     names: [['a', 'Baby’s name (or Baby of …)', 'Baby Ira']], tops: [SHLOKA, 'Our little blessing', ''],
     ask: [['kind', 'Ceremony', 'Naamkaran Sanskar', ['Naamkaran Sanskar', 'Annaprashan', 'Barsa', 'Chhathi', 'Cradle ceremony']]], lead: 'invite you to bless our little one at the', leadAfter: true, sub: d => d.x?.kind || 'Naamkaran Sanskar',

@@ -135,7 +135,7 @@ function peoplePage(d, kit, doc, H) {
   const P = kit.people, v = d.ppl || {}, filled = P.rows.filter(r => v[r[0]]);
   return { H, name: P.title, draw: (c, links, k) => {
     inside(c, doc, H, k, 22); const top = 42 + heading(c, doc, P.title, 42), items = [], add = x => x && items.push(x), gapArt = () => add(artItem(c, doc, k, 'divider-4', 30, 110));
-    if (!P.photo || !d.photo) add(artItem(c, doc, k, kit.people.art || (kit.fns.at(-2) || kit.fns[0])[1], 96, 120));
+    if (!P.photo || !d.photo) add(artItem(c, doc, k, kit.people.art || kit.fns.map(f => f[1]).filter(x => !x.startsWith('icon-')).at(-1) || 'kalash', 96, 120));
     if (P.photo && d.photo) add({ h: 214, draw: y => { const w = 150; framed(c, doc, (W - w) / 2, y + 4, w, 190, () => cover(c, pic(d.photo), (W - w) / 2, y + 4, w, 190, .3)); } });
     if (P.photo) { add(textItem(c, doc, { s: d.a, f: 'h', z: 26, lh: 1.2, c: '@3' }, 46, W - 92, 2, 2)); add(textItem(c, doc, { s: d.x?.years, z: 13, lh: 1.5, c: '@2' }, 46, W - 92, 14, 1)); }
     const pair = v.aOf || v.bOf;
