@@ -26,7 +26,7 @@
 .gd-table{overflow-x:auto;margin:8px 0 18px;border-radius:14px;box-shadow:0 0 0 1px rgba(183,138,66,.35);background:#fff}
 .gd-table table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
 .gd-table th,.gd-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-.gd-table thead th{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.gd-table thead th{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#8A6420}
 .gd-table tbody th{font-weight:700;color:var(--char)}
 .gd-next{margin-top:34px;padding:22px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(183,138,66,.35)}
 .gd-next h2,.gd-more h2{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
@@ -42,3 +42,13 @@
 .gd-list small{display:block;margin-top:4px;font-size:.88rem;line-height:1.55;color:var(--muted)}
 .gd-list a:hover b{color:var(--burg)}
 @media (max-width:600px){.gd-table table{min-width:0;font-size:.82rem}.gd-table th,.gd-table td{padding:10px 8px}.gd-table thead th{font-size:.62rem;letter-spacing:.08em}}
+/* Planning guides, landing pages */
+.gd-body h3{font-size:1.06rem;margin:18px 0 4px;color:var(--char)}
+.gd-steps h3{margin:0 0 4px;font:400 1.35rem/1.2 var(--serif)}
+.gd-body a{color:var(--burg);font-weight:600}
+.gd-topic{font:400 clamp(1.5rem,5.4vw,1.9rem)/1.2 var(--serif);color:var(--burg);margin:34px 0 10px}
+.gd-list i{font-size:1.2rem;line-height:1.5}
+.gd-picks{margin-top:34px}.gd-picks h2{font:400 clamp(1.45rem,5.4vw,1.9rem)/1.2 var(--serif);color:var(--char);margin-bottom:14px}
+.gd-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.gd-shot{margin:0 0 26px}.gd-shot img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 1px rgba(183,138,66,.35),0 22px 50px -30px rgba(43,28,51,.5)}
+.gd-shot img[width="780"]{max-width:380px;margin:0 auto}

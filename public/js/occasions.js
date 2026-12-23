@@ -27,7 +27,7 @@ const childrenOf = slug => C.categories.filter(c => c.parent === slug).sort((a, 
 const inCat = slug => C.occasions.filter(o => o.categories.includes(slug)).sort((a, b) => a.sort - b.sort);
 const catTree = slug => [slug, ...childrenOf(slug).map(c => c.slug)];
 const occUrl = (o, cat) => `/occasions/${cat && o.categories.includes(cat) ? cat : (o.primary && o.categories.includes(o.primary) ? o.primary : o.categories[0])}/${o.slug}`;
-const countIn = slug => new Set(catTree(slug).flatMap(s => inCat(s).map(o => o.slug))).size;
+const countIn = slug => [...new Set(catTree(slug).flatMap(s => inCat(s).map(o => o.slug)))].filter(o => designsFor({ occasions: [o] }).length).length;   // only occasions with a design to show
 
 /* designs (templates are separate from occasions; linked many-to-many) */
 const liveDesigns = engineDesigns.filter(d => d.status === 'available');
@@ -79,7 +79,7 @@ export function search(term) {
 function catCard(c) {
   return h('a', { class: 'cat-card', href: occHref(c.slug) },
     c.image ? h('img', { src: c.image, alt: '', width: '300', height: '300', loading: 'lazy' }) : h('span', { class: 'cat-ico' }, icon(c.icon || '')),
-    h('span', { class: 'cat-txt' }, h('b', { text: c.name }), h('small', { text: `${countIn(c.slug)} occasions` })));
+    h('span', { class: 'cat-txt' }, h('b', { text: c.name }), h('small', { text: (n => n ? `${n} occasion${n > 1 ? 's' : ''}` : 'See the designs')(countIn(c.slug)) })));
 }
 const chip = (o, cat) => h('a', { class: 'occ-chip', href: occUrl(o, cat) }, o.name);
 

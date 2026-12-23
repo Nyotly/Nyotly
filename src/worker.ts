@@ -4,7 +4,9 @@
 import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
 import { OPENINGS } from '../public/engine/openings/list.js';
-import { categoryHub, occasionPage, designsIn, designsOf } from './occasion-pages';
+import { insideHTML } from './inside';
+import { LANDINGS, landingHTML, landingLD, pricingMd } from './landing';
+import { categoryHub, occasionPage, designsIn, designsOf, coverageHTML, coverageText } from './occasion-pages';
 import { getCatalogue, pageText, resolve, seo, sitemapXml, siteData, FORMAT_TO_PRODUCT } from './catalogue';
 import { collect, serverEvent, prune } from './analytics';
 import { expireInvitations } from './expiry';
@@ -791,7 +793,7 @@ async function designPage(env: Env, req: Request, ctx: ExecutionContext, id: str
   const names = new Map(cat.occasions.map(o => [o.slug, o.name])), suits = (cat.templateOccasions[d.id] || []).map(o => names.get(o)).filter((x): x is string => !!x);
   const m = designMeta(d);
   const out = dedupeCanonical(metaRewriter(m)
-    .on('section#detail', { element(e) { e.setInnerContent(designHTML(d, more, suits), { html: true }); } })
+    .on('section#detail', { element(e) { e.setInnerContent(designHTML(d, more, suits, insideHTML(d, getTemplate(d.id))), { html: true }); } })
     .on('nav.crumbs', { element(e) { e.append(`<span aria-hidden="true">/</span><a href="${['christmas', 'new-years-eve'].includes(d.category) ? '' : '/occasions'}/${esc(d.category)}">${esc(d.occasionLabel)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(d.name)}</span>`, { html: true }); } })
     .on('head', { element(e) { e.append(designLD(d) + `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escAttr(d.name + ' invitation design')}">`, { html: true }); } })
     .transform(page));
@@ -802,20 +804,33 @@ async function designPage(env: Env, req: Request, ctx: ExecutionContext, id: str
 async function guidesPage(env: Env, req: Request, slug: string | null, ctx: ExecutionContext): Promise<Response> {
   const g = slug ? guideBySlug(slug) : null;
   if (slug && !g) { const nf = await withPartials(env, req, ctx, await servePage(env, req, '404')); return new Response(nf.body, { status: 404, headers: nf.headers }); }
+  // guides replaced by a published Journal article link straight to the article (no redirect hop)
+  const gone = await getJournal(env, ctx).then(supersededGuides).catch(() => new Map<string, string>());
   const page = await withPartials(env, req, ctx, await servePage(env, req, 'guide'));
   const m = g ? { title: g.title, description: g.description, canonical: guideUrl(g), image: `${SITE}/img/about/about-og.jpg` }
-    : { title: 'Invitation Guides: Wording, Planning & Sharing · NYOTLY', description: 'Practical guides for Indian invitations: wedding invitation checklists, Griha Pravesh, birthday and puja wording in English and Hindi, and sharing on WhatsApp.', canonical: `${SITE}/guides`, image: `${SITE}/img/about/about-og.jpg` };
+    : { title: 'Event Planning Guides: Programmes, Checklists, Wording · NYOTLY', description: 'Plan a school annual day, farewell, office function, sangeet, garba night or birthday: running orders, checklists, ideas and invitation wording for Indian events.', canonical: `${SITE}/guides`, image: `${SITE}/img/about/about-og.jpg` };
   const crumbs: [string, string][] = g ? [['Home', '/'], ['Guides', '/guides'], [g.h1, `/guides/${g.slug}`]] : [['Home', '/'], ['Guides', '/guides']];
   const data = g ? graph(guideLD(g), breadcrumbs(crumbs))
     : graph({ '@type': 'CollectionPage', '@id': `${SITE}/guides#page`, name: m.title, description: m.description, url: m.canonical, inLanguage: 'en-IN', isPartOf: { '@id': `${SITE}/#website` },
-        hasPart: GUIDES.map(x => ({ '@type': 'Article', '@id': `${guideUrl(x)}#article`, headline: x.h1, url: guideUrl(x) })) }, breadcrumbs(crumbs));
-  // guides replaced by a published Journal article link straight to the article (no redirect hop)
-  const gone = await getJournal(env, ctx).then(supersededGuides).catch(() => new Map<string, string>());
-  let html = g ? guideHTML(g) : guidesIndexHTML();
+        hasPart: GUIDES.filter(x => !gone.has(`/guides/${x.slug}`)).map(x => ({ '@type': 'Article', '@id': `${guideUrl(x)}#article`, headline: x.h1, url: guideUrl(x) })) }, breadcrumbs(crumbs));
+  const cat = env.SUPABASE_SECRET_KEY && g?.occ?.length ? await getCatalogue(env, ctx) : null, live = cat ? liveDesigns(cat) : [];
+  const fits = (g?.occ || []).map(o => cat ? designsOf(cat, live, o) : []);   // one from each occasion first, then more of them
+  const picks = [...new Map([...fits.map(f => f[0]), ...fits.flat()].filter(Boolean).map(d => [d.id, d])).values()].slice(0, 4);
+  let html = g ? guideHTML(g, picks, gone) : guidesIndexHTML(gone);
   for (const [from, to] of gone) html = html.split(`href="${from}"`).join(`href="${to}"`);
   const out = dedupeCanonical(metaRewriter(m)
     .on('#guide', { element(e) { e.setInnerContent(html, { html: true }); } })
     .on('head', { element(e) { e.append(data, { html: true }); } })
+    .transform(page));
+  const r = new Response(out.body, out); r.headers.set('Cache-Control', 'public, max-age=300'); return r;
+}
+
+/* /create-your-own-invitation and /online-rsvp (src/landing.ts), on the guides page shell */
+async function landingPage(env: Env, req: Request, ctx: ExecutionContext, path: string): Promise<Response> {
+  const l = LANDINGS.find(x => x.path === path)!, page = await withPartials(env, req, ctx, await servePage(env, req, 'guide'));
+  const out = dedupeCanonical(metaRewriter({ title: l.title, description: l.description, canonical: `${SITE}/${l.path}`, image: `${SITE}/img/landing/og-${l.path}.jpg` })
+    .on('#guide', { element(e) { e.setInnerContent(landingHTML(l), { html: true }); } })
+    .on('head', { element(e) { e.append(landingLD(l), { html: true }); } })
     .transform(page));
   const r = new Response(out.body, out); r.headers.set('Cache-Control', 'public, max-age=300'); return r;
 }
@@ -903,7 +918,7 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
     const cards = cat.categories.filter(c => !c.parent && designsIn(cat, ds, c.slug).length).sort((a, b) => a.sort - b.sort).map(c => { const l = OCCASION_CONTENT[c.slug] ? ds.filter(d => d.category === c.slug) : designsIn(cat, ds, c.slug);
       return `<li><a href="${FEST[c.slug] || `/occasions/${esc(c.slug)}`}"><b>${esc(OCCASION_CONTENT[c.slug]?.h1 || `${c.name} Invitations`)}</b></a><span>${l.length} designs from ₹${Math.min(...l.map(d => d.price))}: ${esc(l.slice(0, 4).map(d => d.name).join(', '))}</span></li>`; }).join('');
     rw = rw.on('section#occ-app', { element(e) { e.setInnerContent(`<ul class="occ-hub">${cards}</ul>`, { html: true });
-      e.after(`<section class="wrap occ-seo prose"><h2>One link for any celebration</h2><p>NYOTLY makes interactive digital invitations: small websites that open like a real card, show the date, programme and venue, and collect RSVPs. Choose the occasion, preview a design free, add your names and share one link on WhatsApp. Weddings are ₹999 per invitation; every other occasion is ₹499.</p></section>`, { html: true }); } })
+      e.after(coverageHTML(cat, ds) + `<section class="wrap occ-seo prose"><h2>One link for any celebration</h2><p>NYOTLY makes interactive digital invitations: small websites that open like a real card, show the date, programme and venue, and collect RSVPs. Choose the occasion, preview a design free, add your names and share one link on WhatsApp. Weddings are ₹999 per invitation; every other occasion is ₹499.</p></section>`, { html: true }); } })
       .on('head', { element(e) { e.append(graph(ORG, breadcrumbs([['Home', '/'], ['Occasions', '/occasions']])), { html: true }); } });
   }
   if (made && text) {
@@ -996,13 +1011,16 @@ export default {
         const to = supersededGuides(await getJournal(env, ctx)).get(`/guides/${parts[1].toLowerCase()}`); if (to) return Response.redirect(`${url.origin}${to}`, 301);
       }
       if (parts[0] === 'guides' && parts.length <= 2) return await guidesPage(env, req, parts[1] ? parts[1].toLowerCase() : null, ctx);
+      if (parts.length === 1 && LANDINGS.some(l => l.path === parts[0])) return await landingPage(env, req, ctx, parts[0]);
+      if (url.pathname === '/pricing.md' && env.SUPABASE_SECRET_KEY) return withHeaders(new Response(pricingMd(liveDesigns(await getCatalogue(env, ctx))), { headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'public, max-age=300' } }));
       if (parts[0] === 'blog' && parts.length <= 3 && env.SUPABASE_SECRET_KEY) return await journalPage(env, req, ctx, 'en', parts.slice(1));
       if (parts[1] === 'blog' && parts.length === 3 && /^(hi|mai|mr|bn|gu|ta|te|pa)$/.test(parts[0]) && env.SUPABASE_SECRET_KEY) return await journalPage(env, req, ctx, parts[0], parts.slice(2));
       if (parts[0] === 'invitations' && parts[1] && parts.length === 2) return await designPage(env, req, ctx, parts[1].toLowerCase());
       if (parts[0] === 'invitations' && parts.length === 1 && env.SUPABASE_SECRET_KEY) return await invitationsPage(env, req, ctx);
       if (url.pathname === '/llms.txt' && env.SUPABASE_SECRET_KEY) {
         const [cat, jr] = await Promise.all([getCatalogue(env, ctx), getJournal(env, ctx).catch(() => null)]);
-        let txt = llmsTxt(cat) + `- [NYOTLY Journal](${SITE}/blog): articles on invitation wording, etiquette, RSVPs and Indian celebrations\n`;
+        const lv = liveDesigns(cat);
+        let txt = llmsTxt(cat, { coverage: coverageText(cat, lv), guides: GUIDES.filter(g => g.topic).map(g => `- [${g.h1}](${guideUrl(g)}): ${g.description}`).join('\n') }) + `- [NYOTLY Journal](${SITE}/blog): articles on invitation wording, etiquette, RSVPs and Indian celebrations\n`;
         if (jr?.posts.length) txt += `\n## Journal articles\n${jr.posts.filter(p => p.lang === 'en').slice(0, 40).map(p => `- [${p.title}](${SITE}/blog/${p.slug})${p.dek ? `: ${p.dek}` : ''}`).join('\n')}\n`;
         return withHeaders(new Response(txt, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' } }));
       }

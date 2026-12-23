@@ -2734,3 +2734,29 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 @keyframes ow-card{from{opacity:0;transform:translateX(26px)}}
 @media (min-width:1000px){.ow-chips{margin:0 0 8px;padding:3px 2px;-webkit-mask:linear-gradient(90deg,#000 92%,transparent);mask:linear-gradient(90deg,#000 92%,transparent)}.ow{grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:clamp(36px,5vw,76px);align-items:center}.ow-wheel{width:100%;margin:0}
   .ow-cards{margin:0;padding:6px 2px 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;overflow:visible}.ow-cards li{width:auto}.ow-cards li:nth-child(n+7){display:none}.ow-cards img{aspect-ratio:1/1;object-position:50% 20%}}
+
+/* Design page: what is inside (src/inside.ts) */
+.din{margin:0 0 var(--sec-y)}
+.din-lead{max-width:70ch;margin-top:8px;color:#4A3A40}
+.din-grid{display:grid;gap:14px;margin-top:20px}
+.din-box{padding:20px;border-radius:20px;background:#FFFDF8;box-shadow:inset 0 0 0 1px rgba(183,138,66,.3)}
+.din-box h3{font:400 1.35rem/1.2 var(--serif);color:var(--burg);margin-bottom:12px}
+.din-prog{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.din-prog li{display:grid;grid-template-columns:74px 1fr;gap:10px}
+.din-prog time{font-weight:700;font-size:.82rem;line-height:1.7;color:#8A6420}
+.din-prog small,.din-box dd{display:block;margin:2px 0 0;font-size:.9rem;line-height:1.5;color:#5C4E52}
+.din-box blockquote{margin:0 0 12px;font:italic 400 1.12rem/1.5 var(--serif);color:var(--char)}
+.din-box dl{margin:0;display:grid;gap:10px}.din-box dt{font-weight:700}
+.din-links{margin-top:16px;font-size:.92rem;color:#5C4E52}.din-links a,.oz-guide a,.oz-cover p a{color:var(--burg);font-weight:600}
+@media (min-width:900px){.din-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Occasions page: everything covered */
+.oz-cover{padding-top:clamp(28px,4vw,48px)}.oz-cover>p{max-width:70ch;margin:8px 0 14px;color:#4A3A40}
+.oz-cover details{border-top:1px solid rgba(183,138,66,.3)}
+.oz-cover summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;cursor:pointer;list-style:none}
+.oz-cover summary::-webkit-details-marker{display:none}
+.oz-cover summary b{font:400 1.2rem/1.2 var(--serif);color:var(--char)}.oz-cover summary span{font-size:.84rem;color:#6B5A5F;white-space:nowrap}
+.oz-cover details p{padding:0 0 16px;line-height:2.1}
+/* Pricing: ready or your own */
+.price-table{overflow-x:auto;margin:12px 0 8px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(183,138,66,.35)}
+.price-table table{width:100%;border-collapse:collapse;font-size:.92rem}.price-table th,.price-table td{padding:12px;text-align:left;border-bottom:1px solid rgba(183,138,66,.22)}
+.price-table thead th{font-size:.74rem;color:#8A6420}.price-table tbody th{font-weight:600}

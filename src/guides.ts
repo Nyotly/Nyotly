@@ -1,12 +1,13 @@
 // NYOTLY Guides — practical, honest articles for people planning an invitation (approved by the founder, 2 Dec 2026).
 // Served at /guides and /guides/<slug> (Article + BreadcrumbList structured data). No invented statistics or claims.
-import { SITE, esc } from './seo';
+import { SITE, cardHTML, esc, type Design } from './seo';
+import { PLANS } from './plans';
 
-export interface Guide { slug: string; title: string; h1: string; description: string; lede: string; published: string; body: string; links: [string, string][] }
+export interface Guide { slug: string; title: string; h1: string; description: string; lede: string; published: string; body: string; links: [string, string][]; topic?: string; occ?: string[] }
 
 const PUBLISHED = '2026-12-02';
 
-export const GUIDES: Guide[] = [
+const WORDING: Guide[] = [
   {
     slug: 'how-to-create-digital-wedding-invitation',
     title: 'How to Create a Digital Wedding Invitation (Step by Step) · NYOTLY',
@@ -131,28 +132,35 @@ export const GUIDES: Guide[] = [
   }
 ];
 
+/** Planning guides first, then the wording and sharing guides. */
+export const GUIDES: Guide[] = [...PLANS, ...WORDING];
+/** Guides that help with one occasion: linked from its page. */
+export const guidesFor = (occ: string) => PLANS.filter(g => g.occ?.includes(occ));
+
 export const guideBySlug = (slug: string) => GUIDES.find(g => g.slug === slug) || null;
 export const guideUrl = (g: Guide) => `${SITE}/guides/${g.slug}`;
 
 const longDate = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-export function guideHTML(g: Guide): string {
-  const more = GUIDES.filter(x => x.slug !== g.slug).slice(0, 3);
+export function guideHTML(g: Guide, designs: Design[] = [], gone = new Map<string, string>()): string {
+  const at = GUIDES.indexOf(g), more = [...GUIDES.slice(at + 1), ...GUIDES.slice(0, at)].filter(x => !gone.has(`/guides/${x.slug}`)).sort((a, b) => Number(b.topic === g.topic) - Number(a.topic === g.topic)).slice(0, 3);
   return `<article class="gd" aria-labelledby="gd-h1">
 <header class="gd-head"><p class="gd-eyebrow"><a href="/guides">Guides</a></p><h1 id="gd-h1">${esc(g.h1)}</h1><p class="gd-lede">${esc(g.lede)}</p>
 <p class="gd-meta">By NYOTLY · <time datetime="${g.published}">${longDate(g.published)}</time></p></header>
 <div class="gd-body">${g.body}</div>
+${designs.length ? `<section class="gd-picks" aria-labelledby="gd-picks-h"><h2 id="gd-picks-h">Invitations made for this</h2><div class="lb-grid occ-ssr">${designs.map((d, i) => cardHTML(d, i + 6)).join('')}</div></section>` : ''}
 <aside class="gd-next" aria-label="Next steps"><h2>Next steps</h2><ul>${g.links.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join('')}</ul>
 <a class="gd-cta" href="/create">Create your invitation</a></aside>
 <nav class="gd-more" aria-label="More guides"><h2>More guides</h2><ul>${more.map(x => `<li><a href="/guides/${x.slug}">${esc(x.h1)}</a></li>`).join('')}</ul></nav>
 </article>`;
 }
 
-export function guidesIndexHTML(): string {
+export function guidesIndexHTML(gone = new Map<string, string>()): string {
+  const live = GUIDES.filter(g => !gone.has(`/guides/${g.slug}`)), topics = [...new Set(live.map(g => g.topic || 'Wording & sharing'))];
   return `<section class="gd gd-index" aria-labelledby="gd-h1">
-<header class="gd-head"><p class="gd-eyebrow">NYOTLY Guides</p><h1 id="gd-h1">Guides for Every Invitation</h1>
-<p class="gd-lede">Practical help with wording, planning and sharing — for weddings, birthdays, Griha Pravesh and pujas.</p></header>
-<ol class="gd-list">${GUIDES.map((g, i) => `<li><a href="/guides/${g.slug}"><i>${String(i + 1).padStart(2, '0')}</i><span><b>${esc(g.h1)}</b><small>${esc(g.description)}</small></span></a></li>`).join('')}</ol>
+<header class="gd-head"><p class="gd-eyebrow">NYOTLY Guides</p><h1 id="gd-h1">Plan the Celebration, Then Invite</h1>
+<p class="gd-lede">Running orders, checklists, ideas and ready wording for school events, office functions, weddings, birthdays and festivals at home.</p></header>
+${topics.map(t => `<h2 class="gd-topic">${esc(t)}</h2><ol class="gd-list">${live.filter(g => (g.topic || 'Wording & sharing') === t).map(g => `<li><a href="/guides/${g.slug}"><i aria-hidden="true">→</i><span><b>${esc(g.h1)}</b><small>${esc(g.description)}</small></span></a></li>`).join('')}</ol>`).join('')}
 </section>`;
 }
 

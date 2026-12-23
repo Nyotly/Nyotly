@@ -123,7 +123,7 @@ ${sections.map(({ c, ps }, i) => `<section class="jr-sec ${layouts[i % layouts.l
 <div class="jr-sec-b">${leadHTML(j, ps[0])}${ps.length > 1 ? `<ol class="jr-index">${ps.slice(1, 5).map(p => rowHTML(j, p)).join('')}</ol>` : ''}</div>${ps.length > 5 ? `<p class="jr-more"><a href="/blog/category/${esc(c.slug)}">All ${esc(c.name.toLowerCase())} →</a></p>` : ''}</section>`).join('')}`;
   const html = `${masthead()}${chapterNav(j)}${body}${guidesShelf(j)}
 <section class="jr-follow"><p>New stories are shared on <a href="https://www.instagram.com/nyotly/" rel="noopener" target="_blank">Instagram</a> and <a href="https://www.youtube.com/@Nyotlyofficial" rel="noopener" target="_blank">YouTube</a>. Subscribe to the <a href="/blog/feed.xml">RSS feed</a>.</p></section>`;
-  const description = 'The NYOTLY Journal: invitation ideas, wording in English and Hindi, etiquette, RSVP and planning guides for Indian weddings, birthdays, Griha Pravesh, pujas and baby celebrations.';
+  const description = 'Invitation ideas, wording in English and Hindi, etiquette, RSVP and planning help for Indian weddings, birthdays, Griha Pravesh, pujas and baby celebrations.';
   const ld = graph(ORG, WEBSITE, { '@type': 'Blog', '@id': `${SITE}/blog#blog`, name: 'NYOTLY Journal', description, url: `${SITE}/blog`, inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#org` },
     blogPost: en.slice(0, 20).map(p => ({ '@type': 'BlogPosting', '@id': `${postUrl(p)}#article`, headline: p.title, url: postUrl(p), datePublished: pubDate(p) })) }, breadcrumbs([['Home', '/'], ['Journal', '/blog']]));
   return { title: 'NYOTLY Journal · Invitation Ideas, Wording & Celebration Guides', description, canonical: `${SITE}/blog`, image: OG, html, ld };
@@ -143,7 +143,7 @@ ${ps.length ? `<ol class="jr-index jr-index-full">${ps.map((p, i) => rowHTML(j, 
 ${c.occasion ? `<p class="jr-cat-cta">Looking for designs? <a href="/occasions/${esc(c.occasion)}">See ${esc(c.name.toLowerCase())} designs →</a></p>` : ''}`;
   const ld = graph({ '@type': 'CollectionPage', '@id': `${canonical}#page`, name: `${c.name} · NYOTLY Journal`, description: c.description || '', url: canonical, inLanguage: 'en-IN', isPartOf: { '@id': `${SITE}/blog#blog` },
     mainEntity: { '@type': 'ItemList', itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: postUrl(p), name: p.title })) } }, breadcrumbs([['Home', '/'], ['Journal', '/blog'], [c.name, `/blog/category/${slug}`]]));
-  return { title: `${c.name}${page > 1 ? ` (page ${page})` : ''} · NYOTLY Journal`, description: c.description || `${c.name} articles from the NYOTLY Journal.`, canonical, image: OG, html, ld, robots: ps.length ? undefined : 'noindex, follow' };
+  return { title: `${c.name}${page > 1 ? ` (page ${page})` : ''} · NYOTLY Journal`, description: (d => d.length < 110 ? `${d} Articles on ${c.name.replace('&', 'and').toLowerCase()} from the NYOTLY Journal.` : d)((c.description || '').trim()).trim(), canonical, image: OG, html, ld, robots: ps.length ? undefined : 'noindex, follow' };
 }
 
 export function authorPage(j: Journal, slug: string): PageOut | null {

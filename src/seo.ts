@@ -43,11 +43,11 @@ export const fullName = (d: Design) => `${d.name} ${kindOf(d)}`;
 /** Shortens at a word, never in the middle of one. */
 export const cut = (s: string, n: number) => { const t = s.replace(/\s+/g, ' ').trim(); return t.length <= n ? t : t.slice(0, n - 1).replace(/[\s,;:.–—-]+\S*$/, '') + '…'; };
 export function designMeta(d: Design) {
-  const title = `${fullName(d)} · ₹${d.price} · NYOTLY`;
+  const full = `${fullName(d)} · ₹${d.price} · NYOTLY`, title = full.length <= 65 ? full : `${fullName(d)} · NYOTLY`;   // the price goes first when a title is too long to show whole
   const description = `${cut(d.summary, 122)} Free demo, ₹${d.price}.`;
   return { title, description, canonical: d.url, image: `${SITE}/img/og/${d.id}.jpg` };
 }
-export function designHTML(d: Design, more: Design[] = [], suits: string[] = []): string {
+export function designHTML(d: Design, more: Design[] = [], suits: string[] = [], inside = ''): string {
   return `<div class="detail">
   <div class="detail-media"><img src="${esc(d.cover)}.webp" srcset="${esc(d.cover)}-400.webp 400w, ${esc(d.cover)}.webp 800w" sizes="(min-width:900px) 480px, 92vw" alt="${esc(`${d.name} — ${d.tag} invitation design`)}" width="800" height="1000" fetchpriority="high"><figure class="detail-inside"><img src="${esc(d.phone)}-400.webp" alt="${esc(`Inside the ${d.name} invitation, as guests see it on a phone`)}" width="400" height="866" loading="lazy"><figcaption>Inside, on a guest’s phone</figcaption></figure></div>
   <div class="detail-copy">
@@ -61,7 +61,7 @@ export function designHTML(d: Design, more: Design[] = [], suits: string[] = [])
     <div class="cta-row"><a class="btn btn-wine" href="${esc(d.buyUrl)}">Buy ₹${d.price}</a><a class="btn btn-outline" href="${esc(d.previewUrl)}">Preview</a></div>
     <div class="notice"><b>Pay once, edit any time. </b>Try the full demo free. Enter your names and date, pay ₹${d.price}, then add everything else and change it as often as you like.</div>
   </div>
-</div>${more.length ? `
+</div>${inside}${more.length ? `
 <section class="detail-more" aria-labelledby="more-h"><h2 class="occ-h2" id="more-h">${d.kind && d.for.length ? 'You may also like' : `More ${esc(d.occasionLabel.toLowerCase().replace('christmas', 'Christmas').replace('new year’s eve', 'New Year’s Eve'))} invitations`}</h2><div class="lb-grid occ-ssr">${more.map((x, i) => cardHTML(x, i + 4)).join('')}</div><p><a href="${['christmas', 'new-years-eve'].includes(d.category) ? '/' + d.category : '/occasions/' + esc(d.category)}">See all of them</a></p></section>` : ''}`;
 }
 export function designLD(d: Design) {
@@ -121,7 +121,7 @@ ${COMMON('housewarming')}
   },
   puja: {
     title: 'Puja Invitations Online: Katha, Havan & Kirtan · NYOTLY',
-    description: 'Create a puja invitation online — Satyanarayan Katha, Ganesh or Lakshmi Puja, havan, kirtan or jagran — with the muhurat, programme, venue map and RSVP. Free demo, ₹499.',
+    description: 'Create a puja invitation online for Satyanarayan Katha, Ganesh or Lakshmi Puja, havan, kirtan or jagran, with muhurat, programme, map and RSVP. Free demo, ₹499.',
     h1: 'Puja & Religious Ceremony Invitations',
     body: `<h2>Invite family and friends to share in prayer</h2>
 <p>A NYOTLY puja invitation is an interactive website for one ceremony — a Satyanarayan Katha, Ganesh or Lakshmi Puja, a havan, kirtan, jagran or Mata ki Chowki. It carries the name of the puja, the hosts, the date and muhurat, and the programme from sankalp to aarti and prasad.</p>
@@ -170,7 +170,7 @@ ${COMMON('New Year’s Eve')}
 };
 
 /* ───────── llms.txt (a plain-language summary for AI tools; the pages remain the source of truth) ───────── */
-export function llmsTxt(c: Catalogue): string {
+export function llmsTxt(c: Catalogue, more: { coverage: string; guides: string } = { coverage: '', guides: '' }): string {
   const ds = liveDesigns(c);
   return `# NYOTLY
 
@@ -181,6 +181,9 @@ export function llmsTxt(c: Catalogue): string {
 ## Facts
 - Product: Interactive Invitation Website. Price: ₹999 for a wedding invitation and ₹499 for every other occasion (INR, per event, inclusive of applicable taxes). Previewing every design is free; payment is needed only to publish.
 - Occasions with live designs: ${[...new Set(ds.map(d => d.occasionLabel))].join(', ')}.
+- Catalogue: ${ds.length} live designs, each with its own artwork and opening.
+- Two ways to begin: personalise a ready design, or design your own from a blank page in NYOTLY Studio (free to design, pay to publish, same price): ${SITE}/create-your-own-invitation
+- NYOTLY does not sell printed cards, PDF invitations or video invitations.
 - How it works: choose a design → a guided builder asks for names, dates, functions and venues step by step → preview → publish and share one link. Owners can keep editing after publishing; no account is needed (a private editing link is used).
 - After purchase: a published invitation link for guests, and the owner dashboard "My Invitations" (nyotly.com/my-invitations; sign in with the checkout mobile number and the Order ID, no password or account). Full feature guide: https://nyotly.com/features
 
@@ -199,18 +202,20 @@ export function llmsTxt(c: Catalogue): string {
 - Support: support@nyotly.com · WhatsApp +91 93074 49339.
 - Social: Instagram https://www.instagram.com/nyotly/ · YouTube https://www.youtube.com/@Nyotlyofficial
 
-## Designs
+${more.coverage ? `## Occasions covered\n${more.coverage}\n\n` : ''}${more.guides ? `## Planning guides (programmes, checklists, wording)\n${more.guides}\n\n` : ''}## Designs
 ${ds.map(d => `- [${d.name}](${d.url}): ${d.tag}, ${d.style}. ${d.summary} ₹${d.price}.`).join('\n')}
 
 ## Pages
 - [All designs](${SITE}/invitations)
 ${c.categories.filter(x => !x.parent && ds.some(d => d.category === x.slug)).map(x => `- [${OCCASION_CONTENT[x.slug]?.h1 || `${x.name} invitations`}](${SITE}/occasions/${x.slug})${x.description ? `: ${x.description}` : ''}`).join('\n')}
-- [Pricing](${SITE}/pricing)
+- [Create your own invitation](${SITE}/create-your-own-invitation): design from a blank page and make it live
+- [Online RSVP](${SITE}/online-rsvp): replies for each function, headcount, meals, reminders, QR check-in
+- [Pricing](${SITE}/pricing) · as plain text: ${SITE}/pricing.md
 - [Features: Manage My Invitation](${SITE}/features): every dashboard feature explained — guests, RSVP, reminders, analytics, event-day check-in, memories, helpers
 - [How it works & FAQs](${SITE}/help)
 - [About NYOTLY](${SITE}/about): the story behind the name (न्योता, nyota — an invitation) and the founders, Amit Jha and Janaki Jha
 - [Contact](${SITE}/contact)
-- [Guides](${SITE}/guides): wedding invitation checklist, digital vs printed, Griha Pravesh, birthday and puja wording (English & Hindi), sharing on WhatsApp
+- [Guides](${SITE}/guides): planning a school annual day, farewell, office function, sangeet, garba night, anniversary and more, with running orders and wording
 - [Terms](${SITE}/terms) · [Privacy](${SITE}/privacy) · [Refunds](${SITE}/refund-policy) · [Delivery](${SITE}/delivery-policy)
 `;
 }
