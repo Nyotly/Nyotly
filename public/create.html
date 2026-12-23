@@ -26,6 +26,32 @@
 <site-header></site-header>
 <main id="main" class="cs-main">
 
+  <!-- NYOTLY Studio: one card whose small invitation designs itself (css in studio.css, .mk-*) -->
+  <section class="wrap mk-sec" aria-labelledby="mk-title">
+    <a class="mk" href="/studio" data-studio>
+      <span class="mk-stage" aria-hidden="true">
+        <span class="mk-tools"><i class="t1"><svg viewBox="0 0 24 24"><path d="M5 20V11a7 7 0 0 1 14 0v9z"/></svg></i><i class="t2"><svg viewBox="0 0 24 24"><path d="M12 19c-4-3-4-9 0-13 4 4 4 10 0 13zM12 19c-5 0-8-3-8-7 4 0 7 3 8 7zM12 19c5 0 8-3 8-7-4 0-7 3-8 7z"/></svg></i><i class="t3">Aa</i></span>
+        <span class="mk-page">
+          <span class="mk-arch"></span>
+          <svg class="mk-lotus" viewBox="0 0 80 46"><path pathLength="1" d="M40 42C28 32 28 15 40 4C52 15 52 32 40 42Z"/><path pathLength="1" d="M40 42C25 40 17 29 18 16C29 18 38 28 40 42Z"/><path pathLength="1" d="M40 42C55 40 63 29 62 16C51 18 42 28 40 42Z"/><path pathLength="1" d="M40 42C24 45 9 39 4 28C18 25 32 31 40 42Z"/><path pathLength="1" d="M40 42C56 45 71 39 76 28C62 25 48 31 40 42Z"/></svg>
+          <span class="mk-names"><b>Ira <em>&amp;</em> Kabir</b></span>
+          <span class="mk-date">12 · 12 · 2027</span>
+          <span class="mk-rsvp">RSVP</span>
+          <span class="mk-fall"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="mk-box"><u></u><u></u><u></u><u></u></span>
+        </span>
+        <span class="mk-pal"><i></i><i></i><i></i></span>
+        <svg class="mk-cur" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.2 1.6L9.6 19z"/></svg>
+      </span>
+      <span class="mk-text">
+        <span class="mk-h" id="mk-title" role="heading" aria-level="2">Create Your <em>Own</em> Invitation</span>
+        <span class="mk-p">Start with a blank canvas. Add your colours, artwork, photos and music, and watch it become yours.</span>
+        <span class="mk-go">Start designing <i aria-hidden="true">→</i></span>
+        <span class="mk-n">Free to design. Pay only when you publish.</span>
+      </span>
+    </a>
+  </section>
+
   <div class="wrap cs-top">
     <ol class="cs-steps" id="cs-steps" aria-label="Your progress">
       <li data-s="1"><i>1</i><span>Celebration</span></li>
@@ -34,27 +60,11 @@
     </ol>
   </div>
 
-  <!-- Two ways to begin (hidden once a celebration is chosen) -->
-<section class="tw-sec" aria-labelledby="tw-title">
-  <div class="wrap">
-    <h2 class="tw-title" id="tw-title">How would you like to begin?</h2>
-    <div class="tw">
-      <a class="tw-card" href="#cs-occ-list">
-        <span class="tw-art tw-fan" aria-hidden="true"><img src="/img/designs/diya-aarti-400.webp" alt="" width="400" height="500" loading="lazy" decoding="async"><img src="/img/designs/moon-cradle-400.webp" alt="" width="400" height="500" loading="lazy" decoding="async"><img src="/img/designs/mithila-wedding-400.webp" alt="" width="400" height="500" loading="lazy" decoding="async"></span>
-        <span class="tw-t"><b>Explore Ready-Made Invitations</b><span>Choose from professionally designed invitations and personalise them.</span></span>
-        <i aria-hidden="true">→</i></a>
-      <a class="tw-card" href="/studio" data-studio>
-        <span class="tw-art tw-blank" aria-hidden="true"><span class="tw-page"><svg viewBox="0 0 90 112"><g class="tw-draw" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path pathLength="1" d="M45 40C33 30 33 15 45 9C57 15 57 30 45 40Z"/><path pathLength="1" d="M45 40C32 41 23 33 22 22C32 22 42 29 45 40Z"/><path pathLength="1" d="M45 40C58 41 67 33 68 22C58 22 48 29 45 40Z"/><path pathLength="1" d="M20 62H70"/><path pathLength="1" d="M30 72H60"/><path pathLength="1" d="M36 92H54"/></g></svg><em></em><em></em><em></em><em></em></span></span>
-        <span class="tw-t"><b>Create Your Own Invitation</b><span>Start with a blank canvas and build your own invitation.</span></span>
-        <i aria-hidden="true">→</i></a>
-    </div>
-  </div>
-</section>
 
   <!-- Screen 1 · what are you celebrating? -->
   <section class="wrap cs-screen" id="cs-occasions" aria-labelledby="cs-h1">
     <header class="cs-head">
-      <p class="cs-eyebrow">Ready-made invitations</p>
+      <p class="cs-eyebrow">Or begin with a ready-made design</p>
       <h1 class="cs-h1" id="cs-h1" tabindex="-1">Let’s create something <em>beautiful.</em></h1>
       <p class="cs-lede">What are you celebrating?</p>
     </header>
