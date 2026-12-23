@@ -7,6 +7,10 @@ import { VIDEO_PRICE } from '../public/engine/prices.js';
 /** Video designs on sale (id → price in ₹). */
 export const VIDEO_DESIGNS: Record<string, { name: string; price: number }> = {
   'shiv-vivah': { name: 'Shiv Vivah video invitation', price: VIDEO_PRICE },
+  'ganesh-swing': { name: 'Bal Ganesh video invitation', price: VIDEO_PRICE },
+  'ganesh-kailash': { name: 'Kailash Ganesh video invitation', price: VIDEO_PRICE },
+  'retro-tv': { name: 'Retro TV video invitation', price: VIDEO_PRICE },
+  'train-journey': { name: 'Train Journey video invitation', price: VIDEO_PRICE },
 };
 const ORDER_RE = /^order_[A-Za-z0-9]{6,40}$/, PAY_RE = /^pay_[A-Za-z0-9]{6,40}$/, SIG_RE = /^[0-9a-f]{64}$/;
 interface Row { id: string; design: string; amount_paise: number; currency: string; mode: string; provider_order_id: string; status: string; created_at: string }
