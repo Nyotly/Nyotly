@@ -37,3 +37,23 @@ test('only the two Studio products are kept out of the catalogue, never a real d
   const src = (await import('node:fs')).readFileSync('src/catalogue.ts', 'utf8'); assert.match(src, /id=not\.in\.\(studio-wedding-001,studio-celebration-001\)/); assert.doesNotMatch(src, /not\.like\.studio/);
   assert.ok(!getTemplate('studio-opening-001').studio);
 });
+test('ready looks keep every word, photo and own object, use only our artwork, and leave nothing behind', async () => {
+  const { READY, applyLook, looksFor } = await import('../public/engine/studio/looks.js'), fs = await import('node:fs'), pub = new URL('../public', import.meta.url).pathname;
+  assert.ok(READY.length >= 20); assert.equal(new Set(READY.map(l => l.id)).size, READY.length); assert.equal(looksFor('birthday')[0].o.includes('birthday'), true);
+  for (const occ of ['wedding', 'birthday', 'other']) for (const how of ['classic', 'blank']) {
+    let d = startDoc(how, occ); const own = d.secs.map(s => s.objs.map(o => o.s || o.src)); let h0;
+    for (const L of READY) {
+      const n = applyLook(d, L.id), c = n.secs[0], art = c.objs.filter(o => o.lk), mine = c.objs.filter(o => !o.lk); assert.deepEqual(cleanDoc(n), n, L.id); assert.equal(n.look, L.id);
+      const want = typeof L.art === 'function' ? L.art(c.h).length : L.art.length; assert.equal(art.length, want, `${L.id}: artwork refused`); for (const o of art) assert.ok(fs.existsSync(pub + o.src), o.src);
+      if (c.bg.t) assert.ok(fs.existsSync(`${pub}/engine/studio/tex/${c.bg.t.id}.webp`)); if (c.bg.p) assert.ok(fs.existsSync(`${pub}/engine/studio/tex/p-${c.bg.p.id}.svg`), c.bg.p.id);
+      if (how === 'classic') assert.deepEqual(n.secs.map(s => s.objs.filter(o => !o.lk).map(o => o.s || o.src)), own); else assert.ok(mine.some(o => o.bind === 'names'));
+      assert.ok(Math.min(...mine.map(o => o.y)) >= L.room[0] - 1, L.id); d = n; h0 ??= n.secs.length; assert.equal(n.secs.length, h0);
+    }
+  }
+  const photo = cleanDoc({ occ: 'wedding', secs: [{ k: 'cover', bg: { i: { src: 'media:00000000-0000-4000-8000-000000000000' } } }] }), kept = applyLook(photo, 'rajwada').secs[0]; assert.equal(kept.objs.length, 0); assert.ok(kept.bg.i);
+});
+test('openings: old invitations keep theirs, unknown papers and seals are refused', async () => {
+  const { PAPERS } = await import('../public/engine/studio/model.js'), fs = await import('node:fs'); assert.deepEqual(cleanDoc({ open: { t: 'envelope' } }).open, { t: 'envelope', c: '@3', c2: '@4', s: '', m: '', x: 'plain', e: 'letters', sh: 'poured' });
+  const o = cleanDoc({ open: { t: 'letter', x: '../x', e: 'url(', sh: 'constructor' } }).open; assert.deepEqual([o.t, o.x, o.e, o.sh], ['letter', 'plain', 'letters', 'poured']);
+  for (const p of PAPERS.slice(1)) assert.ok(fs.existsSync(new URL(`../public/engine/studio/tex/p-${p}.svg`, import.meta.url)), p);
+});

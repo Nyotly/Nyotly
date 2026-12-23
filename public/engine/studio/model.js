@@ -2,6 +2,7 @@
 // guest page and the server. Pure functions: no DOM, no network. Everything a browser sends passes through cleanDoc() on the
 // server, which rebuilds the document from known keys and allowed values only: no markup, scripts, styles or addresses get through.
 //
+// lk: true marks what a ready look brought (looks.js), so that the next look can take it away again.
 // doc = { v, occ, w:390, pal:[5 colours], fonts:{h,b}, saved:[colours], open:{…}, amb:{…}, secs:[section] }
 // section = { id, k:kind, n:name, h:height, y,pb: space above/below its functional part, bg:{…}, st:{…look of the functional part}, hide, ev, link, objs:[object] }
 // object = { id, t:type, x,y,w,h (in units: the page is 390 wide), r:rotation, o:opacity, … , a:{motion} }     All rules: docs/STUDIO.md
@@ -37,7 +38,11 @@ export const LOOKS = {
 export const FX = ['none', 'fade', 'up', 'down', 'left', 'right', 'zoom', 'drop', 'reveal', 'blur', 'turn', 'write'];
 export const LOOPS = ['none', 'float', 'sway', 'pulse', 'twinkle', 'spin', 'drift', 'swing'];
 export const AMBIENT = ['none', 'petals', 'marigold', 'leaves', 'sparkle', 'snow', 'confetti', 'hearts', 'lanterns', 'bubbles'];
-export const OPENS = ['none', 'envelope', 'seal', 'curtain', 'doors', 'scroll'];
+export const OPENS = ['none', 'letter', 'envelope', 'gift', 'seal', 'curtain', 'doors', 'scroll'];
+/** The opening's paper (pressed pattern), and the wax seal: what is pressed into it and its edge. */
+export const PAPERS = ['plain', 'buti', 'jaali', 'paisley', 'leaves', 'ditsy', 'stripes', 'dots', 'stars', 'hearts', 'mithila', 'bandhani', 'scales'];
+export const EMBLEMS = ['letters', 'heart', 'lotus', 'diya', 'rings', 'kalash', 'flower', 'modak', 'bell', 'moon', 'star', 'cake', 'balloon', 'leaf', 'home'];
+export const SEALS = ['poured', 'neat', 'bloom', 'petal'];
 export const EDGES = ['none', 'curve', 'wave', 'scallop', 'arch', 'torn', 'slant', 'fade'];
 export const MASKS = ['rect', 'round', 'circle', 'arch', 'jharokha', 'oval', 'hexagon', 'diamond', 'heart', 'scallop', 'petal', 'ticket'];
 export const SHAPES = ['rect', 'circle', 'arch', 'jharokha', 'oval', 'hexagon', 'diamond', 'heart', 'scallop', 'petal', 'ticket', 'triangle', 'star', 'line'];
@@ -89,7 +94,7 @@ function cleanObj(o, seen, refs) {
   const b = { id: id(o.id, seen), t: o.t, x: num(o.x, -600, 990, 95), y: num(o.y, -600, 4000, 40), w: num(o.w, 4, 1200, 200), h: num(o.h, 1, 2400, 60) };
   const put = (k, v, none) => { if (v !== undefined && v !== none && v !== '') b[k] = v; };
   put('r', num(o.r, -360, 360, 0), 0); put('o', num(o.o, 0, 1, 1), 1); if (o.lock === true) b.lock = true; if (o.hide === true) b.hide = true;
-  if (typeof o.g === 'string' && ID.test(o.g)) b.g = o.g; if (o.b === true) b.b = true; if (o.fx === true) b.fx = true; if (o.fy === true) b.fy = true;
+  if (typeof o.g === 'string' && ID.test(o.g)) b.g = o.g; if (o.b === true) b.b = true; if (o.lk === true) b.lk = true; if (o.fx === true) b.fx = true; if (o.fy === true) b.fy = true;
   put('n', str(o.n, 40)); put('a', motion(o.a)); put('mix', one(o.mix, BLEND, 'normal'), 'normal'); put('sh', shadow(o.sh));
   const border = () => { put('bw', num(o.bw, 0, 40, 0), 0); put('bc', color(o.bc)); put('bs', one(o.bs, DASHES, 'solid'), 'solid'); };
   if (o.t === 'text' || o.t === 'btn') {
@@ -111,7 +116,7 @@ function cleanBg(g, refs) {
   if (g.t && typeof g.t === 'object' && /^[a-z0-9-]{2,24}$/.test(g.t.id || '')) b.t = { id: g.t.id, o: num(g.t.o, 0, 1, 1), s: num(g.t.s, 60, 800, 390), m: one(g.t.m, BLEND, 'normal') };
   if (g.i && typeof g.i === 'object' && (isMedia(g.i.src) || isArt(g.i.src))) { b.i = { src: g.i.src, x: num(g.i.x, 0, 100, 50), y: num(g.i.y, 0, 100, 50), z: num(g.i.z, .2, 4, 1), o: num(g.i.o, 0, 1, 1), fit: one(g.i.fit, ['cover', 'contain', 'repeat'], 'cover'), mv: one(g.i.mv, BGMOVE, 'none') }; if (isMedia(g.i.src)) refs?.add(g.i.src); }
   const ov = fill(g.ov); if (ov) { b.ov = ov; b.oo = num(g.oo, 0, 1, .4); }
-  if (EDGES.includes(g.e) && g.e !== 'none') b.e = g.e;
+  if (EDGES.includes(g.e) && g.e !== 'none') b.e = g.e; if (g.lk === true) b.lk = true;
   return b;
 }
 export const PALETTE = ['#fbf6ec', '#ffffff', '#3a2c2a', '#8d233d', '#b78a42'];   // page · card · ink · main · accent
@@ -139,8 +144,9 @@ export function cleanDoc(raw, out) {
   const op = d.open && typeof d.open === 'object' ? d.open : {}, am = d.amb && typeof d.amb === 'object' ? d.amb : {}, fo = d.fonts && typeof d.fonts === 'object' ? d.fonts : {};
   return {
     v: DOC_V, occ: str(d.occ, 24).replace(/[^a-z0-9-]/g, '') || 'other', pal, fonts: { h: FONT[fo.h] ? fo.h : 'cormorant', b: FONT[fo.b] ? fo.b : 'manrope' },
+    ...(typeof d.look === 'string' && /^[a-z0-9-]{2,24}$/.test(d.look) ? { look: d.look } : {}),
     saved: (Array.isArray(d.saved) ? d.saved : []).map(c => color(c)).filter(c => c && c[0] === '#').slice(0, 24),
-    open: { t: one(op.t, OPENS, 'none'), c: color(op.c, '@3') || '@3', c2: color(op.c2, '@4') || '@4', s: str(op.s, 40), m: str(op.m, 8) },
+    open: { t: one(op.t, OPENS, 'none'), c: color(op.c, '@3') || '@3', c2: color(op.c2, '@4') || '@4', s: str(op.s, 40), m: str(op.m, 8), x: one(op.x, PAPERS, 'plain'), e: one(op.e, EMBLEMS, 'letters'), sh: one(op.sh, SEALS, 'poured') },
     amb: { t: one(am.t, AMBIENT, 'none'), n: num(am.n, .3, 2, 1), c: color(am.c) },
     secs
   };

@@ -6,6 +6,7 @@ import { btn, closePop, h, head, icon, note } from './ui.js';
 import { elOf, mountCanvas, setZoom, showSel, zoomFit, zoomLevel, editText, addSection, scrollToSec, select } from './canvas.js';
 import { inspect } from './inspect.js';
 import { PANEL, TOOLS } from './panels.js';
+import { openingStage } from './first.js';
 import { duplicate, keys, order, remove } from './actions.js';
 import { review } from './check.js';
 import { LAYOUTS, sectionPreset, startDoc } from '../ideas.js';
@@ -22,7 +23,7 @@ function start() {
   const occ = h('div', { class: 'st-occ', role: 'group', 'aria-label': 'What are you celebrating?' }, OCC.map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(k === f.occ), onclick: e => { f.occ = k; occ.childNodes.forEach(x => x.setAttribute('aria-pressed', String(x === e.currentTarget))); words(); } }, t)));
   const pic = h('span', { class: 'st-file' }), ways = h('div', { class: 'st-ways', role: 'radiogroup', 'aria-label': 'How would you like to begin?' });
   const way = (k, t, x, art) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(f.how === k), 'data-k': k, onclick: async () => { if (k === 'image') { const [file] = await pick(); if (!file && !f.file) return; if (file) { f.file = file; pic.textContent = file.name; } } f.how = k; ways.querySelectorAll('[role=radio]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.k === k || k !== 'blank' && k !== 'image' && b.dataset.k === k))); } }, h('i', { class: `st-art is-${art}`, 'aria-hidden': 'true' }, art === 'lay' ? [1, 2, 3, 4].map(() => h('b')) : ''), h('span', {}, h('b', { text: t }), h('small', { text: x }), k === 'image' ? pic : ''));
-  ways.append(way('blank', 'Blank page', 'An empty page. Every idea is yours.', 'blank'), way('image', 'My own picture', 'Start from a photo, a card or artwork you have.', 'pic'), h('p', { class: 'st-or', text: 'Or a simple layout: plain sections in place, nothing designed yet' }), ...LAYOUTS.map(l => way(l.id, l.name, l.text, 'lay')));
+  ways.append(way('blank', 'Blank page', 'An empty page. Build it yourself, or try on a design.', 'blank'), way('image', 'My own picture', 'Start from a photo, a card or artwork you have.', 'pic'), h('p', { class: 'st-or', text: 'Or a simple layout: plain sections in place, then choose a design on the dial' }), ...LAYOUTS.map(l => way(l.id, l.name, l.text, 'lay')));
   const go = h('button', { type: 'submit', class: 'sx-b is-main' }, h('span', { text: 'Open the Studio' }));
   const form = h('form', { novalidate: '', onsubmit: async e => { e.preventDefault(); const fail = (m, el) => { err.textContent = m; err.hidden = false; el?.focus(); go.disabled = false; go.firstChild.textContent = 'Open the Studio'; };
     if (!a.value.trim()) return fail(f.occ === 'wedding' ? 'Please enter the first name.' : 'Please enter a name.', a); if (f.occ === 'wedding' && !b.value.trim()) return fail('Please enter the second name too.', b); err.hidden = true; go.disabled = true; go.firstChild.textContent = 'Setting out your page…';
@@ -44,7 +45,7 @@ async function open(tok) {
   const d = await r.json(), config = await loadTemplate(d.templateId); if (!config?.studio) return location.replace(`/manage${location.hash}`);
   Object.assign(S, { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, rev: d.draftRev || 0, paid: d.paymentStatus !== 'unpaid', price: d.price, payments: d.payments, media: d.media || [], savedAt: d.draftSavedAt });
   S.c = validateContent(config.schema, d.draft || d.content || {}).value; const begin = store.get(`nyotly-studio-start-${d.slug}`); let image = null;
-  if (begin && !doc().secs.length) { if (startFile) try { const m = await upload(startFile); image = { ref: m.ref, r: m.r }; } catch (e) { setTimeout(() => toast(e.message, 'bad'), 1500); } S.c.studio.doc = startDoc(begin.how, begin.occ, image); S.c.music.enabled = false; store.del(`nyotly-studio-start-${d.slug}`); }
+  if (begin && !doc().secs.length) { if (startFile) try { const m = await upload(startFile); image = { ref: m.ref, r: m.r }; } catch (e) { setTimeout(() => toast(e.message, 'bad'), 1500); } S.c.studio.doc = startDoc(begin.how, begin.occ, image); S.c.music.enabled = false; fresh = begin.how; store.del(`nyotly-studio-start-${d.slug}`); }
   if (!doc().secs.length) S.c.studio.doc = startDoc('blank', config.id === WED ? 'wedding' : 'other');
   S.saved = d.draft ? JSON.stringify(validateContent(config.schema, d.draft).value) : ''; const back = store.get(backupKey()); let found = '';
   if (back?.c && JSON.stringify(back.c) !== JSON.stringify(S.c)) { if (back.rev === S.rev) { S.c = validateContent(config.schema, back.c).value; found = 'Your last changes on this device are back.'; } else found = back; } else store.del(backupKey());
@@ -55,7 +56,7 @@ async function open(tok) {
 function remember(d) { if (d.isDemo) return; const k = 'nyotly-my-invitations', l = (store.get(k) || []).filter(x => x.slug !== d.slug), c = S.c.cover; l.unshift({ slug: d.slug, name: [c.partnerA, c.partnerB].filter(Boolean).join(' & '), design: 'My own design', manage: `/studio${location.hash}`, guest: d.guestUrl, paid: S.paid, at: Date.now() }); store.set(k, l.slice(0, 20)); }
 
 /* ───── the page ───── */
-let tool = null, panel, side, sheet, bar, ui = {};
+let fresh = '', tool = null, panel, side, sheet, bar, ui = {};
 async function shell() {
   document.body.classList.remove('is-start'); const cv = h('div', { class: 'sx-stage' });
   ui.save = h('span', { class: 'sx-save', role: 'status', 'aria-live': 'polite' }); ui.undo = btn('Undo', undo, { icon: 'undo' }); ui.redo = btn('Redo', redo, { icon: 'redo' }); ui.zoom = h('button', { type: 'button', class: 'sx-b sx-pc', title: 'Fit to screen', onclick: zoomFit }, '100%');
@@ -68,18 +69,18 @@ async function shell() {
     nav, sheet, h('main', { class: 'sx-main' }, cv), h('aside', { class: 'sx-side', 'aria-label': 'Settings of what is chosen' }, side), bar, h('p', { class: 'sr-only', id: 'sx-say', 'aria-live': 'polite' }));
   on('save', m => { ui.save.textContent = m; ui.save.dataset.s = S.save; }); on('zoom', z => { ui.zoom.textContent = `${Math.round(z * 100)}%`; }); on('change', changed); on('select', chosen); on('reset', () => { drawTool(); drawSide(); }); on('tool', k => openTool(k)); on('inspect', () => phone() ? openTool('inspect') : side.scrollTo(0, 0)); on('play', play); on('save-now', () => keepNow()); on('conflict', conflict);
   on('words', () => { if (phone()) openTool('inspect'); requestAnimationFrame(() => { const w = document.querySelector('#sx-words'); if (w) { w.focus(); w.select(); } else if (!phone()) editText(); }); }); on('add-section', k => addSection(sectionPreset(k, doc().occ)));
-  await mountCanvas(cv); keys(); changed(); drawSide(); if (!phone()) openTool(doc().secs[0].objs.length ? 'text' : 'art');
+  await mountCanvas(cv); keys(); changed(); drawSide(); if (fresh && fresh !== 'image') openTool('looks'); else if (!phone()) openTool(doc().secs[0].objs.length ? 'text' : 'art');
   let wide = !phone(); addEventListener('resize', () => { if (wide !== !phone()) { wide = !phone(); drawSide(); chosen(); } });
 }
 function changed() { ui.undo.disabled = !canUndo(); ui.redo.disabled = !canRedo(); if (['sections', 'layers'].includes(tool)) drawTool(); }
 let lastSec = '';
 function chosen() {
   drawSide(); const l = objs(); if (tool === 'layers' || tool === 'sections' || tool === 'back2' && lastSec !== S.sec) drawTool(); lastSec = S.sec;
-  bar.hidden = !phone() || !l.length || (tool === 'inspect'); if (tool === 'inspect') { l.length || S.sec ? drawTool() : openTool(null); } else if (phone() && tool && l.length && !['layers', 'back2'].includes(tool)) openTool(null);
+  bar.hidden = !phone() || !l.length || (tool === 'inspect'); if (tool === 'inspect') { l.length || S.sec ? drawTool() : openTool(null); } else if (phone() && tool && l.length && !['layers', 'back2', 'looks', 'opening'].includes(tool)) openTool(null);
   if (!bar.hidden) { const t = l.length === 1 ? l[0].t : ''; bar.replaceChildren(...[t === 'text' || t === 'btn' ? ['Edit', 'edit', () => emit('words')] : null, ['Style', 'style', () => go('style')], ['Position', 'align', () => go('place')], ['Motion', 'motion', () => go('move')], ['Copy', 'copy', duplicate], ['Forward', 'up', () => order(1)], ['Back', 'down', () => order(-1)], ['Delete', 'bin', remove]].filter(Boolean).map(([n, i, f]) => h('button', { type: 'button', onclick: f }, icon(i), h('span', { text: n })))); }
 }
 const go = async t => { (await import('./inspect.js')).setTab(t); openTool('inspect'); };
-function openTool(k) { closePop(); tool = k; sheet.hidden = !k; document.body.dataset.tool = k || ''; document.querySelectorAll('.sx-nav button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); panel.scrollTop = 0; drawTool(); if (phone()) { chosenBar(); requestAnimationFrame(() => objs().length && showSel()); } }
+function openTool(k) { closePop(); tool = k; sheet.hidden = !k; document.body.dataset.tool = k || ''; document.querySelectorAll('.sx-nav button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); panel.scrollTop = 0; openingStage(k === 'opening'); drawTool(); if (phone()) { chosenBar(); requestAnimationFrame(() => objs().length && showSel()); } }
 const chosenBar = () => { bar.hidden = !phone() || !objs().length || tool === 'inspect'; };
 let run = 0;
 async function drawTool() {

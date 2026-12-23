@@ -1,6 +1,6 @@
 // NYOTLY Studio editor — the tools: sections, words, artwork, photos, background, style, details, motion, layers. Artwork loads as it scrolls into view.
 import { fontUrl, FONTS, FONT_CATS } from '../fonts.js';
-import { AMBIENT, EDGES, BGMOVE, KINDS, OPENS, SHAPES } from '../model.js';
+import { AMBIENT, EDGES, BGMOVE, KINDS, SHAPES } from '../model.js';
 import { LAYOUTS, PAIRS, palettesFor, sectionPreset, TEXTS } from '../ideas.js';
 import { bgNode, PATHS } from '../render.js';
 import { S, api, commit, curSec, doc, emit, findObj, imageOf, loadMedia, on, objs, pick, ratioOf, refsIn, secOf, thumbOf, toast, upload } from './core.js';
@@ -8,10 +8,10 @@ import { btn, check, choose, colour, fold, h, head, icon, nice, note, real, row,
 import { add, flag, order } from './actions.js';
 import { addSection, scrollToSec, secAct, select } from './canvas.js';
 import { details, addItem, FUNCTIONS } from './form.js';
-import { mountStudioOpening } from '../opening.js';
+import { designs, opening } from './first.js';
 
 let lib = null; export const library = async () => lib ||= fetch('/engine/studio/library.json').then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => { lib = null; toast('The artwork list could not load. Please check your connection.', 'bad'); return { cats: [], art: [], tex: [], pat: [] }; });
-export const TOOLS = [['sections', 'Sections'], ['text', 'Text', 'text'], ['art', 'Elements'], ['photo', 'Photos'], ['back2', 'Background'], ['style', 'Style'], ['details', 'Details'], ['motion', 'Motion'], ['layers', 'Layers']];
+export const TOOLS = [['looks', 'Designs'], ['opening', 'Opening'], ['sections', 'Sections'], ['text', 'Text', 'text'], ['art', 'Elements'], ['photo', 'Photos'], ['back2', 'Background'], ['style', 'Style'], ['details', 'Details'], ['motion', 'Motion'], ['layers', 'Layers']];
 const ICON = { cover: 'details', countdown: 'clock' };
 
 /* ───── sections ───── */
@@ -94,8 +94,7 @@ function style(p, again) {
 function info(p) { p.append(note('Names, date, time and place appear wherever your design shows them.'), details('cover'), ...[...new Set(doc().secs.map(s => KINDS[s.k].block).filter(b => b && b !== 'video'))].map(k => fold(KINDS[k]?.name || k, details(k)))); }
 function motion(p, again) {
   const d = doc(), op = d.open, m = S.c.music ||= {}, tracks = S.config.schema.sections.find(s => s.key === 'music')?.fields.find(f => f.key === 'track')?.options || [];
-  p.append(head('Opening'), note('What guests see first. The page opens when they tap.'), h('div', { class: 'sx-seg is-wrap' }, OPENS.map(o => h('button', { type: 'button', 'aria-pressed': String(op.t === o), onclick: () => { op.t = o; commit(); again(); } }, { none: 'No opening', seal: 'Wax seal' }[o] || nice(o)))),
-    ...(op.t === 'none' ? [] : [colour('Main colour', op.c, v => { op.c = v || '@3'; }), colour('Seal & trim', op.c2, v => { op.c2 = v || '@4'; }), textRow('Letters on the seal', op.m, 8, v => { op.m = v; }, 'Your initials'), textRow('Words under it', op.s, 40, v => { op.s = v; }, 'Tap to open'), btn('Play the opening', () => { const st = document.querySelector('.st-doc') || document.body.appendChild(h('div', { class: 'st-doc', hidden: true })); const l = document.querySelector('#so-css') || document.head.appendChild(h('link', { id: 'so-css', rel: 'stylesheet', href: '/engine/studio/studio.css' })); setTimeout(() => mountStudioOpening({ music: null, content: S.c }).then(() => st.remove()), l.sheet ? 0 : 350); }, { icon: 'eye', text: 1, cls: 'is-wide' })]),
+  p.append(head('Opening'), note('The envelope, gift, doors or curtain guests open first.'), btn('Choose the opening', () => emit('tool', 'opening'), { icon: 'opening', text: 1, cls: 'is-wide' }),
     head('In the air'), h('div', { class: 'sx-seg is-wrap' }, AMBIENT.map(a => h('button', { type: 'button', 'aria-pressed': String(d.amb.t === a), onclick: () => { d.amb.t = a; commit(); again(); } }, { none: 'Nothing', petals: 'Falling petals', leaves: 'Leaves' }[a] || nice(a)))), ...(d.amb.t === 'none' ? [] : [slide('Amount', d.amb.n * 100, [30, 200, 10], v => { d.amb.n = v / 100; }), colour('Colour', d.amb.c || '', v => { d.amb.c = v; }, { none: 'Natural colours' }), note('You see it in Preview. It stays still for people who switched off motion on their phone.')]),
     head('Music'), check('Background music', m.enabled, v => { m.enabled = v; again(); }, 'Starts only when a guest taps to open'), ...(m.enabled ? [choose('Track', m.track || 'auto', tracks, v => { m.track = v; }), h('p', { class: 'sx-note', text: 'All tracks are licensed for NYOTLY invitations. Guests can pause or mute any time.' }), op.t === 'none' ? note('Choose an opening above: phones allow sound only after a tap. Without one, guests start the music with the ♪ button.') : ''] : []),
     head('Movement on the page'), note('Choose any object, then Motion, to let it fade, rise, sway or float. Or give every section a gentle entrance:'), h('div', { class: 'sx-chips' }, [['Gentle rise', 'up'], ['Soft fade', 'fade'], ['None', '']].map(([t, i]) => btn(t, () => { doc().secs.forEach(s => { if (i) s.a = { i, d: .9, l: 0, p: 'none', s: .6 }; else delete s.a; }); commit(); toast('Done. Open Preview to see it.'); }))));
@@ -106,5 +105,5 @@ function layers(p, again) {
   p.append(note('The top of the list is in front.'), ...[...doc().secs].map(s => fold(s.n, s.objs.length ? h('ul', { class: 'sx-layers' }, [...s.objs].reverse().map(o => h('li', { class: S.sel.includes(o.id) ? 'is-on' : '' }, h('button', { type: 'button', class: 'sx-secn', onclick: e => { if (e.shiftKey) { S.sel.push(o.id); emit('select'); } else { S.sel = [o.id]; S.sec = s.id; emit('select'); } } }, o.t === 'art' ? h('img', { src: o.src, alt: '', loading: 'lazy' }) : icon({ text: 'text', btn: 'text', img: 'photo', shape: 'group' }[o.t]), h('span', { text: titleOf(o) }), o.g ? h('small', { text: 'group' }) : ''), btn(o.lock ? 'Unlock' : 'Lock', () => { if (o.lock) delete o.lock; else o.lock = true; commit(); again(); }, { icon: o.lock ? 'lock' : 'open', on: !!o.lock }), btn(o.hide ? 'Show' : 'Hide', () => { if (o.hide) delete o.hide; else o.hide = true; commit(); again(); }, { icon: o.hide ? 'off' : 'eye', on: !!o.hide }))) ) : note('Nothing here yet.'), s.id === S.sec)));
   if (S.sel.length) p.prepend(h('div', { class: 'sx-acts' }, btn('To front', () => order(9), { icon: 'front', text: 1 }), btn('Forward', () => order(1), { icon: 'up', text: 1 }), btn('Backward', () => order(-1), { icon: 'down', text: 1 }), btn('To back', () => order(-9), { icon: 'layers', text: 1 })));
 }
-export const PANEL = { sections, text: words, art: elements, photo: photos, back2: background, style, details: info, motion, layers };
+export const PANEL = { looks: designs, opening, sections, text: words, art: elements, photo: photos, back2: background, style, details: info, motion, layers };
 export { flag, findObj, ICON, secOf, select, on, seg };

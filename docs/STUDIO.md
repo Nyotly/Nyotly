@@ -6,7 +6,9 @@
 |---|---|
 | Document model, limits, allow-lists | `public/engine/studio/model.js` (30 sections, 450 objects, 150 KB) |
 | Drawing, entrances, ambient motion | `public/engine/studio/render.js`, `studio.css` |
-| Openings (envelope, seal, curtain, doors, scroll) | `public/engine/studio/opening.js` |
+| Openings (big letter, envelope, gift, seal, curtain, doors, scroll), wax seal | `public/engine/studio/opening.js` |
+| Ready looks (colours, lettering, artwork on the owner's own words; what a look brings is marked `lk`) | `public/engine/studio/looks.js` |
+| The dial, the live phone, dragging colours and wax | `public/engine/studio/editor/first.js` |
 | Palettes, font pairs, starter layouts | `public/engine/studio/ideas.js` |
 | Lettering (52 families, only used ones load) | `public/engine/studio/fonts.js` |
 | Artwork, textures, patterns | `public/engine/studio/{art,tex}`, index `library.json`, made by `scripts/art/studio_art.py` |
