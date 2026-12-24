@@ -626,6 +626,6 @@ document.querySelectorAll('[data-motion-preset]:not([hidden])').forEach(s => Mot
 /* ── What we offer: the triptych unfolds once; their scenes run only while on screen ── */
 (() => {
   const row = document.getElementById('trp'); if (!row) return;
-  if (reduceMotion.matches || !('IntersectionObserver' in window)) { row.classList.add('is-in'); return; }
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) row.classList.add('is-in'); row.classList.toggle('is-live', e.isIntersecting); }, { threshold: .25 }).observe(row);
+  if (reduceMotion.matches || !('IntersectionObserver' in window)) { row.classList.add('is-in'); row.closest('section')?.classList.add('is-in'); return; }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { row.classList.add('is-in'); row.closest('section')?.classList.add('is-in'); } row.classList.toggle('is-live', e.isIntersecting); }, { threshold: .25 }).observe(row);
 })();

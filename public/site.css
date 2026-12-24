@@ -2770,20 +2770,28 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 @property --v3{syntax:'<angle>';inherits:false;initial-value:0deg}
 .trp-sec{padding:calc(var(--sec-y)*.7) 0;background:linear-gradient(180deg,var(--ivory),#F3E8D6)}
 .trp-h{margin:0 0 clamp(14px,2.4vw,28px);text-align:center;font:400 clamp(1.9rem,6.6vw,3.2rem)/1.05 var(--serif);color:var(--burg)}
-.trp-h small{display:block;margin-bottom:8px;font:800 .66rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}.trp-h em{color:var(--wine)}
+.trp-eye{display:table;margin:0 auto 10px;padding:7px 16px;border-radius:99px;border:1px solid rgba(183,138,66,.45);font:800 .66rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;
+  background:linear-gradient(100deg,#9A7434 0 40%,#FFF3D0 50%,#9A7434 60% 100%) 0 0/250% 100% text;color:transparent;animation:trp-shine 4s ease-in-out infinite}
+@keyframes trp-shine{0%,30%{background-position:100% 0}80%,100%{background-position:0 0}}
+.trp-h em{position:relative;display:inline-block;color:var(--wine)}
+.trp-h em svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.28em;overflow:visible}
+.trp-h em path{fill:none;stroke:#C9932C;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+.trp-sec.is-in .trp-h em path{animation:trp-ink 1.4s cubic-bezier(.6,0,.3,1) .5s forwards}
+@keyframes trp-ink{to{stroke-dashoffset:0}}
 .trp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px;margin:0 auto;border-radius:20px;padding:5px;gap:0;perspective:900px;
   background:linear-gradient(135deg,#E9CD92,#B78A42 45%,#F3DDA8 70%,#B78A42);box-shadow:0 28px 50px -32px rgba(74,10,28,.7)}
-.trp-p{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:0 clamp(6px,1.6vw,22px) clamp(12px,2vw,24px);text-align:center;text-decoration:none;color:#F8EEDC;
-  background:linear-gradient(180deg,#6E1230,#4A0A1C);transition:filter .3s}
+.trp-p{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:0 clamp(6px,1.6vw,22px) clamp(12px,2vw,24px);text-align:center;text-decoration:none;color:#5A3A40;
+  background:linear-gradient(180deg,#FCE9EC,#F5CFD6);transition:filter .3s}
+.trp-vid{background:linear-gradient(180deg,#FFF3D6,#F2D79C)}
 .trp-web{border-radius:16px 0 0 16px;transform-origin:100% 50%}.trp-vid{border-radius:0 16px 16px 0;transform-origin:0 50%}
 .trp-pdf{background:linear-gradient(180deg,#FFFDF8,#F3E7D2);color:var(--char);z-index:1;box-shadow:-1px 0 0 rgba(74,10,28,.25),1px 0 0 rgba(74,10,28,.25)}
 .trp-st{position:relative;display:block;width:100%;overflow:hidden;height:clamp(118px,26vw,210px);margin-bottom:6px}
 .trp-k{font:800 clamp(.5rem,1.9vw,.66rem)/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.trp-t{font:400 clamp(1.5rem,6.4vw,2.6rem)/1 var(--serif);color:#FFF6E6}.trp-pdf .trp-t{color:var(--burg)}
+.trp-t{font:400 clamp(1.5rem,6.4vw,2.6rem)/1 var(--serif);color:var(--burg)}
 .trp-d{display:none;max-width:26ch;font:500 .92rem/1.45 var(--sans);opacity:.85}
-.trp-pr{font:700 clamp(.6rem,2.5vw,.86rem)/1.25 var(--sans);color:#F2CF8E}.trp-pdf .trp-pr{color:#1F6A3A}
+.trp-pr{font:700 clamp(.6rem,2.5vw,.86rem)/1.25 var(--sans);color:#A8334F}.trp-vid .trp-pr{color:#7A4F12}.trp-pdf .trp-pr{color:#1F6A3A}
 .trp-go{display:grid;place-items:center;width:clamp(34px,9vw,46px);aspect-ratio:1;margin-top:auto;border-radius:50%;font:700 1rem/1 var(--sans);transform:translateY(6px);
-  background:linear-gradient(180deg,#F3D49A,#D6A65A);color:#3B0914;transition:transform .3s var(--ease)}.trp-pdf .trp-go{background:var(--burg);color:#fff}
+  background:var(--burg);color:#fff;transition:transform .3s var(--ease)}.trp-web .trp-go{background:#A8334F}.trp-vid .trp-go{background:#8A5A14}
 .trp-pr{margin-bottom:6px}
 @media (hover:hover){.trp-p:hover{filter:brightness(1.06)}.trp-p:hover .trp-go{transform:translateY(6px) rotate(-45deg)}}
 .trp-p:focus-visible{outline:3px solid var(--gold);outline-offset:-6px}
@@ -2795,8 +2803,8 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 @keyframes trp-open{from{transform:rotateY(var(--from))}to{transform:none}}
 .trp:not(.is-live) .trp-st *{animation-play-state:paused!important}
 /* website: a heart beats on the phone and "+1" replies rise as guests say yes */
-.w3-ph{position:absolute;left:50%;bottom:0;width:58%;max-width:120px;height:86%;transform:translateX(-50%);border-radius:16px 16px 0 0;border:3px solid #E4C98E;border-bottom:0;
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12%;gap:6px;background:radial-gradient(circle at 50% 30%,#FFF6E6,#F2DDB6)}
+.w3-ph{position:absolute;left:50%;bottom:0;width:58%;max-width:120px;height:86%;transform:translateX(-50%);border-radius:16px 16px 0 0;border:3px solid #A8334F;border-bottom:0;box-shadow:0 -6px 20px -8px rgba(168,51,79,.4);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12%;gap:6px;background:radial-gradient(circle at 50% 30%,#FFFFFF,#FFF2E2)}
 .w3-ph b{font:400 clamp(.8rem,3.2vw,1.3rem)/1.05 var(--serif);color:var(--burg)}
 .w3-heart{width:clamp(16px,4.4vw,26px);aspect-ratio:1;background:#B3202F;clip-path:path('M12 21s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z');transform-origin:50% 60%;animation:w3-beat 1.6s ease-in-out infinite}
 @supports not (clip-path:path('M0 0')){.w3-heart{clip-path:none;border-radius:50%}}
@@ -2808,17 +2816,17 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 .w3-up:nth-of-type(2){margin-left:-30%}.w3-up:nth-of-type(3){margin-left:12%}.w3-up:nth-of-type(4){margin-left:-10%}
 @keyframes w3-rise{0%{opacity:0;transform:translateY(10px) scale(.6)}15%{opacity:1;transform:translateY(0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
 /* PDF: the card slides out of a slot, pauses, and slides back in */
-.p3-slot{position:absolute;left:14%;right:14%;top:12px;height:8px;border-radius:99px;background:#3B0914;box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+.p3-slot{position:absolute;left:14%;right:14%;top:12px;height:8px;border-radius:99px;background:#650D25;box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
 .p3-card{position:absolute;left:50%;top:16px;width:46%;max-width:96px;height:calc(100% - 16px);overflow:hidden;transform:translateX(-50%);clip-path:inset(0 -20px -20px -20px)}
 .p3-card img{display:block;width:100%;height:auto;box-shadow:0 10px 18px -8px rgba(101,13,37,.5);animation:p3-out 6s cubic-bezier(.45,0,.2,1) infinite}
 @keyframes p3-out{0%,6%{transform:translateY(-102%)}42%,82%{transform:translateY(0)}96%,100%{transform:translateY(-102%)}}
 /* video: a gold progress ring sweeps round the film while the play mark breathes */
 .v3-ring{position:absolute;left:50%;top:50%;width:min(84%,170px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;padding:5px;
-  background:conic-gradient(#F3D49A var(--v3),rgba(243,212,154,.18) 0);animation:v3-sweep 7s linear infinite}
-.v3-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 30%;border:3px solid #4A0A1C}
+  background:conic-gradient(#8A5A14 var(--v3),rgba(138,90,20,.16) 0);animation:v3-sweep 7s linear infinite}
+.v3-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 30%;border:3px solid #FFF8E8}
 @keyframes v3-sweep{to{--v3:360deg}}
 .v3-play{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(74,10,28,.55);backdrop-filter:blur(3px);animation:v3-breathe 2.4s ease-in-out infinite}
 .v3-play::after{content:"";position:absolute;left:38%;top:28%;border-left:12px solid #FFF6E6;border-top:8px solid transparent;border-bottom:8px solid transparent;scale:var(--hs,1)}
 @media (max-width:420px){.v3-play::after{--hs:.7;left:32%;top:22%}}
 @keyframes v3-breathe{50%{box-shadow:0 0 0 8px rgba(243,212,154,.25)}}
-@media (prefers-reduced-motion:reduce){.trp-st *{animation:none!important}.trp .trp-p{transform:none!important;animation:none!important}.w3-up{display:none}.p3-card img{transform:none}.v3-ring{--v3:250deg}}
+@media (prefers-reduced-motion:reduce){.trp-eye{animation:none;background-position:50% 0}.trp-h em path{stroke-dashoffset:0}.trp-st *{animation:none!important}.trp .trp-p{transform:none!important;animation:none!important}.w3-up{display:none}.p3-card img{transform:none}.v3-ring{--v3:250deg}}
