@@ -216,5 +216,5 @@
 
 .fd-also{margin:12px 0 0;text-align:center;font-size:.86rem;color:var(--muted)}.fd-also a{color:var(--burg);font-weight:700;text-decoration-color:var(--gold);text-underline-offset:3px}
 .fd-more{max-width:620px;margin:26px auto 6px}.fd-more-h{margin:0 0 10px;text-align:center;font:400 clamp(1.3rem,4.4vw,1.8rem)/1.15 var(--serif);color:var(--burg)}
-.kx.kx-2{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 auto}
 .kx-vid .kx-art>span{display:contents}
+.fd-more .kx{margin:0 auto}

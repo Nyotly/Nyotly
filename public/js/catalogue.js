@@ -136,8 +136,10 @@ function render(scroll = false, grow = false) {
   if (occ === 'wedding' && !names) { names = namesPanel(designs.filter(d => d.occasion === 'wedding'), { screenFor: d => grid.querySelector(`.lc[data-id="${d.id}"] .lc-screen`) }); if (names) grid.before(names); }
   if (names) names.hidden = occ !== 'wedding';
   const term = q.value.trim().toLowerCase();
-  const list = designs.filter(d => inOcc(d, occ) && (!sub || suits(d, sub)) && (sty === 'all' || d.style === sty) && (!fmt || d.product === FMT[fmt]) &&
-    (!term || term.split(/\s+/).every(w => hay(d).includes(w))));
+  const pool = designs.filter(d => inOcc(d, occ) && (!sub || suits(d, sub)) && (sty === 'all' || d.style === sty) && (!fmt || d.product === FMT[fmt]) &&
+    true);
+  const found = term ? findDesigns(pool, term) : { list: pool, mode: 'all' }, list = found.list;
+  searchNote(found, term);
   const fmtName = fmt ? productName(FMT[fmt]) + 's' : null;
   document.getElementById('cat-title').textContent = fmtName || (occ === 'all' ? 'All Invitations' : `${occasionLabel(occ)} Invitations`);
   document.title = `${occ === 'all' ? 'All Invitation Designs' : occasionLabel(occ) + ' Invitation Designs'} · NYOTLY`;
@@ -146,12 +148,63 @@ function render(scroll = false, grow = false) {
   moreBox.hidden = list.length <= shown; moreBtn.textContent = `Show more (${Math.max(0, list.length - shown)} left)`;
   if (grow) { const at = grid.children.length; grid.append(...list.slice(at, shown).map((d, i) => lookCard(d, at + i))); grid.querySelectorAll('.lc:not(.is-turned)').forEach(c => turn ? turn.observe(c) : c.classList.add('is-turned')); return; }
   grid.replaceChildren(...(list.length ? list.slice(0, shown).map((d, i) => lookCard(d, i)) : [h('div', { class: 'lb-empty' },
-    h('h2', { text: term ? 'No designs match your search' : `${occasionLabel(occ)} designs are on their way` }),
-    h('p', { text: term ? 'Try another word, or browse all designs.' : 'Our designers are crafting this collection now. Meanwhile, explore our live designs.' }),
+    h('h2', { text: `${occasionLabel(occ)} designs are on their way` }),
+    h('p', { text: 'Our designers are crafting this collection now. Meanwhile, explore our live designs.' }),
     h('a', { class: 'btn btn-wine', href: '/invitations', onclick: e => { e.preventDefault(); occ = 'all'; sub = ''; sty = 'all'; fmt = null; q.value = ''; clear.hidden = true; sync(); renderFilters(); render(); } }, 'Browse all designs'))]));
   grid.querySelectorAll('.lc').forEach(c => turn ? turn.observe(c) : c.classList.add('is-turned'));
   if (names && occ === 'wedding') names.refresh();   // names typed earlier appear on the freshly drawn cards
   if (scroll) { const bar = document.getElementById('lb-bar'), y = grid.getBoundingClientRect().top + scrollY - bar.offsetHeight - 70; if (scrollY > y) scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' }); }
 }
-renderFilters(); render();
 document.getElementById('kx')?.classList.add('is-deal');
+
+/* ── search that always finds something ──
+   1 every word matches (with Indian and everyday synonyms)  2 typo-tolerant  3 any word matches  4 popular designs.
+   PDF and video words also show a link to those products. */
+const SYN = [
+  ['wedding', 'shaadi shadi vivah vivaah marriage biyah byah lagan nikah shubh vivah wed bride groom dulha dulhan pheras'],
+  ['engagement', 'sagai roka ring ceremony mangni tilak'], ['haldi', 'pithi ubtan'], ['mehndi', 'mehendi henna'], ['sangeet', 'music night ladies sangeet'],
+  ['reception', 'party after wedding'], ['save the date', 'std savethedate'], ['anniversary', 'saalgirah salgirah jubilee'],
+  ['birthday', 'bday b-day janmdin janamdin janmadin happy birthday turning'], ['first birthday', '1st birthday pehla janmdin'],
+  ['housewarming', 'griha pravesh grihapravesh grah pravesh gruhapravesh new home new house house warming'],
+  ['puja', 'pooja path satyanarayan katha havan yagya jagran kirtan bhajan'], ['baby', 'baby shower godh bharai godbharai seemantham naamkaran namkaran naming mundan annaprashan cradle'],
+  ['diwali', 'deepavali dipawali deepawali lakshmi'], ['holi', 'rang colours'], ['navratri', 'garba dandiya durga puja'], ['ganesh', 'ganpati ganesh chaturthi vinayak'],
+  ['eid', 'iftar ramzan ramadan'], ['christmas', 'xmas'], ['new year', 'new years eve nye'], ['festival', 'festivals tyohar utsav'],
+  ['farewell', 'send off sendoff'], ['school', 'college school annual day freshers alumni reunion graduation convocation'], ['retirement', 'retire'],
+  ['corporate', 'office company business launch opening inauguration conference seminar'], ['party', 'parties kitty get together cocktail'],
+  ['black gold', 'black and gold'], ['royal', 'rajasthani palace regal'], ['floral', 'flowers flower'],
+];
+const ALIAS = new Map(); SYN.forEach(([k, v]) => { const all = [k, ...v.split(' ')]; all.forEach(w => ALIAS.set(w, all)); });
+const words = term => term.toLowerCase().replace(/[^a-z0-9\u0900-\u097f ]+/g, ' ').split(/\s+/).filter(w => w.length > 1 && !['invitation', 'invitations', 'invite', 'card', 'cards', 'design', 'designs', 'for', 'the', 'and', 'of', 'ka', 'ki', 'ke'].includes(w));
+const PROD_WORDS = new Set(['pdf', 'print', 'printable', 'video', 'videos', 'film', 'films', 'reel', 'reels', 'movie', 'status', 'website', 'websites', 'online', 'digital', 'link', 'ecard', 'e-card']);
+const near = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, e = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } } return e + (a.length - i) + (b.length - j) <= 1; };
+function wordHits(d, w) {
+  const text = hay(d), alts = ALIAS.get(w) || [w];
+  if (alts.some(a => text.includes(a))) return 2;
+  if (w.length >= 4) { const toks = text.split(/[^a-z0-9]+/); if (toks.some(t => t.length >= 4 && (near(w, t) || t.startsWith(w.slice(0, -1)))) || alts.some(a => toks.some(t => near(a, t)))) return 1; }
+  return 0;
+}
+function findDesigns(pool, term) {
+  const ws = words(term).filter(w => !PROD_WORDS.has(w)); if (!ws.length) return { list: pool, mode: words(term).length ? 'product' : 'all' };
+  const scored = pool.map(d => { const hits = ws.map(w => wordHits(d, w)); return { d, all: hits.every(Boolean), n: hits.filter(Boolean).length, s: hits.reduce((a, b) => a + b, 0) }; });
+  const by = (a, b) => b.s - a.s;
+  const all = scored.filter(r => r.all).sort(by);
+  if (all.length) return { list: all.map(r => r.d), mode: 'match' };
+  const some = scored.filter(r => r.n).sort((a, b) => b.n - a.n || by(a, b));
+  if (some.length) return { list: some.map(r => r.d), mode: 'close' };
+  const pop = (pool.length ? pool : designs).filter(d => d.status === 'available');
+  return { list: pop.slice(0, 24), mode: 'popular' };
+}
+const noteBox = h('div', { class: 'lb-snote', hidden: true, 'aria-live': 'polite' }); grid.before(noteBox);
+function searchNote(found, term) {
+  const t = (term || '').toLowerCase(), pdf = /\bpdf\b|print/.test(t), vid = /video|film|reel|movie|status/.test(t);
+  const kids = [];
+  if (found.mode === 'close') kids.push(h('p', {}, 'No design has every word of ', h('b', { text: `“${term}”` }), ' — here are the closest.'));
+  if (found.mode === 'popular') kids.push(h('p', {}, 'Nothing matched ', h('b', { text: `“${term}”` }), ' yet — here are our most-loved designs. Try:'),
+    h('div', { class: 'lb-sugg' }, ...['Wedding', 'Birthday', 'Griha Pravesh', 'Puja', 'Baby', 'Diwali'].map(w => h('button', { type: 'button', onclick: () => { q.value = w; clear.hidden = false; sync(); render(true); } }, w))));
+  if (found.mode === 'product' && (pdf || vid)) kids.push(h('p', { text: `${pdf && vid ? 'PDF and video invitations have their own pages' : pdf ? 'The free PDF invitation has its own page' : 'Video invitations have their own page'}. Every invitation website design is below.` }));
+  if (pdf || vid) kids.push(h('div', { class: 'lb-sprod' },
+    pdf ? h('a', { href: '/free-pdf-invitation' }, h('small', { text: 'Free' }), h('b', { text: 'PDF invitation' }), h('i', { 'aria-hidden': 'true', text: '→' })) : null,
+    vid ? h('a', { href: '/video-invitation' }, h('small', { text: 'From ₹499' }), h('b', { text: 'Video invitation' }), h('i', { 'aria-hidden': 'true', text: '→' })) : null));
+  noteBox.replaceChildren(...kids); noteBox.hidden = !kids.length;
+}
+renderFilters(); render();
