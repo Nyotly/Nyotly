@@ -11,7 +11,7 @@ if (d.classList.contains('nx-on') && !matchMedia('(prefers-reduced-motion: reduc
 
 function start() {
   const T0 = performance.now();
-  let ended = false, audio = null, timers = [];
+  let ended = false, audio = null, timers = [], R0 = 0;
   const later = (ms, f) => timers.push(setTimeout(f, ms));
 
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
@@ -70,12 +70,13 @@ function start() {
   let rolled = false;
   const roll = () => {
     if (rolled) return; rolled = true;
+    if (ended) { d.classList.remove('nx-on'); return; }
     if (!d.classList.contains('nx-on') || performance.now() - (window.__nxStart || T0) > 3400) { d.classList.remove('nx-on'); return; }
     document.body.append(film); d.classList.add('nx-live'); shut();
     skip.addEventListener('click', () => finish(true)); document.addEventListener('keydown', onKey);
-    snd.addEventListener('click', () => { const on = snd.getAttribute('aria-pressed') !== 'true'; snd.setAttribute('aria-pressed', String(on)); snd.querySelector('.nx-snd-t').textContent = on ? 'Sound on' : 'Sound'; if (on) (audio ||= chime(performance.now())).on(); else audio?.off(); });
+    snd.addEventListener('click', () => { const on = snd.getAttribute('aria-pressed') !== 'true'; snd.setAttribute('aria-pressed', String(on)); snd.querySelector('.nx-snd-t').textContent = on ? 'Sound on' : 'Sound'; if (on) (audio ||= chime()).on(); else audio?.off(); });
     skip.focus({ preventScroll: true });
-    requestAnimationFrame(() => film.classList.add('is-run'));
+    requestAnimationFrame(() => { R0 = performance.now(); film.classList.add('is-run'); });
     later(4700, () => finish(false));          // the doors open at 4.7 s
     later(9000, () => finish(true));           // absolute limit, whatever happens
     document.addEventListener('visibilitychange', () => { if (document.hidden) finish(true); }, { once: true });
@@ -86,8 +87,8 @@ function start() {
   window.addEventListener('error', () => finish(true), { once: true });
 
   /* soft synthesised chimes, timed to the film: the seal cracks (1.35 s), the flap lifts (1.7 s), the logo appears (3.3 s) */
-  function chime(t0) {
-    let ctx, master, live = false;
+  function chime() {
+    let ctx, master;
     const CUES = [[1350, [1318.5, 1975.5], .16], [1750, [659.3, 987.8], .12], [3300, [523.3, 659.3, 784, 1046.5], .18]];
     const ring = (at, freqs, vol) => { freqs.forEach((f, k) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f;
       g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol / (k + 1), at + .02); g.gain.exponentialRampToValueAtTime(.0001, at + 2.4); o.connect(g).connect(master); o.start(at); o.stop(at + 2.5); }); };
@@ -95,16 +96,14 @@ function start() {
       on() {
         try {
           ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
-          master ||= ctx.createGain(); master.connect(ctx.destination); master.gain.value = .55; live = true;
-          const now = performance.now() - t0, base = ctx.currentTime;
-          const since = performance.now() - T0;
+          master ||= ctx.createGain(); master.connect(ctx.destination); master.gain.value = .55;
+          const base = ctx.currentTime, since = performance.now() - R0;
           CUES.forEach(([ms, f, v]) => { if (ms > since) ring(base + (ms - since) / 1000, f, v); });
           if (CUES.every(([ms]) => ms <= since)) ring(base, [784, 1046.5], .12);
-          void now;
         } catch { /* no audio: the film is complete without it */ }
       },
-      off() { if (master && ctx) master.gain.setTargetAtTime(0, ctx.currentTime, .05); live = false; },
-      stop() { if (!ctx) return; try { master.gain.setTargetAtTime(0, ctx.currentTime, .3); setTimeout(() => ctx.close(), 900); } catch {} void live; },
+      off() { if (master && ctx) master.gain.setTargetAtTime(0, ctx.currentTime, .05); },
+      stop() { if (!ctx) return; try { master.gain.setTargetAtTime(0, ctx.currentTime, .3); setTimeout(() => ctx.close(), 900); } catch {} },
     };
   }
 }

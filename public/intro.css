@@ -126,3 +126,6 @@
 
 @media (min-width:900px){.nx-env{margin-top:2vh}.nx-occ{margin-bottom:12vh}}
 @media (prefers-reduced-motion:reduce){.nx{display:none}}
+.nx-seal img{filter:none}.nx-seal{filter:drop-shadow(0 6px 8px rgba(60,10,25,.4))}
+.nx-sheen{inset:0;clip-path:inset(0 round 6px)}
+@media (min-width:900px){.nx-env{--w:min(34vw,440px)}.nx-fan{width:560px;height:380px}.nx-g{width:150px}.nx-logo{width:min(40vw,480px)}.nx-tag{font-size:.86rem}.nx-tag-hi{font-size:1.3rem}}
