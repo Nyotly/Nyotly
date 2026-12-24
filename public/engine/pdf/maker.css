@@ -63,3 +63,4 @@
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
   .cx tbody tr{animation:cx-in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
   @keyframes cx-in{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}}}
+.cx-n,.cx-n i{color:#6F6258}
