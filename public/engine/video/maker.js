@@ -2,7 +2,7 @@
 // own scroll with their details is drawn on top of it, and (after a verified payment) the browser records that canvas
 // and the soundtrack into a video file. Nothing is uploaded; the server only sells the clean version (src/video.ts).
 import { VIDEO_PRICE } from '../prices.js';
-import { DESIGNS, lengthOf } from './designs.js';
+import { DESIGNS, CATS, lengthOf } from './designs.js';
 
 const W = 720, H = 1280, FORM = 'ny_video_form';
 let D = DESIGNS[0];
@@ -281,9 +281,17 @@ export async function mount(root) {
   const field = (k, label, attrs = {}) => { const id = `vm-${k}`, i = $('input', { id, value: S[k], placeholder: EX[S.lang][k] || '', autocomplete: 'off', ...attrs, oninput: e => { S[k] = e.target.value; store.set(FORM, S); paintPoster(); } }); return $('div', { class: 'vm-f' }, $('label', { for: id, text: label }), i); };
   const form = $('form', { class: 'vm-form', onsubmit: e => e.preventDefault() });
   const paintPoster = () => { if (!A || A.id !== D.id || run) return; const p = A.parts.find(q => ['scroll', 'tv', 'train'].includes(q.k)); if (p.k === 'scroll') scroll(c, { ...A, bg: p.im }, 7.9, p.o); else if (p.k === 'tv') tv(c, p.im, 8); else train(c, p, 8); brand(c, 5, !paidKey()); };
-  const pick = $('fieldset', { class: 'vm-designs' }, $('legend', { text: 'Choose a design' }),
-    ...DESIGNS.map(d => $('label', { class: 'vm-d' }, $('input', { type: 'radio', name: 'design', value: d.id, checked: d.id === D.id, onchange: () => choose(d) }),
-      $('span', {}, $('img', { src: `/img/video/${d.id}.webp`, alt: '', width: 120, height: 180, loading: 'lazy' }), $('b', { text: d.name }), $('small', { text: d.about })))));
+  let cat = new URLSearchParams(location.search).get('category') || 'all';
+  if (!CATS.some(([k]) => k === cat)) cat = 'all';
+  const cards = DESIGNS.map(d => $('label', { class: 'vm-d', 'data-cats': d.cats.join(' ') }, $('input', { type: 'radio', name: 'design', value: d.id, checked: d.id === D.id, onchange: () => choose(d) }),
+      $('span', {}, $('img', { src: `/img/video/${d.id}.webp`, alt: '', width: 120, height: 180, loading: 'lazy' }), $('b', { text: d.name }), $('small', { text: d.about }))));
+  const filter = () => { cards.forEach(l => { l.hidden = cat !== 'all' && !l.dataset.cats.split(' ').includes(cat); }); cats.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === cat))); };
+  const cats = $('div', { class: 'vm-cats', role: 'group', 'aria-label': 'Category' }, ...CATS.map(([k, l]) => { const n = k === 'all' ? DESIGNS.length : DESIGNS.filter(d => d.cats.includes(k)).length;
+    return n ? $('button', { type: 'button', 'data-c': k, onclick: () => { cat = k; filter(); const u = new URL(location.href); if (k === 'all') u.searchParams.delete('category'); else u.searchParams.set('category', k); history.replaceState(null, '', u); const first = cards.find(c => !c.hidden && c.querySelector('input').value === D.id) || cards.find(c => !c.hidden); if (first && first.querySelector('input').value !== D.id) { first.querySelector('input').checked = true; choose(DESIGNS.find(d => d.id === first.querySelector('input').value)); } } }, l, $('small', { text: String(n) }))
+      : $('button', { type: 'button', disabled: true, class: 'is-soon' }, l, $('small', { text: 'Soon' })); }));
+  const pick = $('fieldset', { class: 'vm-designs' }, $('legend', { text: 'Choose a design' }), ...cards);
+  requestAnimationFrame(() => cats.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' }));
+  filter(); if (cat !== 'all' && !D.cats.includes(cat)) { D = DESIGNS.find(d => d.cats.includes(cat)); S.design = D.id; cards.forEach(l => { const i = l.querySelector('input'); i.checked = i.value === D.id; }); }
   const choose = async d => { stop(); D = d; S.design = d.id; store.set(FORM, S); setBuy(); progress(0); c.fillStyle = '#2a1a12'; c.fillRect(0, 0, W, H); try { await assets(say); say(''); paintPoster(); } catch (e) { say(e.message); } };
   const draw = () => {
     form.replaceChildren(
@@ -331,7 +339,7 @@ export async function mount(root) {
   check.onclick = async () => { say('Checking…'); say(await checkPaid() ? 'Payment found — tap "Make & save my HD video".' : 'No completed payment yet. If money was taken, it is matched within 15 minutes.'); setBuy(); paintPoster(); };
   root.replaceChildren($('div', { class: 'vm' },
     $('div', { class: 'vm-stage' }, canvas, bar),
-    $('div', { class: 'vm-side' }, pick, form, $('div', { class: 'vm-actions' }, prev, buy, check), note,
+    $('div', { class: 'vm-side' }, cats, pick, form, $('div', { class: 'vm-actions' }, prev, buy, check), note,
       $('p', { class: 'vm-small', text: `The free preview carries a PREVIEW mark. ₹${VIDEO_PRICE} gives the clean HD video (with a small NYOTLY mark), made on your phone. Change the details and make it again any time on this phone, free.` }))));
   setBuy(); checkPaid().then(setBuy);
   try { await assets(say); say(''); paintPoster(); } catch (e) { say(e.message); }

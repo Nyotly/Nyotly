@@ -22,9 +22,16 @@
 .vm-films{position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;left:0;top:0}.vm-films video{width:1px;height:1px}
 @media(max-width:420px){.vm-two{grid-template-columns:1fr}}
 .vm-designs{min-width:0;max-width:100%;border:0;padding:0;margin:0 0 16px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.vm-designs legend{font-size:.86rem;font-weight:600;color:#4a3426;margin-bottom:8px;float:left;width:100%}
+.vm-designs legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .vm-d{position:relative;flex:0 0 118px;scroll-snap-align:start}.vm-d input{position:absolute;opacity:0}
 .vm-d span{display:flex;flex-direction:column;gap:3px;cursor:pointer;border-radius:14px;padding:5px;border:2px solid transparent;background:#fff}
 .vm-d img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block}
 .vm-d b{font-size:.84rem;color:#650D25;line-height:1.2}.vm-d small{font-size:.7rem;color:#7a6250;line-height:1.25}
 .vm-d input:checked+span{border-color:#650D25;box-shadow:0 6px 14px -8px rgba(101,13,37,.6)}.vm-d input:focus-visible+span{outline:2px solid #b3202f;outline-offset:2px}
+.vm-cats{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px;scrollbar-width:none}.vm-cats::-webkit-scrollbar{display:none}
+.vm-cats button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(101,13,37,.25);background:#fff;color:#4a3426;font:600 .84rem/1 inherit;font-family:inherit;cursor:pointer}
+.vm-cats button small{font-size:.68rem;padding:2px 6px;border-radius:99px;background:#F6EBDD;color:#7a6250}
+.vm-cats button[aria-pressed="true"]{background:#650D25;border-color:#650D25;color:#fff}.vm-cats button[aria-pressed="true"] small{background:rgba(255,255,255,.2);color:#F2CF8E}
+.vm-cats button.is-soon{opacity:.55;cursor:default}
+.vm-cats button:focus-visible{outline:2px solid #b3202f;outline-offset:2px}
+.vm-d[hidden]{display:none}
