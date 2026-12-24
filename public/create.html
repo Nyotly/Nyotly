@@ -26,61 +26,32 @@
 <site-header></site-header>
 <main id="main" class="cs-main">
 
-  <!-- Three ways to invite: an invitation website (NYOTLY Studio), a free PDF or a video. Each card has its own small scene (css in studio.css, .two-*) -->
-  <section class="wrap two-sec" aria-labelledby="two-title">
-    <p class="two-eye">Make it yourself</p>
-    <h2 class="two-h" id="two-title">Three ways to <em>invite</em></h2>
-    <div class="two">
-      <a class="two-c two-web" href="/studio" data-studio>
-        <span class="two-stage" aria-hidden="true"><span class="ws">
-          <span class="ws-phone"><span class="ws-scr"><span class="ws-roll">
-            <span class="ws-cover"><i class="ws-seal"></i><b>Ira <em>&amp;</em> Kabir</b><small>12 December</small></span>
-            <span class="ws-count"><i>12</i><i>08</i><i>45</i></span>
-            <span class="ws-rsvp"><u>Will you come?</u><i>Yes, coming ✓</i></span>
-            <span class="ws-map"><i></i></span>
-          </span></span><span class="ws-tap"></span></span>
-          <span class="ws-note n1">♪</span><span class="ws-note n2">♫</span><span class="ws-note n3">♪</span>
-          <span class="ws-tag t1">RSVP</span><span class="ws-tag t2">Music</span><span class="ws-tag t3">Map</span>
-        </span></span>
-        <span class="two-txt">
-          <span class="two-k">Interactive</span>
-          <span class="two-t">Invitation Website</span>
-          <span class="two-p">Your own link with music, a countdown, RSVP and maps. Design every page yourself.</span>
-          <span class="two-pr">From ₹499 · pay when you publish</span>
-          <span class="two-go">Start designing <i aria-hidden="true">→</i></span>
+  <!-- Three ways to invite, side by side on every screen: website (cards stack into a phone, RSVP ticks),
+       PDF (the page corner peels to the next page, a ₹0 stamp lands), video (a clapper snaps, the films pan past). css: studio.css .tri-* -->
+  <section class="wrap tri-sec" aria-labelledby="tri-title">
+    <p class="tri-eye">Make it yourself</p>
+    <h2 class="tri-h" id="tri-title">Three ways to <em>invite</em></h2>
+    <div class="tri">
+      <a class="tri-c tri-web" href="/studio" data-studio>
+        <span class="tri-st" aria-hidden="true">
+          <span class="tw-ph"><span class="tw-b tw-b1"><b>Ira &amp; Kabir</b></span><span class="tw-b tw-b2"><i>12</i><i>08</i><i>45</i></span><span class="tw-b tw-b3"><svg viewBox="0 0 24 24"><path pathLength="1" d="M6 12.5l4 4 8-8.5"/></svg>RSVP</span></span>
+          <span class="tw-ring"></span>
         </span>
+        <span class="tri-tx"><span class="tri-k">Interactive</span><span class="tri-t">Invitation Website</span><span class="tri-p">Your own link with music, countdown, RSVP and maps.</span><span class="tri-pr">From ₹499</span><span class="tri-go">Design <i aria-hidden="true">→</i></span></span>
       </a>
-      <a class="two-c two-pdf" href="/free-pdf-invitation">
-        <span class="two-stage" aria-hidden="true"><span class="wp">
-          <span class="wp-plane"><svg viewBox="0 0 24 24"><path d="M3 11.5 21 4l-6.5 16-3.2-6.3z"/><path d="m11.3 13.7 3.5-4"/></svg></span>
-          <span class="wp-chat">
-            <span class="wp-msg"><span class="wp-pages"><img src="/img/pdf/sample-1.webp" alt="" width="420" height="822" loading="lazy" decoding="async"><img src="/img/pdf/sample-2.webp" alt="" width="420" height="822" loading="lazy" decoding="async"><img src="/img/pdf/sample-3.webp" alt="" width="420" height="822" loading="lazy" decoding="async"></span>
-              <span class="wp-file"><b>Invitation.pdf</b><small>4 pages</small></span><span class="wp-tick">✓✓</span></span>
-            <span class="wp-reply">Coming! 🙏</span>
-          </span>
-        </span></span>
-        <span class="two-txt">
-          <span class="two-k">Free</span>
-          <span class="two-t">PDF Invitation</span>
-          <span class="two-p">14 occasions with family, programme and venue pages. Send it on WhatsApp.</span>
-          <span class="two-pr">₹0 · no sign-up</span>
-          <span class="two-go">Make my free PDF <i aria-hidden="true">→</i></span>
+      <a class="tri-c tri-pdf" href="/free-pdf-invitation">
+        <span class="tri-st" aria-hidden="true">
+          <span class="tp-pg"><img src="/img/pdf/sample-2.webp" alt="" width="420" height="822" loading="lazy" decoding="async"><img class="tp-top" src="/img/pdf/sample-1.webp" alt="" width="420" height="822" loading="lazy" decoding="async"><i class="tp-curl"></i></span>
+          <span class="tp-stamp">₹0</span>
         </span>
+        <span class="tri-tx"><span class="tri-k">Free</span><span class="tri-t">PDF Invitation</span><span class="tri-p">14 occasions, family and programme pages. Send on WhatsApp.</span><span class="tri-pr">₹0 · no sign-up</span><span class="tri-go">Make <i aria-hidden="true">→</i></span></span>
       </a>
-      <a class="two-c two-vid" href="/video-invitation">
-        <span class="two-stage" aria-hidden="true"><span class="wv">
-          <span class="wv-reel"></span>
-          <span class="wv-frame"><img class="wv-film" src="/img/video/film.webp" alt="" width="320" height="480" loading="lazy" decoding="async"><img class="wv-scroll" src="/img/video/scroll.webp" alt="" width="320" height="480" loading="lazy" decoding="async">
-            <span class="wv-bar"><i></i></span><span class="wv-hd">HD</span></span>
-          <span class="wv-reel wv-reel2"></span>
-        </span></span>
-        <span class="two-txt">
-          <span class="two-k">New</span>
-          <span class="two-t">Video Invitation</span>
-          <span class="two-p">5 film designs that end with your names, date and venue. Hindi or English.</span>
-          <span class="two-pr">₹499 · free preview first</span>
-          <span class="two-go">Make my video <i aria-hidden="true">→</i></span>
+      <a class="tri-c tri-vid" href="/video-invitation">
+        <span class="tri-st" aria-hidden="true">
+          <span class="tv-clap"><i class="tv-arm"></i><i class="tv-slate">TAKE 1</i></span>
+          <span class="tv-win"><span class="tv-pan"><img src="/img/video/shiv-vivah.webp" alt="" width="240" height="360" loading="lazy" decoding="async"><img src="/img/video/ganesh-kailash.webp" alt="" width="240" height="360" loading="lazy" decoding="async"><img src="/img/video/train-journey.webp" alt="" width="240" height="360" loading="lazy" decoding="async"><img src="/img/video/shiv-vivah.webp" alt="" width="240" height="360" loading="lazy" decoding="async"></span><i class="tv-rec">REC</i></span>
         </span>
+        <span class="tri-tx"><span class="tri-k">New</span><span class="tri-t">Video Invitation</span><span class="tri-p">5 film designs ending with your names. Hindi or English.</span><span class="tri-pr">₹499 · free preview</span><span class="tri-go">Make <i aria-hidden="true">→</i></span></span>
       </a>
     </div>
   </section>
