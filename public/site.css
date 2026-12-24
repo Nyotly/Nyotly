@@ -2968,3 +2968,9 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 .kx.kx-1{grid-template-columns:minmax(0,260px);margin:0}
 .owx .kx-art{height:clamp(110px,30vw,160px)}
 .vm-qa{padding-bottom:0!important;margin-bottom:0!important}.vm-qa+.owx{margin-top:18px}
+/* Speed: the hero heading and paragraph rise without starting invisible, so the browser can count them as shown at once (LCP) */
+@keyframes heroRise{from{transform:translateY(14px)}to{transform:none}}
+.hp-title,.hp-text{animation-name:heroRise}
+@media (prefers-reduced-motion:reduce){.hp-title,.hp-text{animation:none}}
+/* Speed: home sections below the first screen are styled, laid out and painted only as the visitor nears them */
+.ft-sec,.oc-sec,.fmt-sec,.ex-sec,.bp-sec,.an-sec,.fq-sec,.fin-sec{content-visibility:auto;contain-intrinsic-size:auto 900px}
