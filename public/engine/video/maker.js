@@ -288,7 +288,7 @@ export async function mount(root) {
   const filter = () => { cards.forEach(l => { l.hidden = cat !== 'all' && !l.dataset.cats.split(' ').includes(cat); }); cats.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === cat))); };
   const cats = $('div', { class: 'vm-cats', role: 'group', 'aria-label': 'Category' }, ...CATS.map(([k, l]) => { const n = k === 'all' ? DESIGNS.length : DESIGNS.filter(d => d.cats.includes(k)).length;
     return n ? $('button', { type: 'button', 'data-c': k, onclick: () => { cat = k; filter(); const u = new URL(location.href); if (k === 'all') u.searchParams.delete('category'); else u.searchParams.set('category', k); history.replaceState(null, '', u); const first = cards.find(c => !c.hidden && c.querySelector('input').value === D.id) || cards.find(c => !c.hidden); if (first && first.querySelector('input').value !== D.id) { first.querySelector('input').checked = true; choose(DESIGNS.find(d => d.id === first.querySelector('input').value)); } } }, l, $('small', { text: String(n) }))
-      : $('button', { type: 'button', disabled: true, class: 'is-soon' }, l, $('small', { text: 'Soon' })); }));
+      : null; }).filter(Boolean));
   const pick = $('fieldset', { class: 'vm-designs' }, $('legend', { text: 'Choose a design' }), ...cards);
   requestAnimationFrame(() => cats.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' }));
   filter(); if (cat !== 'all' && !D.cats.includes(cat)) { D = DESIGNS.find(d => d.cats.includes(cat)); S.design = D.id; cards.forEach(l => { const i = l.querySelector('input'); i.checked = i.value === D.id; }); }

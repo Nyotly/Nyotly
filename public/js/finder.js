@@ -114,12 +114,14 @@ function fly(fromEl, s, v) {
 let rot = 0;
 function optionCount(s, v) { const pre = STEPS.filter(x => x !== s && A[x.key] !== undefined && !(x.multi && !A[x.key].length)); return live.filter(d => fits(d, pre) && s.test(d, s.multi ? [v] : v)).length; }
 function buildDial(dir = 1) {
-  const s = STEPS[step], n = s.opts.length, cur = A[s.key];
+  const s = STEPS[step], cur = A[s.key];
+  // celebrations with no live designs yet are left off the dial rather than shown as "coming soon"
+  const opts = s.key === 'occasion' ? s.opts.filter(o => o.v === cur || optionCount(s, o.v)) : s.opts, n = opts.length;
   ring.classList.add('is-out');
   setTimeout(() => {
     ring.replaceChildren(); dial.style.setProperty('--n', n);
-    const sel = s.multi ? -1 : s.opts.findIndex(o => o.v === cur);
-    s.opts.forEach((o, i) => {
+    const sel = s.multi ? -1 : opts.findIndex(o => o.v === cur);
+    opts.forEach((o, i) => {
       const c = optionCount(s, o.v), on = s.multi ? (cur || []).includes(o.v) : cur === o.v;
       const input = h('input', { type: s.multi ? 'checkbox' : 'radio', name: 'fd-' + s.key, value: o.v, class: 'sr-only' }); input.checked = on;
       const lab = h('label', { class: 'fd-opt' + (on ? ' is-on' : '') + (c ? '' : ' is-zero'), style: `--a:${i * 360 / n}deg;--k:${i}` },
@@ -127,7 +129,7 @@ function buildDial(dir = 1) {
         h('span', { class: 'fd-med' },
           o.sw ? h('span', { class: 'fd-sw', 'aria-hidden': 'true' }, ...o.sw.map(col => h('i', { style: `background:${col}` }))) : ico(o.icon),
           h('span', { class: 'fd-ol', text: o.label }),
-          h('span', { class: 'fd-oc', text: c ? `${c} design${c > 1 ? 's' : ''}` : (s.key === 'occasion' ? 'Coming soon' : 'No match yet') })));
+          h('span', { class: 'fd-oc', text: c ? `${c} design${c > 1 ? 's' : ''}` : 'No match yet' })));
       input.addEventListener('change', () => pick(s, o.v, i, input));
       input.addEventListener('click', e => { if (e.detail === 0 && !s.multi) return; if (!s.multi) advanceSoon(); });   // mouse / tap advances; arrow keys only turn the dial
       ring.append(lab);

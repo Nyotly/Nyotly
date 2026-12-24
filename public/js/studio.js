@@ -42,7 +42,8 @@ function artFor(cat, list) {
 function renderOccasions() {
   // a stationery box of index cards, one per celebration; tap a card and it is drawn out of the box
   const list = $('cs-occ-list'); list.className = 'cs-box';
-  list.replaceChildren(...cats.map((c, i) => {
+  const shown = cats.filter(c => byCat(c).length);   // celebrations without live designs stay hidden
+  list.replaceChildren(...shown.map((c, i) => {
     const ds = byCat(c), soon = !ds.length, low = from(ds);
     const meta = soon ? 'First designs coming soon' : `${ds.length} design${ds.length > 1 ? 's' : ''}${low ? ` · from ${rupee(low)}` : ''}`;
     const inner = [
@@ -52,7 +53,7 @@ function renderOccasions() {
       h('img', { class: 'cs-motif', src: MOTIF.has(c) ? `/img/occasions/motif/${c}.svg` : `/img/occasions/${c}-300.webp`, alt: '', width: '96', height: '96', loading: 'lazy', decoding: 'async' }),
       artFor(c, ds)
     ];
-    const li = h('li', { class: `cs-card cs-c-${c}${soon ? ' is-soon' : ''}`, style: `--i:${i};--n:${cats.length}` });
+    const li = h('li', { class: `cs-card cs-c-${c}${soon ? ' is-soon' : ''}`, style: `--i:${i};--n:${shown.length}` });
     if (soon) li.append(h('div', { class: 'cs-occ-a', 'aria-disabled': 'true' }, ...inner));
     else li.append(h('a', { class: 'cs-occ-a', href: `/create/${c}`, 'aria-label': `${nameOf(c)} — ${meta}`, onclick: e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;

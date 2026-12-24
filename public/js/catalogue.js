@@ -154,3 +154,4 @@ function render(scroll = false, grow = false) {
   if (scroll) { const bar = document.getElementById('lb-bar'), y = grid.getBoundingClientRect().top + scrollY - bar.offsetHeight - 70; if (scrollY > y) scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' }); }
 }
 renderFilters(); render();
+document.getElementById('kx')?.classList.add('is-deal');
