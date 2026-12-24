@@ -2778,13 +2778,13 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 .trp-h em path{fill:none;stroke:#C9932C;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
 .trp-sec.is-in .trp-h em path{animation:trp-ink 1.4s cubic-bezier(.6,0,.3,1) .5s forwards}
 @keyframes trp-ink{to{stroke-dashoffset:0}}
-.trp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px;margin:0 auto;border-radius:20px;padding:5px;gap:0;perspective:900px;
-  background:linear-gradient(135deg,#E9CD92,#B78A42 45%,#F3DDA8 70%,#B78A42);box-shadow:0 28px 50px -32px rgba(74,10,28,.7)}
+.trp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1100px;margin:0 auto;gap:clamp(6px,1.8vw,20px);perspective:900px}
+@media (max-width:600px){.trp{margin-inline:calc(10px - var(--gutter))}}
 .trp-p{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:0 clamp(6px,1.6vw,22px) clamp(12px,2vw,24px);text-align:center;text-decoration:none;color:#5A3A40;
   background:linear-gradient(180deg,#FCE9EC,#F5CFD6);transition:filter .3s}
 .trp-vid{background:linear-gradient(180deg,#FFF3D6,#F2D79C)}
-.trp-web{border-radius:16px 0 0 16px;transform-origin:100% 50%}.trp-vid{border-radius:0 16px 16px 0;transform-origin:0 50%}
-.trp-pdf{background:linear-gradient(180deg,#FFFDF8,#F3E7D2);color:var(--char);z-index:1;box-shadow:-1px 0 0 rgba(74,10,28,.25),1px 0 0 rgba(74,10,28,.25)}
+.trp-p{border-radius:18px;overflow:hidden;box-shadow:0 18px 30px -22px rgba(74,10,28,.55)}.trp-web{transform-origin:100% 50%}.trp-vid{transform-origin:0 50%}
+.trp-pdf{background:linear-gradient(180deg,#FFFDF8,#F3E7D2);color:var(--char);z-index:1}
 .trp-st{position:relative;display:block;width:100%;overflow:hidden;height:clamp(118px,26vw,210px);margin-bottom:6px}
 .trp-k{font:800 clamp(.5rem,1.9vw,.66rem)/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .trp-t{font:400 clamp(1.5rem,6.4vw,2.6rem)/1 var(--serif);color:var(--burg)}
