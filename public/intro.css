@@ -51,7 +51,7 @@
 .nx.is-run .nx-flap{animation:nx-flap .7s cubic-bezier(.55,0,.25,1) 1.45s forwards}
 @keyframes nx-flap{0%{transform:rotateX(0);z-index:4}49%{z-index:4}50%{z-index:1}100%{transform:rotateX(178deg);z-index:1}}
 .nx-seal{position:absolute;left:50%;top:60%;width:24%;aspect-ratio:1;margin:calc(var(--w)*-.12) 0 0 calc(var(--w)*-.12);z-index:6;opacity:0}
-.nx-seal img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(60,10,25,.45))}
+.nx-seal :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(60,10,25,.45))}
 .nx-s1{clip-path:polygon(0 0,52% 0,45% 34%,56% 58%,47% 100%,0 100%)}.nx-s2{clip-path:polygon(52% 0,100% 0,100% 100%,47% 100%,56% 58%,45% 34%)}
 .nx.is-run .nx-seal{animation:nx-press .42s cubic-bezier(.3,1.5,.5,1) .72s forwards}
 @keyframes nx-press{0%{opacity:0;transform:translateY(-38px) scale(1.7)}100%{opacity:1;transform:none}}
@@ -71,7 +71,7 @@
 .nx.is-run .nx-g-pdf{animation-delay:2.4s,3.1s}.nx.is-run .nx-g-web{animation-delay:2.5s,3.1s}.nx.is-run .nx-g-vid{animation-delay:2.6s,3.15s}
 @keyframes nx-fan{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:translate(var(--x),var(--y,0)) rotate(var(--r))}}
 @keyframes nx-fan-out{from{opacity:1;transform:translate(var(--x),var(--y,0)) rotate(var(--r))}to{opacity:0;transform:translate(var(--x),-30%) rotate(var(--r)) scale(.92);filter:blur(4px)}}
-.nx-g img{display:block;width:100%;height:100%;object-fit:cover}
+.nx-g :is(img,canvas){display:block;width:100%;height:100%;object-fit:cover}
 .nx-ph{display:block;width:100%;aspect-ratio:9/19;border-radius:16px;overflow:hidden;border:4px solid #1F1418;background:#1F1418;box-shadow:0 18px 30px -16px rgba(60,10,25,.6)}
 .nx-pg{display:block;width:92%;aspect-ratio:420/822;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(201,161,90,.6),0 16px 26px -14px rgba(60,40,10,.5)}
 .nx-vd{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:10px;overflow:hidden;box-shadow:0 18px 30px -16px rgba(60,10,25,.6)}
@@ -126,7 +126,7 @@
 
 @media (min-width:900px){.nx-env{margin-top:2vh}.nx-occ{margin-bottom:12vh}}
 
-.nx-seal img{filter:none}.nx-seal{filter:drop-shadow(0 6px 8px rgba(60,10,25,.4))}
+.nx-seal :is(img,canvas){filter:none}.nx-seal{filter:drop-shadow(0 6px 8px rgba(60,10,25,.4))}
 .nx-sheen{inset:0;clip-path:inset(0 round 6px)}
 @media (min-width:900px){.nx-env{--w:min(34vw,440px)}.nx-fan{width:560px;height:380px}.nx-g{width:150px}.nx-logo{width:min(40vw,480px)}.nx-tag{font-size:.86rem}.nx-tag-hi{font-size:1.3rem}}
 .nx-door{background-attachment:scroll,scroll;background-size:160px 160px,200% 100%}
@@ -141,3 +141,8 @@
 html{--nx-ready:1}
 /* no image on the doors: a full-screen background image would make the film the page's "largest paint" (LCP) */
 .nx-door{background-image:repeating-radial-gradient(circle at 30% 20%,rgba(150,110,60,.035) 0 1px,transparent 1px 3px),radial-gradient(70% 55% at 50% 42%,#FFFBF2 0%,#F6ECDC 55%,#EBDDC4 100%);background-size:auto,200% 100%}
+.nx-logo{display:block;height:auto;aspect-ratio:480/152}
+/* the light sweep stays inside the envelope: the light moves, not the box */
+.nx-sheen{inset:0;transform:none;opacity:0;clip-path:none;border-radius:6px;background:linear-gradient(105deg,transparent 40%,rgba(255,236,190,.65) 50%,transparent 60%) no-repeat;background-size:300% 100%;background-position:100% 0}
+.nx.is-run .nx-sheen{animation:nx-sheen2 1s ease .95s}
+@keyframes nx-sheen2{0%{opacity:1;background-position:100% 0}100%{opacity:1;background-position:0 0}}

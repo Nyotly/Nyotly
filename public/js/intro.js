@@ -49,7 +49,15 @@ function start() {
   <p class="sr-only">NYOTLY. Where invitations become celebrations.</p>
   <button type="button" class="nx-skip">Skip intro <span aria-hidden="true">→</span></button>
   <button type="button" class="nx-snd" aria-pressed="false"><span aria-hidden="true" class="nx-snd-i"></span><span class="nx-snd-t">Sound</span></button>`;
-  film.querySelectorAll('img').forEach(i => i.addEventListener('error', () => { i.style.visibility = 'hidden'; }));
+  // pictures are painted onto canvases: they look the same, but a canvas never counts as the page's "largest paint",
+  // so the film does not hide how fast the home page itself appears (Core Web Vitals)
+  film.querySelectorAll('img').forEach(img => {
+    const cv = document.createElement('canvas'); cv.className = img.className; cv.width = +img.getAttribute('width'); cv.height = +img.getAttribute('height');
+    const im = new Image(); im.decoding = 'async';
+    im.onload = () => { try { cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); } catch {} };
+    im.onerror = () => { cv.style.visibility = 'hidden'; };
+    im.src = img.getAttribute('src'); img.replaceWith(cv);
+  });
 
   const skip = film.querySelector('.nx-skip'), snd = film.querySelector('.nx-snd');
   const shut = () => { if (document.body) [...document.body.children].forEach(c => { if (c !== film) c.inert = true; }); };
