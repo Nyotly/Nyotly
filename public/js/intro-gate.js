@@ -20,7 +20,7 @@
       'background:radial-gradient(60% 50% at 50% 42%,#FFF9EC,#F3E7D3 70%,#EADBC0);animation:nx-cover .45s ease 3.6s forwards}' +
       '@keyframes nx-cover{to{opacity:0;visibility:hidden}}html.nx-live::after{display:none}';
     document.head.appendChild(s);
-    ['/intro.css', '/seal.webp', '/logo-t-480.webp'].forEach(function (h) { var l = document.createElement('link'); l.rel = 'preload'; l.href = h; l.as = /css$/.test(h) ? 'style' : 'image'; document.head.appendChild(l); });
+    ['/intro.css', '/seal.webp', '/logo-t-480.webp', '/img/designs/royal-burgundy-wedding-001-phone-400.webp', '/img/pdf/sample-1.webp', '/img/video/shiv-vivah.webp'].forEach(function (h) { var l = document.createElement('link'); l.rel = 'preload'; l.href = h; l.as = /css$/.test(h) ? 'style' : 'image'; document.head.appendChild(l); });
     window.__nxStart = performance.now();
     // the film must start within 4 s; if its script is late or blocked, give the page back (the film then stays away)
     setTimeout(function () { if (d.className.indexOf('nx-live') < 0) d.className = d.className.replace(/\s*nx-on\b/g, ''); }, 4000);
