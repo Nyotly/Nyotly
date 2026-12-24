@@ -236,7 +236,7 @@
 .kd-ph.is-now{fill:#8D233D;animation:kd-breathe 2.2s ease-in-out infinite}
 @keyframes kd-breathe{50%{opacity:.45}}
 .kd-star{fill:rgba(183,138,66,.35)}
-@media (max-width:899px){.kd-chart{width:min(56vw,224px)!important}.kd .kd-opts{order:1!important}.kd .kd-next{order:2!important;margin-top:4px!important}}
+@media (max-width:899px){.kd-chart{width:min(56vw,224px)!important}}
 @media (prefers-reduced-motion:reduce){.kd-ph.is-now{animation:none}}
 .kd-title{display:grid;place-items:center;width:62px;height:62px;padding:0;border-radius:50%;white-space:normal;text-align:center;font-size:.66rem;line-height:1.05}
 .kd-title em{display:block;font-size:.82rem}

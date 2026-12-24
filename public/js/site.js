@@ -53,7 +53,7 @@ if (drawer && menuBtn) {
   const board = drawer.querySelector('.mf-board'), go = drawer.querySelector('.mf-go');
   const boxes = [...drawer.querySelectorAll('.mf-o')], OCC = boxes.map(b => [b.dataset.slug, b.dataset.name]);
   const W = Math.max(8, ...OCC.map(o => o[1].length)), tiles = [];
-  for (let i = 0; i < W; i++) { const t = document.createElement('span'); t.className = 'mf-tile is-blank'; t.textContent = '·'; board.appendChild(t); tiles.push(t); }
+  for (let i = 0; i < W; i++) { const t = document.createElement('span'); t.className = 'mf-tile is-blank'; t.textContent = '·'; board?.appendChild(t); tiles.push(t); }
   const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const spell = (word) => {
     const w = word.toUpperCase(), pad = Math.floor((W - w.length) / 2);
@@ -74,11 +74,11 @@ if (drawer && menuBtn) {
   const pick = (i, say = true) => {
     boxes.forEach((b, k) => { b.setAttribute('aria-checked', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
     const [slug, name] = OCC[i];
-    go.href = occHref(slug); go.querySelector('span').textContent = `See ${name.toLowerCase()} designs`;
+    if (go) go.href = occHref(slug), go.querySelector('span').textContent = `See ${name.toLowerCase()} designs`;
     if (say) spell(name);
   };
   let cur = Math.max(0, OCC.findIndex(([s]) => here === `/occasions/${s}`));
-  pick(cur, false);
+  if (boxes.length) pick(cur, false);
   boxes.forEach((b, i) => {
     b.addEventListener('click', () => { if (i !== cur) { cur = i; pick(i); } b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: slow ? 'smooth' : 'auto' }); });
     b.addEventListener('keydown', e => {
@@ -93,7 +93,7 @@ if (drawer && menuBtn) {
       drawer.hidden = false; drawer.classList.remove('is-closing'); document.documentElement.style.overflow = 'hidden';
       tiles.forEach(x => { x.textContent = '·'; x.classList.add('is-blank'); });
       requestAnimationFrame(() => requestAnimationFrame(() => drawer.classList.add('is-open')));
-      setTimeout(() => spell(OCC[cur][1]), slow ? 650 : 0);
+      if (OCC[cur]) setTimeout(() => spell(OCC[cur][1]), slow ? 650 : 0);
       drawer.querySelector('.mf-x').focus({ preventScroll: true });
     } else {
       drawer.classList.remove('is-open'); drawer.classList.add('is-closing'); document.documentElement.style.overflow = '';
