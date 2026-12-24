@@ -27,7 +27,7 @@ export function liveDesigns(c: Catalogue): Design[] {
 /* ───────── shared structured data ───────── */
 export const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'NYOTLY', alternateName: ['Nyotly', 'NYOTLY Invitations'], url: SITE, logo: `${SITE}/icon-512.png`, slogan: 'Where Invitations Become Celebrations',
   email: 'support@nyotly.com', contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@nyotly.com', availableLanguage: ['English', 'Hindi'], areaServed: 'IN' },
-  description: 'NYOTLY makes interactive digital invitation websites for Indian celebrations: weddings, birthdays, Griha Pravesh, pujas and baby ceremonies. The name comes from न्योता (nyota), the Hindi word for an invitation.',
+  description: 'NYOTLY makes digital invitations for Indian celebrations — interactive invitation websites, free PDF invitations and video invitations — for weddings, birthdays, Griha Pravesh, pujas and baby ceremonies. The name comes from न्योता (nyota), the Hindi word for an invitation.',
   founder: [{ '@type': 'Person', '@id': `${SITE}/about#amit-jha`, name: 'Amit Jha' }, { '@type': 'Person', '@id': `${SITE}/about#janaki-jha`, name: 'Janaki Jha' }],
   knowsAbout: ['Digital invitations', 'Indian wedding invitations', 'Wedding invitation websites', 'Griha Pravesh invitations', 'Birthday invitations', 'Puja invitations', 'RSVP management'],
   sameAs: ['https://www.instagram.com/nyotly/', 'https://www.youtube.com/@Nyotlyofficial'] };
@@ -176,7 +176,7 @@ export function llmsTxt(c: Catalogue, more: { coverage: string; guides: string }
 
 > Where Invitations Become Celebrations · जहाँ आमंत्रण बने उत्सव
 
-> NYOTLY (nyotly.com) makes interactive digital invitation websites for Indian celebrations. Each invitation is a personal web page shared as one link (for example on WhatsApp), with an animated opening, event schedule, venue maps, countdown, photo gallery, music that plays only when a guest taps, and RSVP.
+> NYOTLY (nyotly.com) makes digital invitations for Indian celebrations in three forms: interactive invitation websites (the main product), free PDF invitations and video invitations. Each invitation website is a personal web page shared as one link (for example on WhatsApp), with an animated opening, event schedule, venue maps, countdown, photo gallery, music that plays only when a guest taps, and RSVP.
 
 ## Facts
 - Product: Interactive Invitation Website. Price: ₹1999 for corporate events and big school functions, concerts and launches; ₹999 for a wedding; ₹499 for most other occasions; ₹299 for small events and regional festivals. An invitation you design yourself from a blank page is ₹499 with photos on the card only, ₹999 with your own photos anywhere, ₹1999 when guests can add photos too (INR, per event, inclusive of applicable taxes). Previewing every design is free; payment is needed only to publish.
@@ -184,8 +184,8 @@ export function llmsTxt(c: Catalogue, more: { coverage: string; guides: string }
 - Catalogue: ${ds.length} live designs, each with its own artwork and opening.
 - Two ways to begin: personalise a ready design, or design your own from a blank page in NYOTLY Studio (free to design, pay to publish, same price): ${SITE}/create-your-own-invitation
 - Free PDF invitation maker: ${SITE}/free-pdf-invitation. 14 occasions (wedding, engagement, Nikah, birthday, Griha Pravesh, Ganesh Chaturthi, puja, Naamkaran, Mundan, Godh Bharai, anniversary, Diwali, shop opening, prayer meeting), each with its own wording, family page, programme and notes for guests; tappable map and WhatsApp reply buttons, no sign-up. Free; every page carries a small NYOTLY mark. Made on the visitor's own device; it does not count replies and cannot be changed after sending.
-- Video invitation maker: ${SITE}/video-invitation. A cinematic wedding film that ends on a scroll with the couple's names, date, time, venue and family, in Hindi or English. Free preview with a PREVIEW mark; the clean HD video costs ₹499 and is made on the customer's own phone.
-- NYOTLY does not sell printed cards or video invitations.
+- Video invitation maker: ${SITE}/video-invitation. 5 film designs (Shiv Vivah, Bal Ganesh, Kailash Ganesh, Retro TV, Train Journey), grouped as Wedding, Save the Date and Religious; each ends with the couple's names, date, time, venue and family, in Hindi or English. Free preview with a PREVIEW mark; ₹499 per design for the clean HD video, recorded on the customer's own phone (about 1 minute; MP4 where the phone supports it). Each design has its own music; no photo upload or music choice. Keeps a small NYOTLY mark.
+- NYOTLY does not sell printed cards.
 - How it works: choose a design → a guided builder asks for names, dates, functions and venues step by step → preview → publish and share one link. Owners can keep editing after publishing; no account is needed (a private editing link is used).
 - After purchase: a published invitation link for guests, and the owner dashboard "My Invitations" (nyotly.com/my-invitations; sign in with the checkout mobile number and the Order ID, no password or account). Full feature guide: https://nyotly.com/features
 

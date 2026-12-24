@@ -246,3 +246,15 @@ else app.replaceChildren(h('div', { class: 'empty' }, h('h2', { text: 'We couldn
 const initial = new URLSearchParams(location.search).get('q');
 if (initial) { q.value = initial; showSearch(initial); }
 observeReveal();
+
+/* Other ways to invite for the same celebration: the free PDF (and, for weddings, the video), only where one exists. */
+(() => {
+  const m = location.pathname.match(/^\/occasions\/([a-z-]+)\/?$/); if (!m) return;
+  const pdf = { wedding: 'wedding', birthday: 'birthday', housewarming: 'griha-pravesh', puja: 'puja', baby: 'naamkaran', festivals: 'diwali', corporate: 'opening' }[m[1]];
+  const vid = m[1] === 'wedding';
+  if (!pdf && !vid) return;
+  const card = (href, k, t, p) => h('a', { class: 'xs-c', href }, h('span', { class: 'xs-k', text: k }), h('b', { text: t }), h('span', { text: p }), h('i', { 'aria-hidden': 'true', text: '→' }));
+  app.after(h('section', { class: 'wrap xs', 'aria-labelledby': 'xs-h' }, h('h2', { id: 'xs-h', text: 'Other ways to invite' }), h('div', { class: 'xs-row' },
+    pdf ? card(`/free-pdf-invitation?occasion=${pdf}`, 'Free', 'PDF invitation', 'A file to send on WhatsApp, made on your phone. No sign-up.') : null,
+    vid ? card('/video-invitation?category=wedding', 'From ₹499', 'Video invitation', 'A short film ending with your names. Free preview first.') : null)));
+})();

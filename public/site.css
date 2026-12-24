@@ -657,9 +657,9 @@ body{overflow-x:clip}
 .hdr4-cta{display:none}
 @media (min-width:1000px){
   .hdr4-in{min-height:96px}
-  .hdr.hdr4 .hdr4-nav{display:flex;gap:24px;margin:0 0 0 10px;padding:0;border:0;max-width:none}
+  .hdr.hdr4 .hdr4-nav{display:flex;gap:clamp(12px,1.5vw,24px);margin:0 0 0 10px;padding:0;border:0;max-width:none}
   .hdr4-r .hdr4-nav{margin:0 14px 0 0}
-  .hdr.hdr4 .hdr4-nav a{font-size:.9rem;font-weight:600;color:var(--char);opacity:.8;text-decoration:none;padding:8px 0;border-bottom:1.5px solid transparent;transition:opacity .2s,border-color .2s}
+  .hdr.hdr4 .hdr4-nav a{white-space:nowrap;font-size:.9rem;font-weight:600;color:var(--char);opacity:.8;text-decoration:none;padding:8px 0;border-bottom:1.5px solid transparent;transition:opacity .2s,border-color .2s}
   .hdr.hdr4 .hdr4-nav a:hover,.hdr.hdr4 .hdr4-nav a[aria-current]{opacity:1;border-color:var(--gold)}
   .hdr4-cta{display:inline-flex;margin-right:4px}}
 
@@ -2872,3 +2872,18 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 .bx-hd{padding:9px 12px;border-radius:10px;background:#fff;color:#1F6A3A;font:700 .78rem/1.2 var(--sans);box-shadow:0 10px 20px -14px rgba(0,0,0,.4)}
 @media (max-width:440px){.bx-o{padding:0 12px;font-size:.82rem;gap:5px}.bx-fan img{width:80px;margin-left:-40px}}
 @media (prefers-reduced-motion:reduce){.bx-o svg,.bx-lang span,.bx-play{animation:none!important}.bx-bar i{width:100%;animation:none}.bx-ok{opacity:1;animation:none}.bx-fan img,.bx-reel img,.bx-fn span{transition:none}}
+
+/* Other ways to invite (occasion pages, PDF and video pages) */
+.xs{margin-top:clamp(20px,4vw,40px);margin-bottom:clamp(20px,4vw,40px)}
+.xs h2{margin:0 0 12px;font:400 clamp(1.5rem,4.6vw,2.2rem)/1.1 var(--serif);color:var(--burg)}
+.xs-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.xs-c{position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 46px 16px 18px;border-radius:16px;background:#FFFDF8;border:1px solid rgba(183,138,66,.4);color:var(--char);text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s}
+.xs-c b{font:400 1.35rem/1.1 var(--serif);color:var(--burg)}.xs-c span:not(.xs-k){font-size:.9rem;color:#5b4f55}
+.xs-k{font:800 .62rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#1F6A3A}
+.xs-c i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--burg);font-weight:700}
+@media (hover:hover){.xs-c:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(101,13,37,.5)}}
+.xs-c:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.xs{display:block}.prose .vm-get,.vm-get{list-style:none;padding:0}
+@media (min-width:1000px) and (max-width:1239px){.hdr.hdr4 .hdr4-nav a[data-nav="how"],.hdr.hdr4 .hdr4-nav a[data-nav="journal"]{display:none}}
+@media (min-width:1000px) and (max-width:1099px){.hdr.hdr4 .hdr4-nav a[data-nav="occasions"]{display:none}}

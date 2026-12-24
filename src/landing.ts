@@ -102,9 +102,10 @@ ${[...new Set(ds.map(d => d.price))].sort((a, b) => b - a).map(p => `## ₹${p} 
 - Online for at least 6 months after the event
 
 - A free PDF invitation with a small NYOTLY mark on every page: ${SITE}/free-pdf-invitation
+- A video invitation (5 film designs, Hindi or English, free preview, ₹499 for the HD video): ${SITE}/video-invitation
 
 ## Not offered today
-- Printed cards and video invitations
+- Printed cards
 
 ## Good to know
 - Every one of the ${ds.length} live designs can be previewed free before paying
