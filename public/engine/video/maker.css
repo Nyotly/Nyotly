@@ -38,3 +38,4 @@
 .vm-qa{margin-top:28px}.vm-qa h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;color:#650D25}
 .vm-get{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
 .vm-get li{padding:12px 14px;border-radius:12px;background:#FFFDF8;border:1px solid rgba(183,138,66,.35);font-size:.92rem}.vm-get b{color:#650D25}
+#video-maker{min-height:1700px}@media(max-width:420px){#video-maker{min-height:1960px}}@media(min-width:860px){#video-maker{min-height:1060px}}
