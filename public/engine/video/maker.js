@@ -340,7 +340,7 @@ export async function mount(root) {
   root.replaceChildren($('div', { class: 'vm' },
     $('div', { class: 'vm-stage' }, canvas, bar),
     $('div', { class: 'vm-side' }, cats, pick, form, $('div', { class: 'vm-actions' }, prev, buy, check), note,
-      $('p', { class: 'vm-small', text: `The free preview carries a PREVIEW mark. ₹${VIDEO_PRICE} gives the clean HD video (with a small NYOTLY mark), made on your phone. Change the details and make it again any time on this phone, free. Not refundable once paid, so please check the preview first.` }))));
+      $('p', { class: 'vm-small', text: `The free preview carries a PREVIEW mark. ₹${VIDEO_PRICE} gives the clean HD video (with a small NYOTLY mark), made on your phone. Change the details and make it again any time on this phone, free.` }))));
   setBuy(); checkPaid().then(setBuy);
   try { await assets(say); say(''); paintPoster(); } catch (e) { say(e.message); }
 }

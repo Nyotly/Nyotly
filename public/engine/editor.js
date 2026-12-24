@@ -814,7 +814,7 @@ function numberEcho(input) {
   return out;
 }
 const prettyMobile = v => { const d = v.replace(/[^0-9+]/g, ''), m = /^(?:\+91|91|0)?([6-9][0-9]{4})([0-9]{5})$/.exec(d); return m ? `+91 ${m[1]} ${m[2]}` : d; };
-const payTerms = () => h('p', { class: 'bd-note bd-terms' }, 'Full refund within 7 days if you have not shared the invitation or received replies. ', h('a', { href: '/refund-policy', target: '_blank', rel: 'noopener' }, 'Refund policy'), ' · ', h('a', { href: '/terms', target: '_blank', rel: 'noopener' }, 'Terms'), ' · ',
+const payTerms = () => h('p', { class: 'bd-note bd-terms' }, h('a', { href: '/refund-policy', target: '_blank', rel: 'noopener' }, 'Refund policy'), ' · ', h('a', { href: '/terms', target: '_blank', rel: 'noopener' }, 'Terms'), ' · ',
   h('a', { href: 'https://wa.me/919307449339', target: '_blank', rel: 'noopener' }, 'Ask us on WhatsApp'));
 function gatePay() {
   const v = S.gateMob?.value.trim() || '';
