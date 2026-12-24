@@ -21,6 +21,9 @@ const MUSTS = {
   schedule:  { label: 'Many functions', icon: 'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8 13h3M8 16h6', test: has(/schedule|timeline/i) },
   maps:      { label: 'Venue maps', icon: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', test: has(/map/i) }
 };
+/* the same celebration as a free PDF or a video (used on the results page) */
+const PDF_FOR = { wedding: 'wedding', birthday: 'birthday', housewarming: 'griha-pravesh', puja: 'puja', 'baby-shower': 'naamkaran', festivals: 'diwali', corporate: 'opening' };
+const VIDEO_FOR = { wedding: 'wedding' };
 const STEPS = [
   { key: 'occasion', q: 'What are we celebrating?', hint: 'Pick one — it takes its place in your chart.', weight: 3,
     opts: occasions.map(o => ({ v: o.key, label: o.label.replace(' & Rituals', '').replace(' Celebration', ''), icon: o.icon })),
@@ -228,6 +231,7 @@ function reveal() {
         h('div', { class: 'fd-card-btns' }, h('a', { class: 'fd-btn fd-btn-ghost', href: d.previewUrl }, 'Preview'), h('button', { type: 'button', class: 'fd-btn fd-btn-buy', onclick: () => openCreate(d) }, `Buy ₹${d.price || 499}`))));
   }));
   $('fd-res-eyebrow').textContent = 'Your matches';
+  alsoAs(occ);
   scrollTo({ top: 0 }); res.focus({ preventScroll: true });
   if (!fast()) setTimeout(() => { const t = title.getBoundingClientRect(); Motion.burst(t.left + t.width / 2, t.top + t.height / 2, { count: 60 }); }, 350);
 }
@@ -255,3 +259,18 @@ $('fd-share').addEventListener('click', async () => {
   updateLive();
   if (p.get('show')) { setStep(STEPS.length - 1); reveal(); } else setStep(0);
 })();
+
+/* the same celebration as a free PDF or a video */
+function alsoAs(occ) {
+  const box = $('fd-more'); if (!box) return;
+  const pdf = PDF_FOR[occ], vid = VIDEO_FOR[occ], name = occ ? occasionLabel(occ).toLowerCase() : 'celebration';
+  const tile = (cls, href, art, k, b, go) => h('a', { class: `kx-t ${cls}`, href }, h('span', { class: 'kx-art', 'aria-hidden': 'true' }, art), h('span', { class: 'kx-tx' }, h('small', { text: k }), h('b', { text: b }), h('span', { class: 'kx-go' }, go, h('i', { text: ' →' }))));
+  const pages = h('span', { class: 'kx-pg' }, ...[3, 2, 1].map(n => h('img', { src: `/img/pdf/sample-${n}.webp`, alt: '', width: '420', height: '822', loading: 'lazy', decoding: 'async' })));
+  const vids = ['shiv-vivah', 'ganesh-swing', 'retro-tv', 'train-journey', 'ganesh-kailash'];
+  const reel = h('span', {}, h('span', { class: 'kx-reel' }, h('span', { class: 'kx-roll' }, ...[...vids, ...vids].map(v => h('img', { src: `/img/video/${v}.webp`, alt: '', width: '240', height: '360', loading: 'lazy', decoding: 'async' })))), h('i', { class: 'kx-play' }));
+  box.replaceChildren(h('h3', { class: 'fd-more-h', text: `Your ${name}, two more ways` }),
+    h('div', { class: 'kx kx-2 is-deal' },
+      tile('kx-pdf', '/free-pdf-invitation' + (pdf ? `?occasion=${pdf}` : ''), pages, 'Free', 'PDF invitation', 'Make it free'),
+      tile('kx-vid', '/video-invitation' + (vid ? `?category=${vid}` : ''), reel, 'From ₹499', 'Video invitation', vid ? 'See wedding films' : 'See the films')));
+  box.hidden = false;
+}
