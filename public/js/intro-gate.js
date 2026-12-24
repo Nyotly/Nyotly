@@ -11,18 +11,19 @@
     var internal = document.referrer && document.referrer.indexOf(location.origin) === 0;
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var bot = /bot|crawl|spider|slurp|lighthouse|pagespeed|preview/i.test(navigator.userAgent);
-    var play = force || !(off || seen || internal || calm || bot || c.saveData || /(^|-)2g$/.test(c.effectiveType || ''));
+    var play = force || !(off || seen || internal || bot || c.saveData || /(^|-)2g$/.test(c.effectiveType || ''));
     if (!play) return;
-    try { localStorage.setItem(K, String(Date.now())); } catch (e) {}
-    d.className += ' nx-on';
+    d.className += ' nx-on' + (calm && !force ? ' nx-calm' : '');
     var s = document.createElement('style');
     s.textContent = 'html.nx-on{overflow:hidden}html.nx-on::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;' +
-      'background:radial-gradient(60% 50% at 50% 42%,#FFF9EC,#F3E7D3 70%,#EADBC0);animation:nx-cover .45s ease 3.6s forwards}' +
+      'background:radial-gradient(60% 50% at 50% 42%,#FFF9EC,#F3E7D3 70%,#EADBC0);animation:nx-cover .45s ease 5.2s forwards}' +
       '@keyframes nx-cover{to{opacity:0;visibility:hidden}}html.nx-live::after{display:none}';
     document.head.appendChild(s);
-    ['/intro.css', '/seal.webp', '/logo-t-480.webp', '/img/designs/royal-burgundy-wedding-001-phone-400.webp', '/img/pdf/sample-1.webp', '/img/video/shiv-vivah.webp'].forEach(function (h) { var l = document.createElement('link'); l.rel = 'preload'; l.href = h; l.as = /css$/.test(h) ? 'style' : 'image'; document.head.appendChild(l); });
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/intro.css'; css.id = 'nx-css'; css.onerror = function () { d.className = d.className.replace(/\s*nx-(on|calm)\b/g, ''); }; document.head.appendChild(css);
+    var js = document.createElement('script'); js.src = '/js/intro.js'; js.async = true; document.head.appendChild(js);
+    ['/seal.webp', '/logo-t-480.webp', '/img/designs/royal-burgundy-wedding-001-phone-400.webp', '/img/pdf/sample-1.webp', '/img/video/shiv-vivah.webp'].forEach(function (h) { var l = document.createElement('link'); l.rel = 'preload'; l.href = h; l.as = /css$/.test(h) ? 'style' : 'image'; document.head.appendChild(l); });
     window.__nxStart = performance.now();
-    // the film must start within 4 s; if its script is late or blocked, give the page back (the film then stays away)
-    setTimeout(function () { if (d.className.indexOf('nx-live') < 0) d.className = d.className.replace(/\s*nx-on\b/g, ''); }, 4000);
+    // the film must start within 5.5 s; if its script is late or blocked, give the page back (the film then stays away)
+    setTimeout(function () { if (d.className.indexOf('nx-live') < 0) d.className = d.className.replace(/\s*nx-on\b/g, ''); }, 5500);
   } catch (e) {}
 })();

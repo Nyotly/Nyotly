@@ -125,9 +125,17 @@
 @keyframes nx-rise{from{opacity:0;transform:translateY(26px) scale(.985)}}
 
 @media (min-width:900px){.nx-env{margin-top:2vh}.nx-occ{margin-bottom:12vh}}
-@media (prefers-reduced-motion:reduce){.nx{display:none}}
+
 .nx-seal img{filter:none}.nx-seal{filter:drop-shadow(0 6px 8px rgba(60,10,25,.4))}
 .nx-sheen{inset:0;clip-path:inset(0 round 6px)}
 @media (min-width:900px){.nx-env{--w:min(34vw,440px)}.nx-fan{width:560px;height:380px}.nx-g{width:150px}.nx-logo{width:min(40vw,480px)}.nx-tag{font-size:.86rem}.nx-tag-hi{font-size:1.3rem}}
 .nx-door{background-attachment:scroll,scroll;background-size:160px 160px,200% 100%}
 .nx-door-l{background-position:0 0,0 0}.nx-door-r{background-position:0 0,100% 0}
+/* reduced motion: no movement at all — the logo and tagline simply fade in on ivory, then the film fades away */
+.nx.is-calm .nx-env,.nx.is-calm .nx-fan,.nx.is-calm .nx-occ,.nx.is-calm .nx-dust,.nx.is-calm .nx-light,.nx.is-calm .nx-bloom,.nx.is-calm .nx-snd{display:none}
+.nx.is-calm .nx-logo{-webkit-mask-image:none;mask-image:none}
+.nx.is-calm.is-run .nx-logo,.nx.is-calm.is-run .nx-tag,.nx.is-calm.is-run .nx-tag-hi{animation:nx-fade-in .6s ease .2s forwards;letter-spacing:.3em}
+.nx.is-calm.is-run .nx-tag-hi{letter-spacing:normal}
+@keyframes nx-fade-in{from{opacity:0}to{opacity:1}}
+.nx.is-calm.is-skip{transition-duration:.6s}
+html{--nx-ready:1}

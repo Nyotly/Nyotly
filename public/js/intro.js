@@ -6,8 +6,10 @@
    The home page loads underneath the whole time. Skip is there from the first frame (also Esc). Sound is off until the visitor
    taps it; it is a soft chime synthesised in the browser, so there is no music licence involved. Any error, a late stylesheet or a
    frozen tab ends the film at once — nobody can be stuck on it. */
+(() => {
 const d = document.documentElement;
-if (d.classList.contains('nx-on') && !matchMedia('(prefers-reduced-motion: reduce)').matches) start();
+const calm = d.classList.contains('nx-calm');   // reduced motion: a still, gentle version (logo and tagline fade in and out)
+if (d.classList.contains('nx-on')) start();
 
 function start() {
   const T0 = performance.now();
@@ -50,40 +52,46 @@ function start() {
   film.querySelectorAll('img').forEach(i => i.addEventListener('error', () => { i.style.visibility = 'hidden'; }));
 
   const skip = film.querySelector('.nx-skip'), snd = film.querySelector('.nx-snd');
-  const shut = () => { [...document.body.children].forEach(c => { if (c !== film) c.inert = true; }); };
-  const open = () => { [...document.body.children].forEach(c => { if (c !== film) c.inert = false; }); };
+  const shut = () => { if (document.body) [...document.body.children].forEach(c => { if (c !== film) c.inert = true; }); };
+  const open = () => { if (document.body) [...document.body.children].forEach(c => { if (c !== film) c.inert = false; }); };
 
   function finish(fast) {
     if (ended) return; ended = true; timers.forEach(clearTimeout);
     open(); d.classList.remove('nx-on'); d.classList.add('nx-done');
     if (audio) audio.stop();
     film.classList.add(fast ? 'is-skip' : 'is-gone');
-    setTimeout(() => { film.remove(); d.classList.remove('nx-live', 'nx-done'); }, fast ? 320 : 900);
+    setTimeout(() => { film.remove(); d.classList.remove('nx-live', 'nx-done', 'nx-calm'); }, fast ? (calm ? 650 : 320) : 900);
     const hero = document.querySelector('.hero.hp'); if (hero && !fast) { hero.classList.add('nx-arrive'); setTimeout(() => hero.classList.remove('nx-arrive'), 1600); }
     document.removeEventListener('keydown', onKey);
     window.dispatchEvent(new CustomEvent('nyotly:intro-done'));
   }
   const onKey = e => { if (e.key === 'Escape') finish(true); };
 
-  // wait (briefly) for the stylesheet, then roll; if it is too late, hand the page back instead
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/intro.css';
+  // the stylesheet was requested by the gate at the very start; roll as soon as it is ready (up to 5 s after the page began)
+  const css = document.getElementById('nx-css');
   let rolled = false;
+  const abort = () => { rolled = true; d.classList.remove('nx-on', 'nx-calm'); };
   const roll = () => {
     if (rolled) return; rolled = true;
-    if (ended) { d.classList.remove('nx-on'); return; }
-    if (!d.classList.contains('nx-on') || performance.now() - (window.__nxStart || T0) > 3400) { d.classList.remove('nx-on'); return; }
-    document.body.append(film); d.classList.add('nx-live'); shut();
+    if (ended || !d.classList.contains('nx-on') || performance.now() - (window.__nxStart || T0) > 5000) { abort(); return; }
+    try { localStorage.setItem('nyotly-intro', String(Date.now())); } catch {}   // seen only once it really plays
+    d.append(film); d.classList.add('nx-live'); shut();
+    if (!document.body) document.addEventListener('DOMContentLoaded', () => { if (!ended) shut(); }, { once: true });
+    if (calm) film.classList.add('is-calm');
     skip.addEventListener('click', () => finish(true)); document.addEventListener('keydown', onKey);
     snd.addEventListener('click', () => { const on = snd.getAttribute('aria-pressed') !== 'true'; snd.setAttribute('aria-pressed', String(on)); snd.querySelector('.nx-snd-t').textContent = on ? 'Sound on' : 'Sound'; if (on) (audio ||= chime()).on(); else audio?.off(); });
     skip.focus({ preventScroll: true });
     requestAnimationFrame(() => { R0 = performance.now(); film.classList.add('is-run'); });
-    later(4700, () => finish(false));          // the doors open at 4.7 s
+    if (calm) later(2800, () => finish(true));
+    else later(4700, () => finish(false));     // the doors open at 4.7 s
     later(9000, () => finish(true));           // absolute limit, whatever happens
     document.addEventListener('visibilitychange', () => { if (document.hidden) finish(true); }, { once: true });
   };
-  css.onload = roll; css.onerror = () => { d.classList.remove('nx-on'); };
-  setTimeout(() => { if (!rolled && css.sheet) roll(); else if (!rolled) { rolled = true; d.classList.remove('nx-on'); } }, 1600);
-  document.head.append(css);
+  const ready = () => getComputedStyle(d).getPropertyValue('--nx-ready').trim() === '1';   // the stylesheet really applied
+  if (!css) abort();
+  else if (ready()) roll();
+  else { css.addEventListener('load', () => ready() ? roll() : abort()); css.addEventListener('error', abort);
+    setTimeout(() => { if (!rolled) { if (ready()) roll(); else abort(); } }, Math.max(0, 5000 - (performance.now() - (window.__nxStart || T0)))); }
   window.addEventListener('error', () => finish(true), { once: true });
 
   /* soft synthesised chimes, timed to the film: the seal cracks (1.35 s), the flap lifts (1.7 s), the logo appears (3.3 s) */
@@ -107,3 +115,4 @@ function start() {
     };
   }
 }
+})();
