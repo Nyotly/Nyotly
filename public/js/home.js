@@ -241,7 +241,7 @@ if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});
    Built from the live catalogue, so new designs appear automatically. Pauses on hover/focus and off-screen; still for reduced motion. ── */
 (() => {
   const wall = document.getElementById('hx-wall'); if (!wall) return;
-  const mixed = mix(24); if (mixed.length < 3) return;   // neighbouring screens come from different occasions
+  const mixed = best(24); if (mixed.length < 3) return;   // our hand-picked best designs
   const card = (d, hidden) => h('li', hidden ? { 'aria-hidden': 'true' } : {}, h('a', { class: 'hx-card', href: d.detailUrl, tabindex: hidden ? '-1' : null, 'aria-label': hidden ? null : `${d.name} — ${occasionLabel(d.occasion)} invitation` },
     h('img', { src: `${d.phone}-400.webp`, alt: '', width: '400', height: '866', loading: 'lazy', decoding: 'async' }),
     h('span', {}, h('b', { text: d.name }), h('small', { text: occasionLabel(d.occasion) }))));
