@@ -522,11 +522,36 @@ document.querySelectorAll('[data-tiles]').forEach(box => {
     if (k === cur) return; cur = k;
     steps.forEach((st, i) => { const a = i === k; st.classList.toggle('is-on', a); st.classList.remove('is-in'); st.hidden = !a; tabs[i].setAttribute('aria-selected', String(a)); tabs[i].tabIndex = a ? 0 : -1; });
     const st = steps[k]; void st.offsetWidth; st.classList.add('is-in'); mark();
-    if (st.dataset.step === '2') { const t = st.querySelector('.ed-m-type'), full = t.dataset.type; t.textContent = ''; if (reduceMotion.matches) { t.textContent = full; } else { let i = 0; const tick = () => { if (cur !== k) return; t.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(tick, 70); }; setTimeout(tick, 500); } }
-    if (st.dataset.step === '3') Motion.flap(document.getElementById('bp-flap'), 'AMIT-WEDS-JANAKI');
+    if (st.dataset.step === '2' && sec.dataset.prod !== 'pdf' && sec.dataset.prod !== 'vid') { const t = st.querySelector('.ed-m-type'), full = t.dataset.type; t.textContent = ''; if (reduceMotion.matches) { t.textContent = full; } else { let i = 0; const tick = () => { if (cur !== k) return; t.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(tick, 70); }; setTimeout(tick, 500); } }
+    if (st.dataset.step === '3' && (sec.dataset.prod || 'web') === 'web') Motion.flap(document.getElementById('bp-flap'), 'AMIT-WEDS-JANAKI');
   }
   const stop = () => { touched = true; clearInterval(timer); };
   bar.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); stop(); on((cur + d + steps.length) % steps.length); tabs[cur].focus(); });
+  /* Website / PDF / Video: the same four steps, told for each way to invite */
+  const TXT = {
+    pdf: [['Choose', '14 occasions, each with its own wording and artwork.', 'See the PDF designs →', '/free-pdf-invitation'],
+      ['Fill in', 'Names, family, every function with its date and venue.'],
+      ['Download', 'The PDF is made on your phone in seconds. Free, no sign-up.'],
+      ['Send', 'Share it on WhatsApp. Guests tap it for the map and to reply.', 'Make my free PDF →', '/free-pdf-invitation']],
+    vid: [['Choose', 'Pick one of 5 film designs made for Indian weddings.', 'See the video designs →', '/video-invitation'],
+      ['Personalise', 'Type your names, date and venue. Choose Hindi or English.'],
+      ['Preview free', 'Watch the whole film with your details before you pay.'],
+      ['Save & send', 'Pay ₹499 and the HD video is saved to your phone, ready for WhatsApp.', 'Make my video →', '/video-invitation']] };
+  const orig = steps.map(st => { const a = st.querySelector('.bp-text a, .bp-text .bp-copy'); return [st.querySelector('h3').textContent, st.querySelector('p').textContent, a]; });
+  const picks = [...sec.querySelectorAll('.bx-o')];
+  const extra = steps.map(st => { const a = h('a', { class: 'bx-a', href: '#' }); st.querySelector('.bp-text').append(a); return a; });
+  function prod(p) {
+    sec.dataset.prod = p; picks.forEach(b => b.setAttribute('aria-checked', String(b.dataset.p === p)));
+    steps.forEach((st, k) => { const t = p === 'web' ? null : TXT[p][k];
+      st.querySelector('h3').textContent = t ? t[0] : orig[k][0]; st.querySelector('p').textContent = t ? t[1] : orig[k][1];
+      if (orig[k][2]) orig[k][2].hidden = !!t;
+      extra[k].hidden = !(t && t[2]); if (t && t[2]) { extra[k].textContent = t[2]; extra[k].href = t[3]; }
+      tabs[k].lastChild.textContent = st.querySelector('h3').textContent; });
+    const k = cur; cur = -1; on(k < 0 ? 0 : k);
+  }
+  picks.forEach(b => b.addEventListener('click', () => { stop(); prod(b.dataset.p); }));
+  sec.querySelector('.bx-pick')?.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const i = picks.findIndex(b => b.dataset.p === sec.dataset.prod); const b = picks[(i + d + 3) % 3]; b.focus(); b.click(); });
+  sec.dataset.prod = 'web'; extra.forEach(a => a.hidden = true);
   on(0);
   IO(sec, v => { vis = v; if (v && !timer && !touched && !reduceMotion.matches) timer = setInterval(() => { if (vis && !document.hidden) on((cur + 1) % steps.length); }, 5200); }, { threshold: .4 });
   addEventListener('resize', mark, { passive: true });
