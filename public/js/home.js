@@ -235,7 +235,11 @@ observeReveal();
 })();
 
 /* Motion layer (GSAP scroll choreography + 3D hero). Skipped entirely for reduced motion. */
-if (!reduceMotion.matches) import('/js/dist/home-motion.js').catch(() => {});
+// the scroll-animation layer (GSAP) waits until the page has loaded and the browser is idle, so it never delays the first paint
+if (!reduceMotion.matches) {
+  const motion = () => (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => import('/js/dist/home-motion.js').catch(() => {}), { timeout: 2500 });
+  if (document.readyState === 'complete') motion(); else addEventListener('load', motion, { once: true });
+}
 
 /* ── Hero wall (premium refresh, step 3): real invitation screens drifting in slow columns — 1 on phones, 3 on larger screens.
    Built from the live catalogue, so new designs appear automatically. Pauses on hover/focus and off-screen; still for reduced motion. ── */

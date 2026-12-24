@@ -48,7 +48,7 @@ if (root && svg) {
   const memo = new Map();
   /** The occasions of one celebration that have designs: the best-known first. */
   function subsOf(c) {
-    if (!live) return []; if (memo.has(c)) return memo.get(c);
+    if (!live?.occasions) return []; if (memo.has(c)) return memo.get(c);
     const by = new Map(live.occasions.map(o => [o.slug, o])), first = (FIRST[c] || '').split(' ').map(x => by.get(x)).filter(Boolean);
     const rest = live.occasions.filter(o => (o.primary === c || o.categories.includes(c)) && !first.includes(o));
     const l = [...first, ...rest].filter(o => madeFor(o.slug).length && o.slug !== c); memo.set(c, l); return l;

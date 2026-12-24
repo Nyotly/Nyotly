@@ -8,16 +8,19 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const mobile = matchMedia('(pointer: coarse)').matches || innerWidth < 760;
 
 /* ───────── 1. Scroll choreography (one system: GSAP replaces the CSS reveal on this page) ───────── */
-document.querySelectorAll('.reveal').forEach(el => { el.classList.remove('reveal', 'in'); el.style.transitionDelay = ''; });
+// this layer starts after the page has loaded; anything the CSS reveal has already shown stays as it is
+const shown = new Set([...document.querySelectorAll('.reveal.in')].flatMap(el => [el, ...el.querySelectorAll('*')]));
+const fresh = el => !shown.has(el) && el.getBoundingClientRect().top > innerHeight;
+document.querySelectorAll('.reveal').forEach(el => { if (!el.classList.contains('in')) { el.classList.remove('reveal'); el.style.transitionDelay = ''; } });
 const ease = 'power3.out';
 
 // section headings: eyebrow, then heading
-gsap.utils.toArray('.sec .eyebrow, .sec .h2, .sec .lead, .fmt-copy > *').forEach(el => {
+gsap.utils.toArray('.sec .eyebrow, .sec .h2, .sec .lead, .fmt-copy > *').filter(fresh).forEach(el => {
   gsap.from(el, { y: 28, opacity: 0, duration: .9, ease, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
 });
 // occasion tiles: soft pop in a wave
 // format previews drift in from their side
-gsap.utils.toArray('.fmt-sec .fmt-media').forEach(m => {
+gsap.utils.toArray('.fmt-sec .fmt-media').filter(fresh).forEach(m => {
   const fromLeft = !m.closest('.fmt-rev');
   gsap.from(m, { x: fromLeft ? -40 : 40, opacity: 0, rotate: fromLeft ? -2 : 2, duration: 1, ease, scrollTrigger: { trigger: m, start: 'top 85%', once: true } });
 });
