@@ -2,7 +2,7 @@
 import { h, reduceMotion, observeReveal } from './site.js';
 const occHref = s => ({ christmas: '/christmas', 'new-years-eve': '/new-years-eve' })[s] || `/occasions/${s}`; // seasonal occasions open their own festive page
 import { Motion } from '/motion/motion.js';
-import { designs, mix, occasionLabel, productName, occasions as occasionsList } from '/engine/catalogue.js';
+import { designs, mix, best, occasionLabel, productName, occasions as occasionsList } from '/engine/catalogue.js';
 
 /* ── Living Envelope (hero) ── */
 if (document.getElementById('hv')) {
@@ -383,7 +383,7 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
    screen "develops" like a photograph. Auto-turns while on screen until the visitor touches it. */
 (() => {
   const sec = document.querySelector('.ex-sec'); if (!sec) return;
-  const list = mix(24);
+  const list = best(24);   // hand-picked best designs, not a random mix
   if (!list.length) { sec.hidden = true; return; }
   const deck = document.getElementById('xs-deck'), strip = document.getElementById('xs-strip'), n = list.length;
   const $ = id => document.getElementById(id);
@@ -474,7 +474,7 @@ const IO = (el, fn, opts = { threshold: .25 }) => { if (!el) return; const io = 
   // honest note about occasions without published designs yet
   const have = new Set(list.map(d => d.category));
   const waiting = occasionsList.filter(o => !have.has(o.category)).map(o => o.label);
-  sec.querySelector('.ex-soon').textContent = designs.length > n ? `A selection of ${n} from our ${designs.length} designs.` : waiting.length ? `New ${waiting.join(', ')} collections are being designed now.` : '';
+  sec.querySelector('.ex-soon').textContent = designs.length > n ? `Our ${n} best designs, hand-picked from ${designs.length}.` : waiting.length ? `New ${waiting.join(', ')} collections are being designed now.` : '';
 })();
 
 /* Section labels as letter tiles (HOW IT WORKS style): tiles flip into place when the label arrives (replays each visit) */

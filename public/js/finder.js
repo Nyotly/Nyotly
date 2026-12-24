@@ -88,6 +88,10 @@ function houseMark(s, o, hx) {
 }
 function drawChart() {
   const box = document.getElementById('kd-houses'); box.replaceChildren();
+  // empty houses whisper what they are waiting for, so the chart never looks blank
+  const PH = { occasion: 'Occasion', feel: 'Mood', opening: 'Opening', palette: 'Colours' };
+  Object.entries(PH).forEach(([k, label]) => { if (A[k] !== undefined) return; const [x, y] = HOUSE[SLOT[k][0]]; const t = svg('text', { x, y: y + 4, class: 'kd-ph' + (STEPS[step]?.key === k ? ' is-now' : '') }); t.textContent = label; box.append(t); });
+  if (!(A.musts || []).length) SLOT.musts.forEach(hx => { const [x, y] = HOUSE[hx]; box.append(svg('path', { d: `M${x} ${y - 5}l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z`, class: 'kd-star' })); });
   STEPS.forEach(s => {
     const v = A[s.key]; if (v === undefined) return;
     (s.multi ? v : [v]).slice(0, SLOT[s.key].length).forEach((val, k) => { const o = optOf(s, val); if (o) box.append(houseMark(s, o, SLOT[s.key][k])); });
