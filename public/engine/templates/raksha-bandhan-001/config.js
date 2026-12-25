@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Fredoka:wght@500;600;700', 'Nunito:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { coral: '#FF7F62', turquoise: '#16A5A3', navy: '#17265A', sun: '#FFC93C', pink: '#F2447A' },
   look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'tiles', info: 'notes', head: 'left', side: 'right' },
+  parts: { invite: 'stand', events: 'top', venue: 'left', info: 'right' },
   live: true, acts: { leave: [200, 450, 2.6], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 160, dir: 1 }, kickerHi: 'शुभ रक्षा बंधन', kicker: 'One thread, one promise', sayKick: 'Rakhi morning with', prompt: 'Pull the rakhi to the wrist', label: 'Invitation: Raksha Bandhan at home',
     steps: [[40, 'tie'], [260, 'spin']], nameAt: 1200, leaveAt: 4600, bits: { n: 22, cls: 'rk-bits' } },

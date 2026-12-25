@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Rozha One', 'Mukta:wght@400;500;600;700;800'],
   palette: { peach: '#FFF1E3', sindoor: '#C4210F', kesari: '#FF8A1E', plum: '#4E0F35', forest: '#2F5A3C' },
   look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'big', info: 'notes', head: 'left' },
+  parts: { invite: 'stand', events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 230, dir: -1 }, kickerHi: 'जय बजरंगबली', kicker: 'Before sunrise', sayKick: 'Hanuman Jayanti at', prompt: 'Pull the sun up', label: 'Invitation: Hanuman Jayanti',
     steps: [[150, 'flag'], [600, 'shine'], [900, 'herbs']], nameAt: 1500, leaveAt: 5000, bits: { n: 18, cls: 'hjp' } },

@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Anek Latin:wght@500;600;700;800', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { ledger: '#A5161D', page: '#FFFBEF', teal: '#12383A', brass: '#F0B94A', ink: '#2B1512' },
   look: { foot: 'scene', cover: 'card', cards: 'list', count: 'strip', info: 'list', head: 'left' },
+  parts: { invite: 'stand', events: 'right', info: 'top' },
   live: true, acts: { leave: [200, 560, 2.4], rsvp: { cam: [200, 540, 390], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'श्री गणेशाय नमः', kicker: 'The first page of a new business', sayKick: 'Now opening', prompt: 'Press the kumkum block', label: 'Invitation: a new business opens',
     steps: [[330, 'print'], [650, 'lift'], [1050, 'lit']], nameAt: 1800, bits: { n: 18, cls: 'blkbits' } },

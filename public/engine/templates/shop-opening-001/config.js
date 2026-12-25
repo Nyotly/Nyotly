@@ -8,6 +8,7 @@ export const config = design({
   card: { opens: 'Roll up the painted shutter', summary: 'Roll up a painted shutter: the bulbs come on, a coconut is broken and the shop name appears on its hand-painted board. Below: opening puja, first sale, map and replies.', style: 'Traditional', palette: 'festive' },
   fonts: ['Shrikhand', 'Hind:wght@400;600;700', 'Tiro Devanagari Hindi'], palette: ['#C62A1E', '#FFCF3A', '#14506B', '#7CC5AE'],
   look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'tiles', info: 'chips', head: 'badge' },
+  parts: { invite: 'stand', events: 'top', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 240, dir: -1 }, kickerHi: 'शुभ लाभ', kicker: 'A new shop in the bazaar', sayKick: 'Now open for you', prompt: 'Push the shutter up', label: 'Invitation: Shop Opening',
     steps: [[80, 'bulbs'], [650, 'nut']], nameAt: 1400 },

@@ -10,6 +10,7 @@ export const config = design({
   fonts: ['Grenze Gotisch:wght@500;600;700;800', 'Figtree:wght@400;500;600;700'],
   palette: { night: '#23082F', plum: '#5C1A63', magenta: '#B52C6E', orange: '#FF8A3A', moon: '#FFDFAE' },
   look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'line', info: 'list' }, coverWide: 'wide.svg',
+  parts: { invite: 'top', events: 'right', venue: 'left', info: 'top' },
   live: 'wide', acts: { leave: [200, 385, 3], rsvp: { cam: [200, 390, 390], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 170, dir: 1 }, kicker: 'Who is behind it?', sayKick: 'You are wanted, in disguise, at', prompt: 'Pull the mask aside', label: 'Invitation: a costume party',
     steps: [[60, 'wake'], [500, 'lamps'], [2500, 'wink']], nameAt: 1100, leaveAt: 4700 },

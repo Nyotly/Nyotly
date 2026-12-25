@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['La Belle Aurore', 'Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400', 'Karla:wght@400;600;700'],
   palette: { seaglass: '#DCEDE7', deep: '#17545C', sand: '#EADBBE', coral: '#B0483E', paper: '#FFFDF6' },
   look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'line', info: 'grid' },
+  parts: { invite: 'seal', events: 'left', info: 'right' },
   live: true, acts: { leave: [200, 500, 2.4], rsvp: { cam: [200, 530, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'A letter, many years later', sayKick: 'Saying yes again', prompt: 'Tap to bring the tide', label: 'Invitation: a renewal of vows',
     steps: [[20, 'tide'], [1080, 'bring'], [2250, 'join'], [2750, 'seal']], nameAt: 2700, leaveAt: 6200, bits: { n: 14, cls: 'vrGlint' } },

@@ -51,6 +51,7 @@ export function design(d) {
     sectionOrder: d.order || ORDER,
     eyebrows: d.eyebrows || {},
     ...(d.live ? { live: true } : {}),
+    ...(d.parts ? { parts: d.parts } : {}),
     ...(d.acts ? { acts: d.acts } : {}),
     schema: d.wedding ? weddingSchema({ defaults: schemaDefaults }) : celebrationSchema({
       cover: { nameLabel: w.name || 'Name', subtitleLabel: w.sub || 'Line below the name', dateLabel: w.date || 'Date', timeLabel: w.time || 'Time' }, defaults: schemaDefaults }),

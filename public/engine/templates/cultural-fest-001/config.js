@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Rozha One', 'Hind:wght@400;500;600;700'],
   palette: { turmeric: '#FFC93C', indigo: '#23256B', madder: '#A31A28', pink: '#F0467E', leaf: '#157A5A' },
   look: { foot: 'wide', cover: 'frame', cards: 'tag', count: 'tiles', info: 'notes', head: 'center' }, coverWide: 'wide.svg',
+  parts: { invite: 'top', events: 'left', venue: 'right', info: 'top' },
   live: true, acts: { leave: [200, 390, 2.4], rsvp: { cam: [200, 420, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'Something colourful is coming', sayKick: 'Our school celebrates', prompt: 'Tap to print the poster', label: 'Invitation: school cultural fest',
     steps: [[60, 'fly'], [1500, 'beat']], nameAt: 1700, leaveAt: 5400 },

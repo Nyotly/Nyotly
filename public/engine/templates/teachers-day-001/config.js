@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Cabin Sketch:wght@400;700', 'Cabin:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { board: '#22654C', chalk: '#F7F5EC', yellow: '#FFE07A', pink: '#FF9DB9', mint: '#EFF9F2', wood: '#CE8D49' }, coverWide: 'wide.svg',
   look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'line', info: 'notes', head: 'left' },
+  parts: { invite: 'stand', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 420, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'One lesson is left', sayKick: 'With thanks from', prompt: 'Tap to wipe the board', label: 'Invitation: Teachers’ Day at school',
     steps: [[1500, 'thx']], nameAt: 3000, leaveAt: 7000, bits: { n: 16, cls: 'cdust' } },

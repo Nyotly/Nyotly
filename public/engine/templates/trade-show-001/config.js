@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Saira Condensed:wght@600;700;800', 'Saira:wght@400;600;700'],
   palette: { blue: '#1546D2', yellow: '#FFC91F', orange: '#FF6B3D', white: '#FFFFFF', ink: '#0A1C52' },
   look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'tiles', info: 'grid', head: 'badge', side: 'right' },
+  parts: { invite: 'stand', events: 'top', venue: 'top' },
   live: true, acts: { leave: [200, 470, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 650, kicker: 'The hall is empty', sayKick: 'Visit us at', prompt: 'Tap each plot to build', label: 'Invitation to a trade show',
     steps: [[50, 'open'], [350, 'crowd']], nameAt: 1300 },

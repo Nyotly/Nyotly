@@ -10,6 +10,7 @@ export const config = design({
   fonts: ['Nanum Pen Script', 'Young Serif', 'Figtree:wght@400;500;600;700'],
   palette: { midnight: '#0F332D', apricot: '#F6A86F', butter: '#F3CF70', raspberry: '#B93A4E', linen: '#FFF3E0' },
   look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'line', info: 'grid' },
+  parts: { invite: 'stand', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'The table is laid', sayKick: 'Come and sit down at', prompt: 'Light all five candles', label: 'Invitation: a dinner party', eachWait: 700,
     steps: [[100, 'lit']], nameAt: 700, leaveAt: 4200 },

@@ -34,6 +34,7 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'round', info: 'chips', side: 'right' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/hatheli-wedding-001/assets/stage.svg' }] },
+  parts: { invite: 'stand', events: 'top', venue: 'top', info: 'right' },
   live: true,
   opening: {
     type: 'mehndi',

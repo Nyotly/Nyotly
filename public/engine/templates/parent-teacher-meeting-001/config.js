@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Kalam:wght@400;700', 'Atkinson Hyperlegible:wght@400;700'],
   palette: { paper: '#FAFCFF', ink: '#1D3E9E', yellow: '#FFE36B', pink: '#FFA9C0', mint: '#9FE8CB' }, coverWide: 'wide.svg',
   look: { foot: 'wide', cover: 'full', cards: 'tag', count: 'line', info: 'notes', head: 'left' },
+  parts: { invite: 'seal', events: 'top', venue: 'top', info: 'right' },
   live: 'wide', acts: { leave: [220, 640, 2], rsvp: { cam: [210, 480, 380], ar: 1 } },
   opening: { act: 'each', eachWait: 1000, kicker: 'A note for parents', sayKick: 'Come and talk with us', prompt: 'Peel all four notes', label: 'Invitation: parent teacher meeting',
     steps: [[50, 'sit'], [700, 'child'], [1100, 'tick']], nameAt: 1300, leaveAt: 5000 },

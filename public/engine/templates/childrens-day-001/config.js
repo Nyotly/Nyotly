@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Sniglet:wght@400;800', 'Mulish:wght@400;600;700;800'],
   palette: { sky: '#D9F1FE', blue: '#1660A0', red: '#E8432E', sun: '#FFD21F', grass: '#49AE4B', ink: '#23355E' }, coverWide: 'wide.svg',
   look: { foot: 'wide', cover: 'full', cards: 'plain', count: 'big', info: 'grid' },
+  parts: { invite: 'stand', events: 'left', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 470, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 150, dir: 1 }, kicker: 'No lessons today', sayKick: 'Come and play at', prompt: 'Drag the plane to throw it', label: 'Invitation: Children’s Day at school',
     steps: [[1500, 'more']], nameAt: 2300, leaveAt: 5800 },

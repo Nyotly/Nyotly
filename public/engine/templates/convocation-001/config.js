@@ -13,6 +13,7 @@ export const config = design({
   fonts: ['Libre Caslon Display', 'Spectral:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { black: '#1D0A11', maroon: '#A3172E', blush: '#F3B59B', silver: '#D9D3E0', ink: '#F8ECE6' },
   look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'line', info: 'list', head: 'center', side: 'right' },
+  parts: { invite: 'stand', events: 'top', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 450, 2.4], rsvp: { cam: [200, 450, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'Please rise', sayKick: 'You are cordially invited to', prompt: 'Touch to knock', label: 'Invitation: Convocation',
     steps: [[1250, 'lit'], [1450, 'open'], [2000, 'carpet'], [2350, 'proc']], nameAt: 2700, leaveAt: 6200 },

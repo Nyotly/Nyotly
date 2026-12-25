@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Big Shoulders Display:wght@700;800;900', 'Albert Sans:wght@400;500;600;700'],
   palette: { vermilion: '#D63C1E', snow: '#FBFCFD', ice: '#C9D8E4', ink: '#1B2A3A', flag: '#FFC53A' },
   look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'big', info: 'chips', head: 'left' },
+  parts: { invite: 'stand', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 300, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 330, dir: -1 }, kicker: 'The last stretch', sayKick: 'All the way to the top', prompt: 'Pull the flag up', label: 'Invitation: achievement celebration',
     steps: [[80, 'top'], [420, 'sky']], nameAt: 1500, leaveAt: 4900, bits: { n: 26, cls: 'acbits' } },

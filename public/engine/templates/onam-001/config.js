@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Gilda Display', 'Albert Sans:wght@400;600;700', 'Noto Serif Malayalam:wght@600;700'],
   palette: { kasavu: '#FFFDF6', zari: '#C99A2E', leaf: '#0F5A43', vadamalli: '#A81E72', jamanthi: '#F08A14' },
   look: { foot: 'scene', cover: 'card', cards: 'panel', count: 'big', info: 'chips' },
+  parts: { invite: 'stand' },
   live: true, acts: { leave: [200, 540, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'ഓണാശംസകൾ', kickerLang: 'ml', kicker: 'The flowers are ready', sayKick: 'Onam at home with', prompt: 'Tap to lay the flowers', label: 'Invitation: Onam',
     steps: [[50, 'lay'], [1900, 'lamps']], nameAt: 2300, leaveAt: 5600, bits: { n: 24, cls: 'on-petals' } },

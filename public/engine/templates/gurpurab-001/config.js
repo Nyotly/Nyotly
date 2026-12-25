@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Vesper Libre:wght@700', 'Mukta Mahee:wght@400;600;700', 'Noto Serif Gurmukhi:wght@500;600'],
   palette: { midnight: '#17265E', basanti: '#F7B916', gold: '#D9920C', marble: '#FFF8E3', dusk: '#7A5A8E' },
   look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes' },
+  parts: { venue: 'top' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'each', kickerHi: 'ਗੁਰਪੁਰਬ', kickerLang: 'pa', kicker: 'Sri Guru Nanak Dev Ji', sayKick: 'Celebrate Gurpurab with', prompt: 'Light the five diyas', label: 'Invitation: Gurpurab',
     steps: [[50, 'lit'], [350, 'sky']], nameAt: 1700, bits: { n: 20, cls: 'gp-sparks' } },

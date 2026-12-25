@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Bagel Fat One', 'Hanken Grotesk:wght@400;500;600;700;800'],
   palette: { orange: '#FF7A1F', pink: '#FF4F8B', green: '#1F7A4D', plum: '#4A0D33', pith: '#FFF0D2' },
   look: { foot: 'wide', cover: 'full', cards: 'tag', count: 'round', info: 'chips' }, coverWide: 'wide.svg',
+  parts: { invite: 'seal', events: 'top', venue: 'top' },
   live: 'wide', acts: { leave: [200, 352, 2.6], rsvp: { cam: [200, 430, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'The stages are waiting', sayKick: 'A festival of music', prompt: 'Touch the three stages', label: 'Invitation: music festival',
     steps: [[80, 'wheel'], [300, 'sun']], nameAt: 1100, leaveAt: 4800 },

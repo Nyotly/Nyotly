@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Red Hat Display:wght@500;600;700', 'Red Hat Text:wght@400;600;700'],
   palette: { charcoal: '#26282B', walnut: '#6B4129', copper: '#D98A4E', ivory: '#F3EFE8', stone: '#A9A69F' },
   look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'strip', info: 'list', head: 'left', side: 'right' },
+  parts: { invite: 'seal', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'The room is ready', sayKick: 'You are invited to the', prompt: 'Touch to take your seats', label: 'Invitation: Board Meeting',
     steps: [[1250, 'set'], [1500, 'light']], nameAt: 2000, leaveAt: 5400 },

@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Yatra One', 'Sarala:wght@400;700', 'Tiro Devanagari Hindi'],
   palette: { sun: '#FFD84A', sky: '#7CC4E4', sarayu: '#1D5F80', kesari: '#E8501E', cream: '#FFF9E0' },
   look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'round', info: 'grid', side: 'right' },
+  parts: { invite: 'stand', events: 'top', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: '॥ जय श्री राम ॥', kicker: 'Ram Navami', sayKick: 'At noon, Ram Janm with', prompt: 'Tap to bring the noon sun', label: 'Invitation: Ram Navami',
     steps: [[1150, 'ray'], [1500, 'bells']], nameAt: 2000, bits: { n: 24, cls: 'rn-petals' } },

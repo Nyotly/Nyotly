@@ -12,6 +12,7 @@ export const config = design({
   palette: { sea: '#0F6E9B', orange: '#F26A1B', sun: '#FFC765', coral: '#F7595F', foam: '#E8F6F8' },
   look: { foot: 'wide', cover: 'full', cards: 'path', count: 'tiles', info: 'grid', side: 'right' },
   coverWide: 'wide.svg',
+  parts: { invite: 'top', venue: 'top' },
   live: 'wide', acts: { leave: [200, 470, 2], rsvp: { cam: [200, 470, 380], ar: 1.1 } },
   opening: { act: 'each', eachWait: 800, kicker: 'Our boat is in seven pieces', sayKick: 'Come aboard for', prompt: 'Touch all seven pieces', label: 'Invitation to a team building day',
     steps: [[50, 'mast'], [350, 'crew'], [900, 'oars']], nameAt: 1700, leaveAt: 5200 },

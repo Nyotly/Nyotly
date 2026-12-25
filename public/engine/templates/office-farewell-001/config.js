@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Shantell Sans:wght@500;600;700', 'Karla:wght@400;600;700'],
   palette: { teal: '#11696D', kraft: '#E3B27A', coral: '#E8674A', aqua: '#BFE5E0', white: '#FFFFFF' },
   look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'line', info: 'notes' },
+  parts: { invite: 'top', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 460, 2.4], rsvp: { cam: [200, 480, 390], ar: 1 } },
   opening: { act: 'each', eachWait: 900, kicker: 'The desk is almost empty', sayKick: 'One more round of tea with', prompt: 'Tap to pack each thing', label: 'Invitation to an office farewell',
     steps: [[50, 'full'], [250, 'signed']], nameAt: 1700, leaveAt: 5100 },

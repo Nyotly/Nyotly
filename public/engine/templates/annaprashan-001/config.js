@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Atma:wght@400;500;600;700', 'Hind Siliguri:wght@400;600;700'],
   palette: { alta: '#B5121B', shola: '#FBFAF8', silver: '#C6CCD5', slate: '#4C525C', ink: '#2A1416' },
   look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'line', info: 'list' }, coverWide: 'wide.svg',
+  parts: { invite: 'stand', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 600, 2.6], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 1000, kickerHi: 'মুখে ভাত', kickerLang: 'bn', kicker: 'First rice, first choice', sayKick: 'Come and bless', prompt: 'Touch the four things', label: 'Invitation: Annaprashan',
     steps: [[60, 'grand'], [600, 'spoon']], nameAt: 1500 },

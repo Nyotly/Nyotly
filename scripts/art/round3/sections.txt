@@ -1,0 +1,265 @@
+# Small pictures for the parts of the page, cut from each design's own art (scripts/art/sections.py builds them).
+# <design> <part of the page>:<piece>[+piece]<place><motion>   parts: i invitation, e events, v venue, n notes
+# place: S stands on the card, H overlaps its edge like a seal, T above the heading, B the same but large, L / R beside the heading
+# motion: s sway r rock b bob f float e breathe h hop w wave p spin m swim l flame d drum t turn g glow k flap - still
+18th-birthday i:c332Tg e:s322Rd v:c336Lr
+21st-birthday i:c4Tt v:s3L-
+25th-birthday i:s4Sw e:c62Tt v:c68Rt
+30th-birthday i:s112Ht e:s96Rw
+50th-birthday i:c31T- e:s54Rw v:c4+c3+c2Te n:s53Lh
+60th-birthday i:s480T-
+aangan-kolam-puja i:c120Sr v:c4Lg
+achievement-celebration i:s110Sh e:c37Rs v:s106Lr n:c41+c38Tb
+akhand-ramayan-path i:c75T- e:c76Ll v:s67Tg n:s94Rb
+akshar-baby i:c12He
+alumni-reunion i:s51T- e:c11Rt v:s37L- n:c10+c14Th
+anand-karaj i:s57Sr e:s59T- v:c26T- n:c27Rs
+annaprashan i:s65Sb e:c78Rt v:c75Lr n:c73Tp
+annual-function i:c4T- e:s228Th v:c10Rp n:c13Lb
+annual-general-meeting i:s16He
+annual-sports-meet i:c62Sr e:c69Rh v:s61Lb n:c63Tl
+art-craft-exhibition i:c8Te e:c9Rf v:s6+s8+s5Th n:c7Lr
+art-exhibition i:c4Sm e:c3Rm n:s26Lt
+award-ceremony i:s49T- e:s42Td
+awards-night i:c74Se e:s129Lp v:s110+s111T-
+bachelor-party i:c33Sd e:s57Rt v:c5L- n:c20Tb
+bachelorette-party i:s67Sb e:c4Tw v:c3Ls n:s75Rr
+baisakhi v:s14Tb n:c12Lr
+baptism i:s23Sr e:s24T- v:c5Rf n:c4Lr
+barkat-housewarming i:c43S- e:c87L- v:c3Tg n:c88Rb
+bbq-party i:s81Sb e:c12Rt v:c1Ls n:c15Tp
+bhai-dooj i:c24Te e:c16+c17Tb v:c11Rs n:c21Lh
+bhajan-sandhya i:c93S- e:c91+c92Td v:c4L- n:c94Rt
+bihu i:c11Ts e:s25Lt v:s9Rr
+birthday-dinner i:s61Sr e:s53Rr v:c5Tt n:s62Lt
+blood-donation-camp i:c223Te e:s124Rd v:c193T- n:c217Lp
+board-meeting i:c43Hb e:c44Rt v:s13L- n:c45Te
+book-fair i:c40S- e:c21Lb v:s78+s81+s74T- n:s12Rt
+book-launch i:c20Sb e:c2Rg v:c23Lt n:c25+c26Tr
+brand-launch i:c8Tp e:c13Rt v:c6L- n:c11Tp
+bridal-shower i:s372Hr e:s369T- n:s212Rp
+brunch-party i:c15Ht e:s65Ld v:c17Tp n:s67Rr
+buddha-purnima i:s335Tb v:s11T- n:s133Rs
+buddhist-wedding i:s82Sb e:c42Rp v:c9Ls n:c1Tp
+bulbule-baby i:c117Sm e:c119+c119Tf v:c2L- n:c6Rr
+business-dinner i:c27Sh e:c24Lg v:s19T- n:s31Rw
+business-inauguration i:c36Sb e:c35Rs n:s60Tp
+channel-partner-meet i:s9Ht e:s7Rt v:c1.29+c1.14Tp n:s8Lb
+chhath-arghya i:c65T- v:c66Rb
+chhath-puja i:c17Sb e:c14Tp v:s20L- n:s25Rb
+childrens-day i:c27S- e:s56Lr v:s50T- n:c12Rf
+christian-wedding i:c24Hr e:s37Rr v:c3T-
+christmas-service i:s27Te v:s25+s25T- 
+church-wedding i:c126Hr v:c100Tp
+client-appreciation i:s34He e:s7Rp v:s5Lr n:c6Tr
+cocktail-party i:c13Sr e:c15Lr v:c12Tp n:s11Rs
+college-farewell i:s104Sr e:s107Lr v:s66T- n:s72Rs
+college-fest i:c23Sd e:s7Rt v:c21Ld n:s3+s5Tr
+college-freshers i:c41Ts e:c42Rp v:s5Lg
+college-reunion i:c11Sb e:s14Rh v:c9Lt
+colour-day i:c30Sd e:c7Rp v:s17+s13T- n:s11Lp
+community-party i:c368Sb e:c369Rr v:c346+c349+c352Th n:s665Lr
+company-anniversary i:c35Tr n:s47Rr
+conference i:s215Sb 
+convocation i:s96Sb e:c22Tp v:s46T- n:c63Rf
+corporate-party i:s131Sw e:s19Lt v:s74Rr n:c40Ts
+costume-party i:c15Tw e:c11Rw v:s31Lb n:c13Tw
+couple-celebration i:c470Hs e:s828Tb v:s829Lr n:s810Re
+cultural-fest i:s15Te e:c8Ld v:c9Rt n:s13+s14Tr
+custom-occasion i:c1Hp e:s34Tr v:c7Lr n:s14Rr
+dahi-handi i:c41Ts e:c43Rr 
+dance-recital i:c81Tf n:s216Rb
+dandiya i:c63Sh e:s65+s67+s68Th v:s54T- n:s64+s66Rh
+dealer-meet i:s163Hp e:c57+c55+c59Tb v:s161Rp
+deepdaan-puja v:c5T-
+dehleez-housewarming i:c10Tt e:c12Rr v:c6T- n:c13Lr
+dinner-party i:s46Sb e:c16Rb v:s28L- n:s48Tb
+diwali i:c207Sb
+dj-night i:c4Hp e:s112Rw v:s104Tb
+durga-puja e:s15Rm v:s87Lr n:s3Tk
+dussehra i:c9S- e:s6Tp v:s11T- n:s9+s10Tr
+easter-service i:s81Sr v:c23Tg n:s13Rr
+education-workshop i:c13Tt e:c14Rw
+educational-excursion i:c17Sd e:s14Rt v:c9T- n:s17+s18+s19Tt
+eid-al-adha i:s19Sr
+eid-al-fitr i:s55Sb e:c4Rs v:s5Tg n:s54Lb
+employee-appreciation i:s40Sb e:c25+c11Tt v:s41Lr n:c29Rt
+enchanted-christmas i:c33+c35Sh e:c30Tg v:c26L- n:c34Rh
+engagement i:c54Tf e:s62Rp 
+environment-day i:s147Sr e:c126Rr v:s3Lr n:c134Tm
+exhibition i:s4T- e:s5L- v:s9T- n:s8R-
+family-get-together i:s43Hb e:c3Tt v:c2Lt n:c7Rh
+family-reunion i:c12Tt e:s112Rh v:s114+s116+s115T- n:c18Ls
+fancy-dress i:c41Sh e:c47+c48+c46Ts v:c42Rb n:c49Lk
+farewell-party i:s82Sr e:s12Tm v:s9L- n:c14Rs
+fathers-day i:s55He e:c92Td v:c93Rt n:c95Lh
+film-screening i:c63Hp e:s54+s53Tt v:c69L-
+first-birthday i:c40Sb e:c39Rd v:c38Ld n:c23Tf
+first-haircut i:s25Sw e:c8Rw v:s17T- n:s22+s23+s44Th
+first-rice i:s163Sb e:c19Tl v:c10Rb n:c9Lr
+freshers-party i:c13Tw e:c18Rt v:c11Ls n:c12+c14+c9Th
+friends-reunion i:c23Sd v:c22Lr
+friendship-day i:c7+c5+c6Hh e:c9Rt v:c11+c10Ts n:c8Lp
+fruit-vegetable-day i:c44Sb e:c46Rh v:c28Ls n:c45Tr
+game-night i:c26+c25Sh e:s80+c23+c24Th v:c3Lt n:s78Rt
+ganesh-chaturthi n:s108Tb
+ganpati-darshan i:c304T- e:c265Lg v:c222T- n:s828R-
+ganpati-sthapana i:s173Sb v:c166Rr
+ganpati-visarjan i:s162Sb e:s144Tm v:c148T- n:s163Rb
+garba i:s61+s62+s63Ts e:s10Rp n:s64Ls
+garden-party i:s34S- e:c48Rk v:c20+c25Ts n:s86Lr
+gathbandhan-wedding i:c5Hb
+gender-reveal i:c14+c15Tf e:c28Rt v:s45Lh n:s47Tw
+get-together i:s77Sb e:s81Rb v:s7T- n:c131Lt
+golden-jubilee i:s12T- e:s19Rt v:s11T- n:s17Lp
+graduation-ceremony i:c21Tf e:c15+c13+c17T- v:s8Lr n:c19Rf
+graduation-party i:c42Hf e:c44Rh v:c41Ts n:s48+c45Lr
+grandparents-day i:c22Sb e:s35Td v:c21T- n:s45Rt
+green-threshold-housewarming i:c11T- e:c8Rr v:c23Lb
+gurpurab v:s10T-
+halloween i:c11Sh e:c10Rf v:s110Lr n:s121Tb
+hanuman-chalisa i:c97Sb e:s98L- v:s89Ts n:s88Rr
+hanuman-jayanti i:s36Sb e:c32Rs v:s8T- n:s37Lb
+hartalika-teej i:s29S- e:s30Rb v:s26Lr
+hatheli-wedding i:c42Sb e:c34+c35Tt v:c33Tp n:c41Rs
+havan-puja i:c111S- e:c108Lb n:c109Rt
+holi i:c8+c9Sb e:c5Te v:c12Rr n:c10Lb
+holika-dahan i:c5Tl e:s67Rr n:s66Tb
+home-blessing i:c17Hs e:c24Rr v:s24Lr
+inaam-birthday i:c50T- e:c52Lw n:c51Rh
+inauguration-ceremony i:s50Hs v:s58Tg
+independence-day i:c200Sr e:c51Tf v:c203Rf n:c199Lb
+interfaith-wedding i:s89Hp e:c164Rs n:c163Ls
+international-womens-day i:c2Hr e:c14Lb v:c13+c15Tb n:c11Rb
+investor-meet i:c108Tt v:s124T-
+jagran i:s32S- e:c75Td n:c77Rt v:s34Lt
+jain-wedding i:s38Sd
+janmashtami i:s155Sr e:s148Rt v:s144T-
+jhoola-baby i:c66Hp e:c166Ts v:c168Lr
+kangan-baby i:c92Sh e:c91Rb
+kantha-baby i:c35Sd e:c31+c33Tm v:c36Rm n:c38Lr
+karwa-chauth i:s143Sb e:c73Tp v:c3Rg n:s144+s145Tr
+khidki-housewarming i:s93Hs e:c80T- v:s102Rr
+khilona-baby i:c20Sd e:c13+c21+c14Tt v:c15Td n:c19Lh
+kindergarten-graduation i:c326+c327+c328Sh e:c329Rf v:s245+s246Tt
+lakshmi-puja i:c46S- e:s55Tb v:s71Rr n:c47Tb
+little-chef-day i:c25Sb e:c31Rw v:s3+s5+c6Th n:s15Ls
+live-music i:c28Tt e:s38Rt v:c4L- n:c9Lr
+lohri i:c46Tl e:s150+s151+s149Th v:s171Rb n:s173+s169Tb
+mahashivratri i:s42T- e:s47Rs n:c19Tr
+mahavir-jayanti e:c14Ts v:c9T- n:s69Rs
+makar-sankranti i:s73Sr e:s79Rb v:s9T- n:s25Lm
+make-a-wish-birthday i:c50+c49Sh e:c38Tb v:c28+c30Tf n:c37Rb
+mandap-wedding i:c47T- e:c107Tb v:c4Rr
+manor-christmas e:c17Rr v:c11T- n:c7Lr
+mata-ki-chowki i:s23S- e:c180Rt v:s29T- n:c181Lb
+media-launch i:c18Hw e:c16Rt v:c9T- n:c17Lr
+memorial-gathering i:c62Tb n:c57Tb
+midnight-gala-nye i:c25Sb v:c8T-
+midnight-gold-nye i:c40+c40Sr e:c32Tt v:c31Lg n:c36Re
+midnight-lanterns-birthday e:s168Tm v:s5Tg
+milad-un-nabi i:s561Hr e:s562Tb v:c4T-
+moon-cradle-baby i:c16Ts n:c18Tm
+mothers-day i:s16Sr e:s29Rb v:c13Tt n:c7Lf
+movie-night i:s66Sh e:s65Rd v:s37Ts n:s74Lb
+mundan i:s90Sr v:c26+s21+c16T- n:s78Tb
+music-concert i:c47Tt n:s27Rt
+music-festival i:s58Hs e:c31Tp v:s53+s56+s55T- 
+music-recital i:s105Tt e:c21+c20Td v:c13Rf n:s58Lr
+nanhe-kadam-baby i:s38Sb e:c32+c32Th v:c34Lr n:s39Rp
+navratri i:s90S- e:s95Rb v:c19+c13Tp n:c81Lr
+networking-event i:s21Hs e:c14+c15+c17Ts v:s24Rb n:s26Lh
+new-years-day i:s23Sb e:s25Rw v:c9Lr n:s24Tr
+nikah i:s18Sb e:s20Lr v:c13T- n:s17Rr
+office-celebration i:c20Sh e:c17Td v:s19Lr n:s26Rb
+office-farewell i:c8Tt e:c7Rt v:c5Lp n:c6+c4Tt
+office-inauguration i:s98Hs e:s93+s93T- v:c53Lr n:c28Rr
+office-relocation i:c6Td e:c8Rh v:c7Lt
+office-retirement i:s33Sr e:c28Rt v:s29T- n:c25Lr
+onam i:s52Sb
+parent-orientation i:c18T- e:s86Td v:c17Rr n:c16Lt
+parent-teacher-meeting i:s11Hb e:c4+c5Tt v:s32T- n:c6Rf
+parents-day i:c81Hp e:c74Rw v:c80Lw n:c72+c70Tw
+paryushan i:c30T- e:s190Lt v:s184T- n:s189Rs
+patang-birthday i:c12Tf e:c123Rt v:c6+s123Tf n:s121Lh
+pehli-chaabi-housewarming i:c130Ts e:c12Rp
+pet-birthday i:s29Sb e:s31Lr v:s30Rr n:s28Tb
+photography-exhibition i:c4Ts e:s56Rt v:c6T- n:c5Ls
+picnic-gathering i:c22Sb e:c28Rs v:c27Ts n:s227Lf
+pongal i:s132Sh e:s135Tb v:s83T- n:c90Rb
+pool-party i:c10Sh e:c7Tm v:c6Rm n:c11Lt
+press-conference i:c30Tw n:s88Rs
+private-party i:c5Sr e:s118Rr v:s121T- n:s117Lr
+prize-distribution i:c21Sh e:c24Rs v:c20Lb n:c23Tt
+product-launch i:c9Tf e:c8Tb
+property-launch i:c14Tb v:s22Rt
+purna-kalash-puja i:s4S- e:c69Lb v:c35T- n:c68Rb
+pushpanjali-puja i:c4S- e:c152Rs
+pyjama-party i:c24Tb e:c21+c19Tt v:s5T- n:s27Rh
+raksha-bandhan i:s62Sh e:c18Tb v:s63Lb n:c17Rp
+ram-katha i:s44S- e:s40Tt v:c6Rr
+ram-navami i:c32S- e:c24Ts v:s43+s47T- n:c31Rb
+rang-panchami i:c308Sb e:c309Rt v:c304+c303Te n:c310Tb
+reading-day i:s357Hb e:c396Te v:s123Tr n:s352Rt
+reception i:s168Sr e:s136Ts v:s134T- n:c6Rr
+recruitment-drive i:s49T- e:c12+c11Tb v:c4T- n:c7Rr
+renovated-home-celebration i:c14S- e:c17Rw v:s7T- n:c15+c16Lh
+republic-day v:c7T-
+restaurant-opening i:c86Sh e:s14Tg v:s24Lr n:c80Rh
+retirement-party i:s50Sb e:c37T- v:s39Rm n:s44Lr
+ring-ceremony i:c2Tt e:c3Rp v:s37T-
+roka i:c34Hp e:c7Rp
+rooftop-party i:c70Sr e:s94Tb v:s93T- n:s76R-
+saamaan-housewarming i:c51Sh e:c47+c45Th v:c16L- n:c48Rr
+sagai i:s20Sb e:c4Rs v:c5Tp
+sangeet i:s48Td
+saraswati-puja i:s1059Tm e:c1090Rt v:s1070Ts n:s1063Lr
+save-the-date i:c75Sb e:c77Rt v:c40T- n:c79Lp
+school-annual-day i:c10Hp e:c13Tm v:c20+c21Tr
+school-farewell i:s30Sb e:c11Tb v:c12T- n:s31Rh
+school-foundation-day i:s6Sr e:s7Rd v:s5T- n:c10Lr
+school-open-house i:c19+c17+c16Sr e:c15T- v:s7Rr n:c18Lt
+school-picnic i:c95Ht e:c93Rb v:c96Lh n:c100+c103Tr
+school-reunion i:s16Sh e:s8Rs v:s5T- n:c17Lt
+science-exhibition i:s14Tg e:c19Rw v:c18Tb n:s29Lp
+seminar i:s20S- e:s19Rr v:s18T- n:s17Lb
+shop-opening i:c81Sb e:s55+s53+s54Tb v:s22T- n:c73Rt
+showroom-launch i:s10Hp e:s42T- v:c10Tb
+side-a-birthday i:c14Ht e:c24Rf v:c15Lt n:c16Tp
+silver-jubilee i:s46T- e:c13Tt n:c17Rp
+society-annual-function i:c48T- e:c51Ld v:c11+c7T- n:c50Rr
+soiree-christmas i:s3Tb e:c61+c74Ts
+spiritual-retreat i:s239Sb e:s241Rb v:s145T- n:s240Lr
+sports-day i:c35Hs e:s92Rt v:s82+s84+s86Tp n:c36Ls
+storytelling-day i:s38Sw e:c21Tb v:s4Lr n:s34Rt
+studio-opening i:c41Sr e:c37+c29+c34Tb v:s19T- n:s46Rb
+summer-camp i:s67Sh e:c51Rb v:c48T- n:c45Tm
+sundarkand-path i:c15Hs e:c19Rr v:c2Tb n:s35Ls
+surprise-birthday i:s31+s32Sh e:s33Tb v:s24T- n:c33Rh
+surprise-party i:c50Hw e:c45+c44+c43Tt v:c102+c100+c103Tf n:c101Rf
+talent-show i:s46Sw e:s43Te v:c26Rd n:s45Lt
+tasveer-birthday i:c24Tt e:c25Tb v:c20Rs n:c22+c21Lt
+teachers-day i:s114Sb e:s115Rh v:c97Lt n:c107Tt
+team-building i:c4Tm v:s2T-
+teddy-bear-party i:c26Sw e:c27Rb v:c25+c24Tr n:c28Lb
+teej i:s83T- e:c5Ts v:s82Rb n:c6Lb
+teen-birthday i:s28Sr e:s6+s7Ts v:s4Rh n:s11Tt
+thank-you-gathering i:c11He e:c10Tt v:c18Rr n:c19Ls
+thapa-haldi-wedding i:c100Sb e:c28Rw v:c96Ts n:c108+c110Tb
+theatre-performance i:c34Ts e:c25+c26Tt v:c7T- n:c6Rr
+theme-party i:c6+c11+c9Hp e:c5T- n:c7Rp
+trade-show i:c6+c9+c8Sh e:c2Tb v:c5T- 
+tulsi-puja i:c56T- e:c77Rb v:c12L- n:c57Tr
+ugadi i:s214Hb e:c107+c108Tb v:c105Rs
+uttarayan i:s86Tt e:s84Rt v:c23+s30T- n:s85Lb
+valaikappu i:s164+s163Sb e:c60+c59+c61Ts v:s162Rr n:c67Lp
+valentines-day-celebration i:c45Hs e:c62Rp n:c44Ls
+vishu i:c12Ts v:c13T-
+vishwakarma-puja i:s130S- e:s59+s58+s57Tp v:s118T- n:c74Rw
+vow-renewal i:c19Hp e:s34Lt n:s22Rt
+walima i:c85Sb e:c87+c86+c90Tb v:s32Lb n:c89Rb
+wedding-anniversary i:s10Tr n:s6Rr
+wedding-cocktail i:c8Sr e:c5Te v:s5T-
+wedding-functions i:c90T- e:c93+c92+c91T- v:s96T- n:c89Tg
+winter-camp i:c48Hs e:c36Tl v:c33T- n:c39+c38+c37Th
+workshop i:s32Sb e:s33Rb v:c17Lt n:c8Tt

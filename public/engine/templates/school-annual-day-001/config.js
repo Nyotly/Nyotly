@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Lilita One', 'Nunito:wght@400;600;700;800'],
   palette: { sky: '#E6F5FD', cobalt: '#1E4FA8', tomato: '#C92A24', sun: '#FFC52E', ink: '#14264D' },
   look: { foot: 'scene', cover: 'card', cards: 'ticket', count: 'strip', info: 'notes' },
+  parts: { invite: 'seal', events: 'top', venue: 'top' },
   live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: 1 }, kicker: 'The show is about to begin', sayKick: 'Please take your seats for', prompt: 'Pull the rope down', label: 'Invitation: School Annual Day',
     steps: [[80, 'set'], [850, 'kids'], [1450, 'lights']], nameAt: 1700, bits: { n: 24, cls: 'sad-conf' } },

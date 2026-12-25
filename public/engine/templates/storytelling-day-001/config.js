@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Chelsea Market', 'Andika:wght@400;700'],
   palette: { night: '#26327C', torch: '#FFD98A', coral: '#E8574A', lagoon: '#2E9C95', violet: '#7A5BC4' },
   look: { foot: 'scene', cover: 'card', cards: 'panel', count: 'round', info: 'list' },
+  parts: { invite: 'stand', events: 'top', venue: 'left', info: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'Shh. Someone is in the tent', sayKick: 'Come and listen at', prompt: 'Switch on the torch', label: 'Invitation: Storytelling Day',
     steps: [[60, 'lit'], [420, 'walk']], nameAt: 2100, leaveAt: 5600, bits: { n: 16, cls: 'stSpark' } },

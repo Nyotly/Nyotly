@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Cinzel:wght@500;600;700', 'Source Sans 3:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { navy: '#0C1D45', mist: '#A98FA6', sandstone: '#F4E3BF', saffron: '#FF7A2A', green: '#1F8F55' },
   look: { foot: 'wide', cover: 'full', cards: 'panel', count: 'strip', info: 'grid' }, coverWide: 'wide.svg',
+  parts: { venue: 'top' },
   live: 'wide', acts: { leave: [200, 480, 3], rsvp: { cam: [200, 650, 270], ar: 1.1 } },
   opening: { act: 'tap', kickerHi: 'गणतंत्र दिवस', kicker: '26 January 2027', sayKick: 'Republic Day at', prompt: 'Touch to start the fly-past', label: 'Invitation: Republic Day function',
     steps: [[40, 'fly'], [60, 'march']], nameAt: 1900, leaveAt: 5600 },

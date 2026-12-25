@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Chango', 'Albert Sans:wght@400;600;700', 'Noto Serif Bengali:wght@500'],
   palette: { butter: '#FFE7B0', coral: '#F2684A', tangerine: '#FF8A3D', aubergine: '#4F1740', sky: '#3FA7C9' },
   look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'tiles', info: 'grid', head: 'badge' },
+  parts: { invite: 'stand', events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 560, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 260, dir: 1 }, kicker: 'It was time', sayKick: 'Come and see the new', prompt: 'Pull the old wallpaper down', label: 'Invitation to celebrate a renovated home',
     steps: [[150, 'clear'], [700, 'lit']], nameAt: 1300, leaveAt: 4800 },

@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Caprasimo', 'Public Sans:wght@400;500;600;700'],
   palette: { sky: '#CBDFF4', blue: '#24509E', red: '#D5332B', navy: '#14264F', sun: '#FFC94D' },
   look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'strip', info: 'grid' },
+  parts: { invite: 'stand', events: 'top', venue: 'left', info: 'right' },
   live: true, acts: { leave: [200, 520, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'One bag, three tags', sayKick: 'Come and wave off', prompt: 'Turn over the three tags', label: 'Invitation: farewell party', eachWait: 900,
     steps: [[50, 'fly'], [500, 'pole']], nameAt: 2300, leaveAt: 5800 },
