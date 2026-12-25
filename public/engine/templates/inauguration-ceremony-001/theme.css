@@ -27,3 +27,5 @@ body[data-theme="inauguration-ceremony-001"] .env.sc{--sc-bg:#D3CAC2;--sc-ink:#4
 [data-theme="inauguration-ceremony-001"] .inv{--foot:url(/engine/templates/inauguration-ceremony-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/inauguration-ceremony-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="inauguration-ceremony-001"] .inv{--sky:.28}
 @media (max-width:899px){body[data-theme="inauguration-ceremony-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="inauguration-ceremony-001"] .inv{--sky:0.47}

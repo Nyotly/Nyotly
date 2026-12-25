@@ -35,3 +35,5 @@ body[data-theme="colour-day-001"] .env.sc{--sc-bg:#E4E9F5;--sc-ink:#1D1B4C;--sc-
 [data-theme="colour-day-001"] .inv{--foot:url(/engine/templates/colour-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/colour-day-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="colour-day-001"] .inv{--sky:.4}
 @media (max-width:899px){body[data-theme="colour-day-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="colour-day-001"] .inv{--sky:0.38}

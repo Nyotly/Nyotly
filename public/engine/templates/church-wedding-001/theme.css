@@ -33,3 +33,5 @@ body[data-theme="church-wedding-001"] .env.sc{--sc-bg:#6F6770;--sc-ink:#2B2238;-
 .sc.s-beams .chMote i{animation:chMote calc(3s + var(--r)*2s) calc(var(--q)*1.2s) ease-out both}@keyframes chMote{0%{opacity:0;transform:none}35%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--r) - .5)*12cqw),-16cqh)}}
 [data-theme="church-wedding-001"] .inv{--foot:url(/engine/templates/church-wedding-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/church-wedding-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="church-wedding-001"] .inv{--rim-t:.2;--rim-b:.19}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="church-wedding-001"] .inv{--rim-t:0.17;--rim-b:0.36}
