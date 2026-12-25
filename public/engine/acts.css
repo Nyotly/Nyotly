@@ -1,0 +1,14 @@
+/* Acts: shots of the design's own opening picture inside the page (acts.js). The picture is drawn on 400 × 820. */
+.act{position:relative;overflow:hidden;container-type:inline-size;width:100vw;max-width:none;margin:0 calc(50% - 50vw);aspect-ratio:var(--ar,1.05);background:var(--act-bg,transparent);-webkit-mask-image:linear-gradient(transparent,#000 var(--act-in,14%),#000 calc(100% - var(--act-out,14%)),transparent);mask-image:linear-gradient(transparent,#000 var(--act-in,14%),#000 calc(100% - var(--act-out,14%)),transparent)}
+.act>.sc{--s:calc(400/var(--w));position:absolute;left:0;top:0;width:100cqw;height:205cqw;transform-origin:0 0;transform:translate(calc(50cqw - var(--x)*var(--s)*.25cqw),calc(50cqw/var(--ar,1.05) - var(--y)*var(--s)*.25cqw)) scale(var(--s));transition:transform 5.5s cubic-bezier(.3,0,.15,1)}
+.act .sc-stage{position:absolute;inset:0;container-type:size;overflow:hidden}
+.act.is-away *{animation-play-state:paused!important}
+.act-now *{transition:none!important}
+.act-now{transition:none!important}
+.sec.has-act{padding-top:0}
+.sec-rsvp .act-rsvp{margin-bottom:-6px}
+.act+.sec{margin-top:0}
+@media (min-width:621px){.act{width:min(100vw,760px);margin-inline:auto;aspect-ratio:var(--ar-wide,var(--ar,1.05));border-radius:0}.sec .act{margin-inline:calc(50% - min(50vw,380px))}
+  .act{-webkit-mask-image:radial-gradient(70% 72% at 50% 50%,#000 58%,transparent);mask-image:radial-gradient(70% 72% at 50% 50%,#000 58%,transparent)}}
+@media (prefers-reduced-motion:reduce){.act *{animation:none!important;transition:none!important}}
+@media print{.act{display:none}}

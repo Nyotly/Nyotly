@@ -28,3 +28,5 @@ body[data-theme="international-womens-day-001"] .env.sc{--sc-bg:#D8C5F3;--sc-ink
 [data-theme="international-womens-day-001"] .nm-xxl{--nm:.5em}
 [data-theme="international-womens-day-001"] .inv{--foot:url(/engine/templates/international-womens-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/international-womens-day-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="international-womens-day-001"] .inv{--rim-t:.15;--rim-b:.27}
+
+@media (max-width:379px){[data-theme="international-womens-day-001"] .inv{--rim-t:.185}[data-theme="international-womens-day-001"] .inv .cover-names{font-size:1.9rem}}

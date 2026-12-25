@@ -44,6 +44,8 @@ export async function mountScene({ config, music, names, content }) {
   const overlay = h('div', { class: 'env sc', 'data-act': act, role: 'dialog', 'aria-modal': 'true', 'aria-label': o.label || 'Invitation' },
     o.kicker || o.kickerHi ? h('div', { class: 'sc-plaque' }, o.kickerHi ? h('span', { class: 'sc-hi', lang: o.kickerLang || 'hi', text: o.kickerHi }) : null, o.kicker ? h('b', { class: 'sc-kick', text: o.kicker }) : null) : null,
     stage, h('p', { class: 'sc-prompt' }, h('i', { 'aria-hidden': 'true' }), promptEl), h('div', { class: 'sc-ctrls' }, sound, skip));
+  const into = !reduce() && config.acts?.leave;   // the picture moves into one of its own points and the page arrives behind it (acts.js)
+  if (into) { overlay.classList.add('s-into'); ['--ix', '--iy', '--ik'].forEach((k, i) => stage.style.setProperty(k, i < 2 ? `${into[i] / (i ? 8.2 : 4)}%` : into[2])); }
   sound.addEventListener('click', e => { e.stopPropagation(); const on = !music.wanted; music.setWanted(on); sound.setAttribute('aria-pressed', String(on)); sound.textContent = snd(on); });
 
   return new Promise(resolve => {
@@ -66,7 +68,7 @@ export async function mountScene({ config, music, names, content }) {
       if (reduce()) { set('go'); (o.steps || []).forEach(s => set(s[1])); set('still'); set('name'); later(2600, () => finish(false)); return; }
       set('go'); (o.steps || []).forEach(([ms, c]) => later(ms, () => set(c)));
       const n = o.nameAt ?? 1500, l = o.leaveAt ?? n + 3000;
-      later(n, () => set('name')); later(l, () => set('leave')); later(l + 650, () => finish(false));
+      later(n, () => set('name')); later(l, () => { set('leave'); document.dispatchEvent(new CustomEvent('nyotly:leaving')); if (into) document.documentElement.classList.add('inv-arrive'); }); later(l + (into ? 1000 : 650), () => finish(false));
     };
     /* the act */
     const parts = [...pic.querySelectorAll('[data-tap]')]; let raf = 0, p = 0, down = null, moved = false;

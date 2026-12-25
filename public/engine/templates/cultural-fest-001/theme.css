@@ -38,3 +38,5 @@ body[data-theme="cultural-fest-001"] .sc-kick{max-width:16em}
 @keyframes cfBeat{0%,100%{transform:none}25%{transform:scale(1.045)}}
 [data-theme="cultural-fest-001"] .inv{--foot:url(/engine/templates/cultural-fest-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/cultural-fest-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="cultural-fest-001"] .inv{--rim-t:.3;--rim-b:.16}
+
+@media (max-width:379px){[data-theme="cultural-fest-001"] .inv{--rim-t:.345}body[data-theme="cultural-fest-001"] .inv .cover-names{font-size:2.1rem}}

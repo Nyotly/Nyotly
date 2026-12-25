@@ -150,6 +150,7 @@ async function main() {
   if (opening) await opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '', content, motion: () => motionMod });
   openingDone = true;
   if (namesHeld) motionMod.namesArrival(view.el);
+  if (config.acts) import('./acts.js').then(m => m.mountActs(view.el, config)).catch(() => {});
   document.dispatchEvent(new CustomEvent('nyotly:opened'));
   if (!still) mountMusicControls(music);
   // when shown inside the NYOTLY homepage demo, the page can pause the music when the visitor scrolls away

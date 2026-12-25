@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Shrikhand', 'Hind Vadodara:wght@400;500;600;700'],
   palette: { night: '#170A38', pink: '#FF3D9A', lime: '#C6F432', cyan: '#2FD9E8', sun: '#FFC22E' },
   look: { foot: 'scene', cover: 'full', cards: 'ticket', count: 'strip', info: 'chips', head: 'badge' },
+  live: true, acts: { leave: [200, 372, 2.6], rsvp: { cam: [200, 500, 400], ar: .95 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 150, dir: 1 }, kickerHi: 'દાંડિયા રાસ', kickerLang: 'gu', kicker: 'Dandiya Night', sayKick: 'Come and play dandiya with', prompt: 'Slide to strike the sticks', label: 'Invitation: Dandiya Night',
     steps: [[60, 'hit'], [380, 'lit'], [600, 'dance']], nameAt: 1500, leaveAt: 5000, bits: { n: 28, cls: 'dnBits' } },
   music: { mood: 'festive' },
