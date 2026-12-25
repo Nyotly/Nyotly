@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Baloo 2:wght@500;600;700', 'Mukta:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { ivory: '#FFF7E8', crimson: '#A3163A', marigold: '#F29A1C', leaf: '#2F7034', ink: '#3A0E1C' },
   look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'round', info: 'chips' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'each', kickerHi: '॥ गणपती बाप्पा मोरया ॥', kicker: 'Bappa is coming home', sayKick: 'Ganeshotsav at home with', prompt: 'Make the three offerings', label: 'Invitation: Ganesh Chaturthi at home',
     steps: [[200, 'lamps'], [700, 'lit']], nameAt: 1500, bits: { n: 22, cls: 'petals' } },
   music: { mood: 'devotional' },

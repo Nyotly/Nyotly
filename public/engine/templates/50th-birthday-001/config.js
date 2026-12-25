@@ -10,6 +10,7 @@ export const config = design({
   fonts: ['Staatliches', 'Barlow:wght@400;500;600;700'],
   palette: { pitch: '#0B3A2C', grass: '#2E9152', amber: '#F6C445', cream: '#F2F0E4', ball: '#C93A2B' },
   look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'tiles', info: 'grid' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'One run to go', sayKick: 'Raise your bats for', prompt: 'Flip both numbers', label: 'Invitation: a 50th birthday party',
     steps: [[200, 'lights'], [500, 'crowd'], [800, 'fire']], nameAt: 1700, bits: { n: 24, cls: 'sbbits' } },
   music: { mood: 'cheerful' },

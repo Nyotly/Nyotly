@@ -1,0 +1,317 @@
+# christian-wedding | leave 200,440,2.4 | rsvp 200,440,400,1
+@ c
+0-2
+3{0-18}
+3{19-19} ~bob d=5 a=3
+3{20-20} ~turn d=7 a=1.6 o=40%/100%
+3{21-21} ~turn d=8 a=1.6 o=50%/100%
+3{22-23}
+4-26
+27 ~sway d=7 a=1.4 o=0/0
+28 ~sway d=7.600 a=1.4 o=0/0
+29 ~sway d=7.200 a=-1.4 o=100%/0
+30 ~sway d=8 a=-1.4 o=100%/0
+<path d="M96 100c9-7 20-1 17 10-7 7-18 1-17-10z" fill="#fff" stroke="#D9C9B8" stroke-width=".6"/> ~fall d=9 y=280 x=30
+<path d="M300 90c9-7 20-1 17 10-7 7-18 1-17-10z" fill="#fff" stroke="#D9C9B8" stroke-width=".6"/> ~fall d=11 y=300 x=-30
+# christmas-service | leave 200,440,2.4 | rsvp 200,460,400,1
+@ c
+0,1
+2{0-3}
+2{4-4} ~glow d=5 a=.22
+2{5-7}
+3-63
+64{0-4}
+64{5-5} ~flame d=1.7 o=50%/62%
+65{0-4}
+65{5-5} ~flame d=1.9 o=50%/62%
+66{0-4}
+66{5-5} ~flame d=1.6 o=50%/62%
+67{0-4}
+67{5-5} ~flame d=2 o=50%/62%
+68{0-4}
+68{5-5} ~flame d=1.8 o=50%/62%
+69-97
+# cocktail-party | leave 200,480,2.4 | rsvp 200,480,400,1
+@ c
+0-8
+9 ~rock d=4 a=5
+10
+11{0-2}
+11{3-3} ~bob d=4 a=4
+11{4-4} ~bob d=4.600 a=5
+11{5-5} ~bob d=5 a=3
+<g fill="#fff" opacity=".7"><circle cx="164" cy="350" r="3"/><circle cx="196" cy="368" r="2.400"/><circle cx="226" cy="356" r="3.400"/></g> ~rise d=3.600 y=-150 x=5
+11{6-9}
+12 ~turn d=6 a=5
+13-15
+16 ~rock d=3.400 a=5
+17
+# durga-puja | leave 200,440,2.4 | rsvp 200,440,400,1
+@ c
+0
+1 ~drift d=18 a=10
+2 ~drift d=22 a=-10
+3 ~float d=7 a=16
+4
+5
+6,8,10 ~turn d=5 a=2 o=50%/100%
+7,9 ~turn d=5.600 a=2.400 o=50%/100%
+11-25
+26,28,30 ~turn d=5.200 a=-2 o=50%/100%
+27,29 ~turn d=5.800 a=-2.400 o=50%/100%
+31-49
+# family-get-together | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0-6
+7 ~rock d=2.800 a=8
+8 ~rock d=3.200 a=8
+9 ~turn d=8 a=4
+10,11 ~turn d=9 a=4
+<path d="M190 270c-10-13 10-22 0-38M214 266c-10-13 10-22 0-38" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/> ~rise d=4.600 y=-50 x=6
+<path d="M196 170c-9-12 9-20 0-34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/> ~rise d=5.200 y=-44 x=-6
+<path d="M336 380c-9-12 9-20 0-34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/> ~rise d=5.600 y=-44 x=6
+# fathers-day | leave 200,440,2.4 | rsvp 200,440,400,1
+@ c
+0-15
+16-23 ~sway d=5 a=2
+24-87
+88-91
+92 ~drum d=.7 a=.9
+93-95
+# game-night | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0-3
+4 ~turn d=5 a=-1.8 o=80%/100%
+5 ~turn d=5 a=-.8 o=60%/100% w=0
+6 ~turn d=5 a=.8 o=40%/100%
+7 ~turn d=5 a=1.8 o=20%/100%
+8-22
+23 ~hop d=2.600 a=8
+24 ~hop d=3 a=8
+25 ~rock d=3 a=3
+26 ~rock d=3.400 a=-3
+27
+# ganpati-visarjan | leave 200,440,2.4 | rsvp 200,460,400,1
+@ c
+0-65
+66-103 ~shimmer d=5
+104-141 ~shimmer d=6
+142 ~drift d=16 a=8
+143,144 ~drift d=20 a=-7
+145 ~breathe d=6 a=.08
+146 ~breathe d=7 a=.08
+147 ~breathe d=6.600 a=.08
+148 ~bob d=5 a=5
+149-162
+163,166 ~bob d=4 a=4
+164,167 ~bob d=4.600 a=4
+165,168 ~bob d=5.200 a=4
+169-171
+# golden-jubilee | leave 200,440,2.4 | rsvp 200,440,400,1
+@ c
+0-2
+3 ~turn d=8 a=1.200
+4 ~turn d=9 a=-.8
+5 ~glow d=4 a=.25
+6-56
+<path d="M50 372l5 22 22 5-22 5-5 22-5-22-22-5 22-5z" fill="#fff"/> ~twinkle d=3
+<g fill="#E4418F"><path d="M120 150c7-5 15 0 13 8-6 6-14 1-13-8z"/><path d="M300 170c7-5 15 0 13 8-6 6-14 1-13-8z"/></g> ~fall d=9 y=220 x=20
+# gudi-padwa | leave 200,440,2.4 | rsvp 200,460,400,1
+@ c
+0-2
+3 ~drift d=18 a=10
+4 ~drift d=22 a=-10
+5 ~drift d=20 a=8
+6
+7 ~turn d=6 a=1.200 o=50%/100%
+8
+<g fill="#FBB032"><path d="M110 60c8-6 17-1 15 9-6 6-15 2-15-9z"/><path d="M270 90c7-5 15 0 13 8-6 6-14 1-13-8z"/></g> ~fall d=9 y=300 x=22
+<g fill="#F7D9EC"><path d="M160 80c7-5 15 0 13 8-6 6-14 1-13-8z"/><path d="M320 60c7-5 15 0 13 8-6 6-14 1-13-8z"/></g> ~fall d=11 y=310 x=-22
+# theme-party | leave 200,480,2.4 | rsvp 200,480,400,1
+@ c
+0
+1 ~turn d=14 a=4
+2-4
+5 ~turn d=1.800 a=1.800 o=50%/100%
+6 ~spin d=16
+7 ~spin d=18 a=-360
+8 ~spin d=14
+9 ~spin d=15 a=-360
+10 ~spin d=20
+11 ~spin d=22 a=-360
+12,13
+# vishwakarma-puja | leave 200,440,2.4 | rsvp 200,440,400,1
+@ c
+0
+1 ~drift d=18 a=10
+2 ~drift d=22 a=-10
+3,4 ~turn d=6 a=1.600 o=100%/100%
+5,6 ~turn d=6.600 a=1.600 o=70%/100%
+7,8 ~turn d=6.200 a=-1.600 o=0/100%
+9,10 ~turn d=5.600 a=1.600 o=100%/100%
+11,12 ~turn d=7 a=1.400 o=100%/100%
+13-25
+26 ~spin d=44
+27 ~spin d=38 a=-360
+28 ~spin d=30
+29-79
+# wedding-functions | leave 200,540,2.4 | rsvp 200,470,400,1
+@ c
+0
+1 ~twinkle d=5
+2-7
+8,10,12 ~shimmer d=4
+9,11 ~shimmer d=5
+13-91
+92 ~glow d=2.400 a=.16
+93-104
+105 ~bob d=5 a=3
+106 ~bob d=4 a=3
+107 ~bob d=4.600 a=3
+108,109 ~bob d=5.200 a=3
+# anand-karaj | leave 200,440,2.4 | rsvp 200,480,400,1
+@ c
+0,1
+2 ~drift d=18 a=10
+3,4 ~drift d=22 a=-10
+5-26
+27{0-2}
+27{3-4} ~turn d=3.200 a=4 o=0/45%
+28-31
+50,78,115
+32-49 ~breathe d=4 a=.05 w=0
+51-77 ~breathe d=4 a=.04 w=-3.500
+79-114 ~breathe d=4 a=.03 w=-3
+116-160 ~breathe d=4 a=.02 w=-2.500
+# art-exhibition | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0,1
+2 ~rock d=5 a=2
+3 ~rock d=4.400 a=3
+4 ~rock d=6 a=1.600
+<g stroke="#F6B23C" stroke-width="7" stroke-linecap="round"><path d="M172 330h22M206 352h18M150 372h24"/></g> ~glow d=3 a=.9
+<g stroke="#E8472E" stroke-width="7" stroke-linecap="round"><path d="M182 350h20M160 392h20M196 384h16"/></g> ~glow d=3.800 a=.9
+# bhajan-sandhya | leave 200,480,2.4 | rsvp 200,500,400,1
+@ c
+0
+1 ~twinkle d=5
+2-30
+31 ~glow d=6 a=.2
+32-94
+95 ~glow d=2 a=.25
+96 ~glow d=2.400 a=.25
+97-100
+101,102 ~sway d=5.600 a=2.600
+103,104 ~sway d=6.200 a=2.600
+105-157
+<g fill="#FFD27A"><ellipse cx="206" cy="236" rx="7" ry="5" transform="rotate(-20 206 236)"/><path d="M211 234V204l14 6v6l-11-5v23z"/></g> ~rise d=4.400 y=-110 x=-24
+<g fill="#F7F0FF"><ellipse cx="256" cy="244" rx="6" ry="4.400" transform="rotate(-20 256 244)"/><path d="M260 242V216h2.600v26z"/></g> ~rise d=5.400 y=-120 x=26
+# janmashtami | leave 200,440,2.4 | rsvp 200,440,400,1
+@ c
+0-3
+4 ~sway d=5 a=2.400
+5
+# saraswati-puja | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0-1040
+1041-1052 ~bob d=6 a=4
+1053-1063 ~bob d=6 a=4 w=-1.500
+1064-1074 ~bob d=6 a=4 w=-3
+1075-1086 ~bob d=6 a=4 w=-4.500
+1087-1095
+1096 ~sway d=7 a=1.600 o=0/0
+1097 ~sway d=7.600 a=-1.600 o=100%/0
+<path d="M70 70c12-9 26-4 30 7-10 9-25 7-30-7z" fill="#E8622A"/> ~fall d=9 y=250 x=30
+<path d="M310 80c12-9 26-4 30 7-10 9-25 7-30-7z" fill="#F08A3C"/> ~fall d=11 y=260 x=-30
+# hanuman-chalisa | leave 200,440,2.4 | rsvp 200,460,400,1
+@ c
+0-4
+5-44
+45,48,51,54,57,60,63,66,69,72,75,78,81,84 ~glow d=1.900 a=.35
+46,49,52,55,58,61,64,67,70,73,76,79,82 ~glow d=2.300 a=.35
+47,50,53,56,59,62,65,68,71,74,77,80,83 ~glow d=2.700 a=.35
+85-102
+<g fill="#FBB032"><path d="M130 100c8-6 17-1 15 9-6 6-15 2-15-9z"/><path d="M250 120c7-5 15 0 13 8-6 6-14 1-13-8z"/></g> ~fall d=9 y=260 x=18
+# karwa-chauth | leave 200,400,2.4 | rsvp 200,440,400,1
+@ c
+0
+1 ~twinkle d=5
+2 ~glow d=5 a=.35
+3
+4 ~drift d=18 a=12
+5 ~drift d=22 a=-12
+6-56
+57
+58,60,62,64,66,68,70 ~glow d=2.800 a=.4
+59,61,63,65,67,69 ~glow d=3.400 a=.4
+71,72
+73 ~turn d=6 a=2 o=50%/100%
+74{0-9}
+74{10-10} ~flame d=1.700 o=50%/70%
+75-77
+# pet-birthday | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0-2
+3.0-3.9 ~sway d=6 a=.7
+4-15
+16 ~rock d=2.800 a=1.200
+17 ~rock d=3.200 a=-1.200
+18-31
+32{0-15}
+32{16-16} ~flame d=1.700 o=50%/60%
+33 ~hop d=2.400 a=7
+34
+# pool-party | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0
+1 ~glow d=5 a=.5
+2 ~glow d=6 a=.6
+3 ~breathe d=5 a=.03
+4 ~breathe d=5 a=.03 w=-1.200
+5 ~breathe d=5 a=.03 w=-2.400
+6 ~float d=7 a=12
+7 ~spin d=60
+8 ~spin d=70 a=-360
+9 ~float d=9 a=7
+10 ~spin d=20
+11 ~turn d=6 a=5 o=30%/100%
+# roka | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0,1
+2-33 ~spin d=150
+34
+35
+# sangeet | leave 200,460,2.4 | rsvp 200,480,400,1
+@ c
+0-4
+5 ~breathe d=5 a=.02 o=50%/100% w=0
+6 ~breathe d=5 a=.02 o=50%/100% w=-1
+7 ~breathe d=5 a=.02 o=50%/100% w=-2
+8
+9{0-71}
+9{72-73} ~drum d=.900 a=3
+10
+# bachelor-party | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0
+1 ~twinkle d=5
+2-6
+7 ~glow d=3 a=.18
+8,9
+10,12,14,16,18 ~glow d=2.600 a=.45
+11,13,15,17,19 ~glow d=3.200 a=.45
+20-31
+32 ~glow d=4 a=.3
+33{0-0}
+33{1-23} ~drum d=.700 a=1
+33{24-32}
+34-36
+# ram-navami | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0-23
+24-30 ~sway d=5 a=1.400
+31,32
+33{0-9}
+33{10-10} ~flame d=1.700 o=50%/60%
+34-37
+38-61 ~sway d=7 a=.4

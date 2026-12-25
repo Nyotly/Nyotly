@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Laila:wght@500;600;700', 'Mulish:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { mustard: '#FFD21F', white: '#FFFDF2', ink: '#1F3F7A', palash: '#E8481A', leaf: '#4F7F2C' },
   look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'line', info: 'notes' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: '॥ ॐ सरस्वत्यै नमः ॥', kicker: 'Basant Panchami', sayKick: 'Saraswati Puja with', prompt: 'Touch the veena strings', label: 'Invitation: Saraswati Puja on Basant Panchami',
     steps: [[60, 'pluck'], [500, 'flow'], [1000, 'bloom']], nameAt: 2000, leaveAt: 5200 },
   music: { mood: 'devotional' },

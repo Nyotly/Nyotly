@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Stardos Stencil:wght@700', 'IBM Plex Sans:wght@400;500;600;700'],
   palette: { manila: '#F2DDB0', red: '#C2272D', teal: '#0F6466', deep: '#0B4A4C', yolk: '#FFD069' },
   look: { foot: 'scene', cover: 'split', cards: 'tag', count: 'strip', info: 'notes', head: 'left' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 800, kicker: 'For your eyes only', sayKick: 'Top secret: a party for', prompt: 'Turn over the four clues', label: 'Invitation: surprise party',
     steps: [[60, 'tear'], [500, 'party']], nameAt: 1300, leaveAt: 4900, bits: { n: 32, cls: 'spy-bits' } },
   music: { mood: 'cheerful' },

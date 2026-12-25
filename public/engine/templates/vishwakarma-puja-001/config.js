@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Big Shoulders Display:wght@600;700;800', 'Barlow:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { steel: '#1D4C6C', sky: '#8FD0EA', orange: '#F08A14', copper: '#B4501A', paper: '#EDF4F8' },
   look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'strip', info: 'grid', head: 'left' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 200, dir: 1 }, kickerHi: '॥ ॐ विश्वकर्मणे नमः ॥', kicker: 'Today the tools are honoured', sayKick: 'Vishwakarma Puja at', prompt: 'Pull the lever down', label: 'Invitation: Vishwakarma Puja at the workshop',
     steps: [[100, 'run'], [500, 'lamps'], [700, 'petals']], nameAt: 1400, leaveAt: 4800, bits: { n: 24, cls: 'vkp' } },
   music: { mood: 'festive' },
