@@ -1,0 +1,164 @@
+{
+ "hartalika-teej-001": {
+  "art": {
+   "360": [
+    [
+     "Lucknow, Uttar Pradesh",
+     0.03,
+     0.008
+    ]
+   ]
+  },
+  "speed": {
+   "open": 2719,
+   "lcp": 1988,
+   "block": 529,
+   "kb": 377,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26",
+    "laila/v20/LYjBdG_8nE8jDLyFpDNHjV8.woff2 18"
+   ]
+  }
+ },
+ "international-womens-day-001": {
+  "art": {},
+  "speed": {
+   "open": 3493,
+   "lcp": 2156,
+   "block": 823,
+   "kb": 268,
+   "top": [
+    "worksans/v24/QGYsz_wNahGAdqQ43Rh_fKDp.woff2 49",
+    "syne/v24/8vIH7w4qzmVxm2BL9A.woff2 34",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "cultural-fest-001": {
+  "art": {},
+  "speed": {
+   "open": 3375,
+   "lcp": 2180,
+   "block": 318,
+   "kb": 242,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "rozhaone/v17/AlZy_zVFtYP12Zncg2kRcn35.woff2 18",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "hind/v18/5aU19_a8oxmIfLZcERySjQ.woff2 16"
+   ]
+  }
+ },
+ "chhath-puja-001": {
+  "art": {
+   "360": [
+    [
+     "The Sinha Family",
+     0.03,
+     0.014
+    ],
+    [
+     "Patna, Bihar",
+     0.21,
+     0.21
+    ]
+   ],
+   "390": [
+    [
+     "invites you to Chhath at t",
+     0.06,
+     0.021
+    ]
+   ],
+   "430": [
+    [
+     "invites you to Chhath at t",
+     0.02,
+     0.012
+    ]
+   ]
+  },
+  "speed": {
+   "open": 2258,
+   "lcp": 1996,
+   "block": 39,
+   "kb": 315,
+   "top": [
+    "yatraone/v16/C8ch4copsHzj8p7NaF0BxVmAXRA.woff2 70",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "hind/v18/5aU19_a8oxmIfLZcERySjQ.woff2 16"
+   ]
+  }
+ },
+ "royal-mirror-garden-wedding-001": {
+  "art": {
+   "360": [
+    [
+     "Together with their famili",
+     0.04,
+     0.036
+    ]
+   ],
+   "390": [
+    [
+     "Together with their famili",
+     0.25,
+     0.103
+    ]
+   ],
+   "430": [
+    [
+     "Together with their famili",
+     0.23,
+     0.095
+    ]
+   ]
+  },
+  "speed": {
+   "open": 1890,
+   "lcp": 4200,
+   "block": 153,
+   "kb": 896,
+   "top": [
+    "royal-mirror-garden/hero/rmg-015-mandap-v1-800.webp 147",
+    "royal-mirror-garden/hero/rmg-014-arches-cypress-v1-800.webp 118",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "royal-mirror-garden/hero/rmg-013-palace-wall-v1-800.webp 84"
+   ]
+  }
+ },
+ "navratri-001": {
+  "art": {},
+  "speed": {
+   "open": 2192,
+   "lcp": 1952,
+   "block": 36,
+   "kb": 466,
+   "top": [
+    "mukta/v17/iJWHBXyXfDDVXbEeiWmc8WDm7Q.woff2 100",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "arima/v7/neIFzCqmt4Aup9CI_oA.woff2 30",
+    "dist/chunks/chunk-RMPF43B6.js 27"
+   ]
+  }
+ },
+ "sagai-001": {
+  "art": {},
+  "speed": {
+   "open": 2920,
+   "lcp": 496,
+   "block": 205,
+   "kb": 394,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "bodonimoda/v28/aFTB7PxzY382XsXX63LUYJSPUqb0qojSAq1rZLkfbNxSXgM.woff2 30",
+    "bodonimoda/v28/aFTH7PxzY382XsXX63LUYL6GYFksw-NIrKp-nvr1KOxQ.woff2 27",
+    "dist/chunks/chunk-RMPF43B6.js 27"
+   ]
+  }
+ }
+}

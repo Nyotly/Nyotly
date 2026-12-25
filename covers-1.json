@@ -1,0 +1,168 @@
+{
+ "akhand-ramayan-path-001": {
+  "art": {},
+  "speed": {
+   "open": 2428,
+   "lcp": 2088,
+   "block": 87,
+   "kb": 462,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "annaprashan-001": {
+  "art": {
+   "360": [
+    [
+     "His first rice",
+     0.05,
+     0.068
+    ],
+    [
+     "Chandannagar, West Bengal",
+     0.41,
+     0.072
+    ]
+   ],
+   "390": [
+    [
+     "His first rice",
+     0.32,
+     0.076
+    ],
+    [
+     "Arko",
+     0.05,
+     0.025
+    ]
+   ],
+   "430": [
+    [
+     "His first rice",
+     0.43,
+     0.094
+    ]
+   ]
+  },
+  "speed": {
+   "open": 3052,
+   "lcp": 2048,
+   "block": 217,
+   "kb": 298,
+   "top": [
+    "atma/v19/uK_z4rqWc-Eoo7Z1GiI3P8ed.woff2 54",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "atma/v19/uK_z4rqWc-Eoo7Z1GjA3Pw.woff2 22",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "nikah-001": {
+  "art": {},
+  "speed": {
+   "open": 3494,
+   "lcp": 2956,
+   "block": 608,
+   "kb": 354,
+   "top": [
+    "amiri/v30/J7aRnpd8CGxBHpUrtLMA7w.woff2 106",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "amiri/v30/J7aRnpd8CGxBHpUutLM.woff2 19",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "mandap-wedding-001": {
+  "art": {},
+  "speed": {
+   "open": 2809,
+   "lcp": 1872,
+   "block": 351,
+   "kb": 426,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "commissioner/v24/tDbw2o2WnlgI0FNDgduEk4jAhwgumbU1SVfU5BD8OuRL8OstC6KOhgvBYWSFJ-Mgdrgiju6fF8m0akXa.woff2 36",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26"
+   ]
+  }
+ },
+ "wedding-cocktail-001": {
+  "art": {
+   "360": [
+    [
+     "One rooftop, one evening",
+     0.08,
+     0.168
+    ]
+   ],
+   "390": [
+    [
+     "One rooftop, one evening",
+     0.02,
+     0.081
+    ]
+   ],
+   "430": [
+    [
+     "One rooftop, one evening",
+     0.02,
+     0.077
+    ]
+   ],
+   "768": [
+    [
+     "One rooftop, one evening",
+     0.02,
+     0.073
+    ]
+   ]
+  },
+  "speed": {
+   "open": 2829,
+   "lcp": 2044,
+   "block": 117,
+   "kb": 215,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16",
+    "/engine/engine.css 15"
+   ]
+  }
+ },
+ "silver-jubilee-001": {
+  "art": {},
+  "speed": {
+   "open": 3002,
+   "lcp": 2084,
+   "block": 243,
+   "kb": 287,
+   "top": [
+    "notoseriforiya/v6/MjQQmj56u-r69izk_LDqWN7w0cYByutv9qeWYrvLaxru_EygtUzNMA.woff2 37",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "bellefair/v15/kJExBuYY6AAuhiXUxG1N-Po3.woff2 16"
+   ]
+  }
+ },
+ "parents-day-001": {
+  "art": {},
+  "speed": {
+   "open": 2989,
+   "lcp": 2072,
+   "block": 92,
+   "kb": 265,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16",
+    "/engine/engine.css 15"
+   ]
+  }
+ }
+}
