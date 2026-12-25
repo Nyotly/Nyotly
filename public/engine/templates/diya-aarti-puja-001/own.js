@@ -34,10 +34,10 @@ export const opening = args => ownOpening(args, 'ar', s => {
     const want = done ? 9 : 1 + Math.min(3, turn / 6.2832) * .72 + (held ? .12 : 0) + Math.sin(t / 210) * .025; light += (want - light) * Math.min(1, dt / (done ? 620 : 260)); dark.style.transform = `translate(${x}px,${y - 62}px) scale(${light.toFixed(3)})`;
     trail.push([x, y - 74, t]); trail = trail.filter(p => t - p[2] < 720); c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
     for (let i = 1; i < trail.length; i++) { const p = trail[i - 1], q = trail[i], a = 1 - (t - q[2]) / 720; if (Math.hypot(q[0] - p[0], q[1] - p[1]) < .6) continue; c.strokeStyle = `rgba(255,${150 + a * 80 | 0},${60 + a * 80 | 0},${(a * .5).toFixed(3)})`; c.lineWidth = 2 + a * 15; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); } });
-  let moved = 0, off = [0, 0]; const pos = e => { const r = s.stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  s.stage.addEventListener('pointerdown', e => { if (done || auto) return; s.begin(); held = true; moved = 0; s.stage.setPointerCapture?.(e.pointerId); const p = pos(e); off = [0, 0]; tx = p[0]; ty = p[1]; });
-  s.stage.addEventListener('pointermove', e => { if (!held || done) return; const p = pos(e); moved += Math.hypot(p[0] - tx, p[1] - ty); add(p[0] + off[0], p[1] + off[1]); });
-  const run = () => { if (done || auto) return; s.begin(); auto = 1; tx = cx; ty = cy + R; }, up = () => { if (!held) return; held = false; if (moved < 14 || turn > 4) run(); else s.prompt('Circle the lamp, all the way round'); };
+  let moved = 0, tries = 0; const pos = e => { const r = s.stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  s.stage.addEventListener('pointerdown', e => { if (done || auto) return; s.begin(); held = true; moved = 0; s.stage.setPointerCapture?.(e.pointerId); const p = pos(e); tx = p[0]; ty = p[1]; });
+  s.stage.addEventListener('pointermove', e => { if (!held || done) return; for (const q of e.getCoalescedEvents?.() || []) { if (done) return; const p = pos(q); moved += Math.hypot(p[0] - tx, p[1] - ty); add(p[0], p[1]); } if (done) return; const p = pos(e); moved += Math.hypot(p[0] - tx, p[1] - ty); add(p[0], p[1]); });
+  const run = () => { if (done || auto) return; s.begin(); auto = 1; tx = cx; ty = cy + R; }, up = () => { if (!held) return; held = false; if (moved < 14 || turn > 4 || ++tries > 1) run(); else s.prompt('Circle the lamp, all the way round'); };
   s.stage.addEventListener('pointerup', up); s.stage.addEventListener('pointercancel', up); s.after(0, () => { idle = 0; });
   return { auto: run };
 });
