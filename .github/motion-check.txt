@@ -1,6 +1,2 @@
 alumni-reunion-001
-parent-orientation-001
-conference-001
-media-launch-001
-diwali-001
 # journeys only
