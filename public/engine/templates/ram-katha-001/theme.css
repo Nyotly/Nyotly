@@ -35,3 +35,5 @@ body[data-theme="ram-katha-001"] .env.sc{--sc-bg:#0F2E19;--sc-accent:#FFB02E;--s
 [data-theme="ram-katha-001"] .sc.s-open .rk-leaves i{animation:rkFall calc(2.4s + var(--r)*2s) calc(var(--q)*1.2s) ease-in both}
 .rk-leaves i{left:calc(10% + var(--r)*80%);top:26%;width:3cqw;height:2.2cqw;border-radius:80% 10% 80% 10%;background:#FFB02E}.rk-leaves i:nth-child(3n){background:#7DB05A}.rk-leaves i:nth-child(4n){background:#E8501E}
 @keyframes rkFall{0%{opacity:0;transform:none}10%{opacity:1}80%{opacity:.9}100%{opacity:0;transform:translate(calc((var(--q) - .5)*50cqw),66cqh) rotate(calc(var(--r)*700deg))}}
+[data-theme="ram-katha-001"] .inv{--foot:url(/engine/templates/ram-katha-001/assets/cover.svg);--foot-r:2.05}
+[data-theme="ram-katha-001"] .inv{--rim-t:.13;--rim-b:.37}

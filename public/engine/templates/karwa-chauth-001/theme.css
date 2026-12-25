@@ -27,3 +27,4 @@ body[data-theme="karwa-chauth-001"] .env.sc{--sc-bg:#120B26;--sc-ink:#FFF7F3;--s
 .sc .kc-fl{transform:scale(0);transform-origin:50% 90%}.sc.s-diya .kc-fl{transform:none;transition:transform .6s cubic-bezier(.3,1.7,.5,1)}
 .kc-sp i{left:calc(8% + var(--r)*84%);top:calc(24% + var(--q)*44%);width:1.3cqw;height:1.3cqw;border-radius:50%;background:#FFF6DA}
 .sc.s-moon .kc-sp i{animation:kcSpark calc(1.6s + var(--r)*1.4s) calc(var(--q)*1.6s) ease-out 2 both}@keyframes kcSpark{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-6cqw) scale(.3)}}
+[data-theme="karwa-chauth-001"] .inv{--foot:url(/engine/templates/karwa-chauth-001/assets/cover.svg);--foot-r:1.2}

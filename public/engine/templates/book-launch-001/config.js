@@ -11,7 +11,7 @@ export const config = design({
     features: ['Working typewriter opening', 'Original writer’s desk artwork', 'Reading and signing programme', 'Countdown to publication', 'Notes for readers', 'Venue with Google Maps', 'Guest RSVP', 'Elegant music'] },
   fonts: ['Gloock', 'Special Elite', 'Literata:opsz,wght@7..72,400;7..72,600;7..72,700'],
   palette: { ivory: '#FBF6E9', teal: '#125C5F', ink: '#16262B', terracotta: '#C96F4A', gilt: '#E9D9AE' },
-  look: { cover: 'card', cards: 'path', count: 'strip', info: 'grid', head: 'left' },
+  look: { foot: 'scene', cover: 'card', cards: 'path', count: 'strip', info: 'grid', head: 'left' },
   opening: { act: 'each', kicker: 'One word is still missing', sayKick: 'Come to the launch of', prompt: 'Press the five big keys', label: 'Invitation: book launch',
     steps: [[80, 'out'], [650, 'book'], [1500, 'dust']], nameAt: 1800, leaveAt: 5200, bits: { n: 18, cls: 'bl-dust' } },
   music: { mood: 'elegant' },

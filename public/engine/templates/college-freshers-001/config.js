@@ -11,7 +11,7 @@ export const config = design({
     features: ['Swipe-to-enter opening', 'Original ID card and light tunnel artwork', 'Set times', 'Entry and no-ragging rules', 'Countdown to gates open', 'Venue with Google Maps', 'Guest list by RSVP', 'Party music'] },
   fonts: ['Unbounded:wght@600;700;800', 'Chakra Petch:wght@400;500;600;700'],
   palette: { acid: '#C8FF00', black: '#0A0C0A', aqua: '#5BFFB0', white: '#F6F9F2', red: '#FF3B3B' },
-  look: { cover: 'poster', cards: 'panel', count: 'tiles', info: 'list', head: 'left' },
+  look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'tiles', info: 'list', head: 'left' },
   opening: { act: 'pull', pull: { axis: 'x', by: 230, dir: 1 }, kicker: 'New here?', sayKick: 'Access granted', prompt: 'Swipe your card right', label: 'Invitation: college freshers’ party',
     steps: [[60, 'ok'], [420, 'gate'], [800, 'beat']], nameAt: 1300, leaveAt: 4900 },
   music: { mood: 'festive' },

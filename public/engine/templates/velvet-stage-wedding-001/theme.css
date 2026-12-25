@@ -129,3 +129,11 @@ body[data-theme="velvet-stage-wedding-001"]{background:radial-gradient(80% 50% a
 [data-theme="velvet-stage-wedding-001"] .sec-cover{background:radial-gradient(46% 32% at 50% 46%,rgba(255,226,170,.22),transparent 70%),
     radial-gradient(70% 22% at 50% 100%,rgba(255,206,130,.3),transparent 72%),
     linear-gradient(180deg,#2A0710,var(--night) 75%)}
+/* 2026-12 upgrade */
+/* the stage is dressed: valance, footlights and roses */
+[data-theme="velvet-stage-wedding-001"] .sec-cover .cover-inner{position:relative;z-index:1}
+[data-theme="velvet-stage-wedding-001"] .sec-cover .sec-decor{position:absolute;inset:0;z-index:2;pointer-events:none}[data-theme="velvet-stage-wedding-001"] .vs-top,[data-theme="velvet-stage-wedding-001"] .vs-foot{position:absolute;left:0;width:100%;height:auto;max-width:none}[data-theme="velvet-stage-wedding-001"] .vs-top{top:0}[data-theme="velvet-stage-wedding-001"] .vs-foot{bottom:0}
+[data-theme="velvet-stage-wedding-001"] .sec-cover{padding-bottom:min(42vw,280px);min-height:max(100svh,740px)}[data-theme="velvet-stage-wedding-001"] .sec-cover .scroll-cue{display:none}
+[data-theme="velvet-stage-wedding-001"] .vn-label{color:#83591A}
+[data-theme="velvet-stage-wedding-001"] :is(.invite-blessing,.ev-date,.vn-label,.rsvp-deadline,.blessing,.fam-col h3,.invite-names .amp,.invite-names .and,.cp-amp){color:#85591A}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="velvet-stage-wedding-001"] .sec-cover{padding-top:215px;padding-bottom:170px}}

@@ -38,3 +38,5 @@ body[data-theme] .sc .sc-pic svg .rl{transform-origin:0 50%}body[data-theme] .sc
 [data-theme="sports-day-001"] .sc.s-snap .spd-conf i{animation:spdPop calc(1.2s + var(--r)*1s) calc(var(--q)*.35s) cubic-bezier(.1,.7,.4,1) both}
 [data-theme="sports-day-001"] .spd-conf i{left:50%;top:39%;width:2.6cqw;height:1.6cqw;background:#F2B705}[data-theme="sports-day-001"] .spd-conf i:nth-child(4n){background:#2B7DE1}[data-theme="sports-day-001"] .spd-conf i:nth-child(4n+1){background:#fff}[data-theme="sports-day-001"] .spd-conf i:nth-child(4n+2){background:#B98AF0}
 @keyframes spdPop{0%{opacity:0;transform:scale(.3)}10%,70%{opacity:1}100%{opacity:0;transform:translate(calc((var(--r) - .5)*110cqw),calc((var(--q) - .62)*52cqh)) rotate(calc(var(--q)*800deg))}}
+[data-theme="sports-day-001"] .inv{--foot:url(/engine/templates/sports-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/sports-day-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="sports-day-001"] .inv{--rim-t:.15;--rim-b:.14}

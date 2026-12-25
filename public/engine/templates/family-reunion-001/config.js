@@ -10,7 +10,7 @@ export const config = design({
     features: ['Five-windows opening', 'Original patchwork tree and family quilt', 'Two-day programme', 'Countdown to the reunion', 'Venue with Google Maps', 'Guest RSVP', 'Cheerful music'] },
   fonts: ['Grandstander:wght@600;700', 'Hind:wght@400;600;700'],
   palette: { forest: '#1D3B2F', brick: '#B5482E', mustard: '#EDB548', leaf: '#6FA355', linen: '#FBF0D9' },
-  look: { cover: 'poster', cards: 'tag', count: 'big', info: 'notes' },
+  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'big', info: 'notes' },
   opening: { act: 'each', kicker: 'One tree, many branches', sayKick: 'Coming home', prompt: 'Light every window', label: 'Invitation: a family reunion',
     steps: [[100, 'one'], [450, 'two'], [800, 'three'], [1200, 'door']], nameAt: 1500, bits: { n: 18, cls: 'fr-bits' } },
   music: { mood: 'cheerful' },

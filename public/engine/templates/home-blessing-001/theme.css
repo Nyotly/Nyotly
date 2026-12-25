@@ -23,3 +23,4 @@ body[data-theme="home-blessing-001"] .env.sc{--sc-bg:#C9C3B8;--sc-ink:#1C2938;--
 .sc.s-open .leaf{transform:scale(.17,.985);transition:transform 1.7s cubic-bezier(.45,.05,.25,1)}
 .sc.s-open :is(.fan,.spill,.halo){opacity:1;transition:opacity 1.5s .25s ease}
 .sc.s-open .dusk{opacity:.12;transition:opacity 1.8s ease}
+[data-theme="home-blessing-001"] .inv{--foot:url(/engine/templates/home-blessing-001/assets/cover.svg);--foot-r:1.2}

@@ -40,3 +40,4 @@ body[data-theme="pet-birthday-001"] .sc-line{max-width:76%}
 .sc.s-yay .pbBits i{animation:pbFall calc(2s + var(--r)*1.6s) calc(var(--q)*1.1s) ease-in both}
 @keyframes pbFall{0%{opacity:0;transform:none}8%{opacity:1}100%{opacity:1;transform:translateY(112cqh) rotate(calc(var(--q)*700deg - 350deg))}}
 .sc .sc-name{font-size:calc(var(--sc-size) * var(--k,1) * (.3 + .7 * var(--k,1)))}   /* long names shrink a little more, clear of the wall frames */
+[data-theme="pet-birthday-001"] .inv{--foot:url(/engine/templates/pet-birthday-001/assets/cover.svg);--foot-r:1.2}

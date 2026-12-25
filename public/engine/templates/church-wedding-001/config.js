@@ -11,7 +11,7 @@ export const config = design({
     features: ['Walk up the aisle opening', 'Original Gothic nave and stained glass', 'Order of service and reception', 'Bible verse', 'Both families named', 'Countdown to the first hymn', 'Venue with Google Maps', 'Guest RSVP', 'Elegant music'] },
   fonts: ['Goudy Bookletter 1911', 'Source Sans 3:wght@400;600;700'],
   palette: { limestone: '#F6F3EF', ruby: '#8E1733', cobalt: '#2A55B0', amber: '#EFA92B', ink: '#2B2238' },
-  look: { cover: 'frame', cards: 'list', count: 'big', info: 'list' }, coverWide: 'wide.svg', blessingLang: 'en',
+  look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'big', info: 'list' }, coverWide: 'wide.svg', blessingLang: 'en',
   opening: { act: 'pull', pull: { axis: 'y', by: 260, dir: 1 }, kicker: 'The church doors are open', sayKick: 'The wedding of', prompt: 'Pull down to walk in', label: 'Invitation: a church wedding',
     steps: [[60, 'light'], [900, 'beams']], nameAt: 1300, leaveAt: 5300, bits: { n: 16, cls: 'chMote' } },
   music: { mood: 'elegant' },

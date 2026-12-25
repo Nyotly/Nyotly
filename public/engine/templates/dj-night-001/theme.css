@@ -43,3 +43,4 @@ body[data-theme="dj-night-001"] .sc-name{line-height:.9;text-shadow:var(--tube)}
 .sc .dj-pad{opacity:calc(var(--p)*9 - var(--i))}
 .sc.s-drop .sc-pic svg .dj-bar{animation:djBeat 1.15s calc(var(--i)*-.17s) ease-in-out infinite}@keyframes djBeat{0%,100%{transform:scaleY(1)}28%{transform:scaleY(.62)}55%{transform:scaleY(.9)}78%{transform:scaleY(.48)}}
 .sc .dj-arm{transform-origin:100% 0}.sc:not(.s-begun,.is-down) .dj-rim{animation:djWait 3.4s ease-in-out infinite}@keyframes djWait{50%{opacity:.75}}
+[data-theme="dj-night-001"] .inv{--foot:url(/engine/templates/dj-night-001/assets/cover.svg);--foot-r:1.2}

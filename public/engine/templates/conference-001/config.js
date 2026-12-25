@@ -11,7 +11,7 @@ export const config = design({
   fonts: ['Schibsted Grotesk:wght@500;700;800', 'IBM Plex Sans:wght@400;600;700'],
   palette: { white: '#FFFFFF', electric: '#0B3BE8', navy: '#061234', mist: '#EDF2FD', cyan: '#5BE0FF' },
   coverWide: 'wide.svg',
-  look: { cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'left' },
+  look: { foot: 'wide', cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'left' },
   opening: { act: 'tap', kicker: 'Please take your seat', sayKick: 'You are invited to', prompt: 'Tap to light the stage', label: 'Invitation: corporate conference',
     steps: [[80, 'gather'], [1300, 'net'], [1700, 'lit']], nameAt: 2000 },
   music: { mood: 'elegant' },

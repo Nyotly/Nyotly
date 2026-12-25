@@ -10,7 +10,7 @@ export const config = design({
     features: ['Pull-the-card opening', 'Original red carpet artwork', 'Ticket-style programme', 'Countdown to the red carpet', 'Dress code and seating notes', 'Venue with Google Maps', 'Guest RSVP', 'Elegant music'] },
   fonts: ['Bodoni Moda:opsz,wght@6..96,600;6..96,700', 'Jost:wght@400;500;600;700'],
   palette: { black: '#14070B', crimson: '#B3122E', gold: '#E2B04A', champagne: '#FFF0BE', card: '#FFFDF4' },
-  look: { cover: 'full', cards: 'ticket', count: 'strip', info: 'grid' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'ticket', count: 'strip', info: 'grid' }, coverWide: 'wide.svg',
   opening: { act: 'pull', pull: { axis: 'y', by: 160, dir: -1 }, kicker: 'The envelope, please', sayKick: 'You are invited to', prompt: 'Pull the card up', label: 'Invitation: awards night',
     steps: [[150, 'lights'], [650, 'flash']], nameAt: 900, leaveAt: 4700, bits: { n: 26, cls: 'aw-dust' } },
   music: { mood: 'elegant' },

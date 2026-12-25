@@ -40,3 +40,4 @@ body[data-theme="bachelor-party-001"] .env.sc{--sc-bg:#140A12;--sc-ink:#FFF6E6;-
 .sc.s-dusk :is(.beam,.gl,.dial){opacity:1;transition:opacity .8s ease .5s}
 .sc.s-neon .neon{opacity:1;animation:bpFlick .9s linear}
 @keyframes bpFlick{0%{opacity:0}8%{opacity:1}14%{opacity:.1}30%{opacity:.1}36%{opacity:.9}44%{opacity:.3}60%,100%{opacity:1}}
+[data-theme="bachelor-party-001"] .inv{--foot:url(/engine/templates/bachelor-party-001/assets/cover.svg);--foot-r:1.2}

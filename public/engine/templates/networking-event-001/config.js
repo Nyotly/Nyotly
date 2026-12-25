@@ -10,7 +10,7 @@ export const config = design({
     features: ['Link-the-badges opening', 'Original badge and thread artwork', 'Plan of the evening', 'Countdown to the event', 'Notes on badges, food and parking', 'Venue with Google Maps', 'Guest list by RSVP', 'Cheerful music'] },
   fonts: ['Bricolage Grotesque:opsz,wght@12..96,600;12..96,700', 'DM Sans:wght@400;600;700'],
   palette: { white: '#FFFFFF', ink: '#171A21', coral: '#FF5F4C', blush: '#FFE8E3', fog: '#EEF0F3' },
-  look: { cover: 'poster', cards: 'ticket', count: 'round', info: 'chips', head: 'center' },
+  look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'round', info: 'chips', head: 'center' },
   opening: { act: 'each', eachWait: 700, kicker: 'Who will you meet?', sayKick: 'You are invited to', prompt: 'Touch each badge to link', label: 'Invitation: Networking Event',
     steps: [[100, 'you'], [450, 'web']], nameAt: 1200, leaveAt: 4700 },
   music: { mood: 'cheerful' },

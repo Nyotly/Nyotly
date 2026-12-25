@@ -35,3 +35,4 @@ body[data-theme="first-haircut-001"] .env.sc{--sc-bg:#1B5347;--sc-ink:#173B34;--
 .fh-bits i{left:calc(var(--r)*100%);top:-3%;width:2.4cqw;height:1.6cqw;border-radius:2px;background:#D8392B}.fh-bits i:nth-child(3n){background:#F2B84B}.fh-bits i:nth-child(3n+1){background:#2C8C78}
 .sc.s-party .fh-bits i{animation:fhFall calc(2.2s + var(--r)*1.4s) calc(var(--q)*.6s) ease-in both}
 @keyframes fhFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:1;transform:translate(calc((var(--q) - .5)*30cqw),106cqh) rotate(calc(var(--r)*800deg))}}
+[data-theme="first-haircut-001"] .inv{--foot:url(/engine/templates/first-haircut-001/assets/cover.svg);--foot-r:1.2}

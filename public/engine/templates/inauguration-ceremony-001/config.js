@@ -11,7 +11,7 @@ export const config = design({
   fonts: ['Cinzel:wght@500;600', 'Alegreya Sans:wght@400;500;700'],
   palette: { marble: '#FBF9F7', maroon: '#7A1730', brass: '#C08A2A', vein: '#CFC7C0', ink: '#2E1218' },
   coverWide: 'wide.svg',
-  look: { cover: 'full', cards: 'list', count: 'round', info: 'grid' },
+  look: { foot: 'wide', cover: 'full', cards: 'list', count: 'round', info: 'grid' },
   opening: { act: 'hold', holdMs: 2000, kicker: 'Before the doors open', sayKick: 'Inauguration of', prompt: 'Hold to light the lamp', label: 'Invitation: inauguration ceremony',
     steps: [[250, 'fall'], [850, 'open']], nameAt: 1500, leaveAt: 5000 },
   music: { mood: 'elegant' },

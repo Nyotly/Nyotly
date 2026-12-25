@@ -32,3 +32,4 @@ body[data-theme="couple-celebration-001"] .sc-name{letter-spacing:-.025em;line-h
 .sc.s-dusk .lit:not(.bulb){opacity:1;transition:opacity .9s ease}
 .sc.s-glow .bulb{opacity:1;transition:opacity .4s ease}.sc.s-glow .bulb{animation:ccGlow 2.8s .5s ease-in-out infinite}@keyframes ccGlow{50%{opacity:.62}}
 .sc.s-glow .ph>g{transform-box:fill-box;transform-origin:50% 0}
+[data-theme="couple-celebration-001"] .inv{--foot:url(/engine/templates/couple-celebration-001/assets/cover.svg);--foot-r:1.2}

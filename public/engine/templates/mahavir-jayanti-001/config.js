@@ -11,7 +11,7 @@ export const config = design({
     features: ['Pull-the-rath opening', 'Original marble temple and silver rath', 'Procession route and timings', 'Countdown to Janma Kalyanak', 'Venue with Google Maps', 'Guest RSVP', 'Festive devotional music'] },
   fonts: ['Suez One', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { marble: '#FFFFFF', red: '#B92B2B', yellow: '#F5B325', green: '#237A41', blue: '#1F3A73' },
-  look: { cover: 'split', cards: 'ticket', count: 'strip', info: 'grid', side: 'right' },
+  look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'strip', info: 'grid', side: 'right' },
   opening: { act: 'pull', pull: { axis: 'x', by: 230, dir: 1 }, kickerHi: 'अहिंसा परमो धर्मः', kicker: 'Mahavir Janma Kalyanak', sayKick: 'Walk with the rath of', prompt: 'Pull the rope to the right', label: 'Invitation: Mahavir Jayanti rath yatra',
     steps: [[150, 'flags'], [500, 'rain']], nameAt: 1300, bits: { n: 24, cls: 'mj-petals' } },
   music: { mood: 'festive' },

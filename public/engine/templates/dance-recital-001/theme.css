@@ -27,3 +27,4 @@ body[data-theme="dance-recital-001"] .env.sc{--sc-bg:#3B1238;--sc-ink:#FFE9DE;--
 .dr-pet i{left:calc(var(--r)*100%);top:-4%;width:3.2cqw;height:3.2cqw;border-radius:80% 10% 80% 30%;background:#F2644B}.dr-pet i:nth-child(3n){background:#fff}.dr-pet i:nth-child(3n+1){background:#B93A66}
 .sc.s-bow .dr-pet i{animation:drFall calc(3s + var(--r)*2s) calc(var(--q)*1.2s) ease-in both}
 @keyframes drFall{0%{opacity:0;transform:none}12%{opacity:.95}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*50cqw),106cqh) rotate(calc(var(--r)*640deg))}}
+[data-theme="dance-recital-001"] .inv{--foot:url(/engine/templates/dance-recital-001/assets/cover.svg);--foot-r:1.2}

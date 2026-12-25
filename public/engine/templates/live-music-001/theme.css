@@ -34,3 +34,4 @@ body[data-theme="live-music-001"] .sc-name{line-height:.95}
 .sc.s-loud .lm-amp{animation:lmShake .5s ease-in-out 5}@keyframes lmShake{0%,100%{transform:none}25%{transform:translate(1.4px,-1px)}75%{transform:translate(-1.4px,.6px)}}
 .sc .lm-b{opacity:0}.sc.s-bulbs .lm-b{opacity:1;transition:opacity .7s ease}
 .sc .lm-steam{animation:lmSteam 5s ease-in-out infinite}@keyframes lmSteam{0%,100%{opacity:.35;transform:none}50%{opacity:.9;transform:translateY(-5px)}}
+[data-theme="live-music-001"] .inv{--foot:url(/engine/templates/live-music-001/assets/cover.svg);--foot-r:1.2}

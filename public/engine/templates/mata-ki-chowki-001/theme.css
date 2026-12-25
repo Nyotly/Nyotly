@@ -45,3 +45,6 @@ body[data-theme="mata-ki-chowki-001"] .env.sc{--sc-bg:#4A0618;--sc-ink:#FFF5E6;-
 .env.sc.s-crown .mcPet i{animation:mcFall calc(2.6s + var(--r)*2s) calc(var(--q)*1.3s) ease-in both}
 .mcPet i{left:calc(var(--r)*100%);top:-4%;width:3.2cqw;height:2.6cqw;border-radius:70% 20% 70% 20%;background:#F0355E}.mcPet i:nth-child(3n){background:#FFC83A}.mcPet i:nth-child(4n){background:#FFE6AE;width:1.6cqw;height:1.6cqw;border-radius:50%}
 @keyframes mcFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*36cqw),108cqh) rotate(calc(var(--r)*720deg))}}
+[data-theme="mata-ki-chowki-001"] .inv{--foot:url(/engine/templates/mata-ki-chowki-001/assets/cover.svg);--foot-r:2.05}
+[data-theme="mata-ki-chowki-001"] .inv{--rim-t:.18;--rim-b:.18}
+@media (max-width:480px){body[data-theme="mata-ki-chowki-001"] .inv .cover-inner{padding-left:15vw;padding-right:15vw}}

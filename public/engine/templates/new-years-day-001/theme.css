@@ -22,3 +22,6 @@ body[data-theme="new-years-day-001"] .env.sc{--sc-bg:#DDEBF2;--sc-ink:#1F3A57;--
 .sc.s-dawn .morn{opacity:1;transition:opacity 1.8s ease}
 .sc.s-dawn .ray{opacity:1;transition:opacity 1.4s .7s ease}
 .sc.s-fly .flock{opacity:1;transform:none;transition:opacity .6s ease,transform 2s cubic-bezier(.2,.8,.3,1)}
+[data-theme="new-years-day-001"] .inv{--foot:url(/engine/templates/new-years-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/new-years-day-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="new-years-day-001"] .inv{--sky:.35}
+@media (max-width:899px){body[data-theme="new-years-day-001"] .inv .cover-inner{padding-bottom:14px}}

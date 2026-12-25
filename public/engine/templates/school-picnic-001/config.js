@@ -13,7 +13,7 @@ export const config = design({
     features: ['Drive-the-bus opening', 'Original countryside artwork', 'Bus and lunch timings', 'Packing list for parents', 'Countdown on wheels', 'Map and directions', 'Reply and headcount'] },
   fonts: ['Titan One', 'Rubik:wght@400;500;600;700'],
   palette: { bus: '#FDBB16', leaf: '#4FA23A', red: '#C92A1E', sky: '#6CCBF3', page: '#F4FBE6', ink: '#1F3A1C' },
-  look: { cover: 'poster', cards: 'panel', count: 'round', info: 'list' },
+  look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'round', info: 'list' },
   opening: { act: 'pull', pull: { axis: 'x', by: 210, dir: 1 }, kicker: 'Seat belts on', sayKick: 'All aboard with', prompt: 'Drag the bus to the picnic', label: 'Invitation: school picnic',
     steps: [[250, 'cloth'], [900, 'lunch']], nameAt: 1700, leaveAt: 5200, bits: { n: 14, cls: 'spleaf' } },
   music: { mood: 'cheerful' },

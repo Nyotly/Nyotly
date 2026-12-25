@@ -26,3 +26,4 @@ body[data-theme="office-farewell-001"] .env.sc{--sc-bg:#8FC7C2;--sc-ink:#0C3B40;
 .sc .mk{opacity:0;transform:scale(1.7) rotate(-14deg)}.sc.s-signed .mk{opacity:1;transform:none;transition:opacity .18s,transform .3s cubic-bezier(.3,1.5,.5,1)}
 .sc.s-signed .k1{transition-delay:.14s}.sc.s-signed .k2{transition-delay:.28s}.sc.s-signed .k3{transition-delay:.42s}.sc.s-signed .k4{transition-delay:.56s}.sc.s-signed .k5{transition-delay:.7s}.sc.s-signed .k6{transition-delay:.84s}.sc.s-signed .k7{transition-delay:.98s}.sc.s-signed .k8{transition-delay:1.12s}
 .sc .warm{opacity:0}.sc.s-signed .warm{opacity:1;transition:opacity 1.2s ease}
+[data-theme="office-farewell-001"] .inv{--foot:url(/engine/templates/office-farewell-001/assets/cover.svg);--foot-r:1.2}

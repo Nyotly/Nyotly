@@ -9,7 +9,7 @@ export const config = design({
     features: ['Group chat opening', 'LED strip and sticker wall', 'Plan shown as chat bubbles', 'Notes for parents', 'Countdown', 'Venue with Google Maps', 'Guest RSVP'] },
   fonts: ['Bricolage Grotesque:wght@600;700;800', 'DM Sans:wght@400;500;600;700'],
   palette: { lilac: '#B79BFF', lime: '#CDFF3A', black: '#15101F', pink: '#FF6FB5', violet: '#6B3FE0' },
-  look: { cover: 'card', cards: 'plain', count: 'tiles', info: 'notes', head: 'left' },
+  look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'tiles', info: 'notes', head: 'left' },
   opening: { act: 'tap', kicker: '1 unread message', sayKick: 'New group chat', prompt: 'Tap to read it', label: 'Invitation: a teen birthday party',
     steps: [[150, 'c0'], [620, 'c1'], [1050, 'led'], [1300, 'c2'], [1750, 'c3']], nameAt: 1700, leaveAt: 5200, bits: { n: 18, cls: 'tn-hearts' } },
   music: { mood: 'cheerful' },

@@ -30,3 +30,4 @@ body[data-theme="holika-dahan-001"] .env.sc .sc-hi{font-size:1.7rem}body[data-th
 .hdspark i{left:calc(50% + (var(--r) - .5)*44cqw);top:calc(56% + var(--q)*10%);width:calc(.8cqw + var(--q)*1cqw);aspect-ratio:1;border-radius:50%;background:#FFD34E}.hdspark i:nth-child(3n){background:#FF8A1E}
 @keyframes hdUp{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*60cqw),-52cqh) scale(.4)}}
 [data-theme="holika-dahan-001"] :is(.invite-names,.vn-card h3){line-height:1.35}
+[data-theme="holika-dahan-001"] .inv{--foot:url(/engine/templates/holika-dahan-001/assets/cover.svg);--foot-r:1.2}

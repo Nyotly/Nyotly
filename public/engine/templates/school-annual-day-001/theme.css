@@ -28,3 +28,4 @@ body[data-theme] .sc.s-set .rope{transform:translateY(-440px);transition:transfo
 [data-theme="school-annual-day-001"] .sc.s-lights .sad-conf i{animation:sadFall calc(2.4s + var(--r)*1.6s) calc(var(--q)*1s) ease-in both}
 [data-theme="school-annual-day-001"] .sad-conf i{left:calc(12% + var(--r)*76%);top:27%;width:2.6cqw;height:1.7cqw;background:#FFC52E}[data-theme="school-annual-day-001"] .sad-conf i:nth-child(3n){background:#DE3B34}[data-theme="school-annual-day-001"] .sad-conf i:nth-child(3n+1){background:#fff;border-radius:50%;width:2cqw;height:2cqw}[data-theme="school-annual-day-001"] .sad-conf i:nth-child(5n){background:#3E9BD6}
 @keyframes sadFall{0%{opacity:0;transform:none}8%,75%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*24cqw),50cqh) rotate(calc(var(--r)*900deg))}}
+[data-theme="school-annual-day-001"] .inv{--foot:url(/engine/templates/school-annual-day-001/assets/cover.svg);--foot-r:1.2}

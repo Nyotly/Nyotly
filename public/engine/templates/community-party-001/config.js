@@ -10,7 +10,7 @@ export const config = design({
     features: ['Pull-the-rope opening', 'Original lane of painted houses', 'Evening plan for all ages', 'Countdown on four front doors', 'Lane address with map', 'What each house can bring', 'RSVP by household'] },
   fonts: ['Bungee', 'Figtree:wght@400;500;600;700;800'],
   palette: { sun: '#FFC928', cobalt: '#2B3FA8', red: '#C22A35', green: '#1F7540', lime: '#FFFBEC' },
-  look: { cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes' },
+  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes' },
   opening: { act: 'pull', pull: { axis: 'y', by: 170, dir: 1 }, kicker: 'The whole lane is coming', sayKick: 'Shut the gate, bring a chair', prompt: 'Pull the rope down', label: 'Invitation: a community party',
     steps: [[60, 'up'], [350, 'lit'], [600, 'food']], nameAt: 1500, leaveAt: 5000, bits: { n: 26, cls: 'cpPap' } },
   music: { mood: 'festive' },

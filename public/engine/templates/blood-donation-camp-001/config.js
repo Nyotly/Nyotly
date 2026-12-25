@@ -11,7 +11,7 @@ export const config = design({
     features: ['Hold-to-bloom opening', 'Original gulmohar artwork', 'Camp timings, step by step', 'Clear donor checklist', 'Countdown to the camp', 'Venue with Google Maps', 'Donor and volunteer RSVP', 'Gentle music'] },
   fonts: ['Young Serif', 'Figtree:wght@400;500;600;700'],
   palette: { red: '#C01B2A', flame: '#F4583F', cream: '#FFF3DC', leaf: '#1F6B5B', white: '#FFFFFF' },
-  look: { cover: 'split', cards: 'tag', count: 'line', info: 'list', head: 'left', side: 'right' },
+  look: { foot: 'scene', cover: 'split', cards: 'tag', count: 'line', info: 'list', head: 'left', side: 'right' },
   opening: { act: 'hold', holdMs: 2600, kicker: 'It begins with one person', sayKick: 'You are invited to', prompt: 'Hold until the tree blooms', label: 'Invitation: blood donation camp',
     steps: [[150, 'beat'], [900, 'homes'], [1300, 'drift']], nameAt: 1700, leaveAt: 5200, bits: { n: 16, cls: 'gh-petals' } },
   music: { mood: 'elegant' },

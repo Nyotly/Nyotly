@@ -33,3 +33,4 @@ body[data-theme="golden-jubilee-001"] .env.sc{--sc-bg:#082920;--sc-ink:#FBF3DE;-
 .gjPetals i{left:calc(var(--r)*100%);top:-4%;width:calc(2.4cqw + var(--q)*1.4cqw);height:calc(1.8cqw + var(--r)*1cqw);border-radius:70% 20% 70% 20%;background:#F0C766}.gjPetals i:nth-child(3n){background:#D4317A}.gjPetals i:nth-child(3n+1){background:#F08A14}
 .sc.s-glint .gjPetals i{animation:gjFall calc(3.2s + var(--q)*2.2s) calc(var(--r)*1.2s) ease-in both}
 @keyframes gjFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.95;transform:translate(calc((var(--q) - .5)*46cqw),108cqh) rotate(calc(var(--r)*800deg))}}
+[data-theme="golden-jubilee-001"] .inv{--foot:url(/engine/templates/golden-jubilee-001/assets/cover.svg);--foot-r:1.2}

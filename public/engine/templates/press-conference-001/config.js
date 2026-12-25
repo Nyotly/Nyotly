@@ -10,7 +10,7 @@ export const config = design({
     features: ['Camera-flash opening', 'Briefing plan with timings', 'Countdown to the briefing', 'Accreditation and camera notes', 'Venue with Google Maps', 'Media RSVP with crew count'] },
   fonts: ['Anton', 'Newsreader:wght@400;600;700'],
   palette: { paper: '#F7F4EC', ink: '#141313', red: '#C20F1B', grey: '#C9C2B5', white: '#FFFFFF' },
-  look: { cover: 'poster', cards: 'plain', count: 'line', info: 'grid', head: 'left' },
+  look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'line', info: 'grid', head: 'left' },
   opening: { act: 'tap', kicker: 'Cameras ready', sayKick: 'Media are invited to', prompt: 'Tap to fire the flashes', label: 'Invitation: press conference',
     steps: [[0, 'flash'], [120, 'light']], nameAt: 1500, leaveAt: 4700 },
   music: { mood: 'elegant' },

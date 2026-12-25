@@ -40,3 +40,4 @@ body[data-theme="graduation-party-001"] .sc-line{font-weight:600}
 .sc.s-pow .gpBits i{animation:gpBang calc(2s + var(--r)*1.4s) calc(var(--q)*.25s) cubic-bezier(.15,.7,.4,1) both}
 @keyframes gpBang{0%{opacity:0;transform:none}6%{opacity:1}45%{opacity:1;transform:translate(calc((var(--r) - .5)*112cqw),calc(-8cqh - var(--q)*48cqh)) rotate(400deg)}100%{opacity:0;transform:translate(calc((var(--r) - .5)*130cqw),36cqh) rotate(900deg)}}
 [data-theme="graduation-party-001"] .nm-xxl{--nm:.46em}
+[data-theme="graduation-party-001"] .inv{--foot:url(/engine/templates/graduation-party-001/assets/cover.svg);--foot-r:1.2}

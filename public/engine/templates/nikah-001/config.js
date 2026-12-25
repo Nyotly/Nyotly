@@ -10,7 +10,7 @@ export const config = design({
     features: ['Rose curtain and nikahnama opening', 'Original marble inlay and garden artwork', 'Bismillah in Arabic', 'Nikah, dinner and rukhsati timings', 'Both families named', 'Countdown to the nikah', 'Venue with Google Maps', 'Guest RSVP', 'Romantic music'] },
   fonts: ['Bellefair', 'Hanken Grotesk:wght@400;600;700', 'Amiri:wght@400;700'],
   palette: { marble: '#FBF8F5', emerald: '#1B5E49', rose: '#C9536E', blush: '#FAE3DD', ink: '#12392F' },
-  look: { cover: 'full', cards: 'plain', count: 'line', info: 'list' }, coverWide: 'wide.svg', blessingLang: 'ar',
+  look: { foot: 'wide', cover: 'full', cards: 'plain', count: 'line', info: 'list' }, coverWide: 'wide.svg', blessingLang: 'ar',
   opening: { act: 'tap', kickerHi: 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', kickerLang: 'ar', kicker: 'In the name of Allah', sayKick: 'The nikah of', prompt: 'Touch the rose curtain', label: 'Invitation: a nikah',
     steps: [[60, 'part'], [1300, 'sign'], [2500, 'bloom']], nameAt: 2700, leaveAt: 6200, bits: { n: 20, cls: 'nkPetal' } },
   music: { mood: 'romantic' },

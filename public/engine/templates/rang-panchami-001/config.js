@@ -11,7 +11,7 @@ export const config = design({
     features: ['Push-the-pichkari opening', 'Original wada courtyard and rahad', 'Breakfast, colours and lunch timings', 'Five-colour countdown', 'What to wear and bring', 'Venue with Google Maps', 'Guest RSVP', 'Cheerful music'] },
   fonts: ['Shrikhand', 'Karla:wght@400;500;600;700', 'Baloo 2:wght@700'],
   palette: { sun: '#FFDC52', gulabi: '#E5106F', kesari: '#F4601A', jambhala: '#7A3EC8', hirva: '#159C5B', nila: '#1E6FD9' },
-  look: { cover: 'split', cards: 'panel', count: 'tiles', info: 'grid', side: 'right' },
+  look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'tiles', info: 'grid', side: 'right' },
   opening: { act: 'pull', pull: { axis: 'y', by: 150, dir: -1 }, kickerLang: 'mr', kickerHi: 'रंगपंचमी', kicker: 'The pichkari is full', sayKick: 'Rang Panchami with', prompt: 'Push the pichkari up', label: 'Invitation: Rang Panchami',
     steps: [[60, 'spray'], [260, 'land']], nameAt: 1200, leaveAt: 4600, bits: { n: 34, cls: 'rpdrop' } },
   music: { mood: 'cheerful' },

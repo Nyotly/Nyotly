@@ -29,3 +29,5 @@ body[data-theme="restaurant-opening-001"] .env.sc{--sc-bg:#2A3014;--sc-ink:#FFF3
 .sc.s-neon .neon{opacity:1;animation:roNeon .8s steps(1,end) both}
 @keyframes roNeon{0%{opacity:.1}12%{opacity:1}22%{opacity:.15}40%{opacity:.9}52%{opacity:.3}64%,100%{opacity:1}}
 .sc.s-neon .steam{opacity:.8;transform:translateY(-6px);transition:opacity 1.4s ease,transform 2.6s ease-out}
+[data-theme="restaurant-opening-001"] .inv{--foot:url(/engine/templates/restaurant-opening-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/restaurant-opening-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="restaurant-opening-001"] .inv{--rim-t:.14;--rim-b:.13}

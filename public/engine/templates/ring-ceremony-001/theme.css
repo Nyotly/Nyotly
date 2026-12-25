@@ -41,3 +41,6 @@ body[data-theme="ring-ceremony-001"] .sc-prompt i{background:#6A4E2A}
 .sc .tw{opacity:0;transform:scale(0) rotate(-30deg)}.sc.s-tw .tw{opacity:1;transform:none;transition:transform .8s cubic-bezier(.2,1.5,.4,1),opacity .3s ease}.sc.s-tw .t1{transition-delay:.35s}.sc.s-tw .t2{transition-delay:.7s}
 @media (max-height:700px){body[data-theme="ring-ceremony-001"] .env.sc>.sc-prompt{bottom:6px}}
 .sc .bok{animation:rcBok 9s ease-in-out infinite alternate}@keyframes rcBok{to{transform:translateY(-10px)}}
+[data-theme="ring-ceremony-001"] .inv{--foot:url(/engine/templates/ring-ceremony-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/ring-ceremony-001/assets/wide.svg);--foot-wr:0.625}
+@media (max-width:480px){body[data-theme="ring-ceremony-001"] .inv .sec-cover{align-items:flex-start}body[data-theme="ring-ceremony-001"] .inv .cover-inner{padding-top:max(44svh,96vw)}}
+@media (max-width:899px){[data-theme="ring-ceremony-001"] .inv[data-lfoot] .sec-closing::after{background-position:50% -8vw;--foot-fade:12%}}

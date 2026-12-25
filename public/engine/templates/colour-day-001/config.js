@@ -10,7 +10,7 @@ export const config = design({
     features: ['Spin-the-wheel opening', 'Original flat colour artwork', 'Plan for the morning', 'What to wear and send', 'Large day countdown', 'Map and directions', 'Parent RSVP'] },
   fonts: ['Unbounded:wght@600;800', 'Onest:wght@400;500;600;700'],
   palette: { yellow: '#FFD91F', amber: '#FFAE00', navy: '#1D1B4C', white: '#FFFFFF', blue: '#1F6FEB' }, coverWide: 'wide.svg',
-  look: { cover: 'full', cards: 'panel', count: 'big', info: 'grid', head: 'left' },
+  look: { foot: 'wide', cover: 'full', cards: 'panel', count: 'big', info: 'grid', head: 'left' },
   opening: { act: 'pull', pull: { axis: 'x', by: 170, dir: 1 }, kicker: 'Which colour today?', sayKick: 'Come and enjoy', prompt: 'Drag to spin the wheel', label: 'Invitation: Colour Day at school',
     steps: [[2150, 'flood'], [2550, 'grid']], nameAt: 3000, leaveAt: 6800 },
   music: { mood: 'cheerful' },

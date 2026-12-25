@@ -30,3 +30,4 @@ body[data-theme="little-chef-day-001"] .env.sc{--sc-bg:#F5CE4F;--sc-ink:#12305E;
 .lcSugar i{left:calc(var(--r)*100%);top:-3%;width:1.4cqw;height:3.6cqw;border-radius:9px;background:#E4502E}.lcSugar i:nth-child(3n){background:#3AA66B}.lcSugar i:nth-child(3n+1){background:#2F6FC4}
 .sc.s-hats .lcSugar i{animation:lcFall calc(2.2s + var(--r)*1.6s) calc(var(--q)*.9s) ease-in both}
 @keyframes lcFall{0%{opacity:0}8%{opacity:1}100%{opacity:1;transform:translateY(108cqh) rotate(calc(var(--q)*900deg))}}
+[data-theme="little-chef-day-001"] .inv{--foot:url(/engine/templates/little-chef-day-001/assets/cover.svg);--foot-r:1.2}

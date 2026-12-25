@@ -30,3 +30,4 @@ body[data-theme="birthday-dinner-001"] .inv:not(.inv-story) .evs-list,[data-them
 .bdbits i{left:50%;top:70%;width:2.2cqw;height:1.6cqw;background:#F2C983}.bdbits i:nth-child(3n){background:#F0826B;border-radius:60% 20%;width:2.8cqw;height:2.2cqw}.bdbits i:nth-child(3n+1){background:#FFF3DC;border-radius:50%;width:1.6cqw}
 .sc.s-cheer .bdbits i{animation:bdBurst calc(1.9s + var(--r)*1.2s) calc(var(--q)*.3s) cubic-bezier(.15,.7,.4,1) both}
 @keyframes bdBurst{0%{opacity:0;transform:none}8%{opacity:1}50%{opacity:1;transform:translate(calc((var(--r) - .5)*110cqw),calc(-24cqh - var(--q)*40cqh)) rotate(300deg)}100%{opacity:0;transform:translate(calc((var(--r) - .5)*125cqw),30cqh) rotate(720deg)}}
+[data-theme="birthday-dinner-001"] .inv{--foot:url(/engine/templates/birthday-dinner-001/assets/cover.svg);--foot-r:1.2}

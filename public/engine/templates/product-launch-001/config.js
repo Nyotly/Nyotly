@@ -10,7 +10,7 @@ export const config = design({
     features: ['Pull-to-unbox opening', 'Large day countdown', 'Unveiling and demo schedule', 'Press and photography notes', 'Venue with Google Maps', 'Guest and press RSVP'] },
   fonts: ['Unbounded:wght@400;600;700', 'Hanken Grotesk:wght@400;600;700'],
   palette: { black: '#0A0A0B', graphite: '#17191C', steel: '#5A6068', white: '#F5F7F0', neon: '#C8FF2E' },
-  look: { cover: 'poster', cards: 'ticket', count: 'big', info: 'list', side: 'right' },
+  look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'big', info: 'list', side: 'right' },
   opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: -1 }, kicker: 'Something new is inside', sayKick: 'You are invited to meet', prompt: 'Pull the lid up', label: 'Invitation: product launch',
     steps: [[60, 'away'], [350, 'open'], [900, 'lit']], nameAt: 1500 },
   music: { mood: 'elegant' },

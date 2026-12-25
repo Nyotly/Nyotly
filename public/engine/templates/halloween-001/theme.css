@@ -36,3 +36,6 @@ body[data-theme="halloween-001"] .env.sc{--sc-bg:#160A2A;--sc-ink:#FFF1DC;--sc-a
 /* the countdown is written on the full moon */
 [data-theme="halloween-001"] .sec-countdown{background:radial-gradient(circle at 50% 50%,#FFF0C8 0 150px,#FFC87A 310px,#7A2F6E 313px,#3B1C66 560px,#1D0F36 720px)}
 [data-theme="halloween-001"] .sec-countdown :is(.sec-title,.cd-done){color:#5A1C10}[data-theme="halloween-001"] .sec-countdown .cd-cell{color:#4A1A14}
+[data-theme="halloween-001"] .inv{--foot:url(/engine/templates/halloween-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/halloween-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="halloween-001"] .inv{--sky:.33}
+@media (max-width:899px){body[data-theme="halloween-001"] .inv .cover-inner{padding-bottom:14px}}

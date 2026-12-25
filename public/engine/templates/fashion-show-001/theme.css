@@ -30,3 +30,4 @@
 @keyframes fsPop{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(.8)}}
 /* long names: shrink a little more, so a long single word is not broken in the middle */
 .env.sc:has(.fs-l) .sc-name{font-size:calc(var(--sc-size)*min(1,var(--k,1)*var(--k,1)*1.18))!important}
+[data-theme="fashion-show-001"] .inv{--foot:url(/engine/templates/fashion-show-001/assets/cover.svg);--foot-r:1.2}

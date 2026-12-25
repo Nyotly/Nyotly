@@ -13,4 +13,4 @@
 [data-theme="hatheli-wedding-001"] .info-ico{background:#3E6B34}
 [data-theme="hatheli-wedding-001"] .rsvp-seal{background:url(/engine/templates/hatheli-wedding-001/assets/palm.svg) center/106% no-repeat;color:#4E1C08}[data-theme="hatheli-wedding-001"] .rsvp-seal span{background:rgba(255,246,234,.94);border-radius:99px;padding:3px 14px}
 [data-theme="hatheli-wedding-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-[data-theme="hatheli-wedding-001"] .inv{--foot:url(/engine/templates/hatheli-wedding-001/assets/cover.svg)}
+[data-theme="hatheli-wedding-001"] .inv{--foot:url(/engine/templates/hatheli-wedding-001/assets/cover.svg);--foot-r:1.2}

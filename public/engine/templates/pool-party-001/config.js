@@ -9,7 +9,7 @@ export const config = design({
     features: ['Splash opening', 'Original pool floats artwork', 'Afternoon plan', 'Countdown to the splash', 'Pool address with Google Maps', 'Safety and towel notes', 'Guest RSVP'] },
   fonts: ['Dela Gothic One', 'Rubik:wght@400;500;600;700'],
   palette: { aqua: '#2CC5D3', deep: '#0A5570', coral: '#FF6B4A', flamingo: '#FF7F9C', sand: '#FFE4CF', sunshine: '#FFD23F' },
-  look: { cover: 'poster', cards: 'tag', count: 'tiles', info: 'chips', side: 'right' },
+  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'chips', side: 'right' },
   opening: { act: 'tap', kicker: 'The water is ready', sayKick: 'Jump in, it is', prompt: 'Tap to make a splash', label: 'Invitation: a pool party',
     steps: [[60, 'splash'], [450, 'float']], nameAt: 1500, leaveAt: 5000 },
   music: { mood: 'cheerful' },

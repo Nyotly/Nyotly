@@ -11,7 +11,7 @@ export const config = design({
     features: ['Spin-the-record opening', 'Original turntable and equaliser city', 'Set times for every DJ', 'Age, ID and entry rules', 'Countdown to doors', 'Venue with Google Maps', 'Guest list by RSVP', 'A track of your own'] },
   fonts: ['Tilt Neon', 'Red Hat Text:wght@400;500;600;700'],
   palette: { night: '#060A1C', cyan: '#2BE4FF', magenta: '#FF3DBB', violet: '#5A1682', white: '#F1F5FF' },
-  look: { cover: 'split', cards: 'panel', count: 'strip', info: 'grid' },
+  look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'strip', info: 'grid' },
   opening: { act: 'hold', holdMs: 1700, kicker: 'The booth is yours', sayKick: 'You are on the list for', prompt: 'Hold to spin it up', label: 'Invitation: DJ night',
     steps: [[60, 'play'], [250, 'drop']], nameAt: 1100, leaveAt: 4800 },
   music: { mood: 'festive' },

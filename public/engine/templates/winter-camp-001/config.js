@@ -10,7 +10,7 @@ export const config = design({
     features: ['Snow-globe opening', 'Original Himachal camp artwork', 'Day-by-day camp plan', 'Warm-clothes packing list', 'Countdown to camp', 'Meeting point with Google Maps', 'Sign-up reply for parents', 'Cheerful music'] },
   fonts: ['Sansita:wght@700;800', 'Nunito Sans:wght@400;600;700;800'],
   palette: { frost: '#D5EAF8', cranberry: '#A8183C', navy: '#1D3F63', deodar: '#2F6E6A', ember: '#FFB347' },
-  look: { cover: 'poster', cards: 'panel', count: 'big', info: 'chips', head: 'center' },
+  look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'big', info: 'chips', head: 'center' },
   opening: { act: 'tap', kicker: 'Mittens on, hold tight', sayKick: 'It is time for', prompt: 'Tap to shake the globe', label: 'Invitation: winter camp',
     steps: [[20, 'shake'], [900, 'clear'], [1500, 'fire'], [1700, 'out']], nameAt: 1900, leaveAt: 5800, bits: { n: 34, cls: 'wcflakes' } },
   music: { mood: 'cheerful' },

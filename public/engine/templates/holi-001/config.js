@@ -10,7 +10,7 @@ export const config = design({
     features: ['Throw-the-gulal opening', 'Original gulal clouds and chikan kurta', 'Colours, rain dance and lunch timings', 'Big countdown', 'What to wear and what to bring', 'Venue with Google Maps', 'Guest RSVP', 'Cheerful music'] },
   fonts: ['Modak', 'Quicksand:wght@500;600;700', 'Tiro Devanagari Hindi'],
   palette: { white: '#FFFFFF', gulal: '#E5106F', neel: '#5A35D6', haldi: '#FFB800', hara: '#06AE90' },
-  look: { cover: 'card', cards: 'tag', count: 'big', info: 'notes' },
+  look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'big', info: 'notes' },
   opening: { act: 'each', eachWait: 650, kickerHi: 'होली है!', kicker: 'This kurta is far too clean', sayKick: 'Come play Holi with', prompt: 'Throw all four colours', label: 'Invitation: Holi party',
     steps: [[50, 'mix'], [700, 'palm']], nameAt: 1000, leaveAt: 4400, bits: { n: 34, cls: 'hodust' } },
   music: { mood: 'cheerful' },

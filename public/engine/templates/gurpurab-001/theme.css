@@ -35,3 +35,4 @@ body[data-theme="gurpurab-001"] .sc-hi{font-family:"Noto Serif Gurmukhi",serif;f
 .gp-sparks i{left:calc(var(--r)*100%);top:calc(24% + var(--q)*26%);width:1.1cqw;height:1.1cqw;border-radius:50%;background:#FFE48A}
 .sc.s-sky .gp-sparks i{animation:gpSpark calc(1.6s + var(--r)*1.4s) calc(.5s + var(--q)*1.6s) ease-in both}
 @keyframes gpSpark{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translateY(16cqh) scale(.4)}}
+[data-theme="gurpurab-001"] .inv{--foot:url(/engine/templates/gurpurab-001/assets/cover.svg);--foot-r:1.2}

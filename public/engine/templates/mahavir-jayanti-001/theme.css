@@ -27,3 +27,4 @@ body[data-theme="mahavir-jayanti-001"] .env.sc{--sc-bg:#8CC7E6;--sc-ink:#16294F;
 .sc.s-rain .mj-petals i{animation:mjFall calc(2.8s + var(--r)*2s) calc(var(--q)*1.3s) ease-in both}
 .mj-petals i{left:calc(var(--r)*100%);top:-4%;width:3.2cqw;height:2.4cqw;border-radius:70% 20% 70% 20%;background:#F5B325}.mj-petals i:nth-child(3n){background:#fff}.mj-petals i:nth-child(4n){background:#E8602C}
 @keyframes mjFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*36cqw),108cqh) rotate(calc(var(--r)*700deg))}}
+[data-theme="mahavir-jayanti-001"] .inv{--foot:url(/engine/templates/mahavir-jayanti-001/assets/cover.svg);--foot-r:1.2}

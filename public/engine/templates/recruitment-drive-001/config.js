@@ -10,7 +10,7 @@ export const config = design({
     features: ['Four doors opening', 'Day plan as token slips', 'What to bring list', 'Countdown to the drive', 'Venue with Google Maps', 'Registration by RSVP'] },
   fonts: ['Familjen Grotesk:wght@500;600;700', 'Figtree:wght@400;600;700'],
   palette: { mint: '#D3F3E3', green: '#0B6346', navy: '#14305C', yellow: '#FFC845', coral: '#FF7A59' },
-  look: { cover: 'split', cards: 'ticket', count: 'strip', info: 'list', head: 'left', side: 'right' },
+  look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'strip', info: 'list', head: 'left', side: 'right' },
   opening: { act: 'each', eachWait: 750, kicker: 'Four doors, four teams', sayKick: 'Come and meet', prompt: 'Tap to open each door', label: 'Invitation to a recruitment drive',
     steps: [[50, 'full']], nameAt: 900 },
   music: { mood: 'cheerful' },

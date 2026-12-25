@@ -39,3 +39,5 @@ body[data-theme="friendship-day-001"] .env.sc{--sc-bg:#1C3368;--sc-ink:#FFFFFF;-
 .fd-bits i{left:49%;top:49%;width:2.4cqw;height:2.4cqw;border-radius:50%;background:#FF4F8B}.fd-bits i:nth-child(3n){background:#FFE04A;border-radius:3px}.fd-bits i:nth-child(3n+1){background:#1FC7B6}.fd-bits i:nth-child(5n){background:#8A6BFF}
 .sc.s-charm .fd-bits i{animation:fdPop calc(1.1s + var(--q)*.9s) calc(var(--r)*.15s) cubic-bezier(.1,.7,.4,1) both}
 @keyframes fdPop{0%{opacity:0;transform:scale(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--r)*360deg)) translate(calc(22cqw + var(--q)*34cqw))}}
+[data-theme="friendship-day-001"] .inv{--foot:url(/engine/templates/friendship-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/friendship-day-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="friendship-day-001"] .inv{--rim-t:.26;--rim-b:.08}

@@ -10,7 +10,7 @@ export const config = design({
     features: ['Rolling-stone opening', 'Original garden tomb and lily artwork', 'Sunrise service and breakfast timings', 'Countdown to Easter morning', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
   fonts: ['Bellota:wght@700', 'Nunito:wght@400;600;700', 'Noto Serif Tamil:wght@600'],
   palette: { dawn: '#FFFAF2', peach: '#FFD9BD', green: '#2F6B3C', stone: '#A47964', plum: '#4A2A35' },
-  look: { cover: 'poster', cards: 'path', count: 'big', info: 'grid' },
+  look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'big', info: 'grid' },
   opening: { act: 'tap', kickerHi: 'கிறிஸ்து உயிர்த்தெழுந்தார்', kickerLang: 'ta', kicker: 'Early on the first day of the week', sayKick: 'Easter morning with', prompt: 'Touch the stone', label: 'Invitation: Easter service',
     steps: [[80, 'roll'], [650, 'light'], [1100, 'bloom']], nameAt: 2100, bits: { n: 18, cls: 'esMotes' } },
   music: { mood: 'elegant' },

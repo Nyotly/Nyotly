@@ -34,3 +34,5 @@ body[data-theme="garba-001"] .env.sc .sc-hi{font-family:"Kumar One",serif;font-s
 .gbglint i{left:calc(var(--q)*96%);top:calc(30% + var(--r)*54%);width:calc(3cqw + var(--q)*4cqw);aspect-ratio:1;background:#fff;clip-path:polygon(50% 0,55% 45%,100% 50%,55% 55%,50% 100%,45% 55%,0 50%,45% 45%)}
 @keyframes gbGlint{0%,100%{opacity:0;transform:scale(.1)}50%{opacity:1;transform:rotate(30deg)}}
 [data-theme="garba-001"] .vn-card h3{line-height:1.4;font-size:1.3rem}
+[data-theme="garba-001"] .inv{--foot:url(/engine/templates/garba-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/garba-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="garba-001"] .inv{--rim-t:.12;--rim-b:.22}

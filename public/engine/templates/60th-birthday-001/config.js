@@ -10,7 +10,7 @@ export const config = design({
     features: ['Sixty-lantern opening', 'Original banyan tree artwork', 'Family lunch and evening plan', 'Countdown to the day', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
   fonts: ['Laila:wght@500;600;700', 'Hind:wght@400;500;600;700'],
   palette: { light: '#FFF1D0', banyan: '#17553A', amber: '#F39A1E', coral: '#B5312F', bark: '#6E4A2E' },
-  look: { cover: 'frame', cards: 'path', count: 'round', info: 'chips' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'frame', cards: 'path', count: 'round', info: 'chips' }, coverWide: 'wide.svg',
   opening: { act: 'hold', holdMs: 2400, kicker: 'One lantern for every year', sayKick: 'Come and celebrate', prompt: 'Hold to light the tree', label: 'Invitation: a 60th birthday celebration',
     steps: [[100, 'sway']], nameAt: 700, bits: { n: 16, cls: 'bybits' } },
   music: { mood: 'cheerful' },

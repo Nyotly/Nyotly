@@ -10,7 +10,7 @@ export const config = design({
     features: ['Self-assembling poster opening', 'Original block-print artwork', 'Stage programme with timings', 'Craft and food stalls', 'Countdown to the fest', 'Venue with Google Maps', 'Family RSVP', 'Festive music'] },
   fonts: ['Rozha One', 'Hind:wght@400;500;600;700'],
   palette: { turmeric: '#FFC93C', indigo: '#23256B', madder: '#A31A28', pink: '#F0467E', leaf: '#157A5A' },
-  look: { cover: 'frame', cards: 'tag', count: 'tiles', info: 'notes', head: 'center' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'frame', cards: 'tag', count: 'tiles', info: 'notes', head: 'center' }, coverWide: 'wide.svg',
   opening: { act: 'tap', kicker: 'Something colourful is coming', sayKick: 'Our school celebrates', prompt: 'Tap to print the poster', label: 'Invitation: school cultural fest',
     steps: [[60, 'fly'], [1500, 'beat']], nameAt: 1700, leaveAt: 5400 },
   music: { mood: 'festive' },

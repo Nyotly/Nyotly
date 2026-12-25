@@ -10,7 +10,7 @@ export const config = design({
     features: ['Press-and-hold abhishek opening', 'Original Shivling, bilva tree and Kailash', 'The four prahar pujas of the night', 'Countdown', 'Venue with Google Maps', 'Guest RSVP', 'Devotional music'] },
   fonts: ['Marcellus', 'Alegreya Sans:wght@400;500;700;800', 'Tiro Devanagari Hindi'],
   palette: { night: '#0A1F27', teal: '#1D5663', silver: '#D3E4E8', ash: '#E9EEEC', copper: '#E59A62' },
-  look: { cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'center' },
+  look: { foot: 'scene', cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'center' },
   opening: { act: 'hold', holdMs: 2200, kickerHi: 'ॐ नमः शिवाय', kicker: 'The great night of Shiva', sayKick: 'Mahashivratri at', prompt: 'Hold to pour the abhishek', label: 'Invitation: Mahashivratri',
     steps: [[300, 'tilak'], [900, 'bilva'], [1500, 'lit']], nameAt: 2100, leaveAt: 5800 },
   music: { mood: 'devotional' },

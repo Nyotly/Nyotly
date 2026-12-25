@@ -40,3 +40,4 @@ body[data-theme="uttarayan-001"] .env.sc{--sc-bg:#2F86BD;--sc-ink:#0F2A45;--sc-a
 [data-theme="uttarayan-001"] .sc.s-shout .shout{opacity:1;transform:none;transition:transform .5s cubic-bezier(.2,1.8,.4,1),opacity .15s}
 [data-theme="uttarayan-001"] .sc.s-more .more{opacity:1;transform:none;transition:transform 1.6s cubic-bezier(.2,.8,.3,1),opacity .8s}
 [data-theme="uttarayan-001"] .sc-hi{font-family:"Mukta Vaani",sans-serif;font-weight:700}
+[data-theme="uttarayan-001"] .inv{--foot:url(/engine/templates/uttarayan-001/assets/cover.svg);--foot-r:1.2}

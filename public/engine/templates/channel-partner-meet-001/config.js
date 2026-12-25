@@ -9,7 +9,7 @@ export const config = design({
     features: ['Interlocking gears opening', 'Session plan in one panel', 'Countdown to the meet', 'Partner notes and one-to-one slots', 'Venue with Google Maps', 'Partner RSVP with count'] },
   fonts: ['Bricolage Grotesque:wght@600;700;800', 'Figtree:wght@400;600;700'],
   palette: { shell: '#FFF3EB', indigo: '#2C2A7C', peach: '#FFD9C4', coral: '#EE8259', lilac: '#8E8AE6' },
-  look: { cover: 'card', cards: 'panel', count: 'tiles', info: 'grid', side: 'right' },
+  look: { foot: 'scene', cover: 'card', cards: 'panel', count: 'tiles', info: 'grid', side: 'right' },
   opening: { act: 'pull', pull: { axis: 'x', by: 150, dir: 1 }, kicker: 'Two halves, one machine', sayKick: 'You are invited to', prompt: 'Pull the halves together', label: 'Invitation: channel partner meet',
     steps: [[60, 'lock'], [260, 'mesh']], nameAt: 1100, leaveAt: 4700 },
   music: { mood: 'cheerful' },

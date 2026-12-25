@@ -35,3 +35,4 @@ body[data-theme="book-launch-001"] .sc-kick{font:400 1.1rem/1.4 "Special Elite",
 @keyframes blFly{0%{opacity:0}12%{opacity:1}100%{opacity:0;transform:translate(calc((var(--r) - .5)*110cqw),calc(-14cqh - var(--q)*40cqh)) rotate(calc((var(--q) - .5)*500deg))}}
 body[data-theme="book-launch-001"] .env.sc{--sc-size:8cqw}
 [data-theme="book-launch-001"] .rsvp-seal{margin-bottom:22px}
+[data-theme="book-launch-001"] .inv{--foot:url(/engine/templates/book-launch-001/assets/cover.svg);--foot-r:1.2}

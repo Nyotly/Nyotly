@@ -7,7 +7,7 @@ export const config = design({
   words: { name: 'Shop name', sub: 'What you sell, in one line', date: 'Opening date', time: 'Opening time' },
   card: { opens: 'Roll up the painted shutter', summary: 'Roll up a painted shutter: the bulbs come on, a coconut is broken and the shop name appears on its hand-painted board. Below: opening puja, first sale, map and replies.', style: 'Traditional', palette: 'festive' },
   fonts: ['Shrikhand', 'Hind:wght@400;600;700', 'Tiro Devanagari Hindi'], palette: ['#C62A1E', '#FFCF3A', '#14506B', '#7CC5AE'],
-  look: { cover: 'poster', cards: 'ticket', count: 'tiles', info: 'chips', head: 'badge' },
+  look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'tiles', info: 'chips', head: 'badge' },
   opening: { act: 'pull', pull: { axis: 'y', by: 240, dir: -1 }, kickerHi: 'शुभ लाभ', kicker: 'A new shop in the bazaar', sayKick: 'Now open for you', prompt: 'Push the shutter up', label: 'Invitation: Shop Opening',
     steps: [[80, 'bulbs'], [650, 'nut']], nameAt: 1400 },
   music: { mood: 'festive' },

@@ -39,3 +39,4 @@ body[data-theme="holi-001"] .env.sc :is(.sc-sk,.sc-line){text-shadow:0 1px 6px r
 /* Modak closes up when small: small headings use the text face */
 [data-theme="holi-001"] :is(.cover-date,.evs-name,.rsvp-seal span,.closing-sig,.vn-card h3,.venue-name){font-family:var(--body);font-weight:700;letter-spacing:0}
 [data-theme="holi-001"] .invite-names{font-size:clamp(2.4rem,10.5vw,3.1rem)}
+[data-theme="holi-001"] .inv{--foot:url(/engine/templates/holi-001/assets/cover.svg);--foot-r:1.35}

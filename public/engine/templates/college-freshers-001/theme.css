@@ -44,3 +44,4 @@ body[data-theme="college-freshers-001"] .sc-prompt i{background:#0A0C0A}
 .sc.s-beat .sc-pic svg .cr-bar{transform:none;animation:crBeat .84s calc(var(--i)*-.13s) ease-in-out 5}@keyframes crBeat{0%,100%{transform:scaleY(1)}30%{transform:scaleY(.42)}60%{transform:scaleY(.84)}80%{transform:scaleY(.3)}}
 @media (min-aspect-ratio:53/100){body[data-theme="college-freshers-001"] .env.sc{--sc-say:7.4%;--sc-size:9.6cqw}}
 @media (min-aspect-ratio:53/100){body[data-theme="college-freshers-001"] .sc .sc-pic svg{height:auto;aspect-ratio:400/820}} /* short screens and laptops: keep the top of the picture, so the line below the name stays clear */
+[data-theme="college-freshers-001"] .inv{--foot:url(/engine/templates/college-freshers-001/assets/cover.svg);--foot-r:1.2}

@@ -10,7 +10,7 @@ export const config = design({
     features: ['Kumkum block print opening', 'Original red bahi-khata artwork', 'Room for your brand name', 'Puja and welcome timings', 'Countdown to the opening', 'Venue with Google Maps', 'Guest RSVP'] },
   fonts: ['Anek Latin:wght@500;600;700;800', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { ledger: '#A5161D', page: '#FFFBEF', teal: '#12383A', brass: '#F0B94A', ink: '#2B1512' },
-  look: { cover: 'card', cards: 'list', count: 'strip', info: 'list', head: 'left' },
+  look: { foot: 'scene', cover: 'card', cards: 'list', count: 'strip', info: 'list', head: 'left' },
   opening: { act: 'tap', kickerHi: 'श्री गणेशाय नमः', kicker: 'The first page of a new business', sayKick: 'Now opening', prompt: 'Press the kumkum block', label: 'Invitation: a new business opens',
     steps: [[330, 'print'], [650, 'lift'], [1050, 'lit']], nameAt: 1800, bits: { n: 18, cls: 'blkbits' } },
   music: { mood: 'elegant' },

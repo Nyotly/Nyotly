@@ -10,7 +10,7 @@ export const config = design({
     features: ['Folder and map opening', 'Original illustrated school-year map', 'Programme with timings', 'What to bring and gate details', 'Map and directions', 'Parent RSVP'] },
   fonts: ['Zilla Slab:wght@500;600;700', 'Work Sans:wght@400;500;600;700'],
   palette: { lagoon: '#C5EBE4', teal: '#12686A', kraft: '#D9AE76', route: '#E2553D', ink: '#123F45' },
-  look: { cover: 'card', cards: 'path', count: 'strip', info: 'list' },
+  look: { foot: 'scene', cover: 'card', cards: 'path', count: 'strip', info: 'list' },
   opening: { act: 'tap', kicker: 'A new school year', sayKick: 'Parents, start here with', prompt: 'Open the folder', label: 'Invitation: parent orientation',
     steps: [[20, 'open'], [900, 'route']], nameAt: 3000, leaveAt: 6600 },
   music: { mood: 'cheerful' },

@@ -10,7 +10,7 @@ export const config = design({
     features: ['Advent wreath opening', 'Original stained-glass star window', 'Order of the evening on a hymn board', 'Countdown to the first carol', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
   fonts: ['IM Fell Double Pica', 'Alegreya Sans:wght@400;700;800'],
   palette: { purple: '#4E2A8C', rose: '#A8386A', glass: '#2B62C6', star: '#F2B84B', lilac: '#F1EEF8' },
-  look: { cover: 'split', cards: 'panel', count: 'tiles', info: 'list' },
+  look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'tiles', info: 'list' },
   opening: { act: 'each', eachWait: 900, kickerHi: 'O come, let us adore Him', kickerLang: 'en', kicker: 'Christmas Eve in church', sayKick: 'Keep Christmas Eve with', prompt: 'Light the five candles', label: 'Invitation: Christmas Eve service',
     steps: [[150, 'glass'], [900, 'floor']], nameAt: 1700, bits: { n: 16, cls: 'csMotes' } },
   music: { mood: 'elegant' },

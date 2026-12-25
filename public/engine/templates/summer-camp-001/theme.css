@@ -36,3 +36,6 @@ body[data-theme="summer-camp-001"] .env.sc>.sc-plaque{padding:9px 16px;margin-to
 .sc .sm-canoe{transform:translateX(150px)}.sc.s-wide .sm-canoe{transform:none;transition:transform 2.6s .2s cubic-bezier(.2,.7,.3,1)}
 .sc .sm-kite{transform:translateY(90px);opacity:0}.sc.s-wide .sm-kite{transform:none;opacity:1;transition:transform 1.4s .1s cubic-bezier(.2,1.2,.4,1),opacity .4s .1s ease}.sc.s-wide .sm-k1{transition-delay:.35s}
 .sc .sm-bird{transform:translate(120px,-130px) rotate(-16deg);opacity:0}.sc.s-day .sm-bird{transform:none;opacity:1;transition:transform .8s cubic-bezier(.2,1,.3,1),opacity .2s ease}
+[data-theme="summer-camp-001"] .inv{--foot:url(/engine/templates/summer-camp-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/summer-camp-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="summer-camp-001"] .inv{--sky:.4}
+@media (max-width:899px){body[data-theme="summer-camp-001"] .inv .cover-inner{padding-bottom:14px}}

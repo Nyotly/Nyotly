@@ -10,7 +10,7 @@ export const config = design({
     features: ['Open-the-tiffin opening', 'Original school-day artwork', 'Timetable for the day', 'Notes for old students and families', 'Countdown to the bell', 'Map and directions', 'Guest RSVP', 'Cheerful school-day music'] },
   fonts: ['Londrina Solid:wght@400;900', 'Nunito Sans:wght@400;600;700;800'],
   palette: { navy: '#16305C', blue: '#2F5FA8', steel: '#C9D2DA', ribbon: '#B52A41', chalk: '#F5C945' },
-  look: { cover: 'poster', cards: 'list', count: 'tiles', info: 'list' },
+  look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'tiles', info: 'list' },
   opening: { act: 'each', eachWait: 900, kicker: 'Lunch break', sayKick: 'The bell has rung for', prompt: 'Open every tiffin box', label: 'Invitation: school reunion',
     steps: [[60, 'bell'], [350, 'fly']], nameAt: 1100, leaveAt: 4800 },
   music: { mood: 'cheerful' },

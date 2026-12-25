@@ -36,3 +36,4 @@ body[data-theme="school-picnic-001"] .env.sc{--sc-bg:#BFE8F7;--sc-ink:#16361A;--
 .sc .cloudA{animation:spCloud 14s ease-in-out infinite alternate}.sc .cloudB{animation:spCloud 11s ease-in-out infinite alternate-reverse}@keyframes spCloud{to{transform:translateX(22px)}}
 .spleaf i{left:calc(50% + var(--r)*56%);top:calc(28% + var(--q)*16%);width:2.6cqw;height:1.3cqw;border-radius:100% 0;background:#86B82F}.spleaf i:nth-child(3n){background:#F5C518}
 .sc.s-cloth .spleaf i{animation:spFall calc(2.4s + var(--r)*1.6s) calc(var(--q)*1.2s) ease-in both}@keyframes spFall{0%{opacity:0}12%{opacity:1}85%{opacity:.9}100%{opacity:0;transform:translate(-42cqw,46cqh) rotate(520deg)}}
+[data-theme="school-picnic-001"] .inv{--foot:url(/engine/templates/school-picnic-001/assets/cover.svg);--foot-r:1.2}

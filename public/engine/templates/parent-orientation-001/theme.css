@@ -24,3 +24,4 @@ body[data-theme="parent-orientation-001"] .env.sc{--sc-bg:#9FD9D2;--sc-ink:#123F
 .sc .rt{opacity:0}.sc.s-route .rt{opacity:1;transition:opacity .12s linear calc(var(--i)*14ms)}
 .sc .pin{opacity:0;transform:translateY(-26px)}
 .sc.s-route .pin{opacity:1;transform:none;transition:transform .45s cubic-bezier(.3,1.7,.5,1) calc(var(--i)*14ms),opacity .15s calc(var(--i)*14ms)}
+[data-theme="parent-orientation-001"] .inv{--foot:url(/engine/templates/parent-orientation-001/assets/cover.svg);--foot-r:1.2}

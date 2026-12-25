@@ -28,3 +28,4 @@ body[data-theme="easter-service-001"] .sc-kick{letter-spacing:.12em}
 .esMotes i{left:calc(30% + var(--r)*56%);top:calc(52% + var(--q)*22%);width:1.4cqw;height:1.4cqw;border-radius:50%;background:#FFFFFF}
 .sc.s-bloom .esMotes i{animation:esRise calc(2.8s + var(--r)*2s) calc(var(--q)*.8s) ease-out both}
 @keyframes esRise{0%{opacity:0;transform:none}30%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--r) - .5)*30cqw),-22cqh)}}
+[data-theme="easter-service-001"] .inv{--foot:url(/engine/templates/easter-service-001/assets/cover.svg);--foot-r:1.2}

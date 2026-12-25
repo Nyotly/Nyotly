@@ -15,3 +15,4 @@ body[data-theme="recruitment-drive-001"] .env.sc{--sc-bg:#BCE8D3;--sc-ink:#14305
 .sc .dr .leaf{transform-origin:0 50%;transition:transform .8s cubic-bezier(.35,0,.15,1)}.sc .dr.on .leaf{transform:scaleX(.13) skewY(-9deg)}
 .sc .dr :is(.lamp,.spill){opacity:0;transition:opacity .6s ease .15s}.sc .dr.on :is(.lamp,.spill){opacity:1}
 .sc .dr .gap{opacity:.25}.sc .dr.d0:not(.on) .gap{animation:rdGap 3.6s ease-in-out infinite}@keyframes rdGap{50%{opacity:1}}
+[data-theme="recruitment-drive-001"] .inv{--foot:url(/engine/templates/recruitment-drive-001/assets/cover.svg);--foot-r:1.2}

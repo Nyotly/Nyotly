@@ -20,3 +20,4 @@ body[data-theme="business-summit-001"] .sc-prompt i{background:#141B33}
 .sc.s-dawn .dawn{opacity:1;transition:opacity .8s ease}.sc.s-dawn .rays{opacity:1;transition:opacity 1.2s ease}
 .sc.s-top .bar{transform:none}.sc.s-top .sunup{transform:none}
 .sc.s-dawn .people{opacity:1;transform:none;transition:opacity .7s .3s ease,transform .7s .3s ease}
+[data-theme="business-summit-001"] .inv{--foot:url(/engine/templates/business-summit-001/assets/cover.svg);--foot-r:1.2}

@@ -10,7 +10,7 @@ export const config = design({
     features: ['Light-the-masterplan opening', 'Original aerial township artwork', 'Separate wide cover for laptops', 'Launch evening timings', 'Countdown to the launch', 'Venue with Google Maps', 'Guest RSVP'] },
   fonts: ['Marcellus', 'Mulish:wght@400;500;600;700'],
   palette: { night: '#041A15', forest: '#0B3A2D', gold: '#E3BE6E', lamp: '#FFD98A', water: '#1C6673' },
-  look: { cover: 'full', cards: 'panel', count: 'round', info: 'list' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'panel', count: 'round', info: 'list' }, coverWide: 'wide.svg',
   opening: { act: 'each', kicker: 'A new address, by night', sayKick: 'You are invited to see', prompt: 'Light the four parts', label: 'Invitation: a real estate project launch',
     steps: [[150, 'roads']], nameAt: 1100, leaveAt: 4500, eachWait: 700 },
   music: { mood: 'elegant' },

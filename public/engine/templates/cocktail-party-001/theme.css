@@ -38,3 +38,4 @@ body[data-theme="cocktail-party-001"] .sc-name{line-height:.95;letter-spacing:-.
 .cpFizz i{left:calc(8% + var(--r)*84%);top:80%;width:calc(1.4cqw + var(--q)*2.4cqw);aspect-ratio:1;border-radius:50%;background:#FFE3AE}.cpFizz i:nth-child(3n){background:#F9A72B}
 .sc.s-sun .cpFizz i{animation:cpRise calc(2.2s + var(--q)*1.8s) calc(var(--r)*.9s) ease-out both}
 @keyframes cpRise{0%{opacity:0;transform:none}15%{opacity:.9}100%{opacity:0;transform:translate(calc((var(--q) - .5)*16cqw),-62cqh)}}
+[data-theme="cocktail-party-001"] .inv{--foot:url(/engine/templates/cocktail-party-001/assets/cover.svg);--foot-r:1.2}

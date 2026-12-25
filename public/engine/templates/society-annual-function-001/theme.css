@@ -25,3 +25,4 @@ body[data-theme="society-annual-function-001"] .sc-prompt i{background:#1C4DA8}
 .sc .sf-spot{transform-origin:50% 0}.sc.s-party .sf-spot{animation:sfSwing 3s ease-in-out infinite alternate}@keyframes sfSwing{0%{transform:rotate(-6deg)}100%{transform:rotate(9deg)}}
 .sf-conf i{left:calc(var(--r)*100%);top:-3%;width:1.9cqw;height:3cqw;border-radius:1px;background:#FFC21F}.sf-conf i:nth-child(3n){background:#FF7A59}.sf-conf i:nth-child(4n){background:#8FD0FF}
 .sc.s-party .sf-conf i{animation:sfConf calc(2.4s + var(--q)*2s) calc(var(--q)*1.2s) linear both}@keyframes sfConf{0%{opacity:0}8%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*30cqw),106cqh) rotate(calc(var(--r)*1300deg))}}
+[data-theme="society-annual-function-001"] .inv{--foot:url(/engine/templates/society-annual-function-001/assets/cover.svg);--foot-r:1.2}
