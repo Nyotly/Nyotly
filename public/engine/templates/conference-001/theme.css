@@ -36,3 +36,4 @@
 .kn2.is-leaving .kb-gate{transform:translateX(-102%);transition:transform 1.05s cubic-bezier(.6,0,.2,1)}.kn2.is-leaving .kb-gate.is-r{transform:translateX(102%) scaleX(-1)}.kn2.is-leaving :is(.kb-badge,.kb-cv){opacity:0;translate:0 -60vh;transition:translate .8s cubic-bezier(.6,0,.8,.4),opacity .5s .3s}
 @media (prefers-reduced-motion:reduce){.kn2 *,.tm-on *{transition:none!important;animation:none!important}}
 [data-theme="conference-001"] .inv .tm .tm-s{width:100%;max-width:900px!important}@media (min-width:900px){[data-theme="conference-001"] .inv .tm .info-list{grid-template-columns:1fr 1fr!important}}
+body[data-theme="conference-001"] .inv:not(.inv-story) .tm .tm-s.sec:is(.sec-events,.sec-gallery){max-width:900px!important}

@@ -1,10 +1,6 @@
 alumni-reunion-001
 parent-orientation-001
-diwali-001
-pool-party-001
 conference-001
 media-launch-001
-holi-001
+diwali-001
 # journeys only
-alumni-reunion-001@old
-parent-orientation-001@old

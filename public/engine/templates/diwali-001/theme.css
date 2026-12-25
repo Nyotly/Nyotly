@@ -45,3 +45,6 @@
 .dw.is-leaving .dw-say{opacity:0!important;transition:opacity .3s}.dw.is-leaving .ow-stage{opacity:0;transform:scale(1.35);transform-origin:50% 88%;transition:opacity .75s .4s ease-in,transform 1.2s cubic-bezier(.5,0,.8,.6)}
 @media (prefers-reduced-motion:reduce){.dw *,.ln-on *{transition:none!important;animation:none!important}}
 [data-theme="diwali-001"] .inv .ln .evs-body>*+*{margin-top:7px}
+
+/* no star behind the last words */
+[data-theme="diwali-001"] .ln .sec-closing :is(p,.closing-title){background:radial-gradient(closest-side,rgba(42,20,80,1) 78%,rgba(42,20,80,0))}
