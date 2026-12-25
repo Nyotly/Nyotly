@@ -8,6 +8,7 @@ export const config = design({
   card: { opens: 'Knock on the front door', summary: 'Knock once and a slate-blue door with an olive wreath swings open to a candlelit hall. Below: the blessing, tea, the way to the new home and replies.', style: 'Minimal', palette: 'light' },
   fonts: ['Gilda Display', 'Nunito Sans:wght@400;600;700'], palette: ['#466079', '#E9E1D3', '#7F9570', '#B68A3A'],
   look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'line', info: 'list' },
+  live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'A new home, a quiet prayer', sayKick: 'Bless this home with', prompt: 'Knock on the door', label: 'Invitation: Home Blessing',
     steps: [[900, 'open'], [1500, 'lit']], nameAt: 2100 },
   music: { mood: 'elegant' }, blessingLang: 'en',
