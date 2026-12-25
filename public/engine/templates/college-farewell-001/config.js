@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Shrikhand', 'Rubik:wght@400;500;600;700'],
   palette: { night: '#1A1740', peach: '#FFB48A', bulb: '#FFE29A', rose: '#C2405A', teal: '#2B9E95' },
   look: { foot: 'wide', cover: 'full', cards: 'path', count: 'round', info: 'grid' }, coverWide: 'wide.svg',
+  parts: { invite: 'stand', events: 'left', venue: 'top', info: 'right' },
   live: true, acts: { leave: [220, 360, 2.2], rsvp: { cam: [210, 610, 380], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 230, dir: 1 }, kicker: 'One last sunset', sayKick: 'This one is for', prompt: 'Pull the sun down', label: 'Invitation: college farewell',
     steps: [[80, 'city'], [650, 'bulbs']], nameAt: 1700, leaveAt: 5200 },

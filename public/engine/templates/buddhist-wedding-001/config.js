@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Forum', 'Mukta:wght@400;500;600;700', 'Tiro Devanagari Marathi'],
   palette: { white: '#F6FAFD', sky: '#BFD9EC', blue: '#27517F', leaf: '#2C5F4B', saffron: '#F39A2E' },
   look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'round', info: 'chips' }, coverWide: 'wide.svg', blessingLang: 'mr',
+  parts: { invite: 'stand', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 430, 2.4], rsvp: { cam: [200, 430, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 170, dir: 1 }, kickerHi: 'नमो बुद्धाय', kickerLang: 'mr', kicker: 'One thread, two lives', sayKick: 'The wedding of', prompt: 'Pull the thread down', label: 'Invitation: a Buddhist wedding',
     steps: [[80, 'tied'], [650, 'lit'], [1000, 'wheel']], nameAt: 1700, leaveAt: 5400, bits: { n: 20, cls: 'bwPet' } },

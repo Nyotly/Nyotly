@@ -12,6 +12,7 @@ export const config = design({
   palette: { night: '#1B0F3A', violet: '#4A2468', amber: '#FFC23D', kandil: '#FF7A3D', rose: '#F2549B' },
   look: { foot: 'wide', cover: 'full', cards: 'path', count: 'line', info: 'grid' },
   coverWide: 'wide.svg',
+  parts: { invite: 'stand' },
   live: true, acts: { leave: [200, 500, 2.2], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 700, kickerLang: 'mr', kickerHi: 'शुभ दीपावली', kicker: 'The lane is waiting', sayKick: 'Diwali at home with', prompt: 'Light all five houses', label: 'Invitation: Diwali at home',
     steps: [[100, 'lane'], [700, 'town']], nameAt: 1500, leaveAt: 5000, bits: { n: 26, cls: 'dwspark' } },

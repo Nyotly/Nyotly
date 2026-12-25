@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Abril Fatface', 'Alegreya Sans:wght@400;500;700;800'],
   palette: { green: '#0F4334', crimson: '#B3213A', ivory: '#F8F1E2', brass: '#C9A45C', ink: '#14241E' },
   look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'strip', info: 'list' },
+  parts: { invite: 'top', events: 'top', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 560, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'Please take your seats', sayKick: 'Coming to this stage', prompt: 'Tap to ring the third bell', label: 'Invitation to a play',
     steps: [[100, 'dim'], [900, 'feet'], [1300, 'lamps'], [1900, 'rise']], nameAt: 2800, leaveAt: 6300, bits: { n: 18, cls: 'tpdust' } },

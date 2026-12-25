@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Grandstander:wght@600;700;800', 'Lexend:wght@400;500;600;700'],
   palette: { paper: '#FFFFFF', coral: '#F2543D', blue: '#2B62D9', yellow: '#FFB800', pink: '#E83E8C', leaf: '#23A25A' }, coverWide: 'wide.svg',
   look: { foot: 'wide', cover: 'frame', cards: 'plain', count: 'round', info: 'chips' },
+  parts: { invite: 'seal', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 450, 2.2], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 2000, kicker: 'We made you something', sayKick: 'For the hands that raise us', prompt: 'Press and hold to paint', label: 'Invitation: Parents’ Day at school',
     steps: [[80, 'grow'], [900, 'sun']], nameAt: 1500, leaveAt: 5000 },

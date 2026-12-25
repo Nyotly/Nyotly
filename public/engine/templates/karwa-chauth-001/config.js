@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Yeseva One', 'Figtree:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { midnight: '#0B0C26', crimson: '#B3122F', wine: '#4A0C1F', silver: '#E4E6F2', moon: '#FFF6DA' },
   look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'round', info: 'list' },
+  parts: { invite: 'stand', events: 'top', venue: 'right', info: 'top' },
   live: true, acts: { leave: [200, 400, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 215, dir: -1 }, kickerHi: 'शुभ करवा चौथ', kicker: 'Waiting for the moon', sayKick: 'Moonrise with', prompt: 'Lift the chhanni to the moon', label: 'Invitation: Karwa Chauth puja and moonrise',
     steps: [[60, 'moon'], [700, 'diya']], nameAt: 1100, leaveAt: 4600, bits: { n: 20, cls: 'kc-sp' } },

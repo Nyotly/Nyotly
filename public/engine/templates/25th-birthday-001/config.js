@@ -10,6 +10,7 @@ export const config = design({
   fonts: ['Anton', 'Archivo:wght@400;600;700;800'],
   palette: { orange: '#FF6A1A', cream: '#FFF1D6', red: '#D3281C', yellow: '#FFC02E', plum: '#7A1F0A' },
   look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'big', info: 'list', head: 'left', side: 'left' },
+  parts: { invite: 'stand', events: 'top', venue: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 230, dir: 1 }, kicker: 'One match. Twenty-five to go.', sayKick: 'Twenty-five lights for', prompt: 'Strike the match across', label: 'Invitation: a 25th birthday party',
     steps: [[250, 'big']], nameAt: 1100, leaveAt: 4600, bits: { n: 26, cls: 'mt-emb' } },

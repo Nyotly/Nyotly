@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Bagel Fat One', 'Hind:wght@400;500;600;700'],
   palette: { night: '#123A86', sky: '#EAF2FF', bulb: '#FFC21F', coral: '#E4603A', white: '#FFFFFF' },
   look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'round', info: 'chips' },
+  parts: { invite: 'top', events: 'left', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 600, 2.4], rsvp: { cam: [200, 600, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'Is everybody home?', sayKick: 'The whole building invites you to', prompt: 'Switch on five balconies', label: 'Invitation: society annual function',
     steps: [[100, 'all'], [850, 'stage'], [1200, 'party']], nameAt: 1700, leaveAt: 5000, bits: { n: 30, cls: 'sf-conf' } },

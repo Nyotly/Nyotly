@@ -10,6 +10,7 @@ export const config = design({
   fonts: ['Bodoni Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400', 'Jost:wght@400;500;600;700'],
   palette: { ink: '#0B1636', royal: '#1F3D86', silver: '#DCE6F5', pearl: '#F1F5FB', orchid: '#7C6BC4' },
   look: { foot: 'wide', cover: 'full', cards: 'list', count: 'big', info: 'list' }, coverWide: 'wide.svg',
+  parts: { invite: 'stand', events: 'top', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 400, 2.6], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'The doors are open', sayKick: 'Please welcome', prompt: 'Tap to welcome the couple', label: 'Invitation: a wedding reception',
     steps: [[50, 'car'], [1050, 'carpet'], [2150, 'lit']], nameAt: 2600, leaveAt: 6000, bits: { n: 18, cls: 'rcSpark' } },

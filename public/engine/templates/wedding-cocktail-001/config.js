@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Poiret One', 'Josefin Sans:wght@400;600;700'],
   palette: { emerald: '#063D31', velvet: '#0E6B54', brass: '#F3D58C', marble: '#F7F2E6', amber: '#F09A4A' },
   look: { foot: 'wide', cover: 'frame', cards: 'panel', count: 'line', info: 'grid' }, coverWide: 'wide.svg',
+  parts: { invite: 'stand', events: 'top', venue: 'top' },
   live: true, acts: { leave: [200, 360, 2.4], rsvp: { cam: [200, 460, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'The rooftop is open', sayKick: 'Raise a glass to', prompt: 'Tap to pour', label: 'Invitation: a wedding cocktail evening',
     steps: [[150, 'l0'], [750, 'l1'], [1250, 'l2'], [1750, 'l3'], [2300, 'lit']], nameAt: 2300, leaveAt: 5600, bits: { n: 24, cls: 'wcFizz' } },

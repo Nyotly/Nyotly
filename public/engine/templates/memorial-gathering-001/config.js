@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Gilda Display', 'Mulish:wght@400;500;600;700'],
   palette: { mist: '#EDF1F4', white: '#FFFFFF', water: '#8FA6B4', slate: '#34495A', candle: '#FFE3AE' },
   look: { foot: 'wide', cover: 'full', cards: 'list', count: 'line', info: 'list' }, coverWide: 'wide.svg',
+  parts: { invite: 'top', info: 'top' },
   live: true, acts: { leave: [160, 560, 2], rsvp: { cam: [200, 520, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 1900, kicker: 'With love and remembrance', sayKick: 'In loving memory of', prompt: 'Hold to light the candle', label: 'Memorial gathering notice',
     steps: [[100, 'lit'], [500, 'calm']], nameAt: 1300, leaveAt: 5000 },

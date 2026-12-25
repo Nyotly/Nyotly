@@ -36,6 +36,7 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/bulbule-baby-001/assets/stage.svg' }] },
+  parts: { invite: 'stand', events: 'top', venue: 'left', info: 'right' },
   live: true, acts: { leave: [200, 540, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/bulbule-baby-001/assets/scene.svg',

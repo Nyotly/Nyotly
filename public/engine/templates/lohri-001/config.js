@@ -13,6 +13,7 @@ export const config = design({
   fonts: ['Langar', 'Mukta Mahee:wght@400;500;600;700'],
   palette: { khaddar: '#7A1230', silk: '#FFC63A', orange: '#FF7A1F', pink: '#F0488A', night: '#1C2A56' },
   look: { foot: 'scene', cover: 'frame', cards: 'panel', count: 'tiles', info: 'grid', head: 'center' },
+  parts: { invite: 'top', events: 'top', venue: 'right', info: 'top' },
   live: true, acts: { leave: [200, 470, 2.4], rsvp: { cam: [200, 490, 400], ar: 1 } },
   opening: { act: 'each', kickerHi: 'ਲੋਹੜੀ ਦੀਆਂ ਲੱਖ ਲੱਖ ਵਧਾਈਆਂ', kickerLang: 'pa', kicker: 'Happy Lohri', sayKick: 'Come round the fire with', prompt: 'Throw all three into the fire', label: 'Invitation: Lohri bonfire',
     steps: [[60, 'dance'], [250, 'blaze']], eachWait: 900, nameAt: 1200, leaveAt: 4800, bits: { n: 34, cls: 'loBits' } },

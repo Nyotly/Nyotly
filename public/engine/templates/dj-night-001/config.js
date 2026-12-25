@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Tilt Neon', 'Red Hat Text:wght@400;500;600;700'],
   palette: { night: '#060A1C', cyan: '#2BE4FF', magenta: '#FF3DBB', violet: '#5A1682', white: '#F1F5FF' },
   look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'strip', info: 'grid' },
+  parts: { invite: 'seal', events: 'right', venue: 'top' },
   live: true, acts: { leave: [200, 560, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 1700, kicker: 'The booth is yours', sayKick: 'You are on the list for', prompt: 'Hold to spin it up', label: 'Invitation: DJ night',
     steps: [[60, 'play'], [250, 'drop']], nameAt: 1100, leaveAt: 4800 },

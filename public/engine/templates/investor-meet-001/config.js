@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Familjen Grotesk:wght@500;600;700', 'Figtree:wght@400;600;700'],
   palette: { midnight: '#070F24', blue: '#17325C', mint: '#7CF0C8', mist: '#C3D2EA', pale: '#E4FFF5' },
   look: { foot: 'wide', cover: 'full', cards: 'path', count: 'big', info: 'grid', head: 'left' }, coverWide: 'wide.svg',
+  parts: { invite: 'top', venue: 'top' },
   live: true, acts: { leave: [200, 440, 2.2], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 230, dir: -1 }, kicker: 'Look a little further', sayKick: 'You are invited to', prompt: 'Pull the bright star up', label: 'Invitation: Investor Meet',
     steps: [[150, 'kin']], nameAt: 1000, leaveAt: 4400 },

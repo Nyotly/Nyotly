@@ -13,6 +13,7 @@ export const config = design({
   fonts: ['Eczar:wght@500;600;700', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { straw: '#EED9A6', vermilion: '#A8261A', ink: '#1E1410', ochre: '#D98B22', night: '#22305E' },
   look: { foot: 'scene', cover: 'frame', cards: 'list', count: 'big', info: 'chips' },
+  parts: { invite: 'top', events: 'left', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 570, 2.4], rsvp: { cam: [200, 500, 380], ar: 1 } },
   opening: { act: 'hold', holdMs: 3400, kickerHi: '॥ श्री गणेशाय नमः ॥', kicker: 'One day, one night, one book', sayKick: 'Akhand Ramayan Path', prompt: 'Press and hold to read', label: 'Invitation: Akhand Ramayan Path',
     steps: [[100, 'full']], nameAt: 900, leaveAt: 5000 },

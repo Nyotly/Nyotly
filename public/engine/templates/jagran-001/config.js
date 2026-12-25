@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Eczar:wght@500;600;700', 'Anek Latin:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { midnight: '#141044', indigo: '#2A2E80', jyot: '#FFC24A', dawn: '#D9738A', sunrise: '#FFE3A0' },
   look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'big', info: 'chips' },
+  parts: { invite: 'stand', events: 'top', info: 'right', venue: 'left' },
   live: true, acts: { leave: [200, 520, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 3600, kickerHi: 'जय माता दी', kicker: 'One night, one jyot', sayKick: 'Stay awake with', prompt: 'Press and hold till dawn', label: 'Invitation: Mata ka Jagran',
     steps: [[50, 'rays']], nameAt: 900, leaveAt: 4900 },

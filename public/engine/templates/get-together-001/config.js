@@ -10,6 +10,7 @@ export const config = design({
   fonts: ['Caveat Brush', 'Figtree:wght@400;500;600;700'],
   palette: { forest: '#14463A', leaf: '#3F8F62', ginger: '#E07A2B', mist: '#E8F1E7', chilli: '#B5492C' },
   look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'round', info: 'grid' },
+  parts: { invite: 'stand', events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 560, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 2100, kicker: 'It is raining outside', sayKick: 'The kettle is on', prompt: 'Hold to pour the chai', label: 'Invitation: weekend get-together',
     steps: [[60, 'rest'], [350, 'clear'], [800, 'friends']], nameAt: 1700, leaveAt: 5300 },

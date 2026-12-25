@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Jost:wght@400;600;700', 'Work Sans:wght@400;600;700'],
   palette: { paper: '#F6F5F0', red: '#E0301E', blue: '#1646C8', yellow: '#FFC21A', ink: '#16161A' },
   look: { foot: 'scene', cover: 'split', cards: 'tag', count: 'tiles', info: 'grid', head: 'left' },
+  parts: { invite: 'top', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 650, kicker: 'A new name is ready', sayKick: 'Say hello to', prompt: 'Place the four pieces', label: 'Invitation: brand launch',
     steps: [[60, 'snap'], [450, 'poster']], nameAt: 1100 },

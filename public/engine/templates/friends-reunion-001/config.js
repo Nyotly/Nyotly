@@ -10,6 +10,7 @@ export const config = design({
   fonts: ['Lilita One', 'Hind:wght@400;500;600;700'],
   palette: { hood: '#FFC91F', green: '#0A5A32', tar: '#1B1A17', cream: '#FFF7DC', chilli: '#E4452E' },
   look: { foot: 'wide', cover: 'full', cards: 'path', count: 'big', info: 'chips', head: 'left' }, coverWide: 'wide.svg',
+  parts: { invite: 'stand', venue: 'left' },
   live: true, acts: { leave: [200, 560, 2.2], rsvp: { cam: [200, 530, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 250, dir: 1 }, kicker: 'Three more to pick up', sayKick: 'Everyone is in', prompt: 'Pull the auto to the right', label: 'Invitation: friends reunion',
     steps: [[60, 'honk'], [420, 'lit']], nameAt: 1100, leaveAt: 4700 },

@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Inknut Antiqua:wght@500;600;700', 'Mukta:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { charcoal: '#171116', wood: '#6E4630', ember: '#E8431A', flame: '#FFB13C', moon: '#FBE9C2' },
   look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'strip', info: 'list', head: 'left' },
+  parts: { invite: 'top', events: 'right', info: 'top' },
   live: true, acts: { leave: [200, 520, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 1800, kickerHi: 'होलिका दहन', kicker: 'Full moon of Phalgun', sayKick: 'Holika Dahan with', prompt: 'Press and hold to light', label: 'Invitation: Holika Dahan',
     steps: [[50, 'lit'], [400, 'sparks']], nameAt: 1300, leaveAt: 4900, bits: { n: 36, cls: 'hdspark' } },

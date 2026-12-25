@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Mali:wght@600;700', 'Andika:wght@400;700'],
   palette: { paper: '#FFFFFF', blue: '#1C5FB3', red: '#E8402F', yellow: '#FFC61A', green: '#35A64B', ink: '#22356B' },
   look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'round', info: 'grid', head: 'center' },
+  parts: { invite: 'stand', events: 'right', venue: 'top' },
   live: true, acts: { leave: [200, 540, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'Somebody small has big news', sayKick: 'Hip hip hooray for', prompt: 'Touch the three blocks', label: 'Invitation: Kindergarten Graduation', eachWait: 750,
     steps: [[50, 'stack'], [750, 'kcap'], [1250, 'stars']], nameAt: 1700 },

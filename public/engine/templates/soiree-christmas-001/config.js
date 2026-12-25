@@ -27,6 +27,7 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/soiree-christmas-001/assets/stage.svg' }] },
+  parts: { invite: 'top', events: 'top' },
   live: true, acts: { leave: [200, 380, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/soiree-christmas-001/assets/scene.svg',

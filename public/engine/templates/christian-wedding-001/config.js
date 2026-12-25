@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Pinyon Script', 'EB Garamond:ital,wght@0,400;0,500;0,600;1,400', 'Lato:wght@400;700'],
   palette: { white: '#FFFFFF', mist: '#F1F8F5', seagreen: '#17544D', aqua: '#9CCFC2', bronze: '#C39A4B' },
   look: { foot: 'scene', cover: 'split', cards: 'tag', count: 'tiles', info: 'grid' }, blessingLang: 'en',
+  parts: { invite: 'seal', events: 'right', venue: 'top' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'Two families, two bells', sayKick: 'The wedding of', prompt: 'Tap to ring the bells', label: 'Invitation: a church wedding',
     steps: [[30, 'ring'], [700, 'bloom'], [1500, 'doors']], nameAt: 2300, leaveAt: 6000, bits: { n: 22, cls: 'cwPetal' } },

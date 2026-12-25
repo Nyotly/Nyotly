@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Gloock', 'Instrument Sans:ital,wght@0,400;0,500;0,600;0,700;1,500'],
   palette: { mist: '#F4F6F1', teal: '#145B5C', rust: '#A8452A', sea: '#8CC7C0', apricot: '#E9A06C' },
   look: { foot: 'scene', cover: 'split', cards: 'path', count: 'big', info: 'grid', side: 'right' },
+  parts: { invite: 'seal', events: 'right', info: 'left' },
   live: true, acts: { leave: [200, 460, 2.6], rsvp: { cam: [200, 460, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 220, dir: 1 }, kicker: 'Two families, one cloth', sayKick: 'The wedding of', prompt: 'Pull the shuttle right', label: 'Invitation: a wedding of two families',
     steps: [[150, 'woven'], [500, 'ring']], nameAt: 1300, leaveAt: 5000, bits: { n: 18, cls: 'wvPet' } },

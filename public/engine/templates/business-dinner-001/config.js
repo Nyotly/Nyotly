@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Gloock', 'Figtree:wght@400;600;700'],
   palette: { bottle: '#123D2E', ivory: '#F7F2E4', brass: '#C99A45', linen: '#FFFDF5', ink: '#13281F' },
   look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'line', info: 'list' },
+  parts: { invite: 'stand', events: 'left', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'Your table is ready', sayKick: 'You are invited to', prompt: 'Touch the napkin', label: 'Invitation: business dinner',
     steps: [[100, 'u0'], [520, 'u1'], [940, 'u2'], [1300, 'far']], nameAt: 1650, leaveAt: 5000 },

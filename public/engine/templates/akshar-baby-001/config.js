@@ -34,6 +34,7 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/akshar-baby-001/assets/stage.svg' }] },
+  parts: { invite: 'seal' },
   live: true,
   opening: {
     type: 'akshar',

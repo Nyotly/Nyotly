@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Bree Serif', 'Hind Siliguri:wght@400;600;700', 'Noto Serif Bengali:wght@600'],
   palette: { cotton: '#FFFDF8', red: '#B5121B', tea: '#2F6B3A', kopou: '#E58FC0', bamboo: '#C99A4C' },
   look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'strip', info: 'grid' }, coverWide: 'wide.svg',
+  parts: { invite: 'top', events: 'left', venue: 'right' },
   live: 'wide', acts: { leave: [200, 530, 2.6], rsvp: { cam: [200, 590, 370], ar: 1.1 } },
   opening: { act: 'tap', kickerHi: 'ৰঙালী বিহুৰ শুভেচ্ছা', kickerLang: 'as', kicker: 'Bohag has come', sayKick: 'Rongali Bihu with', prompt: 'Tap the dhol', label: 'Invitation: Rongali Bihu',
     steps: [[900, 'gamosa'], [1500, 'dance']], nameAt: 2000, leaveAt: 5600, bits: { n: 18, cls: 'bhPhul' } },

@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Lilita One', 'Outfit:wght@400;500;600;700'],
   palette: { sky: '#BFE6FB', peach: '#FFC7A3', plum: '#5B2A86', coral: '#FF6F59', mint: '#4CC9A7' },
   look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'round', info: 'chips' },
+  parts: { invite: 'stand', events: 'top', venue: 'left', info: 'right' },
   live: true, acts: { leave: [200, 470, 2.4], rsvp: { cam: [200, 460, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'One document is waiting', sayKick: 'Printed for you', prompt: 'Tap the printer', label: 'Invitation to an office celebration',
     steps: [[0, 'print'], [1300, 'pop'], [1900, 'cake']], nameAt: 1900, leaveAt: 5400, bits: { n: 26, cls: 'ocbits' } },

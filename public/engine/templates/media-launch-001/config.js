@@ -12,6 +12,7 @@ export const config = design({
   palette: { black: '#0A1114', teal: '#2EC4BF', orange: '#FF8A3C', slate: '#18242A', cream: '#F4EFE6' },
   coverWide: 'wide.svg',
   look: { foot: 'wide', cover: 'full', cards: 'tag', count: 'big', info: 'list', head: 'left' },
+  parts: { invite: 'seal', events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 240, 2.4], rsvp: { cam: [200, 400, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 130, dir: 1 }, kicker: 'Quiet on set', sayKick: 'You are invited to', prompt: 'Pull the clapper down', label: 'Invitation: media launch',
     steps: [[0, 'clap'], [160, 'lit']], nameAt: 900, leaveAt: 4300 },

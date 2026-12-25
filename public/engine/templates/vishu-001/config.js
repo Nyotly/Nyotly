@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Manjari:wght@400;700', 'Mulish:wght@400;600;700', 'Noto Serif Malayalam:wght@500;600'],
   palette: { teak: '#2A130A', konna: '#FFD23F', kasavu: '#FFF9EA', bronze: '#C08A2A', leaf: '#3F7A2E' },
   look: { foot: 'wide', cover: 'full', cards: 'list', count: 'round', info: 'chips' }, coverWide: 'wide.svg',
+  parts: { invite: 'top', venue: 'top' },
   live: true, acts: { leave: [200, 440, 2.2], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'വിഷുക്കണി', kickerLang: 'ml', kicker: 'Keep your eyes closed', sayKick: 'Happy Vishu from', prompt: 'Now open your eyes', label: 'Invitation: Vishu at home',
     steps: [[1000, 'lit'], [1500, 'gold']], nameAt: 2400, leaveAt: 6200, bits: { n: 20, cls: 'vsPetals' } },

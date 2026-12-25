@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Yeseva One', 'Mukta Mahee:wght@400;600;700'],
   palette: { mustard: '#F9BE45', phulkari: '#B5124F', orange: '#D9560B', green: '#1F8A5B', ink: '#4A0A24' },
   look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'strip', info: 'chips', head: 'badge' }, blessingLang: 'pa',
+  parts: { invite: 'seal', events: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'each', kickerHi: 'ਰੋਕਾ', kickerLang: 'pa', kicker: 'Help us fill the thaal', sayKick: 'Rishta pakka', prompt: 'Place the three shaguns', label: 'Invitation: a roka ceremony', eachWait: 900,
     steps: [[100, 'gold'], [500, 'gen']], nameAt: 1700, leaveAt: 5000 },

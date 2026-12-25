@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Gloock', 'Karla:wght@400;500;600;700'],
   palette: { oxblood: '#4A0C18', linen: '#FBF3E6', brass: '#E3B565', coral: '#F0826B', leaf: '#6E8B57' },
   look: { foot: 'scene', cover: 'split', cards: 'plain', count: 'big', info: 'list' },
+  parts: { invite: 'stand', events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 230, dir: -1 }, kicker: 'Your table is ready', sayKick: 'Tonight we toast', prompt: 'Lift the cloche', label: 'Invitation: a birthday dinner',
     steps: [[120, 'rise'], [380, 'cheer']], nameAt: 1100, bits: { n: 26, cls: 'bdbits' } },

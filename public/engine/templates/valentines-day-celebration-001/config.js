@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Gloock', 'Figtree:wght@400;500;600;700'],
   palette: { blush: '#FBE4E3', raspberry: '#A3123F', plum: '#3E1240', lamp: '#FFC98A', rose: '#E86A86' },
   look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'round', info: 'list' },
+  parts: { invite: 'seal', events: 'right', info: 'left' },
   live: true, acts: { leave: [200, 520, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'Three locks, three keys', sayKick: 'Be our Valentines', prompt: 'Turn the three keys', label: 'Invitation: a Valentine’s Day evening',
     steps: [[150, 'lamps'], [500, 'hearts']], nameAt: 1300, bits: { n: 16, cls: 'vhearts' } },

@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Marcellus', 'Mulish:wght@400;600;700'],
   palette: { olive: '#262B14', moss: '#4B5424', gold: '#E6C878', leather: '#6A3D20', ivory: '#F4EFD9' },
   look: { foot: 'wide', cover: 'full', cards: 'path', count: 'big', info: 'list' }, coverWide: 'wide.svg',
+  parts: { invite: 'stand', events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 300, 2.4], rsvp: { cam: [200, 360, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 2000, kicker: 'A working life, on time', sayKick: 'With gratitude to', prompt: 'Hold to wind the watch', label: 'Invitation to an office retirement ceremony',
     steps: [[250, 'open'], [500, 'rest']], nameAt: 1700, leaveAt: 5200 },

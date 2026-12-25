@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Arima:wght@500;600;700', 'Catamaran:wght@400;600;700'],
   palette: { mango: '#FFE79E', arakku: '#A3122B', green: '#0F6B41', brass: '#C98B22', ink: '#3B0D14' },
   look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'round', info: 'chips' },
+  parts: { invite: 'stand', events: 'top', venue: 'right', info: 'left' },
   live: true, acts: { leave: [200, 560, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 1000, kickerHi: 'வளைகாப்பு', kickerLang: 'ta', kicker: 'Bangles for the mother-to-be', sayKick: 'Come and bless', prompt: 'Slide on the bangles', label: 'Invitation: Valaikappu',
     steps: [[60, 'ring'], [500, 'lit']], nameAt: 1400, bits: { n: 20, cls: 'vkfall' } },

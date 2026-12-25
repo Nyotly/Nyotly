@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Arima:wght@500;600;700', 'Karla:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { rose: '#EE8FA6', haldi: '#F7B92C', geru: '#A63A24', roli: '#CF1230', rice: '#FFFBEA' },
   look: { foot: 'scene', cover: 'split', cards: 'plain', count: 'strip', info: 'chips' },
+  parts: { invite: 'top', events: 'top', venue: 'right', info: 'left' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'शुभ भाई दूज', kicker: 'A tilak, and a full plate', sayKick: 'Bhai Dooj with', prompt: 'Touch to put the tilak', label: 'Invitation: Bhai Dooj tilak and lunch',
     steps: [[30, 'touch'], [900, 'tilak'], [1250, 'rice'], [1600, 'aarti']], nameAt: 2300, leaveAt: 6000, bits: { n: 24, cls: 'bd-gr' } },

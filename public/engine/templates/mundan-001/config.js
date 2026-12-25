@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Yatra One', 'Hind:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { mist: '#EAF5F6', river: '#125A75', haldi: '#F2B01E', mauli: '#B8261F', ink: '#12323F' },
   look: { foot: 'wide', cover: 'full', cards: 'ticket', count: 'tiles', info: 'list' }, coverWide: 'wide.svg',
+  parts: { invite: 'stand', venue: 'top', info: 'top' },
   live: true, acts: { leave: [200, 330, 2.2], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 200, dir: 1 }, kickerHi: 'मुंडन संस्कार', kicker: 'The first curl goes to Ganga ji', sayKick: 'Come and bless', prompt: 'Draw the cloth aside', label: 'Invitation: Mundan ceremony',
     steps: [[80, 'open'], [700, 'dawn'], [1300, 'float']], nameAt: 2300, leaveAt: 5700 },

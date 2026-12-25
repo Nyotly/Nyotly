@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Dela Gothic One', 'Hanken Grotesk:wght@400;500;600;700;800'],
   palette: { pink: '#FF3D8B', blue: '#2A1FC4', yellow: '#FFE600', night: '#171046', white: '#FFFFFF' },
   look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'big', info: 'notes', head: 'badge' },
+  parts: { invite: 'stand', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 240, dir: 1 }, kicker: 'Shh. Not yet.', sayKick: 'Now showing', prompt: 'Rip this poster down', label: 'Invitation: college fest',
     steps: [[60, 'rip'], [420, 'show']], nameAt: 1100, leaveAt: 4700, bits: { n: 18, cls: 'cf-bits' } },

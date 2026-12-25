@@ -13,6 +13,7 @@ export const config = design({
   palette: { leaf: '#1F5A2E', saffron: '#E8501E', marigold: '#FFB02E', pale: '#F2F7E4', wood: '#8A4419' },
   look: { foot: 'scene', cover: 'frame', cards: 'list', count: 'big', info: 'grid' },
   decor: { cover: [{ cls: 'k-art rk-tall', src: '/engine/templates/ram-katha-001/assets/stage.svg' }, { cls: 'k-art rk-wide', src: '/engine/templates/ram-katha-001/assets/cover-wide.svg' }] },
+  parts: { invite: 'stand', events: 'top', venue: 'right' },
   live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 430, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: '॥ श्री राम कथा ॥', kicker: 'Nine days together', sayKick: 'Listen to Ram Katha with', prompt: 'Tap to release the arrow', label: 'Invitation: Shri Ram Katha',
     steps: [[430, 'shoot'], [640, 'open'], [1150, 'raj']], nameAt: 1900, bits: { n: 20, cls: 'rk-leaves' } },

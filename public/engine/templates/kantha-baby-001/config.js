@@ -36,6 +36,7 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/kantha-baby-001/assets/stage.svg' }] },
+  parts: { invite: 'stand', events: 'top', venue: 'right', info: 'left' },
   live: true,
   opening: {
     type: 'kantha',

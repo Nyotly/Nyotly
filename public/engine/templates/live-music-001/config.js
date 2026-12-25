@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Caprasimo', 'Karla:wght@400;500;600;700;800'],
   palette: { cream: '#FBF1E0', rust: '#B5451F', brown: '#3B1D12', amber: '#FFB454', leaf: '#5E7A5A' },
   look: { foot: 'scene', cover: 'card', cards: 'ticket', count: 'tiles', info: 'notes' },
+  parts: { invite: 'top', events: 'right', venue: 'left', info: 'left' },
   live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 200, dir: -1 }, kicker: 'It is a little quiet in here', sayKick: 'Pull up a chair for', prompt: 'Drag up to turn it up', label: 'Invitation: live music evening',
     steps: [[60, 'loud'], [380, 'bulbs']], nameAt: 1400, leaveAt: 4800 },

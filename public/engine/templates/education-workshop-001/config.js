@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Lexend:wght@500;600;700', 'Atkinson Hyperlegible:wght@400;700'],
   palette: { cobalt: '#1D3FD2', paper: '#F4F7FF', coral: '#F9502F', yellow: '#FFC02B', mint: '#7DF0CF' },
   look: { foot: 'scene', cover: 'split', cards: 'list', count: 'strip', info: 'grid', head: 'left', side: 'right' },
+  parts: { invite: 'top', events: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 900, kicker: 'A desk full of ideas', sayKick: 'You are invited to', prompt: 'Put the four tools in place', label: 'Invitation: workshop and seminar',
     steps: [[80, 'grid'], [650, 'idea']], nameAt: 1300, leaveAt: 4700 },

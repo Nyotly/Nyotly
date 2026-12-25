@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Caprasimo', 'Figtree:wght@400;600;700'],
   palette: { sky: '#BFE3E6', leaf: '#5FA94E', soil: '#7A4A28', clay: '#C98B55', bird: '#D8452F' },
   look: { foot: 'wide', cover: 'full', cards: 'path', count: 'strip', info: 'chips' }, coverWide: 'wide.svg',
+  parts: { invite: 'stand', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 360, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 2600, kicker: 'There is a seed under here', sayKick: 'Come and plant with us on', prompt: 'Hold to water the seed', label: 'Invitation: Environment Day',
     steps: [[80, 'tree'], [900, 'birds']], nameAt: 1700 },

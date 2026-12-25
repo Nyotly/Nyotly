@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Young Serif', 'Karla:wght@400;500;600;700'],
   palette: { kraft: '#C99A66', cream: '#FBF5EA', sage: '#A9BB9A', plum: '#5B2A48', marigold: '#F08A14' },
   look: { foot: 'scene', cover: 'split', cards: 'plain', count: 'strip', info: 'notes', head: 'left' },
+  parts: { invite: 'seal', events: 'top', venue: 'right', info: 'left' },
   live: true, acts: { leave: [200, 560, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'Something small for you', sayKick: 'From our home to yours', prompt: 'Untie the three parcels', label: 'Invitation: a thank-you gathering',
     eachWait: 700, steps: [[50, 'glow']], nameAt: 700, leaveAt: 4300 },
