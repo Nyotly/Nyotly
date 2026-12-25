@@ -13,6 +13,7 @@ export const config = design({
   fonts: ['Mogra', 'Mukta Vaani:wght@400;500;600;700'],
   palette: { sky: '#EAF6FB', blue: '#125390', kite: '#E63B2E', marigold: '#FFC21F', manja: '#F0569B' },
   look: { foot: 'scene', cover: 'split', cards: 'tag', count: 'round', info: 'notes', side: 'right' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: 1 }, kickerHi: 'ઉત્તરાયણની શુભકામનાઓ', kickerLang: 'gu', kicker: 'Uttarayan', sayKick: 'Fly from the terrace of', prompt: 'Pull the string down', label: 'Invitation: Uttarayan on our terrace',
     steps: [[60, 'cross'], [420, 'cut'], [700, 'shout'], [1000, 'more']], nameAt: 1700, leaveAt: 5300 },
   music: { mood: 'cheerful' },

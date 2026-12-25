@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Grandstander:wght@700;800;900', 'Karla:wght@400;500;600;700'],
   palette: { mango: '#FFDC70', tartan: '#B3211A', meadow: '#1F5B33', cream: '#FFFBEF', navy: '#1E2F5C' },
   look: { foot: 'scene', cover: 'card', cards: 'path', count: 'line', info: 'chips' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 240, dir: 1 }, kicker: 'We found a shady spot', sayKick: 'Room on the blanket for you', prompt: 'Pull the corner down', label: 'Invitation: a picnic',
     steps: [[120, 'land'], [900, 'fly']], nameAt: 1700, leaveAt: 5200 },
   music: { mood: 'cheerful' },
