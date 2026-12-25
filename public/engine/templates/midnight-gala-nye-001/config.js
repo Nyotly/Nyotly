@@ -50,7 +50,7 @@ export const config = {
     "subtitle": "hosted by Rishabh & Naina",
     "heading": "You are cordially invited to",
     "message": "Dinner, dancing and the stroke of midnight beneath the chandeliers.",
-    "date": "2026-12-31",
+    "date": "2027-12-31",
     "time": "20:30",
     "city": "Jaipur, Rajasthan"
   },
@@ -75,7 +75,7 @@ export const config = {
     "items": [
       {
         "name": "Reception",
-        "date": "2026-12-31",
+        "date": "2027-12-31",
         "start": "20:30",
         "end": "",
         "venue": "The grand foyer (demo)",
@@ -86,7 +86,7 @@ export const config = {
       },
       {
         "name": "Gala dinner",
-        "date": "2026-12-31",
+        "date": "2027-12-31",
         "start": "21:30",
         "end": "",
         "venue": "The ballroom (demo)",
@@ -97,7 +97,7 @@ export const config = {
       },
       {
         "name": "Midnight & dancing",
-        "date": "2026-12-31",
+        "date": "2027-12-31",
         "start": "23:50",
         "end": "02:00",
         "venue": "The ballroom (demo)",
@@ -186,7 +186,7 @@ export const config = {
     "show": true,
     "title": "The favour of a reply",
     "note": "Please let us know by 20 December.",
-    "deadline": "2026-12-20",
+    "deadline": "2027-12-20",
     "allowGuestCount": true,
     "maxGuests": 4
   },

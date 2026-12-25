@@ -135,3 +135,4 @@ body[data-theme="velvet-stage-wedding-001"]{background:radial-gradient(80% 50% a
 [data-theme="velvet-stage-wedding-001"] .sec-cover .sec-decor{position:absolute;inset:0;z-index:2;pointer-events:none}[data-theme="velvet-stage-wedding-001"] .vs-top,[data-theme="velvet-stage-wedding-001"] .vs-foot{position:absolute;left:0;width:100%;height:auto;max-width:none}[data-theme="velvet-stage-wedding-001"] .vs-top{top:0}[data-theme="velvet-stage-wedding-001"] .vs-foot{bottom:0}
 [data-theme="velvet-stage-wedding-001"] .sec-cover{padding-bottom:min(42vw,280px);min-height:max(100svh,740px)}[data-theme="velvet-stage-wedding-001"] .sec-cover .scroll-cue{display:none}
 [data-theme="velvet-stage-wedding-001"] .vn-label{color:#83591A}
+[data-theme="velvet-stage-wedding-001"] :is(.invite-blessing,.ev-date,.vn-label,.rsvp-deadline,.blessing,.fam-col h3,.invite-names .amp,.invite-names .and,.cp-amp){color:#85591A}

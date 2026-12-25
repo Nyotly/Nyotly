@@ -14,7 +14,6 @@
 [data-theme="khidki-housewarming-001"] .sec-cover{--sky:0.49;background-color:#1B1F5A}
 /* laptops: the words stand in the open sky, above the scene */
 @media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="khidki-housewarming-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="khidki-housewarming-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}
-<<<<<<< HEAD
 /* new opening */
 body[data-theme="khidki-housewarming-001"] .env.sc{--sc-bg:#0E1440;--sc-ink:#FFF1D6;--sc-name:#FFD98A;--sc-accent:#FFD98A;--sc-hi:#FFD98A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:13%;--sc-size:14cqw}
 body[data-theme="khidki-housewarming-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}

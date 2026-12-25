@@ -184,3 +184,4 @@ html:not(.js-reveal) [data-theme="mithila-wedding-001"] [data-icon] .info-ico{ba
 [data-theme="mithila-wedding-001"] .rsvp-seal span{font-family:var(--serif);font-weight:600;font-size:1.3rem;letter-spacing:.18em;color:#FFF5E5}
 [data-theme="mithila-wedding-001"] .opt-check{display:flex;align-items:center;gap:10px}
 @media (max-width:480px){[data-theme="mithila-wedding-001"] .cal-links:not(.cal-compact)::before{display:none}[data-theme="mithila-wedding-001"] .cal-links:not(.cal-compact){margin-top:4px}}
+[data-theme="mithila-wedding-001"] .evs:not(.evs-photo) .evs-when{color:color-mix(in srgb,var(--tone) 62%,#2A1208)}[data-theme="mithila-wedding-001"] .evs-dress span{opacity:1}

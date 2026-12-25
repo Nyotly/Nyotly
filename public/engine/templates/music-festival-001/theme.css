@@ -46,3 +46,4 @@ body[data-theme="music-festival-001"] .sc-name{line-height:.86}
 .env.sc:has(.mf-s) .sc-name{font-size:calc(var(--sc-size)*min(1,var(--k,1)*var(--k,1)*1.08))!important}
 [data-theme="music-festival-001"] .inv{--foot:url(/engine/templates/music-festival-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/music-festival-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="music-festival-001"] .inv{--sky:.4}
+@media (max-width:899px){body[data-theme="music-festival-001"] .inv .cover-inner{padding-bottom:14px}}

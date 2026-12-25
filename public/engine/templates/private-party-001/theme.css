@@ -38,3 +38,4 @@ body[data-theme="private-party-001"] .env.sc>.sc-plaque{padding:9px 20px 8px;bor
 .sc.s-play .ppSpin{animation:ppTurn 3.2s linear infinite}@keyframes ppTurn{to{transform:rotate(360deg)}}
 [data-theme="private-party-001"] .inv{--foot:url(/engine/templates/private-party-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/private-party-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="private-party-001"] .inv{--sky:.44}
+@media (max-width:899px){body[data-theme="private-party-001"] .inv .cover-inner{padding-bottom:14px}}
