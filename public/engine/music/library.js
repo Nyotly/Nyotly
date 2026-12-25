@@ -39,8 +39,9 @@ export function youtubeId(v) {
   return /^[\w-]{6,20}$/.test(id) ? id : '';
 }
 
-/** Designs whose owners may pick their own song from YouTube (rolled out one design at a time). */
-export const YOUTUBE_SONG_DESIGNS = new Set(['ivory-floral-wedding-001']);
+/** Designs whose owners may pick their own song from YouTube. Switched off for every design (owner's decision, Dec 2026):
+ *  YouTube requires its player to stay visible (at least 200 x 200), which was too large on guests' phones. Add a design id to turn it back on. */
+export const YOUTUBE_SONG_DESIGNS = new Set([]);
 export const allowsYouTubeSong = id => YOUTUBE_SONG_DESIGNS.has(id);
 
 /** Standard editor section added to every template's schema by the engine. */

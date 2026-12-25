@@ -1,6 +1,6 @@
 // The owner's own song from YouTube: only real YouTube video links are accepted, and existing music choices keep working.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { youtubeId, musicSection, resolveTrack } from '../public/engine/music/library.js';
+import { youtubeId, musicSection, resolveTrack, YOUTUBE_SONG_DESIGNS } from '../public/engine/music/library.js';
 import { validateContent } from '../public/engine/schema.js';
 
 test('youtubeId reads every common YouTube link and nothing else', () => {
@@ -12,7 +12,8 @@ test('youtubeId reads every common YouTube link and nothing else', () => {
     assert.equal(youtubeId(u), '', String(u));
 });
 
-const schema = { sections: [musicSection('ivory-floral-wedding-001')] };
+YOUTUBE_SONG_DESIGNS.add('test-design-001');   // the switch-off keeps the code; these tests turn it on for a test design only
+const schema = { sections: [musicSection('test-design-001')] };
 test('the music section accepts a YouTube song and rejects other links', () => {
   const ok = validateContent(schema, { music: { enabled: true, track: 'youtube', youtube: 'https://youtu.be/dQw4w9WgXcQ' } });
   assert.deepEqual(ok.errors, []); assert.equal(ok.value.music.track, 'youtube'); assert.equal(ok.value.music.youtube, 'https://youtu.be/dQw4w9WgXcQ');
@@ -26,8 +27,8 @@ test('existing invitations without the new field still validate unchanged', () =
   assert.equal(resolveTrack({ occasion: 'wedding' }, { music: { track: 'youtube' } }), 'romantic-raag');   // file fallback if a link is ever missing
 });
 
-test('only the Ivory Floral design offers the YouTube song for now', () => {
-  const other = { sections: [musicSection('royal-burgundy-wedding-001')] };
+test('no design offers the YouTube song while it is switched off', () => {
+  const other = { sections: [musicSection('ivory-floral-wedding-001')] };
   assert.ok(!other.sections[0].fields.some(f => f.key === 'youtube'));
   assert.ok(!other.sections[0].fields.find(f => f.key === 'track').options.some(([v]) => v === 'youtube'));
   const r = validateContent(other, { music: { track: 'youtube', youtube: 'https://youtu.be/dQw4w9WgXcQ' } });
