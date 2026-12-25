@@ -1,0 +1,53 @@
+{
+ "alumni-reunion-001": [],
+ "bachelor-party-001": [],
+ "blood-donation-camp-001": [],
+ "18th-birthday-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "business-dinner-001": [],
+ "client-appreciation-001": [],
+ "convocation-001": [],
+ "dealer-meet-001": [],
+ "family-get-together-001": [],
+ "education-workshop-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "freshers-party-001": [],
+ "garden-party-001": [],
+ "home-blessing-001": [],
+ "janmashtami-001": [],
+ "gurpurab-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "live-music-001": [],
+ "memorial-gathering-001": [],
+ "patrika-wedding-001": [
+  "text over the edge at 360: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 390: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 430: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 768: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 1440: invite-blessing, invite-greeting, invite-hosts"
+ ],
+ "music-concert-001": [],
+ "office-farewell-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "reading-day-001": [],
+ "prize-distribution-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "rooftop-party-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "school-farewell-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "silver-jubilee-001": [],
+ "summer-camp-001": [],
+ "teen-birthday-001": [],
+ "uttarayan-001": [],
+ "wedding-functions-001": [
+  "opening does not leave by itself in the test"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "art-exhibition-001": [],
+ "achievement-celebration-001": [],
+ "buddha-purnima-001": [],
+ "bhajan-sandhya-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "christian-wedding-001": [],
+ "community-party-001": [],
+ "dance-performance-001": [],
+ "durga-puja-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "first-birthday-001": [],
+ "ganpati-sthapana-001": [],
+ "environment-day-001": [],
+ "grandparents-day-001": [],
+ "ivory-floral-wedding-001": [],
+ "heirloom-wedding-001": [],
+ "kindergarten-graduation-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "manor-christmas-001": [
+  "no reply seal"
+ ],
+ "mothers-day-001": [],
+ "new-years-day-001": [],
+ "pothi-path-puja-001": [
+  "text over the edge at 360: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 390: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 430: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 768: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 1440: invite-blessing, invite-greeting, invite-hosts"
+ ],
+ "parents-day-001": [],
+ "ram-katha-001": [],
+ "retirement-party-001": [],
+ "saraswati-puja-001": [],
+ "shop-opening-001": [],
+ "studio-celebration-001": [
+  "opening did not appear",
+  "test stopped: page.waitForSelector: Timeout 12000ms exceeded."
+ ],
+ "walima-001": [],
+ "team-building-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "trade-show-001": [
+  "opening does not leave by itself in the test"
+ ]
+}

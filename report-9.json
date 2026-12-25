@@ -1,0 +1,41 @@
+{
+ "birthday-dinner-001": [],
+ "awards-night-001": [],
+ "akshar-baby-001": [],
+ "bulbule-baby-001": [],
+ "conference-001": [],
+ "dandiya-001": [],
+ "church-wedding-001": [],
+ "easter-service-001": [],
+ "first-rice-001": [],
+ "garba-001": [],
+ "gudi-padwa-001": [],
+ "family-dinner-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "holika-dahan-001": [],
+ "little-chef-day-001": [],
+ "jain-wedding-001": [],
+ "media-launch-001": [],
+ "mundan-001": [],
+ "office-celebration-001": [],
+ "patang-birthday-001": [],
+ "private-party-001": [],
+ "rang-panchami-001": [],
+ "school-annual-day-001": [],
+ "side-a-birthday-001": [
+  "axe color-contrast: .btn-gold.btn[type=\"button\"] #fff6e8/#e2612c=3.27"
+ ],
+ "roka-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "studio-wedding-001": [
+  "opening did not appear",
+  "test stopped: page.waitForSelector: Timeout 12000ms exceeded."
+ ],
+ "teej-001": [],
+ "ugadi-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "wedding-cocktail-001": []
+}

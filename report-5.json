@@ -1,0 +1,52 @@
+{
+ "annual-sports-meet-001": [],
+ "bbq-party-001": [],
+ "bridal-shower-001": [],
+ "60th-birthday-001": [],
+ "diya-aarti-puja-001": [],
+ "college-reunion-001": [],
+ "chhath-puja-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "custom-occasion-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "enchanted-christmas-001": [
+  "axe color-contrast: .invite-greeting #768179/#ffffff=4.04",
+  "no reply seal"
+ ],
+ "graduation-ceremony-001": [],
+ "fathers-day-001": [
+  "opening does not leave by itself in the test",
+  "axe color-contrast: .cd-cell:nth-child(1) > b #ffffff/#fff9ee=1.04 | .cd-cell:nth-child(1) > span #ffffff/#fff9ee=1.04 | .cd-cell:nth-child(2) > b #ffffff/#fff9ee=1.04 | .cd-cell:nth-child(2) > span #ffffff/#fff9ee=1.04 | .cd-cell:nth-child(3) > b #ffffff/#fff9ee=1.04"
+ ],
+ "hatheli-wedding-001": [],
+ "ganesh-chaturthi-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "international-womens-day-001": [],
+ "khidki-housewarming-001": [],
+ "make-a-wish-birthday-001": [],
+ "mithila-wedding-001": [
+  "axe color-contrast: time[datetime=\"2027-02-22T05:30:00.000Z\"] #bd4f75/#fffaf0=4.44 | time[datetime=\"2027-02-24T04:30:00.000Z\"] #c98b0e/#fffaf0=2.81 | .tone-haldi > .evs-body > .evs-dress > span #866e35/#fff3d3=4.42 | time[datetime=\"2027-03-01T14:00:00.000Z\"] #a37a2e/#fffaf0=3.75"
+ ],
+ "neel-housewarming-001": [
+  "text over the edge at 360: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 390: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 430: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 768: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 1440: invite-blessing, invite-greeting, invite-hosts"
+ ],
+ "parent-orientation-001": [],
+ "pongal-001": [],
+ "pyjama-party-001": [],
+ "republic-day-001": [],
+ "sagai-001": [],
+ "science-exhibition-001": [],
+ "sports-day-001": [],
+ "tasveer-birthday-001": [],
+ "theatre-performance-001": [
+  "axe color-contrast: .cd-cell:nth-child(1) > b #14241e/#0f4334=1.43 | .cd-cell:nth-child(1) > span #14241e/#0f4334=1.43 | .cd-cell:nth-child(2) > b #14241e/#0f4334=1.43 | .cd-cell:nth-child(2) > span #14241e/#0f4334=1.43 | .cd-cell:nth-child(3) > b #14241e/#0f4334=1.43"
+ ],
+ "vishwakarma-puja-001": []
+}

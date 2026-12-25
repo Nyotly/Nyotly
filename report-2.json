@@ -1,0 +1,43 @@
+{
+ "25th-birthday-001": [],
+ "book-fair-001": [],
+ "baisakhi-001": [],
+ "annaprashan-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "business-summit-001": [],
+ "costume-party-001": [],
+ "college-farewell-001": [],
+ "dehleez-housewarming-001": [],
+ "eid-al-adha-001": [],
+ "fancy-dress-001": [],
+ "gender-reveal-001": [],
+ "friendship-day-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "hanuman-chalisa-001": [],
+ "inauguration-ceremony-001": [],
+ "kangan-baby-001": [],
+ "mahashivratri-001": [],
+ "midnight-gold-nye-001": [
+  "no reply seal"
+ ],
+ "music-recital-001": [],
+ "office-relocation-001": [],
+ "pet-birthday-001": [],
+ "property-launch-001": [],
+ "reception-001": [],
+ "royal-mirror-garden-wedding-001": [],
+ "school-open-house-001": [],
+ "soiree-christmas-001": [
+  "no reply seal"
+ ],
+ "surprise-birthday-001": [],
+ "temple-dawn-wedding-001": [
+  "axe color-contrast: time[datetime=\"2027-02-13T04:30:00.000Z\"] #e07a2e/#fffbf3=2.9 | time[datetime=\"2027-02-13T10:30:00.000Z\"] #e07a2e/#fffbf3=2.9 | time[datetime=\"2027-02-13T14:30:00.000Z\"] #e07a2e/#fffbf3=2.9 | .ev-time > time[datetime=\"2027-02-14T13:00:00.000Z\"] #e07a2e/#fffbf3=2.9 | time[datetime=\"2027-02-15T14:00:00.000Z\"] #e07a2e/#fffbf3=2.9"
+ ],
+ "workshop-001": [],
+ "valentines-day-celebration-001": [
+  "opening does not leave by itself in the test"
+ ]
+}

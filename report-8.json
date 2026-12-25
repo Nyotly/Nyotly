@@ -1,0 +1,41 @@
+{
+ "award-ceremony-001": [],
+ "bihu-001": [],
+ "buddhist-wedding-001": [],
+ "akhand-ramayan-path-001": [],
+ "dance-recital-001": [],
+ "company-anniversary-001": [],
+ "dussehra-001": [],
+ "christmas-service-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "exhibition-001": [],
+ "first-haircut-001": [],
+ "green-threshold-housewarming-001": [
+  "text over the edge at 360: B",
+  "axe color-contrast: .invite-greeting #668d5f/#fbf8f1=3.57"
+ ],
+ "ganpati-visarjan-001": [],
+ "jagran-001": [],
+ "holi-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "lakshmi-puja-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "mata-ki-chowki-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "movie-night-001": [],
+ "nikah-001": [],
+ "paryushan-001": [],
+ "press-conference-001": [],
+ "ram-navami-001": [],
+ "ring-ceremony-001": [],
+ "save-the-date-001": [],
+ "showroom-launch-001": [],
+ "studio-opening-001": [],
+ "teddy-bear-party-001": [],
+ "tulsi-puja-001": [],
+ "wedding-anniversary-001": []
+}
