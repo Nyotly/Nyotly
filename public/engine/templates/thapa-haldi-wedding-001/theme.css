@@ -13,9 +13,16 @@
 [data-theme="thapa-haldi-wedding-001"] .evs-dress{background:#FFE9A8}
 [data-theme="thapa-haldi-wedding-001"] .rsvp-seal{background:radial-gradient(circle at 38% 32%,#FFD65A,#F2A20E 62%,#C97A06);color:#5A1A08;box-shadow:0 0 0 5px #FFF4D2,0 0 0 9px #B98A3E,0 0 0 13px #FFF4D2}
 [data-theme="thapa-haldi-wedding-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+<<<<<<< HEAD
 /* new opening */
 body[data-theme="thapa-haldi-wedding-001"] .env.sc{--sc-bg:#D9781E;--sc-ink:#5A1808;--sc-name:#7A1A0C;--sc-accent:#FFD23A;--sc-hi:#7A1A0C;--sc-pill:#6E1C0C;--sc-pill-ink:#FFF6E6;--sc-say:16%;--sc-size:15cqw}
 body[data-theme="thapa-haldi-wedding-001"] .sc-hi{font-family:var(--display);font-size:1.5rem;line-height:1.25}
+=======
+[data-theme="thapa-haldi-wedding-001"] .inv{--foot:url(/engine/templates/thapa-haldi-wedding-001/assets/cover.svg)}
+/* new opening */
+body[data-theme="thapa-haldi-wedding-001"] .env.sc{--sc-bg:#D9781E;--sc-ink:#5A1808;--sc-name:#7A1A0C;--sc-accent:#FFD23A;--sc-hi:#7A1A0C;--sc-pill:#6E1C0C;--sc-pill-ink:#FFF6E6;--sc-say:16%;--sc-size:15cqw}
+body[data-theme="thapa-haldi-wedding-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+>>>>>>> claude/master-upgrade-openings1
 .sc .hd{opacity:0;transform:scale(1.45)}.sc.s-go .hd{opacity:1;transform:none;transition:transform 0.4s calc(0s + var(--n,0)*210ms) cubic-bezier(.3,0,.3,1),opacity .35s calc(0s + var(--n,0)*210ms)}
 .sc .sw{opacity:0;transform:scale(0)}.sc.s-fin .sw{opacity:1;transform:none;transition:transform 0.6s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,1.5,.4,1),opacity .35s calc(0s + var(--n,0)*0ms)}
 .sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}

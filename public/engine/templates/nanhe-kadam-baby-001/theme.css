@@ -20,10 +20,18 @@
 [data-theme="nanhe-kadam-baby-001"] .rt-paper{background:#FFEBD9 url(/engine/templates/nanhe-kadam-baby-001/assets/doorstep.svg) 50% 100%/cover no-repeat}
 /* laptops: the words stand in the open sky, above the scene */
 @media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="nanhe-kadam-baby-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="nanhe-kadam-baby-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}
+<<<<<<< HEAD
 /* new opening */
 body[data-theme="nanhe-kadam-baby-001"] .env.sc{--sc-bg:#D97F68;--sc-ink:#6E2430;--sc-name:#B3203C;--sc-accent:#B3203C;--sc-hi:#B3203C;--sc-pill:#8E2438;--sc-pill-ink:#FFF6E6;--sc-say:12%;--sc-size:14cqw}
 body[data-theme="nanhe-kadam-baby-001"] .sc-hi{font-family:var(--display);font-size:1.5rem;line-height:1.25}
 .env.sc>.sc-plaque{flex-direction:column-reverse}
+=======
+[data-theme="nanhe-kadam-baby-001"] .inv{--foot:url(/engine/templates/nanhe-kadam-baby-001/assets/cover.svg);--foot-wide:url(/engine/templates/nanhe-kadam-baby-001/assets/wide.svg)}
+/* new opening */
+body[data-theme="nanhe-kadam-baby-001"] .env.sc{--sc-bg:#D97F68;--sc-ink:#6E2430;--sc-name:#B3203C;--sc-accent:#B3203C;--sc-hi:#B3203C;--sc-pill:#8E2438;--sc-pill-ink:#FFF6E6;--sc-say:12%;--sc-size:14cqw}
+body[data-theme="nanhe-kadam-baby-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+body[data-theme="nanhe-kadam-baby-001"] .env.sc>.sc-plaque{flex-direction:column-reverse}
+>>>>>>> claude/master-upgrade-openings1
 .sc .foot{opacity:0;transform:scale(.6)}.sc.s-go .foot{opacity:1;transform:none;transition:transform 0.35s calc(0s + var(--n,0)*190ms) cubic-bezier(.2,1.5,.4,1),opacity .35s calc(0s + var(--n,0)*190ms)}
 .sc .rang{opacity:0;transform:scale(0)}.sc.s-fin .rang{opacity:1;transform:none;transition:transform 1s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
 .sc .flame{opacity:0}.sc.s-fin .flame{opacity:1;transition:opacity 0.5s 0s ease}

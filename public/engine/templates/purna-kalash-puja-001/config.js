@@ -34,7 +34,7 @@ export const config = {
     palette: { ivory: '#FFF9EE', copper: '#B4572A', kumkum: '#B8101E', saffron: '#E39A22', leaf: '#3E6B22', ink: '#2B1A10' }
   },
 
-  look: { cover: 'card', cards: 'list', count: 'strip', info: 'notes' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'card', cards: 'list', count: 'strip', info: 'notes' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/purna-kalash-puja-001/assets/cover.svg' }] },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/purna-kalash-puja-001/assets/scene.svg',

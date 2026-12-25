@@ -33,7 +33,7 @@ export const config = {
     palette: { cream: '#FFFBF3', sky: '#3E8FD8', pink: '#E8457A', marigold: '#F2B705', leaf: '#5BB36A', ink: '#24324A' }
   },
 
-  look: { cover: 'full', cards: 'tag', count: 'line', info: 'notes' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'wide', cover: 'full', cards: 'tag', count: 'line', info: 'notes' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/patang-birthday-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/patang-birthday-001/assets/wide.svg' }] },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/patang-birthday-001/assets/scene.svg',
