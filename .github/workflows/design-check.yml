@@ -1,0 +1,58 @@
+# Photographs designs at phone, tablet and laptop sizes and runs the page checks. Never deploys: it only runs when the
+# branch "design-check" is pushed, on the designs named in .github/design-check.txt ("all" for every design).
+name: Design check
+on:
+  push:
+    branches: [design-check]
+concurrency:
+  group: design-check-batch
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  shots:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund && npm run build
+      - name: Tools
+        run: |
+          mkdir -p /tmp/tools && cd /tmp/tools && npm init -y >/dev/null && npm i --no-audit --no-fund playwright-core@1.56.1 axe-core@4.10.3 && pip install --quiet pillow
+          sudo apt-get install -y -qq fonts-noto-core >/dev/null || true
+      - name: Photograph and check
+        run: |
+          (PORT=8790 node scripts/art/serve.cjs &) ; sleep 1
+          SHARD=${{ matrix.shard }}/10 NODE_PATH=/tmp/tools/node_modules node scripts/art/shots.cjs $(cat .github/design-check.txt)
+          grep -qx all .github/design-check.txt || SHARD=${{ matrix.shard }}/10 NODE_PATH=/tmp/tools/node_modules node scripts/art/cards.cjs $(cat .github/design-check.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ matrix.shard }}
+          path: /tmp/shots
+          retention-days: 14
+  # Puts the pictures on a branch of their own (design-pictures-<run>), which is deleted once they have been looked at.
+  pictures:
+    needs: shots
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: shots
+          merge-multiple: true
+      - run: |
+          cd shots && git init -q -b "design-pictures-${{ github.run_id }}" && git add -A
+          git -c user.name="design-check" -c user.email="design-check@users.noreply.github.com" commit -qm "Pictures of design check ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD

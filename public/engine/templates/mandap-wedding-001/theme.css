@@ -1,126 +1,20 @@
-/* Mandap (mandap-wedding-001): a wedding told by the mandap dressed for the evening. Ivory pages, crimson and gold like
-   the mandap's frieze, marigold and night indigo; a marigold swag between the parts and the dressed mandap on the cover.
-   Type: Amiri (titles) · Commissioner (text) · Allura (the couple's names); Devanagari in Tiro Devanagari Hindi. */
-[data-theme="mandap-wedding-001"]{
-  --milk:#FFF8EC; --oxide:#8E1530; --oxide-d:#5E0C20; --ochre:#F29A1D; --brass:#8A6414; --leaf:#1B1F4A; --ink:#2A1A14; --ink-soft:#5E4434;
-  --gold-l:#E9C46A;
-  --display:"Amiri","Tiro Devanagari Hindi",Georgia,serif; --serif:var(--display); --ui-font:"Commissioner","Noto Sans Devanagari",system-ui,sans-serif; --body-font:var(--ui-font);
-  --script:"Allura",var(--display); --hand:var(--script);
-  --page-bg:var(--milk); --card-bg:#FFFCF5; --gold:var(--gold-l);
-}
-body[data-theme="mandap-wedding-001"]{background:var(--milk)}
-[data-theme="mandap-wedding-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1rem;line-height:1.65;
-  background:radial-gradient(100% 26% at 50% 0,rgba(242,154,29,.12),transparent 70%),var(--milk)}
-[data-theme="mandap-wedding-001"] .demo-badge{background:var(--oxide);color:var(--milk);font-family:var(--ui-font);font-weight:600}
-[data-theme="mandap-wedding-001"] .inv a:not([class]){color:var(--oxide)}
-[data-theme="mandap-wedding-001"] :is(.cover-arch,.orn){display:none}
-[data-theme="mandap-wedding-001"] [lang="hi"]{font-family:"Tiro Devanagari Hindi",var(--display)}
-
-/* ── a marigold swag above each part ── */
-[data-theme="mandap-wedding-001"] .sec{max-width:640px;margin:0 auto;position:relative}
-[data-theme="mandap-wedding-001"] .sec:not(.sec-cover){padding-top:clamp(56px,11vw,82px)}
-[data-theme="mandap-wedding-001"] .sec:not(.sec-cover)::before{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(200px,56vw);height:25px;background:url(/engine/templates/mandap-wedding-001/assets/band.svg) center/contain no-repeat}
-[data-theme="mandap-wedding-001"] .eyebrow{margin:0 0 8px;font-family:var(--ui-font);font-size:.72rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--oxide)}
-[data-theme="mandap-wedding-001"] .sec-title{font-family:var(--display);font-weight:400;font-size:clamp(2rem,8.4vw,2.9rem);line-height:1.15;color:var(--ink);text-wrap:balance}
-[data-theme="mandap-wedding-001"] h3{font-family:var(--display);font-weight:400;color:var(--ink)}
-[data-theme="mandap-wedding-001"] .sec-head::after{content:"";display:block;width:84px;height:9px;margin:14px auto 0;background:radial-gradient(circle,#F29A1D 0 3px,transparent 3.5px) 0 0/14px 9px repeat-x}
-
-/* ── the cover: the dressed mandap and the names in script ── */
-[data-theme="mandap-wedding-001"] .sec-cover{background:none;position:relative}
-[data-theme="mandap-wedding-001"] .sec-cover .cover-inner{max-width:520px;padding-left:clamp(18px,6vw,36px);padding-right:clamp(18px,6vw,36px)}
-[data-theme="mandap-wedding-001"] .cover-content{gap:6px}
-[data-theme="mandap-wedding-001"] .cover-content::before{content:"";order:-1;display:block;width:min(42vw,180px);aspect-ratio:200/220;margin:40px auto 10px;background:url(/engine/templates/mandap-wedding-001/assets/mandap.svg) center/contain no-repeat;filter:drop-shadow(0 12px 14px rgba(90,20,20,.22))}
-[data-theme="mandap-wedding-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.76rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--brass)}
-[data-theme="mandap-wedding-001"] .cover-names{font-family:var(--script);font-weight:400;font-size:clamp(3.4rem,16vw,5.4rem);line-height:1.1;color:var(--oxide);text-wrap:balance;text-align:center;overflow-wrap:normal}
-[data-theme="mandap-wedding-001"] :is(.cover-names,.invite-names) .amp{font-family:var(--display);font-style:italic;color:var(--ochre);font-size:.5em;margin:0 .2em}
-[data-theme="mandap-wedding-001"] .cover-sub{margin:4px 0 0;font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,5vw,1.5rem);color:var(--brass)}
-[data-theme="mandap-wedding-001"] .cover-msg{margin:6px auto;max-width:30ch;font-size:1rem;line-height:1.6;color:var(--ink-soft)}
-[data-theme="mandap-wedding-001"] .cover-date{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(1.35rem,5.8vw,1.75rem);line-height:1.2;color:var(--ink)}
-[data-theme="mandap-wedding-001"] :is(.cover-time,.cover-city){font-size:.74rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
-[data-theme="mandap-wedding-001"] .cover-family{color:var(--ink-soft)}
-[data-theme="mandap-wedding-001"] .sec-cover .cal-links{color:var(--oxide)}
-[data-theme="mandap-wedding-001"] .sec-cover .cal-links :is(a,button){color:inherit}
-[data-theme="mandap-wedding-001"] .scroll-cue{color:var(--oxide)}
-
-/* ── the invitation: an ivory card with a crimson-and-gold frieze along the top ── */
-[data-theme="mandap-wedding-001"] .invite-card{max-width:440px;padding:clamp(48px,10vw,60px) clamp(22px,6vw,36px) clamp(30px,7vw,42px);color:var(--ink);background:#FFFCF5;border-radius:6px;position:relative;overflow:hidden;
-  box-shadow:0 0 0 1px rgba(138,100,20,.3),0 24px 36px -24px rgba(90,20,20,.5)}
-[data-theme="mandap-wedding-001"] .invite-card::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:
-  radial-gradient(circle at 7px 0,#E9C46A 0 6px,transparent 6.5px) 0 16px/14px 8px repeat-x,
-  linear-gradient(#E9C46A 0 3px,#8E1530 3px 13px,#E9C46A 13px 16px,transparent 16px)}
-[data-theme="mandap-wedding-001"] .invite-blessing{font-family:"Tiro Devanagari Hindi",var(--display);font-size:1.2rem;color:var(--oxide)}
-[data-theme="mandap-wedding-001"] .invite-greeting{font-family:var(--display);font-style:italic;font-size:1.15rem;color:var(--ink-soft)}
-[data-theme="mandap-wedding-001"] .invite-hosts{font-weight:600;color:var(--ink)}
-[data-theme="mandap-wedding-001"] .invite-names{font-family:var(--script);font-weight:400;font-size:clamp(2.8rem,12vw,3.6rem);line-height:1.1;color:var(--oxide);text-align:center}
-[data-theme="mandap-wedding-001"] .invite-msg{font-size:.98rem;color:var(--ink-soft)}
-
-/* ── the countdown: crimson tiles with a gold scalloped edge, like the frieze ── */
-[data-theme="mandap-wedding-001"] .cd-grid{gap:clamp(6px,2vw,12px)}
-[data-theme="mandap-wedding-001"] .cd-cell{position:relative;padding:14px 4px 18px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#8E1530,#6E0F26);box-shadow:inset 0 3px 0 #E9C46A,0 12px 18px -14px rgba(90,20,20,.9)}
-[data-theme="mandap-wedding-001"] .cd-cell::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:7px;background:radial-gradient(circle at 6px 0,#E9C46A 0 5.5px,transparent 6px) 0 0/12px 7px repeat-x}
-[data-theme="mandap-wedding-001"] .cd-cell b{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,8vw,2.5rem);line-height:1.15;color:#F7DE95}
-[data-theme="mandap-wedding-001"] .cd-cell span{margin-top:2px;font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FFF4E2}
-[data-theme="mandap-wedding-001"] .cd-done{font-family:var(--script);font-size:2rem;color:var(--oxide)}
-
-/* ── the couple ── */
-[data-theme="mandap-wedding-001"] .cp-portrait{background:#FFFCF5;box-shadow:0 0 0 4px #FFFCF5,0 0 0 5px var(--gold-l),0 16px 28px -20px rgba(90,20,20,.5)}
-[data-theme="mandap-wedding-001"] .cp-initial{font-family:var(--script);color:var(--oxide);font-size:3.2rem}
-[data-theme="mandap-wedding-001"] .cp-person figcaption b{font-family:var(--script);font-weight:400;font-size:2.3rem;color:var(--oxide)}
-[data-theme="mandap-wedding-001"] .cp-person figcaption{color:var(--ink-soft)}
-
-[data-theme="mandap-wedding-001"] :is(.evs,.vn-card,.info-item){background:#FFFCF5;box-shadow:0 0 0 1px rgba(138,100,20,.28),0 16px 26px -20px rgba(90,20,20,.45);border-radius:6px}
-[data-theme="mandap-wedding-001"] .evs{--tone:var(--oxide);--tone-ink:var(--ink);--tone-soft:rgba(142,21,48,.06);color:var(--ink);position:relative;overflow:hidden}
-[data-theme="mandap-wedding-001"] .evs::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(#8E1530 0 4px,#E9C46A 4px)}
-[data-theme="mandap-wedding-001"] .evs-body{padding:28px 20px 20px}
-[data-theme="mandap-wedding-001"] .evs-when{color:var(--brass);letter-spacing:.2em}
-[data-theme="mandap-wedding-001"] .evs-name{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,7.4vw,2.2rem);color:var(--ink)}
-[data-theme="mandap-wedding-001"] .evs-time{color:var(--oxide);font-weight:700}
-[data-theme="mandap-wedding-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
-[data-theme="mandap-wedding-001"] .evs-dress{background:rgba(242,154,29,.16);color:var(--ink)}
-[data-theme="mandap-wedding-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--oxide)}
-[data-theme="mandap-wedding-001"] .evs-list{gap:16px}
-
-[data-theme="mandap-wedding-001"] .vn-map-box{border-radius:6px;box-shadow:0 0 0 1px rgba(138,100,20,.3)}
-[data-theme="mandap-wedding-001"] .vn-label{font-size:.68rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--oxide)}
-[data-theme="mandap-wedding-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-size:1.6rem;color:var(--ink)}
-[data-theme="mandap-wedding-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
-[data-theme="mandap-wedding-001"] .vn-tab{background:rgba(142,21,48,.08);color:var(--oxide)}
-[data-theme="mandap-wedding-001"] .vn-tab[aria-selected="true"]{background:var(--oxide);color:var(--milk)}
-
-[data-theme="mandap-wedding-001"] .info-intro{color:var(--ink-soft)}
-[data-theme="mandap-wedding-001"] .info-item{padding:20px 12px 16px}
-[data-theme="mandap-wedding-001"] .info-ico{color:#F7DE95;background:var(--oxide);box-shadow:0 0 0 3px rgba(233,196,106,.5)}
-[data-theme="mandap-wedding-001"] .info-item b{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--ink)}
-[data-theme="mandap-wedding-001"] .info-item>span:not(.info-ico){font-size:.92rem;line-height:1.5;color:var(--ink-soft)}
-
-[data-theme="mandap-wedding-001"] .btn{background:var(--oxide);color:var(--milk);font-family:var(--ui-font);font-weight:600;letter-spacing:.04em;border-radius:4px;box-shadow:0 4px 0 var(--oxide-d),0 12px 20px -14px rgba(90,20,20,.8)}
-[data-theme="mandap-wedding-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
-
-/* ── RSVP: a marigold-ringed crimson round ── */
-[data-theme="mandap-wedding-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
-[data-theme="mandap-wedding-001"] .rsvp-seal{width:132px;height:132px;margin-top:24px;margin-bottom:24px;border-radius:50%;
-  background:radial-gradient(circle at 50% 40%,#A8203E,#6E0F26 75%);box-shadow:0 0 0 5px #E9C46A,0 0 0 11px #FFF8EC,0 0 0 13px rgba(242,154,29,.85),0 0 0 15px #FFF8EC,0 0 0 16px rgba(138,100,20,.4),0 22px 28px -12px rgba(90,20,20,.6)}
-[data-theme="mandap-wedding-001"] .rsvp-seal span{font-family:var(--display);font-style:italic;font-size:1.3rem;color:#F7DE95;background:none;padding:0}
-[data-theme="mandap-wedding-001"] .rsvp-seal:hover{transform:scale(1.04)}
-[data-theme="mandap-wedding-001"] .rsvp-hint{font-family:var(--ui-font);font-weight:500;color:var(--ink-soft)}
-[data-theme="mandap-wedding-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FFFCF5;border-radius:6px;box-shadow:0 0 0 1px rgba(138,100,20,.28),0 18px 30px -20px rgba(90,20,20,.45)}
-[data-theme="mandap-wedding-001"] .rsvp-form :is(label,legend){color:var(--ink)}
-[data-theme="mandap-wedding-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(42,26,20,.25)}
-[data-theme="mandap-wedding-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--oxide);outline-offset:1px}
-[data-theme="mandap-wedding-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(42,26,20,.18);color:var(--ink)}
-[data-theme="mandap-wedding-001"] .opt input{accent-color:var(--oxide)}
-[data-theme="mandap-wedding-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--script);font-weight:400;font-size:2.4rem;color:var(--oxide)}
-[data-theme="mandap-wedding-001"] .btn-text{color:var(--oxide)}
-
-/* ── the last part: the mandap again and the monogram ── */
-[data-theme="mandap-wedding-001"] .closing-title::before{content:"";display:block;width:min(24vw,100px);aspect-ratio:200/220;margin:0 auto 14px;background:url(/engine/templates/mandap-wedding-001/assets/mandap.svg) center/contain no-repeat}
-[data-theme="mandap-wedding-001"] .closing-title{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,9.6vw,3rem);line-height:1.12;color:var(--oxide);text-wrap:balance}
-[data-theme="mandap-wedding-001"] .closing-mono{font-family:var(--script);font-size:2.8rem;color:var(--brass)}
-[data-theme="mandap-wedding-001"] .closing-msg{color:var(--ink-soft);max-width:32ch}
-[data-theme="mandap-wedding-001"] .closing-sig{font-family:var(--script);font-size:2rem;color:var(--oxide)}
-[data-theme="mandap-wedding-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
-[data-theme="mandap-wedding-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
-
-body[data-theme="mandap-wedding-001"] .music-ctl{background:var(--oxide-d);color:var(--milk);box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
-body[data-theme="mandap-wedding-001"] .music-btn{color:var(--milk)}
-body[data-theme="mandap-wedding-001"] .music-eq i{background:var(--gold-l)}
+@import url(/engine/kit.css);
+/* Mandap (mandap-wedding-001): the dressed mandap in a lit garden at night. Indigo cover, ivory pages, crimson and gold panels with a marigold swag.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="mandap-wedding-001"]{--bg:#FFF6E8;--card:#FFFDF7;--ink:#2A1420;--soft:#6A4636;--main:#8E1530;--main-d:#5E0C20;--accent:#E0A92E;--title:#8E1530;--r:10px;--name-size:clamp(3.5rem,17vw,5.6rem);--cover-at:7svh;--dw:220px;--dh:30px;
+  --display:"Amiri","Tiro Devanagari Hindi",serif;--body:"Commissioner","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/mandap-wedding-001/assets/band.svg)}
+[data-theme="mandap-wedding-001"]{--script:"Allura",var(--display);--hand:var(--script)}
+[data-theme="mandap-wedding-001"] .sec-cover{--ink:#FFF3DC;--soft:#F3DDBE;--main:#F6D36B;--name:#FFE9B0;color:var(--ink)}
+[data-theme="mandap-wedding-001"] :is(.cover-names,.invite-names){font-family:var(--script);line-height:1.02}[data-theme="mandap-wedding-001"] .invite-names{font-size:clamp(2.9rem,14vw,4rem)}[data-theme="mandap-wedding-001"] :is(.cover-names,.invite-names) .amp{font-family:var(--display);font-style:italic;font-size:.44em;color:var(--accent)}
+/* the invitation is a card framed like the mandap's frieze */
+[data-theme="mandap-wedding-001"] .invite-card{border-radius:180px 180px 10px 10px;padding-top:92px;box-shadow:inset 0 0 0 7px #FFFDF7,inset 0 0 0 9px #E0A92E,inset 0 0 0 15px #FFFDF7,inset 0 0 0 16px #8E1530,0 26px 44px -34px #5E0C20}
+[data-theme="mandap-wedding-001"] .sec-countdown{max-width:none;background:linear-gradient(#FFF6E8,#FBE3C0 50%,#FFF6E8)}
+[data-theme="mandap-wedding-001"] .cd-cell{box-shadow:inset 0 0 0 2px #8E1530,inset 0 0 0 5px #FFFDF7,inset 0 0 0 6px #E0A92E}
+[data-theme="mandap-wedding-001"] .evs-list{background:linear-gradient(160deg,#A31C3C,#6E0F28)!important;box-shadow:inset 0 0 0 6px #8E1530,inset 0 0 0 7px #E0A92E}
+[data-theme="mandap-wedding-001"] .evs-name{color:#FFE3A0!important}
+[data-theme="mandap-wedding-001"] .sec-rsvp{max-width:none;background:radial-gradient(70% 60% at 50% 62%,rgba(240,150,50,.26),transparent)}
+[data-theme="mandap-wedding-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="mandap-wedding-001"] .sec-cover{--sky:0.45;background-color:#12124A}
+/* laptops: the words stand in the open sky, above the scene */
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="mandap-wedding-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="mandap-wedding-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}
+[data-theme="mandap-wedding-001"] .invite-names .amp{color:#B0741A}

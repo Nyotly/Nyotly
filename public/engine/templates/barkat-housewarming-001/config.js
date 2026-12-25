@@ -32,6 +32,8 @@ export const config = {
     palette: { milk: '#FBF5E8', oxide: '#9E3B22', ochre: '#D39A2C', brass: '#B98A3E', leaf: '#4F7A3A', ink: '#2A211C' }
   },
 
+  look: { cover: 'poster', cards: 'list', count: 'tiles', info: 'chips' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/barkat-housewarming-001/assets/cover.svg' }] },
   opening: {
     type: 'ubaal',
     back: A + 'pot-back.svg', front: A + 'pot-front.svg', milk: A + 'milk.svg', foam: A + 'foam.svg', spill: A + 'spill.svg',

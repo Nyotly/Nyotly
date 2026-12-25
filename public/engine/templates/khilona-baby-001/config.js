@@ -34,6 +34,8 @@ export const config = {
     palette: { ivory: '#FFF8EE', red: '#D7263D', saffron: '#F28C1E', yellow: '#F6C21C', green: '#3E9B4F', blue: '#2F6DB5', ink: '#2E2420' }
   },
 
+  look: { cover: 'card', cards: 'ticket', count: 'tiles', info: 'chips' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/khilona-baby-001/assets/cover.svg' }] },
   opening: {
     type: 'khilona',
     room: A + 'room.svg', rings: [1, 2, 3, 4, 5].map(n => A + `ring${n}.svg`), ball: A + 'ball.svg', elephant: A + 'elephant.svg', hanger: A + 'hanger.svg',

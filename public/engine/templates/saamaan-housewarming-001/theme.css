@@ -1,118 +1,14 @@
-/* Saamaan (saamaan-housewarming-001): a housewarming told by the first moving box opened in the new home. Cream pages,
-   kraft-paper cards with packing tape, terracotta marker, sage and mustard; a strip of tape above each part and the open
-   box with the cat on the cover. Type: Zilla Slab (titles) · Onest (text) · Kalam (handwritten names); Devanagari in
-   Tiro Devanagari Hindi. */
-[data-theme="saamaan-housewarming-001"]{
-  --milk:#FBF4EA; --oxide:#B8402E; --oxide-d:#8A2E20; --ochre:#F0BE55; --brass:#3A6E45; --leaf:#4E9B60; --ink:#3A2A20; --ink-soft:#6B4E36;
-  --kraft:#E9D2AE; --kraft-d:#C8955A; --tape:rgba(235,215,174,.92);
-  --display:"Zilla Slab","Tiro Devanagari Hindi",Georgia,serif; --serif:var(--display); --ui-font:"Onest","Noto Sans Devanagari",system-ui,sans-serif; --body-font:var(--ui-font);
-  --hand:"Kalam",var(--display);
-  --page-bg:var(--milk); --card-bg:#FFFAF2; --gold:var(--kraft-d);
-}
-body[data-theme="saamaan-housewarming-001"]{background:var(--milk)}
-[data-theme="saamaan-housewarming-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1rem;line-height:1.65;
-  background:radial-gradient(90% 30% at 100% 0,rgba(240,190,85,.16),transparent 70%),var(--milk)}
-[data-theme="saamaan-housewarming-001"] .demo-badge{background:var(--ink);color:var(--milk);font-family:var(--ui-font);font-weight:600}
-[data-theme="saamaan-housewarming-001"] .inv a:not([class]){color:var(--oxide)}
-[data-theme="saamaan-housewarming-001"] :is(.cover-arch,.orn){display:none}
-[data-theme="saamaan-housewarming-001"] [lang="hi"]{font-family:"Tiro Devanagari Hindi",var(--display)}
-
-/* ── a strip of packing tape above each part ── */
-[data-theme="saamaan-housewarming-001"] .sec{max-width:640px;margin:0 auto;position:relative}
-[data-theme="saamaan-housewarming-001"] .sec:not(.sec-cover){padding-top:clamp(54px,11vw,80px)}
-[data-theme="saamaan-housewarming-001"] .sec:not(.sec-cover)::before{content:"";position:absolute;left:50%;top:10px;transform:translateX(-50%) rotate(-1.5deg);width:min(176px,50vw);height:22px;background:url(/engine/templates/saamaan-housewarming-001/assets/band.svg) center/contain no-repeat}
-[data-theme="saamaan-housewarming-001"] .eyebrow{margin:0 0 8px;font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--oxide)}
-[data-theme="saamaan-housewarming-001"] .sec-title{font-family:var(--display);font-weight:700;font-size:clamp(2rem,8.4vw,2.9rem);line-height:1.12;color:var(--ink);text-wrap:balance}
-[data-theme="saamaan-housewarming-001"] h3{font-family:var(--display);font-weight:600;color:var(--ink)}
-[data-theme="saamaan-housewarming-001"] .sec-head::after{content:"";display:block;width:60px;height:3px;margin:14px auto 0;border-radius:3px;background:var(--oxide);transform:rotate(-2deg)}
-
-/* ── the cover: the open box with the cat, the names in marker ── */
-[data-theme="saamaan-housewarming-001"] .sec-cover{background:none;position:relative}
-[data-theme="saamaan-housewarming-001"] .sec-cover .cover-inner{max-width:520px;padding-left:clamp(18px,6vw,36px);padding-right:clamp(18px,6vw,36px)}
-[data-theme="saamaan-housewarming-001"] .cover-content{gap:6px}
-[data-theme="saamaan-housewarming-001"] .cover-content::before{content:"";order:-1;display:block;width:min(44vw,190px);aspect-ratio:200/180;margin:44px auto 12px;background:url(/engine/templates/saamaan-housewarming-001/assets/box.svg) center/contain no-repeat;filter:drop-shadow(0 14px 12px rgba(80,50,20,.22))}
-[data-theme="saamaan-housewarming-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.76rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--oxide)}
-[data-theme="saamaan-housewarming-001"] .cover-names{font-family:var(--hand);font-weight:700;font-size:clamp(3rem,14vw,4.8rem);line-height:1.05;color:var(--ink);text-wrap:balance;text-align:center;overflow-wrap:normal}
-[data-theme="saamaan-housewarming-001"] .cover-sub{margin:8px auto 0;padding:5px 18px;background:var(--tape);transform:rotate(-1.5deg);font-family:var(--display);font-weight:600;font-style:normal;font-size:clamp(1.1rem,4.6vw,1.35rem);color:var(--ink);width:fit-content}
-[data-theme="saamaan-housewarming-001"] .cover-msg{margin:14px auto 4px;max-width:30ch;font-size:1rem;line-height:1.6;color:var(--ink-soft)}
-[data-theme="saamaan-housewarming-001"] .cover-date{margin:6px 0 0;font-family:var(--display);font-weight:600;font-size:clamp(1.35rem,5.8vw,1.75rem);line-height:1.2;color:var(--ink)}
-[data-theme="saamaan-housewarming-001"] :is(.cover-time,.cover-city){font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
-[data-theme="saamaan-housewarming-001"] .sec-cover .cal-links{color:var(--oxide)}
-[data-theme="saamaan-housewarming-001"] .sec-cover .cal-links :is(a,button){color:inherit}
-[data-theme="saamaan-housewarming-001"] .scroll-cue{color:var(--oxide)}
-
-/* ── the invitation: a kraft shipping label with a punched hole and a strip of tape ── */
-[data-theme="saamaan-housewarming-001"] .invite-card{max-width:440px;padding:clamp(40px,9vw,54px) clamp(22px,6vw,36px) clamp(30px,7vw,42px);color:var(--ink);background:var(--kraft);border-radius:10px;
-  box-shadow:0 0 0 1px rgba(168,118,66,.5),0 22px 34px -24px rgba(80,50,20,.6);position:relative;overflow:visible}
-[data-theme="saamaan-housewarming-001"] .invite-card::before{content:"";position:absolute;left:50%;top:-11px;width:96px;height:24px;transform:translateX(-50%) rotate(-2deg);background:var(--tape);box-shadow:0 1px 2px rgba(80,50,20,.15)}
-[data-theme="saamaan-housewarming-001"] .invite-card::after{content:"";position:absolute;left:18px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--milk);box-shadow:inset 0 0 0 2px #A87642}
-[data-theme="saamaan-housewarming-001"] .invite-blessing{font-family:"Tiro Devanagari Hindi",var(--display);color:var(--oxide)}
-[data-theme="saamaan-housewarming-001"] .invite-greeting{font-family:var(--ui-font);font-weight:500;font-size:1.05rem;color:var(--ink-soft)}
-[data-theme="saamaan-housewarming-001"] .invite-hosts{font-weight:700;color:var(--ink)}
-[data-theme="saamaan-housewarming-001"] .invite-names{font-family:var(--hand);font-weight:700;font-size:clamp(2.4rem,11vw,3.2rem);line-height:1.1;color:var(--ink);text-align:center}
-[data-theme="saamaan-housewarming-001"] .invite-msg{font-size:.98rem;color:var(--ink-soft)}
-
-/* ── the countdown: little moving boxes, each taped across the top ── */
-[data-theme="saamaan-housewarming-001"] .cd-grid{gap:clamp(6px,2vw,12px)}
-[data-theme="saamaan-housewarming-001"] .cd-cell{position:relative;padding:18px 4px 12px;background:#D8AA70;border-radius:4px;box-shadow:inset 0 -6px 0 rgba(120,80,40,.18),0 10px 18px -14px rgba(80,50,20,.8)}
-[data-theme="saamaan-housewarming-001"] .cd-cell::before{content:"";position:absolute;left:50%;top:0;width:28%;height:12px;transform:translateX(-50%);background:var(--tape)}
-[data-theme="saamaan-housewarming-001"] .cd-cell b{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.1;color:var(--ink)}
-[data-theme="saamaan-housewarming-001"] .cd-cell span{margin-top:6px;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
-[data-theme="saamaan-housewarming-001"] .cd-done{font-family:var(--hand);font-size:1.8rem;color:var(--oxide)}
-
-[data-theme="saamaan-housewarming-001"] :is(.evs,.vn-card,.info-item){background:#FFFAF2;box-shadow:0 0 0 1px rgba(168,118,66,.3),0 16px 26px -20px rgba(80,50,20,.5);border-radius:10px}
-[data-theme="saamaan-housewarming-001"] .evs{--tone:var(--oxide);--tone-ink:var(--ink);--tone-soft:rgba(184,64,46,.06);color:var(--ink);position:relative;overflow:visible}
-[data-theme="saamaan-housewarming-001"] .evs::before{content:"";position:absolute;left:18px;top:-9px;width:70px;height:20px;transform:rotate(-3deg);background:var(--tape);z-index:1}
-[data-theme="saamaan-housewarming-001"] .evs-body{padding:30px 20px 20px}
-[data-theme="saamaan-housewarming-001"] .evs-when{color:var(--oxide);letter-spacing:.18em}
-[data-theme="saamaan-housewarming-001"] .evs-name{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,7.4vw,2.2rem);color:var(--ink)}
-[data-theme="saamaan-housewarming-001"] .evs-time{color:var(--oxide);font-weight:700}
-[data-theme="saamaan-housewarming-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
-[data-theme="saamaan-housewarming-001"] .evs-dress{background:rgba(78,155,96,.16);color:var(--ink)}
-[data-theme="saamaan-housewarming-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--oxide)}
-[data-theme="saamaan-housewarming-001"] .evs-list{gap:22px}
-
-[data-theme="saamaan-housewarming-001"] .vn-map-box{border-radius:10px;box-shadow:0 0 0 1px rgba(168,118,66,.35)}
-[data-theme="saamaan-housewarming-001"] .vn-label{font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--oxide)}
-[data-theme="saamaan-housewarming-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-weight:600;font-size:1.6rem;color:var(--ink)}
-[data-theme="saamaan-housewarming-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
-[data-theme="saamaan-housewarming-001"] .vn-tab{background:rgba(184,64,46,.08);color:var(--oxide)}
-[data-theme="saamaan-housewarming-001"] .vn-tab[aria-selected="true"]{background:var(--oxide);color:#fff}
-
-[data-theme="saamaan-housewarming-001"] .info-intro{color:var(--ink-soft)}
-[data-theme="saamaan-housewarming-001"] .info-item{padding:20px 12px 16px}
-[data-theme="saamaan-housewarming-001"] .info-ico{color:var(--milk);background:var(--brass);box-shadow:none}
-[data-theme="saamaan-housewarming-001"] .info-item:nth-child(even) .info-ico{background:var(--oxide)}
-[data-theme="saamaan-housewarming-001"] .info-item b{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--ink)}
-[data-theme="saamaan-housewarming-001"] .info-item>span:not(.info-ico){font-size:.92rem;line-height:1.5;color:var(--ink-soft)}
-
-[data-theme="saamaan-housewarming-001"] .btn{background:var(--oxide);color:#fff;font-family:var(--ui-font);font-weight:600;letter-spacing:.02em;border-radius:8px;box-shadow:0 4px 0 var(--oxide-d),0 12px 20px -14px rgba(80,50,20,.8)}
-[data-theme="saamaan-housewarming-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
-
-/* ── RSVP: a rubber stamp in terracotta ── */
-[data-theme="saamaan-housewarming-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
-[data-theme="saamaan-housewarming-001"] .rsvp-seal{width:136px;height:136px;margin-top:20px;margin-bottom:22px;border-radius:50%;transform:rotate(-8deg);
-  background:var(--milk);box-shadow:inset 0 0 0 4px var(--oxide),inset 0 0 0 8px var(--milk),inset 0 0 0 10px var(--oxide),0 14px 22px -14px rgba(80,50,20,.55)}
-[data-theme="saamaan-housewarming-001"] .rsvp-seal span{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase;color:var(--oxide);background:none;padding:0}
-[data-theme="saamaan-housewarming-001"] .rsvp-seal:hover{transform:rotate(-8deg) scale(1.04)}
-[data-theme="saamaan-housewarming-001"] .rsvp-hint{font-family:var(--ui-font);font-weight:500;color:var(--ink-soft)}
-[data-theme="saamaan-housewarming-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FFFAF2;border-radius:10px;box-shadow:0 0 0 1px rgba(168,118,66,.3),0 18px 30px -20px rgba(80,50,20,.5)}
-[data-theme="saamaan-housewarming-001"] .rsvp-form :is(label,legend){color:var(--ink)}
-[data-theme="saamaan-housewarming-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(58,42,32,.25);border-radius:8px}
-[data-theme="saamaan-housewarming-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--oxide);outline-offset:1px}
-[data-theme="saamaan-housewarming-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(58,42,32,.18);color:var(--ink);border-radius:8px}
-[data-theme="saamaan-housewarming-001"] .opt input{accent-color:var(--oxide)}
-[data-theme="saamaan-housewarming-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-weight:700;font-size:1.9rem;color:var(--oxide)}
-[data-theme="saamaan-housewarming-001"] .btn-text{color:var(--oxide)}
-
-/* ── the last part: the box with the cat again ── */
-[data-theme="saamaan-housewarming-001"] .closing-title::before{content:"";display:block;width:min(26vw,108px);aspect-ratio:200/180;margin:0 auto 14px;background:url(/engine/templates/saamaan-housewarming-001/assets/box.svg) center/contain no-repeat}
-[data-theme="saamaan-housewarming-001"] .closing-title{font-family:var(--display);font-weight:700;font-size:clamp(2rem,9vw,2.8rem);line-height:1.12;color:var(--ink);text-wrap:balance}
-[data-theme="saamaan-housewarming-001"] .closing-msg{color:var(--ink-soft);max-width:32ch}
-[data-theme="saamaan-housewarming-001"] .closing-sig{font-family:var(--hand);font-weight:700;font-size:1.5rem;color:var(--oxide)}
-[data-theme="saamaan-housewarming-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
-[data-theme="saamaan-housewarming-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
-
-body[data-theme="saamaan-housewarming-001"] .music-ctl{background:var(--ink);color:var(--milk);box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
-body[data-theme="saamaan-housewarming-001"] .music-btn{color:var(--milk)}
-body[data-theme="saamaan-housewarming-001"] .music-eq i{background:var(--ochre)}
+@import url(/engine/kit.css);
+/* Saamaan (saamaan-housewarming-001): the first evening among the boxes. Dusk peach, kraft card, parcel tape and one ginger cat.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="saamaan-housewarming-001"]{--bg:#FBEBDD;--card:#FFFAF2;--ink:#3A2A20;--soft:#6A5244;--main:#A3361F;--main-d:#7E2814;--accent:#4E9B60;--title:#3A2A20;--name:#A3361F;--r:6px;--tw:700;--name-size:clamp(2.6rem,12.5vw,4.2rem);--art-h:55svh;--art-pos:50% 90%;--dw:200px;--dh:34px;--note:#FFE9A8;
+  --display:"Zilla Slab","Tiro Devanagari Hindi",serif;--body:"Onest","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/saamaan-housewarming-001/assets/band.svg)}
+[data-theme="saamaan-housewarming-001"] .cover-names,[data-theme="saamaan-housewarming-001"] .invite-names{font-family:"Kalam",var(--display)}
+/* cards are parcels with tape and a label */
+[data-theme="saamaan-housewarming-001"] .invite-card{background:linear-gradient(90deg,transparent 0 calc(50% - 26px),rgba(243,221,180,.8) calc(50% - 26px) calc(50% + 26px),transparent 0) 0 0/100% 46px no-repeat,linear-gradient(#DDAA70,#C8955A);padding:64px 20px 26px;border-radius:4px;box-shadow:0 26px 38px -28px #3A2A20}
+[data-theme="saamaan-housewarming-001"] .invite-in{background:#FFFAF2;border-radius:3px;padding:26px 18px;box-shadow:0 0 0 1px #E2CBA8}
+[data-theme="saamaan-housewarming-001"] .evs{border-left:8px solid #D9A468}
+[data-theme="saamaan-housewarming-001"] .sec-countdown{max-width:none;background:linear-gradient(transparent,#F6CDB0 14% 86%,transparent)}
+[data-theme="saamaan-housewarming-001"] .inv[data-linfo=notes] .info-item::before{content:"";width:64px;height:18px;margin:-26px auto 4px;background:rgba(243,221,180,.85);box-shadow:0 1px 2px rgba(58,42,32,.2)}
+[data-theme="saamaan-housewarming-001"] .rsvp-seal{border-radius:10px;background:linear-gradient(90deg,transparent 40%,rgba(243,221,180,.75) 40% 60%,transparent 60%),#C8955A;color:#3A2A20}[data-theme="saamaan-housewarming-001"] .rsvp-seal span{background:#FFFAF2;padding:4px 14px}
+[data-theme="saamaan-housewarming-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}

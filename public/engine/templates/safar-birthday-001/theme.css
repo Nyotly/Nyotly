@@ -35,7 +35,7 @@ body[data-theme="safar-birthday-001"]{background:var(--night)}
 [data-theme="safar-birthday-001"] .sec-cover{padding-top:64px;padding-bottom:92px}
 [data-theme="safar-birthday-001"] .sec-cover .cover-inner{padding:24px clamp(18px,6vw,36px);max-width:520px}
 [data-theme="safar-birthday-001"] .cover-content{gap:10px}
-[data-theme="safar-birthday-001"] .cover-content::before{content:"";order:-1;display:block;width:min(78vw,320px);aspect-ratio:360/64;margin:0 auto 14px;
+[data-theme="safar-birthday-001"] .cover-content::before{content:"";order:-1;display:block;width:min(70vw,280px);aspect-ratio:360/64;margin:0 auto 14px;
   background:url(/engine/templates/safar-birthday-001/assets/route.svg) center/contain no-repeat}
 [data-theme="safar-birthday-001"] .cover-heading{margin:0;font-family:var(--caps);font-size:.95rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--cream-dim)}
 [data-theme="safar-birthday-001"] .cover-names{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 75;font-size:clamp(4.2rem,24vw,8.5rem);line-height:.84;letter-spacing:-.012em;
@@ -149,4 +149,17 @@ body[data-theme="safar-birthday-001"] .music-eq i{background:var(--amber)}
   body[data-theme="safar-birthday-001"] .inv:not(.inv-story) .sec-cover .cover-names{font-size:clamp(7rem,13vw,12rem)}
   body[data-theme="safar-birthday-001"] .inv:not(.inv-story) .cover-content::before{width:420px}
   body[data-theme="safar-birthday-001"] .inv:not(.inv-story) .sec{max-width:880px}
+}
+
+/* ── the cover scene (scripts/art/upgrade_batch1.py): the night train at the platform, melting into the board ── */
+[data-theme="safar-birthday-001"] .sec-cover{padding-top:0;isolation:isolate;justify-content:flex-start}
+[data-theme="safar-birthday-001"] .sec-cover .sf-art{left:0;top:0;width:100%;height:52svh;object-fit:cover;object-position:50% 74%;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+[data-theme="safar-birthday-001"] .sec-cover .cover-inner{padding-top:calc(52svh - 6px)}
+@media (max-width:700px){body[data-theme="safar-birthday-001"] .music-ctl :is(.music-title,.music-eq,.music-btn~.music-btn){display:none}body[data-theme="safar-birthday-001"] .music-ctl{padding:3px}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  body[data-theme="safar-birthday-001"] .inv:not(.inv-story) .sec-cover .sf-art{width:50%;height:100%;-webkit-mask:linear-gradient(90deg,#000 82%,transparent);mask:linear-gradient(90deg,#000 82%,transparent)}
+  body[data-theme="safar-birthday-001"] .inv:not(.inv-story) .sec-cover .cover-inner{width:50%;max-width:none;margin:0 0 0 50%;padding:60px 5vw}
+  body[data-theme="safar-birthday-001"] .inv:not(.inv-story) .sec-cover{justify-content:center}
+  body[data-theme="safar-birthday-001"] .inv:not(.inv-story) .sec-cover .cover-names{font-size:clamp(6rem,10vw,9rem)}
+  body[data-theme="safar-birthday-001"] .inv:not(.inv-story) .scroll-cue{left:75%}
 }

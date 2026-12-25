@@ -32,6 +32,8 @@ export const config = {
     palette: { rice: '#FBF8F1', kumkum: '#B3261E', haldi: '#E6B53C', brass: '#B8893A', leaf: '#557A3E', ink: '#2E211B' }
   },
 
+  look: { cover: 'poster', cards: 'list', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/akshar-baby-001/assets/cover.svg' }] },
   opening: {
     type: 'akshar',
     thali: A + 'thali.svg', ring: A + 'ring.svg', diya: A + 'diya.svg', bowl: A + 'bowl.svg', marigold: A + 'marigold.svg', silk: A + 'silk.svg',

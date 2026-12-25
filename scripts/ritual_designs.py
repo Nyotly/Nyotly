@@ -485,6 +485,7 @@ S .sec-closing{max-width:none;background:radial-gradient(circle,rgba(217,72,95,.
 
 def main():
     for d in D:
+        if 'upgrade_batch' in ((ROOT / d['id'] / 'theme.css').read_text() if (ROOT / d['id'] / 'theme.css').exists() else ''): print('kept (upgraded by hand)', d['id']); continue
         (ROOT / d['id'] / 'config.js').write_text(config_js(d))
         pal, sig = T[d['id']]
         S = f'[data-theme="{d["id"]}"]'

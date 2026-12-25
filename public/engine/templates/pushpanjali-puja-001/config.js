@@ -25,6 +25,8 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
+  look: { cover: 'poster', cards: 'path', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/pushpanjali-puja-001/assets/cover.svg' }] },
   opening: {"type": "ritual", "mode": "petals", "art": "/engine/templates/pushpanjali-puja-001/assets/kalash.svg", "kicker": "॥ श्री गणेशाय नमः ॥", "kickerSub": "An offering of flowers", "prompt": "Tap to offer flowers", "label": "Invitation: offer flowers to the kalash"},
   music: { mood: 'devotional', volume: .32, fadeInMs: 2500 },
 
@@ -34,7 +36,7 @@ export const config = {
 
   schema: celebrationSchema({
     cover: { nameLabel: "Puja (e.g. Satyanarayan Katha)", subtitleLabel: "Line below (e.g. at the home of Vikas & Sunita)", dateLabel: 'Date', timeLabel: 'Start time' },
-    defaults: {"cover.heading": "With the blessings of the Lord", "countdown.title": "Until the katha", "events.title": "Order of the puja", "events.layout": "timeline", "events.timer": "none", "venue.title": "Venue", "info.title": "Kindly note", "rsvp.title": "Will you join us?", "closing.title": "॥ शुभम् भवतु ॥", "invite.blessing": "॥ श्री गणेशाय नमः ॥"} }),
+    defaults: {"cover.heading": "With the blessings of the Lord", "countdown.title": "Until the katha", "events.title": "Order of the puja", "events.layout": "spotlight", "events.timer": "none", "venue.title": "Venue", "info.title": "Kindly note", "rsvp.title": "Will you join us?", "closing.title": "॥ शुभम् भवतु ॥", "invite.blessing": "॥ श्री गणेशाय नमः ॥"} }),
 
   demo: {
   "cover": {
@@ -58,12 +60,12 @@ export const config = {
   "countdown": {
     "show": true,
     "title": "Until the katha",
-    "style": "minimal"
+    "style": "classic"
   },
   "events": {
     "show": true,
     "title": "Order of the puja",
-    "layout": "timeline",
+    "layout": "spotlight",
     "timer": "none",
     "items": [
       {

@@ -33,6 +33,8 @@ export const config = {
     palette: { cream: '#FBF6EC', sage: '#CFE3DC', teal: '#2F6B5A', teak: '#8A5A34', brass: '#D4A43A', marigold: '#F29A1D', ink: '#2E2218' }
   },
 
+  look: { cover: 'poster', cards: 'tag', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/dehleez-housewarming-001/assets/cover.svg' }] },
   opening: {
     type: 'dehleez',
     scene: A + 'scene.svg', interior: A + 'interior.svg', door: A + 'door.svg', toran: A + 'toran.svg', spill: A + 'spill.svg', flames: A + 'flames.svg',

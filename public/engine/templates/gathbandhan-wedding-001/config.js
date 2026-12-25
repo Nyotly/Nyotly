@@ -32,6 +32,8 @@ export const config = {
     palette: { milk: '#FBF3E6', sindoor: '#9E0B22', maroon: '#5E0A16', gold: '#C9922E', ink: '#3A0E14' }
   },
 
+  look: { cover: 'poster', cards: 'list', count: 'line', info: 'list' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/gathbandhan-wedding-001/assets/cover.svg' }] },
   opening: {
     type: 'gath',
     chunri: A + 'chunri.svg', patka: A + 'patka.svg', knot: A + 'knot.svg', jaal: A + 'jaal.svg',
