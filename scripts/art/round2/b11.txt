@@ -1,0 +1,187 @@
+# school-annual-day | leave 200,480,2.4 | rsvp 200,480,400,1
+@ c
+0-9
+10{0-13} ~spin d=50
+10{14-19}
+11
+12 ~drift d=18 a=-10
+13 ~drift d=15 a=9
+14
+15 ~turn d=4 a=8
+16
+17 ~turn d=4.6 a=8
+18-40
+41{0-0} ~hop d=2.4 a=5
+41{1-1} ~hop d=2.7 a=5
+41{2-2} ~hop d=2.5 a=6
+41{3-3} ~hop d=2.8 a=5
+41{4-4} ~hop d=2.6 a=5
+42-47
+# teen-birthday | leave 200,500,2.4 | rsvp 200,480,400,1
+@ c
+0,1
+2-6 ~glow d=2.6 a=.45
+7 ~turn d=4 a=6
+8 ~rock d=3 a=5
+9 ~breathe d=2 a=.06
+10 ~spin d=16
+11 ~sway d=5 a=3
+12 ~turn d=4.4 a=3
+13 ~breathe d=4 a=.03
+14 ~turn d=3 a=10
+15 ~spin d=20 a=-360
+16{0-10}
+16{11-13} ~bob d=5 a=2 in=grow
+16{14-15} ~bob d=5.6 a=2 in=grow
+16{16-18} ~bob d=5.2 a=2 in=grow
+16{19-20} ~bob d=6 a=2 in=grow
+16{21-23} ~bob d=5.4 a=2 in=grow
+16{24-28}
+17 ~bob d=3.4 a=5
+18 ~bob d=4 a=6
+# 50th-birthday | leave 200,440,2.4 | rsvp 200,440,400,1
+@ c
+0
+1 ~twinkle d=5
+2 ~breathe d=3 a=.14
+3 ~breathe d=3.6 a=.14
+4 ~breathe d=3.2 a=.14
+5 ~glow d=5 a=.25
+6 ~glow d=5.6 a=.25
+7
+8-10 ~bob d=1.6 a=4 w=0
+11
+12-14 ~bob d=1.6 a=4 w=-.2
+15
+16-18 ~bob d=1.6 a=4 w=-.4
+19
+20-22 ~bob d=1.6 a=4 w=-.6
+23
+24-26 ~bob d=1.6 a=4 w=-.8
+27-30
+31
+32-43
+44 ~rock d=5 a=2
+45
+# business-dinner | leave 200,480,2.4 | rsvp 200,520,400,1
+@ c
+0-15
+16 ~glow d=5 a=.3
+17,18 ~glow d=6 a=.3
+19
+20 ~glow d=5 a=.35
+21-26
+27{0-2}
+<path d="M270 330c-10-12 9-20 0-34M300 326c-10-12 9-20 0-34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/> ~rise d=5 y=-40 x=4
+27{3-7} ~peek d=7 y=-9
+27{8-8}
+28
+# college-fest | leave 200,420,2.4 | rsvp 200,440,400,1
+@ c
+0-19
+20{0-2}
+20{5-5} ~turn d=4 a=5
+20{3-3} ~turn d=3.4 a=2.4
+20{4-4} ~turn d=3.8 a=-2.4
+20{6-6} ~rock d=3 a=3
+20{7-7} ~rock d=3.4 a=-4
+20{8-8} ~twinkle d=1.6
+20{9-9} ~twinkle d=1.9
+21 ~breathe d=.7 a=.025 o=50%/100%
+22 ~breathe d=.7 a=.025 o=50%/100% w=-.35
+23 ~breathe d=.7 a=.03 o=50%/100% w=-.2
+24,27 ~float d=5 a=14
+25,28 ~float d=6 a=14
+26,29 ~float d=5.6 a=14
+# community-party | leave 200,460,2.6 | rsvp 200,470,400,1
+@ c
+0
+1 ~turn d=6 a=1.8 o=50%/100%
+2 ~turn d=6.6 a=-1.8 o=50%/100%
+3-309
+310-325 ~sway d=6 a=.7
+326-335 ~sway d=5.4 a=1
+336-345 ~sway d=5.8 a=-1
+346-370
+<path d="M184 356c-7-9 7-14 0-24M200 352c-7-9 7-14 0-24M216 356c-7-9 7-14 0-24" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" opacity=".7"/> ~rise d=4 y=-26 x=3
+# first-birthday | leave 200,360,2.4 | rsvp 200,420,400,1
+@ c
+0,1
+2{0-17} ~spin d=140
+3 ~drift d=18 a=10
+4 ~drift d=22 a=-10
+5-18 ~sway d=6 a=.8
+19-21
+22 ~fall d=9 y=90 x=10
+23 ~turn d=5 a=2.4 o=42%/100%
+24-37
+38 ~rock d=3.4 a=2
+39 ~rock d=3.8 a=-1.6
+40-46
+# ganesh-chaturthi | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0-103
+104 ~glow d=4 a=.35
+105-109
+110{0-10}
+110{11-11} ~flame d=1.7 o=50%/60%
+111{0-10}
+111{11-11} ~flame d=1.9 o=50%/60%
+112,113 ~breathe d=5 a=.05
+114-116
+<g fill="#FBB032"><path d="M120 80c8-6 17-1 15 9-6 6-15 2-15-9z"/><path d="M262 60c7-5 15 0 13 8-6 6-14 1-13-8z"/></g> ~fall d=8 y=300 x=18
+<g fill="#E5484D"><path d="M170 60c7-5 15 0 13 8-6 6-14 1-13-8z"/><path d="M300 90c7-5 15 0 13 8-6 6-14 1-13-8z"/></g> ~fall d=10 y=310 x=-20
+# gathbandhan-wedding | leave 200,460,2.4 | rsvp 200,500,400,1
+@ c
+0-2
+3 ~turn d=8 a=.5 o=37%/38%
+4 ~turn d=9 a=-.5 o=63%/38%
+5,6
+7 ~turn d=4 a=5 o=50%/20%
+8-21 ~fall d=9 y=60 x=10
+22-35 ~fall d=11 y=66 x=-12
+36-49 ~fall d=10 y=60 x=8
+# gurpurab | leave 200,440,2.4 | rsvp 200,440,400,1
+@ c
+0
+1 ~twinkle d=5
+2
+3 ~drift d=20 a=10
+4 ~drift d=24 a=-10
+5
+6{0-4}
+6{5-5} ~turn d=3.4 a=4 o=0/45%
+7-10
+11,13,15,17,19,21,23,25,27,29 ~shimmer d=4
+12,14,16,18,20,22,24,26,28,30 ~shimmer d=5
+31
+32-36 ~float d=10 a=16
+# hanuman-jayanti | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0
+1{0-31} ~spin d=240
+1{32-33}
+2-4 ~float d=9 a=16
+5-31
+32 ~turn d=3.2 a=4 o=0/40%
+33
+34
+<path d="M168 92l4 15 15 4-15 4-4 15-4-15-15-4 15-4z" fill="#FFF6D6"/> ~twinkle d=3
+# jagran | leave 200,520,2.4 | rsvp 200,540,400,1
+@ c
+0,1
+2 ~drift d=20 a=10
+3,4 ~drift d=24 a=-10
+5 ~float d=9 a=12
+6-11
+12-39 ~twinkle d=4
+40-67 ~twinkle d=5
+68-76
+77 ~turn d=2.4 a=4
+78{0-8}
+78{9-9} ~flame d=1.8 o=50%/52%
+79-90
+91 ~sway d=5 a=4
+92 ~sway d=5.6 a=5
+93 ~sway d=5.2 a=4
+94
