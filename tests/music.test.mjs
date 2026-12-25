@@ -12,7 +12,7 @@ test('youtubeId reads every common YouTube link and nothing else', () => {
     assert.equal(youtubeId(u), '', String(u));
 });
 
-const schema = { sections: [musicSection()] };
+const schema = { sections: [musicSection('ivory-floral-wedding-001')] };
 test('the music section accepts a YouTube song and rejects other links', () => {
   const ok = validateContent(schema, { music: { enabled: true, track: 'youtube', youtube: 'https://youtu.be/dQw4w9WgXcQ' } });
   assert.deepEqual(ok.errors, []); assert.equal(ok.value.music.track, 'youtube'); assert.equal(ok.value.music.youtube, 'https://youtu.be/dQw4w9WgXcQ');
@@ -24,4 +24,12 @@ test('existing invitations without the new field still validate unchanged', () =
   const old = validateContent(schema, { music: { enabled: true, track: 'romantic-raag' } });
   assert.deepEqual(old.errors, []); assert.equal(old.value.music.track, 'romantic-raag'); assert.equal(old.value.music.youtube, '');
   assert.equal(resolveTrack({ occasion: 'wedding' }, { music: { track: 'youtube' } }), 'romantic-raag');   // file fallback if a link is ever missing
+});
+
+test('only the Ivory Floral design offers the YouTube song for now', () => {
+  const other = { sections: [musicSection('royal-burgundy-wedding-001')] };
+  assert.ok(!other.sections[0].fields.some(f => f.key === 'youtube'));
+  assert.ok(!other.sections[0].fields.find(f => f.key === 'track').options.some(([v]) => v === 'youtube'));
+  const r = validateContent(other, { music: { track: 'youtube', youtube: 'https://youtu.be/dQw4w9WgXcQ' } });
+  assert.equal(r.errors.length, 1); assert.notEqual(r.value.music.track, 'youtube');   // the server refuses it for other designs
 });

@@ -2,7 +2,7 @@
 // • Never autoplays: playback starts only inside the guest's tap on the seal/opening element.
 // • Gentle default volume with a fade-in; visible pause/resume and mute controls.
 // • Remembers the guest's choice; pauses when the tab is hidden; degrades gracefully if blocked.
-import { tracks, trackFiles, resolveTrack, youtubeId } from './music/library.js';
+import { tracks, trackFiles, resolveTrack, youtubeId, allowsYouTubeSong } from './music/library.js';
 
 const PREF = 'nyotly-music';
 const pref = {
@@ -14,7 +14,7 @@ const saveData = () => !!navigator.connection?.saveData;
 export function createMusic(config, content) {
   const enabled = content?.music?.enabled !== false && config.music?.enabled !== false;
   // The owner's own song from YouTube: never played by NYOTLY's audio, only in YouTube's own visible player when a guest taps it.
-  const yt = content?.music?.track === 'youtube' ? youtubeId(content.music.youtube) : '';
+  const yt = content?.music?.track === 'youtube' && allowsYouTubeSong(config.id) ? youtubeId(content.music.youtube) : '';
   if (enabled && yt) {   // enabled:false keeps every opening's own music toggle hidden; the song button appears after opening
     const noop = () => {};
     return { enabled: false, state: 'idle', muted: false, wanted: false, title: 'Our song', trackId: 'youtube', youtube: yt,

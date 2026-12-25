@@ -39,15 +39,20 @@ export function youtubeId(v) {
   return /^[\w-]{6,20}$/.test(id) ? id : '';
 }
 
+/** Designs whose owners may pick their own song from YouTube (rolled out one design at a time). */
+export const YOUTUBE_SONG_DESIGNS = new Set(['ivory-floral-wedding-001']);
+export const allowsYouTubeSong = id => YOUTUBE_SONG_DESIGNS.has(id);
+
 /** Standard editor section added to every template's schema by the engine. */
-export function musicSection() {
+export function musicSection(designId) {
+  const yt = allowsYouTubeSong(designId);
   return {
     key: 'music', label: 'Music', engine: true, fields: [
       { key: 'enabled', label: 'Play music when guests open the invitation', type: 'toggle', default: true },
       { key: 'track', label: 'Track', type: 'select', default: 'auto',
-        options: [['auto', 'Recommended for this design'], ...Object.entries(tracks).map(([id, t]) => [id, `${t.title} (${t.mood})`]), ['youtube', 'Our own song (YouTube link)']] },
-      { key: 'youtube', label: 'YouTube link of your song', type: 'youtube', max: 500, placeholder: 'https://www.youtube.com/watch?v=…',
-        help: 'Paste the link of the song’s official video, for example from the music label’s own channel. Guests see an “Our song” button and it plays from YouTube only when they tap it.' }
+        options: [['auto', 'Recommended for this design'], ...Object.entries(tracks).map(([id, t]) => [id, `${t.title} (${t.mood})`]), ...(yt ? [['youtube', 'Our own song (YouTube link)']] : [])] },
+      ...(yt ? [{ key: 'youtube', label: 'YouTube link of your song', type: 'youtube', max: 500, placeholder: 'https://www.youtube.com/watch?v=…',
+        help: 'Paste the link of the song’s official video, for example from the music label’s own channel. Guests see an “Our song” button and it plays from YouTube only when they tap it.' }] : [])
     ]
   };
 }
