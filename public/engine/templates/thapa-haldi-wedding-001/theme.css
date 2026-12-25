@@ -21,3 +21,4 @@ body[data-theme="thapa-haldi-wedding-001"] .sc-hi{font-family:var(--display);fon
 .sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
 /* end opening */
 [data-theme="thapa-haldi-wedding-001"] .inv{--foot:url(/engine/templates/thapa-haldi-wedding-001/assets/cover.svg);--foot-r:1.2}
+[data-theme="thapa-haldi-wedding-001"] .cp-amp{color:var(--title,var(--main))}

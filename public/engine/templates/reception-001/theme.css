@@ -40,4 +40,4 @@ body[data-theme="reception-001"] .env.sc{--sc-bg:#060C22;--sc-ink:#EAF1FF;--sc-a
 [data-theme="reception-001"] .inv{--foot:url(/engine/templates/reception-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/reception-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="reception-001"] .inv{--sky:.26}
 @media (max-width:899px){body[data-theme="reception-001"] .inv .cover-inner{padding-bottom:14px}}
-[data-theme="reception-001"] .inv{--cover-at:25svh}
+[data-theme="reception-001"] .inv{--cover-at:64vw}
