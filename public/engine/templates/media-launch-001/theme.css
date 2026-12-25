@@ -44,3 +44,6 @@
 .ml.is-leaving .ow-stage{transform:translateY(-100%);transition:transform 1.05s cubic-bezier(.7,0,.3,1)}
 @media (prefers-reduced-motion:reduce){.ml *,.fs-on *{transition:none!important;animation:none!important}}
 [data-theme="media-launch-001"] .inv .fs .sec-countdown .cd-cell:first-child b{font-size:clamp(6rem,33vw,9rem);line-height:.9}[data-theme="media-launch-001"] .inv .fs .cd-cell:first-child span{margin-top:2px;font-weight:700;color:#fff}[data-theme="media-launch-001"] .fs .evs-actions{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}[data-theme="media-launch-001"] .fs .evs-actions p{margin:0}@media (min-width:900px){[data-theme="media-launch-001"] .inv .fs .info-list{grid-template-columns:1fr 1fr!important}}
+
+/* the drifting dust stays off the words of the cover */
+[data-theme="media-launch-001"] .lv svg[data-m="twinkle"]{display:none}
