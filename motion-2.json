@@ -1,0 +1,34 @@
+{
+ "conference-001": [
+  "parts 3, moving 2 of 2",
+  "frame 33 ms, slowest tenth 33 ms"
+ ],
+ "garba-001": [
+  "parts 5, moving 4 of 4",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "art-craft-exhibition-001": [
+  "parts 12, moving 11 of 11",
+  "frame 17 ms, slowest tenth 83 ms"
+ ],
+ "garden-party-001": [
+  "parts 12, moving 10 of 10",
+  "frame 33 ms, slowest tenth 50 ms"
+ ],
+ "parent-teacher-meeting-001": [
+  "parts 3, moving 3 of 3",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "restaurant-opening-001": [
+  "parts 3, moving 2 of 2",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "spiritual-retreat-001": [
+  "parts 7, moving 5 of 5",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "costume-party-001": [
+  "parts 12, moving 12 of 12",
+  "frame 17 ms, slowest tenth 17 ms"
+ ]
+}
