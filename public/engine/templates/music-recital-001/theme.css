@@ -30,3 +30,4 @@ body[data-theme="music-recital-001"] .env.sc{--sc-bg:#43210F;--sc-ink:#27304A;--
 .sc.s-fly .mr-y{transform:none;transition:transform 1.25s calc(var(--i)*170ms) cubic-bezier(.15,.75,.3,1.12)}
 .sc.s-fly .mr-s{transform:none;opacity:1;transition:transform 1.25s calc(var(--i)*170ms) cubic-bezier(.2,.8,.3,1),opacity .25s calc(var(--i)*170ms)}
 .sc.s-hop .mr-s{animation:mrHop 1.9s calc(var(--i)*230ms) ease-in-out infinite}@keyframes mrHop{0%,24%,100%{transform:none}12%{transform:translateY(-5px) rotate(-4deg)}}
+[data-theme="music-recital-001"] .inv{--foot:url(/engine/templates/music-recital-001/assets/cover.svg);--foot-r:1.2}

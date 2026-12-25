@@ -33,3 +33,4 @@ body[data-theme="blood-donation-camp-001"] .env.sc{--sc-bg:#FFE1D2;--sc-ink:#5C1
 .gh-petals i{left:calc(68% + var(--r)*10%);top:calc(38% + var(--q)*22%);width:3cqw;height:2.4cqw;border-radius:70% 30% 60% 40%;background:#F4704A}.gh-petals i:nth-child(3n){background:#FFB08A}
 .sc.s-drift .gh-petals i{animation:ghDrift calc(2.8s + var(--r)*1.6s) calc(var(--q)*1.6s) ease-in-out both}.gh-petals i:nth-child(odd){--s:-1;left:calc(20% + var(--r)*10%)}
 @keyframes ghDrift{0%{opacity:0;transform:none}18%{opacity:1}100%{opacity:0;transform:translate(calc(var(--s,1)*(24cqw + var(--q)*22cqw)),calc(8cqh + var(--r)*10cqh)) rotate(calc(var(--s,1)*300deg))}}
+[data-theme="blood-donation-camp-001"] .inv{--foot:url(/engine/templates/blood-donation-camp-001/assets/cover.svg);--foot-r:1.2}

@@ -75,7 +75,7 @@ async function main() {
     if (inline) {
       try {
         const data = JSON.parse(inline.textContent);
-        config = await loadTemplate(data.templateId); content = data.content; isDemo = data.isDemo; mode = 'live'; guest = data.guest || null; settings = data.settings || null;
+        config = await loadTemplate(data.templateId, { made: data.made, look: data.content?.page?.look, isDemo: data.isDemo }); content = data.content; isDemo = data.isDemo; mode = 'live'; guest = data.guest || null; settings = data.settings || null;
       } catch { /* fall back to the API */ }
     }
     let r;
@@ -86,7 +86,7 @@ async function main() {
     if (r.status === 403) return fail('This invitation is almost ready', 'The hosts are still preparing it. Please check back soon — the same link will work once it is published.');
     if (!r.ok) return fail('Something went wrong', 'Please try again in a moment.');
     const data = await r.json();
-    config = await loadTemplate(data.templateId);
+    config = await loadTemplate(data.templateId, { made: data.made, look: data.content?.page?.look, isDemo: data.isDemo });
     if (!config) return fail('Design unavailable', 'Please try again later.');
     content = data.content; isDemo = data.isDemo; mode = 'live';
     }
@@ -96,9 +96,10 @@ async function main() {
   document.body.dataset.theme = config.id;
   // only this design's opening is downloaded; it travels alongside the styles
   const type = Object.hasOwn(OPENINGS, config.opening?.type || '') ? config.opening.type : 'envelope';
-  const openingMod = import(OPENINGS[type][0]), heirloom = type === 'heirloom' ? await openingMod : null;
+  const own = config.own ? import(`/engine/templates/${config.id}/own.js`).catch(() => null) : null;   // a design that directs its own opening and page
+  const openingMod = own ? own.then(m => m || import(OPENINGS.envelope[0])) : import(OPENINGS[type][0]), heirloom = type === 'heirloom' ? await openingMod : null;
   openingMod.catch(() => {});
-  await Promise.all([loadCss(config.theme.stylesheet), loadCss(config.theme.fonts)]);
+  await Promise.all([loadCss(config.theme.stylesheet), loadCss(config.theme.fonts), own]);
 
   const c = content.cover;
   document.title = `${namesText(c)} · ${config.titleSuffix || 'Wedding invitation'}`;
@@ -146,10 +147,11 @@ async function main() {
     }
   }).catch(() => {});
   // if the opening cannot load, the guest still gets the invitation
-  const opening = skipEnvelope ? null : await openingMod.then(m => m[OPENINGS[type][1]], () => null);
+  const opening = skipEnvelope ? null : await openingMod.then(m => own && m.opening || m[OPENINGS[type][1]], () => null);
   if (opening) await opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '', content, motion: () => motionMod });
   openingDone = true;
   if (namesHeld) motionMod.namesArrival(view.el);
+  if (config.acts) import('./acts.js').then(m => m.mountActs(view.el, config)).catch(() => {});
   document.dispatchEvent(new CustomEvent('nyotly:opened'));
   if (!still) mountMusicControls(music);
   // when shown inside the NYOTLY homepage demo, the page can pause the music when the visitor scrolls away

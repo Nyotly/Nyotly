@@ -36,3 +36,4 @@ body[data-theme="dance-performance-001"] .sc-name{line-height:1.12}
 .sc.s-lit :is(.dp-spot,.dp-pool){opacity:1;transition:opacity .9s ease}
 .sc.s-lit .dp-dancer{animation:dpSway 3.6s ease-in-out both}
 .sc .sc-pic svg .dp-dancer{transform-origin:51% 88%}@keyframes dpSway{0%,100%{transform:none}35%{transform:rotate(-1.6deg)}70%{transform:rotate(1.1deg)}}
+[data-theme="dance-performance-001"] .inv{--foot:url(/engine/templates/dance-performance-001/assets/cover.svg);--foot-r:1.2}

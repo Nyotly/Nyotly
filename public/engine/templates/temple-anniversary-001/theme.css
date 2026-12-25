@@ -29,3 +29,4 @@ body[data-theme="temple-anniversary-001"] .env.sc{--sc-bg:#F3CDB6;--sc-ink:#4A1A
 .sc.s-pushp .taph i{animation:taFall calc(2.6s + var(--r)*2s) calc(var(--q)*1.5s) ease-in both}
 .taph i{left:calc(var(--r)*100%);top:-4%;width:3cqw;height:2.3cqw;border-radius:70% 20% 70% 20%;background:#F0701C}.taph i:nth-child(3n){background:#FFC021}.taph i:nth-child(4n){background:#D8436E}
 @keyframes taFall{0%{opacity:0;transform:none}10%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*36cqw),92cqh) rotate(calc(var(--r)*680deg))}}
+[data-theme="temple-anniversary-001"] .inv{--foot:url(/engine/templates/temple-anniversary-001/assets/cover.svg);--foot-r:1.2}

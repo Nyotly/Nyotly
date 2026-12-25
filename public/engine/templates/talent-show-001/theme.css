@@ -47,3 +47,4 @@ body[data-theme="talent-show-001"] .env.sc{--sc-bg:#C2147A;--sc-ink:#fff;--sc-ac
 /* short phones and laptops crop the picture: lift the name */
 @media (min-aspect-ratio:9/16){body[data-theme="talent-show-001"] .env.sc{--sc-size:9cqw}}
 @media (min-aspect-ratio:9/16){body[data-theme="talent-show-001"] .env.sc>.sc-prompt{bottom:8px}}
+[data-theme="talent-show-001"] .inv{--foot:url(/engine/templates/talent-show-001/assets/cover.svg);--foot-r:1.2}

@@ -33,3 +33,4 @@ body[data-theme="annual-function-001"] .env.sc{--sc-bg:#160A33;--sc-ink:#fff;--s
 .sc.s-go .af-f{transform:none;transition:transform .32s calc(var(--d) + 200ms) cubic-bezier(.2,1.4,.5,1)}
 .sc.s-lit .af-lit{opacity:1;transition:opacity .9s ease}
 body[data-theme="annual-function-001"] .env.sc .sc-prompt i{background:#0FB3A3}
+[data-theme="annual-function-001"] .inv{--foot:url(/engine/templates/annual-function-001/assets/cover.svg);--foot-r:1.2}

@@ -28,7 +28,15 @@ export const config = {
     palette: { night: '#0F1A38', navy: '#14203F', gold: '#E2B862', glow: '#FFC25A', ivory: '#FFF8EC' }
   },
 
-  opening: { type: 'ritual', mode: 'sky', art: '/engine/templates/midnight-lanterns-birthday-001/assets/lantern.svg', backdrop: '/engine/templates/midnight-lanterns-birthday-001/assets/skyline.svg', kicker: 'One lantern · one wish', kickerSub: 'Light it for the birthday star', prompt: 'Tap to light the lantern', label: 'Birthday invitation' },
+  look: { foot: 'wide', cover: 'full', cards: 'path', count: 'round', info: 'chips' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/midnight-lanterns-birthday-001/assets/stage.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/midnight-lanterns-birthday-001/assets/wide.svg' }] },
+  live: true, acts: { leave: [200, 640, 2.4], rsvp: { cam: [200, 600, 400], ar: 1 } },
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/midnight-lanterns-birthday-001/assets/scene.svg',
+    kicker: 'One lantern · one wish', kickerHi: 'Light it for the birthday star', kickerLang: 'en', sayKick: 'Light a wish for',
+    prompt: 'Tap to light the lantern', label: 'Birthday invitation',
+    steps: [[900, 'lit']], nameAt: 2300, leaveAt: 6300
+  },
   music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'gallery', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
@@ -38,14 +46,14 @@ export const config = {
   schema: celebrationSchema({
     cover: { nameLabel: 'Birthday star’s name', subtitleLabel: 'Line below the name (e.g. turns 30)', dateLabel: 'Party date', timeLabel: 'Party time' },
     defaults: { 'cover.heading': 'You are invited to celebrate', 'cover.subtitle': 'turns 30', 'countdown.title': 'The party begins in', 'countdown.style': 'rings',
-      'events.title': 'The evening', 'events.layout': 'timeline', 'events.timer': 'none', 'venue.title': 'The venue', 'gallery.title': 'Moments',
+      'events.title': 'The evening', 'events.layout': 'spotlight', 'events.timer': 'none', 'venue.title': 'The venue', 'gallery.title': 'Moments',
       'info.title': 'Good to know', 'family.title': 'Hosted with love by', 'contacts.title': 'For any help', 'faq.title': 'Questions & answers', 'rsvp.title': 'Will you join us?', 'closing.title': 'See you under the lanterns' } }),
 
   demo: {
     cover: { partnerA: 'Suhana', partnerB: '', subtitle: 'turns 30', heading: 'You are invited to celebrate', message: 'An evening of lanterns, music and the people she loves most.', date: '2027-04-17', time: '19:30', city: 'Udaipur, Rajasthan' },
     invite: { show: true, greeting: 'Dear friends & family', hosts: 'Sumit & family (demo)', request: 'request the pleasure of your company at a surprise-free birthday dinner', message: 'Dress up, bring your best stories, and help us light the sky for Suhana.' },
-    countdown: { show: true, title: 'The party begins in', style: 'rings' },
-    events: { show: true, title: 'The evening', layout: 'timeline', timer: 'none', items: [
+    countdown: { show: true, title: 'The party begins in', style: 'classic' },
+    events: { show: true, title: 'The evening', layout: 'spotlight', timer: 'none', items: [
       { name: 'Welcome drinks', date: '2027-04-17', start: '19:30', end: '', venue: 'Rooftop terrace (demo)', description: 'Mocktails, music and the lake at sunset.', style: 'classic', tone: 'auto', dressCode: 'Midnight blue & gold' },
       { name: 'Lantern lighting & cake', date: '2027-04-17', start: '20:30', end: '', venue: 'Lakeside lawn (demo)', description: 'We release the wish lanterns and cut the cake together.', style: 'classic', tone: 'auto', dressCode: '' },
       { name: 'Dinner & dance', date: '2027-04-17', start: '21:15', end: '23:30', venue: 'Rooftop terrace (demo)', description: 'Dinner under the stars, then the dance floor opens.', style: 'classic', tone: 'auto', dressCode: '' } ]},

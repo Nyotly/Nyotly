@@ -19,8 +19,24 @@ export function withEngineFeatures(config) {
   return config;
 }
 
+/** A rebuilt design keeps the look it had (was/config.js, was/theme.css) for the invitations made before it was rebuilt (config.since).
+ *  inv: { made, look, isDemo } of a saved invitation; nothing for previews and new drafts, which show the design as it is now.
+ *  The owner's own choice (content.page.look) wins. A missing or odd date counts as old: nobody's invitation changes by itself. */
+export function wantsFormer(config, inv) {
+  if (!config?.since || !inv || inv.isDemo) return false;
+  if (inv.look === 'new' || inv.look === 'was') return inv.look === 'was';
+  return !(Date.parse(inv.made) >= Date.parse(config.since));
+}
+const FORMER = new Map();
+async function former(config) {
+  const base = `/engine/templates/${config.id}/was`;
+  if (!FORMER.has(config.id)) { const load = q => import(`${base}/config.js${q}`); const w = { ...(await load('').catch(() => load('?again'))).default }; w.since = config.since; w.former = true; w.theme = { ...w.theme, stylesheet: `${base}/theme.css` }; FORMER.set(config.id, withEngineFeatures(w)); }
+  return FORMER.get(config.id);
+}
+
 /** One design only. A guest's phone never downloads the other designs. Resolves to null when there is no such design. */
-export async function loadTemplate(id) {
+export async function loadTemplate(id, inv) { const c = await current(id); return wantsFormer(c, inv) ? former(c) : c; }
+async function current(id) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)+$/.test(id || '')) return null;
   const path = `/engine/templates/${id}/config.js`;
   try { return withEngineFeatures((await import(path)).default); }

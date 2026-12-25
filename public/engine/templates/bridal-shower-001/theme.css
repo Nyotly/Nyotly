@@ -34,3 +34,4 @@ body[data-theme="bridal-shower-001"] .env.sc{--sc-bg:#CBDCC2;--sc-ink:#2F4A35;--
 .bsPetals i{left:calc(var(--r)*100%);top:-4%;width:3.6cqw;height:3cqw;border-radius:70% 24% 70% 24%;background:linear-gradient(120deg,#FFE9EC,#E88FA6)}.bsPetals i:nth-child(3n){background:linear-gradient(120deg,#fff,#F4C9C4)}
 .sc.s-bloom .bsPetals i{animation:bsFall calc(3s + var(--r)*2s) calc(var(--q)*1.4s) ease-in both}
 @keyframes bsFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.85;transform:translate(calc((var(--q) - .5)*46cqw),108cqh) rotate(calc(var(--r)*620deg))}}
+[data-theme="bridal-shower-001"] .inv{--foot:url(/engine/templates/bridal-shower-001/assets/cover.svg);--foot-r:1.2}

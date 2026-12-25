@@ -28,3 +28,4 @@ body[data-theme="alumni-reunion-001"] .env.sc{--sc-bg:#DDC59C;--sc-ink:#3A1C0E;-
 .sc.s-doors .ar-d{transform:scaleX(.14);transition:transform .8s cubic-bezier(.4,.1,.2,1)}.sc.s-doors .d2{transition-delay:.12s}.sc.s-doors .d4{transition-delay:.2s}.sc.s-doors .d3{transition-delay:.3s}
 .sc.s-doors :is(.d0,.d5){transform:none}
 @media (min-aspect-ratio:53/100){body[data-theme="alumni-reunion-001"] .sc .sc-pic svg{height:auto;aspect-ratio:400/820}} /* short screens: keep the top of the picture, so the name stays clear of the lamp */
+[data-theme="alumni-reunion-001"] .inv{--foot:url(/engine/templates/alumni-reunion-001/assets/cover.svg);--foot-r:1.2}

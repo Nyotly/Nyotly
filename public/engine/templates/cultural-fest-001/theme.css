@@ -36,3 +36,10 @@ body[data-theme="cultural-fest-001"] .sc-kick{max-width:16em}
 .sc.s-fly .cf-p{transform:none;opacity:1}.sc.s-fly .cf-rays{opacity:1;transform:none}.sc.s-fly .cf-ghost{opacity:0}
 .sc.s-beat .cf-dhol{animation:cfBeat .46s ease-out 4}.sc.s-beat .cf-f2{animation:cfBeat .46s ease-out 4}
 @keyframes cfBeat{0%,100%{transform:none}25%{transform:scale(1.045)}}
+[data-theme="cultural-fest-001"] .inv{--foot:url(/engine/templates/cultural-fest-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/cultural-fest-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="cultural-fest-001"] .inv{--rim-t:.3;--rim-b:.16}
+
+@media (max-width:379px){[data-theme="cultural-fest-001"] .inv{--rim-t:.345}body[data-theme="cultural-fest-001"] .inv .cover-names{font-size:2.1rem}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="cultural-fest-001"] .inv{--rim-t:.345;--rim-b:.18}@media (max-width:899px){body[data-theme="cultural-fest-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:34.5fr 47.5fr 18fr;justify-content:stretch;align-content:stretch}body[data-theme="cultural-fest-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */

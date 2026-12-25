@@ -25,7 +25,15 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Poiret+One&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap'
   },
 
-  opening: {"type": "festive", "mode": "chandelier", "art": "/engine/templates/midnight-gala-nye-001/assets/chandelier.svg", "kicker": "The ballroom awaits", "prompt": "Tap to light the chandelier", "label": "Invitation: light the chandelier"},
+  look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'strip', info: 'chips' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/midnight-gala-nye-001/assets/stage.svg' }] },
+  live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/midnight-gala-nye-001/assets/scene.svg',
+    kicker: 'The ballroom awaits', sayKick: 'You are invited to',
+    prompt: 'Tap to light the chandelier', label: 'Invitation: light the chandelier',
+    steps: [[1200, 'fin']], nameAt: 1500, leaveAt: 5200
+  },
   music: { mood: 'elegant', volume: .35, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
@@ -43,7 +51,7 @@ export const config = {
     "subtitle": "hosted by Rishabh & Naina",
     "heading": "You are cordially invited to",
     "message": "Dinner, dancing and the stroke of midnight beneath the chandeliers.",
-    "date": "2026-12-31",
+    "date": "2027-12-31",
     "time": "20:30",
     "city": "Jaipur, Rajasthan"
   },
@@ -68,7 +76,7 @@ export const config = {
     "items": [
       {
         "name": "Reception",
-        "date": "2026-12-31",
+        "date": "2027-12-31",
         "start": "20:30",
         "end": "",
         "venue": "The grand foyer (demo)",
@@ -79,7 +87,7 @@ export const config = {
       },
       {
         "name": "Gala dinner",
-        "date": "2026-12-31",
+        "date": "2027-12-31",
         "start": "21:30",
         "end": "",
         "venue": "The ballroom (demo)",
@@ -90,7 +98,7 @@ export const config = {
       },
       {
         "name": "Midnight & dancing",
-        "date": "2026-12-31",
+        "date": "2027-12-31",
         "start": "23:50",
         "end": "02:00",
         "venue": "The ballroom (demo)",
@@ -179,7 +187,7 @@ export const config = {
     "show": true,
     "title": "The favour of a reply",
     "note": "Please let us know by 20 December.",
-    "deadline": "2026-12-20",
+    "deadline": "2027-12-20",
     "allowGuestCount": true,
     "maxGuests": 4
   },

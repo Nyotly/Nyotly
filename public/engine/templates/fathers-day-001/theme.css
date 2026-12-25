@@ -28,3 +28,5 @@ body[data-theme="fathers-day-001"] .env.sc{--sc-bg:#2A4C6F;--sc-ink:#FFF6E6;--sc
 .sc .note{transform:translateY(134px)}
 .sc.s-note .note{transform:none;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
 .sc .hrt{opacity:0;transform:scale(.4)}.sc.s-love .hrt{opacity:1;transform:none;transition:opacity .4s ease,transform .7s cubic-bezier(.3,1.7,.5,1)}
+[data-theme="fathers-day-001"] .inv{--foot:url(/engine/templates/fathers-day-001/assets/cover.svg);--foot-r:1.2}
+[data-theme="fathers-day-001"] .sec-countdown .cd-grid .cd-cell,[data-theme="fathers-day-001"] .sec-countdown .cd-grid .cd-cell :is(b,span){color:#22405F!important}

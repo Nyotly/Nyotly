@@ -37,3 +37,4 @@ body[data-theme="interfaith-wedding-001"] .env.sc{--sc-bg:#062526;--sc-ink:#F4F6
 .sc.s-ring .wvPet i{animation:wvFall calc(3.4s + var(--q)*2.2s) calc(var(--r)*1.1s) ease-in both}
 @keyframes wvFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.95;transform:translate(calc((var(--q) - .5)*44cqw),108cqh) rotate(calc(var(--r)*720deg))}}
 [data-theme="interfaith-wedding-001"] .faq{padding:4px 16px}
+[data-theme="interfaith-wedding-001"] .inv{--foot:url(/engine/templates/interfaith-wedding-001/assets/cover.svg);--foot-r:1.2}

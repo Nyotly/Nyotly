@@ -33,7 +33,8 @@ export const config = {
   },
 
   look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/akshar-baby-001/assets/cover.svg' }] },
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/akshar-baby-001/assets/stage.svg' }] },
+  live: true,
   opening: {
     type: 'akshar',
     thali: A + 'thali.svg', ring: A + 'ring.svg', diya: A + 'diya.svg', bowl: A + 'bowl.svg', marigold: A + 'marigold.svg', silk: A + 'silk.svg',

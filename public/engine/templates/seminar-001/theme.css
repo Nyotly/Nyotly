@@ -20,3 +20,4 @@ body[data-theme="seminar-001"] .env.sc{--sc-bg:#4B0E20;--sc-ink:#2B2527;--sc-acc
 .sc.s-topics .t1{transition-delay:.1s}.sc.s-topics .t2{transition-delay:.2s}.sc.s-topics .t3{transition-delay:.3s}.sc.s-topics .t4{transition-delay:.4s}
 [data-theme="seminar-001"] .inv .sec:not(.sec-cover)::before{margin-left:-20px}
 @media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="seminar-001"] .inv .cover-names{font-size:clamp(4.4rem,7vw,7rem)}}
+[data-theme="seminar-001"] .inv{--foot:url(/engine/templates/seminar-001/assets/cover.svg);--foot-r:1.2}

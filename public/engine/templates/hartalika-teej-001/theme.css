@@ -31,3 +31,11 @@ body[data-theme="hartalika-teej-001"] .env.sc{--sc-bg:#08271E;--sc-ink:#F8F5E6;-
 .sc.s-l0 .tj-petals i{animation:tjFall calc(3.2s + var(--r)*2s) calc(var(--q)*1.2s) ease-in both}
 .tj-petals i{left:calc(18% + var(--r)*64%);top:36%;width:2.8cqw;height:2cqw;border-radius:70% 20% 70% 20%;background:#F4F0DC}.tj-petals i:nth-child(3n){background:#E5485F}.tj-petals i:nth-child(4n){background:#F6A53A}
 @keyframes tjFall{0%{opacity:0;transform:none}12%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*30cqw),46cqh) rotate(calc(var(--r)*600deg))}}
+[data-theme="hartalika-teej-001"] .inv{--foot:url(/engine/templates/hartalika-teej-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/hartalika-teej-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="hartalika-teej-001"] .inv{--sky:.22}
+@media (max-width:899px){body[data-theme="hartalika-teej-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="hartalika-teej-001"] .inv{--sky:.5}
+@media (max-width:899px){body[data-theme="hartalika-teej-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="hartalika-teej-001"] .inv,body[data-theme="hartalika-teej-001"] .inv .sec-cover{--sky:0.55!important}body[data-theme="hartalika-teej-001"] .inv{--name-size:clamp(2.3rem,9.4vw,3.2rem)}}

@@ -39,3 +39,9 @@ body[data-theme="vishu-001"] .sc-say{left:15%;right:15%}
 @keyframes vsFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*8cqw),108cqh) rotate(calc(var(--r)*640deg))}}
 .vsPetals i:nth-child(odd){left:calc(var(--r)*13%)}.vsPetals i:nth-child(even){left:calc(84% + var(--r)*13%)}
 @media (max-width:899px){[data-theme="vishu-001"] .sec-cover .scroll-cue{display:none}}
+[data-theme="vishu-001"] .inv{--foot:url(/engine/templates/vishu-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/vishu-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="vishu-001"] .inv{--sky:.35}
+@media (max-width:899px){body[data-theme="vishu-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="vishu-001"] .inv{--sky:.38}@media (max-width:899px){body[data-theme="vishu-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

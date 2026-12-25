@@ -5,10 +5,12 @@ RED, DR, CR, MI, DG = '#D8392B', '#9C1F1A', '#FFF5E3', '#BFE5D3', '#1B5347'
 def chrome(a, ang=0): return a.lin('#7F9298', '#FFFFFF', '#B4C3C6', '#6C8086', a=ang)
 def bow(s=1, c=RED, d=DR):
     return at(0, 0, ''.join(path(f'M0 0C{x*8} -12 {x*24} -14 {x*23} -1C{x*24} 11 {x*9} 9 0 0Z', c) + path(f'M{x*3} 0Q{x*12} -5 {x*18} -2Q{x*12} 4 {x*3} 0Z', d, o=.6) + path(f'M0 1Q{x*7} 12 {x*15} 22L{x*8} 21L{x*4} 25Q{x*3} 12 0 1Z', c) for x in (-1, 1)) + rect(-5, -5, 10, 10, d, 3.5), s=s)
-def lock(s=1):   # a tied tuft of baby curls growing up from its bow at (0,0)
-    curls = (('M-3 0C-10 -12 -26 -14 -31 -26C-35 -38 -20 -43 -16 -34C-14 -28 -21 -25 -23 -30', 7), ('M3 0C10 -14 28 -12 33 -25C36 -37 22 -42 18 -32C17 -26 24 -24 25 -29', 7),
-             ('M-2 0C-8 -18 -20 -30 -14 -45C-8 -58 8 -50 3 -41C-1 -35 -7 -40 -4 -44', 7.5), ('M2 0C4 -20 14 -26 15 -40C17 -56 33 -56 32 -45C31 -37 23 -39 25 -44', 7), ('M0 0C-3 -22 4 -34 6 -48C8 -64 -6 -68 -8 -59C-8 -53 -1 -53 -1 -57', 7))
-    return at(0, 0, ''.join(line(d, '#5A3620', w + 1.6) + line(d, '#8C5932', w - .2) + at(1.5, 1.2, line(d, '#6B4224', 1.1)) + at(-1.6, -1.2, line(d, '#C99463', 1.3)) + at(-.1, 0, line(d, '#A9743F', .9)) for d, w in curls), s=s)
+def lock(s=1):   # one baby curl, full at the bow and tapering round to a fine point, with two short wisps beside it
+    w = lambda d, c, x: line(d, c, x)
+    wisp = path('M-5 2C-30 -14 -44 -36 -40 -62C-32 -44 -16 -26 4 -8Z', '#8A5730') + w('M-2 -2C-22 -16 -34 -34 -37 -52', '#C48E56', 1.2) + w('M0 -5C-16 -16 -28 -30 -34 -44', '#5F3A1E', .9)
+    main = path('M-9 2C-40 -26 -40 -78 -4 -98C24 -113 52 -94 46 -70C41 -50 14 -50 13 -69C13 -78 22 -83 28 -78C20 -80 17 -73 19 -68C23 -60 36 -64 37 -74C38 -88 18 -94 4 -82C-12 -68 -8 -40 10 -20C16 -12 12 -4 9 2Z', '#8A5730', stroke='#5F3A1E', sw=1.6)
+    main += ''.join(w(d, c, x) for d, c, x in (('M-6 -3C-33 -30 -31 -74 -1 -92C20 -103 43 -92 41 -73', '#D9AC78', 1.7), ('M-3 -4C-28 -32 -26 -70 1 -88C20 -98 39 -90 39 -74', '#6B4222', 1.2), ('M1 -4C-22 -32 -20 -66 3 -85', '#C48E56', 1.6), ('M5 -5C-15 -30 -15 -60 1 -79', '#6B4222', 1.1), ('M42 -68C36 -54 18 -56 16 -68', '#C48E56', 1.3)))
+    return at(0, 0, at(4, 0, wisp, sx=-1) + at(-2, 0, wisp, s=.8, r=-8) + main, s=s)
 def scissors(a, op=15):
     m = chrome(a, 90)
     half = lambda k: path(f'M10 {-5*k}Q-30 {-10*k} -74 {1*k}L8 {4*k}Z', m, stroke='#5F7379', sw=.8) + line(f'M4 0Q20 {4*k} 31 {9*k}', '#8FA2A7', 7) + ell(48, 15*k, 17, 13, 'none', stroke=RED, sw=7) + path(f'M35 {9*k}A17 13 0 0 1 60 {7*k}', stroke='#F58A7C', sw=2)

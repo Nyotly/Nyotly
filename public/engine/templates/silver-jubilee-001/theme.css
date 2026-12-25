@@ -31,3 +31,8 @@ body[data-theme="silver-jubilee-001"] .sc-hi{font-family:"Noto Serif Oriya",seri
 .sc.s-shine .shine{opacity:1;transition:opacity .5s ease}.sc.s-shine .shine>g{animation:sjTw 1.8s ease-in-out infinite}.sc .shine>g:nth-child(2n){animation-delay:-.9s!important}@keyframes sjTw{50%{opacity:.15}}
 .sjDust i{left:calc(var(--r)*100%);top:calc(28% + var(--q)*44%);width:calc(.7cqw + var(--q)*.8cqw);aspect-ratio:1;border-radius:50%;background:#F4F6FA}
 .sc.s-shine .sjDust i{animation:sjUp calc(2.6s + var(--q)*2s) calc(var(--r)*1s) ease-out both}@keyframes sjUp{0%{opacity:0;transform:none}25%{opacity:.9}100%{opacity:0;transform:translateY(-14cqh)}}
+[data-theme="silver-jubilee-001"] .inv{--foot:url(/engine/templates/silver-jubilee-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/silver-jubilee-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="silver-jubilee-001"] .inv{--rim-t:.14;--rim-b:.14}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="silver-jubilee-001"] .inv{--rim-t:.14;--rim-b:.24}@media (max-width:899px){body[data-theme="silver-jubilee-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:14fr 62fr 24fr;justify-content:stretch;align-content:stretch}body[data-theme="silver-jubilee-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */

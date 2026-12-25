@@ -27,3 +27,4 @@ body[data-theme="roka-001"] .sc-prompt i{background:#FFC93C}
 .sc:has(.i3.on) :is(.phu,.phd){transform:none}
 .sc .phm{opacity:1}.sc .gl{opacity:0}.sc.s-gold .gl{opacity:1;transition:opacity 1.2s ease}
 .sc .gm{transform:scale(0) rotate(-90deg)}.sc.s-gen .gm{transform:none;transition:transform .6s calc(var(--n)*32ms) cubic-bezier(.2,1.5,.4,1)}
+[data-theme="roka-001"] .inv{--foot:url(/engine/templates/roka-001/assets/cover.svg);--foot-r:1.2}

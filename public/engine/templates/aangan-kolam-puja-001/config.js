@@ -33,6 +33,9 @@ export const config = {
     palette: { geru: '#7A2E1F', earth: '#5E2214', rice: '#F6EEDD', turmeric: '#F0B743', kumkum: '#D2453A', clay: '#B9592F' }
   },
 
+  look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'line', info: 'grid' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/aangan-kolam-puja-001/assets/stage.svg' }] },
+  live: true,
   opening: {
     type: 'aangan',
     kolam: A + 'kolam-main.json',

@@ -34,3 +34,4 @@ body[data-theme="jagran-001"] .env.sc{--sc-bg:#0A0B30;--sc-ink:#FFFFFF;--sc-acce
 .env.sc :is(.jg,.pool){opacity:calc(.3 + var(--p)*.7);transform:scale(calc(.55 + var(--p)*.45))}
 .env.sc .rays{opacity:0;transform:scale(.3)}
 .env.sc.s-rays .rays{opacity:1;transform:none;transition:transform 1.8s cubic-bezier(.15,.8,.3,1),opacity .9s ease}
+[data-theme="jagran-001"] .inv{--foot:url(/engine/templates/jagran-001/assets/cover.svg);--foot-r:1.2}

@@ -8,6 +8,7 @@ import { loadTemplate } from './templates/setup.js';
 import { validateContent, newId } from './schema.js';
 import { renderInvitation, defaultImageResolver, h, namesText } from './render.js';
 import { stepsFor, pathsOf } from './builder/steps.js';
+import { detailsFor, pageOrder } from './library/details.js';
 import { journey, ticket, updateTicket, petals, markFilled } from './builder/delight.js';
 import { rsvpSection } from './rsvp.js';
 import { dressHeirloomCover } from './openings/heirloom.js';
@@ -258,9 +259,9 @@ function openLibrary(onPick) {
 }
 
 /* ───────── panels ───────── */
-function sectionPanel(sec) {
+function sectionPanel(sec, inside) {
   const parts = [h('h2', { class: 'ed-h2', text: sec.label })];
-  if (sec.toggleable) {
+  if (sec.toggleable && !inside) {
     const path = `${sec.key}.show`, id = `show-${sec.key}`;
     const cb = h('input', { id, type: 'checkbox', role: 'switch' }); cb.checked = getAt(S.draft, path) !== false;
     cb.addEventListener('change', () => { setAt(S.draft, path, cb.checked); changed(true); });
@@ -272,6 +273,41 @@ function sectionPanel(sec) {
     parts.push(f.type === 'list' ? h('div', { class: 'ed-field' }, h('span', { class: 'ed-label', text: f.label }), listWidget(f, `${sec.key}.${f.key}`)) : fieldWidget(f, `${sec.key}.${f.key}`)); }
   return parts;
 }
+
+/* Parts of the page: everything the invitation shows, top to bottom. Switch a part off, move it, open it, or add one from the list below. */
+const partName = k => detailsFor(S.config).find(d => d.key === k)?.name || S.config.schema.sections.find(s => s.key === k)?.label || k;
+function partsPanel() {
+  const secs = Object.fromEntries(S.config.schema.sections.filter(s => !s.internal).map(s => [s.key, s])), D = S.draft, order = pageOrder(S.config, D).filter(k => secs[k]), isOn = k => k === 'cover' || (D[k] && D[k].show !== false && !(secs[k].optional && D[k].show !== true));
+  const keep = l => { D.page = { ...(D.page || {}), order: l.filter(k => k !== 'cover' && k !== 'closing') }; };
+  const say = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite', text: S.partSay || '' }); S.partSay = '';
+  const move = (k, d) => { const l = [...order], i = l.indexOf(k), j = i + d; [l[i], l[j]] = [l[j], l[i]]; keep(l); S.partSay = `${partName(k)} moved ${d < 0 ? 'up' : 'down'}.`; changed(true); const b = S.panel.querySelector(`[data-part="${k}"] [data-move="${d}"]`); (b && !b.disabled ? b : S.panel.querySelector(`[data-part="${k}"] .pt-name`))?.focus({ preventScroll: true }); };
+  const add = k => { D[k] ||= {}; D[k].show = true; const s = secs[k]; for (const f of s.fields) if (D[k][f.key] === undefined) D[k][f.key] = f.type === 'list' ? [] : f.type === 'toggle' ? !!f.default : f.default ?? '';
+    if (s.optional && !D[k].title) D[k].title = partName(k); if (!s.optional && !order.includes(k)) { const near = pageOrder(S.config, { ...D, page: { order: [k] } }), prev = near.slice(0, near.indexOf(k)).reverse().find(x => order.includes(x)), l = [...order]; l.splice(l.indexOf(prev) + 1, 0, k); keep(l); } S.openPart = k; S.partSay = `${partName(k)} added.`; changed(true); requestAnimationFrame(() => S.panel.querySelector(`[data-part="${k}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
+  const row = (k, i) => { const fixed = k === 'cover' || k === 'closing', on = isOn(k), open = S.openPart === k && on, id = `part-${k}`;
+    const cb = h('input', { id, type: 'checkbox', role: 'switch' }); cb.checked = on; cb.addEventListener('change', () => { D[k].show = cb.checked; S.openPart = cb.checked ? k : null; changed(true); });
+    return h('li', { class: `pt-row${on ? '' : ' is-off'}${open ? ' is-open' : ''}`, 'data-part': k },
+      h('div', { class: 'pt-top' }, k === 'cover' ? h('span', { class: 'pt-lock', 'aria-hidden': 'true', text: 'Always' }) : h('label', { class: 'ed-switch', for: id }, cb, h('span', { class: 'ed-switch-ui', 'aria-hidden': 'true' }), h('span', { class: 'sr-only', text: `Show ${partName(k)}` })),
+        h('button', { type: 'button', class: 'pt-name', 'aria-expanded': String(open), disabled: !on, onclick: () => { S.openPart = open ? null : k; renderPanel(); S.panel.querySelector(`[data-part="${k}"] .pt-name`)?.focus({ preventScroll: true }); } }, h('b', { text: partName(k) }), h('small', { text: !on ? 'Hidden from guests' : open ? 'Close' : 'Edit' })),
+        fixed ? null : h('button', { type: 'button', class: 'ed-icon', 'data-move': '-1', 'aria-label': `Move ${partName(k)} up`, disabled: i <= 1, onclick: () => move(k, -1) }, '↑'),
+        fixed ? null : h('button', { type: 'button', class: 'ed-icon', 'data-move': '1', 'aria-label': `Move ${partName(k)} down`, disabled: order[i + 1] === 'closing' || i === order.length - 1, onclick: () => move(k, 1) }, '↓')),
+      open ? h('div', { class: 'pt-body' }, sectionPanel(secs[k], true).slice(1), secs[k].optional ? h('button', { type: 'button', class: 'ed-btn ed-btn-quiet pt-del', onclick: () => { if (!confirm(`Take “${partName(k)}” out of the invitation? What you wrote in it is kept until you save.`)) return; D[k].show = false; S.openPart = null; changed(true); } }, 'Remove this part') : null) : null); };
+  const offer = [...detailsFor(S.config), ...Object.values(secs).filter(s => s.toggleable && !s.optional).map(s => ({ key: s.key, name: s.label, help: EXTRA_HELP[s.key] || '' }))].filter(d => secs[d.key] && !order.includes(d.key) && d.key !== 'custom');
+  return [h('h2', { class: 'ed-h2', text: 'Parts of your invitation' }), h('p', { class: 'ed-muted', text: 'Guests see these from top to bottom. Switch a part off, move it with the arrows, or tap it to edit.' }), say, ...[lookCard()].filter(Boolean), h('ol', { class: 'pt-list' }, order.map(row)),
+    ...(offer.length ? [h('h3', { class: 'ed-group', text: 'Add more details' }), h('div', { class: 'pt-offer' }, offer.map(d => h('button', { type: 'button', class: 'pt-add', onclick: () => add(d.key) }, h('b', { text: d.name }), d.help ? h('small', { text: d.help }) : null)))] : [])];
+}
+/* A design that was rebuilt after this invitation was made: the owner keeps the look they chose until they say otherwise, and can always go back. */
+function lookCard() {
+  const c = S.config, old = !!c.former; if (!c.since || S.isNew || S.isDemo || (!old && Date.parse(S.made) >= Date.parse(c.since))) return null;
+  const go = async e => { e.target.disabled = true; const look = old ? 'new' : 'was'; let next;
+    try { next = await loadTemplate(c.id, { made: S.made, look }); } catch { e.target.disabled = false; return toast('Could not load the other look. Please try again.', 'bad'); }
+    S.draft.page = { ...(S.draft.page || {}), look }; S.config = next; document.querySelectorAll(`link[rel=stylesheet][href="${c.theme.stylesheet}"]`).forEach(l => l.remove());
+    S.liveBook?.destroy(); S.liveView?.destroy?.(); S.liveView = S.liveBook = S.liveDoc = null;   // the preview is a page of its own: a new one for the other look
+    S.partSay = look === 'new' ? 'New look on. Save to show it to your guests.' : 'Your former look is back. Save to show it to your guests.'; changed(true); S.panel.querySelector('.pt-look button')?.focus({ preventScroll: true }); };
+  return h('div', { class: 'pt-look' }, h('b', { text: old ? 'This design has a new look' : 'You are using the new look' }),
+    h('p', { class: 'ed-muted', text: old ? 'It has a new opening and new page layouts. Your invitation stays as you made it unless you switch. Your words, photos and replies stay the same.' : 'Your words, photos and replies are the same in both. You can go back whenever you like.' }),
+    h('button', { type: 'button', class: 'ed-btn', onclick: go }, old ? 'Try the new look' : 'Go back to my former look'));
+}
+const EXTRA_HELP = { couple: 'Portraits and a few lines about each', story: 'How you met, the proposal, your milestones', roots: 'Ancestral places, gotra and traditions', family: 'Parents, grandparents and hosts', stay: 'Hotels, rooms, pickups and shuttles', gallery: 'Your photos', faq: 'Questions guests ask', contacts: 'People guests can call', info: 'Parking, children, weather' };
 
 async function responsesPanel() {
   const box = h('div', {}, h('h2', { class: 'ed-h2', text: 'RSVP responses' }), h('p', { class: 'ed-muted', text: 'Loading…' }));
@@ -334,7 +370,7 @@ async function copy(text, msg) {
 
 function renderPanel() {
   if (S.mode === 'builder') return renderStep();
-  S.panel.replaceChildren(...(S.tab === 'responses' ? [] : S.tab === 'security' ? securityPanel() : sectionPanel(S.config.schema.sections.find(s => s.key === S.tab))).filter(Boolean));
+  S.panel.replaceChildren(...(S.tab === 'responses' ? [] : S.tab === 'parts' ? partsPanel() : S.tab === 'security' ? securityPanel() : sectionPanel(S.config.schema.sections.find(s => s.key === S.tab))).filter(Boolean));
   if (S.tab === 'responses') responsesPanel().then(p => S.panel.replaceChildren(...p));
   S.tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === S.tab)));
   refreshErrors();
@@ -531,7 +567,7 @@ async function save() {
   if (S.validation.errors.length) {
     S.showAllErrors = true;
     const first = S.validation.errors[0].path.split('.')[0];
-    if (S.tab !== first) { S.tab = first; renderPanel(); }
+    if (S.config.schema.sections.find(s => s.key === first)?.optional) { S.tab = 'parts'; S.openPart = first; renderPanel(); } else if (S.tab !== first) { S.tab = first; renderPanel(); }
     refreshErrors();
     toast('Please fix the highlighted fields before saving.', 'bad');
     S.panel.querySelector('.has-err')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -590,13 +626,13 @@ async function main() {
   if (r.status === 429) return fatal('Too many attempts', 'Please wait a few minutes and try again.');
   if (!r.ok) return fatal('Something went wrong', 'Please try again in a moment.');
   const d = await r.json();
-  const config = await loadTemplate(d.templateId);
+  const config = await loadTemplate(d.templateId, { made: d.made, look: (d.draft ?? d.content)?.page?.look, isDemo: d.isDemo });
   if (!config) return fatal('Design unavailable', 'Please contact NYOTLY support.');
   const studio = !!config.studio, tools = studio && hp.has('tools');   // made from scratch: edited in the Studio; only its payment and its replies & links open here
   const upTo = studio && d.paymentStatus !== 'unpaid' && [2, 3].includes(+hp.get('upgrade')) ? +hp.get('upgrade') : 0;
   if (studio && !tools && !upTo && !(hp.has('pay') && d.paymentStatus === 'unpaid')) { location.replace(`/studio${location.hash.replace(/&.*$/, '')}`); return; }
   const base = validateContent(config.schema, d.content || {}).value;
-  S = { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, paid: d.paymentStatus !== 'unpaid', price: d.price, paidPlan: d.paidPlan || 3, payments: d.payments || null, memberOffer: d.memberOffer || null, isDemo: d.isDemo, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
+  S = { config, made: d.made ?? null, slug: d.slug, guestUrl: d.guestUrl, version: d.version, paid: d.paymentStatus !== 'unpaid', price: d.price, paidPlan: d.paidPlan || 3, payments: d.payments || null, memberOffer: d.memberOffer || null, isDemo: d.isDemo, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
         touched: new Set(), showAllErrors: false, saving: false, backupKey: `nyotly-draft-${d.slug}` };
 
   S.rev = d.draftRev || 0;
@@ -613,7 +649,7 @@ async function main() {
   const saveBottom = h('button', { type: 'button', class: 'ed-btn ed-save', disabled: true, onclick: save }, 'Save changes');
   S.saveBtns = [saveTop, saveBottom];
   S.tabs = h('nav', { class: 'ed-tabs', 'aria-label': 'Invitation sections', role: 'tablist' },
-    [...(tools ? [] : config.schema.sections.map(s => [s.key, s.label])), ['responses', 'Responses'], ['security', 'Links & security']].map(([k, l]) =>
+    [...(tools ? [] : [['parts', 'All parts'], ...config.schema.sections.filter(s => !s.optional && !s.internal).map(s => [s.key, s.label])]), ['responses', 'Responses'], ['security', 'Links & security']].map(([k, l]) =>
       h('button', { type: 'button', role: 'tab', 'data-tab': k, 'data-sec': k, onclick: () => { S.tab = k; renderPanel(); S.panel.focus({ preventScroll: true }); scrollTo({ top: 0 }); } }, l)));
   S.panel = h('section', { class: 'ed-panel', tabindex: '-1', 'aria-live': 'off' });
 
@@ -703,7 +739,7 @@ function phonePage(host) {
   return new Promise(res => {
     const f = h('iframe', { title: 'Preview of your invitation' }); let ready = false;
     f.addEventListener('load', () => { if (ready) return; ready = true;   // wait for load: Firefox swaps the empty document once
-    const d = f.contentDocument, hrefs = ['/fonts/fonts.css', '/engine/engine.css', '/motion/motion.css', S.config.theme.fonts, S.config.theme.stylesheet];
+    const d = f.contentDocument, hrefs = ['/fonts/fonts.css', '/engine/engine.css', '/motion/motion.css', '/engine/live.css', '/engine/details.css', S.config.theme.fonts, S.config.theme.stylesheet];
     { const b = d.createElement('base'); b.target = '_blank'; d.head.append(b); }
     d.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (!a) return; e.preventDefault(); if (S.config.layout !== 'book' && a.getAttribute('href').length > 1) d.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
     d.addEventListener('keydown', e => { if (e.key === 'Escape') host.closest('dialog')?.close(); });
@@ -724,6 +760,7 @@ function goStep(i, focus = true) {
   if (focus) S.panel.querySelector('h1')?.focus({ preventScroll: true });
 }
 function stepItem(it) {
+  if (it.kind === 'parts') return partsPanel().slice(1);
   if (it.kind === 'section') return sectionPanel(it.sec).slice(1);   // keeps the section's on/off switch and fields
   const f = it.f, path = `${it.sec.key}.${f.key}`;
   const el = f.type === 'list' ? h('div', { class: 'ed-field' }, h('span', { class: 'ed-label', text: f.label }), listWidget(f, path)) : fieldWidget(f, path);
@@ -846,6 +883,7 @@ function builderMain(d) {
   S.mode = 'builder'; S.steps = stepsFor(S.config);
   { const own = new Map(), sw = new Set();
     for (const st of S.steps) for (const it of st.items || []) {
+      if (it.kind === 'parts') continue;
       if (it.kind === 'section') sw.add(it.sec.key);
       else if (typeof S.draft[it.sec.key]?.show === 'boolean') own.set(it.sec.key, [...(own.get(it.sec.key) || []), it.f]);
     }

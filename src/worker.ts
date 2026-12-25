@@ -5,6 +5,7 @@ import { PORTRAIT_WEBP_B64 } from './admin-portrait';
 import { adminSummary } from './admin-summary';
 import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
+import { wantsFormer } from '../public/engine/templates/setup.js';
 import { OPENINGS } from '../public/engine/openings/list.js';
 import { insideHTML } from './inside';
 import { LANDINGS, landingHTML, landingLD, pricingMd } from './landing';
@@ -281,10 +282,10 @@ async function adminPortrait(env: Env, req: Request): Promise<Response> {
   return new Response(bytes, { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' } });
 }
 
-interface Invitation { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string; payment_status: string }
+interface Invitation { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string; payment_status: string; created_at?: string }
 /** Renamed invitation links keep working (old slug → new slug). */
 const SLUG_REDIRECTS: Record<string, string> = { 'aarav-weds-meera': 'amit-weds-janaki' };
-const INV_COLS = 'id,template_id,slug,is_demo,published_version,status,payment_status';
+const INV_COLS = 'id,template_id,slug,is_demo,published_version,status,payment_status,created_at';
 const isLive = (inv: Invitation) => inv.payment_status !== 'unpaid';   // unpaid drafts are private to their owner
 async function loadInvitationBySlug(env: Env, slug: string): Promise<Invitation | null> {
   const r = await rows<Invitation>(env, `invitations?slug=eq.${slug}&status=eq.active&select=${INV_COLS}&limit=1`);
@@ -506,11 +507,12 @@ function openingPreloads(templateId: string): string {
     if (ok(o.scene)) imgs.push(`<link rel="preload" as="fetch" href="${o.scene}" crossorigin="anonymous">`);
     imgs.push('<link rel="preload" as="style" href="/engine/openings/scene.css"><link rel="preload" as="style" href="/engine/kit.css"><link rel="modulepreload" href="/engine/kit.js">');
   }
+  if (c.own) imgs.push('<link rel="preload" as="style" href="/engine/kit.css"><link rel="modulepreload" href="/engine/kit.js">');   // designs that direct their own opening and page
   if (o.type === 'safar') imgs.push('<link rel="preload" as="style" href="/engine/openings/safar.css">');   // the departure board is built in code; only its stylesheet
   if (c.layout === 'book') imgs.push('<link rel="preload" as="style" href="/engine/book.css">');   // book designs: the page structure
   const css = c.theme?.stylesheet ? `<link rel="preload" as="style" href="${c.theme.stylesheet}">` : '';
   // the scripts this one design needs, all at once instead of one after another
-  const js = [`/engine/templates/${c.id}/config.js`, '/engine/templates/setup.js', '/engine/render.js', '/engine/fields.js', '/engine/schema.js', '/engine/library/wedding.js', '/engine/library/celebration.js', '/engine/music/library.js', ((OPENINGS as any)[o.type] || OPENINGS.envelope)[0]]
+  const js = [`/engine/templates/${c.id}/config.js`, '/engine/templates/setup.js', '/engine/render.js', '/engine/fields.js', '/engine/schema.js', '/engine/library/wedding.js', '/engine/library/celebration.js', '/engine/library/details.js', '/engine/details.js', '/engine/music/library.js', ...(c.own ? [`/engine/templates/${c.id}/own.js`, '/engine/openings/shell.js'] : []), ...(c.own ? [] : [((OPENINGS as any)[o.type] || OPENINGS.envelope)[0]])]
     .map(u => `<link rel="modulepreload" href="${u}">`).join('');
   const fonts = typeof c.theme?.fonts === 'string' && /^https:\/\/fonts\.googleapis\.com\/[^"<>\s]+$/.test(c.theme.fonts) ? `<link rel="preload" as="style" href="${c.theme.fonts.replace(/&/g, '&amp;')}">` : '';
   return js + css + fonts + imgs.join('');
@@ -547,14 +549,14 @@ async function guestPage(env: Env, req: Request, slug: string, ctx?: ExecutionCo
   const names = [cover.partnerA, cover.partnerB].filter(x => typeof x === 'string' && x.trim()).join(' & ');
   const tcfg = getTemplate(inv.template_id) as any;
   const title = `${names} · ${tcfg?.titleSuffix || 'Wedding invitation'}`;
-  const payload = JSON.stringify({ templateId: inv.template_id, isDemo: inv.is_demo, content, slug: inv.slug, settings: publicSettings(settings), guest }).replace(/</g, '\\u003c');
+  const payload = JSON.stringify({ templateId: inv.template_id, made: inv.created_at ?? null, isDemo: inv.is_demo, content, slug: inv.slug, settings: publicSettings(settings), guest }).replace(/</g, '\\u003c');
   return new HTMLRewriter()
     .on('title', { element(e) { e.setInnerContent(title); } })
     .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', title); } })
     .on('meta[property="og:image"]', { element(e) { const c = tcfg?.catalogue?.cover; if (typeof c === 'string' && /^\/img\/designs\/[a-z0-9-]+$/.test(c)) e.setAttribute('content', `${new URL(req.url).origin}${c}-og.jpg`); } })
     .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', `You're invited to celebrate with ${names}. Tap to open your invitation.`); } })
     .on('main#app', { element(e) { e.before(`<script type="application/json" id="inv-data">${payload}</script>`, { html: true }); } })
-    .on('head', { element(e) { const h = openingPreloads(inv!.template_id); if (h) e.append(h, { html: true }); } })
+    .on('head', { element(e) { const h = wantsFormer(tcfg, { made: inv!.created_at, look: (content!.page as Json | undefined)?.look, isDemo: inv!.is_demo }) ? `<link rel="modulepreload" href="/engine/templates/${tcfg.id}/was/config.js"><link rel="preload" as="style" href="/engine/templates/${tcfg.id}/was/theme.css">` : openingPreloads(inv!.template_id); if (h) e.append(h, { html: true }); } })
     .transform(page);
 }
 
@@ -565,7 +567,7 @@ async function apiPublic(env: Env, req: Request, slug: string, action: string | 
   if (!inv || !content) return err(404, 'Invitation not found');
   if (!isLive(inv)) return err(403, 'This invitation has not been published yet.', { code: 'not_published' });
 
-  if (!action && req.method === 'GET') return json({ templateId: inv.template_id, isDemo: inv.is_demo, content });
+  if (!action && req.method === 'GET') return json({ templateId: inv.template_id, made: inv.created_at ?? null, isDemo: inv.is_demo, content });
   const withSettings = async () => ({ ...inv, settings: studioSettings(await loadSettings(env, inv.id), content) });
   if (action === 'rsvp' && req.method === 'POST') {
     const res = await submitRsvp(env, H_, req, await withSettings(), content, ctx);
@@ -604,10 +606,10 @@ function cleanStart(config: any, a: string, b: string, date: string): Json {
   const out: Json = {};
   for (const sec of config.schema.sections) {
     const demo = (config.demo?.[sec.key] || {}) as Json; const o: Json = {};
-    if (sec.toggleable) o.show = demo.show !== false;
+    if (sec.toggleable) o.show = sec.optional ? demo.show === true : demo.show !== false;
     for (const f of sec.fields) {
       const d = demo[f.key];
-      if (f.type === 'list') o[f.key] = [];
+      if (f.type === 'list' || f.type === 'keys') o[f.key] = [];
       else if (['select', 'toggle', 'number'].includes(f.type)) o[f.key] = d ?? f.default ?? (f.type === 'toggle' ? false : '');
       else if (f.type === 'text' && KEEP_TEXT.has(f.key) && typeof d === 'string' && !/demo/i.test(d)) o[f.key] = d;
       else if (f.default !== undefined) o[f.key] = f.default;
@@ -673,7 +675,7 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
     const media = await rows(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&select=id,width,height,bytes,created_at&order=created_at.desc&limit=${MAX_MEDIA_PER_INVITATION}`);
     const dr = (await rows<any>(env, `invitations?id=eq.${inv.id}&select=draft,draft_rev,draft_saved_at&limit=1`))[0] || {};
     const q = await quote(env as any, inv, config), price = q.price || null, bought = config.studio && inv.payment_status !== 'unpaid' ? await paidPlan(env as any, inv.id) : null, special = price ? offerPrice(inv.template_id, price) : null;
-    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price, ...(config.studio ? { flatPrice: q.plan ? null : price, paidPlan: bought } : {}), memberOffer: special ? { price: special, percent: MJ.percent } : null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
+    return json({ slug: inv.slug, templateId: inv.template_id, made: inv.created_at ?? null, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price, ...(config.studio ? { flatPrice: q.plan ? null : price, paidPlan: bought } : {}), memberOffer: special ? { price: special, percent: MJ.percent } : null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
       draft: dr.draft ?? null, draftRev: dr.draft_rev ?? 0, draftSavedAt: dr.draft_saved_at ?? null });
   }
 

@@ -25,7 +25,15 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Yeseva+One&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
-  opening: {"type": "ritual", "mode": "key", "art": "/engine/templates/pehli-chaabi-housewarming-001/assets/lock.svg", "kicker": "A new door opens", "kickerSub": "and you hold the first key", "prompt": "Tap to turn the key", "label": "Invitation: turn the key of our new home", "plate": "शुभ गृह प्रवेश"},
+  look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'tiles', info: 'chips', side: 'right' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/pehli-chaabi-housewarming-001/assets/stage.svg' }] },
+  live: true, acts: { leave: [200, 560, 2.6], rsvp: { cam: [200, 560, 400], ar: 1 } },
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/pehli-chaabi-housewarming-001/assets/scene.svg',
+    kicker: 'A new door opens', kickerHi: 'and you hold the first key', kickerLang: 'en', sayKick: 'With joy we open the door to',
+    prompt: 'Tap to turn the key', label: 'Invitation: turn the key of our new home',
+    steps: [[1050, 'lit'], [1500, 'fin']], nameAt: 2200, leaveAt: 5900
+  },
   music: { mood: 'festive', volume: .32, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
@@ -58,7 +66,7 @@ export const config = {
   "countdown": {
     "show": true,
     "title": "Until the Griha Pravesh",
-    "style": "rings"
+    "style": "classic"
   },
   "events": {
     "show": true,

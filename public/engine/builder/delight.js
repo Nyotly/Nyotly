@@ -6,6 +6,8 @@ import { h, namesText } from '../render.js';
 const NS = 'http://www.w3.org/2000/svg';
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ICON = {
+  details: '<path d="M4 7.5 12 3l8 4.5V20H4z"/><path d="M4 8l8 5.5L20 8"/>',
+  parts: '<rect x="4" y="4" width="16" height="4.5" rx="1.5"/><rect x="4" y="11" width="9" height="4.5" rx="1.5"/><path d="M18 11.5v7M14.5 15h7"/>',
   couple: '<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10.5 5.5 12 3.5l1.5 2L12 7z"/>',
   celebrant: '<path d="M4 20h16M5 20v-7h14v7M5 16c2 1.5 4-1.5 7 0s5-1.5 7 0M9 13v-3M12 13v-3M15 13v-3"/><path d="M9 8.5c0-1 .8-1.5 0-2.5M12 8.5c0-1 .8-1.5 0-2.5M15 8.5c0-1 .8-1.5 0-2.5"/>',
   child: '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 19l-1 2M16 19l1 2M12 3v8"/><circle cx="12" cy="3.5" r="1"/>',
@@ -26,11 +28,13 @@ const svg = (inner, cls) => { const s = document.createElementNS(NS, 'svg'); s.s
 export function journey(steps, cur, go, canJump) {
   const n = steps.length;
   const ol = h('ol', { class: 'bj', tabindex: '0', style: `--n:${n};--p:${n > 1 ? cur / (n - 1) : 1}`, 'aria-label': 'Your progress' });
+  // one word for each step; when two steps start with the same word the later one goes by its last (“Party”, then “Plan”)
+  const first = t => t.split(' ')[0], short = (st, i) => steps.findIndex(o => first(o.title) === first(st.title)) < i ? st.title.split(' ').pop() : first(st.title);
   steps.forEach((st, i) => {
     const state = i < cur ? 'done' : i === cur ? 'now' : 'next';
     const btn = h(canJump && i !== cur ? 'button' : 'span', { class: `bj-m is-${state}`, ...(canJump && i !== cur ? { type: 'button', onclick: () => go(i), 'aria-label': `Go to ${st.title}` } : { 'aria-current': i === cur ? 'step' : null }) },
       svg(ICON[st.id] || ICON.review, 'bj-ico'), i < cur ? h('i', { class: 'bj-tick', 'aria-hidden': 'true', text: '✓' }) : null);
-    ol.append(h('li', { style: `--i:${i}` }, btn, h('span', { class: 'bj-l', text: st.title.split(' ')[0] })));
+    ol.append(h('li', { style: `--i:${i}` }, btn, h('span', { class: 'bj-l', text: short(st, i) })));
   });
   requestAnimationFrame(() => ol.querySelector('.is-now')?.scrollIntoView?.({ inline: 'center', block: 'nearest', behavior: reduce() ? 'auto' : 'smooth' }));
   const wrap = h('div', { class: 'bj-wrap' }, h('span', { class: 'bj-thread', 'aria-hidden': 'true' }, h('i')), ol);

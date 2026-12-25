@@ -33,3 +33,4 @@ body[data-theme="raksha-bandhan-001"] .env.sc{--sc-bg:#0C7D80;--sc-ink:#17265A;-
 .rk-bits i{left:45%;top:54%;width:2.6cqw;height:2.6cqw;border-radius:50%;background:#FFC93C;box-shadow:inset -.4cqw -.4cqw 0 rgba(0,0,0,.12)}.rk-bits i:nth-child(3n){background:#F2447A}.rk-bits i:nth-child(3n+1){background:#16A5A3}.rk-bits i:nth-child(5n){background:#fff}
 .sc.s-tie .rk-bits i{animation:rkPop calc(1.3s + var(--q)*.9s) calc(var(--r)*.2s) cubic-bezier(.1,.7,.4,1) both}
 @keyframes rkPop{0%{opacity:0;transform:scale(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--r)*360deg)) translate(calc(24cqw + var(--q)*30cqw)) scale(1)}}
+[data-theme="raksha-bandhan-001"] .inv{--foot:url(/engine/templates/raksha-bandhan-001/assets/cover.svg);--foot-r:1.2}

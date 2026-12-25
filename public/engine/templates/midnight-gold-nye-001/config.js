@@ -25,7 +25,15 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Albert+Sans:wght@300;400;500;600&display=swap'
   },
 
-  opening: {"type": "festive", "mode": "clock", "art": "/engine/templates/midnight-gold-nye-001/assets/clock.svg", "kicker": "Three minutes to midnight", "prompt": "Tap the clock", "label": "Invitation: the clock strikes midnight"},
+  look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/midnight-gold-nye-001/assets/stage.svg' }] },
+  live: true, acts: { leave: [200, 530, 2.6], rsvp: { cam: [200, 540, 400], ar: 1 } },
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/midnight-gold-nye-001/assets/scene.svg',
+    kicker: 'Three minutes to midnight', sayKick: 'You are invited to',
+    prompt: 'Tap the clock', label: 'Invitation: the clock strikes midnight',
+    steps: [[1350, 'fin']], nameAt: 1800, leaveAt: 5500
+  },
   music: { mood: 'elegant', volume: .35, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
@@ -34,7 +42,7 @@ export const config = {
 
   schema: celebrationSchema({
     cover: { nameLabel: "Party title (e.g. New Year’s Eve)", subtitleLabel: "Line below (e.g. with Neil & Aisha)", dateLabel: 'Date', timeLabel: 'Start time' },
-    defaults: {"cover.heading": "Ring in the new year", "countdown.title": "The countdown", "events.title": "The night", "events.layout": "timeline", "events.timer": "none", "venue.title": "The Gilded Room", "info.title": "Good to know", "rsvp.title": "Will you be there at midnight?", "closing.title": "Happy New Year", "invite.blessing": ""} }),
+    defaults: {"cover.heading": "Ring in the new year", "countdown.title": "The countdown", "events.title": "The night", "events.layout": "spotlight", "events.timer": "none", "venue.title": "The Gilded Room", "info.title": "Good to know", "rsvp.title": "Will you be there at midnight?", "closing.title": "Happy New Year", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
@@ -43,7 +51,7 @@ export const config = {
     "subtitle": "with Neil & Aisha",
     "heading": "Ring in the new year",
     "message": "Black tie, gold bubbles and the last twelve chimes of the year.",
-    "date": "2026-12-31",
+    "date": "2027-12-31",
     "time": "21:00",
     "city": "Gurugram, Haryana"
   },
@@ -58,17 +66,17 @@ export const config = {
   "countdown": {
     "show": true,
     "title": "The countdown",
-    "style": "rings"
+    "style": "classic"
   },
   "events": {
     "show": true,
     "title": "The night",
-    "layout": "timeline",
+    "layout": "spotlight",
     "timer": "none",
     "items": [
       {
         "name": "Cocktails",
-        "date": "2026-12-31",
+        "date": "2027-12-31",
         "start": "21:00",
         "end": "",
         "venue": "The bar (demo)",
@@ -79,7 +87,7 @@ export const config = {
       },
       {
         "name": "Dinner",
-        "date": "2026-12-31",
+        "date": "2027-12-31",
         "start": "22:00",
         "end": "",
         "venue": "The dining room (demo)",
@@ -90,7 +98,7 @@ export const config = {
       },
       {
         "name": "The countdown",
-        "date": "2026-12-31",
+        "date": "2027-12-31",
         "start": "23:55",
         "end": "01:30",
         "venue": "The rooftop (demo)",
@@ -179,7 +187,7 @@ export const config = {
     "show": true,
     "title": "Will you be there at midnight?",
     "note": "Please let us know by 20 December.",
-    "deadline": "2026-12-20",
+    "deadline": "2027-12-20",
     "allowGuestCount": true,
     "maxGuests": 4
   },

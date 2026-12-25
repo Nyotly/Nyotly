@@ -36,3 +36,4 @@ body[data-theme="first-birthday-001"] .env.sc{--sc-bg:#58B4DE;--sc-ink:#0E3248;-
 .sc.s-up .fb-conf i{animation:fbFall calc(2.6s + var(--r)*2s) calc(var(--q)*1.6s) linear both}
 @keyframes fbFall{0%{opacity:0;transform:none}8%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*30cqw),100cqh) rotate(calc(var(--r)*900deg))}}
 @media (min-aspect-ratio:9/16){body[data-theme="first-birthday-001"] .env.sc{--sc-size:13cqw}}
+[data-theme="first-birthday-001"] .inv{--foot:url(/engine/templates/first-birthday-001/assets/cover.svg);--foot-r:1.2}

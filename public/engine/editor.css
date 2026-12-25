@@ -145,3 +145,12 @@
 .mj-out{font-weight:600;line-height:1.45}.mj-out.good{color:#1F6B41}.mj-out.bad{color:#B42318}
 .mj-was{margin-right:8px;color:#75656A;font-size:1.05rem}
 .bd-terms{font-size:.88rem}.bd-terms a,.ed-echo b{color:#650D25}.ed-echo{margin:6px 0 0;font-size:.9rem}
+
+/* parts of the page (partsPanel) */
+.pt-look{display:grid;gap:8px;justify-items:start;margin:16px 0 0;padding:16px;border:1px solid var(--ed-line,#e2d3bd);border-left:4px solid #6B0F2A;border-radius:12px;background:#FFFDF8}.pt-look p{margin:0}.pt-look button{min-height:44px}
+.pt-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.pt-row{border:1px solid rgba(70,40,50,.16);border-radius:14px;background:#fff;scroll-margin-top:90px}.pt-row.is-off{background:transparent;border-style:dashed}.pt-row.is-open{box-shadow:0 10px 26px -18px rgba(70,30,45,.6)}
+.pt-top{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 14px}.pt-top .ed-switch{margin:0;padding:0;min-height:44px;display:inline-flex;align-items:center}.pt-lock{width:44px;font-size:.78rem;color:var(--muted,#6b6470)}
+.pt-name{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;justify-content:center;gap:1px;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:4px 6px}.pt-name b{font-weight:600;overflow-wrap:anywhere}.pt-name small{opacity:.66;font-size:.82rem}.pt-name:disabled{cursor:default;opacity:.62}
+.pt-body{padding:4px 16px 18px;border-top:1px solid rgba(70,40,50,.1)}.pt-del{margin-top:14px}
+.pt-offer{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));margin-top:10px}.pt-add{position:relative;display:grid;gap:3px;align-content:start;min-height:76px;padding:13px 40px 13px 15px;border:1px dashed rgba(110,45,65,.42);border-radius:14px;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}.pt-add b{font-weight:600}.pt-add small{font-size:.86rem;line-height:1.4;opacity:.72}.pt-add::after{content:"+";position:absolute;right:14px;top:9px;font-size:1.5rem;line-height:1;color:#7a2440}.pt-add:hover{border-style:solid;background:#fff}

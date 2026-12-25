@@ -5,7 +5,7 @@
   --sk-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='22' viewBox='0 0 60 22'%3E%3Cpath d='M0 22V14q16-1 28-11q12-4 14 5q-6-3-8 2q2 5 26 4V22Z' fill='%230F6A8C'/%3E%3C/svg%3E")}
 [data-theme="sundarkand-path-001"] :is(.cover-heading,.eyebrow){color:#A8410A}
 [data-theme="sundarkand-path-001"] .cover-heading{font-size:.95rem;letter-spacing:.06em;text-transform:none;font-weight:700}
-@media (max-aspect-ratio:1/1),(max-width:899px){[data-theme="sundarkand-path-001"] .sec-cover .scroll-cue{color:#fff}[data-theme="sundarkand-path-001"] .scroll-cue span{padding:4px 14px;border-radius:99px;background:#073A56}[data-theme="sundarkand-path-001"] .cover-inner{min-height:100svh}}
+@media (max-aspect-ratio:1/1),(max-width:899px){[data-theme="sundarkand-path-001"] .sec-cover .scroll-cue{color:#fff}[data-theme="sundarkand-path-001"] .scroll-cue span{padding:4px 14px;border-radius:99px;background:#073A56}[data-theme="sundarkand-path-001"] .cover-inner{}}
 /* the voyage: stops on a saffron course */
 [data-theme="sundarkand-path-001"] .inv[data-lcards=path] .evs::after{background:radial-gradient(circle at 38% 34%,#FFF1B8,#F0B23A 45%,#9A5A10)}
 [data-theme="sundarkand-path-001"] .inv[data-lcards=path] .evs::before{border-left-style:dashed}
@@ -37,3 +37,11 @@ body[data-theme="sundarkand-path-001"] .env.sc{--sc-bg:#0A2F4C;--sc-accent:#FFC2
 [data-theme="sundarkand-path-001"] .sc.s-gold .sk-rain i{animation:skRain calc(2.6s + var(--r)*1.8s) calc(var(--q)*1.5s) ease-in both}
 .sk-rain i{left:calc(var(--r)*100%);top:-4%;width:3cqw;height:2.3cqw;border-radius:70% 20% 70% 20%;background:#FF9A3C}.sk-rain i:nth-child(3n){background:#FFE08A}
 @keyframes skRain{0%{opacity:0;transform:none}12%{opacity:1}85%{opacity:.9}100%{opacity:0;transform:translate(calc((var(--q) - .5)*36cqw),86cqh) rotate(calc(var(--r)*680deg))}}
+[data-theme="sundarkand-path-001"] .inv{--foot:url(/engine/templates/sundarkand-path-001/assets/cover.svg);--foot-r:2.05}
+[data-theme="sundarkand-path-001"] .inv{--sky:.38}
+@media (max-width:899px){body[data-theme="sundarkand-path-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="sundarkand-path-001"] .inv{--sky:0.47}
+@media (max-width:899px){body[data-theme="sundarkand-path-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="sundarkand-path-001"] .inv,body[data-theme="sundarkand-path-001"] .inv .sec-cover{--sky:0.5!important}}

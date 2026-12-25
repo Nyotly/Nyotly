@@ -31,3 +31,9 @@ body[data-theme="memorial-gathering-001"] .sc-kick,body[data-theme="memorial-gat
 .sc.s-calm .mgRip{transform:scale(1.35);opacity:.45;transition:transform 5s cubic-bezier(.1,.6,.3,1),opacity 5s ease}
 .sc.s-calm .mgFlw{transform:translateY(-3px);transition:transform 3s ease-in-out}
 .env.sc.s-name .sc-say{transition-duration:1.6s,1.8s}
+[data-theme="memorial-gathering-001"] .inv{--foot:url(/engine/templates/memorial-gathering-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/memorial-gathering-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="memorial-gathering-001"] .inv{--sky:.42}
+@media (max-width:899px){body[data-theme="memorial-gathering-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="memorial-gathering-001"] .inv{--sky:.38}@media (max-width:899px){body[data-theme="memorial-gathering-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

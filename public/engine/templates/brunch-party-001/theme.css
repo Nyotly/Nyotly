@@ -32,3 +32,8 @@ body[data-theme="brunch-party-001"] .sc-name{line-height:.98}
 .sc .brBeam{opacity:calc(var(--p)*.4)}.sc.s-sun .brBeam{opacity:1;transition:opacity 1s ease}
 .sc.s-pop .brToast{animation:brPop .6s cubic-bezier(.3,1.4,.5,1)}@keyframes brPop{0%,100%{transform:none}40%{transform:translateY(-16px)}}
 .sc .brSteam{animation:brSteam 3.6s ease-in-out infinite}@keyframes brSteam{0%,100%{opacity:.25;transform:translateY(5px)}50%{opacity:.9;transform:translateY(-5px)}}
+[data-theme="brunch-party-001"] .inv{--foot:url(/engine/templates/brunch-party-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/brunch-party-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="brunch-party-001"] .inv{--rim-t:.16;--rim-b:.24}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="brunch-party-001"] .inv{--rim-t:.18;--rim-b:.25}@media (max-width:899px){body[data-theme="brunch-party-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:18fr 57fr 25fr;justify-content:stretch;align-content:stretch}body[data-theme="brunch-party-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */

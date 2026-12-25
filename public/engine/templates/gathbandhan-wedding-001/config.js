@@ -33,7 +33,8 @@ export const config = {
   },
 
   look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'line', info: 'list' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/gathbandhan-wedding-001/assets/cover.svg' }] },
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/gathbandhan-wedding-001/assets/stage.svg' }] },
+  live: true, acts: { leave: [200, 460, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/gathbandhan-wedding-001/assets/scene.svg',
     kicker: 'Two families, one knot', kickerHi: 'शुभ विवाह', sayKick: 'Shubh Vivah',

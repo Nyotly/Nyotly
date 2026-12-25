@@ -27,3 +27,4 @@ body[data-theme="business-dinner-001"] .sc-say{left:21%;right:21%;gap:1.8cqw}bod
 .sc.s-u0 .bd-p0{transform:none;opacity:1;transition:transform .5s .16s cubic-bezier(.2,.8,.3,1),opacity .12s .16s}.sc.s-u0 .bd-sh{opacity:1;transition:opacity .4s .2s}
 .sc.s-u1 .bd-p1,.sc.s-u2 .bd-p2{transform:none;transition:transform .5s cubic-bezier(.3,1.25,.5,1)}
 .sc.s-far .bd-far{opacity:1;transition:opacity .6s ease}.sc.s-far .bd-f1{transition-delay:.15s}.sc.s-far .bd-f2{transition-delay:.3s}.sc.s-far .bd-f3{transition-delay:.45s}
+[data-theme="business-dinner-001"] .inv{--foot:url(/engine/templates/business-dinner-001/assets/cover.svg);--foot-r:1.2}

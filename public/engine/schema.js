@@ -100,6 +100,10 @@ function checkField(f, raw, path, out) {
       if (f.minItems && arr.length < f.minItems) err(`${f.label}: add at least ${f.minItems}.`);
       return arr.slice(0, f.maxItems).map((item, i) => checkGroup(f.itemFields, item && typeof item === 'object' ? item : {}, `${path}.${i}`, out));
     }
+    case 'keys':   // section keys, in the order the owner chose
+      return Array.isArray(raw) ? [...new Set(raw.filter(k => typeof k === 'string' && /^[a-z]{2,20}$/.test(k)))].slice(0, f.max || 40) : [];
+    case 'look':   // a rebuilt design: the look the owner picked; empty = the one the invitation was made with
+      return raw === 'new' || raw === 'was' ? raw : '';
     case 'studio':   // a from-scratch design (NYOTLY Studio): rebuilt from known keys and values only
       return cleanDoc(raw, out);
     default:
@@ -125,7 +129,7 @@ export function validateContent(schema, input) {
   for (const s of schema.sections) {
     const raw = src[s.key] && typeof src[s.key] === 'object' ? src[s.key] : {};
     const group = checkGroup(s.fields, raw, s.key, out);
-    if (s.toggleable) group.show = raw.show === undefined ? true : raw.show === true;
+    if (s.toggleable) group.show = raw.show === undefined ? !s.optional : raw.show === true;   // a part that did not exist when this was saved stays off
     value[s.key] = group;
   }
   if (value.studio) syncContent(value);
@@ -135,8 +139,8 @@ export function validateContent(schema, input) {
 /** Build an empty-but-valid content object (used for new invitations). */
 export function emptyContent(schema) {
   const fill = fields => Object.fromEntries(fields.map(f => [f.key,
-    f.type === 'list' ? [] : f.type === 'select' ? (f.default ?? '') : f.type === 'toggle' ? !!f.default : f.type === 'number' ? (f.default ?? f.min) : (f.default ?? '')]));
-  return Object.fromEntries(schema.sections.map(s => [s.key, { ...fill(s.fields), ...(s.toggleable ? { show: true } : {}) }]));
+    f.type === 'list' || f.type === 'keys' ? [] : f.type === 'select' ? (f.default ?? '') : f.type === 'toggle' ? !!f.default : f.type === 'number' ? (f.default ?? f.min) : (f.default ?? '')]));
+  return Object.fromEntries(schema.sections.map(s => [s.key, { ...fill(s.fields), ...(s.toggleable ? { show: !s.optional } : {}) }]));
 }
 
 /** Event start as an absolute Date. India has no DST, so a fixed offset is exact. */

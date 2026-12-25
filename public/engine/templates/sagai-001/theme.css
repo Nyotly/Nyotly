@@ -35,3 +35,8 @@ body[data-theme="sagai-001"] .sc-name{font-style:italic;font-variation-settings:
 .sc.s-ring .sgSpark i{animation:sgTw 1.6s calc(var(--q)*1.8s) ease-in-out 2 both}
 @keyframes sgTw{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(calc(.6 + var(--r)))}}
 @media (max-height:700px){body[data-theme="sagai-001"] .env.sc>.sc-prompt{bottom:6px}}
+[data-theme="sagai-001"] .inv{--foot:url(/engine/templates/sagai-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/sagai-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="sagai-001"] .inv{--rim-t:.28;--rim-b:.1}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="sagai-001"] .inv{--rim-t:.26;--rim-b:.12}@media (max-width:899px){body[data-theme="sagai-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:26fr 62fr 12fr;justify-content:stretch;align-content:stretch}body[data-theme="sagai-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */

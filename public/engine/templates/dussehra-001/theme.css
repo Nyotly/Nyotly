@@ -51,3 +51,4 @@ body[data-theme="dussehra-001"] .env.sc{--sc-bg:#1A0710;--sc-ink:#FFF1DC;--sc-ac
 [data-theme="dussehra-001"] .sc.s-burn .dsBits i{animation:dsUp calc(1.5s + var(--r)*1.8s) calc(var(--q)*1.8s) ease-out both}
 @keyframes dsUp{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*50cqw),calc(-14cqh - var(--q)*34cqh))}}
 [data-theme="dussehra-001"] .sc.s-works .sun{opacity:.3;transition:opacity 1s}
+[data-theme="dussehra-001"] .inv{--foot:url(/engine/templates/dussehra-001/assets/cover.svg);--foot-r:1.2}

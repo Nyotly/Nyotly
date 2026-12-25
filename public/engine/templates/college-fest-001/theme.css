@@ -44,3 +44,4 @@ body[data-theme="college-fest-001"] .sc-plaque{padding:7px 14px;background:#1B12
 @media (min-aspect-ratio:53/100){body[data-theme="college-fest-001"] .env.sc{--sc-say:7%;--sc-size:11cqw}}
 [data-theme="college-fest-001"] .cover-date{font-size:clamp(1.02rem,4.5vw,1.4rem)}
 @media (min-aspect-ratio:53/100){body[data-theme="college-fest-001"] .sc .sc-pic svg{height:auto;aspect-ratio:400/820}} /* short screens and laptops: keep the top of the picture, so the line below the name stays clear */
+[data-theme="college-fest-001"] .inv{--foot:url(/engine/templates/college-fest-001/assets/cover.svg);--foot-r:1.2}

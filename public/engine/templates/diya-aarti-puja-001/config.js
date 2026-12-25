@@ -14,11 +14,11 @@ export const config = {
   singleName: true, slugWord: 'puja', titleSuffix: 'Puja invitation',
 
   catalogue: {
-    opening: 'ghanti', palette: 'sunlit', style: 'Traditional',
+    opening: 'aarti', palette: 'sunlit', style: 'Traditional',
     cover: '/img/designs/diya-aarti',
-    summary: 'Ring the temple bell to enter: a lit diya in a carved sandstone niche — a warm invitation for Satyanarayan Katha, Ganesh or Lakshmi Puja, havan and kirtan.',
+    summary: 'Circle the lamp three times and the temple fills with light, then each part of the page is lit by its own diya. An invitation for Satyanarayan Katha, Ganesh or Lakshmi Puja, havan and kirtan.',
     formats: ['Invitation website'],
-    features: ['Ring-the-bell opening', 'Carved niche & diya artwork', 'Puja programme', 'Countdown to the muhurat', 'Venue with Google Maps', 'Prasad & good to know', 'Guest RSVP', 'Background music'],
+    features: ['Aarti opening you do by hand', 'A lamp pillar that lights as you read', 'Mala countdown', 'Carved niche & diya artwork', 'Puja programme', 'Countdown to the muhurat', 'Venue with Google Maps', 'Prasad & good to know', 'Guest RSVP', 'Background music'],
     price: 499
   },
 
@@ -28,7 +28,11 @@ export const config = {
     palette: { saffron: '#E3761B', vermilion: '#B3261E', marigold: '#F59E0B', brass: '#C8913A', ivory: '#FFF7E8' }
   },
 
-  opening: { type: 'ghanti', bell: '/engine/templates/diya-aarti-puja-001/assets/ghanti.svg', kicker: 'An invitation', kickerHi: 'आमंत्रण', prompt: 'Ring the bell to enter', label: 'Invitation: ring the temple bell' },
+  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/diya-aarti-puja-001/assets/stage.svg' }] },
+  live: true,
+  own: true, since: '2026-12-25T20:35:15Z',   // own.js: the opening and the page
+  opening: { type: 'own', kickerHi: 'आमंत्रण', sayKick: 'You are invited to', prompt: 'Circle the lamp three times', label: 'Invitation: circle the lamp to begin the aarti' },
   envelope: { style: 'full-screen-four-flap', seal: '/seal.webp', prompt: 'Tap the seal to open', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },
   music: { mood: 'devotional', volume: .35, fadeInMs: 2500 },
 
@@ -39,14 +43,14 @@ export const config = {
   schema: celebrationSchema({
     cover: { nameLabel: 'Puja or occasion (e.g. Satyanarayan Katha)', subtitleLabel: 'Line below (e.g. at the Gupta residence)', dateLabel: 'Puja date', timeLabel: 'Puja time' },
     defaults: { 'cover.heading': 'With the blessings of the Almighty', 'invite.blessing': '॥ श्री गणेशाय नमः ॥', 'countdown.title': 'The auspicious muhurat',
-      'events.title': 'The programme', 'events.layout': 'timeline', 'events.timer': 'none', 'venue.title': 'Venue', 'family.title': 'With the blessings of',
+      'events.title': 'The programme', 'events.layout': 'spotlight', 'events.timer': 'none', 'venue.title': 'Venue', 'family.title': 'With the blessings of',
       'gallery.title': 'Moments', 'info.title': 'Good to know', 'contacts.title': 'For any help', 'faq.title': 'Questions & answers', 'rsvp.title': 'Kindly respond', 'closing.title': 'Your presence is our blessing' } }),
 
   demo: {
     cover: { partnerA: 'Satyanarayan Katha', partnerB: '', subtitle: 'at the Jha residence', heading: 'With the blessings of the Almighty', message: 'Babita & Manoj invite you to join the puja and seek the blessings of Lord Satyanarayan', date: '2027-03-14', time: '10:00', city: 'Darbhanga, Bihar' },
     invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Babita & Manoj Jha (demo)', request: 'request the pleasure of your presence at the Satyanarayan Katha at our home', message: 'Please join us for the katha, aarti and prasad.' },
     countdown: { show: true, title: 'The auspicious muhurat', style: 'classic' },
-    events: { show: true, title: 'The programme', layout: 'timeline', timer: 'none', items: [
+    events: { show: true, title: 'The programme', layout: 'spotlight', timer: 'none', items: [
       { name: 'Ganesh Vandana & Sankalp', date: '2027-03-14', start: '10:00', end: '', venue: 'Our home (demo)', description: 'We begin with Lord Ganesha and take the sankalp.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
       { name: 'Satyanarayan Katha', date: '2027-03-14', start: '10:30', end: '', venue: 'Our home (demo)', description: 'The five chapters of the katha, read by Pandit ji.', style: 'classic', tone: 'auto', dressCode: '' },
       { name: 'Aarti & Prasad', date: '2027-03-14', start: '12:30', end: '14:00', venue: 'Our home (demo)', description: 'Aarti together, followed by prasad and a satvik lunch.', style: 'classic', tone: 'auto', dressCode: '' } ]},

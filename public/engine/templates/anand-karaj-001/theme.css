@@ -32,3 +32,4 @@ body[data-theme="anand-karaj-001"] .sc-hi{font-family:"Noto Serif Gurmukhi",seri
 .akPetal i{left:calc(var(--r)*100%);top:-3%;width:2.7cqw;height:2.1cqw;border-radius:80% 20% 80% 20%;background:#F2A488}.akPetal i:nth-child(3n){background:#F29A3C}.akPetal i:nth-child(4n){background:#fff}
 .sc.s-shower .akPetal i{animation:akFall calc(3s + var(--q)*2s) calc(var(--q)*1.3s) ease-in both}
 @keyframes akFall{0%{opacity:0;transform:none}8%{opacity:1}85%{opacity:.9}100%{opacity:0;transform:translate(calc((var(--q) - .5)*30cqw),92cqh) rotate(calc(var(--r)*600deg))}}
+[data-theme="anand-karaj-001"] .inv{--foot:url(/engine/templates/anand-karaj-001/assets/cover.svg);--foot-r:1.2}

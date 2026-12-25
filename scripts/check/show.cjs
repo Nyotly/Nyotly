@@ -1,0 +1,58 @@
+// Films a design that directs its own opening and page: <id>-o.jpg the opening being done by hand, moment by moment; <id>-s.jpg the page from
+// top to bottom on a phone; <id>-w.jpg small phone, tablet, laptop, less motion, Enter key. Notes: errors, smoothness, words cut off.
+//   OUT=/tmp/shots node scripts/check/show.cjs <id …>     (needs scripts/art/serve.cjs on :8790)
+const { chromium } = require('playwright-core'), fs = require('fs'), { execFileSync } = require('child_process');
+const BASE = process.env.BASE || 'http://localhost:8790', OUT = process.env.OUT || '/tmp/shots'; fs.mkdirSync(OUT, { recursive: true });
+const [K, N] = (process.env.SHARD || '0/1').split('/').map(Number), ids = process.argv.slice(2).filter((_, i) => i % N === K), rep = {}, wait = ms => new Promise(r => setTimeout(r, ms));
+const line = (a, b, n) => Array.from({ length: n }, (_, i) => [a[0] + (b[0] - a[0]) * (i + 1) / n, a[1] + (b[1] - a[1]) * (i + 1) / n]);
+const circle = (cx, cy, r, turns, n) => Array.from({ length: n }, (_, i) => { const a = -1.57 + turns * 6.283 * (i + 1) / n; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; });
+// the act, as a finger does it: [start, points, ms between points]
+const ACT = { '25th-birthday-001': [[90, 660], [...line([90, 660], [330, 640], 9), ...line([330, 640], [100, 655], 9), ...line([100, 655], [350, 640], 9)], 14],
+  'make-a-wish-birthday-001': [[14, 440], line([14, 440], [380, 440], 26), 14],
+  'dehleez-housewarming-001': [[155, 620], [...line([155, 620], [70, 560], 12), { lift: [235, 620] }, ...line([235, 620], [320, 560], 12)], 18],
+  'pushpanjali-puja-001': [[70, 620], [...line([70, 620], [330, 622], 26), ...line([330, 622], [70, 674], 26), ...line([70, 674], [330, 724], 26)], 18],
+  'kangan-baby-001': [[40, 390], [...line([40, 390], [350, 390], 40)], 18],
+  'holi-001': [[70, 330], [...line([70, 330], [330, 340], 20), ...line([330, 340], [60, 430], 20), ...line([60, 430], [330, 500], 20), ...line([330, 500], [70, 560], 20)], 24],
+  'reception-001': [[195, 720], line([195, 720], [195, 470], 60), 24],
+  '30th-birthday-001': [[350, 250], [0, 1, 2].flatMap(() => [...line([350, 250], [345, 400], 14), ...line([345, 400], [350, 250], 10), ...Array(12).fill([350, 250])]), 18],
+  'nikah-001': [[60, 260], [320, 300, 340, 380, 420, 460, 500, 540, 580].flatMap((y, i) => line(i % 2 ? [350, y] : [40, y], i % 2 ? [40, y + 30] : [350, y + 30], 14)), 16],
+  'renovated-home-celebration-001': [[40, 470], line([40, 470], [385, 470], 60), 24], 'diya-aarti-puja-001': [[195, 330], circle(195, 450, 118, 3.4, 150), 18],
+  'moon-cradle-baby-001': [[195, 470], [0, 1, 2, 3, 4, 5].flatMap(i => line([195 + (i % 2 ? -95 : 95) * (i ? 1 : 0), 470], [195 + (i % 2 ? 95 : -95), 470], 22)), 18] };
+const sheet = (out, files, h, cols) => { execFileSync('python3', ['-c', `
+import sys
+from PIL import Image
+o,h,c=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); I=[Image.open(f).convert('RGB') for f in sys.argv[4:]]; I=[i.resize((round(i.width*h/i.height),h),Image.LANCZOS) for i in I]
+R=[I[k:k+c] for k in range(0,len(I),c)]; S=Image.new('RGB',(max(sum(i.width+8 for i in r) for r in R),len(R)*(h+8)),'#ddd')
+for y,r in enumerate(R):
+  x=0
+  for i in r: S.paste(i,(x,y*(h+8))); x+=i.width+8
+S.save(o,quality=80)`, out, String(h), String(cols), ...files]); files.forEach(f => fs.rmSync(f, { force: true })); };
+(async () => {
+  const b = await chromium.launch({ channel: 'chrome' });
+  const run = async id => { const E = rep[id] = [], F = n => `${OUT}/_${id}-${n}`, url = `${BASE}/preview/${id}`;
+    const open = async (w, h, o = {}) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 900, isMobile: w < 700, ...o }), p = await c.newPage(); p.on('pageerror', e => E.push('script error: ' + e.message.slice(0, 200))); p.on('console', m => m.type() === 'error' && E.push('console: ' + m.text().slice(0, 140))); p.on('response', r => r.status() > 399 && E.push(r.status() + ' ' + r.url().replace(BASE, ''))); return p; };
+    try {
+      let p = await open(390, 844); await p.goto(url); await p.waitForSelector('.env', { timeout: 9000 }); await p.evaluate(() => document.fonts.ready); await wait(1400);
+      const cdp = await p.context().newCDPSession(p), fr = []; cdp.on('Page.screencastFrame', e => { fr.push([Date.now(), e.data]); cdp.send('Page.screencastFrameAck', { sessionId: e.sessionId }).catch(() => {}); }); await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 80, everyNthFrame: 1 }); await wait(300);
+      const [s, pts, gap] = ACT[id] || [[195, 500], line([195, 500], [195, 250], 20), 16]; const T0 = Date.now(); await p.mouse.move(...s); await p.mouse.down(); for (const q of pts) { if (q.lift) { await p.mouse.up(); await wait(700); await p.mouse.move(...q.lift); await p.mouse.down(); continue; } await p.mouse.move(...q); await wait(gap); } await p.mouse.up(); const T1 = Date.now();
+      const left = await p.waitForFunction(() => document.querySelector('.env.is-leaving') || !document.querySelector('.env'), null, { timeout: 15000 }).then(() => Date.now(), () => 0); if (!left) E.push('the act did not open the invitation'); await wait(2600); await cdp.send('Page.stopScreencast');
+      const at = t => (fr.filter(q => q[0] <= t).pop() || fr[0])[1], end = left || Date.now(), L = [T0 - 50, T0 + (T1 - T0) * .3, T0 + (T1 - T0) * .75, T1 + 250, T1 + (end - T1) * .35, T1 + (end - T1) * .7, end - 60, end + 350, end + 750, end + 1150, end + 2400];
+      const of = L.map((t, i) => { const f = F(`o${i}.jpg`); fs.writeFileSync(f, Buffer.from(at(t), 'base64')); return f; }); E.push(`opening ${((end - T0) / 1000).toFixed(1)} s`); sheet(`${OUT}/${id}-o.jpg`, of, 620, 11);
+      // the page: stop at every part, twice where it moves
+      await p.evaluate(() => document.querySelector('.env')?.remove()); await p.addStyleTag({ content: 'html{scroll-behavior:auto!important}.demo-badge{display:none!important}' }); const H = await p.evaluate(() => document.documentElement.scrollHeight), sf = []; const stops = 17;
+      for (let i = 0; i < stops; i++) { const y = (H - 844) * i / (stops - 1); for (let k = 1; k <= 6; k++) { await p.evaluate(v => scrollTo(0, v), Math.max(0, y - (6 - k) * 60)); await wait(28); } await wait(i ? 650 : 1500); const f = F(`s${i}.png`); await p.screenshot({ path: f }); sf.push(f); }
+      sheet(`${OUT}/${id}-s.jpg`, sf, 700, 9);
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); const ft = await p.evaluate(() => new Promise(r => { const t = []; let l = performance.now(), y = 0; const g = x => { t.push(x - l); l = x; scrollTo(0, y += 26); t.length < 150 ? requestAnimationFrame(g) : r(t.sort((a, b) => a - b)); }; scrollTo(0, 0); requestAnimationFrame(g); })); E.push(`scrolling on a slow phone: frame ${Math.round(ft[75])} ms, slowest tenth ${Math.round(ft[135])} ms`); await p.context().close();
+      const wf = []; const snap = async (w, h, n, o, go) => { p = await open(w, h, o); await p.goto(url + (go ? '' : '?open')); await p.waitForSelector('.sec-cover', { state: 'attached' }); await p.evaluate(() => document.fonts.ready); await wait(1600); if (go) await go(p); if (await p.evaluate(w => document.documentElement.scrollWidth > w + 1, w)) { const who = await p.evaluate(() => [...document.querySelectorAll('.inv *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1).slice(0, 4).map(e => e.className?.baseVal ?? e.className)); E.push(w + ': page wider than the screen ' + who); } const f = F(n + '.png'); await p.screenshot({ path: f }); wf.push(f); await p.context().close(); };
+      const down = f => async p => { await p.evaluate(f => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * f); }, f); await wait(1200); };
+      await snap(360, 640, 'w0', {}, async () => {}); await snap(360, 640, 'w1', {}); await snap(1440, 900, 'w2', {}, async () => {}); await snap(1440, 900, 'w3', {});
+      for (const [n, f] of [['w4', .3], ['w5', .62]]) { p = await open(1440, 900); await p.goto(url + '?open'); await wait(1500); await down(f)(p); const x = F(n + '.png'); await p.screenshot({ path: x }); wf.push(x); await p.context().close(); }
+      await snap(768, 1024, 'w6', {}); await snap(390, 844, 'w7', { reducedMotion: 'reduce' }, async p => { await p.locator('.ow-go').press('Enter').catch(() => {}); await wait(900); });
+      p = await open(390, 844); await p.goto(url); await wait(1500); await p.keyboard.press('Enter'); if (!await p.waitForFunction(() => !document.querySelector('.env'), null, { timeout: 14000 }).catch(() => 0)) E.push('Enter does not open it'); await p.context().close(); p = await open(390, 844); await p.goto(url); await wait(1500); await p.keyboard.press('Escape'); await wait(900); if (await p.$('.env')) E.push('Escape does not close it'); await p.context().close();
+      // a guest says yes; then touches the last part three times
+      p = await open(390, 844); await p.goto(url + '?open'); await wait(1200); await p.addStyleTag({ content: 'html{scroll-behavior:auto!important}' }); const seal = p.locator('.rsvp-seal').first(); await seal.scrollIntoViewIfNeeded(); await wait(1500); await seal.tap(); await p.waitForSelector('.rsvp-form', { state: 'visible' }); await p.locator('.rsvp-form input[name=name]').fill('Rahul').catch(() => {}); await p.locator('.rsvp-form .opt').first().tap(); let g = F('w8.png'); await p.screenshot({ path: g }); wf.push(g); await p.locator('.rsvp-form button[type=submit]').tap(); await wait(900); g = F('w9.png'); await p.screenshot({ path: g }); wf.push(g);
+      await p.evaluate(() => { const c = document.querySelector('.sec-closing'); scrollTo(0, scrollY + c.getBoundingClientRect().top - 40); }); await wait(1800); for (const [x, y] of [[70, 300], [330, 420], [195, 190], [60, 560]]) { await p.touchscreen.tap(x, y); await wait(160); } await wait(200); g = F('wa.png'); await p.screenshot({ path: g }); wf.push(g); await p.context().close();
+      sheet(`${OUT}/${id}-w.jpg`, wf, 560, 8);
+    } catch (e) { E.push('stopped: ' + e.message.split('\n')[0]); } };
+  let i = 0; await Promise.all([0, 1].map(async () => { while (i < ids.length) await run(ids[i++]); })); await b.close(); fs.writeFileSync(`${OUT}/show-${K}.json`, JSON.stringify(rep, null, 1)); for (const k in rep) console.log(k, rep[k].join(' · '));
+})();

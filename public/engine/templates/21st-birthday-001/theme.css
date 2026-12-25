@@ -38,3 +38,8 @@ body[data-theme="21st-birthday-001"] .env.sc{--sc-bg:#0D0B0A;--sc-ink:#FFF3E2;--
 .sc.s-rise .dk-dust i{animation:dkDust calc(2.2s + var(--q)*2s) calc(var(--r)*.9s) ease-out both}
 @keyframes dkDust{0%{opacity:0;transform:translateY(8cqh)}15%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*40cqw),46cqh)}}
 @media (min-aspect-ratio:9/16){body[data-theme="21st-birthday-001"] .env.sc{--sc-size:10.6cqw}}
+[data-theme="21st-birthday-001"] .inv{--foot:url(/engine/templates/21st-birthday-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/21st-birthday-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="21st-birthday-001"] .inv{--rim-t:.23;--rim-b:.31}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="21st-birthday-001"] .inv{--rim-t:.19;--rim-b:.27}@media (max-width:899px){body[data-theme="21st-birthday-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:19fr 54fr 27fr;justify-content:stretch;align-content:stretch}body[data-theme="21st-birthday-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */

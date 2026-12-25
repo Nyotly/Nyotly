@@ -40,3 +40,4 @@ body[data-theme="music-concert-001"] .sc-name{text-transform:uppercase;line-heig
 .sc.s-arena .mc-neck{opacity:0;transition:opacity .8s ease}
 .sc.s-go .mc-pick{opacity:0;transform:translate(330px,-60px) rotate(40deg);transition:transform .6s ease-in,opacity .5s .1s linear}
 .sc.s-ring .mc-beam{animation:mcRing .9s calc(var(--i)*.04s) ease-out 1}@keyframes mcRing{0%{transform:translateX(0)}15%{transform:translateX(5px)}35%{transform:translateX(-4px)}60%{transform:translateX(2px)}100%{transform:none}}
+[data-theme="music-concert-001"] .inv{--foot:url(/engine/templates/music-concert-001/assets/cover.svg);--foot-r:1.2}

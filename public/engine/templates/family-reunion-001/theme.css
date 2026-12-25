@@ -29,3 +29,4 @@ body[data-theme="family-reunion-001"] .env.sc .sc-prompt i{background:#B5482E}
 .fr-bits i{left:calc(8% + var(--r)*84%);top:calc(30% + var(--q)*50%);width:1.5cqw;height:1.5cqw;border-radius:50%;background:#FFE89A;box-shadow:0 0 2.4cqw .6cqw rgba(255,220,120,.55)}
 .sc.s-two .fr-bits i{animation:frFly calc(2.6s + var(--r)*2s) calc(var(--q)*1.2s) ease-in-out infinite both}
 @keyframes frFly{0%,100%{opacity:0;transform:none}40%{opacity:1}70%{opacity:.7;transform:translate(calc((var(--r) - .5)*16cqw),-12cqw)}}
+[data-theme="family-reunion-001"] .inv{--foot:url(/engine/templates/family-reunion-001/assets/cover.svg);--foot-r:1.2}

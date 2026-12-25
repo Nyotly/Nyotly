@@ -39,3 +39,4 @@ body[data-theme="school-reunion-001"] .env.sc{--sc-bg:#1D3F75;--sc-ink:#16305C;-
 .sc.s-fly .sch-f1{animation:schFly1 2.6s ease-out both}.sc.s-fly .sch-f2{animation:schFly2 3s .3s ease-out both}
 @keyframes schFly1{0%{opacity:0;transform:translate(-160px,120px) rotate(10deg)}15%,80%{opacity:1}100%{opacity:0;transform:translate(420px,-190px) rotate(-14deg)}}
 @keyframes schFly2{0%{opacity:0;transform:translate(-360px,60px) rotate(4deg)}15%,80%{opacity:1}100%{opacity:0;transform:translate(190px,-60px) rotate(-10deg)}}
+[data-theme="school-reunion-001"] .inv{--foot:url(/engine/templates/school-reunion-001/assets/cover.svg);--foot-r:1.2}

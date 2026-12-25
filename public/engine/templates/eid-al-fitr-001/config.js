@@ -10,10 +10,11 @@ export const config = design({
     features: ['Moon-sighting opening', 'Old-city terrace and sheer khurma artwork', 'Eid namaz and lunch timings', 'Countdown to Eid', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
   fonts: ['Reem Kufi:wght@500;600;700', 'Figtree:wght@400;600;700', 'Noto Nastaliq Urdu:wght@500'],
   palette: { emerald: '#0A3F36', silver: '#E3EEE9', lamp: '#F3C566', leaf: '#5FA08D', night: '#03201D' },
-  look: { cover: 'full', cards: 'tag', count: 'line', info: 'list', side: 'right' },
+  look: { foot: 'wide', cover: 'full', cards: 'tag', count: 'line', info: 'list', side: 'right' },
+  live: true, acts: { leave: [200, 290, 2.6], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 210, dir: -1 }, kickerHi: 'چاند رات', kickerLang: 'ur', kicker: 'Look for the Eid moon', sayKick: 'Eid Mubarak from', prompt: 'Pull up to lift the moon', label: 'Invitation: Eid al-Fitr at home',
     steps: [[150, 'lamps'], [800, 'win']], nameAt: 1500, bits: { n: 16, cls: 'efStars' } },
-  decor: { cover: ['cover', 'wide'].map(n => ({ cls: `k-art ef-${n}`, src: `/engine/templates/eid-al-fitr-001/assets/${n}.svg` })) },
+  decor: { cover: ['cover', 'wide'].map(n => ({ cls: `k-art ef-${n}`, src: `/engine/templates/eid-al-fitr-001/assets/${n === 'cover' ? 'stage' : n}.svg` })) },
   music: { mood: 'elegant' },
   titles: { countdown: 'Eid is almost here', events: 'Our Eid day', venue: 'Our home', info: 'Before you come', rsvp: 'Will you eat with us?' },
   demo: {

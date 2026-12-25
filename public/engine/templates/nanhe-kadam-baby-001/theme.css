@@ -20,7 +20,6 @@
 [data-theme="nanhe-kadam-baby-001"] .rt-paper{background:#FFEBD9 url(/engine/templates/nanhe-kadam-baby-001/assets/doorstep.svg) 50% 100%/cover no-repeat}
 /* laptops: the words stand in the open sky, above the scene */
 @media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="nanhe-kadam-baby-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="nanhe-kadam-baby-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}
-[data-theme="nanhe-kadam-baby-001"] .inv{--foot:url(/engine/templates/nanhe-kadam-baby-001/assets/cover.svg);--foot-wide:url(/engine/templates/nanhe-kadam-baby-001/assets/wide.svg)}
 /* new opening */
 body[data-theme="nanhe-kadam-baby-001"] .env.sc{--sc-bg:#D97F68;--sc-ink:#6E2430;--sc-name:#B3203C;--sc-accent:#B3203C;--sc-hi:#B3203C;--sc-pill:#8E2438;--sc-pill-ink:#FFF6E6;--sc-say:12%;--sc-size:14cqw}
 body[data-theme="nanhe-kadam-baby-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
@@ -32,3 +31,9 @@ body[data-theme="nanhe-kadam-baby-001"] .env.sc>.sc-plaque{flex-direction:column
 @keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
 .sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
 /* end opening */
+[data-theme="nanhe-kadam-baby-001"] .inv{--foot:url(/engine/templates/nanhe-kadam-baby-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/nanhe-kadam-baby-001/assets/wide.svg);--foot-wr:0.625}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="nanhe-kadam-baby-001"] .inv{--sky:.47}@media (max-width:899px){body[data-theme="nanhe-kadam-baby-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="nanhe-kadam-baby-001"] .inv,body[data-theme="nanhe-kadam-baby-001"] .inv .sec-cover{--sky:0.52!important}}

@@ -35,3 +35,12 @@ body[data-theme="fruit-vegetable-day-001"] .env.sc{--sc-bg:#BFE8C6;--sc-ink:#233
 .fv-lf i{left:calc(var(--r)*100%);top:-3%;width:3.6cqw;height:2.4cqw;border-radius:80% 0 80% 0;background:#4DB764}.fv-lf i:nth-child(3n){background:#FF8FA3}
 .sc.s-hop .fv-lf i{animation:fvFall calc(2.8s + var(--r)*1.8s) calc(var(--q)*1.1s) ease-in both}
 @keyframes fvFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*46cqw),105cqh) rotate(calc(var(--r)*600deg))}}
+[data-theme="fruit-vegetable-day-001"] .inv{--foot:url(/engine/templates/fruit-vegetable-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/fruit-vegetable-day-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="fruit-vegetable-day-001"] .inv{--rim-t:.13;--rim-b:.31}
+
+@media (max-width:379px){[data-theme="fruit-vegetable-day-001"] .inv{--rim-t:.115;--rim-b:.35}[data-theme="fruit-vegetable-day-001"] .inv .cover-names{font-size:2.1rem}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="fruit-vegetable-day-001"] .inv{--rim-t:.1;--rim-b:.35}@media (max-width:899px){body[data-theme="fruit-vegetable-day-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:10fr 55fr 35fr;justify-content:stretch;align-content:stretch}body[data-theme="fruit-vegetable-day-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="fruit-vegetable-day-001"] .inv{--name-size:clamp(2rem,9vw,3rem)}}

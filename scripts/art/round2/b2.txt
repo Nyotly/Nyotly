@@ -1,0 +1,423 @@
+# 18th-birthday | leave 200,460,2.2 | rsvp 200,450,390,1 | sky .46
+@ c
+0
+1 ~twinkle d=5
+@ s 0 130
+299 ~turn d=9 a=5 o=50%/100%
+@ c
+2-327
+328-331 ~shimmer d=3.2
+@ s 36 236 .82
+321 ~blink d=8 in=drop
+@ c
+333,335 ~drum d=.6 a=2
+334,336 ~drum d=.6 a=2
+> wide
+@ w
+0
+1 ~twinkle d=5
+2-1394
+1395-1398 ~shimmer d=3.2
+1400 ~blink d=8
+1401,1403 ~drum d=.6 a=3
+1402,1404 ~drum d=.6 a=3
+# 21st-birthday | leave 200,430,2.6 | rsvp 200,400,360,1 | rim .19/.27
+@ c
+0,1,2
+3 ~glow d=5 a=.5
+11,12
+4
+5,8,10 ~twinkle d=2.4
+6,7,9 ~twinkle d=3.1
+13 ~breathe d=5 a=.03 o=50%/100% in=grow
+14
+> wide
+@ w
+0,1,2
+3 ~glow d=5 a=.5
+5,6
+4
+7,9,11 ~twinkle d=2.4
+8,10,12 ~twinkle d=3.1
+13-30
+# 30th-birthday | leave 200,330,2 | rsvp 200,360,400,1.05 | sky .45
+@ c
+0,1,2,3
+4,8,12,16,20,24 ~fall d=5 y=56 x=16
+5,9,13,17,21,25 ~fall d=6.2 y=60 x=-14
+6,10,14,18,22,26 ~fall d=5.6 y=50 x=10
+7,11,15,19,23,27 ~fall d=7 y=56 x=-20
+# 60th-birthday | leave 200,640,2.6 | rsvp 200,560,380,1 | rim .22/.2
+@ c
+0-250
+251-254 ~sway d=5 a=3
+255-258 ~sway d=5.7 a=3
+259-262 ~sway d=5.2 a=3
+263-266 ~sway d=6 a=3
+267-273
+@ s 0 84
+478 
+480
+479 ~breathe d=6 a=.02
+# akhand-ramayan-path | leave 200,570,2.4 | rsvp 200,500,380,1 | rim .165/.28
+@ c
+0-65
+66 ~spin d=60
+67-72
+@ s 60 268 .7
+70-82
+83-92
+@ c
+73
+76 ~flame d=3.4
+77 ~flame d=2.9
+# annaprashan | leave 200,600,2.6 | rsvp 200,560,400,1 | rim .24/.43
+@ c
+0-74
+75 ~sway d=5 a=2
+@ s 0 54
+54-60
+61
+69 ~float d=6 a=5 in=grow
+70 ~float d=7 a=5 in=grow
+71 ~float d=6.5 a=5 in=grow
+72 ~float d=7.5 a=5 in=grow
+64,65
+66 ~rock d=5 a=2 o=20%/90%
+# awards-night | leave 200,500,2.2 | rsvp 200,470,400,1 | sky .3
+@ c
+0
+1 ~turn d=9 a=5 o=100%/100%
+2 ~turn d=7 a=4 o=100%/100%
+3 ~glow d=5 a=.5
+4 ~turn d=8 a=4 o=0/100%
+5 ~turn d=10 a=5 o=0/100%
+6-41
+42 ~glow d=4 a=.3
+43-72
+@ c -50 -184 1.25
+74 ~shimmer d=5
+75 ~shimmer d=5.6
+73
+@ c
+76-100
+# bachelorette-party | leave 200,300,2.4 | rsvp 200,330,400,1 | sky .28
+@ c
+0
+1 |clip 0,0,46,732 ~drift d=9 a=6
+1 |clip 356,0,44,732 ~drift d=9 a=6
+1 |clip 46,440,310,292 ~drift d=9 a=8
+2
+@ c
+3-8 ~turn d=4 a=4
+9-12 ~rock d=6 a=2
+13-16 ~rock d=6.8 a=2
+17-22
+23-30
+> wide
+@ w
+0
+1 ~drift d=9 a=12
+2-5
+6-10 ~turn d=4 a=4
+11-31
+# brunch-party | leave 200,420,2.4 | rsvp 200,470,400,1 | rim .18/.25
+@ c
+0-11
+12 ~turn d=6 a=6
+13 ~hop d=4 a=10
+14 ~hop d=4.7 a=10
+15 ~turn d=7 a=7
+16 ~breathe d=5 a=.04
+17 ~spin d=40
+18 ~turn d=6.6 a=5
+19 ~hop d=5 a=10
+# buddha-purnima | leave 230,320,2.4 | rsvp 200,430,400,1 | sky .53
+@ c
+0
+1 ~twinkle d=6
+@ s 20 184 .8
+3 ~breathe d=9 a=.025 in=rise
+11
+@ c
+4-51
+52 ~swim d=8 a=4
+53 ~swim d=9 a=4
+54 ~swim d=8.6 a=5
+55 ~swim d=7.6 a=5
+56 ~swim d=9.4 a=5
+57 ~swim d=8.2 a=6
+58 ~sway d=7 a=1.6 o=0/0
+59 ~sway d=8 a=1.6 o=100%/0
+# buddhist-wedding | leave 200,430,2.4 | rsvp 200,430,400,1 | rim .16/.28
+@ c
+0
+1 ~spin d=90 o=50%/0
+2 ~sway d=7 a=1.6 o=0/0
+3 ~sway d=8 a=1.6 o=100%/0
+@ s 0 110
+78-82
+@ c
+4-43
+# chhath-arghya | leave 200,360,2.4 | rsvp 200,470,400,1 | sky .36
+@ c
+0-5
+6-8 ~float d=7 a=8
+@ s 50 306 .75
+8 ~breathe d=8 a=.03 in=rise
+@ c
+9-15
+16-64 ~shimmer d=5
+65,66
+67,68 ~swim d=7 a=5
+69 ~swim d=6.6 a=6
+70 ~swim d=7.6 a=6
+# chhath-puja | leave 200,420,2.4 | rsvp 200,470,400,1 | rim .15/.42
+@ c
+0-9
+@ s 76 326 .62
+17 ~glow d=5 a=.3
+18
+20
+@ c
+17
+15 ~drift d=6 a=10
+16 ~drift d=7 a=10
+14 ~spin d=60
+10,11 ~rock d=8 a=.7
+12,13 ~rock d=9 a=.7
+18-90
+# childrens-day | leave 200,470,2.4 | rsvp 200,470,400,1 | sky .4
+@ c
+0
+1 ~spin d=50
+2 ~drift d=14 a=8
+4
+3 ~float d=5 a=10 in=left
+@ s 0 62
+48,49,51,52,50,54,55
+56,57
+58 ~turn d=5 a=3
+@ c
+10,11
+12 ~float d=6 a=8
+13,19 ~bob d=2.6 a=7
+14,20 ~bob d=2.9 a=8
+15,21 ~bob d=2.4 a=7
+16,22 ~bob d=3.1 a=8
+17,23 ~bob d=2.7 a=7
+18,24 ~bob d=2.5 a=8
+25,26
+# college-farewell | leave 220,360,2.2 | rsvp 210,610,380,1 | sky .34
+@ c
+0
+1 ~twinkle d=5
+2 ~breathe d=8 a=.03
+3-104
+105,107,109,111,113 ~twinkle d=2.8
+106,108,110,112,114 ~twinkle d=3.5
+115-121
+122 ~rise d=4 y=-34 x=4
+123 ~rise d=4.6 y=-34 x=-4
+124 ~rise d=4.2 y=-34 x=5
+125 ~rise d=4.8 y=-34 x=-5
+126
+127 ~rock d=6 a=1.4
+# cultural-fest | leave 200,390,2.4 | rsvp 200,420,400,1 | rim .345/.18
+@ c
+0-6
+7 ~breathe d=5 a=.025
+11 ~spin d=20
+12 ~spin d=20 a=-360
+8 ~drum d=.7 a=5
+9 ~turn d=4 a=4
+10 ~turn d=3.4 a=6
+# deepdaan-puja | leave 200,740,2.4 | rsvp 200,640,400,1 | sky .47
+@ c
+0
+1 ~twinkle d=6
+2
+3-108
+109-188 ~shimmer d=6
+189-203 ~swim d=9 a=3
+204 ~swim d=8 a=6
+205 ~swim d=9 a=6
+206 ~swim d=7.4 a=7 in=rise
+# eid-al-adha | leave 200,440,3 | rsvp 200,460,400,1 | rim .17/.3
+@ c
+0-9
+10 ~rock d=7 a=1.2
+11 ~rock d=8 a=1.2
+# eid-al-fitr | leave 200,290,2.6 | rsvp 200,560,400,1 | sky .36
+@ c
+0
+1 ~twinkle d=6
+2 ~breathe d=9 a=.02
+@ s 0 204
+11 ~drift d=18 a=12
+12 ~drift d=22 a=12
+@ c
+7,8,9
+10,12,14,16,18,20,22,24 ~twinkle d=2.6
+11,13,15,17,19,21,23,25 ~twinkle d=3.3
+26-28
+3,4 ~sway d=6 a=3
+5,6 ~sway d=7 a=3
+# environment-day | leave 200,360,2.4 | rsvp 200,470,400,1 | sky .46
+@ c
+0
+@ c -36 -16
+133 ~drift d=16 a=7
+@ c 34 -36
+134 ~drift d=19 a=7
+@ c
+1-124
+126 ~rock d=6 a=1.4
+127 ~rock d=6.8 a=1.4
+125 ~rock d=8 a=.7 in=grow
+128 ~hop d=6 a=8
+129 ~hop d=7 a=8
+130 ~hop d=5 a=9
+131,132
+135,137,139 ~rock d=4 a=4
+136,138,140 ~rock d=4.6 a=4
+141 ~drift d=12 a=8
+# family-dinner | leave 200,400,2.4 | rsvp 200,400,400,1 | sky .4
+@ c
+0-14
+@ s -40 318 1.2
+17 ~spin d=120
+19 ~spin d=140 a=-360 o=50%/88.9%
+# film-screening | leave 200,520,2.6 | rsvp 200,540,400,1 | rim .16/.2
+@ c
+0,2,4,6,8,10,12-15,17,19,21,23,25
+1,3,5,7,9,11,16,18,20,22,24 ~glow d=2.8 a=.35
+26-64
+@ s 40 194 .8
+136 ~float d=6 a=4 in=rise
+137 ~float d=5.4 a=5 in=rise
+@ c
+65-76
+77,79,81,83 ~bob d=4 a=3
+78,80,82,84 ~bob d=4.6 a=3
+# friends-reunion | leave 200,560,2.2 | rsvp 200,530,400,1 | sky .46
+@ c
+0
+1 ~breathe d=6 a=.03 in=rise
+2-9
+10-18
+19 ~rock d=6 a=1.4
+20 ~rock d=6.8 a=1.4
+21 ~rock d=6.2 a=1.4
+22 ~rock d=7 a=1.4
+23 ~drum d=.9 a=2.4 in=rise
+# friendship-day | leave 200,440,2.4 | rsvp 200,460,400,1 | rim .25/.16
+@ c
+0-4
+5 ~spin d=30
+6 ~spin d=30 a=-360
+7 ~spin d=30
+8 ~spin d=30 a=-360
+9 ~sway d=5 a=3 in=drop
+10 ~sway d=5.6 a=3 in=drop
+11 ~sway d=5.2 a=3 in=drop
+12 ~hop d=5 a=8
+13 ~hop d=6 a=8
+14 ~hop d=5.4 a=8
+15 ~hop d=6.4 a=8
+16 ~hop d=5.8 a=8
+17 ~hop d=6.8 a=8
+18 ~hop d=5.2 a=8
+# fruit-vegetable-day | leave 200,600,2.4 | rsvp 200,470,400,1 | rim .1/.35
+@ c
+0,1-13,14-26
+27,30,33 ~float d=5 a=4
+28,29,31,32 ~float d=5.8 a=4
+34-43
+44 ~rock d=3.6 a=1.6 in=rise
+45 ~rock d=3 a=5
+46 ~hop d=4 a=12
+47-67
+# ganpati-darshan | leave 200,570,2.4 | rsvp 200,520,400,1 | sky .46
+@ c
+0
+1 ~twinkle d=6
+2-219
+220 ~glow d=5 a=.4
+221-319
+320,322,324 ~twinkle d=2.2
+321,323 ~twinkle d=2.7
+325,326,327
+328,329 ~twinkle d=3.1
+# graduation-ceremony | leave 200,420,2.4 | rsvp 200,480,400,1 | sky .4
+@ c
+0
+1 ~drift d=16 a=9
+2 ~drift d=19 a=9
+3
+@ c
+5,7,9,11 ~bob d=1.8 a=7
+6,8,10 ~bob d=2.1 a=7
+18 ~float d=6 a=9 in=rise
+19 ~float d=7 a=9 in=rise
+20 ~hop d=3.6 a=34
+21 ~hop d=4.2 a=40
+22 ~hop d=4 a=36
+23 ~hop d=3.4 a=30
+4,12-17
+# international-womens-day | leave 200,400,2.6 | rsvp 200,470,400,1 | rim .195/.3
+@ c
+0
+1 ~breathe d=8 a=.03
+2,4 ~sway d=5.6 a=2.4
+3 ~sway d=6.4 a=2.4
+5,7 ~sway d=6 a=2.4
+6 ~sway d=6.8 a=2.4
+8 ~sway d=6.2 a=2
+9 ~sway d=7 a=2
+10 ~rock d=8 a=1
+11 ~rock d=8 a=-1
+12 ~rock d=7 a=1
+13 ~rock d=7 a=-1
+14 ~rock d=6.4 a=1
+15 ~rock d=6.4 a=-1
+# investor-meet | leave 200,440,2.2 | rsvp 200,440,400,1 | sky .46
+@ c
+0
+1-40 ~twinkle d=5
+41-80 ~twinkle d=6.4
+81-98
+99,101,103,105 ~twinkle d=2.6
+100,102,104 ~twinkle d=3.2
+106,107
+108 ~turn d=9 a=2.4 o=50%/90%
+109
+# jain-wedding | leave 200,440,2.6 | rsvp 200,440,400,1 | sky .32
+@ c
+0-2
+3
+4 ~spin d=150 o=50%/100%
+5-56
+# khidki-housewarming | leave 200,650,2.8 | rsvp 200,640,380,1 | sky .47
+@ c
+0
+1 ~twinkle d=6
+2 ~breathe d=9 a=.03
+3-90
+91,93,95,97,99 ~rock d=5 a=1.8
+92,94,96,98 ~rock d=5.8 a=1.8
+100
+# lakshmi-puja | leave 200,360,2.6 | rsvp 200,420,400,1 | sky .36
+@ c
+0
+1 ~twinkle d=6
+2 ~glow d=6 a=.35
+3-38
+39 ~rock d=7 a=1
+40 ~rock d=8 a=1
+41 ~rock d=6 a=2
+42 ~rock d=6.6 a=2
+43-47
+48-51 ~swim d=7 a=3
+52 ~rock d=5 a=2
+53 ~rock d=5.7 a=2

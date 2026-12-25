@@ -34,3 +34,8 @@ body[data-theme="parents-day-001"] .env.sc{--sc-bg:#E4EAFB;--sc-ink:#2A2550;--sc
 @keyframes pdSway{from{transform:rotate(0)}to{transform:rotate(2.2deg)}}
 .sc .fsun{opacity:0;transform:scale(.3)}.sc.s-sun .fsun{opacity:1;transform:none;transition:transform .8s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .sc .fly{animation:pdFly 5s ease-in-out infinite alternate}@keyframes pdFly{to{transform:translate(9px,-10px) rotate(7deg)}}
+[data-theme="parents-day-001"] .inv{--foot:url(/engine/templates/parents-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/parents-day-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="parents-day-001"] .inv{--rim-t:.22;--rim-b:.15}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="parents-day-001"] .inv{--rim-t:.22;--rim-b:.24}@media (max-width:899px){body[data-theme="parents-day-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:22fr 54fr 24fr;justify-content:stretch;align-content:stretch}body[data-theme="parents-day-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */

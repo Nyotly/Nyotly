@@ -5,6 +5,7 @@
 //  · New fields are always optional, so old content stays valid.
 //  · Designs choose which sections to show and their default headings; they never redefine fields.
 // Shared by the browser editor, the renderers and the Worker (server-side validation).
+import { DETAIL_SECTIONS, PAGE_SECTION } from './details.js';
 import { eventDesignFields, eventLayoutFields, countdownStyle, ICON_OPTIONS } from '../fields.js';
 
 export const LIBRARY_VERSION = 1;
@@ -219,8 +220,8 @@ export const WEDDING_ORDER = ['cover', 'invite', 'countdown', 'story', 'couple',
  *   defaults: { 'events.title': 'Schedule of events', 'events.layout': 'timeline', 'countdown.style': 'flip', ... }
  */
 export function weddingSchema({ defaults = {} } = {}) {
-  const sections = [...WEDDING_SECTIONS, CUSTOM_SECTION].map(s => ({
-    key: s.key, label: s.label, toggleable: s.toggleable, library: 'wedding', n: s.n,
+  const sections = [...WEDDING_SECTIONS, ...DETAIL_SECTIONS, CUSTOM_SECTION, PAGE_SECTION].map(s => ({
+    key: s.key, label: s.label, toggleable: s.toggleable, library: 'wedding', n: s.n, ...(s.optional ? { optional: true } : {}), ...(s.internal ? { internal: true } : {}),
     fields: s.fields.map(f => { const d = defaults[`${s.key}.${f.key}`]; return d === undefined ? f : { ...f, default: d }; })
   }));
   return { library: 'wedding', libraryVersion: LIBRARY_VERSION, sections };

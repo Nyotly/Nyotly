@@ -204,3 +204,5 @@ body[data-theme="royal-mirror-garden-wedding-001"]{background:var(--ivory)}
   [data-theme="royal-mirror-garden-wedding-001"] :is(.dz-door,.dz-ty){transition:none}
   [data-theme="royal-mirror-garden-wedding-001"] .js-reveal .sec-invite .invite-in{clip-path:none;transition:none}
 }
+
+@media (max-width:480px){[data-theme="royal-mirror-garden-wedding-001"] .cover-inner{top:max(78px,10svh)}}

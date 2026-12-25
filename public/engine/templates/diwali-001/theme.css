@@ -31,3 +31,9 @@ body[data-theme="diwali-001"] .env.sc{--sc-bg:#0F0828;--sc-accent:#FFC23D;--sc-n
 .sc.s-town .dwspark i{animation:dwTw calc(1.5s + var(--q)*1.3s) calc(var(--r)*2.4s) ease-in-out 2 both}
 .dwspark i{left:calc(var(--q)*100%);top:calc(5% + var(--r)*36%);width:calc(3cqw + var(--q)*3cqw);aspect-ratio:1;background:#FFE7A8;clip-path:polygon(50% 0,54% 46%,100% 50%,54% 54%,50% 100%,46% 54%,0 50%,46% 46%)}.dwspark i:nth-child(3n){background:#FF9FC4}
 @keyframes dwTw{0%,100%{opacity:0;transform:scale(.2)}50%{opacity:.95;transform:none}}
+[data-theme="diwali-001"] .inv{--foot:url(/engine/templates/diwali-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/diwali-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="diwali-001"] .inv{--sky:.3}
+@media (max-width:899px){body[data-theme="diwali-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="diwali-001"] .inv{--sky:0.42}
+@media (max-width:899px){body[data-theme="diwali-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}

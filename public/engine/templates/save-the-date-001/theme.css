@@ -33,3 +33,4 @@ body[data-theme="save-the-date-001"] .env.sc.s-ink .sc-say{opacity:1;transform:n
 .sc .sdtrain{transform:translateX(-46px)}.sc.s-go .sdtrain{transform:translateX(16px);transition:transform 5.5s cubic-bezier(.2,.3,.4,1)}
 .sdSnow i{left:calc(var(--r)*100%);top:-3%;width:calc(1cqw + var(--q)*1.2cqw);aspect-ratio:1;border-radius:50%;background:#FBEFD6}
 .sc.s-name .sdSnow i{animation:sdFall calc(4s + var(--q)*2.4s) calc(var(--r)*1.2s) linear both}@keyframes sdFall{0%{opacity:0;transform:none}10%{opacity:.95}100%{opacity:.8;transform:translate(calc((var(--q) - .5)*30cqw),108cqh)}}
+[data-theme="save-the-date-001"] .inv{--foot:url(/engine/templates/save-the-date-001/assets/cover.svg);--foot-r:1.2}

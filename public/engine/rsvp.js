@@ -153,10 +153,11 @@ export function rsvpSection({ slug, mode, guest = null, settings = null }) {
       return box;
     }
     function done(n, a, preview, pass) {
+      form.closest('.sec-rsvp')?.setAttribute('data-answer', a); if (busy || preview) document.dispatchEvent(new CustomEvent('nyotly:replied', { detail: a }));
       thanks.replaceChildren(
         h('p', { class: 'thanks-title', text: a === 'yes' ? `Thank you, ${n}!` : a === 'maybe' ? `Thank you, ${n} — we hope you can make it.` : `Thank you for letting us know, ${n}.` }),
         h('p', { text: preview ? 'Preview only — this response was not saved.' : a === 'yes' ? 'We can’t wait to celebrate with you.' : a === 'maybe' ? 'You can update your answer any time from this link.' : 'You will be missed.' }),
-        passView(pass),
+        ...[passView(pass)].filter(Boolean),
         guest ? h('button', { type: 'button', class: 'btn-text', onclick: () => { thanks.hidden = true; form.hidden = false; status.textContent = ''; } }, 'Change my response') :
           h('button', { type: 'button', class: 'btn-text', onclick: () => { clientKey = uuid(); form.reset(); sync(); thanks.hidden = true; form.hidden = false; status.textContent = ''; name.focus(); } }, 'Respond for another guest'));
       form.hidden = true; thanks.hidden = false; thanks.focus?.({ preventScroll: true });

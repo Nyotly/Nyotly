@@ -40,3 +40,4 @@ body[data-theme="teej-001"] .env.sc>.sc-plaque{top:max(92px,11svh)}
 .tjPhool i:nth-child(odd){left:calc(var(--r)*14%)}.tjPhool i:nth-child(even){left:calc(84% + var(--r)*14%)}
 .sc.s-mor .tjPhool i{animation:tjFall calc(3s + var(--r)*2s) calc(var(--q)*1.4s) ease-in both}
 @keyframes tjFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.95;transform:translate(calc((var(--q) - .5)*12cqw),108cqh) rotate(calc(var(--r)*560deg))}}
+[data-theme="teej-001"] .inv{--foot:url(/engine/templates/teej-001/assets/cover.svg);--foot-r:1.2}

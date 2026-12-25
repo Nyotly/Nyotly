@@ -41,3 +41,4 @@ body[data-theme="paryushan-001"] .env.sc{--sc-bg:#E9DFCC;--sc-ink:#4A3018;--sc-a
 .sc .p5{transition-delay:1.0s}.sc .p5 .pr-n{transition-delay:1.55s}.sc .b5{transition-delay:1.3s}
 .sc .p6{transition-delay:1.2s}.sc .p6 .pr-n{transition-delay:1.75s}.sc .b6{transition-delay:1.5s}
 .sc .p7{transition-delay:1.4s}.sc .p7 .pr-n{transition-delay:1.95s}.sc .b7{transition-delay:1.7s}
+[data-theme="paryushan-001"] .inv{--foot:url(/engine/templates/paryushan-001/assets/cover.svg);--foot-r:1.2}

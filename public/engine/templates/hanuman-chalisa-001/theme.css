@@ -26,3 +26,4 @@ body[data-theme="hanuman-chalisa-001"] .sc-name{line-height:.98;text-transform:u
 [data-theme="hanuman-chalisa-001"] .sc.s-rays .hc-sparks i{animation:hcSpark calc(2s + var(--r)*2s) calc(var(--q)*1.4s) ease-out both}
 .hc-sparks i{left:calc(12% + var(--r)*76%);top:calc(40% + var(--q)*30%);width:1.3cqw;height:1.3cqw;border-radius:50%;background:#FFD98A}.hc-sparks i:nth-child(3n){background:#FF8A2A;width:1.8cqw;height:1.8cqw}
 @keyframes hcSpark{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*26cqw),-38cqh) scale(.4)}}
+[data-theme="hanuman-chalisa-001"] .inv{--foot:url(/engine/templates/hanuman-chalisa-001/assets/cover.svg);--foot-r:1.2}

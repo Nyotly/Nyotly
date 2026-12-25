@@ -35,3 +35,4 @@ body[data-theme="get-together-001"] .env.sc{--sc-bg:#0E2E25;--sc-ink:#fff;--sc-a
 .sc.s-clear .gt-steam{opacity:1;transition:opacity 1.2s .4s ease}
 .sc .u0{transform:translate(6px,-30px) scale(.7)}.sc .u1{transform:translate(40px,30px) scale(.8)}.sc .u2{transform:translate(120px,60px) scale(.8)}
 .sc.s-friends .gt-u{opacity:1;transform:none;transition:transform 2.4s cubic-bezier(.3,.3,.3,1),opacity .4s}
+[data-theme="get-together-001"] .inv{--foot:url(/engine/templates/get-together-001/assets/cover.svg);--foot-r:1.2}

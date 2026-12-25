@@ -34,3 +34,9 @@ body[data-theme="parent-teacher-meeting-001"] .env.sc{--sc-bg:#DCE8FB;--sc-ink:#
 .sc .sc-pic svg :is(.chC,.tk){transform-origin:50% 100%}.sc .chC{transform:scale(0)}.sc.s-child .chC{transform:none;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
 .sc .tk{opacity:0;transform:scale(.4)}.sc.s-tick .tk{opacity:1;transform:none;transition:transform .5s cubic-bezier(.3,1.9,.5,1),opacity .15s}
 .sc.s-tick .air{transform:translate(14px,-26px) rotate(-6deg);transition:transform 1.6s ease-out}
+[data-theme="parent-teacher-meeting-001"] .inv{--sky:.22}
+[data-theme="parent-teacher-meeting-001"] .inv{--foot:url(/engine/templates/parent-teacher-meeting-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/parent-teacher-meeting-001/assets/wide.svg);--foot-wr:0.625}
+@media (max-width:899px){body[data-theme="parent-teacher-meeting-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="parent-teacher-meeting-001"] .inv{--sky:0.38}
+@media (max-width:899px){body[data-theme="parent-teacher-meeting-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}

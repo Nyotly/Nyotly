@@ -55,5 +55,5 @@ def finder(w, h, name):   # through the viewfinder: soft lights at the edges, ma
     a.add(*(rect(m + 14*u + i*6*u, b - (12 + v)*u, 3.6*u, v*u, OR if v > 22 else TL) for i, v in enumerate((8, 15, 22, 13, 27, 18, 10, 24, 16, 7, 12))))
     a.save(OUT + name, )
     p = OUT + name; s = open(p).read().replace('<svg ', '<svg preserveAspectRatio="none" ', 1); open(p, 'w').write(s)
-scene(); finder(400, 820, 'cover.svg'); finder(1440, 900, 'wide.svg')
+scene()   # cover.svg and wide.svg are drawn by upgrade_batch2.py media()
 a = Art(240, 30); a.add(at(20, 4, stick(a, 200, 10, 1)), at(20, 15, stick(a, 200, 10, -1)), circ(27, 14, 4, OR)); a.save(OUT + 'divider.svg')

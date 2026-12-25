@@ -41,6 +41,7 @@ export const config = {
     palette: { velvet: '#8E0F22', night: '#12040A', gold: '#E7C27A', ivory: '#FBF4EA' }
   },
 
+  decor: { cover: [{ cls: 'vs-top', src: '/engine/templates/velvet-stage-wedding-001/assets/valance.svg' }, { cls: 'vs-foot', src: '/engine/templates/velvet-stage-wedding-001/assets/footlights.svg' }] },
   opening: {
     type: 'glitter',
     glitter: ['#B3122E', '#D6283F', '#7E0A1E', '#E0485A'],

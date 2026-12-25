@@ -34,3 +34,4 @@ body[data-theme="reading-day-001"] .env.sc{--sc-bg:#1F6B52;--sc-ink:#17402F;--sc
 .sc.s-fly .t1,.sc.s-fly .t5{transition-delay:.12s}.sc.s-fly .t2,.sc.s-fly .t6{transition-delay:.24s}.sc.s-fly .t3,.sc.s-fly .t7{transition-delay:.36s}.sc.s-fly .t4,.sc.s-fly .t8{transition-delay:.48s}
 .sc.s-leaf .lf{transform:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
 .sc.s-leaf .q1{transition-delay:.1s}.sc.s-leaf .q2{transition-delay:.2s}.sc.s-leaf .q3{transition-delay:.3s}.sc.s-leaf .q4{transition-delay:.4s}.sc.s-leaf .q5{transition-delay:.5s}.sc.s-leaf .q6{transition-delay:.6s}.sc.s-leaf .q7{transition-delay:.7s}.sc.s-leaf .q8{transition-delay:.8s}
+[data-theme="reading-day-001"] .inv{--foot:url(/engine/templates/reading-day-001/assets/cover.svg);--foot-r:1.2}

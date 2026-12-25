@@ -33,3 +33,4 @@ body[data-theme="workshop-001"] .env.sc .sc-prompt i{background:#35D08C}
 .sc:not(.is-down,.s-go) .marker{animation:wbHint 3.4s ease-in-out infinite}
 @keyframes wbHint{0%,70%,100%{translate:0 0}82%{translate:7px -5px}}
 @media (prefers-reduced-motion:reduce){.sc.s-notes .stk{opacity:1;transform:none}}
+[data-theme="workshop-001"] .inv{--foot:url(/engine/templates/workshop-001/assets/cover.svg);--foot-r:1.2}
