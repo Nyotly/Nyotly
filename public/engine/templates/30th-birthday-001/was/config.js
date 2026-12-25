@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-26T00:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-25T21:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // 30th birthday: a folded newspaper in a paper band. The guest pulls the band down, the front page unfolds and the birthday
 // person's name is the headline. Art: scripts/art/d_30th_birthday.py. Demo date: Saturday 17 July 2027.
