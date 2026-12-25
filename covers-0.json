@@ -1,0 +1,177 @@
+{
+ "fruit-vegetable-day-001": {
+  "art": {},
+  "speed": {
+   "open": 2526,
+   "lcp": 2072,
+   "block": 58,
+   "kb": 231,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "chewy/v18/uK_94ruUb-k-wn52KjI.woff2 19",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "akhand-ramayan-path-001": {
+  "art": {
+   "360": [
+    [
+     "जय श्री राम",
+     0.09,
+     0.071
+    ]
+   ]
+  },
+  "speed": {
+   "open": 2518,
+   "lcp": 2156,
+   "block": 72,
+   "kb": 462,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26",
+    "eczar/v27/BXRlvF3Pi-DLmz0lDO4.woff2 26"
+   ]
+  }
+ },
+ "manor-christmas-001": {
+  "art": {
+   "360": [
+    [
+     "The pleasure of your compa",
+     0.1,
+     0.01
+    ]
+   ],
+   "390": [
+    [
+     "The pleasure of your compa",
+     0.03,
+     0.003
+    ]
+   ],
+   "1440": [
+    [
+     "Apple / Outlook",
+     0.13,
+     0.031
+    ]
+   ]
+  },
+  "speed": {
+   "open": 3018,
+   "lcp": 2080,
+   "block": 197,
+   "kb": 308,
+   "top": [
+    "imfellenglish/v14/Ktk1ALSLW8zDe0rthJysWrnLsAzHEKOY.woff2 59",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "ebgaramond/v33/SlGFmQSNjdsmc35JDF1K5GRwUjcdlttVFm-rI7e8QL99U6g.woff2 25",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "navratri-001": {
+  "art": {
+   "360": [
+    [
+     "Google Calendar",
+     0.05,
+     0.019
+    ],
+    [
+     "Apple / Outlook",
+     0.02,
+     0.013
+    ]
+   ]
+  },
+  "speed": {
+   "open": 2369,
+   "lcp": 2044,
+   "block": 86,
+   "kb": 456,
+   "top": [
+    "mukta/v17/iJWHBXyXfDDVXbEeiWmc8WDm7Q.woff2 100",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "arima/v7/neIFzCqmt4Aup9CI_oA.woff2 30",
+    "dist/chunks/chunk-RMPF43B6.js 27"
+   ]
+  }
+ },
+ "parents-day-001": {
+  "art": {},
+  "speed": {
+   "open": 2980,
+   "lcp": 2096,
+   "block": 98,
+   "kb": 255,
+   "top": [
+    "grandstander/v20/ga6KawtA-GpSsTWrnNHPCSImajC7.woff2 41",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "wedding-cocktail-001": {
+  "art": {
+   "360": [
+    [
+     "One rooftop, one evening",
+     0.1,
+     0.182
+    ],
+    [
+     "Google Calendar",
+     0.04,
+     0.018
+    ]
+   ],
+   "390": [
+    [
+     "One rooftop, one evening",
+     0.05,
+     0.125
+    ]
+   ],
+   "768": [
+    [
+     "One rooftop, one evening",
+     0.04,
+     0.063
+    ]
+   ]
+  },
+  "speed": {
+   "open": 2922,
+   "lcp": 2080,
+   "block": 80,
+   "kb": 208,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16",
+    "/engine/engine.css 15"
+   ]
+  }
+ },
+ "valaikappu-001": {
+  "art": {},
+  "speed": {
+   "open": 2337,
+   "lcp": 2200,
+   "block": 92,
+   "kb": 254,
+   "top": [
+    "arima/v7/neIFzCqmt4Aup9CI_oA.woff2 30",
+    "arima/v7/neIFzCqmt4Aup9Ce_oC-Nw.woff2 29",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ }
+}

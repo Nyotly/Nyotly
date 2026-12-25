@@ -1,0 +1,58 @@
+{
+ "21st-birthday-001": [
+  "parts 5, moving 4 of 4",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "akhand-ramayan-path-001": [
+  "parts 3, moving 3 of 3",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "bachelorette-party-001": [
+  "parts 7, moving 5 of 5",
+  "frame 17 ms, slowest tenth 50 ms"
+ ],
+ "buddhist-wedding-001": [
+  "parts 3, moving 3 of 3",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "childrens-day-001": [
+  "parts 14, moving 11 of 11",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "deepdaan-puja-001": [
+  "parts 0, moving 0 of 0",
+  "frame 17 ms, slowest tenth 17 ms",
+  "360: no moving parts",
+  "1440: no moving parts",
+  "768: no moving parts"
+ ],
+ "environment-day-001": [
+  "parts 11, moving 11 of 11",
+  "frame 17 ms, slowest tenth 50 ms",
+  "1440: no moving parts"
+ ],
+ "friends-reunion-001": [
+  "parts 7, moving 6 of 6",
+  "frame 17 ms, slowest tenth 33 ms",
+  "1440: no moving parts"
+ ],
+ "ganpati-darshan-001": [
+  "parts 7, moving 5 of 5",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "investor-meet-001": [
+  "parts 6, moving 5 of 5",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "lakshmi-puja-001": [
+  "parts 11, moving 9 of 9",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "hartalika-teej-001": [
+  "parts 14, moving 11 of 11",
+  "frame 17 ms, slowest tenth 33 ms"
+ ]
+}

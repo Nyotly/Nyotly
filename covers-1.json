@@ -1,0 +1,153 @@
+{
+ "cultural-fest-001": {
+  "art": {},
+  "speed": {
+   "open": 3065,
+   "lcp": 2080,
+   "block": 380,
+   "kb": 242,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "rozhaone/v17/AlZy_zVFtYP12Zncg2kRcn35.woff2 18",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "hind/v18/5aU19_a8oxmIfLZcERySjQ.woff2 16"
+   ]
+  }
+ },
+ "midnight-lanterns-birthday-001": {
+  "art": {
+   "360": [
+    [
+     "You are invited to celebra",
+     0.07,
+     0.007
+    ]
+   ]
+  },
+  "speed": {
+   "open": 2865,
+   "lcp": 2004,
+   "block": 112,
+   "kb": 295,
+   "top": [
+    "bodonimoda/v28/aFTS7PxzY382XsXX63LUYJSPeKrcWw.woff2 53",
+    "bodonimoda/v28/aFTQ7PxzY382XsXX63LUYJSKSKg.woff2 45",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "jost/v20/92zatBhPNqw73oTd4g.woff2 26"
+   ]
+  }
+ },
+ "international-womens-day-001": {
+  "art": {
+   "360": [
+    [
+     "8 March, International Wom",
+     0.12,
+     0.056
+    ]
+   ]
+  },
+  "speed": {
+   "open": 3288,
+   "lcp": 2112,
+   "block": 753,
+   "kb": 268,
+   "top": [
+    "syne/v24/8vIH7w4qzmVxm2BL9A.woff2 34",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "patang-birthday-001": {
+  "art": {},
+  "speed": {
+   "open": 2276,
+   "lcp": 2016,
+   "block": 53,
+   "kb": 344,
+   "top": [
+    "baloo2/v23/wXKrE3kTposypRyd51ncANwr.woff2 112",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "royal-mirror-garden-wedding-001": {
+  "art": {
+   "360": [
+    [
+     "Together with their famili",
+     0.04,
+     0.036
+    ]
+   ],
+   "390": [
+    [
+     "Together with their famili",
+     0.25,
+     0.103
+    ]
+   ],
+   "430": [
+    [
+     "Together with their famili",
+     0.23,
+     0.095
+    ]
+   ]
+  },
+  "speed": {
+   "open": 1928,
+   "lcp": 4180,
+   "block": 202,
+   "kb": 897,
+   "top": [
+    "royal-mirror-garden/hero/rmg-015-mandap-v1-800.webp 147",
+    "royal-mirror-garden/hero/rmg-014-arches-cypress-v1-800.webp 118",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "royal-mirror-garden/hero/rmg-013-palace-wall-v1-800.webp 84"
+   ]
+  }
+ },
+ "nikah-001": {
+  "art": {},
+  "speed": {
+   "open": 3529,
+   "lcp": 3024,
+   "block": 522,
+   "kb": 347,
+   "top": [
+    "amiri/v30/J7aRnpd8CGxBHpUrtLMA7w.woff2 106",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "amiri/v30/J7aRnpd8CGxBHpUutLM.woff2 19",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "hartalika-teej-001": {
+  "art": {
+   "360": [
+    [
+     "Lucknow, Uttar Pradesh",
+     0.03,
+     0.008
+    ]
+   ]
+  },
+  "speed": {
+   "open": 3800,
+   "lcp": 2052,
+   "block": 1072,
+   "kb": 376,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26",
+    "laila/v20/LYjBdG_8nE8jDLyFpDNHjV8.woff2 18"
+   ]
+  }
+ }
+}

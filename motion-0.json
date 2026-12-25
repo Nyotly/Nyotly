@@ -1,0 +1,63 @@
+{
+ "18th-birthday-001": [
+  "parts 7, moving 6 of 6",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "60th-birthday-001": [
+  "parts 5, moving 5 of 5",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "awards-night-001": [
+  "parts 10, moving 8 of 8",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "buddha-purnima-001": [
+  "parts 12, moving 10 of 10",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "chhath-puja-001": [
+  "parts 9, moving 6 of 6",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "cultural-fest-001": [
+  "parts 6, moving 6 of 6",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "eid-al-fitr-001": [
+  "parts 0, moving 0 of 0",
+  "frame 17 ms, slowest tenth 17 ms",
+  "360: no moving parts",
+  "1440: no moving parts",
+  "768: no moving parts"
+ ],
+ "film-screening-001": [
+  "parts 7, moving 5 of 5",
+  "frame 17 ms, slowest tenth 33 ms",
+  "1440: no moving parts"
+ ],
+ "fruit-vegetable-day-001": [
+  "parts 5, moving 5 of 5",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "international-womens-day-001": [
+  "parts 13, moving 13 of 13",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "khidki-housewarming-001": [
+  "parts 0, moving 0 of 0",
+  "frame 17 ms, slowest tenth 17 ms",
+  "360: no moving parts",
+  "1440: no moving parts",
+  "768: no moving parts"
+ ],
+ "sundarkand-path-001": [
+  "parts 15, moving 13 of 13",
+  "frame 17 ms, slowest tenth 17 ms"
+ ]
+}
