@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Rozha One', 'Anek Devanagari:wght@400;600;700'],
   palette: { silk: '#C2186B', peacock: '#0C7A78', zari: '#F4C443', dusk: '#5B2A7A', blush: '#FFF3F4' },
   look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'big', info: 'list', side: 'right' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 460, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 220, dir: -1 }, kickerHi: 'गुढीपाडव्याच्या हार्दिक शुभेच्छा', kickerLang: 'mr', kicker: 'It is almost sunrise', sayKick: 'Happy Gudi Padwa from', prompt: 'Pull up to raise the gudi', label: 'Invitation: Gudi Padwa at home',
     steps: [[100, 'rang'], [700, 'mini']], nameAt: 1400, leaveAt: 5000, bits: { n: 20, cls: 'gpPak' } },
   music: { mood: 'festive' },

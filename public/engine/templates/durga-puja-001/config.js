@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Tiro Bangla', 'Hind Siliguri:wght@400;500;600;700'],
   palette: { cloud: '#F6FBFE', sharat: '#1F6FA8', alta: '#B8102B', kash: '#E9E4E6', shiuli: '#F0701E' },
   look: { foot: 'scene', cover: 'split', cards: 'plain', count: 'round', info: 'grid', head: 'badge', side: 'right' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'each', kickerHi: 'শুভ শারদীয়া', kickerLang: 'bn', kicker: 'Ma is on her way', sayKick: 'Durga Puja with', prompt: 'Beat the dhak, light the dhunuchi', label: 'Invitation: Durga Puja',
     eachWait: 700, steps: [[100, 'smoke'], [900, 'part'], [1300, 'ma']], nameAt: 2600, leaveAt: 6600, bits: { n: 18, cls: 'dps' } },
   music: { mood: 'festive' },

@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Marcellus', 'Nunito Sans:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { dusk: '#4A3C82', lake: '#2F3268', peach: '#F2A28A', marble: '#F6F3FA', gold: '#C99A4A' },
   look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'tiles', info: 'notes', side: 'right' },
+  live: true, acts: { leave: [200, 540, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'each', kickerHi: 'पधारो म्हारे देस', kicker: 'Five windows, five functions', sayKick: 'The wedding of', prompt: 'Open all five windows', label: 'Invitation: wedding functions', eachWait: 1000,
     steps: [[50, 'lamps'], [500, 'boat']], nameAt: 1300, leaveAt: 5000, bits: { n: 18, cls: 'wfPetals' } },
   music: { mood: 'elegant' },
