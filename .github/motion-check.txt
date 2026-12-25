@@ -1,7 +1,5 @@
-pushpanjali-puja-001
 kangan-baby-001
-nikah-001
-reception-001
+holi-001
+pushpanjali-puja-001
 # journeys only
-pushpanjali-puja-001@old
-kangan-baby-001@old
+holi-001@old
