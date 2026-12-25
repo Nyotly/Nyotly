@@ -5,6 +5,7 @@ import { PORTRAIT_WEBP_B64 } from './admin-portrait';
 import { adminSummary } from './admin-summary';
 import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
+import { wantsFormer } from '../public/engine/templates/setup.js';
 import { OPENINGS } from '../public/engine/openings/list.js';
 import { insideHTML } from './inside';
 import { LANDINGS, landingHTML, landingLD, pricingMd } from './landing';
@@ -281,10 +282,10 @@ async function adminPortrait(env: Env, req: Request): Promise<Response> {
   return new Response(bytes, { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' } });
 }
 
-interface Invitation { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string; payment_status: string }
+interface Invitation { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string; payment_status: string; created_at?: string }
 /** Renamed invitation links keep working (old slug → new slug). */
 const SLUG_REDIRECTS: Record<string, string> = { 'aarav-weds-meera': 'amit-weds-janaki' };
-const INV_COLS = 'id,template_id,slug,is_demo,published_version,status,payment_status';
+const INV_COLS = 'id,template_id,slug,is_demo,published_version,status,payment_status,created_at';
 const isLive = (inv: Invitation) => inv.payment_status !== 'unpaid';   // unpaid drafts are private to their owner
 async function loadInvitationBySlug(env: Env, slug: string): Promise<Invitation | null> {
   const r = await rows<Invitation>(env, `invitations?slug=eq.${slug}&status=eq.active&select=${INV_COLS}&limit=1`);
@@ -548,14 +549,14 @@ async function guestPage(env: Env, req: Request, slug: string, ctx?: ExecutionCo
   const names = [cover.partnerA, cover.partnerB].filter(x => typeof x === 'string' && x.trim()).join(' & ');
   const tcfg = getTemplate(inv.template_id) as any;
   const title = `${names} · ${tcfg?.titleSuffix || 'Wedding invitation'}`;
-  const payload = JSON.stringify({ templateId: inv.template_id, isDemo: inv.is_demo, content, slug: inv.slug, settings: publicSettings(settings), guest }).replace(/</g, '\\u003c');
+  const payload = JSON.stringify({ templateId: inv.template_id, made: inv.created_at ?? null, isDemo: inv.is_demo, content, slug: inv.slug, settings: publicSettings(settings), guest }).replace(/</g, '\\u003c');
   return new HTMLRewriter()
     .on('title', { element(e) { e.setInnerContent(title); } })
     .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', title); } })
     .on('meta[property="og:image"]', { element(e) { const c = tcfg?.catalogue?.cover; if (typeof c === 'string' && /^\/img\/designs\/[a-z0-9-]+$/.test(c)) e.setAttribute('content', `${new URL(req.url).origin}${c}-og.jpg`); } })
     .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', `You're invited to celebrate with ${names}. Tap to open your invitation.`); } })
     .on('main#app', { element(e) { e.before(`<script type="application/json" id="inv-data">${payload}</script>`, { html: true }); } })
-    .on('head', { element(e) { const h = openingPreloads(inv!.template_id); if (h) e.append(h, { html: true }); } })
+    .on('head', { element(e) { const h = wantsFormer(tcfg, { made: inv!.created_at, look: (content!.page as Json | undefined)?.look, isDemo: inv!.is_demo }) ? `<link rel="modulepreload" href="/engine/templates/${tcfg.id}/was/config.js"><link rel="preload" as="style" href="/engine/templates/${tcfg.id}/was/theme.css">` : openingPreloads(inv!.template_id); if (h) e.append(h, { html: true }); } })
     .transform(page);
 }
 
@@ -566,7 +567,7 @@ async function apiPublic(env: Env, req: Request, slug: string, action: string | 
   if (!inv || !content) return err(404, 'Invitation not found');
   if (!isLive(inv)) return err(403, 'This invitation has not been published yet.', { code: 'not_published' });
 
-  if (!action && req.method === 'GET') return json({ templateId: inv.template_id, isDemo: inv.is_demo, content });
+  if (!action && req.method === 'GET') return json({ templateId: inv.template_id, made: inv.created_at ?? null, isDemo: inv.is_demo, content });
   const withSettings = async () => ({ ...inv, settings: studioSettings(await loadSettings(env, inv.id), content) });
   if (action === 'rsvp' && req.method === 'POST') {
     const res = await submitRsvp(env, H_, req, await withSettings(), content, ctx);
@@ -674,7 +675,7 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
     const media = await rows(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&select=id,width,height,bytes,created_at&order=created_at.desc&limit=${MAX_MEDIA_PER_INVITATION}`);
     const dr = (await rows<any>(env, `invitations?id=eq.${inv.id}&select=draft,draft_rev,draft_saved_at&limit=1`))[0] || {};
     const q = await quote(env as any, inv, config), price = q.price || null, bought = config.studio && inv.payment_status !== 'unpaid' ? await paidPlan(env as any, inv.id) : null, special = price ? offerPrice(inv.template_id, price) : null;
-    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price, ...(config.studio ? { flatPrice: q.plan ? null : price, paidPlan: bought } : {}), memberOffer: special ? { price: special, percent: MJ.percent } : null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
+    return json({ slug: inv.slug, templateId: inv.template_id, made: inv.created_at ?? null, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price, ...(config.studio ? { flatPrice: q.plan ? null : price, paidPlan: bought } : {}), memberOffer: special ? { price: special, percent: MJ.percent } : null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
       draft: dr.draft ?? null, draftRev: dr.draft_rev ?? 0, draftSavedAt: dr.draft_saved_at ?? null });
   }
 

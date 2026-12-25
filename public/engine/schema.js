@@ -102,6 +102,8 @@ function checkField(f, raw, path, out) {
     }
     case 'keys':   // section keys, in the order the owner chose
       return Array.isArray(raw) ? [...new Set(raw.filter(k => typeof k === 'string' && /^[a-z]{2,20}$/.test(k)))].slice(0, f.max || 40) : [];
+    case 'look':   // a rebuilt design: the look the owner picked; empty = the one the invitation was made with
+      return raw === 'new' || raw === 'was' ? raw : '';
     case 'studio':   // a from-scratch design (NYOTLY Studio): rebuilt from known keys and values only
       return cleanDoc(raw, out);
     default:
