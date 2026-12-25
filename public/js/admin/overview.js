@@ -1,6 +1,6 @@
 // Nyota HQ · Overview — only real numbers. Where data isn't collected yet, an honest empty state says when it arrives.
 import { missionSection } from './mission.js';
-import { $, svg, rpc, rest, num, when, countUp } from './core.js';
+import { $, svg, rpc, rest, num, when, countUp, session } from './core.js';
 
 const I = {
   eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -58,6 +58,18 @@ function liveSection(l, go) {
   return sec;
 }
 
+/* the owner's photo — served only to signed-in admins (/api/admin/portrait); kept for this tab once loaded */
+let photo = null;
+async function portrait() {
+  const ring = $('div', { class: 'ov-avatar', 'aria-hidden': 'true' }, $('span', { class: 'cc-holo-r1' }), $('span', { class: 'cc-holo-r2' }));
+  try {
+    if (!photo) { const r = await fetch('/api/admin/portrait', { headers: { Authorization: `Bearer ${session.access_token}` } }); if (r.ok) photo = URL.createObjectURL(await r.blob()); }
+  } catch {}
+  if (!photo) return null;
+  ring.prepend($('img', { src: photo, alt: '', width: '96', height: '96' }));
+  return ring;
+}
+
 export async function renderOverview(panel, go) {
   panel.replaceChildren($('div', { class: 'cc-skel-grid' }, Array.from({ length: 6 }, () => $('div', { class: 'cc-skel' }))));
   let o, drafts = [], live = null;
@@ -65,6 +77,7 @@ export async function renderOverview(panel, go) {
     [o, drafts, live] = await Promise.all([rpc('admin_overview'), rest('invitations?select=slug,template_id,created_at&is_demo=eq.false&payment_status=eq.unpaid&order=created_at.desc&limit=5').catch(() => []), rpc('admin_live').catch(() => null)]);
   } catch (e) { panel.replaceChildren($('p', { class: 'cc-error', text: 'Could not load the overview: ' + e.message })); return; }
   const mission = await missionSection(go);
+  const avatar = await portrait();
   const hour = new Date().getHours();
   const hello = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 
@@ -73,9 +86,9 @@ export async function renderOverview(panel, go) {
   if (o.tradition_reviews) needs.push($('button', { class: 'cc-todo', onclick: () => go('occasions', 'review') }, $('b', { text: num(o.tradition_reviews) }), ` tradition link${o.tradition_reviews === 1 ? '' : 's'} to review`, svg('<path d="M9 6l6 6-6 6"/>', 'cc-ico-s')));
 
   panel.replaceChildren(
-    $('header', { class: 'cc-hero' },
+    $('header', { class: avatar ? 'cc-hero ov-hero' : 'cc-hero' }, avatar,
       $('p', { class: 'cc-eyebrow', text: new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }) }),
-      $('h2', { class: 'cc-h1' }, `${hello}.`),
+      $('h2', { class: 'cc-h1' }, `${hello}, AJ 🫶`),
       $('p', { class: 'cc-lede', text: 'Here is NYOTLY today. Every number below is real; sections that are not collecting data yet say so. Times are India time.' })),
 
     mission,
