@@ -1,0 +1,11 @@
+{
+ "media-launch-001": [
+  "opening 15.0 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 50 ms"
+ ],
+ "conference-001": [
+  "the act did not open the invitation",
+  "opening 20.0 s",
+  "scrolling on a slow phone: frame 33 ms, slowest tenth 83 ms"
+ ]
+}
