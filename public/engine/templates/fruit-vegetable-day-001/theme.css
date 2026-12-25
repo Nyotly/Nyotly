@@ -40,5 +40,5 @@ body[data-theme="fruit-vegetable-day-001"] .env.sc{--sc-bg:#BFE8C6;--sc-ink:#233
 
 @media (max-width:379px){[data-theme="fruit-vegetable-day-001"] .inv{--rim-t:.115;--rim-b:.35}[data-theme="fruit-vegetable-day-001"] .inv .cover-names{font-size:2.1rem}}
 /* round 2: the living cover (scripts/art/round2) */
-[data-theme="fruit-vegetable-day-001"] .inv{--rim-t:.1;--rim-b:.35}
+[data-theme="fruit-vegetable-day-001"] .inv{--rim-t:.1;--rim-b:.35}@media (max-width:899px){body[data-theme="fruit-vegetable-day-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:10fr 55fr 35fr;justify-content:stretch;align-content:stretch}body[data-theme="fruit-vegetable-day-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
 /* end round 2 */

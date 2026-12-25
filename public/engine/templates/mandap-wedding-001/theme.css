@@ -36,5 +36,5 @@ body[data-theme="mandap-wedding-001"] .sc-hi{font-family:var(--display);font-siz
 [data-theme="mandap-wedding-001"] .invite-names .amp{color:#8A560C}
 [data-theme="mandap-wedding-001"] .cp-amp{color:var(--title,var(--main))}
 /* round 2: the living cover (scripts/art/round2) */
-[data-theme="mandap-wedding-001"] .inv{--sky:.46}@media (max-width:899px){body[data-theme="mandap-wedding-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+[data-theme="mandap-wedding-001"] .inv{--sky:.5}@media (max-width:899px){body[data-theme="mandap-wedding-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
 /* end round 2 */

@@ -36,5 +36,5 @@ body[data-theme="wedding-cocktail-001"] .env.sc{--sc-bg:#021A14;--sc-accent:#F3D
 [data-theme="wedding-cocktail-001"] .inv{--foot:url(/engine/templates/wedding-cocktail-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/wedding-cocktail-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="wedding-cocktail-001"] .inv{--rim-t:.15;--rim-b:.15}
 /* round 2: the living cover (scripts/art/round2) */
-[data-theme="wedding-cocktail-001"] .inv{--rim-t:.16;--rim-b:.24}
+[data-theme="wedding-cocktail-001"] .inv{--rim-t:.16;--rim-b:.24}@media (max-width:899px){body[data-theme="wedding-cocktail-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:16fr 60fr 24fr;justify-content:stretch;align-content:stretch}body[data-theme="wedding-cocktail-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
 /* end round 2 */

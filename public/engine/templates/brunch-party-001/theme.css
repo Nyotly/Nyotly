@@ -35,5 +35,5 @@ body[data-theme="brunch-party-001"] .sc-name{line-height:.98}
 [data-theme="brunch-party-001"] .inv{--foot:url(/engine/templates/brunch-party-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/brunch-party-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="brunch-party-001"] .inv{--rim-t:.16;--rim-b:.24}
 /* round 2: the living cover (scripts/art/round2) */
-[data-theme="brunch-party-001"] .inv{--rim-t:.18;--rim-b:.25}
+[data-theme="brunch-party-001"] .inv{--rim-t:.18;--rim-b:.25}@media (max-width:899px){body[data-theme="brunch-party-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:18fr 57fr 25fr;justify-content:stretch;align-content:stretch}body[data-theme="brunch-party-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
 /* end round 2 */

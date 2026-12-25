@@ -31,5 +31,5 @@ body[data-theme="international-womens-day-001"] .env.sc{--sc-bg:#D8C5F3;--sc-ink
 
 @media (max-width:379px){[data-theme="international-womens-day-001"] .inv{--rim-t:.185}[data-theme="international-womens-day-001"] .inv .cover-names{font-size:1.9rem}}
 /* round 2: the living cover (scripts/art/round2) */
-[data-theme="international-womens-day-001"] .inv{--rim-t:.195;--rim-b:.3}
+[data-theme="international-womens-day-001"] .inv{--rim-t:.195;--rim-b:.3}@media (max-width:899px){body[data-theme="international-womens-day-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:19.5fr 50.5fr 30fr;justify-content:stretch;align-content:stretch}body[data-theme="international-womens-day-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
 /* end round 2 */

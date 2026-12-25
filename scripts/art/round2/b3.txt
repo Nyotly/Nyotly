@@ -12,7 +12,7 @@
 22 ~glow d=2.7 a=.25
 23 ~glow d=3.3 a=.25
 24
-# mandap-wedding | leave 200,600,2.8 | rsvp 200,610,400,1 | sky .46
+# mandap-wedding | leave 200,600,2.8 | rsvp 200,610,400,1 | sky .5
 @ c
 0
 1 ~twinkle d=6
@@ -21,7 +21,7 @@
 49 ~glow d=4.2 a=.2
 50-106
 107 ~shimmer d=6
-# manor-christmas | leave 200,450,2.6 | rsvp 200,560,400,1 | sky .46
+# manor-christmas | leave 200,450,2.6 | rsvp 200,560,400,1 | sky .54
 @ c
 0,1
 @ c 12 -14
@@ -60,7 +60,7 @@
 63-69
 70 ~glow d=6 a=.18
 71 ~glow d=4 a=.12
-# midnight-lanterns-birthday | leave 200,640,2.4 | rsvp 200,600,400,1 | sky .46
+# midnight-lanterns-birthday | leave 200,640,2.4 | rsvp 200,600,400,1 | sky .5
 @ c
 0
 1
@@ -70,14 +70,17 @@
 108 ~float d=8 a=12 in=rise
 109 ~float d=10 a=10 in=rise
 110 ~float d=9.4 a=10 in=rise
+@ c -66 46
 111 ~float d=11 a=9 in=rise
+@ c 88 44
 112 ~float d=10.4 a=9 in=rise
+@ c
 113 ~float d=8.6 a=11 in=rise
 114 ~float d=12 a=8 in=rise
 115 ~float d=11.6 a=8 in=rise
 116 ~float d=9.8 a=10 in=rise
 117-160
-# mundan | leave 200,330,2.2 | rsvp 200,470,400,1 | sky .38
+# mundan | leave 200,330,2.2 | rsvp 200,470,400,1 | sky .44
 @ c
 0
 @ s 80 296 .6

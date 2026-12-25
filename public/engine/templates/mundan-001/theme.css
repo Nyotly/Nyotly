@@ -32,5 +32,5 @@ body[data-theme="mundan-001"] .env.sc{--sc-bg:#0B3F54;--sc-ink:#12323F;--sc-acce
 [data-theme="mundan-001"] .inv{--sky:.4}
 @media (max-width:899px){body[data-theme="mundan-001"] .inv .cover-inner{padding-bottom:14px}}
 /* round 2: the living cover (scripts/art/round2) */
-[data-theme="mundan-001"] .inv{--sky:.38}@media (max-width:899px){body[data-theme="mundan-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+[data-theme="mundan-001"] .inv{--sky:.44}@media (max-width:899px){body[data-theme="mundan-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
 /* end round 2 */

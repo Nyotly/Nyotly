@@ -29,7 +29,7 @@ body[data-theme="jain-wedding-001"] .env.sc{--sc-bg:#4E0F09;--sc-ink:#FFF3E8;--s
 [data-theme="jain-wedding-001"] .inv{--foot:url(/engine/templates/jain-wedding-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/jain-wedding-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="jain-wedding-001"] .inv{--sky:.33}
 @media (max-width:899px){body[data-theme="jain-wedding-001"] .inv .cover-inner{padding-bottom:14px}}
+[data-theme="jain-wedding-001"] .inv{--seam:0%}
 /* round 2: the living cover (scripts/art/round2) */
 [data-theme="jain-wedding-001"] .inv{--sky:.32}@media (max-width:899px){body[data-theme="jain-wedding-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
 /* end round 2 */
-[data-theme="jain-wedding-001"] .inv{--seam:0%}

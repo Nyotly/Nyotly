@@ -22,5 +22,5 @@ body[data-theme="manor-christmas-001"] .sc-hi{font-family:var(--display);font-si
 .sc.s-fin .pl{transform:translateX(-104%);transition:transform 1.3s cubic-bezier(.6,0,.2,1)}.sc.s-fin .pr{transform:translateX(104%);transition:transform 1.3s cubic-bezier(.6,0,.2,1)}
 /* end opening */
 /* round 2: the living cover (scripts/art/round2) */
-[data-theme="manor-christmas-001"] .inv{--sky:.46}@media (max-width:899px){body[data-theme="manor-christmas-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+[data-theme="manor-christmas-001"] .inv{--sky:.54}@media (max-width:899px){body[data-theme="manor-christmas-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
 /* end round 2 */

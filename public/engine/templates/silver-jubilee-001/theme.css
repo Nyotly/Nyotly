@@ -34,5 +34,5 @@ body[data-theme="silver-jubilee-001"] .sc-hi{font-family:"Noto Serif Oriya",seri
 [data-theme="silver-jubilee-001"] .inv{--foot:url(/engine/templates/silver-jubilee-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/silver-jubilee-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="silver-jubilee-001"] .inv{--rim-t:.14;--rim-b:.14}
 /* round 2: the living cover (scripts/art/round2) */
-[data-theme="silver-jubilee-001"] .inv{--rim-t:.14;--rim-b:.24}
+[data-theme="silver-jubilee-001"] .inv{--rim-t:.14;--rim-b:.24}@media (max-width:899px){body[data-theme="silver-jubilee-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:14fr 62fr 24fr;justify-content:stretch;align-content:stretch}body[data-theme="silver-jubilee-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
 /* end round 2 */
