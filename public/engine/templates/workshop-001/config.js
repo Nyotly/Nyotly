@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Bricolage Grotesque:wght@500;700;800', 'Atkinson Hyperlegible:wght@400;700'],
   palette: { board: '#FFFFFF', green: '#0C7A4C', mint: '#C7EBD5', note: '#FBE58A', graphite: '#2A3134' },
   look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes', head: 'left' },
+  live: true, acts: { leave: [200, 410, 2.4], rsvp: { cam: [200, 420, 390], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 235, dir: 1 }, kicker: 'A hands-on workshop', sayKick: 'Save your seat for', prompt: 'Pull the marker right', label: 'Invitation: training workshop',
     steps: [[100, 'drawn'], [350, 'notes']], nameAt: 1300 },
   music: { mood: 'cheerful' },

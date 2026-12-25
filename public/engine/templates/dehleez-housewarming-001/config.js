@@ -35,6 +35,7 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/dehleez-housewarming-001/assets/cover.svg' }] },
+  live: true, acts: { leave: [200, 560, 2.6], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/dehleez-housewarming-001/assets/scene.svg',
     kicker: 'The door is open', kickerHi: 'शुभ गृह प्रवेश', sayKick: 'Come home with us',

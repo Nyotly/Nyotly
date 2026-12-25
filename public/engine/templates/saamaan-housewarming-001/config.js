@@ -35,6 +35,7 @@ export const config = {
 
   look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'strip', info: 'notes', head: 'left' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/saamaan-housewarming-001/assets/cover.svg' }] },
+  live: true, acts: { leave: [200, 600, 2.4], rsvp: { cam: [200, 600, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/saamaan-housewarming-001/assets/scene.svg',
     kicker: 'We’ve moved in', kickerHi: 'शुभ गृह प्रवेश', sayKick: 'You are invited to',

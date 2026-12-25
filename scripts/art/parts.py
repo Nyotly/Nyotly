@@ -15,7 +15,17 @@ def parts(root):
             p = path + [i]; plain = k.tag == q('g') and not any(k.get(a) for a in ('transform', 'filter', 'clip-path', 'mask', 'class', 'opacity')) and 1 < len(k) < 40 and depth < 3
             if plain: walk(k, p, depth + 1)
             else: out.append((p, k))
-    walk(root, [], 0); return out
+    walk(root, [], 0)
+    if len(out) < 3:   # the whole picture sits in one moved group: number what is inside it, each piece keeping the move
+        import copy
+        full = []
+        for p, k in out:
+            kids = [c for c in k if isinstance(c.tag, str)]
+            if k.tag == q('g') and set(k.keys()) == {'transform'} and 1 < len(kids) < 80:
+                for i, c in enumerate(kids): g = E.Element(q('g'), nsmap=k.nsmap); g.set('transform', k.get('transform')); g.append(copy.deepcopy(c)); full.append((p + [i], g))
+            else: full.append((p, k))
+        out = full
+    return out
 def boxes(jobs, vb, H=None):
     V = [float(x) for x in vb.split()]; H = H or 820; r = subprocess.run(['node', '-e', JS, str(H)], input=json.dumps(jobs), capture_output=True, text=True, env=ENV)
     if r.returncode: raise SystemExit(r.stderr[:600])
