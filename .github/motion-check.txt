@@ -1,12 +1,26 @@
-# designs whose motion is photographed
-bachelorette-party-001
+# designs photographed with every extra detail filled in
+heirloom-wedding-001
+ivory-floral-wedding-001
+royal-burgundy-wedding-001
+patrika-wedding-001
+christian-wedding-001
+bachelor-party-001
+golden-jubilee-001
 30th-birthday-001
-childrens-day-001
-chhath-puja-001
-midnight-lanterns-birthday-001
-deepdaan-puja-001
-fruit-vegetable-day-001
-hartalika-teej-001
-manor-christmas-001
 patang-birthday-001
-lohri-001
+barkat-housewarming-001
+dehleez-housewarming-001
+chhath-puja-001
+pothi-path-puja-001
+holi-001
+kantha-baby-001
+childrens-day-001
+conference-001
+pool-party-001
+dj-night-001
+graduation-party-001
+blood-donation-camp-001
+memorial-gathering-001
+mothers-day-001
+manor-christmas-001
+sparkle-nye-001
