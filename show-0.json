@@ -1,0 +1,15 @@
+{
+ "kangan-baby-001": [
+  "opening 5.6 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ],
+ "holi-001": [
+  "opening 7.6 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 33 ms",
+  "stopped: locator.scrollIntoViewIfNeeded: Timeout 29977.394ms exceeded."
+ ],
+ "pushpanjali-puja-001": [
+  "opening 6.6 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ]
+}
