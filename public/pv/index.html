@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mandap, second edition</title>
+<meta name="claude:search" content="A private working preview of a digital wedding invitation. A curtain of marigold garlands hangs over the screen; the reader parts it with a finger and finds a lit wedding mandap with the couple's names, then scrolls through the celebrations.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&amp;family=Jost:wght@400;500;600&amp;family=Tiro+Devanagari+Hindi&amp;display=swap"><link rel="stylesheet" href="engine/engine.css"><link rel="stylesheet" href="engine/templates/mandap-wedding-001/theme.css">
+<style>.pv{position:fixed;z-index:90;right:12px;bottom:14px;min-height:44px;padding:0 16px;border:0;border-radius:40px;background:rgba(30,6,12,.82);color:#FBE9CF;font:500 14px/1 Jost,sans-serif}body{margin:0;background:#05060F}</style></head>
+<body data-theme="mandap-wedding-001"><div id="app"></div><button class="pv" id="again" type="button">Play the opening again</button>
+<script type="module">
+import { config } from './engine/templates/mandap-wedding-001/config.js'; import { renderInvitation, longDate } from './engine/render.js'; import { rsvpSection } from './engine/rsvp.js'; import { eventInstant } from './engine/schema.js'; import { opening } from './engine/templates/mandap-wedding-001/own.js';
+const content = config.demo, c = content.cover, when = eventInstant(c.date, c.time, config.timezoneOffset), view = renderInvitation({ config, content, isDemo: true, shareUrl: 'https://nyotly.com/', rsvp: rsvpSection({ slug: null, mode: 'preview', guest: null, settings: null }) });
+document.getElementById('app').replaceChildren(view.el);
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .05 }); document.documentElement.classList.add('js-reveal'); view.el.querySelectorAll('.sec').forEach(s => io.observe(s));
+const music = { enabled: false, wanted: false, start() {}, setWanted() {} }, play = () => { scrollTo(0, 0); document.querySelector('.env')?.remove(); return opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '', content, motion: () => null }); };
+document.getElementById('again').addEventListener('click', play); play();
+</script></body></html>
