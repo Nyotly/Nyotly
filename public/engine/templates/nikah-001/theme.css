@@ -55,3 +55,6 @@
 .nk-bis{transition:opacity .35s,transform .6s}.is-leaving .nk-bis{opacity:0;transform:translateY(-30px)}
 .nk.is-leaving .ow-stage{-webkit-mask:repeating-radial-gradient(circle at 50% 47%,transparent 0 var(--nk-k),#000 var(--nk-k) 72px);mask:repeating-radial-gradient(circle at 50% 47%,transparent 0 var(--nk-k),#000 var(--nk-k) 72px);animation:nkOut 1.45s cubic-bezier(.5,0,.5,1) forwards}@keyframes nkOut{from{--nk-k:0px}to{--nk-k:72px}}
 @media (prefers-reduced-motion:reduce){.nk *,.nk-on *{animation:none!important;transition:none!important}}
+/* the count's title stands on a plaque of its own, above the star */
+[data-theme="nikah-001"] .inv .nk-cap{position:relative;z-index:3;width:fit-content;max-width:calc(100% - 44px);margin:0 auto 34px!important;padding:16px 24px!important;background:#0F4536;color:#fff;text-align:center;box-shadow:0 0 0 5px #FBF8F5,0 0 0 6px #B08A3E}[data-theme="nikah-001"] .inv .nk-cap,[data-theme="nikah-001"] .inv .nk-cap .sec-title{color:#fff;font-size:clamp(1.5rem,7vw,2.3rem)}[data-theme="nikah-001"] .inv .nk-cap .sec-title{margin:0}
+.is-leaving .nk-say{opacity:0!important;transition:opacity .25s!important}.nk.is-leaving .ow-stage{animation-delay:.12s}
