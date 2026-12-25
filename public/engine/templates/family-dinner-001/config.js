@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Caprasimo', 'Anek Kannada:wght@400;500;600;700'],
   palette: { oxide: '#8A2519', brass: '#F3C65B', leaf: '#2F7D34', rice: '#FFFBEF', ink: '#34130D' },
   look: { foot: 'wide', cover: 'full', cards: 'panel', count: 'round', info: 'list' }, coverWide: 'wide.svg',
+  live: true, acts: { leave: [200, 400, 2.4], rsvp: { cam: [200, 400, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'Come and eat', sayKick: 'Your plate is ready', prompt: 'Tap the five katoris', label: 'Invitation: a family dinner', eachWait: 650,
     steps: [[60, 'serve'], [900, 'near']], nameAt: 1700, leaveAt: 5200 },
   music: { mood: 'cheerful' },

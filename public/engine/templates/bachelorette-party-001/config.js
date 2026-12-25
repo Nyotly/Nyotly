@@ -10,6 +10,7 @@ export const config = design({
   fonts: ['Shrikhand', 'DM Sans:wght@400;600;700'],
   palette: { pink: '#FF8CBE', fuchsia: '#D01C6E', chrome: '#C8D2E6', wine: '#5B0A36', white: '#FFF6FA' },
   look: { foot: 'wide', cover: 'full', cards: 'ticket', count: 'strip', info: 'chips' }, coverWide: 'wide.svg',
+  live: 'wide', acts: { leave: [200, 300, 2.4], rsvp: { cam: [200, 330, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 150, dir: 1 }, kicker: 'Before the big day, one big night', sayKick: 'It is a party for', prompt: 'Pull the heart cord', label: 'Invitation: a bachelorette party',
     steps: [[60, 'on'], [650, 'specs']], nameAt: 1500, leaveAt: 4900, bits: { n: 18, cls: 'bpHearts' } },
   music: { mood: 'cheerful' },

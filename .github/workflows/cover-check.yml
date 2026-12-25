@@ -11,11 +11,11 @@ permissions:
   contents: read
 jobs:
   covers:
-    if: ${{ !contains(github.event.head_commit.message, '[motion]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[motion]') || contains(github.event.head_commit.message, '[covers]') }}
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        shard: [0, 1]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -26,7 +26,7 @@ jobs:
       - run: mkdir -p /tmp/tools && cd /tmp/tools && npm init -y >/dev/null && npm i --no-audit --no-fund playwright-core@1.56.1 && pip install --quiet pillow numpy
       - run: |
           (GZIP=1 PORT=8790 node scripts/art/serve.cjs &) ; sleep 1
-          SHARD=${{ matrix.shard }}/6 NODE_PATH=/tmp/tools/node_modules node scripts/check/covers.cjs $(grep -v '^#' .github/cover-check.txt)
+          SHARD=${{ matrix.shard }}/2 NODE_PATH=/tmp/tools/node_modules node scripts/check/covers.cjs $(grep -v '^#' .github/cover-check.txt)
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'covers-${{ matrix.shard }}', path: /tmp/shots, retention-days: 7 }

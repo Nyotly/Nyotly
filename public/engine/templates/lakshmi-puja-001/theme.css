@@ -31,3 +31,6 @@ body[data-theme="lakshmi-puja-001"] .env.sc{--sc-bg:#04191E;--sc-accent:#F9B4CB;
 [data-theme="lakshmi-puja-001"] .inv{--foot:url(/engine/templates/lakshmi-puja-001/assets/cover.svg);--foot-r:2.05}
 [data-theme="lakshmi-puja-001"] .inv{--sky:.35}
 @media (max-width:899px){body[data-theme="lakshmi-puja-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="lakshmi-puja-001"] .inv{--sky:.36}@media (max-width:899px){body[data-theme="lakshmi-puja-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

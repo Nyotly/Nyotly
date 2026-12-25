@@ -5,7 +5,7 @@
   --sk-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='22' viewBox='0 0 60 22'%3E%3Cpath d='M0 22V14q16-1 28-11q12-4 14 5q-6-3-8 2q2 5 26 4V22Z' fill='%230F6A8C'/%3E%3C/svg%3E")}
 [data-theme="sundarkand-path-001"] :is(.cover-heading,.eyebrow){color:#A8410A}
 [data-theme="sundarkand-path-001"] .cover-heading{font-size:.95rem;letter-spacing:.06em;text-transform:none;font-weight:700}
-@media (max-aspect-ratio:1/1),(max-width:899px){[data-theme="sundarkand-path-001"] .sec-cover .scroll-cue{color:#fff}[data-theme="sundarkand-path-001"] .scroll-cue span{padding:4px 14px;border-radius:99px;background:#073A56}[data-theme="sundarkand-path-001"] .cover-inner{min-height:100svh}}
+@media (max-aspect-ratio:1/1),(max-width:899px){[data-theme="sundarkand-path-001"] .sec-cover .scroll-cue{color:#fff}[data-theme="sundarkand-path-001"] .scroll-cue span{padding:4px 14px;border-radius:99px;background:#073A56}[data-theme="sundarkand-path-001"] .cover-inner{}}
 /* the voyage: stops on a saffron course */
 [data-theme="sundarkand-path-001"] .inv[data-lcards=path] .evs::after{background:radial-gradient(circle at 38% 34%,#FFF1B8,#F0B23A 45%,#9A5A10)}
 [data-theme="sundarkand-path-001"] .inv[data-lcards=path] .evs::before{border-left-style:dashed}
