@@ -14,9 +14,9 @@ export const config = {
   catalogue: {
     opening: 'petals', palette: 'jewel', style: "Traditional",
     cover: '/img/designs/pushpanjali',
-    summary: "Tap to offer flowers: marigold and rose petals shower over a brass kalash, which begins to glow — a devotional invitation in deep maroon and marigold.",
+    summary: "Guests thread a garland with a finger and it settles on a brass kalash. The same garland runs down the whole page, swings as they scroll, and every part hangs from it as a leaf.",
     formats: ['Invitation website'],
-    features: ["Flower-offering opening", "Brass kalash & marigold artwork", "Petal shower", "Countdown", "Puja programme", "Venue with Google Maps", "Good to know", "Guest RSVP", "Devotional music"],
+    features: ["A garland guests thread by hand", "One mala down the whole page", "Banana leaf and lotus petal layouts", "Brass kalash artwork", "Countdown", "Puja programme", "Venue with Google Maps", "Good to know", "Guest RSVP", "Devotional music"],
     price: 499
   },
 
@@ -25,15 +25,11 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
-  look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/pushpanjali-puja-001/assets/stage.svg' }] },
-  live: true, acts: { leave: [200, 540, 2.6], rsvp: { cam: [200, 540, 400], ar: 1 } },
-  opening: {
-    type: 'scene', act: 'tap', scene: '/engine/templates/pushpanjali-puja-001/assets/scene.svg',
-    kicker: '॥ श्री गणेशाय नमः ॥', kickerHi: 'An offering of flowers', kickerLang: 'en', sayKick: 'You are invited to',
-    prompt: 'Tap to offer flowers', label: 'Invitation: offer flowers to the kalash',
-    steps: [[1700, 'fin']], nameAt: 1800, leaveAt: 5400
-  },
+  live: true,
+  own: true, since: '2026-12-25T21:00:00Z',   // own.js: the opening and the page
+  opening: { type: 'own', kickerHi: '॥ श्री गणेशाय नमः ॥', sayKick: 'You are invited to', prompt: 'Draw the needle through the flowers', label: 'Invitation: thread a garland for the kalash' },
   music: { mood: 'devotional', volume: .32, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],

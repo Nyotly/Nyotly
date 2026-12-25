@@ -1,0 +1,25 @@
+@import url(/engine/kit.css);
+/* Pushpanjali (pushpanjali-puja-001): an armful of flowers. Maroon shrine, brass arch, curtains of marigold.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="pushpanjali-puja-001"]{--bg:#3E0812;--card:#560F1C;--ink:#FFEFD8;--soft:#F0CDB8;--main:#F6C45A;--main-d:#F0B43A;--on:#3E0812;--accent:#F08A14;--title:#FFD98A;--name:#FFE3A8;--line:rgba(246,196,90,.32);--r:12px;--name-size:clamp(2.7rem,12.5vw,4.3rem);--art-h:58svh;--art-pos:50% 70%;--dw:240px;--dh:36px;
+  --display:"Marcellus","Tiro Devanagari Hindi",serif;--body:"Mukta","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/pushpanjali-puja-001/assets/divider.svg)}
+[data-theme="pushpanjali-puja-001"] .cover-heading{letter-spacing:.06em}
+[data-theme="pushpanjali-puja-001"] .inv{background:radial-gradient(90% 420px at 50% 0,#7E1424,transparent) 0 100svh no-repeat,#3E0812}
+[data-theme="pushpanjali-puja-001"] .invite-card{background:linear-gradient(#FFF3DC,#FFE3B0);--ink:#3E0812;--soft:#6E3A34;--main:#8E1420;--name:#8E1420;color:#3E0812;border-radius:150px 150px 12px 12px;padding-top:84px;box-shadow:0 0 0 5px #C9962E,0 0 0 7px #FFE9A2,0 0 0 12px #8A5A12}
+[data-theme="pushpanjali-puja-001"] .inv[data-lcards=path] .evs::before{left:9px;width:14px;border:0;background:radial-gradient(circle,#F6B21A 0 3px,#F08A14 3.4px 6px,transparent 6.6px) 0 0/14px 14px}
+[data-theme="pushpanjali-puja-001"] .inv[data-lcards=path] .evs::after{background:radial-gradient(circle,#FFE27A 0 26%,#F58CA6 28% 62%,#C93A5E 64%);box-shadow:0 0 0 4px #3E0812}
+[data-theme="pushpanjali-puja-001"] .rsvp-seal{background:radial-gradient(circle at 40% 30%,#FFF1B8,#E8B84A 58%,#A8701A)}
+/* saved invitations that use the timeline layout */
+[data-theme="pushpanjali-puja-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="pushpanjali-puja-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="pushpanjali-puja-001"] .ev-time small{color:var(--soft)}[data-theme="pushpanjali-puja-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="pushpanjali-puja-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="pushpanjali-puja-001"] .ev-mark .rose{color:var(--accent)}
+[data-theme="pushpanjali-puja-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="pushpanjali-puja-001"] .env.sc{--sc-bg:#3A060E;--sc-ink:#FFE9C9;--sc-name:#FFD98A;--sc-accent:#FFD98A;--sc-hi:#FFD98A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:13%;--sc-size:11.6cqw}
+body[data-theme="pushpanjali-puja-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+body[data-theme="pushpanjali-puja-001"] .env.sc>.sc-plaque{flex-direction:column-reverse}
+.sc .fl{opacity:0;transform:translateY(-260px) rotate(120deg)}.sc.s-go .fl{opacity:1;transform:none;transition:transform 0.8s calc(0s + var(--n,0)*34ms) cubic-bezier(.4,.2,.4,1),opacity .35s calc(0s + var(--n,0)*34ms)}
+.sc .flame{opacity:0}.sc.s-fin .flame{opacity:1;transition:opacity 0.5s 0s ease}
+.sc.s-fin .flame{animation:scFl 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
+.sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
+/* end opening */
+[data-theme="pushpanjali-puja-001"] .inv{--foot:url(/engine/templates/pushpanjali-puja-001/assets/cover.svg);--foot-r:1.2}
