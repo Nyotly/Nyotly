@@ -34,3 +34,6 @@ body[data-theme="akhand-ramayan-path-001"] .env.sc{--sc-bg:#C9A763;--sc-ink:#1E1
 .env.sc .sc-pic svg g.jyot{transform-origin:50% 100%}.sc .jyot{animation:arJyot 1.9s ease-in-out infinite}@keyframes arJyot{40%{transform:scale(.95,1.05)}70%{transform:scale(1.04,.96)}}
 [data-theme="akhand-ramayan-path-001"] .inv{--foot:url(/engine/templates/akhand-ramayan-path-001/assets/cover.svg);--foot-r:2.05}
 [data-theme="akhand-ramayan-path-001"] .inv{--rim-t:.18;--rim-b:.11}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="akhand-ramayan-path-001"] .inv{--rim-t:.13;--rim-b:.31}
+/* end round 2 */

@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Laila:wght@600;700', 'Anek Devanagari:wght@400;500;600;700'],
   palette: { dawn: '#FFF0E2', plum: '#7A2457', sun: '#FF9A3C', violet: '#33165A', sindoor: '#E2471B' },
   look: { foot: 'wide', cover: 'full', cards: 'path', count: 'line', info: 'notes', side: 'right' }, coverWide: 'wide.svg',
+  live: true, acts: { leave: [200, 360, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 210, dir: 1 }, kickerHi: 'सूर्य को अर्घ्य', kicker: 'Evening and morning', sayKick: 'Give arghya with', prompt: 'Pull the sun down', label: 'Invitation: Chhath arghya',
     steps: [[0, 'night'], [1700, 'dawn']], nameAt: 3100, leaveAt: 6400, bits: { n: 14, cls: 'ar-spark' } },
   music: { mood: 'devotional' },

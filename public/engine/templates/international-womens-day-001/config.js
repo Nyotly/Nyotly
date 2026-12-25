@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Syne:wght@600;700;800', 'Work Sans:wght@400;500;600;700'],
   palette: { lilac: '#E6D9FA', violet: '#5A2A8F', aubergine: '#2B1050', mimosa: '#F5BE1B', leaf: '#5E8773' }, coverWide: 'wide.svg',
   look: { foot: 'wide', cover: 'frame', cards: 'panel', count: 'big', info: 'list', head: 'center' },
+  live: true, acts: { leave: [200, 400, 2.6], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 190, dir: 1 }, kicker: 'International Women’s Day', sayKick: 'You are invited by', prompt: 'Slide the paper apart', label: 'Invitation: International Women’s Day',
     steps: [[50, 'part'], [350, 'bloom']], nameAt: 1400, leaveAt: 5000, bits: { n: 18, cls: 'pollen' } },
   music: { mood: 'elegant' },

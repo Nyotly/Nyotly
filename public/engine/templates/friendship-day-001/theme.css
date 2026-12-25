@@ -41,3 +41,6 @@ body[data-theme="friendship-day-001"] .env.sc{--sc-bg:#1C3368;--sc-ink:#FFFFFF;-
 @keyframes fdPop{0%{opacity:0;transform:scale(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--r)*360deg)) translate(calc(22cqw + var(--q)*34cqw))}}
 [data-theme="friendship-day-001"] .inv{--foot:url(/engine/templates/friendship-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/friendship-day-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="friendship-day-001"] .inv{--rim-t:.26;--rim-b:.08}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="friendship-day-001"] .inv{--rim-t:.25;--rim-b:.16}
+/* end round 2 */

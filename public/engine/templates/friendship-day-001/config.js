@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Bagel Fat One', 'DM Sans:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { denim: '#33549B', pink: '#FF4F8B', yellow: '#FFE04A', turquoise: '#1FC7B6', violet: '#8A6BFF' },
   look: { foot: 'wide', cover: 'frame', cards: 'path', count: 'round', info: 'grid', head: 'left' }, coverWide: 'wide.svg',
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 460, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 900, kickerHi: 'यारों के नाम', kicker: 'One thread for each of us', sayKick: 'Same bench, same people', prompt: 'Touch the five spools', label: 'Invitation: Friendship Day meet',
     steps: [[40, 'charm'], [450, 'photos'], [900, 'doodle']], nameAt: 900, leaveAt: 4600, bits: { n: 20, cls: 'fd-bits' } },
   music: { mood: 'cheerful' },

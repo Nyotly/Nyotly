@@ -14,6 +14,7 @@ The numbers come from scripts/art/parts.py, which also draws them on the picture
 import sys, re, os, json, subprocess, math
 from lxml import etree as E
 from parts import parts, boxes, masks, grow, T, q, S, lab
+DIR = {}
 HERE = os.path.dirname(os.path.abspath(__file__))
 def load(id, w):
     f = f'{T}{id}/assets/{w}.svg'
@@ -92,7 +93,7 @@ def main():
     for l in open(sys.argv[1]):
         l = l.split('  //')[0].strip()
         if not l: continue
-        if l.startswith('# '): id = l[2:].split()[0]; id = id if re.search(r'-\d{3}$', id) else id + '-001'; cur = blocks.setdefault((id, 'phone'), []); continue
+        if l.startswith('# '): id = l[2:].split()[0]; DIR[id if re.search(r'-\d{3}$', id) else id + '-001'] = l; id = id if re.search(r'-\d{3}$', id) else id + '-001'; cur = blocks.setdefault((id, 'phone'), []); continue
         if l.startswith('> wide'): cur = blocks.setdefault((id, 'wide'), []); continue
         if l.startswith('>'): cur = []; continue
         cur.append(l)

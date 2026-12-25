@@ -36,3 +36,6 @@ body[data-theme="eid-al-fitr-001"] .sc-hi{font-family:"Noto Nastaliq Urdu",serif
 [data-theme="eid-al-fitr-001"] .inv{--foot:url(/engine/templates/eid-al-fitr-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/eid-al-fitr-001/assets/wide.svg);--foot-wr:1.25}
 [data-theme="eid-al-fitr-001"] .inv{--sky:.32}
 @media (max-width:899px){body[data-theme="eid-al-fitr-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="eid-al-fitr-001"] .inv{--sky:.36}@media (max-width:899px){body[data-theme="eid-al-fitr-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

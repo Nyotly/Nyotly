@@ -27,3 +27,6 @@ body[data-theme="annaprashan-001"] .env.sc{--sc-bg:#7E0A12;--sc-ink:#2A1416;--sc
 [data-theme="annaprashan-001"] .sc-ctrl{background:#8E0B14;color:#fff}
 [data-theme="annaprashan-001"] .inv{--foot:url(/engine/templates/annaprashan-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/annaprashan-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="annaprashan-001"] .inv{--rim-t:.25;--rim-b:.13}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="annaprashan-001"] .inv{--rim-t:.18;--rim-b:.42}
+/* end round 2 */

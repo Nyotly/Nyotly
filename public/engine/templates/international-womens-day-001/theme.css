@@ -30,3 +30,6 @@ body[data-theme="international-womens-day-001"] .env.sc{--sc-bg:#D8C5F3;--sc-ink
 [data-theme="international-womens-day-001"] .inv{--rim-t:.15;--rim-b:.27}
 
 @media (max-width:379px){[data-theme="international-womens-day-001"] .inv{--rim-t:.185}[data-theme="international-womens-day-001"] .inv .cover-names{font-size:1.9rem}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="international-womens-day-001"] .inv{--rim-t:.15;--rim-b:.4}
+/* end round 2 */
