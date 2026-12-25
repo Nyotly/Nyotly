@@ -28,7 +28,7 @@ export const config = {
   look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/pushpanjali-puja-001/assets/stage.svg' }] },
   live: true,
-  own: true, since: '2026-12-25T20:50:00Z',   // own.js: the opening and the page
+  own: true, since: '2026-12-25T21:08:00Z',   // own.js: the opening and the page
   opening: { type: 'own', kickerHi: '॥ श्री गणेशाय नमः ॥', sayKick: 'You are invited to', prompt: 'Draw the needle through the flowers', label: 'Invitation: thread a garland for the kalash' },
   music: { mood: 'devotional', volume: .32, fadeInMs: 2500 },
 
