@@ -17,7 +17,7 @@ function mount(img, sec) {
     place(); addEventListener('resize', place, { passive: true });
     const defs = document.createElementNS(NS, 'svg'); defs.setAttribute('class', 'lv-defs'); defs.append(document.importNode(doc.querySelector('defs'), true)); st.append(defs);
     const add = (g, i) => { const [x, y, w, k] = g.dataset?.b?.split(' ').map(Number) || g.getAttribute('data-b').split(' ').map(Number);
-      const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', `${x} ${y} ${w} ${k}`); s.setAttribute('preserveAspectRatio', fill && !g.getAttribute('data-m') ? 'none' : fill ? (y + k / 2 < H / 2 ? 'xMidYMin meet' : 'xMidYMax meet') : 'xMidYMid meet'); const m = g.getAttribute('data-m'); if (m) s.setAttribute('data-m', m);
+      const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', `${x} ${y} ${w} ${k}`); s.setAttribute('preserveAspectRatio', fill && (!g.getAttribute('data-m') || k > H * .5) ? 'none' : fill ? (y + k / 2 < H / 2 ? 'xMidYMin meet' : 'xMidYMax meet') : 'xMidYMid meet'); const m = g.getAttribute('data-m'); if (m) s.setAttribute('data-m', m);
       const n = document.importNode(g, true); ['data-b', 'data-m', 'data-s', 'data-in'].forEach(a => n.removeAttribute(a)); s.append(n);
       st.append(h('div', { class: 'lv', 'data-in': g.getAttribute('data-in'), style: `left:${x / W * 100}%;top:${y / H * 100}%;width:${w / W * 100}%;height:${k / H * 100}%;--i:${i};${g.getAttribute('data-s') || ''}` }, s)); };
     box.append(st); img.after(box);

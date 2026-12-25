@@ -35,7 +35,7 @@ export const config = {
   },
 
   look: { foot: 'scene', cover: 'card', cards: 'ticket', count: 'tiles', info: 'chips' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/khilona-baby-001/assets/cover.svg' }] },
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/khilona-baby-001/assets/stage.svg' }] },
   live: true, acts: { leave: [200, 500, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/khilona-baby-001/assets/scene.svg',

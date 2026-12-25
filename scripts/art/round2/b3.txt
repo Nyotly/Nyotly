@@ -21,7 +21,7 @@
 49 ~glow d=4.2 a=.2
 50-106
 107 ~shimmer d=6
-# manor-christmas | leave 200,450,2.6 | rsvp 200,560,400,1 | sky .54
+# manor-christmas | leave 200,450,2.6 | rsvp 200,560,400,1 | sky .56
 @ c
 0,1
 @ c 12 -14

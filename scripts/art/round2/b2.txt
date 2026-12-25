@@ -73,8 +73,8 @@
 77 ~flame d=2.9
 # annaprashan | leave 200,600,2.6 | rsvp 200,560,400,1 | rim .24/.43
 @ c
-0-73
-74,75 ~sway d=5 a=2
+0-74
+75 ~sway d=5 a=2
 @ s 0 54
 54-60
 61

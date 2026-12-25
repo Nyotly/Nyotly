@@ -35,7 +35,7 @@ export const config = {
   },
 
   look: { foot: 'scene', cover: 'card', cards: 'list', count: 'strip', info: 'notes' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/purna-kalash-puja-001/assets/cover.svg' }] },
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/purna-kalash-puja-001/assets/stage.svg' }] },
   live: true, acts: { leave: [200, 520, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/purna-kalash-puja-001/assets/scene.svg',
