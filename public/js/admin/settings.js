@@ -2,7 +2,7 @@
 import { $, api, rest, toast, when, session } from './core.js';
 
 const ROLE = { owner: 'Owner — everything', admin: 'Admin — everything except managing admins', analyst: 'Analyst — numbers only', support: 'Support — invitations and customers' };
-const EVENT = { signin: 'Signed in', signin_password: 'Password step', signin_locked: 'Sign-in paused (too many tries)', customer_signin_locked: 'Customer sign-in paused (too many tries)', order_mobile_set: 'Linked a mobile number to an order', insert: 'Added', update: 'Changed', delete: 'Removed' };
+const EVENT = { signin: 'Signed in', signin_password: 'Access cipher step', pin_ok: 'Access code accepted', pin_bad: 'Wrong access code', pin_locked: 'Access code paused (too many tries)', pin_set: 'Access code changed', signin_locked: 'Sign-in paused (too many tries)', customer_signin_locked: 'Customer sign-in paused (too many tries)', order_mobile_set: 'Linked a mobile number to an order', insert: 'Added', update: 'Changed', delete: 'Removed' };
 const TABLE = { products: 'product', templates: 'design', occasion_categories: 'category', occasions: 'occasion', occasion_category_links: 'occasion link', occasion_aliases: 'search word', traditions: 'tradition', occasion_traditions: 'tradition link', occasion_functions: 'wedding function', invitations: 'invitation', admin_users: 'admin' };
 const SUBS = [['security', 'Your sign-in'], ['team', 'Admins'], ['activity', 'Activity log']];
 
@@ -24,28 +24,28 @@ async function security(p) {
     $('div', { class: 'cc-cards2' },
       $('article', { class: 'cc-panel' }, $('h3', { text: 'Your account' }),
         $('dl', { class: 'cc-dl' },
-          $('div', {}, $('dt', { text: 'Login ID' }), $('dd', { text: me.login_id || 'Not set yet' })),
+          $('div', {}, $('dt', { text: 'Callsign' }), $('dd', { text: me.login_id || 'Not set yet' })),
           $('div', {}, $('dt', { text: 'Email (backup sign-in)' }), $('dd', { text: user.email })),
           $('div', {}, $('dt', { text: 'Role' }), $('dd', { text: ROLE[me.role] || me.role })),
           $('div', {}, $('dt', { text: 'Two-step sign-in' }), $('dd', { class: factors.length ? 'is-ok' : 'is-warn', text: factors.length ? `On — authenticator app (${factors.length})` : 'Off for now — login ID and password only' })),
           $('div', {}, $('dt', { text: 'This session' }), $('dd', { text: `Ends by ${new Date(((session?.signed_at || Date.now() / 1000) + 12 * 3600) * 1000).toLocaleTimeString('en-IN', { timeStyle: 'short' })} at the latest` })))),
       $('form', { class: 'cc-panel cc-form', onsubmit: async e => {
         e.preventDefault(); st.textContent = '';
-        if (p1.value !== p2.value) { st.textContent = 'The two passwords don’t match.'; return; }
-        try { await api('/auth/v1/user', { method: 'PUT', body: JSON.stringify({ password: p1.value }) }); p1.value = p2.value = ''; toast('Password changed'); }
+        if (p1.value !== p2.value) { st.textContent = 'The two ciphers don’t match.'; return; }
+        try { await api('/auth/v1/user', { method: 'PUT', body: JSON.stringify({ password: p1.value }) }); p1.value = p2.value = ''; toast('Access cipher changed'); }
         catch (err) { st.textContent = err.message; }
-      } }, $('h3', { text: 'Change password' }),
-        $('div', { class: 'cc-field' }, $('label', { for: 'cc-chg1', text: 'New password' }), p1, $('small', { class: 'cc-hint', text: 'At least 10 characters.' })),
-        $('div', { class: 'cc-field' }, $('label', { for: 'cc-chg2', text: 'Repeat new password' }), p2),
-        $('button', { class: 'cc-btn cc-btn-gold', type: 'submit' }, 'Change password'), st)),
-    $('p', { class: 'cc-note', text: 'Forgot your password? On the sign-in page, use the email sign-in link and choose a new one. An authenticator app can be added later for extra safety.' }));
+      } }, $('h3', { text: 'Change access cipher' }),
+        $('div', { class: 'cc-field' }, $('label', { for: 'cc-chg1', text: 'New access cipher' }), p1, $('small', { class: 'cc-hint', text: 'At least 10 characters.' })),
+        $('div', { class: 'cc-field' }, $('label', { for: 'cc-chg2', text: 'Repeat new access cipher' }), p2),
+        $('button', { class: 'cc-btn cc-btn-gold', type: 'submit' }, 'Change access cipher'), st)),
+    $('p', { class: 'cc-note', text: 'Forgot your access cipher? On the sign-in screen, use the secure email uplink and choose a new one.' }));
 }
 
 async function team(p) {
   const list = await rest('admin_users?select=email,role,login_id,created_at&order=created_at');
   p.replaceChildren($('article', { class: 'cc-panel' }, $('h3', { text: 'Admins' }),
     $('ul', { class: 'cc-list' }, list.map(a => $('li', {}, $('span', { class: 'cc-list-main' }, a.email || '—', a.login_id ? $('small', { text: ` · ${a.login_id}` }) : null), $('small', { text: ROLE[a.role] || a.role })))),
-    $('p', { class: 'cc-hint', text: 'Adding an admin is done with the development team for now (it needs an account and a role). Each admin sets their own login ID and password with an email sign-in link.' })));
+    $('p', { class: 'cc-hint', text: 'Adding an admin is done with the development team for now (it needs an account and a role). Each admin sets their own callsign and access cipher with an email sign-in link.' })));
 }
 
 async function activity(p) {

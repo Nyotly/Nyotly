@@ -1,6 +1,7 @@
 // NYOTLY — Cloudflare Worker (server side of the Invitation Engine).
 // Static files in /public are served by Workers Assets; this script handles
 // everything dynamic. The Supabase secret key lives only here (Worker secret).
+import { PORTRAIT_WEBP_B64 } from './admin-portrait';
 import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
 import { OPENINGS } from '../public/engine/openings/list.js';
@@ -192,15 +193,91 @@ async function adminSignin(env: Env, req: Request): Promise<Response> {
     await adminAudit(env, req, 'signin_locked', false, null, { login_id: login });
     return err(429, 'Too many attempts. Please wait 15 minutes and try again.');
   }
-  const admin = (await rows<{ user_id: string }>(env, `admin_users?login_id=eq.${encodeURIComponent(login)}&select=user_id&limit=1`).catch(() => []))[0];
-  const email = admin ? (await sb(env, `/auth/v1/admin/users/${admin.user_id}`).then(r => r.ok ? r.json() : null).catch(() => null) as any)?.email : null;
-  const bad = async () => { await adminAudit(env, req, 'signin_password', false, admin?.user_id || null, { login_id: login }); return err(401, 'Login ID or password is incorrect.'); };
+  const admin = (await rows<{ user_id: string; role: string }>(env, `admin_users?login_id=eq.${encodeURIComponent(login)}&select=user_id,role&limit=1`).catch(() => []))[0];
+  const au = admin ? await authUser(env, admin.user_id) : null, email = au?.email || null;
+  const hasPin = typeof au?.app_metadata?.cc_pin === 'string' || admin?.role === 'owner';
+  const bad = async () => { await adminAudit(env, req, 'signin_password', false, admin?.user_id || null, { login_id: login }); return err(401, 'Callsign or access cipher is incorrect.'); };
   if (!email) return bad();
+  if (hasPin && (await readPass(env, body?.pass)) !== admin!.user_id) return bad();   // the PIN step must come first, for this same admin
   const r = await fetch(`${env.SUPABASE_URL}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: env.SUPABASE_SECRET_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
   if (!r.ok) return bad();
   const t = await r.json() as any;
   await adminAudit(env, req, 'signin_password', true, admin.user_id, { login_id: login });
-  return json({ access_token: t.access_token, refresh_token: t.refresh_token, expires_in: t.expires_in, expires_at: t.expires_at }, 200, { 'Cache-Control': 'no-store' });
+  return json({ access_token: t.access_token, refresh_token: t.refresh_token, expires_in: t.expires_in, expires_at: t.expires_at, pin: hasPin }, 200, { 'Cache-Control': 'no-store' });
+}
+
+// ───────── Command Centre PIN (checked here, before the callsign + cipher step) ─────────
+// The PIN is stored only as an HMAC keyed by a Worker secret, in the admin's Supabase Auth app_metadata (not user-editable),
+// so it cannot be guessed offline even by someone who reads that record. A correct PIN earns a 5-minute signed pass that
+// the sign-in step requires for that admin. Forgotten PIN: the email sign-in link lets the admin set a new one.
+const PIN_RE = /^\d{4,6}$/;
+const OWNER_DEFAULT_PIN = '0107';   // owner's choice (Dec 2026): the owner's access code, until a different one is saved from the Command Centre
+
+async function hmacHex(secret: string, msg: string): Promise<string> {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return [...new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(msg)))].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function sameText(a: string, b: string): boolean { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
+const pinHash = async (env: Env, userId: string, pin: string) => 'v1$' + await hmacHex(env.RATE_SALT, `cc-pin:v1:${userId}:${pin}`);
+const PASS_TTL = 300;
+async function makePass(env: Env, userId: string): Promise<{ pass: string; exp: number }> {
+  const exp = Math.floor(Date.now() / 1000) + PASS_TTL;
+  return { pass: `${userId}.${exp}.${await hmacHex(env.RATE_SALT, `cc-pass:v1:${userId}:${exp}`)}`, exp };
+}
+async function readPass(env: Env, pass: unknown): Promise<string | null> {
+  if (typeof pass !== 'string' || pass.length > 200) return null;
+  const [userId, exp, sig] = pass.split('.');
+  if (!userId || !UUID_RE.test(userId) || !/^\d+$/.test(exp || '') || !sig || Number(exp) < Date.now() / 1000) return null;
+  return sameText(sig, await hmacHex(env.RATE_SALT, `cc-pass:v1:${userId}:${exp}`)) ? userId : null;
+}
+async function authUser(env: Env, id: string): Promise<any> { return sb(env, `/auth/v1/admin/users/${id}`).then(r => r.ok ? r.json() : null).catch(() => null); }
+async function adminPin(env: Env, req: Request): Promise<Response> {
+  if (req.method !== 'POST') return err(405, 'Method not allowed');
+  const origin = req.headers.get('Origin');
+  if (origin && origin !== new URL(req.url).origin) return err(403, 'Not allowed');
+  const body = await req.json().catch(() => null) as any;
+  const pin = typeof body?.pin === 'string' ? body.pin : '';
+  if (!PIN_RE.test(pin)) return err(400, 'Enter your access code.');
+  // 5 tries per 15 minutes per network, and 30 a day in total — fails closed. Locked out? The email link still works.
+  if (!(await strictLimit(env, 'adm-pin', clientIp(req), 5, 900)) || !(await strictLimit(env, 'adm-pin-all', 'all', 30, 86400))) {
+    await adminAudit(env, req, 'pin_locked', false, null, {});
+    return err(429, 'Too many attempts. Please wait 15 minutes, or use the email sign-in link.');
+  }
+  const admins = await rows<{ user_id: string; role: string }>(env, 'admin_users?select=user_id,role').catch(() => []);
+  const users = (await Promise.all(admins.map(a => authUser(env, a.user_id)))).filter(Boolean);
+  const roleOf = (id: string) => admins.find(a => a.user_id === id)?.role;
+  const matches = async (u: any) => typeof u.app_metadata?.cc_pin === 'string' ? sameText(u.app_metadata.cc_pin, await pinHash(env, u.id, pin)) : roleOf(u.id) === 'owner' && sameText(pin, OWNER_DEFAULT_PIN);
+  if (!users.some((u: any) => typeof u.app_metadata?.cc_pin === 'string' || roleOf(u.id) === 'owner')) return json({ setup: true });   // nobody has a code yet
+  for (const u of users) if (await matches(u)) {
+    await adminAudit(env, req, 'pin_ok', true, u.id, {});
+    return json({ ...(await makePass(env, u.id)), portrait: roleOf(u.id) === 'owner' });
+  }
+  await adminAudit(env, req, 'pin_bad', false, null, {});
+  return err(401, 'Access code not recognised.');
+}
+async function adminPinSet(env: Env, req: Request): Promise<Response> {
+  if (req.method !== 'POST') return err(405, 'Method not allowed');
+  if ((req.headers.get('Origin') || '') !== new URL(req.url).origin) return err(403, 'Not allowed');
+  if (!(await rateLimit(env, 'adm-pin-set', clientIp(req), 10, 3600))) return err(429, 'Too many changes. Please wait a while.');
+  const admin = await adminFromRequest(env, req, ['owner', 'admin', 'support']);
+  if (!admin) return err(403, 'Please sign in again.');
+  const b = await req.json().catch(() => null) as any;
+  const pin = typeof b?.pin === 'string' ? b.pin : '';
+  if (!PIN_RE.test(pin)) return err(422, 'Use 4 to 6 digits.');
+  const r = await sb(env, `/auth/v1/admin/users/${admin.id}`, { method: 'PUT', body: JSON.stringify({ app_metadata: { cc_pin: await pinHash(env, admin.id, pin) } }) });
+  if (!r.ok) return err(500, 'Could not save. Please try again.');
+  await adminAudit(env, req, 'pin_set', true, admin.id, {});
+  return json({ ok: true });
+}
+async function adminPortrait(env: Env, req: Request): Promise<Response> {
+  if (req.method !== 'GET') return err(405, 'Method not allowed');
+  let id = await readPass(env, req.headers.get('X-CC-Pass'));
+  if (!id) id = (await adminFromRequest(env, req, ['owner', 'admin', 'support']))?.id || null;
+  if (!id) return err(403, 'Not allowed');
+  const owner = (await rows<{ user_id: string }>(env, 'admin_users?role=eq.owner&select=user_id&limit=1').catch(() => []))[0];
+  if (!owner || owner.user_id !== id) return err(404, 'Not found');
+  const bytes = Uint8Array.from(atob(PORTRAIT_WEBP_B64), c => c.charCodeAt(0));
+  return new Response(bytes, { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' } });
 }
 
 interface Invitation { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string; payment_status: string }
@@ -992,6 +1069,9 @@ export default {
         if (parts[1] === 'e' && parts.length === 2) return await collect(req, env, ctx);
         if (parts[1] === 'admin' && parts[2] === 'signin' && parts.length === 3) return await adminSignin(env, req);
         if (parts[1] === 'admin' && parts[2] === 'order-mobile' && parts.length === 3) return await adminOrderMobile(env, req);
+        if (parts[1] === 'admin' && parts[2] === 'pin' && parts.length === 3) return await adminPin(env, req);
+        if (parts[1] === 'admin' && parts[2] === 'pin' && parts[3] === 'set' && parts.length === 4) return await adminPinSet(env, req);
+        if (parts[1] === 'admin' && parts[2] === 'portrait' && parts.length === 3) return await adminPortrait(env, req);
         if (parts[1] === 'partner' && parts[2] === 'mithilajodi' && parts[3] === 'key' && parts.length === 4 && req.method === 'GET') return json({ alg: 'Ed25519', x: await publicKey(env as any) }, 200, { 'Cache-Control': 'public, max-age=300' });
         if (parts[1] === 'video' && ['checkout', 'verify', 'status'].includes(parts[2] || '') && parts.length === 3) { if (!(await rateLimit(env, 'video', clientIp(req), 30, 3600))) return err(429, 'Too many tries. Please wait a little.'); return await videoApi(env, req, parts[2]!); }
         if (parts[1] === 'razorpay' && parts[2] === 'webhook' && parts.length === 3) return await razorpayWebhook(env, req, paidEvent(env));
