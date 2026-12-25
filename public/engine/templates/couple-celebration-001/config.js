@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Bricolage Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800', 'Albert Sans:wght@400;600;700'],
   palette: { lilac: '#E9E0F5', violet: '#4A2F68', terracotta: '#9A3E20', bougainvillea: '#E0487F', leaf: '#2F7A5E' },
   look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes' },
+  live: true, acts: { leave: [200, 330, 2.4], rsvp: { cam: [200, 330, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 900, kicker: 'Four dates and one string', sayKick: 'A party for two', prompt: 'Hang up the four photos', label: 'Invitation: a couple celebration',
     steps: [[100, 'dusk'], [500, 'glow']], nameAt: 1200, leaveAt: 4900 },
   music: { mood: 'romantic' },

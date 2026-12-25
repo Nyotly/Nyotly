@@ -10,6 +10,7 @@ export const config = design({
   fonts: ['Forum', 'Figtree:wght@400;500;600;700', 'Noto Nastaliq Urdu:wght@400;600'],
   palette: { aubergine: '#2B1230', plum: '#5D2A61', pistachio: '#D5E2B4', brass: '#E3B55E', rose: '#D3607A' },
   look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'strip', info: 'chips' }, blessingLang: 'ur',
+  live: true, acts: { leave: [200, 470, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 210, dir: 1 }, kickerHi: 'دعوتِ ولیمہ', kickerLang: 'ur', kicker: 'The feast is being laid', sayKick: 'At the walima of', prompt: 'Pull down to lay the cloth', label: 'Invitation: a walima',
     steps: [[250, 'lift'], [900, 'steam']], nameAt: 1300, leaveAt: 4900 },
   music: { mood: 'elegant' },

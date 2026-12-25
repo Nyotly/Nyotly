@@ -8,6 +8,7 @@ for the laptop picture wide.svg, stage-wide.svg, live-wide.svg. Direction file, 
   4-14,20                    parts that stand still, in drawing order
   7 ~sway d=5 a=3 o=50%/0    a part that moves: motion name, seconds, amount, pivot (see engine/live.css); in=drop|rise|grow|fade: how it arrives
   31 |clip 0,200,400,300     only this window of a part (its own units, before moving)
+  6{12-20}                   only these children of a part
   fade 500 60 #fff           a veil of the page's colour, thick at the top
   <path …/>                  drawn by hand
 The numbers come from scripts/art/parts.py, which also draws them on the picture. Needs lxml, node and sharp (SHARP=/path/to/node_modules)."""
@@ -49,7 +50,9 @@ def build(id, lines, kind):
         if body.startswith('fade '): _, y, h, c, fx, fw = (body.split() + ['0', f'{W:g}'])[:6]; body = f'<linearGradient id="f{len(items)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c}"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></linearGradient><rect x="{fx}" y="{y}" width="{fw}" height="{h}" fill="url(#f{len(items)})"/>'
         if body.startswith('<'): x = body; pre = 'x'; ids = {}
         else:
-            r, have, ids = get(cur); pre = cur; x = ''.join(E.tostring(have[n], with_tail=False).decode() for n in sel(body, have))
+            r, have, ids = get(cur); pre = cur; k = re.fullmatch(r'([\w.]+)\{(\d+)-(\d+)\}', body)   # 6{0-20}: children 0 to 20 of part 6
+            if k: e = have[k[1]]; at = ''.join(f' {a}="{v}"' for a, v in e.attrib.items() if a != 'id'); x = f'<g{at}>' + ''.join(E.tostring(c, with_tail=False).decode() for c in list(e)[int(k[2]):int(k[3]) + 1]) + '</g>'
+            else: x = ''.join(E.tostring(have[n], with_tail=False).decode() for n in sel(body, have))
         x = re.sub(r' xmlns(:\w+)?="[^"]*"', '', x)
         if clip: c = clip.split(','); x = f'<svg x="{c[0]}" y="{c[1]}" width="{c[2]}" height="{c[3]}" viewBox="{" ".join(c)}">{x}</svg>'
         if tf and pre != 'x': x = f'<g transform="{tf}">{x}</g>'

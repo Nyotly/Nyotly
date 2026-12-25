@@ -26,7 +26,8 @@ export const config = {
   },
 
   look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/midnight-gold-nye-001/assets/cover.svg' }] },
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/midnight-gold-nye-001/assets/stage.svg' }] },
+  live: true, acts: { leave: [200, 530, 2.6], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/midnight-gold-nye-001/assets/scene.svg',
     kicker: 'Three minutes to midnight', sayKick: 'You are invited to',
