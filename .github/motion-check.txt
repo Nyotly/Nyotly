@@ -30,3 +30,8 @@ surprise-birthday-001
 talent-show-001
 ugadi-001
 valentines-day-celebration-001
+family-dinner-001
+garba-001
+friendship-day-001
+bachelorette-party-001
+private-party-001
