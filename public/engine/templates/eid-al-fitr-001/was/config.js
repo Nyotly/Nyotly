@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-25T21:35:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Eid al-Fitr: Chaand Raat on an old-city terrace in Lucknow. The guest lifts the thin new moon out of the clouds; the
 // lanterns and windows light up and the sheer khurma is ready. The crescent is drawn as it is really seen after sunset, lit from the lower right.

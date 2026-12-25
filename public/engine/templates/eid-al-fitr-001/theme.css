@@ -45,3 +45,4 @@
 .lt-ray{will-change:transform}.is-lit>.lt-ray{opacity:.42}[data-theme="eid-al-fitr-001"] .inv .lt .info-list{grid-template-columns:1fr}[data-theme="eid-al-fitr-001"] .inv .lt .evs-body>*+*{margin-top:6px}
 [data-theme="eid-al-fitr-001"] .inv .lt .rsvp-panel{--card:#FFFDF4;--ink:#06302A;--soft:#1F4F44;--title:#06302A;--main:#0A5446;--on:#fff;color:#06302A}
 @media (min-width:900px){[data-theme="eid-al-fitr-001"] .inv .lt .info-list{grid-template-columns:repeat(2,1fr)}}
+.lt-end>.lt-ray{display:none}

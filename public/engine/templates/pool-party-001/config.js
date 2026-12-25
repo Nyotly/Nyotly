@@ -9,7 +9,7 @@ export const config = design({
     features: ['Spring-board opening', 'Water that moves', 'A page that goes from shallow to deep', 'Afternoon plan', 'Countdown to the splash', 'Pool address with Google Maps', 'Safety and towel notes', 'Guest RSVP'] },
   fonts: ['Dela Gothic One', 'Rubik:wght@400;500;600;700'],
   palette: { aqua: '#2CC5D3', deep: '#0A5570', coral: '#FF6B4A', flamingo: '#FF7F9C', sand: '#FFE4CF', sunshine: '#FFD23F' },
-  look: { cover: 'poster', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'poster', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T21:35:00Z',
   live: true,
   opening: { kicker: 'The water is ready', sayKick: 'Jump in, it is', prompt: 'Pull the board down, let go', label: 'Invitation: a pool party' },
   music: { mood: 'cheerful' },

@@ -10,7 +10,7 @@ export const config = design({
     features: ['A name that only colour reveals', 'White pages dyed as guests scroll', 'Every touch leaves a mark', 'Colours, rain dance and lunch timings', 'Big countdown', 'What to wear and what to bring', 'Venue with Google Maps', 'Guest RSVP', 'Cheerful music'] },
   fonts: ['Modak', 'Quicksand:wght@500;600;700', 'Tiro Devanagari Hindi'],
   palette: { white: '#FFFFFF', gulal: '#E5106F', neel: '#5A35D6', haldi: '#FFB800', hara: '#06AE90' },
-  look: { cover: 'card', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'card', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T21:35:00Z',
   live: true,
   opening: { kicker: 'This kurta is far too clean', sayKick: 'Come play Holi with', prompt: 'Throw some colour', label: 'Invitation: Holi party' },
   music: { mood: 'cheerful' },

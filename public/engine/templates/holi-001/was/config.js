@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-25T21:35:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Holi: a clean white chikan kurta on the line, and four bowls of gulal. Every touch throws one colour; after the fourth the name
 // stands in white where the colour is thickest. Art: scripts/art/d_holi.py.

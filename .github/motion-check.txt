@@ -1,5 +1,2 @@
 media-launch-001
 conference-001
-# journeys only
-media-launch-001@old
-conference-001@old

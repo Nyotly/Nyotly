@@ -9,7 +9,7 @@
 [data-theme="conference-001"] .sec-cover .cover-content>*{align-self:flex-start;margin-left:0;text-align:left;justify-content:flex-start}[data-theme="conference-001"] .sec-cover .cal-links:not(.cal-compact)::before{text-align:left}
 [data-theme="conference-001"] .inv{--sky:.4}@media (max-width:899px){body[data-theme="conference-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
 /* ── the transit map (own.js) ── */
-.tm{position:relative;overflow:clip;background:linear-gradient(#EDF2FD,#fff 420px)}.tm-art{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}.tm-stop{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}.tm-stop.is-on{transform:none}.tm-train{filter:drop-shadow(0 3px 5px rgba(6,18,52,.35))}
+.tm{position:relative;overflow:clip;background:linear-gradient(#EDF2FD,#fff 420px)}.tm-art{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}.tm-stop{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}.tm-stop.is-on{transform:none}.tm-train{position:absolute;left:0;top:0;width:40px;height:60px;transform-origin:20px 50px;will-change:transform;z-index:1;pointer-events:none}.tm-train svg{display:block}
 [data-theme="conference-001"] .inv .tm-s{position:relative;max-width:900px;margin:0 auto;padding:76px 22px 54px 98px;background:none;box-shadow:none;clip-path:none;opacity:1;transform:none;text-align:left}[data-theme="conference-001"] .inv .tm-s::before{display:none!important}
 [data-theme="conference-001"] .tm{--divider:none;--dh:0px}[data-theme="conference-001"] .tm :is(.sec-title,.closing-title){font-size:clamp(2.5rem,11.6vw,4.4rem);line-height:.98;color:#061234;text-align:left}[data-theme="conference-001"] .tm .sec-head{margin:0 0 26px;padding:0;border:0;text-align:left}
 /* the letter */
@@ -35,3 +35,4 @@
 .is-name .kb-badge{scale:1.18;transition:scale .7s cubic-bezier(.3,1.3,.5,1)}.is-ok .kb-reader{opacity:0;transition-delay:.5s}
 .kn2.is-leaving .kb-gate{transform:translateX(-102%);transition:transform 1.05s cubic-bezier(.6,0,.2,1)}.kn2.is-leaving .kb-gate.is-r{transform:translateX(102%) scaleX(-1)}.kn2.is-leaving :is(.kb-badge,.kb-cv){opacity:0;translate:0 -60vh;transition:translate .8s cubic-bezier(.6,0,.8,.4),opacity .5s .3s}
 @media (prefers-reduced-motion:reduce){.kn2 *,.tm-on *{transition:none!important;animation:none!important}}
+[data-theme="conference-001"] .inv .tm .tm-s{width:100%;max-width:900px}@media (min-width:900px){[data-theme="conference-001"] .inv .tm .info-list{grid-template-columns:1fr 1fr!important}}
