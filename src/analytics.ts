@@ -32,6 +32,7 @@ function channel(ref: string | null, utm: Record<string, string | null>, paidCli
   const src = (utm.utm_source || '').toLowerCase(), med = (utm.utm_medium || '').toLowerCase();
   if (paidClick || /cpc|ppc|paid|ads?$|display|sponsored/.test(med)) return 'paid';
   const h = (ref || src).toLowerCase();
+  if (/(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai|meta\.ai|deepseek\.com|grok\.com)$/.test(h) || /^(chatgpt|openai|perplexity|gemini|copilot|claude)/.test(src)) return 'ai';
   if (/instagram|^ig$/.test(h)) return 'instagram';
   if (/facebook|^fb$|fb\.com|messenger/.test(h)) return 'facebook';
   if (/whatsapp|wa\.me/.test(h)) return 'whatsapp';
