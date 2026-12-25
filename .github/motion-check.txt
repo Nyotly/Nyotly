@@ -1,5 +1,7 @@
-make-a-wish-birthday-001
-30th-birthday-001
-reception-001
 dehleez-housewarming-001
-dehleez-housewarming-001@old
+pushpanjali-puja-001
+pushpanjali-puja-001@old
+# journeys only
+30th-birthday-001
+make-a-wish-birthday-001
+reception-001

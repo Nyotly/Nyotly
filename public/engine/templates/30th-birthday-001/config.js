@@ -9,7 +9,7 @@ export const config = design({
     features: ['A printing press guests work by hand', 'Pages that unfold as you scroll', 'Name as the front-page headline', 'Party plan in newspaper columns', 'Countdown to the party', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
   fonts: ['League Gothic', 'Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700', 'UnifrakturCook:wght@700'],
   palette: { newsprint: '#F6F1E6', ink: '#1A1718', red: '#C4122A', yellow: '#F7C32E', grey: '#565051' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T21:00:00Z', coverWide: 'wide.svg',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z', coverWide: 'wide.svg',
   live: true,
   opening: { kicker: 'The Daily Birthday', sayKick: 'Special edition', plate: 'Hot off the press', prompt: 'Pull the lever down', label: 'Invitation: a 30th birthday party' },
   music: { mood: 'cheerful' },
