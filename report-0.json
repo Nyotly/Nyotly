@@ -1,0 +1,11 @@
+{
+ "aangan-kolam-puja-001": [],
+ "childrens-day-001": [],
+ "green-threshold-housewarming-001": [],
+ "networking-event-001art-craft-exhibition-001": [
+  "missing: /engine/templates/networking-event-001art-craft-exhibition-001/config.js",
+  "opening did not appear",
+  "test stopped: page.waitForSelector: Timeout 12000ms exceeded."
+ ],
+ "royal-burgundy-wedding-001": []
+}
