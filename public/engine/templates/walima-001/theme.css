@@ -30,3 +30,4 @@ body[data-theme="walima-001"] .sc-hi{font-family:"Noto Nastaliq Urdu",serif;font
 .sc.s-lift .steam{opacity:.95;transition:opacity 1s calc(var(--i)*.16s) ease}
 .sc.s-steam .steam{animation:wlSteam 3s calc(var(--i)*-.8s) ease-in-out infinite}@keyframes wlSteam{50%{transform:translateY(-6px) scaleX(.7)}}
 .sc .hang{transform-origin:0 -206px;animation:wlSwing 6s calc(var(--j)*-2.3s) ease-in-out infinite}@keyframes wlSwing{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+[data-theme="walima-001"] .inv{--foot:url(/engine/templates/walima-001/assets/cover.svg);--foot-r:1.2}

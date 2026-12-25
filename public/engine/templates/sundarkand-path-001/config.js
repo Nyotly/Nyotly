@@ -11,7 +11,7 @@ export const config = design({
     features: ['Ocean leap that follows the finger', 'Original golden Lanka and Mainak hill', 'Path, Chalisa and aarti timings', 'Countdown to the path', 'Venue with Google Maps', 'Guest RSVP', 'Devotional music'] },
   fonts: ['Rozha One', 'Mukta:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { sky: '#EAF6F5', ocean: '#0B5478', wave: '#3FA6AE', saffron: '#F2701E', gold: '#F0B23A' },
-  look: { cover: 'full', cards: 'path', count: 'line', info: 'list', head: 'left' },
+  look: { foot: 'scene', cover: 'full', cards: 'path', count: 'line', info: 'list', head: 'left' },
   opening: { act: 'pull', pull: { axis: 'y', by: 230, dir: -1 }, kickerHi: '॥ जय श्री राम ॥', kicker: 'Sundarkand Path', sayKick: 'Read the Sundarkand with', prompt: 'Pull up to take the leap', label: 'Invitation: Sundarkand Path',
     steps: [[60, 'land'], [450, 'gold']], nameAt: 1300, bits: { n: 24, cls: 'sk-rain' } },
   music: { mood: 'devotional' },

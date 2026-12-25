@@ -26,3 +26,4 @@ body[data-theme="award-ceremony-001"] .env.sc{--sc-bg:#B9B2CF;--sc-ink:#2A1147;-
 .sc.s-shine .ac-halo{opacity:1;transition:opacity .8s}.sc.s-shine .ac-rays{opacity:1;transform:none;transition:opacity .8s,transform 3.6s cubic-bezier(.1,.6,.3,1)}
 .sc.s-shine .ac-glint{opacity:1;transform:none;transition:opacity .3s,transform .6s cubic-bezier(.3,1.8,.5,1)}.sc.s-shine .ac-orb{opacity:1;transition:opacity .8s}
 body[data-theme="award-ceremony-001"] .sc-plaque{background:#EFEDF6;border-radius:3px;padding:5px 12px;box-shadow:0 0 0 1px #A9A4BC}
+[data-theme="award-ceremony-001"] .inv{--foot:url(/engine/templates/award-ceremony-001/assets/cover.svg);--foot-r:1.2}

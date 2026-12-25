@@ -18,3 +18,4 @@ body[data-theme="studio-opening-001"] .env.sc{--sc-bg:#1D2456;--sc-ink:#FFF3EA;-
 .sc.s-glaze .glaze{opacity:1;transition:opacity .9s ease}
 .sc.s-glaze .clay{opacity:0}
 .sc.s-stems .stems{opacity:1;transform:none;transition:transform 1s cubic-bezier(.2,1.1,.4,1),opacity .2s ease}
+[data-theme="studio-opening-001"] .inv{--foot:url(/engine/templates/studio-opening-001/assets/cover.svg);--foot-r:1.2}

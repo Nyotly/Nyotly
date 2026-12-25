@@ -10,7 +10,7 @@ export const config = design({
     features: ['Turn-the-radio opening', 'Original radio, wool and family portrait', 'Songs, stories and tea programme', 'Seating and step-free access notes', 'Countdown', 'Map and directions', 'Easy RSVP for elders'] },
   fonts: ['Caprasimo', 'Albert Sans:wght@400;500;600;700'],
   palette: { mustard: '#F6C34E', berry: '#8C1D40', teal: '#17727A', cream: '#FFF6E0', walnut: '#A65A2A' },
-  look: { cover: 'poster', cards: 'panel', count: 'big', info: 'grid', head: 'center' },
+  look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'big', info: 'grid', head: 'center' },
   opening: { act: 'tap', kicker: 'This one is for you', sayKick: 'Dada, Dadi, Nana, Nani, come to', prompt: 'Turn on the radio', label: 'Invitation: Grandparents’ Day at school',
     steps: [[30, 'tune'], [650, 'songs'], [1000, 'photo']], nameAt: 1800, leaveAt: 5400 },
   music: { mood: 'cheerful' },

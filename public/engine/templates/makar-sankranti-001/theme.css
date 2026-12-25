@@ -33,3 +33,4 @@ body[data-theme="makar-sankranti-001"] .env.sc{--sc-bg:#0D0A0D;--sc-ink:#FBF7EF;
 [data-theme="makar-sankranti-001"] .sc.s-share .t1{transform:translate(0,112px);animation:msHop1 .85s .14s cubic-bezier(.4,0,.6,1) backwards}
 [data-theme="makar-sankranti-001"] .sc.s-share .t2{transform:translate(34px,60px);animation:msHop2 .75s .28s cubic-bezier(.4,0,.6,1) backwards}
 @keyframes msHop0{0%{transform:none}45%{transform:translate(-24px,-44px)}}@keyframes msHop1{0%{transform:none}40%{transform:translate(0,-44px)}}@keyframes msHop2{0%{transform:none}45%{transform:translate(24px,-44px)}}
+[data-theme="makar-sankranti-001"] .inv{--foot:url(/engine/templates/makar-sankranti-001/assets/cover.svg);--foot-r:1.2}

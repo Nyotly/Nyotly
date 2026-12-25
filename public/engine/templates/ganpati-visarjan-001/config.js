@@ -10,7 +10,7 @@ export const config = design({
     features: ['Send-the-raft opening', 'Original sea, city and raft of lamps', 'Procession timings', 'Countdown to the last aarti', 'Venue with Google Maps', 'Guest RSVP', 'Devotional music'] },
   fonts: ['Laila:wght@500;600;700', 'Nunito Sans:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { coral: '#E8705E', dusk: '#5A3A78', teal: '#0B5B66', sand: '#FFF1EA', gulal: '#D8286E' },
-  look: { cover: 'split', cards: 'list', count: 'line', info: 'notes', head: 'left', side: 'right' },
+  look: { foot: 'scene', cover: 'split', cards: 'list', count: 'line', info: 'notes', head: 'left', side: 'right' },
   opening: { act: 'pull', pull: { axis: 'y', by: 210, dir: -1 }, kickerHi: 'पुढच्या वर्षी लवकर या', kicker: 'Until next year', sayKick: 'One last aarti with', prompt: 'Push the raft out to sea', label: 'Invitation: Ganpati Visarjan',
     steps: [[100, 'u0'], [350, 'u1'], [600, 'u2'], [850, 'u3']], nameAt: 1400, bits: { n: 26, cls: 'gvDust' } },
   music: { mood: 'devotional' },

@@ -9,7 +9,7 @@ export const config = design({
     features: ['Tear-the-page opening', 'Original sunrise and pine hills', 'Morning programme', 'Calendar-page countdown', 'Venue with Google Maps', 'Guest RSVP', 'Cheerful music'] },
   fonts: ['Red Hat Display:wght@600;800', 'Red Hat Text:wght@400;500;600;700'],
   palette: { snow: '#FFFFFF', coral: '#F2553F', dawn: '#FFD6C4', frost: '#BFE3EA', ink: '#1F3A57' }, coverWide: 'wide.svg',
-  look: { cover: 'full', cards: 'list', count: 'tiles', info: 'chips' },
+  look: { foot: 'wide', cover: 'full', cards: 'list', count: 'tiles', info: 'chips' },
   opening: { act: 'pull', pull: { axis: 'y', by: 180, dir: 1 }, kicker: 'One page left', sayKick: 'Start the year with', prompt: 'Tear off the last page', label: 'Invitation: New Year’s Day',
     steps: [[50, 'torn'], [450, 'dawn'], [1100, 'fly']], nameAt: 1700 },
   music: { mood: 'cheerful' },

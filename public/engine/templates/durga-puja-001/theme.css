@@ -35,3 +35,4 @@ body[data-theme="durga-puja-001"] .env.sc{--sc-bg:#5FAFDC;--sc-accent:#F0701E;--
 .sc.s-ma .dps i{animation:dpFall calc(3s + var(--r)*2s) calc(var(--q)*1.6s) ease-in both}
 .dps i{left:calc(var(--r)*100%);top:-4%;width:4cqw;height:4cqw;border-radius:50%;background:radial-gradient(circle,#F0701E 0 22%,transparent 23%),conic-gradient(#fff 0 40deg,transparent 0 60deg,#fff 0 100deg,transparent 0 120deg,#fff 0 160deg,transparent 0 180deg,#fff 0 220deg,transparent 0 240deg,#fff 0 280deg,transparent 0 300deg,#fff 0 340deg,transparent 0)}
 @keyframes dpFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.95;transform:translate(calc((var(--q) - .5)*30cqw),108cqh) rotate(calc(var(--r)*540deg))}}
+[data-theme="durga-puja-001"] .inv{--foot:url(/engine/templates/durga-puja-001/assets/cover.svg);--foot-r:1.2}

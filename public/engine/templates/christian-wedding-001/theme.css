@@ -34,3 +34,4 @@ body[data-theme="christian-wedding-001"] .sc-name{font-family:"Pinyon Script",cu
 .cwPetal i{left:calc(var(--r)*100%);top:-3%;width:2.8cqw;height:2.2cqw;border-radius:80% 20% 80% 20%;background:#fff}.cwPetal i:nth-child(3n){background:#FBEDE6}
 .sc.s-bloom .cwPetal i{animation:cwFall calc(3.2s + var(--q)*2s) calc(var(--q)*1.5s) ease-in both}
 @keyframes cwFall{0%{opacity:0;transform:none}8%{opacity:1}88%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--q) - .3)*36cqw),96cqh) rotate(calc(var(--r)*560deg))}}
+[data-theme="christian-wedding-001"] .inv{--foot:url(/engine/templates/christian-wedding-001/assets/cover.svg);--foot-r:1.2}

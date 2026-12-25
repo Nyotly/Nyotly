@@ -12,7 +12,7 @@ export const config = design({
     features: ['Three offerings into the fire', 'Original phulkari and bonfire art', 'Bonfire, gidda and dinner timings', 'Countdown to the fire', 'Venue with Google Maps', 'Guest RSVP', 'Festive music'] },
   fonts: ['Langar', 'Mukta Mahee:wght@400;500;600;700'],
   palette: { khaddar: '#7A1230', silk: '#FFC63A', orange: '#FF7A1F', pink: '#F0488A', night: '#1C2A56' },
-  look: { cover: 'frame', cards: 'panel', count: 'tiles', info: 'grid', head: 'center' },
+  look: { foot: 'scene', cover: 'frame', cards: 'panel', count: 'tiles', info: 'grid', head: 'center' },
   opening: { act: 'each', kickerHi: 'ਲੋਹੜੀ ਦੀਆਂ ਲੱਖ ਲੱਖ ਵਧਾਈਆਂ', kickerLang: 'pa', kicker: 'Happy Lohri', sayKick: 'Come round the fire with', prompt: 'Throw all three into the fire', label: 'Invitation: Lohri bonfire',
     steps: [[60, 'dance'], [250, 'blaze']], eachWait: 900, nameAt: 1200, leaveAt: 4800, bits: { n: 34, cls: 'loBits' } },
   music: { mood: 'festive' },

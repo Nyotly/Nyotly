@@ -14,6 +14,7 @@
 /* saved invitations that use the timeline layout */
 [data-theme="midnight-lanterns-birthday-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="midnight-lanterns-birthday-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="midnight-lanterns-birthday-001"] .ev-time small{color:var(--soft)}[data-theme="midnight-lanterns-birthday-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="midnight-lanterns-birthday-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="midnight-lanterns-birthday-001"] .ev-mark .rose{color:var(--accent)}
 [data-theme="midnight-lanterns-birthday-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="midnight-lanterns-birthday-001"] .inv{--foot:url(/engine/templates/midnight-lanterns-birthday-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/midnight-lanterns-birthday-001/assets/wide.svg);--foot-wr:0.625}
 /* new opening */
 body[data-theme="midnight-lanterns-birthday-001"] .env.sc{--sc-bg:#070B26;--sc-ink:#FFEBD0;--sc-name:#FFD98A;--sc-accent:#FFD98A;--sc-hi:#FFD98A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:19%;--sc-size:14cqw}
 body[data-theme="midnight-lanterns-birthday-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
@@ -22,4 +23,3 @@ body[data-theme="midnight-lanterns-birthday-001"] .env.sc>.sc-plaque{flex-direct
 .sc.s-lit .mine{transform:translate(-128px,-470px) scale(.42);transition:transform 3.4s cubic-bezier(.4,.1,.3,1)}
 .sc .ln{opacity:0;transform:translateY(130px)}.sc.s-lit .ln{opacity:1;transform:none;transition:transform 3s calc(var(--n)*45ms) cubic-bezier(.2,.6,.3,1),opacity .9s calc(var(--n)*45ms)}
 /* end opening */
-[data-theme="midnight-lanterns-birthday-001"] .inv{--foot:url(/engine/templates/midnight-lanterns-birthday-001/assets/cover.svg);--foot-wide:url(/engine/templates/midnight-lanterns-birthday-001/assets/wide.svg)}

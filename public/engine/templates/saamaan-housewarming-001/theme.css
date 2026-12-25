@@ -19,3 +19,4 @@ body[data-theme="saamaan-housewarming-001"] .sc-hi{font-family:var(--display);fo
 .sc .cat{transform:translateY(112px)}.sc.s-go .cat{transform:none;transition:transform .8s .25s cubic-bezier(.3,1.5,.5,1)}.sc .blb{opacity:.35}.sc.s-go .blb{opacity:1;transition:opacity .6s calc(var(--n,0)*200ms)}
 .sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
 /* end opening */
+[data-theme="saamaan-housewarming-001"] .inv{--foot:url(/engine/templates/saamaan-housewarming-001/assets/cover.svg);--foot-r:1.2}

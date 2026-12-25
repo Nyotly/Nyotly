@@ -35,3 +35,4 @@
 .supbits i{left:50%;top:62%;width:2.6cqw;height:1.7cqw;background:#FF4F8B}.supbits i:nth-child(4n){background:#14B8A6}.supbits i:nth-child(4n+1){background:#7B4DFF;border-radius:50%;height:2.2cqw;width:2.2cqw}.supbits i:nth-child(4n+2){background:#fff}
 .sc.s-bang .supbits i{animation:supBang calc(1.7s + var(--r)*1.1s) calc(var(--q)*.25s) cubic-bezier(.15,.7,.4,1) both}
 @keyframes supBang{0%{opacity:0;transform:none}6%{opacity:1}50%{opacity:1;transform:translate(calc((var(--r) - .5)*110cqw),calc(-14cqh - var(--q)*44cqh)) rotate(400deg)}100%{opacity:0;transform:translate(calc((var(--r) - .5)*130cqw),40cqh) rotate(900deg)}}
+[data-theme="surprise-birthday-001"] .inv{--foot:url(/engine/templates/surprise-birthday-001/assets/cover.svg);--foot-r:1.2}

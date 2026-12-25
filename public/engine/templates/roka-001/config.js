@@ -10,7 +10,7 @@ export const config = design({
     features: ['Complete-the-thaal opening', 'Original phulkari embroidery art', 'Shagun and lunch timings', 'Countdown to the roka', 'Venue with Google Maps', 'Guest RSVP', 'Cheerful music'] },
   fonts: ['Yeseva One', 'Mukta Mahee:wght@400;600;700'],
   palette: { mustard: '#F9BE45', phulkari: '#B5124F', orange: '#D9560B', green: '#1F8A5B', ink: '#4A0A24' },
-  look: { cover: 'poster', cards: 'panel', count: 'strip', info: 'chips', head: 'badge' }, blessingLang: 'pa',
+  look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'strip', info: 'chips', head: 'badge' }, blessingLang: 'pa',
   opening: { act: 'each', kickerHi: 'ਰੋਕਾ', kickerLang: 'pa', kicker: 'Help us fill the thaal', sayKick: 'Rishta pakka', prompt: 'Place the three shaguns', label: 'Invitation: a roka ceremony', eachWait: 900,
     steps: [[100, 'gold'], [500, 'gen']], nameAt: 1700, leaveAt: 5000 },
   music: { mood: 'cheerful' },

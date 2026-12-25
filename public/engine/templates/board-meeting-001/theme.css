@@ -30,3 +30,4 @@ body[data-theme="board-meeting-001"] :is(.sc-sk,.sc-kick){letter-spacing:.02em;t
 .sc.s-set .bm-t{opacity:1;transform:none;transition:opacity .3s calc(var(--i)*70ms) ease,transform .45s calc(var(--i)*70ms) cubic-bezier(.3,.8,.3,1)}
 .sc.s-light .bm-lamp{opacity:1;transition:opacity 1.1s ease}
 @media (max-height:700px) and (max-aspect-ratio:3/4){body[data-theme="board-meeting-001"] .env.sc{--sc-say:9.5%;--sc-size:9cqw}}
+[data-theme="board-meeting-001"] .inv{--foot:url(/engine/templates/board-meeting-001/assets/cover.svg);--foot-r:1.2}

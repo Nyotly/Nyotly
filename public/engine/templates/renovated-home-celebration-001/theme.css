@@ -26,3 +26,4 @@ body[data-theme="renovated-home-celebration-001"] .env.sc{--sc-bg:#FFE0A6;--sc-i
 .sc.s-clear .sheet{transform:translate(-460px,90px) rotate(-8deg);transition:transform 1s cubic-bezier(.5,0,.6,1)}
 .sc.s-clear .lad{transform:translateX(-190px);transition:transform .9s cubic-bezier(.5,0,.7,1) .15s}.sc.s-clear .tins{transform:translateX(160px);transition:transform .8s cubic-bezier(.5,0,.7,1) .2s}
 .sc:not(.s-begun) .p1 .roll{animation:rhNudge 3.4s ease-in-out infinite}@keyframes rhNudge{0%,60%,100%{translate:0 0}78%{translate:0 7px}}
+[data-theme="renovated-home-celebration-001"] .inv{--foot:url(/engine/templates/renovated-home-celebration-001/assets/cover.svg);--foot-r:1.2}

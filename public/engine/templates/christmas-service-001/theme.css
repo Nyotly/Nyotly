@@ -31,3 +31,4 @@ body[data-theme="christmas-service-001"] .sc-hi{font-family:var(--display);font-
 .csMotes i{left:calc(12% + var(--r)*76%);top:calc(40% + var(--q)*40%);width:1.1cqw;height:1.1cqw;border-radius:50%;background:#FFE3A8}
 .sc.s-floor .csMotes i{animation:csRise calc(3s + var(--r)*2s) calc(var(--q)*.8s) ease-out both}
 @keyframes csRise{0%{opacity:0;transform:none}30%{opacity:.85}100%{opacity:0;transform:translateY(-24cqh)}}
+[data-theme="christmas-service-001"] .inv{--foot:url(/engine/templates/christmas-service-001/assets/cover.svg);--foot-r:1.2}

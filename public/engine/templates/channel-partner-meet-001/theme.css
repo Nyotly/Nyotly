@@ -20,3 +20,4 @@ body[data-theme="channel-partner-meet-001"] .env.sc{--sc-bg:#FBC6AA;--sc-ink:#1B
 .sc.s-lock .cpSpark{animation:cpSpark .7s ease-out both}@keyframes cpSpark{40%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
 .sc.s-mesh .cpGear{transform:rotate(var(--a));transition:transform 4.6s cubic-bezier(.3,.1,.5,1)}
 .sc.s-mesh .cpGlow{opacity:1;transition:opacity .9s ease}
+[data-theme="channel-partner-meet-001"] .inv{--foot:url(/engine/templates/channel-partner-meet-001/assets/cover.svg);--foot-r:1.2}

@@ -10,7 +10,7 @@ export const config = design({
     features: ['Potter’s wheel opening', 'Open-day programme', 'Suits pottery, dance, yoga and photography', 'Countdown to the first class', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
   fonts: ['Young Serif', 'Karla:wght@400;600;700'],
   palette: { indigo: '#2B3578', clay: '#D98258', terracotta: '#9A4526', mist: '#EEF0F9', sand: '#F6E3D6' },
-  look: { cover: 'card', cards: 'plain', count: 'round', info: 'chips' },
+  look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'round', info: 'chips' },
   opening: { act: 'hold', holdMs: 1900, kicker: 'A new studio is taking shape', sayKick: 'Come to the opening of', prompt: 'Press and hold to shape the clay', label: 'Invitation to a studio opening',
     steps: [[250, 'glaze'], [900, 'stems']], nameAt: 1700 },
   music: { mood: 'cheerful' },

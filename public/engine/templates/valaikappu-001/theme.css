@@ -33,3 +33,4 @@ body[data-theme="valaikappu-001"] .env.sc{--sc-bg:#0A4D30;--sc-ink:#5A0716;--sc-
 .sc.s-lit .vkfall i{animation:vkFall calc(3s + var(--r)*2s) calc(var(--q)*1.3s) ease-in both}
 .vkfall i{left:calc(var(--r)*100%);top:-4%;width:3cqw;height:2.2cqw;border-radius:70% 20% 70% 20%;background:#FFFDF2}.vkfall i:nth-child(3n){background:#D62F50}
 @keyframes vkFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*36cqw),108cqh) rotate(calc(var(--r)*640deg))}}
+[data-theme="valaikappu-001"] .inv{--foot:url(/engine/templates/valaikappu-001/assets/cover.svg);--foot-r:1.2}

@@ -10,7 +10,7 @@ export const config = design({
     features: ['Violin and bow opening', 'Original birds-on-the-staff artwork', 'Concert programme with timings', 'Concert manners for guests', 'Countdown to the first note', 'Map and directions', 'Seat RSVP'] },
   fonts: ['Libre Bodoni:ital,wght@0,500;0,600;1,500', 'Karla:wght@400;500;600;700'],
   palette: { mist: '#E9EFF5', blue: '#7E93B5', ink: '#27304A', walnut: '#6B3A20', amber: '#D07A32' },
-  look: { cover: 'poster', cards: 'list', count: 'strip', info: 'grid', head: 'left' },
+  look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'strip', info: 'grid', head: 'left' },
   opening: { act: 'tap', kicker: 'A new piece, for you', sayKick: 'You are invited to', prompt: 'Tap to draw the bow', label: 'Invitation: school music recital',
     steps: [[60, 'play'], [650, 'fly'], [3000, 'hop']], nameAt: 2700, leaveAt: 6300 },
   music: { mood: 'elegant' },

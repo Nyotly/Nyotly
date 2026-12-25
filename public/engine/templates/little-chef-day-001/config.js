@@ -10,7 +10,7 @@ export const config = design({
     features: ['Hold-to-stir opening', 'Original cookie and chef hat artwork', 'Cooking stations and timings', 'Allergy and apron notes', 'Countdown', 'School location with Google Maps', 'RSVP for parents'] },
   fonts: ['Titan One', 'Nunito Sans:wght@400;600;700'],
   palette: { butter: '#FFE98F', gingham: '#2F6FC4', tomato: '#E4502E', leaf: '#3AA66B', navy: '#12305E' },
-  look: { cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes' },
+  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes' },
   opening: { act: 'hold', holdMs: 2000, kicker: 'Something is cooking at school', sayKick: 'Aprons on for', prompt: 'Press and hold to stir', label: 'Invitation: Little Chef Day',
     steps: [[150, 'pop'], [950, 'hats']], nameAt: 1700, bits: { n: 18, cls: 'lcSugar' } },
   music: { mood: 'cheerful' },

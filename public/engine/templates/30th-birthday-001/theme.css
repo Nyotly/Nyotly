@@ -36,3 +36,4 @@
 .nwbits i{left:calc(var(--r)*100%);top:60%;width:3cqw;height:2cqw;background:#F7C32E}.nwbits i:nth-child(3n){background:#fff}.nwbits i:nth-child(3n+1){background:#1A1718;border-radius:50%;height:2.4cqw;width:2.4cqw}
 .sc.s-pop .nwbits i{animation:nwPop calc(1.6s + var(--r)*1.2s) calc(var(--q)*.3s) cubic-bezier(.2,.7,.4,1) both}
 @keyframes nwPop{0%{opacity:0;transform:none}12%{opacity:1}55%{transform:translate(calc((var(--r) - .5)*60cqw),calc(-20cqh - var(--q)*50cqh)) rotate(300deg);opacity:1}100%{opacity:0;transform:translate(calc((var(--r) - .5)*80cqw),50cqh) rotate(700deg)}}
+[data-theme="30th-birthday-001"] .inv{--foot:url(/engine/templates/30th-birthday-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/30th-birthday-001/assets/wide.svg);--foot-wr:0.625}

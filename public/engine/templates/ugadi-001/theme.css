@@ -41,3 +41,4 @@ body[data-theme="ugadi-001"] .sc-kick{letter-spacing:.12em}
 .ugPuvvu i:nth-child(odd){left:calc(var(--r)*12%)}.ugPuvvu i:nth-child(even){left:calc(86% + var(--r)*12%)}
 .sc.s-bloom .ugPuvvu i{animation:ugFall calc(3s + var(--r)*2s) calc(var(--q)*1.6s) ease-in both}
 @keyframes ugFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.95;transform:translate(calc((var(--q) - .5)*10cqw),106cqh) rotate(calc(var(--r)*540deg))}}
+[data-theme="ugadi-001"] .inv{--foot:url(/engine/templates/ugadi-001/assets/cover.svg);--foot-r:1.2}

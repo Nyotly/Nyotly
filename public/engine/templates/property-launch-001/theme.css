@@ -24,3 +24,4 @@ body[data-theme="property-launch-001"] .env.sc{--sc-bg:#DAD4C6;--sc-ink:#1C2740;
 .sc .lamp1{opacity:0}
 .sc.s-lamps .lamp1{opacity:1;transition:opacity .5s}
 .sc.s-lamps :is(.f2,.f3) .lamp1{transition-delay:.12s}.sc.s-lamps :is(.f4,.f5) .lamp1{transition-delay:.26s}.sc.s-lamps :is(.f6,.f7,.f8) .lamp1{transition-delay:.42s}
+[data-theme="property-launch-001"] .inv{--foot:url(/engine/templates/property-launch-001/assets/cover.svg);--foot-r:1.2}

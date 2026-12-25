@@ -19,3 +19,4 @@ body[data-theme="exhibition-001"] .env.sc{--sc-bg:#0B0B0B;--sc-ink:#F6F6F4;--sc-
 .sc:not(.s-begun) .hand{animation:exNudge 3.2s ease-in-out infinite}@keyframes exNudge{0%,60%,100%{translate:0 0}78%{translate:12px 0}}
 .sc .beams{opacity:0}.sc.s-lamps .beams{opacity:1;transition:opacity .9s ease}
 body[data-theme="exhibition-001"] .env.sc>.sc-plaque{padding:12px 22px 11px;background:#121212;border-bottom:4px solid #FF7A2E}
+[data-theme="exhibition-001"] .inv{--foot:url(/engine/templates/exhibition-001/assets/cover.svg);--foot-r:1.2}

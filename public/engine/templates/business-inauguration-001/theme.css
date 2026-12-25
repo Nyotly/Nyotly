@@ -34,3 +34,4 @@ body[data-theme="business-inauguration-001"] .env.sc{--sc-bg:#0A2527;--sc-ink:#F
 .blkbits i{left:50%;top:57%;width:1.7cqw;height:1.7cqw;border-radius:50%;background:#C81E27}.blkbits i:nth-child(3n){background:#FFB02E}
 .sc.s-print .blkbits i{animation:blkDust calc(.8s + var(--r)*.7s) ease-out both}
 @keyframes blkDust{0%{opacity:.9;transform:translate(calc((var(--r) - .5)*60cqw),0)}100%{opacity:0;transform:translate(calc((var(--r) - .5)*108cqw),calc((var(--q) - .65)*30cqw)) scale(.4)}}
+[data-theme="business-inauguration-001"] .inv{--foot:url(/engine/templates/business-inauguration-001/assets/cover.svg);--foot-r:1.2}

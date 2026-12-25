@@ -10,7 +10,7 @@ export const config = design({
     features: ['Press-and-hold opening', 'Solitaire drawn facet by facet', 'Mumbai skyline at night', 'Evening schedule with dress code', 'Countdown to the evening', 'Venue with Google Maps', 'Guest RSVP and music'] },
   fonts: ['Italiana', 'Jost:wght@400;500;600;700'],
   palette: { charcoal: '#111113', champagne: '#E6CDA6', ice: '#DDEBF1', velvet: '#2A282C', ivory: '#F6F0E6' },
-  look: { cover: 'full', cards: 'list', count: 'big', info: 'list', head: 'left' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'list', count: 'big', info: 'list', head: 'left' }, coverWide: 'wide.svg',
   opening: { act: 'hold', holdMs: 2300, kicker: 'Something small, for a long time', sayKick: 'With love', prompt: 'Press and hold the box', label: 'Invitation: a ring ceremony',
     steps: [[80, 'shine'], [500, 'tw']], nameAt: 1000, leaveAt: 4800 },
   music: { mood: 'elegant' },

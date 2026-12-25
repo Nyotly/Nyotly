@@ -10,7 +10,7 @@ export const config = design({
     features: ['Pull-the-rope curtain opening', 'Original paper-craft stage and children', 'Reporting, show and prize timings', 'Notes for parents', 'Countdown to the show', 'Venue with Google Maps', 'Guest RSVP', 'Cheerful music'] },
   fonts: ['Lilita One', 'Nunito:wght@400;600;700;800'],
   palette: { sky: '#E6F5FD', cobalt: '#1E4FA8', tomato: '#C92A24', sun: '#FFC52E', ink: '#14264D' },
-  look: { cover: 'card', cards: 'ticket', count: 'strip', info: 'notes' },
+  look: { foot: 'scene', cover: 'card', cards: 'ticket', count: 'strip', info: 'notes' },
   opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: 1 }, kicker: 'The show is about to begin', sayKick: 'Please take your seats for', prompt: 'Pull the rope down', label: 'Invitation: School Annual Day',
     steps: [[80, 'set'], [850, 'kids'], [1450, 'lights']], nameAt: 1700, bits: { n: 24, cls: 'sad-conf' } },
   music: { mood: 'cheerful' },

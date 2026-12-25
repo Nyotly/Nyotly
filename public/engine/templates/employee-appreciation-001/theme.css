@@ -18,3 +18,4 @@ body[data-theme="employee-appreciation-001"] .env.sc{--sc-bg:#063F41;--sc-ink:#F
 .sc .nt.n0:not(.on){animation:eaPeek 5s ease-in-out infinite}@keyframes eaPeek{0%,70%,100%{translate:0 0}80%{translate:0 -5px}}
 .sc.s-full .heart{animation:eaBeat .9s ease-in-out .05s}@keyframes eaBeat{30%{transform:scale(1.05)}55%{transform:scale(.99)}75%{transform:scale(1.03)}}
 .sc.s-glow :is(.lights,.aura){opacity:1;transition:opacity .9s ease}
+[data-theme="employee-appreciation-001"] .inv{--foot:url(/engine/templates/employee-appreciation-001/assets/cover.svg);--foot-r:1.2}

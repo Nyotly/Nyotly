@@ -33,3 +33,5 @@ body[data-theme="investor-meet-001"] .env.sc .sc-prompt i{background:#17805F}
 .sc .im-turn{transform-origin:200px 640px;transform:rotate(calc(var(--p)*7deg))}
 /* lead */
 .sc .im-lead{transform:translate(calc(clamp(0,var(--p)*6 - 0,1)*48px + clamp(0,var(--p)*6 - 1,1)*46px + clamp(0,var(--p)*6 - 2,1)*48px + clamp(0,var(--p)*6 - 3,1)*48px + clamp(0,var(--p)*6 - 4,1)*52px + clamp(0,var(--p)*6 - 5,1)*54px),calc(clamp(0,var(--p)*6 - 0,1)*-46px + clamp(0,var(--p)*6 - 1,1)*20px + clamp(0,var(--p)*6 - 2,1)*-78px + clamp(0,var(--p)*6 - 3,1)*22px + clamp(0,var(--p)*6 - 4,1)*-92px + clamp(0,var(--p)*6 - 5,1)*-62px))}
+[data-theme="investor-meet-001"] .inv{--foot:url(/engine/templates/investor-meet-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/investor-meet-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="investor-meet-001"] .inv{--sky:.36}

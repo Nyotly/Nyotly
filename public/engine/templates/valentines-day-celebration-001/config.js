@@ -10,7 +10,7 @@ export const config = design({
     features: ['Three-keys opening', 'Original dusk river scene', 'Evening programme', 'Countdown to the evening', 'Venue with Google Maps', 'Guest RSVP', 'Romantic music'] },
   fonts: ['Gloock', 'Figtree:wght@400;500;600;700'],
   palette: { blush: '#FBE4E3', raspberry: '#A3123F', plum: '#3E1240', lamp: '#FFC98A', rose: '#E86A86' },
-  look: { cover: 'card', cards: 'tag', count: 'round', info: 'list' },
+  look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'round', info: 'list' },
   opening: { act: 'each', kicker: 'Three locks, three keys', sayKick: 'Be our Valentines', prompt: 'Turn the three keys', label: 'Invitation: a Valentine’s Day evening',
     steps: [[150, 'lamps'], [500, 'hearts']], nameAt: 1300, bits: { n: 16, cls: 'vhearts' } },
   music: { mood: 'romantic' },

@@ -20,3 +20,5 @@ body[data-theme="office-retirement-001"] .env.sc{--sc-bg:#1C210D;--sc-ink:#F4EFD
 .sc.s-open .dl{transform:scaleX(.1) skewY(3deg);transition:transform 1.5s cubic-bezier(.5,0,.15,1)}.sc.s-open .dr{transform:scaleX(.1) skewY(-3deg);transition:transform 1.5s cubic-bezier(.5,0,.15,1)}
 .sc .wt{transform-origin:200px 440px}.sc.s-rest .wt{transform:translateY(196px) scale(.56) rotate(-90deg);transition:transform 1.4s cubic-bezier(.4,0,.15,1)}
 .sc:not(.is-down,.s-go) .crown{animation:orCue 3s ease-in-out infinite}@keyframes orCue{0%,60%,100%{translate:0 0}75%{translate:3px 0}}
+[data-theme="office-retirement-001"] .inv{--foot:url(/engine/templates/office-retirement-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/office-retirement-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="office-retirement-001"] .inv{--sky:.34}

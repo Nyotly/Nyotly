@@ -37,3 +37,4 @@ body[data-theme="annual-general-meeting-001"] :is(.sc-sk,.sc-kick){letter-spacin
 .sc.s-lift .ag-press{transform:translateY(420px) rotate(5deg);transition:transform .95s cubic-bezier(.5,0,.3,1)}
 .sc.s-lift .ag-sh{opacity:0;transform:translateY(420px);transition:transform .95s cubic-bezier(.5,0,.3,1),opacity .7s ease}
 [data-theme="annual-general-meeting-001"] .nm-l{--nm:1em}[data-theme="annual-general-meeting-001"] .nm-xl{--nm:.98em}[data-theme="annual-general-meeting-001"] .nm-xxl{--nm:.8em}
+[data-theme="annual-general-meeting-001"] .inv{--foot:url(/engine/templates/annual-general-meeting-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/annual-general-meeting-001/assets/wide.svg);--foot-wr:0.625}

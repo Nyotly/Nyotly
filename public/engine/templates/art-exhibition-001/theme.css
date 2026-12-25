@@ -32,3 +32,4 @@
 @keyframes aeSettle{0%{transform:rotate(0)}25%{transform:rotate(-1.4deg)}55%{transform:rotate(.7deg)}80%{transform:rotate(-.25deg)}100%{transform:rotate(0)}}
 .sc:not(.s-begun) .ae-pic{animation:aeHang 5s ease-in-out infinite}
 @keyframes aeHang{0%,100%{transform:rotate(9deg)}50%{transform:rotate(8.2deg)}}
+[data-theme="art-exhibition-001"] .inv{--foot:url(/engine/templates/art-exhibition-001/assets/cover.svg);--foot-r:1.3}

@@ -37,3 +37,5 @@ body[data-theme="reception-001"] .env.sc{--sc-bg:#060C22;--sc-ink:#EAF1FF;--sc-a
 .rcSpark i{left:calc(20% + var(--r)*60%);top:calc(33% + var(--q)*16%);width:2.6cqw;height:2.6cqw;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
 .sc.s-lit .rcSpark i{animation:rcSp 1.4s calc(var(--r)*1.8s) ease-in-out both}
 @keyframes rcSp{0%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(1) rotate(30deg)}100%{opacity:0;transform:scale(.2) rotate(60deg)}}
+[data-theme="reception-001"] .inv{--foot:url(/engine/templates/reception-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/reception-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="reception-001"] .inv{--sky:.26}

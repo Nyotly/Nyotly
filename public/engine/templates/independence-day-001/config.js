@@ -10,7 +10,7 @@ export const config = design({
     features: ['Kite-flying opening', 'Original print-poster artwork', 'Hoisting, programme and breakfast timings', 'Countdown to 15 August', 'Venue with Google Maps', 'Guest RSVP', 'Uplifting music'] },
   fonts: ['Big Shoulders Display:wght@700;800', 'Work Sans:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { paper: '#FBF8F1', saffron: '#FF8A3D', green: '#1F7A4A', navy: '#0A0A7A', sky: '#7C89C9' },
-  look: { cover: 'split', cards: 'list', count: 'line', info: 'list', head: 'left', side: 'right' },
+  look: { foot: 'scene', cover: 'split', cards: 'list', count: 'line', info: 'list', head: 'left', side: 'right' },
   opening: { act: 'pull', pull: { axis: 'y', by: 230, dir: 1 }, kickerHi: 'स्वतंत्रता दिवस', kicker: '15 August 2027', sayKick: 'Independence Day at', prompt: 'Pull the string down', label: 'Invitation: Independence Day flag hoisting',
     steps: [[40, 'open'], [250, 'petals']], nameAt: 1400, leaveAt: 5000, bits: { n: 26, cls: 'id-pet' } },
   music: { mood: 'elegant' },

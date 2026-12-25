@@ -23,3 +23,4 @@ body[data-theme="pushpanjali-puja-001"] .env.sc>.sc-plaque{flex-direction:column
 @keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
 .sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
 /* end opening */
+[data-theme="pushpanjali-puja-001"] .inv{--foot:url(/engine/templates/pushpanjali-puja-001/assets/cover.svg);--foot-r:1.2}

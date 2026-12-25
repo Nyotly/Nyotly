@@ -30,3 +30,4 @@ body[data-theme="bbq-party-001"] .sc-name{line-height:.82;text-transform:upperca
 .sc .bqSm{opacity:0;transform:translateY(40px)}.sc.s-smoke .bqSm{animation:bqSmoke 3.4s ease-out infinite}.sc .m1{animation-delay:.6s!important}.sc .m2{animation-delay:1.2s!important}@keyframes bqSmoke{0%{opacity:0;transform:translateY(40px)}35%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
 .bqSpark i{left:calc(18% + var(--r)*64%);top:58%;width:5px;height:5px;border-radius:50%;background:#FFB35C}
 .sc.s-fire .bqSpark i{animation:bqFly calc(1.6s + var(--q)*1.8s) ease-out calc(var(--r)*1.6s) infinite}@keyframes bqFly{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*90px),-34cqh) scale(.3)}}
+[data-theme="bbq-party-001"] .inv{--foot:url(/engine/templates/bbq-party-001/assets/cover.svg);--foot-r:1.2}

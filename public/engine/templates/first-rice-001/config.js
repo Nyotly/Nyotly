@@ -11,7 +11,7 @@ export const config = design({
     features: ['Lamp-lighting opening', 'Original uruli, leaf and temple lamp artwork', 'Malayalam heading', 'Temple reporting time and dress', 'Countdown', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
   fonts: ['Baloo Chettan 2:wght@500;600;700', 'Manjari:wght@400;700'],
   palette: { mundu: '#F6F3E4', leaf: '#1D6B3C', forest: '#0E3A25', zari: '#C9992C', ink: '#16301F' },
-  look: { cover: 'split', cards: 'path', count: 'strip', info: 'grid', head: 'left', side: 'right' },
+  look: { foot: 'scene', cover: 'split', cards: 'path', count: 'strip', info: 'grid', head: 'left', side: 'right' },
   opening: { act: 'tap', kickerHi: 'ചോറൂണ്', kickerLang: 'ml', kicker: 'The first taste of rice', sayKick: 'Bless the first rice of', prompt: 'Light the lamp', label: 'Invitation: First Rice Ceremony',
     steps: [[60, 'lamp'], [650, 'wall'], [1300, 'rice']], nameAt: 2100, leaveAt: 5400 },
   blessingLang: 'ml',

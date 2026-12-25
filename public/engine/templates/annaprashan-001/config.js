@@ -11,7 +11,7 @@ export const config = design({
     features: ['Tray-game opening', 'Original alpona, topor and silver artwork', 'Bengali heading', 'Muhurat and bhoj timings', 'Countdown', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
   fonts: ['Atma:wght@400;500;600;700', 'Hind Siliguri:wght@400;600;700'],
   palette: { alta: '#B5121B', shola: '#FBFAF8', silver: '#C6CCD5', slate: '#4C525C', ink: '#2A1416' },
-  look: { cover: 'frame', cards: 'list', count: 'line', info: 'list' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'line', info: 'list' }, coverWide: 'wide.svg',
   opening: { act: 'each', eachWait: 1000, kickerHi: 'মুখে ভাত', kickerLang: 'bn', kicker: 'First rice, first choice', sayKick: 'Come and bless', prompt: 'Touch the four things', label: 'Invitation: Annaprashan',
     steps: [[60, 'grand'], [600, 'spoon']], nameAt: 1500 },
   blessingLang: 'bn',

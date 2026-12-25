@@ -11,7 +11,7 @@ export const config = design({
     features: ['Pull-the-tie opening', 'Original office and beach artwork', 'Wide picture for laptops', 'Party plan with timings', 'Notes on gifts, photos and parking', 'Countdown to the party', 'Map and directions', 'Guest RSVP'] },
   fonts: ['Young Serif', 'Figtree:wght@400;500;600;700'],
   palette: { slate: '#43525F', sea: '#1F7F78', mist: '#CDEBDD', sand: '#F6E6C6', coral: '#E8705A' },
-  look: { cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'left', side: 'right' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'left', side: 'right' }, coverWide: 'wide.svg',
   opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: 1 }, kicker: 'It is six o’clock', sayKick: 'No more meetings for', prompt: 'Pull the tie loose', label: 'Invitation: retirement party',
     steps: [[250, 'free'], [1000, 'sea']], nameAt: 2100, leaveAt: 5500 },
   music: { mood: 'elegant' },

@@ -33,3 +33,5 @@ body[data-theme="bachelorette-party-001"] .sc-name{line-height:1;text-shadow:0 .
 .sc.s-specs .bpHearts i{animation:bpFall calc(3s + var(--q)*2s) calc(var(--r)*1.2s) ease-in both}
 @keyframes bpFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.8;transform:translate(calc((var(--q) - .5)*30cqw),110cqh) rotate(calc(var(--r)*540deg))}}
 body[data-theme="bachelorette-party-001"] .sc-plaque{padding:8px 18px;border-radius:99px;background:#5B0A36}body[data-theme="bachelorette-party-001"] .sc-kick{letter-spacing:.12em}
+[data-theme="bachelorette-party-001"] .inv{--foot:url(/engine/templates/bachelorette-party-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/bachelorette-party-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="bachelorette-party-001"] .inv{--sky:.4}

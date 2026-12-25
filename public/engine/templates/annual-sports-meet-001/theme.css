@@ -41,3 +41,4 @@ body[data-theme="annual-sports-meet-001"] .sc-prompt i{background:#0E1430}
 .smEmber i{left:calc(34% + var(--r)*32%);top:58%;width:1.3cqw;height:1.3cqw;border-radius:50%;background:#FFC27A}.smEmber i:nth-child(3n){background:#FF7A1A}
 .sc.s-fire .smEmber i{animation:smRise calc(1.8s + var(--q)*1.8s) calc(var(--r)*1.6s) ease-out both}
 @keyframes smRise{0%{opacity:0}12%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*46cqw),-34cqh) scale(.4)}}
+[data-theme="annual-sports-meet-001"] .inv{--foot:url(/engine/templates/annual-sports-meet-001/assets/cover.svg);--foot-r:1.2}

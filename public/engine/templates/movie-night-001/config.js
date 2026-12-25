@@ -10,7 +10,7 @@ export const config = design({
     features: ['Start-the-projector opening', 'Original courtyard cinema artwork', 'Ticket-style show times', 'Notes on seating, food and blankets', 'Countdown to the first show', 'Map and directions', 'Guest RSVP', 'Easy evening music'] },
   fonts: ['Limelight', 'Karla:wght@400;500;600;700;800'],
   palette: { night: '#0B2C33', sheet: '#FFF3DA', amber: '#FFC45A', popcorn: '#D9402F', teal: '#1B5E64' },
-  look: { cover: 'full', cards: 'ticket', count: 'strip', info: 'list' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'ticket', count: 'strip', info: 'list' }, coverWide: 'wide.svg',
   opening: { act: 'tap', kicker: 'Quiet, please', sayKick: 'Now showing', prompt: 'Tap to start the projector', label: 'Invitation: movie night',
     steps: [[80, 'lamp'], [350, 'three'], [1150, 'two'], [1950, 'one'], [2700, 'film'], [2900, 'pop']], nameAt: 3000, leaveAt: 6600 },
   music: { mood: 'cheerful' },

@@ -31,3 +31,4 @@ body[data-theme="sangeet-001"] .env.sc{--sc-bg:#2A0420;--sc-accent:#FFD166;--sc-
 .sgSeq i{left:calc(var(--r)*100%);top:calc(28% + var(--q)*30%);width:2.1cqw;height:2.1cqw;border-radius:50%;background:radial-gradient(circle,#FFFBE8 20%,#FFD166 60%)}.sgSeq i:nth-child(3n){background:#FF8FBC}.sgSeq i:nth-child(4n){background:#5FE0D2}
 .sc.s-dup .sgSeq i{animation:sgFly calc(1.8s + var(--q)*1.6s) calc(var(--r)*1s) ease-out both}
 @keyframes sgFly{0%{opacity:0;transform:translateY(16cqh) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*46cqw),-26cqh) scale(1)}}
+[data-theme="sangeet-001"] .inv{--foot:url(/engine/templates/sangeet-001/assets/cover.svg);--foot-r:1.2}

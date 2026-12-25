@@ -30,3 +30,4 @@ body[data-theme="bhai-dooj-001"] .env.sc{--sc-bg:#8E2C1B;--sc-ink:#5E0F2C;--sc-h
 .bd-gr i{left:calc(36% + var(--r)*28%);top:38%;width:.9cqw;height:2.2cqw;border-radius:50%;background:#FFFDF2}.bd-gr i:nth-child(4n){width:2.2cqw;height:1.7cqw;background:#E4405F}
 .sc.s-rice .bd-gr i{animation:bdFall calc(1.1s + var(--q)*.9s) calc(var(--r)*.3s) cubic-bezier(.4,0,.9,.6) both}
 @keyframes bdFall{0%{opacity:0;transform:translateY(-8cqw)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*40cqw),62cqw) rotate(calc(var(--r)*500deg))}}
+[data-theme="bhai-dooj-001"] .inv{--foot:url(/engine/templates/bhai-dooj-001/assets/cover.svg);--foot-r:1.2}

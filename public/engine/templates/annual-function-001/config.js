@@ -10,7 +10,7 @@ export const config = design({
     features: ['LED wall opening', 'Original stage and tile artwork', 'Programme with timings', 'Countdown to the evening', 'Dress, shuttle and family notes', 'Venue with Google Maps', 'Guest RSVP', 'Festive music'] },
   fonts: ['Unbounded:wght@500;600;700', 'Be Vietnam Pro:wght@400;600;700'],
   palette: { night: '#160A33', violet: '#6A34D9', lilac: '#CDB4FF', teal: '#0FB3A3', mint: '#B4F5E8' },
-  look: { cover: 'card', cards: 'tag', count: 'tiles', info: 'grid', head: 'left' },
+  look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'tiles', info: 'grid', head: 'left' },
   opening: { act: 'tap', kicker: 'The stage is ready', sayKick: 'You are invited to', prompt: 'Touch the wall', label: 'Invitation: company Annual Day',
     steps: [[900, 'lit']], nameAt: 1500, leaveAt: 4900 },
   music: { mood: 'festive' },

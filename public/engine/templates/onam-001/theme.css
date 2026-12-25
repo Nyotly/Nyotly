@@ -36,3 +36,4 @@ body[data-theme="onam-001"] .sc-hi{font-family:"Noto Serif Malayalam",serif;font
 .on-petals i{left:calc(var(--r)*100%);top:-4%;width:3cqw;height:2.1cqw;border-radius:70% 20% 70% 20%;background:#FFCF2E}.on-petals i:nth-child(3n){background:#F0459A}.on-petals i:nth-child(3n+1){background:#fff}
 .sc.s-lay .on-petals i{animation:onFall calc(1.7s + var(--r)*1.4s) calc(var(--q)*1.5s) ease-in both}
 @keyframes onFall{0%{opacity:0;transform:none}12%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(calc((.5 - var(--r))*46cqw),calc(56cqh + var(--q)*22cqh)) rotate(calc(var(--q)*620deg))}}
+[data-theme="onam-001"] .inv{--foot:url(/engine/templates/onam-001/assets/cover.svg);--foot-r:1.2}

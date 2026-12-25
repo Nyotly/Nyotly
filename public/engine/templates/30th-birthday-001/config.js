@@ -9,7 +9,7 @@ export const config = design({
     features: ['Unfolding newspaper opening', 'Name as the front-page headline', 'Party plan in newspaper columns', 'Countdown to the party', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
   fonts: ['League Gothic', 'Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700', 'UnifrakturCook:wght@700'],
   palette: { newsprint: '#F6F1E6', ink: '#1A1718', red: '#C4122A', yellow: '#F7C32E', grey: '#565051' },
-  look: { cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'left' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'left' }, coverWide: 'wide.svg',
   opening: { act: 'pull', pull: { axis: 'y', by: 230, dir: 1 }, kicker: 'Fresh off the press', sayKick: 'Breaking news', prompt: 'Pull the band down', label: 'Invitation: a 30th birthday party',
     steps: [[250, 'pop']], nameAt: 900, bits: { n: 26, cls: 'nwbits' } },
   music: { mood: 'cheerful' },

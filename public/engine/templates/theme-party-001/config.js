@@ -9,7 +9,7 @@ export const config = design({
     features: ['Tearing poster opening', 'Original seventies poster artwork', 'What to wear for the theme', 'Evening in three reels', 'Countdown to first show', 'Google Maps venue', 'Guest RSVP'] },
   fonts: ['Chango', 'Familjen Grotesk:wght@400;500;600;700'],
   palette: { orange: '#FF7A1A', mango: '#FFB52E', purple: '#4B148F', lime: '#C6F032', pink: '#FF4F8B' },
-  look: { cover: 'split', cards: 'panel', count: 'tiles', info: 'notes', head: 'badge', side: 'right' },
+  look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'tiles', info: 'notes', head: 'badge', side: 'right' },
   opening: { act: 'tap', kicker: 'Now showing', sayKick: 'First day, first show', prompt: 'Tap to tear the poster', label: 'Invitation: a seventies film party',
     steps: [[60, 'tear'], [420, 'roll'], [900, 'pop']], nameAt: 1300, leaveAt: 4800 },
   music: { mood: 'festive' },

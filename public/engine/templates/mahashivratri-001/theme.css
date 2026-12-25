@@ -35,3 +35,5 @@ body[data-theme="mahashivratri-001"] .env.sc{--sc-bg:#04141B;--sc-accent:#F2B285
 .sc.s-bilva .b1{transition-delay:.2s}.sc.s-bilva .b2{transition-delay:.4s}.sc.s-bilva .b3{transition-delay:.55s}
 .sc.s-lit .flame{transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .sc.s-lit :is(.lit,.snow){opacity:1;transition:opacity 1.1s}
+[data-theme="mahashivratri-001"] .inv{--foot:url(/engine/templates/mahashivratri-001/assets/cover.svg);--foot-r:2.05}
+[data-theme="mahashivratri-001"] .inv{--sky:.37}

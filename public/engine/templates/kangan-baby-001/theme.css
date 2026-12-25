@@ -19,3 +19,4 @@ body[data-theme="kangan-baby-001"] .sc-hi{font-family:var(--display);font-size:1
 body[data-theme="kangan-baby-001"] .env.sc>.sc-plaque{flex-direction:column-reverse}
 .sc .bg{opacity:0;transform:translate(230px,-60px) rotate(40deg)}.sc.s-go .bg{opacity:1;transform:none;transition:transform 0.6s calc(0s + var(--n,0)*26ms) cubic-bezier(.3,.9,.4,1),opacity .35s calc(0s + var(--n,0)*26ms)}
 /* end opening */
+[data-theme="kangan-baby-001"] .inv{--foot:url(/engine/templates/kangan-baby-001/assets/cover.svg);--foot-r:1.2}

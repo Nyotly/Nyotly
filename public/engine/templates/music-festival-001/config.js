@@ -10,7 +10,7 @@ export const config = design({
     features: ['Light-the-stages opening', 'Original orchard poster, phone and laptop', 'Day-wise line-up', 'Camping, shuttle and entry notes', 'Countdown to gates', 'Venue with Google Maps', 'Guest count by RSVP', 'Festival music'] },
   fonts: ['Bagel Fat One', 'Hanken Grotesk:wght@400;500;600;700;800'],
   palette: { orange: '#FF7A1F', pink: '#FF4F8B', green: '#1F7A4D', plum: '#4A0D33', pith: '#FFF0D2' },
-  look: { cover: 'full', cards: 'tag', count: 'round', info: 'chips' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'tag', count: 'round', info: 'chips' }, coverWide: 'wide.svg',
   opening: { act: 'each', kicker: 'The stages are waiting', sayKick: 'A festival of music', prompt: 'Touch the three stages', label: 'Invitation: music festival',
     steps: [[80, 'wheel'], [300, 'sun']], nameAt: 1100, leaveAt: 4800 },
   music: { mood: 'cheerful' },

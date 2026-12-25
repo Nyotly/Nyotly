@@ -34,3 +34,5 @@ body[data-theme="ganpati-darshan-001"] .env.sc{--sc-bg:#070B26;--sc-ink:#FFFFFF;
 .env.sc .beam,.env.sc .halo,.env.sc .glowin{opacity:0}.env.sc .flame{opacity:0;transform:scale(0);transform-origin:50% 100%}
 .env.sc.s-lit :is(.beam,.halo,.glowin){opacity:1;transition:opacity .9s ease}.env.sc.s-lit .dusk{opacity:0;transition:opacity .9s ease}
 .env.sc.s-lit .flame{opacity:1;transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+[data-theme="ganpati-darshan-001"] .inv{--foot:url(/engine/templates/ganpati-darshan-001/assets/cover.svg);--foot-r:2.05}
+[data-theme="ganpati-darshan-001"] .inv{--sky:.45}

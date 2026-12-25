@@ -34,3 +34,4 @@ body[data-theme="ganpati-visarjan-001"] .env.sc{--sc-bg:#3E2A5E;--sc-ink:#FFFFFF
 .env.sc.s-u1 .gvDust i{animation:gvUp calc(1.8s + var(--r)*2s) calc(var(--q)*1.2s) ease-out both}
 .gvDust i{left:calc(var(--r)*100%);top:52%;width:1.5cqw;height:1.5cqw;border-radius:50%;background:#FFC23A}.gvDust i:nth-child(3n){background:#E4305F}.gvDust i:nth-child(3n+1){background:#FF8A4A}
 @keyframes gvUp{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*46cqw),calc(-16cqh - var(--q)*30cqh))}}
+[data-theme="ganpati-visarjan-001"] .inv{--foot:url(/engine/templates/ganpati-visarjan-001/assets/cover.svg);--foot-r:1.2}

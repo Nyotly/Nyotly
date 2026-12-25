@@ -16,6 +16,7 @@
 /* saved invitations that use the timeline layout */
 [data-theme="green-threshold-housewarming-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="green-threshold-housewarming-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="green-threshold-housewarming-001"] .ev-time small{color:var(--soft)}[data-theme="green-threshold-housewarming-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="green-threshold-housewarming-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="green-threshold-housewarming-001"] .ev-mark .rose{color:var(--accent)}
 [data-theme="green-threshold-housewarming-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="green-threshold-housewarming-001"] .inv{--foot:url(/engine/templates/green-threshold-housewarming-001/assets/cover.svg);--foot-r:1.2}
 /* new opening */
 body[data-theme="green-threshold-housewarming-001"] .env.sc{--sc-bg:#D3E6DC;--sc-ink:#1F4A3E;--sc-name:#1F5A48;--sc-accent:#F2B632;--sc-hi:#1F5A48;--sc-pill:#1F4A3E;--sc-pill-ink:#FFF6E6;--sc-say:13%;--sc-size:13cqw}
 body[data-theme="green-threshold-housewarming-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
@@ -25,4 +26,3 @@ body[data-theme="green-threshold-housewarming-001"] .env.sc>.sc-plaque{flex-dire
 .sc .col{opacity:0}.sc.s-fin .col{opacity:1;transition:opacity 1s 0s ease}
 .sc .pen{transform:translate(-230px,150px)}.sc.s-go .pen{animation:scPe 1.5s ease-in-out both}@keyframes scPe{0%{transform:translate(-230px,150px)}30%{transform:translate(-60px,20px)}60%{transform:translate(20px,130px)}100%{transform:none}}
 /* end opening */
-[data-theme="green-threshold-housewarming-001"] .inv{--foot:url(/engine/templates/green-threshold-housewarming-001/assets/cover.svg)}

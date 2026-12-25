@@ -12,4 +12,4 @@
 [data-theme="akshar-baby-001"] .sec-countdown .cd-cell{background:#FFF8EC;color:#A81C24}[data-theme="akshar-baby-001"] .sec-countdown :is(.eyebrow,.sec-title){color:#FFE9B8}
 [data-theme="akshar-baby-001"] .rsvp-seal{background:radial-gradient(circle,#FFFBF0 0 58%,#C9962E 59% 63%,#F6DC8A 64% 70%,#A87A1E 71%);color:#A81C24}
 [data-theme="akshar-baby-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-[data-theme="akshar-baby-001"] .inv{--foot:url(/engine/templates/akshar-baby-001/assets/cover.svg)}
+[data-theme="akshar-baby-001"] .inv{--foot:url(/engine/templates/akshar-baby-001/assets/cover.svg);--foot-r:1.2}

@@ -10,7 +10,7 @@ export const config = design({
     features: ['Four laavan opening', 'Original Gurdwara and palki sahib artwork', 'Ik Onkar in Gurmukhi', 'Laavan, ardas and langar timings', 'Both families named', 'Countdown to the first laav', 'Venue with Google Maps', 'Guest RSVP', 'Devotional music'] },
   fonts: ['Yeseva One', 'Mukta Mahee:wght@400;600;700', 'Noto Serif Gurmukhi:wght@500;600'],
   palette: { blush: '#FDF4EE', royal: '#1F3C88', saffron: '#F29A3C', rose: '#F9C9B4', ink: '#142A63' },
-  look: { cover: 'card', cards: 'path', count: 'round', info: 'grid' }, blessingLang: 'pa',
+  look: { foot: 'scene', cover: 'card', cards: 'path', count: 'round', info: 'grid' }, blessingLang: 'pa',
   opening: { act: 'each', kickerHi: 'ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥', kickerLang: 'pa', kicker: 'By the grace of the True Guru', sayKick: 'The Anand Karaj of', prompt: 'Lay petals for each laav', label: 'Invitation: an Anand Karaj', eachWait: 1500,
     steps: [[50, 'glow'], [500, 'shower']], nameAt: 1100, leaveAt: 4900, bits: { n: 24, cls: 'akPetal' } },
   music: { mood: 'devotional' },

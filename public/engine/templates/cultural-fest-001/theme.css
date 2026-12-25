@@ -36,3 +36,4 @@ body[data-theme="cultural-fest-001"] .sc-kick{max-width:16em}
 .sc.s-fly .cf-p{transform:none;opacity:1}.sc.s-fly .cf-rays{opacity:1;transform:none}.sc.s-fly .cf-ghost{opacity:0}
 .sc.s-beat .cf-dhol{animation:cfBeat .46s ease-out 4}.sc.s-beat .cf-f2{animation:cfBeat .46s ease-out 4}
 @keyframes cfBeat{0%,100%{transform:none}25%{transform:scale(1.045)}}
+[data-theme="cultural-fest-001"] .inv{--foot:url(/engine/templates/cultural-fest-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/cultural-fest-001/assets/wide.svg);--foot-wr:0.625}

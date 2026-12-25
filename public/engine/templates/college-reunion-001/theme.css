@@ -44,3 +44,4 @@ body[data-theme="college-reunion-001"] .env.sc{--sc-bg:#0F4A4E;--sc-ink:#2A1C14;
 .sc.s-snaps .clg-snap{transform:none;opacity:1;transition:transform .8s calc(var(--d,0)*1s) cubic-bezier(.25,1.45,.45,1),opacity .12s calc(var(--d,0)*1s)}.sc .p1{--d:.12}.sc .p2{--d:.26}
 .sc .clg-note{opacity:0;transform:translateY(90px)}.sc.s-snaps .clg-note{opacity:1;transform:none;transition:transform 1.2s .5s cubic-bezier(.2,.8,.3,1),opacity .5s .5s}.sc.s-snaps .n1{transition-delay:.7s}.sc.s-snaps .n2{transition-delay:.85s}.sc.s-snaps .n3{transition-delay:1s}
 [data-theme="college-reunion-001"] .cover-date{font-size:clamp(1.15rem,4.9vw,1.6rem)}
+[data-theme="college-reunion-001"] .inv{--foot:url(/engine/templates/college-reunion-001/assets/cover.svg);--foot-r:1.2}

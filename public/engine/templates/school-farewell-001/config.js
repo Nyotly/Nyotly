@@ -11,7 +11,7 @@ export const config = design({
     features: ['Sign-the-shirt opening', 'Original hand-drawn artwork', 'Programme with timings', 'Dress note and what to bring', 'Countdown to the last bell', 'Map and directions', 'Guest RSVP'] },
   fonts: ['Permanent Marker', 'Karla:wght@400;500;600;700;800'],
   palette: { cotton: '#FFFFFF', blue: '#1E56D6', red: '#E22B3C', green: '#0C9A57', violet: '#8A35C8', wall: '#2288A8' },
-  look: { cover: 'split', cards: 'path', count: 'tiles', info: 'chips' },
+  look: { foot: 'scene', cover: 'split', cards: 'path', count: 'tiles', info: 'chips' },
   opening: { act: 'each', eachWait: 1150, kicker: 'Last day of school', sayKick: 'One evening for', prompt: 'Pick up each pen', label: 'Invitation: Class XII farewell',
     steps: [[100, 'crowd']], nameAt: 1500, leaveAt: 5000 },
   music: { mood: 'cheerful' },

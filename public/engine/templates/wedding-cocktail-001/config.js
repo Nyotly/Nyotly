@@ -10,7 +10,7 @@ export const config = design({
     features: ['Pour-the-tower opening', 'Original Art Deco skyline and brass bar', 'Evening programme with dress code', 'Countdown to the evening', 'Venue with Google Maps', 'Guest RSVP', 'Elegant music'] },
   fonts: ['Poiret One', 'Josefin Sans:wght@400;600;700'],
   palette: { emerald: '#063D31', velvet: '#0E6B54', brass: '#F3D58C', marble: '#F7F2E6', amber: '#F09A4A' },
-  look: { cover: 'frame', cards: 'panel', count: 'line', info: 'grid' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'frame', cards: 'panel', count: 'line', info: 'grid' }, coverWide: 'wide.svg',
   opening: { act: 'tap', kicker: 'The rooftop is open', sayKick: 'Raise a glass to', prompt: 'Tap to pour', label: 'Invitation: a wedding cocktail evening',
     steps: [[150, 'l0'], [750, 'l1'], [1250, 'l2'], [1750, 'l3'], [2300, 'lit']], nameAt: 2300, leaveAt: 5600, bits: { n: 24, cls: 'wcFizz' } },
   music: { mood: 'elegant' },

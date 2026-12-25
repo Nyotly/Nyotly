@@ -10,7 +10,7 @@ export const config = design({
     features: ['Fly-past opening', 'Original arch, band and winter morning', 'Unfurling, Preamble and programme timings', 'Countdown to 26 January', 'Venue with Google Maps', 'Guest RSVP', 'Stately music'] },
   fonts: ['Cinzel:wght@500;600;700', 'Source Sans 3:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { navy: '#0C1D45', mist: '#A98FA6', sandstone: '#F4E3BF', saffron: '#FF7A2A', green: '#1F8F55' },
-  look: { cover: 'full', cards: 'panel', count: 'strip', info: 'grid' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'panel', count: 'strip', info: 'grid' }, coverWide: 'wide.svg',
   opening: { act: 'tap', kickerHi: 'गणतंत्र दिवस', kicker: '26 January 2027', sayKick: 'Republic Day at', prompt: 'Touch to start the fly-past', label: 'Invitation: Republic Day function',
     steps: [[40, 'fly'], [60, 'march']], nameAt: 1900, leaveAt: 5600 },
   music: { mood: 'elegant' },

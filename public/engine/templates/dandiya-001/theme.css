@@ -46,3 +46,5 @@ body[data-theme="dandiya-001"] .env.sc{--sc-bg:#0E0526;--sc-accent:#C6F432;--sc-
 .dnBits i{left:50%;top:45.4%;width:1.9cqw;height:1.9cqw;border-radius:50%;background:#C6F432}.dnBits i:nth-child(3n){background:#FF3D9A;border-radius:2px}.dnBits i:nth-child(3n+1){background:#FFC22E}
 [data-theme="dandiya-001"] .sc.s-hit .dnBits i{animation:dnFly calc(1s + var(--r)*.9s) ease-out both}
 @keyframes dnFly{0%{opacity:0;transform:none}8%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--i)*12.9deg)) translate(calc(30cqw + var(--q)*36cqw)) rotate(200deg)}}
+[data-theme="dandiya-001"] .inv{--foot:url(/engine/templates/dandiya-001/assets/cover.svg);--foot-r:2.05}
+[data-theme="dandiya-001"] .inv{--sky:.42}

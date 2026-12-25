@@ -10,7 +10,7 @@ export const config = design({
     features: ['Walk-the-runway opening', 'Original gown illustration', 'Run of show with timings', 'Countdown to first look', 'Venue with Google Maps', 'Seat confirmation (RSVP)', 'Elegant music'] },
   fonts: ['League Gothic', 'Instrument Sans:wght@400;500;600;700'],
   palette: { white: '#FFFFFF', black: '#0B0B0D', acid: '#D6FF2E', grey: '#E9EAED', ink: '#0B0B0D' },
-  look: { cover: 'split', cards: 'panel', count: 'line', info: 'grid', head: 'left', side: 'right' },
+  look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'line', info: 'grid', head: 'left', side: 'right' },
   opening: { act: 'pull', pull: { axis: 'y', by: 300, dir: -1 }, kicker: 'The runway is ready', sayKick: 'First look', prompt: 'Swipe up to walk the runway', label: 'Invitation to a fashion show',
     steps: [[150, 'spot'], [500, 'flash']], nameAt: 900, leaveAt: 4700, bits: { n: 8, cls: 'fsflash' } },
   music: { mood: 'elegant' },

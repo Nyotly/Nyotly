@@ -10,7 +10,7 @@ export const config = design({
     features: ['Boardroom opening', 'Original walnut table artwork', 'Schedule of the day', 'Notes on papers, calls and stay', 'Countdown to the meeting', 'Venue with Google Maps', 'Attendance by RSVP', 'Quiet background music'] },
   fonts: ['Red Hat Display:wght@500;600;700', 'Red Hat Text:wght@400;600;700'],
   palette: { charcoal: '#26282B', walnut: '#6B4129', copper: '#D98A4E', ivory: '#F3EFE8', stone: '#A9A69F' },
-  look: { cover: 'split', cards: 'panel', count: 'strip', info: 'list', head: 'left', side: 'right' },
+  look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'strip', info: 'list', head: 'left', side: 'right' },
   opening: { act: 'tap', kicker: 'The room is ready', sayKick: 'You are invited to the', prompt: 'Touch to take your seats', label: 'Invitation: Board Meeting',
     steps: [[1250, 'set'], [1500, 'light']], nameAt: 2000, leaveAt: 5400 },
   music: { mood: 'elegant', volume: .22 },

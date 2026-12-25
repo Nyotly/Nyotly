@@ -9,7 +9,7 @@ export const config = design({
     features: ['Candle-lighting opening', 'Original long-table artwork', 'Handwritten menu page', 'Countdown to dinner', 'Flat number and map', 'RSVP with food notes', 'Background music'] },
   fonts: ['Nanum Pen Script', 'Young Serif', 'Figtree:wght@400;500;600;700'],
   palette: { midnight: '#0F332D', apricot: '#F6A86F', butter: '#F3CF70', raspberry: '#B93A4E', linen: '#FFF3E0' },
-  look: { cover: 'card', cards: 'plain', count: 'line', info: 'grid' },
+  look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'line', info: 'grid' },
   opening: { act: 'each', kicker: 'The table is laid', sayKick: 'Come and sit down at', prompt: 'Light all five candles', label: 'Invitation: a dinner party', eachWait: 700,
     steps: [[100, 'lit']], nameAt: 700, leaveAt: 4200 },
   music: { mood: 'elegant' },

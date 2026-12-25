@@ -22,3 +22,4 @@ body[data-theme="deepdaan-puja-001"] .sc-hi{font-family:var(--display);font-size
 .sc .mine{transform:translateY(-66px)}.sc .mine :is(.flm,.gw){opacity:0}.sc.s-go .mine :is(.flm,.gw){opacity:1;transition:opacity .5s}.sc .boat{transition:transform 3.2s cubic-bezier(.2,.6,.3,1),opacity 1s}.sc .boat:not(.mine .boat){opacity:0;transform:translate(-70px,8px)}.sc.s-lit .boat:not(.mine .boat){opacity:1;transform:none;transition-delay:calc(var(--n)*55ms)}.sc.s-lit .mine{transform:translateY(-16px);transition:transform 4s ease-out}.sc.s-go .flm{animation:scFl 1.6s calc(var(--n,1)*-130ms) ease-in-out infinite;transform-origin:50% 100%}
 @keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
 /* end opening */
+[data-theme="deepdaan-puja-001"] .inv{--foot:url(/engine/templates/deepdaan-puja-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/deepdaan-puja-001/assets/wide.svg);--foot-wr:0.625}

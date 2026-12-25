@@ -15,4 +15,4 @@
 [data-theme="kantha-baby-001"] .rsvp-seal{outline:2px dashed #FFF3DC;outline-offset:-9px}
 @media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="kantha-baby-001"] .inv[data-lcover=poster] .k-art{object-fit:cover}}
 [data-theme="kantha-baby-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-[data-theme="kantha-baby-001"] .inv{--foot:url(/engine/templates/kantha-baby-001/assets/cover.svg)}
+[data-theme="kantha-baby-001"] .inv{--foot:url(/engine/templates/kantha-baby-001/assets/cover.svg);--foot-r:1.2}

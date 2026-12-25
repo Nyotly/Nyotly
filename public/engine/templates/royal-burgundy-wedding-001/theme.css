@@ -217,3 +217,4 @@ body[data-theme="royal-burgundy-wedding-001"]{background:var(--grain),var(--embo
 [data-theme="royal-burgundy-wedding-001"] .sec-cover .cover-content{max-width:min(78%,430px);margin-inline:auto}
 [data-theme="royal-burgundy-wedding-001"] .sec-cover .scroll-cue{display:none}
 [data-theme="royal-burgundy-wedding-001"] .sec-closing{padding-bottom:min(80vw,470px);background:url(/engine/templates/royal-burgundy-wedding-001/assets/foot.svg) 50% 100%/100% auto no-repeat}
+[data-theme="royal-burgundy-wedding-001"] .cover-date{white-space:nowrap;font-size:clamp(1rem,4.7vw,1.25rem)}

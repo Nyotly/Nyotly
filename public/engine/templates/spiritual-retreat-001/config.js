@@ -10,7 +10,7 @@ export const config = design({
     features: ['Breathing-circle opening', 'Original Himalayan river scene', 'Day-by-day retreat plan', 'What to pack and how to reach', 'Venue with Google Maps', 'Guest RSVP', 'Quiet morning music'] },
   fonts: ['Tenor Sans', 'Karla:wght@400;600;700'],
   palette: { mist: '#EEF3EF', river: '#28596B', sage: '#7FA08C', dawn: '#F1C48F', ink: '#1E3A40' },
-  look: { cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'left' },
+  look: { foot: 'scene', cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'left' },
   opening: { act: 'hold', holdMs: 3200, kicker: 'A quiet invitation', sayKick: 'Come and be still at', prompt: 'Hold and breathe in', label: 'Invitation: a spiritual retreat by the river',
     steps: [[150, 'out'], [600, 'birds']], nameAt: 1500 },
   music: { mood: 'devotional', volume: .28 },

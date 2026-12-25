@@ -9,7 +9,7 @@ export const config = design({
     features: ['Three-things pocket opening', 'Original denim and scooter artwork', 'Breakfast and ride programme', 'Countdown to Father’s Day', 'Venue with Google Maps', 'Guest RSVP', 'Cheerful music'] },
   fonts: ['Zilla Slab:wght@500;600;700', 'Karla:wght@400;500;700'],
   palette: { sand: '#F6E7CF', denim: '#2B4F74', tan: '#C98548', stitch: '#F0A24A', brick: '#D8452F' },
-  look: { cover: 'split', cards: 'path', count: 'strip', info: 'notes', head: 'left', side: 'right' },
+  look: { foot: 'scene', cover: 'split', cards: 'path', count: 'strip', info: 'notes', head: 'left', side: 'right' },
   opening: { act: 'each', kicker: 'Pen, glasses, scooter key', sayKick: 'This Father’s Day is for', prompt: 'Fill his shirt pocket', label: 'Invitation: a Father’s Day breakfast', eachWait: 1100,
     steps: [[50, 'note'], [500, 'love']], nameAt: 1100 },
   music: { mood: 'cheerful' },
