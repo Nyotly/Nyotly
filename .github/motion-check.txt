@@ -1,5 +1,6 @@
-kangan-baby-001
 holi-001
-pushpanjali-puja-001
+diwali-001
+pool-party-001
 # journeys only
-holi-001@old
+pool-party-001@old
+diwali-001@old
