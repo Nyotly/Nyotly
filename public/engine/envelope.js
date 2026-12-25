@@ -159,7 +159,7 @@ export function mountEnvelope(opts) {
     };
     seal.addEventListener('click', open);
     overlay.addEventListener('click', e => { if (!started && !e.target.closest('.env-ctrls')) open(); });
-    skip.addEventListener('click', e => { e.stopPropagation(); if (!started) music?.start(); started = true; finish(true); });
+    skip.addEventListener('click', e => { e.stopPropagation(); started = true; finish(true); });
     overlay.addEventListener('keydown', e => { if (e.key === 'Escape') { started = true; finish(true); } });
   });
 }

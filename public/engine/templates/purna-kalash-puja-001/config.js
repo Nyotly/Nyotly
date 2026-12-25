@@ -37,13 +37,10 @@ export const config = {
   look: { cover: 'card', cards: 'list', count: 'strip', info: 'notes' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/purna-kalash-puja-001/assets/cover.svg' }] },
   opening: {
-    type: 'kalash',
-    kalash: A + 'kalash.svg', lip: A + 'lip.svg', water: A + 'water.svg', mauli: A + 'mauli.svg', swastik: A + 'swastik.svg',
-    leaf: A + 'leaf.svg', coconut: A + 'coconut.svg', lota: A + 'lota.svg', diya: A + 'diya.svg', flame: A + 'flame.svg',
-    chowki: A + 'chowki.svg', cloth: A + 'cloth.svg', band: A + 'band.svg',
-    kicker: 'The kalash is waiting', kickerHi: 'शुभ पूजा',
-    prompt: 'Tap to set up the kalash',
-    label: 'Invitation: a kalash to set up for the puja'
+    type: 'scene', act: 'tap', scene: '/engine/templates/purna-kalash-puja-001/assets/scene.svg',
+    kicker: 'The kalash is waiting', kickerHi: 'शुभ पूजा', sayKick: 'You are invited to',
+    prompt: 'Tap to set up the kalash', label: 'Invitation: a kalash to set up for the puja',
+    steps: [[1700, 'fin']], nameAt: 1900, leaveAt: 5500
   },
   music: { mood: 'devotional', volume: .3, fadeInMs: 2500 },
 

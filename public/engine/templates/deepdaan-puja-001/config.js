@@ -36,11 +36,10 @@ export const config = {
   look: { cover: 'full', cards: 'plain', count: 'line', info: 'grid' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/deepdaan-puja-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/deepdaan-puja-001/assets/wide.svg' }] },
   opening: {
-    type: 'deepdaan',
-    scene: A + 'scene.svg', bank: A + 'bank.svg', steps: A + 'steps.svg', boat: A + 'boat.svg', flame: A + 'flame.svg',
-    kicker: 'A lamp for the river', kickerHi: 'दीपदान',
-    prompt: 'Tap to light the diya',
-    label: 'Invitation: diyas floated on the river at dusk'
+    type: 'scene', act: 'tap', scene: '/engine/templates/deepdaan-puja-001/assets/scene.svg',
+    kicker: 'A lamp for the river', kickerHi: 'दीपदान', sayKick: 'You are invited to',
+    prompt: 'Tap to light the diya', label: 'Invitation: diyas floated on the river at dusk',
+    steps: [[600, 'lit']], nameAt: 2100, leaveAt: 6100
   },
   music: { mood: 'devotional', volume: .35, fadeInMs: 2500 },
 

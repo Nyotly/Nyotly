@@ -36,11 +36,10 @@ export const config = {
   look: { cover: 'poster', cards: 'plain', count: 'strip', info: 'notes' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/tasveer-birthday-001/assets/cover.svg' }] },
   opening: {
-    type: 'tasveer',
-    scene: A + 'scene.svg', body: A + 'body.svg', flash: A + 'flash.svg', photo: A + 'photo.svg',
-    kicker: 'Say cheese, it’s a birthday', kickerHi: 'जन्मदिन मुबारक',
-    prompt: 'Tap to take the picture',
-    label: 'Invitation: an instant camera with a birthday photo'
+    type: 'scene', act: 'tap', scene: '/engine/templates/tasveer-birthday-001/assets/scene.svg',
+    kicker: 'Say cheese, it’s a birthday', kickerHi: 'जन्मदिन मुबारक', sayKick: 'Come and celebrate',
+    prompt: 'Tap to take the picture', label: 'Invitation: an instant camera with a birthday photo',
+    steps: [[1500, 'fin']], nameAt: 1900, leaveAt: 5300
   },
   music: { mood: 'cheerful', volume: .3, fadeInMs: 2000 },
 

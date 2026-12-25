@@ -13,3 +13,8 @@
 [data-theme="khilona-baby-001"] .rsvp-seal{box-shadow:0 0 0 9px #F28C1E,0 0 0 18px #F6C21C,0 0 0 27px #3E9B4F,0 0 0 36px #2F6DB5;margin:46px auto}
 @media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="khilona-baby-001"] .inv[data-lcover=card]:not(.inv-story) .cover-inner{border:0}}
 [data-theme="khilona-baby-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="khilona-baby-001"] .env.sc{--sc-bg:#FFC23D;--sc-ink:#6E3408;--sc-name:#B8142E;--sc-accent:#B8142E;--sc-hi:#B8142E;--sc-pill:#6E3408;--sc-pill-ink:#FFF6E6;--sc-say:13%;--sc-size:17cqw}
+body[data-theme="khilona-baby-001"] .sc-hi{font-family:var(--display);font-size:1.5rem;line-height:1.25}
+.sc .rg{opacity:0;transform:translateY(-250px)}.sc .rg-r{--n:0}.sc .rg-o{--n:1}.sc .rg-y{--n:2}.sc .rg-g{--n:3}.sc .rg-b{--n:4}.sc .rg-top{--n:5}.sc.s-go .rg{opacity:1;transform:none;transition:transform .55s calc(var(--n)*210ms) cubic-bezier(.45,1.35,.5,1),opacity .15s calc(var(--n)*210ms)}
+/* end opening */

@@ -35,12 +35,10 @@ export const config = {
   look: { cover: 'poster', cards: 'list', count: 'tiles', info: 'chips' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/barkat-housewarming-001/assets/cover.svg' }] },
   opening: {
-    type: 'ubaal',
-    back: A + 'pot-back.svg', front: A + 'pot-front.svg', milk: A + 'milk.svg', foam: A + 'foam.svg', spill: A + 'spill.svg',
-    stove: A + 'stove.svg', flame: A + 'flame.svg', tile: A + 'tile.svg', toran: A + 'toran.svg',
-    kicker: 'The first milk in our new kitchen', kickerHi: 'शुभ गृह प्रवेश',
-    prompt: 'Tap to light the stove',
-    label: 'Invitation: the first milk in our new kitchen'
+    type: 'scene', act: 'tap', scene: '/engine/templates/barkat-housewarming-001/assets/scene.svg',
+    kicker: 'The first milk in our new kitchen', kickerHi: 'शुभ गृह प्रवेश', sayKick: 'You are invited to',
+    prompt: 'Tap to light the stove', label: 'Invitation: the first milk in our new kitchen',
+    steps: [[2000, 'fin']], nameAt: 2300, leaveAt: 5900
   },
   music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
 
