@@ -2,3 +2,6 @@ nikah-001
 make-a-wish-birthday-001
 30th-birthday-001
 reception-001
+make-a-wish-birthday-001@old
+30th-birthday-001@old
+reception-001@old
