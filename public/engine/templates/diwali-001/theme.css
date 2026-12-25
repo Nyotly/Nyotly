@@ -36,3 +36,4 @@ body[data-theme="diwali-001"] .env.sc{--sc-bg:#0F0828;--sc-accent:#FFC23D;--sc-n
 @media (max-width:899px){body[data-theme="diwali-001"] .inv .cover-inner{padding-bottom:14px}}
 /* round 2: the living cover (scripts/art/round2) */
 [data-theme="diwali-001"] .inv{--sky:0.42}
+@media (max-width:899px){body[data-theme="diwali-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}

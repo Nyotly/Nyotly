@@ -38,4 +38,5 @@ body[data-theme="parent-teacher-meeting-001"] .env.sc{--sc-bg:#DCE8FB;--sc-ink:#
 [data-theme="parent-teacher-meeting-001"] .inv{--foot:url(/engine/templates/parent-teacher-meeting-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/parent-teacher-meeting-001/assets/wide.svg);--foot-wr:0.625}
 @media (max-width:899px){body[data-theme="parent-teacher-meeting-001"] .inv .cover-inner{padding-bottom:14px}}
 /* round 2: the living cover (scripts/art/round2) */
-[data-theme="parent-teacher-meeting-001"] .inv{--sky:0.3}
+[data-theme="parent-teacher-meeting-001"] .inv{--sky:0.38}
+@media (max-width:899px){body[data-theme="parent-teacher-meeting-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
