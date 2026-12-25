@@ -34,6 +34,8 @@ export const config = {
     palette: { night: '#0E1416', board: '#121A1D', cream: '#F3E9D2', amber: '#FFB02E', signal: '#E5533D', ticket: '#F1E4C6' }
   },
 
+  look: { foot: 'scene' },
+
   decor: { cover: [{ cls: 'sf-art', src: '/engine/templates/safar-birthday-001/assets/cover.svg' }] },
   opening: {
     type: 'safar',

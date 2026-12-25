@@ -25,7 +25,7 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;500;600;700;800&display=swap'
   },
 
-  look: { cover: 'poster', cards: 'tag', count: 'tiles', info: 'chips' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'chips' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/make-a-wish-birthday-001/assets/cover.svg' }] },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/make-a-wish-birthday-001/assets/scene.svg',

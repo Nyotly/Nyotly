@@ -25,7 +25,7 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
-  look: { cover: 'poster', cards: 'path', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/pushpanjali-puja-001/assets/cover.svg' }] },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/pushpanjali-puja-001/assets/scene.svg',

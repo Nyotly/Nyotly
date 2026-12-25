@@ -33,7 +33,7 @@ export const config = {
     palette: { blush: '#FBF0EC', rose: '#C2405A', marigold: '#F39A1C', leaf: '#4E8A3E', ink: '#4A2236' }
   },
 
-  look: { cover: 'card', cards: 'path', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'card', cards: 'path', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/jhoola-baby-001/assets/cover.svg' }] },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/jhoola-baby-001/assets/scene.svg',

@@ -32,7 +32,7 @@ export const config = {
     palette: { lime: '#FFF7E3', haldi: '#E99A06', kumkum: '#B4321E', leaf: '#4E7F2E', ink: '#3A2008' }
   },
 
-  look: { cover: 'card', cards: 'tag', count: 'strip', info: 'notes', head: 'badge' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'strip', info: 'notes', head: 'badge' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/thapa-haldi-wedding-001/assets/cover.svg' }] },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/thapa-haldi-wedding-001/assets/scene.svg',

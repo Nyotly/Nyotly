@@ -12,9 +12,10 @@
 [data-theme="kangan-baby-001"] .evs-time{background:#0B6B46!important}
 [data-theme="kangan-baby-001"] .rsvp-seal{background:#A80F4A;box-shadow:0 0 0 5px #0E8A5A,0 0 0 8px #E9B84A,0 0 0 14px #C2185B,0 0 0 16px #FFE3A0,0 0 0 21px #0E8A5A;margin:28px auto}
 [data-theme="kangan-baby-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="kangan-baby-001"] .inv{--foot:url(/engine/templates/kangan-baby-001/assets/cover.svg)}
 /* new opening */
 body[data-theme="kangan-baby-001"] .env.sc{--sc-bg:#8E0F42;--sc-ink:#FFF1F5;--sc-name:#FFE08A;--sc-accent:#FFE08A;--sc-hi:#FFE08A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:11%;--sc-size:13cqw}
-body[data-theme="kangan-baby-001"] .sc-hi{font-family:var(--display);font-size:1.5rem;line-height:1.25}
-.env.sc>.sc-plaque{flex-direction:column-reverse}
+body[data-theme="kangan-baby-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+body[data-theme="kangan-baby-001"] .env.sc>.sc-plaque{flex-direction:column-reverse}
 .sc .bg{opacity:0;transform:translate(230px,-60px) rotate(40deg)}.sc.s-go .bg{opacity:1;transform:none;transition:transform 0.6s calc(0s + var(--n,0)*26ms) cubic-bezier(.3,.9,.4,1),opacity .35s calc(0s + var(--n,0)*26ms)}
 /* end opening */

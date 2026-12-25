@@ -36,7 +36,7 @@ export const config = {
     palette: { cream: '#FFF6E8', terracotta: '#C4532E', sindoor: '#D6342A', leaf: '#2F6A30', copper: '#B5652B', sunrise: '#F9C98E', ink: '#3A2418' }
   },
 
-  look: { cover: 'poster', cards: 'tag', count: 'line', info: 'list' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'line', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/tulsi-puja-001/assets/cover.svg' }] },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/tulsi-puja-001/assets/scene.svg',
