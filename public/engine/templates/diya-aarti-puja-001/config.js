@@ -31,7 +31,7 @@ export const config = {
   look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/diya-aarti-puja-001/assets/stage.svg' }] },
   live: true,
-  own: true,   // own.js: the opening and the page
+  own: true, since: '2026-12-25T20:35:15Z',   // own.js: the opening and the page
   opening: { type: 'own', kickerHi: 'आमंत्रण', sayKick: 'You are invited to', prompt: 'Circle the lamp three times', label: 'Invitation: circle the lamp to begin the aarti' },
   envelope: { style: 'full-screen-four-flap', seal: '/seal.webp', prompt: 'Tap the seal to open', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },
   music: { mood: 'devotional', volume: .35, fadeInMs: 2500 },

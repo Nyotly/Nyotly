@@ -292,8 +292,20 @@ function partsPanel() {
         fixed ? null : h('button', { type: 'button', class: 'ed-icon', 'data-move': '1', 'aria-label': `Move ${partName(k)} down`, disabled: order[i + 1] === 'closing' || i === order.length - 1, onclick: () => move(k, 1) }, '↓')),
       open ? h('div', { class: 'pt-body' }, sectionPanel(secs[k], true).slice(1), secs[k].optional ? h('button', { type: 'button', class: 'ed-btn ed-btn-quiet pt-del', onclick: () => { if (!confirm(`Take “${partName(k)}” out of the invitation? What you wrote in it is kept until you save.`)) return; D[k].show = false; S.openPart = null; changed(true); } }, 'Remove this part') : null) : null); };
   const offer = [...detailsFor(S.config), ...Object.values(secs).filter(s => s.toggleable && !s.optional).map(s => ({ key: s.key, name: s.label, help: EXTRA_HELP[s.key] || '' }))].filter(d => secs[d.key] && !order.includes(d.key) && d.key !== 'custom');
-  return [h('h2', { class: 'ed-h2', text: 'Parts of your invitation' }), h('p', { class: 'ed-muted', text: 'Guests see these from top to bottom. Switch a part off, move it with the arrows, or tap it to edit.' }), say, h('ol', { class: 'pt-list' }, order.map(row)),
+  return [h('h2', { class: 'ed-h2', text: 'Parts of your invitation' }), h('p', { class: 'ed-muted', text: 'Guests see these from top to bottom. Switch a part off, move it with the arrows, or tap it to edit.' }), say, ...[lookCard()].filter(Boolean), h('ol', { class: 'pt-list' }, order.map(row)),
     ...(offer.length ? [h('h3', { class: 'ed-group', text: 'Add more details' }), h('div', { class: 'pt-offer' }, offer.map(d => h('button', { type: 'button', class: 'pt-add', onclick: () => add(d.key) }, h('b', { text: d.name }), d.help ? h('small', { text: d.help }) : null)))] : [])];
+}
+/* A design that was rebuilt after this invitation was made: the owner keeps the look they chose until they say otherwise, and can always go back. */
+function lookCard() {
+  const c = S.config, old = !!c.former; if (!c.since || S.isNew || S.isDemo || (!old && Date.parse(S.made) >= Date.parse(c.since))) return null;
+  const go = async e => { e.target.disabled = true; const look = old ? 'new' : 'was'; let next;
+    try { next = await loadTemplate(c.id, { made: S.made, look }); } catch { e.target.disabled = false; return toast('Could not load the other look. Please try again.', 'bad'); }
+    S.draft.page = { ...(S.draft.page || {}), look }; S.config = next; document.querySelectorAll(`link[rel=stylesheet][href="${c.theme.stylesheet}"]`).forEach(l => l.remove());
+    S.liveBook?.destroy(); S.liveView?.destroy?.(); S.liveView = S.liveBook = S.liveDoc = null;   // the preview is a page of its own: a new one for the other look
+    S.partSay = look === 'new' ? 'New look on. Save to show it to your guests.' : 'Your former look is back. Save to show it to your guests.'; changed(true); S.panel.querySelector('.pt-look button')?.focus({ preventScroll: true }); };
+  return h('div', { class: 'pt-look' }, h('b', { text: old ? 'This design has a new look' : 'You are using the new look' }),
+    h('p', { class: 'ed-muted', text: old ? 'It has a new opening and new page layouts. Your invitation stays as you made it unless you switch. Your words, photos and replies stay the same.' : 'Your words, photos and replies are the same in both. You can go back whenever you like.' }),
+    h('button', { type: 'button', class: 'ed-btn', onclick: go }, old ? 'Try the new look' : 'Go back to my former look'));
 }
 const EXTRA_HELP = { couple: 'Portraits and a few lines about each', story: 'How you met, the proposal, your milestones', roots: 'Ancestral places, gotra and traditions', family: 'Parents, grandparents and hosts', stay: 'Hotels, rooms, pickups and shuttles', gallery: 'Your photos', faq: 'Questions guests ask', contacts: 'People guests can call', info: 'Parking, children, weather' };
 
@@ -614,13 +626,13 @@ async function main() {
   if (r.status === 429) return fatal('Too many attempts', 'Please wait a few minutes and try again.');
   if (!r.ok) return fatal('Something went wrong', 'Please try again in a moment.');
   const d = await r.json();
-  const config = await loadTemplate(d.templateId);
+  const config = await loadTemplate(d.templateId, { made: d.made, look: (d.draft ?? d.content)?.page?.look, isDemo: d.isDemo });
   if (!config) return fatal('Design unavailable', 'Please contact NYOTLY support.');
   const studio = !!config.studio, tools = studio && hp.has('tools');   // made from scratch: edited in the Studio; only its payment and its replies & links open here
   const upTo = studio && d.paymentStatus !== 'unpaid' && [2, 3].includes(+hp.get('upgrade')) ? +hp.get('upgrade') : 0;
   if (studio && !tools && !upTo && !(hp.has('pay') && d.paymentStatus === 'unpaid')) { location.replace(`/studio${location.hash.replace(/&.*$/, '')}`); return; }
   const base = validateContent(config.schema, d.content || {}).value;
-  S = { config, slug: d.slug, guestUrl: d.guestUrl, version: d.version, paid: d.paymentStatus !== 'unpaid', price: d.price, paidPlan: d.paidPlan || 3, payments: d.payments || null, memberOffer: d.memberOffer || null, isDemo: d.isDemo, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
+  S = { config, made: d.made ?? null, slug: d.slug, guestUrl: d.guestUrl, version: d.version, paid: d.paymentStatus !== 'unpaid', price: d.price, paidPlan: d.paidPlan || 3, payments: d.payments || null, memberOffer: d.memberOffer || null, isDemo: d.isDemo, base, draft: clone(base), media: d.media || [], tab: config.schema.sections[0].key,
         touched: new Set(), showAllErrors: false, saving: false, backupKey: `nyotly-draft-${d.slug}` };
 
   S.rev = d.draftRev || 0;
