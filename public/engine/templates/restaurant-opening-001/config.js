@@ -8,7 +8,7 @@ export const config = design({
   card: { opens: 'Ring the bell on the pass', summary: 'Ring the counter bell: the tandoor flares, three plates slide onto the pass and the neon sign says open. Below: tasting seatings, table replies, food requests and the map.', style: 'Playful', palette: 'festive' },
   fonts: ['Yeseva One', 'Karla:wght@400;600;700'], palette: ['#D9412B', '#7A8436', '#FFF3DC', '#343C1A'],
   look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'round', info: 'notes' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [200, 430, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
+  live: 'wide', acts: { leave: [200, 430, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'The kitchen is ready', sayKick: 'First orders at', prompt: 'Ring the bell for service', label: 'Invitation: Restaurant Opening',
     steps: [[350, 'fire'], [800, 'plates'], [1500, 'neon']], nameAt: 1900 },
   music: { mood: 'cheerful' },

@@ -12,7 +12,7 @@ export const config = design({
   palette: { white: '#FFFFFF', electric: '#0B3BE8', navy: '#061234', mist: '#EDF2FD', cyan: '#5BE0FF' },
   coverWide: 'wide.svg',
   look: { foot: 'wide', cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'left' },
-  live: true, acts: { leave: [200, 368, 3], rsvp: { cam: [200, 400, 360], ar: 1.1 } },
+  live: 'wide', acts: { leave: [200, 368, 3], rsvp: { cam: [200, 400, 360], ar: 1.1, card: true } },
   opening: { act: 'tap', kicker: 'Please take your seat', sayKick: 'You are invited to', prompt: 'Tap to light the stage', label: 'Invitation: corporate conference',
     steps: [[80, 'gather'], [1300, 'net'], [1700, 'lit']], nameAt: 2000 },
   music: { mood: 'elegant' },

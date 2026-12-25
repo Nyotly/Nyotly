@@ -18,7 +18,7 @@ export function mountActs(root, config) {
   const seen = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle('is-away', !e.isIntersecting); if (e.isIntersecting && e.intersectionRatio > .45) e.target._seen?.(); }), { threshold: [0, .5] });
 
   const shot = (kind, d) => {
-    const el = h('div', { class: `act act-${kind}`, 'aria-hidden': 'true' }), sc = h('div', { class: 'sc act-sc' }), P = v => sc.style.setProperty('--p', v);
+    const el = h('div', { class: `act act-${kind}${d.card ? ' act-card' : ''}`, 'aria-hidden': 'true' }), sc = h('div', { class: 'sc act-sc' }), P = v => sc.style.setProperty('--p', v);
     const cam = ([x, y, w]) => { el.style.setProperty('--x', x); el.style.setProperty('--y', y); el.style.setProperty('--w', w); };
     if (d.ar) el.style.setProperty('--ar', d.ar); cam(d.cam); el.append(sc);
     let ready; el._build = () => ready ||= load().then(t => { const svg = t && new DOMParser().parseFromString(t, 'image/svg+xml').documentElement; if (svg?.nodeName !== 'svg') return el.remove();
