@@ -1,0 +1,41 @@
+@import url(/engine/kit.css);
+/* Chaand Raat: a dark emerald night, moon silver for words, lamp amber only where there is light. Reem Kufi's round Kufic strokes. */
+[data-theme="eid-al-fitr-001"]{--bg:#0A3F36;--card:#0F4F44;--ink:#F2F7F4;--soft:#C6DCD3;--main:#E3EEE9;--main-d:#CFE0D9;--on:#06302A;--accent:#F3C566;--title:#FFFFFF;--r:18px;--tw:600;
+  --display:"Reem Kufi","Figtree",sans-serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/eid-al-fitr-001/assets/divider.svg);--dw:200px;--dh:38px;--cover-at:29svh;--name-size:clamp(2.5rem,11.4vw,4rem);--seal:50% 50% 14px 14px}
+[data-theme="eid-al-fitr-001"] :is(.invite-blessing,.blessing)[lang]{font-family:"Noto Nastaliq Urdu",serif;font-size:1.7rem;line-height:2.1;color:var(--accent)}
+[data-theme="eid-al-fitr-001"] .cover-heading{color:var(--accent)}
+[data-theme="eid-al-fitr-001"] .cover-msg{color:#DCEAE4}
+/* rooms of the evening: a mihrab-shaped card, a railing of jaali under the countdown */
+[data-theme="eid-al-fitr-001"] .invite-card{border-radius:50% 50% 18px 18px/24% 24% 18px 18px;padding-top:84px;box-shadow:inset 0 0 0 1px #6FAE9A,inset 0 0 0 8px var(--card),inset 0 0 0 9px #3F8672}
+[data-theme="eid-al-fitr-001"] .sec-countdown{max-width:none;background:repeating-linear-gradient(45deg,transparent 0 9px,#5FA08D 9px 10.5px) 0 0/100% 13px no-repeat,repeating-linear-gradient(-45deg,transparent 0 9px,#5FA08D 9px 10.5px) 0 0/100% 13px no-repeat,repeating-linear-gradient(45deg,transparent 0 9px,#5FA08D 9px 10.5px) 0 100%/100% 13px no-repeat,repeating-linear-gradient(-45deg,transparent 0 9px,#5FA08D 9px 10.5px) 0 100%/100% 13px no-repeat,#06302A}
+[data-theme="eid-al-fitr-001"] .ef-wide{display:none}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="eid-al-fitr-001"] .ef-wide{display:block}[data-theme="eid-al-fitr-001"] .ef-cover{display:none}}
+[data-theme="eid-al-fitr-001"] .cd-cell b{color:var(--accent)}
+[data-theme="eid-al-fitr-001"] .evs .evs-time{background:var(--accent);color:#3A2503}
+[data-theme="eid-al-fitr-001"] .evs-dress{background:#0A3F36}
+[data-theme="eid-al-fitr-001"] .info-ico{background:none;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+[data-theme="eid-al-fitr-001"] .sec-rsvp{max-width:none;background:#06302A}
+/* opening */
+body[data-theme="eid-al-fitr-001"] .env.sc{--sc-bg:#021A18;--sc-ink:#EAF5F0;--sc-accent:#F3C566;--sc-name:#FFFFFF;--sc-say:9%;--sc-size:11.4cqw;--sc-weight:600;--sc-pill:rgba(2,26,24,.82)}
+body[data-theme="eid-al-fitr-001"] .sc-hi{font-family:"Noto Nastaliq Urdu",serif;font-size:1.5rem;line-height:2}
+.sc .moon{transform:translateY(calc((1 - var(--p))*226px))}
+.sc .halo{opacity:var(--p)}
+.sc .stars{opacity:calc(.35 + var(--p)*.65)}
+.sc .cl{transform:translateX(calc(var(--p)*-150px));opacity:calc(1 - var(--p)*.45)}
+.sc .cr{transform:translateX(calc(var(--p)*160px));opacity:calc(1 - var(--p)*.45)}
+.sc .back{transform:translateY(calc(var(--p)*26px))}
+.sc:not(.is-down) :is(.moon,.cl,.cr,.halo){transition:transform .35s ease-out,opacity .35s ease-out}
+.sc .sc-pic svg .fan{transform-origin:50% 0;animation:efSway 6s ease-in-out infinite alternate}.sc .fb{animation-delay:-3s}
+@keyframes efSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.sc .fan .lamp{opacity:.22}.sc :is(.win,.bulb,.steam){opacity:0}
+.sc.s-lamps .fan .lamp{opacity:1;transition:opacity .8s ease}
+.sc.s-lamps .bulb{opacity:1;transition:opacity .4s ease}.sc.s-lamps .bulb:nth-of-type(3n){transition-delay:.2s}.sc.s-lamps .bulb:nth-of-type(3n+1){transition-delay:.4s}
+.sc.s-win :is(.win,.steam){opacity:1;transition:opacity .9s ease}
+.efStars i{left:calc(4% + var(--r)*92%);top:calc(27% + var(--q)*19%);width:1.3cqw;height:1.3cqw;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);transform:scale(0)}
+.sc.s-win .efStars i{opacity:.9;transform:scale(1.8);transition:transform .9s calc(var(--q)*1.2s) ease,opacity .9s calc(var(--q)*1.2s) ease}
+[data-theme="eid-al-fitr-001"] .inv{--foot:url(/engine/templates/eid-al-fitr-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/eid-al-fitr-001/assets/wide.svg);--foot-wr:1.25}
+[data-theme="eid-al-fitr-001"] .inv{--sky:.32}
+@media (max-width:899px){body[data-theme="eid-al-fitr-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="eid-al-fitr-001"] .inv{--sky:.36}@media (max-width:899px){body[data-theme="eid-al-fitr-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

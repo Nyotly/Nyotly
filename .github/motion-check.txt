@@ -1,5 +1,5 @@
-kangan-baby-001
-holi-001
-pushpanjali-puja-001
+media-launch-001
+conference-001
 # journeys only
-holi-001@old
+media-launch-001@old
+conference-001@old
