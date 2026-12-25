@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-25T22:16:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Book launch: an old teal typewriter in an ivory study. The guest types five keys, s-t-o-r-y; every key prints its letter on the
 // sheet. Then the sheet runs out and the finished, bound book rises from the roller with its title on the cover.

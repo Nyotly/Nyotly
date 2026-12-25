@@ -10,7 +10,7 @@ export const config = design({
     features: ['Arghya poured by hand', 'The moon in the water', 'A chunri with a gota border', 'A moon that climbs down the page', 'Puja, katha and moonrise times', 'Venue with Google Maps', 'Guest RSVP', 'Romantic music'] },
   fonts: ['Yeseva One', 'Figtree:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { midnight: '#0B0C26', crimson: '#B3122F', wine: '#4A0C1F', silver: '#E4E6F2', moon: '#FFF6DA' },
-  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T22:16:00Z',
   live: true,
   opening: { kickerHi: 'शुभ करवा चौथ', kicker: 'The water is ready', sayKick: 'Moonrise with', prompt: 'Tip the karwa to the left', label: 'Invitation: Karwa Chauth puja and moonrise' },
   music: { mood: 'romantic' },

@@ -9,7 +9,7 @@ export const config = design({
     features: ['A rattle guests shake', 'Four original toy animals', 'A wooden train that rolls in', 'Cake time planned around the nap', 'Good to know for little guests', 'Venue with Google Maps', 'Guest RSVP with head count'] },
   fonts: ['Grandstander:wght@600;700;800', 'Nunito:wght@400;600;700;800'],
   palette: { sky: '#58B4DE', honey: '#F9B934', brick: '#E4683F', leaf: '#5FAE67', ink: '#1E3A4C' },
-  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T22:16:00Z',
   live: true,
   opening: { kicker: 'One whole year', sayKick: 'Everyone, this is', prompt: 'Shake the rattle', label: 'Invitation: a first birthday party' },
   music: { mood: 'cheerful' },
