@@ -1,0 +1,18 @@
+{
+ "make-a-wish-birthday-001": [
+  "opening 5.6 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ],
+ "30th-birthday-001": [
+  "opening 7.7 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 33 ms"
+ ],
+ "reception-001": [
+  "opening 8.0 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 33 ms"
+ ],
+ "dehleez-housewarming-001": [
+  "opening 6.1 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 33 ms"
+ ]
+}

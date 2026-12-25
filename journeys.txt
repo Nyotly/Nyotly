@@ -1,0 +1,18 @@
+FIX  30th-birthday-001 by touch
+     · guest: opens with the former look
+     · guest: wrong styles
+     · a new invitation is offered the former look
+FIX  make-a-wish-birthday-001 by touch
+     · guest: opens with the former look
+     · guest: wrong styles
+     · a new invitation is offered the former look
+FIX  reception-001 by touch
+     · guest: opens with the former look
+     · guest: wrong styles
+     · a new invitation is offered the former look
+FIX  dehleez-housewarming-001 by touch
+     · guest: opens with the former look
+     · guest: wrong styles
+     · a new invitation is offered the former look
+PASS dehleez-housewarming-001@old by touch
+5 designs, 4 with notes; the stand-in database answered 981 requests
