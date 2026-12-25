@@ -612,6 +612,7 @@ export function renderInvitation(opts) {
   // a living cover keeps its first screen for the picture: “add to calendar” moves down to the countdown
   if (config.live) { const cal = root.querySelector('.sec-cover .cal-links'), cd = root.querySelector('.sec-countdown'); if (cal && cd) cd.append(cal); }
   if (config.live) import('./live.js').then(m => m.mountLive(root)).catch(() => {});   // the moving parts of the cover
+  if (config.own) root.classList.add('inv-own');   // (a page that clips instead of scrolling, so art can stay with the screen)
   if (config.own) import(`/engine/templates/${config.id}/own.js`).then(m => m.page?.(root, { config, content, cleanups: ctx.cleanups, still: matchMedia('(prefers-reduced-motion: reduce)').matches })).catch(() => {});   // the page this design builds from the parts
   if (config.parts) import('./parts.js').then(m => m.mountParts(root, config.id)).catch(() => {});
   return { el: root, destroy: () => ctx.cleanups.forEach(f => f()) };

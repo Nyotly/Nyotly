@@ -37,3 +37,4 @@
 .dz-shoe{position:absolute;z-index:4;left:50%;bottom:calc(max(92px,11svh) + 54px);width:min(18vw,78px);margin-left:calc(min(18vw,78px)*-1.12);cursor:grab;filter:drop-shadow(0 9px 6px rgba(46,34,24,.45));will-change:transform}.dz-shoe.is-r{margin-left:calc(min(18vw,78px)*.12)}.dz-shoe svg{display:block;width:100%;height:auto}
 .dz.is-leaving .ow-stage{transform-origin:50% 34%;transform:scale(3.4);opacity:0;transition:transform 1.15s cubic-bezier(.6,0,.7,1),opacity .5s .6s}.is-leaving .dz-plate{opacity:0!important;transition:opacity .25s!important}
 @media (prefers-reduced-motion:reduce){.dz *,.dc-on *{transition:none!important;animation:none!important}}
+[data-theme="dehleez-housewarming-001"] .inv .dc .sec-closing::after{display:none}
