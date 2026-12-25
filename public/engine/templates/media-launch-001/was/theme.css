@@ -1,0 +1,37 @@
+@import url(/engine/kit.css);
+/* Scene One: a dark set, teal and orange light, tall poster capitals, slate stripes. */
+[data-theme="media-launch-001"]{--bg:#0A1114;--card:#152025;--ink:#F4EFE6;--soft:#B7C4C6;--main:#FF9A54;--on:#0A1114;--main-d:#FF9A54;--accent:#2EC4BF;--title:#F4EFE6;--line:#34454B;--r:8px;--rb:6px;--tw:800;--track:.005em;--seal:12px;--name-size:clamp(3.4rem,16vw,5.6rem);--name-size-wide:clamp(4.4rem,7.6vw,7rem);
+  --display:"Big Shoulders Display",Impact,sans-serif;--body:"Sora",system-ui,sans-serif;--divider:url(/engine/templates/media-launch-001/assets/divider.svg);--dw:200px;--dh:25px}
+[data-theme="media-launch-001"] .inv{font-size:1rem}
+[data-theme="media-launch-001"] :is(.cover-names,.sec-title,.closing-title,.invite-names){text-transform:uppercase}
+[data-theme="media-launch-001"] .cover-names{line-height:.96}
+[data-theme="media-launch-001"] .cover-heading{color:#5FE0DA}
+[data-theme="media-launch-001"] .cover-date{text-transform:uppercase}
+[data-theme="media-launch-001"] .sec-title{font-size:clamp(2.6rem,12.5vw,4.2rem);line-height:.98}
+[data-theme="media-launch-001"] .inv .sec-head{border-bottom:0;padding-bottom:0}
+[data-theme="media-launch-001"] :is(.evs-name,.vn-card h3){font-size:clamp(1.8rem,7.6vw,2.3rem)}
+/* the invitation as a slate with its striped bar */
+[data-theme="media-launch-001"] .invite-card{position:relative;padding-top:66px;background:#18242A;overflow:hidden}
+[data-theme="media-launch-001"] .invite-card::before{content:"";position:absolute;inset:0 0 auto;width:auto;margin:0;border:0;height:26px;opacity:1;background:repeating-linear-gradient(115deg,#F4EFE6 0 22px,#0A1114 22px 44px,#F4EFE6 44px 66px,#17908D 66px 88px,#F4EFE6 88px 110px,#D9621B 110px 132px)}
+[data-theme="media-launch-001"] .invite-names{color:#FF9A54}
+[data-theme="media-launch-001"] .evs-time{border-radius:4px!important}
+[data-theme="media-launch-001"] .evs:nth-child(even) .evs-time{background:#2EC4BF}
+[data-theme="media-launch-001"] .info-item:nth-child(even) .info-ico{background:#2EC4BF}
+[data-theme="media-launch-001"] .sec-countdown .cd-cell:first-child b{color:#2EC4BF;font-size:clamp(7rem,38vw,11rem)}
+[data-theme="media-launch-001"] .sec-rsvp{background:#0E4A4C;box-shadow:0 0 0 100vmax #0E4A4C;clip-path:inset(0 -100vmax);--soft:#D6E7E6;--bg:#0E4A4C;--accent:#F4EFE6}
+[data-theme="media-launch-001"] .inv .sec-rsvp.sec::before{display:none}
+/* opening */
+body[data-theme="media-launch-001"] .env.sc{--sc-bg:#04080A;--sc-ink:#F4EFE6;--sc-accent:#FF8A3C;--sc-name:#fff;--sc-say:47%;--sc-size:15cqw;--sc-weight:800;--sc-pill:#FF9A54;--sc-pill-ink:#0A1114}
+body[data-theme="media-launch-001"] .sc-prompt i{background:#0A1114}
+[data-theme="media-launch-001"] .sc-say{left:15%;right:15%;gap:1cqw}[data-theme="media-launch-001"] .sc-name{text-transform:uppercase;line-height:.96}
+.sc .mlStick{transform-origin:56px 320px;transform:rotate(calc((1 - var(--p))*-27deg))}
+.sc :is(.mlView,.mlBeam,.mlFloor,.mlLens,.mlClap){opacity:0}
+.sc:not(.s-begun,.is-down) .mlStick{animation:mlNod 4s ease-in-out infinite}@keyframes mlNod{0%,60%,100%{transform:rotate(-27deg)}78%{transform:rotate(-23deg)}}
+.sc.s-clap .mlClap{animation:mlClap .6s ease-out both}@keyframes mlClap{0%{opacity:0;transform:scale(.92)}25%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
+.sc.s-lit :is(.mlView,.mlFloor){opacity:1;transition:opacity .7s ease}.sc.s-lit .mlLens{opacity:1;transition:opacity .25s ease}.sc.s-lit .mlBeam{opacity:1;transition:opacity .8s .1s ease}
+[data-theme="media-launch-001"] .inv{--sky:.42;--cover-at:12svh}
+[data-theme="media-launch-001"] .inv{--foot:url(/engine/templates/media-launch-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/media-launch-001/assets/wide.svg);--foot-wr:0.625}
+@media (max-width:899px){body[data-theme="media-launch-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="media-launch-001"] .inv{--sky:.4}@media (max-width:899px){body[data-theme="media-launch-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */
