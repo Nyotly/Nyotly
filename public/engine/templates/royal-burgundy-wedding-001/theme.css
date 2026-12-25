@@ -209,3 +209,11 @@ body[data-theme="royal-burgundy-wedding-001"]{background:var(--grain),var(--embo
 [data-theme] .ct-wa{color:#fff}
 [data-theme] .faq summary{font-family:var(--serif);font-size:1.2rem;color:var(--burg)}
 [data-theme] .faq p,[data-theme] .custom-text p{color:var(--body-ink);font-size:1.05rem}
+/* 2026-12 upgrade */
+/* the ivory page stands in a carved burgundy arch, with the palace and garden roses at its foot */
+[data-theme="royal-burgundy-wedding-001"] .sec-cover{background:url(/engine/templates/royal-burgundy-wedding-001/assets/foot.svg) 50% 100%/100% auto no-repeat,url(/engine/templates/royal-burgundy-wedding-001/assets/arch.svg) 0 0/100% 100% no-repeat,radial-gradient(90% 60% at 50% 34%,#FFFDF6,#F6E9D2);padding-top:clamp(74px,11svh,104px);padding-bottom:min(64vw,400px);min-height:max(100svh,760px)}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover>.cover-arch,[data-theme="royal-burgundy-wedding-001"] .sec-cover .cover-inner>.cover-arch{display:none}
+[data-theme="royal-burgundy-wedding-001"] .cover-time,[data-theme="royal-burgundy-wedding-001"] .cover-heading{color:#7A5518}[data-theme="royal-burgundy-wedding-001"] .cover-city{color:#5E4650}[data-theme="royal-burgundy-wedding-001"] .cover-names .amp{color:#9A6C22}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover .cover-content{max-width:min(78%,430px);margin-inline:auto}
+[data-theme="royal-burgundy-wedding-001"] .sec-cover .scroll-cue{display:none}
+[data-theme="royal-burgundy-wedding-001"] .sec-closing{padding-bottom:min(80vw,470px);background:url(/engine/templates/royal-burgundy-wedding-001/assets/foot.svg) 50% 100%/100% auto no-repeat}

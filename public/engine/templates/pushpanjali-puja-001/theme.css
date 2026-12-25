@@ -12,7 +12,7 @@
 /* saved invitations that use the timeline layout */
 [data-theme="pushpanjali-puja-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="pushpanjali-puja-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="pushpanjali-puja-001"] .ev-time small{color:var(--soft)}[data-theme="pushpanjali-puja-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="pushpanjali-puja-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="pushpanjali-puja-001"] .ev-mark .rose{color:var(--accent)}
 [data-theme="pushpanjali-puja-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-[data-theme="pushpanjali-puja-001"] .inv{--foot:url(/engine/templates/pushpanjali-puja-001/assets/cover.svg)}
+<<<<<<< HEAD
 /* new opening */
 body[data-theme="pushpanjali-puja-001"] .env.sc{--sc-bg:#3A060E;--sc-ink:#FFE9C9;--sc-name:#FFD98A;--sc-accent:#FFD98A;--sc-hi:#FFD98A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:13%;--sc-size:11.6cqw}
 body[data-theme="pushpanjali-puja-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}

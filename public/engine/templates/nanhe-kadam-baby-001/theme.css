@@ -20,7 +20,7 @@
 [data-theme="nanhe-kadam-baby-001"] .rt-paper{background:#FFEBD9 url(/engine/templates/nanhe-kadam-baby-001/assets/doorstep.svg) 50% 100%/cover no-repeat}
 /* laptops: the words stand in the open sky, above the scene */
 @media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="nanhe-kadam-baby-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="nanhe-kadam-baby-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}
-[data-theme="nanhe-kadam-baby-001"] .inv{--foot:url(/engine/templates/nanhe-kadam-baby-001/assets/cover.svg);--foot-wide:url(/engine/templates/nanhe-kadam-baby-001/assets/wide.svg)}
+<<<<<<< HEAD
 /* new opening */
 body[data-theme="nanhe-kadam-baby-001"] .env.sc{--sc-bg:#D97F68;--sc-ink:#6E2430;--sc-name:#B3203C;--sc-accent:#B3203C;--sc-hi:#B3203C;--sc-pill:#8E2438;--sc-pill-ink:#FFF6E6;--sc-say:12%;--sc-size:14cqw}
 body[data-theme="nanhe-kadam-baby-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}

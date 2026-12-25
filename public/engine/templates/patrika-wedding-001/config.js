@@ -34,10 +34,12 @@ export const config = {
     palette: { red: '#8A1C2B', redDeep: '#5E0F1B', gold: '#C9A24E', ivory: '#FBF4E6', leaf: '#4E7A3E' }
   },
 
+  decor: { cover: [{ cls: 'bk-art', src: '/engine/templates/patrika-wedding-001/assets/cover.svg' }] },
+
   opening: {
     type: 'kitaab',
     cloth: A + 'brocade.svg',
-    emblem: A + 'kalash.svg',
+    emblem: '/engine/templates/patrika-wedding-001/assets/cover.svg',
     kicker: 'Wedding invitation', kickerHi: 'शुभ विवाह',
     prompt: 'Tap to open the patrika',
     label: 'Invitation: a brocade-bound wedding book to open',

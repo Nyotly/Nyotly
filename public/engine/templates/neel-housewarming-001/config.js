@@ -34,10 +34,12 @@ export const config = {
     palette: { indigo: '#1F2D5A', indigoDeep: '#141D3B', paper: '#F4ECDC', madder: '#B4432F', mustard: '#D8A23E' }
   },
 
+  decor: { cover: [{ cls: 'bk-art', src: '/engine/templates/neel-housewarming-001/assets/cover.svg' }] },
+
   opening: {
     type: 'kitaab',
     cloth: A + 'cloth.svg',
-    emblem: A + 'house.svg',
+    emblem: '/engine/templates/neel-housewarming-001/assets/cover.svg',
     kicker: 'You are invited home', kickerHi: 'गृह प्रवेश',
     prompt: 'Tap to open the book',
     label: 'Invitation: a cloth-bound book to open',

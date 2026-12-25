@@ -13,7 +13,7 @@
 [data-theme="thapa-haldi-wedding-001"] .evs-dress{background:#FFE9A8}
 [data-theme="thapa-haldi-wedding-001"] .rsvp-seal{background:radial-gradient(circle at 38% 32%,#FFD65A,#F2A20E 62%,#C97A06);color:#5A1A08;box-shadow:0 0 0 5px #FFF4D2,0 0 0 9px #B98A3E,0 0 0 13px #FFF4D2}
 [data-theme="thapa-haldi-wedding-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-[data-theme="thapa-haldi-wedding-001"] .inv{--foot:url(/engine/templates/thapa-haldi-wedding-001/assets/cover.svg)}
+<<<<<<< HEAD
 /* new opening */
 body[data-theme="thapa-haldi-wedding-001"] .env.sc{--sc-bg:#D9781E;--sc-ink:#5A1808;--sc-name:#7A1A0C;--sc-accent:#FFD23A;--sc-hi:#7A1A0C;--sc-pill:#6E1C0C;--sc-pill-ink:#FFF6E6;--sc-say:16%;--sc-size:15cqw}
 body[data-theme="thapa-haldi-wedding-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}

@@ -11,7 +11,7 @@
 [data-theme="tulsi-puja-001"] .sec-rsvp{max-width:none;background:radial-gradient(60% 50% at 50% 66%,#FFD48A,transparent)}
 [data-theme="tulsi-puja-001"] .rsvp-seal{box-shadow:0 0 0 5px #FFF3DF,0 0 0 9px #2F6A30}
 [data-theme="tulsi-puja-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-[data-theme="tulsi-puja-001"] .inv{--foot:url(/engine/templates/tulsi-puja-001/assets/cover.svg)}
+<<<<<<< HEAD
 /* new opening */
 body[data-theme="tulsi-puja-001"] .env.sc{--sc-bg:#4A3A5E;--sc-ink:#5A1E0C;--sc-name:#7A1A10;--sc-accent:#FFC46A;--sc-hi:#FFD98A;--sc-pill:rgba(40,20,40,.72);--sc-pill-ink:#FFF6E6;--sc-say:11%;--sc-size:14.5cqw}
 body[data-theme="tulsi-puja-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}

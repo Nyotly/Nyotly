@@ -35,13 +35,13 @@ export const config = {
     palette: { cloth: '#7E1E16', leaf: '#E4C88A', ink: '#2A1A10', vermilion: '#B8401E', saffron: '#E39A2E', teak: '#6A4024' }
   },
 
+  decor: { cover: [{ cls: 'bk-art', src: '/engine/templates/pothi-path-puja-001/assets/cover.svg' }] },
+
   opening: {
-    type: 'pothi',
-    board: A + 'board.svg',
-    leaf: A + 'leaf.svg',
-    kicker: 'An invitation to the path', kickerHi: '॥ श्री गणेशाय नमः ॥',
-    prompt: 'Tap to untie the pothi',
-    label: 'Invitation: a palm-leaf pothi to untie'
+    type: 'scene', act: 'tap', scene: '/engine/templates/pothi-path-puja-001/assets/scene.svg',
+    kicker: 'An invitation to the path', kickerHi: '॥ श्री गणेशाय नमः ॥', sayKick: 'You are invited to',
+    prompt: 'Tap to untie the pothi', label: 'Invitation: a palm-leaf pothi to untie',
+    steps: [[1300, 'fin']], nameAt: 1700, leaveAt: 5500
   },
   music: { mood: 'devotional', volume: .32, fadeInMs: 2500 },
 

@@ -13,7 +13,7 @@
 /* a lens to tap */
 [data-theme="tasveer-birthday-001"] .rsvp-seal{background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.8) 0 6%,transparent 7%),radial-gradient(circle,#7A6AE8,#2A2060 44%,#15151F 58%,#44445A 60% 70%,#2B2B3A 72%);color:#fff;box-shadow:0 0 0 5px #FFF6EE,0 0 0 8px #7ED6C1}
 [data-theme="tasveer-birthday-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-[data-theme="tasveer-birthday-001"] .inv{--foot:url(/engine/templates/tasveer-birthday-001/assets/cover.svg)}
+<<<<<<< HEAD
 /* new opening */
 body[data-theme="tasveer-birthday-001"] .env.sc{--sc-bg:#FF6F59;--sc-ink:#4A0F18;--sc-name:#6E0A24;--sc-accent:#6E0A24;--sc-hi:#6E0A24;--sc-pill:#4A0F18;--sc-pill-ink:#FFF6E6;--sc-say:12%;--sc-size:12cqw}
 body[data-theme="tasveer-birthday-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}

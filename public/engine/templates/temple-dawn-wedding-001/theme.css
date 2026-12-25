@@ -145,3 +145,10 @@ body[data-theme="temple-dawn-wedding-001"]{background:var(--ivory)}
 /* long personalised text stays legible over the artwork */
 [data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-content{position:relative;isolation:isolate}
 [data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-content::before{content:"";position:absolute;inset:-18% -12%;z-index:-1;background:radial-gradient(closest-side,rgba(255,246,228,.82),rgba(255,246,228,.5) 55%,rgba(255,246,228,0));pointer-events:none}
+/* 2026-12 upgrade */
+/* phones: the words keep the sky, the temple keeps the ground */
+[data-theme="temple-dawn-wedding-001"] .ev-time time,[data-theme="temple-dawn-wedding-001"] .vn-label,[data-theme="temple-dawn-wedding-001"] .rsvp-deadline,[data-theme="temple-dawn-wedding-001"] .fam-col h3,[data-theme="temple-dawn-wedding-001"] .eyebrow{color:#A8480F}
+@media (max-width:700px){[data-theme="temple-dawn-wedding-001"] .scene-dawn{min-height:max(100svh,780px)}[data-theme="temple-dawn-wedding-001"] .scene-dawn .sec-cover{min-height:max(100svh,780px);padding-top:max(112px,30vw)}
+[data-theme="temple-dawn-wedding-001"] .scene-dawn .garland-l,[data-theme="temple-dawn-wedding-001"] .scene-dawn .garland-r{height:auto;max-height:96px;object-fit:contain;object-position:50% 0}
+[data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-names{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .22em;font-weight:400;font-size:clamp(2.7rem,13vw,3.6rem)}
+[data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-content{gap:5px}[data-theme="temple-dawn-wedding-001"] .scene-dawn .layer:nth-child(3){width:84%;left:8%;height:84%;bottom:3.6%}}

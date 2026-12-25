@@ -35,19 +35,22 @@ S = dict(
 )
 q = lambda s: "'" + s.replace("'", '’') + "'"
 def live(slug): return json.loads(subprocess.run(['node', '-e', f"import('{os.path.abspath(T)}/{slug}/config.js').then(m=>console.log(JSON.stringify(m.default.opening)))"], capture_output=True, text=True).stdout)
-for n, (slug, v, css, steps, nameAt, leaveAt) in S.items():
-    p = f'{T}{slug}/config.js'; t = open(p, encoding='utf-8').read(); i = t.index('opening: {'); i = re.search(r'\n\s*opening: \{', t).start() + 1; j = t.index('{', i); d = 0; e = j
-    while True:
-        d += (t[e] == '{') - (t[e] == '}'); e += 1
-        if d == 0: break
-    o = t[j:e]
-    O = live(slug)
-    if O['type'] != 'scene':
-        old = lambda _, k: O.get(k); ks, sub, hi = old(o, 'kicker'), old(o, 'kickerSub'), old(o, 'kickerHi'); say = old(o, 'sayKick') or old(o, 'nameKick') or {'jhoola': 'Godh Bharai of', 'nanhe': 'You are invited to welcome', 'khilona': 'You are invited to meet', 'patang': 'Come and fly with', 'tasveer': 'Come and celebrate', 'mandap': 'Shubh Vivah', 'gath': 'Shubh Vivah', 'thapa': 'Haldi and wedding of', 'wish': 'Come and celebrate'}.get(n, 'You are invited to')
-        new = "{\n    type: 'scene', act: 'tap', scene: '/engine/templates/" + slug + "/assets/scene.svg',\n    kicker: " + q(ks) + (f", kickerHi: {q(sub)}, kickerLang: 'en'" if sub else f", kickerHi: {q(hi)}" if hi else '') + f", sayKick: {q(say)},\n    prompt: {q(old(o, 'prompt'))}, label: {q(old(o, 'label'))}," + (" letters: true," if n == 'bulbule' else '') + f"\n    steps: {str(steps)}, nameAt: {nameAt}, leaveAt: {leaveAt}\n  }}"
-        t = t[:j] + new + t[e:]; open(p, 'w', encoding='utf-8').write(t)
-    p = f'{T}{slug}/theme.css'; t = open(p, encoding='utf-8').read(); t = re.sub(r'/\* new opening \*/.*?/\* end opening \*/\n?', '', t, flags=re.S)
-    rev = 'kickerLang' in open(f'{T}{slug}/config.js', encoding='utf-8').read()
-    x = f'body[data-theme="{slug}"] .env.sc{{{v}}}\nbody[data-theme="{slug}"] .sc-hi{{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}}\n' + (f'body[data-theme="{slug}"] .env.sc>.sc-plaque{{flex-direction:column-reverse}}\n' if rev else '')
-    open(p, 'w', encoding='utf-8').write(t.rstrip('\n') + '\n/* new opening */\n' + x + css + '/* end opening */\n')
-print(len(S), 'openings')
+SAY = {'jhoola': 'Godh Bharai of', 'nanhe': 'You are invited to welcome', 'khilona': 'You are invited to meet', 'patang': 'Come and fly with', 'tasveer': 'Come and celebrate', 'mandap': 'Shubh Vivah', 'gath': 'Shubh Vivah', 'thapa': 'Haldi and wedding of', 'wish': 'Come and celebrate'}
+def apply(S, say_={}):
+    for n, (slug, v, css, steps, nameAt, leaveAt) in S.items():
+        p = f'{T}{slug}/config.js'; t = open(p, encoding='utf-8').read(); i = t.index('opening: {'); i = re.search(r'\n\s*opening: \{', t).start() + 1; j = t.index('{', i); d = 0; e = j
+        while True:
+            d += (t[e] == '{') - (t[e] == '}'); e += 1
+            if d == 0: break
+        o = t[j:e]
+        O = live(slug)
+        if O['type'] != 'scene':
+            old = lambda _, k: O.get(k); ks, sub, hi = old(o, 'kicker'), old(o, 'kickerSub'), old(o, 'kickerHi'); say = old(o, 'sayKick') or old(o, 'nameKick') or say_.get(n, 'You are invited to')
+            new = "{\n    type: 'scene', act: 'tap', scene: '/engine/templates/" + slug + "/assets/scene.svg',\n    kicker: " + q(ks) + (f", kickerHi: {q(sub)}, kickerLang: 'en'" if sub else f", kickerHi: {q(hi)}" if hi else '') + f", sayKick: {q(say)},\n    prompt: {q(old(o, 'prompt'))}, label: {q(old(o, 'label'))}," + (" letters: true," if '.sc-l{' in css else '') + f"\n    steps: {str(steps)}, nameAt: {nameAt}, leaveAt: {leaveAt}\n  }}"
+            t = t[:j] + new + t[e:]; open(p, 'w', encoding='utf-8').write(t)
+        p = f'{T}{slug}/theme.css'; t = open(p, encoding='utf-8').read(); t = re.sub(r'/\* new opening \*/.*?/\* end opening \*/\n?', '', t, flags=re.S)
+        rev = 'kickerLang' in open(f'{T}{slug}/config.js', encoding='utf-8').read()
+        x = f'body[data-theme="{slug}"] .env.sc{{{v}}}\nbody[data-theme="{slug}"] .sc-hi{{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}}\n' + (f'body[data-theme="{slug}"] .env.sc>.sc-plaque{{flex-direction:column-reverse}}\n' if rev else '')
+        open(p, 'w', encoding='utf-8').write(t.rstrip('\n') + '\n/* new opening */\n' + x + css + '/* end opening */\n')
+    print(len(S), 'openings')
+if __name__ == '__main__': apply(S, SAY)

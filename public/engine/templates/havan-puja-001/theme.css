@@ -15,7 +15,7 @@
 [data-theme="havan-puja-001"] .rsvp-seal{background:radial-gradient(circle at 50% 70%,#FFF1B8,#FFB02E 44%,#E8501E);color:#4A120C;box-shadow:0 0 50px 8px rgba(255,190,80,.6)}
 @media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="havan-puja-001"] .sec-cover::after{display:none}body[data-theme="havan-puja-001"] .inv[data-lcover=poster]:not(.inv-story) .cover-inner{padding-top:60px}}
 [data-theme="havan-puja-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-[data-theme="havan-puja-001"] .inv{--foot:url(/engine/templates/havan-puja-001/assets/cover.svg)}
+<<<<<<< HEAD
 /* new opening */
 body[data-theme="havan-puja-001"] .env.sc{--sc-bg:#170609;--sc-ink:#FFE3B0;--sc-name:#FFC24A;--sc-accent:#FFC24A;--sc-hi:#FFC24A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:9%;--sc-size:13cqw}
 body[data-theme="havan-puja-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
