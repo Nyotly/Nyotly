@@ -1,0 +1,19 @@
+{
+ "make-a-wish-birthday-001": [
+  "missing: /js/dist/invite-motion.js",
+  "axe color-contrast: .cd-cell:nth-child(1) > span:nth-child(2) #ffffff/#ffe9e0=1.16 | .cd-cell:nth-child(2) > span:nth-child(2) #ffffff/#ffe9e0=1.16 | .cd-cell:nth-child(3) > span:nth-child(2) #ffffff/#ffe9e0=1.16 | .cd-cell:nth-child(4) > span:nth-child(2) #ffffff/#ffe9e0=1.16"
+ ],
+ "gathbandhan-wedding-001": [
+  "missing: /js/dist/invite-motion.js"
+ ],
+ "khilona-baby-001": [
+  "missing: /js/dist/invite-motion.js"
+ ],
+ "mandap-wedding-001": [
+  "missing: /js/dist/invite-motion.js",
+  "axe color-contrast: .cover-heading #f6d36b/#fff6e8=1.35 | h1 > span[data-nm=\"a\"] #ffe9b0/#fff6e8=1.11 | h1 > span[data-nm=\"b\"] #ffe9b0/#fff6e8=1.11 | .cover-msg #f3ddbe/#fff6e8=1.23 | .cover-date > time[datetime=\"2027-02-14T14:00:00.000Z\"] #fff3dc/#fff6e8=1.02"
+ ],
+ "hatheli-wedding-001": [
+  "missing: /js/dist/invite-motion.js"
+ ]
+}

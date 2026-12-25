@@ -1,0 +1,18 @@
+{
+ "patang-birthday-001": [
+  "missing: /js/dist/invite-motion.js"
+ ],
+ "khidki-housewarming-001": [
+  "missing: /js/dist/invite-motion.js",
+  "axe color-contrast: .cover-heading #ffcf87/#f8f1ea=1.29 | h1 > .nm-l[data-nm=\"a\"] #ffe3b0/#f8f1ea=1.11 | .cover-msg #dad6f2/#f8f1ea=1.26 | .cover-time #dad6f2/#f8f1ea=1.26 | .cover-city #dad6f2/#f8f1ea=1.26"
+ ],
+ "saamaan-housewarming-001": [
+  "missing: /js/dist/invite-motion.js"
+ ],
+ "havan-puja-001": [
+  "missing: /js/dist/invite-motion.js"
+ ],
+ "deepdaan-puja-001": [
+  "missing: /js/dist/invite-motion.js"
+ ]
+}
