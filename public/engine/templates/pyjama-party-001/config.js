@@ -10,6 +10,7 @@ export const config = design({
   fonts: ['Cherry Bomb One', 'Quicksand:wght@500;600;700'],
   palette: { lavender: '#D9CCF8', cream: '#FFF8E7', violet: '#6B4CC2', butter: '#FFD66B', candy: '#FFA9C4', mint: '#A6E0CF' },
   look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'round', info: 'chips' },
+  live: true, acts: { leave: [200, 500, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'Shh. Is everybody asleep?', sayKick: 'Nobody sleeps at', prompt: 'Tap the top pillow', label: 'Invitation: a pyjama party',
     steps: [[20, 'squash'], [260, 'burst'], [700, 'wake']], nameAt: 1300, leaveAt: 4800, bits: { n: 18, cls: 'ppBits' } },
   music: { mood: 'cheerful' },

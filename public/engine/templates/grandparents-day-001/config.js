@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Caprasimo', 'Albert Sans:wght@400;500;600;700'],
   palette: { mustard: '#F6C34E', berry: '#8C1D40', teal: '#17727A', cream: '#FFF6E0', walnut: '#A65A2A' },
   look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'big', info: 'grid', head: 'center' },
+  live: true, acts: { leave: [200, 500, 2.4], rsvp: { cam: [200, 380, 380], ar: 1 } },
   opening: { act: 'tap', kicker: 'This one is for you', sayKick: 'Dada, Dadi, Nana, Nani, come to', prompt: 'Turn on the radio', label: 'Invitation: Grandparents’ Day at school',
     steps: [[30, 'tune'], [650, 'songs'], [1000, 'photo']], nameAt: 1800, leaveAt: 5400 },
   music: { mood: 'cheerful' },

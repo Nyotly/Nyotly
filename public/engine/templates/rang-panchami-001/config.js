@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Shrikhand', 'Karla:wght@400;500;600;700', 'Baloo 2:wght@700'],
   palette: { sun: '#FFDC52', gulabi: '#E5106F', kesari: '#F4601A', jambhala: '#7A3EC8', hirva: '#159C5B', nila: '#1E6FD9' },
   look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'tiles', info: 'grid', side: 'right' },
+  live: true, acts: { leave: [200, 440, 2.6], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 150, dir: -1 }, kickerLang: 'mr', kickerHi: 'रंगपंचमी', kicker: 'The pichkari is full', sayKick: 'Rang Panchami with', prompt: 'Push the pichkari up', label: 'Invitation: Rang Panchami',
     steps: [[60, 'spray'], [260, 'land']], nameAt: 1200, leaveAt: 4600, bits: { n: 34, cls: 'rpdrop' } },
   music: { mood: 'cheerful' },

@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Forum', 'Anek Latin:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { stone: '#EFAE94', paper: '#FCEBDF', saffron: '#F0701C', line: '#9A4636', deep: '#6E2219' },
   look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'tiles', info: 'grid' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 230, dir: -1 }, kickerHi: '॥ पाटोत्सव ॥', kicker: 'The temple’s own birthday', sayKick: 'You are invited by', prompt: 'Pull up to raise the dhwaja', label: 'Invitation: temple anniversary, Patotsav',
     steps: [[80, 'fly'], [350, 'kalash'], [900, 'pushp']], nameAt: 1600, leaveAt: 5000, bits: { n: 26, cls: 'taph' } },
   music: { mood: 'devotional' },

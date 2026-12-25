@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Bungee', 'Figtree:wght@400;500;600;700;800'],
   palette: { sun: '#FFC928', cobalt: '#2B3FA8', red: '#C22A35', green: '#1F7540', lime: '#FFFBEC' },
   look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes' },
+  live: true, acts: { leave: [200, 460, 2.6], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 170, dir: 1 }, kicker: 'The whole lane is coming', sayKick: 'Shut the gate, bring a chair', prompt: 'Pull the rope down', label: 'Invitation: a community party',
     steps: [[60, 'up'], [350, 'lit'], [600, 'food']], nameAt: 1500, leaveAt: 5000, bits: { n: 26, cls: 'cpPap' } },
   music: { mood: 'festive' },

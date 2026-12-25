@@ -1,0 +1,159 @@
+# music-concert | leave 200,440,2.4 | rsvp 200,440,400,1
+@ c
+0-4
+5,8 ~glow d=1.7 a=.6
+6,7 ~glow d=2.1 a=.6
+9-14 ~glow d=1.5 a=.6
+15-20 ~glow d=2.3 a=.6
+21-26 ~glow d=1.9 a=.6
+27-46
+47 ~turn d=4 a=1.3 o=50%/92%
+48-101 ~hop d=1.3 a=4
+102-155 ~hop d=1.5 a=4
+156-183 ~hop d=1.4 a=6
+184-210 ~hop d=1.2 a=6
+# pongal | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0
+1{0-0} ~spin d=220
+1{1-2}
+2-83
+85 ~turn d=8 a=1 o=30%/100%
+87 ~turn d=8.600 a=-1 o=70%/100%
+84 ~turn d=7 a=1.2 o=30%/100%
+86 ~turn d=7.600 a=-1.2 o=70%/100%
+88{0-4}
+88{5-5} ~flame d=1.5
+88{6-39}
+89{0-0}
+<path d="M176 170c-10-13 10-22 0-38M224 170c-10-13 10-22 0-38" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/> ~rise d=4.6 y=-50 x=5
+89{1-1} ~breathe d=2.6 a=.035 o=50%/100%
+89{2-11}
+90,91
+# product-launch | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0
+1 ~glow d=4 a=.35
+2-8
+9 ~bob d=5 a=8
+10
+# shop-opening | leave 200,440,2.4 | rsvp 200,480,400,1
+@ c
+0-53
+54 ~glow d=5 a=.3
+55 ~glow d=6 a=.3
+56-67
+68 ~sway d=7 a=.4
+69-76
+77{0-2}
+77{3-3} ~turn d=5 a=3 o=50%/1%
+78-82
+# teddy-bear-party | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0
+1 ~breathe d=6 a=.05
+2 ~drift d=18 a=12
+3-8
+9-21 ~sway d=6 a=.7
+22,23
+24 ~rock d=3 a=1.6
+25 ~rock d=3.4 a=-1.6
+26 ~rock d=4 a=1
+27-32
+# teej | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0,1
+2 ~breathe d=5 a=.016 o=50%/100%
+3
+4-7 ~sway d=4.4 a=2.4
+8-14 ~sway d=6 a=1.2 o=30%/0
+15-22 ~sway d=6.6 a=-1.2 o=70%/0
+23-38
+# wedding-anniversary | leave 200,440,2.4 | rsvp 200,460,400,1
+@ c
+0,1
+2{0-219}
+2{220-223} ~sway d=4.6 a=2.4
+2{224-227}
+2{228-228} ~bob d=3 a=3
+<path d="M110 120c12-9 26-4 30 7-10 9-25 7-30-7z" fill="#C4622D"/> ~fall d=9 y=300 x=34
+<path d="M250 90c12-9 26-4 30 7-10 9-25 7-30-7z" fill="#7C8C2F"/> ~fall d=11 y=320 x=-30
+<path d="M180 70c10-8 22-3 25 6-8 7-21 6-25-6z" fill="#E0A030"/> ~fall d=13 y=330 x=24
+# winter-camp | leave 200,460,2.4 | rsvp 200,460,400,1
+@ c
+0
+1 ~glow d=6 a=.3
+2-35
+36{0-0}
+36{1-1} ~flame d=1.7 o=50%/70%
+37 ~hop d=2.6 a=2
+38 ~hop d=3 a=2
+39,40
+41
+42 ~sway d=4 a=5
+44 ~sway d=4.6 a=4
+46 ~sway d=4.2 a=5
+48,50 ~sway d=5 a=2.4
+52 ~sway d=4.4 a=4
+54 ~sway d=4.8 a=5
+43,45,47,49,51,53,55
+56-78 ~fall d=8 y=70 x=14
+79-101 ~fall d=10 y=80 x=-12
+102
+# 25th-birthday | leave 200,440,2.4 | rsvp 200,440,400,1
+@ c
+0
+1
+2 ~glow d=2 a=.3
+3-6,8,10,12,14,16,18,20,22,24,26,28,30
+7,11,15,19,23,27,31 ~glow d=.9 a=.45
+9,13,17,21,25,29 ~glow d=1.2 a=.45
+32,34,36,38,40,42,44,46,48,50,52,54
+33,37,41,45,49,53 ~glow d=1 a=.45
+35,39,43,47,51,55 ~glow d=1.3 a=.45
+56-68
+69 ~turn d=3 a=14
+70 ~turn d=3.4 a=14
+71 ~turn d=3.8 a=14
+72 ~turn d=3.2 a=14
+# baisakhi | leave 200,440,2.4 | rsvp 200,440,400,1
+@ c
+0,1
+2 ~drift d=18 a=10
+3 ~drift d=22 a=-10
+4 ~float d=9 a=12
+5-14
+15{0-13}
+15{14-14} ~turn d=3.2 a=4 o=0/50%
+16-143
+144{0-0} ~turn d=6 a=1.2 o=50%/100%
+144{1-1} ~turn d=6.6 a=-1.2 o=50%/100%
+144{2-2}
+144{3-3} ~drum d=.9 a=3
+144{4-7}
+145-150 ~turn d=5 a=1.4 o=30%/100%
+151-156 ~turn d=5.600 a=-1.4 o=70%/100%
+# bbq-party | leave 200,440,2.4 | rsvp 200,460,400,1
+@ c
+0
+1 ~turn d=6 a=2 o=0/0
+2 ~turn d=6.6 a=-2 o=100%/0
+3 ~turn d=6.2 a=-2 o=0/100%
+4 ~turn d=7 a=2 o=100%/100%
+5-7
+8{0-0} ~glow d=2.6 a=.4
+8{1-44}
+9-17
+<g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".34"><path d="M150 210c-14-18 14-30 0-52"/><path d="M262 230c-14-18 14-30 0-52"/></g> ~rise d=5 y=-90 x=8
+<path d="M206 250c-14-18 14-30 0-52" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".34"/> ~rise d=6 y=-110 x=-10
+<g fill="#FFB347"><circle cx="120" cy="250" r="2"/><circle cx="210" cy="300" r="1.8"/><circle cx="286" cy="262" r="2.2"/></g> ~rise d=3.4 y=-120 x=16
+# birthday-dinner | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0-11
+12 ~turn d=8 a=2
+13{0-0} ~glow d=2.4 a=.5
+13{1-2}
+13{3-3} ~flame d=1.6
+14 ~glow d=2.1 a=.35
+15 ~glow d=2.7 a=.35
+16-25
