@@ -180,8 +180,8 @@ export const config = {
   "rsvp": {
     "show": true,
     "title": "Are you in?",
-    "note": "Please let us know by 20 December.",
-    "deadline": "2026-12-20",
+    "note": "Please let us know by 30 December.",
+    "deadline": "2026-12-30",
     "allowGuestCount": true,
     "maxGuests": 4
   },

@@ -11,6 +11,6 @@
 [data-theme="patang-birthday-001"] .invite-card{border:10px solid;border-image:repeating-linear-gradient(45deg,#E8457A 0 14px,#F2B705 14px 28px,#3E8FD8 28px 42px,#fff 42px 48px) 10;border-radius:0}
 [data-theme="patang-birthday-001"] .rsvp-seal{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);width:180px;height:180px;background:linear-gradient(135deg,#F2B705 50%,#E8457A 50%);color:#2A1030}[data-theme="patang-birthday-001"] .rsvp-seal span{background:#fff;border-radius:99px;padding:2px 16px}
 [data-theme="patang-birthday-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-[data-theme="patang-birthday-001"] .sec-cover{--sky:0.42;background-color:#8ED0F0}
+[data-theme="patang-birthday-001"] .sec-cover{--sky:0.39;background-color:#8ED0F0}
 /* laptops: the words stand in the open sky, above the scene */
 @media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="patang-birthday-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="patang-birthday-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}

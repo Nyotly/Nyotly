@@ -1,7 +1,7 @@
 @import url(/engine/kit.css);
 /* Mandap (mandap-wedding-001): the dressed mandap in a lit garden at night. Indigo cover, ivory pages, crimson and gold panels with a marigold swag.
    Cover scene: scripts/art/upgrade_batch1.py. */
-[data-theme="mandap-wedding-001"]{--bg:#FFF6E8;--card:#FFFDF7;--ink:#2A1420;--soft:#6A4636;--main:#8E1530;--main-d:#5E0C20;--accent:#E0A92E;--title:#8E1530;--r:10px;--name-size:clamp(3.5rem,17vw,5.6rem);--cover-at:8svh;--dw:220px;--dh:30px;
+[data-theme="mandap-wedding-001"]{--bg:#FFF6E8;--card:#FFFDF7;--ink:#2A1420;--soft:#6A4636;--main:#8E1530;--main-d:#5E0C20;--accent:#E0A92E;--title:#8E1530;--r:10px;--name-size:clamp(3.5rem,17vw,5.6rem);--cover-at:7svh;--dw:220px;--dh:30px;
   --display:"Amiri","Tiro Devanagari Hindi",serif;--body:"Commissioner","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/mandap-wedding-001/assets/band.svg)}
 [data-theme="mandap-wedding-001"]{--script:"Allura",var(--display);--hand:var(--script)}
 [data-theme="mandap-wedding-001"] .sec-cover{--ink:#FFF3DC;--soft:#F3DDBE;--main:#F6D36B;--name:#FFE9B0;color:var(--ink)}
@@ -14,6 +14,7 @@
 [data-theme="mandap-wedding-001"] .evs-name{color:#FFE3A0!important}
 [data-theme="mandap-wedding-001"] .sec-rsvp{max-width:none;background:radial-gradient(70% 60% at 50% 62%,rgba(240,150,50,.26),transparent)}
 [data-theme="mandap-wedding-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-[data-theme="mandap-wedding-001"] .sec-cover{--sky:0.49;background-color:#12124A}
+[data-theme="mandap-wedding-001"] .sec-cover{--sky:0.45;background-color:#12124A}
 /* laptops: the words stand in the open sky, above the scene */
 @media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="mandap-wedding-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="mandap-wedding-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}
+[data-theme="mandap-wedding-001"] .invite-names .amp{color:#B0741A}

@@ -1,9 +1,9 @@
 @import url(/engine/kit.css);
 /* Nanhe Kadam (nanhe-kadam-baby-001): little alta footprints walk in. Peach morning light, alta red and sage, prints between the parts.
    Cover scene: scripts/art/upgrade_batch1.py. */
-[data-theme="nanhe-kadam-baby-001"]{--bg:#FFF3E6;--card:#FFFDF8;--ink:#4B2E28;--soft:#7A5448;--main:#B92A45;--main-d:#8E1C34;--accent:#6E9A74;--title:#B92A45;--name:#B92A45;--r:20px;--name-size:clamp(3rem,14vw,4.8rem);--cover-at:9svh;--dw:200px;--dh:40px;--note:#E6F0E0;
+[data-theme="nanhe-kadam-baby-001"]{--bg:#FFF3E6;--card:#FFFDF8;--ink:#4B2E28;--soft:#7A5448;--main:#B92A45;--main-d:#8E1C34;--accent:#6E9A74;--title:#B92A45;--name:#B92A45;--r:20px;--name-size:clamp(3rem,14vw,4.8rem);--cover-at:7svh;--dw:200px;--dh:40px;--note:#E6F0E0;
   --display:"Gloock","Tiro Devanagari Hindi",serif;--body:"Figtree","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/nanhe-kadam-baby-001/assets/divider.svg)}
-[data-theme="nanhe-kadam-baby-001"] .cover-sub{color:#4E7A56}
+[data-theme="nanhe-kadam-baby-001"] .cover-sub{color:#3C6646}
 /* each step of the day is a footprint */
 [data-theme="nanhe-kadam-baby-001"] .inv[data-lcards=path] .evs::after{width:28px;height:44px;left:1px;top:0;border-radius:0;box-shadow:none;background:#D9485F;-webkit-mask:url(/engine/templates/nanhe-kadam-baby-001/assets/foot.svg) center/contain no-repeat;mask:url(/engine/templates/nanhe-kadam-baby-001/assets/foot.svg) center/contain no-repeat}
 [data-theme="nanhe-kadam-baby-001"] .inv[data-lcards=path] .evs:nth-child(even)::after{transform:scaleX(-1)}
@@ -15,7 +15,7 @@
 /* saved invitations that use the timeline layout */
 [data-theme="nanhe-kadam-baby-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="nanhe-kadam-baby-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="nanhe-kadam-baby-001"] .ev-time small{color:var(--soft)}[data-theme="nanhe-kadam-baby-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="nanhe-kadam-baby-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="nanhe-kadam-baby-001"] .ev-mark .rose{color:var(--accent)}
 [data-theme="nanhe-kadam-baby-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-[data-theme="nanhe-kadam-baby-001"] .sec-cover{--sky:0.55;background-color:#FFEBD9}
+[data-theme="nanhe-kadam-baby-001"] .sec-cover{--sky:0.51;background-color:#FFEBD9}
 /* the footprints of the opening walk up the runner of the cover */
 [data-theme="nanhe-kadam-baby-001"] .rt-paper{background:#FFEBD9 url(/engine/templates/nanhe-kadam-baby-001/assets/doorstep.svg) 50% 100%/cover no-repeat}
 /* laptops: the words stand in the open sky, above the scene */

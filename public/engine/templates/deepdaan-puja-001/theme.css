@@ -1,7 +1,7 @@
 @import url(/engine/kit.css);
 /* Deepdaan (deepdaan-puja-001): lamps on the river at dusk. Night-river blue all the way down, lamp gold and leaf.
    Cover scene: scripts/art/upgrade_batch1.py. */
-[data-theme="deepdaan-puja-001"]{--bg:#0C1834;--card:#16264C;--ink:#F7ECD8;--soft:#D3CBE0;--main:#F6C15A;--main-d:#F2B544;--on:#1A1636;--accent:#E8703A;--title:#FFE0A0;--name:#FFE3B0;--line:rgba(246,193,90,.3);--r:16px;--name-size:clamp(2.6rem,12vw,4.2rem);--cover-at:8svh;--dw:200px;--dh:34px;
+[data-theme="deepdaan-puja-001"]{--bg:#0C1834;--card:#16264C;--ink:#F7ECD8;--soft:#D3CBE0;--main:#F6C15A;--main-d:#F2B544;--on:#1A1636;--accent:#E8703A;--title:#FFE0A0;--name:#FFE3B0;--line:rgba(246,193,90,.3);--r:16px;--name-size:clamp(2.6rem,12vw,4.2rem);--cover-at:7svh;--dw:200px;--dh:34px;
   --display:"Vidaloka","Tiro Devanagari Hindi",serif;--body:"Plus Jakarta Sans","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/deepdaan-puja-001/assets/band.svg)}
 [data-theme="deepdaan-puja-001"] .cover-heading{letter-spacing:.06em}[data-theme="deepdaan-puja-001"] .cover-content{text-shadow:0 1px 14px rgba(8,12,40,.75)}
 [data-theme="deepdaan-puja-001"] .inv{background:linear-gradient(#0C1834,#13244A 40%,#1E2A5C 72%,#0C1834)}
@@ -12,6 +12,6 @@
 [data-theme="deepdaan-puja-001"] .sec-rsvp{max-width:none;background:radial-gradient(50% 44% at 50% 66%,rgba(246,150,60,.42),transparent)}
 [data-theme="deepdaan-puja-001"] .rsvp-seal{background:radial-gradient(#FFF1C4,#F6C15A 56%,#E8703A);box-shadow:0 0 70px 10px rgba(246,170,70,.55)}
 [data-theme="deepdaan-puja-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-[data-theme="deepdaan-puja-001"] .sec-cover{--sky:0.54;background-color:#1B2560}
+[data-theme="deepdaan-puja-001"] .sec-cover{--sky:0.50;background-color:#1B2560}
 /* laptops: the words stand in the open sky, above the scene */
 @media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="deepdaan-puja-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="deepdaan-puja-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}

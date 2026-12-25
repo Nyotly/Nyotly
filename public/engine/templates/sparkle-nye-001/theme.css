@@ -1,7 +1,7 @@
 @import url(/engine/kit.css);
 /* A Night of Sparkle (sparkle-nye-001): midnight over the bay. Ink violet, firework pink, gold and ice blue.
    Cover scene: scripts/art/upgrade_batch1.py. */
-[data-theme="sparkle-nye-001"]{--bg:#120A34;--card:#23165A;--ink:#FFF3EC;--soft:#D3C7EE;--main:#FFC95C;--main-d:#FFBE42;--on:#1A1040;--accent:#FF8FB6;--title:#FFD9A0;--name:#FFF1E0;--line:rgba(255,255,255,.2);--r:16px;--tw:800;--name-size:clamp(2.8rem,13vw,4.6rem);--cover-at:8svh;--dw:200px;--dh:44px;--track:-.015em;
+[data-theme="sparkle-nye-001"]{--bg:#120A34;--card:#23165A;--ink:#FFF3EC;--soft:#D3C7EE;--main:#FFC95C;--main-d:#FFBE42;--on:#1A1040;--accent:#FF8FB6;--title:#FFD9A0;--name:#FFF1E0;--line:rgba(255,255,255,.2);--r:16px;--tw:800;--name-size:clamp(2.8rem,13vw,4.6rem);--cover-at:7svh;--dw:200px;--dh:44px;--track:-.015em;
   --display:"Syne";--body:"DM Sans","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/sparkle-nye-001/assets/divider.svg)}
 [data-theme="sparkle-nye-001"] .cover-names{line-height:.95;background:linear-gradient(100deg,#FFE3A0,#FF9ABD 60%,#C9A6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
 [data-theme="sparkle-nye-001"] .inv{background:radial-gradient(120% 520px at 80% 0,rgba(255,110,170,.22),transparent) 0 110svh no-repeat,linear-gradient(#120A34,#2A1560 45%,#120A34)}
@@ -12,7 +12,7 @@
 /* saved invitations that use the timeline layout */
 [data-theme="sparkle-nye-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="sparkle-nye-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="sparkle-nye-001"] .ev-time small{color:var(--soft)}[data-theme="sparkle-nye-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="sparkle-nye-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="sparkle-nye-001"] .ev-mark .rose{color:var(--accent)}
 [data-theme="sparkle-nye-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-[data-theme="sparkle-nye-001"] .sec-cover{--sky:0.5;background-color:#120A34}
+[data-theme="sparkle-nye-001"] .sec-cover{--sky:0.47;background-color:#120A34}
 [data-theme="sparkle-nye-001"] :is(.evs-name,.vn-card h3){font-size:1.15rem;line-height:1.2;overflow-wrap:normal;hyphens:manual}
 /* the opening waits over the same bay as the cover */
 [data-theme="sparkle-nye-001"] .env.fxm-fireworks{background:#07061E url(/engine/templates/sparkle-nye-001/assets/bay.svg) 50% 100%/cover no-repeat}[data-theme="sparkle-nye-001"] .env :is(.fx-city,.fx-stars){display:none}

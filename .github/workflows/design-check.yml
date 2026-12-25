@@ -32,6 +32,7 @@ jobs:
         run: |
           (PORT=8790 node scripts/art/serve.cjs &) ; sleep 1
           SHARD=${{ matrix.shard }}/5 NODE_PATH=/tmp/tools/node_modules node scripts/art/shots.cjs $(cat .github/design-check.txt)
+          grep -qx all .github/design-check.txt || SHARD=${{ matrix.shard }}/5 NODE_PATH=/tmp/tools/node_modules node scripts/art/cards.cjs $(cat .github/design-check.txt)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
