@@ -75,6 +75,12 @@ def build(id, lines, kind):
     # where each moving part is; standing parts drawn over a moving one must be lifted above it too
     svg = lambda p, x: f'<svg xmlns="{S}" viewBox="{vb}"><defs>{"".join(s for s in closure([(p, x)]).values())}</defs>{x}</svg>'
     J = [(str(i), svg(p, x)) for i, (p, x, _) in enumerate(items)]; B, M = boxes(J, vb), masks(J)
+    # a wheel turns about its own middle, also when the edge of the picture cuts it
+    V = [float(v) for v in vb.split()]; big = f'{V[0] - V[2]:g} {V[1] - V[3]:g} {3 * V[2]:g} {3 * V[3]:g}'
+    wheels = boxes([(k, s.replace(f'viewBox="{vb}"', f'viewBox="{big}"', 1)) for k, s in J if (items[int(k)][2] or {}).get('m') == 'spin' and 'o' not in items[int(k)][2]], big, 2460)
+    for k, w in wheels.items():
+        b = B.get(k)
+        if b and w: items[int(k)][2]['o'] = f'{((w[0] + w[2]) / 2 - b[0] + 2) / (b[2] - b[0] + 4) * 100:.1f}%/{((w[1] + w[3]) / 2 - b[1] + 2) / (b[3] - b[1] + 4) * 100:.1f}%'
     base, live, over = [], [], None   # over: every pixel already covered by a lifted part
     for i, it in enumerate(items):
         b, m = B.get(str(i)), M[str(i)]

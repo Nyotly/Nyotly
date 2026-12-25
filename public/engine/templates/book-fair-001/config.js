@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Young Serif', 'Mulish:wght@400;600;700;800'],
   palette: { teal: '#12807C', brick: '#C4512D', paper: '#FFFDF6', mustard: '#F4B73B', ink: '#0C3B40' },
   look: { foot: 'scene', cover: 'split', cards: 'list', count: 'line', info: 'chips', side: 'right' },
+  live: true, acts: { leave: [200, 520, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'School book fair', sayKick: 'Open a book, find', prompt: 'Tap to pull the book', label: 'Invitation: school book fair',
     steps: [[950, 'open'], [1450, 'up'], [2050, 'sky']], nameAt: 2250, leaveAt: 6000 },
   music: { mood: 'cheerful' },

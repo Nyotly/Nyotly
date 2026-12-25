@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Aref Ruqaa:wght@400;700', 'Hind:wght@400;600;700', 'Noto Nastaliq Urdu:wght@500'],
   palette: { forest: '#14593A', white: '#F5FAF6', rose: '#A92C55', light: '#2F9463', night: '#07301F' },
   look: { foot: 'scene', cover: 'card', cards: 'list', count: 'round', info: 'chips', head: 'left' },
+  live: true, acts: { leave: [200, 520, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 2200, kickerHi: 'جشنِ عید میلاد النبی ﷺ', kickerLang: 'ur', kicker: 'A lane full of light', sayKick: 'Milad Mubarak from', prompt: 'Press and hold to light the lane', label: 'Invitation: Milad-un-Nabi gathering',
     steps: [[100, 'noor'], [600, 'petals']], nameAt: 1300, bits: { n: 20, cls: 'mnPetals' } },
   music: { enabled: false },

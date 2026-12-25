@@ -26,7 +26,8 @@ export const config = {
   },
 
   look: { foot: 'scene', cover: 'card', cards: 'list', count: 'round', info: 'notes' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/enchanted-christmas-001/assets/cover.svg' }] },
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/enchanted-christmas-001/assets/stage.svg' }] },
+  live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 600, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/enchanted-christmas-001/assets/scene.svg',
     kicker: 'You are invited', kickerHi: 'to a Christmas evening', kickerLang: 'en', sayKick: 'You are invited to',

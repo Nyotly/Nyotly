@@ -34,7 +34,8 @@ export const config = {
   },
 
   look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'strip', info: 'notes' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/tasveer-birthday-001/assets/cover.svg' }] },
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/tasveer-birthday-001/assets/stage.svg' }] },
+  live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/tasveer-birthday-001/assets/scene.svg',
     kicker: 'Say cheese, it’s a birthday', kickerHi: 'जन्मदिन मुबारक', sayKick: 'Come and celebrate',
