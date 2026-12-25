@@ -8,6 +8,7 @@ const line = (a, b, n) => Array.from({ length: n }, (_, i) => [a[0] + (b[0] - a[
 const circle = (cx, cy, r, turns, n) => Array.from({ length: n }, (_, i) => { const a = -1.57 + turns * 6.283 * (i + 1) / n; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; });
 // the act, as a finger does it: [start, points, ms between points]
 const ACT = { '25th-birthday-001': [[90, 660], [...line([90, 660], [330, 640], 9), ...line([330, 640], [100, 655], 9), ...line([100, 655], [350, 640], 9)], 14],
+  'make-a-wish-birthday-001': [[14, 440], line([14, 440], [380, 440], 26), 14],
   'reception-001': [[195, 720], line([195, 720], [195, 470], 60), 24],
   '30th-birthday-001': [[350, 250], [0, 1, 2].flatMap(() => [...line([350, 250], [345, 400], 14), ...line([345, 400], [350, 250], 10), ...Array(12).fill([350, 250])]), 18],
   'nikah-001': [[60, 260], [320, 300, 340, 380, 420, 460, 500, 540, 580].flatMap((y, i) => line(i % 2 ? [350, y] : [40, y], i % 2 ? [40, y + 30] : [350, y + 30], 14)), 16],
