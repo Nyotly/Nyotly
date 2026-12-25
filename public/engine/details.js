@@ -4,7 +4,10 @@ import { h, secHead, para, img, safeLink, scriptLang, fmtDate, timeOf } from './
 import { eventInstant } from './schema.js';
 import { detailName } from './library/details.js';
 
-const sec = (key, c, ctx, ...kids) => h('section', { class: `sec sec-${key} dt` }, secHead(c.title || detailName(ctx.config, key)), ...kids);
+const lum = c => { const v = (c.match(/[\d.]+/g) || []).map(Number), k = c.startsWith('color(') ? v.slice(0, 3) : v.slice(0, 3).map(x => x / 255), [r, g, b] = k.map(x => x <= .04 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+/* the design's card colour suits the words on it, or the panels take a tint instead */
+const fit = (el, n = 0) => { if (!el.isConnected) return n < 240 && requestAnimationFrame(() => fit(el, n + 1)); const w = el.ownerDocument.defaultView, p = el.appendChild(h('i', { hidden: true, style: 'background:var(--dc)' })), t = lum(w.getComputedStyle(el).color), b = lum(w.getComputedStyle(p).backgroundColor); p.remove(); el.classList.toggle('is-tint', (Math.max(t, b) + .05) / (Math.min(t, b) + .05) < 4); };
+const sec = (key, c, ctx, ...kids) => { const el = h('section', { class: `sec sec-${key} dt` }, secHead(c.title || detailName(ctx.config, key)), ...kids); requestAnimationFrame(() => { fit(el); const l = document.querySelector('link[href="/engine/details.css"]'); l && !l.sheet && l.addEventListener('load', () => fit(el), { once: true }); }); return el; };
 const out = (url, text, cls = 'btn btn-line') => { const u = safeLink(url); return u ? h('a', { class: cls, href: u, target: '_blank', rel: 'noopener noreferrer' }, text) : null; };
 const clock = t => t ? timeOf(new Date(`2000-01-01T${t}:00+05:30`)) : '';
 const initial = n => h('span', { class: 'dt-initial', 'aria-hidden': 'true', text: (n || '?').trim().slice(0, 1) });
@@ -13,7 +16,7 @@ export const details = {
   // a portrait; the facts turn over one by one when touched
   star(c, ctx) {
     const facts = (c.facts || []).filter(f => f.k && f.v), pic = ctx.image(c.photo); if (!pic && !c.line && !c.text && !facts.length) return null;
-    return sec('star', c, ctx, h('div', { class: 'dt-star' }, h('div', { class: 'dt-portrait' }, img(pic, '(min-width: 700px) 320px, 62vw', null, ctx.content.cover.partnerA) || initial(ctx.content.cover.partnerA)),
+    return sec('star', c, ctx, h('div', { class: 'dt-star' }, h('div', { class: `dt-portrait${pic ? '' : ' is-letter'}` }, img(pic, '(min-width: 700px) 320px, 62vw', null, ctx.content.cover.partnerA) || initial(ctx.content.cover.partnerA)),
       h('div', { class: 'dt-star-w' }, c.line ? h('p', { class: 'dt-line', text: c.line }) : null, para(c.text, 'dt-text'))),
       facts.length ? h('ul', { class: 'dt-facts' }, facts.map(f => { const b = h('button', { type: 'button', class: 'dt-fact', 'aria-expanded': 'false', onclick: () => { b.setAttribute('aria-expanded', String(!b.classList.toggle('is-shut'))); } }, h('span', { class: 'dt-q', text: f.k }), h('b', { class: 'dt-a', text: f.v })); b.setAttribute('aria-expanded', 'true'); return h('li', {}, b); })) : null);
   },
