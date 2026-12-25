@@ -1,4 +1,4 @@
-// Command Centre sign-in (owner's choice, Dec 2026: no authenticator for now; sci-fi flow: access code → callsign + access cipher).
+// Nyota HQ sign-in (owner's choice, Dec 2026: no authenticator for now; sci-fi flow: access code → callsign + access cipher).
 //   Usual way:  login ID + password.
 //   First time or forgotten password: email sign-in link → choose login ID + password.
 //   If an authenticator is linked later, its 6-digit code is asked after the first step (codeView / setupView kept for that).
@@ -6,7 +6,7 @@
 import { $, api, rest, rpc, saveSession, fromTokens, session, reduce } from './core.js';
 
 const seal = () => $('div', { class: 'cc-auth-seal', 'aria-hidden': 'true' }, $('img', { src: '/icon-192.png', alt: '', width: '56', height: '56' }));
-const card = (title, sub, ...kids) => $('div', { class: 'cc-auth-card' }, seal(), $('p', { class: 'cc-eyebrow', text: 'NYOTLY Command Centre' }), $('h1', { class: 'cc-auth-h', text: title }), sub ? $('p', { class: 'cc-auth-sub', text: sub }) : null, ...kids);
+const card = (title, sub, ...kids) => $('div', { class: 'cc-auth-card' }, seal(), $('p', { class: 'cc-eyebrow', text: 'Nyota HQ' }), $('h1', { class: 'cc-auth-h', text: title }), sub ? $('p', { class: 'cc-auth-sub', text: sub }) : null, ...kids);
 const field = (id, label, input, hint) => $('div', { class: 'cc-field' }, $('label', { for: id, text: label }), input, hint ? $('small', { class: 'cc-hint', text: hint }) : null);
 const status = () => $('p', { class: 'cc-auth-msg', role: 'status', 'aria-live': 'polite' });
 const busy = (btn, on, text) => { btn.disabled = on; if (text) btn.textContent = text; };
@@ -56,7 +56,7 @@ function pinView(stage, msg) {
     } catch (e) { await el.result(false, 'Access denied'); pinView(stage, e.message); }
   }
   const view = frame('is-pin',
-    $('p', { class: 'cc-eyebrow', text: 'NYOTLY · Command Centre · Secure node' }),
+    $('p', { class: 'cc-eyebrow', text: 'Nyota HQ · Secure node' }),
     $('h1', { class: 'cc-sf-h', text: 'Identify yourself' }),
     $('p', { class: 'cc-sf-sub', text: 'Enter your access code to begin.' }),
     $('label', { class: 'cc-pin-box', for: 'cc-pin' }, cells, input), keys, go, st,
@@ -80,7 +80,7 @@ async function welcomeView(stage, portrait) {
   const ring = $('div', { class: 'cc-holo' }, $('span', { class: 'cc-holo-r1', 'aria-hidden': 'true' }), $('span', { class: 'cc-holo-r2', 'aria-hidden': 'true' }));
   const name = $('h1', { class: 'cc-sf-h cc-type', text: '' });
   const next = $('button', { class: 'cc-sf-btn', type: 'button', onclick: () => cipherView(stage) }, 'Continue');
-  stage.replaceChildren(frame('is-welcome', hud('Identity confirmed'), ring, name, $('p', { class: 'cc-sf-sub', text: 'NYOTLY Command Centre. One final check before systems come online.' }), next));
+  stage.replaceChildren(frame('is-welcome', hud('Identity confirmed'), ring, name, $('p', { class: 'cc-sf-sub', text: 'Nyota HQ. One final check before systems come online.' }), next));
   if (portrait) {
     try {
       const r = await fetch('/api/admin/portrait', { headers: { 'X-CC-Pass': pass } });
@@ -134,7 +134,7 @@ function pinCreateView(stage, then) {
       p1.value = p2.value = '';
       await launch(stage); then();
     } catch (err) { st.textContent = err.message; busy(btn, false, 'Save access code'); }
-  } }, field('cc-np1', 'New access code (4 digits)', p1, 'You’ll enter this first, every time you open the Command Centre.'), field('cc-np2', 'Repeat access code', p2), btn, st);
+  } }, field('cc-np1', 'New access code (4 digits)', p1, 'You’ll enter this first, every time you open Nyota HQ.'), field('cc-np2', 'Repeat access code', p2), btn, st);
   stage.replaceChildren(frame('is-cipher', hud('Set up'), $('h1', { class: 'cc-sf-h', text: 'Create your access code' }), form));
   p1.focus();
 }
@@ -189,7 +189,7 @@ function codeView(stage, factor, method) {
   } }, field('cc-code', '6-digit code', code, 'Open your authenticator app and enter the code shown for NYOTLY.'), btn, st,
     $('button', { type: 'button', class: 'cc-link', onclick: () => { saveSession(null); signinView(stage); } }, 'Cancel'));
   code.addEventListener('input', () => { code.value = code.value.replace(/\D/g, '').slice(0, 6); if (code.value.length === 6) form.requestSubmit(); });
-  show(stage, card('One more step', 'Two-step sign-in keeps the Command Centre yours alone.', form));
+  show(stage, card('One more step', 'Two-step sign-in keeps Nyota HQ yours alone.', form));
 }
 
 /* ── first time · authenticator + login ID + password ── */
@@ -213,7 +213,7 @@ async function setupView(stage, user, me) {
       $('figcaption', {}, 'Can’t scan? Enter this key in the app: ', $('code', { text: secret }))),
     field('cc-setup-code', '6-digit code', code), btn, st);
   code.addEventListener('input', () => { code.value = code.value.replace(/\D/g, '').slice(0, 6); });
-  show(stage, card('Secure your Command Centre', `Signed in as ${user.email}. Step 1 of 2: connect your authenticator app.`, form));
+  show(stage, card('Secure your Nyota HQ', `Signed in as ${user.email}. Step 1 of 2: connect your authenticator app.`, form));
 }
 
 function passwordView(stage, me) {

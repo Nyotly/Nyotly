@@ -1,4 +1,4 @@
-// Command Centre · charts — small hand-drawn SVG charts sharing one palette and one tooltip.
+// Nyota HQ · charts — small hand-drawn SVG charts sharing one palette and one tooltip.
 // Every chart has a text summary for screen readers and a "Show as table" switch.
 import { $, num, reduce } from './core.js';
 

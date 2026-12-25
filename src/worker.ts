@@ -212,7 +212,7 @@ async function adminSignin(env: Env, req: Request): Promise<Response> {
 // so it cannot be guessed offline even by someone who reads that record. A correct PIN earns a 5-minute signed pass that
 // the sign-in step requires for that admin. Forgotten PIN: the email sign-in link lets the admin set a new one.
 const PIN_RE = /^\d{4}$/;
-const OWNER_DEFAULT_PIN = '0107';   // owner's choice (Dec 2026): the owner's access code, until a different one is saved from the Command Centre
+const OWNER_DEFAULT_PIN = '0107';   // owner's choice (Dec 2026): the owner's access code, until a different one is saved from Nyota HQ
 
 async function hmacHex(secret: string, msg: string): Promise<string> {
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);

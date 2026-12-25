@@ -1,4 +1,4 @@
-// Command Centre · Geography and Acquisition (Phase 3). Counts only; location is the network's estimate.
+// Nyota HQ · Geography and Acquisition (Phase 3). Counts only; location is the network's estimate.
 import { $, num, toast } from './core.js';
 import { lineChart, barList } from './charts.js';
 import { panel, chg, fmtDay, OFF } from './analytics.js';

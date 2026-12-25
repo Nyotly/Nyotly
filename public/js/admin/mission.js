@@ -1,4 +1,4 @@
-// Command Centre · Mission summary — every headline number in one place, from /api/admin/summary (real records only).
+// Nyota HQ · Mission summary — every headline number in one place, from /api/admin/summary (real records only).
 import { $, num, session, when } from './core.js';
 import { barList } from './charts.js';
 

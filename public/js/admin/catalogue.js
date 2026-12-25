@@ -1,4 +1,4 @@
-// Command Centre · Catalogue & invitations — the original catalogue admin tools, moved here unchanged in behaviour.
+// Nyota HQ · Catalogue & invitations — the original catalogue admin tools, moved here unchanged in behaviour.
 // Every write uses the admin's own signed-in session; Row Level Security allows it only for admins.
 import { $, rest, write, toast, U } from './core.js';
 import { index } from '/engine/templates/index.js';

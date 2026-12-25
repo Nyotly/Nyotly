@@ -1,4 +1,4 @@
-// Command Centre · Overview — only real numbers. Where data isn't collected yet, an honest empty state says when it arrives.
+// Nyota HQ · Overview — only real numbers. Where data isn't collected yet, an honest empty state says when it arrives.
 import { missionSection } from './mission.js';
 import { $, svg, rpc, rest, num, when, countUp } from './core.js';
 
