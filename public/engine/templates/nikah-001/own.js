@@ -25,7 +25,7 @@ export const opening = args => ownOpening(args, 'nk', s => {
   const push = (x, y, dx, dy) => { const v = Math.min(26, Math.hypot(dx, dy)); for (const p of P) { const ex = p.x - x, ey = p.y - y, m = Math.hypot(ex, ey); if (m < 74) { const f = (1 - m / 74); p.vx += dx * f * .34 + ex / (m || 1) * f * v * .17; p.vy += dy * f * .34 + ey / (m || 1) * f * v * .17; p.w += (ex * dy - ey * dx) * -.00022 * f; } } pathLen += v; if (pathLen > 90) { pathLen = 0; ring(x, y, .7); } };
   const pos = e => { const r = s.stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   s.stage.addEventListener('pointerdown', e => { if (done) return; s.begin(); held = true; moved = 0; [lx, ly] = pos(e); s.stage.setPointerCapture?.(e.pointerId); ring(lx, ly); });
-  s.stage.addEventListener('pointermove', e => { if (!held || done) return; const [x, y] = pos(e), dx = x - lx, dy = y - ly, n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 24)); for (let i = 1; i <= n; i++) push(lx + dx * i / n, ly + dy * i / n, dx / n, dy / n); moved += Math.hypot(dx, dy); lx = x; ly = y; if (moved > 130) { words(); s.set('is-seen'); } const left = P.filter(inner).length / total; if (left < .5 && moved > 260) finish(); else if (moved > 700) s.prompt('A little more'); });
+  s.stage.addEventListener('pointermove', e => { if (!held || done) return; const [x, y] = pos(e), dx = x - lx, dy = y - ly, n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 24)); for (let i = 1; i <= n; i++) push(lx + dx * i / n, ly + dy * i / n, dx / n, dy / n); moved += Math.hypot(dx, dy); lx = x; ly = y; if (moved > 130) { words(); s.set('is-seen'); } const left = P.filter(inner).length / total; if (left < .58 && moved > 260) finish(); else if (moved > 700) s.prompt('A little more'); });
   const up = () => { if (!held) return; held = false; if (moved < 10) finish(); else if (moved > 1100) finish(); }; s.stage.addEventListener('pointerup', up); s.stage.addEventListener('pointercancel', up);
   return { auto: () => { s.begin(); finish(); } };
 });
@@ -38,7 +38,7 @@ export function page(root, { still, cleanups }) {
   garden.querySelectorAll('.evs').forEach((e, i) => e.classList.add(i % 2 ? 'nk-er' : 'nk-el'));
   const cv = h('canvas', { class: 'nk-water', 'aria-hidden': 'true' }); garden.prepend(cv); if (still) return;
   const c = cv.getContext('2d'), w = root.ownerDocument.defaultView || window, d = Math.min(1.5, w.devicePixelRatio || 1), art = stamps(d); let W = 0, H = 0, raf = 0, on = false, R = [], l = 0;
-  const P = Array.from({ length: 26 }, (_, i) => ({ u: (i * .618) % 1, y: (i * .377) % 1, z: .45 + (i * .29 % 1) * .4, a: i * 2.1, k: i % 5, s: .35 + (i * .53 % 1) * .4 }));
+  const P = Array.from({ length: 40 }, (_, i) => ({ u: (i * .618) % 1, y: (i * .377) % 1, z: .45 + (i * .29 % 1) * .4, a: i * 2.1, k: i % 5, s: .35 + (i * .53 % 1) * .4 }));
   const size = () => { W = cv.clientWidth; H = cv.clientHeight; if (!W) return; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); };
   // the canvas is as large as the screen and stays with it; the garden scrolls over it
   const tick = t => { if (!on) return; raf = w.requestAnimationFrame(tick); const dt = Math.min(40, t - l); l = t; const y0 = w.scrollY; c.clearRect(0, 0, W, H); c.lineWidth = 1.5; c.lineCap = 'round';

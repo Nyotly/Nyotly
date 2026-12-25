@@ -38,7 +38,7 @@ const HAND = '<svg viewBox="0 0 80 96" aria-hidden="true"><path d="M22 94C10 84 
 export function page(root, { still, cleanups }) {
   root.classList.add('rn-on'); const rooms = [], secs = [...root.querySelectorAll('.sec:not(.sec-cover)')]; let last = '', n = 0;
   secs.forEach(sec => { const k = sec.dataset.section || 'other'; let col = COL[k] || ORDER[n++ % 5]; if (col === last) col = ORDER.find(x => x !== last); last = col;
-    const inner = h('div', { class: 'rn-in' }, [...sec.children]), fur = h('div', { class: 'rn-fur', 'aria-hidden': 'true' }); fur.append(svg(`<svg viewBox="0 0 400 120">${F[k] || (k === 'closing' ? F.invite : F.other)}</svg>`));
+    const inner = h('div', { class: 'rn-in' }, [...sec.children]), fur = h('div', { class: 'rn-fur', 'aria-hidden': 'true' }); fur.append(svg(`<svg viewBox="0 0 400 120">${F[k] || (F.other)}</svg>`));
     const lamp = h('button', { type: 'button', class: 'rn-lamp', 'aria-label': 'Switch the lamp', 'aria-pressed': 'true', onclick: () => { const off = sec.classList.toggle('is-dark'); lamp.setAttribute('aria-pressed', String(!off)); } }, h('i'));
     const roll = h('div', { class: 'rn-pass', 'aria-hidden': 'true' }); roll.append(svg(ROLLER)); sec.classList.add('rn-sec', 'rn-' + col); sec.append(h('div', { class: 'rn-old', 'aria-hidden': 'true' }), h('div', { class: 'rn-new', 'aria-hidden': 'true' }), roll, lamp, inner, fur, h('div', { class: 'rn-dim', 'aria-hidden': 'true' })); rooms.push(sec); });
   const plan = h('div', { class: 'rn-plan', 'aria-hidden': 'true' }, h('i', { class: 'rn-roof' }), rooms.map(r => h('i', { class: [...r.classList].filter(c => /^rn-(?!sec)/.test(c)).join(' ') }))), cells = [...plan.children].slice(1); root.append(plan);
