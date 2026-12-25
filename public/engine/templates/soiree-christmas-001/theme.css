@@ -18,3 +18,4 @@ body[data-theme="soiree-christmas-001"] .sc-hi{font-family:var(--display);font-s
 .sc .cup{opacity:0;transform:translateY(-40px)}.sc.s-go .cup{opacity:1;transform:none;transition:transform 0.5s calc(0.6s + var(--n,0)*150ms) cubic-bezier(.2,1.5,.4,1),opacity .35s calc(0.6s + var(--n,0)*150ms)}
 .sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
 /* end opening */
+body[data-theme="soiree-christmas-001"] .evs .evs-list{--on:#F8F1DD;--ink:#F8F1DD;--soft:#CFE0D3;color:#F8F1DD}body[data-theme="soiree-christmas-001"] .evs .evs-list :is(.evs-when,.evs-time,.evs-venue,.evs-desc,.evs-link,.cal-link){color:#F8F1DD!important}

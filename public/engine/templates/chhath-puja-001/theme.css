@@ -35,3 +35,4 @@ body[data-theme="chhath-puja-001"] .sc-hi{font-family:"Yatra One",serif;font-siz
 .sc.s-lit .ch-lampbits i{animation:chRise calc(2s + var(--r)*1.8s) calc(var(--q)*1.6s) ease-out both}
 @keyframes chRise{0%{opacity:0;transform:none}20%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--q) - .5)*14cqw),-26cqh) scale(.4)}}
 [data-theme="chhath-puja-001"] .inv{--foot:url(/engine/templates/chhath-puja-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/chhath-puja-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="chhath-puja-001"] .inv{--rim-t:.17;--rim-b:.21}

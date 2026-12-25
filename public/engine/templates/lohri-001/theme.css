@@ -45,3 +45,4 @@ body[data-theme="lohri-001"] .env.sc{--sc-bg:#070D22;--sc-ink:#FFF4E2;--sc-accen
 [data-theme="lohri-001"] .sc.s-dance .loBits i{animation:loUp calc(1.6s + var(--r)*1.8s) calc(var(--q)*1.6s) ease-out both}
 @keyframes loUp{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*70cqw),calc(-26cqh - var(--r)*24cqh))}}
 [data-theme="lohri-001"] .inv{--foot:url(/engine/templates/lohri-001/assets/cover.svg);--foot-r:2.05}
+[data-theme="lohri-001"] .inv{--rim-t:.13;--rim-b:.19}

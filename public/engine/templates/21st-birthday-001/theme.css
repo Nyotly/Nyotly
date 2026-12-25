@@ -39,3 +39,4 @@ body[data-theme="21st-birthday-001"] .env.sc{--sc-bg:#0D0B0A;--sc-ink:#FFF3E2;--
 @keyframes dkDust{0%{opacity:0;transform:translateY(8cqh)}15%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*40cqw),46cqh)}}
 @media (min-aspect-ratio:9/16){body[data-theme="21st-birthday-001"] .env.sc{--sc-size:10.6cqw}}
 [data-theme="21st-birthday-001"] .inv{--foot:url(/engine/templates/21st-birthday-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/21st-birthday-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="21st-birthday-001"] .inv{--rim-t:.23;--rim-b:.15}

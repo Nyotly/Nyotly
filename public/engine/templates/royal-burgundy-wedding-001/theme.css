@@ -216,5 +216,6 @@ body[data-theme="royal-burgundy-wedding-001"]{background:var(--grain),var(--embo
 [data-theme="royal-burgundy-wedding-001"] .cover-time,[data-theme="royal-burgundy-wedding-001"] .cover-heading{color:#7A5518}[data-theme="royal-burgundy-wedding-001"] .cover-city{color:#5E4650}[data-theme="royal-burgundy-wedding-001"] .cover-names .amp{color:#9A6C22}
 [data-theme="royal-burgundy-wedding-001"] .sec-cover .cover-content{max-width:min(78%,430px);margin-inline:auto}
 [data-theme="royal-burgundy-wedding-001"] .sec-cover .scroll-cue{display:none}
-[data-theme="royal-burgundy-wedding-001"] .sec-closing{padding-bottom:min(80vw,470px);background:url(/engine/templates/royal-burgundy-wedding-001/assets/foot.svg) 50% 100%/100% auto no-repeat}
+[data-theme="royal-burgundy-wedding-001"] .sec-closing{padding-bottom:min(80vw,470px);background:url(/engine/templates/royal-burgundy-wedding-001/assets/foot.svg) 50% 100%/100% auto no-repeat,linear-gradient(180deg,#650D25,#3A0614)}
 [data-theme="royal-burgundy-wedding-001"] .cover-date{white-space:nowrap;font-size:clamp(1rem,4.7vw,1.25rem)}
+[data-theme="royal-burgundy-wedding-001"] .inv{background:radial-gradient(120% 40% at 50% 0,#FFFDF8,transparent 60%),linear-gradient(180deg,#FCF6EA,#F8EEDD)}[data-theme="royal-burgundy-wedding-001"] .faq summary{padding-inline:16px}[data-theme="royal-burgundy-wedding-001"] .faq p{padding-inline:16px}

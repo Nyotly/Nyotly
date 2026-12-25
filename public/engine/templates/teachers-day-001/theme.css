@@ -35,3 +35,4 @@ body[data-theme="teachers-day-001"] .env.sc{--sc-bg:#C7E3D3;--sc-ink:#F7F5EC;--s
 .cdust i{left:calc(8% + var(--r)*84%);top:calc(30% + var(--q)*40%);width:calc(.5cqw + var(--q)*1cqw);aspect-ratio:1;border-radius:50%;background:#F7F5EC}
 .sc.s-go .cdust i{animation:tdDust 1.5s calc(.3s + var(--r)*.7s) ease-in both}@keyframes tdDust{0%{opacity:0;transform:none}20%{opacity:.8}100%{opacity:0;transform:translateY(26cqh)}}
 [data-theme="teachers-day-001"] .inv{--foot:url(/engine/templates/teachers-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/teachers-day-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="teachers-day-001"] .inv{--rim-t:.14;--rim-b:.23}

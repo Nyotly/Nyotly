@@ -44,3 +44,4 @@ body[data-theme="school-foundation-day-001"] .env.sc{--sc-bg:#8FC9E4;--sc-ink:#3
 .sc .fd-bunt,.sc .fd-gar{opacity:0;transform:translateY(-24px)}
 .sc.s-dress :is(.fd-bunt,.fd-gar){opacity:1;transform:none;transition:opacity .5s ease,transform .8s cubic-bezier(.2,1.4,.4,1)}
 [data-theme="school-foundation-day-001"] .inv{--foot:url(/engine/templates/school-foundation-day-001/assets/cover.svg);--foot-r:1.2}
+[data-theme="school-foundation-day-001"] .sec-countdown .cd-grid .cd-cell,[data-theme="school-foundation-day-001"] .sec-countdown .cd-grid .cd-cell :is(b,span){color:#2B3B30!important}
