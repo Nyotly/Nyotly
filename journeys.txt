@@ -1,0 +1,17 @@
+FIX  30th-birthday-001 by touch
+     · guest: opens with the former look
+     · guest: wrong styles
+     · a new invitation is offered the former look
+FIX  make-a-wish-birthday-001 by touch
+     · guest: opens with the former look
+     · guest: wrong styles
+     · a new invitation is offered the former look
+PASS nikah-001 by touch
+FIX  reception-001 by touch
+     · guest: opens with the former look
+     · guest: wrong styles
+     · a new invitation is offered the former look
+PASS make-a-wish-birthday-001@old by touch
+PASS 30th-birthday-001@old by touch
+PASS reception-001@old by touch
+7 designs, 3 with notes; the stand-in database answered 1468 requests
