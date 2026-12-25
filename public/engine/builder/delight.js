@@ -28,11 +28,13 @@ const svg = (inner, cls) => { const s = document.createElementNS(NS, 'svg'); s.s
 export function journey(steps, cur, go, canJump) {
   const n = steps.length;
   const ol = h('ol', { class: 'bj', tabindex: '0', style: `--n:${n};--p:${n > 1 ? cur / (n - 1) : 1}`, 'aria-label': 'Your progress' });
+  // one word for each step; when two steps start with the same word the later one goes by its last (“Party”, then “Plan”)
+  const first = t => t.split(' ')[0], short = (st, i) => steps.findIndex(o => first(o.title) === first(st.title)) < i ? st.title.split(' ').pop() : first(st.title);
   steps.forEach((st, i) => {
     const state = i < cur ? 'done' : i === cur ? 'now' : 'next';
     const btn = h(canJump && i !== cur ? 'button' : 'span', { class: `bj-m is-${state}`, ...(canJump && i !== cur ? { type: 'button', onclick: () => go(i), 'aria-label': `Go to ${st.title}` } : { 'aria-current': i === cur ? 'step' : null }) },
       svg(ICON[st.id] || ICON.review, 'bj-ico'), i < cur ? h('i', { class: 'bj-tick', 'aria-hidden': 'true', text: '✓' }) : null);
-    ol.append(h('li', { style: `--i:${i}` }, btn, h('span', { class: 'bj-l', text: st.title.split(' ')[0] })));
+    ol.append(h('li', { style: `--i:${i}` }, btn, h('span', { class: 'bj-l', text: short(st, i) })));
   });
   requestAnimationFrame(() => ol.querySelector('.is-now')?.scrollIntoView?.({ inline: 'center', block: 'nearest', behavior: reduce() ? 'auto' : 'smooth' }));
   const wrap = h('div', { class: 'bj-wrap' }, h('span', { class: 'bj-thread', 'aria-hidden': 'true' }, h('i')), ol);
