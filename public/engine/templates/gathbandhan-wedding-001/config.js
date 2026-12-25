@@ -35,11 +35,10 @@ export const config = {
   look: { cover: 'poster', cards: 'list', count: 'line', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/gathbandhan-wedding-001/assets/cover.svg' }] },
   opening: {
-    type: 'gath',
-    chunri: A + 'chunri.svg', patka: A + 'patka.svg', knot: A + 'knot.svg', jaal: A + 'jaal.svg',
-    kicker: 'Two families, one knot', kickerHi: 'शुभ विवाह',
-    prompt: 'Tap to tie the knot',
-    label: 'Invitation: the knot that ties two families'
+    type: 'scene', act: 'tap', scene: '/engine/templates/gathbandhan-wedding-001/assets/scene.svg',
+    kicker: 'Two families, one knot', kickerHi: 'शुभ विवाह', sayKick: 'Shubh Vivah',
+    prompt: 'Tap to tie the knot', label: 'Invitation: the knot that ties two families',
+    steps: [[1500, 'fin']], nameAt: 1900, leaveAt: 5300
   },
   music: { mood: 'romantic', volume: .35, fadeInMs: 2500 },
 

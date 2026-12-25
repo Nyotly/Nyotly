@@ -36,11 +36,10 @@ export const config = {
   look: { cover: 'full', cards: 'list', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/khidki-housewarming-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/khidki-housewarming-001/assets/wide.svg' }] },
   opening: {
-    type: 'khidki',
-    sky: A + 'sky.svg', city: A + 'city.svg', tower: A + 'tower.svg', trees: A + 'trees.svg', home: A + 'home.svg', toran: A + 'toran.svg', diya: A + 'diya.svg',
-    kicker: 'A new light in the city', kickerHi: 'शुभ गृह प्रवेश', plateLine: 'Our new home',
-    prompt: 'Tap to switch on the lights',
-    label: 'Invitation: a new light in the city'
+    type: 'scene', act: 'tap', scene: '/engine/templates/khidki-housewarming-001/assets/scene.svg',
+    kicker: 'A new light in the city', kickerHi: 'शुभ गृह प्रवेश', sayKick: 'You are invited to',
+    prompt: 'Tap to switch on the lights', label: 'Invitation: a new light in the city',
+    steps: [[1100, 'fin']], nameAt: 1700, leaveAt: 5300
   },
   music: { mood: 'cheerful', volume: .35, fadeInMs: 2500 },
 

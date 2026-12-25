@@ -37,11 +37,10 @@ export const config = {
   look: { cover: 'poster', cards: 'list', count: 'strip', info: 'grid' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/havan-puja-001/assets/cover.svg' }] },
   opening: {
-    type: 'havan',
-    scene: A + 'scene.svg', glow: A + 'glow.svg', smoke: A + 'smoke.svg', flameBack: A + 'flame-back.svg', flameMid: A + 'flame-mid.svg', flameCore: A + 'flame-core.svg', front: A + 'kund-front.svg',
+    type: 'scene', act: 'tap', scene: '/engine/templates/havan-puja-001/assets/scene.svg',
     kicker: 'An offering to the sacred fire', kickerHi: '॥ ॐ स्वाहा ॥', sayKick: 'You are invited to',
-    prompt: 'Tap to light the fire',
-    label: 'Invitation: a sacred fire for a puja'
+    prompt: 'Tap to light the fire', label: 'Invitation: a sacred fire for a puja',
+    steps: [[1200, 'fin']], nameAt: 1500, leaveAt: 5200
   },
   music: { mood: 'devotional', volume: .35, fadeInMs: 2500 },
 

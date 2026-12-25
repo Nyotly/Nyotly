@@ -27,7 +27,12 @@ export const config = {
 
   look: { cover: 'poster', cards: 'tag', count: 'tiles', info: 'chips' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/make-a-wish-birthday-001/assets/cover.svg' }] },
-  opening: {"type": "ritual", "mode": "wish", "art": "/engine/templates/make-a-wish-birthday-001/assets/cake.svg", "kicker": "Make a wish", "kickerSub": "then blow out the candles", "prompt": "Tap to blow out the candles", "label": "Invitation: blow out the birthday candles"},
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/make-a-wish-birthday-001/assets/scene.svg',
+    kicker: 'Make a wish', kickerHi: 'then blow out the candles', kickerLang: 'en', sayKick: 'Come and celebrate',
+    prompt: 'Tap to blow out the candles', label: 'Invitation: blow out the birthday candles',
+    steps: [[800, 'fin']], nameAt: 1500, leaveAt: 5200
+  },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
