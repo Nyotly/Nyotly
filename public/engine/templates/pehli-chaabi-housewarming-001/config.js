@@ -27,6 +27,7 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'tiles', info: 'chips', side: 'right' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/pehli-chaabi-housewarming-001/assets/cover.svg' }] },
+  live: true, acts: { leave: [200, 560, 2.6], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/pehli-chaabi-housewarming-001/assets/scene.svg',
     kicker: 'A new door opens', kickerHi: 'and you hold the first key', kickerLang: 'en', sayKick: 'With joy we open the door to',

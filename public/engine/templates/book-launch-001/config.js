@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Gloock', 'Special Elite', 'Literata:opsz,wght@7..72,400;7..72,600;7..72,700'],
   palette: { ivory: '#FBF6E9', teal: '#125C5F', ink: '#16262B', terracotta: '#C96F4A', gilt: '#E9D9AE' },
   look: { foot: 'scene', cover: 'card', cards: 'path', count: 'strip', info: 'grid', head: 'left' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'One word is still missing', sayKick: 'Come to the launch of', prompt: 'Press the five big keys', label: 'Invitation: book launch',
     steps: [[80, 'out'], [650, 'book'], [1500, 'dust']], nameAt: 1800, leaveAt: 5200, bits: { n: 18, cls: 'bl-dust' } },
   music: { mood: 'elegant' },

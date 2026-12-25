@@ -30,6 +30,7 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'strip', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/diya-aarti-puja-001/assets/cover.svg' }] },
+  live: true, acts: { leave: [200, 560, 2.6], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/diya-aarti-puja-001/assets/scene.svg',
     kicker: 'An invitation', kickerHi: 'आमंत्रण', sayKick: 'You are invited to',

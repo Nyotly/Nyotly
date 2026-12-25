@@ -34,6 +34,7 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'tiles', info: 'chips' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/barkat-housewarming-001/assets/cover.svg' }] },
+  live: true, acts: { leave: [200, 500, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/barkat-housewarming-001/assets/scene.svg',
     kicker: 'The first milk in our new kitchen', kickerHi: 'शुभ गृह प्रवेश', sayKick: 'You are invited to',

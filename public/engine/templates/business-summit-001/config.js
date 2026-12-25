@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Instrument Serif', 'Instrument Sans:wght@400;600;700'],
   palette: { ink: '#141B33', amber: '#F39A1F', dawn: '#FFE0A8', mist: '#F1F2F5', slate: '#49506A' },
   look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'strip', info: 'grid' },
+  live: true, acts: { leave: [200, 380, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 1900, kicker: 'A summit by invitation', sayKick: 'You are invited to', prompt: 'Press and hold to rise', label: 'Invitation: business summit',
     steps: [[60, 'top'], [300, 'dawn']], nameAt: 1100 },
   music: { mood: 'elegant' },
