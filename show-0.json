@@ -1,0 +1,10 @@
+{
+ "alumni-reunion-001": [
+  "opening 7.8 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ],
+ "media-launch-001": [
+  "opening 14.5 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 50 ms"
+ ]
+}
