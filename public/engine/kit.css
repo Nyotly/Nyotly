@@ -194,7 +194,7 @@ body[data-theme] .inv:is([data-lcover=full],[data-lcover=frame]) .scroll-cue{dis
 [data-theme] .sec-countdown :is(.cd-flip,.cd-rings,.cd-flap) .cd-cell>span:last-child{color:inherit}
 [data-theme] .cd-flip .cd-card{background:linear-gradient(var(--main) 50%,var(--main-d,var(--main)) 50%);color:var(--on)}
 [data-theme] .cd-flip .cd-card b,[data-theme] :is(.cd-rings,.cd-minimal) .cd-cell b{color:inherit}
-.inv[data-lcount=strip] .cd-grid .cd-cell{color:var(--on)}
+.inv[data-lcount=strip] :is(.cd-flip,.cd-rings,.cd-flap,.cd-minimal).cd-grid .cd-cell{color:var(--on)}
 /* no photograph yet: the initial on the design's own colour */
 [data-theme] .cp-portrait{background:radial-gradient(circle at 50% 34%,color-mix(in srgb,var(--main) 76%,#fff),var(--main) 70%);color:var(--on);box-shadow:0 0 0 4px var(--card),0 0 0 5px var(--accent),0 20px 30px -22px rgba(0,0,0,.5)}
 [data-theme] .cp-initial{font-family:var(--script,var(--display));font-size:4rem;line-height:1.4}
