@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Tenor Sans', 'Karla:wght@400;600;700'],
   palette: { mist: '#EEF3EF', river: '#28596B', sage: '#7FA08C', dawn: '#F1C48F', ink: '#1E3A40' },
   look: { foot: 'scene', cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'left' },
-  parts: { invite: 'stand', events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 400, 2.4], rsvp: { cam: [200, 420, 400], ar: 1.1 } },
   opening: { act: 'hold', holdMs: 3200, kicker: 'A quiet invitation', sayKick: 'Come and be still at', prompt: 'Hold and breathe in', label: 'Invitation: a spiritual retreat by the river',
     steps: [[150, 'out'], [600, 'birds']], nameAt: 1500 },

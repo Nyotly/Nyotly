@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Gloock', 'Hanken Grotesk:wght@400;500;600;700'],
   palette: { wall: '#FFFFFF', ultramarine: '#26357F', vermilion: '#D8372B', ochre: '#F2B33D', ink: '#1C1D26' },
   look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'big', info: 'notes', head: 'left' },
-  parts: { invite: 'stand', events: 'right', info: 'left' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 170, dir: -1 }, kicker: 'One picture hangs crooked', sayKick: 'An exhibition of art', prompt: 'Push up to level it', label: 'Invitation to an art exhibition',
     steps: [[100, 'level'], [500, 'glow']], nameAt: 1100, leaveAt: 4900 },

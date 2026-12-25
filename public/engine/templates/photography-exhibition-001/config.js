@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Syncopate:wght@700', 'IBM Plex Sans:wght@400;500;600;700'],
   palette: { black: '#100809', safelight: '#FF3A24', silver: '#D9DADC', paper: '#F6F4F2', ink: '#F4EFED' },
   look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'tiles', info: 'grid' },
-  parts: { invite: 'top', events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 410, 2.4], rsvp: { cam: [200, 400, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 2800, kicker: 'Safelight on', sayKick: 'An exhibition of photographs', prompt: 'Hold to develop the print', label: 'Invitation to a photography exhibition',
     steps: [[250, 'lift'], [700, 'light']], nameAt: 1500, leaveAt: 5200 },

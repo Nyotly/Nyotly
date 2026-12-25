@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Shrikhand', 'Hind:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { yellow: '#FFCF33', magenta: '#E0186C', cobalt: '#2438B8', teal: '#00998A', curd: '#FFFFFF' },
   look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'big', info: 'grid', head: 'badge' },
-  parts: { invite: 'top', events: 'right' },
   live: true, acts: { leave: [200, 340, 2.6], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 650, kickerLang: 'mr', kickerHi: 'गोविंदा आला रे आला', kicker: 'Four thar to the handi', sayKick: 'Break the handi with', prompt: 'Touch to raise each thar', label: 'Invitation: Dahi Handi utsav',
     steps: [[60, 'reach'], [340, 'break'], [420, 'fly']], nameAt: 1200, leaveAt: 4400, bits: { n: 34, cls: 'dh-bits' } },

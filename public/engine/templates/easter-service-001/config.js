@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Bellota:wght@700', 'Nunito:wght@400;600;700', 'Noto Serif Tamil:wght@600'],
   palette: { dawn: '#FFFAF2', peach: '#FFD9BD', green: '#2F6B3C', stone: '#A47964', plum: '#4A2A35' },
   look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'big', info: 'grid' },
-  parts: { invite: 'stand', venue: 'top', info: 'right' },
   live: true, acts: { leave: [230, 480, 2.6], rsvp: { cam: [210, 520, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'கிறிஸ்து உயிர்த்தெழுந்தார்', kickerLang: 'ta', kicker: 'Early on the first day of the week', sayKick: 'Easter morning with', prompt: 'Touch the stone', label: 'Invitation: Easter service',
     steps: [[80, 'roll'], [650, 'light'], [1100, 'bloom']], nameAt: 2100, bits: { n: 18, cls: 'esMotes' } },

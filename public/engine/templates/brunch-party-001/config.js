@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Bagel Fat One', 'DM Sans:wght@400;500;600;700'],
   palette: { pink: '#FFC7D1', yolk: '#FFB81C', white: '#FFFFFF', red: '#B4232F', ink: '#44202B' },
   look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'big', info: 'grid' }, coverWide: 'wide.svg',
-  parts: { invite: 'top', events: 'left', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 170, dir: 1 }, kicker: 'It is late. Wake up.', sayKick: 'Good morning from', prompt: 'Pull the blind cord', label: 'Invitation: a brunch party',
     steps: [[60, 'open'], [400, 'sun'], [900, 'pop']], nameAt: 1500, leaveAt: 5000 },

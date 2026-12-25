@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Khand:wght@500;600;700', 'Mukta:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { night: '#0B1238', bulb: '#FFC24A', pink: '#FF4F8B', aqua: '#2FD6C0', royal: '#1D2A72' },
   look: { foot: 'scene', cover: 'full', cards: 'ticket', count: 'strip', info: 'grid' },
-  parts: { invite: 'top', events: 'left', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 570, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'गणपती बाप्पा मोरया', kicker: 'The queue starts here', sayKick: 'Come for darshan at', prompt: 'Ring the big bell', label: 'Invitation: Ganpati Darshan at the mandal',
     steps: [[350, 'r0'], [650, 'r1'], [950, 'r2'], [1250, 'r3'], [1550, 'r4'], [1900, 'lit']], nameAt: 2500, leaveAt: 5800 },

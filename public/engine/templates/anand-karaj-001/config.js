@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Yeseva One', 'Mukta Mahee:wght@400;600;700', 'Noto Serif Gurmukhi:wght@500;600'],
   palette: { blush: '#FDF4EE', royal: '#1F3C88', saffron: '#F29A3C', rose: '#F9C9B4', ink: '#142A63' },
   look: { foot: 'scene', cover: 'card', cards: 'path', count: 'round', info: 'grid' }, blessingLang: 'pa',
-  parts: { invite: 'stand', events: 'top', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
   opening: { act: 'each', kickerHi: 'ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥', kickerLang: 'pa', kicker: 'By the grace of the True Guru', sayKick: 'The Anand Karaj of', prompt: 'Lay petals for each laav', label: 'Invitation: an Anand Karaj', eachWait: 1500,
     steps: [[50, 'glow'], [500, 'shower']], nameAt: 1100, leaveAt: 4900, bits: { n: 24, cls: 'akPetal' } },

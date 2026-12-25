@@ -12,7 +12,6 @@ export const config = design({
   fonts: ['Bagel Fat One', 'Figtree:wght@400;600;700'],
   palette: { sunshine: '#FFE88C', mint: '#BDEFD7', orange: '#F0762B', violet: '#7B5BB5', ink: '#17403D' },
   look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'big', info: 'notes', head: 'badge' },
-  parts: { invite: 'top', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 480, 2.2], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: -1 }, kickerHi: 'Boy or girl?', kickerLang: 'en', kicker: 'Baby is here. Come and find out', sayKick: 'Come and meet', prompt: 'Lift the lid', label: 'Invitation: baby is here, boy or girl?',
     steps: [[80, 'out'], [700, 'pop']], nameAt: 1700, bits: { n: 26, cls: 'grconf' } },

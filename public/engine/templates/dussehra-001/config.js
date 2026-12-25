@@ -12,7 +12,6 @@ export const config = design({
   fonts: ['Yatra One', 'Hind:wght@400;500;600;700'],
   palette: { sand: '#FFE8D0', flame: '#B53A0C', black: '#1A0A10', sun: '#FFC24A', red: '#C4211F' },
   look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'big', info: 'notes', head: 'left' },
-  parts: { invite: 'stand', events: 'top', venue: 'top', info: 'top' },
   live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 130, dir: 1 }, kickerHi: 'विजयादशमी', kicker: 'Dussehra · Ravan Dahan', sayKick: 'Watch good win with', prompt: 'Pull the string down, let go', label: 'Invitation: Dussehra and Ravan Dahan',
     steps: [[20, 'fly'], [380, 'hit'], [620, 'burn'], [1350, 'fall'], [1800, 'works']], nameAt: 2000, leaveAt: 5600, bits: { n: 30, cls: 'dsBits' } },

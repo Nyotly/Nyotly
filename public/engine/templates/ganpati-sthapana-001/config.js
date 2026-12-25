@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Yatra One', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { turquoise: '#17A398', vermilion: '#B42A12', marigold: '#F2A71B', peacock: '#0A5F62', mint: '#E9F7F3' },
   look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'tiles', info: 'list' },
-  parts: { invite: 'stand', venue: 'right' },
   live: true, acts: { leave: [200, 540, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: -1 }, kickerHi: '॥ श्री गणेशाय नमः ॥', kicker: 'Someone has come home', sayKick: 'Bappa is home with', prompt: 'Lift the red cloth up', label: 'Invitation: Ganpati Sthapana at home',
     steps: [[60, 'open'], [500, 'dhol'], [800, 'lit']], nameAt: 1700, bits: { n: 24, cls: 'gsPet' } },

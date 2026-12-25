@@ -10,7 +10,6 @@ export const config = design({
   fonts: ['Instrument Serif', 'Instrument Sans:wght@400;600;700'],
   palette: { burgundy: '#7E1F38', wine: '#4B0E20', grey: '#ECE9E8', paper: '#FFFFFF', ink: '#2B2527' },
   look: { foot: 'scene', cover: 'split', cards: 'list', count: 'strip', info: 'list', head: 'left' },
-  parts: { invite: 'stand', events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 470, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'The hall is ready', sayKick: 'You are invited to', prompt: 'Tap to switch on the mic', label: 'Invitation to a seminar',
     steps: [[60, 'mic'], [250, 'rings'], [1000, 'topics']], nameAt: 1900 },

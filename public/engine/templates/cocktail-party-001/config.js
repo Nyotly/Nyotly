@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Caprasimo', 'Outfit:wght@400;500;600;700'],
   palette: { teal: '#0E5C62', tangerine: '#F0702A', mustard: '#F9A72B', rust: '#C8401F', cream: '#FFF1D6' },
   look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'round', info: 'notes', side: 'right' },
-  parts: { invite: 'stand', events: 'left', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 260, dir: -1 }, kicker: 'The bar is open', sayKick: 'You are invited to', prompt: 'Drag up to shake', label: 'Invitation: a cocktail party',
     steps: [[60, 'tip'], [700, 'pour'], [2000, 'sun']], nameAt: 2500, leaveAt: 5900, bits: { n: 18, cls: 'cpFizz' } },

@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Philosopher:wght@400;700', 'Nunito Sans:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { night: '#16233A', moon: '#E9CF94', lotus: '#F2B7C4', leaf: '#9FB596', mist: '#C4CFDB' },
   look: { foot: 'scene', cover: 'full', cards: 'path', count: 'round', info: 'chips' },
-  parts: { invite: 'top', venue: 'top', info: 'right' },
   live: true, acts: { leave: [230, 320, 2.4], rsvp: { cam: [200, 430, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'बुद्धं सरणं गच्छामि', kicker: 'The Vaishakha full moon', sayKick: 'Buddha Purnima at', prompt: 'Touch the sky', label: 'Invitation: Buddha Purnima',
     steps: [[50, 'moon'], [1200, 'leaves'], [1500, 'lamps']], nameAt: 2400 },

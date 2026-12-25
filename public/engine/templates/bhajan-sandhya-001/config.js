@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Amita:wght@400;700', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { lilac: '#F3EAF8', plum: '#5B2470', rose: '#E8709A', brass: '#F2C14E', ink: '#2F1740' },
   look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'strip', info: 'notes' },
-  parts: { invite: 'stand', events: 'top', venue: 'left', info: 'right' },
   live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 260, kickerHi: 'भजन संध्या', kicker: 'An evening of song', sayKick: 'Come and sing with', prompt: 'Play sa re ga ma pa', label: 'Invitation: Bhajan Sandhya',
     steps: [[60, 'dha'], [330, 'ni'], [600, 'sa'], [1000, 'glow']], nameAt: 1900, bits: { n: 18, cls: 'bs-petals' } },

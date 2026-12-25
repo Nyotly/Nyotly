@@ -30,7 +30,6 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'line', info: 'grid', head: 'left' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/green-threshold-housewarming-001/assets/stage.svg' }] },
-  parts: { invite: 'top', events: 'right', venue: 'left' },
   live: true, acts: { leave: [200, 600, 2.6], rsvp: { cam: [200, 580, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/green-threshold-housewarming-001/assets/scene.svg',

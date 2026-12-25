@@ -13,7 +13,6 @@ export const config = design({
   fonts: ['Vesper Libre:wght@400;500;700;900', 'Mukta:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { black: '#141014', cotton: '#FBF7EF', orange: '#F26A1B', til: '#E3A65A', kunku: '#A83208' },
   look: { foot: 'scene', cover: 'card', cards: 'path', count: 'line', info: 'list', head: 'center' },
-  parts: { invite: 'stand', events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'मकर संक्रांत', kickerLang: 'mr', kicker: 'Makar Sankranti', sayKick: 'Til-gul is ready with', prompt: 'Tap to turn the sun', label: 'Invitation: Makar Sankranti',
     steps: [[30, 'move'], [1250, 'lit'], [1700, 'share']], nameAt: 2100, leaveAt: 5500 },

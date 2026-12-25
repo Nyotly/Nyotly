@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Big Shoulders Display:wght@800;900', 'Barlow:wght@400;500;600;700'],
   palette: { sky: '#EAF6FE', tartan: '#DA4C37', turf: '#2B8039', royal: '#1D5FC2', ink: '#13233F' },
   look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'big', info: 'grid', head: 'left' }, coverWide: 'wide.svg',
-  parts: { invite: 'seal', events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 400, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 1700, kicker: 'On your marks', sayKick: 'Come and cheer at', prompt: 'Press and hold to run', label: 'Invitation: School Sports Day',
     steps: [[0, 'snap'], [500, 'rest']], nameAt: 900, leaveAt: 4100, bits: { n: 26, cls: 'spd-conf' } },

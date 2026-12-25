@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Bellefair', 'Hanken Grotesk:wght@400;600;700', 'Amiri:wght@400;700'],
   palette: { marble: '#FBF8F5', emerald: '#1B5E49', rose: '#C9536E', blush: '#FAE3DD', ink: '#12392F' },
   look: { foot: 'wide', cover: 'full', cards: 'plain', count: 'line', info: 'list' }, coverWide: 'wide.svg', blessingLang: 'ar',
-  parts: { invite: 'stand', events: 'left', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 430, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', kickerLang: 'ar', kicker: 'In the name of Allah', sayKick: 'The nikah of', prompt: 'Touch the rose curtain', label: 'Invitation: a nikah',
     steps: [[60, 'part'], [1300, 'sign'], [2500, 'bloom']], nameAt: 2700, leaveAt: 6200, bits: { n: 20, cls: 'nkPetal' } },

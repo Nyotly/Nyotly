@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Syne:wght@700;800', 'Figtree:wght@400;500;600;700'],
   palette: { white: '#FFFFFF', red: '#F0413C', blue: '#2B5BE8', yellow: '#FFC61A', green: '#17A673' },
   look: { foot: 'wide', cover: 'frame', cards: 'plain', count: 'big', info: 'notes' }, coverWide: 'wide.svg',
-  parts: { invite: 'top', events: 'right', venue: 'top', info: 'left' },
   live: 'wide', acts: { leave: [200, 368, 2.4], rsvp: { cam: [200, 368, 340], ar: 1.1 } },
   opening: { act: 'each', eachWait: 1350, kicker: 'A picture is missing', sayKick: 'Now on the wall', prompt: 'Squeeze all four tubes', label: 'Invitation: school art and craft exhibition',
     steps: [[60, 'pic'], [600, 'lit']], nameAt: 1100, leaveAt: 4700 },

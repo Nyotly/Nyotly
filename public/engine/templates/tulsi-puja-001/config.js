@@ -38,7 +38,6 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'line', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/tulsi-puja-001/assets/stage.svg' }] },
-  parts: { invite: 'top', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 520, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/tulsi-puja-001/assets/scene.svg',

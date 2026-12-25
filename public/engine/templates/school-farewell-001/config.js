@@ -12,7 +12,6 @@ export const config = design({
   fonts: ['Permanent Marker', 'Karla:wght@400;500;600;700;800'],
   palette: { cotton: '#FFFFFF', blue: '#1E56D6', red: '#E22B3C', green: '#0C9A57', violet: '#8A35C8', wall: '#2288A8' },
   look: { foot: 'scene', cover: 'split', cards: 'path', count: 'tiles', info: 'chips' },
-  parts: { invite: 'stand', events: 'top', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 500, 2.2], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 1150, kicker: 'Last day of school', sayKick: 'One evening for', prompt: 'Pick up each pen', label: 'Invitation: Class XII farewell',
     steps: [[100, 'crowd']], nameAt: 1500, leaveAt: 5000 },

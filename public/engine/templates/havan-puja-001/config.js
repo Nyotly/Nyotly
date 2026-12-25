@@ -36,7 +36,6 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'strip', info: 'grid' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/havan-puja-001/assets/stage.svg' }] },
-  parts: { invite: 'stand', events: 'left', info: 'right' },
   live: true, acts: { leave: [200, 600, 2.4], rsvp: { cam: [200, 600, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/havan-puja-001/assets/scene.svg',

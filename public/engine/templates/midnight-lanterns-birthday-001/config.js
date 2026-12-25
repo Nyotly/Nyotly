@@ -30,7 +30,6 @@ export const config = {
 
   look: { foot: 'wide', cover: 'full', cards: 'path', count: 'round', info: 'chips' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/midnight-lanterns-birthday-001/assets/stage.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/midnight-lanterns-birthday-001/assets/wide.svg' }] },
-  parts: { events: 'top', venue: 'top' },
   live: true, acts: { leave: [200, 640, 2.4], rsvp: { cam: [200, 600, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/midnight-lanterns-birthday-001/assets/scene.svg',

@@ -27,7 +27,6 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'round', info: 'chips' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/kangan-baby-001/assets/stage.svg' }] },
-  parts: { invite: 'stand', events: 'right' },
   live: true, acts: { leave: [200, 560, 2.4], rsvp: { cam: [200, 600, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/kangan-baby-001/assets/scene.svg',

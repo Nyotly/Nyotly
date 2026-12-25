@@ -12,7 +12,6 @@ export const config = design({
   fonts: ['Young Serif', 'Figtree:wght@400;500;600;700'],
   palette: { red: '#C01B2A', flame: '#F4583F', cream: '#FFF3DC', leaf: '#1F6B5B', white: '#FFFFFF' },
   look: { foot: 'scene', cover: 'split', cards: 'tag', count: 'line', info: 'list', head: 'left', side: 'right' },
-  parts: { invite: 'top', events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 2600, kicker: 'It begins with one person', sayKick: 'You are invited to', prompt: 'Hold until the tree blooms', label: 'Invitation: blood donation camp',
     steps: [[150, 'beat'], [900, 'homes'], [1300, 'drift']], nameAt: 1700, leaveAt: 5200, bits: { n: 16, cls: 'gh-petals' } },

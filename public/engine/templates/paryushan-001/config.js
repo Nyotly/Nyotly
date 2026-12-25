@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Marcellus', 'Alegreya Sans:wght@400;500;700', 'Tiro Devanagari Hindi'],
   palette: { marble: '#FBFAF6', sandal: '#84501F', gold: '#C79A4B', kesar: '#F5DDB0', ink: '#3A2A1D' },
   look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'big', info: 'grid' },
-  parts: { invite: 'top', events: 'left', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'जय जिनेन्द्र', kicker: 'Eight days for the soul', sayKick: 'Paryushan Parva with', prompt: 'Touch the lotus', label: 'Invitation: Paryushan Parva',
     steps: [[60, 'open'], [2100, 'heart']], nameAt: 2500 },

@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Bricolage Grotesque:opsz,wght@12..96,600;12..96,700', 'DM Sans:wght@400;600;700'],
   palette: { white: '#FFFFFF', ink: '#171A21', coral: '#FF5F4C', blush: '#FFE8E3', fog: '#EEF0F3' },
   look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'round', info: 'chips', head: 'center' },
-  parts: { invite: 'seal', events: 'top', venue: 'right', info: 'left' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 430, 380], ar: 1 } },
   opening: { act: 'each', eachWait: 700, kicker: 'Who will you meet?', sayKick: 'You are invited to', prompt: 'Touch each badge to link', label: 'Invitation: Networking Event',
     steps: [[100, 'you'], [450, 'web']], nameAt: 1200, leaveAt: 4700 },

@@ -10,7 +10,6 @@ export const config = design({
   fonts: ['Zilla Slab:wght@500;600;700', 'Karla:wght@400;500;700'],
   palette: { sand: '#F6E7CF', denim: '#2B4F74', tan: '#C98548', stitch: '#F0A24A', brick: '#D8452F' },
   look: { foot: 'scene', cover: 'split', cards: 'path', count: 'strip', info: 'notes', head: 'left', side: 'right' },
-  parts: { invite: 'seal', events: 'top', venue: 'right', info: 'left' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'Pen, glasses, scooter key', sayKick: 'This Father’s Day is for', prompt: 'Fill his shirt pocket', label: 'Invitation: a Father’s Day breakfast', eachWait: 1100,
     steps: [[50, 'note'], [500, 'love']], nameAt: 1100 },

@@ -10,7 +10,6 @@ export const config = design({
   fonts: ['Righteous', 'Work Sans:wght@400;500;600;700'],
   palette: { cream: '#F8ECD2', rust: '#A63A16', orange: '#E88A2E', mustard: '#F2BE4A', teal: '#0F4A4E' },
   look: { foot: 'scene', cover: 'card', cards: 'list', count: 'line', info: 'grid' },
-  parts: { invite: 'stand', events: 'right', venue: 'left' },
   live: true, acts: { leave: [200, 360, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 1900, kicker: 'Side A, track one', sayKick: 'Now playing', prompt: 'Hold to rewind the tape', label: 'Invitation: college reunion',
     steps: [[60, 'eject'], [350, 'drop'], [1150, 'play'], [1350, 'snaps']], nameAt: 2100, leaveAt: 5800 },

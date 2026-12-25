@@ -27,7 +27,6 @@ export const config = {
 
   look: { foot: 'wide', cover: 'full', cards: 'plain', count: 'line', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/manor-christmas-001/assets/stage.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/manor-christmas-001/assets/wide.svg' }] },
-  parts: { events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 450, 2.6], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/manor-christmas-001/assets/scene.svg',

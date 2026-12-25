@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Passion One:wght@700;900', 'Barlow:wght@400;500;600;700'],
   palette: { charcoal: '#1A1C1A', lime: '#C3E83C', ember: '#FF7A3D', paneer: '#FFDDA0', ash: '#F4F1E6' },
   look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'strip', info: 'grid', head: 'left' },
-  parts: { invite: 'stand', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 460, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: -1 }, kicker: 'Something is on the fire', sayKick: 'Come hungry to', prompt: 'Push the lid up', label: 'Invitation: a barbecue party',
     steps: [[60, 'open'], [350, 'fire'], [700, 'smoke']], nameAt: 1500, leaveAt: 5000, bits: { n: 28, cls: 'bqSpark' } },

@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Bagel Fat One', 'Figtree:wght@400;500;600;700;800'],
   palette: { yellow: '#FFE88F', night: '#2A1A5E', pink: '#FF4F8B', teal: '#14B8A6', violet: '#5A2FD6' },
   look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'strip', info: 'notes', head: 'badge' },
-  parts: { invite: 'stand', events: 'top', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'Shh. Keep this a secret', sayKick: 'Surprise! It is a party for', prompt: 'Tap to switch on the lights', label: 'Invitation: a surprise birthday party',
     steps: [[160, 'light'], [340, 'jump'], [620, 'bang']], nameAt: 1300, bits: { n: 34, cls: 'supbits' } },

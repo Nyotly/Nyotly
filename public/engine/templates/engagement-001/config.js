@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400', 'Figtree:wght@400;600;700'],
   palette: { blush: '#FBEDE5', clay: '#A5533C', olive: '#535C32', paper: '#FFFAF6', ink: '#3B2119' },
   look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'line', info: 'list' },
-  parts: { invite: 'top', events: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 170, dir: 1 }, kicker: 'Two ribbons, one promise', sayKick: 'The happiest news', prompt: 'Pull the bow down', label: 'Invitation: an engagement',
     steps: [[350, 'lid'], [900, 'ring']], nameAt: 1500, leaveAt: 4900, bits: { n: 20, cls: 'egPetals' } },

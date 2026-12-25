@@ -10,7 +10,6 @@ export const config = design({
   fonts: ['Bricolage Grotesque:wght@600;700;800', 'Figtree:wght@400;600;700'],
   palette: { shell: '#FFF3EB', indigo: '#2C2A7C', peach: '#FFD9C4', coral: '#EE8259', lilac: '#8E8AE6' },
   look: { foot: 'scene', cover: 'card', cards: 'panel', count: 'tiles', info: 'grid', side: 'right' },
-  parts: { invite: 'seal', events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 450, 2.4], rsvp: { cam: [200, 450, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 150, dir: 1 }, kicker: 'Two halves, one machine', sayKick: 'You are invited to', prompt: 'Pull the halves together', label: 'Invitation: channel partner meet',
     steps: [[60, 'lock'], [260, 'mesh']], nameAt: 1100, leaveAt: 4700 },

@@ -10,7 +10,6 @@ export const config = design({
   fonts: ['Bungee', 'Lexend:wght@400;500;600;700'],
   palette: { felt: '#0F5B4A', red: '#E8402F', yellow: '#FFC52E', blue: '#2F6FE0', card: '#FFF6E2' },
   look: { foot: 'scene', cover: 'split', cards: 'path', count: 'big', info: 'grid', side: 'left' },
-  parts: { invite: 'stand', events: 'top', venue: 'left', info: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'Your turn', sayKick: 'Take a seat at', prompt: 'Tap to roll the dice', label: 'Invitation: a game night',
     steps: [[20, 'roll'], [1050, 'walk'], [3250, 'star']], nameAt: 1500, leaveAt: 6000 },

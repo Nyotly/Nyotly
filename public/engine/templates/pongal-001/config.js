@@ -12,7 +12,6 @@ export const config = design({
   fonts: ['Arima:wght@600;700', 'Catamaran:wght@400;500;600;700'],
   palette: { paddy: '#F1F6DC', brick: '#9A3412', turmeric: '#FFC02E', cane: '#7A2546', leaf: '#2F6B2B' },
   look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'strip', info: 'grid' },
-  parts: { invite: 'stand', events: 'top', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 2200, kickerHi: 'பொங்கலோ பொங்கல்', kickerLang: 'ta', kicker: 'The milk is about to rise', sayKick: 'Pongalo Pongal! Come to', prompt: 'Hold to boil the milk', label: 'Invitation: Pongal',
     steps: [[0, 'over'], [350, 'sun']], nameAt: 1500, leaveAt: 4900, bits: { n: 20, cls: 'pg-bits' } },

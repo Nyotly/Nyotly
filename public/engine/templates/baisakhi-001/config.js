@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Rozha One', 'Mukta Mahee:wght@400;600;700', 'Baloo Paaji 2:wght@600;700'],
   palette: { wheat: '#FFF0C2', turquoise: '#0B5F68', mustard: '#F2B019', phulkari: '#A3163F', ink: '#2B2118' },
   look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'tiles', info: 'list', head: 'left', side: 'right' },
-  parts: { venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'ਵਿਸਾਖੀ', kickerLang: 'pa', kicker: 'The wheat is ready', sayKick: 'Celebrate Baisakhi with', prompt: 'Tap to part the wheat', label: 'Invitation: Baisakhi harvest mela',
     steps: [[60, 'gust'], [900, 'beat']], nameAt: 1700, leaveAt: 5000, bits: { n: 26, cls: 'bk-chaff' } },

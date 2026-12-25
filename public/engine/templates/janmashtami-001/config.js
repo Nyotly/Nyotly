@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Yatra One', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { mist: '#E6F4EF', peacock: '#0B5C66', night: '#06303E', pitambar: '#F6B92B', gulabi: '#B0243C' },
   look: { foot: 'scene', cover: 'card', cards: 'ticket', count: 'strip', info: 'grid', side: 'right' },
-  parts: { invite: 'stand', events: 'right', venue: 'top' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 150, dir: 1 }, kickerHi: 'जय कन्हैया लाल की', kicker: 'It is almost midnight', sayKick: 'Janmashtami with', prompt: 'Pull the cord to rock him', label: 'Invitation: Krishna Janmashtami',
     steps: [[100, 'twelve'], [500, 'open'], [1000, 'lit'], [1300, 'feet']], nameAt: 1900, leaveAt: 5600, bits: { n: 20, cls: 'jmp' } },

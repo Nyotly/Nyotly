@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Modak', 'Quicksand:wght@500;600;700', 'Tiro Devanagari Hindi'],
   palette: { white: '#FFFFFF', gulal: '#E5106F', neel: '#5A35D6', haldi: '#FFB800', hara: '#06AE90' },
   look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'big', info: 'notes' },
-  parts: { invite: 'stand', events: 'top', venue: 'right', info: 'left' },
   live: true, acts: { leave: [200, 500, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 650, kickerHi: 'होली है!', kicker: 'This kurta is far too clean', sayKick: 'Come play Holi with', prompt: 'Throw all four colours', label: 'Invitation: Holi party',
     steps: [[50, 'mix'], [700, 'palm']], nameAt: 1000, leaveAt: 4400, bits: { n: 34, cls: 'hodust' } },

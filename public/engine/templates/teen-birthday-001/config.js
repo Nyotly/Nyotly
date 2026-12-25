@@ -10,7 +10,6 @@ export const config = design({
   fonts: ['Bricolage Grotesque:wght@600;700;800', 'DM Sans:wght@400;500;600;700'],
   palette: { lilac: '#B79BFF', lime: '#CDFF3A', black: '#15101F', pink: '#FF6FB5', violet: '#6B3FE0' },
   look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'tiles', info: 'notes', head: 'left' },
-  parts: { invite: 'stand', events: 'top', venue: 'right', info: 'top' },
   live: true, acts: { leave: [200, 500, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
   opening: { act: 'tap', kicker: '1 unread message', sayKick: 'New group chat', prompt: 'Tap to read it', label: 'Invitation: a teen birthday party',
     steps: [[150, 'c0'], [620, 'c1'], [1050, 'led'], [1300, 'c2'], [1750, 'c3']], nameAt: 1700, leaveAt: 5200, bits: { n: 18, cls: 'tn-hearts' } },
