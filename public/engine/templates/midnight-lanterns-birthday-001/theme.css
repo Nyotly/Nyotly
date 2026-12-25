@@ -27,4 +27,4 @@ body[data-theme="midnight-lanterns-birthday-001"] .env.sc>.sc-plaque{flex-direct
 [data-theme="midnight-lanterns-birthday-001"] .inv{--sky:.5}@media (max-width:899px){body[data-theme="midnight-lanterns-birthday-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
 /* end round 2 */
 /* clear of the words on phones, also when the art moves */
-@media (max-width:899px){body[data-theme="midnight-lanterns-birthday-001"] .inv,body[data-theme="midnight-lanterns-birthday-001"] .inv .sec-cover{--sky:0.5!important}}
+@media (max-width:899px){body[data-theme="midnight-lanterns-birthday-001"] .inv,body[data-theme="midnight-lanterns-birthday-001"] .inv .sec-cover{--sky:0.5!important}body[data-theme="midnight-lanterns-birthday-001"] .inv .cover-heading{letter-spacing:.05em}body[data-theme="midnight-lanterns-birthday-001"] .inv .sec-cover .cover-inner{padding-top:12svh!important}}
