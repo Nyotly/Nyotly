@@ -604,10 +604,10 @@ function cleanStart(config: any, a: string, b: string, date: string): Json {
   const out: Json = {};
   for (const sec of config.schema.sections) {
     const demo = (config.demo?.[sec.key] || {}) as Json; const o: Json = {};
-    if (sec.toggleable) o.show = demo.show !== false;
+    if (sec.toggleable) o.show = sec.optional ? demo.show === true : demo.show !== false;
     for (const f of sec.fields) {
       const d = demo[f.key];
-      if (f.type === 'list') o[f.key] = [];
+      if (f.type === 'list' || f.type === 'keys') o[f.key] = [];
       else if (['select', 'toggle', 'number'].includes(f.type)) o[f.key] = d ?? f.default ?? (f.type === 'toggle' ? false : '');
       else if (f.type === 'text' && KEEP_TEXT.has(f.key) && typeof d === 'string' && !/demo/i.test(d)) o[f.key] = d;
       else if (f.default !== undefined) o[f.key] = f.default;
