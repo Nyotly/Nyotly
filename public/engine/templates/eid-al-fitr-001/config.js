@@ -10,7 +10,7 @@ export const config = design({
     features: ['A moon guests search for', 'A chain of glass lanterns', 'Star light thrown on the wall', 'Eid namaz and lunch timings', 'Countdown to Eid', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
   fonts: ['Reem Kufi:wght@500;600;700', 'Figtree:wght@400;600;700', 'Noto Nastaliq Urdu:wght@500'],
   palette: { emerald: '#0A3F36', silver: '#E3EEE9', lamp: '#F3C566', leaf: '#5FA08D', night: '#03201D' },
-  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own', side: 'right' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own', side: 'right' }, own: true, since: '2026-12-25T21:35:00Z',
   live: true,
   opening: { kickerHi: 'چاند رات', kicker: 'Has anyone seen the moon?', sayKick: 'Eid Mubarak from', prompt: 'Move the telescope and find it', label: 'Invitation: Eid al-Fitr at home' },
   decor: { cover: ['cover', 'wide'].map(n => ({ cls: `k-art ef-${n}`, src: `/engine/templates/eid-al-fitr-001/assets/${n === 'cover' ? 'stage' : n}.svg` })) },

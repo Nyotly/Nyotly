@@ -37,7 +37,7 @@ export const config = {
   look: { foot: 'scene', cover: 'card', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/khilona-baby-001/assets/stage.svg' }] },
   live: true,
-  own: true, since: '2026-12-25T20:50:00Z',   // own.js: the opening and the page
+  own: true, since: '2026-12-25T21:35:00Z',   // own.js: the opening and the page
   opening: { type: 'own', kicker: 'Somebody small has arrived', kickerHi: 'स्वागत है, नन्हे मेहमान', sayKick: 'You are invited to meet', prompt: 'Pull the string to the right', label: 'Invitation: wooden toys for a new baby' },
   music: { mood: 'cheerful', volume: .28, fadeInMs: 2500 },
 

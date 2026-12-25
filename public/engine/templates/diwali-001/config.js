@@ -10,7 +10,7 @@ export const config = design({
     features: ['A flame guests carry by hand', 'A lane of houses that light up', 'Fireworks at a touch', 'Lakshmi Pujan and dinner timings', 'Countdown to the first diya', 'Venue with Google Maps', 'Guest RSVP', 'Festive music'] },
   fonts: ['Gloock', 'Figtree:wght@400;500;600;700', 'Tiro Devanagari Marathi'],
   palette: { night: '#1B0F3A', violet: '#4A2468', amber: '#FFC23D', kandil: '#FF7A3D', rose: '#F2549B' },
-  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T21:35:00Z',
   coverWide: 'wide.svg',
   live: true,
   opening: { kickerHi: 'शुभ दीपावली', kicker: 'One flame is enough to start', sayKick: 'Diwali at home with', prompt: 'Carry the flame to the first diya', label: 'Invitation: Diwali at home' },

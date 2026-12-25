@@ -28,7 +28,7 @@ export const config = {
   look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/kangan-baby-001/assets/stage.svg' }] },
   live: true,
-  own: true, since: '2026-12-25T20:50:00Z',   // own.js: the opening and the page
+  own: true, since: '2026-12-25T21:35:00Z',   // own.js: the opening and the page
   opening: { type: 'own', sayKick: 'You are invited to', prompt: 'Push the bangles aside', label: 'Invitation: push the glass bangles aside' },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2500 },
 
