@@ -1,4 +1,4 @@
-// NYOTLY Command Centre — shared core: elements, session, database calls, toasts, number formatting.
+// Nyota HQ — shared core: elements, session, database calls, toasts, number formatting.
 // Admin rights are enforced by the database (Row Level Security + is_admin()).
 // This page only carries the admin's own short-lived session, kept in this browser tab (sessionStorage).
 import { SUPABASE_URL as U, SUPABASE_PUBLISHABLE_KEY as PK } from '../supabase-public.js';

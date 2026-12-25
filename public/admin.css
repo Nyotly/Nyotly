@@ -582,3 +582,12 @@ body::before{background:
 @keyframes warp{0%{opacity:0;transform:rotate(var(--a)) translateY(-10px) scaleY(.3)}30%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(-130px) scaleY(1.4)}}
 .is-launch .cc-sf-in{align-items:center;justify-content:center}
 @media (prefers-reduced-motion:reduce){.cc-sf,.cc-sf-grid,.cc-fp-beam,.cc-fp-ring,.cc-holo-r1,.cc-holo-r2,.cc-warp i,.cc-sf-btn,.cc-fp svg path,.cc-holo img{animation:none!important}.cc-fp svg path{stroke-dashoffset:0}.cc-warp i{opacity:.6}}
+/* dashboard greeting with the owner's photo */
+.ov-hero{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center}
+.ov-hero > :not(.ov-avatar){grid-column:2}
+.ov-hero .cc-lede{grid-column:1 / -1}
+.ov-avatar{grid-row:1 / span 2;position:relative;width:92px;height:92px;display:grid;place-items:center}
+.ov-avatar img{width:76px;height:76px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #FFFFFF,0 0 26px -4px rgba(34,211,238,.7);animation:holoIn .9s var(--ease) both}
+.ov-avatar .cc-holo-r2{inset:-6px}
+@media (min-width:900px){.ov-avatar{width:120px;height:120px}.ov-avatar img{width:100px;height:100px}}
+.ov-hero .cc-lede{margin-top:16px}

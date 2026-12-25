@@ -177,7 +177,7 @@
 .cs-c-housewarming{--bg:linear-gradient(160deg,#3D7051,#1F3F2B)}
 .cs-c-puja{--bg:linear-gradient(160deg,#C4762A,#7E400D)}
 .cs-c-baby{--bg:linear-gradient(160deg,#8571AB,#4E3F6E)}
-.cs-tab{position:absolute;top:-20px;left:calc(18px + var(--i) * 17%);height:24px;padding:0 14px;border-radius:9px 9px 0 0;background:var(--bg);display:grid;place-items:center;font:700 .66rem/1 var(--sans);letter-spacing:.16em;color:#E4C98E}
+.cs-tab{position:absolute;top:-20px;left:calc(18px + var(--t, 0) * 17%);height:24px;padding:0 14px;border-radius:9px 9px 0 0;background:var(--bg);display:grid;place-items:center;font:700 .66rem/1 var(--sans);letter-spacing:.16em;color:#E4C98E}
 .cs-card-txt{position:relative;z-index:2;display:grid;gap:4px;padding-right:66px}
 .cs-card .cs-occ-name{font:400 clamp(1.45rem,6vw,1.9rem)/1.05 var(--serif);color:#FFF6E6}
 .cs-card .cs-occ-meta{font:600 .72rem/1.2 var(--sans);letter-spacing:.06em;color:#E9D3A1}
@@ -212,12 +212,12 @@
 .cs-lip{position:relative;z-index:20;height:70px;margin:-56px -6px 0;border-radius:6px 6px 18px 18px;background:linear-gradient(180deg,#E8CF95,#B78A42 40%,#8A6223);box-shadow:0 -8px 16px -6px rgba(0,0,0,.4),0 18px 30px -18px rgba(59,6,20,.6);display:grid;place-items:center}
 .cs-lip span{font:700 .62rem/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#5A3A10;text-shadow:0 1px 0 rgba(255,240,200,.6)}
 .cs-card.is-soon .cs-occ-a{filter:saturate(.5) brightness(.9)}
-@media (min-width:900px){.cs-box{--H:300px;--peek:84px;max-width:680px}.cs-card-txt{padding-right:90px}}
+@media (min-width:900px){.cs-box{--H:300px;--peek:108px;max-width:680px}.cs-card-txt{padding-right:90px}}
 @media (prefers-reduced-motion:reduce){.cs-card{animation:none;transition:none}}
 .cs-card .cs-art{opacity:0;transition:opacity .35s}
 .cs-card:nth-last-child(2) .cs-art,.cs-card.is-picked .cs-art{opacity:1}
 @media (hover:hover){.cs-card:hover .cs-art{opacity:1}}
-@media (max-width:899px){.cs-box{--peek:86px}.cs-card .cs-occ-name{font-size:1.38rem}}
+@media (max-width:899px){.cs-box{--peek:108px}.cs-card .cs-occ-name{font-size:1.38rem}}
 .cs-card:nth-last-child(2) .cs-art{bottom:62px;height:44%}
 
 .cs-occ:empty{min-height:860px}   /* keeps its place until the celebrations are drawn */

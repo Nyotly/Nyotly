@@ -1,4 +1,4 @@
-// Command Centre · Settings — your sign-in, the admin team, and the activity log (sign-ins + every admin change).
+// Nyota HQ · Settings — your sign-in, the admin team, and the activity log (sign-ins + every admin change).
 import { $, api, rest, toast, when, session } from './core.js';
 
 const ROLE = { owner: 'Owner — everything', admin: 'Admin — everything except managing admins', analyst: 'Analyst — numbers only', support: 'Support — invitations and customers' };

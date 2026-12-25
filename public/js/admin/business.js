@@ -1,4 +1,4 @@
-// Command Centre · Revenue and Customers — real orders only (verified Razorpay payments). Test payments are shown apart
+// Nyota HQ · Revenue and Customers — real orders only (verified Razorpay payments). Test payments are shown apart
 // and never counted as revenue. Customer mobile numbers are never stored in full: only the last 4 digits appear here.
 import { $, rest, rpc, num, rupee, when, toast, session } from './core.js';
 
