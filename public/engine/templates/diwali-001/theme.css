@@ -8,7 +8,7 @@
 @media (max-width:899px){body[data-theme="diwali-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
 /* ── the lane (own.js): each part is the front of a house ── */
 .ln{position:relative;background:radial-gradient(circle at 18% 22%,#FFE9C0 0 1px,transparent 1.6px) 0 0/150px 170px,radial-gradient(circle at 72% 64%,#fff 0 .9px,transparent 1.5px) 0 0/110px 130px,radial-gradient(circle at 44% 84%,#C9A6FF 0 1.2px,transparent 1.8px) 0 0/230px 210px,linear-gradient(#1B0F3A,#2A1450 30%,#1B0F3A 60%,#2E1552)}
-.ln-hold{position:absolute;inset:0;z-index:4;pointer-events:none}.ln-see{position:sticky;top:0;height:100vh;height:100svh}.ln-cv{position:absolute;inset:0;width:100%;height:100%}
+.ln-hold{position:absolute;inset:0;pointer-events:none}.ln-see{position:sticky;top:0;height:100vh;height:100svh}.ln-cv{position:absolute;inset:0;width:100%;height:100%}
 [data-theme="diwali-001"] .inv .ln-s{position:relative;max-width:none;margin:0;padding:150px 0 0;background:none;opacity:1;transform:none}[data-theme="diwali-001"] .inv .ln-s::before{display:none!important}
 .ln-house{position:relative;max-width:640px;margin:0 auto;padding:78px 34px 92px;background:linear-gradient(90deg,rgba(12,4,30,.42),transparent 12% 88%,rgba(12,4,30,.42)),linear-gradient(transparent 74%,rgba(12,4,30,.4)),var(--w);transition:background-color .9s}
 .ln-teal{--w:#174B55}.ln-rose{--w:#6A2347}.ln-ochre{--w:#73421C}.ln-blue{--w:#2A3478}.ln-green{--w:#28533A}
@@ -45,3 +45,6 @@
 .dw.is-leaving .dw-say{opacity:0!important;transition:opacity .3s}.dw.is-leaving .ow-stage{opacity:0;transform:scale(1.35);transform-origin:50% 88%;transition:opacity .75s .4s ease-in,transform 1.2s cubic-bezier(.5,0,.8,.6)}
 @media (prefers-reduced-motion:reduce){.dw *,.ln-on *{transition:none!important;animation:none!important}}
 [data-theme="diwali-001"] .inv .ln .evs-body>*+*{margin-top:7px}
+
+/* no star behind the last words */
+[data-theme="diwali-001"] .ln .sec-closing :is(p,.closing-title){background:radial-gradient(closest-side,rgba(42,20,80,1) 78%,rgba(42,20,80,0))}
