@@ -3,7 +3,3 @@ first-birthday-001
 book-launch-001
 karwa-chauth-001
 # journeys only
-game-night-001@old
-first-birthday-001@old
-book-launch-001@old
-karwa-chauth-001@old
