@@ -36,3 +36,20 @@ jobs:
           name: shots-${{ matrix.shard }}
           path: /tmp/shots
           retention-days: 14
+  # Puts the pictures on a branch of their own (design-pictures-<run>), which is deleted once they have been looked at.
+  pictures:
+    needs: shots
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: shots
+          merge-multiple: true
+      - run: |
+          cd shots && git init -q -b "design-pictures-${{ github.run_id }}" && git add -A
+          git -c user.name="design-check" -c user.email="design-check@users.noreply.github.com" commit -qm "Pictures of design check ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
