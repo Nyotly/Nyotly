@@ -9,8 +9,8 @@ const stamps = d => COLS.map(([a, b], i) => { const c = document.createElement('
 
 export const opening = args => ownOpening(args, 'nk', s => {
   const cv = h('canvas', { class: 'nk-cv' }), name = h('b', { class: 'nk-name' }), line = h('span', { class: 'nk-line' }), pool = h('div', { class: 'nk-pool' }, h('div', { class: 'nk-caust' })), o = args.config.opening;
-  const say = h('p', { class: 'nk-say', 'aria-hidden': 'true' }, h('span', { class: 'nk-bis', lang: 'ar', text: o.kickerHi || '' }), h('span', { text: o.sayKick || '' }), name, line);
-  s.stage.append(pool, say, cv, h('div', { class: 'nk-kerb' }));
+  const say = h('p', { class: 'nk-say', 'aria-hidden': 'true' }, h('span', { text: o.sayKick || '' }), name, line);
+  s.stage.append(pool, say, cv, h('div', { class: 'nk-kerb' }), h('p', { class: 'nk-bis', lang: 'ar', text: o.kickerHi || '' }));
   const words = () => { if (name.childElementCount) return; name.replaceChildren(...s.names.flatMap((n, i) => [i ? h('i', { text: '&' }) : null, h('span', { text: n })]).filter(Boolean)); name.style.setProperty('--n', String(Math.max(6, ...s.names.map(n => [...n].length)))); line.textContent = s.line; };
   if (s.still) return { auto: () => { s.begin(); words(); s.set('is-open'); s.set('is-name'); cv.remove(); s.after(2400, () => s.finish()); } };
   const c = cv.getContext('2d'), d = Math.min(2, devicePixelRatio || 1), art = stamps(d); let W, H, P = [], R = [], held = false, done = false, lx, ly, wind = 0, moved = 0, pathLen = 0;
