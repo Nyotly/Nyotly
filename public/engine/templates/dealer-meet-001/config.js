@@ -10,6 +10,7 @@ export const config = design({
   fonts: ['Barlow Condensed:wght@600;700', 'Barlow:wght@400;600;700'],
   palette: { mist: '#F1F6F3', teal: '#07565A', yellow: '#FFC629', road: '#24474B', brick: '#E8562A' },
   look: { foot: 'scene', cover: 'split', cards: 'path', count: 'strip', info: 'list', head: 'left' },
+  live: true, acts: { leave: [200, 480, 2.6], rsvp: { cam: [200, 480, 390], ar: 1 } },
   opening: { act: 'tap', kicker: 'Every road leads here', sayKick: 'You are invited to', prompt: 'Tap to light the roads', label: 'Invitation: dealer meet',
     steps: [[60, 'routes'], [650, 'drive'], [1900, 'hub']], nameAt: 2200, leaveAt: 5400 },
   music: { mood: 'cheerful' },

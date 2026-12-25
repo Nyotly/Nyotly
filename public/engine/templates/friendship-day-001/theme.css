@@ -42,5 +42,5 @@ body[data-theme="friendship-day-001"] .env.sc{--sc-bg:#1C3368;--sc-ink:#FFFFFF;-
 [data-theme="friendship-day-001"] .inv{--foot:url(/engine/templates/friendship-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/friendship-day-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="friendship-day-001"] .inv{--rim-t:.26;--rim-b:.08}
 /* round 2: the living cover (scripts/art/round2) */
-[data-theme="friendship-day-001"] .inv{--rim-t:.25;--rim-b:.16}
+[data-theme="friendship-day-001"] .inv{--rim-t:.25;--rim-b:.16}@media (max-width:899px){body[data-theme="friendship-day-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:25fr 59fr 16fr;justify-content:stretch;align-content:stretch}body[data-theme="friendship-day-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
 /* end round 2 */

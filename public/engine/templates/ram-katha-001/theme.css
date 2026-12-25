@@ -38,5 +38,5 @@ body[data-theme="ram-katha-001"] .env.sc{--sc-bg:#0F2E19;--sc-accent:#FFB02E;--s
 [data-theme="ram-katha-001"] .inv{--foot:url(/engine/templates/ram-katha-001/assets/cover.svg);--foot-r:2.05}
 [data-theme="ram-katha-001"] .inv{--rim-t:.13;--rim-b:.37}
 /* round 2: the living cover (scripts/art/round2) */
-[data-theme="ram-katha-001"] .inv{--rim-t:.13;--rim-b:.4}
+[data-theme="ram-katha-001"] .inv{--rim-t:.13;--rim-b:.4}@media (max-width:899px){body[data-theme="ram-katha-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:13fr 47fr 40fr;justify-content:stretch;align-content:stretch}body[data-theme="ram-katha-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
 /* end round 2 */

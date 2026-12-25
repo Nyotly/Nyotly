@@ -41,5 +41,5 @@ body[data-theme] .sc .sc-pic svg .rl{transform-origin:0 50%}body[data-theme] .sc
 [data-theme="sports-day-001"] .inv{--foot:url(/engine/templates/sports-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/sports-day-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="sports-day-001"] .inv{--rim-t:.15;--rim-b:.14}
 /* round 2: the living cover (scripts/art/round2) */
-[data-theme="sports-day-001"] .inv{--rim-t:.18;--rim-b:.16}
+[data-theme="sports-day-001"] .inv{--rim-t:.18;--rim-b:.16}@media (max-width:899px){body[data-theme="sports-day-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:18fr 66fr 16fr;justify-content:stretch;align-content:stretch}body[data-theme="sports-day-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
 /* end round 2 */
