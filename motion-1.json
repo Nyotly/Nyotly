@@ -1,0 +1,50 @@
+{
+ "christmas-service-001": [
+  "parts 8, moving 6 of 6",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "family-get-together-001": [
+  "parts 7, moving 7 of 7",
+  "frame 17 ms, slowest tenth 33 ms"
+ ],
+ "ganpati-visarjan-001": [
+  "parts 13, moving 11 of 11",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "theme-party-001": [
+  "parts 10, moving 8 of 8",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "anand-karaj-001": [
+  "parts 9, moving 7 of 7",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "janmashtami-001": [
+  "parts 2, moving 1 of 1",
+  "frame 17 ms, slowest tenth 33 ms"
+ ],
+ "karwa-chauth-001": [
+  "parts 10, moving 8 of 8",
+  "frame 17 ms, slowest tenth 33 ms"
+ ],
+ "roka-001": [
+  "parts 2, moving 1 of 1",
+  "frame 17 ms, slowest tenth 33 ms"
+ ],
+ "ram-navami-001": [
+  "parts 3, moving 3 of 3",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "onam-001": [
+  "parts 3, moving 3 of 3",
+  "frame 50 ms, slowest tenth 83 ms"
+ ],
+ "wedding-anniversary-001": [
+  "parts 7, moving 5 of 5",
+  "frame 33 ms, slowest tenth 33 ms"
+ ],
+ "freshers-party-001": [
+  "parts 12, moving 12 of 12",
+  "frame 17 ms, slowest tenth 17 ms"
+ ]
+}
