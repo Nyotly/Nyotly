@@ -1,0 +1,29 @@
+{
+ "akshar-baby-001": [],
+ "colour-day-001": [],
+ "family-dinner-001": [],
+ "hartalika-teej-001": [],
+ "kantha-baby-001": [],
+ "neel-housewarming-001": [
+  "text over the edge at 360: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 390: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 430: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 768: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 1440: invite-blessing, invite-greeting, invite-hosts"
+ ],
+ "midnight-gala-nye-001": [],
+ "pothi-path-puja-001": [
+  "text over the edge at 360: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 390: invite-blessing, invite-greeting, invite-hosts",
+  "hard to read: Google Calendar = 2.5",
+  "text over the edge at 430: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 768: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 1440: invite-blessing, invite-greeting, invite-hosts"
+ ],
+ "ring-ceremony-001": [],
+ "soiree-christmas-001": [
+  "hard to read: Dress code = 1.7 | Emerald & gold = 1.7",
+  "axe color-contrast: .evs-dress > span #ddb65a/#f8f1dd=1.7 | .evs-dress > b #ddb65a/#f8f1dd=1.7"
+ ],
+ "velvet-stage-wedding-001": []
+}
