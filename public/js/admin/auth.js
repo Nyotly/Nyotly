@@ -79,16 +79,16 @@ async function welcomeView(stage, portrait) {
   const ring = $('div', { class: 'cc-holo' }, $('span', { class: 'cc-holo-r1', 'aria-hidden': 'true' }), $('span', { class: 'cc-holo-r2', 'aria-hidden': 'true' }));
   const name = $('h1', { class: 'cc-sf-h cc-type', text: '' });
   const next = $('button', { class: 'cc-sf-btn', type: 'button', onclick: () => cipherView(stage) }, 'Continue');
-  stage.replaceChildren(frame('is-welcome', hud('Identity confirmed'), ring, name, $('p', { class: 'cc-sf-sub', text: 'Founder · NYOTLY Command Centre. One final check before systems come online.' }), next));
+  stage.replaceChildren(frame('is-welcome', hud('Identity confirmed'), ring, name, $('p', { class: 'cc-sf-sub', text: 'NYOTLY Command Centre. One final check before systems come online.' }), next));
   if (portrait) {
     try {
       const r = await fetch('/api/admin/portrait', { headers: { 'X-CC-Pass': pass } });
-      if (r.ok) ring.prepend($('img', { src: URL.createObjectURL(await r.blob()), alt: 'Founder', width: '180', height: '180' }));
+      if (r.ok) ring.prepend($('img', { src: URL.createObjectURL(await r.blob()), alt: 'AJ', width: '180', height: '180' }));
     } catch {}
   }
   if (!ring.querySelector('img')) ring.prepend($('img', { src: '/icon-192.png', alt: '', width: '120', height: '120', class: 'is-mark' }));
-  const words = 'Welcome back, Founder';
-  if (reduce) name.textContent = words; else for (let i = 1; i <= words.length; i++) { name.textContent = words.slice(0, i); await wait(45); }
+  const words = Array.from('Welcome back, AJ 🫶');                          // by character, so the emoji is never split
+  if (reduce) name.textContent = words.join(''); else for (let i = 1; i <= words.length; i++) { name.textContent = words.slice(0, i).join(''); await wait(45); }
   next.focus({ preventScroll: true });
 }
 
