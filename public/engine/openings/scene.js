@@ -13,6 +13,7 @@
 //   steps: [[ms,'stage'], …]   classes s-<stage> added after the act is complete; 's-go' is always added at 0
 //   nameAt, leaveAt            ms: when the name appears (s-name) and when the picture leaves (s-leave)
 //   bits: { n, cls }           n small <i> for petals, sparks, confetti: --i --r --q (0–1, fixed "random" numbers)
+//   letters                    each letter of the name in its own <i class="sc-l"> (--l), for names spelled in bubbles, blocks, beads
 //   kicker, kickerHi, sayKick, prompt, label }
 import { h } from '../render.js';
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -52,9 +53,14 @@ export async function mountScene({ config, music, names, content }) {
     const set = c => overlay.classList.add('s-' + c), P = v => overlay.style.setProperty('--p', v.toFixed(3));
     const finish = fast => { if (closed) return; closed = true; timers.forEach(clearTimeout); cancelAnimationFrame(raf); set('done'); document.documentElement.classList.remove('env-lock'); setTimeout(() => { overlay.remove(); resolve(); }, fast ? 250 : 520); };
     const begin = () => { if (!begun) { begun = true; music?.start(); set('begun'); } };
+    const spell = t => {
+      if (!o.letters) { nameEl.textContent = t; return; }
+      let n = 0; const cut = w => globalThis.Intl?.Segmenter ? [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(w)].map(x => x.segment) : [...w];
+      nameEl.replaceChildren(...t.split(/\s+/).map(w => h('span', { class: 'sc-w' }, ...cut(w).map(x => h('i', { class: 'sc-l', style: `--l:${n++}`, text: x })))));
+    };
     const go = () => {
       if (went || closed) return; went = true; begin(); P(1);
-      nameEl.textContent = who.join(' & '); lineEl.textContent = line;          // the name exists only once the guest acts
+      spell(who.join(' & ')); lineEl.textContent = line;          // the name exists only once the guest acts
       nameEl.style.setProperty('--k', String(Math.max(.5, Math.min(1, 17 / Math.max(1, [...who.join(' & ')].length)))));
       parts.forEach(x => x.classList.add('on'));
       if (reduce()) { set('go'); (o.steps || []).forEach(s => set(s[1])); set('still'); set('name'); later(2600, () => finish(false)); return; }
@@ -82,7 +88,7 @@ export async function mountScene({ config, music, names, content }) {
       tap.addEventListener('click', e => { e.stopPropagation(); if (!e.detail) auto(); });    // keyboard
     }
     overlay.addEventListener('click', e => { if (!went && !e.target.closest('.sc-ctrls,.sc-tap')) auto(); });
-    skip.addEventListener('click', e => { e.stopPropagation(); if (!begun) music?.start(); finish(true); });
+    skip.addEventListener('click', e => { e.stopPropagation(); finish(true); });   // Skip opens quietly; the player on the page starts the music
     overlay.addEventListener('keydown', e => { if (e.key === 'Escape') finish(true); });
   });
 }

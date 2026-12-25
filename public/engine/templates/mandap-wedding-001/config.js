@@ -35,11 +35,10 @@ export const config = {
   look: { cover: 'full', cards: 'panel', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/mandap-wedding-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/mandap-wedding-001/assets/wide.svg' }] },
   opening: {
-    type: 'mandap',
-    scene: A + 'scene.svg', glow: A + 'glow.svg', strings: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => A + `string${n}.svg`),
-    kicker: 'The mandap is waiting', kickerHi: 'शुभ विवाह', cardKick: 'Shubh Vivah',
-    prompt: 'Tap to dress the mandap',
-    label: 'Invitation: the wedding mandap'
+    type: 'scene', act: 'tap', scene: '/engine/templates/mandap-wedding-001/assets/scene.svg',
+    kicker: 'The mandap is waiting', kickerHi: 'शुभ विवाह', sayKick: 'Shubh Vivah',
+    prompt: 'Tap to dress the mandap', label: 'Invitation: the wedding mandap',
+    steps: [[1300, 'lit'], [1900, 'fin']], nameAt: 2300, leaveAt: 5700
   },
   music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
 

@@ -122,8 +122,9 @@ let rot = 0;
 function optionCount(s, v) { const pre = STEPS.filter(x => x !== s && A[x.key] !== undefined && !(x.multi && !A[x.key].length)); return live.filter(d => fits(d, pre) && s.test(d, s.multi ? [v] : v)).length; }
 function buildDial(dir = 1) {
   const s = STEPS[step], cur = A[s.key];
-  // celebrations with no live designs yet are left off the dial rather than shown as "coming soon"
-  const opts = s.key === 'occasion' ? s.opts.filter(o => o.v === cur || optionCount(s, o.v)) : s.opts, n = opts.length;
+  // only choices that lead to at least one real design are shown (given the answers so far); never a "No match yet" dead end
+  const avail = s.opts.filter(o => (s.multi ? (cur || []).includes(o.v) : o.v === cur) || optionCount(s, o.v));
+  const opts = avail.length ? avail : s.opts, n = opts.length;
   ring.classList.add('is-out');
   setTimeout(() => {
     ring.replaceChildren(); dial.style.setProperty('--n', n);
@@ -198,12 +199,14 @@ function setStep(i, dir = 1) {
   skip.textContent = s.multi ? 'Skip — show my designs' : 'Skip';
   buildDial(dir);
 }
-function next() { if (step < STEPS.length - 1) setStep(step + 1); else reveal(); }
+// a question whose every choice would lead to zero designs (given the answers so far) is skipped, not shown
+const hasChoices = i => STEPS[i].opts.some(o => optionCount(STEPS[i], o.v));
+function next() { let i = step + 1; while (i < STEPS.length && !hasChoices(i)) { if (!STEPS[i].multi) delete A[STEPS[i].key]; i++; } i < STEPS.length ? setStep(i) : reveal(); }
 function goto(i) { res.hidden = true; fd.hidden = false; setStep(i, -1); scrollTo({ top: 0, behavior: fast() ? 'auto' : 'smooth' }); q.focus({ preventScroll: true }); }
 seal.addEventListener('click', () => { const s = STEPS[step]; if (s.multi || A[s.key] !== undefined) next(); else ring.querySelector('input')?.focus(); });
 dial.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); next(); } });
 skip.addEventListener('click', () => { const s = STEPS[step]; if (!s.multi) delete A[s.key]; updateLive(); syncUrl(); next(); });
-back.addEventListener('click', () => { if (step > 0) setStep(step - 1, -1); });
+back.addEventListener('click', () => { let i = step - 1; while (i > 0 && !hasChoices(i)) i--; if (i >= 0 && i < step) setStep(i, -1); });
 const startOver = () => { for (const k in A) delete A[k]; history.replaceState(null, '', location.pathname); res.hidden = true; fd.hidden = false; updateLive(); setStep(0); scrollTo({ top: 0 }); q.focus({ preventScroll: true }); };
 reset.addEventListener('click', startOver);
 $('fd-again').addEventListener('click', startOver);

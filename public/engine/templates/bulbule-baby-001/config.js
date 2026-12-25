@@ -37,11 +37,10 @@ export const config = {
   look: { cover: 'poster', cards: 'plain', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/bulbule-baby-001/assets/cover.svg' }] },
   opening: {
-    type: 'bulbule',
-    room: A + 'room.svg', duck: A + 'duck.svg', foam: A + 'foam.svg', bubble: A + 'bubble.svg',
-    kicker: 'A little one to welcome', kickerHi: 'नन्हा मेहमान', nameKick: 'Say hello to',
-    prompt: 'Tap to blow the bubbles',
-    label: 'Invitation: bath-time bubbles for a new baby'
+    type: 'scene', act: 'tap', scene: '/engine/templates/bulbule-baby-001/assets/scene.svg',
+    kicker: 'A little one to welcome', kickerHi: 'नन्हा मेहमान', sayKick: 'Say hello to',
+    prompt: 'Tap to blow the bubbles', label: 'Invitation: bath-time bubbles for a new baby', letters: true,
+    steps: [], nameAt: 900, leaveAt: 4900
   },
   music: { mood: 'cheerful', volume: .28, fadeInMs: 2500 },
 

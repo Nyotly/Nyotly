@@ -14,3 +14,11 @@
 [data-theme="gathbandhan-wedding-001"] .sec-countdown .sec-title{color:#FFF6E2;text-shadow:0 1px 10px rgba(70,4,14,.85),0 0 2px rgba(70,4,14,.9)}
 @media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="gathbandhan-wedding-001"] .sec-cover::after{display:none}body[data-theme="gathbandhan-wedding-001"] .inv[data-lcover=poster]:not(.inv-story) .cover-inner{padding-top:60px}}
 [data-theme="gathbandhan-wedding-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="gathbandhan-wedding-001"] .env.sc{--sc-bg:#4A0713;--sc-ink:#FFE9C9;--sc-name:#F6D28A;--sc-accent:#F6D28A;--sc-hi:#F6D28A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:9%;--sc-size:16cqw}
+body[data-theme="gathbandhan-wedding-001"] .sc-hi{font-family:var(--display);font-size:1.5rem;line-height:1.25}
+.sc .clA{transform:translate(150px,-46px) rotate(9deg)}.sc .clB{transform:translate(-150px,-46px) rotate(-9deg)}.sc.s-go :is(.clA,.clB){transform:none;transition:transform 1.25s cubic-bezier(.5,0,.2,1)}
+.sc .knot{opacity:0;transform:scale(0)}.sc.s-go .knot{opacity:1;transform:none;transition:transform 0.7s calc(1.05s + var(--n,0)*0ms) cubic-bezier(.2,1.5,.4,1),opacity .35s calc(1.05s + var(--n,0)*0ms)}
+.sc .halo{opacity:0}.sc.s-fin .halo{opacity:1;transition:opacity 0.9s 0s ease}
+.sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
+/* end opening */

@@ -36,12 +36,10 @@ export const config = {
   look: { cover: 'card', cards: 'tag', count: 'strip', info: 'notes', head: 'left' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/saamaan-housewarming-001/assets/cover.svg' }] },
   opening: {
-    type: 'saamaan',
-    room: A + 'room.svg', back: A + 'boxb-back.svg', flaps: A + 'boxb-flaps.svg', front: A + 'boxb-front.svg', flap: A + 'boxb-flap.svg',
-    lid: A + 'boxb-lid.svg', tape: A + 'boxb-tape.svg', cat: A + 'cat.svg', boxC: A + 'boxc-front.svg', wire: A + 'lights-wire.svg', glow: A + 'lights-glow.svg',
-    kicker: 'We’ve moved in', kickerHi: 'शुभ गृह प्रवेश', labelKick: 'Handle with love',
-    prompt: 'Tap to open the first box',
-    label: 'Invitation: the first box in a new home'
+    type: 'scene', act: 'tap', scene: '/engine/templates/saamaan-housewarming-001/assets/scene.svg',
+    kicker: 'We’ve moved in', kickerHi: 'शुभ गृह प्रवेश', sayKick: 'You are invited to',
+    prompt: 'Tap to open the first box', label: 'Invitation: the first box in a new home',
+    steps: [[900, 'fin']], nameAt: 1300, leaveAt: 4900
   },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2200 },
 

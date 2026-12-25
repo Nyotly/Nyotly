@@ -36,12 +36,10 @@ export const config = {
   look: { cover: 'poster', cards: 'tag', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/dehleez-housewarming-001/assets/cover.svg' }] },
   opening: {
-    type: 'dehleez',
-    scene: A + 'scene.svg', interior: A + 'interior.svg', door: A + 'door.svg', toran: A + 'toran.svg', spill: A + 'spill.svg', flames: A + 'flames.svg',
-    shoes: [1, 2, 3, 4, 5, 6].map(n => A + `shoes${n}.svg`),
+    type: 'scene', act: 'tap', scene: '/engine/templates/dehleez-housewarming-001/assets/scene.svg',
     kicker: 'The door is open', kickerHi: 'शुभ गृह प्रवेश', sayKick: 'Come home with us',
-    prompt: 'Tap to open the door',
-    label: 'Invitation: the front door of a new home'
+    prompt: 'Tap to open the door', label: 'Invitation: the front door of a new home',
+    steps: [[1500, 'fin']], nameAt: 1900, leaveAt: 5400
   },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2200 },
 
