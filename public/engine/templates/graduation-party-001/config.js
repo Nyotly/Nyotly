@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Shrikhand', 'Work Sans:wght@400;500;600;700'],
   palette: { coral: '#DD4A35', navy: '#1B2A52', butter: '#FFC857', cream: '#FFF6EA', mint: '#7CC6B8' },
   look: { foot: 'scene', cover: 'card', cards: 'panel', count: 'big', info: 'notes' },
+  live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: -1 }, kicker: 'Exams over, party on', sayKick: 'Hats off to', prompt: 'Pull up to throw the cap', label: 'Invitation: a graduation party',
     steps: [[10, 'fly'], [260, 'pop'], [900, 'land'], [1250, 'pow']], nameAt: 1500, leaveAt: 4900, bits: { n: 36, cls: 'gpBits' } },
   music: { mood: 'cheerful' },

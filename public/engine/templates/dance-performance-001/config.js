@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Gloock', 'Albert Sans:wght@400;500;600;700'],
   palette: { crimson: '#C3142F', wine: '#8F0F22', black: '#120609', cream: '#FFF3E0', rose: '#F0968F' },
   look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'line', info: 'list', side: 'right' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 240, dir: 1 }, kicker: 'It begins with a ribbon', sayKick: 'An evening of dance', prompt: 'Pull the ribbon right', label: 'Invitation: dance performance',
     steps: [[60, 'drawn'], [350, 'lit']], nameAt: 1200, leaveAt: 4900 },
   music: { mood: 'elegant' },

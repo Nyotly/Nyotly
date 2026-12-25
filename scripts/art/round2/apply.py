@@ -7,7 +7,7 @@ for l in open(sys.argv[1]):
     if l.startswith('# '): p = [x.strip() for x in l[2:].split('|')]; cur = p[0] + '-001'; D[cur] = [dict(x.split(' ', 1) for x in p[1:]), False]
     elif l.startswith('> wide'): D[cur][1] = True
 for i, (d, wide) in D.items():
-    f = f'{T}{i}/config.js'; t = open(f).read(); t = re.sub(r"^  live: .*\n", '', t, flags=re.M); a = []
+    f = f'{T}{i}/config.js'; t = open(f).read(); t = re.sub(r"^  live: .*\n", '', t, flags=re.M); t = re.sub(r"^(  decor: \{ cover: .*?assets/)cover\.svg", r'\1stage.svg', t, flags=re.M); a = []
     if 'leave' in d: a.append(f"leave: [{', '.join(d['leave'].split(','))}]")
     if 'rsvp' in d: r = d['rsvp'].split(','); a.append(f"rsvp: {{ cam: [{', '.join(r[:3])}], ar: {r[3]}{', card: true' if len(r) > 4 else ''} }}")
     m = re.search(r'^  opening: ', t, re.M); t = t[:m.start()] + f"  live: {chr(39) + 'wide' + chr(39) if wide else 'true'}, acts: {{ {', '.join(a)} }},\n" + t[m.start():]; open(f, 'w').write(t)
