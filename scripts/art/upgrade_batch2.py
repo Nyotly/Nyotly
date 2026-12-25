@@ -241,6 +241,36 @@ def chaabi():   # the first key: a teal door studded with brass, the great lock 
     a.add(at(200, 262, circ(0, 0, 96, '#062E30', o=.0) + glow(a, 150, '#FFE9A8', .5) + path('M-34 -14V-44A34 38 0 0 1 34 -44V-30', 'none', stroke='#3A2408', sw=20, o=.35, cap='round') + path('M-34 -14V-46A34 38 0 0 1 34 -46V-34', 'none', stroke=m, sw=15, cap='round') + rect(-66, -10, 132, 112, '#2A1804', 20, o=.35) + rect(-64, -16, 128, 112, m, 20) + rect(-55, -7, 110, 94, 'none', 14, stroke='#7A4C0E', sw=2) + ring(12, 34, petal(13, 5, '#8A5A12', o=.7)).replace('<g', '<g transform="translate(0 40)"><g', 1) + '</g>' + at(0, 40, circ(0, 0, 25, '#FFF1B8') + circ(0, 0, 25, 'none', stroke='#8A5A12', sw=2) + circ(0, -5, 7.5, '#2A1804') + path('M-4 -2L-7 16H7L4 -2Z', '#2A1804')) + ''.join(circ(x, y, 3.4, '#7A4C0E') for x in (-50, 50) for y in (0, 80))))
     a.add(at(286, 402, path('M-3 0C-20 20 -10 40 -22 62M3 0C18 24 6 42 20 64', 'none', stroke='#C2405A', sw=3) + at(0, 0, circ(0, -26, 24, 'none', stroke=m, sw=9) + ring(3, 0, circ(0, -12, 0.1, '#fff')) + rect(-5, -6, 10, 0.1, m) + rect(-5, -140, 10, 92, m, 3) + path('M5 -138H26V-126H18V-120H26V-108H5Z', m) + rect(-9, -58, 18, 8, m, 3) + rect(-9, -50, 18, 5, '#7A4C0E', 2)) + ''.join(at(x, 62, path('M-8 0H8L6 30L2 26L0 32L-3 26L-6 30Z', c) + rect(-8, -4, 16, 6, '#F6D36B', 2)) for x, c in ((-22, '#D8436E'), (20, '#C2405A'))), r=-24)); out('pehli-chaabi-housewarming-001', 'cover.svg', a)
 
+def royal():   # the ivory page now sits in a carved burgundy arch, a gold palace and garden roses at its foot (arch stretches, the foot keeps its shape)
+    a = Art(400, 820); arch = 'M30 820V262C30 206 74 168 122 144C164 122 186 98 200 62C214 98 236 122 278 144C326 168 370 206 370 262V820'
+    tl = a.tile(40, 40, at(20, 20, ring(8, 4, petal(9, 3, '#C9954A'))) + ''.join(circ(x, y, 1.5, '#E9C06A') for x in (0, 40) for y in (0, 40)))
+    a.add(path('M0 0H400V820H0Z' + arch + 'Z', a.lin('#7E1631', '#650D25', '#4A0A1C'), rule='evenodd'), path('M0 0H400V820H0Z' + arch + 'Z', tl, rule='evenodd', o=.5))
+    n = dict(join='round'); a.add(*(path(arch, 'none', stroke=c, sw=w, **{'vector-effect': 'non-scaling-stroke'}, **n) for c, w in (('#8A5A12', 9), ('#E9C06A', 6), ('#FFF1C4', 1.6))), path('M42 820V266C42 216 84 180 128 156C168 134 188 114 200 88C212 114 232 134 272 156C316 180 358 216 358 266V820', 'none', stroke='#C9954A', sw=1.2, **{'vector-effect': 'non-scaling-stroke'}))
+    a.save(f'{T}royal-burgundy-wedding-001/assets/arch.svg'); p_ = f'{T}royal-burgundy-wedding-001/assets/arch.svg'; t = open(p_).read(); open(p_, 'w').write(t.replace('<svg ', '<svg preserveAspectRatio="none" ', 1))
+    a = Art(400, 300); gd = a.lin('#F6DC9A', '#D9A64A', '#A8701E'); lt = a.lin('#FFF6DC', '#F2D08A')
+    dome = lambda r: path(f'M{-r} 0C{-r*1.25} {-r*.75} {-r*.4} {-r} 0 {-r*1.6}C{r*.4} {-r} {r*1.25} {-r*.75} {r} 0Z', gd) + line(f'M0 {-r*1.6}V{-r*2.05}', '#A8701E', 1.6) + circ(0, -r * 2.1, 1.8, '#C98B2E')
+    aw = a.sym(path(pointed(11, 21), '#8E1F3A') + path(pointed(11, 21), 'none', stroke='#FFF1C4', sw=1.3))
+    def block(x, w, h, n, d): return rect(x - w / 2, -h, w, h, lt, stroke='#C99544', sw=1) + rect(x - w / 2 - 3, -h - 5, w + 6, 6, gd) + ''.join(at(x - w / 2 + w * (k + .5) / n, -7 - 28 * j, aw) for k in range(n) for j in range(int(h / 28))) + (at(x, -h - 5, dome(d)) if d else '') + ''.join(at(x + sx * w * .43, -h - 5, dome(d * .36 + 2)) for sx in (-1, 1))
+    a.add(at(200, 232, glow(a, 170, '#F6C96A', .5)), at(200, 262, block(-92, 60, 48, 4, 10) + block(92, 60, 48, 4, 10) + block(-44, 44, 74, 3, 10) + block(44, 44, 74, 3, 10) + block(0, 50, 104, 3, 19) + rect(-136, -6, 272, 10, gd)), path('M0 262Q100 246 200 258T400 262V300H0Z', '#4A0A1C'), path('M0 262Q100 246 200 258T400 262', 'none', stroke='#E9C06A', sw=1.6))
+    R1, R2, R3 = ('#E8506E', '#B0183A', '#6E0A20'), ('#FFE3DA', '#F2A9A6', '#C9566E'), ('#FFF6E6', '#F3D9B0', '#C99544')
+    for sx in (-1, 1):
+        o = ''.join(at(x, y, a.sym(leaf(-l, l * .28, '#5E8A4E', '#2A5232')), r=q) for x, y, l, q in ((40, 214, 46, -30), (70, 232, 44, 20), (96, 252, 42, 48), (20, 196, 44, -60), (120, 266, 36, 66), (56, 250, 40, 0), (12, 240, 40, -84)))
+        o += ''.join(at(x, y, a.sym(rose(a, 20, c)), s=s_) for x, y, s_, c in ((22, 236, 1.5, R1), (60, 256, 1.35, R2), (30, 280, 1.5, R2), (96, 274, 1.1, R1), (66, 288, 1.1, R3), (12, 204, .85, R3), (126, 286, .8, R3), (50, 224, .7, R3)))
+        a.add(at(200, 0, at(-200, 0, o), sx=-sx) if 0 else at(0 if sx < 0 else 400, 0, o, sx=1 if sx < 0 else -1))
+    a.add(garland(a, 112, 288, 288, 288, 7, 15, lambda k: at(0, 0, a.sym(rose(a, 9, R1 if k % 3 == 0 else R3 if k % 3 == 1 else R2))))); a.save(f'{T}royal-burgundy-wedding-001/assets/foot.svg')
+    a = Art(400, 480); a.add(rect(0, 0, 400, 480, '#FBF6EE')); out('royal-burgundy-wedding-001', 'cover-ground.svg', a) if 0 else None
+
+def velvet():   # the stage dressed: a swagged gold-fringed valance above, footlights and a drift of roses below
+    a = Art(400, 96); v = a.lin('#B3203A', '#7E0A1E', '#4E0613'); m = brass(a); o = rect(0, 0, 400, 40, v)
+    for k in range(5): x = k * 80; o += path(f'M{x} 26Q{x+40} 112 {x+80} 26Z', v) + ''.join(line(f'M{x+40+q*30:.0f} 28Q{x+40+q*20:.0f} 58 {x+40+q*8:.0f} {66-abs(q)*8:.0f}', '#3E0410', 1.6, o=.55) for q in (-1, -.5, 0, .5, 1)) + line(f'M{x+2} 29Q{x+40} 108 {x+78} 29', '#F2D08A', 3.4) + line(f'M{x+4} 33Q{x+40} 113 {x+76} 33', '#C98B2E', 5, dash='1.6 2.6')
+    o += rect(0, 20, 400, 9, m) + rect(0, 0, 400, 4, '#3E0410', o=.5) + ''.join(at(x, 28, circ(0, 0, 6, m) + path('M-4 4H4L6 24Q0 28 -6 24Z', m) + line('M-4 25V32M0 26V34M4 25V32', '#E9C06A', 1.4)) for x in (0, 80, 160, 240, 320, 400))
+    a.add(o); a.save(f'{T}velvet-stage-wedding-001/assets/valance.svg')
+    a = Art(400, 150); a.add(ell(200, 128, 230, 60, a.rad(('#FFD98A', 0, .5), ('#FFD98A', 1, 0))), path('M0 104H400V150H0Z', a.lin('#5A3018', '#2A120A')), rect(0, 102, 400, 4, m := brass(a)), *(line(f'M{200+(x-200)*.8:.0f} 106L{200+(x-200)*1.2:.0f} 150', '#1E0A06', 1.2, o=.6) for x in range(-20, 440, 34)))
+    a.add(*(at(x, 112, at(0, -14, glow(a, 34, '#FFE9A8', .8)) + path('M-11 0Q-12 -15 0 -16Q12 -15 11 0Z', m) + ell(0, -11, 7, 4, '#FFF6D0')) for x in range(26, 400, 58)))
+    r = random.Random(4); RS = (('#F0587A', '#C2183E', '#7A0A24'), ('#FFE3DA', '#F2A9A6', '#C9566E'), ('#E8304A', '#9E0E26', '#5A0614'))
+    st = lambda c, q: line('M0 0Q14 5 44 2', '#3E6A3A', 2.4) + at(26, 3, leaf(-13, 4, '#6DA05A', '#2F6B34'), r=60) + at(0, 0, a.sym(rose(a, 10, c)))
+    a.add(*(at(x, y, st(RS[k % 3], 0), r=q, sx=sx) for k, (x, y, q, sx) in enumerate(((46, 128, -8, 1), (108, 136, 10, 1), (168, 126, -14, 1), (232, 138, 6, -1), (290, 126, 12, -1), (352, 134, -6, -1), (200, 144, 0, 1))))); a.add(petals(26, 400, 112, 146, ('#C2183E', '#F0587A', '#FFD9CC'), 6, .7)); a.save(f'{T}velvet-stage-wedding-001/assets/footlights.svg')
+
 def dividers():   # small motifs between the parts, in each design's own language
     def row(slug, w, h, f): a = Art(w, h); f(a); out(slug, 'divider.svg', a)
     fir = lambda a, x, y, s, r_: at(x, y, a.sym(leaf(-24, 5, '#3F8A62', '#14452F')), r=r_, s=s)
@@ -263,6 +293,6 @@ def dividers():   # small motifs between the parts, in each design's own languag
     row('green-threshold-housewarming-001', 240, 36, lambda a: a.add(line('M6 18H88M152 18H234M6 12V24M234 12V24', ink, 1.3), line('M88 18H152', ink, 1, dash='6 4'), path('M102 28V15L120 5L138 15V28Z', '#fff', stroke=ink, sw=1.6), rect(115, 18, 10, 10, '#D2694A'), path('M98 16L120 4L142 16', 'none', stroke='#D2694A', sw=2.6)))
     row('pehli-chaabi-housewarming-001', 230, 32, lambda a: a.add(line('M6 16H82M150 16H224', '#B8791F', 1.4), *(circ(x, 16, 3, '#1F8482') for x in (82, 150, 44, 188)), at(92, 16, circ(10, 0, 9, 'none', stroke='#B8791F', sw=4) + rect(19, -2, 32, 4, '#B8791F', 1) + path('M40 2V10H45V6H48V10H51V2Z', '#B8791F'))))
 
-ALL = 'enchanted manor soiree gold gala sidea lanterns patrika kantha moon aangan pothi aarti threshold neel chaabi dividers'.split()
+ALL = 'enchanted manor soiree gold gala sidea lanterns patrika kantha moon aangan pothi aarti threshold neel chaabi royal velvet dividers'.split()
 if __name__ == '__main__':
     for n in sys.argv[1:] or ALL: globals()[n]()
