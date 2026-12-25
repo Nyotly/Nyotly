@@ -36,4 +36,4 @@ body[data-theme="sagai-001"] .sc-name{font-style:italic;font-variation-settings:
 @keyframes sgTw{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(calc(.6 + var(--r)))}}
 @media (max-height:700px){body[data-theme="sagai-001"] .env.sc>.sc-prompt{bottom:6px}}
 [data-theme="sagai-001"] .inv{--foot:url(/engine/templates/sagai-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/sagai-001/assets/wide.svg);--foot-wr:0.625}
-[data-theme="sagai-001"] .inv{--rim-t:.25;--rim-b:.1}
+[data-theme="sagai-001"] .inv{--rim-t:.28;--rim-b:.1}

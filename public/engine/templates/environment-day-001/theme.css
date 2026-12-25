@@ -38,3 +38,4 @@ body[data-theme="environment-day-001"] .env.sc{--sc-bg:#7A4A28;--sc-ink:#24381F;
 @keyframes edFly{0%{opacity:0;transform:translate(var(--fx),-90px) rotate(-14deg)}15%{opacity:1}40%{transform:translate(calc(var(--fx)*.55),-20px) rotate(10deg)}70%{transform:translate(calc(var(--fx)*.2),-24px) rotate(-8deg)}100%{opacity:1;transform:none}}
 [data-theme="environment-day-001"] .inv{--foot:url(/engine/templates/environment-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/environment-day-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="environment-day-001"] .inv{--sky:.44}
+@media (max-width:899px){body[data-theme="environment-day-001"] .inv .cover-inner{padding-bottom:14px}}

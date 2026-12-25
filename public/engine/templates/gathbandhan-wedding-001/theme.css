@@ -14,7 +14,6 @@
 [data-theme="gathbandhan-wedding-001"] .sec-countdown .sec-title{color:#FFF6E2;text-shadow:0 1px 10px rgba(70,4,14,.85),0 0 2px rgba(70,4,14,.9)}
 @media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="gathbandhan-wedding-001"] .sec-cover::after{display:none}body[data-theme="gathbandhan-wedding-001"] .inv[data-lcover=poster]:not(.inv-story) .cover-inner{padding-top:60px}}
 [data-theme="gathbandhan-wedding-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-<<<<<<< HEAD
 /* new opening */
 body[data-theme="gathbandhan-wedding-001"] .env.sc{--sc-bg:#4A0713;--sc-ink:#FFE9C9;--sc-name:#F6D28A;--sc-accent:#F6D28A;--sc-hi:#F6D28A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:9%;--sc-size:16cqw}
 body[data-theme="gathbandhan-wedding-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}

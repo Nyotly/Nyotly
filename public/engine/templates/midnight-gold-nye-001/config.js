@@ -50,7 +50,7 @@ export const config = {
     "subtitle": "with Neil & Aisha",
     "heading": "Ring in the new year",
     "message": "Black tie, gold bubbles and the last twelve chimes of the year.",
-    "date": "2026-12-31",
+    "date": "2027-12-31",
     "time": "21:00",
     "city": "Gurugram, Haryana"
   },
@@ -75,7 +75,7 @@ export const config = {
     "items": [
       {
         "name": "Cocktails",
-        "date": "2026-12-31",
+        "date": "2027-12-31",
         "start": "21:00",
         "end": "",
         "venue": "The bar (demo)",
@@ -86,7 +86,7 @@ export const config = {
       },
       {
         "name": "Dinner",
-        "date": "2026-12-31",
+        "date": "2027-12-31",
         "start": "22:00",
         "end": "",
         "venue": "The dining room (demo)",
@@ -97,7 +97,7 @@ export const config = {
       },
       {
         "name": "The countdown",
-        "date": "2026-12-31",
+        "date": "2027-12-31",
         "start": "23:55",
         "end": "01:30",
         "venue": "The rooftop (demo)",
@@ -186,7 +186,7 @@ export const config = {
     "show": true,
     "title": "Will you be there at midnight?",
     "note": "Please let us know by 20 December.",
-    "deadline": "2026-12-20",
+    "deadline": "2027-12-20",
     "allowGuestCount": true,
     "maxGuests": 4
   },

@@ -30,3 +30,4 @@ body[data-theme="lakshmi-puja-001"] .env.sc{--sc-bg:#04191E;--sc-accent:#F9B4CB;
 @keyframes lkRise{0%{opacity:0;transform:none}20%{opacity:.9}100%{opacity:0;transform:translate(calc((var(--q) - .5)*24cqw),-20cqh)}}
 [data-theme="lakshmi-puja-001"] .inv{--foot:url(/engine/templates/lakshmi-puja-001/assets/cover.svg);--foot-r:2.05}
 [data-theme="lakshmi-puja-001"] .inv{--sky:.35}
+@media (max-width:899px){body[data-theme="lakshmi-puja-001"] .inv .cover-inner{padding-bottom:14px}}

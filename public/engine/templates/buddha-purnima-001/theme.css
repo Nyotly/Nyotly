@@ -31,3 +31,4 @@ body[data-theme="buddha-purnima-001"] .env.sc{--sc-bg:#101B31;--sc-ink:#F1F3F0;-
 .sc.s-lamps .l1{transition-delay:.15s}.sc.s-lamps .l0{transition-delay:.3s}.sc.s-lamps .l3{transition-delay:.45s}.sc.s-lamps .l4{transition-delay:.6s}
 [data-theme="buddha-purnima-001"] .inv{--foot:url(/engine/templates/buddha-purnima-001/assets/cover.svg);--foot-r:2.05}
 [data-theme="buddha-purnima-001"] .inv{--sky:.36}
+@media (max-width:899px){body[data-theme="buddha-purnima-001"] .inv .cover-inner{padding-bottom:14px}}

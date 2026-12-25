@@ -36,3 +36,4 @@ body[data-theme="parent-teacher-meeting-001"] .env.sc{--sc-bg:#DCE8FB;--sc-ink:#
 .sc.s-tick .air{transform:translate(14px,-26px) rotate(-6deg);transition:transform 1.6s ease-out}
 [data-theme="parent-teacher-meeting-001"] .inv{--sky:.22}
 [data-theme="parent-teacher-meeting-001"] .inv{--foot:url(/engine/templates/parent-teacher-meeting-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/parent-teacher-meeting-001/assets/wide.svg);--foot-wr:0.625}
+@media (max-width:899px){body[data-theme="parent-teacher-meeting-001"] .inv .cover-inner{padding-bottom:14px}}

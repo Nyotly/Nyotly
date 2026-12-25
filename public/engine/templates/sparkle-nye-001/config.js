@@ -50,7 +50,7 @@ export const config = {
     "subtitle": "a rooftop party with Aryan & Zoya",
     "heading": "New Year’s Eve",
     "message": "Music, fireworks over the sea and a very big countdown.",
-    "date": "2026-12-31",
+    "date": "2027-12-31",
     "time": "21:30",
     "city": "Worli, Mumbai"
   },
@@ -75,7 +75,7 @@ export const config = {
     "items": [
       {
         "name": "Doors open",
-        "date": "2026-12-31",
+        "date": "2027-12-31",
         "start": "21:30",
         "end": "",
         "venue": "The rooftop (demo)",
@@ -86,7 +86,7 @@ export const config = {
       },
       {
         "name": "Countdown",
-        "date": "2026-12-31",
+        "date": "2027-12-31",
         "start": "23:58",
         "end": "",
         "venue": "The rooftop (demo)",
@@ -186,7 +186,7 @@ export const config = {
     "show": true,
     "title": "Are you in?",
     "note": "Please let us know by 30 December.",
-    "deadline": "2026-12-30",
+    "deadline": "2027-12-28",
     "allowGuestCount": true,
     "maxGuests": 4
   },

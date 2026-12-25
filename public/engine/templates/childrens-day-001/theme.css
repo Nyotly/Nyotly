@@ -31,3 +31,4 @@ body[data-theme="childrens-day-001"] .env.sc{--sc-bg:#A9DCF7;--sc-ink:#1B2C55;--
 .sc .sw1,.sc .sw2{transform-origin:50% 0%}.sc.s-go .sw1{animation:cdSw 1.6s ease-in-out infinite alternate}.sc.s-go .sw2{animation:cdSw 1.6s -.8s ease-in-out infinite alternate}@keyframes cdSw{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
 [data-theme="childrens-day-001"] .inv{--foot:url(/engine/templates/childrens-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/childrens-day-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="childrens-day-001"] .inv{--sky:.33}
+@media (max-width:899px){body[data-theme="childrens-day-001"] .inv .cover-inner{padding-bottom:14px}}

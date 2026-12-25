@@ -38,6 +38,7 @@ f=Image.open('${tmp(6)}').convert('RGB'); L=lambda c:sum(k*((v/255/12.92) if v/2
 for t,c,x,y,w,h in json.load(open('${OUT}/_${id}.json')):
   m=[float(v) for v in re.findall(r'[\\d.]+',c)]
   if len(m)<3 or (len(m)>3 and m[3]<.5) or not c.startswith('rgb'): continue
+  if x>f.width-4 or x+w<4 or y>f.height-4 or y+h<4: continue
   k=f.crop((int(max(0,x)),int(y),int(min(f.width,x+w)),int(y+h)))
   if k.width<4 or k.height<4: continue
   px=sorted(k.getdata(),key=L); g=[max(L(q),L(m[:3]))+.05 for q in (px[len(px)//2],)]; o=[min(L(q),L(m[:3]))+.05 for q in (px[len(px)//2],)]

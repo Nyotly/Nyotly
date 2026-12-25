@@ -16,7 +16,6 @@
 /* saved invitations that use the timeline layout */
 [data-theme="make-a-wish-birthday-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="make-a-wish-birthday-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="make-a-wish-birthday-001"] .ev-time small{color:var(--soft)}[data-theme="make-a-wish-birthday-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="make-a-wish-birthday-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="make-a-wish-birthday-001"] .ev-mark .rose{color:var(--accent)}
 [data-theme="make-a-wish-birthday-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-<<<<<<< HEAD
 /* new opening */
 body[data-theme="make-a-wish-birthday-001"] .env.sc{--sc-bg:#1E0828;--sc-ink:#FFF1DC;--sc-name:#FFE08A;--sc-accent:#FFE08A;--sc-hi:#FFE08A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:13%;--sc-size:15cqw}
 body[data-theme="make-a-wish-birthday-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}

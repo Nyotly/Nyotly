@@ -23,3 +23,4 @@ body[data-theme="showroom-launch-001"] .env.sc{--sc-bg:#0C090B;--sc-ink:#FBEFEA;
 .sc .carm{opacity:var(--p)}
 [data-theme="showroom-launch-001"] .inv{--foot:url(/engine/templates/showroom-launch-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/showroom-launch-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="showroom-launch-001"] .inv{--sky:.34}
+@media (max-width:899px){body[data-theme="showroom-launch-001"] .inv .cover-inner{padding-bottom:14px}}

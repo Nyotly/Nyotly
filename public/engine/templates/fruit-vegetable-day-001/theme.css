@@ -36,4 +36,4 @@ body[data-theme="fruit-vegetable-day-001"] .env.sc{--sc-bg:#BFE8C6;--sc-ink:#233
 .sc.s-hop .fv-lf i{animation:fvFall calc(2.8s + var(--r)*1.8s) calc(var(--q)*1.1s) ease-in both}
 @keyframes fvFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*46cqw),105cqh) rotate(calc(var(--r)*600deg))}}
 [data-theme="fruit-vegetable-day-001"] .inv{--foot:url(/engine/templates/fruit-vegetable-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/fruit-vegetable-day-001/assets/wide.svg);--foot-wr:0.625}
-[data-theme="fruit-vegetable-day-001"] .inv{--rim-t:.13;--rim-b:.22}
+[data-theme="fruit-vegetable-day-001"] .inv{--rim-t:.13;--rim-b:.31}

@@ -14,7 +14,6 @@
 [data-theme="bulbule-baby-001"] .rsvp-seal{background:radial-gradient(circle at 34% 26%,#fff 0 8%,transparent 9%),radial-gradient(circle,#FFF 0 40%,#FFD0E2 70%,#A8E0F6);color:#8E2A50;box-shadow:0 18px 30px -16px #4C8AA8}
 @media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="bulbule-baby-001"] .sec-cover::after{display:none}body[data-theme="bulbule-baby-001"] .inv[data-lcover=poster]:not(.inv-story) .cover-inner{padding-top:60px}}
 [data-theme="bulbule-baby-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
-<<<<<<< HEAD
 /* new opening */
 body[data-theme="bulbule-baby-001"] .env.sc{--sc-bg:#BFE9F4;--sc-ink:#1F4E6B;--sc-name:#C92E68;--sc-accent:#C92E68;--sc-hi:#C92E68;--sc-pill:#1F4E6B;--sc-pill-ink:#FFF6E6;--sc-say:11%;--sc-size:14cqw}
 body[data-theme="bulbule-baby-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
