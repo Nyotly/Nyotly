@@ -4,6 +4,8 @@ import { Motion } from '/motion/motion.js';
 // only ever inserted with textContent, never innerHTML.
 import { toneFor } from './fields.js';
 import { eventInstant } from './schema.js';
+import { pageOrder } from './library/details.js';
+import { details } from './details.js';
 
 export function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -43,7 +45,7 @@ export function defaultImageResolver(config) {
   };
 }
 
-function img(res, sizes, cls, alt) {
+export function img(res, sizes, cls, alt) {
   if (!res) return null;
   const el = h('img', { class: ['img-fade', cls].filter(Boolean).join(' '), src: res.src, srcset: res.srcset || null, sizes, alt: alt ?? res.alt ?? '', width: res.w || null, height: res.h || null, loading: 'lazy', decoding: 'async' });
   const done = () => el.classList.add('is-loaded');
@@ -70,7 +72,7 @@ export function nameSpan(name, extra, who) {
 /* The language of a short line in its own script, so it gets the right letters and screen readers say it properly. */
 const SCRIPTS = [['hi', /[\u0900-\u097F]/], ['ur', /[\u0600-\u06FF]/], ['bn', /[\u0980-\u09FF]/], ['pa', /[\u0A00-\u0A7F]/], ['gu', /[\u0A80-\u0AFF]/], ['ta', /[\u0B80-\u0BFF]/], ['te', /[\u0C00-\u0C7F]/], ['kn', /[\u0C80-\u0CFF]/], ['ml', /[\u0D00-\u0D7F]/], ['he', /[\u0590-\u05FF]/]];
 let blessingLang = null;
-const scriptLang = t => blessingLang || SCRIPTS.find(([, re]) => re.test(t))?.[0] || 'en';
+export const scriptLang = t => blessingLang || SCRIPTS.find(([, re]) => re.test(t))?.[0] || 'en';
 
 /* Add to calendar: Google Calendar link + .ics file (Apple Calendar, Outlook, Android). */
 const icsDate = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
@@ -175,12 +177,12 @@ function eventSpotlight(c, items, ctx) {
     })));
 }
 
-const para = (txt, cls) => txt ? h('div', { class: cls }, String(txt).split(/\n+/).map(t => h('p', { text: t }))) : null;
+export const para = (txt, cls) => txt ? h('div', { class: cls }, String(txt).split(/\n+/).map(t => h('p', { text: t }))) : null;
 const tel = p => String(p || '').replace(/[^\d+]/g, '');
-const safeLink = u => { try { return new URL(u).protocol === 'https:' ? u : null; } catch { return null; } };
+export const safeLink = u => { try { return new URL(u).protocol === 'https:' ? u : null; } catch { return null; } };
 const kv = (label, val) => val ? h('div', { class: 'kv' }, h('dt', { text: label }), h('dd', { text: val })) : null;
 
-function secHead(title, eyebrow) {
+export function secHead(title, eyebrow) {
   return h('header', { class: 'sec-head' }, eyebrow ? h('p', { class: 'eyebrow', text: eyebrow }) : null, h('h2', { class: 'sec-title', text: title }), ornament());
 }
 
@@ -580,13 +582,14 @@ export function renderInvitation(opts) {
   blessingLang = config.blessingLang || null;
   for (const k in config.look || {}) root.dataset['l' + k] = config.look[k];   // layout choices of kit designs (kit.css)
   if (opts.isDemo) root.append(h('p', { class: 'demo-badge', text: 'Demo invitation · sample content' }));
-  let anchored = false;
+  let anchored = false, css;
   const sceneOf = key => (config.scenes || []).find(sc => sc.sections?.includes(key));
   const built = new Map();
-  config.sectionOrder.forEach((key, idx) => {
+  pageOrder(config, content).forEach((key, idx) => {
     const c = content[key];
     if (!c || (key !== 'cover' && c.show === false)) return;
-    const el = sections[key] && sections[key](c, ctx);
+    if (details[key]) { if (c.show !== true) return; css ||= document.querySelector('link[href="/engine/details.css"]') || document.head.appendChild(h('link', { rel: 'stylesheet', href: '/engine/details.css' })); }
+    const el = details[key] ? details[key](c, ctx) : sections[key] && sections[key](c, ctx);
     if (!el) return;
     if (key !== 'cover' && !anchored) { el.id = 'after-cover'; anchored = true; }
     const eyebrow = config.eyebrows?.[key];
@@ -609,6 +612,7 @@ export function renderInvitation(opts) {
   // a living cover keeps its first screen for the picture: “add to calendar” moves down to the countdown
   if (config.live) { const cal = root.querySelector('.sec-cover .cal-links'), cd = root.querySelector('.sec-countdown'); if (cal && cd) cd.append(cal); }
   if (config.live) import('./live.js').then(m => m.mountLive(root)).catch(() => {});   // the moving parts of the cover
+  if (config.own) import(`/engine/templates/${config.id}/own.js`).then(m => m.page?.(root, { config, content, cleanups: ctx.cleanups, still: matchMedia('(prefers-reduced-motion: reduce)').matches })).catch(() => {});   // the page this design builds from the parts
   if (config.parts) import('./parts.js').then(m => m.mountParts(root, config.id)).catch(() => {});
   return { el: root, destroy: () => ctx.cleanups.forEach(f => f()) };
 }

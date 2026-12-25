@@ -506,11 +506,12 @@ function openingPreloads(templateId: string): string {
     if (ok(o.scene)) imgs.push(`<link rel="preload" as="fetch" href="${o.scene}" crossorigin="anonymous">`);
     imgs.push('<link rel="preload" as="style" href="/engine/openings/scene.css"><link rel="preload" as="style" href="/engine/kit.css"><link rel="modulepreload" href="/engine/kit.js">');
   }
+  if (c.own) imgs.push('<link rel="preload" as="style" href="/engine/kit.css"><link rel="modulepreload" href="/engine/kit.js">');   // designs that direct their own opening and page
   if (o.type === 'safar') imgs.push('<link rel="preload" as="style" href="/engine/openings/safar.css">');   // the departure board is built in code; only its stylesheet
   if (c.layout === 'book') imgs.push('<link rel="preload" as="style" href="/engine/book.css">');   // book designs: the page structure
   const css = c.theme?.stylesheet ? `<link rel="preload" as="style" href="${c.theme.stylesheet}">` : '';
   // the scripts this one design needs, all at once instead of one after another
-  const js = [`/engine/templates/${c.id}/config.js`, '/engine/templates/setup.js', '/engine/render.js', '/engine/fields.js', '/engine/schema.js', '/engine/library/wedding.js', '/engine/library/celebration.js', '/engine/music/library.js', ((OPENINGS as any)[o.type] || OPENINGS.envelope)[0]]
+  const js = [`/engine/templates/${c.id}/config.js`, '/engine/templates/setup.js', '/engine/render.js', '/engine/fields.js', '/engine/schema.js', '/engine/library/wedding.js', '/engine/library/celebration.js', '/engine/library/details.js', '/engine/details.js', '/engine/music/library.js', ...(c.own ? [`/engine/templates/${c.id}/own.js`, '/engine/openings/shell.js'] : []), ...(c.own ? [] : [((OPENINGS as any)[o.type] || OPENINGS.envelope)[0]])]
     .map(u => `<link rel="modulepreload" href="${u}">`).join('');
   const fonts = typeof c.theme?.fonts === 'string' && /^https:\/\/fonts\.googleapis\.com\/[^"<>\s]+$/.test(c.theme.fonts) ? `<link rel="preload" as="style" href="${c.theme.fonts.replace(/&/g, '&amp;')}">` : '';
   return js + css + fonts + imgs.join('');
@@ -604,10 +605,10 @@ function cleanStart(config: any, a: string, b: string, date: string): Json {
   const out: Json = {};
   for (const sec of config.schema.sections) {
     const demo = (config.demo?.[sec.key] || {}) as Json; const o: Json = {};
-    if (sec.toggleable) o.show = demo.show !== false;
+    if (sec.toggleable) o.show = sec.optional ? demo.show === true : demo.show !== false;
     for (const f of sec.fields) {
       const d = demo[f.key];
-      if (f.type === 'list') o[f.key] = [];
+      if (f.type === 'list' || f.type === 'keys') o[f.key] = [];
       else if (['select', 'toggle', 'number'].includes(f.type)) o[f.key] = d ?? f.default ?? (f.type === 'toggle' ? false : '');
       else if (f.type === 'text' && KEEP_TEXT.has(f.key) && typeof d === 'string' && !/demo/i.test(d)) o[f.key] = d;
       else if (f.default !== undefined) o[f.key] = f.default;

@@ -5,15 +5,14 @@ import { design } from '../../kit.js';
 // and of Muharram, which begins about 6 June 2027).
 export const config = design({
   id: 'nikah-001', name: 'Marble & Rose', occasion: 'wedding', wedding: true, price: 999, for: ['nikah'], titleSuffix: 'Nikah invitation',
-  card: { opens: 'Part the curtain of roses', style: 'Luxury', palette: 'light',
-    summary: 'A Nikah invitation: guests touch a curtain of roses and jasmine, it parts on a Mughal garden, and two pens sign the nikahnama as the names appear.',
-    features: ['Rose curtain and nikahnama opening', 'Original marble inlay and garden artwork', 'Bismillah in Arabic', 'Nikah, dinner and rukhsati timings', 'Both families named', 'Countdown to the nikah', 'Venue with Google Maps', 'Guest RSVP', 'Romantic music'] },
+  card: { opens: 'Sweep the rose petals aside', style: 'Luxury', palette: 'light',
+    summary: 'A Nikah invitation: guests sweep rose petals off a garden pool and find the names in the water. The page is a Mughal garden seen from above, with one channel of water running through it.',
+    features: ['A pool of petals guests sweep with a finger', 'Water that runs the length of the page', 'Marble platforms, each its own shape', 'Bismillah in Arabic', 'Nikah, dinner and rukhsati timings', 'Both families named', 'Countdown to the nikah', 'Venue with Google Maps', 'Guest RSVP', 'Romantic music'] },
   fonts: ['Bellefair', 'Hanken Grotesk:wght@400;600;700', 'Amiri:wght@400;700'],
   palette: { marble: '#FBF8F5', emerald: '#1B5E49', rose: '#C9536E', blush: '#FAE3DD', ink: '#12392F' },
-  look: { foot: 'wide', cover: 'full', cards: 'plain', count: 'line', info: 'list' }, coverWide: 'wide.svg', blessingLang: 'ar',
-  live: true, acts: { leave: [200, 430, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
-  opening: { act: 'tap', kickerHi: 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', kickerLang: 'ar', kicker: 'In the name of Allah', sayKick: 'The nikah of', prompt: 'Touch the rose curtain', label: 'Invitation: a nikah',
-    steps: [[60, 'part'], [1300, 'sign'], [2500, 'bloom']], nameAt: 2700, leaveAt: 6200, bits: { n: 20, cls: 'nkPetal' } },
+  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, coverWide: 'wide.svg', blessingLang: 'ar',
+  live: true,
+  opening: { kickerHi: 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', kickerLang: 'ar', sayKick: 'The nikah of', prompt: 'Sweep the petals aside', label: 'Invitation: a nikah' },
   music: { mood: 'romantic' },
   titles: { countdown: 'Until we say qubool hai', events: 'The evening of the nikah', family: 'Two families', venue: 'The garden', info: 'For our guests', rsvp: 'Shall we keep your place?', closing: 'Remember us in your duas' },
   demo: {
