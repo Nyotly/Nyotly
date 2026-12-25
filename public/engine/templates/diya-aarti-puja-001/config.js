@@ -14,11 +14,11 @@ export const config = {
   singleName: true, slugWord: 'puja', titleSuffix: 'Puja invitation',
 
   catalogue: {
-    opening: 'ghanti', palette: 'sunlit', style: 'Traditional',
+    opening: 'aarti', palette: 'sunlit', style: 'Traditional',
     cover: '/img/designs/diya-aarti',
-    summary: 'Ring the temple bell to enter: a lit diya in a carved sandstone niche — a warm invitation for Satyanarayan Katha, Ganesh or Lakshmi Puja, havan and kirtan.',
+    summary: 'Circle the lamp three times and the temple fills with light, then each part of the page is lit by its own diya. An invitation for Satyanarayan Katha, Ganesh or Lakshmi Puja, havan and kirtan.',
     formats: ['Invitation website'],
-    features: ['Ring-the-bell opening', 'Carved niche & diya artwork', 'Puja programme', 'Countdown to the muhurat', 'Venue with Google Maps', 'Prasad & good to know', 'Guest RSVP', 'Background music'],
+    features: ['Aarti opening you do by hand', 'A lamp pillar that lights as you read', 'Mala countdown', 'Carved niche & diya artwork', 'Puja programme', 'Countdown to the muhurat', 'Venue with Google Maps', 'Prasad & good to know', 'Guest RSVP', 'Background music'],
     price: 499
   },
 
@@ -28,15 +28,11 @@ export const config = {
     palette: { saffron: '#E3761B', vermilion: '#B3261E', marigold: '#F59E0B', brass: '#C8913A', ivory: '#FFF7E8' }
   },
 
-  look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'strip', info: 'list' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/diya-aarti-puja-001/assets/stage.svg' }] },
-  live: true, acts: { leave: [200, 560, 2.6], rsvp: { cam: [200, 560, 400], ar: 1 } },
-  opening: {
-    type: 'scene', act: 'tap', scene: '/engine/templates/diya-aarti-puja-001/assets/scene.svg',
-    kicker: 'An invitation', kickerHi: 'आमंत्रण', sayKick: 'You are invited to',
-    prompt: 'Ring the bell to enter', label: 'Invitation: ring the temple bell',
-    steps: [[900, 'lit'], [1500, 'fin']], nameAt: 1700, leaveAt: 5500
-  },
+  live: true,
+  own: true,   // own.js: the opening and the page
+  opening: { type: 'own', kickerHi: 'आमंत्रण', sayKick: 'You are invited to', prompt: 'Circle the lamp three times', label: 'Invitation: circle the lamp to begin the aarti' },
   envelope: { style: 'full-screen-four-flap', seal: '/seal.webp', prompt: 'Tap the seal to open', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },
   music: { mood: 'devotional', volume: .35, fadeInMs: 2500 },
 

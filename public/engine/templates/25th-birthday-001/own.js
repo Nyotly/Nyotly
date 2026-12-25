@@ -13,7 +13,7 @@ export const opening = args => ownOpening(args, 'mb', s => {
   const name = h('p', { class: 'mb-name', 'aria-hidden': 'true' }), sub = h('p', { class: 'mb-sub', 'aria-hidden': 'true' });
   strip.append(marks); match.append(flame());
   s.stage.append(h('div', { class: 'mb-rays' }), h('p', { class: 'mb-kick', text: args.config.opening.kicker || '' }), row, name, sub, strip, match, cv);
-  if (s.still) return { auto: () => { s.begin(); s.set('is-lit'); s.set('is-open'); words(); s.after(2200, () => s.finish()); } };
+  if (s.still) return { auto: () => { s.begin(); s.set('is-lit'); s.set('is-open'); s.set('is-name'); words(); s.after(2200, () => s.finish()); } };
   const c = cv.getContext('2d'); let W, H, sparks = [], heat = 0, down = false, lit = false, last = null, strokes = 0, travelled = 0;
   const size = () => { const r = s.stage.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); }; size(); addEventListener('resize', size); s.onEnd(() => removeEventListener('resize', size));
   const spark = (x, y, vx, n) => { for (let i = 0; i < n && sparks.length < 160; i++) sparks.push({ x, y, vx: vx * (120 + Math.random() * 260) + (Math.random() - .5) * 160, vy: -60 - Math.random() * 340, l: 1, r: .8 + Math.random() * 2.2 }); };
@@ -24,7 +24,7 @@ export const opening = args => ownOpening(args, 'mb', s => {
     // the match crosses the row and hands its fire on, one head at a time
     const a = row.getBoundingClientRect(), b = s.stage.getBoundingClientRect(), y = a.top - b.top + 6;
     match.animate([{ transform: `translate(${px}px,${py}px) rotate(-24deg)` }, { transform: `translate(${a.left - b.left}px,${y}px) rotate(18deg)`, offset: .42, easing: 'linear' }, { transform: `translate(${a.right - b.left}px,${y}px) rotate(18deg)`, offset: .9 }, { transform: `translate(${W + 260}px,${y - 60}px) rotate(30deg)` }], { duration: 2300, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'forwards' });
-    s.after(960, () => s.set('is-lit')); s.after(1500, () => { words(); s.set('is-name'); }); s.after(5000, () => s.leave(1500)); };
+    s.after(960, () => s.set('is-lit')); s.after(1900, () => { words(); s.set('is-name'); }); s.after(5000, () => s.leave(1500)); };
   const auto = () => { if (lit || down === 2) return; down = 2; s.begin(); const t0 = performance.now(), x0 = px; const f = t => { const k = Math.min(1, (t - t0) / 260); px = x0 + (W * .84 - x0) * k * k; put(px, py = Y()); spark(px, py, .5, 3); k < 1 ? requestAnimationFrame(f) : ignite(); }; requestAnimationFrame(f); };
   s.stage.addEventListener('pointerdown', e => { if (lit || down === 2) return; s.begin(); s.stage.setPointerCapture?.(e.pointerId); down = true; travelled = 0; last = [e.clientX, performance.now()]; match.classList.remove('is-hint'); });
   s.stage.addEventListener('pointermove', e => { if (down !== true || lit) return; const b = s.stage.getBoundingClientRect(), t = performance.now(), dx = e.clientX - last[0], dt = Math.max(4, t - last[1]), v = Math.abs(dx) / dt; travelled += Math.abs(dx); last = [e.clientX, t];
