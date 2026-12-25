@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Fraunces:opsz,wght@9..144,500;9..144,600', 'Outfit:wght@400;500;600;700'],
   palette: { teal: '#146169', apricot: '#F6A873', orange: '#E9824A', cream: '#FFF4E6', mist: '#B4D9D5' },
   look: { foot: 'wide', cover: 'frame', cards: 'tag', count: 'round', info: 'grid' }, coverWide: 'wide.svg',
-  parts: { invite: 'seal', events: 'top', venue: 'left', info: 'right' },
   live: 'wide', acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 370, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'The stage is yours', sayKick: 'You are invited to', prompt: 'Lift out the three shapes', label: 'Invitation',
     eachWait: 900, steps: [[50, 'lit']], nameAt: 700, leaveAt: 4300 },

@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Shrikhand', 'Figtree:wght@400;600;700'],
   palette: { mint: '#BFE5D3', red: '#B9281C', cream: '#FFF5E3', green: '#1B5347', honey: '#F2B84B' },
   look: { foot: 'scene', cover: 'card', cards: 'ticket', count: 'strip', info: 'grid' },
-  parts: { invite: 'stand', events: 'right', venue: 'top', info: 'top' },
   live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'Teddy goes first', sayKick: 'A little trim for', prompt: 'Tap to snip the curl', label: 'Invitation: a first haircut party',
     steps: [[60, 'near'], [650, 'snip'], [950, 'float'], [2350, 'shut'], [2700, 'party']], nameAt: 1900, leaveAt: 5600, bits: { n: 24, cls: 'fh-bits' } },

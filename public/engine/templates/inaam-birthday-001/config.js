@@ -34,7 +34,6 @@ export const config = {
 
   look: { foot: 'scene', cover: 'card', cards: 'ticket', count: 'tiles', info: 'grid', side: 'right' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/inaam-birthday-001/assets/stage.svg' }] },
-  parts: { invite: 'top', events: 'left', info: 'right' },
   live: true,
   opening: {
     type: 'inaam',

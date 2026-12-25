@@ -12,7 +12,6 @@ export const config = design({
   fonts: ['Syne:wght@600;700;800', 'Work Sans:wght@400;600;700'],
   palette: { black: '#121212', white: '#F6F6F4', orange: '#FF7A2E', graphite: '#262524' },
   look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'big', info: 'list', head: 'left' },
-  parts: { invite: 'top', events: 'left', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 500, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 210, dir: 1 }, kicker: 'Something useful is behind', sayKick: 'You are invited to see', prompt: 'Slide the partitions right', label: 'Invitation to an exhibition',
     steps: [[150, 'lamps']], nameAt: 1100 },

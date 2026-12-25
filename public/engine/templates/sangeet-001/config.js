@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Rozha One', 'Hind:wght@400;600;700'],
   palette: { plum: '#4B0B3A', magenta: '#D81E72', peacock: '#0A5A62', bulb: '#FFD166', saffron: '#FF7A3A' },
   look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'tiles', info: 'list' },
-  parts: { invite: 'top' },
   live: true, acts: { leave: [200, 460, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'The dholak is waiting', sayKick: 'Come sing and dance for', prompt: 'Play the dholak and ghungroo', label: 'Invitation: a sangeet evening',
     steps: [[150, 'halo'], [350, 'dup']], nameAt: 1700, leaveAt: 5000, bits: { n: 26, cls: 'sgSeq' } },

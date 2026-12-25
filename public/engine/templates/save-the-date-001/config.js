@@ -12,7 +12,6 @@ export const config = design({
   fonts: ['Josefin Sans:wght@400;600;700', 'Karla:wght@400;500;700'],
   palette: { cream: '#FBEFD6', brick: '#BF4A2D', teal: '#1F6A6B', pine: '#0F4347', apricot: '#F0B67A' },
   look: { foot: 'scene', cover: 'card', cards: 'ticket', count: 'strip', info: 'notes' },
-  parts: { invite: 'stand', events: 'right', venue: 'top', info: 'left' },
   live: true, acts: { leave: [200, 260, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'One date to keep free', sayKick: 'Save the date for', prompt: 'Tap the stamp', label: 'Save the date',
     steps: [[260, 'press'], [620, 'ink']], nameAt: 1250, leaveAt: 4900, bits: { n: 16, cls: 'sdSnow' } },

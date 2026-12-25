@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Marcellus', 'Alegreya Sans:wght@400;500;700;800', 'Tiro Devanagari Hindi'],
   palette: { night: '#0A1F27', teal: '#1D5663', silver: '#D3E4E8', ash: '#E9EEEC', copper: '#E59A62' },
   look: { foot: 'scene', cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'center' },
-  parts: { invite: 'top', events: 'right', info: 'top' },
   live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 2200, kickerHi: 'ॐ नमः शिवाय', kicker: 'The great night of Shiva', sayKick: 'Mahashivratri at', prompt: 'Hold to pour the abhishek', label: 'Invitation: Mahashivratri',
     steps: [[300, 'tilak'], [900, 'bilva'], [1500, 'lit']], nameAt: 2100, leaveAt: 5800 },

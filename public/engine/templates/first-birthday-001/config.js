@@ -10,7 +10,6 @@ export const config = design({
   fonts: ['Grandstander:wght@600;700;800', 'Nunito:wght@400;600;700;800'],
   palette: { sky: '#58B4DE', honey: '#F9B934', brick: '#E4683F', leaf: '#5FAE67', ink: '#1E3A4C' },
   look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'round', info: 'chips' },
-  parts: { invite: 'stand', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 360, 2.4], rsvp: { cam: [200, 420, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: 1 }, kicker: 'One whole year', sayKick: 'Look who turns one', prompt: 'Pull the ring down', label: 'Invitation: a first birthday party',
     steps: [[80, 'up'], [650, 'roll']], nameAt: 1300, leaveAt: 4700, bits: { n: 26, cls: 'fb-conf' } },

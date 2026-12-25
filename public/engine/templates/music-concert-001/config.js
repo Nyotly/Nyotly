@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Saira Extra Condensed:wght@700;800;900', 'Saira Semi Condensed:wght@400;500;600;700'],
   palette: { black: '#09060F', violet: '#7A3CFF', red: '#FF2B3D', haze: '#2A1160', white: '#F6F2FF' },
   look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'big', info: 'list', head: 'left' },
-  parts: { invite: 'top', info: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 215, dir: 1 }, kicker: 'Six strings. Your move.', sayKick: 'Live in concert', prompt: 'Strum to the right', label: 'Invitation: concert',
     steps: [[80, 'ring'], [420, 'arena']], nameAt: 1300, leaveAt: 4700 },

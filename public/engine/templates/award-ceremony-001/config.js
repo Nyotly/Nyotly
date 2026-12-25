@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Marcellus', 'Figtree:wght@400;500;600;700'],
   palette: { silver: '#EFEDF6', violet: '#5B2A9D', velvet: '#35105F', steel: '#8C86A3', white: '#FFFFFF' },
   look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'line', info: 'list' },
-  parts: { invite: 'top', events: 'top' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 480, 390], ar: 1 } },
   opening: { act: 'tap', kicker: 'Something is waiting to be unveiled', sayKick: 'You are invited to', prompt: 'Tap to lift the velvet', label: 'Invitation: award ceremony',
     steps: [[60, 'lift'], [750, 'lines'], [1750, 'form'], [2000, 'shine']], nameAt: 2300, leaveAt: 5600 },

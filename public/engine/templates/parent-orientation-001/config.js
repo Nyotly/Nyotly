@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Zilla Slab:wght@500;600;700', 'Work Sans:wght@400;500;600;700'],
   palette: { lagoon: '#C5EBE4', teal: '#12686A', kraft: '#D9AE76', route: '#E2553D', ink: '#123F45' },
   look: { foot: 'scene', cover: 'card', cards: 'path', count: 'strip', info: 'list' },
-  parts: { invite: 'top', events: 'top', venue: 'right', info: 'left' },
   live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 500, 390], ar: 1 } },
   opening: { act: 'tap', kicker: 'A new school year', sayKick: 'Parents, start here with', prompt: 'Open the folder', label: 'Invitation: parent orientation',
     steps: [[20, 'open'], [900, 'route']], nameAt: 3000, leaveAt: 6600 },

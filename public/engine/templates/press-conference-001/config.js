@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Anton', 'Newsreader:wght@400;600;700'],
   palette: { paper: '#F7F4EC', ink: '#141313', red: '#C20F1B', grey: '#C9C2B5', white: '#FFFFFF' },
   look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'line', info: 'grid', head: 'left' },
-  parts: { invite: 'top', info: 'right' },
   live: true, acts: { leave: [200, 460, 2.2], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'Cameras ready', sayKick: 'Media are invited to', prompt: 'Tap to fire the flashes', label: 'Invitation: press conference',
     steps: [[0, 'flash'], [120, 'light']], nameAt: 1500, leaveAt: 4700 },

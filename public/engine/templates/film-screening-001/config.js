@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Limelight', 'Josefin Sans:wght@400;500;600;700'],
   palette: { teal: '#0A3C44', coral: '#E8604C', screen: '#FFF3E2', bulb: '#F5B84B', ink: '#1D2430' },
   look: { foot: 'wide', cover: 'frame', cards: 'ticket', count: 'round', info: 'chips' }, coverWide: 'wide.svg',
-  parts: { invite: 'seal', events: 'top', venue: 'left' },
   live: true, acts: { leave: [200, 520, 2.6], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 190, dir: 1 }, kicker: 'House full, except your seat', sayKick: 'Coming to the big screen', prompt: 'Pull right to tear the ticket', label: 'Invitation to a film screening',
     steps: [[150, 'torn'], [500, 'open'], [900, 'lit']], nameAt: 1900, leaveAt: 5500, bits: { n: 12, cls: 'fmbits' } },

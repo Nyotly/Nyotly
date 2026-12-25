@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Bricolage Grotesque:wght@500;700;800', 'Hanken Grotesk:wght@400;600;700'],
   palette: { sky: '#BDEBF5', sunshine: '#FFCB3D', green: '#0F6B42', pink: '#F0589B', ink: '#12402D' },
   look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'tiles', info: 'grid', head: 'left' },
-  parts: { invite: 'stand', events: 'top', venue: 'right', info: 'left' },
   live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 190, dir: 1 }, kicker: 'Admission open house', sayKick: 'Come in and look around', prompt: 'Slide the gate open', label: 'Invitation: school admission open house',
     steps: [[150, 'door'], [350, 'rooms'], [1200, 'play']], nameAt: 1700, leaveAt: 5200 },

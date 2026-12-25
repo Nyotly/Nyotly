@@ -37,3 +37,5 @@ body[data-theme="hartalika-teej-001"] .env.sc{--sc-bg:#08271E;--sc-ink:#F8F5E6;-
 /* round 2: the living cover (scripts/art/round2) */
 [data-theme="hartalika-teej-001"] .inv{--sky:.5}
 @media (max-width:899px){body[data-theme="hartalika-teej-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="hartalika-teej-001"] .inv,body[data-theme="hartalika-teej-001"] .inv .sec-cover{--sky:0.55!important}}

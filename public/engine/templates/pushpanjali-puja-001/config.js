@@ -27,7 +27,6 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/pushpanjali-puja-001/assets/stage.svg' }] },
-  parts: { invite: 'stand', events: 'right' },
   live: true, acts: { leave: [200, 540, 2.6], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/pushpanjali-puja-001/assets/scene.svg',

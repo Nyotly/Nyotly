@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Spicy Rice', 'Quicksand:wght@500;600;700'],
   palette: { midnight: '#1D0F36', violet: '#7450A8', pumpkin: '#FF9A3D', moon: '#FFE6B8', leaf: '#8FA84A' },
   look: { foot: 'wide', cover: 'full', cards: 'tag', count: 'big', info: 'notes' }, coverWide: 'wide.svg',
-  parts: { invite: 'stand', events: 'right', venue: 'left', info: 'top' },
   live: 'wide', acts: { leave: [200, 630, 2.6], rsvp: { cam: [200, 590, 300], ar: 1.15 } },
   opening: { act: 'tap', kicker: 'The lights are off. For now.', sayKick: 'Come if you dare to', prompt: 'Tap to carve the pumpkin', label: 'Invitation: Halloween party',
     steps: [[60, 'cut'], [1000, 'glow'], [1500, 'wake']], nameAt: 1900, leaveAt: 5200, bits: { n: 24, cls: 'hw-sparks' } },

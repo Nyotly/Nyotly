@@ -8,7 +8,6 @@ export const config = design({
   card: { opens: 'Cut the cobalt satin ribbon', summary: 'Push the scissors through a satin ribbon and an office tower lights up floor by floor. Below: the ribbon cutting, the tour, visitor pass details, map and RSVP.', style: 'Modern', palette: 'dark' },
   fonts: ['Sora:wght@400;600;700', 'IBM Plex Sans:wght@400;600;700'], palette: ['#1B2438', '#2356E6', '#F4F6FA', '#FFD58A'],
   look: { foot: 'scene', cover: 'split', cards: 'list', count: 'strip', info: 'grid', head: 'left' },
-  parts: { invite: 'seal', events: 'top', venue: 'left', info: 'right' },
   live: true, acts: { leave: [200, 600, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 130, dir: -1 }, kicker: 'A new address for our work', sayKick: 'Inauguration of the new office of', prompt: 'Push the scissors up to cut', label: 'Invitation: Office Inauguration',
     steps: [[60, 'cut'], [500, 'lit']], nameAt: 1700, leaveAt: 5000 },

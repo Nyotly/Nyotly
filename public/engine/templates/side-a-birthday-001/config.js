@@ -35,7 +35,6 @@ export const config = {
 
   look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'tiles', info: 'notes', head: 'left' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/side-a-birthday-001/assets/stage.svg' }] },
-  parts: { invite: 'seal', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 560, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/side-a-birthday-001/assets/scene.svg',

@@ -10,7 +10,6 @@ export const config = design({
   fonts: ['Tilt Neon', 'Sora:wght@400;600;700'],
   palette: { midnight: '#0D0B2B', hot: '#FF2E88', cyan: '#22E3FF', yellow: '#FFE14A', plum: '#7A2478' },
   look: { foot: 'wide', cover: 'full', cards: 'list', count: 'line', info: 'list' }, coverWide: 'wide.svg',
-  parts: { invite: 'top', events: 'right', venue: 'left' },
   live: 'wide', acts: { leave: [200, 460, 2.2], rsvp: { cam: [200, 450, 390], ar: 1 } },
   opening: { act: 'each', eachWait: 650, kicker: 'The power is off', sayKick: 'Lights on for', prompt: 'Touch each neon tube', label: 'Invitation: an 18th birthday party',
     steps: [[100, 'chase'], [450, 'roof']], nameAt: 1200, leaveAt: 4600, bits: { n: 16, cls: 'nk-sparks' } },

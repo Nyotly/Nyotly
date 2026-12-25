@@ -10,7 +10,6 @@ export const config = design({
   fonts: ['Gilda Display', 'Karla:wght@400;600;700'],
   palette: { mist: '#F0F4F7', blue: '#7F9BB1', slate: '#2F4A5F', copper: '#C27A4C', cotton: '#FBF7F1' },
   look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'line', info: 'chips', side: 'right' },
-  parts: { invite: 'seal', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'A small thank you', sayKick: 'You are invited to', prompt: 'Tap to undo the ribbon', label: 'Invitation: client appreciation evening',
     steps: [[0, 'untie'], [700, 'lift'], [1150, 'bloom']], nameAt: 1700, leaveAt: 5000 },

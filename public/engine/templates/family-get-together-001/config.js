@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Sansita:wght@700;800', 'Mulish:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { blue: '#1E4C96', yellow: '#F6C343', brick: '#D9532C', cream: '#FFF8E3', wood: '#B87536' },
   look: { foot: 'scene', cover: 'split', cards: 'list', count: 'round', info: 'chips' },
-  parts: { invite: 'seal', events: 'top', venue: 'left', info: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 300, dir: 1 }, kickerHi: 'आइए, साथ बैठें', kicker: 'There is a chair for you', sayKick: 'Come over for', prompt: 'Pull the runner down', label: 'Invitation: a family get-together',
     steps: [[60, 'laid'], [250, 'serve'], [800, 'sit'], [1050, 'dice']], nameAt: 1400 },

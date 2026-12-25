@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Young Serif', 'Karla:wght@400;600;700'],
   palette: { indigo: '#2B3578', clay: '#D98258', terracotta: '#9A4526', mist: '#EEF0F9', sand: '#F6E3D6' },
   look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'round', info: 'chips' },
-  parts: { invite: 'stand', events: 'top', venue: 'top', info: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 1900, kicker: 'A new studio is taking shape', sayKick: 'Come to the opening of', prompt: 'Press and hold to shape the clay', label: 'Invitation to a studio opening',
     steps: [[250, 'glaze'], [900, 'stems']], nameAt: 1700 },

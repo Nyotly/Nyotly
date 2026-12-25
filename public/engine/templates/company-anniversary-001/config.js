@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['DM Serif Display', 'Figtree:wght@400;600;700'],
   palette: { sage: '#E9EEE6', forest: '#1F4D3A', deep: '#0F2C21', bronze: '#A8692B', linen: '#F1EBDD' },
   look: { foot: 'scene', cover: 'card', cards: 'path', count: 'round', info: 'chips' },
-  parts: { invite: 'top', info: 'right' },
   live: true, acts: { leave: [200, 370, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 250, dir: -1 }, kicker: 'Our story so far', sayKick: 'Celebrate with', prompt: 'Pull the timeline left', label: 'Invitation: company anniversary',
     steps: [[60, 'grown'], [500, 'leaf']], nameAt: 1300, bits: { n: 12, cls: 'lvs' } },

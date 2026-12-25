@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Fraunces:opsz,wght@9..144,500;9..144,600', 'DM Sans:wght@400;500;600;700'],
   palette: { sky: '#EAF4FE', navy: '#16264F', royal: '#2E5FB8', tangerine: '#FF6A3D', white: '#FFFFFF' },
   look: { foot: 'wide', cover: 'full', cards: 'path', count: 'line', info: 'list' }, coverWide: 'wide.svg',
-  parts: { invite: 'top', events: 'top', venue: 'left', info: 'right' },
   live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 230, dir: 1 }, kicker: 'Four years, one scroll', sayKick: 'You are invited to', prompt: 'Pull down to unroll', label: 'Invitation: Graduation Day',
     steps: [[120, 'throw'], [900, 'seal']], nameAt: 700, leaveAt: 4300 },

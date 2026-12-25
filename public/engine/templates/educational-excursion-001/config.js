@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Bitter:wght@600;700;800', 'Work Sans:wght@400;500;600;700'],
   palette: { khaki: '#CDBB78', red: '#C8332B', blue: '#1F4E9E', green: '#1E7A55', ink: '#15305F' },
   look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'strip', info: 'list', head: 'left' },
-  parts: { invite: 'stand', events: 'right', venue: 'top', info: 'top' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 540, 380], ar: 1 } },
   opening: { act: 'tap', kicker: 'Class trip passport', sayKick: 'Ready to go on', prompt: 'Tap to stamp the map', label: 'Invitation: educational excursion',
     steps: [[430, 'a'], [1060, 'b'], [1690, 'c'], [2250, 'drive']], nameAt: 2150, leaveAt: 6000 },

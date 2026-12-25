@@ -10,7 +10,6 @@ export const config = design({
   fonts: ['Grandstander:wght@600;700;800', 'Nunito:wght@400;600;700;800'],
   palette: { teal: '#1D7F80', deep: '#0E5558', tan: '#D99A5B', cream: '#FFF1DC', coral: '#F0623F' },
   look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'tiles', info: 'chips' },
-  parts: { invite: 'stand', events: 'left', venue: 'right', info: 'top' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'Somebody wants to play', sayKick: 'It is a birthday for', prompt: 'Tap to throw the ball', label: 'Invitation: a pet’s birthday party',
     steps: [[60, 'throw'], [1500, 'cake'], [1750, 'yay']], nameAt: 1900, leaveAt: 5000, bits: { n: 20, cls: 'pbBits' } },

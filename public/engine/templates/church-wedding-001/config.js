@@ -12,7 +12,6 @@ export const config = design({
   fonts: ['Goudy Bookletter 1911', 'Source Sans 3:wght@400;600;700'],
   palette: { limestone: '#F6F3EF', ruby: '#8E1733', cobalt: '#2A55B0', amber: '#EFA92B', ink: '#2B2238' },
   look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'big', info: 'list' }, coverWide: 'wide.svg', blessingLang: 'en',
-  parts: { invite: 'seal', venue: 'top' },
   live: true, acts: { leave: [200, 600, 3], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 260, dir: 1 }, kicker: 'The church doors are open', sayKick: 'The wedding of', prompt: 'Pull down to walk in', label: 'Invitation: a church wedding',
     steps: [[60, 'light'], [900, 'beams']], nameAt: 1300, leaveAt: 5300, bits: { n: 16, cls: 'chMote' } },

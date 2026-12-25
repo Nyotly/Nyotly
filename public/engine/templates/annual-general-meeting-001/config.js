@@ -12,7 +12,6 @@ export const config = design({
   fonts: ['Source Serif 4:opsz,wght@8..60,400;8..60,600', 'IBM Plex Sans:wght@400;600;700'],
   palette: { paper: '#FDFDFB', green: '#14503B', deep: '#0B3325', mist: '#EDF4EF', brass: '#B7923F' },
   look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'line', info: 'list', head: 'left' }, coverWide: 'wide.svg',
-  parts: { invite: 'seal' },
   live: 'wide', acts: { leave: [200, 546, 2.4], rsvp: { cam: [200, 545, 320], ar: 1.05 } },
   opening: { act: 'hold', holdMs: 1500, kicker: 'For the attention of members', sayKick: 'You are invited to the meeting of', prompt: 'Press and hold the seal', label: 'Invitation: Annual General Meeting',
     steps: [[250, 'lift']], nameAt: 1100, leaveAt: 4600 },

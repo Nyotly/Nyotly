@@ -11,7 +11,6 @@ export const config = design({
   fonts: ['Bungee', 'Sora:wght@400;500;600;700'],
   palette: { lime: '#C8F53A', violet: '#6D38EE', pink: '#FF4C9F', cyan: '#2FD8EC', orange: '#FF7F1F', ink: '#23094F' },
   look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'strip', info: 'grid' },
-  parts: { invite: 'top', events: 'right', venue: 'left', info: 'top' },
   live: true, acts: { leave: [200, 500, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 170, dir: 1 }, kicker: 'New here? Good.', sayKick: 'You are on the list for', prompt: 'Pull the locker open', label: 'Invitation: Freshers’ Party',
     steps: [[60, 'spill'], [500, 'boom']], nameAt: 1300, leaveAt: 4800 },

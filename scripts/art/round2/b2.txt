@@ -104,7 +104,9 @@
 # bachelorette-party | leave 200,300,2.4 | rsvp 200,330,400,1 | sky .28
 @ c
 0
-1 ~drift d=9 a=8
+1 |clip 0,0,46,732 ~drift d=9 a=6
+1 |clip 356,0,44,732 ~drift d=9 a=6
+1 |clip 46,440,310,292 ~drift d=9 a=8
 2
 @ s -2 289
 13 ~spin d=50
@@ -266,8 +268,11 @@
 # environment-day | leave 200,360,2.4 | rsvp 200,470,400,1 | sky .46
 @ c
 0
-133 ~drift d=16 a=9
-134 ~drift d=19 a=9
+@ c -36 -16
+133 ~drift d=16 a=7
+@ c 34 -36
+134 ~drift d=19 a=7
+@ c
 1-124
 126 ~rock d=6 a=1.4
 127 ~rock d=6.8 a=1.4

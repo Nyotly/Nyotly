@@ -12,7 +12,6 @@ export const config = design({
   fonts: ['Young Serif', 'Figtree:wght@400;500;600;700'],
   palette: { slate: '#43525F', sea: '#1F7F78', mist: '#CDEBDD', sand: '#F6E6C6', coral: '#E8705A' },
   look: { foot: 'wide', cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'left', side: 'right' }, coverWide: 'wide.svg',
-  parts: { invite: 'stand', events: 'top', venue: 'right', info: 'left' },
   live: true, acts: { leave: [200, 400, 2.4], rsvp: { cam: [200, 460, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: 1 }, kicker: 'It is six o’clock', sayKick: 'No more meetings for', prompt: 'Pull the tie loose', label: 'Invitation: retirement party',
     steps: [[250, 'free'], [1000, 'sea']], nameAt: 2100, leaveAt: 5500 },
