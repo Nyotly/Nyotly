@@ -18,9 +18,10 @@
 /* laptops: the words stand in the open sky, above the scene */
 @media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="mandap-wedding-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="mandap-wedding-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}
 [data-theme="mandap-wedding-001"] .invite-names .amp{color:#B0741A}
+[data-theme="mandap-wedding-001"] .inv{--foot:url(/engine/templates/mandap-wedding-001/assets/cover.svg);--foot-wide:url(/engine/templates/mandap-wedding-001/assets/wide.svg)}
 /* new opening */
 body[data-theme="mandap-wedding-001"] .env.sc{--sc-bg:#0B0E2E;--sc-ink:#FFF1D6;--sc-name:#F6D36B;--sc-accent:#F6D36B;--sc-hi:#F6D36B;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:13%;--sc-size:15cqw}
-body[data-theme="mandap-wedding-001"] .sc-hi{font-family:var(--display);font-size:1.5rem;line-height:1.25}
+body[data-theme="mandap-wedding-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
 .sc .str{transform:scaleY(0);transform-origin:50% 0}.sc.s-go .str{transform:none;transition:transform 0.9s calc(0.1s + var(--n,0)*90ms) cubic-bezier(.3,1.2,.4,1)}
 .sc .swg{transform:scaleY(0);transform-origin:50% 0}.sc.s-go .swg{transform:none;transition:transform 0.9s calc(0.5s + var(--n,0)*220ms) cubic-bezier(.3,1.2,.4,1)}
 .sc .drp{transform:scaleY(0);transform-origin:50% 0}.sc.s-go .drp{transform:none;transition:transform 1s calc(0s + var(--n,0)*200ms) cubic-bezier(.2,.7,.3,1)}

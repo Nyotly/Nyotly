@@ -33,7 +33,7 @@ export const config = {
     palette: { cream: '#FBF4EA', kraft: '#C8955A', terracotta: '#B8402E', sage: '#4E9B60', mustard: '#F0BE55', ink: '#3A2A20' }
   },
 
-  look: { cover: 'card', cards: 'tag', count: 'strip', info: 'notes', head: 'left' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'strip', info: 'notes', head: 'left' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/saamaan-housewarming-001/assets/cover.svg' }] },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/saamaan-housewarming-001/assets/scene.svg',
