@@ -96,9 +96,10 @@ async function main() {
   document.body.dataset.theme = config.id;
   // only this design's opening is downloaded; it travels alongside the styles
   const type = Object.hasOwn(OPENINGS, config.opening?.type || '') ? config.opening.type : 'envelope';
-  const openingMod = import(OPENINGS[type][0]), heirloom = type === 'heirloom' ? await openingMod : null;
+  const own = config.own ? import(`/engine/templates/${config.id}/own.js`).catch(() => null) : null;   // a design that directs its own opening and page
+  const openingMod = own ? own.then(m => m || import(OPENINGS.envelope[0])) : import(OPENINGS[type][0]), heirloom = type === 'heirloom' ? await openingMod : null;
   openingMod.catch(() => {});
-  await Promise.all([loadCss(config.theme.stylesheet), loadCss(config.theme.fonts)]);
+  await Promise.all([loadCss(config.theme.stylesheet), loadCss(config.theme.fonts), own]);
 
   const c = content.cover;
   document.title = `${namesText(c)} · ${config.titleSuffix || 'Wedding invitation'}`;
@@ -146,7 +147,7 @@ async function main() {
     }
   }).catch(() => {});
   // if the opening cannot load, the guest still gets the invitation
-  const opening = skipEnvelope ? null : await openingMod.then(m => m[OPENINGS[type][1]], () => null);
+  const opening = skipEnvelope ? null : await openingMod.then(m => own && m.opening || m[OPENINGS[type][1]], () => null);
   if (opening) await opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '', content, motion: () => motionMod });
   openingDone = true;
   if (namesHeld) motionMod.namesArrival(view.el);
