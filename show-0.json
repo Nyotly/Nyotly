@@ -1,0 +1,18 @@
+{
+ "eid-al-fitr-001": [
+  "opening 6.9 s",
+  "scrolling on a slow phone: frame 33 ms, slowest tenth 50 ms"
+ ],
+ "khilona-baby-001": [
+  "opening 5.2 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ],
+ "pool-party-001": [
+  "opening 7.8 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ],
+ "diwali-001": [
+  "opening 7.7 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 33 ms"
+ ]
+}
