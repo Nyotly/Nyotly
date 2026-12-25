@@ -44,3 +44,6 @@ body[data-theme="ring-ceremony-001"] .sc-prompt i{background:#6A4E2A}
 [data-theme="ring-ceremony-001"] .inv{--foot:url(/engine/templates/ring-ceremony-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/ring-ceremony-001/assets/wide.svg);--foot-wr:0.625}
 @media (max-width:480px){body[data-theme="ring-ceremony-001"] .inv .sec-cover{align-items:flex-start}body[data-theme="ring-ceremony-001"] .inv .cover-inner{padding-top:max(44svh,96vw)}}
 @media (max-width:899px){[data-theme="ring-ceremony-001"] .inv[data-lfoot] .sec-closing::after{background-position:50% -8vw;--foot-fade:12%}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="ring-ceremony-001"] .inv{--sky:.05}@media (max-width:899px){body[data-theme="ring-ceremony-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

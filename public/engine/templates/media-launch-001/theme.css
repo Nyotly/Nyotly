@@ -32,3 +32,6 @@ body[data-theme="media-launch-001"] .sc-prompt i{background:#0A1114}
 [data-theme="media-launch-001"] .inv{--sky:.42;--cover-at:12svh}
 [data-theme="media-launch-001"] .inv{--foot:url(/engine/templates/media-launch-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/media-launch-001/assets/wide.svg);--foot-wr:0.625}
 @media (max-width:899px){body[data-theme="media-launch-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="media-launch-001"] .inv{--sky:.4}@media (max-width:899px){body[data-theme="media-launch-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

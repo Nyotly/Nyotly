@@ -10,6 +10,7 @@ export const config = design({
   fonts: ['Red Hat Display:wght@600;800', 'Red Hat Text:wght@400;500;600;700'],
   palette: { snow: '#FFFFFF', coral: '#F2553F', dawn: '#FFD6C4', frost: '#BFE3EA', ink: '#1F3A57' }, coverWide: 'wide.svg',
   look: { foot: 'wide', cover: 'full', cards: 'list', count: 'tiles', info: 'chips' },
+  live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 180, dir: 1 }, kicker: 'One page left', sayKick: 'Start the year with', prompt: 'Tear off the last page', label: 'Invitation: New Year’s Day',
     steps: [[50, 'torn'], [450, 'dawn'], [1100, 'fly']], nameAt: 1700 },
   music: { mood: 'cheerful' },

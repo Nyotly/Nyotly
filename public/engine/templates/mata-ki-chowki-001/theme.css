@@ -48,3 +48,6 @@ body[data-theme="mata-ki-chowki-001"] .env.sc{--sc-bg:#4A0618;--sc-ink:#FFF5E6;-
 [data-theme="mata-ki-chowki-001"] .inv{--foot:url(/engine/templates/mata-ki-chowki-001/assets/cover.svg);--foot-r:2.05}
 [data-theme="mata-ki-chowki-001"] .inv{--rim-t:.18;--rim-b:.18}
 @media (max-width:480px){body[data-theme="mata-ki-chowki-001"] .inv .cover-inner{padding-left:15vw;padding-right:15vw}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="mata-ki-chowki-001"] .inv{--rim-t:.16;--rim-b:.3}
+/* end round 2 */

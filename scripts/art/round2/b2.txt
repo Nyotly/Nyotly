@@ -21,7 +21,7 @@
 1400 ~blink d=8
 1401,1403 ~drum d=.6 a=3
 1402,1404 ~drum d=.6 a=3
-# 21st-birthday | leave 200,430,2.6 | rsvp 200,400,360,1 | rim .17/.27
+# 21st-birthday | leave 200,430,2.6 | rsvp 200,400,360,1 | rim .19/.27
 @ c
 0,1,2
 3 ~glow d=5 a=.5
@@ -59,7 +59,7 @@
 478 
 480
 479 ~breathe d=6 a=.02
-# akhand-ramayan-path | leave 200,570,2.4 | rsvp 200,500,380,1 | rim .13/.31
+# akhand-ramayan-path | leave 200,570,2.4 | rsvp 200,500,380,1 | rim .165/.31
 @ c
 0-65
 66 ~spin d=60
@@ -71,7 +71,7 @@
 73
 76 ~flame d=3.4
 77 ~flame d=2.9
-# annaprashan | leave 200,600,2.6 | rsvp 200,560,400,1 | rim .18/.42
+# annaprashan | leave 200,600,2.6 | rsvp 200,560,400,1 | rim .24/.43
 @ c
 0-73
 74,75 ~sway d=5 a=2
@@ -132,7 +132,7 @@
 17 ~spin d=40
 18 ~turn d=6.6 a=5
 19 ~hop d=5 a=10
-# buddha-purnima | leave 230,320,2.4 | rsvp 200,430,400,1 | sky .47
+# buddha-purnima | leave 230,320,2.4 | rsvp 200,430,400,1 | sky .53
 @ c
 0
 1 ~twinkle d=6
@@ -172,7 +172,7 @@
 67,68 ~swim d=7 a=5
 69 ~swim d=6.6 a=6
 70 ~swim d=7.6 a=6
-# chhath-puja | leave 200,420,2.4 | rsvp 200,470,400,1 | rim .15/.48
+# chhath-puja | leave 200,420,2.4 | rsvp 200,470,400,1 | rim .15/.53
 @ c
 0-9
 @ s 40 238 .8
@@ -362,7 +362,7 @@
 22 ~hop d=4 a=36
 23 ~hop d=3.4 a=30
 4,12-17
-# international-womens-day | leave 200,400,2.6 | rsvp 200,470,400,1 | sky .34
+# international-womens-day | leave 200,400,2.6 | rsvp 200,470,400,1 | rim .195/.3
 @ c
 0
 1 ~breathe d=8 a=.03

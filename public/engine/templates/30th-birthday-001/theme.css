@@ -40,3 +40,4 @@
 /* round 2: the living cover (scripts/art/round2) */
 [data-theme="30th-birthday-001"] .inv{--sky:.45}@media (max-width:899px){body[data-theme="30th-birthday-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
 /* end round 2 */
+[data-theme="30th-birthday-001"] .inv{--seam:0%}
