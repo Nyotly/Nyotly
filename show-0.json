@@ -1,0 +1,18 @@
+{
+ "pushpanjali-puja-001": [
+  "opening 7.5 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 33 ms"
+ ],
+ "kangan-baby-001": [
+  "opening 6.4 s",
+  "scrolling on a slow phone: frame 67 ms, slowest tenth 117 ms"
+ ],
+ "nikah-001": [
+  "opening 15.8 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 83 ms"
+ ],
+ "reception-001": [
+  "opening 8.4 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ]
+}
