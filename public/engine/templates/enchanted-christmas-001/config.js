@@ -25,9 +25,14 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@300;400;500;600&display=swap'
   },
 
-  look: { cover: 'card', cards: 'list', count: 'round', info: 'notes' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'card', cards: 'list', count: 'round', info: 'notes' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/enchanted-christmas-001/assets/cover.svg' }] },
-  opening: {"type": "festive", "mode": "tree", "art": "/engine/templates/enchanted-christmas-001/assets/tree.svg", "kicker": "You are invited", "kickerSub": "to a Christmas evening", "prompt": "Tap to light the tree", "label": "Invitation: light the Christmas tree"},
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/enchanted-christmas-001/assets/scene.svg',
+    kicker: 'You are invited', kickerHi: 'to a Christmas evening', kickerLang: 'en', sayKick: 'You are invited to',
+    prompt: 'Tap to light the tree', label: 'Invitation: light the Christmas tree',
+    steps: [[700, 'lit'], [1200, 'fin']], nameAt: 1500, leaveAt: 5200
+  },
   music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],

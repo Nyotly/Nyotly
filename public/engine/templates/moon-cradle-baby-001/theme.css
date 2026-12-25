@@ -18,3 +18,12 @@
 /* saved invitations that use the timeline layout */
 [data-theme="moon-cradle-baby-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="moon-cradle-baby-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="moon-cradle-baby-001"] .ev-time small{color:var(--soft)}[data-theme="moon-cradle-baby-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="moon-cradle-baby-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="moon-cradle-baby-001"] .ev-mark .rose{color:var(--accent)}
 [data-theme="moon-cradle-baby-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="moon-cradle-baby-001"] .env.sc{--sc-bg:#141D48;--sc-ink:#F4F1FF;--sc-name:#FFE9A8;--sc-accent:#FFE9A8;--sc-hi:#FFE9A8;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:12%;--sc-size:13.5cqw}
+body[data-theme="moon-cradle-baby-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+body[data-theme="moon-cradle-baby-001"] .env.sc>.sc-plaque{flex-direction:column-reverse}
+.sc .crad{transform-box:view-box;transform-origin:206px 370px}.sc.s-go .crad{animation:scCr 3.6s ease-in-out infinite}@keyframes scCr{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.sc .halo{opacity:.35}.sc.s-go .halo{opacity:1;transition:opacity 1.6s}
+.sc .st{opacity:0;transform:translateY(-150px)}.sc.s-go .st{opacity:1;transform:none;transition:transform 1s calc(0s + var(--n,0)*150ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*150ms)}
+/* end opening */
+[data-theme="moon-cradle-baby-001"] .inv{--foot:url(/engine/templates/moon-cradle-baby-001/assets/cover.svg)}

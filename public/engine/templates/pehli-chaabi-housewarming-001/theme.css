@@ -12,3 +12,11 @@
 [data-theme="pehli-chaabi-housewarming-001"] .evs-list{background:linear-gradient(160deg,#177572,#0B4648)!important;box-shadow:inset 0 0 0 5px #0F5557,inset 0 0 0 6px #C98B22}[data-theme="pehli-chaabi-housewarming-001"] .evs-name{color:#FFE3A0!important}
 [data-theme="pehli-chaabi-housewarming-001"] .rsvp-seal{background:radial-gradient(circle at 50% 42%,#2A1804 0 7px,transparent 8px),linear-gradient(105deg,#A8741A,#FCE9A2 45%,#C08A2A);color:#3A2408}[data-theme="pehli-chaabi-housewarming-001"] .rsvp-seal span{transform:translateY(24px)}
 [data-theme="pehli-chaabi-housewarming-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="pehli-chaabi-housewarming-001"] .env.sc{--sc-bg:#C9945A;--sc-ink:#4A2410;--sc-name:#7A1E2E;--sc-accent:#F6D36B;--sc-hi:#7A1E2E;--sc-pill:#083638;--sc-pill-ink:#FFF6E6;--sc-say:13%;--sc-size:12.5cqw}
+body[data-theme="pehli-chaabi-housewarming-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+body[data-theme="pehli-chaabi-housewarming-001"] .env.sc>.sc-plaque{flex-direction:column-reverse}
+.sc .key{transform:translate(70px,60px) rotate(18deg)}.sc.s-go .key{animation:scKy 1s cubic-bezier(.4,0,.3,1) both}@keyframes scKy{0%{transform:translate(70px,60px) rotate(18deg)}45%{transform:translate(-40px,-30px) rotate(24deg)}100%{transform:translate(-40px,-30px) rotate(100deg)}}.sc.s-lit :is(.key,.lock){opacity:0;animation:none;transform:translateY(90px);transition:transform .7s cubic-bezier(.6,0,.9,.5),opacity .5s .15s}
+.sc .doorL{transform-origin:0 50%}.sc .doorR{transform-origin:100% 50%}.sc.s-fin .doorL{transform:scaleX(.14) skewY(5deg)}.sc.s-fin .doorR{transform:scaleX(.14) skewY(-5deg)}.sc.s-fin :is(.doorL,.doorR){transition:transform 1.3s cubic-bezier(.5,0,.2,1)}
+/* end opening */
+[data-theme="pehli-chaabi-housewarming-001"] .inv{--foot:url(/engine/templates/pehli-chaabi-housewarming-001/assets/cover.svg)}

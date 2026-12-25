@@ -13,13 +13,7 @@
 <<<<<<< HEAD
 /* new opening */
 body[data-theme="dehleez-housewarming-001"] .env.sc{--sc-bg:#A4CCC0;--sc-ink:#1F4A40;--sc-name:#7A3416;--sc-accent:#FFD27A;--sc-hi:#7A3416;--sc-pill:#1F4A40;--sc-pill-ink:#FFF6E6;--sc-say:12%;--sc-size:13cqw}
-body[data-theme="dehleez-housewarming-001"] .sc-hi{font-family:var(--display);font-size:1.5rem;line-height:1.25}
-=======
-[data-theme="dehleez-housewarming-001"] .inv{--foot:url(/engine/templates/dehleez-housewarming-001/assets/cover.svg)}
-/* new opening */
-body[data-theme="dehleez-housewarming-001"] .env.sc{--sc-bg:#A4CCC0;--sc-ink:#1F4A40;--sc-name:#7A3416;--sc-accent:#FFD27A;--sc-hi:#7A3416;--sc-pill:#1F4A40;--sc-pill-ink:#FFF6E6;--sc-say:12%;--sc-size:13cqw}
 body[data-theme="dehleez-housewarming-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
->>>>>>> claude/master-upgrade-openings1
 .sc .leafdL{transform-origin:0 50%}.sc .leafdR{transform-origin:100% 50%}.sc.s-go .leafdL{transform:scaleX(.16) skewY(7deg)}.sc.s-go .leafdR{transform:scaleX(.16) skewY(-7deg)}.sc.s-go :is(.leafdL,.leafdR){transition:transform 1.3s cubic-bezier(.5,0,.2,1)}
 .sc .spill{opacity:0}.sc.s-go .spill{opacity:1;transition:opacity 1s 0.5s ease}
 .sc .shoe{opacity:0;transform:translateY(26px)}.sc.s-go .shoe{opacity:1;transform:none;transition:transform 0.5s calc(1s + var(--n,0)*160ms) cubic-bezier(.2,1.5,.4,1),opacity .35s calc(1s + var(--n,0)*160ms)}

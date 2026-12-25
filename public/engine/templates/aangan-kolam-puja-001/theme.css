@@ -7,7 +7,7 @@
 /* the oxide floor, laid in slabs */
 [data-theme="aangan-kolam-puja-001"] .inv{background:linear-gradient(rgba(58,16,6,.4) 1px,transparent 1px) 0 0/100% 190px,radial-gradient(90% 500px at 50% 100svh,#A8502A,transparent),#6E2412}
 /* rice paper with a kolam at its head */
-[data-theme="aangan-kolam-puja-001"] .invite-card{background:url(/engine/templates/aangan-kolam-puja-001/assets/divider.svg) 50% 24px/200px 30px no-repeat,#FFF6E4;padding-top:78px;--ink:#3E160C;--soft:#7A4632;--name:#9E2E1C;--title:#9E2E1C;--main:#9E2E1C;color:#3E160C;box-shadow:0 0 0 5px #6E2412,0 0 0 7px #FFF4E0}
-[data-theme="aangan-kolam-puja-001"] .invite-card{background-color:#8E3A22;--ink:#FFF4E0;--soft:#FBDDC2;--name:#FFE3AE;--title:#FFE3AE;--main:#FFC766;color:#FFF4E0}
+[data-theme="aangan-kolam-puja-001"] .invite-card{background:url(/engine/templates/aangan-kolam-puja-001/assets/divider.svg) 50% 24px/200px 30px no-repeat,#8E3A22;padding-top:78px;--ink:#FFF4E0;--soft:#FBDDC2;--name:#FFE3AE;--title:#FFE3AE;--main:#FFC766;color:#FFF4E0;box-shadow:0 0 0 5px #6E2412,0 0 0 7px #FFF4E0}
 [data-theme="aangan-kolam-puja-001"] .rsvp-seal{background:radial-gradient(circle at 50% 62%,#FFF6C8,#FFC04A 50%,#E8762B);color:#4A160A;box-shadow:0 0 56px 8px rgba(255,180,80,.55)}
 [data-theme="aangan-kolam-puja-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="aangan-kolam-puja-001"] .inv{--foot:url(/engine/templates/aangan-kolam-puja-001/assets/cover.svg)}

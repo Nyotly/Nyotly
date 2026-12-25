@@ -29,9 +29,14 @@ export const config = {
     palette: { sky: '#DCE8F5', blush: '#F4C9CC', night: '#3A4A78', gold: '#D4AF6A', ivory: '#FFFBF5' }
   },
 
-  look: { cover: 'poster', cards: 'path', count: 'round', info: 'chips' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'round', info: 'chips' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/moon-cradle-baby-001/assets/cover.svg' }] },
-  opening: { type: 'ritual', mode: 'lori', art: '/engine/templates/moon-cradle-baby-001/assets/palna.svg', kicker: 'Lori · a lullaby', kickerSub: 'Someone little is waiting', prompt: 'Tap to rock the cradle', label: 'Baby welcome invitation' },
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/moon-cradle-baby-001/assets/scene.svg',
+    kicker: 'Lori · a lullaby', kickerHi: 'Someone little is waiting', kickerLang: 'en', sayKick: 'Come and bless',
+    prompt: 'Tap to rock the cradle', label: 'Baby welcome invitation',
+    steps: [[1200, 'fin']], nameAt: 1700, leaveAt: 5600
+  },
   music: { mood: 'cheerful', volume: .3, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],

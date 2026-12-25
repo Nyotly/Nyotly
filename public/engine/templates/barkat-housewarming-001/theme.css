@@ -14,13 +14,7 @@
 <<<<<<< HEAD
 /* new opening */
 body[data-theme="barkat-housewarming-001"] .env.sc{--sc-bg:#2E130C;--sc-ink:#5A2410;--sc-name:#8E1E14;--sc-accent:#FFC46A;--sc-hi:#8E1E14;--sc-pill:#5A2410;--sc-pill-ink:#FFF6E6;--sc-say:10%;--sc-size:14cqw}
-body[data-theme="barkat-housewarming-001"] .sc-hi{font-family:var(--display);font-size:1.5rem;line-height:1.25}
-=======
-[data-theme="barkat-housewarming-001"] .inv{--foot:url(/engine/templates/barkat-housewarming-001/assets/cover.svg)}
-/* new opening */
-body[data-theme="barkat-housewarming-001"] .env.sc{--sc-bg:#2E130C;--sc-ink:#5A2410;--sc-name:#8E1E14;--sc-accent:#FFC46A;--sc-hi:#8E1E14;--sc-pill:#5A2410;--sc-pill-ink:#FFF6E6;--sc-say:10%;--sc-size:14cqw}
 body[data-theme="barkat-housewarming-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
->>>>>>> claude/master-upgrade-openings1
 .sc .flm{opacity:0}.sc.s-go .flm{opacity:1;transition:opacity 0.4s 0s ease}
 .sc.s-go .flm{animation:scFl .9s calc(var(--n,1)*-90ms) ease-in-out infinite;transform-origin:50% 100%}
 @keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}

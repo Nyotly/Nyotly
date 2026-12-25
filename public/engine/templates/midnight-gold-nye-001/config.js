@@ -25,9 +25,14 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Albert+Sans:wght@300;400;500;600&display=swap'
   },
 
-  look: { cover: 'poster', cards: 'ticket', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/midnight-gold-nye-001/assets/cover.svg' }] },
-  opening: {"type": "festive", "mode": "clock", "art": "/engine/templates/midnight-gold-nye-001/assets/clock.svg", "kicker": "Three minutes to midnight", "prompt": "Tap the clock", "label": "Invitation: the clock strikes midnight"},
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/midnight-gold-nye-001/assets/scene.svg',
+    kicker: 'Three minutes to midnight', sayKick: 'You are invited to',
+    prompt: 'Tap the clock', label: 'Invitation: the clock strikes midnight',
+    steps: [[1350, 'fin']], nameAt: 1800, leaveAt: 5500
+  },
   music: { mood: 'elegant', volume: .35, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],

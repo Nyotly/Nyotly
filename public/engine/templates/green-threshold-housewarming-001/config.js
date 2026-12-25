@@ -24,13 +24,18 @@ export const config = {
 
   theme: {
     stylesheet: '/engine/templates/green-threshold-housewarming-001/theme.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap',
+    fonts: 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap',
     palette: { leaf: '#3F7A35', leafDeep: '#2E5A2B', marigold: '#F5A623', terracotta: '#B5452E', ivory: '#FFF8EA' }
   },
 
-  look: { cover: 'poster', cards: 'tag', count: 'line', info: 'grid', head: 'left' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'line', info: 'grid', head: 'left' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/green-threshold-housewarming-001/assets/cover.svg' }] },
-  opening: { type: 'ritual', mode: 'blueprint', art: '/engine/templates/green-threshold-housewarming-001/assets/facade.svg', kicker: 'Sheet 01 · Front elevation', kickerSub: 'A new home is being drawn', prompt: 'Tap to draw our new home', label: 'Invitation: draw our new home', sheet: 'Sheet 01', sheetTitle: 'Griha Pravesh', sheetNote: 'Scale 1:100' },
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/green-threshold-housewarming-001/assets/scene.svg',
+    kicker: 'Sheet 01 · Front elevation', kickerHi: 'A new home is being drawn', kickerLang: 'en', sayKick: 'You are invited to',
+    prompt: 'Tap to draw our new home', label: 'Invitation: draw our new home',
+    steps: [[1350, 'fin']], nameAt: 2100, leaveAt: 5900
+  },
   envelope: { style: 'full-screen-four-flap', seal: '/seal.webp', prompt: 'Tap the seal to open', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },
   music: { mood: 'devotional', volume: .35, fadeInMs: 2500 },
 

@@ -8,3 +8,10 @@
 [data-theme="midnight-gala-nye-001"] .invite-card{background:linear-gradient(170deg,#FFFBF0,#F1E2C4);--ink:#2A2350;--soft:#5A5078;--name:#6A2A6E;--title:#6A2A6E;--main:#6A2A6E;color:#2A2350;box-shadow:0 0 0 6px #5A1F5E,0 0 0 7px #F2CE86,0 30px 50px -26px #000}
 [data-theme="midnight-gala-nye-001"] .evs{border-top:3px solid #F2CE86}
 [data-theme="midnight-gala-nye-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="midnight-gala-nye-001"] .env.sc{--sc-bg:#0B1230;--sc-ink:#F6EEFF;--sc-name:#FFDF9A;--sc-accent:#FFDF9A;--sc-hi:#FFDF9A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:11%;--sc-size:12.5cqw}
+body[data-theme="midnight-gala-nye-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+.sc .flame{opacity:0}.sc.s-go .flame{opacity:1;transition:opacity 1.1s 0s ease}
+.sc .sc-pic svg{filter:brightness(.62)}.sc.s-go .sc-pic svg{filter:none;transition:filter 1.4s}
+/* end opening */
+[data-theme="midnight-gala-nye-001"] .inv{--foot:url(/engine/templates/midnight-gala-nye-001/assets/cover.svg)}

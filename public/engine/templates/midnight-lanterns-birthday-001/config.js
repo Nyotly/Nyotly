@@ -28,9 +28,14 @@ export const config = {
     palette: { night: '#0F1A38', navy: '#14203F', gold: '#E2B862', glow: '#FFC25A', ivory: '#FFF8EC' }
   },
 
-  look: { cover: 'full', cards: 'path', count: 'round', info: 'chips' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'wide', cover: 'full', cards: 'path', count: 'round', info: 'chips' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/midnight-lanterns-birthday-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/midnight-lanterns-birthday-001/assets/wide.svg' }] },
-  opening: { type: 'ritual', mode: 'sky', art: '/engine/templates/midnight-lanterns-birthday-001/assets/lantern.svg', backdrop: '/engine/templates/midnight-lanterns-birthday-001/assets/skyline.svg', kicker: 'One lantern · one wish', kickerSub: 'Light it for the birthday star', prompt: 'Tap to light the lantern', label: 'Birthday invitation' },
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/midnight-lanterns-birthday-001/assets/scene.svg',
+    kicker: 'One lantern · one wish', kickerHi: 'Light it for the birthday star', kickerLang: 'en', sayKick: 'Light a wish for',
+    prompt: 'Tap to light the lantern', label: 'Birthday invitation',
+    steps: [[900, 'lit']], nameAt: 2300, leaveAt: 6300
+  },
   music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'gallery', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],

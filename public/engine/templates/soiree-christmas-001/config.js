@@ -25,9 +25,14 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;500;600&display=swap'
   },
 
-  look: { cover: 'poster', cards: 'panel', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/soiree-christmas-001/assets/cover.svg' }] },
-  opening: {"type": "festive", "mode": "bauble", "art": "/engine/templates/soiree-christmas-001/assets/bauble.svg", "kicker": "A Christmas soirée", "prompt": "Tap the bauble", "label": "Invitation: tap the golden bauble"},
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/soiree-christmas-001/assets/scene.svg',
+    kicker: 'A Christmas soirée', sayKick: 'You are invited to',
+    prompt: 'Tap the bauble', label: 'Invitation: tap the golden bauble',
+    steps: [[1300, 'fin']], nameAt: 1800, leaveAt: 5400
+  },
   music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],

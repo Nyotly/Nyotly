@@ -25,9 +25,14 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap'
   },
 
-  look: { cover: 'full', cards: 'plain', count: 'line', info: 'list' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'wide', cover: 'full', cards: 'plain', count: 'line', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/manor-christmas-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/manor-christmas-001/assets/wide.svg' }] },
-  opening: {"type": "festive", "mode": "ribbon", "art": "/engine/templates/manor-christmas-001/assets/bow.svg", "kicker": "With the compliments of the season", "prompt": "Tap to untie the ribbon", "label": "Invitation: untie the ribbon on the gift", "tag": "An invitation"},
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/manor-christmas-001/assets/scene.svg',
+    kicker: 'With the compliments of the season', sayKick: 'You are invited to',
+    prompt: 'Tap to untie the ribbon', label: 'Invitation: untie the ribbon on the gift',
+    steps: [[700, 'fin']], nameAt: 1900, leaveAt: 5500
+  },
   music: { mood: 'elegant', volume: .35, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
