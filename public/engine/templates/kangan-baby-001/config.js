@@ -14,9 +14,9 @@ export const config = {
   catalogue: {
     opening: 'bangles', palette: 'jewel', style: "Festive",
     cover: '/img/designs/kangan',
-    summary: "Tap and the scattered glass bangles slide onto one stack, chiming and shining — a joyful Godh Bharai and baby shower invitation in rose, emerald and gold.",
+    summary: "Guests push a rod of glass bangles aside to find the name. Every part of the page is a ring of glass, lac or gold, with bells that swing as they scroll and a loose bangle that rolls between them.",
     formats: ['Invitation website'],
-    features: ["Stacking-bangles opening", "Glass & gold bangle artwork", "Rose satin backdrop", "Countdown", "Ceremony programme", "Venue with Google Maps", "Good to know", "Guest RSVP", "Background music"],
+    features: ["Glass bangles guests push by hand", "Every part inside a ring", "Bells that swing with the scroll", "Glass & gold bangle artwork", "Countdown", "Ceremony programme", "Venue with Google Maps", "Good to know", "Guest RSVP", "Background music"],
     price: 499
   },
 
@@ -25,15 +25,11 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Rozha+One&family=Poppins:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
-  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'round', info: 'chips' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/kangan-baby-001/assets/stage.svg' }] },
-  live: true, acts: { leave: [200, 560, 2.4], rsvp: { cam: [200, 600, 400], ar: 1 } },
-  opening: {
-    type: 'scene', act: 'tap', scene: '/engine/templates/kangan-baby-001/assets/scene.svg',
-    kicker: 'Godh Bharai', kickerHi: 'a celebration of the mother-to-be', kickerLang: 'en', sayKick: 'You are invited to',
-    prompt: 'Tap to stack the bangles', label: 'Invitation: stack the bangles',
-    steps: [[1500, 'fin']], nameAt: 1900, leaveAt: 5400
-  },
+  live: true,
+  own: true, since: '2026-12-25T20:50:00Z',   // own.js: the opening and the page
+  opening: { type: 'own', sayKick: 'You are invited to', prompt: 'Push the bangles aside', label: 'Invitation: push the glass bangles aside' },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
