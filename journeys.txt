@@ -1,0 +1,37 @@
+FIX  vishwakarma-puja-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  teen-birthday-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  winter-camp-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  wedding-functions-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  workshop-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  theatre-performance-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  wedding-cocktail-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  vishu-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  studio-opening-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  theme-party-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  blood-donation-camp-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  thank-you-gathering-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  soiree-christmas-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  valaikappu-001 by touch
+     · stopped: page.waitForSelector: Timeout 30000ms exceeded.
+FIX  valentines-day-celebration-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  wedding-anniversary-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  graduation-party-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+FIX  sparkle-nye-001 by touch
+     · stopped: locator.tap: Error: strict mode violation: locator('.rsvp-form button[type=submit]') resolved to 2 elements:
+18 designs, 18 with notes; the stand-in database answered 907 requests

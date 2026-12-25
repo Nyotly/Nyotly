@@ -1,0 +1,890 @@
+{
+ "akshar-baby-001": {
+  "art": {},
+  "speed": {
+   "open": 2521,
+   "lcp": 2440,
+   "block": 237,
+   "kb": 350,
+   "top": [
+    "laila/v20/LYjMdG_8nE8jDLRbgCZ4rA.woff2 92",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "kalam/v18/YA9Qr0Wd4kDdMtDqHTLMkiQ.woff2 22",
+    "laila/v20/LYjBdG_8nE8jDLyFpDNHjV8.woff2 18"
+   ]
+  }
+ },
+ "30th-birthday-001": {
+  "art": {},
+  "speed": {
+   "open": 3045,
+   "lcp": 2216,
+   "block": 96,
+   "kb": 346,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "unifrakturcook/v25/IurA6Yli8YOdcoky-0PTTdkm56n05Xwy1oM.woff2 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "annual-sports-meet-001": {
+  "art": {},
+  "speed": {
+   "open": 2311,
+   "lcp": 2144,
+   "block": 55,
+   "kb": 211,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16",
+    "teko/v23/LYjNdG7kmE0gfaN9pQ.woff2 15"
+   ]
+  }
+ },
+ "bachelorette-party-001": {
+  "art": {},
+  "speed": {
+   "open": 2970,
+   "lcp": 2032,
+   "block": 81,
+   "kb": 231,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "shrikhand/v17/a8IbNovtLWfR7T7bMJwrA4KR.woff2 16",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "bhajan-sandhya-001": {
+  "art": {},
+  "speed": {
+   "open": 2382,
+   "lcp": 2236,
+   "block": 107,
+   "kb": 364,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26",
+    "amita/v20/HhyXU5si9Om7PTHTLuCFMIs.woff2 20"
+   ]
+  }
+ },
+ "book-launch-001": {
+  "art": {},
+  "speed": {
+   "open": 2382,
+   "lcp": 2252,
+   "block": 218,
+   "kb": 321,
+   "top": [
+    "specialelite/v20/XLYgIZbkc4JPUL5CVArUVL0ntnAOSA.woff2 52",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "gloock/v8/Iurb6YFw84WUY4NJiBak.woff2 26",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "bulbule-baby-001": {
+  "art": {},
+  "speed": {
+   "open": 2361,
+   "lcp": 2224,
+   "block": 89,
+   "kb": 333,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26",
+    "sniglet/v18/cIf9MaFLtkE3UjaJ9C6hYQ.woff2 24"
+   ]
+  }
+ },
+ "chhath-puja-001": {
+  "art": {},
+  "speed": {
+   "open": 2995,
+   "lcp": 2060,
+   "block": 100,
+   "kb": 304,
+   "top": [
+    "yatraone/v16/C8ch4copsHzj8p7NaF0BxVmAXRA.woff2 70",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "hind/v18/5aU19_a8oxmIfLZcERySjQ.woff2 16"
+   ]
+  }
+ },
+ "cocktail-party-001": {
+  "art": {},
+  "speed": {
+   "open": 2382,
+   "lcp": 2184,
+   "block": 66,
+   "kb": 212,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "caprasimo/v6/esDT31JQOPuXIUGBp72Ukp8D.woff2 20",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "community-party-001": {
+  "art": {},
+  "speed": {
+   "open": 2308,
+   "lcp": 2164,
+   "block": 106,
+   "kb": 206,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16",
+    "/engine/engine.css 15"
+   ]
+  }
+ },
+ "couple-celebration-001": {
+  "art": {},
+  "speed": {
+   "open": 2438,
+   "lcp": 2232,
+   "block": 150,
+   "kb": 279,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16",
+    "/engine/engine.css 15"
+   ]
+  }
+ },
+ "dandiya-001": {
+  "art": {},
+  "speed": {
+   "open": 2301,
+   "lcp": 2068,
+   "block": 68,
+   "kb": 320,
+   "top": [
+    "hindvadodara/v16/neINzCKvrIcn5pbuuuriV9tTQInVrEsf.woff2 60",
+    "shrikhand/v17/a8IbNovtLWfR7T7bMJwrGIKR4zg.woff2 39",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "diya-aarti-puja-001": {
+  "art": {},
+  "speed": {
+   "open": 3097,
+   "lcp": 2392,
+   "block": 246,
+   "kb": 414,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "rozhaone/v17/AlZy_zVFtYP12Zncg2kRc335bB0.woff2 71",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26"
+   ]
+  }
+ },
+ "educational-excursion-001": {
+  "art": {},
+  "speed": {
+   "open": 2315,
+   "lcp": 2192,
+   "block": 85,
+   "kb": 231,
+   "top": [
+    "fonts.gstatic.com/l/font 33",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "environment-day-001": {
+  "art": {},
+  "speed": {
+   "open": 3650,
+   "lcp": 2048,
+   "block": 604,
+   "kb": 225,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "caprasimo/v6/esDT31JQOPuXIUGBp72Ukp8D.woff2 20",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "farewell-party-001": {
+  "art": {},
+  "speed": {
+   "open": 2451,
+   "lcp": 2200,
+   "block": 54,
+   "kb": 208,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "caprasimo/v6/esDT31JQOPuXIUGBp72Ukp8D.woff2 20",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "first-rice-001": {
+  "art": {},
+  "speed": {
+   "open": 2873,
+   "lcp": 2296,
+   "block": 172,
+   "kb": 265,
+   "top": [
+    "baloochettan2/v23/vm8udRbmXEva26PK-NtuX4ynWEzv__d6CpY.woff2 44",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "ganesh-chaturthi-001": {
+  "art": {},
+  "speed": {
+   "open": 3152,
+   "lcp": 2336,
+   "block": 186,
+   "kb": 382,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "baloo2/v23/wXKrE3kTposypRyd51jcAA.woff2 32",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26"
+   ]
+  }
+ },
+ "gathbandhan-wedding-001": {
+  "art": {},
+  "speed": {
+   "open": 2533,
+   "lcp": 2072,
+   "block": 64,
+   "kb": 417,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "pinyonscript/v24/6xKpdSJbL9-e9LuoeQiDRQR8WOXaOg.woff2 38",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26"
+   ]
+  }
+ },
+ "grandparents-day-001": {
+  "art": {},
+  "speed": {
+   "open": 2904,
+   "lcp": 2272,
+   "block": 66,
+   "kb": 215,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "caprasimo/v6/esDT31JQOPuXIUGBp72Ukp8D.woff2 20",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "hanuman-jayanti-001": {
+  "art": {},
+  "speed": {
+   "open": 2403,
+   "lcp": 2256,
+   "block": 84,
+   "kb": 321,
+   "top": [
+    "rozhaone/v17/AlZy_zVFtYP12Zncg2kRc335bB0.woff2 71",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "mukta/v17/iJWHBXyXfDDVXbF6iGmd8WA.woff2 21",
+    "mukta/v17/iJWHBXyXfDDVXbEeiWmd8WA.woff2 21"
+   ]
+  }
+ },
+ "holika-dahan-001": {
+  "art": {},
+  "speed": {
+   "open": 2426,
+   "lcp": 2252,
+   "block": 89,
+   "kb": 378,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26",
+    "inknutantiqua/v16/Y4GRYax7VC4ot_qNB4nYpBdaKU3bxIj-Zhs.woff2 24"
+   ]
+  }
+ },
+ "international-womens-day-001": {
+  "art": {
+   "360": [
+    [
+     "8 March, International Wom",
+     0.12,
+     0.062
+    ]
+   ]
+  },
+  "speed": {
+   "open": 3286,
+   "lcp": 2116,
+   "block": 549,
+   "kb": 257,
+   "top": [
+    "worksans/v24/QGYsz_wNahGAdqQ43Rh_fKDp.woff2 49",
+    "syne/v24/8vIH7w4qzmVxm2BL9A.woff2 34",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "jhoola-baby-001": {
+  "art": {},
+  "speed": {
+   "open": 3164,
+   "lcp": 2392,
+   "block": 326,
+   "kb": 432,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "eczar/v27/BXRlvF3Pi-DLmz0kDO5C8A.woff2 86",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26"
+   ]
+  }
+ },
+ "kindergarten-graduation-001": {
+  "art": {},
+  "speed": {
+   "open": 2403,
+   "lcp": 2316,
+   "block": 59,
+   "kb": 247,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "kindergarten-graduation-001/assets/cover.svg 20",
+    "andika/v27/mem8Ya6iyW-Lwqg40ZMFVZ0b.woff2 19",
+    "andika/v27/mem_Ya6iyW-LwqgwarYQ.woff2 19"
+   ]
+  }
+ },
+ "mahavir-jayanti-001": {
+  "art": {},
+  "speed": {
+   "open": 2437,
+   "lcp": 2216,
+   "block": 135,
+   "kb": 355,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "media-launch-001": {
+  "art": {
+   "360": [
+    [
+     "Eight young directors, eig",
+     0.02,
+     0.011
+    ]
+   ],
+   "390": [
+    [
+     "A new home for short films",
+     0.02,
+     0.014
+    ]
+   ],
+   "430": [
+    [
+     "Eight young directors, eig",
+     0.03,
+     0.011
+    ]
+   ],
+   "768": [
+    [
+     "A new home for short films",
+     0.04,
+     0.007
+    ],
+    [
+     "Eight young directors, eig",
+     0.02,
+     0.008
+    ]
+   ]
+  },
+  "speed": {
+   "open": 2349,
+   "lcp": 2080,
+   "block": 58,
+   "kb": 223,
+   "top": [
+    "bigshouldersdisplay/v24/fC1_PZJEZG-e9gHhdI4-NBbfd2ys3SjJCx1czNDu.woff2 35",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "mithila-wedding-001": {
+  "art": {
+   "1440": [
+    [
+     "Google Calendar",
+     0.03,
+     0.026
+    ],
+    [
+     "Apple / Outlook",
+     0.04,
+     0.037
+    ]
+   ]
+  },
+  "speed": {
+   "open": 2128,
+   "lcp": 4020,
+   "block": 256,
+   "kb": 1347,
+   "top": [
+    "mithila-wedding-001/assets/mandap-view-m.webp 256",
+    "mithila-wedding/main-artwork/mithila-wedding-cover-v1.webp 133",
+    "mithila-wedding-001/assets/door-frame-m.webp 111",
+    "mithila-wedding-001/assets/bride-800.webp 103"
+   ]
+  }
+ },
+ "music-festival-001": {
+  "art": {},
+  "speed": {
+   "open": 2879,
+   "lcp": 2048,
+   "block": 84,
+   "kb": 239,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "bagelfatone/v2/hYkPPucsQOr5dy02WmQr5Zkd4Blsvw.woff2 24",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "new-years-day-001": {
+  "art": {},
+  "speed": {
+   "open": 2310,
+   "lcp": 2288,
+   "block": 55,
+   "kb": 211,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "fonts.gstatic.com/l/font 24",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "office-retirement-001": {
+  "art": {},
+  "speed": {
+   "open": 3103,
+   "lcp": 2132,
+   "block": 195,
+   "kb": 210,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16",
+    "/engine/engine.css 15"
+   ]
+  }
+ },
+ "patang-birthday-001": {
+  "art": {
+   "360": [
+    [
+     "Come fly kites with",
+     0.27,
+     0.01
+    ],
+    [
+     "Seven years old and alread",
+     0.06,
+     0.007
+    ],
+    [
+     "Google Calendar",
+     0.16,
+     0.009
+    ],
+    [
+     "Apple / Outlook",
+     0.07,
+     0.007
+    ]
+   ],
+   "390": [
+    [
+     "Come fly kites with",
+     0.18,
+     0.011
+    ],
+    [
+     "Seven years old and alread",
+     0.02,
+     0.006
+    ],
+    [
+     "Google Calendar",
+     0.07,
+     0.008
+    ]
+   ],
+   "430": [
+    [
+     "Come fly kites with",
+     0.15,
+     0.011
+    ]
+   ],
+   "768": [
+    [
+     "Google Calendar",
+     0.3,
+     0.01
+    ],
+    [
+     "Apple / Outlook",
+     0.13,
+     0.011
+    ]
+   ]
+  },
+  "speed": {
+   "open": 2845,
+   "lcp": 2084,
+   "block": 77,
+   "kb": 344,
+   "top": [
+    "baloo2/v23/wXKrE3kTposypRyd51ncANwr.woff2 112",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "pongal-001": {
+  "art": {},
+  "speed": {
+   "open": 2415,
+   "lcp": 2280,
+   "block": 136,
+   "kb": 263,
+   "top": [
+    "arima/v7/neIFzCqmt4Aup9CI_oA.woff2 30",
+    "arima/v7/neIFzCqmt4Aup9Ce_oC-Nw.woff2 29",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "product-launch-001": {
+  "art": {},
+  "speed": {
+   "open": 2377,
+   "lcp": 2196,
+   "block": 78,
+   "kb": 240,
+   "top": [
+    "unbounded/v12/Yq6W-LOTXCb04q32xlpwu8Zf.woff2 50",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "ram-katha-001": {
+  "art": {},
+  "speed": {
+   "open": 3457,
+   "lcp": 2264,
+   "block": 784,
+   "kb": 344,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5a7duw.woff2 35",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26"
+   ]
+  }
+ },
+ "recruitment-drive-001": {
+  "art": {},
+  "speed": {
+   "open": 2480,
+   "lcp": 2216,
+   "block": 68,
+   "kb": 198,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "familjengrotesk/v11/Qw3GZR9ZHiDnImG6-NEMQ41wby8WbHoEjw.woff2 19",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "roka-001": {
+  "art": {},
+  "speed": {
+   "open": 2538,
+   "lcp": 2352,
+   "block": 80,
+   "kb": 272,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "muktamahee/v19/XRXN3IOIi0hcP8iVU67hA9NxdCoALHY.woff2 22",
+    "muktamahee/v19/XRXN3IOIi0hcP8iVU67hA9MVdSoALHY.woff2 21",
+    "muktamahee/v19/XRXQ3IOIi0hcP8iVU67hA9vKUT8.woff2 21"
+   ]
+  }
+ },
+ "sagai-001": {
+  "art": {},
+  "speed": {
+   "open": 3228,
+   "lcp": 524,
+   "block": 433,
+   "kb": 384,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "bodonimoda/v28/aFTB7PxzY382XsXX63LUYJSPUqb0qojSAq1rZLkfbNxSXgM.woff2 30",
+    "mulish/v18/1Ptvg83HX_SGhgqk3wot.woff2 29",
+    "bodonimoda/v28/aFTH7PxzY382XsXX63LUYL6GYFksw-NIrKp-nvr1KOxQ.woff2 27"
+   ]
+  }
+ },
+ "school-foundation-day-001": {
+  "art": {},
+  "speed": {
+   "open": 2543,
+   "lcp": 2184,
+   "block": 131,
+   "kb": 216,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "zillaslab/v12/dFa5ZfeM_74wlPZtksIFYoEf6HOpWw.woff2 26",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "shop-opening-001": {
+  "art": {},
+  "speed": {
+   "open": 3073,
+   "lcp": 2388,
+   "block": 290,
+   "kb": 358,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "sparkle-nye-001": {
+  "art": {
+   "360": [
+    [
+     "Into the New Year",
+     0.38,
+     0.123
+    ],
+    [
+     "Into the New Year",
+     0.38,
+     0.116
+    ]
+   ],
+   "390": [
+    [
+     "Into the New Year",
+     0.37,
+     0.11
+    ],
+    [
+     "Into the New Year",
+     0.38,
+     0.109
+    ]
+   ],
+   "430": [
+    [
+     "Into the New Year",
+     0.37,
+     0.098
+    ],
+    [
+     "Into the New Year",
+     0.35,
+     0.093
+    ]
+   ],
+   "768": [
+    [
+     "Into the New Year",
+     0.36,
+     0.075
+    ],
+    [
+     "Into the New Year",
+     0.36,
+     0.073
+    ]
+   ],
+   "1440": [
+    [
+     "Into the New Year",
+     0.36,
+     0.079
+    ],
+    [
+     "Into the New Year",
+     0.36,
+     0.074
+    ]
+   ]
+  },
+  "speed": {
+   "open": 3011,
+   "lcp": 2112,
+   "block": 99,
+   "kb": 270,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16",
+    "/engine/engine.css 15"
+   ]
+  }
+ },
+ "sundarkand-path-001": {
+  "art": {
+   "768": [
+    [
+     "The Tiwari Family",
+     0.03,
+     0.012
+    ]
+   ]
+  },
+  "speed": {
+   "open": 2395,
+   "lcp": 2148,
+   "block": 66,
+   "kb": 369,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26",
+    "mukta/v17/iJWHBXyXfDDVXbF6iGmd8WA.woff2 21"
+   ]
+  }
+ },
+ "team-building-001": {
+  "art": {},
+  "speed": {
+   "open": 2410,
+   "lcp": 2124,
+   "block": 60,
+   "kb": 208,
+   "top": [
+    "lexend/v26/wlpwgwvFAVdoq2_v-6QU.woff2 39",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "thank-you-gathering-001": {
+  "art": {},
+  "speed": {
+   "open": 2537,
+   "lcp": 2224,
+   "block": 73,
+   "kb": 216,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "youngserif/v2/3qTpojO2nS2VtkB3KtkQZ1t93kY.woff2 26",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "ugadi-001": {
+  "art": {},
+  "speed": {
+   "open": 2479,
+   "lcp": 2228,
+   "block": 107,
+   "kb": 281,
+   "top": [
+    "fonts.gstatic.com/l/font 66",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "fonts.gstatic.com/l/font 20",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "vishwakarma-puja-001": {
+  "art": {},
+  "speed": {
+   "open": 2398,
+   "lcp": 2212,
+   "block": 195,
+   "kb": 393,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "bigshouldersdisplay/v24/fC1_PZJEZG-e9gHhdI4-NBbfd2ys3SjJCx1czNDu.woff2 35",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26"
+   ]
+  }
+ },
+ "winter-camp-001": {
+  "art": {},
+  "speed": {
+   "open": 2300,
+   "lcp": 2196,
+   "block": 63,
+   "kb": 225,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "sansita/v12/QldLNTRRphEb_-V7JLmXWX5-ww.woff2 22",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ }
+}
