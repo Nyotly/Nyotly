@@ -63,7 +63,8 @@ jobs:
           export SHARD=${{ matrix.shard }}/3 NODE_PATH=/tmp/tools/node_modules MSG="${{ github.event.head_commit.message }}"; ids=$(grep -v '^#' .github/motion-check.txt)
           case "$MSG" in *"[near]"*) node scripts/check/near.cjs $ids;; esac
           case "$MSG" in *"[parts]"*) node scripts/check/parts.cjs $ids;; esac
-          case "$MSG" in *"[near]"*|*"[parts]"*) ;; *) node scripts/check/motion.cjs $ids;; esac
+          case "$MSG" in *"[details]"*) node scripts/check/details.cjs $ids;; esac
+          case "$MSG" in *"[near]"*|*"[parts]"*|*"[details]"*) ;; *) node scripts/check/motion.cjs $ids;; esac
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'covers-motion-${{ matrix.shard }}', path: /tmp/shots, retention-days: 7 }

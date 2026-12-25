@@ -3,6 +3,7 @@
 // single-name version: the birthday star or the host family, with an optional line such as "turns 30" or "Griha Pravesh".
 // Section keys and field keys never change once published; new fields are always optional.
 import { WEDDING_SECTIONS, CUSTOM_SECTION } from './wedding.js';
+import { DETAIL_SECTIONS, PAGE_SECTION } from './details.js';
 
 export const CELEBRATION_LIBRARY_VERSION = 1;
 const t = (key, label, max, extra = {}) => ({ key, label, type: 'text', max, ...extra });
@@ -30,8 +31,8 @@ const RELABEL = { events: 'Programme', family: 'Hosts & family', invite: 'Invita
 
 export function celebrationSchema({ defaults = {}, cover: coverOpts = {} } = {}) {
   const pick = WEDDING_SECTIONS.filter(s => SHARED.includes(s.key));
-  const sections = [cover(coverOpts), ...pick, CUSTOM_SECTION].map(s => ({
-    key: s.key, label: RELABEL[s.key] || s.label, toggleable: s.key === 'cover' ? undefined : s.toggleable, library: 'celebration', n: s.n,
+  const sections = [cover(coverOpts), ...pick, ...DETAIL_SECTIONS, CUSTOM_SECTION, PAGE_SECTION].map(s => ({
+    key: s.key, label: RELABEL[s.key] || s.label, toggleable: s.key === 'cover' ? undefined : s.toggleable, library: 'celebration', n: s.n, ...(s.optional ? { optional: true } : {}), ...(s.internal ? { internal: true } : {}),
     fields: s.fields.map(f => { const d = defaults[`${s.key}.${f.key}`]; return d === undefined ? f : { ...f, default: d }; })
   }));
   return { library: 'celebration', libraryVersion: CELEBRATION_LIBRARY_VERSION, sections };

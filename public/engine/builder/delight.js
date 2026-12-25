@@ -6,6 +6,8 @@ import { h, namesText } from '../render.js';
 const NS = 'http://www.w3.org/2000/svg';
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ICON = {
+  details: '<path d="M4 7.5 12 3l8 4.5V20H4z"/><path d="M4 8l8 5.5L20 8"/>',
+  parts: '<rect x="4" y="4" width="16" height="4.5" rx="1.5"/><rect x="4" y="11" width="9" height="4.5" rx="1.5"/><path d="M18 11.5v7M14.5 15h7"/>',
   couple: '<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10.5 5.5 12 3.5l1.5 2L12 7z"/>',
   celebrant: '<path d="M4 20h16M5 20v-7h14v7M5 16c2 1.5 4-1.5 7 0s5-1.5 7 0M9 13v-3M12 13v-3M15 13v-3"/><path d="M9 8.5c0-1 .8-1.5 0-2.5M12 8.5c0-1 .8-1.5 0-2.5M15 8.5c0-1 .8-1.5 0-2.5"/>',
   child: '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 19l-1 2M16 19l1 2M12 3v8"/><circle cx="12" cy="3.5" r="1"/>',
