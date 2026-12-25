@@ -1,0 +1,33 @@
+{
+ "akshar-baby-001": [],
+ "birthday-dinner-001": [],
+ "awards-night-001": [],
+ "bulbule-baby-001": [],
+ "conference-001": [],
+ "easter-service-001": [],
+ "dandiya-001": [],
+ "church-wedding-001": [],
+ "garba-001": [],
+ "first-rice-001": [],
+ "family-dinner-001": [],
+ "gudi-padwa-001": [],
+ "holika-dahan-001": [],
+ "media-launch-001": [],
+ "little-chef-day-001": [],
+ "jain-wedding-001": [],
+ "mundan-001": [],
+ "office-celebration-001": [],
+ "patang-birthday-001": [],
+ "private-party-001": [],
+ "rang-panchami-001": [],
+ "roka-001": [],
+ "school-annual-day-001": [],
+ "side-a-birthday-001": [],
+ "teej-001": [],
+ "ugadi-001": [],
+ "wedding-cocktail-001": [],
+ "studio-wedding-001": [
+  "opening did not appear",
+  "test stopped: page.waitForSelector: Timeout 12000ms exceeded."
+ ]
+}

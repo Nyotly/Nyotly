@@ -1,0 +1,39 @@
+{
+ "achievement-celebration-001": [],
+ "buddha-purnima-001": [],
+ "art-exhibition-001": [],
+ "bhajan-sandhya-001": [],
+ "dance-performance-001": [],
+ "community-party-001": [],
+ "christian-wedding-001": [],
+ "durga-puja-001": [],
+ "first-birthday-001": [],
+ "environment-day-001": [],
+ "ganpati-sthapana-001": [],
+ "grandparents-day-001": [],
+ "ivory-floral-wedding-001": [
+  "hard to read: Day = 2.1 | Month = 2.1 | Year = 2.2"
+ ],
+ "heirloom-wedding-001": [],
+ "kindergarten-graduation-001": [],
+ "manor-christmas-001": [],
+ "pothi-path-puja-001": [
+  "text over the edge at 360: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 390: invite-blessing, invite-greeting, invite-hosts",
+  "test stopped: Command failed: python3 -c "
+ ],
+ "mothers-day-001": [],
+ "new-years-day-001": [],
+ "parents-day-001": [],
+ "ram-katha-001": [],
+ "retirement-party-001": [],
+ "saraswati-puja-001": [],
+ "shop-opening-001": [],
+ "team-building-001": [],
+ "trade-show-001": [],
+ "walima-001": [],
+ "studio-celebration-001": [
+  "opening did not appear",
+  "test stopped: page.waitForSelector: Timeout 12000ms exceeded."
+ ]
+}

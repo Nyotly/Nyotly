@@ -1,0 +1,38 @@
+{
+ "annual-sports-meet-001": [],
+ "bbq-party-001": [
+  "hard to read: Smoke and Lime = 1.5"
+ ],
+ "60th-birthday-001": [],
+ "bridal-shower-001": [],
+ "chhath-puja-001": [],
+ "college-reunion-001": [],
+ "custom-occasion-001": [],
+ "diya-aarti-puja-001": [],
+ "enchanted-christmas-001": [],
+ "fathers-day-001": [],
+ "graduation-ceremony-001": [],
+ "ganesh-chaturthi-001": [],
+ "hatheli-wedding-001": [],
+ "international-womens-day-001": [],
+ "make-a-wish-birthday-001": [],
+ "khidki-housewarming-001": [],
+ "neel-housewarming-001": [
+  "text over the edge at 360: invite-blessing, invite-greeting, invite-hosts",
+  "text over the edge at 390: invite-blessing, invite-greeting, invite-hosts",
+  "test stopped: Command failed: python3 -c "
+ ],
+ "mithila-wedding-001": [
+  "axe color-contrast: time[datetime=\"2027-02-22T05:30:00.000Z\"] #bd4f75/#fffaf0=4.44 | time[datetime=\"2027-02-24T04:30:00.000Z\"] #c98b0e/#fffaf0=2.81 | .tone-haldi > .evs-body > .evs-dress > span #866e35/#fff3d3=4.42 | time[datetime=\"2027-03-01T14:00:00.000Z\"] #a37a2e/#fffaf0=3.75"
+ ],
+ "parent-orientation-001": [],
+ "pongal-001": [],
+ "pyjama-party-001": [],
+ "republic-day-001": [],
+ "sagai-001": [],
+ "science-exhibition-001": [],
+ "sports-day-001": [],
+ "tasveer-birthday-001": [],
+ "theatre-performance-001": [],
+ "vishwakarma-puja-001": []
+}
