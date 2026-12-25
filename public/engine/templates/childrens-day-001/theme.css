@@ -36,4 +36,4 @@ body[data-theme="childrens-day-001"] .env.sc{--sc-bg:#A9DCF7;--sc-ink:#1B2C55;--
 [data-theme="childrens-day-001"] .inv{--sky:.4}@media (max-width:899px){body[data-theme="childrens-day-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
 /* end round 2 */
 /* clear of the words on phones, also when the art moves */
-@media (max-width:899px){body[data-theme="childrens-day-001"] .inv,body[data-theme="childrens-day-001"] .inv .sec-cover{--sky:0.44!important}}
+@media (max-width:899px){body[data-theme="childrens-day-001"] .inv,body[data-theme="childrens-day-001"] .inv .sec-cover{--sky:0.44!important}body[data-theme="childrens-day-001"] .inv .sec-cover .cover-inner{padding-top:21svh!important}}

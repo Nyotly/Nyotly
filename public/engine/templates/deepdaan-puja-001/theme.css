@@ -26,4 +26,4 @@ body[data-theme="deepdaan-puja-001"] .sc-hi{font-family:var(--display);font-size
 [data-theme="deepdaan-puja-001"] .inv{--sky:.47}@media (max-width:899px){body[data-theme="deepdaan-puja-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
 /* end round 2 */
 /* clear of the words on phones, also when the art moves */
-@media (max-width:899px){body[data-theme="deepdaan-puja-001"] .inv,body[data-theme="deepdaan-puja-001"] .inv .sec-cover{--sky:0.47!important}body[data-theme="deepdaan-puja-001"] .inv .sec-cover .cover-inner{padding-top:13svh!important}}
+@media (max-width:899px){body[data-theme="deepdaan-puja-001"] .inv,body[data-theme="deepdaan-puja-001"] .inv .sec-cover{--sky:0.53!important}body[data-theme="deepdaan-puja-001"] .inv .sec-cover .cover-inner{padding-top:13svh!important}}
