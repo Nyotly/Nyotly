@@ -1,0 +1,15 @@
+{
+ "make-a-wish-birthday-001": [
+  "the act did not open the invitation",
+  "opening 18.5 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ],
+ "30th-birthday-001": [
+  "opening 7.4 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ],
+ "reception-001": [
+  "opening 7.5 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ]
+}
