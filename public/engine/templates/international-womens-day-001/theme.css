@@ -26,3 +26,4 @@ body[data-theme="international-womens-day-001"] .env.sc{--sc-bg:#D8C5F3;--sc-ink
 .pollen i{left:calc(20% + var(--r)*60%);top:calc(28% + var(--q)*24%);width:2.2cqw;height:2.2cqw;border-radius:50%;background:#FFD43A}
 @keyframes iwFall{0%{opacity:0;transform:scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(calc((var(--r) - .5)*70cqw),34cqh)}}
 [data-theme="international-womens-day-001"] .nm-xxl{--nm:.5em}
+[data-theme="international-womens-day-001"] .inv{--foot:url(/engine/templates/international-womens-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/international-womens-day-001/assets/wide.svg);--foot-wr:0.625}

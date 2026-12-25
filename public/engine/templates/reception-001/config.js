@@ -9,7 +9,7 @@ export const config = design({
     features: ['Car, carpet and chandelier opening', 'Original palace and white orchid artwork', 'Reception programme with dress code', 'Both families named', 'Countdown to the evening', 'Venue with Google Maps', 'Guest RSVP', 'Elegant music'] },
   fonts: ['Bodoni Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400', 'Jost:wght@400;500;600;700'],
   palette: { ink: '#0B1636', royal: '#1F3D86', silver: '#DCE6F5', pearl: '#F1F5FB', orchid: '#7C6BC4' },
-  look: { cover: 'full', cards: 'list', count: 'big', info: 'list' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'list', count: 'big', info: 'list' }, coverWide: 'wide.svg',
   opening: { act: 'tap', kicker: 'The doors are open', sayKick: 'Please welcome', prompt: 'Tap to welcome the couple', label: 'Invitation: a wedding reception',
     steps: [[50, 'car'], [1050, 'carpet'], [2150, 'lit']], nameAt: 2600, leaveAt: 6000, bits: { n: 18, cls: 'rcSpark' } },
   music: { mood: 'elegant' },

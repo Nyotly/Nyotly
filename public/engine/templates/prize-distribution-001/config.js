@@ -10,7 +10,7 @@ export const config = design({
     features: ['Three-spotlight opening', 'Original trophies and certificate', 'Class-wise prize order', 'Reporting notes for parents', 'Countdown to the ceremony', 'Venue with Google Maps', 'Seat reply for families', 'Cheerful music'] },
   fonts: ['DM Serif Display', 'Figtree:wght@400;500;600;700;800'],
   palette: { royal: '#1F3FBF', night: '#14286F', gold: '#F3BE3E', red: '#D8273F', mist: '#F3F7FF' },
-  look: { cover: 'card', cards: 'list', count: 'line', info: 'grid', head: 'center' },
+  look: { foot: 'scene', cover: 'card', cards: 'list', count: 'line', info: 'grid', head: 'center' },
   opening: { act: 'each', kicker: 'The awards are waiting', sayKick: 'Please join us for the', prompt: 'Touch each award', label: 'Invitation: prize distribution ceremony',
     steps: [[150, 'house'], [500, 'party']], nameAt: 1100, leaveAt: 4600, bits: { n: 30, cls: 'pzstrips' } },
   music: { mood: 'cheerful' },

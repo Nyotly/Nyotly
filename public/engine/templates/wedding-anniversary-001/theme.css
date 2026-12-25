@@ -28,3 +28,4 @@ body[data-theme="wedding-anniversary-001"] .env.sc{--sc-bg:#54321C;--sc-ink:#FFF
 .sc.s-fall .waLeaves i{animation:waFall calc(3.2s + var(--q)*2.4s) calc(var(--r)*1.4s) ease-in both}
 @keyframes waFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.95;transform:translate(calc((var(--q) - .5)*44cqw),calc(56cqh + var(--r)*14cqh)) rotate(calc(var(--r)*640deg - 200deg))}}
 body[data-theme="wedding-anniversary-001"] .sc-say::before{content:"";position:absolute;z-index:-1;inset:0 1cqw;border-radius:46cqw 46cqw 9cqw 9cqw/9cqw;background:#F3DFB9;box-shadow:0 1.5cqw 3cqw .5cqw #F3DFB9}body[data-theme="wedding-anniversary-001"] .sc-say{isolation:isolate}
+[data-theme="wedding-anniversary-001"] .inv{--foot:url(/engine/templates/wedding-anniversary-001/assets/cover.svg);--foot-r:1.2}

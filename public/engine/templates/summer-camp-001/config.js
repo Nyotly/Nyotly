@@ -10,7 +10,7 @@ export const config = design({
     features: ['Tent-zip opening', 'Original lake, canoe and kingfisher art', 'Day-by-day camp plan', 'Packing and safety notes', 'Countdown to camp', 'Meeting point with Google Maps', 'Sign-up reply for parents', 'Cheerful music'] },
   fonts: ['Paytone One', 'Outfit:wght@400;500;600;700'],
   palette: { orange: '#FF8A2B', aqua: '#0F9FB0', sun: '#FFD23F', leaf: '#2E8B57', pink: '#E03A72' },
-  look: { cover: 'full', cards: 'ticket', count: 'round', info: 'grid', head: 'center' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'ticket', count: 'round', info: 'grid', head: 'center' }, coverWide: 'wide.svg',
   opening: { act: 'tap', kicker: 'Good morning, camper', sayKick: 'Wake up at', prompt: 'Tap to unzip the tent', label: 'Invitation: summer camp',
     steps: [[60, 'zip'], [950, 'wide'], [1600, 'day']], nameAt: 1900, leaveAt: 5600 },
   music: { mood: 'cheerful' },

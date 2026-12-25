@@ -10,7 +10,7 @@ export const config = design({
     features: ['Hold-to-grow opening', 'Original wood-inlay trees and carved heart', 'Works for any year', 'Programme of the day', 'Countdown and venue map', 'Guest RSVP', 'Romantic music'] },
   fonts: ['Gloock', 'Nunito Sans:wght@400;600;700'],
   palette: { maple: '#F0DDBB', walnut: '#4A2817', moss: '#55632C', amber: '#C98A2E', cherry: '#8C3A1C' },
-  look: { cover: 'poster', cards: 'path', count: 'round', info: 'list' },
+  look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'round', info: 'list' },
   opening: { act: 'hold', holdMs: 2600, kicker: 'One more ring in the wood', sayKick: 'Still growing together', prompt: 'Press and hold', label: 'Invitation: a wedding anniversary',
     steps: [[150, 'heart'], [600, 'fall']], nameAt: 1300, leaveAt: 4700, bits: { n: 16, cls: 'waLeaves' } },
   music: { mood: 'romantic' },

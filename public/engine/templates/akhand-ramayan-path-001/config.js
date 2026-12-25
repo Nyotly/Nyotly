@@ -12,7 +12,7 @@ export const config = design({
     features: ['24-hour wheel opening', 'Red and black manuscript artwork', 'Path, aarti, havan and bhandara timings', 'Reading turns for guests', 'Venue with Google Maps', 'Guest RSVP', 'Devotional music'] },
   fonts: ['Eczar:wght@500;600;700', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { straw: '#EED9A6', vermilion: '#A8261A', ink: '#1E1410', ochre: '#D98B22', night: '#22305E' },
-  look: { cover: 'frame', cards: 'list', count: 'big', info: 'chips' },
+  look: { foot: 'scene', cover: 'frame', cards: 'list', count: 'big', info: 'chips' },
   opening: { act: 'hold', holdMs: 3400, kickerHi: '॥ श्री गणेशाय नमः ॥', kicker: 'One day, one night, one book', sayKick: 'Akhand Ramayan Path', prompt: 'Press and hold to read', label: 'Invitation: Akhand Ramayan Path',
     steps: [[100, 'full']], nameAt: 900, leaveAt: 5000 },
   music: { mood: 'devotional' },

@@ -16,6 +16,7 @@
 /* saved invitations that use the timeline layout */
 [data-theme="diya-aarti-puja-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="diya-aarti-puja-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="diya-aarti-puja-001"] .ev-time small{color:var(--soft)}[data-theme="diya-aarti-puja-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="diya-aarti-puja-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="diya-aarti-puja-001"] .ev-mark .rose{color:var(--accent)}
 [data-theme="diya-aarti-puja-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="diya-aarti-puja-001"] .inv{--foot:url(/engine/templates/diya-aarti-puja-001/assets/cover.svg);--foot-r:1.2}
 /* new opening */
 body[data-theme="diya-aarti-puja-001"] .env.sc{--sc-bg:#A87C42;--sc-ink:#4A1A0A;--sc-name:#7A1410;--sc-accent:#FFD27A;--sc-hi:#7A1410;--sc-pill:#5E1610;--sc-pill-ink:#FFF6E6;--sc-say:11%;--sc-size:13cqw}
 body[data-theme="diya-aarti-puja-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
@@ -25,4 +26,3 @@ body[data-theme="diya-aarti-puja-001"] .sc-hi{font-family:var(--display);font-si
 .sc.s-lit .flame{animation:scFl 1.6s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
 /* end opening */
-[data-theme="diya-aarti-puja-001"] .inv{--foot:url(/engine/templates/diya-aarti-puja-001/assets/cover.svg)}

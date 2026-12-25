@@ -11,7 +11,7 @@ export const config = design({
     features: ['Fill-the-soop opening', 'Original sugarcane kosi and clay elephant art', 'All four days with timings', 'Countdown to sandhya arghya', 'Ghat location with Google Maps', 'Guest RSVP', 'Devotional music'] },
   fonts: ['Yatra One', 'Hind:wght@400;500;600;700'],
   palette: { geru: '#6E2416', haldi: '#FFC24A', rice: '#FFEBCB', sindoor: '#E2471B', river: '#1C5A60' },
-  look: { cover: 'frame', cards: 'list', count: 'round', info: 'grid' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'round', info: 'grid' }, coverWide: 'wide.svg',
   opening: { act: 'each', kickerHi: 'छठ पूजा', kicker: 'Fill the soop with us', sayKick: 'Join the Chhath vrat of', prompt: 'Place the five offerings', label: 'Invitation: Chhath Puja',
     steps: [[250, 'lamps'], [700, 'lit']], nameAt: 1700, eachWait: 1000, bits: { n: 18, cls: 'ch-lampbits' } },
   music: { mood: 'devotional' },

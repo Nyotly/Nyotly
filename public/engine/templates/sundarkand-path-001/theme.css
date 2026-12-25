@@ -37,3 +37,5 @@ body[data-theme="sundarkand-path-001"] .env.sc{--sc-bg:#0A2F4C;--sc-accent:#FFC2
 [data-theme="sundarkand-path-001"] .sc.s-gold .sk-rain i{animation:skRain calc(2.6s + var(--r)*1.8s) calc(var(--q)*1.5s) ease-in both}
 .sk-rain i{left:calc(var(--r)*100%);top:-4%;width:3cqw;height:2.3cqw;border-radius:70% 20% 70% 20%;background:#FF9A3C}.sk-rain i:nth-child(3n){background:#FFE08A}
 @keyframes skRain{0%{opacity:0;transform:none}12%{opacity:1}85%{opacity:.9}100%{opacity:0;transform:translate(calc((var(--q) - .5)*36cqw),86cqh) rotate(calc(var(--r)*680deg))}}
+[data-theme="sundarkand-path-001"] .inv{--foot:url(/engine/templates/sundarkand-path-001/assets/cover.svg);--foot-r:2.05}
+[data-theme="sundarkand-path-001"] .inv{--sky:.38}

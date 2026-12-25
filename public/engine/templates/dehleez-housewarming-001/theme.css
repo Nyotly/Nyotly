@@ -21,3 +21,4 @@ body[data-theme="dehleez-housewarming-001"] .sc-hi{font-family:var(--display);fo
 .sc.s-fin .flame{animation:scFl 1.6s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
 /* end opening */
+[data-theme="dehleez-housewarming-001"] .inv{--foot:url(/engine/templates/dehleez-housewarming-001/assets/cover.svg);--foot-r:1.2}

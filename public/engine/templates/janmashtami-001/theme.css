@@ -38,3 +38,4 @@ body[data-theme="janmashtami-001"] .env.sc{--sc-bg:#04222D;--sc-accent:#F6C445;-
 .jmp i{left:calc(var(--r)*100%);top:-4%;width:3.2cqw;height:2.4cqw;border-radius:70% 20% 70% 20%;background:#FFD447}.jmp i:nth-child(3n){background:#fff}.jmp i:nth-child(4n){background:#F28BAE}
 @keyframes jmFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*40cqw),108cqh) rotate(calc(var(--r)*720deg))}}
 @media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="janmashtami-001"] .cover-inner{border-top:0;border-radius:0}}
+[data-theme="janmashtami-001"] .inv{--foot:url(/engine/templates/janmashtami-001/assets/cover.svg);--foot-r:1.2}

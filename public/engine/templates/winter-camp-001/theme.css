@@ -33,3 +33,4 @@ body[data-theme="winter-camp-001"] .env.sc{--sc-bg:#A9D4F0;--sc-ink:#16304D;--sc
 .wcflakes i{left:calc(var(--r)*100%);top:-3%;width:calc(1.2cqw + var(--q)*1.6cqw);aspect-ratio:1;border-radius:50%;background:#fff}
 .sc.s-out .wcflakes i{animation:wcFall calc(3s + var(--q)*2.2s) calc(var(--i)*.06s) linear both}
 @keyframes wcFall{0%{opacity:0;transform:none}8%{opacity:1}100%{opacity:1;transform:translate(calc((var(--r) - .5)*-26cqw),108cqh)}}
+[data-theme="winter-camp-001"] .inv{--foot:url(/engine/templates/winter-camp-001/assets/cover.svg);--foot-r:1.2}

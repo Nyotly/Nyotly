@@ -35,3 +35,5 @@ body[data-theme="chhath-arghya-001"] .sc-hi{font-family:"Laila",serif;font-weigh
 .ar-spark i{left:calc(20% + var(--r)*60%);top:calc(60% + var(--q)*20%);width:1.2cqw;height:1.2cqw;border-radius:50%;background:#FFE9A8}
 .sc.s-dawn .ar-spark i{animation:arUp calc(2s + var(--r)*1.6s) calc(.6s + var(--q)*1.4s) ease-out both}
 @keyframes arUp{0%{opacity:0;transform:none}25%{opacity:.9}100%{opacity:0;transform:translateY(-22cqh) scale(.3)}}
+[data-theme="chhath-arghya-001"] .inv{--foot:url(/engine/templates/chhath-arghya-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/chhath-arghya-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="chhath-arghya-001"] .inv{--sky:.38}

@@ -19,3 +19,4 @@ body[data-theme="khilona-baby-001"] .env.sc{--sc-bg:#FFC23D;--sc-ink:#6E3408;--s
 body[data-theme="khilona-baby-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
 .sc .rg{opacity:0;transform:translateY(-250px)}.sc .rg-r{--n:0}.sc .rg-o{--n:1}.sc .rg-y{--n:2}.sc .rg-g{--n:3}.sc .rg-b{--n:4}.sc .rg-top{--n:5}.sc.s-go .rg{opacity:1;transform:none;transition:transform .55s calc(var(--n)*210ms) cubic-bezier(.45,1.35,.5,1),opacity .15s calc(var(--n)*210ms)}
 /* end opening */
+[data-theme="khilona-baby-001"] .inv{--foot:url(/engine/templates/khilona-baby-001/assets/cover.svg);--foot-r:1.2}

@@ -31,3 +31,4 @@ body[data-theme="office-inauguration-001"] .env.sc{--sc-bg:#0F1626;--sc-ink:#EEF
 .sc.s-lit .fl8{transition-delay:0s}.sc.s-lit .fl7{transition-delay:.16s}.sc.s-lit .fl6{transition-delay:.32s}.sc.s-lit .fl5{transition-delay:.48s}.sc.s-lit .fl4{transition-delay:.64s}.sc.s-lit .fl3{transition-delay:.8s}.sc.s-lit .fl2{transition-delay:.96s}.sc.s-lit .fl1{transition-delay:1.12s}.sc.s-lit .fl0{transition-delay:1.28s}
 .sc .beacon{animation:oiBlink 3s ease-in-out infinite}@keyframes oiBlink{50%{opacity:.2}}
 .sc .st{transition:opacity .8s ease}.sc.s-cut .st{opacity:.16}
+[data-theme="office-inauguration-001"] .inv{--foot:url(/engine/templates/office-inauguration-001/assets/cover.svg);--foot-r:1.2}

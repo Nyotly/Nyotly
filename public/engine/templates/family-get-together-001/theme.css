@@ -33,3 +33,4 @@ body[data-theme="family-get-together-001"] .env.sc .sc-prompt i{background:#D953
 @keyframes gtSteam{0%,100%{opacity:.35;transform:translateY(5px)}50%{opacity:.9;transform:translateY(-7px)}}
 .sc .gt-dice{opacity:0}.sc.s-dice .gt-dice{opacity:1;animation:gtDice .8s cubic-bezier(.2,.8,.3,1) both}
 @keyframes gtDice{0%{opacity:0;transform:translate(90px,-60px) scale(1.6) rotate(200deg)}30%{opacity:1}100%{opacity:1;transform:none}}
+[data-theme="family-get-together-001"] .inv{--foot:url(/engine/templates/family-get-together-001/assets/cover.svg);--foot-r:1.2}

@@ -10,7 +10,7 @@ export const config = design({
     features: ['Five-diya deepmala opening', 'Original golden gurdwara and Nishan Sahib', 'Akhand Path, nagar kirtan and langar timings', 'Countdown to Gurpurab', 'Gurdwara Sahib with Google Maps', 'Guest RSVP', 'Devotional music'] },
   fonts: ['Vesper Libre:wght@700', 'Mukta Mahee:wght@400;600;700', 'Noto Serif Gurmukhi:wght@500;600'],
   palette: { midnight: '#17265E', basanti: '#F7B916', gold: '#D9920C', marble: '#FFF8E3', dusk: '#7A5A8E' },
-  look: { cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes' },
+  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes' },
   opening: { act: 'each', kickerHi: 'ਗੁਰਪੁਰਬ', kickerLang: 'pa', kicker: 'Sri Guru Nanak Dev Ji', sayKick: 'Celebrate Gurpurab with', prompt: 'Light the five diyas', label: 'Invitation: Gurpurab',
     steps: [[50, 'lit'], [350, 'sky']], nameAt: 1700, bits: { n: 20, cls: 'gp-sparks' } },
   music: { mood: 'devotional' },

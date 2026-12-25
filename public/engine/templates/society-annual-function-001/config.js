@@ -10,7 +10,7 @@ export const config = design({
     features: ['Light-the-balconies opening', 'Original apartment block artwork', 'Stage programme as tickets', 'Countdown to the evening', 'Notes for residents', 'Venue with Google Maps', 'Resident RSVP', 'Festive music'] },
   fonts: ['Bagel Fat One', 'Hind:wght@400;500;600;700'],
   palette: { night: '#123A86', sky: '#EAF2FF', bulb: '#FFC21F', coral: '#E4603A', white: '#FFFFFF' },
-  look: { cover: 'poster', cards: 'ticket', count: 'round', info: 'chips' },
+  look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'round', info: 'chips' },
   opening: { act: 'each', kicker: 'Is everybody home?', sayKick: 'The whole building invites you to', prompt: 'Switch on five balconies', label: 'Invitation: society annual function',
     steps: [[100, 'all'], [850, 'stage'], [1200, 'party']], nameAt: 1700, leaveAt: 5000, bits: { n: 30, cls: 'sf-conf' } },
   music: { mood: 'festive' },

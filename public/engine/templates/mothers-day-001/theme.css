@@ -24,3 +24,4 @@ body[data-theme="mothers-day-001"] .env.sc{--sc-bg:#F3C1AA;--sc-ink:#5E1D25;--sc
 .sc.s-rise .m1{transform:translate(-26px,-30px) rotate(-8deg)}.sc.s-rise .m2{transform:translate(26px,-34px) rotate(8deg)}
 .sc.s-rise .m3{transform:translate(-14px,-44px) rotate(-3deg);transition-delay:.12s}.sc.s-rise .m4{transform:translate(14px,-26px);transition-delay:.2s}.sc.s-rise .m5{transform:translate(0,-2px);transition-delay:.28s}
 .sc.s-shine .mglow{opacity:1;transition:opacity 1.2s ease}
+[data-theme="mothers-day-001"] .inv{--foot:url(/engine/templates/mothers-day-001/assets/cover.svg);--foot-r:1.2}

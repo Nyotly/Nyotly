@@ -33,3 +33,4 @@ body[data-theme="fancy-dress-001"] .env.sc{--sc-bg:#BDEDE9;--sc-ink:#3A1D57;--sc
 .fd-conf i{left:50%;top:66%;width:2.8cqw;height:2.8cqw;border-radius:1px;background:#FF5FA2}.fd-conf i:nth-child(4n){background:#FFC72E;border-radius:50%}.fd-conf i:nth-child(4n+1){background:#25B7B7}.fd-conf i:nth-child(4n+2){background:#7A4BD0;border-radius:50%}
 .sc.s-pop .fd-conf i{animation:fdConf calc(1.9s + var(--q)*1.2s) calc(var(--r)*.3s) cubic-bezier(.15,.7,.4,1) both}
 @keyframes fdConf{0%{opacity:0;transform:none}8%{opacity:1}55%{opacity:1}100%{opacity:0;transform:translate(calc((var(--r) - .5)*120cqw),calc(-26cqh - var(--q)*26cqh)) rotate(520deg)}}
+[data-theme="fancy-dress-001"] .inv{--foot:url(/engine/templates/fancy-dress-001/assets/cover.svg);--foot-r:1.2}

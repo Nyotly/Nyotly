@@ -24,3 +24,5 @@ body[data-theme="inauguration-ceremony-001"] .env.sc{--sc-bg:#D3CAC2;--sc-ink:#4
 .sc.s-fall .icR0{transform:rotate(74deg) scaleX(.86);opacity:0;transition:transform .8s cubic-bezier(.5,0,.8,.5),opacity .3s .6s ease}.sc.s-fall .icR1{transform:rotate(-74deg) scaleX(.86);opacity:0;transition:transform .8s cubic-bezier(.5,0,.8,.5),opacity .3s .6s ease}
 .sc.s-open .icDoor{transform:scaleX(.16);transition:transform 1.3s cubic-bezier(.5,0,.2,1)}
 .sc.s-open :is(.icWarm,.icPool){opacity:1;transition:opacity 1.2s ease}
+[data-theme="inauguration-ceremony-001"] .inv{--foot:url(/engine/templates/inauguration-ceremony-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/inauguration-ceremony-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="inauguration-ceremony-001"] .inv{--sky:.28}

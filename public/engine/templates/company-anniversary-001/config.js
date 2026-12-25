@@ -10,7 +10,7 @@ export const config = design({
     features: ['Pull-the-timeline opening', 'Original tree-ring artwork', 'Evening programme', 'Countdown to the celebration', 'Venue with Google Maps', 'RSVP with family count'] },
   fonts: ['DM Serif Display', 'Figtree:wght@400;600;700'],
   palette: { sage: '#E9EEE6', forest: '#1F4D3A', deep: '#0F2C21', bronze: '#A8692B', linen: '#F1EBDD' },
-  look: { cover: 'card', cards: 'path', count: 'round', info: 'chips' },
+  look: { foot: 'scene', cover: 'card', cards: 'path', count: 'round', info: 'chips' },
   opening: { act: 'pull', pull: { axis: 'x', by: 250, dir: -1 }, kicker: 'Our story so far', sayKick: 'Celebrate with', prompt: 'Pull the timeline left', label: 'Invitation: company anniversary',
     steps: [[60, 'grown'], [500, 'leaf']], nameAt: 1300, bits: { n: 12, cls: 'lvs' } },
   music: { mood: 'elegant' },

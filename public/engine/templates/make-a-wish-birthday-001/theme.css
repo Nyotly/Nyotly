@@ -26,3 +26,4 @@ body[data-theme="make-a-wish-birthday-001"] .env.sc>.sc-plaque{flex-direction:co
 .sc .smoke{opacity:0}.sc.s-go .smoke{animation:scSm 1.7s .3s ease-out both}@keyframes scSm{0%{opacity:0;transform:translateY(14px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}.sc .bal{animation:scBl 5s calc(var(--n)*-900ms) ease-in-out infinite}@keyframes scBl{50%{transform:translateY(-8px)}}
 .sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
 /* end opening */
+[data-theme="make-a-wish-birthday-001"] .inv{--foot:url(/engine/templates/make-a-wish-birthday-001/assets/cover.svg);--foot-r:1.2}

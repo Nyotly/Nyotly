@@ -10,7 +10,7 @@ export const config = design({
     features: ['Pull-the-drawer opening', 'Original dressing table and carnations', 'Lunch programme', 'Countdown to Mother’s Day', 'Venue with Google Maps', 'Guest RSVP', 'Elegant music'] },
   fonts: ['Rufina:wght@400;700', 'Nunito Sans:wght@400;600;700'],
   palette: { peach: '#FBCDB6', cream: '#FFEFE4', rosewood: '#7C3530', carnation: '#C8485F', leaf: '#6E9163' },
-  look: { cover: 'poster', cards: 'plain', count: 'line', info: 'grid' },
+  look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'line', info: 'grid' },
   opening: { act: 'pull', pull: { axis: 'y', by: 170, dir: 1 }, kicker: 'She keeps everything', sayKick: 'This Mother’s Day is for', prompt: 'Pull the drawer open', label: 'Invitation: a Mother’s Day lunch',
     steps: [[150, 'rise'], [900, 'shine']], nameAt: 1500 },
   music: { mood: 'elegant' },

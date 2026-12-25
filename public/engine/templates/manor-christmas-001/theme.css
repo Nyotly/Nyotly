@@ -14,10 +14,10 @@
 /* laptops: the words stand in the open sky, above the scene */
 @media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="manor-christmas-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="manor-christmas-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}
 [data-theme="manor-christmas-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="manor-christmas-001"] .inv{--foot:url(/engine/templates/manor-christmas-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/manor-christmas-001/assets/wide.svg);--foot-wr:0.625}
 /* new opening */
 body[data-theme="manor-christmas-001"] .env.sc{--sc-bg:#5E0A16;--sc-ink:#FFF6E6;--sc-name:#FFE9A8;--sc-accent:#FFE9A8;--sc-hi:#FFE9A8;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:12%;--sc-size:12.5cqw}
 body[data-theme="manor-christmas-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
 .sc.s-go .bow{opacity:0;transform:translateY(60px) scale(.7) rotate(8deg);transition:transform .7s cubic-bezier(.5,0,.7,.4),opacity .5s .2s}.sc.s-go .rb{opacity:0;transform:scaleX(.1);transition:transform .6s .25s,opacity .3s .5s}
 .sc.s-fin .pl{transform:translateX(-104%);transition:transform 1.3s cubic-bezier(.6,0,.2,1)}.sc.s-fin .pr{transform:translateX(104%);transition:transform 1.3s cubic-bezier(.6,0,.2,1)}
 /* end opening */
-[data-theme="manor-christmas-001"] .inv{--foot:url(/engine/templates/manor-christmas-001/assets/cover.svg);--foot-wide:url(/engine/templates/manor-christmas-001/assets/wide.svg)}

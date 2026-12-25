@@ -9,7 +9,7 @@ export const config = design({
     features: ['Hold-to-open deco fan', 'Mirror-tile 21 and swinging key', 'Separate artwork for laptops', 'Evening programme as tickets', 'Dress code', 'Venue with Google Maps', 'Guest RSVP'] },
   fonts: ['Limelight', 'Josefin Sans:wght@400;600;700'],
   palette: { black: '#15110F', champagne: '#EBD3A6', coral: '#FF7461', blush: '#FBE4D9', brass: '#A9803F' },
-  look: { cover: 'frame', cards: 'ticket', count: 'strip', info: 'grid' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'frame', cards: 'ticket', count: 'strip', info: 'grid' }, coverWide: 'wide.svg',
   opening: { act: 'hold', holdMs: 1500, kicker: 'An evening is folded in here', sayKick: 'Twenty-one looks good on', prompt: 'Press and hold the fan', label: 'Invitation: a 21st birthday evening',
     steps: [[60, 'rise'], [650, 'shine']], nameAt: 1100, leaveAt: 4600, bits: { n: 24, cls: 'dk-dust' } },
   music: { mood: 'elegant' },

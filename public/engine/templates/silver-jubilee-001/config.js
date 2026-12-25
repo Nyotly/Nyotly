@@ -10,7 +10,7 @@ export const config = design({
     features: ['Peacock tail opening, 25 feathers', 'Original tarkasi silver artwork', 'Evening programme', 'Countdown to the celebration', 'Venue with Google Maps', 'Guest RSVP', 'Elegant music'] },
   fonts: ['Bellefair', 'Mulish:wght@400;600;700', 'Noto Serif Oriya:wght@500'],
   palette: { aubergine: '#2B1A33', silver: '#DDE4EE', steel: '#7C95BF', plum: '#4A3358', white: '#F4F6FA' },
-  look: { cover: 'frame', cards: 'list', count: 'line', info: 'grid' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'line', info: 'grid' }, coverWide: 'wide.svg',
   opening: { act: 'tap', kickerHi: 'ରଜତ ଜୟନ୍ତୀ', kickerLang: 'or', kicker: 'Silver jubilee', sayKick: 'Twenty-five years of', prompt: 'Tap the silver peacock', label: 'Invitation: a silver jubilee',
     steps: [[80, 'fan'], [1500, 'shine']], nameAt: 1800, leaveAt: 5200, bits: { n: 18, cls: 'sjDust' } },
   music: { mood: 'elegant' }, blessingLang: 'or',

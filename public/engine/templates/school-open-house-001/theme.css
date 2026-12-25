@@ -29,3 +29,4 @@ body[data-theme="school-open-house-001"] .env.sc{--sc-bg:#CFEFE6;--sc-ink:#12402
 .sc .drift{animation:ohDrift 16s ease-in-out infinite alternate}@keyframes ohDrift{to{transform:translateX(16px)}}
 .sc .bnt{transform:translateY(-6px) scaleY(.2);opacity:0}.sc .sc-pic svg .bnt{transform-origin:50% 0}
 .sc.s-play .bnt{transform:none;opacity:1;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+[data-theme="school-open-house-001"] .inv{--foot:url(/engine/templates/school-open-house-001/assets/cover.svg);--foot-r:1.2}

@@ -37,3 +37,4 @@ body[data-theme="bhajan-sandhya-001"] .sc-name{line-height:1.3}body[data-theme="
 [data-theme="bhajan-sandhya-001"] .sc.s-glow .bs-petals i{animation:bsRise calc(2.8s + var(--r)*2s) calc(var(--q)*1.6s) ease-out both}
 .bs-petals i{left:calc(var(--r)*100%);bottom:16%;width:2.8cqw;height:2.2cqw;border-radius:70% 20% 70% 20%;background:#FFC83A}.bs-petals i:nth-child(3n){background:#F58CA6}
 @keyframes bsRise{0%{opacity:0;transform:none}15%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--q) - .5)*30cqw),-62cqh) rotate(calc(var(--r)*600deg))}}
+[data-theme="bhajan-sandhya-001"] .inv{--foot:url(/engine/templates/bhajan-sandhya-001/assets/cover.svg);--foot-r:1.2}

@@ -38,3 +38,4 @@ body[data-theme="dinner-party-001"] .sc-name{font-family:"Nanum Pen Script",curs
 .sc .dpC{transform-origin:50% 100%}
 .sc .dpD{transition:opacity .7s ease}.sc:has(.c0.on) .d0,.sc:has(.c1.on) .d1,.sc:has(.c2.on) .d2,.sc:has(.c3.on) .d3,.sc:has(.c4.on) .d4{opacity:0}
 .sc .dpWarm{opacity:0}.sc.s-lit .dpWarm{opacity:1;transition:opacity 1.2s ease}
+[data-theme="dinner-party-001"] .inv{--foot:url(/engine/templates/dinner-party-001/assets/cover.svg);--foot-r:1.2}

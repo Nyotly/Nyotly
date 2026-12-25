@@ -11,7 +11,7 @@ export const config = design({
     features: ['Bell-rope opening', 'Then-and-now school artwork', 'Programme for the day', 'Notes for old students', 'Countdown to the first bell', 'Venue with Google Maps', 'RSVP for families and alumni', 'Cheerful music'] },
   fonts: ['Zilla Slab:wght@500;600;700', 'Karla:wght@400;500;600;700;800'],
   palette: { brick: '#A23E28', green: '#2F7A4F', sky: '#7CC5E6', sepia: '#D9C4A0', leaf: '#F1F8EE' },
-  look: { cover: 'split', cards: 'path', count: 'strip', info: 'list', head: 'left', side: 'left' },
+  look: { foot: 'scene', cover: 'split', cards: 'path', count: 'strip', info: 'list', head: 'left', side: 'left' },
   opening: { act: 'pull', pull: { axis: 'y', by: 170, dir: 1 }, kicker: 'An old photograph from school', sayKick: 'Come back to', prompt: 'Pull the bell rope down', label: 'Invitation: school foundation day',
     steps: [[40, 'ring'], [500, 'dress']], nameAt: 1100, leaveAt: 4800 },
   music: { mood: 'cheerful' },

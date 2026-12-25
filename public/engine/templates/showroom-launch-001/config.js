@@ -7,7 +7,7 @@ export const config = design({
   words: { name: 'Showroom name', sub: 'Line below the name', date: 'Launch date', time: 'Launch time' },
   card: { opens: 'Draw the crimson silk away', summary: 'Draw a sheet of crimson silk off the car waiting in the spotlight, and the whole showroom lights up. Below: the unveiling, preview slots, valet details, map and RSVP.', style: 'Luxury', palette: 'dark' },
   fonts: ['Tenor Sans', 'Jost:wght@400;500;600;700'], palette: ['#151012', '#A3142B', '#F3C9B8', '#DDD6D5'],
-  look: { cover: 'full', cards: 'panel', count: 'big', info: 'grid' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'panel', count: 'big', info: 'grid' }, coverWide: 'wide.svg',
   opening: { act: 'pull', pull: { axis: 'x', by: 230, dir: 1 }, kicker: 'One evening, one unveiling', sayKick: 'You are invited as', prompt: 'Draw the silk to the right', label: 'Invitation: Showroom Launch',
     steps: [[60, 'off'], [550, 'lit']], nameAt: 1300 },
   music: { mood: 'elegant' },

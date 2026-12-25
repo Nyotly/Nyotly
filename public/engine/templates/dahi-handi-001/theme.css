@@ -32,3 +32,4 @@ body[data-theme="dahi-handi-001"] .env.sc{--sc-bg:#1A1552;--sc-ink:#1A1552;--sc-
 .dh-bits i{left:50%;top:36%;width:calc(1.4cqw + var(--r)*2.6cqw);aspect-ratio:1;border-radius:50% 50% 50% 0;background:#fff}.dh-bits i:nth-child(4n){background:#E0186C;border-radius:2px}.dh-bits i:nth-child(7n){background:#2438B8;border-radius:2px}
 .sc.s-fly .dh-bits i{animation:dhFly calc(1.5s + var(--q)*1.2s) cubic-bezier(.15,.6,.6,1) both}
 @keyframes dhFly{0%{opacity:0;transform:scale(.4)}8%{opacity:1}38%{transform:translate(calc((var(--r) - .5)*92cqw),calc(var(--q)*-26cqh))}85%{opacity:1}100%{opacity:0;transform:translate(calc((var(--r) - .5)*112cqw),calc(30cqh + var(--q)*34cqh)) rotate(calc(var(--r)*500deg))}}
+[data-theme="dahi-handi-001"] .inv{--foot:url(/engine/templates/dahi-handi-001/assets/cover.svg);--foot-r:1.2}

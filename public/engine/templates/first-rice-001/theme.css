@@ -33,3 +33,4 @@ body[data-theme="first-rice-001"] .env.sc{--sc-bg:#0A2A1A;--sc-ink:#F6F3E4;--sc-
 @keyframes frX{0%{opacity:0;transform:none}8%,88%{opacity:1}100%{opacity:0;transform:translateX(var(--gx))}}
 @keyframes frY{0%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.5,1)}38%{transform:translateY(-58px) rotate(140deg);animation-timing-function:cubic-bezier(.5,0,.8,.4)}100%{transform:translateY(var(--gy)) rotate(420deg)}}
 [data-theme="first-rice-001"] .sec-cover .cal-links::before{text-align:left}
+[data-theme="first-rice-001"] .inv{--foot:url(/engine/templates/first-rice-001/assets/cover.svg);--foot-r:1.2}

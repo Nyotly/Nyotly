@@ -37,3 +37,4 @@ body[data-theme="community-party-001"] .sc-name{line-height:1}
 .sc.s-food .d1{transition-delay:.06s}.sc.s-food .d2{transition-delay:.12s}.sc.s-food .d3{transition-delay:.18s}.sc.s-food .d4{transition-delay:.24s}.sc.s-food .d5{transition-delay:.3s}.sc.s-food .d6{transition-delay:.36s}.sc.s-food .d7{transition-delay:.42s}.sc.s-food .d8{transition-delay:.5s}
 .cpPap i{left:calc(var(--r)*100%);top:-3%;width:9px;height:6px;background:#E5383B}.cpPap i:nth-child(3n){background:#2B3FA8}.cpPap i:nth-child(3n+1){background:#2F9E58}
 .sc.s-lit .cpPap i{animation:cpFall calc(2.6s + var(--q)*2s) linear calc(var(--q)*1.4s) both}@keyframes cpFall{0%{opacity:0;transform:none}8%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(105cqh) rotate(620deg)}}
+[data-theme="community-party-001"] .inv{--foot:url(/engine/templates/community-party-001/assets/cover.svg);--foot-r:1.2}

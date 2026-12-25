@@ -10,7 +10,7 @@ export const config = design({
     features: ['Play-the-dholak opening', 'Original peacock fan and dholak artwork', 'Evening running order with dress code', 'Song requests with the reply', 'Venue with Google Maps', 'Guest RSVP', 'Festive music'] },
   fonts: ['Rozha One', 'Hind:wght@400;600;700'],
   palette: { plum: '#4B0B3A', magenta: '#D81E72', peacock: '#0A5A62', bulb: '#FFD166', saffron: '#FF7A3A' },
-  look: { cover: 'poster', cards: 'ticket', count: 'tiles', info: 'list' },
+  look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'tiles', info: 'list' },
   opening: { act: 'each', kicker: 'The dholak is waiting', sayKick: 'Come sing and dance for', prompt: 'Play the dholak and ghungroo', label: 'Invitation: a sangeet evening',
     steps: [[150, 'halo'], [350, 'dup']], nameAt: 1700, leaveAt: 5000, bits: { n: 26, cls: 'sgSeq' } },
   music: { mood: 'festive' },

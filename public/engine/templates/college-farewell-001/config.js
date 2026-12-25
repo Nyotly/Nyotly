@@ -10,7 +10,7 @@ export const config = design({
     features: ['Pull-the-sunset opening', 'Original terrace artwork, day and night', 'Evening plan with timings', 'Notes for hostellers and day scholars', 'Countdown to the evening', 'Map and directions', 'Guest RSVP', 'Slow, warm music'] },
   fonts: ['Shrikhand', 'Rubik:wght@400;500;600;700'],
   palette: { night: '#1A1740', peach: '#FFB48A', bulb: '#FFE29A', rose: '#C2405A', teal: '#2B9E95' },
-  look: { cover: 'full', cards: 'path', count: 'round', info: 'grid' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'path', count: 'round', info: 'grid' }, coverWide: 'wide.svg',
   opening: { act: 'pull', pull: { axis: 'y', by: 230, dir: 1 }, kicker: 'One last sunset', sayKick: 'This one is for', prompt: 'Pull the sun down', label: 'Invitation: college farewell',
     steps: [[80, 'city'], [650, 'bulbs']], nameAt: 1700, leaveAt: 5200 },
   music: { mood: 'romantic' },

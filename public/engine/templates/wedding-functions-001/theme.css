@@ -39,3 +39,4 @@ body[data-theme="wedding-functions-001"] .sc-hi{font-size:1.5rem}
 .sc.s-boat .wfPetals i{animation:wfFall calc(3.6s + var(--q)*2s) calc(var(--r)*1.2s) ease-in both}
 @keyframes wfFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.85;transform:translate(calc((var(--q) - .5)*46cqw),106cqh) rotate(calc(var(--r)*800deg))}}
 @media (max-height:700px){body[data-theme="wedding-functions-001"] .env.sc>.sc-prompt{bottom:6px}}
+[data-theme="wedding-functions-001"] .inv{--foot:url(/engine/templates/wedding-functions-001/assets/cover.svg);--foot-r:1.35}

@@ -28,3 +28,5 @@ body[data-theme="mundan-001"] .env.sc{--sc-bg:#0B3F54;--sc-ink:#12323F;--sc-acce
 .sc.s-dawn .sun{transform:none;transition:transform 2s cubic-bezier(.2,.7,.3,1)}.sc.s-dawn .mist{opacity:0;transition:opacity 1.6s ease}
 .sc.s-dawn .birds{opacity:1;transform:none;transition:transform 2.4s ease-out,opacity .8s ease}
 .sc.s-open .bell{animation:mdBell 2.8s ease-in-out both}@keyframes mdBell{0%,100%{transform:none}12%{transform:rotate(17deg)}30%{transform:rotate(-14deg)}48%{transform:rotate(10deg)}66%{transform:rotate(-6deg)}84%{transform:rotate(3deg)}}
+[data-theme="mundan-001"] .inv{--foot:url(/engine/templates/mundan-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/mundan-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="mundan-001"] .inv{--sky:.4}

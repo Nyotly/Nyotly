@@ -10,7 +10,7 @@ export const config = design({
     features: ['Pull-the-swing opening', 'Original leheriya, ghewar and peacock artwork', 'Sinjara, puja and jhoola timings', 'Countdown to Teej', 'Venue with Google Maps', 'Guest RSVP', 'Festive music'] },
   fonts: ['Laila:wght@500;600;700', 'Martel Sans:wght@400;600;700'],
   palette: { sawan: '#EEF6DF', leaf: '#1B6239', leheriya: '#F2C233', gulabi: '#B52860', rain: '#7FB693' },
-  look: { cover: 'poster', cards: 'path', count: 'line', info: 'notes' },
+  look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'line', info: 'notes' },
   opening: { act: 'pull', pull: { axis: 'x', by: 150, dir: -1 }, kickerHi: 'आया सावन, आई तीज', kicker: 'The swing is free', sayKick: 'Happy Teej from', prompt: 'Pull the swing left, let go', label: 'Invitation: Hariyali Teej',
     steps: [[300, 'clear'], [900, 'mor']], nameAt: 1900, leaveAt: 6200, bits: { n: 18, cls: 'tjPhool' } },
   music: { mood: 'cheerful' },

@@ -32,3 +32,4 @@ body[data-theme="prize-distribution-001"] .env.sc{--sc-bg:#1B3184;--sc-ink:#F3F7
 .pzstrips i{left:calc(var(--r)*100%);top:-4%;width:1.8cqw;height:4.4cqw;border-radius:1px;background:#FFD968}.pzstrips i:nth-child(3n){background:#fff}.pzstrips i:nth-child(4n){background:#FF6B7D}
 .sc.s-party .pzstrips i{animation:pzFall calc(2.4s + var(--r)*1.8s) calc(var(--q)*1.5s) linear both}
 @keyframes pzFall{0%{opacity:0;transform:none}8%{opacity:1}100%{opacity:1;transform:translate(calc((var(--q) - .5)*30cqw),108cqh) rotate(calc(200deg + var(--r)*600deg))}}
+[data-theme="prize-distribution-001"] .inv{--foot:url(/engine/templates/prize-distribution-001/assets/cover.svg);--foot-r:1.2}

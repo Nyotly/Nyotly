@@ -32,3 +32,4 @@ body[data-theme="ram-navami-001"] .env.sc{--sc-bg:#1D5F80;--sc-ink:#17384A;--sc-
 [data-theme="ram-navami-001"] .sc.s-bells .rn-petals i{animation:rnFall calc(2.6s + var(--r)*2s) calc(var(--q)*1.5s) ease-in both}
 .rn-petals i{left:calc(var(--r)*100%);top:-4%;width:3.1cqw;height:2.4cqw;border-radius:70% 20% 70% 20%;background:#FFB01E}.rn-petals i:nth-child(3n){background:#F2602A}.rn-petals i:nth-child(4n){background:#fff}
 @keyframes rnFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*36cqw),108cqh) rotate(calc(var(--r)*700deg))}}
+[data-theme="ram-navami-001"] .inv{--foot:url(/engine/templates/ram-navami-001/assets/cover.svg);--foot-r:1.2}

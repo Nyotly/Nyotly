@@ -11,7 +11,7 @@ export const config = design({
     features: ['Thank-you notes opening', 'Programme on sticky notes', 'Countdown to the day', 'Venue with Google Maps', 'Team RSVP with family count', 'Cheerful music'] },
   fonts: ['Grandstander:wght@600;700;800', 'Nunito Sans:wght@400;600;700'],
   palette: { sunshine: '#FFD34D', teal: '#0B5B5E', white: '#FFFFFF', orange: '#F47E40', mint: '#C9F0E4' },
-  look: { cover: 'poster', cards: 'tag', count: 'round', info: 'notes' },
+  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'round', info: 'notes' },
   opening: { act: 'each', eachWait: 900, kicker: 'Five notes are still on the desk', sayKick: 'This one is for you', prompt: 'Tap to stick up each note', label: 'Invitation to an employee appreciation event',
     steps: [[50, 'full'], [450, 'glow']], nameAt: 1300 },
   music: { mood: 'cheerful' },

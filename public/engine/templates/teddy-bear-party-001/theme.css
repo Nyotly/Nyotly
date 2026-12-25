@@ -25,3 +25,4 @@ body[data-theme="teddy-bear-party-001"] .sc-name{line-height:1;text-shadow:0 0 .
 .sc .tdS{transform:translateY(120px) scale(.3);opacity:0;transform-origin:50% 100%}.sc.s-pals .tdS{transform:none;opacity:1;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .2s}.sc.s-pals .q1{transition-delay:.12s}.sc.s-pals .q2{transition-delay:.24s}.sc.s-pals .q3{transition-delay:.36s}.sc.s-pals .q4{transition-delay:.5s}
 .sc .tdWave{transform-origin:50% 100%}.sc.s-pals .tdWave{animation:tdWave .55s .7s ease-in-out infinite alternate}.sc.s-pals :is(.v1,.v2){animation-delay:.9s}@keyframes tdWave{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
 .sc .tdCl{animation:tdDrift 14s ease-in-out infinite alternate}@keyframes tdDrift{to{transform:translateX(22px)}}
+[data-theme="teddy-bear-party-001"] .inv{--foot:url(/engine/templates/teddy-bear-party-001/assets/cover.svg);--foot-r:1.2}

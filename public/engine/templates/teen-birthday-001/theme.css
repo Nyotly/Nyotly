@@ -38,3 +38,4 @@ body[data-theme="teen-birthday-001"] .sc-prompt i{background:#4A22B8}
 .sc.s-led .tn-hearts i{animation:tnRise calc(2.6s + var(--r)*2s) calc(var(--q)*1.8s) ease-out both}
 @keyframes tnRise{0%{opacity:0;transform:scale(.3)}15%{opacity:1;transform:translateY(-10cqh)}70%{opacity:.9}100%{opacity:0;transform:translate(calc((var(--q) - .5)*24cqw),-64cqh) rotate(calc((var(--q) - .5)*60deg))}}
 @media (min-aspect-ratio:9/16){body[data-theme="teen-birthday-001"] .env.sc{--sc-size:11cqw}}
+[data-theme="teen-birthday-001"] .inv{--foot:url(/engine/templates/teen-birthday-001/assets/cover.svg);--foot-r:1.2}

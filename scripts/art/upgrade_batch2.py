@@ -126,7 +126,7 @@ def lanterns():   # hundreds of paper lanterns rising over the lake palace, each
         r = random.Random(8); a.add(*(line(f'M{r.uniform(0,w):.0f} {hy+12+(h-hy-12)*r.random():.0f}h{r.uniform(8,44)*k:.0f}', r.choice(('#FFC98A', '#FFE9B0', '#8A7AD0')), 1.4 * k, o=round(r.uniform(.2, .7), 2)) for _ in range(int(w / 4))))
         lamp = a.sym(glow(a, 40, '#FFB04A', .75) + path('M-13 -18Q0 -26 13 -18L9.5 16Q0 20 -9.5 16Z', a.lin('#FFE9A8', '#FF9A3A', '#D8542A')) + ell(0, 15, 9, 2.6, '#FFF6C8') + line('M-4 -21L-3 17M4 -21L3 17', '#D8742A', .7, o=.6)); tiny = a.sym(circ(0, 0, 6, '#FFB04A', o=.25) + rect(-2, -3, 4, 6, '#FFD98A', 1.4))
         big = ((-150, .2, 1.7), (158, .3, 1.9), (-164, .5, 1.3), (128, .56, 1.1), (-96, .64, .9), (60, .68, .8), (164, .12, 1.2), (-70, .8, .6), (110, .8, .62), (-128, .02, 1.1))
-        a.add(*(at(c + x * k, hy * (.04 + .82 * t), lamp, s=round(s * k, 2), r=(i % 3 - 1) * 5) for i, (x, t, s) in enumerate(big)), *(at(x, y, tiny, s=q) for x, y, q in ((r.uniform(0, w), hy * r.uniform(.1, .92), round(r.uniform(.6, 1.6) * k, 2)) for _ in range(int(w / 6))) if x < 760 or y > hy * .72), *(at(r.uniform(0, w), r.uniform(hy + 14, h - 8), tiny, s=round(r.uniform(.5, 1.1) * k, 2)) for _ in range(int(w / 22))))
+        a.add(*(at(c + x * k, hy * (.04 + .82 * t), lamp, s=round(s * k, 2), r=(i % 3 - 1) * 5) for i, (x, t, s) in enumerate(big)), *(at(x, y, tiny, s=q) for x, y, q in ((r.uniform(0, w), hy * r.uniform(.1, .92), round(r.uniform(.6, 1.6) * k, 2)) for _ in range(int(w / 6))) if (x < 760 or y > hy * .72) and not (w < 500 and abs(x - c) < 150 and y < hy * .66)), *(at(r.uniform(0, w), r.uniform(hy + 14, h - 8), tiny, s=round(r.uniform(.5, 1.1) * k, 2)) for _ in range(int(w / 22))))
         bt = lambda s: at(0, 0, path('M-40 0Q0 14 40 0L32 12Q0 20 -32 12Z', '#2A1440') + path('M-14 0V-20Q0 -32 14 -20V0Z', '#C2405A') + rect(-15, -3, 30, 3, '#FFE3B0') + at(0, -8, lamp, s=.3), s=s)
         a.add(at(c - 96 * k, hy + (h - hy) * .56, bt(k)), at(c + 104 * k, hy + (h - hy) * .34, bt(.7 * k)))
     a = Art(400, 820); scene(a, 400, 820, 200, 670, 1); out('midnight-lanterns-birthday-001', 'cover.svg', a)
@@ -271,6 +271,25 @@ def velvet():   # the stage dressed: a swagged gold-fringed valance above, footl
     st = lambda c, q: line('M0 0Q14 5 44 2', '#3E6A3A', 2.4) + at(26, 3, leaf(-13, 4, '#6DA05A', '#2F6B34'), r=60) + at(0, 0, a.sym(rose(a, 10, c)))
     a.add(*(at(x, y, st(RS[k % 3], 0), r=q, sx=sx) for k, (x, y, q, sx) in enumerate(((46, 128, -8, 1), (108, 136, 10, 1), (168, 126, -14, 1), (232, 138, 6, -1), (290, 126, 12, -1), (352, 134, -6, -1), (200, 144, 0, 1))))); a.add(petals(26, 400, 112, 146, ('#C2183E', '#F0587A', '#FFD9CC'), 6, .7)); a.save(f'{T}velvet-stage-wedding-001/assets/footlights.svg')
 
+def media():   # through the viewfinder on premiere night: searchlights, the big screen lit, a film camera and the director's chair in front
+    def scene(a, w, h, c, gy, k):
+        a.add(rect(0, 0, w, h, a.lin(('#05090C', 0), ('#0A1A20', .45), ('#12343A', .78), ('#0B1216', 1))))
+        for x, q, col in ((-150, 17, '#5FE0DA'), (-60, -13, '#F59A4A'), (70, 12, '#5FE0DA'), (160, -18, '#F59A4A')): a.add(at(c + x * k, gy + 4 * k, path(f'M-5 0L{-62*k:.0f} {-gy}H{62*k:.0f}L5 0Z', a.lin((col, 0, 0), (col, .55, .1), (col, 1, .5))), r=q))
+        a.add(stars(a, int(w / 9), w, h * .45), at(c, gy - 60 * k, glow(a, 230 * k, '#F5A85A', .5)))
+        W_, H_ = 270 * k, 150 * k; x0, y0 = c - W_ / 2, gy - 196 * k; cl = a.clip(rect(x0, y0, W_, H_, '#fff', 4 * k))
+        a.add(rect(x0 - 9 * k, y0 - 9 * k, W_ + 18 * k, H_ + 18 * k, '#20282C', 8 * k), rect(x0 - 5 * k, y0 - 5 * k, W_ + 10 * k, H_ + 10 * k, '#F59A4A', 6 * k, o=.9), f'<g clip-path="{cl}">' + rect(x0, y0, W_, H_, a.lin('#1E7F86', '#F7C27A', '#F27A3E')) + circ(c + 20 * k, y0 + 84 * k, 26 * k, '#FFF1C4') + path(f'M{x0} {y0+104*k}L{c-86*k} {y0+62*k}L{c-44*k} {y0+100*k}L{c+6*k} {y0+70*k}L{c+66*k} {y0+108*k}L{c+104*k} {y0+80*k}L{x0+W_} {y0+110*k}V{y0+H_}H{x0}Z', '#8E3F2A') + path(f'M{x0} {y0+124*k}Q{c} {y0+96*k} {x0+W_} {y0+126*k}V{y0+H_}H{x0}Z', '#4E1E1A') + path(f'M{c-8*k} {y0+H_}Q{c+2*k} {y0+126*k} {c+18*k} {y0+113*k}h{5*k}Q{c+20*k} {y0+130*k} {c+44*k} {y0+H_}Z', '#F2D3A0') + '</g>')
+        a.add(rect(c - 124 * k, gy - 38 * k, 10 * k, 40 * k, '#20282C'), rect(c + 114 * k, gy - 38 * k, 10 * k, 40 * k, '#20282C'), rect(0, gy, w, h - gy, a.lin('#10252A', '#060A0C')), rect(0, gy, w, 2 * k, '#5FE0DA', o=.6), path(f'M{c-46*k} {gy}H{c+46*k}L{c+130*k} {h}H{c-130*k}Z', a.lin('#C2402E', '#6E1A14')), path(f'M{c-46*k} {gy}h{5*k}L{c-114*k} {h}h{-16*k}ZM{c+46*k} {gy}h{-5*k}L{c+114*k} {h}h{16*k}Z', '#F5B45A', o=.8))
+        cam = line('M0 -70L-34 0M0 -70L34 0M0 -70V4', '#2E3A40', 6) + line('M0 -70L-34 0M0 -70L34 0M0 -70V4', '#5A6B72', 1.6) + rect(-34, -118, 68, 48, a.lin('#3A474E', '#151B1F'), 6) + rect(-34, -118, 68, 5, '#7A8C94', 3) + ''.join(circ(x, -138, 25, a.lin('#4A585F', '#1A2125')) + circ(x, -138, 25, 'none', stroke='#F59A4A', sw=2) + ring(5, 13, circ(0, 0, 5, '#0B1012')) + circ(x, -138, 4, '#F59A4A') for x in (-19, 25)) + path('M34 -108H48L66 -118V-74L48 -84H34Z', '#20282C') + ell(66, -96, 5, 22, a.lin('#8FF0EA', '#1E7F86')) + circ(-20, -82, 4, '#E8304A') + rect(-52, -106, 18, 16, '#20282C', 3)
+        chair = line('M-30 0L30 -52M30 0L-30 -52', '#C98A4E', 6) + line('M-34 -52H34M-30 0V-3M30 0V-3', '#8A5428', 6) + line('M-32 -52V-108M32 -52V-108M-40 -72H-26M26 -72H40', '#C98A4E', 6) + rect(-33, -58, 66, 11, '#1E7F86', 4) + rect(-36, -106, 72, 26, a.lin('#2FA8A6', '#1A6E72'), 3) + star5(8, '#FFF1C4').replace('<path', '<path transform="translate(0 -93)"', 1)
+        a.add(at(c - 128 * k, gy + 78 * k, shadow(46 * k, 7 * k, .5) + at(0, 0, cam, s=k * 1.02)), at(c + 130 * k, gy + 74 * k, shadow(44 * k, 7 * k, .5) + at(0, 0, chair, s=k * 1.0)))
+        cb = rect(-32, -42, 64, 44, '#141A1D', 3) + line('M-26 -26H26M-26 -13H26M-8 -26V-2', '#5A6B72', 1.4) + at(-32, -44, rect(0, -10, 66, 10, '#fff', 1) + ''.join(path(f'M{x} -10h9l-6 10h-9Z', '#141A1D') for x in (9, 27, 45)), r=-14)
+        a.add(at(c + 34 * k, gy + 104 * k, shadow(34 * k, 5 * k, .5) + at(0, 0, cb, s=.92 * k), r=0), bokeh(a, int(w / 18), w, h * .5, ('#5FE0DA', '#F5B45A'), 2, 6, 20, .5))
+        m, L_ = 22 * k, 34 * k
+        for x, y, sx, sy in ((m, m + 34, 1, 1), (w - m, m + 34, -1, 1), (m, h - m, 1, -1), (w - m, h - m, -1, -1)): a.add(line(f'M{x} {y+sy*L_}V{y}H{x+sx*L_}', '#EAF6F6', 2.4))
+        a.add(circ(m + 18 * k, m + 52 * k, 5 * k, '#E8304A'), rect(w - m - 40 * k, m + 47 * k, 22 * k, 11 * k, 'none', 3, stroke='#EAF6F6', sw=1.6), rect(w - m - 38 * k, m + 49 * k, 13 * k, 7 * k, '#5FE0DA', 1), rect(w - m - 17 * k, m + 50 * k, 2.4 * k, 5 * k, '#EAF6F6'))
+    a = Art(400, 820); scene(a, 400, 820, 200, 706, .98); out('media-launch-001', 'cover.svg', a)
+    a = Art(1440, 900); scene(a, 1440, 900, 400, 736, 1.62); out('media-launch-001', 'wide.svg', a)
+
 def dividers():   # small motifs between the parts, in each design's own language
     def row(slug, w, h, f): a = Art(w, h); f(a); out(slug, 'divider.svg', a)
     fir = lambda a, x, y, s, r_: at(x, y, a.sym(leaf(-24, 5, '#3F8A62', '#14452F')), r=r_, s=s)
@@ -293,6 +312,6 @@ def dividers():   # small motifs between the parts, in each design's own languag
     row('green-threshold-housewarming-001', 240, 36, lambda a: a.add(line('M6 18H88M152 18H234M6 12V24M234 12V24', ink, 1.3), line('M88 18H152', ink, 1, dash='6 4'), path('M102 28V15L120 5L138 15V28Z', '#fff', stroke=ink, sw=1.6), rect(115, 18, 10, 10, '#D2694A'), path('M98 16L120 4L142 16', 'none', stroke='#D2694A', sw=2.6)))
     row('pehli-chaabi-housewarming-001', 230, 32, lambda a: a.add(line('M6 16H82M150 16H224', '#B8791F', 1.4), *(circ(x, 16, 3, '#1F8482') for x in (82, 150, 44, 188)), at(92, 16, circ(10, 0, 9, 'none', stroke='#B8791F', sw=4) + rect(19, -2, 32, 4, '#B8791F', 1) + path('M40 2V10H45V6H48V10H51V2Z', '#B8791F'))))
 
-ALL = 'enchanted manor soiree gold gala sidea lanterns patrika kantha moon aangan pothi aarti threshold neel chaabi royal velvet dividers'.split()
+ALL = 'enchanted manor soiree gold gala sidea lanterns patrika kantha moon aangan pothi aarti threshold neel chaabi royal velvet media dividers'.split()
 if __name__ == '__main__':
     for n in sys.argv[1:] or ALL: globals()[n]()

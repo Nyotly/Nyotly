@@ -10,7 +10,7 @@ export const config = design({
     features: ['Paper theatre opening', 'Suits any event, big or small', 'Every heading can be changed', 'Programme and countdown', 'Venue with Google Maps', 'Guest RSVP', 'Easy, elegant music'] },
   fonts: ['Fraunces:opsz,wght@9..144,500;9..144,600', 'Outfit:wght@400;500;600;700'],
   palette: { teal: '#146169', apricot: '#F6A873', orange: '#E9824A', cream: '#FFF4E6', mist: '#B4D9D5' },
-  look: { cover: 'frame', cards: 'tag', count: 'round', info: 'grid' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'frame', cards: 'tag', count: 'round', info: 'grid' }, coverWide: 'wide.svg',
   opening: { act: 'each', kicker: 'The stage is yours', sayKick: 'You are invited to', prompt: 'Lift out the three shapes', label: 'Invitation',
     eachWait: 900, steps: [[50, 'lit']], nameAt: 700, leaveAt: 4300 },
   music: { mood: 'elegant' },

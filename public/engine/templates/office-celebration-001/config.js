@@ -10,7 +10,7 @@ export const config = design({
     features: ['Printer opening', 'Name printed on the sheet', 'Programme with time tabs', 'Countdown to cake', 'Venue with Google Maps', 'Team RSVP'] },
   fonts: ['Lilita One', 'Outfit:wght@400;500;600;700'],
   palette: { sky: '#BFE6FB', peach: '#FFC7A3', plum: '#5B2A86', coral: '#FF6F59', mint: '#4CC9A7' },
-  look: { cover: 'card', cards: 'tag', count: 'round', info: 'chips' },
+  look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'round', info: 'chips' },
   opening: { act: 'tap', kicker: 'One document is waiting', sayKick: 'Printed for you', prompt: 'Tap the printer', label: 'Invitation to an office celebration',
     steps: [[0, 'print'], [1300, 'pop'], [1900, 'cake']], nameAt: 1900, leaveAt: 5400, bits: { n: 26, cls: 'ocbits' } },
   music: { mood: 'cheerful' },

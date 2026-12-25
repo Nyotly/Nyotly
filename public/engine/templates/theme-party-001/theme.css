@@ -30,3 +30,4 @@ body[data-theme="theme-party-001"] .sc-name{line-height:.98;letter-spacing:-.01e
 .sc .tpSun{transform:scale(.3)}.sc .tpCam{transform:translateY(60px) scale(.7);transform-origin:50% 100%}.sc :is(.tpBoot,.tpD){transform:scale(0) rotate(-40deg)}.sc .tpBoot{transform-origin:50% 100%}.sc .b1{transform:translateX(-160px)}.sc .b2{transform:translateX(160px)}
 .sc.s-tear .tpSun{transform:none;transition:transform 1s .2s cubic-bezier(.2,1.4,.4,1)}.sc.s-roll .tpCam{transform:none;transition:transform .8s cubic-bezier(.2,1.5,.4,1)}.sc.s-roll .tpReel{animation:tpSpin 3s linear infinite}
 .sc.s-pop :is(.tpBoot,.tpD){transform:none;transition:transform .6s calc(var(--d,0)*70ms) cubic-bezier(.2,1.6,.4,1)}
+[data-theme="theme-party-001"] .inv{--foot:url(/engine/templates/theme-party-001/assets/cover.svg);--foot-r:1.2}

@@ -38,3 +38,4 @@ body[data-theme="book-fair-001"] .env.sc{--sc-bg:#12807C;--sc-ink:#fff;--sc-acce
 .sc.s-up .bf-halo{opacity:1;transition:opacity 1.2s ease .3s}
 /* short phones and laptops crop the picture: lift the name */
 @media (min-aspect-ratio:9/16){body[data-theme="book-fair-001"] .env.sc{--sc-size:11cqw}}
+[data-theme="book-fair-001"] .inv{--foot:url(/engine/templates/book-fair-001/assets/cover.svg);--foot-r:1.2}

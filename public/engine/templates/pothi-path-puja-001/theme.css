@@ -159,6 +159,10 @@ body[data-theme="pothi-path-puja-001"] .music-eq i{background:var(--saffron)}
   body[data-theme="pothi-path-puja-001"] .inv.inv-book .sec{max-width:560px;padding-left:48px;padding-right:48px}
   body[data-theme="pothi-path-puja-001"] .inv.inv-book .sec-cover{min-height:0}
 }
+/* the picture: a plate pasted on the cloth cover, and again at the head of the first page */
+[data-theme="pothi-path-puja-001"] .kb-label{width:min(84vw,46svh,460px);padding:9px 9px 16px;top:47%}[data-theme="pothi-path-puja-001"] .kb-emblem{width:100%;margin-bottom:8px;border-radius:2px}
+[data-theme="pothi-path-puja-001"] .cover-content::before{display:none}[data-theme="pothi-path-puja-001"] .sec-cover{max-width:none;padding-top:0;min-height:0}[data-theme="pothi-path-puja-001"] .bk-paper:has(.sec-cover){padding-top:0}
+[data-theme="pothi-path-puja-001"] .sec-cover .sec-decor{position:static;inset:auto;height:auto}[data-theme="pothi-path-puja-001"] .bk-art{position:relative;display:block;width:100%;height:min(46svh,120vw);object-fit:cover;object-position:50% 62%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);margin-bottom:6px}
 /* new opening */
 body[data-theme="pothi-path-puja-001"] .env.sc{--sc-bg:#4E130C;--sc-ink:#FFE9C9;--sc-name:#FFD27A;--sc-accent:#FFD27A;--sc-hi:#FFD27A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:12%;--sc-size:12cqw}
 body[data-theme="pothi-path-puja-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
@@ -170,7 +174,3 @@ body[data-theme="pothi-path-puja-001"] .sc-hi{font-family:var(--display);font-si
 @keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
 .sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
 /* end opening */
-/* the picture: a plate pasted on the cloth cover, and again at the head of the first page */
-[data-theme="pothi-path-puja-001"] .kb-label{width:min(84vw,46svh,460px);padding:9px 9px 16px;top:47%}[data-theme="pothi-path-puja-001"] .kb-emblem{width:100%;margin-bottom:8px;border-radius:2px}
-[data-theme="pothi-path-puja-001"] .cover-content::before{display:none}[data-theme="pothi-path-puja-001"] .sec-cover{max-width:none;padding-top:0;min-height:0}[data-theme="pothi-path-puja-001"] .bk-paper:has(.sec-cover){padding-top:0}
-[data-theme="pothi-path-puja-001"] .bk-art{position:relative;display:block;width:100%;height:min(46svh,120vw);object-fit:cover;object-position:50% 62%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);margin-bottom:6px}

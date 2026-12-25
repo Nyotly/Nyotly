@@ -9,7 +9,7 @@ export const config = design({
     features: ['Pull-the-auto opening', 'Original street artwork that moves', 'Road-map style plan', 'Meter countdown', 'Notes for people travelling in', 'Map and directions', 'Guest RSVP', 'Cheerful road music'] },
   fonts: ['Lilita One', 'Hind:wght@400;500;600;700'],
   palette: { hood: '#FFC91F', green: '#0A5A32', tar: '#1B1A17', cream: '#FFF7DC', chilli: '#E4452E' },
-  look: { cover: 'full', cards: 'path', count: 'big', info: 'chips', head: 'left' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'path', count: 'big', info: 'chips', head: 'left' }, coverWide: 'wide.svg',
   opening: { act: 'pull', pull: { axis: 'x', by: 250, dir: 1 }, kicker: 'Three more to pick up', sayKick: 'Everyone is in', prompt: 'Pull the auto to the right', label: 'Invitation: friends reunion',
     steps: [[60, 'honk'], [420, 'lit']], nameAt: 1100, leaveAt: 4700 },
   music: { mood: 'cheerful' },

@@ -11,7 +11,7 @@ export const config = design({
     features: ['Opening-eyes moment', 'Original Vishukkani in a bell-metal uruli', 'Kani, kaineettam and sadya timings', 'Countdown to Vishu morning', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
   fonts: ['Manjari:wght@400;700', 'Mulish:wght@400;600;700', 'Noto Serif Malayalam:wght@500;600'],
   palette: { teak: '#2A130A', konna: '#FFD23F', kasavu: '#FFF9EA', bronze: '#C08A2A', leaf: '#3F7A2E' },
-  look: { cover: 'full', cards: 'list', count: 'round', info: 'chips' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'list', count: 'round', info: 'chips' }, coverWide: 'wide.svg',
   opening: { act: 'tap', kickerHi: 'വിഷുക്കണി', kickerLang: 'ml', kicker: 'Keep your eyes closed', sayKick: 'Happy Vishu from', prompt: 'Now open your eyes', label: 'Invitation: Vishu at home',
     steps: [[1000, 'lit'], [1500, 'gold']], nameAt: 2400, leaveAt: 6200, bits: { n: 20, cls: 'vsPetals' } },
   music: { mood: 'devotional' },

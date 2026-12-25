@@ -30,3 +30,5 @@ body[data-theme="awards-night-001"] .sc-say{left:23%;right:23%;gap:1.2cqw}body[d
 @keyframes awFl{0%,16%,100%{opacity:0;transform:scale(.4)}4%{opacity:1;transform:none}}
 .aw-dust i{left:calc(8% + var(--r)*84%);top:78%;width:1.5cqw;height:1.5cqw;border-radius:50%;background:#FFE29A}
 .sc.s-flash .aw-dust i{animation:awDust calc(2.4s + var(--q)*1.8s) calc(var(--q)*1.2s) ease-out both}@keyframes awDust{0%{opacity:0}15%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--q) - .5)*24cqw),-66cqh)}}
+[data-theme="awards-night-001"] .inv{--foot:url(/engine/templates/awards-night-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/awards-night-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="awards-night-001"] .inv{--sky:.32}

@@ -9,7 +9,7 @@ export const config = design({
     features: ['Microphone opening', 'Session programme', 'Countdown to the first talk', 'Venue with Google Maps', 'Seat registration', 'Soft background music'] },
   fonts: ['Instrument Serif', 'Instrument Sans:wght@400;600;700'],
   palette: { burgundy: '#7E1F38', wine: '#4B0E20', grey: '#ECE9E8', paper: '#FFFFFF', ink: '#2B2527' },
-  look: { cover: 'split', cards: 'list', count: 'strip', info: 'list', head: 'left' },
+  look: { foot: 'scene', cover: 'split', cards: 'list', count: 'strip', info: 'list', head: 'left' },
   opening: { act: 'tap', kicker: 'The hall is ready', sayKick: 'You are invited to', prompt: 'Tap to switch on the mic', label: 'Invitation to a seminar',
     steps: [[60, 'mic'], [250, 'rings'], [1000, 'topics']], nameAt: 1900 },
   music: { mood: 'elegant' },

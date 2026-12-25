@@ -10,7 +10,7 @@ export const config = design({
     features: ['Sliding-gate opening', 'Original school building with nine lit rooms', 'Campus tour and talk timings', 'What to bring and age guide', 'Questions and answers for parents', 'Map and directions', 'Visit RSVP'] },
   fonts: ['Bricolage Grotesque:wght@500;700;800', 'Hanken Grotesk:wght@400;600;700'],
   palette: { sky: '#BDEBF5', sunshine: '#FFCB3D', green: '#0F6B42', pink: '#F0589B', ink: '#12402D' },
-  look: { cover: 'split', cards: 'ticket', count: 'tiles', info: 'grid', head: 'left' },
+  look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'tiles', info: 'grid', head: 'left' },
   opening: { act: 'pull', pull: { axis: 'x', by: 190, dir: 1 }, kicker: 'Admission open house', sayKick: 'Come in and look around', prompt: 'Slide the gate open', label: 'Invitation: school admission open house',
     steps: [[150, 'door'], [350, 'rooms'], [1200, 'play']], nameAt: 1700, leaveAt: 5200 },
   music: { mood: 'cheerful' },

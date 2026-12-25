@@ -11,7 +11,7 @@ export const config = design({
     features: ['Footprint path opening', 'Original lotus, alpona and paddy art', 'Suits Kojagari and Diwali', 'Puja, bhog and aarti timings', 'Venue with Google Maps', 'Guest RSVP', 'Devotional music'] },
   fonts: ['Yeseva One', 'Alegreya Sans:wght@400;500;700', 'Tiro Bangla', 'Tiro Devanagari Hindi'],
   palette: { night: '#072A2B', leaf: '#3E8F62', rose: '#F28BAE', deeprose: '#7E1645', gold: '#EBC257' },
-  look: { cover: 'full', cards: 'path', count: 'round', info: 'list' },
+  look: { foot: 'scene', cover: 'full', cards: 'path', count: 'round', info: 'list' },
   opening: { act: 'each', kickerHi: '॥ श्री महालक्ष्म्यै नमः ॥', kicker: 'The door is open for Maa', sayKick: 'Lakshmi Puja at home with', prompt: 'Light the footprints inward', label: 'Invitation: Lakshmi Puja at home',
     steps: [[150, 'open'], [900, 'gold']], nameAt: 1700, leaveAt: 5000, bits: { n: 18, cls: 'lkglow' } },
   music: { mood: 'devotional' },

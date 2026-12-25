@@ -38,3 +38,4 @@ body[data-theme="game-night-001"] .sc-name{line-height:.95;text-shadow:0 .05em 0
 .sc.s-walk .gnC{transition:transform .7s cubic-bezier(.3,1.4,.5,1)}.sc.s-walk .c0{transform:translate(-16px,-10px) rotate(-6deg)}.sc.s-walk .c1{transform:translate(-4px,-18px)}.sc.s-walk .c2{transform:translate(4px,-10px) rotate(5deg)}
 /* sticky pawn needs clip, not hidden, on the page wrapper */
 body[data-theme="game-night-001"] .inv{overflow:clip}
+[data-theme="game-night-001"] .inv{--foot:url(/engine/templates/game-night-001/assets/cover.svg);--foot-r:1.2}

@@ -28,3 +28,5 @@ body[data-theme="lakshmi-puja-001"] .env.sc{--sc-bg:#04191E;--sc-accent:#F9B4CB;
 .sc.s-gold .lkglow i{animation:lkRise calc(2.6s + var(--r)*2s) calc(var(--q)*1.6s) ease-out both}
 .lkglow i{left:calc(50% + (var(--r) - .5)*56cqw);top:48%;width:1.5cqw;height:1.5cqw;border-radius:50%;background:#FFE0A8}.lkglow i:nth-child(3n){background:#F9B4CB}
 @keyframes lkRise{0%{opacity:0;transform:none}20%{opacity:.9}100%{opacity:0;transform:translate(calc((var(--q) - .5)*24cqw),-20cqh)}}
+[data-theme="lakshmi-puja-001"] .inv{--foot:url(/engine/templates/lakshmi-puja-001/assets/cover.svg);--foot-r:2.05}
+[data-theme="lakshmi-puja-001"] .inv{--sky:.35}

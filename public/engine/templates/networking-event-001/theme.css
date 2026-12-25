@@ -39,3 +39,4 @@ body[data-theme="networking-event-001"] .env.sc .sc-prompt{background:#fff;color
 .sc .nw-sp{transform:scale(0)}.sc.s-web .nw-sp{transform:none;transition:transform .5s calc(var(--i)*70ms) cubic-bezier(.3,.8,.3,1)}
 .sc .nw-web{opacity:0}.sc.s-web .nw-web{opacity:1;transition:opacity .8s .5s ease}
 @media (max-height:700px) and (max-aspect-ratio:3/4){body[data-theme="networking-event-001"] .env.sc{--sc-say:6.5%;--sc-size:11cqw}}
+[data-theme="networking-event-001"] .inv{--foot:url(/engine/templates/networking-event-001/assets/cover.svg);--foot-r:1.2}

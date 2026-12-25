@@ -16,3 +16,4 @@
 .sc.s-lit .petals i{animation:bmFall calc(2.6s + var(--r)*2s) calc(var(--q)*1.4s) ease-in both}
 .petals i{left:calc(var(--r)*100%);top:-4%;width:3.4cqw;height:2.6cqw;border-radius:70% 20% 70% 20%;background:#FFB02E}.petals i:nth-child(3n){background:#E4405F}
 @keyframes bmFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*40cqw),108cqh) rotate(calc(var(--r)*720deg))}}
+[data-theme="ganesh-chaturthi-001"] .inv{--foot:url(/engine/templates/ganesh-chaturthi-001/assets/cover.svg);--foot-r:1.2}

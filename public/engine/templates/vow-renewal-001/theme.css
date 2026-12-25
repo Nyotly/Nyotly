@@ -35,3 +35,4 @@ body[data-theme="vow-renewal-001"] .sc-name{font-family:var(--hand);line-height:
 .sc.s-seal .seal{opacity:1;transform:none;transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .15s ease}
 .vrGlint i{left:calc(var(--r)*100%);top:calc(2% + var(--q)*24%);width:calc(.8cqw + var(--q)*.9cqw);aspect-ratio:1;border-radius:50%;background:#fff}
 .sc.s-seal .vrGlint i{animation:vrGl calc(1.4s + var(--q)*1.4s) calc(var(--r)*1.4s) ease-in-out infinite}@keyframes vrGl{50%{opacity:.85}}
+[data-theme="vow-renewal-001"] .inv{--foot:url(/engine/templates/vow-renewal-001/assets/cover.svg);--foot-r:1.2}

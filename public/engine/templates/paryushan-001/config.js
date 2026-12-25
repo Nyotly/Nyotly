@@ -10,7 +10,7 @@ export const config = design({
     features: ['Eight-petal lotus opening', 'Original marble torana and Jain emblem', 'Pravachan and pratikraman timings', 'Countdown to the first day', 'Upashray with Google Maps', 'Guest RSVP', 'Calm devotional music'] },
   fonts: ['Marcellus', 'Alegreya Sans:wght@400;500;700', 'Tiro Devanagari Hindi'],
   palette: { marble: '#FBFAF6', sandal: '#84501F', gold: '#C79A4B', kesar: '#F5DDB0', ink: '#3A2A1D' },
-  look: { cover: 'card', cards: 'plain', count: 'big', info: 'grid' },
+  look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'big', info: 'grid' },
   opening: { act: 'tap', kickerHi: 'जय जिनेन्द्र', kicker: 'Eight days for the soul', sayKick: 'Paryushan Parva with', prompt: 'Touch the lotus', label: 'Invitation: Paryushan Parva',
     steps: [[60, 'open'], [2100, 'heart']], nameAt: 2500 },
   music: { mood: 'devotional', volume: .28 },

@@ -11,7 +11,7 @@ export const config = design({
     features: ['Bow that bends with the finger', 'Original ten-headed effigy and fair', 'Ramlila and Ravan Dahan timings', 'Countdown in days', 'Venue with Google Maps', 'Guest RSVP', 'Festive music'] },
   fonts: ['Yatra One', 'Hind:wght@400;500;600;700'],
   palette: { sand: '#FFE8D0', flame: '#B53A0C', black: '#1A0A10', sun: '#FFC24A', red: '#C4211F' },
-  look: { cover: 'poster', cards: 'list', count: 'big', info: 'notes', head: 'left' },
+  look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'big', info: 'notes', head: 'left' },
   opening: { act: 'pull', pull: { axis: 'y', by: 130, dir: 1 }, kickerHi: 'विजयादशमी', kicker: 'Dussehra · Ravan Dahan', sayKick: 'Watch good win with', prompt: 'Pull the string down, let go', label: 'Invitation: Dussehra and Ravan Dahan',
     steps: [[20, 'fly'], [380, 'hit'], [620, 'burn'], [1350, 'fall'], [1800, 'works']], nameAt: 2000, leaveAt: 5600, bits: { n: 30, cls: 'dsBits' } },
   music: { mood: 'festive' },

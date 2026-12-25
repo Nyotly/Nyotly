@@ -10,7 +10,7 @@ export const config = design({
     features: ['Press-and-hold painting opening', 'Original hand-print artwork', 'Programme with timings', 'What to wear and bring', 'Countdown in paint colours', 'Map and directions', 'Family RSVP'] },
   fonts: ['Grandstander:wght@600;700;800', 'Lexend:wght@400;500;600;700'],
   palette: { paper: '#FFFFFF', coral: '#F2543D', blue: '#2B62D9', yellow: '#FFB800', pink: '#E83E8C', leaf: '#23A25A' }, coverWide: 'wide.svg',
-  look: { cover: 'frame', cards: 'plain', count: 'round', info: 'chips' },
+  look: { foot: 'wide', cover: 'frame', cards: 'plain', count: 'round', info: 'chips' },
   opening: { act: 'hold', holdMs: 2000, kicker: 'We made you something', sayKick: 'For the hands that raise us', prompt: 'Press and hold to paint', label: 'Invitation: Parents’ Day at school',
     steps: [[80, 'grow'], [900, 'sun']], nameAt: 1500, leaveAt: 5000 },
   music: { mood: 'cheerful' },

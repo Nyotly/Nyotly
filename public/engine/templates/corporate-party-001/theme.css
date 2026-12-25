@@ -43,3 +43,4 @@ body[data-theme="corporate-party-001"] .sc-sk{color:#FFB070;letter-spacing:0;tex
 .sc.s-disco .cp-gl{animation:cpGl 1.3s ease-in-out infinite alternate}.sc .cp-g2{animation-delay:-.7s!important}@keyframes cpGl{from{transform:scale(.45)}}
 .cp-conf i{left:calc(var(--r)*100%);top:-4%;width:2.6cqw;height:1.5cqw;background:#FF7A1A}.cp-conf i:nth-child(3n){background:#fff}.cp-conf i:nth-child(3n+1){background:#86A4FF}
 .sc.s-disco .cp-conf i{animation:cpFall calc(2.6s + var(--q)*1.8s) calc(var(--q)*1s) ease-in both}@keyframes cpFall{0%{opacity:0}8%{opacity:1}100%{opacity:1;transform:translate(calc((var(--q) - .5)*30cqw),108cqh) rotate(calc(var(--r)*900deg))}}
+[data-theme="corporate-party-001"] .inv{--foot:url(/engine/templates/corporate-party-001/assets/cover.svg);--foot-r:1.2}

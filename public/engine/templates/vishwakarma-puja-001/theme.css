@@ -32,3 +32,4 @@ body[data-theme="vishwakarma-puja-001"] .env.sc{--sc-bg:#12304A;--sc-ink:#12304A
 .sc.s-petals .vkp i{animation:vkFall calc(2.4s + var(--r)*1.8s) calc(var(--q)*1.6s) ease-in both}
 .vkp i{left:calc(6% + var(--r)*84%);top:39%;width:3cqw;height:2.2cqw;border-radius:70% 20% 70% 20%;background:#FFC021}.vkp i:nth-child(3n){background:#F2682A}
 @keyframes vkFall{0%{opacity:0;transform:none}12%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*24cqw),46cqh) rotate(calc(var(--r)*620deg))}}
+[data-theme="vishwakarma-puja-001"] .inv{--foot:url(/engine/templates/vishwakarma-puja-001/assets/cover.svg);--foot-r:1.2}

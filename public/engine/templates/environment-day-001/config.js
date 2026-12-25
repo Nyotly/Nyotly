@@ -10,7 +10,7 @@ export const config = design({
     features: ['Hold-to-water opening', 'Original cut-paper earth and tree', 'Planting plan with timings', 'Plastic-free notes', 'Countdown', 'School location with Google Maps', 'RSVP that counts saplings'] },
   fonts: ['Caprasimo', 'Figtree:wght@400;600;700'],
   palette: { sky: '#BFE3E6', leaf: '#5FA94E', soil: '#7A4A28', clay: '#C98B55', bird: '#D8452F' },
-  look: { cover: 'full', cards: 'path', count: 'strip', info: 'chips' }, coverWide: 'wide.svg',
+  look: { foot: 'wide', cover: 'full', cards: 'path', count: 'strip', info: 'chips' }, coverWide: 'wide.svg',
   opening: { act: 'hold', holdMs: 2600, kicker: 'There is a seed under here', sayKick: 'Come and plant with us on', prompt: 'Hold to water the seed', label: 'Invitation: Environment Day',
     steps: [[80, 'tree'], [900, 'birds']], nameAt: 1700 },
   music: { mood: 'cheerful' },

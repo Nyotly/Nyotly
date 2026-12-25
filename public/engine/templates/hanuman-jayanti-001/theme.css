@@ -32,3 +32,4 @@ body[data-theme="hanuman-jayanti-001"] .env.sc{--sc-bg:#1D1038;--sc-accent:#FFC2
 .sc.s-shine .hjp i{animation:hjFall calc(2.8s + var(--r)*2s) calc(var(--q)*1.4s) ease-in both}
 .hjp i{left:calc(var(--r)*100%);top:-4%;width:3.2cqw;height:2.5cqw;border-radius:70% 20% 70% 20%;background:#FFC24A}.hjp i:nth-child(3n){background:#FF6A2A}
 @keyframes hjFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*40cqw),108cqh) rotate(calc(var(--r)*720deg))}}
+[data-theme="hanuman-jayanti-001"] .inv{--foot:url(/engine/templates/hanuman-jayanti-001/assets/cover.svg);--foot-r:1.2}

@@ -41,3 +41,4 @@ body[data-theme="pool-party-001"] .env.sc>.sc-plaque{padding:8px 18px;border-rad
 .sc.s-splash .plDrops{animation:plBurst .8s cubic-bezier(.1,.7,.4,1) both}@keyframes plBurst{0%{opacity:0;transform:scale(.2)}15%{opacity:1}100%{opacity:0;transform:scale(2.5)}}
 .sc .f0{transform:translate(-280px,190px) rotate(-70deg)}.sc .f1{transform:translate(230px,-120px) rotate(120deg)}.sc .f2{transform:translate(220px,210px) rotate(-140deg)}.sc .f3{transform:translate(-230px,-70px) rotate(60deg)}.sc .f4{transform:translate(20px,240px) rotate(300deg)}
 .sc.s-float .plF{transform:none;transition:transform 1.9s cubic-bezier(.15,.75,.3,1)}.sc.s-float .f1{transition-delay:.12s}.sc.s-float .f2{transition-delay:.2s}.sc.s-float .f3{transition-delay:.3s}.sc.s-float .f4{transition-delay:.4s}
+[data-theme="pool-party-001"] .inv{--foot:url(/engine/templates/pool-party-001/assets/cover.svg);--foot-r:1.2}

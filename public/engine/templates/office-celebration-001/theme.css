@@ -21,3 +21,4 @@ body[data-theme="office-celebration-001"] .env.sc{--sc-bg:#A9DCF8;--sc-ink:#2B23
 .sc .front{transform-origin:50% 0}.sc.s-cake .front{transform:translateY(74px) scale(1.07);transition:transform .75s cubic-bezier(.3,0,.2,1)}
 .ocbits i{left:calc(8% + var(--r)*84%);top:calc(16% + var(--q)*52%);width:9px;height:5px;border-radius:1px;background:#FF6F59}.ocbits i:nth-child(3n){background:#FFCB3D;width:7px;height:7px;border-radius:50%}.ocbits i:nth-child(3n+1){background:#5B2A86}
 .sc.s-pop .ocbits i{animation:ocFall 3.4s ease-out calc(var(--q)*.5s) both}@keyframes ocFall{0%{opacity:0;transform:translateY(120px) scale(.3)}18%{opacity:1;transform:translateY(-30px) rotate(calc(var(--r)*300deg))}100%{opacity:0;transform:translateY(200px) rotate(calc(var(--r)*900deg))}}
+[data-theme="office-celebration-001"] .inv{--foot:url(/engine/templates/office-celebration-001/assets/cover.svg);--foot-r:1.2}

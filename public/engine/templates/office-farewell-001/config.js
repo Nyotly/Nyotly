@@ -10,7 +10,7 @@ export const config = design({
     features: ['Pack the box opening', 'Signed card cover', 'Programme for the last day', 'Countdown to the farewell', 'Venue with Google Maps', 'Team RSVP'] },
   fonts: ['Shantell Sans:wght@500;600;700', 'Karla:wght@400;600;700'],
   palette: { teal: '#11696D', kraft: '#E3B27A', coral: '#E8674A', aqua: '#BFE5E0', white: '#FFFFFF' },
-  look: { cover: 'poster', cards: 'plain', count: 'line', info: 'notes' },
+  look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'line', info: 'notes' },
   opening: { act: 'each', eachWait: 900, kicker: 'The desk is almost empty', sayKick: 'One more round of tea with', prompt: 'Tap to pack each thing', label: 'Invitation to an office farewell',
     steps: [[50, 'full'], [250, 'signed']], nameAt: 1700, leaveAt: 5100 },
   music: { mood: 'elegant' },

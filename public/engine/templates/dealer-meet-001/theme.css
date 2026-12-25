@@ -28,3 +28,4 @@ body[data-theme="dealer-meet-001"] .sc-prompt i{background:#07565A}
 
 /* phone: keep the opening line clear of the white border of the sign */
 @media(max-width:600px){[data-theme="dealer-meet-001"] .sc-kick{display:block;margin-top:22px}}
+[data-theme="dealer-meet-001"] .inv{--foot:url(/engine/templates/dealer-meet-001/assets/cover.svg);--foot-r:1.2}

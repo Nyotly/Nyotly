@@ -32,7 +32,7 @@ def bg(a, *cs, tile=None, o=1): return rect(0, 0, 400, 820, a.lin(*cs)) + (rect(
 
 def mandap():
     a = take(U.mandap, (('strings', 'str'), ('swag', 'swg'), ('drape', 'drp'), ('fire', 'fire')))
-    save('mandap-wedding-001', a, flat(a.calls[:9]), part('petals', a.calls[9][0]), part('rang', *a.calls[9][1:]), *(part('dy', x, n=i) for i, x in enumerate(a.calls[10])))
+    save('mandap-wedding-001', a, flat(a.calls[:-2]), part('petals', a.calls[-2][0]), part('rang', *a.calls[-2][1:]), *(part('dy', x, n=i) for i, x in enumerate(a.calls[-1])))
 def gath():
     a = take(U.gath); c = a.calls
     save('gathbandhan-wedding-001', a, bg(a, '#4A0713', '#7A0F22', '#5E0A16', tile=a.tile(34, 34, ''), o=.0) + rect(0, 0, 400, 820, jaali(a, 34, '#C9922E', .8), o=.2), at(200, D + 236, part('halo', glow(a, 260, '#FFB46A', .75))),

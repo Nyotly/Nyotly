@@ -33,3 +33,4 @@ body[data-theme="independence-day-001"] .sc-name{text-transform:uppercase;line-h
 .id-pet i{left:calc(20% + var(--r)*60%);top:4%;width:2.8cqw;height:1.9cqw;border-radius:70% 20% 70% 20%;background:#F08A14}.id-pet i:nth-child(3n){background:#E84A6F}.id-pet i:nth-child(3n+1){background:#FFC83A}
 .sc.s-petals .id-pet i{animation:idFall calc(2.4s + var(--q)*1.8s) calc(var(--r)*.5s) cubic-bezier(.3,.3,.6,1) both}
 @keyframes idFall{0%{opacity:0;transform:none}8%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*40cqw),76cqh) rotate(calc(var(--r)*640deg))}}
+[data-theme="independence-day-001"] .inv{--foot:url(/engine/templates/independence-day-001/assets/cover.svg);--foot-r:1.2}

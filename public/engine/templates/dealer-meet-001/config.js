@@ -9,7 +9,7 @@ export const config = design({
     features: ['Roads-and-trucks opening', 'Day plan along a road', 'Countdown to the meet', 'Travel and stay notes for dealers', 'Venue with Google Maps', 'Dealer RSVP with count'] },
   fonts: ['Barlow Condensed:wght@600;700', 'Barlow:wght@400;600;700'],
   palette: { mist: '#F1F6F3', teal: '#07565A', yellow: '#FFC629', road: '#24474B', brick: '#E8562A' },
-  look: { cover: 'split', cards: 'path', count: 'strip', info: 'list', head: 'left' },
+  look: { foot: 'scene', cover: 'split', cards: 'path', count: 'strip', info: 'list', head: 'left' },
   opening: { act: 'tap', kicker: 'Every road leads here', sayKick: 'You are invited to', prompt: 'Tap to light the roads', label: 'Invitation: dealer meet',
     steps: [[60, 'routes'], [650, 'drive'], [1900, 'hub']], nameAt: 2200, leaveAt: 5400 },
   music: { mood: 'cheerful' },

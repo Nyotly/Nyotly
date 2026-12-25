@@ -10,7 +10,7 @@ export const config = design({
     features: ['Lift-the-veil opening', 'Original peony, lace and cane artwork', 'Brunch and games programme', 'Notes for the bridesmaids’ surprises', 'Venue with Google Maps', 'Guest RSVP', 'Romantic music'] },
   fonts: ['Instrument Serif:ital@0;1', 'Karla:wght@400;600;700'],
   palette: { lace: '#FCF3F1', peony: '#A32A57', blush: '#F7B9C6', sage: '#93B08A', leaf: '#2F4A35' },
-  look: { cover: 'card', cards: 'tag', count: 'round', info: 'notes' },
+  look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'round', info: 'notes' },
   opening: { act: 'pull', pull: { axis: 'y', by: 220, dir: -1 }, kicker: 'A seat for the bride to be', sayKick: 'A bridal shower for', prompt: 'Lift the veil upwards', label: 'Invitation: a bridal shower',
     steps: [[100, 'lift'], [500, 'bloom']], nameAt: 1300, leaveAt: 4600, bits: { n: 20, cls: 'bsPetals' } },
   music: { mood: 'romantic' },

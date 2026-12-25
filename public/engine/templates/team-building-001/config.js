@@ -10,7 +10,7 @@ export const config = design({
     features: ['Tangram boat opening', 'Outing plan with timings', 'Countdown to the trip', 'Meeting point with Google Maps', 'Packing notes', 'Team RSVP', 'Cheerful music'] },
   fonts: ['Lilita One', 'Lexend:wght@400;600;700'],
   palette: { sea: '#0F6E9B', orange: '#F26A1B', sun: '#FFC765', coral: '#F7595F', foam: '#E8F6F8' },
-  look: { cover: 'full', cards: 'path', count: 'tiles', info: 'grid', side: 'right' },
+  look: { foot: 'wide', cover: 'full', cards: 'path', count: 'tiles', info: 'grid', side: 'right' },
   coverWide: 'wide.svg',
   opening: { act: 'each', eachWait: 800, kicker: 'Our boat is in seven pieces', sayKick: 'Come aboard for', prompt: 'Touch all seven pieces', label: 'Invitation to a team building day',
     steps: [[50, 'mast'], [350, 'crew'], [900, 'oars']], nameAt: 1700, leaveAt: 5200 },

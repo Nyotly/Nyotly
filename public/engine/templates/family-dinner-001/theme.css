@@ -38,3 +38,5 @@ body[data-theme="family-dinner-001"] .env.sc{--sc-bg:#4A110C;--sc-ink:#FFF3E2;--
 .sc .fdChalk{opacity:0}.sc.s-near .fdChalk{opacity:1;transition:opacity 1s ease .3s}
 .sc .fdWater{opacity:0;transform:translateY(120px)}.sc.s-near .fdWater{opacity:1;transform:none;transition:transform .8s cubic-bezier(.2,.9,.3,1) .35s,opacity .3s .35s}
 .sc .fdSt{opacity:0}.sc.s-near .fdSt{animation:fdSteam 2.8s ease-out infinite}.sc .t1{animation-delay:.7s!important}.sc .t2{animation-delay:1.3s!important}@keyframes fdSteam{0%{opacity:0;transform:translateY(16px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-26px)}}
+[data-theme="family-dinner-001"] .inv{--foot:url(/engine/templates/family-dinner-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/family-dinner-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="family-dinner-001"] .inv{--sky:.38}

@@ -23,3 +23,4 @@ body[data-theme="company-anniversary-001"] .sc-prompt i{background:#A8692B}
 .sc.s-leaf .lvs i{animation:grLeaf calc(3s + var(--r)*2s) calc(var(--q)*1s) ease-in both}
 .lvs i{left:calc(var(--r)*100%);top:-4%;width:3.4cqw;height:1.9cqw;border-radius:100% 0;background:#7FB08A}.lvs i:nth-child(3n){background:#E0A560}
 @keyframes grLeaf{0%{opacity:0;transform:none}12%{opacity:.9}85%{opacity:.8}100%{opacity:0;transform:translate(calc((var(--q) - .7)*46cqw),104cqh) rotate(calc(var(--r)*560deg))}}
+[data-theme="company-anniversary-001"] .inv{--foot:url(/engine/templates/company-anniversary-001/assets/cover.svg);--foot-r:1.2}

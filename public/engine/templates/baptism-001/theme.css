@@ -31,3 +31,4 @@ body[data-theme="baptism-001"] .env.sc{--sc-bg:#A9C9D6;--sc-ink:#17384A;--sc-acc
 .sc.s-light .bpdove{transform:translateY(8px) scale(1.06);transition:transform 1.8s ease-out}
 .bpBit i{left:calc(50% + (var(--r) - .5)*62cqw);top:calc(24cqh + var(--q)*34cqh);width:calc(.8cqw + var(--q)*1.4cqw);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 2cqw 1cqw rgba(255,244,205,.8)}
 .sc.s-light .bpBit i{animation:bpMote calc(2.6s + var(--r)*1.6s) calc(var(--q)*1s) ease-in-out both}@keyframes bpMote{0%{opacity:0;transform:none}45%{opacity:.95}100%{opacity:0;transform:translateY(12cqh)}}
+[data-theme="baptism-001"] .inv{--foot:url(/engine/templates/baptism-001/assets/cover.svg);--foot-r:1.2}

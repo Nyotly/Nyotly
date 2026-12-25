@@ -10,7 +10,7 @@ export const config = design({
     features: ['Make-the-pachadi opening', 'Original muggu, mango toran and six-taste artwork', 'What each taste stands for', 'Puja, panchangam and lunch timings', 'Countdown to Ugadi', 'Venue with Google Maps', 'Guest RSVP', 'Festive music'] },
   fonts: ['Ramaraja', 'Mandali', 'Noto Serif Telugu:wght@500;600'],
   palette: { mango: '#F3F7DA', leaf: '#2F6B1F', floor: '#8C3522', turmeric: '#F2C53A', jaggery: '#7A3E10' },
-  look: { cover: 'card', cards: 'plain', count: 'tiles', info: 'grid' },
+  look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'tiles', info: 'grid' },
   opening: { act: 'each', kickerHi: 'ఉగాది శుభాకాంక్షలు', kickerLang: 'te', kicker: 'The new year begins with a spoonful', sayKick: 'Happy Ugadi from', prompt: 'Drop in all six tastes', label: 'Invitation: Ugadi at home',
     steps: [[150, 'mix'], [700, 'bloom']], nameAt: 1700, leaveAt: 5400, bits: { n: 18, cls: 'ugPuvvu' } },
   music: { mood: 'festive' },

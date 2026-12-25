@@ -33,3 +33,4 @@ body[data-theme="pyjama-party-001"] :is(.env.sc>.sc-plaque,.sc-sk,.sc-line){back
 .ppBits i{left:calc(var(--r)*96%);top:-6%;width:3.2cqw;height:6cqw;border-radius:90% 20% 90% 30%;background:linear-gradient(110deg,#fff,#E4DAFB)}
 .sc.s-burst .ppBits i{animation:ppFall calc(3.4s + var(--q)*2.4s) calc(var(--r)*1.4s) linear both}@keyframes ppFall{0%{opacity:0;transform:none}8%{opacity:1}40%{transform:translate(8cqw,44cqh) rotate(90deg)}70%{transform:translate(-6cqw,76cqh) rotate(20deg)}100%{opacity:1;transform:translate(4cqw,112cqh) rotate(140deg)}}
 @media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="pyjama-party-001"] .inv .sec-cover .cover-inner{border:0!important;background:#F6F0FF!important;border-radius:0!important;height:100%;display:flex;flex-direction:column;justify-content:center}}
+[data-theme="pyjama-party-001"] .inv{--foot:url(/engine/templates/pyjama-party-001/assets/cover.svg);--foot-r:1.2}

@@ -36,3 +36,4 @@ body[data-theme="education-workshop-001"] .env.sc{--sc-bg:#142C9F;--sc-ink:#fff;
 .sc.s-grid .ws-lines{opacity:1;transition:opacity .5s .5s ease}
 .sc.s-idea .ws-idea{opacity:1;transform:none;transition:opacity .5s ease,transform .7s cubic-bezier(.3,1.6,.5,1)}.sc:not(.s-idea) .ws-idea{transform:scale(.5)}
 @media (min-aspect-ratio:53/100){body[data-theme="education-workshop-001"] .sc .sc-pic svg{height:auto;aspect-ratio:400/820;margin-top:-10%}} /* short screens and laptops: keep the top of the picture, so the line below the name stays clear */
+[data-theme="education-workshop-001"] .inv{--foot:url(/engine/templates/education-workshop-001/assets/cover.svg);--foot-r:1.2}

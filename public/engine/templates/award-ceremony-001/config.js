@@ -10,7 +10,7 @@ export const config = design({
     features: ['Velvet unveiling opening', 'Original crystal trophy artwork', 'Order of the ceremony', 'Countdown to the evening', 'Seating and protocol notes', 'Venue with Google Maps', 'Guest RSVP', 'Elegant music'] },
   fonts: ['Marcellus', 'Figtree:wght@400;500;600;700'],
   palette: { silver: '#EFEDF6', violet: '#5B2A9D', velvet: '#35105F', steel: '#8C86A3', white: '#FFFFFF' },
-  look: { cover: 'split', cards: 'panel', count: 'line', info: 'list' },
+  look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'line', info: 'list' },
   opening: { act: 'tap', kicker: 'Something is waiting to be unveiled', sayKick: 'You are invited to', prompt: 'Tap to lift the velvet', label: 'Invitation: award ceremony',
     steps: [[60, 'lift'], [750, 'lines'], [1750, 'form'], [2000, 'shine']], nameAt: 2300, leaveAt: 5600 },
   music: { mood: 'elegant' },

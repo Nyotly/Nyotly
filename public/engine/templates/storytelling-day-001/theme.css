@@ -38,3 +38,4 @@ body[data-theme="storytelling-day-001"] .sc-prompt i{background:#C2453C}
 .stSpark i{left:calc(12% + var(--r)*76%);top:calc(34% + var(--q)*40%);width:1.1cqw;height:1.1cqw;border-radius:50%;background:#FFF3C9}
 .sc.s-walk .stSpark i{animation:stDust calc(2.4s + var(--q)*2s) calc(var(--r)*1.4s) ease-in-out both}
 @keyframes stDust{0%{opacity:0}40%{opacity:.9}100%{opacity:0;transform:translateY(-16cqh)}}
+[data-theme="storytelling-day-001"] .inv{--foot:url(/engine/templates/storytelling-day-001/assets/cover.svg);--foot-r:1.2}

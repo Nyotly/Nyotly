@@ -9,7 +9,7 @@ export const config = design({
     features: ['Pour-the-chai opening', 'Original monsoon artwork', 'Easy plan for the evening', 'Notes on food, rain and children', 'Countdown to the evening', 'Map and directions', 'Guest RSVP', 'Light, happy music'] },
   fonts: ['Caveat Brush', 'Figtree:wght@400;500;600;700'],
   palette: { forest: '#14463A', leaf: '#3F8F62', ginger: '#E07A2B', mist: '#E8F1E7', chilli: '#B5492C' },
-  look: { cover: 'poster', cards: 'plain', count: 'round', info: 'grid' },
+  look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'round', info: 'grid' },
   opening: { act: 'hold', holdMs: 2100, kicker: 'It is raining outside', sayKick: 'The kettle is on', prompt: 'Hold to pour the chai', label: 'Invitation: weekend get-together',
     steps: [[60, 'rest'], [350, 'clear'], [800, 'friends']], nameAt: 1700, leaveAt: 5300 },
   music: { mood: 'cheerful' },

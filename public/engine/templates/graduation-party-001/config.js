@@ -10,7 +10,7 @@ export const config = design({
     features: ['Cap-toss opening', 'Original polaroid artwork', 'Party plan', 'Big countdown', 'Venue with Google Maps', 'Guest RSVP', 'Cheerful music'] },
   fonts: ['Shrikhand', 'Work Sans:wght@400;500;600;700'],
   palette: { coral: '#DD4A35', navy: '#1B2A52', butter: '#FFC857', cream: '#FFF6EA', mint: '#7CC6B8' },
-  look: { cover: 'card', cards: 'panel', count: 'big', info: 'notes' },
+  look: { foot: 'scene', cover: 'card', cards: 'panel', count: 'big', info: 'notes' },
   opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: -1 }, kicker: 'Exams over, party on', sayKick: 'Hats off to', prompt: 'Pull up to throw the cap', label: 'Invitation: a graduation party',
     steps: [[10, 'fly'], [260, 'pop'], [900, 'land'], [1250, 'pow']], nameAt: 1500, leaveAt: 4900, bits: { n: 36, cls: 'gpBits' } },
   music: { mood: 'cheerful' },

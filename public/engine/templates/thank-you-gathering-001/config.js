@@ -10,7 +10,7 @@ export const config = design({
     features: ['Three parcels to untie', 'Original kraft-paper artwork', 'Room for your thank-you note', 'Programme for the day', 'Venue with Google Maps', 'Guest RSVP', 'Warm music'] },
   fonts: ['Young Serif', 'Karla:wght@400;500;600;700'],
   palette: { kraft: '#C99A66', cream: '#FBF5EA', sage: '#A9BB9A', plum: '#5B2A48', marigold: '#F08A14' },
-  look: { cover: 'split', cards: 'plain', count: 'strip', info: 'notes', head: 'left' },
+  look: { foot: 'scene', cover: 'split', cards: 'plain', count: 'strip', info: 'notes', head: 'left' },
   opening: { act: 'each', kicker: 'Something small for you', sayKick: 'From our home to yours', prompt: 'Untie the three parcels', label: 'Invitation: a thank-you gathering',
     eachWait: 700, steps: [[50, 'glow']], nameAt: 700, leaveAt: 4300 },
   music: { mood: 'cheerful' },
