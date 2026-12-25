@@ -173,7 +173,12 @@ function fieldWidget(f, path) {
           a.play().then(() => { btn.textContent = '❚❚ Stop preview'; }).catch(() => toast('Could not play the preview.', 'bad'));
           a.onended = () => { btn.textContent = '▶ Preview track'; };
         });
-        wrap.append(h('div', { class: 'ed-row' }, btn));
+        const row = h('div', { class: 'ed-row' }, btn);
+        wrap.append(row);
+        // "Our own song from YouTube": show its link box only when chosen; the preview button is for NYOTLY tracks
+        const sync = () => { const yt = input.value === 'youtube'; row.hidden = yt; const box = document.querySelector('[data-path="music.youtube"]'); if (box) box.hidden = !yt; };
+        input.addEventListener('change', () => { a?.pause(); btn.textContent = '▶ Preview track'; sync(); });
+        requestAnimationFrame(sync);
       }
       wrap.append(...[help, errBox].filter(Boolean));
       return wrap;
@@ -206,7 +211,7 @@ function fieldWidget(f, path) {
       sync(); return wrap;
     }
     default:
-      input = h('input', { id, type: { date: 'date', time: 'time', url: 'url', link: 'url', phone: 'tel' }[f.type] || 'text', maxlength: f.max ? String(f.max) : null, placeholder: f.placeholder || null, autocomplete: 'off', inputmode: { url: 'url', link: 'url', phone: 'tel' }[f.type] || null });
+      input = h('input', { id, type: { date: 'date', time: 'time', url: 'url', link: 'url', youtube: 'url', phone: 'tel' }[f.type] || 'text', maxlength: f.max ? String(f.max) : null, placeholder: f.placeholder || null, autocomplete: 'off', inputmode: { url: 'url', link: 'url', youtube: 'url', phone: 'tel' }[f.type] || null });
       input.value = val ?? '';
   }
   input.addEventListener('input', () => { setAt(S.draft, path, input.value); changed(); });

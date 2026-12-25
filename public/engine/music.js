@@ -2,7 +2,7 @@
 // • Never autoplays: playback starts only inside the guest's tap on the seal/opening element.
 // • Gentle default volume with a fade-in; visible pause/resume and mute controls.
 // • Remembers the guest's choice; pauses when the tab is hidden; degrades gracefully if blocked.
-import { tracks, trackFiles, resolveTrack } from './music/library.js';
+import { tracks, trackFiles, resolveTrack, youtubeId } from './music/library.js';
 
 const PREF = 'nyotly-music';
 const pref = {
@@ -13,6 +13,13 @@ const saveData = () => !!navigator.connection?.saveData;
 
 export function createMusic(config, content) {
   const enabled = content?.music?.enabled !== false && config.music?.enabled !== false;
+  // The owner's own song from YouTube: never played by NYOTLY's audio, only in YouTube's own visible player when a guest taps it.
+  const yt = content?.music?.track === 'youtube' ? youtubeId(content.music.youtube) : '';
+  if (enabled && yt) {   // enabled:false keeps every opening's own music toggle hidden; the song button appears after opening
+    const noop = () => {};
+    return { enabled: false, state: 'idle', muted: false, wanted: false, title: 'Our song', trackId: 'youtube', youtube: yt,
+      prepare: noop, start: noop, pause: noop, resume: noop, toggleMute: noop, setWanted: noop, on() { return noop; } };
+  }
   const id = resolveTrack(config, content);
   const files = trackFiles(id);
   const volume = Math.min(1, Math.max(0, config.music?.volume ?? .35));
@@ -93,7 +100,39 @@ const ICON = {
 };
 const svg = d => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); s.append(p); return s; };
 
+/* The owner's own song: a small "Our song" button; a tap opens YouTube's player (visible, as YouTube requires) and starts it. */
+function mountYouTubeSong(id) {
+  const bar = document.createElement('div'); bar.className = 'music-ctl music-yt-pill'; bar.dataset.state = 'idle';
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'music-yt-open';
+  btn.setAttribute('aria-label', 'Play our song (opens a YouTube player)');
+  const eq = document.createElement('span'); eq.className = 'music-eq'; eq.setAttribute('aria-hidden', 'true'); eq.innerHTML = '<i></i><i></i><i></i>';
+  const label = document.createElement('span'); label.className = 'music-title'; label.textContent = 'Our song';
+  const ico = document.createElement('span'); ico.className = 'music-btn'; ico.append(svg(ICON.play));
+  btn.append(eq, label, ico); bar.append(btn);
+  let panel = null;
+  const close = () => { panel?.remove(); panel = null; bar.hidden = false; btn.focus(); };
+  btn.addEventListener('click', () => {
+    if (panel) return;
+    document.dispatchEvent(new CustomEvent('nyotly:video'));   // anything else playing makes way
+    panel = document.createElement('div'); panel.className = 'music-yt'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Our song on YouTube');
+    const head = document.createElement('div'); head.className = 'music-yt-head';
+    const t = document.createElement('span'); t.textContent = '♪ Our song';
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'music-yt-close'; x.setAttribute('aria-label', 'Close the song player'); x.textContent = '✕';
+    x.addEventListener('click', close); head.append(t, x);
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0`;
+    f.title = 'Our song (YouTube)'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.setAttribute('allowfullscreen', '');
+    panel.append(head, f);
+    panel.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    document.body.append(panel); bar.hidden = true; x.focus();
+  });
+  document.body.append(bar);
+  return bar;
+}
+
 export function mountMusicControls(music) {
+  if (music.youtube) return mountYouTubeSong(music.youtube);
   if (!music.enabled) return null;
   const bar = document.createElement('div'); bar.className = 'music-ctl'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Background music');
   const label = document.createElement('span'); label.className = 'music-title';

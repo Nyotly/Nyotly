@@ -29,13 +29,25 @@ export function resolveTrack(config, content) {
   return Object.keys(tracks).find(id => tracks[id].mood === mood) || 'elegant-evening';
 }
 
+/** A YouTube link (watch, youtu.be, shorts, music.youtube.com) → its video id, or '' if it is not one. */
+export function youtubeId(v) {
+  if (typeof v !== 'string' || !v || v.length > 500) return '';
+  let u; try { u = new URL(v.trim()); } catch { return ''; }
+  if (u.protocol !== 'https:' || u.username) return '';
+  const host = u.hostname.replace(/^(www|m|music)\./, '');
+  const id = host === 'youtu.be' ? u.pathname.slice(1).split('/')[0] : host === 'youtube.com' ? (u.searchParams.get('v') || /^\/(?:shorts|embed|live)\/([\w-]+)/.exec(u.pathname)?.[1] || '') : '';
+  return /^[\w-]{6,20}$/.test(id) ? id : '';
+}
+
 /** Standard editor section added to every template's schema by the engine. */
 export function musicSection() {
   return {
     key: 'music', label: 'Music', engine: true, fields: [
       { key: 'enabled', label: 'Play music when guests open the invitation', type: 'toggle', default: true },
       { key: 'track', label: 'Track', type: 'select', default: 'auto',
-        options: [['auto', 'Recommended for this design'], ...Object.entries(tracks).map(([id, t]) => [id, `${t.title} (${t.mood})`])] }
+        options: [['auto', 'Recommended for this design'], ...Object.entries(tracks).map(([id, t]) => [id, `${t.title} (${t.mood})`]), ['youtube', 'Our own song (YouTube link)']] },
+      { key: 'youtube', label: 'YouTube link of your song', type: 'youtube', max: 500, placeholder: 'https://www.youtube.com/watch?v=…',
+        help: 'Paste the link of the song’s official video, for example from the music label’s own channel. Guests see an “Our song” button and it plays from YouTube only when they tap it.' }
     ]
   };
 }

@@ -3,6 +3,7 @@
 // Pure functions only: no DOM, no network.
 
 import { cleanDoc, syncContent } from './studio/model.js';
+import { youtubeId } from './music/library.js';
 
 const MAPS_HOSTS = ['google.com', 'www.google.com', 'maps.google.com', 'maps.app.goo.gl', 'goo.gl', 'g.co'];
 const IMAGE_REF = /^(media:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|asset:[a-z0-9-]{1,40})$/;
@@ -60,6 +61,12 @@ function checkField(f, raw, path, out) {
       if (v.length > 500) err(`${f.label} is too long.`);
       else if (v) { let u = null; try { u = new URL(v); } catch {} if (!u || u.protocol !== 'https:') err(`${f.label} must be a secure link starting with https://`); }
       return v;
+    }
+    case 'youtube': {   // the owner's own song: a YouTube video link, played from YouTube only when a guest taps it
+      const v = cleanText(raw);
+      if (v.length > 500) err(`${f.label} is too long.`);
+      else if (v && !youtubeId(v)) err(`${f.label} must be a YouTube video link, e.g. https://www.youtube.com/watch?v=… or https://youtu.be/…`);
+      return v.slice(0, 500);
     }
     case 'phone': {
       const v = cleanText(raw).slice(0, 20);
