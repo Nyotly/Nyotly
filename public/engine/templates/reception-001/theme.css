@@ -41,3 +41,6 @@ body[data-theme="reception-001"] .env.sc{--sc-bg:#060C22;--sc-ink:#EAF1FF;--sc-a
 [data-theme="reception-001"] .inv{--sky:.26}
 @media (max-width:899px){body[data-theme="reception-001"] .inv .cover-inner{padding-bottom:14px}}
 [data-theme="reception-001"] .inv{--cover-at:64vw}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="reception-001"] .inv{--sky:.24}@media (max-width:899px){body[data-theme="reception-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

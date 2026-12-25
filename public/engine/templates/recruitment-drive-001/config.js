@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Familjen Grotesk:wght@500;600;700', 'Figtree:wght@400;600;700'],
   palette: { mint: '#D3F3E3', green: '#0B6346', navy: '#14305C', yellow: '#FFC845', coral: '#FF7A59' },
   look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'strip', info: 'list', head: 'left', side: 'right' },
+  live: true, acts: { leave: [200, 470, 2.2], rsvp: { cam: [200, 470, 390], ar: 1 } },
   opening: { act: 'each', eachWait: 750, kicker: 'Four doors, four teams', sayKick: 'Come and meet', prompt: 'Tap to open each door', label: 'Invitation to a recruitment drive',
     steps: [[50, 'full']], nameAt: 900 },
   music: { mood: 'cheerful' },

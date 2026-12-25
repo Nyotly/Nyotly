@@ -26,7 +26,8 @@ export const config = {
   },
 
   look: { foot: 'wide', cover: 'full', cards: 'path', count: 'tiles', info: 'notes' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/nanhe-kadam-baby-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/nanhe-kadam-baby-001/assets/wide.svg' }] },
+  decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/nanhe-kadam-baby-001/assets/stage.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/nanhe-kadam-baby-001/assets/wide.svg' }] },
+  live: true, acts: { leave: [200, 490, 2.6], rsvp: { cam: [200, 600, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/nanhe-kadam-baby-001/assets/scene.svg',
     kicker: 'Little footsteps', kickerHi: 'are on their way to you', kickerLang: 'en', sayKick: 'You are invited to welcome',

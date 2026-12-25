@@ -5,7 +5,7 @@
   --mir:radial-gradient(circle,#E9F6FF 0 4px,#FFC22E 4.5px 6.5px,transparent 7px)}
 [data-theme="dandiya-001"] .cover-heading{letter-spacing:.04em;text-transform:none;font-size:1rem;color:#C6F432}
 [data-theme="dandiya-001"] .cover-msg{color:#EADFFF}
-@media (max-aspect-ratio:1/1),(max-width:899px){[data-theme="dandiya-001"] .cover-inner{min-height:100svh}[data-theme="dandiya-001"] .scroll-cue span{padding:4px 14px;border-radius:99px;background:#170A38}}
+@media (max-aspect-ratio:1/1),(max-width:899px){[data-theme="dandiya-001"] .scroll-cue span{padding:4px 14px;border-radius:99px;background:#170A38}}
 [data-theme="dandiya-001"] .inv[data-lhead=badge] .sec-title{border-radius:10px;transform:rotate(-2deg);box-shadow:7px 7px 0 #B3176A}
 [data-theme="dandiya-001"] .inv[data-lhead=badge] .sec-rsvp .sec-title{transform:rotate(1.6deg)}
 [data-theme="dandiya-001"] .eyebrow{color:#FF9CCB}
@@ -49,3 +49,6 @@ body[data-theme="dandiya-001"] .env.sc{--sc-bg:#0E0526;--sc-accent:#C6F432;--sc-
 [data-theme="dandiya-001"] .inv{--foot:url(/engine/templates/dandiya-001/assets/cover.svg);--foot-r:2.05}
 [data-theme="dandiya-001"] .inv{--sky:.42}
 @media (max-width:899px){body[data-theme="dandiya-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="dandiya-001"] .inv{--sky:0.43}
+@media (max-width:899px){body[data-theme="dandiya-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}

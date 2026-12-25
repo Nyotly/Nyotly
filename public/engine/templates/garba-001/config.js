@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Kumar One', 'Hind Vadodara:wght@400;500;600;700'],
   palette: { magenta: '#7E0D55', rani: '#E3126E', mirror: '#DDEBF3', marigold: '#FFC928', peacock: '#0B7F79' },
   look: { foot: 'wide', cover: 'frame', cards: 'ticket', count: 'round', info: 'notes' }, coverWide: 'wide.svg', blessingLang: 'gu',
+  live: 'wide', acts: { leave: [200, 504, 3], rsvp: { cam: [200, 502, 400], ar: 1 } },
   opening: { act: 'tap', kickerLang: 'gu', kickerHi: 'જય અંબે', kicker: 'The circle is ready', sayKick: 'Garba night with', prompt: 'Touch to start the garba', label: 'Invitation: Navratri and Garba Night',
     steps: [[60, 'turn'], [500, 'light']], nameAt: 1700, leaveAt: 5400, bits: { n: 24, cls: 'gbglint' } },
   music: { mood: 'festive' },

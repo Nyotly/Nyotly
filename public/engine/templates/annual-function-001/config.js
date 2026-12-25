@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Unbounded:wght@500;600;700', 'Be Vietnam Pro:wght@400;600;700'],
   palette: { night: '#160A33', violet: '#6A34D9', lilac: '#CDB4FF', teal: '#0FB3A3', mint: '#B4F5E8' },
   look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'tiles', info: 'grid', head: 'left' },
+  live: true, acts: { leave: [200, 400, 2.6], rsvp: { cam: [200, 460, 400], ar: 1 } },
   opening: { act: 'tap', kicker: 'The stage is ready', sayKick: 'You are invited to', prompt: 'Touch the wall', label: 'Invitation: company Annual Day',
     steps: [[900, 'lit']], nameAt: 1500, leaveAt: 4900 },
   music: { mood: 'festive' },

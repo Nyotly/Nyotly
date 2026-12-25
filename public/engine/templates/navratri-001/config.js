@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Arima:wght@500;600;700', 'Catamaran:wght@400;500;600;700;800', 'Tiro Devanagari Hindi', 'Mukta:wght@600'],
   palette: { cream: '#FFF8EA', geru: '#9E2F1B', chunri: '#CF2030', haldi: '#F5B81F', barley: '#86B53B' },
   look: { foot: 'scene', cover: 'frame', cards: 'tag', count: 'tiles', info: 'chips' },
+  live: true, acts: { leave: [200, 540, 2.6], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'जय माता दी', kicker: 'The first morning of Navratri', sayKick: 'Navratri Puja with', prompt: 'Touch the ghat to begin', label: 'Invitation: Navratri Puja',
     steps: [[100, 'grow'], [500, 'bloom'], [1700, 'lit']], nameAt: 2000, leaveAt: 5800 },
   music: { mood: 'devotional' },

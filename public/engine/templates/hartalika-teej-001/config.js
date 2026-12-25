@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Laila:wght@500;600;700', 'Hind:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { night: '#0B3227', leaf: '#1B6049', bangle: '#D62A45', tuberose: '#F4F0DC', lamp: '#F0C24B' },
   look: { foot: 'wide', cover: 'full', cards: 'path', count: 'line', info: 'chips' }, coverWide: 'wide.svg',
+  live: 'wide', acts: { leave: [200, 520, 2.6], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'ॐ उमामहेश्वराभ्यां नमः', kicker: 'A night of flowers', sayKick: 'Hartalika Teej with', prompt: 'Touch to lower the phulera', label: 'Invitation: Hartalika Teej puja and jagran',
     steps: [[50, 'down'], [1500, 'l0'], [1800, 'l1'], [2100, 'l2'], [2400, 'l3'], [2500, 'lit']], nameAt: 1900, leaveAt: 5600, bits: { n: 18, cls: 'tj-petals' } },
   music: { mood: 'devotional' },

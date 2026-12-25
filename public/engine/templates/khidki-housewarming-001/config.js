@@ -34,7 +34,8 @@ export const config = {
   },
 
   look: { foot: 'wide', cover: 'full', cards: 'list', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/khidki-housewarming-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/khidki-housewarming-001/assets/wide.svg' }] },
+  decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/khidki-housewarming-001/assets/stage.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/khidki-housewarming-001/assets/wide.svg' }] },
+  live: true, acts: { leave: [200, 650, 2.8], rsvp: { cam: [200, 640, 380], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/khidki-housewarming-001/assets/scene.svg',
     kicker: 'A new light in the city', kickerHi: 'शुभ गृह प्रवेश', sayKick: 'You are invited to',

@@ -22,3 +22,6 @@ body[data-theme="deepdaan-puja-001"] .sc-hi{font-family:var(--display);font-size
 @keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
 /* end opening */
 [data-theme="deepdaan-puja-001"] .inv{--foot:url(/engine/templates/deepdaan-puja-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/deepdaan-puja-001/assets/wide.svg);--foot-wr:0.625}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="deepdaan-puja-001"] .inv{--sky:.47}@media (max-width:899px){body[data-theme="deepdaan-puja-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

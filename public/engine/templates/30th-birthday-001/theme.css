@@ -37,3 +37,7 @@
 .sc.s-pop .nwbits i{animation:nwPop calc(1.6s + var(--r)*1.2s) calc(var(--q)*.3s) cubic-bezier(.2,.7,.4,1) both}
 @keyframes nwPop{0%{opacity:0;transform:none}12%{opacity:1}55%{transform:translate(calc((var(--r) - .5)*60cqw),calc(-20cqh - var(--q)*50cqh)) rotate(300deg);opacity:1}100%{opacity:0;transform:translate(calc((var(--r) - .5)*80cqw),50cqh) rotate(700deg)}}
 [data-theme="30th-birthday-001"] .inv{--foot:url(/engine/templates/30th-birthday-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/30th-birthday-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="30th-birthday-001"] .inv{--seam:0%}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="30th-birthday-001"] .inv{--sky:.45}@media (max-width:899px){body[data-theme="30th-birthday-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

@@ -11,9 +11,10 @@ export const config = design({
   fonts: ['El Messiri:wght@500;600;700', 'Mulish:wght@400;600;700', 'Noto Nastaliq Urdu:wght@500'],
   palette: { terracotta: '#9A3B22', teal: '#1F7A78', sand: '#FBF1E1', apricot: '#E3A548', brown: '#3E1B10' },
   look: { foot: 'wide', cover: 'frame', cards: 'ticket', count: 'strip', info: 'notes' },
+  live: true, acts: { leave: [200, 440, 3], rsvp: { cam: [200, 460, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'عید الاضحیٰ مبارک', kickerLang: 'ur', kicker: 'Eid morning at our home', sayKick: 'Eid al-Adha with', prompt: 'Touch to open the screen', label: 'Invitation: Eid al-Adha at home',
     steps: [[120, 'open'], [900, 'sun']], nameAt: 1700, bits: { n: 18, cls: 'eaMotes' } },
-  decor: { cover: ['cover', 'wide'].map(n => ({ cls: `k-art ea-${n}`, src: `/engine/templates/eid-al-adha-001/assets/${n}.svg` })) },
+  decor: { cover: ['cover', 'wide'].map(n => ({ cls: `k-art ea-${n}`, src: `/engine/templates/eid-al-adha-001/assets/${n === 'cover' ? 'stage' : n}.svg` })) },
   music: { mood: 'elegant' },
   titles: { countdown: 'Until Eid morning', events: 'How the day goes', venue: 'Our courtyard', info: 'Good to know', rsvp: 'Join us for lunch' },
   demo: {

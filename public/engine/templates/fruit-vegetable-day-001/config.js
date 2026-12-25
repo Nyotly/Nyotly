@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Chewy', 'Rubik:wght@400;500;600;700'],
   palette: { melon: '#FF5C7A', leaf: '#1F7A3C', mint: '#EAF9E7', carrot: '#FF8420', straw: '#F3D37C' }, coverWide: 'wide.svg',
   look: { foot: 'wide', cover: 'frame', cards: 'plain', count: 'tiles', info: 'chips' },
+  live: true, acts: { leave: [200, 600, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'Good morning, market', sayKick: 'Fresh fun today at', prompt: 'Tap to wake each one', label: 'Invitation: Fruit and Vegetable Day at school', eachWait: 900,
     steps: [[100, 'sun'], [300, 'hop']], nameAt: 900, leaveAt: 4700, bits: { n: 18, cls: 'fv-lf' } },
   music: { mood: 'cheerful' },

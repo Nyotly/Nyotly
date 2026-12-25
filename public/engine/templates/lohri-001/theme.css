@@ -46,3 +46,5 @@ body[data-theme="lohri-001"] .env.sc{--sc-bg:#070D22;--sc-ink:#FFF4E2;--sc-accen
 @keyframes loUp{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*70cqw),calc(-26cqh - var(--r)*24cqh))}}
 [data-theme="lohri-001"] .inv{--foot:url(/engine/templates/lohri-001/assets/cover.svg);--foot-r:2.05}
 [data-theme="lohri-001"] .inv{--rim-t:.13;--rim-b:.19}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="lohri-001"] .inv{--rim-t:0.12;--rim-b:0.44}

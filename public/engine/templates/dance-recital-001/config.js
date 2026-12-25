@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Yeseva One', 'Figtree:wght@400;500;600;700'],
   palette: { aubergine: '#3B1238', plum: '#7A2A5E', coral: '#F2644B', peach: '#FFE1D2', bell: '#E9B244' },
   look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'line', info: 'list' },
+  live: true, acts: { leave: [200, 460, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 210, dir: 1 }, kicker: 'The stage is waiting', sayKick: 'You are invited to', prompt: 'Pull the ribbon to the right', label: 'Invitation: school dance recital',
     steps: [[250, 'bow']], nameAt: 1100, leaveAt: 4700, bits: { n: 16, cls: 'dr-pet' } },
   music: { mood: 'festive' },

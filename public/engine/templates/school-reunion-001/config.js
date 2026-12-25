@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Londrina Solid:wght@400;900', 'Nunito Sans:wght@400;600;700;800'],
   palette: { navy: '#16305C', blue: '#2F5FA8', steel: '#C9D2DA', ribbon: '#B52A41', chalk: '#F5C945' },
   look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'tiles', info: 'list' },
+  live: true, acts: { leave: [200, 540, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 900, kicker: 'Lunch break', sayKick: 'The bell has rung for', prompt: 'Open every tiffin box', label: 'Invitation: school reunion',
     steps: [[60, 'bell'], [350, 'fly']], nameAt: 1100, leaveAt: 4800 },
   music: { mood: 'cheerful' },

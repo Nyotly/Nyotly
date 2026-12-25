@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Italiana', 'Jost:wght@400;500;600;700'],
   palette: { charcoal: '#111113', champagne: '#E6CDA6', ice: '#DDEBF1', velvet: '#2A282C', ivory: '#F6F0E6' },
   look: { foot: 'wide', cover: 'full', cards: 'list', count: 'big', info: 'list', head: 'left' }, coverWide: 'wide.svg',
+  live: true, acts: { leave: [200, 400, 2.6], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 2300, kicker: 'Something small, for a long time', sayKick: 'With love', prompt: 'Press and hold the box', label: 'Invitation: a ring ceremony',
     steps: [[80, 'shine'], [500, 'tw']], nameAt: 1000, leaveAt: 4800 },
   music: { mood: 'elegant' },

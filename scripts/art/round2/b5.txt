@@ -1,0 +1,179 @@
+# mahavir-jayanti | leave 200,520,2.4 | rsvp 200,540,400,1
+@ c
+0
+1 ~drift d=18 a=9
+2 ~drift d=21 a=9
+3-13
+14-40 ~wave d=4 a=2
+41
+# office-inauguration | leave 200,600,2.4 | rsvp 200,560,400,1
+@ c
+0-19
+20,21,24,25 ~sway d=6 a=1.6 o=50%/0
+22,23 ~sway d=7 a=1.6 o=50%/0
+26 ~sway d=6.4 a=1.4 o=50%/0
+27
+28 ~rock d=6 a=1.4
+29-52
+53 ~rock d=5 a=1.6
+54,55
+# property-launch | leave 200,500,2.4 | rsvp 200,480,390,1
+@ c
+0,1
+2 ~breathe d=7 a=.05
+3-18
+19 ~rock d=6 a=2
+20 ~rock d=7 a=2
+21 ~rock d=6.4 a=2
+22 ~rock d=7.4 a=2
+23,24 ~drift d=9 a=5
+25 ~drift d=8 a=5
+# school-farewell | leave 200,500,2.2 | rsvp 200,470,400,1
+@ c
+0-10
+11 ~hop d=4 a=9
+12-22,25,29
+23 ~rock d=3 a=6
+24 ~turn d=5 a=8
+26 ~turn d=6 a=10
+28 ~turn d=5 a=-12
+27 ~rock d=3.6 a=6
+# school-foundation-day | leave 200,440,2.4 | rsvp 200,520,400,1
+@ c
+0
+5 ~drift d=18 a=9
+6 ~drift d=21 a=9
+1-4,7-9
+10 ~rock d=8 a=1
+11 ~rock d=9 a=1
+12 ~turn d=8 a=.8 in=drop
+13
+# book-launch | leave 200,440,2.4 | rsvp 200,500,400,1
+@ c
+0-20,22
+21 ~rise d=4 y=-14 x=3
+23 ~turn d=9 a=.8 o=50%/100%
+24
+25
+26 ~rock d=5 a=3
+# business-inauguration | leave 200,560,2.4 | rsvp 200,540,390,1
+@ c
+0-3
+4-34 
+35 ~turn d=7 a=2 o=30%/20%
+36
+37 ~glow d=2.8 a=.2
+38,39
+# company-anniversary | leave 200,370,2.4 | rsvp 200,440,400,1
+@ c
+0-30
+31 ~glow d=6 a=.6
+32 ~glow d=7 a=.6
+33 ~turn d=16 a=5 o=50%/53%
+34 ~rock d=6 a=2
+35 ~rock d=5 a=2.4
+36 ~rock d=6.6 a=2
+37 ~rock d=5.6 a=2.4
+# graduation-party | leave 200,480,2.4 | rsvp 200,500,400,1
+@ c
+0
+1-18 
+19-38
+39 ~turn d=8 a=1 o=70%/90%
+40 ~turn d=9 a=1 o=30%/90%
+41 ~turn d=8.6 a=.8 o=50%/100%
+42 ~hop d=5 a=16
+43 ~fall d=9 y=60 x=12
+44
+45
+# khilona-baby | leave 200,500,2.4 | rsvp 200,500,400,1
+@ c
+0-12
+13 ~turn d=1.6 a=7 o=50%/100%
+14 ~turn d=1.8 a=7 o=50%/100%
+15 ~drift d=6 a=6
+16-18
+19 ~rock d=5 a=1.4
+20 ~rock d=3.4 a=2
+21-28
+29,31,33,35,37,39 ~sway d=4 a=5
+30,32,34,36,38 ~sway d=4.7 a=5
+# parent-orientation | leave 200,480,2.4 | rsvp 200,500,390,1
+@ c
+0
+1 ~drift d=18 a=9
+2 ~drift d=21 a=9
+3 ~breathe d=6 a=.05
+4-12
+13 ~rock d=5 a=2
+14 ~turn d=5 a=4
+15 ~turn d=4.6 a=4
+16 ~hop d=5 a=7
+17 ~rock d=7 a=1.4
+18-41
+# prize-distribution | leave 200,500,2.4 | rsvp 200,500,400,1
+@ c
+0
+1 ~turn d=18 a=5 o=50%/44%
+2 ~breathe d=7 a=.02
+3,4,18
+5,7,9,11,13,15,17 ~sway d=4 a=5
+6,8,10,12,14,16 ~sway d=4.7 a=5
+19,20
+21 ~breathe d=5 a=.02 o=50%/100%
+22,23
+24 ~sway d=3.4 a=6
+25 ~twinkle d=2.6
+26 ~twinkle d=3.1
+27 ~twinkle d=2.9
+28 ~twinkle d=3.4
+# purna-kalash-puja | leave 200,520,2.4 | rsvp 200,540,400,1
+@ c
+0,1
+2 ~breathe d=6 a=.03
+3 ~rock d=8 a=1
+4 ~rock d=9 a=1
+5-69
+70 ~glow d=2.7 a=.2
+71 ~glow d=3.2 a=.2
+72-78
+# save-the-date | leave 200,260,2.4 | rsvp 200,470,400,1
+@ c
+0
+1,2,3 ~breathe d=7 a=.03
+4,5
+6 ~breathe d=2.2 a=.05
+7-58
+59 ~sway d=7 a=1.4 o=20%/0
+60 ~sway d=8 a=1.4 o=80%/0
+61-74
+75 ~turn d=6 a=1.4 o=50%/100%
+76 ~turn d=7 a=1.4 o=50%/100%
+77-79
+# vow-renewal | leave 200,500,2.4 | rsvp 200,530,400,1
+@ c
+0-11
+12
+13 ~rock d=6 a=3
+14 ~rock d=5 a=4
+15,16,17
+18
+19 ~turn d=7 a=5
+20 ~turn d=6 a=6
+21 ~turn d=8 a=6
+22 ~rock d=5 a=3
+23 ~drift d=7 a=6
+24
+# barkat-housewarming | leave 200,500,2.4 | rsvp 200,560,400,1
+@ c
+0-3
+4 ~rock d=6 a=2
+5-82
+83
+84 ~rise d=4 y=-16 x=4
+85 ~rise d=4.8 y=-16 x=-4
+86 ~rise d=4.4 y=-16 x=5
+87,88
+89 ~glow d=2.7 a=.2
+90 ~glow d=3.2 a=.2
+91

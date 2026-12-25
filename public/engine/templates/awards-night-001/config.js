@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Bodoni Moda:opsz,wght@6..96,600;6..96,700', 'Jost:wght@400;500;600;700'],
   palette: { black: '#14070B', crimson: '#B3122E', gold: '#E2B04A', champagne: '#FFF0BE', card: '#FFFDF4' },
   look: { foot: 'wide', cover: 'full', cards: 'ticket', count: 'strip', info: 'grid' }, coverWide: 'wide.svg',
+  live: true, acts: { leave: [200, 500, 2.2], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 160, dir: -1 }, kicker: 'The envelope, please', sayKick: 'You are invited to', prompt: 'Pull the card up', label: 'Invitation: awards night',
     steps: [[150, 'lights'], [650, 'flash']], nameAt: 900, leaveAt: 4700, bits: { n: 26, cls: 'aw-dust' } },
   music: { mood: 'elegant' },

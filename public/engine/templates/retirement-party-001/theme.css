@@ -41,3 +41,6 @@ body[data-theme="retirement-party-001"] .env.sc{--sc-bg:#2A3742;--sc-ink:#F4F7F5
 [data-theme="retirement-party-001"] .inv{--foot:url(/engine/templates/retirement-party-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/retirement-party-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="retirement-party-001"] .inv{--sky:.38}
 @media (max-width:899px){body[data-theme="retirement-party-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="retirement-party-001"] .inv{--sky:.4}@media (max-width:899px){body[data-theme="retirement-party-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

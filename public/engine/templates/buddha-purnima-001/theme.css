@@ -32,3 +32,6 @@ body[data-theme="buddha-purnima-001"] .env.sc{--sc-bg:#101B31;--sc-ink:#F1F3F0;-
 [data-theme="buddha-purnima-001"] .inv{--foot:url(/engine/templates/buddha-purnima-001/assets/cover.svg);--foot-r:2.05}
 [data-theme="buddha-purnima-001"] .inv{--sky:.36}
 @media (max-width:899px){body[data-theme="buddha-purnima-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="buddha-purnima-001"] .inv{--sky:.53}@media (max-width:899px){body[data-theme="buddha-purnima-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

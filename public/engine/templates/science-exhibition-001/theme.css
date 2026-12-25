@@ -43,3 +43,6 @@ body[data-theme="science-exhibition-001"] .env.sc{--sc-bg:#234A9C;--sc-ink:#fff;
 [data-theme="science-exhibition-001"] .inv{--foot:url(/engine/templates/science-exhibition-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/science-exhibition-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="science-exhibition-001"] .inv{--sky:.28}
 @media (max-width:899px){body[data-theme="science-exhibition-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="science-exhibition-001"] .inv{--sky:.32}@media (max-width:899px){body[data-theme="science-exhibition-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

@@ -1,0 +1,353 @@
+# workshop | leave 200,410,2.4 | rsvp 200,420,390,1
+@ c
+0-6
+7 ~float d=5 a=5
+8 ~float d=6 a=5
+9 ~rock d=3 a=4
+10 ~breathe d=2.6 a=.08
+11 ~sway d=5 a=3
+12 ~sway d=5.6 a=3
+13 ~sway d=6 a=3
+14 ~sway d=5.2 a=3
+15 ~sway d=5.8 a=3
+16
+17 ~turn d=5 a=3 o=10%/90% in=right
+# recruitment-drive | leave 200,470,2.2 | rsvp 200,470,390,1
+@ c
+0-3
+4-6
+7 ~rock d=6 a=2
+8-10
+11 ~turn d=8 a=1 o=50%/100%
+12 ~turn d=9 a=1 o=50%/100%
+13-16
+17 ~drum d=5 a=2
+18 ~drum d=6 a=2
+19
+20 ~rock d=4 a=8 o=0/50%
+# networking-event | leave 200,440,2.4 | rsvp 200,430,380,1
+@ c
+0-2
+3-13 ~shimmer d=6
+14 ~sway d=6 a=2.4 o=60%/0
+15 ~sway d=7 a=2.4 o=40%/0
+16 ~sway d=6.4 a=2.4 o=60%/0
+17 ~sway d=7.6 a=2.4 o=40%/0
+18 ~sway d=5 a=2.6 o=50%/0 in=drop
+# first-haircut | leave 200,420,2.4 | rsvp 200,470,400,1
+@ c
+0-2
+3 ~spin d=14 o=40%/40%
+4
+5 ~rock d=5 a=2 in=rise
+6
+7 ~turn d=7 a=4
+8 ~turn d=3 a=4 o=30%/20%
+9 ~drift d=6 a=6
+# thapa-haldi-wedding | leave 200,580,2.4 | rsvp 200,600,400,1
+@ c
+0-27
+28 ~breathe d=5 a=.03
+29 ~breathe d=5.8 a=.03
+30 ~breathe d=5.4 a=.03
+31 ~breathe d=6 a=.03
+32 ~breathe d=5.2 a=.04
+33 ~breathe d=5.6 a=.04
+34-100
+101-107 ~swim d=6 a=4
+108-136
+# dealer-meet | leave 200,480,2.6 | rsvp 200,480,390,1
+@ c
+0-3
+42-51
+53 ~hop d=6 a=3
+55 ~hop d=7 a=3
+59 ~hop d=8 a=3
+57 ~float d=5 a=14 in=rise
+4-41,52,54,56,58,60,61
+62 ~cross d=14 x=420 y=0
+63 ~cross d=17 x=-420 y=0
+# channel-partner-meet | leave 200,450,2.4 | rsvp 200,450,400,1
+@ c
+0,1.0-1.7
+1.8 ~spin d=54 a=-360 o=68%/44%
+1.9-1.11,1.13
+1.12 ~spin d=34 a=-360
+1.14 ~spin d=44
+1.15-1.26,1.28
+1.27 ~spin d=54 o=2%/50%
+1.29 ~spin d=34 a=-360
+# gender-reveal | leave 200,480,2.2 | rsvp 200,470,400,1
+@ c
+0-8
+9 ~spin d=60
+10 ~breathe d=5 a=.05
+11 ~drift d=16 a=8
+12 ~drift d=19 a=8
+31 ~fall d=9 y=60 x=10
+13 ~sway d=5 a=3 o=50%/100%
+14 ~sway d=5.6 a=3 o=60%/100%
+15 ~sway d=5.2 a=3 o=40%/100%
+16 ~sway d=6 a=3 o=70%/100%
+17 ~sway d=6.4 a=3 o=30%/100%
+19 ~sway d=5.4 a=3 o=60%/100%
+20 ~sway d=5.8 a=3 o=40%/100%
+18 ~sway d=4.8 a=3 o=50%/100%
+21-25,28-30
+26 ~breathe d=2.4 a=.06
+27 ~breathe d=2.4 a=.06 w=-1.2s
+# saamaan-housewarming | leave 200,600,2.4 | rsvp 200,600,400,1
+@ c
+0-23,33
+24,26,28,30,32,34,36,38,40,42 ~twinkle d=2.8
+25,27,29,31,35,37,39,41,43 ~twinkle d=3.4
+44-47
+48 ~rock d=6 a=2
+53 ~glow d=5 a=.15
+49
+50 ~peek d=6 x=0 y=30 
+51
+52
+# baptism | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0
+1 ~breathe d=8 a=.03
+2 ~sway d=7 a=1.2
+3 ~glow d=4 a=.12
+4 ~rock d=7 a=1.4
+5 ~float d=5 a=9 in=left
+# employee-appreciation | leave 200,400,2.6 | rsvp 200,400,400,1
+@ c
+0
+1
+2,7,12,17,22 ~sway d=5 a=3
+3,8,13,18,23 ~sway d=5.6 a=3
+4,9,14,19,24 ~sway d=6 a=3
+5,10,15,20,25 ~sway d=5.3 a=3
+6,11,16,21,26 ~sway d=5.8 a=3
+27,28 ~sway d=6.3 a=3
+29 
+30 ~turn d=4 a=5
+# green-threshold-housewarming | leave 200,600,2.6 | rsvp 200,580,400,1
+@ c
+0-2
+3 ~breathe d=7 a=.06
+4 ~drift d=16 a=9
+5 ~drift d=19 a=9
+6,7
+8 ~rock d=8 a=1
+9 ~rock d=9 a=1
+10 ~rock d=7 a=1.4
+11-25
+26 ~glow d=2.6 a=.2
+27 ~glow d=3.1 a=.2
+28 ~turn d=2.4 a=5 o=10%/95%
+# board-meeting | leave 200,480,2.4 | rsvp 200,500,400,1
+@ c
+0-43
+44 ~turn d=9 a=1.6
+45 
+46
+# education-workshop | leave 200,440,2.4 | rsvp 200,470,400,1
+@ c
+0-7,12
+8 ~turn d=14 a=8
+9 ~turn d=15 a=-8
+10 ~turn d=16 a=8
+11 ~turn d=17 a=-8
+13 ~turn d=9 a=2.6
+14 ~drift d=5 a=7 in=left
+15 ~breathe d=2.4 a=.12
+# seminar | leave 200,470,2.4 | rsvp 200,480,400,1
+@ c
+0
+4 ~glow d=3.6 a=.5 w=-.8s
+3 ~glow d=3.6 a=.45 w=-1.6s
+2 ~glow d=3.6 a=.4 w=-2.4s
+1 ~breathe d=3.6 a=.05
+11
+5 ~float d=5 a=5
+6 ~float d=5.6 a=5
+7 ~float d=6 a=5
+8 ~float d=5.3 a=5
+9 ~float d=6.4 a=5
+10 ~rock d=6 a=1
+# annual-function | leave 200,400,2.6 | rsvp 200,460,400,1
+@ c
+0
+1,6,11,16 ~glow d=3.2 a=.4
+2,7,12,17 ~glow d=3.2 a=.4 w=-.4s
+3,8,13,18 ~glow d=3.2 a=.4 w=-.8s
+4,9,14,19 ~glow d=3.2 a=.4 w=-1.2s
+5,10,15,20 ~glow d=3.2 a=.4 w=-1.6s
+# jhoola-baby | leave 200,560,2.4 | rsvp 200,540,400,1
+@ c
+0-163
+164 ~sway d=7 a=1.6 o=0/0
+165 ~sway d=8 a=1.6 o=100%/0
+166 ~sway d=6.4 a=2 o=0/0
+167 ~sway d=7.4 a=2 o=100%/0
+168 ~rock d=6 a=2
+169-190 
+# office-celebration | leave 200,470,2.4 | rsvp 200,460,400,1
+@ c
+0-2
+3,5,7,9,11 ~sway d=4 a=5
+4,6,8,10,12 ~sway d=4.7 a=5
+13 ~fall d=9 y=70 x=14
+14-16
+17
+18 ~rock d=3.4 a=5
+19 ~hop d=4 a=9
+20 ~hop d=4.6 a=9
+21 ~drum d=1.4 a=1
+22-25
+# paryushan | leave 200,420,2.4 | rsvp 200,440,400,1
+@ c
+0-3,15
+4-14,16-26 ~twinkle d=4
+27 ~breathe d=8 a=.02
+28 ~breathe d=8 a=.035 w=-1s
+29,30
+# achievement-celebration | leave 200,300,2.4 | rsvp 200,470,400,1
+@ c
+0,1,3,5,7,9
+2,4,6,8,10 ~glow d=5 a=.6
+11-36
+37 ~wave d=2.6 a=3
+38 ~sway d=3.4 a=5
+39
+40 ~rock d=6 a=1
+41,42
+# dehleez-housewarming | leave 200,560,2.6 | rsvp 200,560,400,1
+@ c
+0-7
+8 ~sway d=6 a=1 o=50%/0
+9 ~glow d=4 a=.2
+10 ~sway d=7 a=1.4
+11 ~glow d=4.6 a=.15
+12 ~rock d=6 a=2
+13 ~rock d=7 a=2
+14-23
+24 ~glow d=2.6 a=.25
+25 ~glow d=3.1 a=.25
+# easter-service | leave 230,480,2.6 | rsvp 210,520,400,1
+@ c
+0
+1 ~turn d=14 a=2 o=60%/70%
+2-9
+10,11,12
+13
+14-22
+23
+24 ~glow d=5 a=.35
+25-62
+63 ~rock d=6 a=1.6
+64 ~rock d=7 a=1.6
+65 ~rock d=6.6 a=1.6
+66 ~rock d=5.6 a=1.6
+67
+# educational-excursion | leave 200,440,2.4 | rsvp 200,540,380,1
+@ c
+0
+1 ~rock d=5 a=3
+2 ~rock d=6 a=3
+3
+4-16
+17 ~hop d=1.5 a=3 in=left
+18
+# kangan-baby | leave 200,560,2.4 | rsvp 200,600,400,1
+@ c
+0-3
+4-30 ~sway d=5 a=6
+31-40,66
+41,43,45,47,49,51,53,55,57,59,61,63,65 ~sway d=3.6 a=2.4
+42,44,46,48,50,52,54,56,58,60,62,64 ~sway d=4.2 a=2.4
+67,69,71,73,75,77,79,81,83,85,87,89 ~sway d=3.9 a=2.4
+68,70,72,74,76,78,80,82,84,86,88,90 ~sway d=4.5 a=2.4
+91-103
+# moon-cradle-baby | leave 200,540,2.4 | rsvp 200,540,400,1
+@ c
+0
+1 ~twinkle d=6
+2
+3 ~drift d=18 a=8
+4 ~drift d=21 a=8
+5 ~drift d=16 a=8
+6,7,8 ~sway d=6 a=2
+9,10,11 ~sway d=7 a=2
+12,13 ~sway d=6.5 a=2
+14 ~sway d=5.4 a=2
+15 ~sway d=5.8 a=2
+16 ~turn d=5 a=4 o=50%/2%
+17 ~float d=8 a=4
+18 ~float d=7 a=4
+19 ~float d=9 a=4
+20-51
+# press-conference | leave 200,460,2.2 | rsvp 200,540,400,1
+@ c
+0-27,31-38
+28 ~turn d=9 a=1
+29 ~turn d=7 a=-.8 in=rise
+30 ~rock d=5 a=2 in=right
+# school-reunion | leave 200,540,2.4 | rsvp 200,560,400,1
+@ c
+0
+1 ~drift d=16 a=9
+2 ~drift d=20 a=9
+3
+4 ~rock d=7 a=1.2
+5 ~rock d=8 a=1.2
+6,7
+12-20
+8 ~float d=5 a=14
+9 ~float d=6 a=16
+10 ~float d=5.4 a=12
+11 ~float d=6.6 a=10
+21
+# soiree-christmas | leave 200,380,2.4 | rsvp 200,520,400,1
+@ c
+0-2
+3-28 ~twinkle d=5
+29-59
+60,61 ~sway d=5 a=4
+73,74 ~sway d=5.8 a=4
+62-72,75-138
+# award-ceremony | leave 200,440,2.4 | rsvp 200,480,390,1
+@ c
+0-37
+38
+39-45
+46 ~breathe d=6 a=.012
+47 ~twinkle d=2.6
+48 ~twinkle d=3.2
+49 ~twinkle d=2.9
+# blood-donation-camp | leave 200,420,2.4 | rsvp 200,470,400,1
+@ c
+0
+1
+2 ~drift d=18 a=9
+3 ~drift d=21 a=9
+4-191
+192-194
+195-222
+223 ~breathe d=1.6 a=.05 o=50%/0
+224 ~hop d=6 a=8
+225 ~hop d=5 a=8
+226 ~hop d=5.6 a=8
+# dance-recital | leave 200,460,2.4 | rsvp 200,520,400,1
+@ c
+0
+1 ~breathe d=6 a=.03
+2 ~breathe d=6 a=.04 w=-1s
+3-32 ~twinkle d=3
+33
+34-178 ~turn d=5 a=2.4
+179,180
+# fashion-show | leave 200,400,2.4 | rsvp 200,540,400,1
+@ c
+0-3
+4 ~glow d=3 a=.5
+5 ~glow d=3 a=.5 w=-.8s
+6 ~glow d=3 a=.5 w=-1.6s
+7 ~turn d=7 a=1 o=40%/100%

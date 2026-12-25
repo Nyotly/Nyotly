@@ -37,3 +37,6 @@ body[data-theme="garden-party-001"] .sc-name{line-height:.95}
 @keyframes gpDrift{0%{opacity:0;transform:none}15%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--q) - .5)*44cqw),72cqh) rotate(calc(var(--r)*600deg))}}
 [data-theme="garden-party-001"] .inv{--foot:url(/engine/templates/garden-party-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/garden-party-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="garden-party-001"] .inv{--rim-t:.15;--rim-b:.17}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="garden-party-001"] .inv{--rim-t:0.15;--rim-b:0.37}
+@media (max-width:430px){[data-theme="garden-party-001"] .sec-cover{--name-size:10.6vw}[data-theme="garden-party-001"] .sec-cover .cover-names{font-size:10.6vw}}

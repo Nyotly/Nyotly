@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Titan One', 'Nunito Sans:wght@400;600;700'],
   palette: { butter: '#FFE98F', gingham: '#2F6FC4', tomato: '#E4502E', leaf: '#3AA66B', navy: '#12305E' },
   look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes' },
+  live: true, acts: { leave: [200, 460, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 2000, kicker: 'Something is cooking at school', sayKick: 'Aprons on for', prompt: 'Press and hold to stir', label: 'Invitation: Little Chef Day',
     steps: [[150, 'pop'], [950, 'hats']], nameAt: 1700, bits: { n: 18, cls: 'lcSugar' } },
   music: { mood: 'cheerful' },
