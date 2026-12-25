@@ -25,6 +25,8 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@300;400;500;600&display=swap'
   },
 
+  look: { cover: 'card', cards: 'list', count: 'round', info: 'notes' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/enchanted-christmas-001/assets/cover.svg' }] },
   opening: {"type": "festive", "mode": "tree", "art": "/engine/templates/enchanted-christmas-001/assets/tree.svg", "kicker": "You are invited", "kickerSub": "to a Christmas evening", "prompt": "Tap to light the tree", "label": "Invitation: light the Christmas tree"},
   music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
 
@@ -34,7 +36,7 @@ export const config = {
 
   schema: celebrationSchema({
     cover: { nameLabel: "Celebration (e.g. Christmas Eve)", subtitleLabel: "Line below (e.g. with Daniel & Jessica)", dateLabel: 'Date', timeLabel: 'Start time' },
-    defaults: {"cover.heading": "Join us for", "countdown.title": "The tree is lit in", "events.title": "The evening", "events.layout": "timeline", "events.timer": "none", "venue.title": "Find your way", "info.title": "Good to know", "rsvp.title": "Will you join us?", "closing.title": "Merry Christmas", "invite.blessing": ""} }),
+    defaults: {"cover.heading": "Join us for", "countdown.title": "The tree is lit in", "events.title": "The evening", "events.layout": "spotlight", "events.timer": "none", "venue.title": "Find your way", "info.title": "Good to know", "rsvp.title": "Will you join us?", "closing.title": "Merry Christmas", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
@@ -43,7 +45,7 @@ export const config = {
     "subtitle": "with Daniel & Jessica",
     "heading": "Join us for",
     "message": "An evening of carols, candlelight and a long table by the tree.",
-    "date": "2026-12-24",
+    "date": "2027-12-24",
     "time": "19:00",
     "city": "Mussoorie, Uttarakhand"
   },
@@ -63,12 +65,12 @@ export const config = {
   "events": {
     "show": true,
     "title": "The evening",
-    "layout": "timeline",
+    "layout": "spotlight",
     "timer": "none",
     "items": [
       {
         "name": "Carols by the tree",
-        "date": "2026-12-24",
+        "date": "2027-12-24",
         "start": "19:00",
         "end": "",
         "venue": "The drawing room (demo)",
@@ -79,7 +81,7 @@ export const config = {
       },
       {
         "name": "Christmas Eve dinner",
-        "date": "2026-12-24",
+        "date": "2027-12-24",
         "start": "20:30",
         "end": "",
         "venue": "The long table (demo)",
@@ -90,7 +92,7 @@ export const config = {
       },
       {
         "name": "Midnight gifts",
-        "date": "2026-12-24",
+        "date": "2027-12-24",
         "start": "23:45",
         "end": "00:30",
         "venue": "By the fire (demo)",
@@ -179,7 +181,7 @@ export const config = {
     "show": true,
     "title": "Will you join us?",
     "note": "Please let us know by 20 December.",
-    "deadline": "2026-12-20",
+    "deadline": "2027-12-20",
     "allowGuestCount": true,
     "maxGuests": 4
   },

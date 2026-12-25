@@ -25,6 +25,8 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap'
   },
 
+  look: { cover: 'full', cards: 'plain', count: 'line', info: 'list' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/manor-christmas-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/manor-christmas-001/assets/wide.svg' }] },
   opening: {"type": "festive", "mode": "ribbon", "art": "/engine/templates/manor-christmas-001/assets/bow.svg", "kicker": "With the compliments of the season", "prompt": "Tap to untie the ribbon", "label": "Invitation: untie the ribbon on the gift", "tag": "An invitation"},
   music: { mood: 'elegant', volume: .35, fadeInMs: 2500 },
 
@@ -43,7 +45,7 @@ export const config = {
     "subtitle": "hosted by Rahul & Sara",
     "heading": "The pleasure of your company is requested at",
     "message": "Roast, crackers, carols and the Queen of puddings.",
-    "date": "2026-12-25",
+    "date": "2027-12-25",
     "time": "13:00",
     "city": "Shimla, Himachal Pradesh"
   },
@@ -58,7 +60,7 @@ export const config = {
   "countdown": {
     "show": true,
     "title": "Until Christmas Day",
-    "style": "minimal"
+    "style": "classic"
   },
   "events": {
     "show": true,
@@ -68,7 +70,7 @@ export const config = {
     "items": [
       {
         "name": "Arrival & mulled wine",
-        "date": "2026-12-25",
+        "date": "2027-12-25",
         "start": "13:00",
         "end": "",
         "venue": "The hall (demo)",
@@ -79,7 +81,7 @@ export const config = {
       },
       {
         "name": "Christmas luncheon",
-        "date": "2026-12-25",
+        "date": "2027-12-25",
         "start": "14:00",
         "end": "",
         "venue": "The dining room (demo)",
@@ -90,7 +92,7 @@ export const config = {
       },
       {
         "name": "Carols in the library",
-        "date": "2026-12-25",
+        "date": "2027-12-25",
         "start": "16:30",
         "end": "18:00",
         "venue": "The library (demo)",
@@ -179,7 +181,7 @@ export const config = {
     "show": true,
     "title": "Kindly reply",
     "note": "Please let us know by 20 December.",
-    "deadline": "2026-12-20",
+    "deadline": "2027-12-20",
     "allowGuestCount": true,
     "maxGuests": 4
   },

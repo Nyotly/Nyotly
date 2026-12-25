@@ -25,6 +25,8 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;500;600&display=swap'
   },
 
+  look: { cover: 'poster', cards: 'panel', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/soiree-christmas-001/assets/cover.svg' }] },
   opening: {"type": "festive", "mode": "bauble", "art": "/engine/templates/soiree-christmas-001/assets/bauble.svg", "kicker": "A Christmas soirée", "prompt": "Tap the bauble", "label": "Invitation: tap the golden bauble"},
   music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
 
@@ -34,7 +36,7 @@ export const config = {
 
   schema: celebrationSchema({
     cover: { nameLabel: "Party title (e.g. The Christmas Soirée)", subtitleLabel: "Line below (e.g. Kunal & Tanya invite you)", dateLabel: 'Date', timeLabel: 'Start time' },
-    defaults: {"cover.heading": "Champagne · Dinner · Dancing", "countdown.title": "Until the soirée", "events.title": "The evening", "events.layout": "timeline", "events.timer": "none", "venue.title": "The Emerald Room", "info.title": "Good to know", "rsvp.title": "Will you join us?", "closing.title": "Here’s to the season", "invite.blessing": ""} }),
+    defaults: {"cover.heading": "Champagne · Dinner · Dancing", "countdown.title": "Until the soirée", "events.title": "The evening", "events.layout": "spotlight", "events.timer": "none", "venue.title": "The Emerald Room", "info.title": "Good to know", "rsvp.title": "Will you join us?", "closing.title": "Here’s to the season", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
@@ -43,7 +45,7 @@ export const config = {
     "subtitle": "Kunal & Tanya invite you",
     "heading": "Champagne · Dinner · Dancing",
     "message": "An evening in emerald and gold — dress to shine.",
-    "date": "2026-12-26",
+    "date": "2027-12-26",
     "time": "20:00",
     "city": "Bandra, Mumbai"
   },
@@ -58,17 +60,17 @@ export const config = {
   "countdown": {
     "show": true,
     "title": "Until the soirée",
-    "style": "flip"
+    "style": "classic"
   },
   "events": {
     "show": true,
     "title": "The evening",
-    "layout": "timeline",
+    "layout": "spotlight",
     "timer": "none",
     "items": [
       {
         "name": "Champagne reception",
-        "date": "2026-12-26",
+        "date": "2027-12-26",
         "start": "20:00",
         "end": "",
         "venue": "The terrace (demo)",
@@ -79,7 +81,7 @@ export const config = {
       },
       {
         "name": "Dinner",
-        "date": "2026-12-26",
+        "date": "2027-12-26",
         "start": "21:00",
         "end": "",
         "venue": "The salon (demo)",
@@ -90,7 +92,7 @@ export const config = {
       },
       {
         "name": "Dancing",
-        "date": "2026-12-26",
+        "date": "2027-12-26",
         "start": "22:30",
         "end": "01:00",
         "venue": "The salon (demo)",
@@ -179,7 +181,7 @@ export const config = {
     "show": true,
     "title": "Will you join us?",
     "note": "Please let us know by 20 December.",
-    "deadline": "2026-12-20",
+    "deadline": "2027-12-20",
     "allowGuestCount": true,
     "maxGuests": 4
   },

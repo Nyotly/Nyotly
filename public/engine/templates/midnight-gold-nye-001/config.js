@@ -25,6 +25,8 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Albert+Sans:wght@300;400;500;600&display=swap'
   },
 
+  look: { cover: 'poster', cards: 'ticket', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/midnight-gold-nye-001/assets/cover.svg' }] },
   opening: {"type": "festive", "mode": "clock", "art": "/engine/templates/midnight-gold-nye-001/assets/clock.svg", "kicker": "Three minutes to midnight", "prompt": "Tap the clock", "label": "Invitation: the clock strikes midnight"},
   music: { mood: 'elegant', volume: .35, fadeInMs: 2500 },
 
@@ -34,7 +36,7 @@ export const config = {
 
   schema: celebrationSchema({
     cover: { nameLabel: "Party title (e.g. New Year’s Eve)", subtitleLabel: "Line below (e.g. with Neil & Aisha)", dateLabel: 'Date', timeLabel: 'Start time' },
-    defaults: {"cover.heading": "Ring in the new year", "countdown.title": "The countdown", "events.title": "The night", "events.layout": "timeline", "events.timer": "none", "venue.title": "The Gilded Room", "info.title": "Good to know", "rsvp.title": "Will you be there at midnight?", "closing.title": "Happy New Year", "invite.blessing": ""} }),
+    defaults: {"cover.heading": "Ring in the new year", "countdown.title": "The countdown", "events.title": "The night", "events.layout": "spotlight", "events.timer": "none", "venue.title": "The Gilded Room", "info.title": "Good to know", "rsvp.title": "Will you be there at midnight?", "closing.title": "Happy New Year", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
@@ -58,12 +60,12 @@ export const config = {
   "countdown": {
     "show": true,
     "title": "The countdown",
-    "style": "rings"
+    "style": "classic"
   },
   "events": {
     "show": true,
     "title": "The night",
-    "layout": "timeline",
+    "layout": "spotlight",
     "timer": "none",
     "items": [
       {

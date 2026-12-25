@@ -33,6 +33,8 @@ export const config = {
     palette: { cream: '#F3E4C4', tangerine: '#E2612C', mustard: '#E5A93B', berry: '#A8325E', teal: '#16706D', ink: '#2B1B17' }
   },
 
+  look: { cover: 'poster', cards: 'list', count: 'tiles', info: 'notes', head: 'left' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/side-a-birthday-001/assets/cover.svg' }] },
   opening: {
     type: 'vinyl',
     sleeve: A + 'sleeve.svg', record: A + 'record.svg', arm: A + 'arm.svg',

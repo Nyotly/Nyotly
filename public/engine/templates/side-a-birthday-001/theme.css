@@ -1,117 +1,18 @@
-/* Side A (side-a-birthday-001): a milestone birthday as a retro long-playing record. The page reads like the record's
-   liner notes: cream paper, a four-colour stripe from the sleeve between the parts, each part numbered as a track
-   (A1, A2 …), a tape-counter countdown, the evening as a track list, a record label to press for the RSVP.
-   Type: Shrikhand (titles) · Work Sans (text) · Tiro Devanagari Hindi. */
-[data-theme="side-a-birthday-001"]{
-  --cream:#F3E4C4; --cream-2:#EBD8B0; --tang:#E2612C; --must:#E5A93B; --berry:#A8325E; --teal:#16706D; --teal-d:#0E4F4D; --ink:#2B1B17; --ink-soft:#5E4636;
-  --display:"Shrikhand","Tiro Devanagari Hindi",Georgia,serif; --serif:var(--display); --ui-font:"Work Sans","Noto Sans Devanagari",system-ui,sans-serif; --body-font:var(--ui-font);
-  --page-bg:var(--cream); --card-bg:#FBF3E0; --gold:var(--tang);
-  --stripe:linear-gradient(90deg,var(--tang) 0 25%,var(--must) 25% 50%,var(--berry) 50% 75%,var(--teal) 75%);
-}
-body[data-theme="side-a-birthday-001"]{background:var(--cream)}
-[data-theme="side-a-birthday-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1rem;line-height:1.65;counter-reset:trk;
-  background:repeating-linear-gradient(0deg,rgba(60,30,10,.025) 0 1px,transparent 1px 3px),var(--cream)}
-[data-theme="side-a-birthday-001"] .demo-badge{background:var(--teal-d);color:var(--cream);font-family:var(--ui-font);font-weight:600}
-[data-theme="side-a-birthday-001"] .inv a:not([class]){color:var(--berry)}
-[data-theme="side-a-birthday-001"] :is(.cover-arch,.orn){display:none}
-[data-theme="side-a-birthday-001"] [lang="hi"]{font-family:"Tiro Devanagari Hindi",serif}
-
-/* ── each part is a track: a stripe above it and its number in the eyebrow ── */
-[data-theme="side-a-birthday-001"] .sec{max-width:640px;margin:0 auto;position:relative}
-[data-theme="side-a-birthday-001"] .sec:not(.sec-cover){counter-increment:trk;padding-top:clamp(56px,12vw,84px)}
-[data-theme="side-a-birthday-001"] .sec:not(.sec-cover)::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(240px,60vw);height:8px;border-radius:4px;background:var(--stripe)}
-[data-theme="side-a-birthday-001"] .eyebrow{margin:0 0 8px;font-family:var(--ui-font);font-size:.72rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--berry)}
-[data-theme="side-a-birthday-001"] .sec .eyebrow::before{content:"A" counter(trk) " · ";color:var(--tang)}
-[data-theme="side-a-birthday-001"] .sec-title{font-family:var(--display);font-weight:400;font-size:clamp(2rem,8.6vw,3rem);line-height:1.12;color:var(--teal);text-wrap:balance}
-[data-theme="side-a-birthday-001"] h3{font-family:var(--display);font-weight:400;color:var(--teal)}
-[data-theme="side-a-birthday-001"] .sec-head::after{content:"";display:block;width:30px;height:30px;margin:12px auto 0;background:url(/engine/templates/side-a-birthday-001/assets/star.svg) center/contain no-repeat}
-
-/* ── the cover: the sleeve with the record peeking out, the name in big retro letters ── */
-[data-theme="side-a-birthday-001"] .sec-cover{background:none}
-[data-theme="side-a-birthday-001"] .sec-cover .cover-inner{max-width:520px;padding-left:clamp(18px,6vw,36px);padding-right:clamp(18px,6vw,36px)}
-[data-theme="side-a-birthday-001"] .cover-content{gap:6px}
-[data-theme="side-a-birthday-001"] .cover-content::before{content:"";order:-1;display:block;width:min(78vw,360px);aspect-ratio:100/72;margin:0 auto 18px;
-  background:url(/engine/templates/side-a-birthday-001/assets/sleeve.svg) left center/72% no-repeat,url(/engine/templates/side-a-birthday-001/assets/record.svg) right center/68% no-repeat;
-  filter:drop-shadow(0 18px 18px rgba(60,30,10,.3))}
-[data-theme="side-a-birthday-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.74rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--berry)}
-[data-theme="side-a-birthday-001"] .cover-names{font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,16vw,5.6rem);line-height:1.02;color:var(--tang);text-shadow:3px 3px 0 var(--teal);text-wrap:balance;text-align:center;overflow-wrap:normal}
-[data-theme="side-a-birthday-001"] .cover-sub{margin:2px 0 0;font-family:var(--ui-font);font-style:normal;font-weight:800;font-size:clamp(1.05rem,4.6vw,1.35rem);letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
-[data-theme="side-a-birthday-001"] .cover-sub::after{content:"";display:block;width:min(150px,44vw);height:6px;margin:16px auto 6px;border-radius:3px;background:var(--stripe)}
-[data-theme="side-a-birthday-001"] .cover-msg{margin:4px auto;max-width:30ch;font-size:1rem;line-height:1.6;color:var(--ink-soft)}
-[data-theme="side-a-birthday-001"] .cover-date{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(1.35rem,5.8vw,1.75rem);line-height:1.2;color:var(--ink)}
-[data-theme="side-a-birthday-001"] :is(.cover-time,.cover-city){font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
-[data-theme="side-a-birthday-001"] .sec-cover .cal-links{color:var(--berry)}
-[data-theme="side-a-birthday-001"] .sec-cover .cal-links :is(a,button){color:inherit}
-[data-theme="side-a-birthday-001"] .scroll-cue{color:var(--teal)}
-
-/* ── the invitation: the back of the sleeve ── */
-[data-theme="side-a-birthday-001"] .invite-card{max-width:440px;padding:clamp(30px,8vw,44px) clamp(20px,6vw,34px);color:var(--ink);background:#FBF3E0;border-radius:4px;
-  box-shadow:0 0 0 1px rgba(43,27,23,.12),0 20px 34px -24px rgba(60,30,10,.55);position:relative;overflow:hidden}
-[data-theme="side-a-birthday-001"] .invite-greeting{font-family:var(--ui-font);font-weight:600;font-size:1.05rem;color:var(--ink-soft)}
-[data-theme="side-a-birthday-001"] .invite-hosts{font-weight:800;color:var(--teal)}
-[data-theme="side-a-birthday-001"] .invite-names{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,10vw,3rem);line-height:1.05;color:var(--tang);text-shadow:2px 2px 0 var(--teal);text-align:center}
-[data-theme="side-a-birthday-001"] .invite-msg{font-size:.98rem;color:var(--ink-soft)}
-
-/* ── tiles: the countdown as a tape counter, the track list, the venue, liner notes ── */
-[data-theme="side-a-birthday-001"] .cd-grid{gap:clamp(6px,2vw,12px)}
-[data-theme="side-a-birthday-001"] .cd-cell{padding:14px 4px 10px;background:var(--teal-d);border-radius:8px;box-shadow:inset 0 0 0 3px var(--teal),inset 0 10px 18px -10px rgba(0,0,0,.6),0 10px 18px -14px rgba(0,0,0,.6)}
-[data-theme="side-a-birthday-001"] .cd-cell b{font-family:var(--ui-font);font-weight:800;font-variant-numeric:tabular-nums;font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.1;color:var(--must)}
-[data-theme="side-a-birthday-001"] .cd-cell span{margin-top:4px;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}
-[data-theme="side-a-birthday-001"] .cd-done{font-family:var(--display);font-size:1.6rem;color:var(--tang)}
-
-[data-theme="side-a-birthday-001"] :is(.evs,.vn-card,.info-item){background:#FBF3E0;box-shadow:0 0 0 1px rgba(43,27,23,.1),0 16px 26px -20px rgba(60,30,10,.5);border-radius:6px}
-[data-theme="side-a-birthday-001"] .evs{--tone:var(--tang);--tone-ink:var(--ink);--tone-soft:rgba(226,97,44,.08);color:var(--ink);position:relative;overflow:hidden}
-[data-theme="side-a-birthday-001"] .evs::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--stripe)}
-[data-theme="side-a-birthday-001"] .evs-body{padding:26px 20px 20px}
-[data-theme="side-a-birthday-001"] .evs-when{color:var(--berry);letter-spacing:.2em}
-[data-theme="side-a-birthday-001"] .evs-name{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,7.4vw,2.2rem);color:var(--teal)}
-[data-theme="side-a-birthday-001"] .evs-time{color:var(--tang);font-weight:800}
-[data-theme="side-a-birthday-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
-[data-theme="side-a-birthday-001"] .evs-dress{background:rgba(229,169,59,.22);color:var(--ink)}
-[data-theme="side-a-birthday-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--teal)}
-[data-theme="side-a-birthday-001"] .evs-list{gap:16px}
-
-[data-theme="side-a-birthday-001"] .vn-map-box{border-radius:6px;box-shadow:0 0 0 1px rgba(43,27,23,.15)}
-[data-theme="side-a-birthday-001"] .vn-label{font-size:.68rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--berry)}
-[data-theme="side-a-birthday-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-weight:400;font-size:1.7rem;color:var(--teal)}
-[data-theme="side-a-birthday-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
-[data-theme="side-a-birthday-001"] .vn-tab{background:rgba(22,112,109,.1);color:var(--teal)}
-[data-theme="side-a-birthday-001"] .vn-tab[aria-selected="true"]{background:var(--teal);color:var(--cream)}
-
-[data-theme="side-a-birthday-001"] .info-intro{color:var(--ink-soft)}
-[data-theme="side-a-birthday-001"] .info-item{padding:20px 12px 16px}
-[data-theme="side-a-birthday-001"] .info-ico{color:var(--tang);box-shadow:inset 0 0 0 2px rgba(226,97,44,.55)}
-[data-theme="side-a-birthday-001"] .info-item b{font-family:var(--ui-font);font-weight:800;font-size:.98rem;color:var(--teal)}
-[data-theme="side-a-birthday-001"] .info-item>span:not(.info-ico){font-size:.92rem;line-height:1.5;color:var(--ink-soft)}
-
-[data-theme="side-a-birthday-001"] .btn{background:var(--tang);color:#FFF6E8;font-family:var(--ui-font);font-weight:800;letter-spacing:.03em;box-shadow:0 4px 0 var(--berry),0 12px 20px -14px rgba(60,30,10,.8)}
-[data-theme="side-a-birthday-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
-
-/* ── RSVP: press the record ── */
-[data-theme="side-a-birthday-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
-[data-theme="side-a-birthday-001"] .rsvp-seal{width:150px;height:150px;border-radius:50%;background:url(/engine/templates/side-a-birthday-001/assets/record.svg) center/100% no-repeat;box-shadow:0 16px 26px -14px rgba(0,0,0,.6)}
-[data-theme="side-a-birthday-001"] .rsvp-seal span{font-family:var(--ui-font);font-weight:800;font-size:.82rem;letter-spacing:.06em;color:var(--cream);background:none;padding:0}
-[data-theme="side-a-birthday-001"] .rsvp-hint{font-family:var(--ui-font);font-weight:600;color:var(--ink-soft)}
-[data-theme="side-a-birthday-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FBF3E0;border-radius:8px;box-shadow:0 0 0 1px rgba(43,27,23,.12),0 18px 30px -20px rgba(60,30,10,.5)}
-[data-theme="side-a-birthday-001"] .rsvp-form :is(label,legend){color:var(--ink)}
-[data-theme="side-a-birthday-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(43,27,23,.25)}
-[data-theme="side-a-birthday-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--teal);outline-offset:1px}
-[data-theme="side-a-birthday-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(43,27,23,.18);color:var(--ink)}
-[data-theme="side-a-birthday-001"] .opt input{accent-color:var(--tang)}
-[data-theme="side-a-birthday-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-weight:400;font-size:1.9rem;color:var(--teal)}
-[data-theme="side-a-birthday-001"] .btn-text{color:var(--teal)}
-
-/* ── the last part: the record still turning ── */
-[data-theme="side-a-birthday-001"] .closing-title::before{content:"";display:block;width:min(40vw,170px);aspect-ratio:1;margin:0 auto 22px;background:url(/engine/templates/side-a-birthday-001/assets/record.svg) center/contain no-repeat;animation:saSpin 3.6s linear infinite}
-@keyframes saSpin{to{transform:rotate(360deg)}}
-[data-theme="side-a-birthday-001"] .closing-title{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,11vw,3.4rem);line-height:1.05;color:var(--tang);text-shadow:3px 3px 0 var(--teal);text-wrap:balance}
-[data-theme="side-a-birthday-001"] .closing-msg{color:var(--ink-soft);max-width:30ch}
-[data-theme="side-a-birthday-001"] .closing-sig{font-family:var(--display);font-size:1.5rem;color:var(--teal)}
-[data-theme="side-a-birthday-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
-[data-theme="side-a-birthday-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
-
-body[data-theme="side-a-birthday-001"] .music-ctl{background:var(--teal-d);color:var(--cream);box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
-body[data-theme="side-a-birthday-001"] .music-btn{color:var(--cream)}
-body[data-theme="side-a-birthday-001"] .music-eq i{background:var(--must)}
-
-@media (prefers-reduced-motion:reduce){ [data-theme="side-a-birthday-001"] .closing-title::before{animation:none} }
+@import url(/engine/kit.css);
+/* Side A (side-a-birthday-001): the record is on. Teal, tangerine and mustard stripes, liner notes and a label to press.
+   Cover scene: scripts/art/upgrade_batch2.py. */
+[data-theme="side-a-birthday-001"]{--bg:#FBEBC8;--card:#FFF8E6;--ink:#33201A;--soft:#6A4A3A;--main:#0F5A55;--main-d:#0B4441;--accent:#E4572E;--title:#B23A16;--name:#B23A16;--r:6px;--name-size:clamp(3.4rem,17vw,5.8rem);--art-h:58svh;--art-pos:50% 92%;--dw:220px;--dh:22px;--track:0;--note:#F9D27A;
+  --display:"Shrikhand","Tiro Devanagari Hindi",serif;--body:"Work Sans","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/side-a-birthday-001/assets/divider.svg)}
+[data-theme="side-a-birthday-001"]{--vy-ink:#33201A;--stripe:linear-gradient(90deg,#E4572E 0 25%,#F6B23A 0 50%,#C2405A 0 75%,#1F8A83 0)}
+[data-theme="side-a-birthday-001"] .inv[data-lcover=poster] .k-art{-webkit-mask:none;mask:none}
+[data-theme="side-a-birthday-001"] .sec-cover::after{content:"";position:absolute;left:0;right:0;top:var(--art-h);height:12px;background:var(--stripe)}
+[data-theme="side-a-birthday-001"] .inv[data-lcover=poster] .cover-inner{padding-top:calc(var(--art-h) + 34px)}
+[data-theme="side-a-birthday-001"] .cover-sub{color:#0F5A55;font-weight:800}
+[data-theme="side-a-birthday-001"] .cd-cell{background:#0F5A55;box-shadow:inset 0 -6px 0 #0B4441;color:#FFE3A0}[data-theme="side-a-birthday-001"] .cd-cell span{color:#FFF3DC}
+[data-theme="side-a-birthday-001"] .invite-card{border-top:0;padding-top:58px;background:var(--stripe) 0 0/100% 26px no-repeat,var(--card);box-shadow:0 0 0 1px rgba(51,32,26,.16),0 24px 38px -26px #6A3A16}
+[data-theme="side-a-birthday-001"] .sec-rsvp{max-width:none;background:#0F5A55;--ink:#FFF3DC;--soft:#DDEFE4;--title:#FFD98A;--main:#FFD98A;--on:#33201A;--line:rgba(255,255,255,.3);color:#FFF3DC}
+[data-theme="side-a-birthday-001"] :is(.rsvp-form,.rsvp-thanks){--ink:#33201A;--soft:#6A4A3A;--main:#0F5A55;--on:#fff;--title:#B23A16;color:#33201A}
+[data-theme="side-a-birthday-001"] .sec-rsvp :is(.sec-head,.sec-title,.info-intro,.rsvp-note,.rsvp-deadline){text-align:center}[data-theme="side-a-birthday-001"] .sec-rsvp::before{margin-left:auto!important;background-position:50%!important}
+[data-theme="side-a-birthday-001"] .rsvp-seal{background:radial-gradient(circle,#FFF3DC 0 34%,#E4572E 35% 50%,#1A1210 51% 56%,#3A2A26 57% 60%,#1A1210 61% 66%,#3A2A26 67%);color:#33201A;box-shadow:0 14px 26px -12px #000}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="side-a-birthday-001"] .sec-cover::after{display:none}body[data-theme="side-a-birthday-001"] .inv[data-lcover=poster]:not(.inv-story) .cover-inner{padding-top:60px}}
+[data-theme="side-a-birthday-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}

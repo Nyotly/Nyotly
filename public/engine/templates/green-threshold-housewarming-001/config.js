@@ -28,6 +28,8 @@ export const config = {
     palette: { leaf: '#3F7A35', leafDeep: '#2E5A2B', marigold: '#F5A623', terracotta: '#B5452E', ivory: '#FFF8EA' }
   },
 
+  look: { cover: 'poster', cards: 'tag', count: 'line', info: 'grid', head: 'left' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/green-threshold-housewarming-001/assets/cover.svg' }] },
   opening: { type: 'ritual', mode: 'blueprint', art: '/engine/templates/green-threshold-housewarming-001/assets/facade.svg', kicker: 'Sheet 01 · Front elevation', kickerSub: 'A new home is being drawn', prompt: 'Tap to draw our new home', label: 'Invitation: draw our new home', sheet: 'Sheet 01', sheetTitle: 'Griha Pravesh', sheetNote: 'Scale 1:100' },
   envelope: { style: 'full-screen-four-flap', seal: '/seal.webp', prompt: 'Tap the seal to open', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },
   music: { mood: 'devotional', volume: .35, fadeInMs: 2500 },
@@ -39,14 +41,14 @@ export const config = {
   schema: celebrationSchema({
     cover: { nameLabel: 'Family name (e.g. The Sharma Family)', subtitleLabel: 'Line below the name (e.g. Griha Pravesh)', dateLabel: 'Puja date', timeLabel: 'Puja time' },
     defaults: { 'cover.heading': 'With the blessings of Lord Ganesha', 'cover.subtitle': 'Griha Pravesh', 'invite.blessing': '॥ श्री गणेशाय नमः ॥', 'countdown.title': 'The auspicious muhurat',
-      'events.title': 'The programme', 'events.layout': 'timeline', 'events.timer': 'none', 'venue.title': 'Our new home', 'family.title': 'With the blessings of',
+      'events.title': 'The programme', 'events.layout': 'spotlight', 'events.timer': 'none', 'venue.title': 'Our new home', 'family.title': 'With the blessings of',
       'gallery.title': 'Our home', 'info.title': 'Good to know', 'contacts.title': 'For any help', 'faq.title': 'Questions & answers', 'rsvp.title': 'Kindly respond', 'closing.title': 'Please bless our new home' } }),
 
   demo: {
     cover: { partnerA: 'The Sharma Family', partnerB: '', subtitle: 'Griha Pravesh', heading: 'With the blessings of Lord Ganesha', message: 'invite you to bless our new home', date: '2027-01-24', time: '09:30', city: 'Pune, Maharashtra' },
     invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Ritu & Sandeep Sharma (demo)', request: 'request your gracious presence at the Griha Pravesh puja of our new home', message: 'Your blessings will make this house a home.' },
-    countdown: { show: true, title: 'The auspicious muhurat', style: 'minimal' },
-    events: { show: true, title: 'The programme', layout: 'timeline', timer: 'none', items: [
+    countdown: { show: true, title: 'The auspicious muhurat', style: 'classic' },
+    events: { show: true, title: 'The programme', layout: 'spotlight', timer: 'none', items: [
       { name: 'Ganesh Puja & Kalash Sthapana', date: '2027-01-24', start: '09:30', end: '', venue: 'Our new home (demo)', description: 'We begin with Lord Ganesha and place the kalash at the threshold.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
       { name: 'Vastu Shanti Havan', date: '2027-01-24', start: '10:30', end: '', venue: 'Our new home (demo)', description: 'Havan for peace and prosperity in the home.', style: 'classic', tone: 'auto', dressCode: '' },
       { name: 'Prasad & Lunch', date: '2027-01-24', start: '13:00', end: '15:00', venue: 'Our new home (demo)', description: 'A home-cooked satvik lunch with everyone.', style: 'classic', tone: 'auto', dressCode: '' } ]},

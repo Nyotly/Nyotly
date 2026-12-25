@@ -1,138 +1,17 @@
-/* Kantha (kantha-baby-001): a grandmother's kantha quilt for a newborn. Cream cotton with faint rows of fill stitch;
-   every card is a patch of soft old sari cotton with a stitched hem; sections are divided by two rows of running stitch.
-   Threads: indigo, madder, marigold, leaf. Type: Young Serif (names, headings) · Nunito (text) · Caveat (a hand-written
-   note here and there) · Tiro Devanagari Hindi. Only transform and opacity move. */
-[data-theme="kantha-baby-001"]{
-  --cotton:#F7EFE2; --cotton-2:#F1E6D4; --indigo:#2F3E73; --madder:#C2473B; --marigold:#E2A23B; --leaf:#5E8A5A; --blush:#F3D9D2; --sky:#DCE5EE; --mint:#DDE8D6;
-  --ink:#2B2F45; --ink-soft:#5A5E73;
-  --display:"Young Serif","Tiro Devanagari Hindi",Georgia,serif; --serif:var(--display); --hand:"Caveat","Tiro Devanagari Hindi",cursive;
-  --ui-font:"Nunito","Noto Sans Devanagari",system-ui,sans-serif;
-  --page-bg:var(--cotton); --card-bg:#FFFBF4; --gold:var(--madder);
-  --kt-cotton:var(--cotton); --kt-ink:var(--indigo); --kt-madder:var(--madder); --kt-marigold:var(--marigold);
-  --quilt:url(/engine/templates/kantha-baby-001/assets/cotton.svg) 0 0/160px 160px;
-  --hem:2.5px dashed; /* a stitched hem drawn as an inset dashed outline */
-}
-body[data-theme="kantha-baby-001"]{background:var(--cotton)}
-[data-theme="kantha-baby-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1.03rem;line-height:1.68;
-  background:radial-gradient(90% 40% at 50% 0,rgba(255,255,255,.6),transparent 70%),var(--quilt),var(--cotton)}
-[data-theme="kantha-baby-001"] .sec{max-width:680px;margin:0 auto}
-[data-theme="kantha-baby-001"] .demo-badge{background:rgba(255,251,244,.9);color:var(--indigo);font-family:var(--ui-font);box-shadow:0 0 0 1px rgba(47,62,115,.25)}
-[data-theme="kantha-baby-001"] .inv a:not([class]){color:var(--madder)}
-[data-theme="kantha-baby-001"] :is(.cover-arch,.orn){display:none}
-[data-theme="kantha-baby-001"] :is(.invite-blessing,.blessing,[lang="hi"]){font-family:"Tiro Devanagari Hindi",serif}
-
-/* sections are divided by two rows of running stitch (the border strip), fading at the ends */
-[data-theme="kantha-baby-001"] .sec+.sec::before{content:"";display:block;width:min(240px,62vw);height:20px;margin:0 auto clamp(36px,8vw,56px);
-  background:url(/engine/templates/kantha-baby-001/assets/border.svg) 0 0/48px 20px repeat-x;
-  -webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
-[data-theme="kantha-baby-001"] .eyebrow{margin:0 0 6px;font-family:var(--hand);font-size:1.45rem;font-weight:600;line-height:1.1;color:var(--madder)}
-[data-theme="kantha-baby-001"] .sec-title{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,8.6vw,3.1rem);line-height:1.08;letter-spacing:-.005em;color:var(--indigo);text-wrap:balance}
-[data-theme="kantha-baby-001"] h3{font-family:var(--display);font-weight:400;color:var(--indigo)}
-/* section heads: one small stitched fish */
-[data-theme="kantha-baby-001"] .sec-head::after{content:"";display:block;width:56px;height:28px;margin:12px auto 0;background:url(/engine/templates/kantha-baby-001/assets/fish.svg) center/contain no-repeat}
-
-/* a patch: soft cotton, a stitched hem just inside its edge */
-[data-theme="kantha-baby-001"] :is(.invite-card,.cd-cell,.evs,.vn-card,.info-item,.rsvp-form,.rsvp-thanks){
-  background:var(--card-bg);border-radius:10px;outline:var(--hem) rgba(47,62,115,.42);outline-offset:-8px;
-  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 16px 28px -22px rgba(90,60,30,.5)}
-
-/* ── cover: the stitched medallion, the little one's name in it ── */
-[data-theme="kantha-baby-001"] .sec-cover{padding-top:58px;padding-bottom:84px;background:none}
-[data-theme="kantha-baby-001"] .sec-cover .cover-inner{padding:16px clamp(18px,6vw,36px);max-width:500px}
-[data-theme="kantha-baby-001"] .cover-content{gap:6px}
-[data-theme="kantha-baby-001"] .cover-content::before{content:"";order:-1;display:block;width:min(56vw,230px);aspect-ratio:1;margin:0 auto 10px;
-  background:url(/engine/templates/kantha-baby-001/assets/medallion.svg) center/contain no-repeat}
-[data-theme="kantha-baby-001"] .cover-heading{margin:0;font-family:var(--hand);font-size:1.5rem;font-weight:600;color:var(--madder)}
-[data-theme="kantha-baby-001"] .cover-names{font-family:var(--display);font-weight:400;font-size:clamp(3.4rem,17vw,5.6rem);line-height:1;letter-spacing:-.01em;color:var(--indigo);text-align:center}
-[data-theme="kantha-baby-001"] .cover-names .amp{color:var(--madder);font-size:.6em}
-[data-theme="kantha-baby-001"] .cover-sub{display:inline-block;align-self:center;margin:8px auto 0;padding:6px 18px 7px;border-radius:999px;
-  font-family:var(--ui-font);font-weight:700;font-size:.92rem;letter-spacing:.06em;color:var(--indigo);background:var(--blush);outline:2px dashed rgba(194,71,59,.55);outline-offset:-5px}
-[data-theme="kantha-baby-001"] .cover-msg{margin:14px auto 2px;max-width:30ch;font-size:1.02rem;line-height:1.6;color:var(--ink-soft)}
-[data-theme="kantha-baby-001"] .cover-date{margin:8px 0 0;font-family:var(--display);font-size:clamp(1.4rem,6vw,1.8rem);line-height:1.15;color:var(--indigo)}
-[data-theme="kantha-baby-001"] :is(.cover-time,.cover-city){font-size:.78rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
-[data-theme="kantha-baby-001"] .sec-cover .cal-links{color:var(--madder)}
-[data-theme="kantha-baby-001"] .sec-cover .cal-links :is(a,button){color:inherit}
-[data-theme="kantha-baby-001"] .scroll-cue{color:var(--ink-soft);font-family:var(--hand);font-size:1.2rem}
-[data-theme="kantha-baby-001"] .scroll-cue i{background:currentColor}
-
-/* ── invitation: a patch of blush sari cotton, a ring of stitches around the name ── */
-[data-theme="kantha-baby-001"] .invite-card{max-width:440px;padding:clamp(34px,9vw,50px) clamp(24px,7vw,40px);color:var(--ink);background:var(--blush)}
-[data-theme="kantha-baby-001"] .invite-blessing{font-size:1.1rem;color:var(--madder)}
-[data-theme="kantha-baby-001"] .invite-greeting{font-family:var(--hand);font-size:1.45rem;color:var(--ink-soft)}
-[data-theme="kantha-baby-001"] .invite-hosts{font-weight:800}
-[data-theme="kantha-baby-001"] .invite-names{font-family:var(--display);font-size:clamp(2.4rem,11vw,3.2rem);line-height:1.02;color:var(--indigo);text-align:center}
-[data-theme="kantha-baby-001"] .invite-names .amp{color:var(--madder);font-size:.6em;margin:0 .2em}
-[data-theme="kantha-baby-001"] .invite-names::after{content:"";display:block;width:56px;height:28px;margin:12px auto 0;background:url(/engine/templates/kantha-baby-001/assets/fish.svg) center/contain no-repeat}
-[data-theme="kantha-baby-001"] .invite-msg{font-size:.99rem;color:var(--ink)}
-
-/* ── countdown: four little patches in four sari colours ── */
-[data-theme="kantha-baby-001"] .cd-grid{gap:clamp(6px,2vw,12px)}
-[data-theme="kantha-baby-001"] .cd-cell{padding:18px 4px 14px}
-[data-theme="kantha-baby-001"] .cd-cell:nth-child(4n+1){background:var(--sky)}
-[data-theme="kantha-baby-001"] .cd-cell:nth-child(4n+2){background:var(--blush)}
-[data-theme="kantha-baby-001"] .cd-cell:nth-child(4n+3){background:var(--mint)}
-[data-theme="kantha-baby-001"] .cd-cell:nth-child(4n+4){background:#F6E2B8}
-[data-theme="kantha-baby-001"] .cd-cell b{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,8.6vw,2.5rem);line-height:1;color:var(--indigo)}
-[data-theme="kantha-baby-001"] .cd-cell span{margin-top:4px;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
-[data-theme="kantha-baby-001"] .cd-done{font-family:var(--display);font-size:1.5rem;color:var(--indigo)}
-
-/* ── the day ── */
-[data-theme="kantha-baby-001"] .evs{--tone:var(--madder);--tone-ink:var(--ink);--tone-soft:rgba(47,62,115,.06);color:var(--ink)}
-[data-theme="kantha-baby-001"] .evs-body{padding:26px 22px 22px}
-[data-theme="kantha-baby-001"] .evs-when{color:var(--madder);font-weight:800;letter-spacing:.18em}
-[data-theme="kantha-baby-001"] .evs-name{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,7vw,2rem);color:var(--indigo)}
-[data-theme="kantha-baby-001"] .evs-time{color:var(--madder);font-weight:800}
-[data-theme="kantha-baby-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
-[data-theme="kantha-baby-001"] .evs-dress{background:var(--mint);color:var(--indigo)}
-[data-theme="kantha-baby-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--indigo)}
-[data-theme="kantha-baby-001"] .evs-list{gap:14px}
-
-/* ── where ── */
-[data-theme="kantha-baby-001"] .vn-map-box{border-radius:10px;box-shadow:0 0 0 1px rgba(47,62,115,.2)}
-[data-theme="kantha-baby-001"] .vn-label{font-family:var(--hand);font-size:1.3rem;font-weight:600;color:var(--madder)}
-[data-theme="kantha-baby-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-weight:400;font-size:1.65rem;color:var(--indigo)}
-[data-theme="kantha-baby-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
-[data-theme="kantha-baby-001"] .vn-tab{background:rgba(47,62,115,.07);color:var(--indigo)}
-[data-theme="kantha-baby-001"] .vn-tab[aria-selected="true"]{background:var(--indigo);color:var(--cotton)}
-
-/* ── good to know ── */
-[data-theme="kantha-baby-001"] .info-intro{color:var(--ink-soft)}
-[data-theme="kantha-baby-001"] .info-item{padding:22px 14px 18px}
-[data-theme="kantha-baby-001"] .info-ico{color:var(--madder);box-shadow:inset 0 0 0 1.5px rgba(194,71,59,.45);background:#FFFBF4}
-[data-theme="kantha-baby-001"] .info-item b{font-family:var(--ui-font);font-weight:800;font-size:.98rem;color:var(--indigo)}
-[data-theme="kantha-baby-001"] .info-item>span:not(.info-ico){font-size:.93rem;line-height:1.5;color:var(--ink-soft)}
-
-/* ── buttons ── */
-[data-theme="kantha-baby-001"] .btn{background:var(--indigo);color:var(--cotton);font-family:var(--ui-font);font-weight:800;letter-spacing:.02em;box-shadow:0 10px 20px -14px rgba(47,62,115,.8)}
-[data-theme="kantha-baby-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--indigo);box-shadow:inset 0 0 0 1.5px rgba(47,62,115,.5)}
-
-/* ── RSVP: press the stitched medallion ── */
-[data-theme="kantha-baby-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
-[data-theme="kantha-baby-001"] .rsvp-seal{width:140px;height:140px;border-radius:50%;
-  background:url(/engine/templates/kantha-baby-001/assets/medallion.svg) center/92% no-repeat,#FFFBF4;
-  box-shadow:0 0 0 1px rgba(47,62,115,.2),0 16px 26px -16px rgba(90,60,30,.6)}
-[data-theme="kantha-baby-001"] .rsvp-seal span{font-family:var(--ui-font);font-weight:800;font-size:1.05rem;letter-spacing:.06em;color:var(--cotton);background:var(--madder);padding:3px 12px;border-radius:999px}
-[data-theme="kantha-baby-001"] .rsvp-hint{font-family:var(--hand);font-size:1.3rem;color:var(--ink-soft)}
-[data-theme="kantha-baby-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink)}
-[data-theme="kantha-baby-001"] .rsvp-form :is(label,legend){color:var(--ink)}
-[data-theme="kantha-baby-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(47,62,115,.3);border-radius:8px}
-[data-theme="kantha-baby-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--madder);outline-offset:1px}
-[data-theme="kantha-baby-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(47,62,115,.22);color:var(--ink)}
-[data-theme="kantha-baby-001"] .opt input{accent-color:var(--indigo)}
-[data-theme="kantha-baby-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-weight:400;font-size:1.9rem;color:var(--indigo)}
-[data-theme="kantha-baby-001"] .btn-text{color:var(--indigo)}
-
-/* ── closing: the medallion again, small ── */
-[data-theme="kantha-baby-001"] .sec-closing::before{content:"";display:block;width:min(36vw,140px);aspect-ratio:1;margin:0 auto 14px;
-  background:url(/engine/templates/kantha-baby-001/assets/medallion.svg) center/contain no-repeat}
-[data-theme="kantha-baby-001"] .sec+.sec-closing::before{width:min(36vw,140px);height:auto;aspect-ratio:1;background:url(/engine/templates/kantha-baby-001/assets/medallion.svg) center/contain no-repeat;-webkit-mask:none;mask:none}
-[data-theme="kantha-baby-001"] .closing-title{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,9.4vw,3.1rem);line-height:1.06;color:var(--indigo);text-wrap:balance}
-[data-theme="kantha-baby-001"] .closing-msg{color:var(--ink-soft);max-width:30ch}
-[data-theme="kantha-baby-001"] .closing-sig{font-family:var(--hand);font-size:1.9rem;color:var(--madder)}
-[data-theme="kantha-baby-001"] .closing-mono{font-family:var(--display);color:var(--madder)}
-[data-theme="kantha-baby-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--indigo);box-shadow:inset 0 0 0 1.5px rgba(47,62,115,.5)}
-[data-theme="kantha-baby-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
-
-body[data-theme="kantha-baby-001"] .music-ctl{background:rgba(255,251,244,.94);color:var(--indigo);box-shadow:0 10px 26px -14px rgba(90,60,30,.55),inset 0 0 0 1px rgba(47,62,115,.22)}
-body[data-theme="kantha-baby-001"] .music-btn{color:var(--indigo)}
-body[data-theme="kantha-baby-001"] .music-eq i{background:var(--madder)}
+@import url(/engine/kit.css);
+/* Kantha (kantha-baby-001): a grandmother’s kantha quilt. Madder, indigo, ochre and leaf thread on old cotton.
+   Cover scene: scripts/art/upgrade_batch2.py. */
+[data-theme="kantha-baby-001"]{--bg:#FBF3E2;--card:#FFFDF6;--ink:#2B2F45;--soft:#565A70;--main:#A83028;--main-d:#86241E;--accent:#27548E;--title:#27548E;--name:#A83028;--r:8px;--name-size:clamp(3.6rem,18vw,6rem);--art-h:58svh;--art-pos:50% 50%;--dw:240px;--dh:30px;--track:0;--note:#F9E7C4;
+  --display:"Young Serif","Tiro Devanagari Hindi",serif;--body:"Nunito","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/kantha-baby-001/assets/divider.svg)}
+[data-theme="kantha-baby-001"]{--hand:"Caveat","Tiro Devanagari Hindi",cursive;--cotton:#FBF3E2;--kt-cotton:#FBF3E2;--kt-ink:#27548E;--kt-madder:#A83028;--kt-marigold:#D9902A}
+[data-theme="kantha-baby-001"] .inv{background:url(/engine/templates/kantha-baby-001/assets/cotton.svg) 0 0/160px 160px,var(--bg)}
+[data-theme="kantha-baby-001"] .inv[data-lcover=poster] .k-art{-webkit-mask:none;mask:none;object-fit:contain;background:#FBF3E2}
+[data-theme="kantha-baby-001"] :is(.eyebrow,.cover-heading){font:600 1.5rem/1.15 var(--hand);letter-spacing:0;text-transform:none}
+[data-theme="kantha-baby-001"] .cover-sub{color:#2F6A40}
+/* every card is a patch with a stitched hem */
+[data-theme="kantha-baby-001"] :is(.evs-body,.vn-card,.info-item,.invite-card){outline:2px dashed rgba(39,84,142,.5);outline-offset:-8px;box-shadow:0 18px 28px -24px #5A3A1A}
+[data-theme="kantha-baby-001"] .invite-card{outline-color:#C23A35;background:#F9E7C4;padding:42px 26px}
+[data-theme="kantha-baby-001"] .cd-cell{outline:2px dashed rgba(255,253,246,.8);outline-offset:-6px;border-radius:10px}[data-theme="kantha-baby-001"] .cd-cell:nth-child(2){background:#27548E}[data-theme="kantha-baby-001"] .cd-cell:nth-child(3){background:#2F6A40}[data-theme="kantha-baby-001"] .cd-cell:nth-child(4){background:#8A5410}
+[data-theme="kantha-baby-001"] .rsvp-seal{outline:2px dashed #FFF3DC;outline-offset:-9px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="kantha-baby-001"] .inv[data-lcover=poster] .k-art{object-fit:cover}}
+[data-theme="kantha-baby-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}

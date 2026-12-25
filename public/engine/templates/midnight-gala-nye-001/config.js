@@ -25,6 +25,8 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Poiret+One&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap'
   },
 
+  look: { cover: 'poster', cards: 'plain', count: 'strip', info: 'chips' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/midnight-gala-nye-001/assets/cover.svg' }] },
   opening: {"type": "festive", "mode": "chandelier", "art": "/engine/templates/midnight-gala-nye-001/assets/chandelier.svg", "kicker": "The ballroom awaits", "prompt": "Tap to light the chandelier", "label": "Invitation: light the chandelier"},
   music: { mood: 'elegant', volume: .35, fadeInMs: 2500 },
 

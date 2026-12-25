@@ -34,6 +34,8 @@ export const config = {
     palette: { cotton: '#F7EFE2', indigo: '#2F3E73', madder: '#C2473B', marigold: '#E2A23B', leaf: '#5E8A5A', blush: '#E7A9A0' }
   },
 
+  look: { cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/kantha-baby-001/assets/cover.svg' }] },
   opening: {
     type: 'kantha',
     motif: A + 'motif.json',
