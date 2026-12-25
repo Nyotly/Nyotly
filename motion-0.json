@@ -1,0 +1,103 @@
+{
+ "21st-birthday-001": [
+  "parts 5, moving 4 of 4",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "annaprashan-001": [
+  "parts 8, moving 6 of 6",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "chhath-puja-001": [
+  "parts 9, moving 6 of 6",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "film-screening-001": [
+  "parts 7, moving 5 of 5",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "international-womens-day-001": [
+  "parts 13, moving 13 of 13",
+  "frame 50 ms, slowest tenth 67 ms",
+  "1440: no moving parts"
+ ],
+ "parents-day-001": [
+  "parts 11, moving 11 of 11",
+  "frame 17 ms, slowest tenth 33 ms",
+  "1440: no moving parts"
+ ],
+ "silver-jubilee-001": [
+  "parts 4, moving 4 of 4",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "wedding-cocktail-001": [
+  "parts 5, moving 3 of 3",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "networking-event-001": [
+  "parts 6, moving 6 of 6",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "dealer-meet-001": [
+  "parts 7, moving 6 of 6",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "saamaan-housewarming-001": [
+  "parts 0, moving 0 of 0",
+  "frame 17 ms, slowest tenth 17 ms",
+  "360: no moving parts",
+  "1440: no moving parts",
+  "768: no moving parts"
+ ],
+ "green-threshold-housewarming-001": [
+  "parts 0, moving 0 of 0",
+  "frame 17 ms, slowest tenth 17 ms",
+  "360: no moving parts",
+  "1440: no moving parts",
+  "768: no moving parts"
+ ],
+ "seminar-001": [
+  "parts 11, moving 7 of 10",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "office-celebration-001": [
+  "parts 9, moving 7 of 7",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "dehleez-housewarming-001": [
+  "parts 0, moving 0 of 0",
+  "frame 17 ms, slowest tenth 17 ms",
+  "360: no moving parts",
+  "1440: no moving parts",
+  "768: no moving parts"
+ ],
+ "kangan-baby-001": [
+  "parts 0, moving 0 of 0",
+  "frame 17 ms, slowest tenth 17 ms",
+  "360: no moving parts",
+  "1440: no moving parts",
+  "768: no moving parts"
+ ],
+ "school-reunion-001": [
+  "parts 10, moving 8 of 8",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "blood-donation-camp-001": [
+  "parts 6, moving 6 of 6",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "manor-christmas-001": [
+  "parts 5, moving 5 of 5",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "midnight-lanterns-birthday-001": [
+  "parts 12, moving 11 of 11",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ]
+}

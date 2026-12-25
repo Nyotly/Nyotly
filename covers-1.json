@@ -1,0 +1,276 @@
+{
+ "60th-birthday-001": {
+  "art": {},
+  "speed": {
+   "open": 3070,
+   "lcp": 1992,
+   "block": 287,
+   "kb": 251,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "laila/v20/LYjBdG_8nE8jDLzhpTNHjV8.woff2 18",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "hind/v18/5aU19_a8oxmIfLZcERySjQ.woff2 16"
+   ]
+  }
+ },
+ "annaprashan-001": {
+  "art": {
+   "360": [
+    [
+     "Arko",
+     0.13,
+     0.047
+    ],
+    [
+     "Annaprashan · mukhe bhaat",
+     0.03,
+     0.038
+    ]
+   ],
+   "390": [
+    [
+     "His first rice",
+     0.1,
+     0.07
+    ],
+    [
+     "Arko",
+     0.13,
+     0.048
+    ]
+   ],
+   "430": [
+    [
+     "His first rice",
+     0.28,
+     0.091
+    ],
+    [
+     "Arko",
+     0.08,
+     0.03
+    ]
+   ]
+  },
+  "speed": {
+   "open": 2272,
+   "lcp": 1960,
+   "block": 54,
+   "kb": 298,
+   "top": [
+    "atma/v19/uK_z4rqWc-Eoo7Z1GiI3P8ed.woff2 54",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "atma/v19/uK_z4rqWc-Eoo7Z1GjA3Pw.woff2 22",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "buddhist-wedding-001": {
+  "art": {},
+  "speed": {
+   "open": 2974,
+   "lcp": 1980,
+   "block": 120,
+   "kb": 384,
+   "top": [
+    "tirodevanagarimarathi/v7/fC1xPZBSZHrRhS3rd4M0MAPNJUHl4znXCxAkouDtBpc82g.woff2 96",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarimarathi/v7/fC1xPZBSZHrRhS3rd4M0MAPNJUHl4znXCxAkouDsBpc.woff2 26",
+    "forum/v19/6aey4Ky-Vb8Ew8IROpI.woff2 23"
+   ]
+  }
+ },
+ "cultural-fest-001": {
+  "art": {},
+  "speed": {
+   "open": 3046,
+   "lcp": 1972,
+   "block": 239,
+   "kb": 242,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "rozhaone/v17/AlZy_zVFtYP12Zncg2kRcn35.woff2 18",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "hind/v18/5aU19_a8oxmIfLZcERySjQ.woff2 16"
+   ]
+  }
+ },
+ "film-screening-001": {
+  "art": {},
+  "speed": {
+   "open": 2264,
+   "lcp": 1972,
+   "block": 46,
+   "kb": 219,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "limelight/v21/XLYkIZL7aopJVbZJHDuoOulH.woff2 23",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "fruit-vegetable-day-001": {
+  "art": {},
+  "speed": {
+   "open": 2247,
+   "lcp": 1956,
+   "block": 35,
+   "kb": 231,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "chewy/v18/uK_94ruUb-k-wn52KjI.woff2 19",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16"
+   ]
+  }
+ },
+ "mata-ki-chowki-001": {
+  "art": {},
+  "speed": {
+   "open": 2782,
+   "lcp": 1980,
+   "block": 113,
+   "kb": 362,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26",
+    "rozhaone/v17/AlZy_zVFtYP12Zncg2kRcn35.woff2 18"
+   ]
+  }
+ },
+ "parents-day-001": {
+  "art": {},
+  "speed": {
+   "open": 2322,
+   "lcp": 1948,
+   "block": 49,
+   "kb": 265,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16",
+    "/engine/engine.css 15"
+   ]
+  }
+ },
+ "sagai-001": {
+  "art": {},
+  "speed": {
+   "open": 3083,
+   "lcp": 472,
+   "block": 277,
+   "kb": 394,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "bodonimoda/v28/aFTB7PxzY382XsXX63LUYJSPUqb0qojSAq1rZLkfbNxSXgM.woff2 30",
+    "bodonimoda/v28/aFTH7PxzY382XsXX63LUYL6GYFksw-NIrKp-nvr1KOxQ.woff2 27",
+    "dist/chunks/chunk-RMPF43B6.js 27"
+   ]
+  }
+ },
+ "sports-day-001": {
+  "art": {},
+  "speed": {
+   "open": 2149,
+   "lcp": 1952,
+   "block": 64,
+   "kb": 271,
+   "top": [
+    "bigshouldersdisplay/v24/fC1_PZJEZG-e9gHhdI4-NBbfd2ys3SjJCx1czNDu.woff2 35",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "barlow/v13/7cHqv4kjgoGqM7E3t-4s51os.woff2 22",
+    "barlow/v13/7cHqv4kjgoGqM7E30-8s51os.woff2 22"
+   ]
+  }
+ },
+ "wedding-cocktail-001": {
+  "art": {
+   "360": [
+    [
+     "One rooftop, one evening",
+     0.08,
+     0.164
+    ]
+   ],
+   "390": [
+    [
+     "One rooftop, one evening",
+     0.02,
+     0.081
+    ]
+   ],
+   "430": [
+    [
+     "One rooftop, one evening",
+     0.02,
+     0.077
+    ]
+   ],
+   "768": [
+    [
+     "One rooftop, one evening",
+     0.02,
+     0.073
+    ]
+   ]
+  },
+  "speed": {
+   "open": 2830,
+   "lcp": 2000,
+   "block": 59,
+   "kb": 215,
+   "top": [
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "/seal.webp 16",
+    "/engine/engine.css 15"
+   ]
+  }
+ },
+ "mandap-wedding-001": {
+  "art": {},
+  "speed": {
+   "open": 2654,
+   "lcp": 1832,
+   "block": 256,
+   "kb": 426,
+   "top": [
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vT-MP.woff2 26",
+    "allura/v23/9oRPNYsQpS4zjuA_iwgW.woff2 26"
+   ]
+  }
+ },
+ "midnight-lanterns-birthday-001": {
+  "art": {
+   "360": [
+    [
+     "You are invited to celebra",
+     0.13,
+     0.01
+    ],
+    [
+     "An evening of lanterns, mu",
+     0.07,
+     0.01
+    ]
+   ]
+  },
+  "speed": {
+   "open": 2708,
+   "lcp": 1944,
+   "block": 55,
+   "kb": 303,
+   "top": [
+    "bodonimoda/v28/aFTS7PxzY382XsXX63LUYJSPeKrcWw.woff2 53",
+    "bodonimoda/v28/aFTQ7PxzY382XsXX63LUYJSKSKg.woff2 45",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "jost/v20/92zatBhPNqw73oTd4g.woff2 26"
+   ]
+  }
+ }
+}

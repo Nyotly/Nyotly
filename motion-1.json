@@ -1,0 +1,96 @@
+{
+ "60th-birthday-001": [
+  "parts 5, moving 5 of 5",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "brunch-party-001": [
+  "parts 8, moving 8 of 8",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "cultural-fest-001": [
+  "parts 6, moving 6 of 6",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "friendship-day-001": [
+  "parts 14, moving 14 of 14",
+  "frame 17 ms, slowest tenth 33 ms",
+  "1440: no moving parts"
+ ],
+ "mata-ki-chowki-001": [
+  "parts 6, moving 4 of 4",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "ram-katha-001": [
+  "parts 7, moving 6 of 6",
+  "frame 33 ms, slowest tenth 33 ms",
+  "1440: no moving parts"
+ ],
+ "sports-day-001": [
+  "parts 6, moving 6 of 6",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "workshop-001": [
+  "parts 10, moving 10 of 10",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "first-haircut-001": [
+  "parts 6, moving 5 of 5",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "channel-partner-meet-001": [
+  "parts 7, moving 5 of 5",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "baptism-001": [
+  "parts 5, moving 5 of 5",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "board-meeting-001": [
+  "parts 2, moving 1 of 1",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "annual-function-001": [
+  "parts 5, moving 1 of 5",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "paryushan-001": [
+  "parts 4, moving 2 of 3",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "easter-service-001": [
+  "parts 9, moving 6 of 6",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "moon-cradle-baby-001": [
+  "parts 0, moving 0 of 0",
+  "frame 17 ms, slowest tenth 17 ms",
+  "360: no moving parts",
+  "1440: no moving parts",
+  "768: no moving parts"
+ ],
+ "soiree-christmas-001": [
+  "parts 0, moving 0 of 0",
+  "frame 17 ms, slowest tenth 17 ms",
+  "360: no moving parts",
+  "1440: no moving parts",
+  "768: no moving parts"
+ ],
+ "dance-recital-001": [
+  "parts 5, moving 3 of 4",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "mandap-wedding-001": [
+  "parts 5, moving 4 of 4",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "deepdaan-puja-001": [
+  "parts 6, moving 6 of 6",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ]
+}
