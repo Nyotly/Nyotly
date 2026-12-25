@@ -132,9 +132,8 @@
 <g fill="#FF9A3D"><circle cx="160" cy="320" r="1.5"/><circle cx="198" cy="296" r="1.8"/></g> ~rise d=6 y=-110 x=-12
 # onam | leave 200,540,2.4 | rsvp 200,560,400,1
 @ c
-0,1
-2 ~spin d=110
-3,4
+0-4
+<path d="M236 318c-9-12 9-20 0-34M262 314c-9-12 9-20 0-34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/> ~rise d=4.6 y=-46 x=6
 <g fill="#F7A21B"><path d="M120 120c8-6 17-1 15 9-6 6-15 2-15-9z"/><path d="M262 124c7-5 15 0 13 8-6 6-14 1-13-8z"/></g> ~fall d=9 y=90 x=20
 <g fill="#D6247A"><path d="M190 126c7-5 15 0 13 8-6 6-14 1-13-8z"/><path d="M318 110c7-5 15 0 13 8-6 6-14 1-13-8z"/></g> ~fall d=11 y=100 x=-20
 # picnic-gathering | leave 200,440,2.4 | rsvp 200,440,400,1
