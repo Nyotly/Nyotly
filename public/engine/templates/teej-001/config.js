@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Laila:wght@500;600;700', 'Martel Sans:wght@400;600;700'],
   palette: { sawan: '#EEF6DF', leaf: '#1B6239', leheriya: '#F2C233', gulabi: '#B52860', rain: '#7FB693' },
   look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'line', info: 'notes' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 150, dir: -1 }, kickerHi: 'आया सावन, आई तीज', kicker: 'The swing is free', sayKick: 'Happy Teej from', prompt: 'Pull the swing left, let go', label: 'Invitation: Hariyali Teej',
     steps: [[300, 'clear'], [900, 'mor']], nameAt: 1900, leaveAt: 6200, bits: { n: 18, cls: 'tjPhool' } },
   music: { mood: 'cheerful' },
