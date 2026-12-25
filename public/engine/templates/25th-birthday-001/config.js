@@ -9,7 +9,7 @@ export const config = design({
     features: ['Strike-a-match opening with real sparks', 'Matchbox trays that slide open', 'A match that burns down as you scroll', 'Big day counter', 'Evening programme', 'Practical notes for guests', 'Venue with Google Maps', 'Guest RSVP'] },
   fonts: ['Anton', 'Archivo:wght@400;600;700;800'],
   palette: { orange: '#FF6A1A', cream: '#FFF1D6', red: '#D3281C', yellow: '#FFC02E', plum: '#7A1F0A' },
-  look: { cover: 'split', cards: 'own', count: 'own', info: 'own', side: 'left' }, own: true, live: true,
+  look: { cover: 'split', cards: 'own', count: 'own', info: 'own', side: 'left' }, own: true, since: '2026-12-25T20:35:15Z', live: true,
   opening: { kicker: 'One match. Twenty-five to go.', prompt: 'Strike the match, fast', label: 'Invitation: a 25th birthday party' },
   music: { mood: 'festive' },
   titles: { countdown: 'Days on the clock', events: 'How it burns down', venue: 'Where the fire is', info: 'Before you come', rsvp: 'Coming?' },

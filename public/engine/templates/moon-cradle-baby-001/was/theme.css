@@ -1,0 +1,29 @@
+@import url(/engine/kit.css);
+/* Moon Cradle (moon-cradle-baby-001): a moon for a cradle, clouds for a bed. Night blue into lilac and first pink, soft gold.
+   Cover scene: scripts/art/upgrade_batch2.py. */
+[data-theme="moon-cradle-baby-001"]{--bg:#FFE9E2;--card:#FFFDFB;--ink:#2E3466;--soft:#5E5F8A;--main:#4A4694;--main-d:#38356F;--accent:#E8AE4A;--title:#4A4694;--name:#4A4694;--r:26px;--name-size:clamp(3rem,14vw,5rem);--art-h:58svh;--art-pos:50% 60%;--dw:200px;--dh:44px;--track:-.01em;
+  --display:"Fraunces","Tiro Devanagari Hindi",serif;--body:"Nunito","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/moon-cradle-baby-001/assets/divider.svg)}
+[data-theme="moon-cradle-baby-001"] .inv{background:linear-gradient(#FFE9E2,#EFE6FA 46%,#DDE4FB 74%,#FFE9E2)}
+[data-theme="moon-cradle-baby-001"] .cover-names{font-weight:500}
+[data-theme="moon-cradle-baby-001"] .cover-sub{color:#9A4A6A}
+[data-theme="moon-cradle-baby-001"] .sec-cover{background:linear-gradient(#4E4E92 0 56svh,#FFE9E2 0)}
+[data-theme="moon-cradle-baby-001"] .inv[data-lcover=poster] .k-art{-webkit-mask:none;mask:none}
+/* clouds along the foot of the night */
+[data-theme="moon-cradle-baby-001"] .sec-cover::after{content:"";position:absolute;left:0;right:0;top:calc(var(--art-h) - 26px);height:52px;background:radial-gradient(ellipse at 50% 100%,#FFE9E2 0 38px,transparent 39px) 0 0/76px 52px}
+[data-theme="moon-cradle-baby-001"] .inv[data-lcover=poster] .cover-inner{padding-top:calc(var(--art-h) + 30px)}
+[data-theme="moon-cradle-baby-001"] .invite-card{border-radius:999px 999px 26px 26px/220px 220px 26px 26px;padding-top:88px;background:linear-gradient(#39427F,#6A66AE);--ink:#FFF8EE;--soft:#E4E2FA;--name:#FFE6A6;--title:#FFE6A6;--main:#FFE6A6;color:#FFF8EE;box-shadow:0 0 0 7px #fff,0 30px 44px -28px #2E3466}
+[data-theme="moon-cradle-baby-001"] .cd-cell{background:radial-gradient(circle at 36% 30%,#FFF9DE,#FFE39A);box-shadow:0 12px 22px -14px #B9822A}
+[data-theme="moon-cradle-baby-001"] .rsvp-seal{background:radial-gradient(circle at 36% 30%,#FFF9DE,#FFDF8A 60%,#E8AE4A);color:#38356F;box-shadow:0 0 44px 8px rgba(255,220,140,.7)}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="moon-cradle-baby-001"] .sec-cover::after{display:none}[data-theme="moon-cradle-baby-001"] .sec-cover{background:none}body[data-theme="moon-cradle-baby-001"] .inv[data-lcover=poster]:not(.inv-story) .cover-inner{padding-top:60px}}
+/* saved invitations that use the timeline layout */
+[data-theme="moon-cradle-baby-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="moon-cradle-baby-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="moon-cradle-baby-001"] .ev-time small{color:var(--soft)}[data-theme="moon-cradle-baby-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="moon-cradle-baby-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="moon-cradle-baby-001"] .ev-mark .rose{color:var(--accent)}
+[data-theme="moon-cradle-baby-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="moon-cradle-baby-001"] .inv{--foot:url(/engine/templates/moon-cradle-baby-001/assets/cover.svg);--foot-r:1.2}
+/* new opening */
+body[data-theme="moon-cradle-baby-001"] .env.sc{--sc-bg:#141D48;--sc-ink:#F4F1FF;--sc-name:#FFE9A8;--sc-accent:#FFE9A8;--sc-hi:#FFE9A8;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:12%;--sc-size:13.5cqw}
+body[data-theme="moon-cradle-baby-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+body[data-theme="moon-cradle-baby-001"] .env.sc>.sc-plaque{flex-direction:column-reverse}
+.sc .crad{transform-box:view-box;transform-origin:206px 370px}.sc.s-go .crad{animation:scCr 3.6s ease-in-out infinite}@keyframes scCr{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.sc .halo{opacity:.35}.sc.s-go .halo{opacity:1;transition:opacity 1.6s}
+.sc .st{opacity:0;transform:translateY(-150px)}.sc.s-go .st{opacity:1;transform:none;transition:transform 1s calc(0s + var(--n,0)*150ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*150ms)}
+/* end opening */

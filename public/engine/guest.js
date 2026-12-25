@@ -75,7 +75,7 @@ async function main() {
     if (inline) {
       try {
         const data = JSON.parse(inline.textContent);
-        config = await loadTemplate(data.templateId); content = data.content; isDemo = data.isDemo; mode = 'live'; guest = data.guest || null; settings = data.settings || null;
+        config = await loadTemplate(data.templateId, { made: data.made, look: data.content?.page?.look, isDemo: data.isDemo }); content = data.content; isDemo = data.isDemo; mode = 'live'; guest = data.guest || null; settings = data.settings || null;
       } catch { /* fall back to the API */ }
     }
     let r;
@@ -86,7 +86,7 @@ async function main() {
     if (r.status === 403) return fail('This invitation is almost ready', 'The hosts are still preparing it. Please check back soon — the same link will work once it is published.');
     if (!r.ok) return fail('Something went wrong', 'Please try again in a moment.');
     const data = await r.json();
-    config = await loadTemplate(data.templateId);
+    config = await loadTemplate(data.templateId, { made: data.made, look: data.content?.page?.look, isDemo: data.isDemo });
     if (!config) return fail('Design unavailable', 'Please try again later.');
     content = data.content; isDemo = data.isDemo; mode = 'live';
     }

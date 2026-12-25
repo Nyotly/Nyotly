@@ -28,7 +28,7 @@ export const config = {
   look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/make-a-wish-birthday-001/assets/stage.svg' }] },
   live: true,
-  own: true,   // own.js: the opening and the page
+  own: true, since: '2026-12-26T00:00:00Z',   // own.js: the opening and the page
   opening: { type: 'own', kicker: 'Make a wish', sayKick: 'Come and celebrate', prompt: 'Sweep across to blow them out', label: 'Invitation: blow out the birthday candles' },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2500 },
 
