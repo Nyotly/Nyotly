@@ -1,0 +1,9 @@
+{
+ "hatheli-wedding-001": [
+  "stopped: page.waitForSelector: Timeout 15000ms exceeded."
+ ],
+ "onam-001": [
+  "parts 3, moving 3 of 3",
+  "frame 17 ms, slowest tenth 17 ms"
+ ]
+}
