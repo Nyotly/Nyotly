@@ -27,3 +27,4 @@ body[data-theme="costume-party-001"] .sc-name{line-height:.86;text-shadow:0 .5cq
 .sc.s-lamps .cpLit{opacity:1;transition:opacity .7s ease}.sc.s-lamps .l1 .cpLit{transition-delay:.2s}.sc.s-lamps .l2 .cpLit{transition-delay:.4s}.sc.s-lamps .l3 .cpLit{transition-delay:.6s}
 .sc.s-wink .e2{animation:cpWink .5s ease}@keyframes cpWink{50%{transform:scaleY(.07)}}
 [data-theme="costume-party-001"] .inv{--foot:url(/engine/templates/costume-party-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/costume-party-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="costume-party-001"] .inv{--rim-t:.13;--rim-b:.16}

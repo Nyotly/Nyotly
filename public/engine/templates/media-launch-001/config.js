@@ -11,7 +11,7 @@ export const config = design({
   fonts: ['Big Shoulders Display:wght@700;800', 'Sora:wght@400;600;700'],
   palette: { black: '#0A1114', teal: '#2EC4BF', orange: '#FF8A3C', slate: '#18242A', cream: '#F4EFE6' },
   coverWide: 'wide.svg',
-  look: { foot: 'wide', cover: 'frame', cards: 'tag', count: 'big', info: 'list', head: 'left' },
+  look: { foot: 'wide', cover: 'full', cards: 'tag', count: 'big', info: 'list', head: 'left' },
   opening: { act: 'pull', pull: { axis: 'y', by: 130, dir: 1 }, kicker: 'Quiet on set', sayKick: 'You are invited to', prompt: 'Pull the clapper down', label: 'Invitation: media launch',
     steps: [[0, 'clap'], [160, 'lit']], nameAt: 900, leaveAt: 4300 },
   music: { mood: 'festive' },

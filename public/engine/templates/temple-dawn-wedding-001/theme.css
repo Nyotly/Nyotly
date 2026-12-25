@@ -152,3 +152,4 @@ body[data-theme="temple-dawn-wedding-001"]{background:var(--ivory)}
 [data-theme="temple-dawn-wedding-001"] .scene-dawn .garland-l,[data-theme="temple-dawn-wedding-001"] .scene-dawn .garland-r{height:auto;max-height:96px;object-fit:contain;object-position:50% 0}
 [data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-names{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .22em;font-weight:400;font-size:clamp(2.7rem,13vw,3.6rem)}
 [data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-content{gap:5px}[data-theme="temple-dawn-wedding-001"] .scene-dawn .layer:nth-child(3){width:84%;left:8%;height:84%;bottom:3.6%}}
+@media (max-width:480px){[data-theme="temple-dawn-wedding-001"] .cal-links:not(.cal-compact){font-size:.62rem;letter-spacing:.08em;column-gap:14px;margin-top:4px}[data-theme="temple-dawn-wedding-001"] .cal-links:not(.cal-compact)::before{display:none}}

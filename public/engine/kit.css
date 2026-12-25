@@ -210,3 +210,6 @@ body[data-theme] .inv:is([data-lcover=full],[data-lcover=frame]) .scroll-cue{dis
 @media (min-width:900px){.inv[data-lfoot=scene] .sec-closing::after{--w:min(620px,100vw);height:520px;margin-inline:calc(50% - 310px);-webkit-mask-image:radial-gradient(62% 86% at 50% 100%,#000 62%,transparent);mask-image:radial-gradient(62% 86% at 50% 100%,#000 62%,transparent)}
   .inv[data-lfoot=wide] .sec-closing::after{height:44vw;max-height:680px;background:var(--foot-wide) 50% 100%/100vw calc(100vw*var(--foot-wr,.625)) no-repeat}}
 @media print{.inv[data-lfoot] .sec-closing::after{display:none!important}}
+/* a framed cover on a phone: --rim-t and --rim-b are the shares of the screen the frame's own art fills above and below the words */
+@media (max-width:899px){body[data-theme] .inv[data-lcover=frame] .cover-inner{padding-top:calc(var(--rim-t,.15)*100svh);padding-bottom:calc(var(--rim-b,.15)*100svh)}}
+@media (max-width:480px){[data-theme] .inv[data-lcover=frame] .cal-links:not(.cal-compact)::before{display:none}}

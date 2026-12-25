@@ -34,3 +34,4 @@ body[data-theme="wedding-cocktail-001"] .env.sc{--sc-bg:#021A14;--sc-accent:#F3D
 .sc.s-l2 .wcFizz i{animation:wcRise calc(1.8s + var(--q)*1.8s) calc(var(--r)*1.4s) ease-out both}
 @keyframes wcRise{0%{opacity:0;transform:none}25%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--q) - .5)*14cqw),-32cqh)}}
 [data-theme="wedding-cocktail-001"] .inv{--foot:url(/engine/templates/wedding-cocktail-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/wedding-cocktail-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="wedding-cocktail-001"] .inv{--rim-t:.15;--rim-b:.15}

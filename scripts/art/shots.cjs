@@ -28,6 +28,21 @@ const [K, N] = (process.env.SHARD || '0/1').split('/').map(Number); ids = ids.fi
       for (const [n, w, h] of [[3, 360, 640], [4, 390, 844], [5, 430, 932], [7, 768, 1024], [8, 1440, 900]]) {
         p = await page(w, h, { reducedMotion: 'reduce' }); await p.goto(url + '?open'); await p.waitForSelector('.inv', { timeout: 12000 }); await p.evaluate(() => document.fonts.ready); await wait(900); await overflow(p, w); await p.screenshot({ path: tmp(n) });
         if (w === 390) { await showAll(p); await p.evaluate(() => document.querySelectorAll('.music-ctl,.demo-badge,iframe').forEach(e => e.style.visibility = 'hidden')); await wait(300); await p.screenshot({ path: tmp(6), fullPage: true });
+          // words whose colour is close to the picture behind them (axe can't judge words over gradients and art)
+          const words = await p.evaluate(() => { const T = [], w = document.createTreeWalker(document.querySelector('#app'), NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode, e = n.parentElement; if (!n.data.trim() || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue; const c = getComputedStyle(e), r = document.createRange(); r.selectNodeContents(n); const b = r.getClientRects()[0]; if (!b || b.width < 4 || b.height < 6) continue; T.push([n.data.trim().slice(0, 24), c.webkitTextFillColor, b.x + scrollX, b.y + scrollY, b.width, b.height]); } return T; });
+          fs.writeFileSync(`${OUT}/_${id}.json`, JSON.stringify(words));
+          const low = execFileSync('python3', ['-c', `
+import json,re
+from PIL import Image
+f=Image.open('${tmp(6)}').convert('RGB'); L=lambda c:sum(k*((v/255/12.92) if v/255<=.03928 else ((v/255+.055)/1.055)**2.4) for k,v in zip((.2126,.7152,.0722),c))
+for t,c,x,y,w,h in json.load(open('${OUT}/_${id}.json')):
+  m=[float(v) for v in re.findall(r'[\\d.]+',c)]
+  if len(m)<3 or (len(m)>3 and m[3]<.5) or not c.startswith('rgb'): continue
+  k=f.crop((int(max(0,x)),int(y),int(min(f.width,x+w)),int(y+h)))
+  if k.width<4 or k.height<4: continue
+  px=sorted(k.getdata(),key=L); g=[max(L(q),L(m[:3]))+.05 for q in (px[len(px)//2],)]; o=[min(L(q),L(m[:3]))+.05 for q in (px[len(px)//2],)]
+  r=g[0]/o[0]
+  if r<2.5: print(f'{t} = {r:.1f}')`]).toString().trim(); fs.rmSync(`${OUT}/_${id}.json`); if (low) E.push('hard to read: ' + low.split('\n').slice(0, 8).join(' | '));
           const broken = await p.evaluate(() => [...document.querySelectorAll('#app img')].filter(i => i.complete && !i.naturalWidth).map(i => i.src)); broken.forEach(x => E.push('broken picture ' + x));
           await p.addScriptTag({ content: AXE }); const v = await p.evaluate(() => axe.run(document, { runOnly: ['color-contrast', 'button-name', 'link-name', 'image-alt'], resultTypes: ['violations'] }).then(r => r.violations.map(v => `${v.id}: ${v.nodes.slice(0, 5).map(n => n.target.join(' ') + (n.any[0]?.data?.contrastRatio ? ` ${n.any[0].data.fgColor}/${n.any[0].data.bgColor}=${n.any[0].data.contrastRatio}` : '')).join(' | ')}`))); v.forEach(x => E.push('axe ' + x));
           const seal = await p.$('.rsvp-seal'); if (seal) { await seal.click(); if (!(await p.waitForSelector('.rsvp-form', { timeout: 4000 }).catch(() => 0))) E.push('reply form does not open'); } else E.push('no reply seal'); }
