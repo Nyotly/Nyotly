@@ -594,7 +594,7 @@ export function renderInvitation(opts) {
     const same = t => (t || '').toLowerCase().replace(/^the /, '').trim();   // “Where” over “Where” says nothing
     if (eyebrow && head && !head.querySelector('.eyebrow') && same(eyebrow) !== same(head.querySelector('.sec-title')?.textContent)) head.prepend(h('p', { class: 'eyebrow', text: eyebrow }));
     el.dataset.section = key;
-    const at = config.parts?.[key];   // a small moving picture from the design's own art (parts.js)
+    const wish = config.parts?.[key], at = /left|right/.test(wish) && (c.title || '').length > 24 ? 'top' : wish;   // a small moving picture from the design's own art (parts.js)
     if (at) {
       const spot = h('div', { class: 'pt', 'data-sec': key, 'aria-hidden': 'true' }); el.classList.add('has-pt', `pt-${at}`);
       if (head && (at === 'left' || at === 'right')) { const words = h('div', { class: 'pt-words' }, [...head.childNodes]); head.classList.add('has-pt-in'); head.append(spot, words); } else el.prepend(spot);

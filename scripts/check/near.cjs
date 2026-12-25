@@ -1,0 +1,21 @@
+// Is any art touching the words of the cover, also at the furthest point of its motion? The cover is photographed with its words hidden at four
+// moments of every movement, on four phone sizes; the picture within 6 px of each line of words must be calm (near.py). Pictures of the bad ones: <id>-n.jpg
+//   SHARD=0/3 OUT=/tmp/shots node scripts/check/near.cjs <id …|all>     (needs scripts/art/serve.cjs on :8790)
+const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+const BASE = process.env.BASE || 'http://localhost:8790', OUT = process.env.OUT || '/tmp/shots'; fs.mkdirSync(OUT, { recursive: true });
+let all = process.argv.slice(2); if (all[0] === 'all') all = fs.readdirSync('public/engine/templates').filter(d => fs.existsSync(`public/engine/templates/${d}/config.js`) && !d.match(/^studio-(wedding|celebration)-/));
+const [K, N] = (process.env.SHARD || '0/1').split('/').map(Number), ids = all.filter((_, i) => i % N === K), rep = {};
+const LINES = () => { const root = document.querySelector('.sec-cover'), T = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode, e = n.parentElement; if (!n.data.trim() || e.closest('.demo-badge,.scroll-cue,svg') || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue; const r = document.createRange(); r.selectNodeContents(n); for (const b of r.getClientRects()) if (b.width > 6 && b.height > 6) T.push([n.data.trim().slice(0, 26), b.x, b.y + scrollY, b.width, b.height]); } return T; };
+(async () => {
+  const b = await chromium.launch({ channel: 'chrome' });
+  const run = async id => { const c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(), jobs = []; const E = rep[id] = [];
+    try { await p.goto(`${BASE}/preview/${id}?open`); await p.waitForSelector('.sec-cover', { timeout: 15000 }); await p.waitForSelector('.lv', { timeout: 5000 }).catch(() => {}); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(2600);
+      await p.addStyleTag({ content: '.demo-badge,.music-ctl,.scroll-cue{display:none!important}.calm *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}' });
+      for (const [w, h] of [[360, 640], [390, 844], [430, 932], [500, 900]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(250); const L = await p.evaluate(LINES), full = `${OUT}/_${id}-${w}.png`, clip = { x: 0, y: 0, width: w, height: Math.ceil(Math.max(...L.map(l => l[2] + l[4])) + 30) }, F = [];
+        await p.screenshot({ path: full, clip, fullPage: true }); await p.evaluate(() => document.querySelector('.sec-cover').classList.add('calm'));
+        for (const t of [0, .25, .5, .75]) { await p.evaluate(t => document.querySelectorAll('.sec-cover .lv>[data-m]').forEach(s => { const m = s.getAttribute('data-m'), r = s.getBoundingClientRect(); if (/twinkle|blink/.test(m) || (/fall|rise|cross/.test(m) && Math.max(r.width, r.height) < 8)) { s.style.visibility = 'hidden'; return; } s.getAnimations().forEach(a => { a.pause(); a.currentTime = (Number(a.effect.getComputedTiming().duration) || 1000) * t; }); }), t); const f = `${OUT}/_${id}-${w}-${t * 4}.png`; await p.screenshot({ path: f, clip, fullPage: true }); F.push(f); }
+        await p.evaluate(() => document.querySelector('.sec-cover').classList.remove('calm')); jobs.push([w, full, L, F]); }
+    } catch (e) { E.push('stopped: ' + e.message.split('\n')[0]); } await c.close();
+    if (jobs.length) { const j = `${OUT}/_${id}.json`; fs.writeFileSync(j, JSON.stringify(jobs)); try { E.push(...JSON.parse(execFileSync('python3', [path.join(__dirname, 'near.py'), j, `${OUT}/${id}-n.jpg`]).toString())); } catch (e) { E.push('near.py: ' + e.message.slice(0, 200)); } fs.rmSync(j); jobs.forEach(q => [q[1], ...q[3]].forEach(f => fs.rmSync(f, { force: true }))); } };
+  let i = 0; await Promise.all([0, 1, 2].map(async () => { while (i < ids.length) await run(ids[i++]); })); await b.close(); fs.writeFileSync(`${OUT}/near-${K}.json`, JSON.stringify(rep, null, 1));
+})();

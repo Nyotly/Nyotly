@@ -1,16 +1,2 @@
 # designs whose motion is photographed
-halloween-001
-dandiya-001
-brunch-party-001
-aangan-kolam-puja-001
-kantha-baby-001
-friendship-day-001
-board-meeting-001
-wedding-functions-001
-25th-birthday-001
-home-blessing-001
-surprise-party-001
-navratri-001
-seminar-001
-republic-day-001
-college-fest-001
+all

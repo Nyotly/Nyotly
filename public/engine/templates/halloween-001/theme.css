@@ -43,3 +43,5 @@ body[data-theme="halloween-001"] .env.sc{--sc-bg:#160A2A;--sc-ink:#FFF1DC;--sc-a
 [data-theme="halloween-001"] .inv{--sky:0.47}
 @media (max-width:899px){body[data-theme="halloween-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
 @media (max-width:430px){[data-theme="halloween-001"]{--name-size:12.8vw}}
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="halloween-001"] .inv,body[data-theme="halloween-001"] .inv .sec-cover{--sky:0.51!important}}

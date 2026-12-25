@@ -38,7 +38,7 @@ book-fair i:c40S- e:c21Lb v:s78+s81+s74T- n:s12Rt
 book-launch i:c20Sb e:c2Rg v:c23Lt n:c25+c26Tr
 brand-launch i:c8Tp e:c13Rt v:c6L- n:c11Tp
 bridal-shower i:s372Hr e:s369T- n:s212Rp
-brunch-party i:c15Ht e:s65Ld v:c17Tp n:s67Rr
+brunch-party i:c15Tt e:s65Ld v:c17Tp n:s67Rr
 buddha-purnima i:s335Tb v:s11T- n:s133Rs
 buddhist-wedding i:s82Sb e:c42Rp v:c9Ls n:c1Tp
 bulbule-baby i:c117Sm e:c119+c119Tf v:c2L- n:c6Rr
@@ -69,7 +69,7 @@ cultural-fest i:s15Te e:c8Ld v:c9Rt n:s13+s14Tr
 custom-occasion i:c1Hp e:s34Tr v:c7Lr n:s14Rr
 dahi-handi i:c41Ts e:c43Rr 
 dance-recital i:c81Tf n:s216Rb
-dandiya i:c63Sh e:s65+s67+s68Th v:s54T- n:s64+s66Rh
+dandiya i:c63Sh e:s65+s67+s68Th v:s54T- n:s64+s66Th
 dealer-meet i:s163Hp e:c57+c55+c59Tb v:s161Rp
 deepdaan-puja v:c5T-
 dehleez-housewarming i:c10Tt e:c12Rr v:c6T- n:c13Lr
