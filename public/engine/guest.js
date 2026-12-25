@@ -67,6 +67,8 @@ async function main() {
     if (clean(qs.get('a')) || clean(qs.get('b'))) content = { ...content, cover: { ...content.cover, partnerA: clean(qs.get('a')) || content.cover.partnerA, partnerB: clean(qs.get('b')) || content.cover.partnerB } };
     // the Heirloom seal shows the demo monogram; with a visitor's names it takes their initials instead
     if ((clean(qs.get('a')) || clean(qs.get('b'))) && config.opening?.type === 'heirloom') content = { ...content, closing: { ...content.closing, monogram: '' } };
+    // try the owner's-own-song option in a preview: ?song=<YouTube link> (only designs that offer it; only real YouTube links play)
+    if (qs.get('song')) content = { ...content, music: { ...content.music, enabled: true, track: 'youtube', youtube: String(qs.get('song')).slice(0, 500) } };
   } else if (parts[0] === 'i' && parts[1]) {
     slug = parts[1].toLowerCase();
     const inline = document.getElementById('inv-data');
