@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-25T21:59:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Media launch: a film slate on a dark set. The guest pulls the clapper down; it claps, the screen and the lamps come on
 // and the title is written on the slate. The channel, film and people are invented.

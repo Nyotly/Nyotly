@@ -148,6 +148,25 @@ export function timer(target, style = 'classic', ctx, opts = {}) {
 }
 
 /* ───── Events: one designed card per function ───── */
+// Dress-code colour dots: read colour words in the dress code ("Shades of yellow", "Ivory and gold") and show matching swatches.
+const DRESS_COLOURS = [['yellow', '#E9C23B'], ['haldi', '#E9C23B'], ['mustard', '#C99A22'], ['marigold', '#EE9B1E'], ['orange', '#E8822E'], ['saffron', '#EE8A1F'], ['peach', '#F4BE9C'],
+  ['coral', '#EE7F6A'], ['red', '#B8242F'], ['maroon', '#741F2B'], ['wine', '#6B1E2E'], ['burgundy', '#6E1A2B'], ['pink', '#EBA0B5'], ['rose', '#D98A98'], ['blush', '#EDC3C3'], ['magenta', '#B0306A'],
+  ['fuchsia', '#C13584'], ['lavender', '#B9A6D8'], ['lilac', '#C3A6D6'], ['purple', '#6C3D8F'], ['blue', '#3C64A8'], ['navy', '#1F2E55'], ['teal', '#1E7A78'], ['turquoise', '#3AB1B0'],
+  ['mint', '#A8DCC0'], ['green', '#3E8A55'], ['emerald', '#1F7A55'], ['sage', '#A3B596'], ['olive', '#7A7B3A'], ['ivory', '#F6EEDB'], ['cream', '#F2E6C9'], ['white', '#FFFFFF'], ['beige', '#E3D2B4'],
+  ['gold', 'linear-gradient(135deg,#F6E3A1,#C9A04A 55%,#8E6A22)'], ['silver', 'linear-gradient(135deg,#F4F4F4,#B8BCC2 55%,#80858C)'], ['black', '#1E1C1C'], ['grey', '#8E8E8E'], ['gray', '#8E8E8E'],
+  ['pastel', ['#F6D6DE', '#D6E8DB', '#DCD6F0', '#F6E9C6']], ['jewel', ['#1F7A55', '#6B1E2E', '#1F2E55', '#C9A04A']], ['bright', ['#E9C23B', '#E8822E', '#C13584', '#3E8A55']]];
+function dressDots(text) {
+  const t = String(text || '').toLowerCase(), out = [];
+  for (const [word, col] of DRESS_COLOURS) if (new RegExp(`\\b${word}`).test(t)) for (const c of [].concat(col)) if (!out.includes(c) && out.length < 5) out.push(c);
+  if (!out.length) return null;
+  return h('span', { class: 'dress-dots', 'aria-hidden': 'true' }, out.map(c => h('i', { style: `background:${c}` })));
+}
+function eventIcon(name, icons) {
+  if (!icons) return null; const n = String(name || '').toLowerCase();
+  const hit = Object.keys(icons).find(k => k.split('|').some(w => n.includes(w)));
+  return hit ? h('img', { class: 'evs-icon', src: icons[hit], alt: '', width: 120, height: 120, loading: 'lazy', decoding: 'async' }) : null;
+}
+
 function eventSpotlight(c, items, ctx) {
   const cover = ctx.content.cover;
   const timerStyle = c.timer || 'minimal';
@@ -164,11 +183,12 @@ function eventSpotlight(c, items, ctx) {
       return h('article', { class: `evs evs-${style} tone-${tone}${res ? ' has-photo' : ''}`, 'data-ev': e.id || null },
         media,
         h('div', { class: 'evs-body' },
+          eventIcon(e.name, ctx.config.eventIcons),
           h('p', { class: 'evs-when', text: when }),
           h('h3', { class: 'evs-name', text: e.name }),
           h('p', { class: 'evs-time' }, h('time', { datetime: e.at.toISOString(), text: time })),
           e.venue ? h('p', { class: 'evs-venue', text: e.venue }) : null,
-          e.dressCode ? h('p', { class: 'evs-dress' }, h('span', { text: 'Dress code' }), ' ', h('b', { text: e.dressCode })) : null,
+          e.dressCode ? h('p', { class: 'evs-dress' }, h('span', { text: 'Dress code' }), ' ', h('b', { text: e.dressCode }), ctx.config.dressDots ? dressDots(e.dressCode) : null) : null,
           e.description ? h('p', { class: 'evs-desc', text: e.description }) : null,
           timerStyle !== 'none' && e.at > Date.now() ? timer(e.at, timerStyle, ctx, { short: true }) : null,
           h('div', { class: 'evs-actions' },
@@ -339,8 +359,18 @@ export const sections = {
     const person = (k, first) => {
       const name = c['name' + k] || first;
       const facts = [['Education', c['edu' + k]], ['Profession', c['work' + k]], ['Loves', c['hobbies' + k]], ['Speaks', c['langs' + k]]].filter(x => x[1]);
+      const face = img(ctx.image(c['photo' + k]), '(min-width: 700px) 260px, 40vw', null, name) || h('span', { class: 'cp-initial', text: (name || '?').slice(0, 1) });
+      if (ctx.config.coupleFlip) {
+        // Tap the portrait: it turns over like a carved keepsake to show the person's own words on the back.
+        const back = h('div', { class: 'cp-back', 'aria-hidden': 'true' }, h('span', { class: 'cp-back-ini', text: (name || '?').slice(0, 1) }), h('b', { text: name }),
+          c['message' + k] ? h('q', { text: c['message' + k] }) : (c['bio' + k] ? h('span', { text: c['bio' + k] }) : null));
+        const card = h('button', { type: 'button', class: 'cp-portrait cp-flip', 'aria-pressed': 'false', 'aria-label': `Turn over ${name || 'portrait'}` }, h('span', { class: 'cp-face' }, face), back);
+        card.addEventListener('click', () => { const on = card.classList.toggle('is-flipped'); card.setAttribute('aria-pressed', String(on)); back.setAttribute('aria-hidden', String(!on)); });
+        return h('figure', { class: 'cp-person' }, card, h('figcaption', {}, h('b', { text: name }), c['bio' + k] ? h('span', { text: c['bio' + k] }) : null,
+          facts.length ? h('dl', { class: 'cp-facts' }, facts.map(([l, v]) => kv(l, v))) : null, h('small', { class: 'cp-hint', text: 'Tap the portrait to turn it' })));
+      }
       return h('figure', { class: 'cp-person' },
-        h('div', { class: 'cp-portrait' }, img(ctx.image(c['photo' + k]), '(min-width: 700px) 260px, 40vw', null, name) || h('span', { class: 'cp-initial', text: (name || '?').slice(0, 1) })),
+        h('div', { class: 'cp-portrait' }, face),
         h('figcaption', {}, h('b', { text: name }), c['bio' + k] ? h('span', { text: c['bio' + k] }) : null,
           facts.length ? h('dl', { class: 'cp-facts' }, facts.map(([l, v]) => kv(l, v))) : null,
           c['message' + k] ? h('q', { class: 'cp-msg', text: c['message' + k] }) : null));
@@ -387,7 +417,7 @@ export const sections = {
     return h('section', { class: 'sec sec-stay' }, secHead(c.title), para(c.intro, 'sy-intro'),
       hotels.length ? h('div', { class: 'sy-hotels' }, hotels.map(x => h('article', { class: 'sy-hotel' },
         h('h3', { text: x.name }), x.address ? h('p', { class: 'sy-addr', text: x.address }) : null,
-        h('dl', { class: 'sy-facts' }, kv('Rooms', x.rooms), kv('Check-in', x.checkIn ? timeOf(new Date(`2000-01-01T${x.checkIn}:00`)) : ''), kv('Check-out', x.checkOut ? timeOf(new Date(`2000-01-01T${x.checkOut}:00`)) : '')),
+        h('dl', { class: 'sy-facts' }, kv('Rooms', x.rooms), kv('Check-in', x.checkIn ? timeOf(new Date(`2000-01-01T${x.checkIn}:00+05:30`)) : ''), kv('Check-out', x.checkOut ? timeOf(new Date(`2000-01-01T${x.checkOut}:00+05:30`)) : '')),
         x.note ? h('p', { class: 'sy-note', text: x.note }) : null,
         h('div', { class: 'sy-actions' },
           maps(x) ? h('a', { class: 'ct-btn', href: maps(x), target: '_blank', rel: 'noopener noreferrer' }, 'Directions') : null,

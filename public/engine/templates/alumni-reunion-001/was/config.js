@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-25T21:59:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Alumni reunion: the class photograph in the school corridor is still an orange film negative. One touch switches on the picture lamp,
 // the photograph develops row by row, and the old lockers open on what was left inside. Pupils are drawn types, not likenesses.
