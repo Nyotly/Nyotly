@@ -91,6 +91,7 @@ const chgText = (now, prev, cmp) => { if (cmp == null) return ''; if (!prev) ret
 /* ── Acquisition ── */
 const CH = {
   direct: ['Direct', 'Typed the address, a bookmark, or an app that hides the link’s origin (WhatsApp often does)'],
+  ai: ['ChatGPT & AI assistants', 'ChatGPT, Perplexity, Gemini, Copilot, Claude and others'],
   google: ['Google', 'Google search (not ads)'], search: ['Other search engines', 'Bing, DuckDuckGo, Yahoo and others'],
   instagram: ['Instagram', ''], facebook: ['Facebook', 'Including Messenger'], whatsapp: ['WhatsApp', 'Only when the link said so — use tagged links'],
   youtube: ['YouTube', ''], social: ['Other social', 'Pinterest, X, LinkedIn, Telegram, ShareChat and others'],
