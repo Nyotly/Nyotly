@@ -1,0 +1,59 @@
+{
+ "green-threshold-housewarming-001": [
+  "parts 10, moving 9 of 9",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "moon-cradle-baby-001": [
+  "parts 15, moving 13 of 13",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "jhoola-baby-001": [
+  "parts 6, moving 5 of 5",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "silver-jubilee-001": [
+  "parts 4, moving 4 of 4",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "property-launch-001": [
+  "parts 7, moving 7 of 7",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "book-launch-001": [
+  "parts 4, moving 3 of 3",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "graduation-party-001": [
+  "parts 6, moving 5 of 5",
+  "frame 17 ms, slowest tenth 33 ms"
+ ],
+ "prize-distribution-001": [
+  "parts 13, moving 10 of 10",
+  "frame 17 ms, slowest tenth 33 ms"
+ ],
+ "vow-renewal-001": [
+  "parts 9, moving 7 of 7",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "business-summit-001": [
+  "parts 2, moving 1 of 1",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "dussehra-001": [
+  "parts 7, moving 6 of 6",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "kindergarten-graduation-001": [
+  "parts 5, moving 4 of 4",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "midnight-gala-nye-001": [
+  "parts 5, moving 4 of 4",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "office-relocation-001": [
+  "parts 3, moving 2 of 2",
+  "frame 17 ms, slowest tenth 17 ms"
+ ]
+}
