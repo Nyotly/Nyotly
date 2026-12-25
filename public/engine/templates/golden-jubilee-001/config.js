@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Rozha One', 'Hind:wght@400;600;700'],
   palette: { green: '#0E3A2E', gold: '#F0C766', burgundy: '#7C2630', page: '#F6ECD4', rose: '#D4317A' },
   look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'big', info: 'list', head: 'left', side: 'right' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 230, dir: -1 }, kickerHi: 'स्वर्ण जयंती', kicker: 'Golden jubilee', sayKick: 'Fifty years of', prompt: 'Pull the page to the left', label: 'Invitation: a golden jubilee',
     steps: [[150, 'colour'], [500, 'glint']], nameAt: 1100, leaveAt: 4900, bits: { n: 20, cls: 'gjPetals' } },
   music: { mood: 'romantic' },

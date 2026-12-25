@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Khand:wght@500;600;700', 'Khula:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { green: '#0E3324', sindoor: '#EE4F14', flame: '#FFB03A', brass: '#F9DE8C', cream: '#FFF1DC' },
   look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'tiles', info: 'chips', head: 'badge' },
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 460, 400], ar: 1 } },
   opening: { act: 'hold', holdMs: 2600, kickerHi: '॥ श्री हनुमते नमः ॥', kicker: 'Forty chaupais, forty lamps', sayKick: 'Sundarkand & Hanuman Chalisa with', prompt: 'Hold to light forty lamps', label: 'Invitation: Sundarkand and Hanuman Chalisa',
     steps: [[80, 'full'], [500, 'rays']], nameAt: 1100, bits: { n: 22, cls: 'hc-sparks' } },
   music: { mood: 'devotional' },
