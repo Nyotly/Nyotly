@@ -35,7 +35,7 @@ export const DETAIL_SECTIONS = [
 ].map(s => ({ ...s, toggleable: true, optional: true }));
 
 /** Not a part of the page: the order the owner gave the parts. */
-export const PAGE_SECTION = { key: 'page', label: 'Page', internal: true, fields: [{ key: 'order', label: 'Order', type: 'keys', max: 40 }] };
+export const PAGE_SECTION = { key: 'page', label: 'Page', internal: true, fields: [{ key: 'order', label: 'Order', type: 'keys', max: 40 }, { key: 'look', label: 'Look', type: 'look' }] };
 
 /* What each kind of celebration is offered, in this order, in its own words. [key, name, help] — the name is also the first heading. */
 const W = {

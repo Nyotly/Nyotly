@@ -10,7 +10,7 @@ export const config = design({
     features: ['A pool of petals guests sweep with a finger', 'Water that runs the length of the page', 'Marble platforms, each its own shape', 'Bismillah in Arabic', 'Nikah, dinner and rukhsati timings', 'Both families named', 'Countdown to the nikah', 'Venue with Google Maps', 'Guest RSVP', 'Romantic music'] },
   fonts: ['Bellefair', 'Hanken Grotesk:wght@400;600;700', 'Amiri:wght@400;700'],
   palette: { marble: '#FBF8F5', emerald: '#1B5E49', rose: '#C9536E', blush: '#FAE3DD', ink: '#12392F' },
-  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, coverWide: 'wide.svg', blessingLang: 'ar',
+  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:35:15Z', coverWide: 'wide.svg', blessingLang: 'ar',
   live: true,
   opening: { kickerHi: 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', kickerLang: 'ar', sayKick: 'The nikah of', prompt: 'Sweep the petals aside', label: 'Invitation: a nikah' },
   music: { mood: 'romantic' },

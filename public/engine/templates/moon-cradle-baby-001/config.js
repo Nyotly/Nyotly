@@ -32,7 +32,7 @@ export const config = {
   look: { cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/moon-cradle-baby-001/assets/stage.svg' }] },
   live: true,
-  own: true,   // own.js: the opening and the page
+  own: true, since: '2026-12-25T20:35:15Z',   // own.js: the opening and the page
   opening: { type: 'own', kicker: 'Rock the cradle, the stars will do the rest', sayKick: 'Come and bless', prompt: 'Rock the cradle, side to side', label: 'Baby welcome invitation: rock the cradle' },
   music: { mood: 'cheerful', volume: .3, fadeInMs: 2500 },
 

@@ -14,9 +14,9 @@ export const config = {
   catalogue: {
     opening: 'wish', palette: 'pastel', style: "Playful",
     cover: '/img/designs/make-a-wish',
-    summary: "Guests sweep a finger to blow out five candles, and the smoke carries the name up. The page is one tall cake cut open, with icing that runs from layer to layer as they scroll.",
+    summary: "Make a wish and tap: five candles go out one by one, smoke curls up and paper streamers burst — a sweet, joyful birthday invitation in peach, mint and butter.",
     formats: ['Invitation website'],
-    features: ["Candles guests blow out by hand", "A page baked in layers", "Icing that runs as you scroll", "Number-candle countdown", "Party programme", "Venue with Google Maps", "Good to know", "Guest RSVP", "Background music"],
+    features: ["Blow-out-the-candles opening", "Illustrated three-tier cake", "Paper bunting & streamers", "Countdown", "Party programme", "Venue with Google Maps", "Good to know", "Guest RSVP", "Background music"],
     price: 499
   },
 
@@ -25,11 +25,15 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;500;600;700;800&display=swap'
   },
 
-  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'chips' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/make-a-wish-birthday-001/assets/stage.svg' }] },
-  live: true,
-  own: true,   // own.js: the opening and the page
-  opening: { type: 'own', kicker: 'Make a wish', sayKick: 'Come and celebrate', prompt: 'Sweep across to blow them out', label: 'Invitation: blow out the birthday candles' },
+  live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/make-a-wish-birthday-001/assets/scene.svg',
+    kicker: 'Make a wish', kickerHi: 'then blow out the candles', kickerLang: 'en', sayKick: 'Come and celebrate',
+    prompt: 'Tap to blow out the candles', label: 'Invitation: blow out the birthday candles',
+    steps: [[800, 'fin']], nameAt: 1500, leaveAt: 5200
+  },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
