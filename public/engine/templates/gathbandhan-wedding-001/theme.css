@@ -9,7 +9,7 @@
 [data-theme="gathbandhan-wedding-001"] .sec-cover::after{content:"";position:absolute;left:0;right:0;top:var(--art-h);height:10px;background:var(--gota)}
 [data-theme="gathbandhan-wedding-001"] .inv[data-lcover=poster] .cover-inner{padding-top:calc(var(--art-h) + 34px)}
 [data-theme="gathbandhan-wedding-001"] .invite-card{border:10px solid;border-image:var(--gota) 10;border-radius:0;box-shadow:0 24px 40px -34px #3A0E14}
-[data-theme="gathbandhan-wedding-001"] .sec-countdown{max-width:none;background:linear-gradient(120deg,#7E0A1C,#B0142C 48%,#E9CF94 48.4%,#FFF3D2);--ink:#3A0E14;--title:#FFE3A8;--main:#FFE3A8;color:#FFF3DC}
+[data-theme="gathbandhan-wedding-001"] .sec-countdown{max-width:none;background:linear-gradient(#E2B04A,#E2B04A) 0 0/100% 5px no-repeat,linear-gradient(#E2B04A,#E2B04A) 0 100%/100% 5px no-repeat,radial-gradient(circle,rgba(255,226,160,.22) 0 1.8px,transparent 2.4px) 0 0/22px 22px,linear-gradient(120deg,#7E0A1C,#B0142C 60%,#7E0A1C);--ink:#3A0E14;--title:#FFE3A8;--main:#FFE3A8;color:#FFF3DC}
 [data-theme="gathbandhan-wedding-001"] .sec-countdown .cd-grid{background:#FFFAF0;border-radius:4px;box-shadow:0 0 0 1px #C9922E,0 20px 34px -24px #3A0E14;padding:12px 0}[data-theme="gathbandhan-wedding-001"] .sec-countdown .cd-cell b{color:#9E0B22}[data-theme="gathbandhan-wedding-001"] .sec-countdown .cd-cell span{color:#70434A}
 [data-theme="gathbandhan-wedding-001"] .sec-countdown .sec-title{color:#FFF6E2;text-shadow:0 1px 10px rgba(70,4,14,.85),0 0 2px rgba(70,4,14,.9)}
 @media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="gathbandhan-wedding-001"] .sec-cover::after{display:none}body[data-theme="gathbandhan-wedding-001"] .inv[data-lcover=poster]:not(.inv-story) .cover-inner{padding-top:60px}}

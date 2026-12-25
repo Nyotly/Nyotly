@@ -3,7 +3,7 @@
    Cover scene: scripts/art/upgrade_batch1.py. */
 [data-theme="bulbule-baby-001"]{--bg:#EAF8FC;--card:#FFFFFF;--ink:#24405A;--soft:#4C6A82;--main:#B03A66;--main-d:#8E2A50;--accent:#6CC4DE;--title:#B03A66;--name:#B03A66;--r:30px;--name-size:clamp(3.4rem,17vw,5.6rem);--art-h:55svh;--art-pos:50% 74%;--dw:190px;--dh:40px;--track:0;
   --display:"Sniglet","Tiro Devanagari Hindi",serif;--body:"Quicksand","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/bulbule-baby-001/assets/band.svg)}
-[data-theme="bulbule-baby-001"] .inv{font-weight:600;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.95) 0 5px,transparent 6px) 0 0/150px 190px,radial-gradient(circle,transparent 0 21px,rgba(140,210,232,.55) 22px 23px,transparent 24px) 0 0/150px 190px,radial-gradient(circle,transparent 0 11px,rgba(247,166,196,.6) 12px 13px,transparent 14px) 70px 96px/150px 190px,var(--bg)}
+[data-theme="bulbule-baby-001"] .inv{font-weight:600;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.95) 0 5px,transparent 6px) 0 0/150px 190px,radial-gradient(circle,transparent 0 21px,rgba(140,210,232,.26) 22px 23px,transparent 24px) 0 0/150px 190px,radial-gradient(circle,transparent 0 11px,rgba(247,166,196,.26) 12px 13px,transparent 14px) 70px 96px/150px 190px,var(--bg)}
 [data-theme="bulbule-baby-001"] .inv[data-lcover=poster] .k-art{-webkit-mask:none;mask:none}
 /* foam runs along the foot of the bath */
 [data-theme="bulbule-baby-001"] .sec-cover::after{content:"";position:absolute;left:0;right:0;top:calc(var(--art-h) - 20px);height:40px;background:radial-gradient(circle at 50% 100%,#EAF8FC 0 24px,transparent 24.6px) 0 0/40px 40px}

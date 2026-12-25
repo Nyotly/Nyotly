@@ -60,7 +60,7 @@ export const config = {
   "countdown": {
     "show": true,
     "title": "Until the year turns",
-    "style": "flip"
+    "style": "classic"
   },
   "events": {
     "show": true,

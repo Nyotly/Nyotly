@@ -7,7 +7,6 @@
 [data-theme="kangan-baby-001"] .cover-sub{color:#0B6B46}
 /* the countdown is four bangles */
 [data-theme="kangan-baby-001"] .cd-cell{box-shadow:inset 0 0 0 4px #0E8A5A,inset 0 0 0 7px #E9B84A,inset 0 0 0 12px #C2185B,inset 0 0 0 13px #FFE3A0}
-[data-theme="kangan-baby-001"] .cd-cell :is(.cd-card){background:none;box-shadow:none}[data-theme="kangan-baby-001"] .cd-cell .cd-card b{color:#A80F4A}
 [data-theme="kangan-baby-001"] .sec-countdown{max-width:none;background:radial-gradient(circle,#FFC24A 0 2.4px,transparent 3px) 0 0/28px 28px,linear-gradient(#FFEAF1,#FFD0E0 20% 80%,#FFEAF1)}
 [data-theme="kangan-baby-001"] .invite-card{border-radius:16px;box-shadow:inset 0 0 0 6px #FFFBFC,inset 0 0 0 8px #0E8A5A,inset 0 0 0 12px #FFFBFC,inset 0 0 0 13px #E9B84A}
 [data-theme="kangan-baby-001"] .evs-time{background:#0B6B46!important}

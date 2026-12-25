@@ -10,7 +10,7 @@ def mandap():   # the dressed mandap in a lit garden at night, sacred fire in th
         r = random.Random(4)
         a.add(rect(0, 0, w, h, a.lin(('#0B0E2E', 0), ('#1E1F57', .45), ('#5A2A62', .72), ('#A8493F', 1)))); a.add(stars(a, int(w / 5), w, h * .6))
         a.add(*(at(x, gy + 6, tree(a, r.uniform(130, 210), ('#1C2A4A', '#141B3A'), '#10142C')) for x in range(-10, int(w) + 30, 46)))
-        for x0 in range(-20, int(w), 190): a.add(bulbs(a, x0, gy - 190 * s, x0 + 190, gy - 190 * s, 20, 9))
+        for x0 in range(-20, int(w if w < 500 else 800), 190): a.add(bulbs(a, x0, gy - 190 * s, x0 + 190, gy - 190 * s, 20, 9))
         a.add(rect(0, gy, w, h - gy, a.lin('#3A1730', '#180A1E')), at(c, gy + 26 * s, ell(0, 0, 250 * s, 44 * s, a.rad(('#FFB45A', 0, .55), ('#FFB45A', 1, 0)))))
         m = []
         m += [path('M-168 0L-150 -26H150L168 0Z', a.lin('#C98B22', '#7A2A1E')), rect(-168, 0, 336, 12, '#5E0C20'), rect(-168, 0, 336, 3, '#F6D36B')]
@@ -28,7 +28,7 @@ def mandap():   # the dressed mandap in a lit garden at night, sacred fire in th
         a.add(petals(int(w / 7), w, gy + 30 * s, h - 10, ('#F29A1D', '#FFC83A', '#D4384F'), s=.8), at(c, gy + 92 * s, rangoli(a, 92 * s, ('#8E1530', '#F6D36B', '#F29A1D', '#FFF1D6'))))
         a.add(*(at(x, gy + 92 * s + abs(x - c) * .04, diya(a, 26 * s)) for x in (c - 150 * s, c - 118 * s, c + 104 * s, c + 138 * s)))
     a = Art(400, 820); scene(a, 400, 820, 716, .74, 200); out('mandap-wedding-001', 'cover.svg', a)
-    a = Art(1440, 900); scene(a, 1440, 900, 740, 1.42, 390); out('mandap-wedding-001', 'wide.svg', a)
+    a = Art(1440, 900); scene(a, 1440, 900, 770, 1.42, 390); out('mandap-wedding-001', 'wide.svg', a)
 
 def thapa():   # turmeric morning: hand prints on a lime-washed wall, a brass urli of haldi, banana leaves
     a = Art(400, 480); r = random.Random(2)
@@ -73,21 +73,22 @@ def hatheli():   # the mehndi plate laid on a green silk cloth with cones, leave
 
 # ── baby ──
 def nanhe():   # little alta footprints walk in over a cream runner to the doorstep rangoli; the plate of alta waits beside it
-    def scene(a, w, h, c, k):
+    def scene(a, w, h, c, k, walk=1):
         g_ = h - 330 * k; r = random.Random(3)
         a.add(rect(0, 0, w, h, a.lin(('#FFF3E4', 0), ('#FFE3CF', .5), ('#FBC9B0', 1))), at(c, g_ - 40, glow(a, 330 * k, '#FFF', .9)))
         a.add(rect(0, g_, w, h - g_, a.lin('#F0A98C', '#D97F68')), rect(0, g_ - 14 * k, w, 14 * k, '#FBE6D2'), rect(0, g_ - 3, w, 3, '#C9695A', o=.5))
         a.add(*(line(f'M{c + (x - c) * .55:.0f} {g_}L{c + (x - c) * 1.5:.0f} {h}', '#B95F50', 1, o=.3) for x in range(-200, int(w) + 200, 70)), *(line(f'M0 {g_ + y * k:.0f}H{w}', '#B95F50', 1, o=.3) for y in (34, 84, 156, 250)))
         a.add(path(f'M{c-62*k} {g_}H{c+62*k}L{c+150*k} {h}H{c-150*k}Z', a.lin('#FFFDF6', '#FBEEDD')), path(f'M{c-62*k} {g_}h{9*k}L{c-128*k} {h}h{-22*k}Z', '#D9485F'), path(f'M{c+62*k} {g_}h{-9*k}L{c+128*k} {h}h{22*k}Z', '#D9485F'))
         foot = a.sym(path('M-6 12C-10 4 -10 -6 -7 -14C-4 -20 6 -20 8 -12C10 -4 5 2 6 10C6 20 -3 21 -6 12Z', '#D9304A') + ''.join(circ(x, y, q, '#D9304A') for x, y, q in ((6.6, -21, 3.3), (1, -23.6, 2.5), (-3.4, -23, 2.2), (-7, -21, 1.9), (-9.8, -18, 1.6))))
-        for i in range(9): t = i / 8; y = g_ + (h - 26 - g_) * (1 - (1 - t) ** 1.25) + 12 * k; q = (.42 + .95 * t) * k; a.add(at(c + (1 if i % 2 else -1) * (10 + 22 * t) * k, y, foot, s=round(q, 2), sx=1 if i % 2 else -1))
+        for i in range(9 * walk): t = i / 8; y = g_ + (h - 26 - g_) * (1 - (1 - t) ** 1.25) + 12 * k; q = (.42 + .95 * t) * k; a.add(at(c + (1 if i % 2 else -1) * (10 + 22 * t) * k, y, foot, s=round(q, 2), sx=1 if i % 2 else -1))
         a.add(at(c, g_ + 6 * k, rangoli(a, 66 * k, ('#D9485F', '#FFF', '#F2B84A', '#FFE3CF'), .16)))
         for sx in (-1, 1): a.add(at(c + sx * 118 * k, g_ + 6 * k, pot_plant(a, 104 * k, ('#E9956F', '#B4583C'), ('#8DB98A', '#4E8A5E'), 9, 4 + sx)), at(c + sx * 78 * k, g_ + 14 * k, diya(a, 24 * k)))
         a.add(at(c - 132 * k, h - 96 * k, shadow(62 * k, 11 * k) + ell(0, -6 * k, 64 * k, 19 * k, brass(a)) + ell(0, -8 * k, 54 * k, 14 * k, '#A8152E') + ell(-10 * k, -11 * k, 30 * k, 5 * k, '#EE5A70', o=.6)))
         a.add(*(at(c + x * k, h - y * k, marigold(a, q * k)) for x, y, q in ((128, 92, 17), (158, 74, 14), (146, 108, 12))), at(c + 108 * k, h - 70 * k, a.sym(leaf(-30 * k, 8 * k)), r=60))
         a.add(petals(16, w, g_ + 90 * k, h - 10, ('#F9A8B4', '#FFC83A', '#FFF'), 6, .8 * k))
     a = Art(400, 820); scene(a, 400, 820, 200, 1); a.add(toran(a, 400, 2, 13, 12, c=('#FFB6A0', '#F0785C', '#C94A3A'))); out('nanhe-kadam-baby-001', 'cover.svg', a)
-    a = Art(1440, 900); scene(a, 1440, 900, 400, 1.55); a.add(toran(a, 1440, 2, 40, 12, c=('#FFB6A0', '#F0785C', '#C94A3A'))); out('nanhe-kadam-baby-001', 'wide.svg', a)
+    a = Art(400, 820); scene(a, 400, 820, 200, 1, 0); out('nanhe-kadam-baby-001', 'doorstep.svg', a)
+    a = Art(1440, 900); scene(a, 1440, 900, 400, 1.15); a.add(toran(a, 1440, 2, 40, 12, c=('#FFB6A0', '#F0785C', '#C94A3A'))); out('nanhe-kadam-baby-001', 'wide.svg', a)
 
 def jhoola():   # the flower swing under a carved arch, bougainvillea spilling in, the courtyard tank behind
     a = Art(400, 480); a.add(rect(0, 0, 400, 480, a.lin('#FFD9B8', '#FBC1B0', '#F39AA0')), at(200, 190, glow(a, 220, '#FFF6DC', .95)))
@@ -197,7 +198,7 @@ def deepdaan():   # dusk at the ghat: temples and steps along the bank, hundreds
             if t < .62: a.add(at(x_, hy + 12 * k + (h - hy) * t, leafboat(a, (9 + 44 * t) * k)))
         a.add(*(at(c + x_ * k, h - y * k, leafboat(a, q * k)) for x_, y, q in ((-116, 122, 74), (112, 138, 66), (4, 62, 112))))
     a = Art(400, 820); scene(a, 400, 820, 590, 200, .95); out('deepdaan-puja-001', 'cover.svg', a)
-    a = Art(1440, 900); scene(a, 1440, 900, 520, 390, 1.4); out('deepdaan-puja-001', 'wide.svg', a)
+    a = Art(1440, 900); scene(a, 1440, 900, 690, 390, 1.25); out('deepdaan-puja-001', 'wide.svg', a)
 
 def pushpanjali():   # an armful of flowers before the kalash: a shrine niche, curtains of marigold, bells and lamps
     a = Art(400, 480); a.add(rect(0, 0, 400, 480, a.lin('#5A0C18', '#7E1424', '#4A0812')), rect(0, 0, 400, 480, a.tile(44, 44, at(22, 22, ring(8, 3, petal(9, 2.6, '#E8A93A')))), o=.2))
@@ -245,7 +246,7 @@ def barkat():   # the first milk boils over in a new kitchen
 def khidki():   # one lit window in a sleeping tower block, toran up, the city and the moon behind
     def scene(a, w, h, cx, gy, k):
         a.add(rect(0, 0, w, h, a.lin(('#0E1440', 0), ('#26306A', .5), ('#6B4A8A', .8), ('#C2607A', 1))), stars(a, int(w / 6), w, h * .5), at(cx + 150 * k, 56 if w < 500 else 120, circ(0, 0, 24 * k, '#FFF3D0') + glow(a, 84 * k, '#FFE9B8', .5)))
-        r = random.Random(8); a.add(at(0, gy, skyline(a, w, 0, '#1E2454', '#FFC98A', hmax=300 * k)), at(0, gy, skyline(a, w, 0, '#2C3270', '#FFD98A', hmax=190 * k)))
+        r = random.Random(8); a.add(at(0, gy, skyline(a, w, 0, '#1E2454', '#FFC98A', hmax=(300 if w < 500 else 190) * k)), at(0, gy, skyline(a, w, 0, '#2C3270', '#FFD98A', hmax=(190 if w < 500 else 130) * k)))
         bw, top = 236 * k, gy - 372 * k; a.add(rect(cx - bw / 2, top, bw, h - top, a.lin('#4A4E96', '#6A6CB8', '#3A3E80', a=0)), rect(cx - bw / 2 - 6 * k, top - 9 * k, bw + 12 * k, 10 * k, '#7E80C8', 2), at(cx - 70 * k, top - 9 * k, rect(-20 * k, -30 * k, 40 * k, 30 * k, '#3A3E80', 4) + rect(-23 * k, -34 * k, 46 * k, 6 * k, '#565AA4', 2)), line(f'M{cx+80*k} {top-9*k}v{-46*k}M{cx+70*k} {top-44*k}h{20*k}M{cx+73*k} {top-36*k}h{14*k}', '#565AA4', 2.4 * k))
         for j in range(6):
             for i in range(4):
@@ -270,7 +271,7 @@ def inaam():   # the arcade: the claw machine under neon, prizes spilling out
 
 def patang():   # over the pol rooftops in the afternoon, the sky full of kites
     def scene(a, w, h, c, k, by):
-        r = random.Random(21); a.add(rect(0, 0, w, h, a.lin(('#58BFEA', 0), ('#A9E1F4', .48), ('#FFE9C2', .78), ('#FFC98A', 1))), *(at(x * w, y * h, cloud(q * k)) for x, y, q in ((.12, .3, 90), (.86, .42, 110), (.5, .52, 80), (.7, .06, 90))))
+        r = random.Random(21); a.add(rect(0, 0, w, h, a.lin(('#58BFEA', 0), ('#A9E1F4', .48), ('#FFE9C2', .78), ('#FFC98A', 1))), *(at(x * w, y * h, cloud(q * k)) for x, y, q in ((.12, .3, 90), (.86, .42, 110), (.5, .52, 80), (.7, .06, 90))[::1 if w < 500 else 2]))
         K = lambda s_, c1, c2, c3: at(0, 0, path(f'M0 {-s_*.62}L{s_*.52} 0L0 {s_*.56}L{-s_*.52} 0Z', c1) + path(f'M0 {-s_*.62}L{s_*.52} 0L0 0ZM0 {s_*.56}L{-s_*.52} 0L0 0Z', c2) + circ(0, -s_ * .02, s_ * .13, c3) + line(f'M0 {-s_*.62}V{s_*.56}M{-s_*.52} 0Q0 {-s_*.36} {s_*.52} 0', '#7A4A22', max(1, s_ * .016)) + path(f'M0 {s_*.52}L{-s_*.13} {s_*.74}H{s_*.13}Z', c1))
         cs = (('#E8457A', '#F2B705', '#fff'), ('#3E6FD8', '#fff', '#E8457A'), ('#5BB36A', '#F2B705', '#fff'), ('#F2701E', '#7A3FB8', '#FFE27A'), ('#fff', '#E8304A', '#3E6FD8'), ('#7A3FB8', '#5AD0C0', '#fff'))
         a.add(*(at(x * w, y * h, K(q * k, *cs[i % 6]), r=t) for i, (x, y, q, t) in enumerate(((.09, .11, 40, -18), (.93, .13, 46, 20), (.05, .61, 32, 14), (.94, .58, 36, -16), (.8, .72, 24, 12), (.17, .7, 22, -10)))))
@@ -286,14 +287,14 @@ def patang():   # over the pol rooftops in the afternoon, the sky full of kites
     a = Art(1440, 900); scene(a, 1440, 900, 390, 1.6, 700); out('patang-birthday-001', 'wide.svg', a)
 
 def tasveer():   # the instant camera in mid-flash, prints falling round it
-    a = Art(400, 480); a.add(rect(0, 0, 400, 480, a.lin('#FF8F7A', '#FF6F59')), ''.join(at(200, 214, path('M0 0L-30 -460H30Z', '#FFD36E', o=.5), r=q) for q in range(0, 360, 20)), at(200, 214, glow(a, 200, '#FFF6D0', .85)))
+    a = Art(400, 480); a.add(rect(0, 0, 400, 480, a.lin('#FF8F7A', '#FF6F59')), ''.join(at(200, 214, path('M0 0L-42 -640H42Z', '#FFD36E', o=.5), r=q) for q in range(0, 360, 20)), at(200, 214, glow(a, 200, '#FFF6D0', .85)))
     pics = {'cake': rect(-30, -30, 60, 60, '#FFD9C7') + at(0, 24, cake(a, 34)), 'sun': rect(-30, -30, 60, 60, '#7ED6C1') + circ(8, -6, 11, '#FFD36E') + path('M-30 14Q-10 -8 6 12T30 8V30H-30Z', '#2F8F7E'), 'bal': rect(-30, -30, 60, 60, '#B9A6F2') + at(-8, -6, balloon(a, 11, ('#FF8FA3', '#E8406A'), 26)) + at(12, -2, balloon(a, 10, ('#FFE27A', '#F2A71B'), 24)), 'star': rect(-30, -30, 60, 60, '#2B2B3A') + star5(20, '#FFD36E'), 'heart': rect(-30, -30, 60, 60, '#FFB3C4') + path('M0 20C-32 0 -16 -24 0 -8C16 -24 32 0 0 20Z', '#E8406A')}
     def pol(k, x, y, r_, s): return at(x, y, rect(-34, -32, 76, 94, '#7A1E1E', 3, o=.22) + rect(-38, -38, 76, 94, '#FFFDF8', 3) + pics[k], r=r_, s=s)
     a.add(pol('sun', 58, 96, -16, 1.08), pol('cake', 346, 92, 14, 1.08), pol('bal', 44, 286, 12, 1), pol('star', 362, 280, -12, 1))
     b = a.lin('#FFFDF6', '#EFE3D2'); a.add(at(200, 262, ell(4, 128, 142, 15, '#7A1E1E', o=.3) + rect(-126, -118, 252, 116, a.lin('#8FE3CF', '#4FB8A2'), 22) + rect(-126, -24, 252, 150, b, 24) + rect(-126, 30, 252, 9, '#FF6F59') + rect(-126, 39, 252, 9, '#FFD36E') + rect(-126, 48, 252, 9, '#7ED6C1') + rect(-126, 57, 252, 9, '#B9A6F2')
         + circ(0, 2, 74, '#2B2B3A') + circ(0, 2, 66, '#44445A') + circ(0, 2, 50, '#15151F') + circ(0, 2, 38, a.rad('#7A6AE8', '#2A2060', '#0C0A24', cx=.4, cy=.35, r=.8)) + circ(-13, -12, 10, '#fff', o=.75) + circ(14, 16, 5, '#FF9AB0', o=.8) + ring(40, 60, rect(-.7, -3, 1.4, 6, '#9A9AB4'))
         + rect(-108, -102, 74, 42, '#2B2B3A', 9) + rect(-102, -96, 62, 30, a.lin('#fff', '#FFF1B8'), 5) + at(-71, -81, glow(a, 74, '#fff', .95) + ''.join(at(0, 0, path('M0 0L-4 -52L0 -66L4 -52Z', '#fff', o=.95), r=q) for q in range(0, 360, 45))) + rect(50, -98, 50, 36, '#2B2B3A', 8) + rect(56, -92, 38, 24, '#5A5A78', 4) + circ(98, -14, 11, '#E8304A') + circ(95, -17, 3.4, '#fff', o=.7) + rect(-84, 88, 168, 13, '#2B2B3A', 6)))
-    a.add(at(200, 378, rect(-66, -20, 140, 96, '#7A1E1E', 3, o=.22) + rect(-72, -26, 144, 100, '#FFFDF8', 3) + rect(-62, -26, 124, 82, a.lin('#B9A6F2', '#FFD9C7')) + at(0, 52, cake(a, 72, ('#FFF1E6', '#FF8FA3', '#fff'))) + at(0, 4, candle(a, 20))), at(300, 122, path('M-16 14L4 -34L20 10Z', a.lin('#B9A6F2', '#7A5AE0')) + circ(4, -36, 6, '#FFD36E') + line('M-8 -4L12 -8M-12 5L17 1', '#fff', 3), r=16), confetti(a, 54, 400, 470, ('#FFD36E', '#7ED6C1', '#fff', '#B9A6F2', '#2B2B3A'))); a.add(fade(a, 462, 18, '#FFF8F1')); out('tasveer-birthday-001', 'cover.svg', a)
+    a.add(at(200, 378, rect(-66, -20, 140, 96, '#7A1E1E', 3, o=.22) + rect(-72, -26, 144, 100, '#FFFDF8', 3) + rect(-62, -26, 124, 82, a.lin('#B9A6F2', '#FFD9C7')) + at(0, 52, cake(a, 72, ('#FFF1E6', '#FF8FA3', '#fff'))) + at(0, 4, candle(a, 20))), at(300, 122, path('M-16 14L4 -34L20 10Z', a.lin('#B9A6F2', '#7A5AE0')) + circ(4, -36, 6, '#FFD36E') + line('M-8 -4L12 -8M-12 5L17 1', '#fff', 3), r=16), confetti(a, 54, 400, 470, ('#FFD36E', '#7ED6C1', '#fff', '#B9A6F2', '#2B2B3A'))); ; out('tasveer-birthday-001', 'cover.svg', a)
 
 def wish():   # lights down, thirty candles up: a tall cake glowing in the dark
     a = Art(400, 480); a.add(rect(0, 0, 400, 480, a.lin('#3A1246', '#6E1F5A', '#A83A5E')), bokeh(a, 26, 400, 300, ('#FFB45A', '#FF8FA3', '#FFE27A'), 5, 20, 0, .4), at(200, 176, glow(a, 240, '#FFC46A', .9)))
@@ -314,16 +315,17 @@ def safar():   # the night train at the platform, doors lit, the clock at eight
 
 def burst(a, r, cs, n=28, seed=1): q = random.Random(seed); return glow(a, r * 1.2, cs[0], .5) + ''.join(at(0, 0, line(f'M0 {-r*.24:.1f}Q{r*.03:.1f} {-l*.6:.1f} 0 {-l:.1f}', cs[i % len(cs)], 1.7, o=.9) + circ(0, -l, 2.2, '#fff'), r=360 * i / n) for i in range(n) for l in [r * (1 if i % 2 else .74) * q.uniform(.92, 1.06)]) + circ(0, 0, r * .07, '#fff')
 def sparkle():   # midnight over the bay: fireworks in the sky and again in the water, the sea bridge lit
-    def scene(a, w, h, hy, c, k):
-        a.add(rect(0, 0, w, h, a.lin(('#07061E', 0), ('#1C1250', .4), ('#5A2A86', hy / h - .06), ('#FF7F9A', hy / h), ('#1A1040', hy / h + .004), ('#07061E', 1))), stars(a, int(w / 7), w, hy * .7), at(0, hy, skyline(a, w, 0, '#160E3A', '#FFC98A', hmax=126 * k)))
-        F = ((-112, -196, 84, ('#FFC95C', '#FFF1B8')), (104, -226, 96, ('#FF8FB6', '#FFD3E2')), (-6, -140, 60, ('#7FE3FF', '#E6FAFF')), (150, -104, 46, ('#C9A6FF', '#FFC95C')), (-164, -92, 42, ('#8FFFC4', '#FFF')))
+    def scene(a, w, h, hy, c, k, fw=1):
+        a.add(rect(0, 0, w, h, a.lin(('#07061E', 0), ('#1C1250', .4), ('#5A2A86', hy / h - .06), ('#FF7F9A', hy / h), ('#1A1040', hy / h + .004), ('#07061E', 1))), stars(a, int(w / 7), w, hy * .7), at(0, hy, skyline(a, w, 0, '#160E3A', '#FFC98A', hmax=126 * k if w < 500 else 140)))
+        F = ((-112, -196, 84, ('#FFC95C', '#FFF1B8')), (104, -226, 96, ('#FF8FB6', '#FFD3E2')), (-6, -140, 60, ('#7FE3FF', '#E6FAFF')), (150, -104, 46, ('#C9A6FF', '#FFC95C')), (-164, -92, 42, ('#8FFFC4', '#FFF')))[:9 * fw]
         a.add(*(at(c + x * k, hy + y * k, burst(a, q * k, cs, 28, i)) + line(f'M{c+x*k:.0f} {hy+(y+q*.3)*k:.0f}Q{c+x*k+6} {hy-40*k:.0f} {c+x*.8*k:.0f} {hy-6}', cs[0], 1.4 * k, o=.4) for i, (x, y, q, cs) in enumerate(F)))
         for tx in (-70, 82): X = c + tx * k; a.add(path(f'M{X-13*k} {hy+16*k}L{X} {hy-128*k}L{X+13*k} {hy+16*k}h{-5*k}L{X} {hy-88*k}L{X-8*k} {hy+16*k}Z', '#FFE3C4'), *(line(f'M{X} {hy-(120-i*6)*k}L{X+s_*(22+i*15)*k} {hy+4*k}', '#FFD9A8', .9 * k, o=.8) for i in range(6) for s_ in (-1, 1)))
         a.add(rect(0, hy + 3 * k, w, 6 * k, '#2E1F66'), *(circ(x, hy + 3 * k, 1.7 * k, '#FFE9A8') for x in range(0, int(w), int(11 * k))), *(rect(x, hy + 8 * k, 5 * k, 13 * k, '#1A1040') for x in range(8, int(w), int(44 * k))))
         r = random.Random(6); a.add(*(at(c + x * k, hy + (h - hy) * .3 - y * .1 * k, ell(0, 0, q * k * .7, (h - hy) * .34, a.rad((cs[0], 0, .5), (cs[0], 1, 0)))) for x, y, q, cs in F), *(line(f'M{r.uniform(0,w):.0f} {hy+16+(h-hy-16)*r.random():.0f}h{r.uniform(10,54)*k:.0f}', r.choice(('#FFC95C', '#FF8FB6', '#7FE3FF', '#C9A6FF')), 1.6 * k, o=round(r.uniform(.2, .75), 2)) for _ in range(int(w / 3.4))))
         for x, s_ in ((-120, 1), (128, .8)): a.add(at(c + x * k, h - (56 if s_ == 1 else 112) * k, path('M-30 0H30L22 12H-22Z', '#0C0826') + path('M-2 -4V-54L26 -4Z', '#FFE3C4', o=.9) + path('M-6 -4V-42L-24 -4Z', '#FF8FB6', o=.9) + circ(0, -57, 2, '#FFE9A8'), s=round(s_ * k, 2)))
     a = Art(400, 820); scene(a, 400, 820, 690, 200, .82); out('sparkle-nye-001', 'cover.svg', a)
-    a = Art(1440, 900); scene(a, 1440, 900, 640, 390, 1.9); out('sparkle-nye-001', 'wide.svg', a)
+    a = Art(400, 820); scene(a, 400, 820, 690, 200, .82, 0); out('sparkle-nye-001', 'bay.svg', a)
+    a = Art(1440, 900); scene(a, 1440, 900, 700, 390, 1.8); out('sparkle-nye-001', 'wide.svg', a)
 
 def dividers():   # small motifs between the parts, for the designs that had none
     def row(slug, w, h, f): a = Art(w, h); f(a); out(slug, 'divider.svg', a)

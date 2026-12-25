@@ -14,3 +14,6 @@
 [data-theme="mandap-wedding-001"] .evs-name{color:#FFE3A0!important}
 [data-theme="mandap-wedding-001"] .sec-rsvp{max-width:none;background:radial-gradient(70% 60% at 50% 62%,rgba(240,150,50,.26),transparent)}
 [data-theme="mandap-wedding-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="mandap-wedding-001"] .sec-cover{--sky:0.49;background-color:#12124A}
+/* laptops: the words stand in the open sky, above the scene */
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="mandap-wedding-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="mandap-wedding-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}

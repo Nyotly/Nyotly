@@ -5,6 +5,7 @@
   --display:"Rozha One","Tiro Devanagari Hindi",serif;--body:"Hind","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/purna-kalash-puja-001/assets/band.svg)}
 [data-theme="purna-kalash-puja-001"] .cover-heading{letter-spacing:.06em}
 [data-theme="purna-kalash-puja-001"] .cover-inner{border-top:6px solid #E39A22}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="purna-kalash-puja-001"] .inv:not(.inv-story) .sec-cover .cover-inner{border-top:0}}
 /* the invitation is laid on the red chowki cloth */
 [data-theme="purna-kalash-puja-001"] .sec-invite{max-width:none;background:linear-gradient(#FFF6E2 0 22%,#B8101E 22% 78%,#FFF6E2 78%);position:relative}
 [data-theme="purna-kalash-puja-001"] .invite-card{border:0;box-shadow:0 0 0 6px #E39A22,0 30px 40px -28px #2B1A10}

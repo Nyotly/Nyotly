@@ -9,5 +9,5 @@
 [data-theme="barkat-housewarming-001"] .sec-countdown{max-width:none;background:var(--tiles) 0 0/52px 52px repeat-x,var(--tiles) 0 100%/52px 52px repeat-x,#F6DFB0;padding-top:98px;padding-bottom:98px}
 [data-theme="barkat-housewarming-001"] .cd-cell{border-radius:4px 4px 40px 40px;padding-bottom:20px;background:linear-gradient(105deg,#C08A2A,#FCE9A2 40%,#D9A63A);color:#4A1C08}
 [data-theme="barkat-housewarming-001"] .invite-card{border:26px solid;border-image:var(--tiles) 30% round;background-clip:padding-box;padding:26px 18px}
-[data-theme="barkat-housewarming-001"] .rsvp-seal{background:radial-gradient(circle at 50% 24%,#fff 0 34%,transparent 35%),linear-gradient(105deg,#A8741A,#FCE9A2 45%,#C08A2A);color:#4A1C08}
+[data-theme="barkat-housewarming-001"] .rsvp-seal{background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.85) 0 7%,transparent 22%),linear-gradient(105deg,#A8741A,#FCE9A2 45%,#C08A2A);color:#4A1C08}
 [data-theme="barkat-housewarming-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}

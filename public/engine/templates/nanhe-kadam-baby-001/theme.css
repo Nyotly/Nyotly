@@ -15,3 +15,8 @@
 /* saved invitations that use the timeline layout */
 [data-theme="nanhe-kadam-baby-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="nanhe-kadam-baby-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="nanhe-kadam-baby-001"] .ev-time small{color:var(--soft)}[data-theme="nanhe-kadam-baby-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="nanhe-kadam-baby-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="nanhe-kadam-baby-001"] .ev-mark .rose{color:var(--accent)}
 [data-theme="nanhe-kadam-baby-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="nanhe-kadam-baby-001"] .sec-cover{--sky:0.55;background-color:#FFEBD9}
+/* the footprints of the opening walk up the runner of the cover */
+[data-theme="nanhe-kadam-baby-001"] .rt-paper{background:#FFEBD9 url(/engine/templates/nanhe-kadam-baby-001/assets/doorstep.svg) 50% 100%/cover no-repeat}
+/* laptops: the words stand in the open sky, above the scene */
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="nanhe-kadam-baby-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="nanhe-kadam-baby-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}

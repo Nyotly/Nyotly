@@ -60,7 +60,7 @@ export const config = {
   "countdown": {
     "show": true,
     "title": "Until the party",
-    "style": "flap"
+    "style": "classic"
   },
   "events": {
     "show": true,

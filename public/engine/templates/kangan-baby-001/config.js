@@ -60,7 +60,7 @@ export const config = {
   "countdown": {
     "show": true,
     "title": "Until the Godh Bharai",
-    "style": "flip"
+    "style": "classic"
   },
   "events": {
     "show": true,

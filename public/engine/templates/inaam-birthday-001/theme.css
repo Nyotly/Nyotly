@@ -10,5 +10,5 @@
 [data-theme="inaam-birthday-001"] .evs:nth-child(2) .evs-body::before{background:#4FD6C2}[data-theme="inaam-birthday-001"] .evs:nth-child(3) .evs-body::before{background:#FF8FB4}
 /* a big arcade button */
 [data-theme="inaam-birthday-001"] .rsvp-seal{background:radial-gradient(circle at 40% 30%,#FF9ABB,#FF5D8F 58%,#D93A6E);color:#2A0A2E;box-shadow:0 9px 0 #A8264E,0 0 0 9px #FFC93C,0 9px 0 9px #C9921A}
-@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="inaam-birthday-001"] .inv[data-lcover=card]:not(.inv-story) .cover-inner{border:0;background:#FFF8F0}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="inaam-birthday-001"] .inv[data-lcover=card]:not(.inv-story) .cover-inner{width:calc(50% - 12vw);margin:0 calc(50% + 6vw) 0 6vw;background:#FFF8F0;box-shadow:0 0 0 5px #FF5D8F,0 26px 44px -20px #12063A;padding-bottom:60px}}
 [data-theme="inaam-birthday-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}

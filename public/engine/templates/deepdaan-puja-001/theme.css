@@ -12,3 +12,6 @@
 [data-theme="deepdaan-puja-001"] .sec-rsvp{max-width:none;background:radial-gradient(50% 44% at 50% 66%,rgba(246,150,60,.42),transparent)}
 [data-theme="deepdaan-puja-001"] .rsvp-seal{background:radial-gradient(#FFF1C4,#F6C15A 56%,#E8703A);box-shadow:0 0 70px 10px rgba(246,170,70,.55)}
 [data-theme="deepdaan-puja-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="deepdaan-puja-001"] .sec-cover{--sky:0.54;background-color:#1B2560}
+/* laptops: the words stand in the open sky, above the scene */
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="deepdaan-puja-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="deepdaan-puja-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}

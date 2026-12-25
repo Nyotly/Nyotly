@@ -6,7 +6,7 @@
 [data-theme="thapa-haldi-wedding-001"]{--script:"Kaushan Script",var(--display);--hand:var(--script)}
 [data-theme="thapa-haldi-wedding-001"] :is(.cover-names,.invite-names){font-family:var(--script);line-height:1.08}[data-theme="thapa-haldi-wedding-001"] :is(.cover-names,.invite-names) .amp{color:#4E7F2E}
 [data-theme="thapa-haldi-wedding-001"] .sec-title{color:var(--on)}
-[data-theme="thapa-haldi-wedding-001"] .inv{background:radial-gradient(circle at 12% 18%,rgba(242,162,14,.16) 0 90px,transparent 92px) 0 0/420px 520px,radial-gradient(circle at 88% 70%,rgba(242,162,14,.13) 0 70px,transparent 72px) 0 0/420px 520px,var(--bg)}
+[data-theme="thapa-haldi-wedding-001"] .inv{background:radial-gradient(circle at 105px 120px,rgba(242,162,14,.16) 0 90px,transparent 91px) 0 0/420px 520px,radial-gradient(circle at 330px 390px,rgba(242,162,14,.13) 0 70px,transparent 71px) 0 0/420px 520px,var(--bg)}
 /* the invitation carries a banana-leaf edge */
 [data-theme="thapa-haldi-wedding-001"] .invite-card{border-top:14px solid #4E9A3E;border-image:repeating-linear-gradient(100deg,#4E9A3E 0 9px,#2F7A34 9px 12px,#7DBB58 12px 20px) 14;border-radius:0}
 [data-theme="thapa-haldi-wedding-001"] .sec-countdown{max-width:none;background:linear-gradient(transparent,#FFD766 18% 82%,transparent)}

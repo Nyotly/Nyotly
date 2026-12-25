@@ -60,7 +60,7 @@ export const config = {
   "countdown": {
     "show": true,
     "title": "Until the katha",
-    "style": "minimal"
+    "style": "classic"
   },
   "events": {
     "show": true,
