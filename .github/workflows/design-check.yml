@@ -1,0 +1,34 @@
+# Photographs designs at phone, tablet and laptop sizes and runs the page checks. Never deploys: it only runs when the
+# branch "design-check" is pushed, on the designs named in .github/design-check.txt ("all" for every design).
+name: Design check
+on:
+  push:
+    branches: [design-check]
+concurrency:
+  group: design-check
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tools
+        run: |
+          mkdir -p /tmp/tools && cd /tmp/tools && npm init -y >/dev/null && npm i --no-audit --no-fund playwright-core@1.56.1 axe-core@4.10.3 && pip install --quiet pillow
+          sudo apt-get install -y -qq fonts-noto-core >/dev/null || true
+      - name: Photograph and check
+        run: |
+          (PORT=8790 node scripts/art/serve.cjs &) ; sleep 1
+          NODE_PATH=/tmp/tools/node_modules node scripts/art/shots.cjs $(cat .github/design-check.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: /tmp/shots
+          retention-days: 14
