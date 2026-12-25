@@ -2,6 +2,7 @@
 // Static files in /public are served by Workers Assets; this script handles
 // everything dynamic. The Supabase secret key lives only here (Worker secret).
 import { PORTRAIT_WEBP_B64 } from './admin-portrait';
+import { adminSummary } from './admin-summary';
 import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
 import { OPENINGS } from '../public/engine/openings/list.js';
@@ -206,11 +207,11 @@ async function adminSignin(env: Env, req: Request): Promise<Response> {
   return json({ access_token: t.access_token, refresh_token: t.refresh_token, expires_in: t.expires_in, expires_at: t.expires_at, pin: hasPin }, 200, { 'Cache-Control': 'no-store' });
 }
 
-// ───────── Command Centre PIN (checked here, before the callsign + cipher step) ─────────
+// ───────── Command Centre PIN (4 digits) (checked here, before the callsign + cipher step) ─────────
 // The PIN is stored only as an HMAC keyed by a Worker secret, in the admin's Supabase Auth app_metadata (not user-editable),
 // so it cannot be guessed offline even by someone who reads that record. A correct PIN earns a 5-minute signed pass that
 // the sign-in step requires for that admin. Forgotten PIN: the email sign-in link lets the admin set a new one.
-const PIN_RE = /^\d{4,6}$/;
+const PIN_RE = /^\d{4}$/;
 const OWNER_DEFAULT_PIN = '0107';   // owner's choice (Dec 2026): the owner's access code, until a different one is saved from the Command Centre
 
 async function hmacHex(secret: string, msg: string): Promise<string> {
@@ -263,7 +264,7 @@ async function adminPinSet(env: Env, req: Request): Promise<Response> {
   if (!admin) return err(403, 'Please sign in again.');
   const b = await req.json().catch(() => null) as any;
   const pin = typeof b?.pin === 'string' ? b.pin : '';
-  if (!PIN_RE.test(pin)) return err(422, 'Use 4 to 6 digits.');
+  if (!PIN_RE.test(pin)) return err(422, 'Use exactly 4 digits.');
   const r = await sb(env, `/auth/v1/admin/users/${admin.id}`, { method: 'PUT', body: JSON.stringify({ app_metadata: { cc_pin: await pinHash(env, admin.id, pin) } }) });
   if (!r.ok) return err(500, 'Could not save. Please try again.');
   await adminAudit(env, req, 'pin_set', true, admin.id, {});
@@ -1072,6 +1073,10 @@ export default {
         if (parts[1] === 'admin' && parts[2] === 'pin' && parts.length === 3) return await adminPin(env, req);
         if (parts[1] === 'admin' && parts[2] === 'pin' && parts[3] === 'set' && parts.length === 4) return await adminPinSet(env, req);
         if (parts[1] === 'admin' && parts[2] === 'portrait' && parts.length === 3) return await adminPortrait(env, req);
+        if (parts[1] === 'admin' && parts[2] === 'summary' && parts.length === 3 && req.method === 'GET') {
+          if (!(await adminFromRequest(env, req, ['owner', 'admin', 'support']))) return err(403, 'Please sign in again.');
+          return json(await adminSummary((path, max) => allRows(env, path, max), path => rows(env, path)), 200, { 'Cache-Control': 'private, no-store' });
+        }
         if (parts[1] === 'partner' && parts[2] === 'mithilajodi' && parts[3] === 'key' && parts.length === 4 && req.method === 'GET') return json({ alg: 'Ed25519', x: await publicKey(env as any) }, 200, { 'Cache-Control': 'public, max-age=300' });
         if (parts[1] === 'video' && ['checkout', 'verify', 'status'].includes(parts[2] || '') && parts.length === 3) { if (!(await rateLimit(env, 'video', clientIp(req), 30, 3600))) return err(429, 'Too many tries. Please wait a little.'); return await videoApi(env, req, parts[2]!); }
         if (parts[1] === 'razorpay' && parts[2] === 'webhook' && parts.length === 3) return await razorpayWebhook(env, req, paidEvent(env));

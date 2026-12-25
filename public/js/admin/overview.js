@@ -1,4 +1,5 @@
 // Command Centre · Overview — only real numbers. Where data isn't collected yet, an honest empty state says when it arrives.
+import { missionSection } from './mission.js';
 import { $, svg, rpc, rest, num, when, countUp } from './core.js';
 
 const I = {
@@ -63,6 +64,7 @@ export async function renderOverview(panel, go) {
   try {
     [o, drafts, live] = await Promise.all([rpc('admin_overview'), rest('invitations?select=slug,template_id,created_at&is_demo=eq.false&payment_status=eq.unpaid&order=created_at.desc&limit=5').catch(() => []), rpc('admin_live').catch(() => null)]);
   } catch (e) { panel.replaceChildren($('p', { class: 'cc-error', text: 'Could not load the overview: ' + e.message })); return; }
+  const mission = await missionSection(go);
   const hour = new Date().getHours();
   const hello = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 
@@ -76,6 +78,7 @@ export async function renderOverview(panel, go) {
       $('h2', { class: 'cc-h1' }, `${hello}.`),
       $('p', { class: 'cc-lede', text: 'Here is NYOTLY today. Every number below is real; sections that are not collecting data yet say so. Times are India time.' })),
 
+    mission,
     liveSection(live, go),
 
     $('section', { class: 'cc-sec', 'aria-labelledby': 'ov-biz' },
@@ -97,11 +100,6 @@ export async function renderOverview(panel, go) {
         stat('Live designs', o.designs_live, 'gem', `${num(o.designs_total)} designs in total`),
         stat('Active categories', o.categories_active, 'map', 'Shown on the website'),
         stat('Active occasions', o.occasions_active, 'globe', 'Searchable by customers'))),
-
-    $('section', { class: 'cc-sec', 'aria-labelledby': 'ov-soon' },
-      $('h3', { class: 'cc-sec-h', id: 'ov-soon', text: 'Switching on next' }),
-      $('div', { class: 'cc-empties' },
-        soon('Orders & revenue', 'rupee', 'No online payments yet. Revenue, orders and conversion appear once Razorpay is connected.', 'Phase 4'))),
 
     $('p', { class: 'cc-foot', text: `Updated ${when(o.generated_at)} · Demo invitations are not counted.` }));
 }

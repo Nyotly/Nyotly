@@ -31,17 +31,18 @@ export function signinView(stage, msg) { pass = null; pinView(stage, msg); }
 
 function pinView(stage, msg) {
   let code = '';
-  const cells = $('div', { class: 'cc-pin-cells', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4, 5].map(() => $('span')));
-  const input = $('input', { class: 'sr-only', id: 'cc-pin', inputmode: 'numeric', autocomplete: 'off', maxlength: '6', 'aria-label': 'Access code, 4 to 6 digits' });
+  const cells = $('div', { class: 'cc-pin-cells', 'aria-hidden': 'true' }, [0, 1, 2, 3].map(() => $('span')));
+  const input = $('input', { class: 'sr-only', id: 'cc-pin', inputmode: 'numeric', autocomplete: 'off', maxlength: '4', 'aria-label': 'Access code, 4 digits' });
   const st = status(); st.textContent = msg || '';
-  const paint = () => [...cells.children].forEach((c, i) => { c.classList.toggle('is-on', i < code.length); c.classList.toggle('is-opt', i >= 4); });
-  const go = $('button', { class: 'cc-sf-btn', type: 'button', disabled: true, onclick: () => submit() }, 'Authenticate');
-  const set = v => { code = v.replace(/\D/g, '').slice(0, 6); input.value = code; paint(); go.disabled = code.length < 4; st.textContent = ''; };
+  const paint = () => [...cells.children].forEach((c, i) => c.classList.toggle('is-on', i < code.length));
+  const go = $('button', { class: 'cc-sf-btn', type: 'button', disabled: true, onclick: () => { if (!sent) { sent = true; submit(); } } }, 'Authenticate');
+  let sent = false;
+  const set = v => { code = v.replace(/\D/g, '').slice(0, 4); input.value = code; paint(); go.disabled = code.length < 4; st.textContent = ''; if (code.length === 4 && !sent) { sent = true; setTimeout(submit, 220); } };
   const keys = $('div', { class: 'cc-keys' }, ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'clr', '0', 'del'].map(k =>
     $('button', { type: 'button', class: `cc-pk${k.length > 1 ? ' is-fn' : ''}`, 'aria-label': k === 'clr' ? 'Clear' : k === 'del' ? 'Delete' : k,
       onclick: () => { set(k === 'clr' ? '' : k === 'del' ? code.slice(0, -1) : code + k); if (navigator.vibrate) navigator.vibrate(8); } }, k === 'clr' ? 'CLR' : k === 'del' ? '⌫' : k)));
   input.addEventListener('input', () => set(input.value));
-  input.addEventListener('keydown', e => { if (e.key === 'Enter' && code.length >= 4) submit(); });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && code.length === 4 && !sent) { sent = true; submit(); } });
   async function submit() {
     const el = scanView(stage);
     try {
@@ -117,13 +118,13 @@ function cipherView(stage, msg) {
 
 /* choose (or reset) the access code — after signing in */
 function pinCreateView(stage, then) {
-  const p1 = $('input', { id: 'cc-np1', type: 'password', inputmode: 'numeric', autocomplete: 'off', maxlength: '6', required: true, class: 'cc-code' });
-  const p2 = $('input', { id: 'cc-np2', type: 'password', inputmode: 'numeric', autocomplete: 'off', maxlength: '6', required: true, class: 'cc-code' });
-  [p1, p2].forEach(i => i.addEventListener('input', () => { i.value = i.value.replace(/\D/g, '').slice(0, 6); }));
+  const p1 = $('input', { id: 'cc-np1', type: 'password', inputmode: 'numeric', autocomplete: 'off', maxlength: '4', required: true, class: 'cc-code' });
+  const p2 = $('input', { id: 'cc-np2', type: 'password', inputmode: 'numeric', autocomplete: 'off', maxlength: '4', required: true, class: 'cc-code' });
+  [p1, p2].forEach(i => i.addEventListener('input', () => { i.value = i.value.replace(/\D/g, '').slice(0, 4); }));
   const st = status(), btn = $('button', { class: 'cc-sf-btn', type: 'submit' }, 'Save access code');
   const form = $('form', { class: 'cc-auth-form', onsubmit: async e => {
     e.preventDefault(); st.textContent = '';
-    if (!/^\d{4,6}$/.test(p1.value)) { st.textContent = 'Use 4 to 6 digits.'; return; }
+    if (!/^\d{4}$/.test(p1.value)) { st.textContent = 'Use exactly 4 digits.'; return; }
     if (p1.value !== p2.value) { st.textContent = 'The two codes don’t match.'; return; }
     busy(btn, true, 'Saving…');
     try {
@@ -133,7 +134,7 @@ function pinCreateView(stage, then) {
       p1.value = p2.value = '';
       await launch(stage); then();
     } catch (err) { st.textContent = err.message; busy(btn, false, 'Save access code'); }
-  } }, field('cc-np1', 'New access code (4–6 digits)', p1, 'You’ll enter this first, every time you open the Command Centre.'), field('cc-np2', 'Repeat access code', p2), btn, st);
+  } }, field('cc-np1', 'New access code (4 digits)', p1, 'You’ll enter this first, every time you open the Command Centre.'), field('cc-np2', 'Repeat access code', p2), btn, st);
   stage.replaceChildren(frame('is-cipher', hud('Set up'), $('h1', { class: 'cc-sf-h', text: 'Create your access code' }), form));
   p1.focus();
 }
