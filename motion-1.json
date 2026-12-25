@@ -1,0 +1,41 @@
+{
+ "republic-day-001": [
+  "parts 4, moving 3 of 3",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "hartalika-teej-001": [
+  "parts 14, moving 11 of 11",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "annual-general-meeting-001": [
+  "parts 1, moving 1 of 1",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "custom-occasion-001": [
+  "parts 18, moving 13 of 13",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "music-festival-001": [
+  "parts 17, moving 11 of 11",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "dandiya-001": [
+  "parts 17, moving 16 of 16",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "showroom-launch-001": [
+  "parts 4, moving 3 of 3",
+  "frame 17 ms, slowest tenth 33 ms",
+  "1440: no moving parts"
+ ],
+ "diwali-001": [
+  "parts 7, moving 7 of 7",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ]
+}

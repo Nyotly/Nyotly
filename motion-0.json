@@ -1,0 +1,44 @@
+{
+ "halloween-001": [
+  "parts 18, moving 11 of 11",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "sundarkand-path-001": [
+  "parts 16, moving 14 of 14",
+  "frame 17 ms, slowest tenth 33 ms"
+ ],
+ "bihu-001": [
+  "parts 9, moving 8 of 8",
+  "frame 17 ms, slowest tenth 33 ms",
+  "1440: no moving parts"
+ ],
+ "inauguration-ceremony-001": [
+  "parts 5, moving 3 of 3",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "movie-night-001": [
+  "parts 11, moving 10 of 10",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "team-building-001": [
+  "parts 6, moving 5 of 5",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "lohri-001": [
+  "parts 12, moving 11 of 11",
+  "frame 17 ms, slowest tenth 17 ms"
+ ],
+ "colour-day-001": [
+  "parts 11, moving 10 of 10",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ],
+ "church-wedding-001": [
+  "parts 5, moving 4 of 4",
+  "frame 17 ms, slowest tenth 17 ms",
+  "1440: no moving parts"
+ ]
+}
