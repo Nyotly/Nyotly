@@ -11,7 +11,7 @@ export const config = design({
   palette: { sky: '#58B4DE', honey: '#F9B934', brick: '#E4683F', leaf: '#5FAE67', ink: '#1E3A4C' },
   look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
   live: true,
-  opening: { kicker: 'One whole year', sayKick: 'Look who turns one', prompt: 'Shake the rattle', label: 'Invitation: a first birthday party' },
+  opening: { kicker: 'One whole year', sayKick: 'Everyone, this is', prompt: 'Shake the rattle', label: 'Invitation: a first birthday party' },
   music: { mood: 'cheerful' },
   titles: { countdown: 'Party time in', events: 'The little plan', venue: 'Where we are playing', info: 'For little guests', rsvp: 'Joining the parade?' },
   demo: {
