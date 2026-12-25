@@ -1,10 +1,13 @@
 // NYOTLY Invitation Engine — "Moti Mahal" opening: a carved mother-of-pearl envelope sealed with wax.
 // Closed: the whole screen is the envelope — lotus, kalka and mango-leaf relief carved into pearl paper, light that
-// follows the guest's finger, and a wax seal pressed with the couple's initials (never their names). Tap the seal (or
-// Enter / Space) → the seal cracks into three shards (a soft crack sound and a tiny vibration, only when sound is on) →
-// the flap turns open → the card rises out of the pocket → the envelope falls away → the satin bow unties and the
-// ribbon slides off → the names write in on the card under a sweep of light, with pearl dust → the invitation.
-// Music starts in the same tap. Skip · Escape · reduced motion (opens straight to the written card, then fades).
+// follows the guest's finger — tied with a satin ribbon whose bow sits over a wax seal pressed with the couple's
+// initials (never their names). Two small rituals:
+//  1. Pull the ribbon (tap or swipe the bow, or Enter / Space) → the knot loosens, the loops fall open, the tails drop
+//     and both halves of the ribbon slide off the envelope. Music starts with this first touch.
+//  2. Tap the seal → it cracks into three shards (a soft crack and a tiny vibration, only when sound is on) → the flap
+//     turns open → the card rises out of the pocket → the envelope falls away → the names write in under a sweep of
+//     light, with pearl dust and a few falling rose petals → the invitation.
+// Skip · Escape · reduced motion (one tap opens straight to the written card, then fades).
 // Art: scripts/art/moti_mahal.py (every layer is a full-stage picture drawn in its final place). Only transform and
 // opacity move.
 import { h } from '../render.js';
@@ -64,23 +67,30 @@ export function mountMoti(opts) {
     h('p', { class: 'mm-city', text: c.city || '' }));
   const dust = h('div', { class: 'mm-dust', 'aria-hidden': 'true' }, ...Array.from({ length: 22 }, (_, i) =>
     h('i', { style: `--x:${(i * 37) % 100}%;--y:${(i * 53) % 80 + 8}%;--d:${(i % 7) * 120}ms;--s:${.6 + (i % 4) * .25}` })));
-  const cardw = h('div', { class: 'mm-cardw' }, img('mm-card', A.card), words, h('span', { class: 'mm-sweep', 'aria-hidden': 'true' }),
-    img('mm-rib mm-ribl', A.ribbonl), img('mm-rib mm-ribr', A.ribbonr), img('mm-bow', A.bow));
+  const cardw = h('div', { class: 'mm-cardw' }, img('mm-card', A.card), words, h('span', { class: 'mm-sweep', 'aria-hidden': 'true' }));
+  // the satin ribbon tied round the envelope; the bow comes apart in five pieces
+  const bowParts = A.bowParts || {};
+  const tie = h('div', { class: 'mm-tie', 'aria-hidden': 'true' }, img('mm-rib mm-ribl', A.ribbonl), img('mm-rib mm-ribr', A.ribbonr),
+    ...(bowParts.knot ? ['taill', 'tailr', 'loopl', 'loopr', 'knot'].map(k => img('mm-bp mm-bp-' + k, bowParts[k])) : [img('mm-bow', A.bow)]));
+  const bowBtn = h('button', { type: 'button', class: 'mm-bowbtn', 'aria-label': o.ribbonPrompt || 'Pull the ribbon to untie it' });
+  const petals = h('div', { class: 'mm-petals', 'aria-hidden': 'true' }, ...(A.petals || []).length ? Array.from({ length: 16 }, (_, i) =>
+    h('img', { src: A.petals[i % A.petals.length], alt: '', width: '64', height: '64', decoding: 'async', style: `--x:${(i * 61) % 96 + 2}%;--d:${(i % 8) * 260}ms;--r:${(i * 47) % 360}deg;--s:${.55 + (i % 5) * .12};--w:${(i % 2 ? 1 : -1) * (18 + (i % 4) * 9)}px` })) : []);
   const flap = h('div', { class: 'mm-flap' }, img('mm-flap-out', A.flap), img('mm-flap-in', A.flapin));
   const crack = h('span', { class: 'mm-crack', 'aria-hidden': 'true' });
   crack.innerHTML = '<svg viewBox="0 0 100 100"><path d="M50 50 L52 38 L47 27 L49 14 L46 2"/><path d="M50 50 L61 54 L70 52 L83 59 L99 62"/><path d="M50 50 L43 60 L33 64 L22 73 L2 78"/></svg>';
   const seal = h('button', { type: 'button', class: 'mm-seal', 'aria-label': o.prompt || 'Break the seal to open' }, sealFace(), crack);
   const shards = [1, 2, 3].map(k => h('span', { class: `mm-shard mm-shard-${k}`, 'aria-hidden': 'true' }, sealFace()));
 
+  const promptText = h('span', { class: 'mm-ptext', text: o.ribbonPrompt ? o.ribbonPrompt : (bowParts.knot ? 'Pull the ribbon to open' : (o.prompt || 'Tap the seal to open')) });
   const soundBtn = h('button', { type: 'button', class: 'mm-ctrl mm-sound', 'aria-pressed': String(!!music?.wanted) }, music?.wanted ? '♪ Music on' : '♪ Music off');
   if (!music?.enabled) soundBtn.hidden = true;
   const skip = h('button', { type: 'button', class: 'mm-ctrl mm-skip' }, 'Skip');
   const light = h('span', { class: 'mm-light', 'aria-hidden': 'true' }), iri = h('span', { class: 'mm-iri', 'aria-hidden': 'true' });
 
-  const stage = h('div', { class: 'mm-stage' }, img('mm-back', A.back), cardw, img('mm-pocket', A.pocket), flap, ...shards, seal, iri, light, dust);
+  const stage = h('div', { class: 'mm-stage' }, img('mm-back', A.back), cardw, img('mm-pocket', A.pocket), flap, ...shards, seal, tie, bowBtn, iri, light, dust, petals);
   const overlay = h('div', { class: 'env mm', role: 'dialog', 'aria-modal': 'true', 'aria-label': o.label || 'Invitation: a carved pearl envelope with a wax seal' },
     h('div', { class: 'mm-backdrop', 'aria-hidden': 'true' }), stage,
-    h('p', { class: 'mm-prompt' }, h('span', { class: 'mm-pulse', 'aria-hidden': 'true' }), o.prompt || 'Tap the seal to open'),
+    h('p', { class: 'mm-prompt', 'aria-live': 'polite' }, h('span', { class: 'mm-pulse', 'aria-hidden': 'true' }), promptText),
     h('div', { class: 'mm-ctrls' }, soundBtn, skip));
   overlay.style.setProperty('--paper', `url(${A.paper || A.back})`);
 
@@ -98,20 +108,29 @@ export function mountMoti(opts) {
   return loadCss(CSS).then(() => new Promise(resolve => {
     document.documentElement.classList.add('env-lock');
     document.body.append(overlay);
-    requestAnimationFrame(() => seal.focus({ preventScroll: true, focusVisible: false }));
-    let started = false, closed = false;
+    requestAnimationFrame(() => bowBtn.focus({ preventScroll: true, focusVisible: false }));
+    let untied = false, started = false, closed = false, keyOff = () => {};
     const timers = [];
     const set = k => overlay.classList.add('s-' + k);
     const at = (ms, k) => timers.push(setTimeout(() => set(k), ms));
     const finish = fast => {
       if (closed) return; closed = true;
       timers.forEach(clearTimeout);
-      overlay.removeEventListener('pointermove', move); overlay.removeEventListener('pointerdown', move);
+      overlay.removeEventListener('pointermove', move); overlay.removeEventListener('pointerdown', move); keyOff();
       set('done'); document.documentElement.classList.remove('env-lock');
       setTimeout(() => { overlay.remove(); resolve(); }, fast ? 260 : 700);
     };
+    const untie = () => {
+      if (untied || started) return; untied = true;
+      music?.start();                                    // the first touch starts the music
+      if (reduce()) return open();                       // calm version: one tap opens everything
+      try { if (music?.wanted) navigator.vibrate?.(8); } catch {}
+      set('untie');                                      // knot loosens, loops fall open, tails drop, ribbon slides off
+      promptText.textContent = o.prompt || 'Now break the seal';
+      timers.push(setTimeout(() => { bowBtn.remove(); set('sealed'); seal.focus({ preventScroll: true, focusVisible: false }); }, 1700));
+    };
     const open = () => {
-      if (started) return; started = true;
+      if (started) return; started = true; untied = true;
       music?.start();                                    // same user gesture
       nameA.textContent = names[0] || ''; nameB.textContent = names[1] || '';   // the names exist only once the guest taps
       const long = Math.max([...names[0] || ''].length, [...names[1] || ''].length);
@@ -123,17 +142,25 @@ export function mountMoti(opts) {
       at(760, 'flap');                                   // the flap turns open
       at(1750, 'rise');                                  // the card rises out of the pocket
       at(2750, 'front');                                 // the envelope falls away, the card comes forward
-      at(3800, 'untie');                                 // the bow unties, the ribbon slides off
-      at(4550, 'write');                                 // the names write in under a sweep of light
-      at(8200, 'fade');
-      timers.push(setTimeout(() => finish(false), 8700));
+      at(3700, 'write');                                 // the names write in under a sweep of light, petals fall
+      at(7600, 'fade');
+      timers.push(setTimeout(() => finish(false), 8100));
     };
-    seal.addEventListener('click', e => { e.stopPropagation(); open(); });
-    overlay.addEventListener('click', e => { if (!started && !e.target.closest('.mm-ctrls')) open(); });
-    overlay.addEventListener('keydown', e => {
+    const next = () => (untied ? open() : untie());
+    bowBtn.addEventListener('click', e => { e.stopPropagation(); untie(); });
+    // a sideways pull on the bow unties it too
+    let pull = null;
+    bowBtn.addEventListener('pointerdown', e => { pull = e.clientX; });
+    bowBtn.addEventListener('pointermove', e => { if (pull !== null && Math.abs(e.clientX - pull) > 36) { pull = null; untie(); } });
+    bowBtn.addEventListener('pointerup', () => { pull = null; });
+    seal.addEventListener('click', e => { e.stopPropagation(); next(); });
+    overlay.addEventListener('click', e => { if (!started && !e.target.closest('.mm-ctrls')) next(); });
+    // listen on the whole page, so Escape / Enter work even before focus lands inside the envelope
+    const onKey = e => {
       if (e.key === 'Escape') { started = true; finish(true); }
-      else if ((e.key === 'Enter' || e.key === ' ') && !started && !e.target.closest('.mm-ctrls')) { e.preventDefault(); open(); }
-    });
+      else if ((e.key === 'Enter' || e.key === ' ') && !started && !e.target.closest?.('.mm-ctrls')) { e.preventDefault(); next(); }
+    };
+    document.addEventListener('keydown', onKey); keyOff = () => document.removeEventListener('keydown', onKey);
     skip.addEventListener('click', e => { e.stopPropagation(); started = true; finish(true); });
   }));
 }

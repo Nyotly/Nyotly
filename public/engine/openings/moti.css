@@ -36,11 +36,17 @@
 .mm-shard-2{clip-path:polygon(50% 50%,100% 62%,100% 100%,0 100%,0 78%)}
 .mm-shard-3{clip-path:polygon(50% 50%,0 78%,0 0,46% 0)}
 
-/* ribbon and bow ride on the card */
-.mm-rib,.mm-bow{z-index:3;transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .7s ease}
-.mm-bow{transform-origin:50% 50%}
-
-/* the words: inside the card's arch, hidden until the card is written */
+/* the satin ribbon tied round the envelope, bow over the seal */
+.mm-tie{position:absolute;inset:0;z-index:7;pointer-events:none}
+.mm-tie .mm-l{position:absolute;inset:0;width:100%;height:100%}
+.mm-rib,.mm-bow,.mm-bp{transition:transform 1.25s cubic-bezier(.55,0,.3,1),opacity .75s ease}
+.mm-bp-knot{transform-origin:50% 50%}
+.mm-bp-loopl{transform-origin:50% 50%}.mm-bp-loopr{transform-origin:50% 50%}
+.mm-bp-taill{transform-origin:50% 50.6%}.mm-bp-tailr{transform-origin:50% 50.6%}
+.mm-tie{animation:mmTieBreathe 3.4s ease-in-out infinite;transform-origin:50% 50%}
+.mm-bowbtn{position:absolute;left:20%;right:20%;top:44.5%;height:14%;z-index:8;margin:0;padding:0;border:0;background:none;cursor:grab;border-radius:40%;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.mm-bowbtn:focus-visible{outline:2px solid var(--mm-gold,#B98A5E);outline-offset:4px}
+.mm:not(.s-sealed) .mm-seal{pointer-events:none}
 .mm-words{position:absolute;left:17%;right:17%;top:23%;bottom:15%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:calc(var(--sw) * .012);color:var(--mm-ink,#5E3F42)}
 .mm-words > *{margin:0;opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .mm-kick{font:italic 400 calc(var(--sw) * .036)/1.2 var(--mm-serif,"Cormorant Garamond",serif);color:var(--mm-soft,#8B6A6C)}
@@ -92,9 +98,23 @@
 .mm.s-front .mm-pocket{transform:translateY(70%);opacity:0}
 .mm.s-front .mm-flap{opacity:0}
 .mm.s-front .mm-back{opacity:0}
+.mm.s-untie .mm-tie{animation:none}
+.mm.s-untie .mm-bp-knot{transform:scale(.3) rotate(40deg);opacity:0;transition-duration:.8s}
+.mm.s-untie .mm-bp-loopl{transform:translate(-26%,9%) rotate(-38deg) scale(.82);opacity:0;transition-delay:.08s}
+.mm.s-untie .mm-bp-loopr{transform:translate(26%,9%) rotate(38deg) scale(.82);opacity:0;transition-delay:.08s}
+.mm.s-untie .mm-bp-taill{transform:translate(-8%,22%) rotate(14deg);opacity:0;transition-delay:.12s}
+.mm.s-untie .mm-bp-tailr{transform:translate(8%,22%) rotate(-14deg);opacity:0;transition-delay:.12s}
 .mm.s-untie .mm-bow{transform:translateY(8%) scale(.35) rotate(-24deg);opacity:0}
-.mm.s-untie .mm-ribl{transform:translateX(-108%);opacity:0;transition-delay:.2s}
-.mm.s-untie .mm-ribr{transform:translateX(108%);opacity:0;transition-delay:.2s}
+.mm.s-untie .mm-ribl{transform:translateX(-112%);opacity:0;transition-delay:.45s;transition-duration:1.5s}
+.mm.s-untie .mm-ribr{transform:translateX(112%);opacity:0;transition-delay:.45s;transition-duration:1.5s}
+.mm.s-untie .mm-prompt{animation:mmPrompt .9s ease 1.5s both}
+/* falling rose petals during the reveal */
+.mm-petals{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.mm-petals img{position:absolute;left:var(--x);top:-8%;width:calc(var(--sw) * .07 * var(--s));height:auto;opacity:0}
+.mm.s-write .mm-petals img{animation:mmPetal 5.2s cubic-bezier(.35,.1,.5,1) var(--d) both}
+@keyframes mmPetal{0%{opacity:0;transform:translate(0,0) rotate(var(--r))}10%{opacity:.95}50%{transform:translate(var(--w),55vh) rotate(calc(var(--r) + 160deg))}90%{opacity:.9}100%{opacity:0;transform:translate(calc(var(--w) * -.6),115vh) rotate(calc(var(--r) + 320deg))}}
+@keyframes mmTieBreathe{0%,100%{transform:none}50%{transform:scale(1.008)}}
+@keyframes mmPrompt{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .mm.s-write .mm-words > *{opacity:1;transform:none}
 .mm.s-write .mm-words > :nth-child(2){transition-delay:.35s}
 .mm.s-write .mm-words > :nth-child(3){transition-delay:.7s}
@@ -113,7 +133,8 @@
 .mm.s-fade .mm-stage{transform:translate(-50%,-50%) scale(1.04);transition:transform .7s ease}
 
 /* reduced motion: straight to the written card */
-.mm.s-still .mm-seal,.mm.s-still .mm-flap,.mm.s-still .mm-pocket,.mm.s-still .mm-back,.mm.s-still .mm-rib,.mm.s-still .mm-bow,.mm.s-still .mm-prompt{opacity:0;visibility:hidden}
+.mm.s-still .mm-seal,.mm.s-still .mm-flap,.mm.s-still .mm-pocket,.mm.s-still .mm-back,.mm.s-still .mm-tie,.mm.s-still .mm-bowbtn,.mm.s-still .mm-prompt{opacity:0;visibility:hidden}
 .mm.s-still .mm-cardw{transform:none;z-index:6;transition:none}
 .mm.s-still .mm-words > *{opacity:1;transform:none;transition:none}
 @media (prefers-reduced-motion:reduce){.mm-seal,.mm-iri,.mm-pulse,.mm-light{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.mm-tie{animation:none}.mm-petals{display:none}}
