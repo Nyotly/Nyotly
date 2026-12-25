@@ -594,6 +594,11 @@ export function renderInvitation(opts) {
     const same = t => (t || '').toLowerCase().replace(/^the /, '').trim();   // “Where” over “Where” says nothing
     if (eyebrow && head && !head.querySelector('.eyebrow') && same(eyebrow) !== same(head.querySelector('.sec-title')?.textContent)) head.prepend(h('p', { class: 'eyebrow', text: eyebrow }));
     el.dataset.section = key;
+    const wish = config.parts?.[key], at = /left|right/.test(wish) && (c.title || '').length > 24 ? 'top' : wish;   // a small moving picture from the design's own art (parts.js)
+    if (at) {
+      const spot = h('div', { class: 'pt', 'data-sec': key, 'aria-hidden': 'true' }); el.classList.add('has-pt', `pt-${at}`);
+      if (head && (at === 'left' || at === 'right')) { const words = h('div', { class: 'pt-words' }, [...head.childNodes]); head.classList.add('has-pt-in'); head.append(spot, words); } else el.prepend(spot);
+    }
     const decor = config.decor?.[key];
     if (decor?.length) { el.classList.add('has-decor'); el.prepend(h('div', { class: 'sec-decor', 'aria-hidden': 'true' }, decor.map(d => h('img', { class: d.cls || '', src: d.src, srcset: d.srcset || null, sizes: d.srcset ? (d.sizes || '100vw') : null, alt: '', decoding: 'async', draggable: 'false', loading: key === 'cover' ? 'eager' : 'lazy', fetchpriority: key === 'cover' && d.priority ? 'high' : null })))); }
     const sc = sceneOf(key);
@@ -604,5 +609,6 @@ export function renderInvitation(opts) {
   // a living cover keeps its first screen for the picture: “add to calendar” moves down to the countdown
   if (config.live) { const cal = root.querySelector('.sec-cover .cal-links'), cd = root.querySelector('.sec-countdown'); if (cal && cd) cd.append(cal); }
   if (config.live) import('./live.js').then(m => m.mountLive(root)).catch(() => {});   // the moving parts of the cover
+  if (config.parts) import('./parts.js').then(m => m.mountParts(root, config.id)).catch(() => {});
   return { el: root, destroy: () => ctx.cleanups.forEach(f => f()) };
 }

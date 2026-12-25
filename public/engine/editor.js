@@ -703,7 +703,7 @@ function phonePage(host) {
   return new Promise(res => {
     const f = h('iframe', { title: 'Preview of your invitation' }); let ready = false;
     f.addEventListener('load', () => { if (ready) return; ready = true;   // wait for load: Firefox swaps the empty document once
-    const d = f.contentDocument, hrefs = ['/fonts/fonts.css', '/engine/engine.css', '/motion/motion.css', S.config.theme.fonts, S.config.theme.stylesheet];
+    const d = f.contentDocument, hrefs = ['/fonts/fonts.css', '/engine/engine.css', '/motion/motion.css', '/engine/live.css', S.config.theme.fonts, S.config.theme.stylesheet];
     { const b = d.createElement('base'); b.target = '_blank'; d.head.append(b); }
     d.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (!a) return; e.preventDefault(); if (S.config.layout !== 'book' && a.getAttribute('href').length > 1) d.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
     d.addEventListener('keydown', e => { if (e.key === 'Escape') host.closest('dialog')?.close(); });

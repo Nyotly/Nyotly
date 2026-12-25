@@ -57,10 +57,13 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci --no-audit --no-fund && npm run build
-      - run: mkdir -p /tmp/tools && cd /tmp/tools && npm init -y >/dev/null && npm i --no-audit --no-fund playwright-core@1.56.1 && pip install --quiet pillow
+      - run: mkdir -p /tmp/tools && cd /tmp/tools && npm init -y >/dev/null && npm i --no-audit --no-fund playwright-core@1.56.1 && pip install --quiet pillow numpy
       - run: |
           (PORT=8790 node scripts/art/serve.cjs &) ; sleep 1
-          SHARD=${{ matrix.shard }}/3 NODE_PATH=/tmp/tools/node_modules node scripts/check/motion.cjs $(grep -v '^#' .github/motion-check.txt)
+          export SHARD=${{ matrix.shard }}/3 NODE_PATH=/tmp/tools/node_modules MSG="${{ github.event.head_commit.message }}"; ids=$(grep -v '^#' .github/motion-check.txt)
+          case "$MSG" in *"[near]"*) node scripts/check/near.cjs $ids;; esac
+          case "$MSG" in *"[parts]"*) node scripts/check/parts.cjs $ids;; esac
+          case "$MSG" in *"[near]"*|*"[parts]"*) ;; *) node scripts/check/motion.cjs $ids;; esac
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'covers-motion-${{ matrix.shard }}', path: /tmp/shots, retention-days: 7 }
