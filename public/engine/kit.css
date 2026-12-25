@@ -200,6 +200,6 @@ body[data-theme] .inv:is([data-lcover=full],[data-lcover=frame]) .scroll-cue{dis
 [data-theme] .cp-initial{font-family:var(--script,var(--display));font-size:4rem;line-height:1.4}
 [data-theme] .cp-amp{font-family:var(--script,var(--display));font-size:2rem;color:var(--accent)}[data-theme] .cp-person figcaption b{font:var(--tw) 1.3rem/1.3 var(--display);color:var(--title,var(--ink))}
 /* tablets held upright: the cover runs edge to edge */
-@media (min-width:621px) and (max-aspect-ratio:1/1),(min-width:621px) and (max-width:899px){body[data-theme] .inv:not(.inv-story){width:100%;max-width:none}[data-theme] .inv:is([data-lcover=poster],[data-lcover=card],[data-lcover=split]){--art-h:64svh}}
+@media (min-width:621px) and (max-aspect-ratio:1/1),(min-width:621px) and (max-width:899px){body[data-theme] .inv:not(.inv-story){width:100%;max-width:none}[data-theme] .inv:is([data-lcover=poster],[data-lcover=card],[data-lcover=split]){--art-h:64svh}body[data-theme] .inv[data-lcover=full]:not(.inv-story) .sec-cover{min-height:max(100svh,165vw)}}
 /* laptops: a design's band of colour behind the events reaches both edges, the cards keep their column */
 @media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme] .inv:not(.inv-story) .sec.sec-events{max-width:none!important;padding-left:max(24px,calc(50% - 566px));padding-right:max(24px,calc(50% - 566px))}}
