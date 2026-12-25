@@ -53,7 +53,7 @@ function renderOccasions() {
       h('img', { class: 'cs-motif', src: MOTIF.has(c) ? `/img/occasions/motif/${c}.svg` : `/img/occasions/${c}-300.webp`, alt: '', width: '96', height: '96', loading: 'lazy', decoding: 'async' }),
       artFor(c, ds)
     ];
-    const li = h('li', { class: `cs-card cs-c-${c}${soon ? ' is-soon' : ''}`, style: `--i:${i};--n:${shown.length}` });
+    const li = h('li', { class: `cs-card cs-c-${c}${soon ? ' is-soon' : ''}`, style: `--i:${i};--t:${i % 5};--n:${shown.length}` });
     if (soon) li.append(h('div', { class: 'cs-occ-a', 'aria-disabled': 'true' }, ...inner));
     else li.append(h('a', { class: 'cs-occ-a', href: `/create/${c}`, 'aria-label': `${nameOf(c)} — ${meta}`, onclick: e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
