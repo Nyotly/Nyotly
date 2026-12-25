@@ -1,0 +1,23 @@
+{
+ "25th-birthday-001": [
+  "opening 5.3 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ],
+ "diya-aarti-puja-001": [
+  "opening 9.1 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ],
+ "renovated-home-celebration-001": [
+  "opening 7.2 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ],
+ "moon-cradle-baby-001": [
+  "opening 11.3 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 33 ms",
+  "stopped: locator.scrollIntoViewIfNeeded: Timeout 29861.790000000008ms exceeded."
+ ],
+ "nikah-001": [
+  "opening 11.3 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ]
+}
