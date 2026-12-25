@@ -36,6 +36,8 @@ export const config = {
     palette: { cream: '#FFF6E8', terracotta: '#C4532E', sindoor: '#D6342A', leaf: '#2F6A30', copper: '#B5652B', sunrise: '#F9C98E', ink: '#3A2418' }
   },
 
+  look: { cover: 'poster', cards: 'tag', count: 'line', info: 'list' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/tulsi-puja-001/assets/cover.svg' }] },
   opening: {
     type: 'tulsi',
     skyCool: A + 'sky-cool.svg', skyWarm: A + 'sky-warm.svg', sun: A + 'sun.svg', courtyard: A + 'courtyard.svg', plant: A + 'plant.svg', flame: A + 'flame.svg',

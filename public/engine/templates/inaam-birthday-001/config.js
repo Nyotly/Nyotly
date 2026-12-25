@@ -32,6 +32,8 @@ export const config = {
     palette: { cream: '#FFF8F0', mint: '#3CC8B4', pink: '#FF5D8F', yellow: '#FFC93C', violet: '#6B4CE6', ink: '#2A1E4A' }
   },
 
+  look: { cover: 'card', cards: 'ticket', count: 'tiles', info: 'grid', side: 'right' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/inaam-birthday-001/assets/cover.svg' }] },
   opening: {
     type: 'inaam',
     back: A + 'back.svg', pile: A + 'pile.svg', front: A + 'front.svg', glass: A + 'glass.svg',

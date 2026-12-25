@@ -25,6 +25,8 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;500;600;700;800&display=swap'
   },
 
+  look: { cover: 'poster', cards: 'tag', count: 'tiles', info: 'chips' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/make-a-wish-birthday-001/assets/cover.svg' }] },
   opening: {"type": "ritual", "mode": "wish", "art": "/engine/templates/make-a-wish-birthday-001/assets/cake.svg", "kicker": "Make a wish", "kickerSub": "then blow out the candles", "prompt": "Tap to blow out the candles", "label": "Invitation: blow out the birthday candles"},
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2500 },
 
@@ -34,7 +36,7 @@ export const config = {
 
   schema: celebrationSchema({
     cover: { nameLabel: "Who’s celebrating (e.g. Resham turns 30)", subtitleLabel: "Line below (e.g. a birthday party hosted by Sandeep)", dateLabel: 'Date', timeLabel: 'Start time' },
-    defaults: {"cover.heading": "You’re invited to", "countdown.title": "Until the party", "events.title": "How the evening goes", "events.layout": "timeline", "events.timer": "none", "venue.title": "Find the party", "info.title": "Good to know", "rsvp.title": "Will you be there?", "closing.title": "Thank you for coming!", "invite.blessing": ""} }),
+    defaults: {"cover.heading": "You’re invited to", "countdown.title": "Until the party", "events.title": "How the evening goes", "events.layout": "spotlight", "events.timer": "none", "venue.title": "Find the party", "info.title": "Good to know", "rsvp.title": "Will you be there?", "closing.title": "Thank you for coming!", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
@@ -63,7 +65,7 @@ export const config = {
   "events": {
     "show": true,
     "title": "How the evening goes",
-    "layout": "timeline",
+    "layout": "spotlight",
     "timer": "none",
     "items": [
       {

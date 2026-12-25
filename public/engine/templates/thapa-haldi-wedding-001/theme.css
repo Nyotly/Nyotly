@@ -1,121 +1,15 @@
-/* Thapa (thapa-haldi-wedding-001): a Haldi built on turmeric handprints pressed on the wall of the wedding home. Warm
-   lime-wash pages, small handprints between the parts, turmeric yellow, kumkum red and leaf green, the names in a
-   brush script. Type: Yeseva One (titles) · Work Sans (text) · Kaushan Script (names) · Tiro Devanagari Hindi. */
-[data-theme="thapa-haldi-wedding-001"]{
-  --milk:#FFF7E3; --oxide:#B4321E; --oxide-d:#7A1E10; --ochre:#E99A06; --brass:#C98A1E; --leaf:#4E7F2E; --ink:#3A2008; --ink-soft:#6E4A2A;
-  --display:"Yeseva One","Tiro Devanagari Hindi",Georgia,serif; --serif:var(--display); --ui-font:"Work Sans","Noto Sans Devanagari",system-ui,sans-serif; --body-font:var(--ui-font);
-  --script:"Kaushan Script",cursive;
-  --page-bg:var(--milk); --card-bg:#FFFBEF; --gold:var(--brass);
-}
-body[data-theme="thapa-haldi-wedding-001"]{background:var(--milk)}
-[data-theme="thapa-haldi-wedding-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1rem;line-height:1.65;background:radial-gradient(120% 40% at 50% 0,rgba(233,154,6,.1),transparent 70%),var(--milk)}
-[data-theme="thapa-haldi-wedding-001"] .demo-badge{background:var(--oxide-d);color:var(--milk);font-family:var(--ui-font);font-weight:600}
-[data-theme="thapa-haldi-wedding-001"] .inv a:not([class]){color:var(--oxide)}
-[data-theme="thapa-haldi-wedding-001"] :is(.cover-arch,.orn){display:none}
-[data-theme="thapa-haldi-wedding-001"] [lang="hi"]{font-family:var(--display)}
-
-/* ── a band of tiles above each part ── */
-[data-theme="thapa-haldi-wedding-001"] .sec{max-width:640px;margin:0 auto;position:relative}
-[data-theme="thapa-haldi-wedding-001"] .sec:not(.sec-cover){padding-top:clamp(58px,12vw,86px)}
-[data-theme="thapa-haldi-wedding-001"] .sec:not(.sec-cover)::before{content:"";position:absolute;left:50%;top:4px;transform:translateX(-50%);width:min(240px,64vw);height:28px;background:url(/engine/templates/thapa-haldi-wedding-001/assets/band.svg) center/contain no-repeat}
-[data-theme="thapa-haldi-wedding-001"] .eyebrow{margin:0 0 8px;font-family:var(--ui-font);font-size:.72rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--oxide)}
-[data-theme="thapa-haldi-wedding-001"] .sec-title{font-family:var(--display);font-weight:400;font-size:clamp(2rem,8.4vw,2.9rem);line-height:1.15;color:var(--ink);text-wrap:balance}
-[data-theme="thapa-haldi-wedding-001"] h3{font-family:var(--display);font-weight:400;color:var(--ink)}
-[data-theme="thapa-haldi-wedding-001"] .sec-head::after{content:"";display:block;width:46px;height:2px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--brass),transparent)}
-
-/* ── the cover: a toran across the top, the brass pot with its milk running over, the family name ── */
-[data-theme="thapa-haldi-wedding-001"] .sec-cover{background:none;position:relative}
-[data-theme="thapa-haldi-wedding-001"] .sec-cover::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;background:url(/engine/templates/thapa-haldi-wedding-001/assets/toran.svg) center 0/240px 54px repeat-x;opacity:1;pointer-events:none}
-[data-theme="thapa-haldi-wedding-001"] .sec-cover .cover-inner{max-width:520px;padding-left:clamp(18px,6vw,36px);padding-right:clamp(18px,6vw,36px)}
-[data-theme="thapa-haldi-wedding-001"] .cover-content{gap:6px}
-[data-theme="thapa-haldi-wedding-001"] .cover-content::before{content:"";order:-1;display:block;width:min(52vw,220px);aspect-ratio:160/150;margin:64px auto 12px;background:url(/engine/templates/thapa-haldi-wedding-001/assets/motif.svg) center/contain no-repeat;filter:drop-shadow(0 14px 14px rgba(90,40,20,.25))}
-[data-theme="thapa-haldi-wedding-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.76rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--oxide)}
-[data-theme="thapa-haldi-wedding-001"] .cover-names{font-family:var(--script);font-weight:400;font-size:clamp(3.2rem,15vw,5.2rem);line-height:1.1;color:var(--oxide);text-wrap:balance;text-align:center;overflow-wrap:normal}
-[data-theme="thapa-haldi-wedding-001"] .cover-sub{margin:4px 0 0;font-family:var(--display);font-style:normal;font-size:clamp(1.2rem,5vw,1.5rem);color:var(--brass)}
-[data-theme="thapa-haldi-wedding-001"] .cover-sub::after{content:"";display:block;width:min(180px,50vw);height:28px;margin:14px auto 6px;background:url(/engine/templates/thapa-haldi-wedding-001/assets/band.svg) center/contain no-repeat}
-[data-theme="thapa-haldi-wedding-001"] .cover-msg{margin:4px auto;max-width:30ch;font-size:1rem;line-height:1.6;color:var(--ink-soft)}
-[data-theme="thapa-haldi-wedding-001"] .cover-date{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(1.35rem,5.8vw,1.75rem);line-height:1.2;color:var(--ink)}
-[data-theme="thapa-haldi-wedding-001"] :is(.cover-time,.cover-city){font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
-[data-theme="thapa-haldi-wedding-001"] .sec-cover .cal-links{color:var(--oxide)}
-[data-theme="thapa-haldi-wedding-001"] .sec-cover .cal-links :is(a,button){color:inherit}
-[data-theme="thapa-haldi-wedding-001"] .scroll-cue{color:var(--oxide)}
-
-/* ── the invitation: a milk-white card with a tile border at the top ── */
-[data-theme="thapa-haldi-wedding-001"] .invite-card{max-width:440px;padding:clamp(38px,9vw,52px) clamp(20px,6vw,34px) clamp(28px,7vw,40px);color:var(--ink);background:#FFFDF6;border-radius:6px;
-  box-shadow:0 0 0 1px rgba(180,50,30,.18),0 20px 34px -24px rgba(80,40,10,.5);position:relative;overflow:hidden}
-[data-theme="thapa-haldi-wedding-001"] .invite-card::before{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:url(/engine/templates/thapa-haldi-wedding-001/assets/band.svg) center/contain no-repeat}
-[data-theme="thapa-haldi-wedding-001"] .invite-blessing{font-family:var(--display);color:var(--oxide)}
-[data-theme="thapa-haldi-wedding-001"] .invite-greeting{font-family:var(--ui-font);font-weight:600;font-size:1.05rem;color:var(--ink-soft)}
-[data-theme="thapa-haldi-wedding-001"] .invite-hosts{font-weight:800;color:var(--oxide)}
-[data-theme="thapa-haldi-wedding-001"] .invite-names{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,12vw,3.4rem);line-height:1.1;color:var(--oxide);text-align:center}
-[data-theme="thapa-haldi-wedding-001"] .invite-msg{font-size:.98rem;color:var(--ink-soft)}
-
-/* ── the countdown: henna-brown rounds with a gold ring ── */
-[data-theme="thapa-haldi-wedding-001"] .cd-grid{gap:clamp(6px,2vw,12px)}
-[data-theme="thapa-haldi-wedding-001"] .cd-cell{padding:14px 4px 10px;background:radial-gradient(circle at 40% 30%,#D0482A,var(--oxide) 60%,var(--oxide-d));border-radius:22px;box-shadow:inset 0 0 0 2px var(--ochre),inset 0 0 0 5px var(--oxide),inset 0 0 0 6px rgba(251,239,230,.45),0 10px 18px -14px rgba(60,20,8,.7)}
-[data-theme="thapa-haldi-wedding-001"] .cd-cell b{font-family:var(--display);font-weight:400;font-variant-numeric:tabular-nums;font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.1;color:var(--milk)}
-[data-theme="thapa-haldi-wedding-001"] .cd-cell span{margin-top:4px;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#F4DDB0}
-[data-theme="thapa-haldi-wedding-001"] .cd-done{font-family:var(--display);font-size:1.6rem;color:var(--oxide)}
-
-[data-theme="thapa-haldi-wedding-001"] :is(.evs,.vn-card,.info-item){background:#FFFDF6;box-shadow:0 0 0 1px rgba(180,50,30,.14),0 16px 26px -20px rgba(80,40,10,.45);border-radius:6px}
-[data-theme="thapa-haldi-wedding-001"] .evs{--tone:var(--oxide);--tone-ink:var(--ink);--tone-soft:rgba(180,50,30,.06);color:var(--ink);position:relative;overflow:hidden}
-[data-theme="thapa-haldi-wedding-001"] .evs::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:url(/engine/templates/thapa-haldi-wedding-001/assets/band.svg) center/contain no-repeat}
-[data-theme="thapa-haldi-wedding-001"] .evs-body{padding:30px 20px 20px}
-[data-theme="thapa-haldi-wedding-001"] .evs-when{color:var(--oxide);letter-spacing:.2em}
-[data-theme="thapa-haldi-wedding-001"] .evs-name{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,7.4vw,2.2rem);color:var(--ink)}
-[data-theme="thapa-haldi-wedding-001"] .evs-time{color:var(--oxide);font-weight:800}
-[data-theme="thapa-haldi-wedding-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
-[data-theme="thapa-haldi-wedding-001"] .evs-dress{background:rgba(233,154,6,.2);color:var(--ink)}
-[data-theme="thapa-haldi-wedding-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--oxide)}
-[data-theme="thapa-haldi-wedding-001"] .evs-list{gap:16px}
-
-[data-theme="thapa-haldi-wedding-001"] .vn-map-box{border-radius:6px;box-shadow:0 0 0 1px rgba(180,50,30,.18)}
-[data-theme="thapa-haldi-wedding-001"] .vn-label{font-size:.68rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--oxide)}
-[data-theme="thapa-haldi-wedding-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-weight:400;font-size:1.6rem;color:var(--ink)}
-[data-theme="thapa-haldi-wedding-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
-[data-theme="thapa-haldi-wedding-001"] .vn-tab{background:rgba(180,50,30,.08);color:var(--oxide)}
-[data-theme="thapa-haldi-wedding-001"] .vn-tab[aria-selected="true"]{background:var(--oxide);color:var(--milk)}
-
-[data-theme="thapa-haldi-wedding-001"] .info-intro{color:var(--ink-soft)}
-[data-theme="thapa-haldi-wedding-001"] .info-item{padding:20px 12px 16px}
-[data-theme="thapa-haldi-wedding-001"] .info-ico{color:var(--oxide);box-shadow:inset 0 0 0 2px rgba(185,138,62,.7)}
-[data-theme="thapa-haldi-wedding-001"] .info-item b{font-family:var(--ui-font);font-weight:800;font-size:.98rem;color:var(--ink)}
-[data-theme="thapa-haldi-wedding-001"] .info-item>span:not(.info-ico){font-size:.92rem;line-height:1.5;color:var(--ink-soft)}
-
-[data-theme="thapa-haldi-wedding-001"] .btn{background:var(--oxide);color:var(--milk);font-family:var(--ui-font);font-weight:800;letter-spacing:.03em;box-shadow:0 4px 0 var(--oxide-d),0 12px 20px -14px rgba(60,20,8,.8)}
-[data-theme="thapa-haldi-wedding-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
-
-/* ── RSVP: a henna seal ── */
-[data-theme="thapa-haldi-wedding-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
-[data-theme="thapa-haldi-wedding-001"] .rsvp-seal{width:150px;height:150px;border-radius:50%;background:url(/engine/templates/thapa-haldi-wedding-001/assets/motif.svg) center 46%/74% no-repeat,radial-gradient(circle,#FFFBEF 0 64%,var(--ochre) 65% 67%,#FFFBEF 68%);box-shadow:inset 0 0 0 6px rgba(255,240,200,.35),0 16px 26px -14px rgba(60,30,8,.6)}
-[data-theme="thapa-haldi-wedding-001"] .rsvp-seal span{font-family:var(--display);font-weight:400;font-size:.95rem;color:var(--oxide-d);background:rgba(255,248,242,.85);padding:4px 10px;border-radius:999px}
-[data-theme="thapa-haldi-wedding-001"] .rsvp-hint{font-family:var(--ui-font);font-weight:600;color:var(--ink-soft)}
-[data-theme="thapa-haldi-wedding-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FFFDF6;border-radius:8px;box-shadow:0 0 0 1px rgba(180,50,30,.15),0 18px 30px -20px rgba(80,40,10,.45)}
-[data-theme="thapa-haldi-wedding-001"] .rsvp-form :is(label,legend){color:var(--ink)}
-[data-theme="thapa-haldi-wedding-001"] .field :is(input:not([type=radio]),textarea,select){background:#fff;color:var(--ink);border:1px solid rgba(42,33,28,.25)}
-[data-theme="thapa-haldi-wedding-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--oxide);outline-offset:1px}
-[data-theme="thapa-haldi-wedding-001"] .opt{background:#fff;box-shadow:inset 0 0 0 1px rgba(42,33,28,.18);color:var(--ink)}
-[data-theme="thapa-haldi-wedding-001"] .opt input{accent-color:var(--oxide)}
-[data-theme="thapa-haldi-wedding-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-weight:400;font-size:1.9rem;color:var(--oxide)}
-[data-theme="thapa-haldi-wedding-001"] .btn-text{color:var(--oxide)}
-
-/* ── the last part: the finished mehndi ── */
-[data-theme="thapa-haldi-wedding-001"] .closing-title::before{content:"";display:block;width:min(40vw,160px);aspect-ratio:160/150;margin:0 auto 18px;background:url(/engine/templates/thapa-haldi-wedding-001/assets/motif.svg) center/contain no-repeat}
-[data-theme="thapa-haldi-wedding-001"] .closing-title{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,9.6vw,3rem);line-height:1.12;color:var(--oxide);text-wrap:balance}
-[data-theme="thapa-haldi-wedding-001"] .closing-msg{color:var(--ink-soft);max-width:32ch}
-[data-theme="thapa-haldi-wedding-001"] .closing-sig{font-family:var(--display);font-size:1.5rem;color:var(--ink)}
-[data-theme="thapa-haldi-wedding-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--oxide);box-shadow:inset 0 0 0 2px var(--oxide)}
-[data-theme="thapa-haldi-wedding-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
-
-body[data-theme="thapa-haldi-wedding-001"] .music-ctl{background:var(--oxide-d);color:var(--milk);box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
-body[data-theme="thapa-haldi-wedding-001"] .music-btn{color:var(--milk)}
-body[data-theme="thapa-haldi-wedding-001"] .music-eq i{background:var(--ochre)}
-
-/* ── wedding parts: the names joined by "&", the couple, the monogram ── */
-[data-theme="thapa-haldi-wedding-001"] :is(.cover-names,.invite-names) .amp{font-family:var(--display);font-style:italic;color:var(--leaf);font-size:.5em;margin:0 .2em}
-[data-theme="thapa-haldi-wedding-001"] .cover-family{color:var(--ink-soft)}
-[data-theme="thapa-haldi-wedding-001"] .cp-portrait{background:#FFFBEF;box-shadow:0 0 0 4px #FFFBEF,0 0 0 5px var(--brass),0 16px 28px -20px rgba(90,40,20,.5)}
-[data-theme="thapa-haldi-wedding-001"] .cp-initial{font-family:var(--script);color:var(--oxide);font-size:3.2rem}
-[data-theme="thapa-haldi-wedding-001"] .cp-person figcaption b{font-family:var(--script);font-weight:400;font-size:2.2rem;color:var(--oxide)}
-[data-theme="thapa-haldi-wedding-001"] .cp-person figcaption{color:var(--ink-soft)}
-[data-theme="thapa-haldi-wedding-001"] .closing-mono{font-family:var(--script);font-size:2.6rem;color:var(--leaf)}
+@import url(/engine/kit.css);
+/* Thapa (thapa-haldi-wedding-001): turmeric morning. Lime-washed yellow, a brass urli of haldi, kumkum hand prints and banana-leaf green.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="thapa-haldi-wedding-001"]{--bg:#FFF4D2;--card:#FFFDF3;--ink:#3A2008;--soft:#6E4A1C;--main:#A8301A;--main-d:#7E2210;--accent:#F2A20E;--title:#A8301A;--on:#FFF7DE;--r:18px;--name-size:clamp(3.1rem,15vw,5rem);--art-h:50svh;--art-pos:50% 70%;--dw:230px;--dh:34px;--note:#FFE08A;
+  --display:"Yeseva One","Tiro Devanagari Hindi",serif;--body:"Work Sans","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/thapa-haldi-wedding-001/assets/band.svg)}
+[data-theme="thapa-haldi-wedding-001"]{--script:"Kaushan Script",var(--display);--hand:var(--script)}
+[data-theme="thapa-haldi-wedding-001"] :is(.cover-names,.invite-names){font-family:var(--script);line-height:1.08}[data-theme="thapa-haldi-wedding-001"] :is(.cover-names,.invite-names) .amp{color:#4E7F2E}
+[data-theme="thapa-haldi-wedding-001"] .sec-title{color:var(--on)}
+[data-theme="thapa-haldi-wedding-001"] .inv{background:radial-gradient(circle at 12% 18%,rgba(242,162,14,.16) 0 90px,transparent 92px) 0 0/420px 520px,radial-gradient(circle at 88% 70%,rgba(242,162,14,.13) 0 70px,transparent 72px) 0 0/420px 520px,var(--bg)}
+/* the invitation carries a banana-leaf edge */
+[data-theme="thapa-haldi-wedding-001"] .invite-card{border-top:14px solid #4E9A3E;border-image:repeating-linear-gradient(100deg,#4E9A3E 0 9px,#2F7A34 9px 12px,#7DBB58 12px 20px) 14;border-radius:0}
+[data-theme="thapa-haldi-wedding-001"] .sec-countdown{max-width:none;background:linear-gradient(transparent,#FFD766 18% 82%,transparent)}
+[data-theme="thapa-haldi-wedding-001"] .evs-dress{background:#FFE9A8}
+[data-theme="thapa-haldi-wedding-001"] .rsvp-seal{background:radial-gradient(circle at 38% 32%,#FFD65A,#F2A20E 62%,#C97A06);color:#5A1A08;box-shadow:0 0 0 5px #FFF4D2,0 0 0 9px #B98A3E,0 0 0 13px #FFF4D2}
+[data-theme="thapa-haldi-wedding-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}

@@ -480,6 +480,7 @@ def main():
     for id, (pal, sig) in DESIGNS.items():
         S = f'[data-theme="{id}"]'
         css = base(id, pal) + sig.replace('S ', S + ' ').replace('S{', S + '{')
+        if (ROOT / id / 'theme.css').exists() and 'upgrade_batch' in (ROOT / id / 'theme.css').read_text(): print('kept (upgraded by hand)', id); continue
         (ROOT / id / 'theme.css').write_text(css)
         print(id, len(css))
 

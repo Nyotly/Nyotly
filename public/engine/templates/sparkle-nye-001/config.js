@@ -25,6 +25,8 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap'
   },
 
+  look: { cover: 'full', cards: 'ticket', count: 'big', info: 'list' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/sparkle-nye-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/sparkle-nye-001/assets/wide.svg' }] },
   opening: {"type": "festive", "mode": "fireworks", "art": "/engine/templates/sparkle-nye-001/assets/skyline.svg", "kicker": "31 · 12", "kickerSub": "Midnight is coming", "prompt": "Tap the sky", "label": "Invitation: fireworks over the city"},
   music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
 
@@ -34,7 +36,7 @@ export const config = {
 
   schema: celebrationSchema({
     cover: { nameLabel: "Party title (e.g. Into the New Year)", subtitleLabel: "Line below (e.g. a rooftop party with Aryan & Zoya)", dateLabel: 'Date', timeLabel: 'Start time' },
-    defaults: {"cover.heading": "New Year’s Eve", "countdown.title": "Until the year turns", "events.title": "The night", "events.layout": "timeline", "events.timer": "none", "venue.title": "Skyline Rooftop", "info.title": "Good to know", "rsvp.title": "Are you in?", "closing.title": "Happy New Year!", "invite.blessing": ""} }),
+    defaults: {"cover.heading": "New Year’s Eve", "countdown.title": "Until the year turns", "events.title": "The night", "events.layout": "spotlight", "events.timer": "none", "venue.title": "Skyline Rooftop", "info.title": "Good to know", "rsvp.title": "Are you in?", "closing.title": "Happy New Year!", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
@@ -63,7 +65,7 @@ export const config = {
   "events": {
     "show": true,
     "title": "The night",
-    "layout": "timeline",
+    "layout": "spotlight",
     "timer": "none",
     "items": [
       {

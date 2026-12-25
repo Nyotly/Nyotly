@@ -32,6 +32,8 @@ export const config = {
     palette: { ivory: '#FFF8EC', crimson: '#8E1530', marigold: '#F29A1D', gold: '#E9C46A', night: '#1B1F4A', ink: '#2A1A14' }
   },
 
+  look: { cover: 'full', cards: 'panel', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/mandap-wedding-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/mandap-wedding-001/assets/wide.svg' }] },
   opening: {
     type: 'mandap',
     scene: A + 'scene.svg', glow: A + 'glow.svg', strings: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => A + `string${n}.svg`),

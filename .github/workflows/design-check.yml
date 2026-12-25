@@ -5,12 +5,16 @@ on:
   push:
     branches: [design-check]
 concurrency:
-  group: design-check
+  group: design-check-batch
   cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   shots:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -25,10 +29,10 @@ jobs:
       - name: Photograph and check
         run: |
           (PORT=8790 node scripts/art/serve.cjs &) ; sleep 1
-          NODE_PATH=/tmp/tools/node_modules node scripts/art/shots.cjs $(cat .github/design-check.txt)
+          SHARD=${{ matrix.shard }}/5 NODE_PATH=/tmp/tools/node_modules node scripts/art/shots.cjs $(cat .github/design-check.txt)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shots
+          name: shots-${{ matrix.shard }}
           path: /tmp/shots
           retention-days: 14

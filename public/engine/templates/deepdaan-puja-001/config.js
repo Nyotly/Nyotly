@@ -33,6 +33,8 @@ export const config = {
     palette: { river: '#13244A', deep: '#0C1834', lamp: '#F2B544', saffron: '#E2643A', lime: '#F4E8D2' }
   },
 
+  look: { cover: 'full', cards: 'plain', count: 'line', info: 'grid' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/deepdaan-puja-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/deepdaan-puja-001/assets/wide.svg' }] },
   opening: {
     type: 'deepdaan',
     scene: A + 'scene.svg', bank: A + 'bank.svg', steps: A + 'steps.svg', boat: A + 'boat.svg', flame: A + 'flame.svg',

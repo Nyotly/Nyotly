@@ -33,6 +33,8 @@ export const config = {
     palette: { cream: '#FFF8F1', peach: '#FFD9C7', coral: '#FF6F59', mint: '#7ED6C1', butter: '#FFD36E', lilac: '#B9A6F2', ink: '#2B2B3A' }
   },
 
+  look: { cover: 'poster', cards: 'plain', count: 'strip', info: 'notes' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/tasveer-birthday-001/assets/cover.svg' }] },
   opening: {
     type: 'tasveer',
     scene: A + 'scene.svg', body: A + 'body.svg', flash: A + 'flash.svg', photo: A + 'photo.svg',

@@ -1,12 +1,13 @@
 // Photographs designs in a real browser at phone, tablet and laptop sizes and checks each page (used by .github/workflows/design-check.yml).
 //   node scripts/art/shots.cjs <id …|all>   BASE=http://localhost:8790  OUT=/tmp/shots  J=4
 // Writes <id>-a.jpg (opening before and after, first screens at 360, 390, 430), <id>-b.jpg (the whole phone page in columns),
-// <id>-c.jpg (tablet and laptop) and report.json. Checks: opens by touch, sideways scroll at five widths, page errors, missing files,
+// <id>-c.jpg (tablet and laptop) and report-<shard>.json. Checks: opens by touch, sideways scroll at five widths, page errors, missing files,
 // broken pictures, contrast (axe), text over the edge, the reply form, and reduced motion.
 const { chromium } = require('playwright-core'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const BASE = process.env.BASE || 'http://localhost:8790', OUT = process.env.OUT || '/tmp/shots', J = +(process.env.J || 4); fs.mkdirSync(OUT, { recursive: true });
 const TPL = path.join(__dirname, '../../public/engine/templates'), wait = ms => new Promise(r => setTimeout(r, ms)), AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 let ids = process.argv.slice(2); if (ids[0] === 'all') ids = fs.readdirSync(TPL).filter(d => fs.existsSync(`${TPL}/${d}/config.js`));
+const [K, N] = (process.env.SHARD || '0/1').split('/').map(Number); ids = ids.filter((_, i) => i % N === K); // SHARD=0/5: this machine's share
 (async () => {
   const b = await chromium.launch({ channel: 'chrome' }), report = {};
   const one = async id => {
@@ -45,8 +46,8 @@ def cols(n,w,ch,k,out):
 cols(6,300,1000,8,'b'); cols(9,560,1000,4,'d'); row((7,8),700,'c')
 for n in range(1,10):
   if os.path.exists(f'{o}{n}.png'): os.remove(f'{o}{n}.png')`]); } catch (e) { E.push('sheet failed: ' + e.message.slice(0, 200)); }
-    report[id] = [...new Set(E)]; console.log(`${report[id].length ? 'FIX ' : 'PASS'} ${id}${report[id].map(x => '\n     · ' + x.slice(0, 400)).join('')}`);
+    report[id] = [...new Set(E)]; fs.writeFileSync(`${OUT}/report-${K}.json`, JSON.stringify(report, null, 1)); console.log(`${report[id].length ? 'FIX ' : 'PASS'} ${id}${report[id].map(x => '\n     · ' + x.slice(0, 400)).join('')}`);
   };
   let i = 0; await Promise.all(Array.from({ length: Math.min(J, ids.length) }, async () => { while (i < ids.length) await one(ids[i++]); })); await b.close();
-  fs.writeFileSync(`${OUT}/report.json`, JSON.stringify(report, null, 1)); console.log(`${ids.length} designs, ${Object.values(report).filter(r => r.length).length} with notes`);
+  console.log(`${ids.length} designs, ${Object.values(report).filter(r => r.length).length} with notes`);
 })();
