@@ -1,0 +1,57 @@
+// Diya Aarti — the temple is dark until the guest brings the lamp. The opening is the aarti itself: circle the thali with a finger, three
+// rounds, and light spreads with every round. Inside, one tall lamp pillar (deepstambh) runs down the page; each part is a stone slab that
+// stays in shadow until its lamp catches, and the light opens across it. The count is a mala of sixty beads.
+import { h } from '../../render.js';
+import { ownOpening, svg, loop, onScroll } from '../../openings/shell.js';
+
+const FL = '<svg viewBox="-12 -40 24 42" aria-hidden="true"><path d="M0 0C-12-3-10-17-1-38 9-22 13-4 0 0Z" fill="#FF9A2E"/><path d="M0-1C-7-3-6-13 0-24 7-13 7-3 0-1Z" fill="#FFF3C4"/></svg>';
+const flame = () => { const f = h('i', { class: 'ar-fl', 'aria-hidden': 'true' }); f.append(svg(FL)); return f; };
+const PETAL = (x, y, r, a, c) => `<path transform="translate(${x} ${y}) rotate(${a}) scale(${r})" fill="${c}" d="M0 0C-7-3-7-13 0-16 7-13 7-3 0 0Z"/>`;
+const flower = (x, y, r, c, d) => Array.from({ length: 9 }, (_, i) => PETAL(x, y, r, i * 40, i % 2 ? c : d)).join('') + `<circle cx="${x}" cy="${y}" r="${4 * r}" fill="#7A2A0A"/>`;
+const THALI = `<svg viewBox="0 0 240 150" aria-hidden="true"><defs><linearGradient id="arB" x1="0" x2="1"><stop offset="0" stop-color="#8A5512"/><stop offset=".3" stop-color="#FFE9A6"/><stop offset=".55" stop-color="#D79A34"/><stop offset="1" stop-color="#7A470C"/></linearGradient><radialGradient id="arC" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#FFE3A0"/><stop offset="1" stop-color="#A8691C"/></radialGradient></defs>
+<ellipse cx="120" cy="100" rx="116" ry="42" fill="url(#arB)"/><ellipse cx="120" cy="95" rx="104" ry="34" fill="#6A3A0C"/><ellipse cx="120" cy="97" rx="102" ry="32" fill="url(#arC)"/><ellipse cx="120" cy="98" rx="78" ry="23" fill="none" stroke="#9A5F18" stroke-width="1.6" stroke-dasharray="3 5"/>
+${flower(46, 96, 1.05, '#F59E0B', '#FFC23A')}${flower(68, 112, .85, '#E8551A', '#FF7A2E')}${flower(196, 98, 1.05, '#D8335A', '#F0637F')}<ellipse cx="166" cy="116" rx="15" ry="6" fill="#7A470C"/><ellipse cx="166" cy="114" rx="13" ry="4.6" fill="#C41E1E"/><g fill="#FFFBEF"><ellipse cx="96" cy="120" rx="5" ry="1.7"/><ellipse cx="106" cy="123" rx="5" ry="1.7"/><ellipse cx="101" cy="117" rx="5" ry="1.7"/><ellipse cx="112" cy="118" rx="5" ry="1.7"/></g>
+<path d="M92 76h56c0 17-12 26-28 26s-28-9-28-26z" fill="url(#arB)"/><ellipse cx="120" cy="76" rx="28" ry="7.5" fill="#5A300A"/><ellipse cx="120" cy="77" rx="22" ry="5" fill="#C98B22"/><path d="M120 77v-9" stroke="#FFF3D6" stroke-width="3.4" stroke-linecap="round"/></svg>`;
+const BELL = '<svg viewBox="0 0 40 74" aria-hidden="true"><path d="M20 0v26" stroke="#E9C06A" stroke-width="1.6"/><path d="M20 24c9 0 12 9 12 20 0 7 4 9 4 12H4c0-3 4-5 4-12 0-11 3-20 12-20z" fill="#D79A34"/><path d="M14 30c-3 5-3 14-4 22" stroke="#FFF0BE" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="60" r="4.6" fill="#9A5F18"/></svg>';
+const petals = (box, n, at) => { for (let i = 0; i < n; i++) { const p = h('i', { class: 'ar-petal', style: `left:${at ? at[0] : Math.random() * 100}%;top:${at ? at[1] : -6}%;background:${['#F59E0B', '#FFC23A', '#E8551A', '#D8335A'][i % 4]}` }); box.append(p); const dx = (Math.random() - .5) * (at ? 320 : 120), H = box.clientHeight; p.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, ...(at ? [{ transform: `translate(${dx * .6}px,${-60 - Math.random() * 110}px) rotate(200deg)`, opacity: 1, offset: .3, easing: 'ease-in' }] : []), { transform: `translate(${dx}px,${H * (at ? .5 : 1.1)}px) rotate(${400 + Math.random() * 500}deg)`, opacity: at ? 0 : 1 }], { duration: 2200 + Math.random() * 2400, delay: at ? 0 : Math.random() * 1500, easing: 'linear', fill: 'backwards' }).onfinish = () => p.remove(); } };
+
+export const opening = args => ownOpening(args, 'ar', s => {
+  const room = h('img', { class: 'ar-room', src: '/engine/templates/diya-aarti-puja-001/assets/scene.svg', alt: '' }), dark = h('div', { class: 'ar-dark' }), cv = h('canvas', { class: 'ar-cv' }), thali = h('div', { class: 'ar-thali' }), halo = h('i', { class: 'ar-halo' });
+  thali.append(halo, svg(THALI)); const f0 = flame(); thali.append(f0); const bells = [0, 1, 2].map(i => { const b = h('i', { class: 'ar-bell', style: `--i:${i}` }); b.append(svg(BELL)); return b; });
+  const name = h('b', { class: 'ar-name' }), line = h('span', { class: 'ar-line' }), hi = h('p', { class: 'ar-kick', lang: 'hi', text: args.config.opening.kickerHi || '' }), say = h('p', { class: 'ar-say', 'aria-hidden': 'true' }, h('span', { text: args.config.opening.sayKick || '' }), name, line);
+  s.stage.append(room, dark, h('div', { class: 'ar-bells' }, bells), hi, say, cv, thali);
+  const words = () => { name.textContent = s.names.join(' & '); line.textContent = s.line; name.style.setProperty('--n', String(Math.max(7, ...name.textContent.split(/\s+/).map(w => [...w].length)))); };
+  if (s.still) return { auto: () => { s.begin(); words(); s.set('is-open'); s.set('is-lit'); s.after(2400, () => s.finish()); } };
+  let W, H, cx, cy, R; const c = cv.getContext('2d'), size = () => { W = s.stage.clientWidth; H = s.stage.clientHeight; const d = Math.min(1.5, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); cx = W / 2; cy = H * .56; R = Math.min(W * .3, 150); }; size(); addEventListener('resize', size); s.onEnd(() => removeEventListener('resize', size));
+  let x = cx, y = cy + R, tx = x, ty = y, turn = 0, rounds = 0, held = false, done = false, auto = 0, idle = 0, light = 1, trail = [];
+  const add = (nx, ny) => { const a = Math.atan2(ty - cy, tx - cx), b = Math.atan2(ny - cy, nx - cx); let d = b - a; if (d > Math.PI) d -= 6.2832; if (d < -Math.PI) d += 6.2832; if (Math.hypot(nx - cx, ny - cy) > 26) turn += Math.abs(d); tx = nx; ty = ny; const r = Math.min(3, Math.floor(turn / 6.2832 + .04)); if (r > rounds) { rounds = r; bells[r - 1].classList.add('is-rung'); s.prompt(r === 1 ? 'Two more rounds' : r === 2 ? 'One more round' : ''); navigator.vibrate?.(12); if (r === 3) lit(); } };
+  const lit = () => { if (done) return; done = true; held = false; s.set('is-open'); s.after(150, () => { s.set('is-lit'); petals(s.stage, 30); }); s.after(900, () => { words(); s.set('is-name'); }); s.after(5200, () => s.leave(1250)); };
+  loop(s, (dt, t) => {
+    if (auto && !done) { auto += dt; const a = Math.PI / 2 + auto / 1000 * 6.2832 / .95; add(cx + Math.cos(a) * R, cy + Math.sin(a) * R); }
+    else if (!held && !done && !turn) { idle += dt; const k = Math.max(0, Math.sin(idle / 1000 * 1.15)); const a = Math.PI / 2 + k * 1.5; tx = cx + Math.cos(a) * R; ty = cy + Math.sin(a) * R; }
+    else if (done) { tx = cx; ty = H * .9; }
+    x += (tx - x) * Math.min(1, dt / (done ? 260 : 70)); y += (ty - y) * Math.min(1, dt / (done ? 260 : 70)); thali.style.transform = `translate(${x}px,${y}px) rotate(${((tx - x) * .06).toFixed(2)}deg)`;
+    const want = done ? 9 : 1 + Math.min(3, turn / 6.2832) * .72 + (held ? .12 : 0) + Math.sin(t / 210) * .025; light += (want - light) * Math.min(1, dt / (done ? 620 : 260)); dark.style.transform = `translate(${x}px,${y - 62}px) scale(${light.toFixed(3)})`;
+    trail.push([x, y - 74, t]); trail = trail.filter(p => t - p[2] < 720); c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+    for (let i = 1; i < trail.length; i++) { const p = trail[i - 1], q = trail[i], a = 1 - (t - q[2]) / 720; if (Math.hypot(q[0] - p[0], q[1] - p[1]) < .6) continue; c.strokeStyle = `rgba(255,${150 + a * 80 | 0},${60 + a * 80 | 0},${(a * .5).toFixed(3)})`; c.lineWidth = 2 + a * 15; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); } });
+  let moved = 0, off = [0, 0]; const pos = e => { const r = s.stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  s.stage.addEventListener('pointerdown', e => { if (done || auto) return; s.begin(); held = true; moved = 0; s.stage.setPointerCapture?.(e.pointerId); const p = pos(e); off = [0, 0]; tx = p[0]; ty = p[1]; });
+  s.stage.addEventListener('pointermove', e => { if (!held || done) return; const p = pos(e); moved += Math.hypot(p[0] - tx, p[1] - ty); add(p[0] + off[0], p[1] + off[1]); });
+  const run = () => { if (done || auto) return; s.begin(); auto = 1; tx = cx; ty = cy + R; }, up = () => { if (!held) return; held = false; if (moved < 14 || turn > 4) run(); else s.prompt('Circle the lamp, all the way round'); };
+  s.stage.addEventListener('pointerup', up); s.stage.addEventListener('pointercancel', up); s.after(0, () => { idle = 0; });
+  return { auto: run };
+});
+
+const LAMP = '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 8h30c4 0 8 3 12 3h16" stroke="#C98B22" stroke-width="4" fill="none"/><path d="M26 14h34c0 11-7 17-17 17s-17-6-17-17z" fill="#D79A34"/><path d="M26 14h34" stroke="#FFE9A6" stroke-width="3"/><path d="M36 31h14l3 6H33z" fill="#A8691C"/></svg>';
+export function page(root, { still, cleanups }) {
+  root.classList.add('ar-on'); const lamps = [], lamp = (host, top) => { const l = h('i', { class: 'ar-lamp', style: top ? `top:${top}` : null, 'aria-hidden': 'true' }); l.append(svg(LAMP), flame()); host.append(l); lamps.push([l, host]); };
+  const first = root.querySelector('.sec:not(.sec-cover)'), hall = h('div', { class: 'ar-hall' }); if (!first) return; first.before(hall); hall.append(h('div', { class: 'ar-pillar', 'aria-hidden': 'true' }), ...[...root.children].filter(e => e !== hall && !e.matches('.sec-cover,.demo-badge')));
+  hall.querySelectorAll('.sec').forEach(sec => { sec.append(h('div', { class: 'ar-slab' }, [...sec.children])); lamp(sec); });
+  hall.querySelectorAll('.evs').forEach((e, i) => { if (i) lamp(e); });
+  const cd = hall.querySelector('.cd-classic'); if (cd) { const mala = svg(`<svg viewBox="-110 -110 220 220" aria-hidden="true">${Array.from({ length: 60 }, (_, i) => { const a = i / 60 * 6.2832 - 1.5708; return `<circle cx="${(Math.cos(a) * 98).toFixed(1)}" cy="${(Math.sin(a) * 98).toFixed(1)}" r="4.3"/>`; }).join('')}<circle class="ar-meru" cx="0" cy="-98" r="8"/><path d="M0-90l-7 22M0-90l7 22M0-90v24" stroke="#C41E1E" stroke-width="3" fill="none"/></svg>`, 'ar-mala'), beads = [...mala.querySelectorAll('circle:not(.ar-meru)')]; cd.querySelector('.cd-cell').append(mala);
+    const sec = cd.querySelectorAll('.cd-cell b')[3], show = () => { const n = 60 - (parseInt(sec?.textContent, 10) || 0); beads.forEach((b, i) => b.classList.toggle('is-on', i < n)); }; show(); if (!still) { const id = setInterval(show, 1000); cleanups?.push(() => clearInterval(id)); } }
+  const cl = hall.querySelector('.sec-closing .ar-slab'); if (cl) { const b = h('button', { type: 'button', class: 'ar-offer', 'aria-label': 'Offer flowers', onclick: () => { if (!still) petals(b, 16, [50, 45]); } }); b.append(svg(THALI), flame()); cl.prepend(b, h('p', { class: 'ar-tip', text: 'Touch the thali to offer flowers' })); }
+  if (still) { lamps.forEach(([, x]) => x.classList.add('is-lit')); return; }
+  onScroll(root, w => { const y = w.innerHeight * .74; for (const [l, x] of lamps) if (!x.classList.contains('is-lit') && l.getBoundingClientRect().top < y) x.classList.add('is-lit'); }, cleanups);
+  root.ownerDocument.addEventListener('nyotly:replied', e => { if (e.detail === 'yes' && root.isConnected) { const r = h('div', { class: 'ar-rain', 'aria-hidden': 'true' }); root.append(r); petals(r, 46); setTimeout(() => r.remove(), 7000); } });
+}
