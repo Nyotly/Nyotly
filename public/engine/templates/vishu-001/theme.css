@@ -42,3 +42,6 @@ body[data-theme="vishu-001"] .sc-say{left:15%;right:15%}
 [data-theme="vishu-001"] .inv{--foot:url(/engine/templates/vishu-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/vishu-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="vishu-001"] .inv{--sky:.35}
 @media (max-width:899px){body[data-theme="vishu-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="vishu-001"] .inv{--sky:.38}@media (max-width:899px){body[data-theme="vishu-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

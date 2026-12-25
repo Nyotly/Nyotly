@@ -10,6 +10,7 @@ export const config = design({
   fonts: ['Unbounded:wght@600;700;800', 'Albert Sans:wght@400;500;600;700'],
   palette: { midnight: '#12143F', indigo: '#2C318F', violet: '#5F4CB4', amber: '#FFC25C', tangerine: '#FF8A3D' },
   look: { foot: 'wide', cover: 'full', cards: 'ticket', count: 'strip', info: 'grid', head: 'left' }, coverWide: 'wide.svg',
+  live: true, acts: { leave: [200, 320, 2.2], rsvp: { cam: [200, 500, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'The terrace is open', sayKick: 'Come upstairs for', prompt: 'Light all five bulbs', label: 'Invitation: a rooftop party',
     steps: [[50, 'door'], [350, 'lit']], nameAt: 1000, leaveAt: 4400 },
   music: { mood: 'cheerful' },

@@ -39,3 +39,6 @@ body[data-theme="private-party-001"] .env.sc>.sc-plaque{padding:9px 20px 8px;bor
 [data-theme="private-party-001"] .inv{--foot:url(/engine/templates/private-party-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/private-party-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="private-party-001"] .inv{--sky:.44}
 @media (max-width:899px){body[data-theme="private-party-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="private-party-001"] .inv{--sky:.4}@media (max-width:899px){body[data-theme="private-party-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

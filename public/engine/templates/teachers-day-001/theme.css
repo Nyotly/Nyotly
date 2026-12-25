@@ -36,3 +36,6 @@ body[data-theme="teachers-day-001"] .env.sc{--sc-bg:#C7E3D3;--sc-ink:#F7F5EC;--s
 .sc.s-go .cdust i{animation:tdDust 1.5s calc(.3s + var(--r)*.7s) ease-in both}@keyframes tdDust{0%{opacity:0;transform:none}20%{opacity:.8}100%{opacity:0;transform:translateY(26cqh)}}
 [data-theme="teachers-day-001"] .inv{--foot:url(/engine/templates/teachers-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/teachers-day-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="teachers-day-001"] .inv{--rim-t:.14;--rim-b:.23}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="teachers-day-001"] .inv{--rim-t:.15;--rim-b:.4}
+/* end round 2 */

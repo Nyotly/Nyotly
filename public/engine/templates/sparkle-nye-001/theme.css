@@ -25,3 +25,6 @@ body[data-theme="sparkle-nye-001"] .env.sc>.sc-plaque{flex-direction:column-reve
 .sc .bst{opacity:0;transform:scale(.05)}.sc.s-go .bst{opacity:1;transform:none;transition:transform 0.9s calc(0s + var(--n,0)*300ms) cubic-bezier(.1,.8,.3,1),opacity .35s calc(0s + var(--n,0)*300ms)}
 /* end opening */
 [data-theme="sparkle-nye-001"] .inv{--foot:url(/engine/templates/sparkle-nye-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/sparkle-nye-001/assets/wide.svg);--foot-wr:0.625}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="sparkle-nye-001"] .inv{--sky:.47}@media (max-width:899px){body[data-theme="sparkle-nye-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

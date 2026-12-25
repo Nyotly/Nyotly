@@ -38,3 +38,6 @@ body[data-theme="mahashivratri-001"] .env.sc{--sc-bg:#04141B;--sc-accent:#F2B285
 [data-theme="mahashivratri-001"] .inv{--foot:url(/engine/templates/mahashivratri-001/assets/cover.svg);--foot-r:2.05}
 [data-theme="mahashivratri-001"] .inv{--sky:.37}
 @media (max-width:899px){body[data-theme="mahashivratri-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="mahashivratri-001"] .inv{--sky:.46}@media (max-width:899px){body[data-theme="mahashivratri-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

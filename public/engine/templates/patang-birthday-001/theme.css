@@ -22,3 +22,6 @@ body[data-theme="patang-birthday-001"] .sc-hi{font-family:var(--display);font-si
 .sc .sk{opacity:0;transform:translateY(90px) scale(.3)}.sc.s-go .sk{opacity:1;transform:none;transition:transform 0.9s calc(0.7s + var(--n,0)*140ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0.7s + var(--n,0)*140ms)}
 /* end opening */
 [data-theme="patang-birthday-001"] .inv{--foot:url(/engine/templates/patang-birthday-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/patang-birthday-001/assets/wide.svg);--foot-wr:0.625}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="patang-birthday-001"] .inv{--sky:.47}@media (max-width:899px){body[data-theme="patang-birthday-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

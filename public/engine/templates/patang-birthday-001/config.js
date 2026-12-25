@@ -35,6 +35,7 @@ export const config = {
 
   look: { foot: 'wide', cover: 'full', cards: 'tag', count: 'line', info: 'notes' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/patang-birthday-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/patang-birthday-001/assets/wide.svg' }] },
+  live: true, acts: { leave: [220, 560, 2.4], rsvp: { cam: [210, 640, 400], ar: 1 } },
   opening: {
     type: 'scene', act: 'tap', scene: '/engine/templates/patang-birthday-001/assets/scene.svg',
     kicker: 'A birthday in the sky', kickerHi: 'जन्मदिन मुबारक', sayKick: 'Come and fly with',

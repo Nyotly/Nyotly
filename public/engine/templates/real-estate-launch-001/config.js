@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Marcellus', 'Mulish:wght@400;500;600;700'],
   palette: { night: '#041A15', forest: '#0B3A2D', gold: '#E3BE6E', lamp: '#FFD98A', water: '#1C6673' },
   look: { foot: 'wide', cover: 'full', cards: 'panel', count: 'round', info: 'list' }, coverWide: 'wide.svg',
+  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
   opening: { act: 'each', kicker: 'A new address, by night', sayKick: 'You are invited to see', prompt: 'Light the four parts', label: 'Invitation: a real estate project launch',
     steps: [[150, 'roads']], nameAt: 1100, leaveAt: 4500, eachWait: 700 },
   music: { mood: 'elegant' },
