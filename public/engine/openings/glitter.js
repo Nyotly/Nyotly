@@ -168,7 +168,7 @@ export function mountGlitter(opts) {
     };
     overlay.addEventListener('pointerup', up); overlay.addEventListener('pointercancel', () => { wiping = false; last = null; });
     reveal.addEventListener('click', e => { if (e.detail === 0) play(); });   // keyboard (Enter/Space) on the focused button
-    skip.addEventListener('click', e => { e.stopPropagation(); if (!started) music?.start(); started = true; finish(true); });
+    skip.addEventListener('click', e => { e.stopPropagation(); started = true; finish(true); });
     overlay.addEventListener('keydown', e => {
       if (e.key === 'Escape') { started = true; finish(true); }
       else if ((e.key === 'Enter' || e.key === ' ') && e.target === overlay) { e.preventDefault(); play(); }

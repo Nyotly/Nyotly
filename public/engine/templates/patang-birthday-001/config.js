@@ -33,15 +33,13 @@ export const config = {
     palette: { cream: '#FFFBF3', sky: '#3E8FD8', pink: '#E8457A', marigold: '#F2B705', leaf: '#5BB36A', ink: '#24324A' }
   },
 
-  look: { cover: 'full', cards: 'tag', count: 'line', info: 'notes' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'wide', cover: 'full', cards: 'tag', count: 'line', info: 'notes' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/patang-birthday-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/patang-birthday-001/assets/wide.svg' }] },
   opening: {
-    type: 'patang',
-    kite: A + 'kite.svg', kiteB: A + 'kite-green.svg', kiteC: A + 'kite-blue.svg', charkhi: A + 'charkhi.svg',
-    skyline: A + 'skyline.svg', parapet: A + 'parapet.svg', cloud: A + 'cloud.svg',
-    kicker: 'A birthday in the sky', kickerHi: 'जन्मदिन मुबारक', fallback: 'Happy Birthday',
-    prompt: 'Tap to fly the kite',
-    label: 'Invitation: a kite to fly'
+    type: 'scene', act: 'tap', scene: '/engine/templates/patang-birthday-001/assets/scene.svg',
+    kicker: 'A birthday in the sky', kickerHi: 'जन्मदिन मुबारक', sayKick: 'Come and fly with',
+    prompt: 'Tap to fly the kite', label: 'Invitation: a kite to fly',
+    steps: [[1750, 'fin']], nameAt: 1900, leaveAt: 5400
   },
   music: { mood: 'cheerful', volume: .3, fadeInMs: 2000 },
 

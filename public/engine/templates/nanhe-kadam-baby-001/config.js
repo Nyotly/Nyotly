@@ -25,9 +25,14 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
-  look: { cover: 'full', cards: 'path', count: 'tiles', info: 'notes' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'wide', cover: 'full', cards: 'path', count: 'tiles', info: 'notes' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/nanhe-kadam-baby-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/nanhe-kadam-baby-001/assets/wide.svg' }] },
-  opening: {"type": "ritual", "mode": "steps", "art": "/engine/templates/nanhe-kadam-baby-001/assets/foot.svg", "kicker": "Little footsteps", "kickerSub": "are on their way to you", "prompt": "Tap to follow the footsteps", "label": "Invitation: follow the little footsteps"},
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/nanhe-kadam-baby-001/assets/scene.svg',
+    kicker: 'Little footsteps', kickerHi: 'are on their way to you', kickerLang: 'en', sayKick: 'You are invited to welcome',
+    prompt: 'Tap to follow the footsteps', label: 'Invitation: follow the little footsteps',
+    steps: [[1900, 'fin']], nameAt: 1500, leaveAt: 5400
+  },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],

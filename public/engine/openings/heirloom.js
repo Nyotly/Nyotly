@@ -240,7 +240,7 @@ export function mountHeirloom(opts) {
     seal.addEventListener('click', open);
     overlay.addEventListener('click', e => { if (!started && !e.target.closest('.hl-ctrls')) open(); });
     go.addEventListener('click', e => { e.stopPropagation(); proceed(); });
-    skip.addEventListener('click', e => { e.stopPropagation(); if (!started) music?.start(); started = true; finish(true); });
+    skip.addEventListener('click', e => { e.stopPropagation(); started = true; finish(true); });
     overlay.addEventListener('keydown', e => { if (e.key === 'Escape') { started = true; finish(true); } });
     // a swipe up or a scroll down also moves on, once the card is written
     let y0 = null;

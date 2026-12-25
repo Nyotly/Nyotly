@@ -25,9 +25,14 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap'
   },
 
-  look: { cover: 'full', cards: 'ticket', count: 'big', info: 'list' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'wide', cover: 'full', cards: 'ticket', count: 'big', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/sparkle-nye-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/sparkle-nye-001/assets/wide.svg' }] },
-  opening: {"type": "festive", "mode": "fireworks", "art": "/engine/templates/sparkle-nye-001/assets/skyline.svg", "kicker": "31 · 12", "kickerSub": "Midnight is coming", "prompt": "Tap the sky", "label": "Invitation: fireworks over the city"},
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/sparkle-nye-001/assets/scene.svg',
+    kicker: '31 · 12', kickerHi: 'Midnight is coming', kickerLang: 'en', sayKick: 'You are invited to',
+    prompt: 'Tap the sky', label: 'Invitation: fireworks over the city',
+    steps: [[1600, 'fin']], nameAt: 2000, leaveAt: 5700
+  },
   music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],

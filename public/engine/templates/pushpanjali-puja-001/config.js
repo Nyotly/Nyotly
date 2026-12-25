@@ -25,9 +25,14 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
-  look: { cover: 'poster', cards: 'path', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/pushpanjali-puja-001/assets/cover.svg' }] },
-  opening: {"type": "ritual", "mode": "petals", "art": "/engine/templates/pushpanjali-puja-001/assets/kalash.svg", "kicker": "॥ श्री गणेशाय नमः ॥", "kickerSub": "An offering of flowers", "prompt": "Tap to offer flowers", "label": "Invitation: offer flowers to the kalash"},
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/pushpanjali-puja-001/assets/scene.svg',
+    kicker: '॥ श्री गणेशाय नमः ॥', kickerHi: 'An offering of flowers', kickerLang: 'en', sayKick: 'You are invited to',
+    prompt: 'Tap to offer flowers', label: 'Invitation: offer flowers to the kalash',
+    steps: [[1700, 'fin']], nameAt: 1800, leaveAt: 5400
+  },
   music: { mood: 'devotional', volume: .32, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],

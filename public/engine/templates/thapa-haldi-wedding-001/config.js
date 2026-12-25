@@ -32,15 +32,13 @@ export const config = {
     palette: { lime: '#FFF7E3', haldi: '#E99A06', kumkum: '#B4321E', leaf: '#4E7F2E', ink: '#3A2008' }
   },
 
-  look: { cover: 'card', cards: 'tag', count: 'strip', info: 'notes', head: 'badge' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'strip', info: 'notes', head: 'badge' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/thapa-haldi-wedding-001/assets/cover.svg' }] },
   opening: {
-    type: 'thapa',
-    wall: A + 'wall.svg', toran: A + 'toran.svg', urli: A + 'urli.svg', swastik: A + 'swastik.svg',
-    hands: [A + 'hand1.svg', A + 'hand2.svg', A + 'hand3.svg', A + 'hand4.svg', A + 'hand5.svg'],
-    kicker: 'Haldi on the wall, for luck', kickerHi: 'हल्दी', line: 'Haldi & wedding',
-    prompt: 'Tap to press the haldi',
-    label: 'Invitation: haldi handprints on the wall'
+    type: 'scene', act: 'tap', scene: '/engine/templates/thapa-haldi-wedding-001/assets/scene.svg',
+    kicker: 'Haldi on the wall, for luck', kickerHi: 'हल्दी', sayKick: 'Haldi and wedding of',
+    prompt: 'Tap to press the haldi', label: 'Invitation: haldi handprints on the wall',
+    steps: [[1500, 'fin']], nameAt: 1900, leaveAt: 5400
   },
   music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
 

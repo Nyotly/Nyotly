@@ -36,15 +36,13 @@ export const config = {
     palette: { cream: '#FFF6E8', terracotta: '#C4532E', sindoor: '#D6342A', leaf: '#2F6A30', copper: '#B5652B', sunrise: '#F9C98E', ink: '#3A2418' }
   },
 
-  look: { cover: 'poster', cards: 'tag', count: 'line', info: 'list' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'line', info: 'list' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/tulsi-puja-001/assets/cover.svg' }] },
   opening: {
-    type: 'tulsi',
-    skyCool: A + 'sky-cool.svg', skyWarm: A + 'sky-warm.svg', sun: A + 'sun.svg', courtyard: A + 'courtyard.svg', plant: A + 'plant.svg', flame: A + 'flame.svg',
-    arm: A + 'arm.svg', lota: A + 'lota.svg', fingers: A + 'fingers.svg',
+    type: 'scene', act: 'tap', scene: '/engine/templates/tulsi-puja-001/assets/scene.svg',
     kicker: 'A morning puja at the tulsi', kickerHi: '॥ श्री तुलसी नमः ॥', sayKick: 'You are invited to',
-    prompt: 'Tap to offer water',
-    label: 'Invitation: a puja at the tulsi at sunrise'
+    prompt: 'Tap to offer water', label: 'Invitation: a puja at the tulsi at sunrise',
+    steps: [[1700, 'fin']], nameAt: 2100, leaveAt: 5700
   },
   music: { mood: 'devotional', volume: .35, fadeInMs: 2500 },
 

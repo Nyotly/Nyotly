@@ -16,3 +16,13 @@
 /* saved invitations that use the timeline layout */
 [data-theme="make-a-wish-birthday-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="make-a-wish-birthday-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="make-a-wish-birthday-001"] .ev-time small{color:var(--soft)}[data-theme="make-a-wish-birthday-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="make-a-wish-birthday-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="make-a-wish-birthday-001"] .ev-mark .rose{color:var(--accent)}
 [data-theme="make-a-wish-birthday-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="make-a-wish-birthday-001"] .inv{--foot:url(/engine/templates/make-a-wish-birthday-001/assets/cover.svg)}
+/* new opening */
+body[data-theme="make-a-wish-birthday-001"] .env.sc{--sc-bg:#1E0828;--sc-ink:#FFF1DC;--sc-name:#FFE08A;--sc-accent:#FFE08A;--sc-hi:#FFE08A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:13%;--sc-size:15cqw}
+body[data-theme="make-a-wish-birthday-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+body[data-theme="make-a-wish-birthday-001"] .env.sc>.sc-plaque{flex-direction:column-reverse}
+.sc:not(.s-go) .flame{animation:scFl 1.4s ease-in-out infinite;transform-origin:50% 100%}.sc.s-go .flame{opacity:0;transform:translateX(9px) scale(.5,.2);transition:opacity .35s,transform .35s}
+@keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
+.sc .smoke{opacity:0}.sc.s-go .smoke{animation:scSm 1.7s .3s ease-out both}@keyframes scSm{0%{opacity:0;transform:translateY(14px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}.sc .bal{animation:scBl 5s calc(var(--n)*-900ms) ease-in-out infinite}@keyframes scBl{50%{transform:translateY(-8px)}}
+.sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
+/* end opening */

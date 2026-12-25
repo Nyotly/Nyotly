@@ -34,14 +34,13 @@ export const config = {
     palette: { ivory: '#FFF8EE', red: '#D7263D', saffron: '#F28C1E', yellow: '#F6C21C', green: '#3E9B4F', blue: '#2F6DB5', ink: '#2E2420' }
   },
 
-  look: { cover: 'card', cards: 'ticket', count: 'tiles', info: 'chips' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'card', cards: 'ticket', count: 'tiles', info: 'chips' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/khilona-baby-001/assets/cover.svg' }] },
   opening: {
-    type: 'khilona',
-    room: A + 'room.svg', rings: [1, 2, 3, 4, 5].map(n => A + `ring${n}.svg`), ball: A + 'ball.svg', elephant: A + 'elephant.svg', hanger: A + 'hanger.svg',
-    kicker: 'A little one to welcome', kickerHi: 'स्वागत है, नन्हे मेहमान', boardKick: 'Welcome, little one',
-    prompt: 'Tap to stack the rings',
-    label: 'Invitation: wooden toys for a new baby'
+    type: 'scene', act: 'tap', scene: '/engine/templates/khilona-baby-001/assets/scene.svg',
+    kicker: 'A little one to welcome', kickerHi: 'स्वागत है, नन्हे मेहमान', sayKick: 'You are invited to meet',
+    prompt: 'Tap to stack the rings', label: 'Invitation: wooden toys for a new baby',
+    steps: [], nameAt: 1700, leaveAt: 5100
   },
   music: { mood: 'cheerful', volume: .28, fadeInMs: 2500 },
 

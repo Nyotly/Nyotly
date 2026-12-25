@@ -33,14 +33,13 @@ export const config = {
     palette: { blush: '#FBF0EC', rose: '#C2405A', marigold: '#F39A1C', leaf: '#4E8A3E', ink: '#4A2236' }
   },
 
-  look: { cover: 'card', cards: 'path', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'card', cards: 'path', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/jhoola-baby-001/assets/cover.svg' }] },
   opening: {
-    type: 'jhoola',
-    wall: A + 'wall.svg', swing: A + 'swing.svg', garland: A + 'garland.svg', swag: A + 'swag.svg',
-    kicker: 'A swing dressed in flowers', kickerHi: 'गोद भराई',
-    prompt: 'Tap to dress the swing',
-    label: 'Invitation: the flower swing for the mother-to-be'
+    type: 'scene', act: 'tap', scene: '/engine/templates/jhoola-baby-001/assets/scene.svg',
+    kicker: 'A swing dressed in flowers', kickerHi: 'गोद भराई', sayKick: 'Godh Bharai of',
+    prompt: 'Tap to dress the swing', label: 'Invitation: the flower swing for the mother-to-be',
+    steps: [[1300, 'fin']], nameAt: 1700, leaveAt: 5300
   },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2500 },
 

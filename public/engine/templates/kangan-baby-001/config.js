@@ -25,9 +25,14 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Rozha+One&family=Poppins:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
-  look: { cover: 'poster', cards: 'tag', count: 'round', info: 'chips' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'round', info: 'chips' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/kangan-baby-001/assets/cover.svg' }] },
-  opening: {"type": "ritual", "mode": "bangles", "art": "/engine/templates/kangan-baby-001/assets/bangles.svg", "kicker": "Godh Bharai", "kickerSub": "a celebration of the mother-to-be", "prompt": "Tap to stack the bangles", "label": "Invitation: stack the bangles"},
+  opening: {
+    type: 'scene', act: 'tap', scene: '/engine/templates/kangan-baby-001/assets/scene.svg',
+    kicker: 'Godh Bharai', kickerHi: 'a celebration of the mother-to-be', kickerLang: 'en', sayKick: 'You are invited to',
+    prompt: 'Tap to stack the bangles', label: 'Invitation: stack the bangles',
+    steps: [[1500, 'fin']], nameAt: 1900, leaveAt: 5400
+  },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],

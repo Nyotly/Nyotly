@@ -83,7 +83,7 @@ export function mountSaamaan(opts) {
     };
     tap.addEventListener('click', e => { e.stopPropagation(); open(); });
     overlay.addEventListener('click', e => { if (!started && !e.target.closest('.sm-ctrls')) open(); });
-    skip.addEventListener('click', e => { e.stopPropagation(); if (!started) music?.start(); started = true; finish(true); });
+    skip.addEventListener('click', e => { e.stopPropagation(); started = true; finish(true); });
     overlay.addEventListener('keydown', e => { if (e.key === 'Escape') { started = true; finish(true); } });
   }));
 }
