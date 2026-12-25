@@ -1,0 +1,32 @@
+{
+ "annaprashan-001": {
+  "art": {},
+  "speed": {
+   "open": 2845,
+   "lcp": 2048,
+   "block": 172,
+   "kb": 307,
+   "top": [
+    "atma/v19/uK_z4rqWc-Eoo7Z1GiI3P8ed.woff2 54",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "atma/v19/uK_z4rqWc-Eoo7Z1GjA3Pw.woff2 22",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ },
+ "navratri-001": {
+  "art": {},
+  "speed": {
+   "open": 3161,
+   "lcp": 2248,
+   "block": 78,
+   "kb": 475,
+   "top": [
+    "mukta/v17/iJWHBXyXfDDVXbEeiWmc8WDm7Q.woff2 100",
+    "tirodevanagarihindi/v7/55xyezN7P8T4e0_CfIJrwdodg9HoYw0i-M9vTuMPTG0.woff2 97",
+    "arima/v7/neIFzCqmt4Aup9CI_oA.woff2 30",
+    "dist/chunks/chunk-RMPF43B6.js 27"
+   ]
+  }
+ }
+}
