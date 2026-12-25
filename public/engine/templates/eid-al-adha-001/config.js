@@ -14,7 +14,7 @@ export const config = design({
   live: true, acts: { leave: [200, 440, 3], rsvp: { cam: [200, 460, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'عید الاضحیٰ مبارک', kickerLang: 'ur', kicker: 'Eid morning at our home', sayKick: 'Eid al-Adha with', prompt: 'Touch to open the screen', label: 'Invitation: Eid al-Adha at home',
     steps: [[120, 'open'], [900, 'sun']], nameAt: 1700, bits: { n: 18, cls: 'eaMotes' } },
-  decor: { cover: ['cover', 'wide'].map(n => ({ cls: `k-art ea-${n}`, src: `/engine/templates/eid-al-adha-001/assets/${n}.svg` })) },
+  decor: { cover: ['cover', 'wide'].map(n => ({ cls: `k-art ea-${n}`, src: `/engine/templates/eid-al-adha-001/assets/${n === 'cover' ? 'stage' : n}.svg` })) },
   music: { mood: 'elegant' },
   titles: { countdown: 'Until Eid morning', events: 'How the day goes', venue: 'Our courtyard', info: 'Good to know', rsvp: 'Join us for lunch' },
   demo: {

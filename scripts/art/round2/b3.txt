@@ -132,7 +132,7 @@
 27 ~sway d=8 a=1 o=30%/0
 28 ~sway d=9 a=1 o=70%/0
 29-61
-# parents-day | leave 200,450,2.2 | rsvp 200,500,400,1 | sky .3
+# parents-day | leave 200,450,2.2 | rsvp 200,500,400,1 | rim .22/.24
 @ c
 0-68
 69,71
@@ -180,7 +180,7 @@
 4 ~rock d=6 a=1.2
 5 ~rock d=7 a=1
 6 ~rock d=6.4 a=1.4
-# ram-katha | leave 200,420,2.4 | rsvp 200,430,400,1 | sky .4
+# ram-katha | leave 200,420,2.4 | rsvp 200,430,400,1 | rim .13/.4
 @ c
 0-5
 8 ~sway d=8 a=.5
@@ -301,7 +301,7 @@
 48
 49,50
 51 ~rock d=5 a=1.6
-# teachers-day | leave 200,440,2.4 | rsvp 200,420,400,1 | sky .3
+# teachers-day | leave 200,440,2.4 | rsvp 200,420,400,1 | rim .14/.3
 @ c
 0-24
 25-91
@@ -325,7 +325,7 @@
 7,12 ~sway d=4.9 a=4
 8,9,10 ~sway d=4.3 a=4
 13
-# wedding-cocktail | leave 200,360,2.4 | rsvp 200,460,400,1 | sky .3
+# wedding-cocktail | leave 200,360,2.4 | rsvp 200,460,400,1 | rim .16/.24
 @ c
 0
 1 ~glow d=5 a=.4
