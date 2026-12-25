@@ -601,5 +601,6 @@ export function renderInvitation(opts) {
     if (!built.has(sc.id)) { const w = buildScene(sc, config, idx === 0); built.set(sc.id, w); root.append(w); }
     built.get(sc.id).querySelector('.scene-content').append(el);
   });
+  if (config.live) import('./live.js').then(m => m.mountLive(root)).catch(() => {});   // the moving parts of the cover
   return { el: root, destroy: () => ctx.cleanups.forEach(f => f()) };
 }

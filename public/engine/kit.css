@@ -213,3 +213,6 @@ body[data-theme] .inv:is([data-lcover=full],[data-lcover=frame]) .scroll-cue{dis
 /* a framed cover on a phone: --rim-t and --rim-b are the shares of the screen the frame's own art fills above and below the words */
 @media (max-width:899px){body[data-theme] .inv[data-lcover=frame] .cover-inner{padding-top:calc(var(--rim-t,.15)*100svh);padding-bottom:calc(var(--rim-b,.15)*100svh)}}
 @media (max-width:480px){[data-theme] .inv[data-lcover=frame] .cal-links:not(.cal-compact)::before{display:none}}
+
+/* the smallest phones: both calendar links stay on one line, so they never drop onto the picture */
+@media (max-width:379px){[data-theme] .inv .sec-cover .cal-links:not(.cal-compact){flex-wrap:nowrap;column-gap:16px;letter-spacing:.03em;font-size:.68rem;margin-top:8px}[data-theme] .inv .sec-cover .cal-links:not(.cal-compact)::before{display:none}[data-theme] .inv .sec-cover .cal-link{white-space:nowrap}}

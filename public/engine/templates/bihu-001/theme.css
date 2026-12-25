@@ -41,3 +41,5 @@ body[data-theme="bihu-001"] .sc-sk{letter-spacing:.1em}
 [data-theme="bihu-001"] .sec-cover .scroll-cue{display:none}
 [data-theme="bihu-001"] .inv{--foot:url(/engine/templates/bihu-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/bihu-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="bihu-001"] .inv{--rim-t:.15;--rim-b:.14}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="bihu-001"] .inv{--rim-t:0.2;--rim-b:0.42}

@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Rozha One', 'Mukta:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { sky: '#EAF6F5', ocean: '#0B5478', wave: '#3FA6AE', saffron: '#F2701E', gold: '#F0B23A' },
   look: { foot: 'scene', cover: 'full', cards: 'path', count: 'line', info: 'list', head: 'left' },
+  live: true, acts: { leave: [250, 300, 2.6], rsvp: { cam: [215, 350, 340], ar: 1.05 } },
   opening: { act: 'pull', pull: { axis: 'y', by: 230, dir: -1 }, kickerHi: '॥ जय श्री राम ॥', kicker: 'Sundarkand Path', sayKick: 'Read the Sundarkand with', prompt: 'Pull up to take the leap', label: 'Invitation: Sundarkand Path',
     steps: [[60, 'land'], [450, 'gold']], nameAt: 1300, bits: { n: 24, cls: 'sk-rain' } },
   music: { mood: 'devotional' },

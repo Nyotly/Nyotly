@@ -153,6 +153,7 @@ export function rsvpSection({ slug, mode, guest = null, settings = null }) {
       return box;
     }
     function done(n, a, preview, pass) {
+      form.closest('.sec-rsvp')?.setAttribute('data-answer', a); if (busy || preview) document.dispatchEvent(new CustomEvent('nyotly:replied', { detail: a }));
       thanks.replaceChildren(
         h('p', { class: 'thanks-title', text: a === 'yes' ? `Thank you, ${n}!` : a === 'maybe' ? `Thank you, ${n} — we hope you can make it.` : `Thank you for letting us know, ${n}.` }),
         h('p', { text: preview ? 'Preview only — this response was not saved.' : a === 'yes' ? 'We can’t wait to celebrate with you.' : a === 'maybe' ? 'You can update your answer any time from this link.' : 'You will be missed.' }),

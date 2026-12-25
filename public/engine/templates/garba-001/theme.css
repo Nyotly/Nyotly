@@ -36,3 +36,5 @@ body[data-theme="garba-001"] .env.sc .sc-hi{font-family:"Kumar One",serif;font-s
 [data-theme="garba-001"] .vn-card h3{line-height:1.4;font-size:1.3rem}
 [data-theme="garba-001"] .inv{--foot:url(/engine/templates/garba-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/garba-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="garba-001"] .inv{--rim-t:.12;--rim-b:.22}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="garba-001"] .inv{--rim-t:0.1;--rim-b:0.37}

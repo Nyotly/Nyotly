@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Rozha One', 'Alegreya Sans:wght@400;500;700;800'],
   palette: { leaf: '#2C6B41', lilac: '#BF9BEB', violet: '#5E3A9E', petal: '#FBF8FF', lemon: '#FFD84D' },
   look: { foot: 'wide', cover: 'frame', cards: 'path', count: 'strip', info: 'grid' }, coverWide: 'wide.svg',
+  live: true, acts: { leave: [200, 480, 3.2], rsvp: { cam: [200, 470, 390], ar: 1 } },
   opening: { act: 'pull', pull: { axis: 'x', by: 170, dir: 1 }, kicker: 'The garden is in flower', sayKick: 'The gate is open for', prompt: 'Pull the gate open', label: 'Invitation: a garden party',
     steps: [[80, 'open'], [500, 'bloom'], [800, 'fly']], nameAt: 1500, leaveAt: 5200, bits: { n: 20, cls: 'gpPet' } },
   music: { mood: 'cheerful' },

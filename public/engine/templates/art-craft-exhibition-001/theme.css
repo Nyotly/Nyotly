@@ -44,3 +44,5 @@ body[data-theme="art-craft-exhibition-001"] .env.sc{--sc-bg:#F1F2F7;--sc-ink:#1B
 @media (min-aspect-ratio:9/16){body[data-theme="art-craft-exhibition-001"] .env.sc>.sc-prompt{bottom:8px}}
 [data-theme="art-craft-exhibition-001"] .inv{--foot:url(/engine/templates/art-craft-exhibition-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/art-craft-exhibition-001/assets/wide.svg);--foot-wr:0.625}
 [data-theme="art-craft-exhibition-001"] .inv{--rim-t:.13;--rim-b:.13}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="art-craft-exhibition-001"] .inv{--rim-t:0.13;--rim-b:0.22}
