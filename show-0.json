@@ -1,0 +1,14 @@
+{
+ "diya-aarti-puja-001": [
+  "opening 12.1 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 33 ms"
+ ],
+ "30th-birthday-001": [
+  "opening 8.8 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ],
+ "reception-001": [
+  "opening 8.4 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms"
+ ]
+}
