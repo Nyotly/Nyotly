@@ -1,0 +1,23 @@
+@import url(/engine/kit.css);
+/* Dehleez (dehleez-housewarming-001): the front door on the day. Sage wall, carved teak, brass and a line of shoes.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="dehleez-housewarming-001"]{--bg:#F4EFE2;--card:#FFFCF4;--ink:#2E2218;--soft:#5E4E40;--main:#24594A;--main-d:#1A4438;--accent:#C98A2E;--title:#24594A;--r:8px;--tw:600;--name-size:clamp(1.9rem,8.6vw,3rem);--art-h:58svh;--art-pos:50% 100%;--dw:230px;--dh:34px;--track:0;
+  --display:"Domine","Tiro Devanagari Hindi",serif;--body:"Be Vietnam Pro","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/dehleez-housewarming-001/assets/band.svg)}
+/* the name is on the brass plate */
+[data-theme="dehleez-housewarming-001"] .cover-names{font-family:"Cinzel",var(--display);font-weight:700;color:#3A2408;padding:.42em .8em .46em;margin:8px 0 6px;border-radius:8px;background:linear-gradient(105deg,#C08A2A,#FCE9A2 34%,#D9A63A 62%,#A8741A);box-shadow:inset 0 0 0 3px #7A4C0E,inset 0 0 0 5px #F6DC8A,0 12px 20px -12px rgba(46,34,24,.8)}
+[data-theme="dehleez-housewarming-001"] .invite-card{border:14px solid #7A4422;border-radius:6px;box-shadow:inset 0 0 0 2px #C98A2E,0 24px 36px -28px #2E2218}
+[data-theme="dehleez-housewarming-001"] .cd-cell{background:linear-gradient(#8A5230,#5A3416);color:#FFF1D6;box-shadow:inset 0 0 0 3px #A86C3C}
+[data-theme="dehleez-housewarming-001"] .sec-events{max-width:none;background:linear-gradient(transparent,#CFE3DC 10% 90%,transparent)}
+[data-theme="dehleez-housewarming-001"] .rsvp-seal{background:linear-gradient(105deg,#C08A2A,#FCE9A2 34%,#D9A63A 62%,#A8741A);color:#3A2408;border-radius:14px;width:190px;height:96px}
+[data-theme="dehleez-housewarming-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="dehleez-housewarming-001"] .env.sc{--sc-bg:#A4CCC0;--sc-ink:#1F4A40;--sc-name:#7A3416;--sc-accent:#FFD27A;--sc-hi:#7A3416;--sc-pill:#1F4A40;--sc-pill-ink:#FFF6E6;--sc-say:12%;--sc-size:13cqw}
+body[data-theme="dehleez-housewarming-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+.sc .leafdL{transform-origin:0 50%}.sc .leafdR{transform-origin:100% 50%}.sc.s-go .leafdL{transform:scaleX(.16) skewY(7deg)}.sc.s-go .leafdR{transform:scaleX(.16) skewY(-7deg)}.sc.s-go :is(.leafdL,.leafdR){transition:transform 1.3s cubic-bezier(.5,0,.2,1)}
+.sc .spill{opacity:0}.sc.s-go .spill{opacity:1;transition:opacity 1s 0.5s ease}
+.sc .shoe{opacity:0;transform:translateY(26px)}.sc.s-go .shoe{opacity:1;transform:none;transition:transform 0.5s calc(1s + var(--n,0)*160ms) cubic-bezier(.2,1.5,.4,1),opacity .35s calc(1s + var(--n,0)*160ms)}
+.sc .flame{opacity:0}.sc.s-fin .flame{opacity:1;transition:opacity 0.5s 0s ease}
+.sc.s-fin .flame{animation:scFl 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
+/* end opening */
+[data-theme="dehleez-housewarming-001"] .inv{--foot:url(/engine/templates/dehleez-housewarming-001/assets/cover.svg);--foot-r:1.2}

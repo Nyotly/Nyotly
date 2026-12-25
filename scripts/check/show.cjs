@@ -9,6 +9,7 @@ const circle = (cx, cy, r, turns, n) => Array.from({ length: n }, (_, i) => { co
 // the act, as a finger does it: [start, points, ms between points]
 const ACT = { '25th-birthday-001': [[90, 660], [...line([90, 660], [330, 640], 9), ...line([330, 640], [100, 655], 9), ...line([100, 655], [350, 640], 9)], 14],
   'make-a-wish-birthday-001': [[14, 440], line([14, 440], [380, 440], 26), 14],
+  'dehleez-housewarming-001': [[155, 620], [...line([155, 620], [70, 560], 12), { lift: [235, 620] }, ...line([235, 620], [320, 560], 12)], 18],
   'reception-001': [[195, 720], line([195, 720], [195, 470], 60), 24],
   '30th-birthday-001': [[350, 250], [0, 1, 2].flatMap(() => [...line([350, 250], [345, 400], 14), ...line([345, 400], [350, 250], 10), ...Array(12).fill([350, 250])]), 18],
   'nikah-001': [[60, 260], [320, 300, 340, 380, 420, 460, 500, 540, 580].flatMap((y, i) => line(i % 2 ? [350, y] : [40, y], i % 2 ? [40, y + 30] : [350, y + 30], 14)), 16],
@@ -30,7 +31,7 @@ S.save(o,quality=80)`, out, String(h), String(cols), ...files]); files.forEach(f
     try {
       let p = await open(390, 844); await p.goto(url); await p.waitForSelector('.env', { timeout: 9000 }); await p.evaluate(() => document.fonts.ready); await wait(1400);
       const cdp = await p.context().newCDPSession(p), fr = []; cdp.on('Page.screencastFrame', e => { fr.push([Date.now(), e.data]); cdp.send('Page.screencastFrameAck', { sessionId: e.sessionId }).catch(() => {}); }); await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 80, everyNthFrame: 1 }); await wait(300);
-      const [s, pts, gap] = ACT[id] || [[195, 500], line([195, 500], [195, 250], 20), 16]; const T0 = Date.now(); await p.mouse.move(...s); await p.mouse.down(); for (const q of pts) { await p.mouse.move(...q); await wait(gap); } await p.mouse.up(); const T1 = Date.now();
+      const [s, pts, gap] = ACT[id] || [[195, 500], line([195, 500], [195, 250], 20), 16]; const T0 = Date.now(); await p.mouse.move(...s); await p.mouse.down(); for (const q of pts) { if (q.lift) { await p.mouse.up(); await wait(700); await p.mouse.move(...q.lift); await p.mouse.down(); continue; } await p.mouse.move(...q); await wait(gap); } await p.mouse.up(); const T1 = Date.now();
       const left = await p.waitForFunction(() => document.querySelector('.env.is-leaving') || !document.querySelector('.env'), null, { timeout: 15000 }).then(() => Date.now(), () => 0); if (!left) E.push('the act did not open the invitation'); await wait(2600); await cdp.send('Page.stopScreencast');
       const at = t => (fr.filter(q => q[0] <= t).pop() || fr[0])[1], end = left || Date.now(), L = [T0 - 50, T0 + (T1 - T0) * .3, T0 + (T1 - T0) * .75, T1 + 250, T1 + (end - T1) * .35, T1 + (end - T1) * .7, end - 60, end + 350, end + 750, end + 1150, end + 2400];
       const of = L.map((t, i) => { const f = F(`o${i}.jpg`); fs.writeFileSync(f, Buffer.from(at(t), 'base64')); return f; }); E.push(`opening ${((end - T0) / 1000).toFixed(1)} s`); sheet(`${OUT}/${id}-o.jpg`, of, 620, 11);
