@@ -1,0 +1,58 @@
+# First-screen checks for every design (words over art, weight, speed) and one full guest-and-host journey per occasion on a stand-in
+# database. Runs only when the branch "cover-check" is pushed; designs come from .github/cover-check.txt ("all"). Never deploys.
+name: Cover check
+on:
+  push:
+    branches: [cover-check]
+concurrency:
+  group: cover-check
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  covers:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund && npm run build && node scripts/perf/minify.mjs
+      - run: mkdir -p /tmp/tools && cd /tmp/tools && npm init -y >/dev/null && npm i --no-audit --no-fund playwright-core@1.56.1 && pip install --quiet pillow numpy
+      - run: |
+          (GZIP=1 PORT=8790 node scripts/art/serve.cjs &) ; sleep 1
+          SHARD=${{ matrix.shard }}/6 NODE_PATH=/tmp/tools/node_modules node scripts/check/covers.cjs $(grep -v '^#' .github/cover-check.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'covers-${{ matrix.shard }}', path: /tmp/shots, retention-days: 7 }
+  journeys:
+    if: contains(github.event.head_commit.message, '[journeys]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund && npm run build && npm i --no-save --no-audit --no-fund playwright-core@1.56.1
+      - run: BROWSER=1 OUT=/tmp/shots node scripts/check/journeys.mjs occasions | tee /tmp/shots-journeys.txt; mkdir -p /tmp/shots; cp /tmp/shots-journeys.txt /tmp/shots/journeys.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: covers-journeys, path: /tmp/shots, retention-days: 7 }
+  results:
+    needs: [covers, journeys]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: shots, merge-multiple: true }
+      - run: |
+          cd shots && git init -q -b "design-pictures-${{ github.run_id }}" && git add -A
+          git -c user.name="design-check" -c user.email="design-check@users.noreply.github.com" commit -qm "Results of cover check ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
