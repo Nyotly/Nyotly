@@ -432,3 +432,150 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+# ───────── v2 extras: bow in pieces, scratch foil, cameo portraits, carved gallery tiles, petals ─────────
+def bow_pieces(pal, seed):
+    """The bow split so it can untie: left loop, right loop, knot, left tail, right tail (full stage, final place)."""
+    y = 800
+    rp = dict(pal); rp.update(base=pal['rib'], shade=pal['ribsh'], hi=pal['ribhi'])
+    def satin(h, a, s): return shade(h, rp, k=70, spec=24, alpha=a, nacre=False, seed=s)
+    out = {}
+    for s, nm in ((-1, 'l'), (1, 'r')):
+        bm = Mask(); hm = Mask()
+        bm.poly([(450 + s * (math.cos(t) * 120 + 125), y - 6 + math.sin(t) * 62 - math.cos(t) * 10) for t in [i / 60 * 2 * math.pi for i in range(61)]])
+        hm.poly([(450 + s * (math.cos(t) * 52 + 128), y - 8 + math.sin(t) * 18) for t in [i / 40 * 2 * math.pi for i in range(41)]])
+        a = bm.arr(); hole = hm.arr()
+        hh = blur(a, 22) * .8 + blur(a, 5) * .25 - blur(hole, 10) * .5 + blur(hole, 30) * .2
+        out['loop' + nm] = comp(satin(hh, a, seed + 3 + (s > 0)), drop(a, 0, 12, 12, .4), (90, 50, 50))
+        tm = Mask().poly([(450 + s * 10, y + 10), (450 + s * 70, y + 210), (450 + s * 112, y + 236), (450 + s * 96, y + 190), (450 + s * 40, y + 12)])
+        a = tm.arr(); hh = blur(a, 10) * .6 + blur(a, 3) * .3
+        out['tail' + nm] = comp(satin(hh, a, seed + 5 + (s > 0)), drop(a, 0, 10, 10, .35), (90, 50, 50))
+    km = Mask().ellipse(450, y, 40, 46); a = km.arr()
+    hh = blur(a, 9) * 1.0 + noise(H, W, 3, seed) * .003
+    fold = Mask().line([(430, y - 30), (452, y), (432, y + 32)], 4).arr(); hh -= blur(fold, 2.5) * .2 * a
+    out['knot'] = comp(satin(hh, a, seed + 7), drop(a, 0, 8, 8, .4), (90, 50, 50))
+    return out
+
+def foil(pal, seed):
+    w, hh = 800, 320
+    brushed = blur(np.random.default_rng(seed).standard_normal((hh, w)), 0) ; brushed = blur(brushed, 1)
+    brushed = np.repeat(blur(np.random.default_rng(seed + 1).standard_normal((hh, 1)), 1.2), w, 1) * .5 + brushed * .15
+    h = noise(hh, w, 18, seed) * .02 + brushed * .004
+    flake = (np.random.default_rng(seed + 2).random((hh, w)) > .9965).astype(np.float32); h += blur(flake, 1.2) * .5
+    return shade(h, pal, k=120, spec=18, metal=True, seed=seed)
+
+def cameo(pal, seed, who):
+    """A carved pearl cameo: a bride (facing right, jasmine gajra and dupatta) or a groom (facing left, safa with kalgi)."""
+    w, hh = 800, 1000
+    plate = Mask(w, hh).ellipse(400, 500, 330, 430); pa = plate.arr()
+    h = blur(pa, 40) * .35 + blur(pa, 6) * .1
+    rim = Mask(w, hh); rim.ellipse(400, 500, 330, 430); rim.ellipse(400, 500, 300, 400, v=0); h += pillow(rim, 6, 2) * .3
+    h += blur(pearls_along(Mask(w, hh), [(400 + 315 * math.cos(t), 500 + 415 * math.sin(t)) for t in [i / 500 * 2 * math.pi for i in range(501)]], 8, 26).arr(), 3.6) * .8
+    prof = [(520, 300), (543, 350), (548, 405), (560, 440), (588, 478), (566, 492), (568, 512), (556, 524), (565, 540), (548, 556), (550, 590), (526, 612), (478, 624),
+            (472, 660), (486, 760), (560, 860), (650, 940), (640, 1000), (160, 1000), (170, 920), (300, 840), (336, 760), (344, 650), (300, 572), (262, 470), (282, 360), (360, 280), (450, 262)]
+    if who == 'groom': prof = [(800 - x, y) for x, y in prof]
+    fx = (lambda x: x) if who == 'bride' else (lambda x: 800 - x)
+    face = Mask(w, hh).poly(prof); fa = face.arr() * pa
+    h += blur(fa, 14) * .55 + blur(fa, 4) * .2
+    # eye, brow, lips: faint carved lines
+    det = Mask(w, hh)
+    det.line([(fx(500), 418), (fx(522), 414), (fx(536), 420)], 4); det.line([(fx(492), 396), (fx(520), 388), (fx(540), 398)], 4); det.line([(fx(540), 532), (fx(560), 532)], 3)
+    h -= blur(det.arr(), 2) * .12
+    if who == 'bride':
+        bun = Mask(w, hh).circle(fx(262), 470, 78); h += pillow(bun, 12, 4) * .45
+        g = Mask(w, hh)
+        for k in range(22): t = 2 * math.pi * k / 22; g.circle(fx(262 + 86 * math.cos(t)), 470 + 86 * math.sin(t), 11)
+        h += blur(g.arr(), 4) * .55
+        dup = Mask(w, hh).line(bez((fx(470), 262), (fx(200), 300), (fx(190), 700)) + bez((fx(190), 700), (fx(180), 860), (fx(240), 1000))[1:], 46); h += pillow(dup, 10, 3) * .35
+        h += blur(pearls_along(Mask(w, hh), bez((fx(200), 300), (fx(160), 650), (fx(215), 1000)), 6, 20).arr(), 3) * .5
+        jh = Mask(w, hh); jh.circle(fx(450), 520, 12); jh.poly([(fx(436), 534), (fx(464), 534), (fx(472), 570), (fx(428), 570)]); h += pillow(jh, 4, 1.5) * .5
+        tk = Mask(w, hh).line([(fx(470), 266), (fx(520), 300)], 4); tk.circle(fx(528), 316, 13); h += pillow(tk, 4, 1.5) * .45
+        nk = pearls_along(Mask(w, hh), bez((fx(470), 700), (fx(420), 800), (fx(330), 800)), 8, 24); h += blur(nk.arr(), 3.5) * .6
+    else:
+        safa = Mask(w, hh).poly([(fx(560), 360), (fx(570), 280), (fx(520), 210), (fx(420), 190), (fx(300), 230), (fx(250), 330), (fx(262), 420), (fx(300), 400), (fx(420), 330)])
+        h += pillow(safa, 14, 4) * .55
+        folds = Mask(w, hh)
+        for k in range(4): folds.line(bez((fx(270), 400 - k * 40), (fx(400), 300 - k * 40), (fx(565), 330 - k * 25)), 5)
+        h -= blur(folds.arr(), 3) * .12
+        kal = Mask(w, hh).poly(petal(fx(470), 210, (-.5 if who == 'bride' else .5) * (1 if fx(1) == 1 else -1), 150, 26)); h += pillow(kal, 7, 2) * .4
+        brooch = Mask(w, hh).circle(fx(470), 222, 22); h += pillow(brooch, 5, 2) * .6
+        tail = Mask(w, hh).line(bez((fx(262), 400), (fx(200), 520), (fx(230), 640)), 40); h += pillow(tail, 10, 3) * .3
+        col = Mask(w, hh).poly([(fx(472), 660), (fx(486), 740), (fx(340), 760), (fx(344), 660)]); h += pillow(col, 6, 2) * .25
+        bt = Mask(w, hh)
+        for k in range(4): bt.circle(fx(470 + k * 4), 800 + k * 50, 9)
+        h += blur(bt.arr(), 3) * .5
+    a = np.clip(blur(pa, 1.2) * 1.05, 0, 1)
+    return shade(h * blur(pa, 2), pal, k=60, alpha=None, seed=seed).convert('RGB'), a
+
+def tile(pal, seed, kind):
+    w, hh = 1600, 1200
+    sc = 1.0
+    frame = Mask(w, hh); frame.rect(30, 30, w - 30, hh - 30, 30); frame.rect(70, 70, w - 70, hh - 70, 20, v=0)
+    h = pillow(frame, 6, 2) * .35 + noise(hh, w, 80, seed) * .02
+    if kind == 'pond':
+        for (x, y, s) in ((800, 760, 260), (420, 860, 160), (1180, 840, 180)):
+            h += lotus_h(x, y, s, w, hh) * .9
+        wl = Mask(w, hh)
+        for k in range(6):
+            yy = 880 + k * 46; wl.line([(x, yy + 9 * math.sin(x / 55 + k)) for x in range(140, 1461, 10)], 6)
+        h += pillow(wl, 3, 1) * .3
+        moon = Mask(w, hh).circle(1250, 300, 110); h += pillow(moon, 20, 4) * .4
+    elif kind == 'rings':
+        for cx in (690, 910):
+            r = Mask(w, hh); r.circle(cx, 600, 230); r.circle(cx, 600, 180, v=0); h += blur(r.arr(), 16) * .8 + blur(r.arr(), 4) * .25
+        g = Mask(w, hh).circle(690, 370, 40); h += pillow(g, 10, 3) * .9
+        h += blur(pearls_along(Mask(w, hh), bez((300, 1000), (800, 900), (1300, 1000)), 9, 28).arr(), 4) * .8
+        for s in (1, -1):
+            lm = Mask(w, hh)
+            for k in range(4): lm.poly(petal(800 + s * (420 + k * 60), 300 + k * 90, s * (1.6 - k * .2), 110, 26))
+            h += pillow(lm, 8, 3) * .45
+    elif kind == 'mandap':
+        arch = []
+        for i in range(121):
+            t = i / 120; a = math.pi * t
+            x = 800 - 420 * math.cos(a); y = 640 - 430 * math.sin(a) ** .85 - 26 * abs(math.sin(a * 7)) * (1 - abs(math.cos(a)))
+            arch.append((x, y))
+        am = Mask(w, hh).line([(380, 1100)] + arch + [(1220, 1100)], 34); h += pillow(am, 10, 3) * .55
+        h += blur(pearls_along(Mask(w, hh), [(x, y + 40) for x, y in arch[8:-8]], 8, 26).arr(), 3.6) * .8
+        h += lotus_h(800, 230, 120, w, hh) * .9
+        tor = Mask(w, hh)
+        for k in range(9): tor.poly(petal(560 + k * 60, 420, math.pi, 90, 20))
+        h += pillow(tor, 6, 2) * .5
+        for k in range(5):
+            x = 560 + k * 120; d = Mask(w, hh); d.ellipse(x, 1000, 46, 20); d.poly(petal(x, 990, 0, 60, 14)); h += pillow(d, 6, 2) * .7
+    else:   # jaali window with a moon
+        win = Mask(w, hh).rect(470, 170, 1130, 1050, 300); wa = win.arr()
+        jl = jaali(w, hh, 120, line=7); h += pillow(jl, 4, 1.5) * .5 * wa
+        rim = Mask(w, hh); rim.rect(440, 140, 1160, 1080, 320); rim.rect(480, 180, 1120, 1040, 290, v=0); h += pillow(rim, 8, 3) * .6
+        h += blur(pearls_along(Mask(w, hh), [(800 + 340 * math.cos(t), 500 + 340 * math.sin(t)) for t in [math.pi + i / 200 * math.pi for i in range(201)]], 8, 26).arr(), 3.6) * .7
+        for s in (1, -1):
+            pm = Mask(w, hh).poly(paisley(800 + s * 520, 900, 70, s * .4, s > 0)); h += pillow(pm, 14, 4) * .6
+    return shade(h, pal, k=60, seed=seed)
+
+def petal_sprite(pal, seed, k, variant):
+    S = 160; m = Mask(S, S)
+    if variant == 'blush':
+        m.poly(petal(80, 140, .3 * (k - 1), 120, 46, tip=.4))
+    else:
+        for i in range(5): m.poly(petal(80, 80, 2 * math.pi * i / 5 + k * .3, 62, 20))
+    a = m.arr(); h = blur(a, 8) * .6 + blur(a, 2) * .2
+    if variant != 'blush': h += blur(Mask(S, S).circle(80, 80, 10).arr(), 3) * .4
+    p = dict(pal)
+    if variant == 'blush': p.update(base=(244, 200, 204), shade=(200, 140, 150), hi=(255, 240, 240))
+    else: p.update(base=(252, 250, 244), shade=(214, 204, 180))
+    return shade(h, p, k=50, alpha=a, seed=seed + k)
+
+def extras(th):
+    pal = PAL[th]; sd = 31 if th == 'blush' else 47
+    for nm, im in bow_pieces(pal, sd).items(): save(im, th, 'bow-' + nm, 86)
+    save(foil(pal, sd + 1), th, 'foil', 86)
+    for k in range(3): save(petal_sprite(pal, sd, k, th), th, f'petal-{k}', 86)
+    adir = os.path.join(os.path.dirname(__file__), '..', '..', 'public', 'engine', 'templates', f'moti-mahal-{th}-wedding-001', 'assets'); os.makedirs(adir, exist_ok=True)
+    def asset(im, name):
+        im = im.convert('RGB'); im.save(os.path.join(adir, name + '.webp'), 'WEBP', quality=82, method=6)
+        im.resize((800, int(800 * im.height / im.width)), Image.LANCZOS).save(os.path.join(adir, name + '-800.webp'), 'WEBP', quality=82, method=6)
+        print(th, 'asset', name)
+    for who in ('bride', 'groom'):
+        im, _ = cameo(pal, sd + (3 if who == 'bride' else 4), who); asset(im, 'cameo-' + who)
+    for i, kind in enumerate(('pond', 'rings', 'mandap', 'jaali')): asset(tile(pal, sd + 10 + i, kind), 'tile-' + kind)
