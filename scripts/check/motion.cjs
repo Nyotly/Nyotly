@@ -11,13 +11,16 @@ const [K, N] = (process.env.SHARD || '0/1').split('/').map(Number), ids = proces
     const page = async (w, h, o = {}) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 900, isMobile: w < 700, ...o }), p = await c.newPage(); p.on('pageerror', e => E.push('script error: ' + e.message.slice(0, 160))); p.on('response', r => r.status() > 399 && E.push(r.status() + ' ' + r.url().replace(BASE, ''))); return p; };
     const shot = async (p, n, o) => { await p.screenshot({ path: f(n), ...o }); got.push(n); };
     try {
-      let p = await page(390, 844); await p.goto(url); await p.waitForSelector('.env.sc', { timeout: 15000 }); await wait(1300); await shot(p, 'a0');
+      let p = await page(390, 844); await p.goto(url); const scene = await p.waitForSelector('.env.sc', { timeout: 8000 }).catch(() => 0); await wait(1300); await shot(p, 'a0');
+      const cdp = await p.context().newCDPSession(p);
+      if (scene) {   // designs with an opening of their own are seen from the open page on
       await p.evaluate(() => document.addEventListener('nyotly:leaving', () => window.__left = performance.now()));
       for (let i = 0; i < 24 && !(await p.$('.env.s-go')); i++) { const t = await p.evaluate(() => { const e = document.querySelector('.env [data-tap]:not(.on)'); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }); if (t) await p.touchscreen.tap(...t); else { await p.mouse.move(195, 460); await p.mouse.down(); for (let k = 1; k < 9; k++) await p.mouse.move(195, 460 - k * 34); await wait(1700); await p.mouse.up(); await p.locator('.sc-tap').first().press('Enter').catch(() => {}); } await wait(320); }
-      const cdp = await p.context().newCDPSession(p); let last = null, fr = []; cdp.on('Page.screencastFrame', e => { fr.push([Date.now(), e.data]); cdp.send('Page.screencastFrameAck', { sessionId: e.sessionId }).catch(() => {}); }); await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 80, everyNthFrame: 2 });
+      let last = null, fr = []; cdp.on('Page.screencastFrame', e => { fr.push([Date.now(), e.data]); cdp.send('Page.screencastFrameAck', { sessionId: e.sessionId }).catch(() => {}); }); await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 80, everyNthFrame: 2 });
       await p.waitForFunction(() => window.__left, null, { timeout: 20000 }); const T = Date.now(); await wait(1900); await cdp.send('Page.stopScreencast');
       const at = (n, ms) => { const x = fr.filter(q => q[0] <= T + ms).pop() || fr[0]; if (x) { fs.writeFileSync(f(n), Buffer.from(x[1], 'base64')); got.push(n); } };
-      at('a1', -100); at('a2', 350); at('a3', 700); at('a4', 1100); await shot(p, 'b0'); await wait(1200); await shot(p, 'b1');
+      at('a1', -100); at('a2', 350); at('a3', 700); at('a4', 1100); } else { await p.goto(url + '?open'); await p.waitForSelector('.lv', { timeout: 9000 }).catch(() => {}); await wait(2500); }
+      await shot(p, 'b0'); await wait(1200); await shot(p, 'b1');
       const n = await p.evaluate(() => [document.querySelectorAll('.lv').length, [...document.querySelectorAll('.lv>[data-m]')].filter(s => s.getAnimations().length).length, [...document.querySelectorAll('.lv>[data-m]')].length]); E.push(`parts ${n[0]}, moving ${n[1]} of ${n[2]}`);
       // smoothness: how long frames take on a phone with a quarter of this machine's speed
       await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); const ft = await p.evaluate(() => new Promise(r => { const t = []; let l = performance.now(); const g = x => { t.push(x - l); l = x; t.length < 90 ? requestAnimationFrame(g) : r(t.sort((a, b) => a - b)); }; requestAnimationFrame(g); })); E.push(`frame ${Math.round(ft[45])} ms, slowest tenth ${Math.round(ft[81])} ms`); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
