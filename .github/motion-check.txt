@@ -1,6 +1,7 @@
-holi-001
-diwali-001
+eid-al-fitr-001
+khilona-baby-001
 pool-party-001
+diwali-001
 # journeys only
-pool-party-001@old
-diwali-001@old
+eid-al-fitr-001@old
+khilona-baby-001@old
