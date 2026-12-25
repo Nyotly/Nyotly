@@ -61,7 +61,7 @@ jobs:
       - run: mkdir -p /tmp/tools && cd /tmp/tools && npm init -y >/dev/null && npm i --no-audit --no-fund playwright-core@1.56.1 && pip install --quiet pillow numpy
       - run: |
           (PORT=8790 node scripts/art/serve.cjs &) ; sleep 1
-          export SHARD=${{ matrix.shard }}/${{ contains(github.event.head_commit.message, '[one]') && 1 || 3 }} NODE_PATH=/tmp/tools/node_modules MSG="${{ github.event.head_commit.message }}"; ids=$(grep -v '^#\|@' .github/motion-check.txt)
+          export SHARD=${{ matrix.shard }}/${{ contains(github.event.head_commit.message, '[one]') && 1 || 3 }} NODE_PATH=/tmp/tools/node_modules MSG="${{ github.event.head_commit.message }}"; ids=$(sed '/^# journeys only/,$d' .github/motion-check.txt | grep -v '^#\|@')
           case "$MSG" in *"[near]"*) node scripts/check/near.cjs $ids;; esac
           case "$MSG" in *"[parts]"*) node scripts/check/parts.cjs $ids;; esac
           case "$MSG" in *"[show]"*) node scripts/check/show.cjs $ids;; esac

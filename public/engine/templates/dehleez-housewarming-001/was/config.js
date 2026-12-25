@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T21:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Dehleez (dehleez-housewarming-001) — Housewarming, warm and full of people. Design studio, 21 Dec 2026.
 // Concept: the threshold of a new home on the day of the party. A teak front door under a marigold toran, a rangoli in
