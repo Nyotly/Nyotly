@@ -11,6 +11,7 @@ export const config = design({
   fonts: ['Bowlby One', 'Outfit:wght@400;500;600;700'],
   palette: { magenta: '#B5106F', pink: '#F0308F', yellow: '#FFD21F', cyan: '#12B8C6', purple: '#3E1570' },
   look: { foot: 'scene', cover: 'card', cards: 'ticket', count: 'tiles', info: 'grid', head: 'badge' },
+  live: true, acts: { leave: [200, 460, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
   opening: { act: 'each', eachWait: 650, kicker: 'You are the judge', sayKick: 'It is a yes for', prompt: 'Press all three buzzers', label: 'Invitation: school talent show',
     steps: [[60, 'star'], [500, 'acts']], nameAt: 1100, leaveAt: 4500, bits: { n: 30, cls: 'tb-conf' } },
   music: { mood: 'cheerful' },

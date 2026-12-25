@@ -12,6 +12,7 @@ export const config = design({
   fonts: ['Baloo Chettan 2:wght@500;600;700', 'Manjari:wght@400;700'],
   palette: { mundu: '#F6F3E4', leaf: '#1D6B3C', forest: '#0E3A25', zari: '#C9992C', ink: '#16301F' },
   look: { foot: 'scene', cover: 'split', cards: 'path', count: 'strip', info: 'grid', head: 'left', side: 'right' },
+  live: true, acts: { leave: [200, 640, 2.4], rsvp: { cam: [200, 640, 400], ar: 1 } },
   opening: { act: 'tap', kickerHi: 'ചോറൂണ്', kickerLang: 'ml', kicker: 'The first taste of rice', sayKick: 'Bless the first rice of', prompt: 'Light the lamp', label: 'Invitation: First Rice Ceremony',
     steps: [[60, 'lamp'], [650, 'wall'], [1300, 'rice']], nameAt: 2100, leaveAt: 5400 },
   blessingLang: 'ml',
