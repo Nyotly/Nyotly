@@ -591,7 +591,8 @@ export function renderInvitation(opts) {
     if (key !== 'cover' && !anchored) { el.id = 'after-cover'; anchored = true; }
     const eyebrow = config.eyebrows?.[key];
     const head = el.querySelector('.sec-head');
-    if (eyebrow && head && !head.querySelector('.eyebrow')) head.prepend(h('p', { class: 'eyebrow', text: eyebrow }));
+    const same = t => (t || '').toLowerCase().replace(/^the /, '').trim();   // “Where” over “Where” says nothing
+    if (eyebrow && head && !head.querySelector('.eyebrow') && same(eyebrow) !== same(head.querySelector('.sec-title')?.textContent)) head.prepend(h('p', { class: 'eyebrow', text: eyebrow }));
     el.dataset.section = key;
     const decor = config.decor?.[key];
     if (decor?.length) { el.classList.add('has-decor'); el.prepend(h('div', { class: 'sec-decor', 'aria-hidden': 'true' }, decor.map(d => h('img', { class: d.cls || '', src: d.src, srcset: d.srcset || null, sizes: d.srcset ? (d.sizes || '100vw') : null, alt: '', decoding: 'async', draggable: 'false', loading: key === 'cover' ? 'eager' : 'lazy', fetchpriority: key === 'cover' && d.priority ? 'high' : null })))); }

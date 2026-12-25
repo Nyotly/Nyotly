@@ -25,6 +25,8 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
+  look: { cover: 'full', cards: 'path', count: 'tiles', info: 'notes' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/nanhe-kadam-baby-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/nanhe-kadam-baby-001/assets/wide.svg' }] },
   opening: {"type": "ritual", "mode": "steps", "art": "/engine/templates/nanhe-kadam-baby-001/assets/foot.svg", "kicker": "Little footsteps", "kickerSub": "are on their way to you", "prompt": "Tap to follow the footsteps", "label": "Invitation: follow the little footsteps"},
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2500 },
 
@@ -34,7 +36,7 @@ export const config = {
 
   schema: celebrationSchema({
     cover: { nameLabel: "Little one’s name (e.g. Baby Ira)", subtitleLabel: "The celebration (e.g. Naamkaran)", dateLabel: 'Date', timeLabel: 'Start time' },
-    defaults: {"cover.heading": "Her first little steps into the world", "countdown.title": "Until we meet", "events.title": "The celebration", "events.layout": "timeline", "events.timer": "none", "venue.title": "Venue", "info.title": "Good to know", "rsvp.title": "Will you bless her?", "closing.title": "Thank you for your blessings", "invite.blessing": "॥ श्री गणेशाय नमः ॥"} }),
+    defaults: {"cover.heading": "Her first little steps into the world", "countdown.title": "Until we meet", "events.title": "The celebration", "events.layout": "spotlight", "events.timer": "none", "venue.title": "Venue", "info.title": "Good to know", "rsvp.title": "Will you bless her?", "closing.title": "Thank you for your blessings", "invite.blessing": "॥ श्री गणेशाय नमः ॥"} }),
 
   demo: {
   "cover": {
@@ -63,7 +65,7 @@ export const config = {
   "events": {
     "show": true,
     "title": "The celebration",
-    "layout": "timeline",
+    "layout": "spotlight",
     "timer": "none",
     "items": [
       {

@@ -32,6 +32,8 @@ export const config = {
     palette: { blush: '#FBEFE6', henna: '#7A2E0E', leaf: '#3E5E2A', gold: '#C79A3E', ink: '#3A1E12' }
   },
 
+  look: { cover: 'poster', cards: 'plain', count: 'round', info: 'chips', side: 'right' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/hatheli-wedding-001/assets/cover.svg' }] },
   opening: {
     type: 'mehndi',
     motif: A + 'motif.json', skin: A + 'skin.svg', cone: A + 'cone.svg', leaf: A + 'leaf.svg',

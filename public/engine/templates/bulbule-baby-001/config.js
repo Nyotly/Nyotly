@@ -34,6 +34,8 @@ export const config = {
     palette: { milk: '#F3FAFC', aqua: '#8FD3E8', pink: '#F7B6C8', butter: '#FFE08A', lilac: '#CDB8F0', rose: '#B03A66', ink: '#2D3A5A' }
   },
 
+  look: { cover: 'poster', cards: 'plain', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/bulbule-baby-001/assets/cover.svg' }] },
   opening: {
     type: 'bulbule',
     room: A + 'room.svg', duck: A + 'duck.svg', foam: A + 'foam.svg', bubble: A + 'bubble.svg',

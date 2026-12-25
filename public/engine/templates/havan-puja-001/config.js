@@ -34,6 +34,8 @@ export const config = {
     palette: { ivory: '#FBF3E6', maroon: '#6E1F17', saffron: '#E8762B', copper: '#B8642E', gold: '#F2C14E', ink: '#3A1A12' }
   },
 
+  look: { cover: 'poster', cards: 'list', count: 'strip', info: 'grid' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/havan-puja-001/assets/cover.svg' }] },
   opening: {
     type: 'havan',
     scene: A + 'scene.svg', glow: A + 'glow.svg', smoke: A + 'smoke.svg', flameBack: A + 'flame-back.svg', flameMid: A + 'flame-mid.svg', flameCore: A + 'flame-core.svg', front: A + 'kund-front.svg',

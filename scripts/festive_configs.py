@@ -173,5 +173,6 @@ export const config = {{
 
 export default config;
 """
+    if 'upgrade_batch' in open(f"public/engine/templates/{d['id']}/theme.css").read(): print('kept (upgraded by hand)', d['id']); continue
     open(f"public/engine/templates/{d['id']}/config.js",'w').write(js)
 print('ok')

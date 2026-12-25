@@ -25,6 +25,8 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Rozha+One&family=Poppins:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
+  look: { cover: 'poster', cards: 'tag', count: 'round', info: 'chips' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/kangan-baby-001/assets/cover.svg' }] },
   opening: {"type": "ritual", "mode": "bangles", "art": "/engine/templates/kangan-baby-001/assets/bangles.svg", "kicker": "Godh Bharai", "kickerSub": "a celebration of the mother-to-be", "prompt": "Tap to stack the bangles", "label": "Invitation: stack the bangles"},
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2500 },
 
@@ -58,7 +60,7 @@ export const config = {
   "countdown": {
     "show": true,
     "title": "Until the Godh Bharai",
-    "style": "flip"
+    "style": "classic"
   },
   "events": {
     "show": true,

@@ -32,6 +32,8 @@ export const config = {
     palette: { lime: '#FFF7E3', haldi: '#E99A06', kumkum: '#B4321E', leaf: '#4E7F2E', ink: '#3A2008' }
   },
 
+  look: { cover: 'card', cards: 'tag', count: 'strip', info: 'notes', head: 'badge' },   // layout choices of the design kit (kit.css)
+  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/thapa-haldi-wedding-001/assets/cover.svg' }] },
   opening: {
     type: 'thapa',
     wall: A + 'wall.svg', toran: A + 'toran.svg', urli: A + 'urli.svg', swastik: A + 'swastik.svg',
