@@ -1,5 +1,5 @@
-media-launch-001
-conference-001
+game-night-001
+first-birthday-001
+book-launch-001
+karwa-chauth-001
 # journeys only
-media-launch-001@old
-conference-001@old
