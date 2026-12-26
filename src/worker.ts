@@ -1047,10 +1047,11 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
       .on('head', { element(e) { e.append(graph(ORG, breadcrumbs([['Home', '/'], ['Occasions', '/occasions']])), { html: true }); } });
   }
   if (made && text) {
+    const st = text.seo_title.length < 45 && / · NYOTLY$/.test(text.seo_title) ? text.seo_title.replace(/ · NYOTLY$/, ' · Digital & Interactive · NYOTLY') : text.seo_title;   // search engines want titles long enough to describe the page
     const d = text.seo_description || meta.description, img = (made as any).image || `${SITE}/img/og/${mine[0]?.id}.jpg`;
-    rw = rw.on('title', { element(e) { e.setInnerContent(text.seo_title); } })
+    rw = rw.on('title', { element(e) { e.setInnerContent(st); } })
       .on('meta[name="description"],meta[property="og:description"]', { element(e) { e.setAttribute('content', d); } })
-      .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', text.seo_title); } })
+      .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', st); } })
       .on('meta[property="og:image"]', { element(e) { e.setAttribute('content', img); } })
       .on('h1#occ-h1', { element(e) { e.setInnerContent(text.h1 || text.name); } })
       .on('p#occ-sub', { element(e) { if (text.description) e.setInnerContent(text.description); } })
