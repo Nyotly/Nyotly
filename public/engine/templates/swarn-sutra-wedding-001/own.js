@@ -322,17 +322,27 @@ function memoriesSection(el, items, { image, doc, reveal, still, cleanups }) {
   let jump = k => { const m = marks[k]; if (m) track.scrollTo({ left: m.offsetLeft - 18, behavior: 'smooth' }); chips.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k))); };
   if (!walk) { hint.textContent = 'Swipe for more · tap a frame to see it whole'; reveal(track); return; }
   el.classList.add('ss-walking'); track.classList.add('is-in');
-  const gw = el.firstChild; let dist = 0, last = null, vel = 0, chap = 0;
-  const size = () => { dist = Math.max(0, track.scrollWidth - track.clientWidth); rail.style.width = `${track.scrollWidth}px`; gw.style.height = `${Math.round(stick.offsetHeight + dist * 1.15)}px`; };
-  size(); if ('ResizeObserver' in win) { const ro = new ResizeObserver(size); ro.observe(stick); cleanups.push(() => ro.disconnect()); }
+  const gw = el.firstChild; let dist = 0, chap = 0, cur = 0, goal = 0, raf = 0, live = false, centres = [];
+  const size = () => { dist = Math.max(0, track.scrollWidth - track.clientWidth); rail.style.width = `${track.scrollWidth}px`;
+    centres = frames.map(f => f.offsetLeft + f.offsetWidth / 2); gw.style.height = `${Math.round(stick.offsetHeight + dist * 1.25)}px`; paint(true); };
   const progress = () => { const r = gw.getBoundingClientRect(), span = Math.max(1, gw.offsetHeight - stick.offsetHeight); return Math.max(0, Math.min(1, -r.top / span)); };
-  jump = k => { const m = marks[k]; if (!m) return; const span = gw.offsetHeight - stick.offsetHeight, x = Math.min(dist, Math.max(0, m.offsetLeft - 18));
+  // the track glides after the finger (eased), frames turn toward the middle like portraits on a gallery wall
+  const paint = force => { const prev = cur; cur += (goal - cur) * .14; if (Math.abs(goal - cur) < .3) cur = goal;
+    const vw = track.clientWidth || 1, mid = cur + vw / 2, v = Math.max(-1, Math.min(1, (cur - prev) / 30));
+    track.style.setProperty('--gx', `${(-cur).toFixed(1)}px`); track.style.setProperty('--swing', `${(v * -10).toFixed(2)}deg`);
+    frames.forEach((f, i) => { const d = Math.max(-1.6, Math.min(1.6, (centres[i] - mid) / (vw * .62))), a = Math.min(1, Math.abs(d));
+      f.style.setProperty('--ry', `${(d * -22).toFixed(2)}deg`); f.style.setProperty('--sc', (1 - a * .16).toFixed(3)); f.style.setProperty('--lit', (1 - a * .45).toFixed(3)); f.style.setProperty('--ty', `${(a * a * 14).toFixed(1)}px`); });
+    bar.firstChild.style.transform = `scaleX(${(dist ? cur / dist : 0).toFixed(4)})`;
+    let k = 0; marks.forEach((m, j) => { if (m.offsetLeft - 40 <= cur + vw * .3) k = j; });
+    if (k !== chap) { chap = k; chips.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k))); }
+    raf = (cur !== goal || force === 'go') && live ? requestAnimationFrame(paint) : 0; };
+  const kick = () => { goal = progress() * dist; if (!raf && live) raf = requestAnimationFrame(paint); };
+  size(); if ('ResizeObserver' in win) { const ro = new ResizeObserver(size); ro.observe(stick); cleanups.push(() => ro.disconnect()); }
+  if ('IntersectionObserver' in win) { const io = new IntersectionObserver(([x]) => { live = x.isIntersecting; if (live) kick(); }, { rootMargin: '200px 0px' }); io.observe(gw); cleanups.push(() => io.disconnect()); } else live = true;
+  jump = k => { const m = marks[k]; if (!m) return; const span = gw.offsetHeight - stick.offsetHeight, x = Math.min(dist, Math.max(0, m.offsetLeft + m.offsetWidth / 2 - track.clientWidth / 2));
     win.scrollTo({ top: gw.getBoundingClientRect().top + win.scrollY + (dist ? x / dist : 0) * span + 2, behavior: 'smooth' }); };
-  onScroll(el, () => { const p = progress(), x = p * dist; track.style.setProperty('--gx', `${(-x).toFixed(1)}px`); bar.firstChild.style.transform = `scaleX(${p.toFixed(4)})`;
-    if (last != null) vel = Math.max(-1, Math.min(1, (x - last) / 40)); last = x;
-    track.style.setProperty('--swing', `${(vel * -9).toFixed(2)}deg`); clearTimeout(track._t); track._t = setTimeout(() => track.style.setProperty('--swing', '0deg'), 120);
-    let k = 0; marks.forEach((m, j) => { if (m.offsetLeft - 40 <= x + track.clientWidth * .3) k = j; });
-    if (k !== chap) { chap = k; chips.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k))); } }, cleanups);
+  win.addEventListener('scroll', kick, { passive: true }); cleanups.push(() => { win.removeEventListener('scroll', kick); cancelAnimationFrame(raf); });
+  onScroll(el, kick, cleanups);
 }
 function lightbox(doc) {
   let set = [], at = 0;

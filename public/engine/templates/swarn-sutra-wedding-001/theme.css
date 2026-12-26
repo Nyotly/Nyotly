@@ -703,3 +703,12 @@ body[data-theme="swarn-sutra-wedding-001"]{background:var(--ivory)}
 .ss-hero:not(.is-on) .ss-h-petals{display:none}
 @keyframes ssPetalFall{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:.7}50%{transform:translate(var(--w),55svh) rotate(260deg)}92%{opacity:.6}100%{opacity:0;transform:translate(calc(var(--w) * -.5),110svh) rotate(540deg)}}
 @media (prefers-reduced-motion:reduce){.ss-h-rays,.ss-h-mandala,.ss-h-lat,.ss-h-stars i,.ss-h-tie em::after{animation:none!important}.ss-h-petals{display:none}}
+
+/* gallery walk v2: full width, eased glide, frames turn toward the middle */
+.ss-walking .ss-gw-stick{width:100vw;margin-left:calc(50% - 50vw);perspective:1100px}
+.ss-walking .ss-hc-row{padding-left:calc(50vw - min(26vw,130px));padding-right:calc(50vw - min(26vw,130px));transform:translate3d(var(--gx,0px),0,0)!important;transition:none!important;will-change:transform}
+.ss-walking .ss-hc{transition:opacity .8s var(--ease)!important;transform:translateY(var(--ty,0px)) rotateY(var(--ry,0deg)) scale(var(--sc,1));transform-style:preserve-3d}
+.ss-walking .ss-hc-stage,.ss-walking .ss-plq{filter:brightness(calc(.72 + var(--lit,1) * .28))}
+.ss-walking .ss-hc-name,.ss-walking .ss-hc-n{opacity:calc(var(--lit,1) * 1.4 - .4)}
+.ss-walking .ss-hc-hang{transition:transform 1s cubic-bezier(.3,1.6,.5,1)}
+.ss-walking .ss-gw-chips{padding-inline:18px}
