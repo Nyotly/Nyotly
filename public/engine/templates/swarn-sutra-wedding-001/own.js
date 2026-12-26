@@ -421,12 +421,17 @@ function heroSection(cv, cover, { A, B, couplePhoto, monoTxt, doc, win, cleanups
     cover.city ? h('p', { class: 'ss-h-city ss-h-step', style: '--s:5' }, pin, h('span', { text: cover.city })) : null,
     cover.familyLine ? h('p', { class: 'ss-h-fam ss-h-step', style: '--s:6', text: cover.familyLine }) : null,
     cover.hashtag ? h('p', { class: 'ss-h-tag ss-h-step', style: '--s:6', text: cover.hashtag }) : null);
-  const arch = h('div', { class: 'ss-h-arch' }, shape, medal, body);
+  // a slow gold mandala turns behind the medallion; latkans hang from the arch's shoulders; stars twinkle on the paper
+  const mandala = svg(`<svg class="ss-h-mandala" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="#B08A3E" stroke-width=".7"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="88" stroke-dasharray="2 4"/><circle cx="100" cy="100" r="62"/>${Array.from({ length: 24 }, (_, i) => `<path d="M100 38C94 24 94 14 100 4C106 14 106 24 100 38Z" transform="rotate(${i * 15} 100 100)"/>`).join('')}${Array.from({ length: 12 }, (_, i) => `<circle cx="100" cy="20" r="2.4" transform="rotate(${i * 30 + 7.5} 100 100)"/>`).join('')}</g></svg>`);
+  const latkan = side => h('span', { class: `ss-h-lat ss-h-lat-${side}`, 'aria-hidden': 'true' }, h('i'), h('b'));
+  const stars = h('span', { class: 'ss-h-stars', 'aria-hidden': 'true' }, [[12, 40], [86, 36], [8, 72], [91, 66], [16, 92], [84, 90]].map(([x, y], i) => h('i', { style: `left:${x}%;top:${y}%;--d:${i * .9}s` })));
+  const arch = h('div', { class: 'ss-h-arch' }, shape, mandala, stars, latkan('l'), latkan('r'), medal, body);
   const tilt = h('div', { class: 'ss-h-tilt' }, arch);
   const dust = h('div', { class: 'ss-sparks', 'aria-hidden': 'true' }, Array.from({ length: 16 }, (_, i) => h('i', { style: `--x:${(i * 37) % 100}%;--d:${(i * 0.7) % 6}s;--s:${.6 + (i % 4) * .25}` })));
-  cv.replaceChildren(h('div', { class: 'ss-h-velvet', 'aria-hidden': 'true' }, h('i')), dust,
+  const petals = h('div', { class: 'ss-h-petals', 'aria-hidden': 'true' }, Array.from({ length: 10 }, (_, i) => h('i', { style: `--x:${(i * 53 + 7) % 100}%;--d:${-(i * 1.37) % 11}s;--t:${9 + (i % 5) * 1.6}s;--w:${(i % 2 ? 1 : -1) * (20 + (i % 4) * 12)}px` })));
+  cv.replaceChildren(h('div', { class: 'ss-h-velvet', 'aria-hidden': 'true' }, h('i')), h('div', { class: 'ss-h-rays', 'aria-hidden': 'true' }), dust,
     h('p', { class: 'ss-h-shubh', lang: 'hi', text: 'शुभ विवाह' }), tilt,
-    h('a', { class: 'ss-h-cue', href: '#after-cover' }, h('span', { text: 'Begin the story' }), h('i', { 'aria-hidden': 'true' }, h('b'))));
+    h('a', { class: 'ss-h-cue', href: '#after-cover' }, h('span', { text: 'Begin the story' }), h('i', { 'aria-hidden': 'true' }, h('b'))), petals);
   cv.classList.add('ss-hero');
   // the arch is drawn for its real size, so the ogee top keeps its shape however tall the words make it
   const draw = () => { const w = arch.clientWidth, ht = arch.clientHeight; if (!w || !ht) return; const cap = Math.min(w * .42, ht * .4), r = v => Math.round(v * 10) / 10;
