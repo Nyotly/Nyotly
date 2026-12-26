@@ -28,7 +28,7 @@ export function liveDesigns(c: Catalogue): Design[] {
 export const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'NYOTLY', alternateName: ['Nyotly', 'NYOTLY Invitations'], url: SITE, logo: `${SITE}/icon-512.png`, slogan: 'Where Invitations Become Celebrations',
   email: 'support@nyotly.com', contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@nyotly.com', availableLanguage: ['English', 'Hindi'], areaServed: 'IN' },
   description: 'NYOTLY makes digital invitations for Indian celebrations — interactive invitation websites, free PDF invitations and video invitations — for weddings, birthdays, Griha Pravesh, pujas and baby ceremonies. The name comes from न्योता (nyota), the Hindi word for an invitation.',
-  founder: [{ '@type': 'Person', '@id': `${SITE}/about#amit-jha`, name: 'Amit Jha' }, { '@type': 'Person', '@id': `${SITE}/about#janaki-jha`, name: 'Janaki Jha' }],
+  founder: [{ '@type': 'Person', '@id': `${SITE}/about#janaki-jha`, name: 'Janaki Jha' }],
   knowsAbout: ['Digital invitations', 'Indian wedding invitations', 'Wedding invitation websites', 'Griha Pravesh invitations', 'Birthday invitations', 'Puja invitations', 'RSVP management'],
   sameAs: ['https://www.instagram.com/nyotly/', 'https://www.youtube.com/@Nyotlyofficial'] };
 export const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'NYOTLY', alternateName: ['Nyotly', 'nyotly.com'], url: SITE, inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#org` } };
@@ -200,7 +200,7 @@ export function llmsTxt(c: Catalogue, more: { coverage: string; guides: string }
 - Editor: edit any time as a private draft, publish when ready; version history with restore.
 - Settings: RSVP options; table names; family helpers with roles (Administrator, Guest manager, Event coordinator, Viewer) via their own link; activity log; receipt; replace the private editing link; sign out on all devices.
 - Name: NYOTLY comes from न्योता (nyota), the Hindi word for an invitation — a call to come and share in a celebration.
-- Founders: Amit Jha and Janaki Jha.
+- Founder: Janaki Jha.
 - Support: support@nyotly.com · WhatsApp +91 93074 49339.
 - Social: Instagram https://www.instagram.com/nyotly/ · YouTube https://www.youtube.com/@Nyotlyofficial
 
@@ -217,7 +217,7 @@ ${c.categories.filter(x => !x.parent && ds.some(d => d.category === x.slug)).map
 - [Pricing](${SITE}/pricing) · as plain text: ${SITE}/pricing.md
 - [Features: Manage My Invitation](${SITE}/features): every dashboard feature explained — guests, RSVP, reminders, analytics, event-day check-in, memories, helpers
 - [How it works & FAQs](${SITE}/help)
-- [About NYOTLY](${SITE}/about): the story behind the name (न्योता, nyota — an invitation) and the founders, Amit Jha and Janaki Jha
+- [About NYOTLY](${SITE}/about): the story behind the name (न्योता, nyota — an invitation) and the founder, Janaki Jha
 - [Contact](${SITE}/contact)
 - [Guides](${SITE}/guides): planning a school annual day, farewell, office function, sangeet, garba night, anniversary and more, with running orders and wording
 - [Terms](${SITE}/terms) · [Privacy](${SITE}/privacy) · [Refunds](${SITE}/refund-policy) · [Delivery](${SITE}/delivery-policy)
