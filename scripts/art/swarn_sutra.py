@@ -69,7 +69,7 @@ print('flap', ft.size, 'pocket tops', fb.height, fl.width)
 
 # ── gold wax seal with a smooth domed centre for the monogram ──
 seal = ld('ivory-floral-wedding/wax-seal/ivory-wax-seal-v1.webp'); S = 700; seal = seal.resize((S, round(seal.height * S / seal.width)), Image.LANCZOS)
-al = seal.split()[3]; gray = seal.convert('L'); gray = Image.fromarray(np.clip((np.asarray(gray).astype(float) - 120) * 1.9, 0, 255).astype('uint8'))
+al = seal.split()[3].point(lambda v: 0 if v < 40 else v); gray = seal.convert('L'); gray = Image.fromarray(np.clip((np.asarray(gray).astype(float) - 120) * 1.9, 0, 255).astype('uint8'))
 gs = gold_map(gray).convert('RGBA'); gs.putalpha(al)
 cx, cy = S / 2, seal.height / 2; R = S * .27
 yy, xx = np.mgrid[0:seal.height, 0:S]; rr = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / R
