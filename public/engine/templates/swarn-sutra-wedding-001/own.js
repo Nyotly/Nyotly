@@ -128,7 +128,7 @@ export function page(root, { config, content, image, cleanups, still }) {
   wheelSection(sec('events'), { monoTxt });
   countdownSection(sec('countdown'), cover, { A, B, reveal, still, cleanups });
   memoriesSection(sec('gallery'), gal, { image, doc, reveal, still, cleanups });
-  journalSection(root, content, { sec, reveal });
+  guideSection(root, content, { sec, reveal, still, doc, win, cleanups, A, B });
 
   /* closing */
   const cl = sec('closing');
@@ -358,50 +358,6 @@ function lightbox(doc) {
   return { open(s, i) { set = s; at = i; draw(); dlg.showModal(); x.focus({ preventScroll: true }); } };
 }
 
-/* ── Good to know: the wedding journal — NYOTLY's spiral notebook; choose a note below and the page turns ── */
-function journalSection(root, content, { sec, reveal }) {
-  const info = content.info?.show !== false ? [...(content.info?.items || [])] : [], v = content.venue?.show === true ? content.venue : {}, st = content.stay?.show === true ? content.stay : {};
-  const ev = content.events?.show !== false ? (content.events?.items || []) : [], ct = content.contacts?.show === true ? (content.contacts.items || []) : [], fq = content.faq?.show === true ? (content.faq.items || []) : [];
-  const rs = content.rsvp?.show !== false ? content.rsvp : null;
-  const P = t => t ? h('p', { text: t }) : null, KV = (k, t) => t ? h('p', {}, h('b', { text: k }), ' ', t) : null;
-  const take = re => { const i = info.findIndex(x => re.test(`${x.icon} ${x.title}`)); return i < 0 ? null : info.splice(i, 1)[0]; };
-  const q = encodeURIComponent([v.name, v.address].filter(Boolean).join(', '));
-  const link = (href, t, cls = 'btn btn-gold') => href ? h('a', { class: cls, href, target: '_blank', rel: 'noopener noreferrer' }, t) : null;
-  const notes = [], add = (t, short, body) => { body = body.filter(Boolean); if (body.length) notes.push({ t, short, body }); };
-  const dress = take(/dress|attire|outfit/i), dressEv = ev.filter(e => e.name && e.dressCode);
-  add('What to wear', 'Dress code', [P(dress?.text), dressEv.length ? h('ul', { class: 'ss-ul' }, dressEv.map(e => h('li', {}, h('b', { text: e.name }), ` ${e.dressCode}`))) : null]);
-  add(v.name || 'The venue', 'Venue', [P(v.address), KV('Landmark', v.landmark), P(v.note),
-    v.name || v.address ? h('div', { class: 'ss-acts' }, link(safeLink(v.mapsUrl) || `https://www.google.com/maps/search/?api=1&query=${q}`, 'Open in Google Maps'), link(`https://www.google.com/maps/dir/?api=1&destination=${q}`, 'Directions', 'btn btn-line')) : null]);
-  add('Getting there', 'Directions', [KV('Transport', v.transport), KV('Public transport', v.publicTransport), KV('Entrance', v.entrance), KV('Accessibility', v.accessibility)]);
-  add('Parking', 'Parking', [P(v.parking), v.valet && !/valet/i.test(v.parking || '') ? P('Valet parking is available.') : null]);
-  const hotels = (st.hotels || []).filter(x => x.name);
-  add('Your stay', 'Stay', [P(st.intro), ...hotels.map(x => h('div', { class: 'ss-hotel' }, h('p', { class: 'ss-np-big', text: x.name }), P(x.address), KV('Rooms', x.rooms), KV('Check-in', x.checkIn), KV('Check-out', x.checkOut), P(x.note), safeLink(x.bookingUrl) ? link(x.bookingUrl, 'Book', 'btn btn-line') : null)),
-    KV('Pickup', st.pickup), ...(st.shuttles || []).filter(x => x.route).map(x => KV(x.route, x.times))]);
-  add('The schedule', 'Schedule', [ev.length ? h('ul', { class: 'ss-ul' }, ev.filter(e => e.name).map(e => { const d = e.date ? new Date(`${e.date}T${e.start || '12:00'}:00+05:30`) : null; return h('li', {}, h('b', { text: e.name }), d ? ` ${fmtDate(d, { weekday: 'short', day: 'numeric', month: 'short' })}${e.start ? ', ' + timeOf(d) : ''}` : ''); })) : null,
-    sec('events') ? h('div', { class: 'ss-acts' }, h('a', { class: 'btn btn-line', href: '#ss-events' }, 'See the wheel')) : null]);
-  if (rs) add('Kindly reply', 'RSVP', [P(rs.note), rs.deadline ? KV('Reply by', longDate(new Date(`${rs.deadline}T12:00:00+05:30`))) : null, sec('rsvp') ? h('div', { class: 'ss-acts' }, h('a', { class: 'btn btn-gold', href: '#ss-rsvp' }, 'Reply now')) : null]);
-  [[/food|dining|menu|meal/i, 'Food'], [/weather|climate/i, 'Weather'], [/gift/i, 'Gifts'], [/request|special/i, 'Requests']].forEach(([re, s]) => { const x = take(re); if (x) add(x.title || s, s, [P(x.text)]); });
-  info.forEach(x => add(x.title || 'Good to know', (x.title || 'Note').split(/\s+/).slice(0, 2).join(' '), [P(x.text)]));
-  add('Family contacts', 'Contacts', ct.filter(x => x.name).map(x => { const ph = String(x.phone || '').replace(/[^\d+]/g, ''), wa = String(x.whatsapp || x.phone || '').replace(/\D/g, ''); return h('div', { class: 'ss-contact' }, h('p', { class: 'ss-np-big', text: x.name }), P(x.role), h('div', { class: 'ss-acts' }, ph.length >= 10 ? h('a', { class: 'btn btn-line', href: `tel:${ph}` }, 'Call') : null, wa.length >= 10 ? link(`https://wa.me/${wa.length === 10 ? '91' + wa : wa}`, 'WhatsApp', 'btn btn-line') : null)); }));
-  add('Questions', 'Questions', fq.map(x => h('div', { class: 'ss-faq' }, h('p', { class: 'ss-faq-q', text: x.q || x.question || '' }), P(x.a || x.answer))));
-  if (!notes.length) return;
-  const no = h('p', { class: 'ss-np-no' }), qt = h('h3', { class: 'ss-np-q' }), body = h('div', { class: 'ss-np-a' });
-  const pageEl = h('article', { class: 'ss-np-page', id: 'ss-np-page', role: 'tabpanel', 'aria-live': 'polite' }, no, qt, body);
-  const chips = notes.map((n, i) => h('button', { type: 'button', role: 'tab', class: 'ss-chip', id: `ss-np-${i}`, 'aria-controls': 'ss-np-page', onclick: () => show(i) }, h('span', { text: pad2(i + 1) }), n.short));
-  const show = i => { const n = notes[i]; chips.forEach((c, j) => { c.setAttribute('aria-selected', String(j === i)); c.tabIndex = j === i ? 0 : -1; });
-    no.textContent = `Note ${pad2(i + 1)} of ${pad2(notes.length)}`; qt.textContent = n.t; body.replaceChildren(...n.body); pageEl.setAttribute('aria-labelledby', chips[i].id);
-    pageEl.classList.remove('is-turn'); void pageEl.offsetWidth; pageEl.classList.add('is-turn'); };
-  const chipRow = h('div', { class: 'ss-chips ss-np-chips', role: 'tablist', 'aria-label': 'Notes' }, chips); tabKeys(chipRow, chips, show);
-  const old = ['info', 'venue', 'stay', 'contacts', 'faq'].map(sec).filter(Boolean);
-  const journal = h('section', { class: 'sec sec-journal', 'data-section': 'info' },
-    h('header', { class: 'sec-head' }, h('p', { class: 'eyebrow', text: 'Good to know' }), h('h2', { class: 'sec-title', text: content.info?.title || 'The wedding journal' })),
-    content.info?.intro ? h('p', { class: 'ss-np-intro', text: content.info.intro }) : null,
-    h('div', { class: 'ss-np-pad' }, h('span', { class: 'ss-np-rings', 'aria-hidden': 'true' }), pageEl), chipRow);
-  const anchor = old[0] || sec('rsvp') || sec('closing'); if (!anchor) return; anchor.before(journal); old.forEach(o => o.remove()); reveal(journal, 'in');
-  show(0);
-  const e = sec('events'); if (e) e.id ||= 'ss-events'; const r = sec('rsvp'); if (r) r.id ||= 'ss-rsvp';
-}
-
 /* ── The main invitation: a jharokha arch of ivory paper in a maroon velvet night. A gold thread draws the arch,
    the couple's medallion hangs from its peak on that thread and sways, the names are written in and a gilt light
    passes over them. The arch leans with the guest's finger (or the phone's tilt). ── */
@@ -547,4 +503,122 @@ function mohur(at, { still, ring }) {
   cvs.addEventListener('pointermove', e => { if (done || !wrap.classList.contains('is-rubbing')) return; rub(...pos(e)); });
   const up = () => { last = null; wrap.classList.remove('is-rubbing'); }; cvs.addEventListener('pointerup', up); cvs.addEventListener('pointercancel', up);
   return wrap;
+}
+
+/* ── The guest guide, in plain sight: what to wear (a fabric swatch for each day), finding the venue (an illustrated
+   map with the live map one tap away, then parking and travel as tickets), the stay (brass key tags), little notes that
+   turn over, contacts, questions, and wishes for the couple sent up on a lantern. ── */
+const GI = { car: '<path d="M3 16l2-6.5h14l2 6.5v3h-3v-2H6v2H3z"/><circle cx="7.5" cy="14.5" r="1.2"/><circle cx="16.5" cy="14.5" r="1.2"/>',
+  bus: '<rect x="4.5" y="3" width="15" height="14.5" rx="3"/><path d="M4.5 11h15M8 21v-3.5M16 21v-3.5"/><circle cx="8" cy="14.3" r=".9"/><circle cx="16" cy="14.3" r=".9"/>',
+  plane: '<path d="M2.5 13.5l19-8-5.5 15-4-6.2z"/><path d="M12 14.3l9.5-8.8"/>', door: '<path d="M5.5 21V4h11v17M3 21h18M13.5 12.5h.01"/>',
+  access: '<circle cx="12" cy="4.6" r="1.8"/><path d="M6.5 8.6h11M12 8.6v5.6l4 6.3M12 14.2l-4 6.3"/>', food: '<path d="M5.5 3v7.5a2.8 2.8 0 0 0 5.6 0V3M8.3 3v18M17.5 3c-2.2 2-2.2 7.5 0 9.5V21"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M5 5l1.4 1.4M17.6 17.6L19 19M2.5 12h2M19.5 12h2M5 19l1.4-1.4M17.6 6.4L19 5"/>',
+  gift: '<rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v9h13v-9M12 8v13M12 8C10.5 4 6.5 4 7 6.5S12 8 12 8s4.5.5 5-1.5S13.5 4 12 8"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/>', phone: '<path d="M5 3h4l2 5-2.6 1.7a11 11 0 0 0 5.9 5.9L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+  chat: '<path d="M4 19l1.3-3.6A8 8 0 1 1 8.6 19.2z"/>', pin: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>' };
+const gi = k => svg(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${GI[k] || GI.info}</svg>`, 'ss-gi');
+
+function guideSection(root, content, { sec, reveal, still, doc, win, cleanups, A, B }) {
+  const info = content.info?.show !== false ? [...(content.info?.items || [])] : [];
+  const v = content.venue?.show === true ? content.venue : {}, st = content.stay?.show === true ? content.stay : {};
+  const ev = content.events?.show !== false ? (content.events?.items || []) : [];
+  const ct = content.contacts?.show === true ? (content.contacts.items || []).filter(x => x.name) : [];
+  const fq = content.faq?.show === true ? (content.faq.items || []).filter(x => x.q || x.question) : [];
+  const take = re => { const i = info.findIndex(x => re.test(`${x.icon} ${x.title}`)); return i < 0 ? null : info.splice(i, 1)[0]; };
+  const link = (href, t, cls = 'btn btn-gold') => href ? h('a', { class: cls, href, target: '_blank', rel: 'noopener noreferrer' }, t) : null;
+  const S = (key, ds, eyebrow, title, ...kids) => h('section', { class: `sec sec-${key} ss-g`, 'data-section': ds, id: `ss-${key}` },
+    h('header', { class: 'sec-head' }, h('p', { class: 'eyebrow', text: eyebrow }), h('h2', { class: 'sec-title', text: title })), ...kids);
+  const out = [];
+
+  // 1 · what to wear — one hanging fabric swatch for each day, in that day's colour
+  const dress = take(/dress|attire|outfit/i), dEv = ev.filter(e => e.name && e.dressCode);
+  if (dress?.text || dEv.length) out.push(S('wear', 'wear', 'What to wear', 'The colours of each day',
+    dress?.text ? h('p', { class: 'ss-g-intro', text: dress.text.replace(/\s*Turn the wheel to see them\.?/i, '') }) : null,
+    dEv.length ? h('div', { class: 'ss-sw-wrap' }, h('ul', { class: 'ss-sw' }, dEv.map((e, i) => { const [c, s] = EV_TONE[evIcon(e.name)] || EV_TONE.lotus;
+      return h('li', { class: 'ss-swatch', style: `--ev:${c};--ev-soft:${s};--i:${i}` }, h('span', { class: 'ss-sw-peg', 'aria-hidden': 'true' }),
+        h('span', { class: 'ss-sw-cloth', 'aria-hidden': 'true' }, icon(evIcon(e.name), 'ss-sw-ic')), h('b', { class: 'ss-sw-ev', text: e.name }), h('span', { class: 'ss-sw-dc', text: e.dressCode })); }))) : null));
+
+  // 2 · the venue — an illustrated map whose route draws itself to the pin; the real map loads only when asked
+  const q = encodeURIComponent([v.name, v.address].filter(Boolean).join(', '));
+  const tiles = [['car', 'Parking', [v.parking, v.valet && !/valet/i.test(v.parking || '') ? 'Valet parking is available.' : ''].filter(Boolean).join(' ')],
+    ['bus', 'Getting there', v.transport], ['bus', 'Public transport', v.publicTransport], ['plane', 'Pickups', st.pickup],
+    ...(st.shuttles || []).filter(x => x.route).map(x => ['bus', x.route, x.times]), ['door', 'Entrance', v.entrance], ['access', 'Accessibility', v.accessibility]].filter(t => t[2]);
+  if (v.name || v.address || tiles.length) {
+    let card = null;
+    if (v.name || v.address) {
+      const art = svg(`<svg class="ss-map-art" viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <rect width="320" height="190" fill="#F4EAD6"/><path d="M-10 150C40 120 70 168 120 146S190 96 230 120 300 170 340 140V200H-10z" fill="#CFE0DC"/><path d="M-10 150C40 120 70 168 120 146S190 96 230 120 300 170 340 140" fill="none" stroke="#9DBFB8" stroke-width="1.2"/>
+        <g fill="none" stroke="#E5D3AE" stroke-width="7" stroke-linecap="round"><path d="M-5 60H330M90-5V140M210-5V110M-5 20C80 30 150 10 330 36"/></g>
+        <g fill="none" stroke="#FFFBF1" stroke-width="2" stroke-linecap="round"><path d="M-5 60H330M90-5V140M210-5V110M-5 20C80 30 150 10 330 36"/></g>
+        <g fill="#E0CFA8"><rect x="22" y="72" width="22" height="16" rx="2"/><rect x="120" y="76" width="30" height="18" rx="2"/><rect x="240" y="70" width="26" height="22" rx="2"/><rect x="140" y="28" width="18" height="12" rx="2"/><rect x="250" y="8" width="24" height="14" rx="2"/></g>
+        <path class="ss-map-route" d="M30 38C60 40 80 58 90 60S150 62 170 60 205 66 210 84 214 104 226 110" pathLength="1" fill="none" stroke="#650D25" stroke-width="2.6" stroke-linecap="round" />
+        <circle cx="30" cy="38" r="4.5" fill="#FFFBF1" stroke="#650D25" stroke-width="2"/></svg>`);
+      const pin = h('span', { class: 'ss-map-pin', 'aria-hidden': 'true' }, gi('pin'), h('i'));
+      const box = h('div', { class: 'ss-map' }, art, pin, h('span', { class: 'ss-map-note', text: 'Illustration' }));
+      const live = h('button', { type: 'button', class: 'ss-map-live' }, gi('pin'), 'Show the live map');
+      live.addEventListener('click', () => { box.replaceChildren(h('iframe', { src: `https://maps.google.com/maps?q=${q}&z=15&output=embed`, title: `Map of ${v.name || v.address}`, loading: 'lazy', referrerpolicy: 'no-referrer-when-downgrade', allowfullscreen: '' })); live.remove(); });
+      card = h('article', { class: 'ss-map-card' }, box, live, h('div', { class: 'ss-map-body' },
+        v.name ? h('h3', { class: 'ss-map-name', text: v.name }) : null, v.address ? h('p', { class: 'ss-map-addr', text: v.address }) : null,
+        v.landmark ? h('p', { class: 'ss-map-kv' }, h('b', { text: 'Landmark' }), ` ${v.landmark}`) : null, v.note ? h('p', { class: 'ss-map-note2', text: v.note }) : null,
+        h('div', { class: 'ss-acts' }, link(safeLink(v.mapsUrl) || `https://www.google.com/maps/search/?api=1&query=${q}`, 'Open in Google Maps'), link(`https://www.google.com/maps/dir/?api=1&destination=${q}`, 'Directions', 'btn btn-line'))));
+    }
+    out.push(S('venue', 'venue', 'Finding us', v.title && !/^the venue$/i.test(v.title) ? v.title : 'The venue', card,
+      tiles.length ? h('h3', { class: 'ss-g-sub', text: 'Parking & getting there' }) : null,
+      tiles.length ? h('ul', { class: 'ss-tix' }, tiles.map(([k, t, x], i) => h('li', { class: 'ss-tic', style: `--i:${i}` }, h('span', { class: 'ss-tic-ic' }, gi(k)), h('span', { class: 'ss-tic-t' }, h('b', { text: t }), h('span', { text: x }))))) : null));
+  }
+
+  // 3 · the stay — brass key tags
+  const hotels = (st.hotels || []).filter(x => x.name);
+  if (hotels.length || st.intro) out.push(S('stay', 'stay', 'Your stay', st.title || 'Rooms for our guests', st.intro ? h('p', { class: 'ss-g-intro', text: st.intro }) : null,
+    h('div', { class: 'ss-keys' }, hotels.map((x, i) => h('article', { class: 'ss-key', style: `--i:${i}` }, h('span', { class: 'ss-key-ring', 'aria-hidden': 'true' }),
+      h('div', { class: 'ss-key-tag' }, h('span', { class: 'ss-key-no', 'aria-hidden': 'true', text: pad2(i + 1) }), h('h3', { text: x.name }), x.address ? h('p', { text: x.address }) : null,
+        x.rooms ? h('p', { class: 'ss-key-kv' }, h('b', { text: 'Rooms' }), ` ${x.rooms}`) : null,
+        x.checkIn || x.checkOut ? h('p', { class: 'ss-key-io' }, x.checkIn ? h('span', {}, h('small', { text: 'Check-in' }), h('b', { text: x.checkIn })) : null, x.checkOut ? h('span', {}, h('small', { text: 'Check-out' }), h('b', { text: x.checkOut })) : null) : null,
+        x.note ? h('p', { class: 'ss-key-note', text: x.note }) : null, link(safeLink(x.bookingUrl), 'Book a room', 'btn btn-gold')))))));
+
+  // 4 · good to know — little notes that turn over, then contacts and questions
+  const kind = x => /food|dining|menu|meal/i.test(`${x.icon} ${x.title}`) ? 'food' : /weather|climate/i.test(`${x.icon} ${x.title}`) ? 'sun' : /gift/i.test(`${x.icon} ${x.title}`) ? 'gift' : 'info';
+  const notes = info.filter(x => x.text);
+  if (notes.length || ct.length || fq.length) out.push(S('know', 'info', 'Good to know', content.info?.title && !/journal/i.test(content.info.title) ? content.info.title : 'Little notes for you',
+    notes.length ? h('ul', { class: 'ss-notes' }, notes.map((x, i) => { const b = h('button', { type: 'button', class: 'ss-note', style: `--i:${i}`, 'aria-expanded': 'false' },
+      h('span', { class: 'ss-note-f' }, h('span', { class: 'ss-note-ic' }, gi(kind(x))), h('b', { text: x.title || 'A note' }), h('small', { text: 'Tap to read' })),
+      h('span', { class: 'ss-note-b' }, h('b', { text: x.title || 'A note' }), h('span', { text: x.text })));
+      b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'))); return h('li', {}, b); })) : null,
+    ct.length ? h('h3', { class: 'ss-g-sub', text: content.contacts?.title || 'For any help' }) : null,
+    ct.length ? h('ul', { class: 'ss-cts' }, ct.map(x => { const ph = String(x.phone || '').replace(/[^\d+]/g, ''), wa = String(x.whatsapp || x.phone || '').replace(/\D/g, '');
+      return h('li', { class: 'ss-ct' }, h('span', { class: 'ss-ct-av', 'aria-hidden': 'true', text: initials([x.name]) }), h('span', { class: 'ss-ct-t' }, h('b', { text: x.name }), x.role || x.relation ? h('small', { text: x.role || x.relation }) : null),
+        ph ? h('a', { class: 'ss-ct-btn', href: `tel:${ph}`, 'aria-label': `Call ${x.name}` }, gi('phone')) : null, wa ? h('a', { class: 'ss-ct-btn', href: `https://wa.me/${wa}`, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `WhatsApp ${x.name}` }, gi('chat')) : null); })) : null,
+    fq.length ? h('h3', { class: 'ss-g-sub', text: content.faq?.title || 'Questions' }) : null,
+    fq.length ? h('div', { class: 'ss-faqs' }, fq.map(x => h('details', { class: 'ss-fq' }, h('summary', { text: x.q || x.question }), h('p', { text: x.a || x.answer || '' })))) : null));
+
+  // 5 · wishes for the couple — sent up on a paper lantern
+  const lantern = h('div', { class: 'ss-lan', 'aria-hidden': 'true' }, h('span', { class: 'ss-lan-body' }, h('i'), h('em')));
+  const wishSec = S('wish', 'wishes', 'Bless the couple', `Your wishes for ${[A, B].filter(Boolean).join(' & ') || 'the couple'}`,
+    h('p', { class: 'ss-g-intro', text: 'Write a few words. They rise on a lantern and reach the couple.' }), h('div', { class: 'ss-wish-sky' }, lantern));
+  const fly = () => { lantern.classList.remove('is-up'); void lantern.offsetWidth; lantern.classList.add('is-up'); };
+  const live = /^\/i\//.test(win.location?.pathname || '');
+  if (!live) {   // the design preview: the lantern flies, nothing is sent
+    const nm = h('input', { id: 'ss-wish-name', maxlength: '80', autocomplete: 'name' }), tx = h('textarea', { id: 'ss-wish-msg', maxlength: '500', rows: '3' });
+    const status = h('p', { class: 'rsvp-status', role: 'status', 'aria-live': 'polite' });
+    const form = h('form', { class: 'rsvp-form wish-form ss-wish-form', novalidate: true },
+      h('div', { class: 'field' }, h('label', { for: 'ss-wish-name', text: 'Your name' }), nm), h('div', { class: 'field' }, h('label', { for: 'ss-wish-msg', text: 'Your wishes' }), tx),
+      h('button', { type: 'submit', class: 'btn btn-gold' }, 'Send it up'), status);
+    form.addEventListener('submit', e => { e.preventDefault(); status.className = 'rsvp-status';
+      if (!tx.value.trim()) { status.textContent = 'Please write your wishes.'; status.classList.add('err'); tx.focus(); return; }
+      lantern.querySelector('em').textContent = tx.value.trim().slice(0, 60); fly(); status.textContent = 'Preview only — this wish was not sent. On a real invitation it reaches the couple.'; });
+    wishSec.append(form);
+  } else {   // a real invitation: use the guest-page wish form, which saves the wish for the couple to approve
+    setTimeout(() => { const f = root.querySelector('.sec-memories .wish-form'); if (!f) { wishSec.remove(); return; }
+      const host = f.closest('.sec-memories'); wishSec.append(f); f.querySelector('.btn')?.classList.replace('btn-burgundy', 'btn-gold');
+      new MutationObserver((_, o) => { if (f.querySelector('.thanks-title')) { fly(); o.disconnect(); } }).observe(f, { childList: true });
+      if (host && !host.querySelector('.mem-feed, .mem-up, .mem-thanks, .mem-ann')) host.remove(); }, 0);
+  }
+  out.push(wishSec);
+
+  const old = ['info', 'venue', 'stay', 'contacts', 'faq'].map(sec).filter(Boolean);
+  const anchor = sec('custom') || sec('rsvp') || sec('closing') || old[old.length - 1];
+  if (!anchor) return; anchor.before(...out); old.forEach(o => o.remove());
+  out.forEach(s => { reveal(s, 'in'); reveal(s, 'is-in', '0px 0px -12% 0px'); });
+  if (still) out.forEach(s => s.classList.add('in', 'is-in'));
+  const e = sec('events'); if (e) e.id ||= 'ss-events'; const r = sec('rsvp'); if (r) r.id ||= 'ss-rsvp';
 }
