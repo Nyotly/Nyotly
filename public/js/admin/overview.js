@@ -1,5 +1,6 @@
 // Nyota HQ · Overview — only real numbers. Where data isn't collected yet, an honest empty state says when it arrives.
 import { missionSection } from './mission.js';
+import { publishSection } from './designs.js';
 import { $, svg, rpc, rest, num, when, countUp, session } from './core.js';
 
 const I = {
@@ -76,7 +77,7 @@ export async function renderOverview(panel, go) {
   try {
     [o, drafts, live] = await Promise.all([rpc('admin_overview'), rest('invitations?select=slug,template_id,created_at&is_demo=eq.false&payment_status=eq.unpaid&order=created_at.desc&limit=5').catch(() => []), rpc('admin_live').catch(() => null)]);
   } catch (e) { panel.replaceChildren($('p', { class: 'cc-error', text: 'Could not load the overview: ' + e.message })); return; }
-  const mission = await missionSection(go);
+  const [mission, ready] = await Promise.all([missionSection(go), publishSection()]);
   const avatar = await portrait();
   const hour = new Date().getHours();
   const hello = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
@@ -91,6 +92,7 @@ export async function renderOverview(panel, go) {
       $('h2', { class: 'cc-h1' }, `${hello}, AJ 🫶`),
       $('p', { class: 'cc-lede', text: 'Here is NYOTLY today. Every number below is real; sections that are not collecting data yet say so. Times are India time.' })),
 
+    ...(ready ? [ready] : []),
     mission,
     liveSection(live, go),
 
