@@ -23,9 +23,9 @@ export const config = {
   catalogue: {
     opening: 'envelope', opens: 'Tap the gold wax seal, the envelope opens and the card rises out', palette: 'rich', style: 'Royal',
     cover: '/img/designs/swarn-sutra',
-    summary: 'The NYOTLY wedding experience. A golden thread runs through it: an embossed envelope with your initials in gold wax, a wheel of celebrations you turn with a finger, families in 3D, memories hanging in gold frames and a wedding journal of notes.',
+    summary: 'The NYOTLY wedding experience. A golden thread ties an embossed envelope under a gold wax seal with your initials; tap it and the envelope opens into a palace-window invitation, a wheel of celebrations in their own colours, families in 3D, memories that glide past as you scroll, and everything guests need, from dress code and map to stay and wishes.',
     formats: ['Invitation website'],
-    features: ['Cinematic envelope opening with drifting gold', 'Gold wax seal with your initials', 'Wheel of celebrations you turn', 'Two souls, two stories: tap to discover the couple', 'The little things that make you, you', 'Families in a 3D gallery', 'Memories in hanging gold frames', 'Wedding journal of notes: venue, stay, dress code and more', 'Live countdown', 'Directions & add to calendar', 'Guest RSVP', 'Background music'],
+    features: ['Full-screen envelope tied with a golden thread', 'Gold wax seal with your initials', 'Palace-window invitation with a swinging medallion', 'Shri Ganesh invitation with a lotus halo', 'Scratch the gold coin to reveal the date', 'Temple-bell countdown', 'Wheel of celebrations, each in its own colour', 'Two souls, two stories: tap to discover the couple', 'Families in a 3D gallery', 'Memories that glide past as you scroll', 'Dress code for every celebration', 'Venue map with live Google Map', 'Parking & travel', 'Stay with check-in times', 'Good-to-know notes', 'Wishes for the couple', 'Directions & add to calendar', 'Guest RSVP', 'Background music'],
     price: 999
   },
 

@@ -40,7 +40,7 @@ export const opening = args => ownOpening(args, 'ss', s => {
 
   // gold dust: a few dozen soft points, capped pixel ratio, stops with the opening
   const c = cv.getContext('2d'); let W = 0, H = 0, burst = 0; const motes = [];
-  const size = () => { W = s.stage.clientWidth; H = s.stage.clientHeight; const ew = env.offsetWidth, eh = env.offsetHeight; if (ew && eh && W < 820) env.style.setProperty('--cover', (Math.max(W / ew, H / eh) * 1.07).toFixed(3)); const d = Math.min(1.5, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); };
+  const size = () => { W = s.stage.clientWidth; H = s.stage.clientHeight; const ew = env.offsetWidth, eh = env.offsetHeight; const full = !!(ew && eh && W < 820); s.stage.closest('.ow')?.classList.toggle('ss-full', full); if (full) env.style.setProperty('--cover', (Math.max(W / ew, H / eh) * 1.07).toFixed(3)); else env.style.removeProperty('--cover'); const d = Math.min(1.5, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); };
   size(); addEventListener('resize', size); s.onEnd(() => removeEventListener('resize', size));
   const mote = (x, y, fast) => ({ x: x ?? Math.random() * W, y: y ?? Math.random() * H, r: .6 + Math.random() * 1.9, vx: (Math.random() - .5) * (fast ? .5 : .06), vy: fast ? -(.15 + Math.random() * .6) : -(.02 + Math.random() * .07), p: Math.random() * 6.3, life: fast ? 1 : 0 });
   for (let i = 0; i < Math.min(70, Math.round(W * H / 9000)); i++) motes.push(mote());
