@@ -96,6 +96,9 @@ const icon = (k, cls = 'ss-ic') => svg(`<svg viewBox="0 0 24 24" fill="none" str
 const EV_ICON = [[/roka|tilak|sagai|mangni|engage|ring/i, 'rings'], [/haldi|pithi|ubtan/i, 'haldi'], [/mehendi|mehndi|henna/i, 'mehendi'], [/sangeet|music|cocktail|dance/i, 'music'], [/baraat|barat/i, 'dhol'],
   [/jaimala|varmala|jaymala|garland/i, 'garland'], [/phera|vivah|wedding|shaadi|shadi|lagan|mandap|saat/i, 'fire'], [/vidaai|vidai|bidai|doli/i, 'doli'], [/reception|party|walima/i, 'glasses'], [/dinner|lunch|bhoj|feast|breakfast/i, 'feast']];
 const evIcon = n => (EV_ICON.find(([re]) => re.test(n)) || [0, 'lotus'])[1];
+// each celebration wears its own colour (deep enough for ivory words on it)
+const EV_TONE = { rings: ['#A3304F', '#F8DCE3'], haldi: ['#B07A0A', '#FBEBC0'], mehendi: ['#4C7434', '#E2EDD3'], music: ['#6A2C78', '#EBDDF0'], dhol: ['#C0571A', '#FBE0CC'],
+  garland: ['#9E1B2F', '#F6D9DC'], fire: ['#9E1B2F', '#F6D9DC'], doli: ['#B45F78', '#F8E1E8'], glasses: ['#23305A', '#DDE2F0'], feast: ['#7A4A1E', '#F2E2CF'], lotus: ['#650D25', '#F3E2E2'] };
 const pad2 = n => String(n).padStart(2, '0');
 
 export function page(root, { config, content, image, cleanups, still }) {
@@ -112,30 +115,14 @@ export function page(root, { config, content, image, cleanups, still }) {
   const thread = h('div', { class: 'ss-thread', 'aria-hidden': 'true' }, h('i')); root.append(thread);
   if (!still) onScroll(root, w => { const r = root.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - w.innerHeight))); thread.firstChild.style.transform = `scaleY(${p.toFixed(4)})`; }, cleanups);
 
-  /* main invitation */
-  const cv = sec('cover');
-  if (cv) {
-    const at = cover.date ? new Date(`${cover.date}T${cover.time || '12:00'}:00+05:30`) : null;
-    const medal = couplePhoto ? h('figure', { class: 'ss-hero-photo' }, img(couplePhoto, '(min-width: 700px) 340px, 60vw', null, `${A} and ${B}`)) : h('figure', { class: 'ss-hero-medal', 'aria-hidden': 'true' }, mono(monoTxt));
-    const sparks = h('div', { class: 'ss-sparks', 'aria-hidden': 'true' }, Array.from({ length: 14 }, (_, i) => h('i', { style: `--x:${(i * 37) % 100}%;--d:${(i * 0.7) % 6}s;--s:${.6 + (i % 4) * .25}` })));
-    cv.replaceChildren(sparks, h('div', { class: 'ss-hero-card' },
-      h('img', { class: 'ss-hero-paper', src: `${sw.card}-800.webp`, srcset: `${sw.card}-800.webp 800w, ${sw.card}.webp 1000w`, sizes: '(min-width: 700px) 560px, 94vw', alt: '', decoding: 'async', fetchpriority: 'high' }),
-      h('div', { class: 'ss-hero-in' },
-        cover.heading ? h('p', { class: 'ss-hero-k', text: cover.heading }) : null, medal,
-        h('h1', { class: 'ss-hero-names' }, nameSpan(A, 'ss-n', 'a'), B ? h('span', { class: 'ss-amp', text: '&' }) : null, B ? nameSpan(B, 'ss-n', 'b') : null),
-        cover.message ? h('p', { class: 'ss-hero-msg', text: cover.message }) : null,
-        at ? h('p', { class: 'ss-hero-date' }, h('span', { text: fmtDate(at, { weekday: 'long' }) }), h('b', { text: fmtDate(at, { day: 'numeric', month: 'long', year: 'numeric' }) }), cover.time ? h('span', { text: timeOf(at) }) : null) : null,
-        cover.city ? h('p', { class: 'ss-hero-city', text: cover.city }) : null,
-        cover.familyLine ? h('p', { class: 'ss-hero-fam', text: cover.familyLine }) : null,
-        cover.hashtag ? h('p', { class: 'ss-hero-tag', text: cover.hashtag }) : null)),
-      h('a', { class: 'scroll-cue ss-cue', href: '#after-cover' }, h('span', { text: 'Begin the story' }), h('i', { 'aria-hidden': 'true' })));
-    cv.classList.add('ss-hero');
-  }
+  heroSection(sec('cover'), cover, { A, B, couplePhoto, monoTxt, doc, win, cleanups, still });
+  inviteSection(sec('invite'), content.invite, cover, { A, B, reveal, still });
 
   coupleSection(sec('couple'), content.couple, { image, reveal });
   familySection(sec('family'), content.family, { image, sheet });
   wheelSection(sec('events'), { monoTxt });
-  memoriesSection(sec('gallery'), gal, { image, doc, reveal });
+  countdownSection(sec('countdown'), cover, { A, B, reveal, still, cleanups });
+  memoriesSection(sec('gallery'), gal, { image, doc, reveal, still, cleanups });
   journalSection(root, content, { sec, reveal });
 
   /* closing */
@@ -273,10 +260,20 @@ function wheelSection(el, { monoTxt }) {
   const hub = h('div', { class: 'ss-wh-hub', 'aria-hidden': 'true' }, h('em', { text: monoTxt }), hubDay, hubMon);
   const wheel = h('div', { class: `ss-wh${N > 9 ? ' is-many' : ''}` }, ring, hub, h('div', { class: 'ss-wh-tabs', role: 'tablist', 'aria-label': 'Celebrations' }, tabs));
   list.before(h('div', { class: 'ss-wh-wrap' }, wheel));
+  const CLOCK = '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/>', PIN = '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>';
+  const small = d => svg(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`, 'ss-ic');
+  cards.forEach((cd, k) => { const ic = evIcon(info[k].name), [tone, soft] = EV_TONE[ic] || EV_TONE.lotus, at = info[k].at;
+    cd.style.setProperty('--ev', tone); cd.style.setProperty('--ev-soft', soft);
+    cd.prepend(h('div', { class: 'ss-evh', 'aria-hidden': 'true' },
+      h('span', { class: 'ss-evh-leaf' }, h('b', { text: at ? fmtDate(at, { day: 'numeric' }) : '' }), h('small', { text: at ? fmtDate(at, { month: 'short' }) : '' }), h('i', { text: at ? fmtDate(at, { weekday: 'short' }) : '' })),
+      h('span', { class: 'ss-evh-k' }, h('small', { text: 'Celebration' }), h('b', { text: `${pad2(k + 1)} / ${pad2(N)}` })), h('span', { class: 'ss-evh-ic' }, icon(ic))));
+    cd.append(h('span', { class: 'ss-evh-wm', 'aria-hidden': 'true' }, icon(ic)));
+    cd.querySelector('.evs-time')?.prepend(small(CLOCK)); cd.querySelector('.evs-venue')?.prepend(small(PIN)); });
   list.classList.add('ss-ev-detail');
   let cur = -1, turn = 0;
   const select = (k, focus) => { const n = ((k % N) + N) % N; if (cur >= 0) turn += (((n - cur + N + N / 2) % N) - N / 2) * STEP; else turn = n * STEP; cur = n;
     marker.style.transform = `rotate(${turn}deg)`;
+    wheel.style.setProperty('--evc', cards[n].style.getPropertyValue('--ev'));
     segs.forEach((s, j) => s.classList.toggle('on', j === n)); tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === n)); t.tabIndex = j === n ? 0 : -1; });
     cards.forEach((cd, j) => { cd.hidden = j !== n; if (j === n) { cd.setAttribute('aria-labelledby', tabs[j].id); cd.classList.remove('ss-ev-in'); void cd.offsetWidth; cd.classList.add('ss-ev-in'); } });
     const at = info[n].at; hubDay.textContent = at ? fmtDate(at, { day: 'numeric' }) : ''; hubMon.textContent = at ? fmtDate(at, { month: 'short' }) : '';
@@ -287,27 +284,50 @@ function wheelSection(el, { monoTxt }) {
   el.classList.add('ss-has-wheel');
 }
 
-/* ── Our memories: photographs framed and hung on a gilt rail, one chapter at a time ── */
-function memoriesSection(el, items, { image, doc, reveal }) {
-  if (!el) return; const head = el.querySelector('.sec-head');
+/* ── Our memories: a gallery walk. The section holds still while the guest scrolls, and the gilt rail glides past
+   sideways: a hanging plaque opens each chapter, then its framed photographs. The frames swing with the speed of the
+   scroll and settle when it stops. Tap a frame to see it whole. (Without motion it is a plain swipe row.) ── */
+function memoriesSection(el, items, { image, doc, reveal, still, cleanups }) {
+  if (!el) return; const head = el.querySelector('.sec-head'), win = doc.defaultView || window;
   const photos = items.map(g => ({ ...g, res: image(g.photo) })).filter(g => g.res); if (!photos.length) return;
   const chapters = []; photos.forEach(p => { const k = String(p.album || '').trim() || 'Our memories'; let c = chapters.find(x => x.k === k); if (!c) chapters.push(c = { k, ps: [] }); c.ps.push(p); });
   const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
-  const row = h('div', { class: 'ss-hc-row', tabindex: '0', 'aria-label': 'Photographs' });
-  const tabs = chapters.length > 1 ? chapters.map((c, k) => h('button', { type: 'button', role: 'tab', class: 'ss-chip', onclick: () => show(k) }, h('span', { text: ROMAN[k] || k + 1 }), c.k)) : [];
-  const tabRow = tabs.length ? h('div', { class: 'ss-chips', role: 'tablist', 'aria-label': 'Chapters' }, tabs) : null;
-  const lb = lightbox(doc);
-  const show = k => { const c = chapters[k]; tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === k)); t.tabIndex = j === k ? 0 : -1; });
-    row.replaceChildren(...c.ps.map((p, j) => h('figure', { class: 'ss-hc', style: `--i:${j}` },
-      h('button', { type: 'button', class: 'ss-hc-link', 'aria-label': `View photograph${p.caption ? ': ' + p.caption : ''}`, onclick: () => lb.open(c.ps, j) },
-        h('span', { class: 'ss-hc-hang' }, h('span', { class: 'ss-hc-wire', 'aria-hidden': 'true' }),
-          h('span', { class: 'ss-hc-stage' }, h('span', { class: 'ss-frame-body' }, h('span', { class: 'ss-frame-inner' }, img(p.res, '(max-width: 760px) 46vw, 240px', null, p.caption || p.res.alt || '')), h('span', { class: 'ss-frame-glare' }))))),
-      p.caption ? h('figcaption', { class: 'ss-hc-name', text: p.caption.replace(/\s*·\s*sample artwork$/i, '') }) : null,
-      /sample artwork/i.test(p.caption || '') ? h('small', { class: 'ss-hc-n', text: 'Sample artwork' }) : h('small', { class: 'ss-hc-n', text: `${c.k}` }))));
-    row.scrollLeft = 0; };
-  if (tabRow) tabKeys(tabRow, tabs, show);
-  el.replaceChildren(...[head, tabRow, row, h('p', { class: 'ss-hint', text: 'Swipe for more · tap a frame to see it whole' })].filter(Boolean));
-  show(0); reveal(row);
+  const lb = lightbox(doc), all = chapters.flatMap(c => c.ps);
+  const frames = [], marks = [];
+  const rail = h('i', { class: 'ss-gw-rail', 'aria-hidden': 'true' }), track = h('div', { class: 'ss-hc-row', tabindex: '0', 'aria-label': 'Photographs' }, rail);
+  chapters.forEach((c, k) => {
+    if (chapters.length > 1) { const pl = h('div', { class: 'ss-hc ss-hc-plaque', style: `--i:${frames.length}` },
+      h('span', { class: 'ss-hc-hang' }, h('span', { class: 'ss-hc-wire', 'aria-hidden': 'true' }),
+        h('span', { class: 'ss-plq' }, h('small', { text: `Chapter ${ROMAN[k] || k + 1}` }), h('b', { text: c.k }), h('i', { text: `${c.ps.length} ${c.ps.length > 1 ? 'photographs' : 'photograph'}` }))));
+      track.append(pl); frames.push(pl); marks.push(pl); }
+    c.ps.forEach(p => { const j = all.indexOf(p);
+      const f = h('figure', { class: 'ss-hc', style: `--i:${frames.length}` },
+        h('button', { type: 'button', class: 'ss-hc-link', 'aria-label': `View photograph${p.caption ? ': ' + p.caption : ''}`, onclick: () => lb.open(all, j) },
+          h('span', { class: 'ss-hc-hang' }, h('span', { class: 'ss-hc-wire', 'aria-hidden': 'true' }),
+            h('span', { class: 'ss-hc-stage' }, h('span', { class: 'ss-frame-body' }, h('span', { class: 'ss-frame-inner' }, img(p.res, '(max-width: 760px) 60vw, 300px', null, p.caption || p.res.alt || '')), h('span', { class: 'ss-frame-glare' }))))),
+        p.caption ? h('figcaption', { class: 'ss-hc-name', text: p.caption.replace(/\s*·\s*sample artwork$/i, '') }) : null,
+        h('small', { class: 'ss-hc-n', text: /sample artwork/i.test(p.caption || '') ? 'Sample artwork' : c.k }));
+      track.append(f); frames.push(f); }); });
+  const chips = chapters.length > 1 ? chapters.map((c, k) => h('button', { type: 'button', class: 'ss-chip', 'aria-pressed': String(!k), onclick: () => jump(k) }, h('span', { text: ROMAN[k] || k + 1 }), c.k)) : [];
+  const bar = h('span', { class: 'ss-gw-bar', 'aria-hidden': 'true' }, h('i'));
+  const hint = h('p', { class: 'ss-hint', text: 'Keep scrolling · tap a frame to see it whole' });
+  const stick = h('div', { class: 'ss-gw-stick' }, head, chips.length ? h('div', { class: 'ss-chips ss-gw-chips' }, chips) : null, track, bar, hint);
+  const walk = !still && matchMedia('(prefers-reduced-motion: no-preference)').matches && frames.length > 1;
+  el.replaceChildren(walk ? h('div', { class: 'ss-gw' }, stick) : stick);
+  let jump = k => { const m = marks[k]; if (m) track.scrollTo({ left: m.offsetLeft - 18, behavior: 'smooth' }); chips.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k))); };
+  if (!walk) { hint.textContent = 'Swipe for more · tap a frame to see it whole'; reveal(track); return; }
+  el.classList.add('ss-walking'); track.classList.add('is-in');
+  const gw = el.firstChild; let dist = 0, last = null, vel = 0, chap = 0;
+  const size = () => { dist = Math.max(0, track.scrollWidth - track.clientWidth); rail.style.width = `${track.scrollWidth}px`; gw.style.height = `${Math.round(stick.offsetHeight + dist * 1.15)}px`; };
+  size(); if ('ResizeObserver' in win) { const ro = new ResizeObserver(size); ro.observe(stick); cleanups.push(() => ro.disconnect()); }
+  const progress = () => { const r = gw.getBoundingClientRect(), span = Math.max(1, gw.offsetHeight - stick.offsetHeight); return Math.max(0, Math.min(1, -r.top / span)); };
+  jump = k => { const m = marks[k]; if (!m) return; const span = gw.offsetHeight - stick.offsetHeight, x = Math.min(dist, Math.max(0, m.offsetLeft - 18));
+    win.scrollTo({ top: gw.getBoundingClientRect().top + win.scrollY + (dist ? x / dist : 0) * span + 2, behavior: 'smooth' }); };
+  onScroll(el, () => { const p = progress(), x = p * dist; track.style.setProperty('--gx', `${(-x).toFixed(1)}px`); bar.firstChild.style.transform = `scaleX(${p.toFixed(4)})`;
+    if (last != null) vel = Math.max(-1, Math.min(1, (x - last) / 40)); last = x;
+    track.style.setProperty('--swing', `${(vel * -9).toFixed(2)}deg`); clearTimeout(track._t); track._t = setTimeout(() => track.style.setProperty('--swing', '0deg'), 120);
+    let k = 0; marks.forEach((m, j) => { if (m.offsetLeft - 40 <= x + track.clientWidth * .3) k = j; });
+    if (k !== chap) { chap = k; chips.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k))); } }, cleanups);
 }
 function lightbox(doc) {
   let set = [], at = 0;
@@ -365,4 +385,104 @@ function journalSection(root, content, { sec, reveal }) {
   const anchor = old[0] || sec('rsvp') || sec('closing'); if (!anchor) return; anchor.before(journal); old.forEach(o => o.remove()); reveal(journal, 'in');
   show(0);
   const e = sec('events'); if (e) e.id ||= 'ss-events'; const r = sec('rsvp'); if (r) r.id ||= 'ss-rsvp';
+}
+
+/* ── The main invitation: a jharokha arch of ivory paper in a maroon velvet night. A gold thread draws the arch,
+   the couple's medallion hangs from its peak on that thread and sways, the names are written in and a gilt light
+   passes over them. The arch leans with the guest's finger (or the phone's tilt). ── */
+function heroSection(cv, cover, { A, B, couplePhoto, monoTxt, doc, win, cleanups, still }) {
+  if (!cv) return;
+  const at = cover.date ? new Date(`${cover.date}T${cover.time || '12:00'}:00+05:30`) : null;
+  const pin = svg('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>', 'ss-ic');
+  const NS = 'http://www.w3.org/2000/svg', mk = (t, a) => { const e = doc.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const shape = mk('svg', { class: 'ss-h-shape', 'aria-hidden': 'true', focusable: 'false' });
+  const fill = mk('path', { class: 'ss-h-fill' }), outer = mk('path', { class: 'ss-h-line', pathLength: '1' }), inner = mk('path', { class: 'ss-h-line ss-h-line2', pathLength: '1' });
+  const defs = mk('defs', {}); const lg = mk('linearGradient', { id: 'ssHPaper', x1: '0', y1: '0', x2: '0', y2: '1' });
+  [['0', '#FFFDF6'], ['.55', '#FBF3E2'], ['1', '#F2E3C4']].forEach(([o, c]) => lg.append(mk('stop', { offset: o, 'stop-color': c })));
+  defs.append(lg); shape.append(defs, fill, outer, inner);
+  const medal = h('button', { type: 'button', class: 'ss-h-medal', 'aria-label': 'Swing the medallion' },
+    h('span', { class: 'ss-h-cord', 'aria-hidden': 'true' }),
+    h('span', { class: 'ss-h-disc' }, couplePhoto ? img(couplePhoto, '120px', null, `${A} and ${B}`) : h('span', { class: 'ss-h-mono', 'aria-hidden': 'true', text: monoTxt })));
+  medal.addEventListener('click', () => { medal.classList.remove('is-swing'); void medal.offsetWidth; medal.classList.add('is-swing'); });
+  const nm = (n, k) => h('span', { class: `ss-h-n ss-h-n${k}`, text: n });
+  const cells = at ? [h('span', { class: 'ss-h-dc' }, h('small', { text: fmtDate(at, { weekday: 'long' }) })),
+    h('span', { class: 'ss-h-dc ss-h-dmid' }, h('b', { text: fmtDate(at, { day: 'numeric' }) }), h('small', { text: fmtDate(at, { month: 'long', year: 'numeric' }) })),
+    cover.time ? h('span', { class: 'ss-h-dc' }, h('small', { text: timeOf(at) })) : null].filter(Boolean) : [];
+  const body = h('div', { class: 'ss-h-in' },
+    cover.heading ? h('p', { class: 'ss-h-k ss-h-step', style: '--s:0', text: cover.heading }) : null,
+    h('h1', { class: 'ss-h-names' }, nm(A, 'a'), B ? h('span', { class: 'ss-h-tie', 'aria-hidden': 'true' }, h('i'), h('em', { text: '&' }), h('i')) : null, B ? h('span', { class: 'ss-vh', text: ' and ' }) : null, B ? nm(B, 'b') : null),
+    cover.message ? h('p', { class: 'ss-h-msg ss-h-step', style: '--s:3', text: cover.message }) : null,
+    cells.length ? h('p', { class: `ss-h-date ss-h-step${cells.length < 3 ? ' is-two' : ''}`, style: '--s:4' }, cells) : null,
+    cover.city ? h('p', { class: 'ss-h-city ss-h-step', style: '--s:5' }, pin, h('span', { text: cover.city })) : null,
+    cover.familyLine ? h('p', { class: 'ss-h-fam ss-h-step', style: '--s:6', text: cover.familyLine }) : null,
+    cover.hashtag ? h('p', { class: 'ss-h-tag ss-h-step', style: '--s:6', text: cover.hashtag }) : null);
+  const arch = h('div', { class: 'ss-h-arch' }, shape, medal, body);
+  const tilt = h('div', { class: 'ss-h-tilt' }, arch);
+  const dust = h('div', { class: 'ss-sparks', 'aria-hidden': 'true' }, Array.from({ length: 16 }, (_, i) => h('i', { style: `--x:${(i * 37) % 100}%;--d:${(i * 0.7) % 6}s;--s:${.6 + (i % 4) * .25}` })));
+  cv.replaceChildren(h('div', { class: 'ss-h-velvet', 'aria-hidden': 'true' }, h('i')), dust,
+    h('p', { class: 'ss-h-shubh', lang: 'hi', text: 'शुभ विवाह' }), tilt,
+    h('a', { class: 'ss-h-cue', href: '#after-cover' }, h('span', { text: 'Begin the story' }), h('i', { 'aria-hidden': 'true' }, h('b'))));
+  cv.classList.add('ss-hero');
+  // the arch is drawn for its real size, so the ogee top keeps its shape however tall the words make it
+  const draw = () => { const w = arch.clientWidth, ht = arch.clientHeight; if (!w || !ht) return; const cap = Math.min(w * .42, ht * .4), r = v => Math.round(v * 10) / 10;
+    const path = (i) => { const x0 = i, x1 = w - i, y1 = ht - i, top = i * 1.6, sh = cap + i * .3, mid = w / 2;
+      return `M${r(x0)} ${r(y1)}L${r(x0)} ${r(sh)}C${r(x0)} ${r(sh - cap * .46)} ${r(mid - w * .17)} ${r(top + cap * .3)} ${r(mid)} ${r(top)}C${r(mid + w * .17)} ${r(top + cap * .3)} ${r(x1)} ${r(sh - cap * .46)} ${r(x1)} ${r(sh)}L${r(x1)} ${r(y1)}Z`; };
+    shape.setAttribute('viewBox', `0 0 ${w} ${ht}`); fill.setAttribute('d', path(1)); outer.setAttribute('d', path(1.5)); inner.setAttribute('d', path(9));
+    arch.style.setProperty('--cap', `${r(cap)}px`); };
+  draw();
+  if ('ResizeObserver' in win) { const ro = new ResizeObserver(draw); ro.observe(arch); cleanups.push(() => ro.disconnect()); }
+  // begin when the guest is actually looking: after the envelope has gone (or at once when there is none)
+  let begun = false; const begin = () => { if (begun) return; begun = true; cv.classList.add('is-on'); };
+  if (still) begin(); else {
+    doc.addEventListener('nyotly:leaving', begin, { once: true }); doc.addEventListener('nyotly:opened', () => setTimeout(begin, 60), { once: true });
+    if (!doc.querySelector('.ow')) win.requestAnimationFrame(() => setTimeout(begin, 120)); const t = setTimeout(begin, 12000); cleanups.push(() => clearTimeout(t));
+    // lean with the finger, or with the phone
+    let raf = 0; const lean = (x, y) => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { tilt.style.setProperty('--rx', `${(-y * 5).toFixed(2)}deg`); tilt.style.setProperty('--ry', `${(x * 7).toFixed(2)}deg`); tilt.style.setProperty('--px', (x * 2).toFixed(3)); }); };
+    const pm = e => { const b = cv.getBoundingClientRect(); lean((e.clientX - b.left) / b.width - .5, (e.clientY - b.top) / b.height - .5); };
+    const pl = () => lean(0, 0);
+    const go = e => { if (e.gamma == null) return; lean(Math.max(-1, Math.min(1, e.gamma / 30)) / 2, Math.max(-1, Math.min(1, (e.beta - 45) / 30)) / 2); };
+    cv.addEventListener('pointermove', pm); cv.addEventListener('pointerleave', pl); win.addEventListener('deviceorientation', go);
+    cleanups.push(() => { cv.removeEventListener('pointermove', pm); cv.removeEventListener('pointerleave', pl); win.removeEventListener('deviceorientation', go); cancelAnimationFrame(raf); });
+  }
+}
+
+/* ── The formal invitation: a patrika. A lotus halo of gold petals opens behind Shri Ganesh's blessing, the verse is
+   unveiled line by line, a single gold thread runs once round the page, and the two names meet over a knot. ── */
+function inviteSection(el, c, cover, { A, B, reveal }) {
+  if (!el || !c) return;
+  const petals = Array.from({ length: 16 }, (_, i) => `<path d="M60 60C55 46 55 30 60 14C65 30 65 46 60 60Z" transform="rotate(${i * 22.5} 60 60)" pathLength="1"/>`).join('');
+  const halo = svg(`<svg class="ss-pk-halo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="ss-pk-pet" fill="none" stroke="currentColor" stroke-width=".5">${petals}</g><circle cx="60" cy="60" r="20" fill="none" stroke="currentColor" stroke-width=".4" pathLength="1"/><circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width=".35" stroke-dasharray=".6 2.2"/></svg>`);
+  const thread = h('span', { class: 'ss-pk-thread', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i'));
+  const corner = k => svg(`<svg class="ss-pk-c ss-pk-c${k}" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M2 38V14C2 7 7 2 14 2h24M8 38V18c0-6 4-10 10-10h20" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="14" cy="14" r="2.4" fill="currentColor"/></svg>`);
+  let step = 0; const st = () => `--s:${step++}`;
+  const verse = lines(c.verse);
+  const card = h('div', { class: 'ss-pk' }, thread, corner(1), corner(2), corner(3), corner(4),
+    h('div', { class: 'ss-pk-top' }, halo, c.blessing ? h('p', { class: 'ss-pk-bless', lang: /[\u0900-\u097F]/.test(c.blessing) ? 'hi' : null, text: c.blessing }) : null),
+    c.greeting ? h('p', { class: 'ss-pk-greet ss-pk-step', style: st(), text: c.greeting }) : null,
+    verse.length ? h('div', { class: 'ss-pk-verse', lang: /[\u0900-\u097F]/.test(c.verse) ? 'hi' : null }, verse.map(t => h('p', { class: 'ss-pk-line', style: st() }, h('span', { text: t })))) : null,
+    c.hosts ? h('p', { class: 'ss-pk-hosts ss-pk-step', style: st(), text: c.hosts }) : null,
+    c.request ? h('p', { class: 'ss-pk-req ss-pk-step', style: st(), text: c.request }) : null,
+    h('p', { class: 'ss-pk-names ss-pk-step', style: st() }, h('span', { class: 'ss-pk-n', text: A }),
+      B ? h('span', { class: 'ss-pk-weds' }, h('i', { 'aria-hidden': 'true' }), h('b', { text: c.connector || '&' }), h('i', { 'aria-hidden': 'true' })) : null, B ? h('span', { class: 'ss-pk-n', text: B }) : null),
+    c.message ? h('p', { class: 'ss-pk-msg ss-pk-step', style: st(), text: c.message }) : null);
+  el.replaceChildren(card); reveal(el, 'is-in', '0px 0px -20% 0px');
+}
+
+/* ── The countdown: four temple bells hang from a marigold toran. Each bell carries its number on a silk tag;
+   the seconds bell rings (swings) every second, and the others answer when their number changes. ── */
+function countdownSection(el, cover, { A, B, reveal, still, cleanups }) {
+  const grid = el?.querySelector('.cd-grid'); if (!grid) return;
+  const at = cover.date ? new Date(`${cover.date}T${cover.time || '12:00'}:00+05:30`) : null;
+  const head = el.querySelector('.sec-head');
+  if (at && head) head.append(h('p', { class: 'ss-cd-date' }, h('span', { text: [A, B].filter(Boolean).join(' & ') }), h('b', { text: fmtDate(at, { day: 'numeric', month: 'long', year: 'numeric' }) })));
+  const BELL = '<svg viewBox="0 0 60 64" aria-hidden="true" focusable="false"><defs><linearGradient id="ssBell" x1="0" x2="1"><stop offset="0" stop-color="#7E5F22"/><stop offset=".35" stop-color="#F3DFA6"/><stop offset=".6" stop-color="#C9A24E"/><stop offset="1" stop-color="#6E5220"/></linearGradient></defs><circle cx="30" cy="6" r="4.5" fill="none" stroke="#B08A3E" stroke-width="2"/><path d="M30 10c-11 0-17 9-17 21v13l-6 8h46l-6-8V31c0-12-6-21-17-21z" fill="url(#ssBell)"/><path d="M8 52h44" stroke="#6E5220" stroke-width="2"/><path d="M17 40h26" stroke="rgba(110,82,32,.5)" stroke-width="1"/><circle class="ss-bell-cl" cx="30" cy="57" r="4.5" fill="#B08A3E"/></svg>';
+  [...grid.children].forEach((cell, i) => { cell.style.setProperty('--i', i);
+    const b = cell.querySelector('b'), lab = cell.querySelector('span');
+    const tag = h('span', { class: 'ss-cd-tag' }); if (b) tag.append(b); if (lab) tag.append(lab);
+    cell.replaceChildren(h('span', { class: 'ss-cd-str', 'aria-hidden': 'true' }), svg(BELL, 'ss-cd-bell'), h('span', { class: 'ss-cd-cord', 'aria-hidden': 'true' }), tag);
+    if (still || !b || !('MutationObserver' in window)) return;
+    const mo = new MutationObserver(() => { cell.classList.remove('is-ring'); void cell.offsetWidth; cell.classList.add('is-ring'); });
+    mo.observe(b, { childList: true, characterData: true, subtree: true }); cleanups.push(() => mo.disconnect()); });
+  grid.before(h('div', { class: 'ss-toran', 'aria-hidden': 'true' }, Array.from({ length: 9 }, (_, i) => h('i', { style: `--i:${i}` }))));
+  el.classList.add('ss-cd'); reveal(el);
 }
