@@ -358,7 +358,7 @@ export const sections = {
     const cv = ctx.content.cover;
     const person = (k, first) => {
       const name = c['name' + k] || first;
-      const facts = [['Education', c['edu' + k]], ['Profession', c['work' + k]], ['Loves', c['hobbies' + k]], ['Speaks', c['langs' + k]]].filter(x => x[1]);
+      const facts = [['Fondly called', c['nickname' + k]], ['Education', c['edu' + k]], ['Profession', c['work' + k]], ['Loves', c['hobbies' + k]], ['Speaks', c['langs' + k]], ['Roots', c['roots' + k]], ['Journey', c['journey' + k]], ['World', c['world' + k]], ['Little secrets', c['secrets' + k]]].filter(x => x[1]);
       const face = img(ctx.image(c['photo' + k]), '(min-width: 700px) 260px, 40vw', null, name) || h('span', { class: 'cp-initial', text: (name || '?').slice(0, 1) });
       if (ctx.config.coupleFlip) {
         // Tap the portrait: it turns over like a carved keepsake to show the person's own words on the back.
@@ -377,7 +377,9 @@ export const sections = {
     };
     return h('section', { class: 'sec sec-couple' }, secHead(c.title),
       h('div', { class: 'cp-pair' }, person('A', cv.partnerA), h('span', { class: 'cp-amp', 'aria-hidden': 'true', text: '&' }), person('B', cv.partnerB)),
-      c.story ? h('div', { class: 'cp-story' }, c.story.split(/\n+/).map(t => h('p', { class: 'line', text: t }))) : null);
+      c.story ? h('div', { class: 'cp-story' }, c.story.split(/\n+/).map(t => h('p', { class: 'line', text: t }))) : null,
+      (c.littleThings || []).length ? h('div', { class: 'cp-little' }, h('h3', { class: 'cp-little-t', text: 'The little things that make us, us' }),
+        h('dl', {}, c.littleThings.map(x => h('div', { class: 'cp-little-row' }, h('dt', { text: x.label }), h('dd', {}, h('span', { text: x.a || '—' }), h('span', { text: x.b || '—' })))))) : null);
   },
 
   // 3 · Our Story — first meeting, milestones (a gentle timeline), proposal, engagement
@@ -643,7 +645,7 @@ export function renderInvitation(opts) {
   if (config.live) { const cal = root.querySelector('.sec-cover .cal-links'), cd = root.querySelector('.sec-countdown'); if (cal && cd) cd.append(cal); }
   if (config.live) import('./live.js').then(m => m.mountLive(root)).catch(() => {});   // the moving parts of the cover
   if (config.own) root.classList.add('inv-own');   // (a page that clips instead of scrolling, so art can stay with the screen)
-  if (config.own) import(`/engine/templates/${config.id}/own.js`).then(m => m.page?.(root, { config, content, cleanups: ctx.cleanups, still: matchMedia('(prefers-reduced-motion: reduce)').matches })).catch(() => {});   // the page this design builds from the parts
+  if (config.own) import(`/engine/templates/${config.id}/own.js`).then(m => m.page?.(root, { config, content, image: ctx.image, shareUrl: ctx.shareUrl, cleanups: ctx.cleanups, still: matchMedia('(prefers-reduced-motion: reduce)').matches })).catch(() => {});   // the page this design builds from the parts
   if (config.parts) import('./parts.js').then(m => m.mountParts(root, config.id)).catch(() => {});
   return { el: root, destroy: () => ctx.cleanups.forEach(f => f()) };
 }

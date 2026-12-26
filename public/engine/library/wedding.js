@@ -75,10 +75,18 @@ export const WEDDING_SECTIONS = [
       g('First person', { key: 'photoA', label: 'Portrait', type: 'image' }), g('First person', t('nameA', 'Full name', 60)), g('First person', ta('bioA', 'Introduction', 300)),
       g('First person', t('eduA', 'Education', 100)), g('First person', t('workA', 'Profession', 100)), g('First person', t('hobbiesA', 'Hobbies & interests', 140)),
       g('First person', t('langsA', 'Languages', 100)), g('First person', ta('messageA', 'Personal message', 300)),
+      g('First person', t('nicknameA', 'Nickname (optional)', 40)), g('First person', ta('rootsA', 'Roots: family, hometown, ancestral village (optional)', 400)),
+      g('First person', ta('journeyA', 'Journey: achievements & milestones (optional)', 400)), g('First person', ta('worldA', 'World: passions, favourite things, personality (optional)', 400)),
+      g('First person', ta('secretsA', 'Little secrets: childhood memories, fun facts, dreams (optional)', 400)),
       g('Second person', { key: 'photoB', label: 'Portrait', type: 'image' }), g('Second person', t('nameB', 'Full name', 60)), g('Second person', ta('bioB', 'Introduction', 300)),
       g('Second person', t('eduB', 'Education', 100)), g('Second person', t('workB', 'Profession', 100)), g('Second person', t('hobbiesB', 'Hobbies & interests', 140)),
       g('Second person', t('langsB', 'Languages', 100)), g('Second person', ta('messageB', 'Personal message', 300)),
-      g('Together', ta('story', 'Short story (optional — use “Our story” for the full version)', 1200))
+      g('Second person', t('nicknameB', 'Nickname (optional)', 40)), g('Second person', ta('rootsB', 'Roots: family, hometown, ancestral village (optional)', 400)),
+      g('Second person', ta('journeyB', 'Journey: achievements & milestones (optional)', 400)), g('Second person', ta('worldB', 'World: passions, favourite things, personality (optional)', 400)),
+      g('Second person', ta('secretsB', 'Little secrets: childhood memories, fun facts, dreams (optional)', 400)),
+      g('Together', ta('story', 'Short story (optional — use “Our story” for the full version)', 1200)),
+      g('Together', { key: 'littleThings', label: 'The little things that make us, us (optional)', type: 'list', maxItems: 10, itemLabel: 'Little thing', itemFields: [
+        t('label', 'What', 40, { required: true, placeholder: 'e.g. Favourite food' }), t('a', 'First person', 80), t('b', 'Second person', 80)] })
     ] },
   { n: 6, key: 'family', name: 'Our Families', label: 'Families', toggleable: true,
     description: 'Parents, grandparents, siblings, hosts and blessings.',

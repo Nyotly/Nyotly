@@ -266,6 +266,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cp-person figcaption{display:flex;flex-direction:column;gap:2px}
 .cp-story{max-width:36ch;margin:30px auto 0}
 .cp-story .line{margin:0 0 12px}
+.cp-little{max-width:560px;margin:34px auto 0;text-align:center}.cp-little-t{font-size:1.05rem;letter-spacing:.06em;margin:0 0 14px}.cp-little dl{margin:0;display:grid;gap:10px}.cp-little-row{display:grid;gap:4px;padding:10px 12px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}.cp-little-row dt{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}.cp-little-row dd{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 /* ───── Things to know ───── */
 .info-intro{max-width:34ch;margin:0 auto 26px}
