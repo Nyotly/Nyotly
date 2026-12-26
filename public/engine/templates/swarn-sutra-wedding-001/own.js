@@ -22,7 +22,11 @@ export const opening = args => ownOpening(args, 'ss', s => {
   const flap = h('div', { class: 'ss-flap' }, h('img', { class: 'ss-flap-out', src: art.flap, alt: '', decoding: 'async' }), h('img', { class: 'ss-flap-in', src: art.flapin, alt: '', decoding: 'async' }));
   const half = side => h('i', { class: `ss-seal-half ss-seal-${side}` }, h('img', { src: art.seal, alt: '', decoding: 'async' }), h('b', { class: 'ss-seal-mono', text: monoTxt }));
   const seal = h('button', { type: 'button', class: 'ss-seal', 'aria-label': args.config.opening.prompt || 'Open the invitation' }, half('l'), half('r'), h('i', { class: 'ss-seal-glint' }));
-  const env = h('div', { class: 'ss-env' }, h('div', { class: 'ss-env-in' }, h('img', { class: 'ss-inside', src: art.inside, alt: '', decoding: 'async' }), card, h('img', { class: 'ss-pocket', src: art.pocket, alt: '', decoding: 'async' }), flap, seal, h('i', { class: 'ss-env-shadow' })));
+  // the golden thread the design is named for: tied across the envelope, knotted under the seal, two tassels hanging
+  const tie = h('div', { class: 'ss-tie', 'aria-hidden': 'true' }, h('i', { class: 'ss-tie-h ss-tie-a' }), h('i', { class: 'ss-tie-h ss-tie-b' }), h('i', { class: 'ss-tie-v ss-tie-a' }), h('i', { class: 'ss-tie-v ss-tie-b' }),
+    h('span', { class: 'ss-tassel ss-tassel-l' }, h('b')), h('span', { class: 'ss-tassel ss-tassel-r' }, h('b')));
+  const ripple = h('i', { class: 'ss-ripple', 'aria-hidden': 'true' }, h('b'), h('b'));
+  const env = h('div', { class: 'ss-env' }, h('div', { class: 'ss-env-in' }, h('i', { class: 'ss-back' }), h('img', { class: 'ss-inside', src: art.inside, alt: '', decoding: 'async' }), card, h('img', { class: 'ss-pocket', src: art.pocket, alt: '', decoding: 'async' }), flap, tie, ripple, seal, h('i', { class: 'ss-env-shadow' })));
   const kick = h('p', { class: 'ss-kick' }, h('span', { lang: 'hi', text: 'शुभ विवाह' }), h('span', { text: 'An invitation, sealed for you' }));
   const glow = h('i', { class: 'ss-flood' });
   s.stage.append(sky, cv, kick, env, glow);
@@ -57,11 +61,12 @@ export const opening = args => ownOpening(args, 'ss', s => {
   const open = () => {
     if (done) return; done = true; s.begin(); words(); s.set('is-open'); navigator.vibrate?.(10);
     s.after(80, () => { s.set('is-crack'); burst = 14; });
-    s.after(620, () => s.set('is-flap'));
-    s.after(1080, () => s.set('is-flap-back'));
-    s.after(1500, () => s.set('is-rise'));
-    s.after(2750, () => s.set('is-zoom'));
-    s.after(3500, () => s.leave(800));
+    s.after(420, () => s.set('is-untie'));
+    s.after(1100, () => s.set('is-flap'));
+    s.after(1560, () => s.set('is-flap-back'));
+    s.after(1980, () => s.set('is-rise'));
+    s.after(3230, () => s.set('is-zoom'));
+    s.after(3980, () => s.leave(800));
   };
   seal.addEventListener('click', e => { e.stopPropagation(); open(); });
   s.stage.addEventListener('click', () => { if (!done) { s.begin(); seal.classList.add('is-nudge'); s.prompt('Tap the gold seal'); setTimeout(() => seal.classList.remove('is-nudge'), 700); } });
@@ -474,7 +479,9 @@ function countdownSection(el, cover, { A, B, reveal, still, cleanups }) {
   const grid = el?.querySelector('.cd-grid'); if (!grid) return;
   const at = cover.date ? new Date(`${cover.date}T${cover.time || '12:00'}:00+05:30`) : null;
   const head = el.querySelector('.sec-head');
-  if (at && head) head.append(h('p', { class: 'ss-cd-date' }, h('span', { text: [A, B].filter(Boolean).join(' & ') }), h('b', { text: fmtDate(at, { day: 'numeric', month: 'long', year: 'numeric' }) })));
+  if (head) head.append(h('p', { class: 'ss-cd-date' }, h('span', { text: [A, B].filter(Boolean).join(' & ') })));
+  const coin = at ? mohur(at, { still, ring: () => [...grid.children].forEach((cell, i) => setTimeout(() => { cell.classList.remove('is-ring'); void cell.offsetWidth; cell.classList.add('is-ring'); }, i * 120)) }) : null;
+  if (coin) head ? head.after(coin) : grid.before(coin);
   const BELL = '<svg viewBox="0 0 60 64" aria-hidden="true" focusable="false"><defs><linearGradient id="ssBell" x1="0" x2="1"><stop offset="0" stop-color="#7E5F22"/><stop offset=".35" stop-color="#F3DFA6"/><stop offset=".6" stop-color="#C9A24E"/><stop offset="1" stop-color="#6E5220"/></linearGradient></defs><circle cx="30" cy="6" r="4.5" fill="none" stroke="#B08A3E" stroke-width="2"/><path d="M30 10c-11 0-17 9-17 21v13l-6 8h46l-6-8V31c0-12-6-21-17-21z" fill="url(#ssBell)"/><path d="M8 52h44" stroke="#6E5220" stroke-width="2"/><path d="M17 40h26" stroke="rgba(110,82,32,.5)" stroke-width="1"/><circle class="ss-bell-cl" cx="30" cy="57" r="4.5" fill="#B08A3E"/></svg>';
   [...grid.children].forEach((cell, i) => { cell.style.setProperty('--i', i);
     const b = cell.querySelector('b'), lab = cell.querySelector('span');
@@ -485,4 +492,44 @@ function countdownSection(el, cover, { A, B, reveal, still, cleanups }) {
     mo.observe(b, { childList: true, characterData: true, subtree: true }); cleanups.push(() => mo.disconnect()); });
   grid.before(h('div', { class: 'ss-toran', 'aria-hidden': 'true' }, Array.from({ length: 9 }, (_, i) => h('i', { style: `--i:${i}` }))));
   el.classList.add('ss-cd'); reveal(el);
+}
+
+/* ── The gold mohur: the wedding date lies under a coin of gold leaf. Rub it with a finger and the leaf flakes away;
+   once most of it is gone the rest melts, marigold petals burst out and every bell rings. A button does the same
+   for anyone who cannot rub, and screen readers read the date directly. ── */
+function mohur(at, { still, ring }) {
+  const face = h('div', { class: 'ss-mh-face' }, h('small', { text: fmtDate(at, { weekday: 'long' }) }), h('b', { text: fmtDate(at, { day: 'numeric' }) }), h('span', { text: fmtDate(at, { month: 'long', year: 'numeric' }) }));
+  const cvs = h('canvas', { class: 'ss-mh-leaf', 'aria-hidden': 'true' }), flakes = h('div', { class: 'ss-mh-flakes', 'aria-hidden': 'true' });
+  const burst = h('div', { class: 'ss-mh-burst', 'aria-hidden': 'true' }, Array.from({ length: 14 }, (_, i) => h('i', { style: `--a:${i * (360 / 14)}deg;--d:${(i % 3) * .06}s` })));
+  const btn = h('button', { type: 'button', class: 'ss-mh-btn' }, 'Reveal the date');
+  const coin = h('div', { class: 'ss-mh-coin' }, face, cvs, flakes, burst);
+  const wrap = h('div', { class: 'ss-mh' }, h('p', { class: 'ss-mh-k', text: 'Rub the gold to reveal the day' }), coin, btn);
+  let done = false;
+  const reveal = () => { if (done) return; done = true; wrap.classList.add('is-open'); btn.hidden = true; wrap.querySelector('.ss-mh-k').textContent = 'Save the date'; ring?.(); };
+  btn.addEventListener('click', reveal);
+  if (still) { done = true; wrap.classList.add('is-open', 'is-still'); btn.hidden = true; wrap.querySelector('.ss-mh-k').textContent = 'Save the date'; return wrap; }
+  // paint the leaf once the coin has a size
+  const paint = () => { const s = coin.clientWidth; if (!s) return requestAnimationFrame(paint); const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cvs.width = cvs.height = Math.round(s * dpr); const g = cvs.getContext('2d'); g.scale(dpr, dpr); const r = s / 2;
+    let gr = g.createRadialGradient(r * .7, r * .6, r * .1, r, r, r); gr.addColorStop(0, '#FFF1C4'); gr.addColorStop(.45, '#D9B45E'); gr.addColorStop(.8, '#A57B2C'); gr.addColorStop(1, '#6E5220');
+    g.fillStyle = gr; g.beginPath(); g.arc(r, r, r, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(110,82,32,.55)'; [.9, .84, .5].forEach((k, j) => { g.lineWidth = j === 1 ? 1 : 1.5; g.beginPath(); g.arc(r, r, r * k, 0, 7); g.stroke(); });
+    g.fillStyle = 'rgba(110,82,32,.45)'; for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; g.beginPath(); g.arc(r + Math.cos(a) * r * .87, r + Math.sin(a) * r * .87, 1.4, 0, 7); g.fill(); }
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.save(); g.translate(r, r); g.rotate(a); g.beginPath(); g.ellipse(0, -r * .67, r * .05, r * .13, 0, 0, 7); g.fillStyle = 'rgba(255,240,200,.35)'; g.fill(); g.strokeStyle = 'rgba(110,82,32,.45)'; g.lineWidth = 1; g.stroke(); g.restore(); }
+    for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '255,245,210' : '110,82,32'},${Math.random() * .12})`; g.fillRect(Math.random() * s, Math.random() * s, 1.5, 1.5); }
+    g.fillStyle = '#5E4518'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `400 ${Math.round(r * .3)}px "Tiro Devanagari Hindi", serif`; g.fillText('शुभ', r, r * .8);
+    g.font = `700 ${Math.max(9, Math.round(r * .1))}px Manrope, sans-serif`; g.fillText('RUB  HERE', r, r * 1.12);
+    g.globalCompositeOperation = 'destination-out'; };
+  requestAnimationFrame(paint);
+  const g = () => cvs.getContext('2d');
+  let last = null, moves = 0;
+  const rub = (x, y) => { const c = g(), s = coin.clientWidth, rad = s * .09; c.lineCap = 'round'; c.lineWidth = rad * 2;
+    c.beginPath(); c.moveTo(last ? last[0] : x, last ? last[1] : y); c.lineTo(x, y); c.stroke(); last = [x, y];
+    if (Math.random() < .55 && flakes.childElementCount < 40) { const f = h('i', { style: `left:${x}px;top:${y}px;--dx:${(Math.random() * 60 - 30).toFixed(0)}px;--r:${(Math.random() * 540).toFixed(0)}deg;--sz:${(4 + Math.random() * 6).toFixed(1)}px` }); flakes.append(f); setTimeout(() => f.remove(), 1400); }
+    if (++moves % 8 === 0) { const d = c.getImageData(0, 0, cvs.width, cvs.height).data; let clear = 0, n = 0; for (let i = 3; i < d.length; i += 4 * 37) { n++; if (d[i] < 40) clear++; } if (clear / n > .5) reveal(); } };
+  const pos = e => { const b = cvs.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  cvs.addEventListener('pointerdown', e => { if (done) return; cvs.setPointerCapture?.(e.pointerId); last = null; rub(...pos(e)); wrap.classList.add('is-rubbing'); });
+  cvs.addEventListener('pointermove', e => { if (done || !wrap.classList.contains('is-rubbing')) return; rub(...pos(e)); });
+  const up = () => { last = null; wrap.classList.remove('is-rubbing'); }; cvs.addEventListener('pointerup', up); cvs.addEventListener('pointercancel', up);
+  return wrap;
 }
