@@ -16,7 +16,7 @@ export function fakeDb(db, port = 8791) {
     if (u.pathname.startsWith('/rest/v1/rpc/')) { try { return out(rpc[t] ? rpc[t](JSON.parse(b || '{}')) : null); } catch (e) { return out({ message: String(e) }, 400); } }
     if (!u.pathname.startsWith('/rest/v1/')) return out({}, 404);
     if (q.method === 'GET') { const l = pick(t, u.searchParams), o = +(u.searchParams.get('offset') || 0); return out(l.slice(o, o + +(u.searchParams.get('limit') || 1000))); }
-    if (q.method === 'POST') { const l = [JSON.parse(b)].flat().map(r => ({ id: randomUUID(), created_at: new Date().toISOString(), updated_at: new Date().toISOString(), revoked_at: null, link_status: 'active', visits: 0, ...r })); (db[t] ||= []).push(...l); return out(l, 201); }
+    if (q.method === 'POST') { const l = [JSON.parse(b)].flat().map(r => ({ id: randomUUID(), created_at: new Date().toISOString(), updated_at: new Date().toISOString(), revoked_at: null, link_status: 'active', visits: 0, ...(/^(memory_photos|wishes)$/.test(t) ? { status: 'pending' } : {}), ...r })); (db[t] ||= []).push(...l); return out(l, 201); }
     if (q.method === 'PATCH') { const l = pick(t, u.searchParams); l.forEach(r => Object.assign(r, JSON.parse(b))); return out(l); }
     out([]);
   }); });
