@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-27T23:59:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-27T23:10:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { weddingSchema } from '../../../library/wedding.js';
 // Template: Hatheli (hatheli-wedding-001) — Wedding, warm traditional. Design studio batch 10, 20 Dec 2026.
 // Concept: bridal mehndi. In many families the partner's name or initials are hidden in the bride's mehndi for the

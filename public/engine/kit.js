@@ -51,7 +51,7 @@ export function design(d) {
     sectionOrder: d.order || ORDER,
     eyebrows: d.eyebrows || {},
     ...(d.live ? { live: true } : {}),
-    ...(d.own ? { own: true } : {}), ...(d.since ? { since: d.since } : {}),
+    ...(d.own ? { own: true } : {}), ...(d.since ? { since: d.since } : {}), ...(d.first ? { first: d.first } : {}),
     ...(d.parts ? { parts: d.parts } : {}),
     ...(d.acts ? { acts: d.acts } : {}),
     schema: d.wedding ? weddingSchema({ defaults: schemaDefaults }) : celebrationSchema({

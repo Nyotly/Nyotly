@@ -7,7 +7,7 @@ import { adminSummary } from './admin-summary';
 import { validateContent } from '../public/engine/schema.js';
 import { getTemplate, RENAMED } from '../public/engine/templates/registry.js';
 import { index as DESIGN_INDEX } from '../public/engine/templates/index.js';
-import { wantsFormer } from '../public/engine/templates/setup.js';
+import { wantsFormer, formerDir } from '../public/engine/templates/setup.js';
 import { OPENINGS } from '../public/engine/openings/list.js';
 import { insideHTML } from './inside';
 import { LANDINGS, landingHTML, landingLD, pricingMd } from './landing';
@@ -596,7 +596,7 @@ async function guestPage(env: Env, req: Request, slug: string, ctx?: ExecutionCo
     .on('meta[property="og:image"]', { element(e) { const c = tcfg?.catalogue?.cover; if (typeof c === 'string' && /^\/img\/designs\/[a-z0-9-]+$/.test(c)) e.setAttribute('content', `${new URL(req.url).origin}${c}-og.jpg`); } })
     .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', `You're invited to celebrate with ${names}. Tap to open your invitation.`); } })
     .on('main#app', { element(e) { e.before(`<script type="application/json" id="inv-data">${payload}</script>`, { html: true }); } })
-    .on('head', { element(e) { const h = wantsFormer(tcfg, { made: inv!.created_at, look: (content!.page as Json | undefined)?.look, isDemo: inv!.is_demo }) ? `<link rel="modulepreload" href="/engine/templates/${tcfg.id}/was/config.js"><link rel="preload" as="style" href="/engine/templates/${tcfg.id}/was/theme.css">` : openingPreloads(inv!.template_id); if (h) e.append(h, { html: true }); } })
+    .on('head', { element(e) { const h = wantsFormer(tcfg, { made: inv!.created_at, look: (content!.page as Json | undefined)?.look, isDemo: inv!.is_demo }) ? `<link rel="modulepreload" href="/engine/templates/${tcfg.id}/${formerDir(tcfg, { made: inv!.created_at })}/config.js"><link rel="preload" as="style" href="/engine/templates/${tcfg.id}/${formerDir(tcfg, { made: inv!.created_at })}/theme.css">` : openingPreloads(inv!.template_id); if (h) e.append(h, { html: true }); } })
     .transform(page);
 }
 
