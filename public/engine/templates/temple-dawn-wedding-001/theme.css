@@ -79,3 +79,5 @@ body[data-theme="temple-dawn-wedding-001"] .music-ctl{background:radial-gradient
 @media(prefers-reduced-motion:reduce){.mb-craft,.mb-hang a,.mb-pull{animation:none!important}}
 
 [data-theme="temple-dawn-wedding-001"] .mb :is(.sec-faq,.sec-contacts) .sec-head :is(.orn,.eyebrow){display:none}[data-theme="temple-dawn-wedding-001"] .mb :is(.sec-faq,.sec-contacts) .sec-head{margin-bottom:30px}[data-theme="temple-dawn-wedding-001"] .mb .ct-list :is(a,button){font:600 1rem/1 var(--body);letter-spacing:0;text-transform:none}
+/* wide screens: the site lays a cover out in a column of its own; this one keeps its own layout */
+body[data-theme="temple-dawn-wedding-001"] .mb.inv:not(.inv-story) .sec-cover{display:block;padding:0}@media(min-width:761px){body[data-theme="temple-dawn-wedding-001"] .mb.inv:not(.inv-story) .cover-names{flex-flow:row nowrap;width:max-content;max-width:94vw;margin-inline:auto}body[data-theme="temple-dawn-wedding-001"] .mb.inv:not(.inv-story) .cover-names>span{white-space:nowrap}}
