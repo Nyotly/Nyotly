@@ -1,5 +1,6 @@
 /* Royal Burgundy — velvet, gold and candlelight. The rooms are pictures behind the page (own.js); everything here is what hangs, stands or lies in them. */
 @import url('/engine/wedding-kit/kit.css');
+[data-theme="royal-burgundy-wedding-001"] .inv{--inv-max:100%;width:100%}body[data-theme="royal-burgundy-wedding-001"] .inv:not(.inv-story){width:100%;max-width:none}
 [data-theme="royal-burgundy-wedding-001"]{--ivory:#FBF1DE;--ink:#2E1220;--soft:#6A4A52;--gold:#C79A4E;--gold2:#F3D798;--burg:#5C1029;--night:#1A0A14;--display:"Bodoni Moda","Tiro Devanagari Hindi",Didot,Georgia,serif;--serif:var(--display);--body:"Hanken Grotesk","Noto Sans Devanagari",system-ui,sans-serif;--ui-font:var(--body);--page-bg:#1C0610;--card-bg:var(--ivory);--gilt:linear-gradient(135deg,#F8E5AE,#A9772F 18%,#F4DA9A 36%,#8A5B20 54%,#F1D48F 74%,#9C6B28 88%,#F6E1A8)}
 body[data-theme="royal-burgundy-wedding-001"]{background:#1C0610}
 [data-theme="royal-burgundy-wedding-001"] .demo-badge{background:rgba(36,8,20,.76);color:#F7E4BE;font-family:var(--body);z-index:7}
