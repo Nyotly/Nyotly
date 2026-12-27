@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-27T22:28:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { weddingSchema } from '../../../library/wedding.js';
 // Template: The Heirloom Collection (heirloom-wedding-001)
 // A sculptural keepsake card in ivory folded paper: an arched cap and two asymmetric wings painted with jasmine and sage,

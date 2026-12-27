@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-27T22:28:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { weddingSchema } from '../../../library/wedding.js';
 // Template: Mandap (mandap-wedding-001) — Wedding, evening, traditional and festive. Design studio, 21 Dec 2026.
 // Concept: the mandap being dressed for the wedding night. Under a starry sky on a lawn strung with fairy lights stands an
