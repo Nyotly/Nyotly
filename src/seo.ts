@@ -4,6 +4,7 @@
 import { index } from '../public/engine/templates/index.js';
 import { categoryOf, labelOf, tagOf } from '../public/engine/occasions.js';
 import type { Catalogue } from './catalogue';
+import { extraOf, extraMeta, extraHTML } from './design-seo';
 
 export const SITE = 'https://nyotly.com';
 const BY_ID = new Map((index as any[]).map(d => [d.id, d]));
@@ -38,18 +39,18 @@ export const graph = (...nodes: unknown[]) => ld({ '@context': 'https://schema.o
 /* ───────── design (product) page ───────── */
 /** "Safar Birthday Invitation", "Mithila Wedding Invitation": the name with its occasion, never the same word twice */
 const cap = (s: string) => s.replace(/^./, x => x.toUpperCase()).replace(/ invitation$/, ' Invitation');
-const kindOf = (d: Design) => { if (d.kind) return cap(d.kind); const k = d.occasionLabel; return d.name.toLowerCase().includes(k.split(' ')[0].toLowerCase()) ? 'Invitation' : `${k} Invitation`; };
+const kindOf = (d: Design) => { const x = extraOf(d); if (x) return x.kind; if (d.kind) return cap(d.kind); const k = d.occasionLabel; return d.name.toLowerCase().includes(k.split(' ')[0].toLowerCase()) ? 'Invitation' : `${k} Invitation`; };
 export const fullName = (d: Design) => `${d.name} ${kindOf(d)}`;
 /** Shortens at a word, never in the middle of one. */
 export const cut = (s: string, n: number) => { const t = s.replace(/\s+/g, ' ').trim(); return t.length <= n ? t : t.slice(0, n - 1).replace(/[\s,;:.–—-]+\S*$/, '') + '…'; };
 export function designMeta(d: Design) {
   const full = `${fullName(d)} · ₹${d.price} · NYOTLY`, title = full.length <= 65 ? full : `${fullName(d)} · NYOTLY`;   // the price goes first when a title is too long to show whole
   const description = `${cut(d.summary, 122)} Free demo, ₹${d.price}.`;
-  return { title, description, canonical: d.url, image: `${SITE}/img/og/${d.id}.jpg` };
+  return { title, description, ...extraMeta(d), canonical: d.url, image: `${SITE}/img/og/${d.id}.jpg` };
 }
 export function designHTML(d: Design, more: Design[] = [], suits: string[] = [], inside = ''): string {
   return `<div class="detail">
-  <div class="detail-media"><img src="${esc(d.cover)}.webp" srcset="${esc(d.cover)}-400.webp 400w, ${esc(d.cover)}.webp 800w" sizes="(min-width:900px) 480px, 92vw" alt="${esc(`${d.name} — ${d.tag} invitation design`)}" width="800" height="1000" fetchpriority="high"><figure class="detail-inside"><img src="${esc(d.phone)}-400.webp" alt="${esc(`Inside the ${d.name} invitation, as guests see it on a phone`)}" width="400" height="866" loading="lazy"><figcaption>Inside, on a guest’s phone</figcaption></figure></div>
+  <div class="detail-media"><img src="${esc(d.cover)}.webp" srcset="${esc(d.cover)}-400.webp 400w, ${esc(d.cover)}.webp 800w" sizes="(min-width:900px) 480px, 92vw" alt="${esc(extraOf(d)?.alt || `${d.name} — ${d.tag} invitation design`)}" width="800" height="1000" fetchpriority="high"><figure class="detail-inside"><img src="${esc(d.phone)}-400.webp" alt="${esc(`Inside the ${d.name} invitation, as guests see it on a phone`)}" width="400" height="866" loading="lazy"><figcaption>Inside, on a guest’s phone</figcaption></figure></div>
   <div class="detail-copy">
     <p class="meta">${esc(d.tag)} · ${esc(d.style)}</p>
     <h1>${esc(d.name)} <span class="detail-kind">${esc(kindOf(d))}</span></h1>
@@ -61,12 +62,12 @@ export function designHTML(d: Design, more: Design[] = [], suits: string[] = [],
     <div class="cta-row"><a class="btn btn-wine" href="${esc(d.buyUrl)}">Buy ₹${d.price}</a><a class="btn btn-outline" href="${esc(d.previewUrl)}">Preview</a></div>
     <div class="notice"><b>Pay once, edit any time. </b>Try the full demo free. Enter your names and date, pay ₹${d.price}, then add everything else and change it as often as you like.</div>
   </div>
-</div>${inside}${more.length ? `
+</div>${inside}${extraHTML(d)}${more.length ? `
 <section class="detail-more" aria-labelledby="more-h"><h2 class="occ-h2" id="more-h">${d.kind && d.for.length ? 'You may also like' : `More ${esc(d.occasionLabel.toLowerCase().replace('christmas', 'Christmas').replace('new year’s eve', 'New Year’s Eve'))} invitations`}</h2><div class="lb-grid occ-ssr">${more.map((x, i) => cardHTML(x, i + 4)).join('')}</div><p><a href="${['christmas', 'new-years-eve'].includes(d.category) ? '/' + d.category : '/occasions/' + esc(d.category)}">See all of them</a></p></section>` : ''}`;
 }
 export function designLD(d: Design) {
   const crumbs = breadcrumbs([['Home', '/'], ['Invitations', '/invitations'], [d.occasionLabel, `/occasions/${d.category}`], [d.name, d.url]]);
-  const product = { '@type': 'Product', '@id': `${d.url}#product`, name: fullName(d), description: d.summary, image: [`${SITE}${d.cover}.webp`, `${SITE}${d.phone}-800.webp`],
+  const product = { '@type': 'Product', '@id': `${d.url}#product`, name: extraOf(d) ? `${d.name}: ${extraOf(d)!.kind}` : fullName(d), description: extraMeta(d)?.description || d.summary, image: [`${SITE}${d.cover}.webp`, `${SITE}${d.phone}-800.webp`, ...(extraOf(d)?.images || []).map(p => SITE + p)],
     brand: { '@type': 'Brand', name: 'NYOTLY' }, category: `${d.occasionLabel} invitation`, sku: d.id, url: d.url,
     offers: { '@type': 'Offer', url: d.url, price: String(d.price), priceCurrency: 'INR', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@id': `${SITE}/#org` } } };
   return graph(ORG, crumbs, product);
@@ -90,6 +91,7 @@ export const OCCASION_CONTENT: Record<string, { title: string; description: stri
     body: `<h2>A wedding invitation your guests can open, explore and reply to</h2>
 <p>A NYOTLY wedding invitation is an interactive website for your wedding: a digital wedding card and an online invitation in one link. (Weighing it up? Read <a href="/blog/digital-vs-traditional-wedding-cards">digital vs printed invitations</a>.) It opens with an animated envelope, carved temple doors or a stage curtain, then walks guests through your names, the wedding date and every function — Tilak, Haldi, Mehendi, Sangeet, Vivah, Reception or any ceremony your family follows.</p>
 ${COMMON('wedding')}
+<p>Want a full wedding website? <a href="/invitations/nyota-wedding-001">Nyota Wedding</a> gives the functions, both families, the gallery, the venue and RSVP a page each, and greets each guest by name (₹2100).</p>
 <h3>Made for Indian weddings</h3>
 <ul><li>Any number of functions, each with its own date, time, venue, dress code and countdown</li><li>Names in English, Hindi or any script, and blessings such as ॥ श्री गणेशाय नमः ॥</li><li>Family details, your story, ancestral village, gotra and mool if you wish to include them</li><li>Photo gallery, background music that plays only when a guest taps, and an RSVP that can ask about functions, food preferences and travel</li></ul>
 <h3>How it works</h3>
@@ -205,7 +207,7 @@ export function llmsTxt(c: Catalogue, more: { coverage: string; guides: string }
 - Social: Instagram https://www.instagram.com/nyotly/ · YouTube https://www.youtube.com/@Nyotlyofficial
 
 ${more.coverage ? `## Occasions covered\n${more.coverage}\n\n` : ''}${more.guides ? `## Planning guides (programmes, checklists, wording)\n${more.guides}\n\n` : ''}## Designs
-${ds.map(d => `- [${d.name}](${d.url}): ${d.tag}, ${d.style}. ${d.summary} ₹${d.price}.`).join('\n')}
+${ds.map(d => `- [${d.name}](${d.url}): ${d.tag}, ${d.style}. ${extraOf(d)?.line || d.summary} ₹${d.price}.`).join('\n')}
 
 ## Pages
 - [All designs](${SITE}/invitations)

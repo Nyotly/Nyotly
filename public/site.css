@@ -2974,3 +2974,6 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 @media (prefers-reduced-motion:reduce){.hp-title,.hp-text{animation:none}}
 /* Speed: home sections below the first screen are styled, laid out and painted only as the visitor nears them */
 .ft-sec,.oc-sec,.fmt-sec,.ex-sec,.bp-sec,.an-sec,.fq-sec,.fin-sec{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.dseo{max-width:760px;padding-top:0}.dseo h2{margin-top:1.3em}.dseo h2:first-child{margin-top:0}.dseo p{margin-top:.7em}.dseo .cta-row{margin-top:26px}
+.dseo table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.98rem}.dseo th,.dseo td{text-align:left;vertical-align:top;padding:12px 10px 12px 0;border-bottom:1px solid rgba(183,138,66,.3)}.dseo tbody th{width:32%;font-weight:600;color:var(--burg)}
+@media(max-width:350px){.detail-inside{translate:-6px 0}}
