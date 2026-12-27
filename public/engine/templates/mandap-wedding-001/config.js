@@ -18,29 +18,23 @@ export const config = {
   layout: 'classic',
 
   catalogue: {
-    opening: 'moment', opens: 'The mandap is dressed', palette: 'festive', style: 'Traditional',   // finder buckets; the opening dresses a mandap
+    opening: 'moment', opens: 'Part the garlands, find the mandap', palette: 'festive', style: 'Traditional',   // finder buckets; the opening dresses a mandap
     cover: '/img/designs/mandap-wedding',
-    summary: 'The mandap dressed for your wedding night: marigold strings drop from its frieze one by one, the lanterns light, petals fall, and your names appear between the pillars.',
+    summary: 'A curtain of marigold and jasmine hangs in front of the lit mandap. Guests part it with a finger, the strands swing aside, and your names stand under the arch. Inside, every function has its own set in velvet, brass and flowers.',
     formats: ['Invitation website'],
-    features: ['Mandap-dressing opening', 'Your names in the mandap', 'Marigold, brass and night-sky artwork', 'Countdown', 'Meet the couple', 'Wedding celebrations', 'Venue with Google Maps', 'Good to know', 'Guest RSVP', 'Background music'],
+    features: ['Garland curtain guests part by hand', 'A mandap built and lit in 3D', 'A set of its own for every function', 'Countdown in an urli of floating lamps', 'Meet the couple', 'Venue with Google Maps', 'Good to know', 'Guest RSVP', 'Background music'],
     price: 999   // weddings ₹999 (owner, 19 Dec 2026)
   },
 
   theme: {
     stylesheet: '/engine/templates/mandap-wedding-001/theme.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Commissioner:wght@400;500;600;700&family=Allura&family=Tiro+Devanagari+Hindi&display=swap',
+    fonts: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap',
     palette: { ivory: '#FFF8EC', crimson: '#8E1530', marigold: '#F29A1D', gold: '#E9C46A', night: '#1B1F4A', ink: '#2A1A14' }
   },
 
-  look: { foot: 'wide', cover: 'full', cards: 'panel', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/mandap-wedding-001/assets/stage.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/mandap-wedding-001/assets/wide.svg' }] },
-  live: true, acts: { leave: [200, 600, 2.8], rsvp: { cam: [200, 610, 400], ar: 1 } },
-  opening: {
-    type: 'scene', act: 'tap', scene: '/engine/templates/mandap-wedding-001/assets/scene.svg',
-    kicker: 'The mandap is waiting', kickerHi: 'शुभ विवाह', sayKick: 'Shubh Vivah',
-    prompt: 'Tap to dress the mandap', label: 'Invitation: the wedding mandap',
-    steps: [[1300, 'lit'], [1900, 'fin']], nameAt: 2300, leaveAt: 5700
-  },
+  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  live: true,
+  opening: { type: 'own', kickerHi: 'शुभ विवाह', kicker: 'Someone is waiting behind the flowers', sayKick: 'The wedding of', prompt: 'Part the garlands', label: 'Invitation: the wedding mandap' },
   music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'couple', 'story', 'family', 'events', 'venue', 'stay', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
