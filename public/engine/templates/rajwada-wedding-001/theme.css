@@ -1,3 +1,4 @@
+@import url('/engine/wedding-assets/components.css');
 /* Rajwada · राजवाड़ा — ivory, royal maroon and champagne gold. Bodoni Moda for titles, Parisienne for a few words, Mulish to read. */
 body[data-theme="rajwada-wedding-001"]{--iv:#F8F3E8;--iv2:#F1E8D6;--mr:#74182B;--mr2:#5A1121;--gd:#C5A15B;--ag:#A88745;--bl:#E8C8C5;--sg:#A7AD91;--ink:#33231F;--mut:#6E5A50;
   --serif:'Bodoni Moda','Cormorant Garamond',Georgia,serif;--script:'Pinyon Script','Parisienne',cursive;--foil:linear-gradient(100deg,#B98232 0%,#F6DC97 22%,#FFF6D8 38%,#DDAE58 56%,#FBE6AC 74%,#B98232 100%);--night:#2A0810;--wine:#4B0F1F;--hh:60px;--sans:'Mulish',system-ui,sans-serif;--deva:'Tiro Devanagari Hindi',serif;
@@ -779,6 +780,10 @@ html:has(.rw-menu[open]){overflow:hidden}
 .rw-ft-art .rw-ft-dv{right:-3%;top:-9%;width:27%;height:auto;z-index:2;animation:rwFloat 7s ease-in-out infinite}
 .rw-ft-art .rw-ft-sp{left:-14%;top:-16%;width:70%;height:auto;animation:rwTwinkle 4s ease-in-out infinite}
 .rw-foot .closing-couple{margin-inline:auto!important;text-align:center}
+/* outfit ideas in the guest notebook */
+.rw-looks{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 0 14px;padding:4px 2px 12px;scrollbar-width:thin}
+.rw-looks .wa-dress{flex:0 0 min(46vw,190px);scroll-snap-align:start;padding:12px 6px;border-radius:16px;background:linear-gradient(#FFFDF7,#F6E8D2);box-shadow:0 0 0 1px rgba(197,161,91,.5)}
+.rw-looks .wa-dress-f{height:200px}.rw-looks b{font:500 1.1rem/1.2 var(--serif);color:var(--mr2)}
 /* two families under one arch */
 .rw-together:has(.rw-tog-arch){position:relative;width:min(100%,390px);aspect-ratio:437/435;margin-inline:auto;padding:146px 84px 0;box-sizing:border-box;background:none;box-shadow:none;border:0}
 .rw-together:has(.rw-tog-arch)::before,.rw-together:has(.rw-tog-arch)::after{display:none}

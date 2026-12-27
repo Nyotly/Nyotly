@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { getWeddingAsset, getWeddingAssets, getDressPalette, weddingCategories } from '../public/engine/wedding-assets/index.js';
+const R = new URL('../', import.meta.url), P = new URL('public', R).pathname, D = `${P}/assets/nyotly-wedding`;
+const man = JSON.parse(readFileSync(`${D}/asset-manifest.json`, 'utf8'));
+const png = f => { const b = readFileSync(f); return { w: b.readUInt32BE(16), h: b.readUInt32BE(20), alpha: b[25] === 6 || b[25] === 4 }; };
+
+test('every catalogued artwork file exists, with its true size and transparency', () => {
+  assert.equal(new Set(man.assets.map(a => a.id)).size, man.assets.length, 'IDs are unique');
+  for (const a of man.assets) {
+    assert.ok(existsSync(P + a.path), a.path); assert.ok(existsSync(P + a.webPath), a.webPath);
+    if (a.format === 'png') { const s = png(P + a.path); assert.deepEqual([s.w, s.h], [a.width, a.height], a.id); if (a.transparent) assert.ok(s.alpha, `${a.id} transparency`); }
+  }
+});
+test('no artwork file is missing from the catalogue, and the 28 folders exist', () => {
+  const listed = new Set(man.assets.flatMap(a => [a.path, a.webPath]));
+  assert.equal(man.categories.length, 28);
+  for (const c of man.categories) for (const f of readdirSync(`${D}/${c.folder}`)) if (/\.(png|webp)$/.test(f)) assert.ok(listed.has(`/assets/nyotly-wedding/${c.folder}/${f}`), f);
+});
+test('original sheets are kept, and pieces with the unofficial "N" are never public', () => {
+  for (const s of man.referenceSheets) assert.ok(existsSync(new URL(s.file, R)), s.file);
+  assert.ok(man.referencePieces.length); for (const r of man.referencePieces) { assert.ok(r.file.startsWith('design-library/')); assert.ok(existsSync(new URL(r.file, R))); assert.equal(getWeddingAsset(r.id), null); }
+});
+test('the registry finds artwork by ID, category and tag', () => {
+  assert.equal(weddingCategories().length, 28); assert.equal(getWeddingAsset('nothing-here'), null);
+  assert.equal(getWeddingAsset('outfit-women-haldi').category, 'dress-code-fashion');
+  for (const q of ['dress-code', 'floral-elements', '12-floral-elements', 'wedding-events', 'lotus']) assert.ok(getWeddingAssets(q).length > 2, q);
+  assert.equal(getWeddingAssets('floral-elements').length, getWeddingAssets('12-floral-elements').length);
+  assert.ok(getWeddingAssets('opening', { includeDrafts: true }).length > getWeddingAssets('opening').length); assert.ok(getWeddingAssets('haldi', { tags: ['women'] }).some(a => a.id === 'outfit-women-haldi'));
+  assert.equal(getDressPalette('Haldi').colours.length, 4); assert.equal(getDressPalette('unknown'), null);
+  const by = new Map(man.assets.map(a => [a.id, a])); for (const a of getWeddingAssets('', { includeDrafts: true })) { const m = by.get(a.id); assert.deepEqual([a.src, a.width, a.height, a.transparent, a.category], [m.webPath, m.width, m.height, m.transparent, m.category], a.id); }
+});

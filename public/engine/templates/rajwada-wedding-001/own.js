@@ -5,6 +5,7 @@
 // scrolls, then every chapter in turn and a footer. A palace-door menu and a bottom bar jump to any chapter.
 // Everything is built from the couple's content with textContent; empty parts hide themselves. The engine's RSVP form and the
 // guest extras (wishes, guest photos) are moved in, never copied, so they keep talking to the real backend.
+import { DressCodeIllustration } from '/engine/wedding-assets/components.js';
 import { h, img, longDate, timeOf, fmtDate, safeLink, calendarLinks } from '../../render.js';
 import { ownOpening, svg, loop } from '../../openings/shell.js';
 import { ganeshSVG } from './ganesh.js';
@@ -605,7 +606,9 @@ function guidePages(content, { evs }) {
   const blk = (t, b) => b ? h('div', { class: 'rw-jb' }, t ? h('h4', { text: t }) : null, h('p', { text: b })) : null;
   const infoBlocks = list => list.map(x => blk(x.title, x.text));
   const dress = evs.filter(e => e.dressCode);
-  P('dress', 'Dress code', 'dress', [dress.length ? h('ul', { class: 'rw-jd' }, dress.map(e => h('li', { style: `--ev:${TONE[evIcon(e.name)]}` }, h('i', { 'aria-hidden': 'true' }), h('b', { text: e.name }), h('span', { text: e.dressCode })))) : null, ...infoBlocks(take(/dress|attire|wear/i))]);
+  const looks = [...new Set(dress.map(e => /haldi/i.test(e.name) ? 'haldi' : /mehe?ndi/i.test(e.name) ? 'mehendi' : /sangeet|cocktail/i.test(e.name) ? 'sangeet' : /jaimala|phera|wedding|shaadi|vivah/i.test(e.name) ? 'wedding' : /reception/i.test(e.name) ? 'reception' : null).filter(Boolean))];   // outfit ideas from the shared wedding library
+  const lookbook = looks.map(k => DressCodeIllustration({ event: k, label: { haldi: 'Haldi', mehendi: 'Mehendi', sangeet: 'Sangeet', wedding: 'Wedding', reception: 'Reception' }[k] })).filter(Boolean);
+  P('dress', 'Dress code', 'dress', [lookbook.length ? h('div', { class: 'rw-looks', tabindex: '0', role: 'group', 'aria-label': 'Outfit ideas' }, lookbook) : null, dress.length ? h('ul', { class: 'rw-jd' }, dress.map(e => h('li', { style: `--ev:${TONE[evIcon(e.name)]}` }, h('i', { 'aria-hidden': 'true' }), h('b', { text: e.name }), h('span', { text: e.dressCode })))) : null, ...infoBlocks(take(/dress|attire|wear/i))]);
   const q = mapsQ(vn.name, vn.address);
   P('venue', 'Venue', 'pin', [vn.name || vn.address ? h('div', { class: 'rw-jb' }, h('h4', { text: clean(vn.name) }), vn.address ? h('p', { text: vn.address }) : null, vn.landmark ? h('p', { class: 'rw-muted', text: `Landmark: ${vn.landmark}` }) : null,
     h('p', { class: 'rw-j-acts' }, h('a', { class: 'rw-btn rw-btn-s', href: vn.mapsUrl && safeLink(vn.mapsUrl) || `https://www.google.com/maps/search/?api=1&query=${q}`, ...ext }, 'Open in Google Maps'))) : null]);
