@@ -6,7 +6,7 @@ import { h, para, fmtDate, timeOf, scriptLang, safeLink, calendarLinks, namesTex
 import { ownOpening } from '../../openings/shell.js';
 import { kit, art } from '../../wedding-kit/kit.js';
 const G = '/engine/templates/temple-dawn-wedding-001/assets', clean = v => String(v || '').trim(), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t), kind = () => innerWidth > innerHeight * .95 ? 'w' : 'p';
-const SIZE = { p: [900, 1950], w: [1920, 1080] }, SHORE = { p: .769, w: .880 }, LIGHTS = ['night', 'blue', 'dawn'];
+const SIZE = { p: [900, 1950], w: [1920, 1080] }, SHORE = { p: .7954, w: .880 }, LIGHTS = ['night', 'blue', 'dawn'];
 
 /** the place: three pictures of the same view in three lights, and a river that moves. light 0 night, 1 first light, 2 sunrise */
 function ghat({ water = true, cls = '' } = {}) {

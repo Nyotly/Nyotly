@@ -1,0 +1,16 @@
+@import url(/engine/kit.css);
+/* Hatheli (hatheli-wedding-001): the bride’s mehndi evening. Henna brown and leaf green, a brass plate of mehndi on green silk.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="hatheli-wedding-001"]{--bg:#FAEFE2;--card:#FFFAF2;--ink:#3A1E12;--soft:#6E4A34;--main:#7A2E0E;--main-d:#4E1C08;--accent:#3E6B34;--title:#7A2E0E;--r:22px;--name-size:clamp(3.4rem,16vw,5.4rem);--art-h:55svh;--art-pos:50% 40%;--dw:240px;--dh:28px;
+  --display:"Prata","Tiro Devanagari Hindi",serif;--body:"Jost","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/hatheli-wedding-001/assets/divider.svg)}
+[data-theme="hatheli-wedding-001"]{--script:"Parisienne",var(--display);--hand:var(--script)}
+[data-theme="hatheli-wedding-001"] :is(.cover-names,.invite-names){font-family:var(--script);line-height:1.08}[data-theme="hatheli-wedding-001"] .invite-names{font-size:clamp(2.7rem,13vw,3.8rem)}[data-theme="hatheli-wedding-001"] :is(.cover-names,.invite-names) .amp{color:#3E6B34}
+/* paper drawn on with henna: rings from the palm behind the words */
+[data-theme="hatheli-wedding-001"] .sec-invite{max-width:none;background:url(/engine/templates/hatheli-wedding-001/assets/palm.svg) 50% 50%/min(150vw,820px) no-repeat;background-blend-mode:multiply;position:relative}
+[data-theme="hatheli-wedding-001"] .invite-card{border-radius:50% 50% 20px 20px/22% 22% 3% 3%;padding-top:84px;background:rgba(255,250,242,.96);box-shadow:0 0 0 1px #C79A3E,0 0 0 7px #FAEFE2,0 0 0 8px #7A2E0E}
+[data-theme="hatheli-wedding-001"] .sec-events{max-width:none;background:linear-gradient(transparent,#DDE6C8 12% 88%,transparent)}
+[data-theme="hatheli-wedding-001"] .evs{border-top:5px solid #3E6B34}
+[data-theme="hatheli-wedding-001"] .info-ico{background:#3E6B34}
+[data-theme="hatheli-wedding-001"] .rsvp-seal{background:url(/engine/templates/hatheli-wedding-001/assets/palm.svg) center/106% no-repeat;color:#4E1C08}[data-theme="hatheli-wedding-001"] .rsvp-seal span{background:rgba(255,246,234,.94);border-radius:99px;padding:3px 14px}
+[data-theme="hatheli-wedding-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="hatheli-wedding-001"] .inv{--foot:url(/engine/templates/hatheli-wedding-001/assets/cover.svg);--foot-r:1.2}

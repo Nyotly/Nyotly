@@ -10,7 +10,7 @@ export const ART = {
   'baraat-horse-dhol': ['/assets/nyotly-wedding/09-baraat-and-celebrations/baraat-horse-dhol.webp', 517, 315, '/assets/nyotly-wedding/large/baraat-horse-dhol.webp'],
   'bouquet-rose-lily': ['/assets/nyotly-wedding/12-floral-elements/bouquet-rose-lily.webp', 246, 207, '/assets/nyotly-wedding/large/bouquet-rose-lily.webp'],
   'bride-brother': ['/assets/nyotly-wedding/05-bride-family/bride-brother.webp', 227, 280, '/assets/nyotly-wedding/large/bride-brother.webp'],
-  'bride-family-parents': ['/assets/nyotly-wedding/24-family-moments/bride-family-parents.webp', 499, 299, '/assets/nyotly-wedding/large/bride-family-parents.webp'],
+  'bride-family-parents': ['/engine/wedding-kit/clean/bride-family-parents.webp', 499, 299, '/engine/wedding-kit/clean/bride-family-parents-2x.webp'],
   'bride-family-standing-five': ['/assets/nyotly-wedding/05-bride-family/bride-family-standing-five.webp', 574, 433, '/assets/nyotly-wedding/large/bride-family-standing-five.webp'],
   'bride-father': ['/assets/nyotly-wedding/05-bride-family/bride-father.webp', 286, 265, '/assets/nyotly-wedding/large/bride-father.webp'],
   'bride-floral-portrait-b': ['/assets/nyotly-wedding/01-bride/bride-floral-portrait-b.webp', 222, 293, '/assets/nyotly-wedding/large/bride-floral-portrait-b.webp'],
