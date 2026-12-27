@@ -34,3 +34,11 @@ test('no design offers the YouTube song while it is switched off', () => {
   const r = validateContent(other, { music: { track: 'youtube', youtube: 'https://youtu.be/dQw4w9WgXcQ' } });
   assert.equal(r.errors.length, 1); assert.notEqual(r.value.music.track, 'youtube');   // the server refuses it for other designs
 });
+
+test('Nyota Wedding plays its own music; other weddings keep theirs, and a family can still choose', async () => {
+  const cfg = (await import('../public/engine/templates/rajwada-wedding-001/config.js')).default;
+  assert.equal(resolveTrack(cfg, {}), 'shubh-milan'); assert.equal(resolveTrack(cfg, { music: { track: 'romantic-raag' } }), 'romantic-raag');
+  assert.equal(resolveTrack({ occasion: 'wedding' }, {}), 'romantic-raag');
+  const { existsSync } = await import('node:fs'), { tracks, trackFiles } = await import('../public/engine/music/library.js');
+  for (const id of Object.keys(tracks)) for (const f of Object.values(trackFiles(id))) assert.ok(existsSync(new URL('../public' + f, import.meta.url)), f);
+});

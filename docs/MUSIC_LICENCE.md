@@ -11,12 +11,13 @@
 | `devotional-dawn` | Devotional Dawn | devotional | Pujas, housewarming / Griha Pravesh | 64 s loop |
 | `elegant-evening` | Elegant Evening | elegant | Corporate, education, personal, international | 63 s loop |
 | `festive-lights` | Festive Lights | festive | Festivals | 65 s loop |
+| `shubh-milan` | Shubh Milan | soft wedding | Nyota Wedding only (made 27 December 2026) | 85 s, ends in quiet and repeats |
 
 ## Why the licence is certain
 
 These are **original compositions created for NYOTLY**. They were not downloaded, licensed or adapted from anyone:
 
-- Every note, instrument and effect is generated mathematically by `scripts/music/compose.py`, which is in this repository. Anyone can read it and regenerate the audio exactly.
+- Every note, instrument and effect is generated mathematically by `scripts/music/compose.py` (Shubh Milan: `scripts/music/nyota_wedding.py`), which is in this repository. Anyone can read it and regenerate the audio exactly.
 - No samples, loops, recordings, presets or third-party audio of any kind are used.
 - The melodies are newly written, using traditional scales (for example Yaman, Bhairav, major) that are public musical heritage and not owned by anyone.
 
