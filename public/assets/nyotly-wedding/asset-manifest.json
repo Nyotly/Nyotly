@@ -81,7 +81,7 @@
   {
    "key": "guest-information",
    "folder": "16-guest-information",
-   "count": 17
+   "count": 18
   },
   {
    "key": "food-and-dining",
@@ -91,27 +91,27 @@
   {
    "key": "gifts-and-blessings",
    "folder": "18-gifts-and-blessings",
-   "count": 2
+   "count": 36
   },
   {
    "key": "invitation-stationery",
    "folder": "19-invitation-stationery",
-   "count": 17
+   "count": 39
   },
   {
    "key": "photography-and-memories",
    "folder": "20-photography-and-memories",
-   "count": 1
+   "count": 14
   },
   {
    "key": "guest-upload",
    "folder": "21-guest-upload",
-   "count": 0
+   "count": 5
   },
   {
    "key": "timeline-and-countdown",
    "folder": "22-timeline-and-countdown",
-   "count": 2
+   "count": 6
   },
   {
    "key": "travel-and-weather",
@@ -9907,6 +9907,2880 @@
    "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
   },
   {
+   "id": "gift-box-maroon",
+   "name": "Maroon gift box with golden bow",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-box-maroon.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-box-maroon.webp",
+   "format": "png",
+   "width": 299,
+   "height": 207,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "gift",
+    "box",
+    "bow"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 149,
+    "height": 103
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-17-gifts-shagun-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "gift-hamper-candles",
+   "name": "Gift hamper with candles",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-hamper-candles.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-hamper-candles.webp",
+   "format": "png",
+   "width": 297,
+   "height": 172,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "gift",
+    "hamper",
+    "candles"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 148,
+    "height": 86
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-17-gifts-shagun-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "shagun-coconut-a",
+   "name": "Shagun coconut with red thread",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/shagun-coconut-a.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/shagun-coconut-a.webp",
+   "format": "png",
+   "width": 266,
+   "height": 181,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "shagun",
+    "coconut",
+    "nariyal"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 133,
+    "height": 90
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-17-gifts-shagun-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "blessing-thali-a",
+   "name": "Blessing thali with sweets",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/blessing-thali-a.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/blessing-thali-a.webp",
+   "format": "png",
+   "width": 320,
+   "height": 192,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "blessing",
+    "thali",
+    "aarti",
+    "kumkum"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 160,
+    "height": 96
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-17-gifts-shagun-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "wish-book-open",
+   "name": "Open wish book with pen",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/wish-book-open.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/wish-book-open.webp",
+   "format": "png",
+   "width": 300,
+   "height": 157,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "wishes",
+    "guestbook",
+    "book",
+    "pen"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 150,
+    "height": 78
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-17-gifts-shagun-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "thank-you-card-envelope",
+   "name": "Thank-you card with envelope",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/thank-you-card-envelope.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/thank-you-card-envelope.webp",
+   "format": "png",
+   "width": 308,
+   "height": 168,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "thank-you",
+    "card",
+    "envelope"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 154,
+    "height": 84
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-17-gifts-shagun-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "gift-registry-laptop",
+   "name": "Gift registry on a laptop",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-registry-laptop.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-registry-laptop.webp",
+   "format": "png",
+   "width": 301,
+   "height": 161,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "gift",
+    "registry",
+    "laptop"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 150,
+    "height": 80
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-17-gifts-shagun-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "digital-gift-phone",
+   "name": "Digital gift on a phone",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/digital-gift-phone.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/digital-gift-phone.webp",
+   "format": "png",
+   "width": 267,
+   "height": 176,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "digital",
+    "gift",
+    "phone",
+    "qr"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 133,
+    "height": 88
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-17-gifts-shagun-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The QR pattern is only a drawing and does not scan. Never show it as a real code. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "blessing-flower-bowl",
+   "name": "Bowl of flowers with a brass lamp",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/blessing-flower-bowl.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/blessing-flower-bowl.webp",
+   "format": "png",
+   "width": 316,
+   "height": 170,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "blessing",
+    "flowers",
+    "bowl",
+    "diya"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 158,
+    "height": 85
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-17-gifts-shagun-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "wedding-rings-box",
+   "name": "Wedding rings in a velvet box",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/wedding-rings-box.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/wedding-rings-box.webp",
+   "format": "png",
+   "width": 280,
+   "height": 139,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "rings",
+    "mementos",
+    "engagement"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 140,
+    "height": 69
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-17-gifts-shagun-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "photo-frame-palace",
+   "name": "Golden photo frame with flowers",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/photo-frame-palace.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/photo-frame-palace.webp",
+   "format": "png",
+   "width": 296,
+   "height": 145,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "photo",
+    "frame",
+    "personalised",
+    "gift"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 148,
+    "height": 72
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-17-gifts-shagun-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "return-favours",
+   "name": "Potli bag and jar of almonds",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/return-favours.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/return-favours.webp",
+   "format": "png",
+   "width": 288,
+   "height": 144,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "return",
+    "favours",
+    "potli",
+    "almonds"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 144,
+    "height": 72
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-17-gifts-shagun-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "gift-boxes-family",
+   "name": "Gift boxes with maroon ribbons",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-boxes-family.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-boxes-family.webp",
+   "format": "png",
+   "width": 290,
+   "height": 140,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "gift",
+    "boxes",
+    "family",
+    "friends"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 145,
+    "height": 70
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-17-gifts-shagun-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "shagun-envelopes-om",
+   "name": "Shagun envelopes with Om seal",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/shagun-envelopes-om.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/shagun-envelopes-om.webp",
+   "format": "png",
+   "width": 330,
+   "height": 183,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "shagun",
+    "envelope",
+    "om"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 165,
+    "height": 91
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Has an Om seal; for Hindu families only. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "gift-box-lotus-tag",
+   "name": "Gift box with lotus tag",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-box-lotus-tag.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-box-lotus-tag.webp",
+   "format": "png",
+   "width": 293,
+   "height": 185,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "gift",
+    "box",
+    "ribbon",
+    "lotus"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 146,
+    "height": 92
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "gift-hamper-lily",
+   "name": "Gift basket with lily",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-hamper-lily.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-hamper-lily.webp",
+   "format": "png",
+   "width": 314,
+   "height": 190,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "gift",
+    "hamper",
+    "basket",
+    "lily"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 157,
+    "height": 95
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "shagun-coconut-b",
+   "name": "Shagun coconut on a thali",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/shagun-coconut-b.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/shagun-coconut-b.webp",
+   "format": "png",
+   "width": 292,
+   "height": 184,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "shagun",
+    "coconut",
+    "nariyal",
+    "thali"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 146,
+    "height": 92
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "gift-box-golden-leaf",
+   "name": "Gift box with golden leaf",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-box-golden-leaf.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-box-golden-leaf.webp",
+   "format": "png",
+   "width": 286,
+   "height": 179,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "gift",
+    "box",
+    "bow",
+    "personalised"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 143,
+    "height": 89
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "digital-gift-tablet",
+   "name": "Digital blessings on a tablet",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/digital-gift-tablet.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/digital-gift-tablet.webp",
+   "format": "png",
+   "width": 292,
+   "height": 165,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "digital",
+    "gift",
+    "tablet",
+    "qr"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 146,
+    "height": 82
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The QR pattern is only a drawing and does not scan. Never show it as a real code. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "gift-registry-clipboard",
+   "name": "Gift registry list",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-registry-clipboard.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-registry-clipboard.webp",
+   "format": "png",
+   "width": 283,
+   "height": 175,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "gift",
+    "registry",
+    "list"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 141,
+    "height": 87
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "guestbook-maroon",
+   "name": "Maroon guestbook with pen",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/guestbook-maroon.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/guestbook-maroon.webp",
+   "format": "png",
+   "width": 333,
+   "height": 164,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "guestbook",
+    "wishes",
+    "book",
+    "pen"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 166,
+    "height": 82
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "wishes-jar",
+   "name": "Jar of wishes",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/wishes-jar.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/wishes-jar.webp",
+   "format": "png",
+   "width": 281,
+   "height": 172,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "wishes",
+    "jar",
+    "scrolls"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 140,
+    "height": 86
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "thank-you-card-standing",
+   "name": "Standing thank-you card",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/thank-you-card-standing.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/thank-you-card-standing.webp",
+   "format": "png",
+   "width": 290,
+   "height": 159,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "thank-you",
+    "card"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 145,
+    "height": 79
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "blessing-thali-b",
+   "name": "Blessing thali with lamp",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/blessing-thali-b.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/blessing-thali-b.webp",
+   "format": "png",
+   "width": 303,
+   "height": 141,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "blessing",
+    "thali",
+    "aarti",
+    "diya",
+    "haldi",
+    "kumkum"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 151,
+    "height": 70
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "dry-fruits-bowl",
+   "name": "Dry fruits in a silver bowl",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/dry-fruits-bowl.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/dry-fruits-bowl.webp",
+   "format": "png",
+   "width": 267,
+   "height": 145,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "dry-fruits",
+    "almonds",
+    "cashew"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 133,
+    "height": 72
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "home-decor-gifts",
+   "name": "Candle holder and plant",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/home-decor-gifts.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/home-decor-gifts.webp",
+   "format": "png",
+   "width": 302,
+   "height": 149,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "home-decor",
+    "gift",
+    "candle",
+    "plant"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 151,
+    "height": 74
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "ethnic-shawls",
+   "name": "Folded silk shawls",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/ethnic-shawls.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/ethnic-shawls.webp",
+   "format": "png",
+   "width": 293,
+   "height": 146,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "ethnic",
+    "gift",
+    "shawl",
+    "silk"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 146,
+    "height": 73
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "gift-card-ribbon",
+   "name": "Gift card with ribbon",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-card-ribbon.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-card-ribbon.webp",
+   "format": "png",
+   "width": 263,
+   "height": 146,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gifts",
+    "blessings",
+    "gift",
+    "card",
+    "voucher"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 131,
+    "height": 73
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "gift-symbol-home",
+   "name": "Home gift symbol",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-symbol-home.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-symbol-home.webp",
+   "format": "png",
+   "width": 77,
+   "height": 77,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gift",
+    "symbol",
+    "icon",
+    "home"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 38,
+    "height": 38
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "gift-symbol-kitchen",
+   "name": "Kitchen gift symbol",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-symbol-kitchen.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-symbol-kitchen.webp",
+   "format": "png",
+   "width": 77,
+   "height": 77,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gift",
+    "symbol",
+    "icon",
+    "kitchen"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 38,
+    "height": 38
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "gift-symbol-wellness",
+   "name": "Wellness gift symbol",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-symbol-wellness.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-symbol-wellness.webp",
+   "format": "png",
+   "width": 77,
+   "height": 77,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gift",
+    "symbol",
+    "icon",
+    "wellness"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 38,
+    "height": 38
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "gift-symbol-experience",
+   "name": "Experience gift symbol",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-symbol-experience.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-symbol-experience.webp",
+   "format": "png",
+   "width": 77,
+   "height": 77,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gift",
+    "symbol",
+    "icon",
+    "experience"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 38,
+    "height": 38
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "gift-symbol-travel",
+   "name": "Travel gift symbol",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-symbol-travel.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-symbol-travel.webp",
+   "format": "png",
+   "width": 77,
+   "height": 77,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gift",
+    "symbol",
+    "icon",
+    "travel"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 38,
+    "height": 38
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "gift-symbol-keepsake",
+   "name": "Keepsake gift symbol",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-symbol-keepsake.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/gift-symbol-keepsake.webp",
+   "format": "png",
+   "width": 77,
+   "height": 77,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "gift",
+    "symbol",
+    "icon",
+    "keepsake"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "gifts",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 38,
+    "height": 38
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-18-gifts-blessings",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "card-save-the-date",
+   "name": "Save-the-date card",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-save-the-date.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-save-the-date.webp",
+   "format": "png",
+   "width": 302,
+   "height": 278,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "save-the-date",
+    "date",
+    "peacock"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 151,
+    "height": 139
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-save-the-date-blank",
+   "name": "Save-the-date card, blank",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-save-the-date-blank.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-save-the-date-blank.webp",
+   "format": "png",
+   "width": 302,
+   "height": 278,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "blank",
+    "save-the-date",
+    "date",
+    "peacock"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 151,
+    "height": 139
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The words were lifted off the supplied card so that real details can be placed on it. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-rsvp",
+   "name": "RSVP card",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-rsvp.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-rsvp.webp",
+   "format": "png",
+   "width": 242,
+   "height": 246,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "rsvp",
+    "reply"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 121,
+    "height": 123
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-rsvp-blank",
+   "name": "RSVP card, blank",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-rsvp-blank.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-rsvp-blank.webp",
+   "format": "png",
+   "width": 242,
+   "height": 246,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "blank",
+    "rsvp",
+    "reply"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 121,
+    "height": 123
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The words were lifted off the supplied card so that real details can be placed on it. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-itinerary",
+   "name": "Event itinerary card",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-itinerary.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-itinerary.webp",
+   "format": "png",
+   "width": 260,
+   "height": 266,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "itinerary",
+    "schedule",
+    "events"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 130,
+    "height": 133
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-itinerary-blank",
+   "name": "Event itinerary card, blank",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-itinerary-blank.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-itinerary-blank.webp",
+   "format": "png",
+   "width": 260,
+   "height": 266,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "blank",
+    "itinerary",
+    "schedule",
+    "events"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 130,
+    "height": 133
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The words were lifted off the supplied card so that real details can be placed on it. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-schedule",
+   "name": "Event schedule card (sample)",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-schedule.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-schedule.webp",
+   "format": "png",
+   "width": 285,
+   "height": 268,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "schedule",
+    "timetable",
+    "events"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 142,
+    "height": 134
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows sample details or a QR drawing. For mock-ups only, never on a real invitation. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-schedule-blank",
+   "name": "Event schedule card, blank",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-schedule-blank.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-schedule-blank.webp",
+   "format": "png",
+   "width": 285,
+   "height": 268,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "blank",
+    "schedule",
+    "timetable",
+    "events"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 142,
+    "height": 134
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The words were lifted off the supplied card so that real details can be placed on it. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-guest-pass",
+   "name": "Guest entry pass (sample)",
+   "category": "guest-information",
+   "folder": "16-guest-information",
+   "path": "/assets/nyotly-wedding/16-guest-information/card-guest-pass.png",
+   "webPath": "/assets/nyotly-wedding/16-guest-information/card-guest-pass.webp",
+   "format": "png",
+   "width": 312,
+   "height": 153,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "guest",
+    "pass",
+    "entry",
+    "qr"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 156,
+    "height": 76
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows sample details or a QR drawing. For mock-ups only, never on a real invitation. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-table-number",
+   "name": "Table number card (sample)",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-table-number.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-table-number.webp",
+   "format": "png",
+   "width": 157,
+   "height": 175,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "table",
+    "number",
+    "seating"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 78,
+    "height": 87
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows sample details or a QR drawing. For mock-ups only, never on a real invitation. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-table-number-blank",
+   "name": "Table number card, blank",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-table-number-blank.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-table-number-blank.webp",
+   "format": "png",
+   "width": 157,
+   "height": 175,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "blank",
+    "table",
+    "number",
+    "seating"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 78,
+    "height": 87
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The words were lifted off the supplied card so that real details can be placed on it. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-place-card",
+   "name": "Folded place card (sample)",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-place-card.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-place-card.webp",
+   "format": "png",
+   "width": 252,
+   "height": 150,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "place-card",
+    "name",
+    "guest"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 126,
+    "height": 75
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows sample details or a QR drawing. For mock-ups only, never on a real invitation. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-place-card-blank",
+   "name": "Folded place card, blank",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-place-card-blank.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-place-card-blank.webp",
+   "format": "png",
+   "width": 252,
+   "height": 150,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "blank",
+    "place-card",
+    "name",
+    "guest"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 126,
+    "height": 75
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The words were lifted off the supplied card so that real details can be placed on it. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-seating-plan",
+   "name": "Seating plan on an easel",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-seating-plan.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-seating-plan.webp",
+   "format": "png",
+   "width": 198,
+   "height": 185,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "seating",
+    "plan",
+    "easel"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 99,
+    "height": 92
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-thank-you",
+   "name": "Thank-you card with flowers",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-thank-you.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-thank-you.webp",
+   "format": "png",
+   "width": 235,
+   "height": 169,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "thank-you"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 117,
+    "height": 84
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-thank-you-blank",
+   "name": "Thank-you card with flowers, blank",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-thank-you-blank.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-thank-you-blank.webp",
+   "format": "png",
+   "width": 235,
+   "height": 169,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "blank",
+    "thank-you"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 117,
+    "height": 84
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The words were lifted off the supplied card so that real details can be placed on it. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-wishes",
+   "name": "Wedding wishes card with pen",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-wishes.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-wishes.webp",
+   "format": "png",
+   "width": 256,
+   "height": 176,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "wishes",
+    "blessings",
+    "pen"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 128,
+    "height": 88
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-wishes-blank",
+   "name": "Wedding wishes card with pen, blank",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-wishes-blank.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-wishes-blank.webp",
+   "format": "png",
+   "width": 256,
+   "height": 176,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "blank",
+    "wishes",
+    "blessings",
+    "pen"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 128,
+    "height": 88
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The words were lifted off the supplied card so that real details can be placed on it. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-countdown",
+   "name": "Countdown card (sample)",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/card-countdown.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/card-countdown.webp",
+   "format": "png",
+   "width": 274,
+   "height": 214,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "countdown",
+    "days"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 137,
+    "height": 107
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows sample details or a QR drawing. For mock-ups only, never on a real invitation. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-countdown-blank",
+   "name": "Countdown card, blank",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/card-countdown-blank.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/card-countdown-blank.webp",
+   "format": "png",
+   "width": 274,
+   "height": 214,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "blank",
+    "countdown",
+    "days"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 137,
+    "height": 107
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The words were lifted off the supplied card so that real details can be placed on it. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-calendar",
+   "name": "Wedding calendar page (sample)",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/card-calendar.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/card-calendar.webp",
+   "format": "png",
+   "width": 216,
+   "height": 207,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "calendar",
+    "date"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 108,
+    "height": 103
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows sample details or a QR drawing. For mock-ups only, never on a real invitation. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-calendar-blank",
+   "name": "Wedding calendar page, blank",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/card-calendar-blank.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/card-calendar-blank.webp",
+   "format": "png",
+   "width": 216,
+   "height": 207,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "blank",
+    "calendar",
+    "date"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 108,
+    "height": 103
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The words were lifted off the supplied card so that real details can be placed on it. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-qr-invite",
+   "name": "QR invitation card (sample)",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-qr-invite.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-qr-invite.webp",
+   "format": "png",
+   "width": 188,
+   "height": 216,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "qr",
+    "invitation"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 94,
+    "height": 108
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows sample details or a QR drawing. For mock-ups only, never on a real invitation. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-qr-invite-blank",
+   "name": "QR invitation card, blank",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-qr-invite-blank.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-qr-invite-blank.webp",
+   "format": "png",
+   "width": 188,
+   "height": 216,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "blank",
+    "qr",
+    "invitation"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 94,
+    "height": 108
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The words were lifted off the supplied card so that real details can be placed on it. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-map",
+   "name": "Event map card",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-map.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-map.webp",
+   "format": "png",
+   "width": 233,
+   "height": 203,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "map",
+    "venue",
+    "location"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 116,
+    "height": 101
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-stay",
+   "name": "Accommodation card",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-stay.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-stay.webp",
+   "format": "png",
+   "width": 226,
+   "height": 210,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "stay",
+    "hotel",
+    "accommodation"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 113,
+    "height": 105
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "card-travel",
+   "name": "Travel and transport card",
+   "category": "invitation-stationery",
+   "folder": "19-invitation-stationery",
+   "path": "/assets/nyotly-wedding/19-invitation-stationery/card-travel.png",
+   "webPath": "/assets/nyotly-wedding/19-invitation-stationery/card-travel.webp",
+   "format": "png",
+   "width": 261,
+   "height": 210,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "stationery",
+    "card",
+    "travel",
+    "transport",
+    "plane",
+    "car"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "events",
+    "rsvp",
+    "guest-information"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 130,
+    "height": 105
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-19-invitation-stationery",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "photo-camera",
+   "name": "Classic camera with flowers",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-camera.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-camera.webp",
+   "format": "png",
+   "width": 306,
+   "height": 180,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "camera",
+    "photography"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 153,
+    "height": 90
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "photo-film-camera",
+   "name": "Vintage film camera",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-film-camera.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-film-camera.webp",
+   "format": "png",
+   "width": 169,
+   "height": 202,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "video",
+    "film",
+    "videography"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 84,
+    "height": 101
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "photo-booth",
+   "name": "Floral photo booth",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-booth.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-booth.webp",
+   "format": "png",
+   "width": 354,
+   "height": 188,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "photo-booth",
+    "props"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 177,
+    "height": 94
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "photo-polaroids",
+   "name": "Three polaroid pictures",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-polaroids.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-polaroids.webp",
+   "format": "png",
+   "width": 333,
+   "height": 185,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "polaroid",
+    "gallery"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 166,
+    "height": 92
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "photo-album",
+   "name": "Wedding memory album",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-album.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-album.webp",
+   "format": "png",
+   "width": 330,
+   "height": 190,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "album"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 165,
+    "height": 95
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "photo-string",
+   "name": "Photos on a string",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-string.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-string.webp",
+   "format": "png",
+   "width": 400,
+   "height": 180,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "our-story",
+    "timeline",
+    "string"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 200,
+    "height": 90
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "photo-clapper-reel",
+   "name": "Clapperboard and film reel",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-clapper-reel.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-clapper-reel.webp",
+   "format": "png",
+   "width": 264,
+   "height": 186,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "highlight",
+    "video",
+    "film",
+    "reel"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 132,
+    "height": 93
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "upload-card",
+   "name": "Upload-your-photos card",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-card.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-card.webp",
+   "format": "png",
+   "width": 308,
+   "height": 182,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "upload",
+    "cloud",
+    "share"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 154,
+    "height": 91
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "upload-card-blank",
+   "name": "Upload-your-photos card, blank",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-card-blank.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-card-blank.webp",
+   "format": "png",
+   "width": 308,
+   "height": 182,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "blank",
+    "upload",
+    "cloud",
+    "share"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 154,
+    "height": 91
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The words were lifted off the supplied piece so that real details can be placed on it. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "upload-qr-sign",
+   "name": "Scan-to-upload sign (sample)",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign.webp",
+   "format": "png",
+   "width": 229,
+   "height": 180,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "upload",
+    "qr",
+    "scan"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 114,
+    "height": 90
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The QR pattern is only a drawing and does not scan. Never show it as a real code. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "upload-qr-sign-blank",
+   "name": "Scan-to-upload sign, blank",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-blank.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-blank.webp",
+   "format": "png",
+   "width": 229,
+   "height": 180,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "blank",
+    "upload",
+    "qr",
+    "scan"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 114,
+    "height": 90
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The words were lifted off the supplied piece so that real details can be placed on it. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "upload-moments",
+   "name": "Stack of sunset photos",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-moments.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-moments.webp",
+   "format": "png",
+   "width": 322,
+   "height": 190,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "share",
+    "moments"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 161,
+    "height": 95
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "photo-zone-sign",
+   "name": "Photo zone sign with lanterns",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-zone-sign.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-zone-sign.webp",
+   "format": "png",
+   "width": 306,
+   "height": 235,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "selfie",
+    "photo-zone",
+    "frame"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 153,
+    "height": 117
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "photo-zone-sign-blank",
+   "name": "Photo zone sign with lanterns, blank",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-zone-sign-blank.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-zone-sign-blank.webp",
+   "format": "png",
+   "width": 306,
+   "height": 235,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "blank",
+    "selfie",
+    "photo-zone",
+    "frame"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 153,
+    "height": 117
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The words were lifted off the supplied piece so that real details can be placed on it. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "photo-props",
+   "name": "Photo booth props",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-props.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-props.webp",
+   "format": "png",
+   "width": 319,
+   "height": 222,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "props",
+    "team-bride",
+    "team-groom",
+    "fun"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 159,
+    "height": 111
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "photo-backdrop",
+   "name": "Floral photo backdrop",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-backdrop.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-backdrop.webp",
+   "format": "png",
+   "width": 299,
+   "height": 232,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "backdrop",
+    "flowers",
+    "curtain"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 149,
+    "height": 116
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "photo-prints",
+   "name": "Tied bundle of photo prints",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-prints.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-prints.webp",
+   "format": "png",
+   "width": 258,
+   "height": 219,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "prints",
+    "instant"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 129,
+    "height": 109
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "photo-drone",
+   "name": "Drone over a palace",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-drone.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-drone.webp",
+   "format": "png",
+   "width": 312,
+   "height": 218,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "drone",
+    "aerial"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 156,
+    "height": 109
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-20-photography-memories",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
    "id": "mw-wedding-entrance-v1",
    "name": "Mithila wedding entrance",
    "category": "opening-and-envelope",
@@ -16852,6 +19726,36 @@
    "transparent": true,
    "why": "Carries an illustrative \"N\" that is not the NYOTLY logo.",
    "source": "sheet-10-opening-animation-decor"
+  },
+  {
+   "id": "shagun-envelope-n",
+   "name": "Shagun envelope with N seal",
+   "file": "design-library/nyotly-wedding/reference-pieces/shagun-envelope-n.png",
+   "width": 299,
+   "height": 159,
+   "transparent": true,
+   "why": "Carries an illustrative \"N\" that is not the NYOTLY logo.",
+   "source": "sheet-17-gifts-shagun-blessings"
+  },
+  {
+   "id": "keepsake-box-n",
+   "name": "Keepsake box with N clasp",
+   "file": "design-library/nyotly-wedding/reference-pieces/keepsake-box-n.png",
+   "width": 301,
+   "height": 142,
+   "transparent": true,
+   "why": "Carries an illustrative \"N\" that is not the NYOTLY logo.",
+   "source": "sheet-17-gifts-shagun-blessings"
+  },
+  {
+   "id": "card-invitation-n",
+   "name": "Main invitation with N seal",
+   "file": "design-library/nyotly-wedding/reference-pieces/card-invitation-n.png",
+   "width": 313,
+   "height": 236,
+   "transparent": true,
+   "why": "Carries an illustrative \"N\" that is not the NYOTLY logo.",
+   "source": "sheet-19-invitation-stationery"
   }
  ],
  "referenceSheets": [
@@ -17362,6 +20266,144 @@
     "diet-nut-free"
    ],
    "sha256": "3d7b0a0c3d0b2eb612aa1f5d76897eda91e5d46ecc67bcaa0c7da28e4d2d05eb"
+  },
+  {
+   "id": "gifts-a",
+   "name": "Gifts, shagun and blessings collection",
+   "file": "design-library/originals/nyotly-wedding/sheet-17-gifts-shagun-blessings.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "Finished board on a cream background with a redrawn NYOTLY logo: never publish the board itself. The shagun envelope and keepsake box carry an \"N\" that is not the NYOTLY logo.",
+   "pieces": [
+    "gift-box-maroon",
+    "gift-hamper-candles",
+    "shagun-envelope-n",
+    "shagun-coconut-a",
+    "blessing-thali-a",
+    "wish-book-open",
+    "thank-you-card-envelope",
+    "gift-registry-laptop",
+    "digital-gift-phone",
+    "blessing-flower-bowl",
+    "keepsake-box-n",
+    "wedding-rings-box",
+    "photo-frame-palace",
+    "return-favours",
+    "gift-boxes-family"
+   ],
+   "sha256": "a994b9d1a47f4662a6a6261dbc22d3cfc28ed681e7254d3f302a014b5e0c6209"
+  },
+  {
+   "id": "gifts-b",
+   "name": "Gifts and blessings collection",
+   "file": "design-library/originals/nyotly-wedding/sheet-18-gifts-blessings.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "Finished board on a cream background with a redrawn NYOTLY logo: never publish the board itself.",
+   "pieces": [
+    "shagun-envelopes-om",
+    "gift-box-lotus-tag",
+    "gift-hamper-lily",
+    "shagun-coconut-b",
+    "gift-box-golden-leaf",
+    "digital-gift-tablet",
+    "gift-registry-clipboard",
+    "guestbook-maroon",
+    "wishes-jar",
+    "thank-you-card-standing",
+    "blessing-thali-b",
+    "dry-fruits-bowl",
+    "home-decor-gifts",
+    "ethnic-shawls",
+    "gift-card-ribbon",
+    "gift-symbol-home",
+    "gift-symbol-kitchen",
+    "gift-symbol-wellness",
+    "gift-symbol-experience",
+    "gift-symbol-travel",
+    "gift-symbol-keepsake"
+   ],
+   "sha256": "efb65bdee40ae8e9d0d2db6c43bf719e05d0508f804fefc304a6e1f153a3bbc8"
+  },
+  {
+   "id": "stationery",
+   "name": "Wedding invitation stationery collection",
+   "file": "design-library/originals/nyotly-wedding/sheet-19-invitation-stationery.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "Finished board with a redrawn NYOTLY logo. Cards carry sample names, dates and QR drawings, and the calendar is not a real month: use the blank versions.",
+   "pieces": [
+    "card-save-the-date",
+    "card-save-the-date-blank",
+    "card-rsvp",
+    "card-rsvp-blank",
+    "card-invitation-n",
+    "card-itinerary",
+    "card-itinerary-blank",
+    "card-schedule",
+    "card-schedule-blank",
+    "card-guest-pass",
+    "card-table-number",
+    "card-table-number-blank",
+    "card-place-card",
+    "card-place-card-blank",
+    "card-seating-plan",
+    "card-thank-you",
+    "card-thank-you-blank",
+    "card-wishes",
+    "card-wishes-blank",
+    "card-countdown",
+    "card-countdown-blank",
+    "card-calendar",
+    "card-calendar-blank",
+    "card-qr-invite",
+    "card-qr-invite-blank",
+    "card-map",
+    "card-stay",
+    "card-travel"
+   ],
+   "sha256": "5455f7db288b9c322527b986084e411967b03900bfa662c6eca015a132a860c1"
+  },
+  {
+   "id": "photos",
+   "name": "Photography and memories collection",
+   "file": "design-library/originals/nyotly-wedding/sheet-20-photography-memories.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "Finished board on a cream background with a redrawn NYOTLY logo: never publish the board itself. The QR sign is a drawing.",
+   "pieces": [
+    "photo-camera",
+    "photo-film-camera",
+    "photo-booth",
+    "photo-polaroids",
+    "photo-album",
+    "photo-string",
+    "photo-clapper-reel",
+    "upload-card",
+    "upload-card-blank",
+    "upload-qr-sign",
+    "upload-qr-sign-blank",
+    "upload-moments",
+    "photo-zone-sign",
+    "photo-zone-sign-blank",
+    "photo-props",
+    "photo-backdrop",
+    "photo-prints",
+    "photo-drone"
+   ],
+   "sha256": "3192fc8b802766fcfe0c2497f904292c8454ed7e00779d4423df9a4aba267bca"
   }
  ]
 }

@@ -212,6 +212,7 @@ export function page(root, { config, content, image, cleanups, still }) {
   const pages = {}, titles = {}, main = h('main', { class: 'rw-pages' });
   const mk = (k, title) => { const p = h('section', { class: `rw-page rw-p-${k}`, id: `rw-${k}`, 'data-page': k, 'aria-label': title }); pages[k] = p; titles[k] = title; return p; };
   const turning = [];   // the mandala behind each heading turns as the page moves
+  const libArt = id => { const a = getWeddingAsset(id); return a ? h('img', { class: 'rw-lib-art', src: a.src, width: a.width, height: a.height, alt: '', loading: 'lazy', decoding: 'async' }) : ''; };   // one picture from the shared wedding library
   const pageHead = (p, hindi, title, line) => { const m = mandala(16, 'rw-ph-man'); turning.push(m);
     const em = art.emblem?.[p.id.slice(3)], hd = h('header', { class: `rw-ph${em ? ' has-em' : ''}` }, m, em ? h('img', { class: 'rw-ph-em', src: em, alt: '', loading: 'lazy', decoding: 'async' }) : null, h('p', { class: 'rw-ph-hi', lang: 'hi', text: hindi }), h('h2', { class: 'rw-ph-t' }, h('span', { text: title })), line ? h('p', { class: 'rw-ph-l', text: line }) : null, h('i', { class: 'rw-hl', 'aria-hidden': 'true' })); p.append(hd); reveal(hd); };
   const corners = () => art.floral ? h('div', { class: 'rw-corners', 'aria-hidden': 'true' }, h('img', { src: art.floral, alt: '', loading: 'lazy', decoding: 'async' }), h('img', { src: art.floral, alt: '', loading: 'lazy', decoding: 'async' })) : null;
@@ -397,7 +398,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     gp._show = flow;
   } else pageHead(gp, 'सुनहरी यादें', 'Gallery');
   // the celebration in real time: guests' photos (engine guest extras), shown after the hosts approve them
-  const rt = h('div', { class: 'rw-live-gal' }, h('p', { class: 'rw-eyebrow', text: 'From our guests' }), h('h2', { class: 'rw-h2', text: 'The celebration in real time' }));
+  const rt = h('div', { class: 'rw-live-gal' }, h('p', { class: 'rw-eyebrow', text: 'From our guests' }), h('h2', { class: 'rw-h2', text: 'The celebration in real time' }), libArt('upload-moments'));
   const rtBody = h('div', { class: 'rw-rt-body' }); rt.append(rtBody);
   gp.append(rt);
 
@@ -421,7 +422,7 @@ export function page(root, { config, content, image, cleanups, still }) {
   lp.append(h('div', { class: 'rw-live-empty' }, h('span', { class: 'rw-live-dot', 'aria-hidden': 'true' }), h('p', { text: isLive ? 'The family will post what is happening now, what comes next and any changes here on the wedding day.' : 'On the wedding day, the family posts what is happening now, what comes next and any changes here, from their dashboard.' })));
   door('live', 'Live updates', 'What is happening now', 'live'); if (isLive) lp.hidden = true;   // appears when the family posts an announcement
   // Wishes
-  const wp = mk('wishes', 'Wishes'); pageHead(wp, 'आशीर्वाद', 'Wedding wishes', 'Leave your blessings for the couple');
+  const wp = mk('wishes', 'Wishes'); pageHead(wp, 'आशीर्वाद', 'Wedding wishes', 'Leave your blessings for the couple'); wp.append(libArt('guestbook-maroon'));
   const wall2 = h('div', { class: 'rw-notes' }), wishSlot = h('div', { class: 'rw-wish-slot' }); wp.append(wishSlot, wall2);
   door('wishes', 'Wedding wishes', 'Leave your blessings', 'quill');
   // Contact
@@ -604,7 +605,7 @@ function guidePages(content, { evs }) {
   const vn = on('venue') ? content.venue : {}, st = on('stay') ? content.stay : {}, pages = [];
   // pictures from the shared wedding library; travel and food pictures follow the family's own words, so nothing is shown that they did not mention
   const says = (t, list) => list.filter(([re]) => re.test(t)).map(([, id]) => id);
-  const ART = { venue: () => ['info-venue'], directions: () => ['info-map'], parking: t => [/valet/i.test(t) ? 'info-valet' : 'info-parking'], stay: () => ['info-hotel'], schedule: () => ['info-coordinator'], gifts: () => ['info-gift'], contacts: () => ['info-phone'], faqs: () => ['info-help-desk'],
+  const ART = { venue: () => ['info-venue'], directions: () => ['info-map'], parking: t => [/valet/i.test(t) ? 'info-valet' : 'info-parking'], stay: () => ['info-hotel'], schedule: () => ['info-coordinator'], gifts: t => { const g = says(t, [[/presence|blessing/i, 'blessing-thali-b'], [/shagun|envelope|\bcard\b/i, 'shagun-envelopes-om'], [/registry|wish ?list/i, 'gift-registry-clipboard'], [/hamper/i, 'gift-hamper-lily'], [/return (gift|favou?r)/i, 'return-favours']]); return g.length ? g.slice(0, 4) : ['gift-box-lotus-tag']; }, contacts: () => ['info-phone'], faqs: () => ['info-help-desk'],
     travel: t => says(t, [[/airport|flight|\bfly/i, 'info-airport'], [/railway|train|junction/i, 'info-railway'], [/\bbus|coach|shuttle/i, 'info-bus'], [/pick-?\s?up|\bcab|taxi/i, 'info-pickup-car'], [/\brain|shower|monsoon/i, 'info-weather']]),
     requests: t => says(t, [[/wheelchair|step-free|ramp|accessib/i, 'info-wheelchair']]),
     food: t => [...says(t, [[/mithila|maithil/i, 'food-mithila-thali'], [/chaat|golgapp|pani ?puri/i, 'food-chaat'], [/live (food )?(counter|station)/i, 'food-live-counter'], [/buffet/i, 'food-buffet'], [/mithai|sweets|laddu/i, 'food-mithai'], [/dessert|ice.?cream|kulfi/i, 'food-desserts'], [/children|kids/i, 'food-kids-plate']]), 'food-handi-flowers'].slice(0, 4) };

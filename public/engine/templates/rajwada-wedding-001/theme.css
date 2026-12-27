@@ -781,6 +781,7 @@ html:has(.rw-menu[open]){overflow:hidden}
 .rw-ft-art .rw-ft-sp{left:-14%;top:-16%;width:70%;height:auto;animation:rwTwinkle 4s ease-in-out infinite}
 .rw-foot .closing-couple{margin-inline:auto!important;text-align:center}
 /* pictures at the top of the notebook pages */
+.rw-lib-art{display:block;width:min(64vw,270px);height:auto;margin:4px auto 22px}
 .rw-jart{display:flex;justify-content:center;align-items:flex-end;margin:2px 0 14px}.rw-jart img{width:auto;height:auto;max-width:min(100%,250px);max-height:150px}
 .rw-jart.is-many{display:grid;grid-template-columns:1fr 1fr;gap:10px;justify-items:center}.rw-jart.is-many img{max-width:100%;max-height:112px;object-fit:contain}.rw-jart.is-many:has(img:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}.rw-jl a{color:var(--mr);text-underline-offset:3px}
 /* outfit ideas in the guest notebook */

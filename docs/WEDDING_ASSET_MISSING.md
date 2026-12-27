@@ -12,15 +12,15 @@ Checked against the catalogue on 27 December 2026. No image generator is availab
 | Envelope and wax seal **without the "N"**, front, open and flap as separate parts | Opening | Only versions with an unofficial "N" exist |
 | Empty wax seal and plaque, or with the official NYOTLY seal | Opening, RSVP | Same |
 
-## 2. Categories with nothing, or almost nothing
+## 2. Category gaps
 | Folder | Needed |
 |---|---|
 | 16 guest information | Seating chart, welcome desk with people, a plain first-aid cross (the red cross is a protected emblem) |
 | 17 food and dining | Now well covered. Still missing: paan counter, chai and coffee |
-| 18 gifts and blessings | Shagun envelope, blessing hands (one gift box exists) |
-| 20 photography and memories | Camera, photo booth, photo frames, album, printed photographs |
-| 21 guest upload | Phone with photos, guests taking a picture, upload card |
-| 22 timeline and countdown | Ornate clock, hourglass, calendar page, timeline markers |
+| 18 gifts and blessings | Now well covered. Still missing: hands giving a blessing |
+| 20 photography and memories | Now well covered. Still missing: a photographer with a couple |
+| 21 guest upload | Now covered. Still missing: guests taking a picture together |
+| 22 timeline and countdown | Ornate clock, hourglass, timeline markers (blank countdown and calendar cards now exist) |
 | 23 travel and weather | Hotel shuttle with a host, moon, winter shawl (airport, train, bus, car and weather now exist) |
 | 09 baraat | Horse alone, dhol alone, band player, doli, decorated car, elephant |
 

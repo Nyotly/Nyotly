@@ -2,7 +2,7 @@
 
 **Create once. Catalogue once. Reuse across every NYOTLY wedding invitation.**
 
-495 pieces are catalogued: 279 cut from the owner's 16 sheets of 27 December 2026, and 216 from the three earlier libraries, listed where they already live (nothing was copied).
+574 pieces are catalogued: 358 cut from the owner's 20 sheets of 27 December 2026, and 216 from the three earlier libraries, listed where they already live (nothing was copied).
 
 ## Rule for every new wedding invitation
 1. **Search first:** Nyota HQ → Designs → Artwork library, or `getWeddingAssets('lotus')`.
@@ -43,6 +43,9 @@ Components: WeddingCharacter, WeddingCouple, FamilyGallery, WeddingEventIllustra
 
 First design using it: Rajwada (outfit ideas, and the pictures on the guest-information pages, chosen from the words the family wrote). Its other pictures keep their own copies, so nothing already built changed.
 
+## Blank cards
+The supplied stationery shows sample names, dates, a QR drawing and a month that is not a real calendar. Those cards are marked *Concept only* and never appear in a normal search. Use the versions ending `-blank` (`getWeddingAssets('blank')`): the sample words were lifted off so real details can be placed on top with `WeddingStationery({ asset, content })`. A QR code on an invitation must always be a real one made by the site.
+
 ## Adding artwork
 1. Put the sheet's entry in `SHEETS` and each piece in the list `P` in `scripts/art/wedding_library.py`.
 2. Add its upload ID, then run (set `ONLY="sheet-key"` to cut just the new sheet) `python3 -I scripts/art/wedding_library.py <folder with the uploads>`. It copies the original unchanged, cuts the pieces, measures them and rewrites the catalogue and registry.
@@ -72,13 +75,13 @@ First design using it: Rajwada (outfit ideas, and the pictures on the guest-info
 | `13-decorative-elements` | 15 | 44 |
 | `14-opening-and-envelope` | 0 | 28 |
 | `15-dress-code-fashion` | 36 | 1 |
-| `16-guest-information` | 13 | 4 |
+| `16-guest-information` | 14 | 4 |
 | `17-food-and-dining` | 23 | 2 |
-| `18-gifts-and-blessings` | 1 | 1 |
-| `19-invitation-stationery` | 2 | 15 |
-| `20-photography-and-memories` | 0 | 1 |
-| `21-guest-upload` | 0 | 0 |
-| `22-timeline-and-countdown` | 0 | 2 |
+| `18-gifts-and-blessings` | 35 | 1 |
+| `19-invitation-stationery` | 24 | 15 |
+| `20-photography-and-memories` | 13 | 1 |
+| `21-guest-upload` | 5 | 0 |
+| `22-timeline-and-countdown` | 4 | 2 |
 | `23-travel-and-weather` | 5 | 4 |
 | `24-family-moments` | 6 | 0 |
 | `25-micro-decorations` | 20 | 15 |
@@ -105,5 +108,9 @@ First design using it: Rajwada (outfit ideas, and the pictures on the guest-info
 | `sheet-13-dress-code-expanded.png` | Expanded dress code collection | 1536×1024 | yes | 14 | Real transparency; best source for the outfits. Neighbouring skirts touch and are separated along the hem. |
 | `sheet-15-guest-information.png` | Guest information collection | 1536×1024 | no | 21 | Finished board on a cream background with a redrawn NYOTLY logo and sample venue, dates and phone number: never publish the board itself. Cards are about 210 px wide. |
 | `sheet-16-food-dining.png` | Food and dining collection | 1536×1024 | no | 22 | Finished board on a cream background with a redrawn NYOTLY logo and garbled Hindi: never publish the board itself. Name labels cover the lowest edge of some dishes. |
+| `sheet-17-gifts-shagun-blessings.png` | Gifts, shagun and blessings collection | 1536×1024 | no | 15 | Finished board on a cream background with a redrawn NYOTLY logo: never publish the board itself. The shagun envelope and keepsake box carry an "N" that is not the NYOTLY logo. |
+| `sheet-18-gifts-blessings.png` | Gifts and blessings collection | 1536×1024 | no | 21 | Finished board on a cream background with a redrawn NYOTLY logo: never publish the board itself. |
+| `sheet-19-invitation-stationery.png` | Wedding invitation stationery collection | 1536×1024 | no | 28 | Finished board with a redrawn NYOTLY logo. Cards carry sample names, dates and QR drawings, and the calendar is not a real month: use the blank versions. |
+| `sheet-20-photography-memories.png` | Photography and memories collection | 1536×1024 | no | 18 | Finished board on a cream background with a redrawn NYOTLY logo: never publish the board itself. The QR sign is a drawing. |
 
 Not cut separately from the boards: the small copies of outfits, shoes and jewellery that are already in the library from a better sheet, the text panels, and the redrawn logos.
