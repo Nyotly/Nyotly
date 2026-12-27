@@ -1,8 +1,8 @@
 // Thapa — the haldi. A white wall, and turmeric thrown at it: real paste in relief (scripts/art/haldi3d), landing where the guest's finger lands.
 // Everything after is play: a banana leaf unrolls, powder bowls burst open, photographs are wiped clean, two handprints move closer as the story
 // goes on, the number of days sloshes like a full pot, and a yes leaves the guest's own print on the wall.
-import { h, svg, para, fmtDate, timeOf, scriptLang, safeLink, calendarLinks, namesText } from '../../render.js';
-import { ownOpening, onScroll } from '../../openings/shell.js';
+import { h, para, fmtDate, timeOf, scriptLang, safeLink, calendarLinks, namesText } from '../../render.js';
+import { ownOpening, svg } from '../../openings/shell.js';
 import { kit, art } from '../../wedding-kit/kit.js';
 const G = '/engine/templates/thapa-haldi-wedding-001/assets', clean = v => String(v || '').trim(), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), pic = (n, cls = '') => h('img', { class: cls, src: `${G}/${n}.webp`, alt: '', draggable: 'false', decoding: 'async' });
 const rnd = s => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }, hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), tint = (c, k) => { const q = hex(c); return `rgb(${q.map(v => Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k))).join()})`; }, soft = (c, a) => `rgba(${hex(c).join()},${a})`;
