@@ -431,7 +431,7 @@ export function page(root, { config, content, image, cleanups, still }) {
   if (guide.length) { const p = mk('guide', 'Good to know'); pageHead(p, 'अतिथि देवो भव', content.info?.title || 'Good to know', content.info?.intro); p.append(journal(guide, { still })); door('guide', 'Guest information', 'Dress code, travel, stay, food and more', 'book'); }
   // Venue
   const vn = on('venue') ? content.venue : null;
-  if (vn && (vn.name || vn.address || (vn.locations || []).length)) { const p = mk('venue', 'Venue'); pageHead(p, 'विवाह स्थल', vn.title || 'Venue & location'); if (art.venue) p.append(h('img', { class: 'rw-venue-art', src: art.venue, alt: '', loading: 'lazy', decoding: 'async' })); venuePage(p, vn, content, { still }); door('venue', 'Venue', clean(vn.name) || 'Map and directions', 'pin'); }
+  if (vn && (vn.name || vn.address || (vn.locations || []).length)) { const p = mk('venue', 'Venue'); pageHead(p, 'विवाह स्थल', vn.title || 'Venue & location'); venuePage(p, vn, content, { still, evs, art, realPhoto, reveal }); door('venue', 'Venue', clean(vn.name) || 'Map and directions', 'pin'); }
   // RSVP: the engine's own form, in a palace card
   if (rsvpSec) { const p = mk('rsvp', 'RSVP'), panel = rsvpSec.querySelector('.rsvp-panel');
     if (panel) { panel.hidden = false; rsvpSec.querySelectorAll('.rsvp-seal, .rsvp-hint').forEach(x => { x.hidden = true; }); panel.addEventListener('focusin', () => doc.dispatchEvent(new CustomEvent('nyotly:ev', { detail: { k: 'rsvp_open' } })), { once: true }); }
@@ -443,8 +443,9 @@ export function page(root, { config, content, image, cleanups, still }) {
     p.append(h('div', { class: 'rw-rsvp-card' }, archSVG('rw-rsvp-arch'), rsvpSec)); door('rsvp', 'RSVP', 'Tell us you are coming', 'letter');
   }
   // Live updates (from the family's dashboard: switched on with the live-updates release)
-  const lp = mk('live', 'Live updates'); pageHead(lp, 'आज का उत्सव', 'Live updates');
-  lp.append(h('div', { class: 'rw-live-empty' }, h('span', { class: 'rw-live-dot', 'aria-hidden': 'true' }), h('p', { text: isLive ? 'The family will post what is happening now, what comes next and any changes here on the wedding day.' : 'On the wedding day, the family posts what is happening now, what comes next and any changes here, from their dashboard.' })));
+  const lp = mk('live', 'Live updates'), shell = art.emblem?.live, liveSay = h('p', { class: 'rw-lv-p', text: isLive ? 'The family will post what is happening now and what comes next here.' : 'On the wedding day, the family posts what is happening now and what comes next, right here.' });
+  const liveCard = h('div', { class: 'rw-lv' }, h('span', { class: 'rw-lv-shell', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), shell ? h('img', { src: shell, width: 290, height: 269, alt: '', loading: 'lazy', decoding: 'async' }) : null),
+    h('div', { class: 'rw-lv-t' }, h('p', { class: 'rw-lv-hi', lang: 'hi', text: 'आज का उत्सव' }), h('h2', { class: 'rw-lv-h', text: 'Live updates' }), liveSay)); lp.append(liveCard); reveal(liveCard);
   door('live', 'Live updates', 'What is happening now', 'live'); if (isLive) lp.hidden = true;   // appears when the family posts an announcement
   // Wishes
   const wp = mk('wishes', 'Wishes'); pageHead(wp, 'आशीर्वाद', 'Wedding wishes', 'Leave your blessings for the couple'); wp.append(libArt('guestbook-maroon'));
@@ -488,7 +489,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     const form = m.querySelector('.wish-form'), up = m.querySelector('.mem-up'), feed = m.querySelector('.mem-feed'), ann = m.querySelector('.mem-ann'), thanks = m.querySelector('.mem-thanks');
     if (form) { wishSlot.append(h('div', { class: 'rw-wish-card' }, form)); wp.hidden = false; }
     if (up) rtBody.append(up); if (feed) rtBody.append(feed);
-    if (ann) { lp.hidden = false; announce(ann.textContent); drawMenu(); lp.querySelector('.rw-live-empty')?.replaceWith(h('div', { class: 'rw-live-now' }, h('span', { class: 'rw-live-dot', 'aria-hidden': 'true' }), h('p', { text: ann.textContent }))); }
+    if (ann) { lp.hidden = false; announce(ann.textContent); drawMenu(); liveSay.textContent = ann.textContent; liveCard.classList.add('is-now'); }
     if (thanks) cols.before(h('p', { class: 'rw-cl-thanks', text: thanks.textContent }));
     if (feed) new MutationObserver(() => { const w = feed.querySelector('.mem-wishes'); if (w) { wall2.append(...[...w.children].map((li, i) => { li.className = 'rw-note'; li.style.setProperty('--r', `${((i * 37) % 7) - 3}deg`); return li; })); w.remove(); wp.hidden = false; drawMenu(); } }).observe(feed, { childList: true });
     galSync(); drawMenu(); m.remove(); return true;
@@ -534,7 +535,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     ORDER.splice(0, ORDER.length, ...ORDER.map(k => from[k] && want.includes(from[k]) ? movable.shift() : k)); }
   ORDER.forEach(k => { if (pages[k]) main.append(pages[k]); });
   // Events, Families and Gallery are pages of their own; the other chapters follow one another on the invitation
-  const SOLO = ['events', 'families', 'gallery'].filter(k => pages[k]);
+  const SOLO = ['events', 'families', 'gallery', 'rsvp'].filter(k => pages[k]);
   SOLO.forEach(k => { pages[k].classList.add('is-solo'); pages[k].append(h('p', { class: 'rw-solo-back' }, h('a', { class: 'rw-btn rw-btn-o', href: '#rw-home' }, 'Back to the invitation'))); });
   const menuList = h('ol', { class: 'rw-mn-l' }), menu = h('dialog', { class: 'rw-menu', 'aria-label': 'Menu' }, h('i', { class: 'rw-mn-door rw-mn-l1', 'aria-hidden': 'true' }), h('i', { class: 'rw-mn-door rw-mn-r1', 'aria-hidden': 'true' }),
     h('div', { class: 'rw-mn-in' }, h('button', { type: 'button', class: 'rw-round rw-mn-x', 'aria-label': 'Close the menu', onclick: () => shut() }, icon('close')), h('p', { class: 'rw-mn-n', text: names }), menuList,
@@ -592,7 +593,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     if (el && !want && !(was && !byLink)) hold(el);
     if (want && want !== was && !first) { const t = pages[want].querySelector('.rw-ph-t'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } }
     byLink = false; current = null; ask(); };
-  const onHash = () => { win.document.querySelectorAll('dialog.rw-lb[open], dialog.rw-sheet[open], dialog.rw-menu[open]').forEach(d => d.close()); route(); }, onLink = e => { const a = e.target.closest?.('a[href^="#rw-"]'); if (a && a.getAttribute('href') !== win.location.hash) byLink = true; };
+  const onHash = () => { win.document.querySelectorAll('dialog.rw-lb[open], dialog.rw-sheet[open], dialog.rw-menu[open]').forEach(d => d.close()); route(); }, onLink = e => { const a = e.target.closest?.('a[href^="#rw-"]'); if (a && a.getAttribute('href') !== win.location.hash) byLink = !a.closest('.rw-solo-back'); };
   const narrow = win.matchMedia('(max-width:1079px)'), seat = () => { const m = doc.querySelector('.music-ctl:not(.music-yt-pill)'); if (!m) return; const to = narrow.matches ? bar : doc.body; if (m.parentNode !== to) to.append(m); };
   const mo = new MutationObserver(seat); mo.observe(doc.body, { childList: true }); narrow.addEventListener('change', seat); seat(); cleanups.push(() => { mo.disconnect(); narrow.removeEventListener('change', seat); });
   root.addEventListener('click', onLink); cleanups.push(() => root.removeEventListener('click', onLink));
@@ -727,30 +728,52 @@ function journal(pages, { still }) {
   return h('div', { class: 'rw-j-wrap' }, tabs, book, h('div', { class: 'rw-ch-ctrl' }, prev, count, next));
 }
 
-/* Venue: an illustrated plan, the live map on request, and everything about getting there */
-function venuePage(p, vn, content, { still }) {
-  const locs = (vn.locations || []).filter(l => l.name || l.address);
-  const places = locs.length ? locs : [{ name: vn.name, address: vn.address, landmark: vn.landmark, mapsUrl: vn.mapsUrl, label: '' }];
-  places.forEach((l, i) => {
-    const q = mapsQ(l.name, l.address), mapHolder = h('div', { class: 'rw-map' });
-    const illus = svg(`<svg class="rw-map-svg" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><rect width="320" height="200" fill="#F3EAD7"/>
-      <path d="M-10 150C60 130 90 170 160 150S270 110 330 130" fill="none" stroke="#B9C6C9" stroke-width="16" opacity=".7"/>
-      <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M0 70h320M90 0v200M230 0v200M0 110C80 100 150 40 320 30"/></g>
-      <g fill="none" stroke="#E2D3B4" stroke-width="1"><path d="M0 70h320M90 0v200M230 0v200"/></g>
-      <path class="rw-map-route" d="M20 190C60 160 70 120 90 110S150 90 175 78" fill="none" stroke="#74182B" stroke-width="2.4" stroke-dasharray="5 5" pathLength="1"/>
-      <g transform="translate(175 78)"><circle r="16" fill="#74182B" opacity=".14" class="rw-map-pulse"/><path d="M0 0c-7-8-11-13-11-19a11 11 0 0 1 22 0c0 6-4 11-11 19z" fill="#74182B" transform="translate(0 -4)"/><circle cy="-23" r="4" fill="#F8F3E8"/></g>
-      ${[[30, 30], [130, 30], [260, 90], [40, 95], [270, 165]].map(([x, y]) => `<rect x="${x}" y="${y}" width="34" height="22" rx="2" fill="#E9DCC0"/>`).join('')}</svg>`);
-    const liveBtn = h('button', { type: 'button', class: 'rw-btn rw-btn-l rw-map-live' }, 'Show the live map');
-    liveBtn.addEventListener('click', () => { mapHolder.replaceChildren(h('iframe', { class: 'rw-map-frame', title: `Map: ${clean(l.name) || 'venue'}`, src: `https://maps.google.com/maps?q=${q}&z=15&output=embed`, loading: 'lazy', referrerpolicy: 'no-referrer-when-downgrade', allowfullscreen: true })); liveBtn.remove(); });
-    mapHolder.append(illus, h('span', { class: 'rw-map-tag', text: 'Illustration' }));
-    const card = h('div', { class: 'rw-venue' }, mapHolder, liveBtn,
-      h('div', { class: 'rw-venue-t' }, l.label ? h('p', { class: 'rw-eyebrow', text: l.label }) : null, h('h2', { class: 'rw-h2', text: clean(l.name) || 'The venue' }), l.address ? h('p', { class: 'rw-venue-a', text: l.address }) : null, l.landmark ? h('p', { class: 'rw-muted', text: `Landmark: ${l.landmark}` }) : null),
-      h('div', { class: 'rw-venue-acts' }, h('a', { class: 'rw-btn rw-btn-m', href: safeLink(l.mapsUrl) || `https://www.google.com/maps/search/?api=1&query=${q}`, ...ext }, 'Open in Google Maps'), h('a', { class: 'rw-btn rw-btn-l', href: `https://www.google.com/maps/dir/?api=1&destination=${q}`, ...ext }, 'Directions')));
-    p.append(card); if (i === 0 && vn.note) p.append(h('p', { class: 'rw-muted rw-venue-note', text: vn.note }));
-  });
-  const st = content.stay?.show !== false ? content.stay || {} : {}, ct = (content.contacts?.show !== false && content.contacts?.items || []).find(x => x.name && x.phone);
-  const tiles = [['car', 'Parking', [vn.parking, vn.valet ? 'Valet available' : ''].filter(Boolean).join(' ')], ['path', 'Getting there', vn.transport], ['plane', 'Nearby transport', vn.publicTransport], ['bed', 'Stay', (st.hotels || []).filter(x => x.name).map(x => x.name).join(' · ') || st.intro], ['hand', 'Accessibility', vn.accessibility], ['phone', 'Contact', ct ? `${ct.name}${ct.role ? ', ' + ct.role : ''}` : '']].filter(t => t[2]);
-  if (tiles.length) p.append(h('ul', { class: 'rw-tiles' }, tiles.map(([ic, t, b]) => h('li', { class: 'rw-tile' }, icon(ic), h('b', { text: t }), h('span', { text: b }), t === 'Contact' && ct ? h('a', { class: 'rw-tile-a', href: `tel:${tel(ct.phone)}` }, 'Call') : t === 'Stay' ? h('a', { class: 'rw-tile-a', href: '#rw-guide' }, 'Details') : null))));
+/* Venue: the palace seen through a golden jharokha, then the road through every place of the celebrations, then how to get there */
+const JHAROKHA = 'M8 398V176C8 150 22 134 40 126C44 98 64 80 88 76C98 48 126 34 146 30C152 20 156 12 160 4C164 12 168 20 174 30C194 34 222 48 232 76C256 80 276 98 280 126C298 134 312 150 312 176V398Z';
+let windowN = 0;
+function jharokha(pic) {   // a scalloped window; the picture inside is the family's own venue photo, or the painted courtyard at dusk
+  const id = `rwjh${++windowN}`, el = svg(`<svg class="rw-jh" viewBox="0 0 320 404" ${pic.alt ? `role="img"` : 'aria-hidden="true"'} focusable="false"><defs><clipPath id="${id}c"><path d="${JHAROKHA}"/></clipPath><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A1230"/><stop offset=".34" stop-color="#A23A47"/><stop offset=".58" stop-color="#EE9A62"/><stop offset=".78" stop-color="#FCDDA6"/><stop offset="1" stop-color="#F6E3BE"/></linearGradient><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E3A6"/><stop offset=".45" stop-color="#BE8C3C"/><stop offset=".7" stop-color="#F3D68E"/><stop offset="1" stop-color="#A8752B"/></linearGradient></defs>
+    <g clip-path="url(#${id}c)"><rect width="320" height="404" fill="url(#${id}s)"/><g class="rw-jh-stars" fill="#FFF1C9"><circle cx="96" cy="108" r="1.3"/><circle cx="128" cy="78" r="1"/><circle cx="206" cy="92" r="1.4"/><circle cx="240" cy="122" r="1"/><circle cx="70" cy="146" r="1"/><circle cx="182" cy="62" r="1"/><circle cx="262" cy="150" r="1.3"/></g>${pic.photo ? '' : '<circle class="rw-jh-sun" cx="160" cy="176" r="34" fill="#FFE9B0"/>'}<image class="rw-jh-pic" ${pic.photo ? 'x="0" y="0" width="320" height="404" preserveAspectRatio="xMidYMid slice"' : 'x="-94" y="96" width="438" height="310" preserveAspectRatio="xMidYMax slice"'}/></g>
+    <path d="${JHAROKHA}" fill="none" stroke="url(#${id}g)" stroke-width="7" stroke-linejoin="round"/></svg>`);
+  el.querySelector('image').setAttribute('href', pic.src); if (pic.alt) el.setAttribute('aria-label', pic.alt); return el;
+}
+function venuePage(p, vn, content, { still, evs, art, realPhoto, reveal }) {
+  const key = t => clean(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), named = (vn.locations || []).filter(l => l.name || l.address);
+  const places = []; const add = l => { const k = key(l.name || l.address), was = places.find(x => x.k === k && (!l.address || !x.address || key(l.address) === key(x.address))); if (was) { for (const f of ['address', 'landmark', 'mapsUrl', 'label']) was[f] ||= l[f]; return was; } const x = { ...l, k, name: clean(l.name), address: clean(l.address), evs: [] }; places.push(x); return x; };
+  const main = vn.name || vn.address ? Object.assign(add({ name: vn.name, address: vn.address, landmark: vn.landmark, mapsUrl: vn.mapsUrl }), { main: true }) : null; named.forEach(add);
+  evs.forEach(e => { if (clean(e.venue) || clean(e.address)) add({ name: e.venue, address: e.address, mapsUrl: e.mapsUrl }).evs.push(e); });
+  const star = main || places[0], go = l => safeLink(l.mapsUrl) || `https://www.google.com/maps/dir/?api=1&destination=${mapsQ(l.name, l.address)}`;
+  const when = e => `${fmtDate(e.at, { weekday: 'short', day: 'numeric', month: 'short' })}, ${timeOf(e.at)}`;
+
+  // 1 · the window and the name plate
+  const ph = realPhoto(vn.photo), pic = ph ? { src: ph.src, photo: true, alt: clean(star.name) || 'The venue' } : art.venue ? { src: art.venue } : null;
+  const mapBox = h('div', { class: 'rw-vmap', hidden: true }), mapBtn = vn.showMap !== false ? h('button', { type: 'button', class: 'rw-btn rw-btn-o', 'aria-expanded': 'false' }, icon('globe'), h('span', { text: 'See the map' })) : null;
+  mapBtn?.addEventListener('click', () => { const open = mapBox.hidden; mapBox.hidden = !open; mapBtn.setAttribute('aria-expanded', String(open)); mapBtn.lastChild.textContent = open ? 'Hide the map' : 'See the map';
+    if (open && !mapBox.childElementCount) mapBox.append(h('iframe', { title: `Map: ${clean(star.name) || 'venue'}`, src: `https://maps.google.com/maps?q=${mapsQ(star.name, star.address)}&z=15&output=embed`, loading: 'lazy', referrerpolicy: 'no-referrer-when-downgrade', allowfullscreen: true })); });
+  const plate = h('div', { class: 'rw-vplate' }, star.label ? h('p', { class: 'rw-vplate-k', text: star.label }) : null, h('h3', { text: star.name || 'The venue' }), star.address ? h('p', { class: 'rw-vplate-a', text: star.address }) : null,
+    star.landmark ? h('p', { class: 'rw-vplate-l' }, icon('pin'), h('span', { text: star.landmark })) : null,
+    h('div', { class: 'rw-vplate-b' }, h('a', { class: 'rw-btn rw-btn-g', href: go(star), ...ext }, icon('path'), 'Get directions'), mapBtn), mapBox, vn.note ? h('p', { class: 'rw-vplate-n', text: vn.note }) : null);
+  const scene = h('div', { class: `rw-vscene${pic ? '' : ' is-bare'}` }, pic ? h('div', { class: 'rw-vwin' }, art.lantern ? [h('img', { class: 'rw-vlamp', src: art.lantern, alt: '', loading: 'lazy', decoding: 'async' }), h('img', { class: 'rw-vlamp is-r', src: art.lantern, alt: '', loading: 'lazy', decoding: 'async' })] : null, jharokha(pic)) : null, plate);
+  p.append(scene); reveal(scene);
+
+  // 2 · the road: every place in the order the guest will visit it, with what happens there
+  const stops = places.filter(x => x.evs.length || !x.main).sort((a, b) => (a.evs[0]?.at || Infinity) - (b.evs[0]?.at || Infinity));
+  if (stops.length > 1) {
+    const road = h('ol', { class: 'rw-road' }, stops.map((l, i) => { const e0 = l.evs[0], ic = e0 ? evIcon(e0.name) : 'pin', his = e0 && sideOf(e0) === 'groom' && ic === 'haldi', src = his ? getWeddingAsset('groom-haldi-f')?.src : art.events?.[ic];
+      const li = h('li', { class: `rw-stop${i % 2 ? ' is-r' : ''}` }, i ? svg('<svg class="rw-road-l" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0C0 62 100 38 100 100"/></svg>') : null,
+        h('span', { class: `rw-stop-m${src ? '' : ' is-ic'}`, 'aria-hidden': 'true' }, src ? h('img', { src, alt: '', loading: 'lazy', decoding: 'async' }) : icon(ic), h('b', { text: String(i + 1) })),
+        h('div', { class: 'rw-stop-t' }, h('h4', { text: l.name || l.address }), l.name && l.address ? h('p', { text: l.address }) : null,
+          l.evs.length ? h('ul', {}, l.evs.map(e => h('li', {}, h('b', { text: e.name }), h('time', { datetime: e.date, text: when(e) })))) : l.label ? h('p', { class: 'rw-stop-k', text: l.label }) : null,
+          h('a', { class: 'rw-stop-g', href: go(l), 'aria-label': `Directions to ${l.name || l.address}`, ...ext }, icon('pin'), 'Directions')));
+      reveal(li); return li; }));
+    p.append(h('div', { class: 'rw-roadw' }, h('p', { class: 'rw-road-hi', lang: 'hi', text: 'उत्सव की राह' }), h('h3', { class: 'rw-h2', text: 'The road to our celebrations' }), road));
+  }
+
+  // 3 · getting there: only what the family wrote
+  const st = content.stay?.show !== false ? content.stay || {} : {}, ct = (content.contacts?.show !== false && content.contacts?.items || []).find(x => x.name && x.phone), says = clean(`${vn.publicTransport || ''} ${vn.transport || ''}`);
+  const rows = [['info-pickup-car', 'Getting there', vn.transport], [/airport|flight/i.test(vn.publicTransport || '') ? 'info-airport' : /railway|train|junction|station/i.test(says) ? 'info-railway' : 'info-bus', 'Nearby transport', vn.publicTransport], [vn.valet ? 'info-valet' : 'info-parking', 'Parking', [vn.parking, vn.valet ? 'Valet available.' : ''].filter(Boolean).join(' ')], ['info-venue', 'Guest entrance', vn.entrance], ['info-wheelchair', 'Accessibility', vn.accessibility],
+    ['info-hotel', 'Stay', (st.hotels || []).filter(x => x.name).map(x => x.name).join(' · ') || st.intro, { href: '#rw-guide' }, 'Details'], ['info-phone', 'Need help on the way?', ct ? `${ct.name}${ct.role ? ', ' + ct.role : ''}` : '', ct ? { href: `tel:${tel(ct.phone)}` } : null, 'Call']].filter(r => clean(r[2]));
+  if (rows.length) { const ul = h('ul', { class: 'rw-way' }, rows.map(([a, t, b, link, word]) => { const pc = getWeddingAsset(a); return h('li', {}, h('span', { class: 'rw-way-p', 'aria-hidden': 'true' }, pc ? h('img', { src: pc.src, width: pc.width, height: pc.height, alt: '', loading: 'lazy', decoding: 'async' }) : icon('pin')), h('div', {}, h('b', { text: t }), h('p', { text: b })), link ? h('a', { class: 'rw-btn rw-btn-s', ...link, 'aria-label': `${word}: ${t === 'Stay' ? 'where to stay' : b}` }, word) : null); })); p.append(ul); reveal(ul); }
 }
 
 /* a page that opens over everything */
