@@ -43,7 +43,7 @@ function palace(K) {
   const sharp = () => { const i = new Image(); i.onload = () => { arcade.src = i.src; }; i.src = `${G}/arcade.webp`; }; K.win.setTimeout(sharp, 2600);   // the large arcade comes once the first view stands
   const lerp = (a, b, t) => a + (b - a) * t, T = (e, x, y, s, o) => { e.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`; if (o != null) { e.style.opacity = o.toFixed(3); e.style.visibility = o < .01 ? 'hidden' : 'visible'; } }, O = (e, o) => { e.style.opacity = o.toFixed(3); e.style.visibility = o < .01 ? 'hidden' : 'visible'; };
   const duo = mandap.lastChild; let shade = 0, w0 = 0, h0 = 0, hA, hW, hM, mw;
-  const draw = (p, W, H) => { const wide = W > H, near0 = wide ? .36 : .43; if (W !== w0 || H !== h0) { w0 = W; h0 = H; hA = H * (wide ? .84 : .6); hA = Math.max(hA, W / 3.006 / near0 * 1.02); hW = hA * .97; hM = H * (wide ? .44 : .34) * 2; mw = hM * 1.395; arcade.style.height = `${hA}px`; wall.style.height = `${hW}px`; mandap.style.height = `${hM}px`; mandap.style.width = `${mw}px`; }
+  const draw = (p, W, H) => { const wide = W > H, near0 = wide ? .5 : .43; if (W !== w0 || H !== h0) { w0 = W; h0 = H; hA = H * (wide ? .84 : .6); if (!wide) hA = Math.max(hA, W / 3.006 / near0 * 1.02); hW = hA * .97; hM = H * (wide ? .44 : .34) * 2; mw = hM * 1.395; arcade.style.height = `${hA}px`; wall.style.height = `${hW}px`; mandap.style.height = `${hM}px`; mandap.style.width = `${mw}px`; }
     const s = lerp(near0, 1, p.z), wA = hA * 3.006, B = H * lerp(wide ? .8 : .84, wide ? .86 : .8, p.z) + p.y * H; T(arcade, -(wA * s - W) * p.pan, B - hA * s, s);
     const wW = hW * 3.185, sw = s * lerp(1, .82, p.z); T(wall, -(wW * sw - W) * (.5 + (p.pan - .5) * .55), B - hA * s * .42 - hW * sw * .86, sw);
     T(floor, -(Math.max(W * 1.7, H * 1.1) - W) * (.3 + p.pan * .4), B - H * .012, 1, clamp(p.z * 2.4));
@@ -106,7 +106,7 @@ export function page(root, { config, content, image, cleanups, still }) {
 
   const rs = mark(S('rsvp'), 'night'); if (rs) { rs.prepend(im('gate/rmg-048-toran-marigold-v1-800', 'gd-toran')); K.rsvp(rs); }
 
-  const cl = mark(S('closing'), 'garden-night'); if (cl) { const words = h('div', { class: 'gd-bye' }), low = h('div', { class: 'gd-low' }); words.append(...[...cl.children].filter(x => !x.matches('.share-row,.made-with,.btn-row'))); low.append(...cl.children); cl.append(words, low); sky(cl, K); }
+  const cl = mark(S('closing'), 'garden-night'); if (cl) { const words = h('div', { class: 'gd-bye' }), low = h('div', { class: 'gd-low' }); words.append(...[...cl.children].filter(x => !x.matches('.made-with'))); low.append(...cl.children); cl.append(words, low); sky(cl, K); }
 
   // the walk: where the camera stands on reaching each part, and where it has got to on leaving it
   const at = (x, o) => ({ z: 1, pan: x, ...o }), stops = [[cover, { drape: 1, lamp: 1, pool: 1 }, { z: .1, drape: 1, lamp: 1, pool: 1 }], [inv, at(.5, { drape: .72, veil: .12 }), at(.5, { drape: .5, veil: .2 })], [cp, at(.3, { noon: .25 }), at(.02, { noon: .5, n0: 1 })], [st, at(.05, { noon: .6, veil: .3, n1: 1 }), at(.2, { noon: .6, veil: .3, n1: 1 })],
