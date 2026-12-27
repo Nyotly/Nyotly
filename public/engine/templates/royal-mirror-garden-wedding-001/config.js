@@ -28,11 +28,11 @@ export const config = {
     palette: { ivory: '#FBF4E8', champagne: '#E2C690', gold: '#B0843E', blush: '#E9B3B8', sage: '#8FA478', maroon: '#8C2232', ink: '#3B2B2A' }
   },
 
-  opening: { type: 'own', prompt: 'Tap the seal to open', kicker: 'You are invited', kickerHi: 'पधारिए' },
+  opening: { type: 'own', prompt: 'Tap the seal to open', kicker: 'You are invited by', kickerHi: 'पधारिए' },
   envelope: { seal: '/seal.webp', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },   // unused fallback
   scratchDate: { foil: '/library/ivory-floral-wedding/textures/ivory-gold-foil-v1-800.webp' },
 
-  music: { mood: 'romantic', volume: .35, fadeInMs: 2500 },
+  music: { mood: 'romantic', optIn: true, volume: .35, fadeInMs: 2500 },
   gallery: { variant: 'grid' },
 
   sectionOrder: ['cover', 'invite', 'couple', 'story', 'family', 'events', 'countdown', 'venue', 'stay', 'gallery', 'info', 'faq', 'contacts', 'custom', 'rsvp', 'closing'],
@@ -85,7 +85,7 @@ export const config = {
     contacts: { show: true, title: 'Need a hand?', items: [{ name: 'Rohan', role: 'Travel and stay', phone: '+91 98765 43210' }] },
     faq: { show: true, title: 'Questions guests ask', items: [{ q: 'Can I bring my children?', a: 'Yes, please do. Add them to your count when you reply.' }, { q: 'When should I arrive?', a: 'The afternoon of 18 February, in time for the mehendi.' }, { q: 'Is the venue easy for elders?', a: 'Yes. There are ramps from the gate to the lawns, and a car can drive up to the mandap.' }] },
     custom: { show: false, items: [] },
-    rsvp: { show: true, title: 'Will you join us?', note: 'Please reply by 1 February.', deadline: '2027-02-01', allowGuestCount: true, maxGuests: 5, askEvents: true, askDiet: true },
+    rsvp: { show: true, title: 'Will you join us?', note: 'Tell us who is coming, and what you love to eat.', deadline: '2027-02-01', allowGuestCount: true, maxGuests: 5, askEvents: true, askDiet: true },
     closing: { show: true, title: 'Until the lanterns rise', monogram: 'A & R', message: 'Thank you for being part of our story.', coupleMessage: 'We can’t wait to celebrate with you in the garden.', signature: 'Aditi & Raghav' }
   }
 };
