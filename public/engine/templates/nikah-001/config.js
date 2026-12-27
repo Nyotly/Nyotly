@@ -33,9 +33,10 @@ Object.assign(config.demo, {
     { title: 'Three weeks', when: 'And then three more', text: 'He came every Thursday to see how the map was doing.', photo: '' },
     { title: 'Two mothers, one tea', when: 'Spring 2026', text: 'It was meant to last an hour. They were still talking at Maghrib.', photo: '' },
     { title: 'Said yes', when: 'Eid, 2027', text: 'Both families were in the room. So was the map, framed.', photo: '' } ], coupleMessage: 'The next page is yours too.' },
-  gallery: { show: true, title: 'From our album', items: [{ photo: 'asset:photo-palace', caption: 'Old Delhi' }, { photo: 'asset:photo-courtyard', caption: 'The first garden' }, { photo: 'asset:photo-candle', caption: 'After iftar' }] },
+  gallery: { show: true, title: 'From our album', items: [{ photo: 'asset:photo-pool', caption: 'The star pool' }, { photo: 'asset:photo-roses', caption: 'Roses along the water' }, { photo: 'asset:photo-inlay', caption: 'Four hundred years of patience' }] },
   contacts: { show: true, title: 'Ask us', items: [{ name: 'Sameer', role: 'Travel and stay', phone: '+91 98765 43210' }] },
   faq: { show: true, title: 'Questions', items: [{ q: 'Is there a prayer space?', a: 'Yes, for men and for women, beside the east lawn.' }, { q: 'May I bring my children?', a: 'Please do. Add them to your count when you reply.' }] }
 });
 config.demo.family.members = [{ name: 'Rukhsana Begum', relation: 'Grandmother of the bride', side: 'bride' }, { name: 'Sameer', relation: 'Brother of the bride', side: 'bride' }, { name: 'Zoya', relation: 'Sister of the groom', side: 'groom' }, { name: 'Imran Beg', relation: 'Uncle of the groom', side: 'groom' }];
+config.assets = { 'photo-pool': { alt: 'A star shaped pool in a garden, seen from above', w: 1200, h: 1200 }, 'photo-roses': { alt: 'Rose beds beside a water channel', w: 1200, h: 900 }, 'photo-inlay': { alt: 'Flowers of coloured stone set in white marble', w: 1200, h: 900 } };
 export default config;

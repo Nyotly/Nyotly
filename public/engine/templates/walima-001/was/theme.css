@@ -1,0 +1,33 @@
+@import url(/engine/kit.css);
+/* Dastarkhwan: aubergine evening, pistachio cloth, brass. Forum, a wide lamp-lit roman; Nastaliq for the Urdu. */
+[data-theme="walima-001"]{--bg:#2B1230;--card:#3D1D43;--ink:#F7F2E4;--soft:#DCCDDC;--main:#D5E2B4;--on:#2B1230;--main-d:#D5E2B4;--accent:#E3B55E;--title:#F3DDA6;--name:#F7E3B0;--r:10px;--line:rgba(227,181,94,.34);--art-h:52svh;--name-size:clamp(3rem,14vw,4.8rem);
+  --display:"Forum",Georgia,serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/walima-001/assets/divider.svg);--dw:230px;--dh:38px;
+  --hem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='26'%3E%3Crect width='32' height='26' fill='%237A3B80'/%3E%3Cpath d='M0 1.5H32M0 24.5H32' stroke='%23D5E2B4' stroke-width='1.4'/%3E%3Cg fill='%23F4DDA8'%3E%3Cellipse cx='16' cy='7.6' rx='2.4' ry='4'/%3E%3Cellipse cx='16' cy='18.4' rx='2.4' ry='4'/%3E%3Cellipse cx='10.6' cy='13' rx='4' ry='2.4'/%3E%3Cellipse cx='21.4' cy='13' rx='4' ry='2.4'/%3E%3C/g%3E%3Ccircle cx='16' cy='13' r='2.4' fill='%23D3607A'/%3E%3Cpath d='M0 9L4 13L0 17M32 9L28 13L32 17' fill='none' stroke='%23E3B55E' stroke-width='1.3'/%3E%3C/svg%3E")}
+body[data-theme="walima-001"] .music-ctl{color:#2B1230}
+[data-theme="walima-001"] [lang="ur"]{font-family:"Noto Nastaliq Urdu",serif;font-size:1.7rem;line-height:2.15;letter-spacing:0;color:#F3DDA6}
+[data-theme="walima-001"] .cover-names .amp,[data-theme="walima-001"] .invite-names .amp{color:#F0A3B6}
+/* the cloth itself carries the invitation and the programme */
+[data-theme="walima-001"] :is(.invite-card,.evs-list){--ink:#2B1230;--soft:#543A58;--title:#5B2262;--name:#5B2262;--main:#5B2262;--on:#fff;--card:#E3EDC8;border-radius:0;box-shadow:0 26px 40px -26px #000}
+[data-theme="walima-001"] .invite-card{color:var(--ink);background:var(--hem) 50% 0/32px 26px repeat-x,var(--hem) 50% 100%/32px 26px repeat-x,linear-gradient(#D5E2B4,#E8F0D2);padding-block:62px 60px}
+[data-theme="walima-001"] .invite-card [lang="ur"]{color:#5B2262}[data-theme="walima-001"] .invite-names .amp{color:#A83753}
+.inv[data-lcards=panel] .sec-events .evs-list{background:var(--hem) 50% 0/32px 26px repeat-x,var(--hem) 50% 100%/32px 26px repeat-x,linear-gradient(#D5E2B4,#E8F0D2);color:#2B1230;padding:34px 0}
+[data-theme="walima-001"] .inv[data-lcards=panel] .evs{color:#2B1230}
+[data-theme="walima-001"] .inv[data-lcards=panel] .evs+.evs{border-top:1px dashed rgba(91,34,98,.4)}
+[data-theme="walima-001"] .inv[data-lcards=panel] .evs :is(.evs-name,.evs-time,.evs-link,.cal-compact,.cal-compact button){color:#5B2262}[data-theme="walima-001"] .inv[data-lcards=panel] .evs :is(.evs-when,.evs-venue,.evs-desc){color:#543A58}[data-theme="walima-001"] .inv[data-lcards=panel] .evs-dress{background:#5B2262;color:#fff}
+[data-theme="walima-001"] .cd-grid{box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--accent)}
+[data-theme="walima-001"] .info-item{border-radius:12px}
+[data-theme="walima-001"] .rsvp-seal{background:radial-gradient(ellipse at 40% 25%,#F0B488,#C9774A 55%,#9A5228);color:#220C29;box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--accent)}
+[data-theme="walima-001"] .rsvp-seal span{font-size:1.45rem}
+/* opening */
+body[data-theme="walima-001"] .env.sc{--sc-bg:#1A0820;--sc-ink:#F7F2E4;--sc-accent:#E3B55E;--sc-name:#F7E3B0;--sc-hi:#F7E3B0;--sc-say:8.8%;--sc-size:13cqw;--sc-pill:rgba(26,8,32,.9)}
+body[data-theme="walima-001"] .sc-hi{font-family:"Noto Nastaliq Urdu",serif;font-size:1.75rem;line-height:2}
+.sc .wipe{transform:translateY(calc(var(--p)*276px))}.sc .unwipe{transform:translateY(calc(var(--p)*-276px))}
+.sc .roll{transform:translateY(calc(var(--p)*276px)) scale(calc(1 + var(--p)*.7),calc(1 - var(--p)*.45))}
+.sc .lay{opacity:calc((var(--p) - var(--t))*12)}
+.sc .pool{opacity:calc(.35 + var(--p)*.65)}
+.sc .steam{opacity:0}.sc .lid{transform-origin:85% 90%}
+.sc.s-lift .lid{transform:translate(30px,-34px) rotate(24deg);transition:transform .9s cubic-bezier(.3,1.2,.5,1)}
+.sc.s-lift .steam{opacity:.95;transition:opacity 1s calc(var(--i)*.16s) ease}
+.sc.s-steam .steam{animation:wlSteam 3s calc(var(--i)*-.8s) ease-in-out infinite}@keyframes wlSteam{50%{transform:translateY(-6px) scaleX(.7)}}
+.sc .hang{transform-origin:0 -206px;animation:wlSwing 6s calc(var(--j)*-2.3s) ease-in-out infinite}@keyframes wlSwing{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+[data-theme="walima-001"] .inv{--foot:url(/engine/templates/walima-001/assets/cover.svg);--foot-r:1.2}
