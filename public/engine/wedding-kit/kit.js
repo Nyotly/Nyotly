@@ -32,7 +32,7 @@ const I = { home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', couple: 'M12 20S4 15 4 9a4 4 0
 export const icon = (k, cls = '') => svg(`<svg class="wk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[k]}"/></svg>`, cls);
 
 export function kit(root, { config, content, image, cleanups = [], still, functions = FUNCTIONS }) {
-  root.classList.add('wk'); const doc = root.ownerDocument, win = doc.defaultView || window, K = { root, content, still, win }, cv = content.cover || {}, scrubs = new Set();
+  root.classList.add('wk'); const doc = root.ownerDocument, win = doc.defaultView || window, K = { root, content, still, win, cleanups }, cv = content.cover || {}, scrubs = new Set();
   const place = [content.venue?.name || content.venue?.locations?.find(l => l.name)?.name, content.venue?.address || content.venue?.locations?.find(l => l.address)?.address].filter(Boolean).join(', ') || clean(cv.city);
   K.sec = key => root.querySelector(`[data-section="${key}"]`); K.fn = n => functions.find(f => f[0].test(n)) || FUNCTIONS.at(-1);
   K.when = eventInstant(cv.date, cv.time, config.timezoneOffset);

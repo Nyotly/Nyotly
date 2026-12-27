@@ -89,7 +89,6 @@ export const ART = {
   'ritual-pheras-front': ['/assets/nyotly-wedding/08-wedding-rituals/ritual-pheras-front.webp', 416, 358, '/assets/nyotly-wedding/large/ritual-pheras-front.webp'],
   'ritual-vidaai': ['/assets/nyotly-wedding/08-wedding-rituals/ritual-vidaai.webp', 228, 350, '/assets/nyotly-wedding/large/ritual-vidaai.webp'],
   'ritual-vivah-havan': ['/assets/nyotly-wedding/08-wedding-rituals/ritual-vivah-havan.webp', 347, 345, '/assets/nyotly-wedding/large/ritual-vivah-havan.webp'],
-  'rmg-045-gate-arch-opt-d-v1': ['/library/royal-mirror-garden/gate/rmg-045-gate-arch-opt-d-v1.webp', 584, 592, '/assets/nyotly-wedding/large/rmg-045-gate-arch-opt-d-v1.webp'],
   'travel-wedding-car': ['/assets/nyotly-wedding/23-travel-and-weather/travel-wedding-car.webp', 325, 192, '/assets/nyotly-wedding/large/travel-wedding-car.webp'],
   'weather-partly-cloudy': ['/assets/nyotly-wedding/23-travel-and-weather/weather-partly-cloudy.webp', 243, 211, '/assets/nyotly-wedding/large/weather-partly-cloudy.webp'],
   'wedding-rings-blossom': ['/assets/nyotly-wedding/08-wedding-rituals/wedding-rings-blossom.webp', 325, 209, '/assets/nyotly-wedding/large/wedding-rings-blossom.webp']
