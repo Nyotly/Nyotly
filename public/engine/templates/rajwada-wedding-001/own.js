@@ -197,7 +197,7 @@ const CHAPTERS = ['home', 'story', 'events', 'families', 'gallery', 'guide', 've
 
 export function page(root, { config, content, image, cleanups, still }) {
   const doc = root.ownerDocument, win = doc.defaultView || window, art = config.rajwada?.art || {};
-  const cover = content.cover || {}, A = clean(cover.partnerA), B = clean(cover.partnerB), monoTxt = monogramOf(content);
+  const cover = content.cover || {}, A = clean(cover.partnerA), B = clean(cover.partnerB);
   const isLive = /^\/i\//.test(win.location.pathname);
   // on the groom's family's own card his name comes first; "bride" and "groom" stay with the right person
   const groomFirst = content.couple?.sideA === 'groom', nameOf = { bride: groomFirst ? B : A, groom: groomFirst ? A : B }, host = sideOf({ side: cover.hostSide });
@@ -239,7 +239,7 @@ export function page(root, { config, content, image, cleanups, still }) {
   const barNames = h('span', { class: 'rw-bar-nn' }, h('span', { text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { text: B }) : null);
   const bar = h('header', { class: `rw-bar${wed ? '' : ' no-date'}` }, burger, names ? h('p', { class: 'rw-bar-eb' }, h('span', { text: 'The wedding' }), ' ', h('span', { text: 'celebration of' })) : null, names ? h('a', { class: 'rw-bar-n', href: '#rw-home', 'aria-label': names }, barNames) : null,
     wed ? h('p', { class: 'rw-bar-d' }, h('i', { 'aria-hidden': 'true' }), h('time', { datetime: cover.date, text: longDate(wed) }), h('i', { 'aria-hidden': 'true' })) : null, barLinks,
-    rsvpHref ? h('a', { class: 'rw-bar-rsvp', href: rsvpHref }, 'RSVP') : null, h('span', { class: `rw-bar-mono${rsvpHref ? ' is-phone' : ''}`, 'aria-hidden': 'true', text: monoTxt }), h('i', { class: 'rw-bar-line', 'aria-hidden': 'true' }));
+    rsvpHref ? h('a', { class: 'rw-bar-rsvp', href: rsvpHref }, 'RSVP') : null, h('i', { class: 'rw-bar-line', 'aria-hidden': 'true' }));
   const annBar = h('div', { class: 'rw-ann', role: 'region', 'aria-label': 'Announcements' }), ribbon = h('section', { class: 'rw-ribbon', 'aria-label': 'Wedding events' });
   const nav = h('nav', { class: 'rw-nav', 'aria-label': 'Wedding website' }, (rsvpHref ? [...PAGES.slice(0, 2), ['rsvp', 'RSVP', 'letter'], ...PAGES.slice(2)] : PAGES).map(([k, label, ic]) => k === 'more' ? Object.assign(menuBtn('rw-nav-a', icon(ic), h('span', { text: label })), { }) : h('a', { class: `rw-nav-a${k === 'rsvp' ? ' rw-nav-r' : ''}`, href: `#rw-${k}`, 'data-k': k }, icon(ic), h('span', { text: label }))));
   nav.lastElementChild.dataset.k = 'more';
@@ -550,7 +550,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     doc.dispatchEvent(new CustomEvent('nyotly:ev', { detail: { k: 'section', d: k } })); };
   const clamp = v => Math.max(0, Math.min(1, v));
   // masthead: names always fit, whatever their length; --c goes from 0 (full) to 1 (compact)
-  let barY = 0, barD = 1; const barFit = () => { const W = bar.clientWidth, wide = W >= 1080, gl = burger.offsetWidth + 14, gr = ([...bar.querySelectorAll('.rw-bar-rsvp, .rw-bar-mono')].find(x => x.offsetWidth)?.offsetWidth || 0) + 24; barY = annBar.hidden ? 0 : annBar.offsetHeight; barD = Math.max(1, -parseFloat(win.getComputedStyle(bar).top) || 1);
+  let barY = 0, barD = 1; const barFit = () => { const W = bar.clientWidth, wide = W >= 1080, gl = burger.offsetWidth + 14, rs = bar.querySelector('.rw-bar-rsvp')?.offsetWidth || 0, gr = rs ? rs + 24 : gl; barY = annBar.hidden ? 0 : annBar.offsetHeight; barD = Math.max(1, -parseFloat(win.getComputedStyle(bar).top) || 1);
     const room = wide ? W - 2 * Math.max(...barLinks.map(l => l.offsetWidth)) - 330 : W - 36, [na, nb] = barNames.querySelectorAll('span'), first = n => n.trim().split(/\s+/)[0]; let w = 1;
     const size = two => { bar.classList.toggle('is-two', two); bar.style.setProperty('--nk', '1'); if (na) na.textContent = two ? first(A) : A; if (nb) nb.textContent = two ? first(B) : B; w = barNames.offsetWidth || 1; return Math.min(two ? .8 : 1, room / w); };
     let k = size(false); if (k < .62 && nb) k = size(true);   // very long names: first names, one above the other; the full names stay on the page below
