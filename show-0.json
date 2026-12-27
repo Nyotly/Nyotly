@@ -1,0 +1,19 @@
+{
+ "royal-mirror-garden-wedding-001": [
+  "opening 4.4 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 17 ms",
+  "turning card: locator.scrollIntoViewIfNeeded: Timeout 29991.388999999996ms exceeded.",
+  "book by button ok",
+  "book by swipe ok",
+  "wheel by tap: nothing changed (Mehendi)",
+  "wheel by turning: nothing changed (Mehendi)",
+  "function details ok",
+  "timeline: nothing changed (Mehendi)",
+  "dress guide ok",
+  "clock ok",
+  "journey stop ok",
+  "journey links https://www.google.com/maps/search/?api=1&query=airport%20near%20The%2",
+  "photo wall ok",
+  "navigation ok"
+ ]
+}
