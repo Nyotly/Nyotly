@@ -1,12 +1,13 @@
-// Rajwada · राजवाड़ा — a complete wedding website, entered through an envelope.
-// Opening: ivory light and drifting gold; a tall ivory envelope with four gold-bordered flaps under a gold wax seal with the
-// couple's initials. Touch the seal: it splits, the four flaps open in 3D one after another, the invitation lifts out and
-// fills the screen, and becomes the website.
-// Page: five wings behind a bottom bar (Home · Events · Families · Gallery · More), each with its own art direction.
+// Rajwada · राजवाड़ा — a complete wedding website, entered with Ganesh ji's blessing.
+// Opening: a dark shrine. The guest rings the temple bell: Shri Ganesh is drawn in gold light, lamps catch one after another, petals
+// and rice fall, two garlands are threaded flower by flower and tie together over the couple's names, and the palace appears.
+// Page: one long website. Announcement bar, sticky name bar, satin ribbon, a palace at dusk whose door opens as the guest
+// scrolls, then every chapter in turn and a footer. A palace-door menu and a bottom bar jump to any chapter.
 // Everything is built from the couple's content with textContent; empty parts hide themselves. The engine's RSVP form and the
 // guest extras (wishes, guest photos) are moved in, never copied, so they keep talking to the real backend.
 import { h, img, longDate, timeOf, fmtDate, safeLink, calendarLinks } from '../../render.js';
 import { ownOpening, svg, loop } from '../../openings/shell.js';
+import { ganeshSVG } from './ganesh.js';
 
 const clean = n => String(n || '').trim();
 const plain = n => clean(n).replace(/^(smt|shri|sri|dr|mr|mrs|ms)\.?\s+/i, '');
@@ -80,6 +81,24 @@ const palaceSVG = () => svg(`<svg class="rw-palace-line" viewBox="0 0 600 220" p
   <path d="M270 214v-48c0-16 13-28 30-32 17 4 30 16 30 32v48"/><path d="M280 214v-44c0-12 9-21 20-24 11 3 20 12 20 24v44"/>
   ${[60, 75, 90, 510, 525, 540].map(x => `<path d="M${x - 5} 150v-10a5 5 0 0 1 10 0v10z"/><path d="M${x - 5} 185v-10a5 5 0 0 1 10 0v10z"/>`).join('')}
 </g></svg>`);
+/** the palace at dusk: two filled skylines with lamps in the windows (the owner's palace art replaces it) */
+const duskPalace = () => {
+  const n = v => v.toFixed(1), dome = (x, y, w, H) => `M${n(x - w / 2)} ${y}C${n(x - w * .66)} ${n(y - H * .42)} ${n(x - w * .2)} ${n(y - H * .66)} ${x} ${n(y - H)}C${n(x + w * .2)} ${n(y - H * .66)} ${n(x + w * .66)} ${n(y - H * .42)} ${n(x + w / 2)} ${y}Z`;
+  const fin = (x, y, s) => `M${x - 1.2 * s} ${y}h${2.4 * s}v${-10 * s}h${-2.4 * s}zM${x - 3 * s} ${y - 6 * s}a${3 * s} ${3 * s} 0 1 1 ${6 * s} 0a${3 * s} ${3 * s} 0 1 1 ${-6 * s} 0z`;
+  const chh = (x, y, s) => `M${x - 26 * s} ${y}h${52 * s}v${-5 * s}h${-52 * s}z` + [-20, -7, 7, 20].map(k => `M${x + k * s - 1.8 * s} ${y - 4 * s}h${3.6 * s}v${-26 * s}h${-3.6 * s}z`).join('') + `M${x - 28 * s} ${y - 28 * s}l${6 * s} ${-6 * s}h${44 * s}l${6 * s} ${6 * s}z` + dome(x, y - 33 * s, 38 * s, 32 * s) + fin(x, y - 62 * s, .8 * s);
+  const arch = (x, y, w, H) => `M${n(x - w / 2)} ${y}v${n(-H * .6)}C${n(x - w / 2)} ${n(y - H * .82)} ${n(x - w * .14)} ${n(y - H * .88)} ${x} ${n(y - H)}C${n(x + w * .14)} ${n(y - H * .88)} ${n(x + w / 2)} ${n(y - H * .82)} ${n(x + w / 2)} ${n(y - H * .6)}V${y}Z`;
+  const row = (x0, x1, k, y, w, H) => Array.from({ length: k }, (_, i) => arch(+n(x0 + (x1 - x0) * (i + .5) / k), y, w, H)).join('');
+  return svg(`<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="rw-dp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E1B2C"/><stop offset=".55" stop-color="#3A0C19"/><stop offset="1" stop-color="#22060E"/></linearGradient>
+    <linearGradient id="rw-dw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C56B"/><stop offset="1" stop-color="#FFE9B4"/></linearGradient></defs>
+    <g class="rw-dp-far" fill="#8E3A45" opacity=".62"><path d="M0 420V300h210v-40h180v-50h420v50h180v40h210v120z"/><path d="${dome(300, 262, 110, 92)}${dome(900, 262, 110, 92)}${dome(480, 212, 96, 84)}${dome(720, 212, 96, 84)}${chh(60, 300, 1.1)}${chh(1140, 300, 1.1)}${chh(180, 300, .8)}${chh(1020, 300, .8)}"/></g>
+    <g class="rw-dp-near"><path fill="url(#rw-dp)" d="M0 420V338h90V232h84v56h206v-62h440v62h206v-56h84v106h90v82z"/>
+      <path fill="url(#rw-dp)" d="M508 228h184v-26H508z${dome(600, 204, 178, 150)}${fin(600, 58, 1.9)}${dome(432, 228, 84, 72)}${fin(432, 158, 1.1)}${dome(768, 228, 84, 72)}${fin(768, 158, 1.1)}${chh(132, 234, 1.35)}${chh(1068, 234, 1.35)}${chh(240, 290, .95)}${chh(318, 290, .95)}${chh(882, 290, .95)}${chh(960, 290, .95)}"/>
+      <g fill="none" stroke="${G}"><path d="M0 336h90M90 230h84M174 286h206M380 224h440M820 286h206M1026 230h84M1110 336h90" stroke-width="7" stroke-dasharray="7 5" opacity=".5"/><path d="M0 344h90M90 240h84M174 296h206M380 236h440M820 296h206M1026 240h84M1110 344h90M508 214h184" stroke-width="1.4" opacity=".85"/><path d="${dome(600, 204, 178, 150)}${dome(432, 228, 84, 72)}${dome(768, 228, 84, 72)}" stroke-width="1.3" opacity=".7"/></g>
+      <g fill="url(#rw-dw)" class="rw-dp-win"><path d="${row(184, 374, 6, 402, 18, 42)}${row(826, 1016, 6, 402, 18, 42)}${row(396, 520, 4, 300, 17, 38)}${row(680, 804, 4, 300, 17, 38)}${row(10, 84, 3, 402, 14, 32)}${row(1116, 1190, 3, 402, 14, 32)}${row(98, 166, 2, 300, 18, 40)}${row(1034, 1102, 2, 300, 18, 40)}${row(98, 166, 2, 390, 18, 40)}${row(1034, 1102, 2, 390, 18, 40)}${row(396, 510, 3, 398, 24, 60)}${row(690, 804, 3, 398, 24, 60)}"/></g>
+      <path d="${arch(600, 420, 128, 176)}" fill="#22060E" stroke="${G}" stroke-width="2"/><path d="${arch(600, 420, 96, 146)}" fill="url(#rw-dw)"/></g></svg>`, 'rw-dusk'); };
+/** the outline of a pointed palace arch, in pixels */
+const archPath = (cx, base, w, H) => { const l = cx - w / 2, r = cx + w / 2, t = base - H, sh = base - H * .58; return `path("M${l} ${base}V${sh}C${l} ${base - H * .84} ${cx - w * .16} ${base - H * .88} ${cx} ${t}C${cx + w * .16} ${base - H * .88} ${r} ${base - H * .84} ${r} ${sh}V${base}Z")`; };
 /** a toran: marigold strands with mango leaves (the owner's toran art replaces it) */
 const toranSVG = () => svg(`<svg class="rw-toran-line" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 4h400" stroke="${G}" stroke-width="1.2"/>
   ${Array.from({ length: 11 }, (_, i) => { const x = 18 + i * 36.4; return `<path d="M${x} 4q-6 14 0 26q6-12 0-26z" fill="#7C8B4E" opacity=".9"/><g fill="#E39B2D">${[10, 17, 24].map(y => `<circle cx="${x}" cy="${y + (i % 2 ? 6 : 0)}" r="3.2"/>`).join('')}</g><circle cx="${x}" cy="${36 + (i % 2 ? 6 : 0)}" r="2.2" fill="${G}"/>`; }).join('')}
@@ -98,83 +117,76 @@ const mandala = (n, cls) => svg(`<svg class="${cls}" viewBox="-100 -100 200 200"
   ${Array.from({ length: n }, (_, i) => `<path transform="rotate(${i * 360 / n})" d="M0 -40C10 -58 10 -72 0 -86C-10 -72 -10 -58 0 -40z"/>`).join('')}
   ${Array.from({ length: n * 2 }, (_, i) => `<circle transform="rotate(${i * 180 / n})" cx="0" cy="-30" r="2.2" fill="${G}"/>`).join('')}</g></svg>`);
 
-/* ═════════════════════ opening ═════════════════════ */
+/* ═════════════════════ opening: the bell, the blessing, the garlands ═════════════════════ */
+/** three flowers of the garland, drawn once and used many times */
+const petals = (n, r, w, l, f) => Array.from({ length: n }, (_, i) => `<ellipse cx="0" cy="${-r}" rx="${w}" ry="${l}" fill="${f}" transform="rotate(${(i * 360 / n).toFixed(1)})"/>`).join('');
+const FLOWERS = `<g id="rw-f0">${petals(14, 7.4, 2.7, 3.4, '#C9680F')}${petals(12, 5.2, 2.5, 3, '#EE9420')}${petals(9, 3, 2.2, 2.6, '#FFBE45')}<circle r="2" fill="#FFDD86"/></g>
+  <g id="rw-f1">${petals(7, 5.6, 4.2, 4.4, '#7E1129')}${petals(6, 3.7, 3.4, 3.6, '#B3213F')}${petals(5, 1.9, 2.4, 2.6, '#DA4A62')}<circle r="1.3" fill="#8E1530"/></g>
+  <g id="rw-f2">${petals(6, 4.2, 2.1, 3.4, '#FFF9EA')}<circle r="1.6" fill="#F0D48C"/></g>`;
+const bellSVG = `<svg viewBox="0 0 120 220" aria-hidden="true" focusable="false"><defs><linearGradient id="rw-bl" x1="0" x2="1"><stop offset="0" stop-color="#6E4413"/><stop offset=".22" stop-color="#E8BC62"/><stop offset=".36" stop-color="#FFF2C4"/><stop offset=".55" stop-color="#C98F35"/><stop offset=".85" stop-color="#7C4D16"/><stop offset="1" stop-color="#B98235"/></linearGradient></defs>
+  <g fill="none" stroke="url(#rw-bl)" stroke-width="3.4">${Array.from({ length: 6 }, (_, i) => `<ellipse cx="60" cy="${8 + i * 15}" rx="${i % 2 ? 2.4 : 5}" ry="9"/>`).join('')}</g>
+  <g class="rw-bl-t"><path d="M60 178v18" stroke="#8A5A1C" stroke-width="4"/><circle cx="60" cy="200" r="8" fill="url(#rw-bl)"/></g>
+  <path d="M52 96a8 8 0 1 1 16 0z" fill="url(#rw-bl)"/><path d="M60 98C40 100 36 118 34 142C32 162 24 172 14 182H106C96 172 88 162 86 142C84 118 80 100 60 98Z" fill="url(#rw-bl)"/>
+  <path d="M35.4 132Q60 140 84.6 132M33.6 146Q60 154 86.4 146M24 172Q60 182 96 172" fill="none" stroke="#6E4413" stroke-width="1.6" opacity=".75"/><path d="M35.6 134.500Q60 142.500 84.400 134.500M24.500 174.500Q60 184.500 95.500 174.500" fill="none" stroke="#FFF2C4" stroke-width=".8" opacity=".7"/><ellipse cx="60" cy="182" rx="46.500" ry="7" fill="url(#rw-bl)"/><ellipse cx="60" cy="182.600" rx="38" ry="4.200" fill="#4A2A0A"/></svg>`;
+const diyaSVG = `<svg viewBox="0 0 60 62" aria-hidden="true" focusable="false"><path class="rw-dy-f" d="M30 8C37 19 38.500 25 36 30A7 7 0 0 1 24 30C21.500 25 23 19 30 8Z" fill="#FFB63D"/><path class="rw-dy-f" d="M30 19C33.500 25 34 28 32.500 31A3.600 3.600 0 0 1 27.500 31C26 28 26.500 25 30 19Z" fill="#FFF6CF"/><path d="M4 36C14 40 46 40 56 36C54 50 44 58 30 58S6 50 4 36Z" fill="url(#rw-bl)"/><ellipse cx="30" cy="36.500" rx="26" ry="4.400" fill="#5B320C"/><path d="M12 47Q30 54 48 47" fill="none" stroke="#6E4413" stroke-width="1.200"/></svg>`;
+
 export const opening = args => ownOpening(args, 'rw', s => {
-  const cover = args.content?.cover || {}, art = args.config.rajwada?.art || {}, monoTxt = monogramOf(args.content);
-  const defs = svg(`<svg class="rw-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-    <linearGradient id="rw-paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF7EE"/><stop offset=".55" stop-color="#F3EAD7"/><stop offset="1" stop-color="#E9DCC0"/></linearGradient>
-    <linearGradient id="rw-paper2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F7F0E2"/><stop offset="1" stop-color="#ECE0C6"/></linearGradient>
-    <pattern id="rw-lining" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#74182B"/><path d="M7 2l2 5-2 5-2-5z" fill="#A6343F" opacity=".55"/><circle cx="0" cy="0" r="1.1" fill="${G}"/><circle cx="14" cy="14" r="1.1" fill="${G}"/></pattern></defs></svg>`);
-  // a flap: a paper face (gold border, an engraved lotus near its point) and a maroon lining behind it
-  const face = (pts, inner, tip, fill) => `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="${pts}" fill="url(#${fill})"/><polygon points="${pts}" fill="none" stroke="${G}" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polygon points="${inner}" fill="none" stroke="${G}" stroke-width=".7" opacity=".75" vector-effect="non-scaling-stroke"/>${tip}</svg>`;
-  const lining = pts => `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="${pts}" fill="url(#rw-lining)"/><polygon points="${pts}" fill="none" stroke="${G}" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>`;
-  const F = {
-    t: ['0,0 100,0 50,56', '7,3 93,3 50,50', 'rw-paper'], b: ['0,100 50,44 100,100', '8,97 50,51 92,97', 'rw-paper2'],
-    l: ['0,0 56,50 0,100', '3,8 48,50 3,92', 'rw-paper2'], r: ['100,0 44,50 100,100', '97,8 52,50 97,92', 'rw-paper2'] };
-  const flap = k => { const [p, q, f] = F[k]; const tip = k === 'b' ? `<g transform="translate(50 66) scale(.28 .2)"><g transform="translate(-12 -12)" fill="none" stroke="${G}" stroke-width="2.4">${LOTUS}</g></g>` : '';
-    // the lining is drawn mirrored, because the back face is turned over before the flap turns
-    const mir = p.split(' ').map(xy => { const [x, y] = xy.split(',').map(Number); return k === 't' || k === 'b' ? `${x},${100 - y}` : `${100 - x},${y}`; }).join(' ');
-    return h('div', { class: `rw-flap rw-flap-${k}` }, svg(face(p, q, tip, f), 'rw-fl-front'), svg(lining(mir), 'rw-fl-back')); };
-  const cardWords = h('div', { class: 'rw-card-words' });
-  const card = h('div', { class: 'rw-card' }, h('i', { class: 'rw-card-frame' }), art.ganesha ? h('img', { class: 'rw-card-ganesha', src: art.ganesha, alt: '', decoding: 'async' }) : null, cardWords);
-  const half = side => h('i', { class: `rw-seal-half rw-seal-${side}` }, h('b', { class: 'rw-seal-mono', text: monoTxt }));
-  const seal = h('button', { type: 'button', class: 'rw-seal', 'aria-label': args.config.opening.prompt || 'Open your invitation' }, half('l'), half('r'), h('i', { class: 'rw-seal-shine' }));
-  const env = h('div', { class: 'rw-env' }, h('div', { class: 'rw-env-3d' },
-    h('i', { class: 'rw-env-back' }), card, flap('l'), flap('r'), flap('b'), flap('t'),
-    art.envelope ? h('img', { class: 'rw-env-art', src: art.envelope, alt: '', decoding: 'async' }) : null, seal), h('i', { class: 'rw-env-shadow' }));
-  const kick = h('div', { class: 'rw-kick' }, h('span', { lang: 'hi', text: 'शुभ विवाह' }), h('b', { text: 'Open your invitation' }), h('small', { text: 'Tap the gold seal' }));
-  const sky = h('div', { class: 'rw-sky' }, h('i', { class: 'rw-sky-jaali' }), h('i', { class: 'rw-sky-glow' }),
-    art.floralL ? h('img', { class: 'rw-sky-fl rw-sky-fl-l', src: art.floralL, alt: '', decoding: 'async' }) : vineSVG('rw-sky-fl rw-sky-fl-l'),
-    art.floralR ? h('img', { class: 'rw-sky-fl rw-sky-fl-r', src: art.floralR, alt: '', decoding: 'async' }) : vineSVG('rw-sky-fl rw-sky-fl-r'));
-  const cv = h('canvas', { class: 'rw-dust', 'aria-hidden': 'true' }), flood = h('i', { class: 'rw-flood' });
-  s.stage.append(defs, sky, cv, kick, env, flood);
-  const words = () => {   // the names only appear once the guest has touched the seal
-    if (cardWords.childElementCount) return; const who = s.names, d = at(cover.date, cover.time);
-    cardWords.append(h('p', { class: 'rw-cw-k', lang: 'hi', text: '॥ शुभ विवाह ॥' }), h('p', { class: 'rw-cw-h', text: cover.heading || 'Two souls. One beautiful journey.' }),
-      h('p', { class: 'rw-cw-n' }, h('span', { text: who[0] || '' }), who[1] ? h('i', { text: '&' }) : null, who[1] ? h('span', { text: who[1] }) : null),
-      d ? h('p', { class: 'rw-cw-d', text: fmtDate(d, { day: 'numeric', month: 'long', year: 'numeric' }) }) : null, cover.city ? h('p', { class: 'rw-cw-c', text: cover.city }) : null);
-  };
-  if (s.still) {   // less motion: the same tap opens it, the card simply appears
-    let opened = false; const calm = () => { if (opened) return; opened = true; s.begin(); words(); s.set('is-open'); s.set('is-flaps'); s.set('is-rise'); s.after(1400, () => s.finish(300)); };
-    seal.addEventListener('click', e => { e.stopPropagation(); calm(); }); s.stage.addEventListener('click', calm); return { auto: calm }; }
+  const cover = args.content?.cover || {}, art = args.config.rajwada?.art || {};
+  const bell = h('button', { type: 'button', class: 'rw-bell', 'aria-label': 'Ring the bell to open the invitation' }, h('i', { class: 'rw-bell-sw' }, svg(bellSVG)));
+  const rings = h('i', { class: 'rw-rings', 'aria-hidden': 'true' }, h('b'), h('b'), h('b'));
+  const shrine = h('div', { class: 'rw-shrine' }, h('i', { class: 'rw-rays' }), mandala(24, 'rw-halo'), svg(ganeshSVG('', 'rwo'), 'rw-gn'), art.ganesha ? h('img', { class: 'rw-gn-art', src: art.ganesha, alt: 'Shri Ganesh', decoding: 'async', fetchpriority: 'high' }) : null);
+  const lamps = h('div', { class: 'rw-lamps', 'aria-hidden': 'true' }, Array.from({ length: 7 }, (_, i) => h('i', { style: `--k:${Math.abs(i - 3)}` }, svg(diyaSVG))));
+  const kick = h('div', { class: 'rw-kick' }, h('b', { text: 'Ring the bell' }), h('span', { text: 'and begin with Ganesh ji’s blessing' }));
+  const blessing = h('p', { class: 'rw-bless', lang: 'hi', 'aria-live': 'polite' }), words = h('div', { class: 'rw-words', 'aria-live': 'polite' });
+  const mala = h('div', { class: 'rw-mala', 'aria-hidden': 'true' }), cv = h('canvas', { class: 'rw-dust', 'aria-hidden': 'true' });
+  if (art.ganesha) shrine.classList.add('has-art');
+  s.stage.append(h('div', { class: 'rw-night', 'aria-hidden': 'true' }), shrine, lamps, mala, cv, rings, bell, kick, blessing, words);
 
-  // drifting gold: soft points, capped pixel ratio, stops with the opening
-  const c = cv.getContext('2d'); let W = 0, H = 0, burst = 0; const motes = [], dpr = Math.min(2, devicePixelRatio || 1);
-  const size = () => { W = s.stage.clientWidth; H = s.stage.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; c.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const speak = () => { blessing.textContent = '॥ श्री गणेशाय नमः ॥'; };
+  const reveal = () => { if (words.childElementCount) return; const who = s.names, d = at(cover.date, cover.time);   // the names only appear once the guest has rung the bell
+    words.append(h('p', { class: 'rw-w-n' }, h('span', { text: who[0] || '' }), who[1] ? h('i', { text: '&' }) : null, who[1] ? h('span', { text: who[1] }) : null), h('p', { class: 'rw-w-d', text: [d && fmtDate(d, { day: 'numeric', month: 'long', year: 'numeric' }), cover.city].filter(Boolean).join(' · ') })); };
+  // two garlands, threaded flower by flower from the top corners, meeting in a knot under Ganesh ji (the varmala)
+  const thread = () => { const W = s.stage.clientWidth, H = s.stage.clientHeight, half = Math.min(W / 2 + 12, 430), cx = W / 2, sr = shrine.getBoundingClientRect(), y1 = Math.min(H * .8, sr.bottom - s.stage.getBoundingClientRect().top + 26), y0 = H * .02, k = Math.max(.8, Math.min(1.15, W / 420)); let out = '';
+    for (const dir of [-1, 1]) { const p = t => { const x0 = cx + dir * half, qx = cx + dir * half * .92, u = 1 - t; return [u * u * x0 + 2 * u * t * qx + t * t * cx, u * u * y0 + 2 * u * t * (y1 * 1.04) + t * t * y1]; };
+      let len = 0, a = p(0); const pts = [[0, a]]; for (let t = .004; t <= 1.0001; t += .004) { const b = p(t); len += Math.hypot(b[0] - a[0], b[1] - a[1]); a = b; pts.push([len, b]); }
+      const n = Math.round(len / (13.5 * k)); let j = 0; for (let i = 0; i <= n; i++) { while (j < pts.length - 1 && pts[j][0] < i * len / n) j++; const [x, y] = pts[j][1], f = [0, 2, 1, 2][i % 4], z = k * [1.02, 1.05, 1.18, 1.05][i % 4]; out += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${z.toFixed(2)}) rotate(${(i * 47) % 360})"><use href="#rw-f${f}" style="--i:${i}"/></g>`; } }
+    out += `<g transform="translate(${cx} ${y1})"><g class="rw-knot">${Array.from({ length: 9 }, (_, i) => { const r = i ? 17 * k : 0, a = i * Math.PI / 4; return `<use href="#rw-f${i ? i % 2 : 1}" transform="translate(${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}) scale(${(i ? 1.15 : 1.9) * k})"/>`; }).join('')}<path d="M-5 ${22 * k}C-12 ${40 * k} -10 ${52 * k} -14 ${64 * k}M5 ${22 * k}C12 ${40 * k} 10 ${52 * k} 14 ${64 * k}" fill="none" stroke="${G}" stroke-width="2"/><circle cx="-14" cy="${66 * k}" r="4" fill="${G}"/><circle cx="14" cy="${66 * k}" r="4" fill="${G}"/></g></g>`;
+    mala.replaceChildren(svg(`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true" focusable="false"><defs>${FLOWERS}</defs>${out}</svg>`)); };
+
+  if (s.still) {   // less motion: one tap shows the blessing and the names, without movement
+    let opened = false; const calm = () => { if (opened) return; opened = true; s.begin(); speak(); reveal(); thread(); ['is-rung', 'is-lit', 'is-form', 'is-mala', 'is-names'].forEach(s.set); s.after(2400, () => s.finish(300)); };
+    bell.addEventListener('click', e => { e.stopPropagation(); calm(); }); return { auto: calm }; }
+
+  // a temple bell, synthesised (no recording): a few inharmonic partials that ring down. Silent when the guest has turned music off.
+  const chime = () => { if (s.el.querySelector('.ow-ctrls [aria-pressed]')?.getAttribute('aria-pressed') === 'false') return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    try { const ac = new AC(), out = ac.createGain(); out.gain.value = .16; out.connect(ac.destination); [0, .62].forEach((dt, q) => [[523, 1, 3.4], [1046, .5, 2.4], [1318, .42, 2], [1864, .26, 1.3], [2637, .16, .8]].forEach(([f, v, len]) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + dt; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * (q ? .55 : 1), t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len); })); setTimeout(() => ac.close(), 5200); } catch { /* no sound on this device */ } };
+
+  // gold motes before the bell; petals and rice after it
+  const c = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), P = []; let W = 0, H = 0, rain = 0, done = false;
+  const size = () => { W = s.stage.clientWidth; H = s.stage.clientHeight; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); if (done && mala.childElementCount) thread(); };
   size(); addEventListener('resize', size); s.onEnd(() => removeEventListener('resize', size));
-  const mote = (x, y, fast) => ({ x: x ?? Math.random() * W, y: y ?? Math.random() * H, r: .7 + Math.random() * 1.8, vx: (Math.random() - .5) * (fast ? .45 : .05), vy: fast ? -(.12 + Math.random() * .5) : -(.015 + Math.random() * .05), p: Math.random() * 6.3, life: fast ? 1 : 0 });
-  for (let i = 0; i < Math.min(60, Math.round(W * H / 10000)); i++) motes.push(mote());
-  let tx = 0, ty = 0, rx = 0, ry = 0;
-  loop(s, (dt, t) => {
-    c.clearRect(0, 0, W, H);
-    for (let i = motes.length - 1; i >= 0; i--) { const m = motes[i]; m.x += m.vx * dt; m.y += m.vy * dt; if (m.life) { m.life -= dt / 2400; if (m.life <= 0) { motes.splice(i, 1); continue; } } if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
-      const a = (m.life || 1) * (.3 + .45 * Math.sin(t / 900 + m.p) ** 2); const g = c.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4); g.addColorStop(0, `rgba(214,170,80,${a.toFixed(3)})`); g.addColorStop(1, 'rgba(197,161,91,0)'); c.fillStyle = g; c.beginPath(); c.arc(m.x, m.y, m.r * 4, 0, 6.2832); c.fill(); }
-    if (burst > 0) { burst--; const r = seal.getBoundingClientRect(), o = s.stage.getBoundingClientRect(); for (let k = 0; k < 3; k++) motes.push(mote(r.left - o.left + r.width * Math.random(), r.top - o.top + r.height * .5, true)); }
-    rx += (tx - rx) * Math.min(1, dt / 240); ry += (ty - ry) * Math.min(1, dt / 240); env.style.setProperty('--rx', `${rx.toFixed(2)}deg`); env.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-  });
-  // the envelope leans toward the finger (or the phone's tilt, where the browser gives it without asking)
-  s.stage.addEventListener('pointermove', e => { const r = s.stage.getBoundingClientRect(); ty = ((e.clientX - r.left) / r.width - .5) * 14; tx = -((e.clientY - r.top) / r.height - .5) * 10; });
-  const tilt = e => { if (e.gamma == null) return; ty = Math.max(-9, Math.min(9, e.gamma / 4)); tx = Math.max(-7, Math.min(7, (e.beta - 45) / 6)); };
-  addEventListener('deviceorientation', tilt); s.onEnd(() => removeEventListener('deviceorientation', tilt));
+  for (let i = 0; i < 34; i++) P.push({ k: 0, x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.5, vx: (Math.random() - .5) * .01, vy: -.006 - Math.random() * .016, p: Math.random() * 6 });
+  const leaf = art.petals ? Object.assign(new Image(), { src: art.petals }) : null;   // eight painted petals in a row, 64px each
+  const PET = ['#D9465F', '#F08FA0', '#B3213F', '#FFB347', '#FFE3A8'];
+  loop(s, (dt, t) => { c.clearRect(0, 0, W, H); if (rain > 0) { rain -= dt; const n = Math.ceil(W / 420); for (let i = 0; i < n; i++) if (Math.random() < .5) P.push({ k: Math.random() < .3 ? 2 : 1, x: Math.random() * W, y: -14, r: 4 + Math.random() * 5, vx: (Math.random() - .5) * .05, vy: .11 + Math.random() * .13, p: Math.random() * 6, f: PET[Math.random() * PET.length | 0] }); }
+    for (let i = P.length - 1; i >= 0; i--) { const m = P[i]; m.x += m.vx * dt + (m.k ? Math.sin(t / 500 + m.p) * .3 : 0); m.y += m.vy * dt; if (m.k && m.y > H + 20) { P.splice(i, 1); continue; } if (!m.k && m.y < -6) m.y = H + 6;
+      if (!m.k) { c.globalAlpha = .25 + .55 * Math.sin(t / 800 + m.p) ** 2; c.fillStyle = '#F3CE84'; c.beginPath(); c.arc(m.x, m.y, m.r, 0, 6.3); c.fill(); continue; }
+      c.save(); c.translate(m.x, m.y); c.rotate(m.p + t / 700); c.globalAlpha = .95; if (m.k === 2) { c.fillStyle = '#FFF4D8'; c.beginPath(); c.ellipse(0, 0, 3.4, 1.1, 0, 0, 6.3); c.fill(); } else { c.scale(1, .45 + .55 * Math.abs(Math.sin(t / 420 + m.p))); if (leaf?.naturalWidth) { const z = m.r * 3.6; c.drawImage(leaf, (Math.floor(m.p * 1.3) % 8) * 64, 0, 64, 64, -z / 2, -z / 2, z, z); c.restore(); continue; } c.fillStyle = m.f; c.beginPath(); c.moveTo(0, -m.r); c.bezierCurveTo(m.r, -m.r * .8, m.r * .9, m.r * .7, 0, m.r); c.bezierCurveTo(-m.r * .9, m.r * .7, -m.r, -m.r * .8, 0, -m.r); c.fill(); } c.restore(); }
+    c.globalAlpha = 1; });
 
-  let done = false;
-  const open = () => {
-    if (done) return; done = true; s.begin(); words(); s.set('is-open'); navigator.vibrate?.(10); tx = ty = 0;
-    s.after(60, () => { s.set('is-crack'); burst = 16; });
-    s.after(480, () => s.set('is-top'));       // the top flap turns back on its maroon lining
-    s.after(1050, () => s.set('is-sides'));    // the side flaps open outward
-    s.after(1400, () => s.set('is-bottom'));   // the bottom flap falls open
-    s.after(1850, () => s.set('is-rise'));     // the invitation lifts out
-    s.after(3200, () => s.set('is-zoom'));     // and fills the screen
-    s.after(3900, () => s.leave(700));
-  };
-  seal.addEventListener('click', e => { e.stopPropagation(); open(); });
-  s.stage.addEventListener('click', () => { if (!done) { s.begin(); seal.classList.add('is-nudge'); s.prompt('Tap the gold seal'); setTimeout(() => seal.classList.remove('is-nudge'), 700); } });
+  const open = () => { if (done) return; done = true; s.begin(); chime(); navigator.vibrate?.([14, 60, 10]); s.set('is-rung');
+    s.after(520, () => { s.set('is-lit'); speak(); }); s.after(1900, () => s.set('is-form')); s.after(1500, () => { rain = 3400; });
+    s.after(2900, () => { thread(); s.set('is-mala'); }); s.after(4100, () => { reveal(); s.set('is-names'); });
+    s.after(7300, () => { s.set('is-through'); s.leave(1000); }); };
+  bell.addEventListener('click', e => { e.stopPropagation(); open(); });
+  s.stage.addEventListener('click', open);   // a tap anywhere rings it: nobody is left waiting
   return { auto: open };
 });
 
 /* ═════════════════════ the website ═════════════════════ */
 const PAGES = [['home', 'Home', 'home'], ['events', 'Events', 'wheel'], ['families', 'Families', 'family'], ['gallery', 'Gallery', 'frame'], ['more', 'More', 'more']];
+// the chapters in reading order, with their name in the menu
+const ORDER = ['home', 'story', 'events', 'families', 'gallery', 'guide', 'venue', 'rsvp', 'live', 'wishes', 'extra', 'faq', 'contact'];
 
 export function page(root, { config, content, image, cleanups, still }) {
   const doc = root.ownerDocument, win = doc.defaultView || window, art = config.rajwada?.art || {};
@@ -194,41 +206,51 @@ export function page(root, { config, content, image, cleanups, still }) {
   keep.forEach(s => s.classList.add('in'));
   root.classList.add('rw-on');
 
-  /* ── the shell: pages + bottom bar ── */
-  const pages = {}, main = h('main', { class: 'rw-pages' });
-  const mk = (k, title, { sub } = {}) => { const head = h('h1', { class: 'rw-ph-t', tabindex: '-1', text: title });
-    const p = h('section', { class: `rw-page rw-p-${k}${sub ? ' rw-sub' : ''}`, 'data-page': k, 'aria-label': title, hidden: true },
-      sub ? h('a', { class: 'rw-back', href: '#rw-more' }, icon('back'), h('span', { text: 'More' })) : null); p._head = head; pages[k] = p; main.append(p); return p; };
-  const pageHead = (p, eyebrow, title, line) => { p._head.textContent = title; p.append(h('header', { class: 'rw-ph' }, h('p', { class: 'rw-eyebrow', text: eyebrow }), p._head, line ? h('p', { class: 'rw-ph-l', text: line }) : null, h('i', { class: 'rw-hl', 'aria-hidden': 'true' }))); };
-  const nav = h('nav', { class: 'rw-nav', 'aria-label': 'Wedding website' }, PAGES.map(([k, label, ic]) => h('a', { class: 'rw-nav-a', href: `#rw-${k}`, 'data-k': k }, icon(ic), h('span', { text: label }))));
-  const top = h('header', { class: 'rw-top' }, h('a', { class: 'rw-top-mono', href: '#rw-home', 'aria-label': 'Home' }, h('span', { text: monoTxt })), h('p', { class: 'rw-top-n', text: [A, B].filter(Boolean).join(' & ') }));
-  const app = h('div', { class: 'rw-app' }, top, main, nav);
-  root.append(app); if (demoBadge) top.append(demoBadge);
+  /* ── the shell: announcement · name bar · ribbon · chapters · footer · bottom bar ── */
+  const names = [A, B].filter(Boolean).join(' & ');
+  const pages = {}, titles = {}, main = h('main', { class: 'rw-pages' });
+  const mk = (k, title) => { const p = h('section', { class: `rw-page rw-p-${k}`, id: `rw-${k}`, 'data-page': k, 'aria-label': title }); pages[k] = p; titles[k] = title; return p; };
+  const turning = [];   // the mandala behind each heading turns as the page moves
+  const pageHead = (p, hindi, title, line) => { const m = mandala(16, 'rw-ph-man'); turning.push(m);
+    const em = art.emblem?.[p.id.slice(3)], hd = h('header', { class: `rw-ph${em ? ' has-em' : ''}` }, m, em ? h('img', { class: 'rw-ph-em', src: em, alt: '', loading: 'lazy', decoding: 'async' }) : null, h('p', { class: 'rw-ph-hi', lang: 'hi', text: hindi }), h('h2', { class: 'rw-ph-t' }, h('span', { text: title })), line ? h('p', { class: 'rw-ph-l', text: line }) : null, h('i', { class: 'rw-hl', 'aria-hidden': 'true' })); p.append(hd); reveal(hd); };
+  const corners = () => art.floral ? h('div', { class: 'rw-corners', 'aria-hidden': 'true' }, h('img', { src: art.floral, alt: '', loading: 'lazy', decoding: 'async' }), h('img', { src: art.floral, alt: '', loading: 'lazy', decoding: 'async' })) : null;
+  const rsvpHref = rsvpSec ? '#rw-rsvp' : null;
+  const menuBtn = (cls, ...kids) => h('button', { type: 'button', class: cls, 'aria-haspopup': 'dialog', 'aria-expanded': 'false', onclick: () => openMenu() }, kids);
+  const burger = menuBtn('rw-burger', h('i', { 'aria-hidden': 'true' }), h('span', { class: 'rw-sr', text: 'Open the menu' }));
+  const barLinks = h('nav', { class: 'rw-bar-links', 'aria-label': 'Chapters' });
+  const bar = h('header', { class: 'rw-bar' }, burger, h('a', { class: 'rw-bar-n', href: '#rw-home' }, h('span', { text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { text: B }) : null), barLinks,
+    rsvpHref ? h('a', { class: 'rw-bar-rsvp', href: rsvpHref }, 'RSVP') : h('span', { class: 'rw-bar-mono', 'aria-hidden': 'true', text: monoTxt }), h('i', { class: 'rw-bar-line', 'aria-hidden': 'true' }));
+  const annBar = h('div', { class: 'rw-ann', role: 'region', 'aria-label': 'Announcements' }), ribbon = h('div', { class: 'rw-ribbon', 'aria-hidden': 'true' });
+  const nav = h('nav', { class: 'rw-nav', 'aria-label': 'Wedding website' }, PAGES.map(([k, label, ic]) => k === 'more' ? Object.assign(menuBtn('rw-nav-a', icon(ic), h('span', { text: label })), { }) : h('a', { class: 'rw-nav-a', href: `#rw-${k}`, 'data-k': k }, icon(ic), h('span', { text: label }))));
+  nav.lastElementChild.dataset.k = 'more';
+  const foot = h('footer', { class: 'rw-foot' });
+  const app = h('div', { class: 'rw-app' }, annBar, bar, ribbon, main, foot, nav);
+  root.append(app);
 
   /* ═════ HOME ═════ */
-  const home = mk('home', 'Home'); home._head.className = 'rw-sr';
+  const home = mk('home', 'Home');
   const d0 = at(cover.date, cover.time), gal = (on('gallery') && content.gallery.items) || [];
   const couplePhoto = realPhoto((gal.find(g => /forever|together|engage/i.test(g.album || '')) || {}).photo) || realPhoto((gal[0] || {}).photo);
-  const coupleArt = art.couple ? h('img', { class: 'rw-hero-couple', src: art.couple, alt: [A, B].filter(Boolean).join(' and '), decoding: 'async', fetchpriority: 'high' })
-    : couplePhoto ? h('figure', { class: 'rw-hero-photo' }, archSVG('rw-hero-photo-arch'), img(couplePhoto, '(min-width: 800px) 360px, 62vw', 'rw-hero-photo-img', [A, B].filter(Boolean).join(' and ')))
-      : h('div', { class: 'rw-hero-medal', 'aria-hidden': 'true' }, mandala(16, 'rw-hero-mandala'), h('b', { text: monoTxt }));
-  const hero = h('div', { class: 'rw-hero' },
-    h('div', { class: 'rw-hero-bg', 'aria-hidden': 'true' }, h('i', { class: 'rw-sky-jaali' }), h('i', { class: 'rw-hero-sun' }),
-      art.palace ? h('img', { class: 'rw-hero-palace', src: art.palace, alt: '', decoding: 'async' }) : palaceSVG(),
-      art.toran ? h('img', { class: 'rw-hero-toran', src: art.toran, alt: '', decoding: 'async' }) : toranSVG(),
-      art.floralL ? h('img', { class: 'rw-hero-fl rw-hero-fl-l', src: art.floralL, alt: '', decoding: 'async' }) : vineSVG('rw-hero-fl rw-hero-fl-l'),
-      art.floralR ? h('img', { class: 'rw-hero-fl rw-hero-fl-r', src: art.floralR, alt: '', decoding: 'async' }) : vineSVG('rw-hero-fl rw-hero-fl-r'),
-      h('i', { class: 'rw-hero-petals' }, Array.from({ length: 9 }, (_, i) => h('b', { style: `--x:${8 + i * 10.5}%;--d:${(i * 1.3) % 7}s;--s:${.7 + (i % 3) * .2}` })))),
-    h('div', { class: 'rw-hero-in' },
-      greet ? greet : null,
-      art.ganesha ? h('img', { class: 'rw-hero-ganesha', src: art.ganesha, alt: 'Shri Ganesh', decoding: 'async' }) : (content.invite?.blessing ? h('p', { class: 'rw-hero-bless', lang: 'hi', text: content.invite.blessing }) : null),
-      h('div', { class: 'rw-hero-stage' }, coupleArt),
-      h('p', { class: 'rw-hero-k', text: cover.heading || 'Two souls. One beautiful journey.' }),
-      h('h2', { class: 'rw-hero-n' }, h('span', { class: 'rw-hn-a', text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { class: 'rw-hn-b', text: B }) : null),
-      cover.message ? h('p', { class: 'rw-hero-m', text: cover.message }) : null,
-      h('p', { class: 'rw-hero-d' }, d0 ? h('time', { datetime: cover.date, text: longDate(d0) }) : null, cover.city ? h('span', { text: cover.city }) : null),
-      h('div', { class: 'rw-hero-acts' }, rsvpSec ? h('a', { class: 'rw-btn rw-btn-m', href: '#rw-rsvp' }, 'RSVP') : null, h('a', { class: 'rw-btn rw-btn-l', href: '#rw-events' }, 'The celebrations'))));
-  home.append(hero);
+  // the family's own photograph always comes before the design's couple
+  const coupleArt = couplePhoto ? h('figure', { class: 'rw-hero-photo' }, archSVG('rw-hero-photo-arch'), img(couplePhoto, '(min-width: 800px) 360px, 62vw', 'rw-hero-photo-img', [A, B].filter(Boolean).join(' and ')))
+    : art.couple ? h('img', { class: 'rw-hero-couple', src: art.couple, alt: demoBadge ? 'Sample couple in wedding dress, hands joined in welcome' : '', decoding: 'async', fetchpriority: 'high' }) : null;
+  const wrap = h('div', { class: `rw-hero-wrap${art.palace ? ' has-palace' : ''}${coupleArt ? ' has-couple' : ''}${couplePhoto ? ' has-photo' : ''}` });
+  const L = (cls, ...k) => h('div', { class: `rw-hl-${cls}`, 'aria-hidden': 'true' }, ...k);
+  const sky = L('sky', h('i', { class: 'rw-stars' }), h('i', { class: 'rw-stars rw-stars-b' })), sun = L('sun', mandala(24, 'rw-sun-man')), pal = L('palace', art.palace ? h('img', { src: art.palace, alt: '', decoding: 'async' }) : duskPalace());
+  const lamps = L('lamps', Array.from({ length: 9 }, (_, i) => h('i', { style: `--x:${[6, 88, 20, 74, 40, 94, 60, 12, 82][i]}%;--d:${-i * 2.9}s;--s:${[.9, .7, .55, 1, .45, .5, .6, .4, .5][i]};--t:${17 + (i % 4) * 4}s` })));
+  const gateG = L('gate rw-gate-g'), gate = L('gate rw-gate-i');
+  const inner = h('div', { class: 'rw-hero-in' },
+    !coupleArt && (content.invite?.blessing ? h('div', { class: 'rw-hero-gn' }, svg(ganeshSVG('', 'rwh')), h('p', { class: 'rw-hero-bless', lang: 'hi', text: content.invite.blessing })) : null),
+    coupleArt ? h('div', { class: 'rw-hero-stage' }, coupleArt) : null,
+    greet || null,
+    h('p', { class: 'rw-hero-k', text: cover.heading || 'Two souls. One beautiful journey.' }),
+    h('h1', { class: 'rw-hero-n' }, h('span', { class: 'rw-hn rw-hn-a', text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { class: 'rw-hn rw-hn-b', text: B }) : null),
+    h('p', { class: 'rw-hero-d' }, d0 ? h('time', { datetime: cover.date, text: longDate(d0) }) : null, cover.city ? h('span', { text: cover.city }) : null),
+    h('div', { class: 'rw-hero-acts' }, rsvpSec ? h('a', { class: 'rw-btn rw-btn-g', href: '#rw-rsvp' }, 'RSVP') : null, h('a', { class: 'rw-btn rw-btn-o', href: '#rw-events' }, 'Celebrations')), demoBadge || null);
+  const hang = art.lantern ? h('div', { class: 'rw-hang', 'aria-hidden': 'true' }, h('img', { src: art.lantern, alt: '', decoding: 'async' }), h('img', { src: art.lantern, alt: '', decoding: 'async' })) : null;
+  const toranEl = L('toran', art.toran ? h('img', { src: art.toran, alt: '', decoding: 'async' }) : toranSVG());
+  const hero = h('div', { class: 'rw-hero' }, sky, sun, lamps, pal, hang, toranEl, inner, gateG, gate);
+  wrap.append(hero); home.append(wrap);
   // welcome: the invitation, on a scroll that unrolls
   const inv = on('invite') ? content.invite : null;
   if (inv && (inv.hosts || inv.request || inv.message || inv.verse)) {
@@ -237,13 +259,14 @@ export function page(root, { config, content, image, cleanups, still }) {
       inv.greeting ? h('p', { class: 'rw-sc-g', text: inv.greeting }) : null, inv.hosts ? h('p', { class: 'rw-sc-h', text: inv.hosts }) : null, inv.request ? h('p', { class: 'rw-sc-r', text: inv.request }) : null,
       h('p', { class: 'rw-sc-n' }, h('span', { text: A }), B ? h('i', { text: inv.connector || '&' }) : null, B ? h('span', { text: B }) : null),
       inv.message ? h('p', { class: 'rw-sc-m', text: inv.message }) : null), h('i', { class: 'rw-roll rw-roll-b' }));
-    const w = h('div', { class: 'rw-band rw-welcome' }, h('p', { class: 'rw-eyebrow', text: 'With the blessings of our families' }), scroll); home.append(w); reveal(w);
+    const w = h('div', { class: 'rw-band rw-welcome' }, corners(), art.ganesha ? h('img', { class: 'rw-wl-gn', src: art.ganesha, alt: 'Shri Ganesh', loading: 'lazy', decoding: 'async' }) : null, h('p', { class: 'rw-ph-hi', lang: 'hi', text: 'शुभ विवाह' }), h('h2', { class: 'rw-h2', text: 'With the blessings of our families' }), cover.message ? h('p', { class: 'rw-lead', text: cover.message }) : null, scroll); home.append(w); reveal(w);
   }
+  if (art.cloudPalace) { const cl = h('div', { class: 'rw-cloud', 'aria-hidden': 'true' }, h('img', { src: art.cloudPalace, alt: '', loading: 'lazy', decoding: 'async' })); home.append(cl); reveal(cl); }
   // countdown: four palace windows
   if (d0 && on('countdown')) {
     const cells = ['Days', 'Hours', 'Minutes', 'Seconds'].map(l => { const v = h('b', { text: '00' }); return { v, el: h('div', { class: 'rw-cd-w' }, archSVG('rw-cd-arch'), v, h('small', { text: l })) }; });
     const msg = h('p', { class: 'rw-cd-done', hidden: true }), row = h('div', { class: 'rw-cd-row', role: 'timer', 'aria-live': 'off' }, cells.map(c => c.el));
-    const cd = h('div', { class: 'rw-band rw-cd' }, h('p', { class: 'rw-eyebrow', text: 'The countdown' }), h('h2', { class: 'rw-h2', text: content.countdown?.title || 'Until we say forever' }), row, msg,
+    const cd = h('div', { class: 'rw-band rw-cd' }, h('h2', { class: 'rw-h2', text: content.countdown?.title || 'Until we say forever' }), row, msg,
       calendarLinks({ title: `Wedding of ${[A, B].filter(Boolean).join(' & ')}`, start: d0, location: [content.venue?.name, content.venue?.address].filter(Boolean).join(', ') }));
     home.append(cd); reveal(cd);
     const tick = () => { const ms = d0 - Date.now();
@@ -255,7 +278,9 @@ export function page(root, { config, content, image, cleanups, still }) {
   /* ═════ EVENTS: the chakra ═════ */
   const evs = ((on('events') && content.events.items) || []).map((e, i) => ({ ...e, i, at: at(e.date, e.start), end: e.end ? at(e.date, e.end) : null })).filter(e => e.name && e.at).sort((a, b) => a.at - b.at);
   if (evs.length) {
-    const p = mk('events', 'Events'); pageHead(p, 'Our wedding celebrations', content.events.title || 'Our wedding celebrations', evs.length > 1 ? 'Turn the wheel, or tap a celebration' : '');
+    const p = mk('events', 'Events'); pageHead(p, 'शुभ अवसर', content.events.title || 'Our wedding celebrations', evs.length > 1 ? 'Turn the wheel, or tap a celebration' : '');
+    if (art.trail) p.append(h('img', { class: 'rw-trail', src: art.trail, alt: '', loading: 'lazy', decoding: 'async' }));
+    if (art.petals && !still) p.append(h('div', { class: 'rw-fall', 'aria-hidden': 'true', style: `--pt:url(${art.petals})` }, Array.from({ length: 9 }, (_, i) => h('i', { style: `--x:${(i * 37 + 6) % 96}%;--k:${i % 8};--d:${-i * 2.3}s;--t:${13 + (i % 4) * 3}s;--s:${.36 + (i % 3) * .12}` }))));
     // next up on Home
     const next = evs.find(e => (e.end || new Date(+e.at + 3 * 36e5)) > Date.now()) || evs[evs.length - 1];
     const nx = h('a', { class: 'rw-band rw-next', href: '#rw-events', style: `--ev:${TONE[evIcon(next.name)]}` }, h('span', { class: 'rw-next-ic' }, icon(evIcon(next.name))),
@@ -268,7 +293,7 @@ export function page(root, { config, content, image, cleanups, still }) {
       return `<path class="rw-ch-seg" data-i="${i}" style="--ev:${TONE[evIcon(e.name)]}" d="M${p[0]}A${R} ${R} 0 ${L} 1 ${p[1]}L${p[2]}A${r} ${r} 0 ${L} 0 ${p[3]}Z"/>`; }).join('')}</svg>`);
     disc.append(segs, mandala(Math.max(8, N * 2), 'rw-ch-mandala'));
     const tabs = evs.map((e, i) => { const b = h('button', { type: 'button', role: 'tab', class: 'rw-ch-m', id: `rw-ev-t${i}`, 'aria-controls': 'rw-ev-detail', style: `--a:${i * STEP}deg;--ev:${TONE[evIcon(e.name)]}` },
-      h('span', { class: 'rw-ch-coin' }, e.name.match(/baraat|barat/i) && art.baraat ? h('img', { src: art.baraat, alt: '', loading: 'lazy' }) : icon(evIcon(e.name))), h('b', { text: e.name }), h('small', { text: fmtDate(e.at, { day: 'numeric', month: 'short' }) }));
+      h('span', { class: 'rw-ch-coin' }, icon(evIcon(e.name))), h('b', { text: e.name }), h('small', { text: fmtDate(e.at, { day: 'numeric', month: 'short' }) }));
       ring.append(b); return b; });
     const stage = h('div', { class: `rw-chakra${N > 8 ? ' is-many' : ''}`, role: 'tablist', 'aria-label': 'Celebrations' }, disc, ring);
     const prev = h('button', { type: 'button', class: 'rw-round', 'aria-label': 'Previous celebration' }, icon('left')), nextB = h('button', { type: 'button', class: 'rw-round', 'aria-label': 'Next celebration' }, icon('right'));
@@ -282,7 +307,9 @@ export function page(root, { config, content, image, cleanups, still }) {
     const fill = e => { const ic = evIcon(e.name), venue = clean(e.venue), q = mapsQ(venue, venue === clean(content.venue?.name) ? content.venue?.address : '');
       const photo = realPhoto(e.photo);
       detail.style.setProperty('--ev', TONE[ic]);
+      const scene = !photo && art.events?.[/griha|gruh/i.test(e.name) ? 'griha' : /roka/i.test(e.name) ? 'roka' : /cocktail/i.test(e.name) ? 'cocktail' : ic]; detail.classList.toggle('has-art', !!scene);
       detail.replaceChildren(
+        scene ? h('div', { class: 'rw-tk-scene', 'aria-hidden': 'true' }, mandala(20, 'rw-tk-man'), h('img', { src: scene, alt: '', decoding: 'async' })) : '',
         h('div', { class: 'rw-tk-date' }, h('b', { text: fmtDate(e.at, { day: 'numeric' }) }), h('span', { text: fmtDate(e.at, { month: 'long' }) }), h('small', { text: fmtDate(e.at, { weekday: 'long' }) })),
         h('div', { class: 'rw-tk-body' },
           h('p', { class: 'rw-tk-k', text: `Celebration ${pad2(e.idx + 1)} of ${pad2(N)}` }), h('h2', { class: 'rw-tk-n', text: e.name }),
@@ -314,8 +341,8 @@ export function page(root, { config, content, image, cleanups, still }) {
   /* ═════ FAMILIES: each side on its own revolving gallery, then together ═════ */
   const fam = on('family') ? content.family : null, members = (fam?.members || []).filter(m => m.name);
   if (fam && (members.length || fam.brideFamily || fam.groomFamily)) {
-    const p = mk('families', 'Families'); pageHead(p, 'Meet our families', fam.title || 'Two families, one celebration', fam.intro);
-    const sides = [['bride', fam.brideTitle || 'The bride’s family', fam.brideFamily, art.brideFamily, A], ['groom', fam.groomTitle || 'The groom’s family', fam.groomFamily, art.groomFamily, B]]
+    const p = mk('families', 'Families'); pageHead(p, 'हमारा परिवार', fam.title || 'Two families, one celebration', fam.intro);
+    const sides = [['bride', fam.brideTitle || 'The bride’s family', fam.brideFamily, demoBadge && art.brideFamily, A], ['groom', fam.groomTitle || 'The groom’s family', fam.groomFamily, demoBadge && art.groomFamily, B]]
       .filter(([k, , line]) => line || members.some(m => m.side === k));
     const sheet = makeSheet(app);
     const switcher = h('div', { class: 'rw-fam-sw', role: 'tablist', 'aria-label': 'Families' });
@@ -326,7 +353,7 @@ export function page(root, { config, content, image, cleanups, still }) {
       const intro = h('div', { class: 'rw-fam-intro' }, artSrc ? h('img', { class: 'rw-fam-art', src: artSrc, alt: title, loading: 'lazy', decoding: 'async' }) : h('div', { class: 'rw-fam-crest', 'aria-hidden': 'true' }, mandala(12, 'rw-fam-mandala'), h('b', { text: initials([who]).join('') || (k === 'bride' ? 'B' : 'G') })),
         h('h2', { class: 'rw-h2', text: title }), line ? h('p', { class: 'rw-fam-line', text: line }) : null);
       const panel = h('div', { class: 'rw-fam-p', id: `rw-fam-p${si}`, role: 'tabpanel', 'aria-labelledby': `rw-fam-t${si}`, hidden: true }, intro);
-      if (list.length) panel.append(revolve(list, { realPhoto, sheet, still, side: k }));
+      if (list.length) panel.append(revolve(list, { realPhoto, sheet, still, side: k, faces: demoBadge ? art.people?.[k] : null }));
       tab.addEventListener('click', () => pick(si));
       return { tab, panel };
     });
@@ -335,7 +362,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     if (panels.length > 1) p.append(switcher); panels.forEach(x => p.append(x.panel)); if (panels.length) pick(0);
     // together
     const both = members.filter(m => m.side === 'both');
-    const tog = h('div', { class: 'rw-together' },
+    const tog = h('div', { class: 'rw-together' }, art.farewellArch && !art.bothFamilies ? h('img', { class: 'rw-tog-arch', src: art.farewellArch, alt: '', loading: 'lazy', decoding: 'async' }) : null,
       art.bothFamilies ? h('img', { class: 'rw-tog-art', src: art.bothFamilies, alt: 'Both families together', loading: 'lazy', decoding: 'async' }) : null,
       h('div', { class: 'rw-tog-knot', 'aria-hidden': 'true' }, h('span', { class: 'rw-tog-a', text: initials([A]).join('') }), svg(`<svg viewBox="0 0 120 40"><path d="M4 20C30 4 44 36 60 20S90 4 116 20" fill="none" stroke="${G}" stroke-width="1.6" pathLength="1"/><circle cx="60" cy="20" r="5" fill="none" stroke="${G}" stroke-width="1.6"/></svg>`, 'rw-tog-thread'), h('span', { class: 'rw-tog-b', text: initials([B]).join('') })),
       h('p', { class: 'rw-tog-t', text: 'Two families. One beautiful bond.' }),
@@ -349,7 +376,7 @@ export function page(root, { config, content, image, cleanups, still }) {
   const photos = gal.map(g => ({ ...g, res: image(g.photo) })).filter(g => g.res);
   const gp = mk('gallery', 'Gallery'); let hasGallery = false;
   if (photos.length) {
-    hasGallery = true; pageHead(gp, 'Our memories', content.gallery.title || 'Our memories', 'Swipe through the frames, tap one to see it whole');
+    hasGallery = true; pageHead(gp, 'सुनहरी यादें', content.gallery.title || 'Our memories', 'Swipe through the frames, tap one to see it whole');
     const albums = [...new Set(photos.map(x => clean(x.album)).filter(Boolean))];
     const lb = lightbox(app);
     const wall = h('div', { class: 'rw-wall', tabindex: '0', 'aria-label': 'Photographs' }), rail = h('div', { class: 'rw-wall-rail' });
@@ -367,56 +394,58 @@ export function page(root, { config, content, image, cleanups, still }) {
     wall.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); wall.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * wall.clientWidth * .6, behavior: still ? 'auto' : 'smooth' }); } });
     wall.append(rail); if (chips) gp.append(chips); gp.append(h('div', { class: 'rw-wall-wrap' }, wall)); draw(photos); win.addEventListener('resize', flow); cleanups.push(() => win.removeEventListener('resize', flow));
     gp._show = flow;
-  } else pageHead(gp, 'Our memories', 'Gallery');
+  } else pageHead(gp, 'सुनहरी यादें', 'Gallery');
   // the celebration in real time: guests' photos (engine guest extras), shown after the hosts approve them
   const rt = h('div', { class: 'rw-live-gal' }, h('p', { class: 'rw-eyebrow', text: 'From our guests' }), h('h2', { class: 'rw-h2', text: 'The celebration in real time' }));
   const rtBody = h('div', { class: 'rw-rt-body' }); rt.append(rtBody);
   gp.append(rt);
 
   /* ═════ MORE ═════ */
-  const more = mk('more', 'More'); pageHead(more, 'Everything else', 'More', '');
-  const doors = h('div', { class: 'rw-doors' }); more.append(doors);
-  const door = (k, title, line, ic) => doors.append(h('a', { class: 'rw-door', href: `#rw-${k}` }, h('span', { class: 'rw-door-ic' }, icon(ic)), h('b', { text: title }), line ? h('small', { text: line }) : null));
+  const doorInfo = {}, door = (k, title, line, ic) => { titles[k] = title; doorInfo[k] = { line, ic }; };
 
   // Our story: the bride and the groom
   const cp = on('couple') ? content.couple : null;
-  if (cp && (cp.nameA || cp.bioA || cp.rootsA || cp.nameB)) { const p = mk('story', 'Our story', { sub: true }); pageHead(p, 'Meet the couple', cp.title || 'Meet the couple'); storyPage(p, cp, { A, B, art, realPhoto, still, reveal }); door('story', 'Our story', 'The bride, the groom and the little things', 'heart'); }
+  if (cp && (cp.nameA || cp.bioA || cp.rootsA || cp.nameB)) { const p = mk('story', 'Our story'); pageHead(p, 'हमारी कहानी', cp.title || 'Meet the couple'); storyPage(p, cp, { A, B, art: demoBadge ? art : {}, realPhoto, still, reveal }); door('story', 'Our story', 'The bride, the groom and the little things', 'heart'); }
   // Guest information: a spiral-bound journal
   const guide = guidePages(content, { evs, A, B });
-  if (guide.length) { const p = mk('guide', 'Good to know', { sub: true }); pageHead(p, 'Guest information', content.info?.title || 'Good to know', content.info?.intro); p.append(journal(guide, { still })); door('guide', 'Guest information', 'Dress code, travel, stay, food and more', 'book'); }
+  if (guide.length) { const p = mk('guide', 'Good to know'); pageHead(p, 'अतिथि देवो भव', content.info?.title || 'Good to know', content.info?.intro); p.append(journal(guide, { still })); door('guide', 'Guest information', 'Dress code, travel, stay, food and more', 'book'); }
   // Venue
   const vn = on('venue') ? content.venue : null;
-  if (vn && (vn.name || vn.address || (vn.locations || []).length)) { const p = mk('venue', 'Venue', { sub: true }); pageHead(p, 'Where to find us', vn.title || 'Venue & location'); venuePage(p, vn, content, { still }); door('venue', 'Venue', clean(vn.name) || 'Map and directions', 'pin'); }
+  if (vn && (vn.name || vn.address || (vn.locations || []).length)) { const p = mk('venue', 'Venue'); pageHead(p, 'विवाह स्थल', vn.title || 'Venue & location'); if (art.venue) p.append(h('img', { class: 'rw-venue-art', src: art.venue, alt: '', loading: 'lazy', decoding: 'async' })); venuePage(p, vn, content, { still }); door('venue', 'Venue', clean(vn.name) || 'Map and directions', 'pin'); }
   // RSVP: the engine's own form, in a palace card
-  if (rsvpSec) { const p = mk('rsvp', 'RSVP', { sub: true }); pageHead(p, 'Kindly respond', content.rsvp?.title || 'Will you join us?', content.rsvp?.note); p.append(h('div', { class: 'rw-rsvp-card' }, archSVG('rw-rsvp-arch'), rsvpSec)); door('rsvp', 'RSVP', 'Tell us you are coming', 'letter');
-    const band = h('a', { class: 'rw-band rw-rsvp-band', href: '#rw-rsvp' }, h('span', {}, h('small', { text: 'Kindly respond' }), h('b', { text: content.rsvp?.title || 'Will you join us?' }), content.rsvp?.note ? h('span', { text: content.rsvp.note }) : null), h('i', { class: 'rw-btn rw-btn-m', text: 'RSVP' })); home.append(band); reveal(band); }
+  if (rsvpSec) { const p = mk('rsvp', 'RSVP'); pageHead(p, 'सादर आमंत्रण', content.rsvp?.title || 'Will you join us?', content.rsvp?.note); p.append(h('div', { class: 'rw-rsvp-card' }, archSVG('rw-rsvp-arch'), rsvpSec)); door('rsvp', 'RSVP', 'Tell us you are coming', 'letter');
+  }
   // Live updates (from the family's dashboard: switched on with the live-updates release)
-  const lp = mk('live', 'Live updates', { sub: true }); pageHead(lp, 'On the wedding day', 'Live updates');
+  const lp = mk('live', 'Live updates'); pageHead(lp, 'आज का उत्सव', 'Live updates');
   lp.append(h('div', { class: 'rw-live-empty' }, h('span', { class: 'rw-live-dot', 'aria-hidden': 'true' }), h('p', { text: isLive ? 'The family will post what is happening now, what comes next and any changes here on the wedding day.' : 'On the wedding day, the family posts what is happening now, what comes next and any changes here, from their dashboard.' })));
-  door('live', 'Live updates', 'What is happening now', 'live');
+  door('live', 'Live updates', 'What is happening now', 'live'); if (isLive) lp.hidden = true;   // appears when the family posts an announcement
   // Wishes
-  const wp = mk('wishes', 'Wishes', { sub: true }); pageHead(wp, 'The guestbook', 'Wedding wishes', 'Leave your blessings for the couple');
+  const wp = mk('wishes', 'Wishes'); pageHead(wp, 'आशीर्वाद', 'Wedding wishes', 'Leave your blessings for the couple');
   const wall2 = h('div', { class: 'rw-notes' }), wishSlot = h('div', { class: 'rw-wish-slot' }); wp.append(wishSlot, wall2);
   door('wishes', 'Wedding wishes', 'Leave your blessings', 'quill');
   // Contact
   const ct = (on('contacts') && content.contacts.items || []).filter(x => x.name && x.phone);
-  if (ct.length) { const p = mk('contact', 'Contact', { sub: true }); pageHead(p, 'For any help', content.contacts.title || 'Contact the family', content.contacts.intro);
+  if (ct.length) { const p = mk('contact', 'Contact'); pageHead(p, 'संपर्क', content.contacts.title || 'Contact the family', content.contacts.intro);
     p.append(h('ul', { class: 'rw-contacts' }, ct.map(x => h('li', { class: 'rw-contact' }, h('span', { class: 'rw-ct-ini', 'aria-hidden': 'true', text: initials([x.name]).join('') }), h('div', {}, h('b', { text: x.name }), x.role ? h('small', { text: x.role }) : null),
       h('div', { class: 'rw-ct-acts' }, h('a', { class: 'rw-round', href: `tel:${tel(x.phone)}`, 'aria-label': `Call ${x.name}` }, icon('phone')), x.whatsapp !== false ? h('a', { class: 'rw-round', href: `https://wa.me/${wa(x.phone)}`, ...ext, 'aria-label': `WhatsApp ${x.name}` }, icon('chat')) : null)))));
     door('contact', 'Contact', 'Call or message the family', 'phone'); }
   // FAQs
   const fq = (on('faq') && content.faq.items || []).filter(x => x.q);
-  if (fq.length) { const p = mk('faq', 'FAQs', { sub: true }); pageHead(p, 'Questions', content.faq.title || 'Questions');
+  if (fq.length) { const p = mk('faq', 'FAQs'); pageHead(p, 'आपके प्रश्न', content.faq.title || 'Questions');
     p.append(h('div', { class: 'rw-faq' }, fq.map(x => h('details', { class: 'rw-faq-i' }, h('summary', {}, h('span', { text: x.q }), h('i', { 'aria-hidden': 'true' })), x.a ? h('p', { text: x.a }) : null)))); door('faq', 'FAQs', 'Answers to common questions', 'question'); }
   // the couple's own sections
-  if (customSec) { const p = mk('extra', clean(content.custom?.title) || 'From us', { sub: true }); pageHead(p, 'From the couple', clean(content.custom?.title) || 'From us'); p.append(customSec); door('extra', clean(content.custom?.title) || 'From us', '', 'star'); }
+  if (customSec) { const p = mk('extra', clean(content.custom?.title) || 'From us'); pageHead(p, 'हमारी ओर से', clean(content.custom?.title) || 'From us'); p.append(customSec); door('extra', clean(content.custom?.title) || 'From us', '', 'star'); }
 
-  // closing on Home
-  if (closingSec) { const cl = h('div', { class: 'rw-band rw-closing' },
-      h('div', { class: 'rw-cl-medal', 'aria-hidden': 'true' }, mandala(12, 'rw-cl-mandala'), h('b', { text: monoTxt })),
-      h('p', { class: 'rw-cl-q', text: clean(content.closing?.message) || 'Some celebrations last a day. Beautiful memories last forever.' }), closingSec);
-    closingSec.querySelector('.closing-msg, .sec-head')?.remove?.();
-    home.append(cl); reveal(cl); }
+  /* ═════ FOOTER ═════ */
+  if (closingSec) { closingSec.querySelector('.closing-msg')?.remove(); closingSec.querySelector('.closing-sig')?.remove(); }
+  const cols = h('div', { class: 'rw-ft-cols' });
+  foot.append(h('div', { class: 'rw-ft-sky', 'aria-hidden': 'true' }, palaceSVG(), art.farewell ? h('div', { class: 'rw-ft-art' }, art.sparks ? h('img', { class: 'rw-ft-sp', src: art.sparks, alt: '', loading: 'lazy', decoding: 'async' }) : null, art.doves ? h('img', { class: 'rw-ft-dv', src: art.doves, alt: '', loading: 'lazy', decoding: 'async' }) : null, art.farewellArch ? h('img', { class: 'rw-ft-arch', src: art.farewellArch, alt: '', loading: 'lazy', decoding: 'async' }) : null, h('img', { class: 'rw-ft-two', src: art.farewell, alt: '', loading: 'lazy', decoding: 'async' })) : null),
+    h('div', { class: 'rw-ft-in' },
+      h('p', { class: 'rw-ft-n' }, h('span', { text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { text: B }) : null),
+      h('p', { class: 'rw-ft-d', text: [d0 && longDate(d0), cover.city].filter(Boolean).join(' · ') }),
+      h('p', { class: 'rw-cl-q', text: clean(content.closing?.message) || 'Some celebrations last a day. Beautiful memories last forever.' }),
+      cols, closingSec, h('a', { class: 'rw-round rw-totop', href: '#rw-home', 'aria-label': 'Back to the top' }, icon('up'))));
+  reveal(foot);
 
   /* ── guest extras (live invitations only): wishes form, guest photo upload, approved photos and wishes ── */
   const adopt = () => {
@@ -424,8 +453,8 @@ export function page(root, { config, content, image, cleanups, still }) {
     const form = m.querySelector('.wish-form'), up = m.querySelector('.mem-up'), feed = m.querySelector('.mem-feed'), ann = m.querySelector('.mem-ann'), thanks = m.querySelector('.mem-thanks');
     if (form) wishSlot.append(h('div', { class: 'rw-wish-card' }, form));
     if (up) rtBody.append(up); if (feed) rtBody.append(feed);
-    if (ann) lp.querySelector('.rw-live-empty')?.replaceWith(h('div', { class: 'rw-live-now' }, h('span', { class: 'rw-live-dot', 'aria-hidden': 'true' }), h('p', { text: ann.textContent })));
-    if (thanks) home.querySelector('.rw-closing')?.prepend(h('p', { class: 'rw-cl-thanks', text: thanks.textContent }));
+    if (ann) { lp.hidden = false; announce(ann.textContent); drawMenu(); lp.querySelector('.rw-live-empty')?.replaceWith(h('div', { class: 'rw-live-now' }, h('span', { class: 'rw-live-dot', 'aria-hidden': 'true' }), h('p', { text: ann.textContent }))); }
+    if (thanks) cols.before(h('p', { class: 'rw-cl-thanks', text: thanks.textContent }));
     if (feed) new MutationObserver(() => { const w = feed.querySelector('.mem-wishes'); if (w) { wall2.append(...[...w.children].map((li, i) => { li.className = 'rw-note'; li.style.setProperty('--r', `${((i * 37) % 7) - 3}deg`); return li; })); w.remove(); } }).observe(feed, { childList: true });
     m.remove(); return true;
   };
@@ -438,30 +467,64 @@ export function page(root, { config, content, image, cleanups, still }) {
     wishSlot.append(h('div', { class: 'rw-wish-card' }, f));
   } else if (!wishSlot.childElementCount) { wishSlot.append(h('p', { class: 'rw-muted', text: 'The couple has not opened wishes yet.' })); }
 
-  /* ── routing: #rw-<page>; the bar shows where the guest is; Back works ── */
-  const parentOf = k => pages[k]?.classList.contains('rw-sub') ? 'more' : k;
-  if (!hasGallery && !photos.length && !isLive) { /* the gallery page still explains guest photos */ }
-  nav.querySelectorAll('.rw-nav-a').forEach(a => { if (!pages[a.dataset.k]) a.remove(); });
+  /* ── announcement bar: the family's own announcement first, then what is true today ── */
+  const nextEv = evs.find(e => (e.end || new Date(+e.at + 3 * 36e5)) > Date.now()), days = d0 ? Math.ceil((d0 - Date.now()) / 864e5) : 0;
+  const by = content.rsvp?.deadline ? at(content.rsvp.deadline, '23:59') : null;
+  const news = [days > 1 ? [`${days} days until we say forever`, 'home'] : days === 1 ? ['Tomorrow, we say forever', 'home'] : null,
+    nextEv ? [`Next: ${nextEv.name}, ${fmtDate(nextEv.at, { day: 'numeric', month: 'long' })} at ${timeOf(nextEv.at)}`, 'events'] : null,
+    rsvpSec && by && by > Date.now() ? [`Kindly RSVP by ${fmtDate(by, { day: 'numeric', month: 'long' })}`, 'rsvp'] : null].filter(Boolean);
+  let annI = 0; const drawNews = () => { annBar.replaceChildren(...news.map(([t, k], i) => h('a', { class: `rw-ann-i${i ? '' : ' on'}`, href: `#rw-${k}`, ...(i ? { 'aria-hidden': 'true', tabindex: '-1' } : {}) }, h('i', { 'aria-hidden': 'true' }), h('span', { text: t })))); annI = 0; annBar.hidden = !news.length; };
+  const announce = t => { news.unshift([t, 'live']); drawNews(); };
+  const turnNews = () => { if (news.length < 2 || annBar.matches(':hover, :focus-within') || doc.hidden) return; const it = [...annBar.children], was = it[annI]; annI = (annI + 1) % it.length;
+    it.forEach((x, i) => { const on = i === annI; x.classList.toggle('on', on); x.classList.toggle('off', x === was); if (on) { x.removeAttribute('aria-hidden'); x.removeAttribute('tabindex'); } else { x.setAttribute('aria-hidden', 'true'); x.tabIndex = -1; } }); };
+  drawNews(); if (!still) { const id = setInterval(() => root.isConnected ? turnNews() : clearInterval(id), 4800); cleanups.push(() => clearInterval(id)); }
+
+  /* ── satin ribbon: the celebrations, running past ── */
+  const rb = evs.length ? evs.map(e => `${e.name} · ${fmtDate(e.at, { day: 'numeric', month: 'short' })}`) : [names, d0 && longDate(d0), cover.city].filter(Boolean);
+  if (rb.length) { const strip = () => h('span', { class: 'rw-rb-s' }, Array.from({ length: Math.ceil(9 / rb.length) }, () => rb).flat().map(t => h('span', { text: t }))); ribbon.append(h('div', { class: 'rw-rb-run' }, strip(), strip())); } else ribbon.remove();
+
+  /* ── every chapter in order; the menu: two palace doors part on the list ── */
+  const here = () => ORDER.filter(k => pages[k] && !pages[k].hidden);
+  ORDER.forEach(k => { if (pages[k]) main.append(pages[k]); });
+  const menuList = h('ol', { class: 'rw-mn-l' }), menu = h('dialog', { class: 'rw-menu', 'aria-label': 'Menu' }, h('i', { class: 'rw-mn-door rw-mn-l1', 'aria-hidden': 'true' }), h('i', { class: 'rw-mn-door rw-mn-r1', 'aria-hidden': 'true' }),
+    h('div', { class: 'rw-mn-in' }, h('button', { type: 'button', class: 'rw-round rw-mn-x', 'aria-label': 'Close the menu', onclick: () => shut() }, icon('close')), h('p', { class: 'rw-mn-n', text: names }), menuList,
+      h('p', { class: 'rw-mn-d', text: [d0 && longDate(d0), cover.city].filter(Boolean).join(' · ') }))); app.append(menu);
+  function drawMenu() { menuList.replaceChildren(...here().map((k, i) => h('li', { style: `--i:${i}` }, h('a', { href: `#rw-${k}` }, h('span', { text: titles[k] }))))); 
+    barLinks.replaceChildren(...['story', 'events', 'families', 'gallery', 'venue', 'faq', 'contact'].filter(k => pages[k]).map(k => h('a', { href: `#rw-${k}`, 'data-k': k, text: titles[k] })));
+    const col = (t, ks) => { const l = ks.filter(k => pages[k] && !pages[k].hidden); return l.length ? h('nav', { 'aria-label': t }, h('b', { text: t }), l.map(k => h('a', { href: `#rw-${k}`, text: titles[k] }))) : null; };
+    const place = [content.venue?.name, content.venue?.address].map(clean).filter(Boolean);
+    cols.replaceChildren(...[col('The wedding', ['story', 'events', 'families', 'gallery']), col('For our guests', ['guide', 'venue', 'faq', 'contact']), col('Be a part of it', ['rsvp', 'live', 'wishes']),
+      on('venue') && place.length ? h('div', {}, h('b', { text: 'The venue' }), place.map(t => h('span', { text: t })), h('a', { href: `https://www.google.com/maps/dir/?api=1&destination=${mapsQ(...place)}`, ...ext, text: 'Get directions' })) : null].filter(Boolean)); }
+  drawMenu();
+  const opens = [burger, nav.lastElementChild], shut = () => { if (!menu.open || menu.classList.contains('is-out')) return; if (still) { menu.close(); return; } menu.classList.add('is-out'); setTimeout(() => { menu.classList.remove('is-out'); menu.close(); }, 420); };
+  function openMenu() { if (!menu.open) { menu.showModal(); opens.forEach(b => b.setAttribute('aria-expanded', 'true')); } }
+  menu.addEventListener('close', () => opens.forEach(b => b.setAttribute('aria-expanded', 'false')));
+  menu.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+  menuList.addEventListener('click', e => { if (e.target.closest('a')) menu.close(); });
+
+  /* ── moving through the page: the palace door opens, headings turn, the bars follow ── */
+  nav.querySelectorAll('a.rw-nav-a').forEach(a => { if (!pages[a.dataset.k]) a.remove(); });
   nav.style.setProperty('--n', String(nav.children.length));
-  let current = null;
-  const show = (k, { focus = true } = {}) => {
-    if (!pages[k]) k = 'home'; if (k === current) return; const was = current; current = k;
-    Object.entries(pages).forEach(([kk, p]) => { p.hidden = kk !== k; });
-    const pk = parentOf(k); nav.querySelectorAll('.rw-nav-a').forEach(a => { if (a.dataset.k === pk) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    const p = pages[k]; root.dataset.page = k;
-    if (!still && was) { p.classList.remove('rw-enter'); void p.offsetWidth; p.classList.add('rw-enter'); }
-    win.scrollTo({ top: 0, behavior: 'auto' });
-    p._show?.();
-    if (focus && was) p._head.focus({ preventScroll: true });
-    doc.dispatchEvent(new CustomEvent('nyotly:ev', { detail: { k: 'section', d: k } }));
-  };
-  const route = () => { win.document.querySelectorAll('dialog.rw-lb[open], dialog.rw-sheet[open]').forEach(d => d.close()); const m = /^#rw-([a-z]+)$/.exec(win.location.hash); show(m ? m[1] : 'home'); };
-  win.addEventListener('hashchange', route); cleanups.push(() => win.removeEventListener('hashchange', route));
-  // links to pages inside the site (RSVP buttons etc.) also work when the hash is already there
-  app.addEventListener('click', e => { const a = e.target.closest('a[href^="#rw-"]'); if (a && a.getAttribute('href') === win.location.hash) { e.preventDefault(); show(a.getAttribute('href').slice(4)); } });
-  // the top bar shows once the guest scrolls past the hero
-  const onTop = () => top.classList.toggle('is-on', current !== 'home' || win.scrollY > win.innerHeight * .55); win.addEventListener('scroll', onTop, { passive: true }); cleanups.push(() => win.removeEventListener('scroll', onTop));
-  const first = /^#rw-([a-z]+)$/.exec(win.location.hash); current = null; show(first ? first[1] : 'home', { focus: false }); onTop();
+  let current = null, tickQ = 0;
+  const spy = () => { const y = win.innerHeight * .42; let k = 'home'; here().forEach(x => { if (pages[x].getBoundingClientRect().top <= y) k = x; }); if (k === current) return; current = k; root.dataset.page = k;
+    const n = k === 'story' ? 'home' : pages[k] && nav.querySelector(`a[data-k="${k}"]`) ? k : 'more';
+    nav.querySelectorAll('.rw-nav-a').forEach(a => { if (a.dataset.k === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    barLinks.querySelectorAll('a').forEach(a => { if (a.dataset.k === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    doc.dispatchEvent(new CustomEvent('nyotly:ev', { detail: { k: 'section', d: k } })); };
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const move = () => { tickQ = 0; if (!root.isConnected) return; const vh = win.innerHeight, max = doc.documentElement.scrollHeight - vh;
+    bar.style.setProperty('--done', clamp(win.scrollY / Math.max(1, max)).toFixed(4)); spy(); if (still) return;
+    const r = wrap.getBoundingClientRect(), H = hero.clientHeight, W = hero.clientWidth, span = wrap.offsetHeight - H;
+    if (r.bottom > 0 && span > 0) { const q = clamp((bar.offsetHeight - r.top) / span), g = clamp((q - .22) / .66), e = g * g * (3 - 2 * g);
+      inner.style.transform = `translate3d(0,${(-q * 26).toFixed(2)}vh,0)`; inner.style.opacity = (1 - clamp((q - .08) / .34)).toFixed(3); inner.style.visibility = q > .45 ? 'hidden' : '';
+      sun.style.transform = `translate3d(-50%,${(q * 16).toFixed(2)}vh,0) rotate(${(q * 40).toFixed(1)}deg)`; pal.style.transform = `translate3d(-50%,0,0) scale(${(1 + e * 1.9).toFixed(4)})`; toranEl.style.transform = `translate3d(0,${(-q * 60).toFixed(1)}%,0)`;
+      const w = e * Math.max(W * 1.5, H * .95), t = e * H * 2.05; gate.style.clipPath = archPath(W / 2, H + 1, w, t); gateG.style.clipPath = archPath(W / 2, H + 1, w + 14 + e * 26, t + 14 + e * 40); home.style.setProperty('--wl', clamp((q - .6) / .22).toFixed(3)); gate.style.opacity = gateG.style.opacity = g > .01 ? 1 : 0; }
+    turning.forEach(m => { const b = m.getBoundingClientRect(); if (b.bottom > 0 && b.top < vh) m.style.transform = `translate(-50%,-50%) rotate(${((vh - b.top) * .09).toFixed(2)}deg)`; }); };
+  const ask = () => { tickQ ||= win.requestAnimationFrame(move); };
+  win.addEventListener('scroll', ask, { passive: true }); win.addEventListener('resize', ask); cleanups.push(() => { win.removeEventListener('scroll', ask); win.removeEventListener('resize', ask); });
+  const onHash = () => win.document.querySelectorAll('dialog.rw-lb[open], dialog.rw-sheet[open], dialog.rw-menu[open]').forEach(d => d.close());
+  win.addEventListener('hashchange', onHash); cleanups.push(() => win.removeEventListener('hashchange', onHash));
+  win.requestAnimationFrame(() => { move(); gp._show?.(); const m = /^#rw-([a-z]+)$/.exec(win.location.hash); if (m && pages[m[1]]) pages[m[1]].scrollIntoView({ behavior: 'instant' }); });
   doc.addEventListener('nyotly:opened', () => root.classList.add('rw-entered'), { once: true });
   if (still || new URLSearchParams(win.location.search).has('open')) root.classList.add('rw-entered');
   doc.addEventListener('nyotly:replied', e => { if (e.detail === 'yes' && root.isConnected && !still) { const r = h('div', { class: 'rw-rain', 'aria-hidden': 'true' }, Array.from({ length: 30 }, () => h('i', { style: `--x:${Math.random() * 100}%;--d:${Math.random() * 1.5}s;--r:${Math.random() * 360}deg` }))); app.append(r); setTimeout(() => r.remove(), 5000); } });
@@ -476,14 +539,14 @@ function swipe(el, f) {
 }
 
 /* a family on a revolving 3D ring: swipe, arrows or tap; the front portrait opens large */
-function revolve(list, { realPhoto, sheet, still, side }) {
+function revolve(list, { realPhoto, sheet, still, side, faces }) {
   const N = list.length, STEP = 360 / Math.max(N, 8);
   const ring = h('div', { class: 'rw-rev-ring', style: `--n:${Math.max(N, 8)}` });
-  const cards = list.map((m, i) => { const ph = realPhoto(m.photo);
+  const cards = list.map((m, i) => { const ph = realPhoto(m.photo), face = faces?.[clean(m.relation).toLowerCase()];
     const c = h('button', { type: 'button', class: 'rw-rev-c', style: `--a:${i * STEP}deg`, 'aria-label': `${m.relation ? m.relation + ': ' : ''}${m.name}` },
-      h('span', { class: 'rw-rev-pic' }, ph ? img(ph, '220px', 'rw-rev-img', m.name) : h('span', { class: 'rw-rev-ini', 'aria-hidden': 'true' }, mandala(10, 'rw-rev-mandala'), h('b', { text: initials(m.name.split(/\s*&\s*/)).slice(0, 2).join('') }))),
+      h('span', { class: 'rw-rev-pic' }, ph ? img(ph, '220px', 'rw-rev-img', m.name) : face ? h('img', { class: 'rw-rev-face', src: face, alt: '', loading: 'lazy', decoding: 'async' }) : h('span', { class: 'rw-rev-ini', 'aria-hidden': 'true' }, mandala(10, 'rw-rev-mandala'), h('b', { text: initials(m.name.split(/\s*&\s*/)).slice(0, 2).join('') }))),
       m.relation ? h('small', { text: m.relation }) : null, h('b', { text: m.name }));
-    ring.append(c); return { c, m, ph }; });
+    ring.append(c); return { c, m, ph, face }; });
   const stage = h('div', { class: `rw-rev rw-rev-${side}` }, ring);
   const prev = h('button', { type: 'button', class: 'rw-round', 'aria-label': 'Previous' }, icon('left')), next = h('button', { type: 'button', class: 'rw-round', 'aria-label': 'Next' }, icon('right'));
   const label = h('p', { class: 'rw-rev-label', 'aria-live': 'polite' });
@@ -492,7 +555,7 @@ function revolve(list, { realPhoto, sheet, still, side }) {
     cards.forEach((x, j) => { x.c.classList.toggle('on', j === n); x.c.tabIndex = j === n ? 0 : -1; x.c.setAttribute('aria-hidden', String(j !== n)); });
     label.textContent = `${pad2(n + 1)} / ${pad2(N)}`; };
   cards.forEach((x, j) => x.c.addEventListener('click', () => { if (j !== cur) return go(j);
-    sheet.open(x.m.relation || 'Family', [x.ph ? img(x.ph, '(min-width: 700px) 480px, 86vw', 'rw-sheet-img', x.m.name) : h('span', { class: 'rw-sheet-ini', 'aria-hidden': 'true', text: initials(x.m.name.split(/\s*&\s*/)).slice(0, 2).join('') }), h('p', { class: 'rw-sheet-n', text: x.m.name })]); }));
+    sheet.open(x.m.relation || 'Family', [x.ph ? img(x.ph, '(min-width: 700px) 480px, 86vw', 'rw-sheet-img', x.m.name) : x.face ? h('img', { class: 'rw-sheet-face', src: x.face, alt: '', decoding: 'async' }) : h('span', { class: 'rw-sheet-ini', 'aria-hidden': 'true', text: initials(x.m.name.split(/\s*&\s*/)).slice(0, 2).join('') }), h('p', { class: 'rw-sheet-n', text: x.m.name })]); }));
   prev.addEventListener('click', () => go(cur - 1)); next.addEventListener('click', () => go(cur + 1));
   stage.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); cards[cur].c.focus({ preventScroll: true }); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); cards[cur].c.focus({ preventScroll: true }); } });
   swipe(stage, d => go(cur + d)); go(0);
@@ -511,7 +574,7 @@ function storyPage(p, c, { A, B, art, realPhoto, still, reveal }) {
         text.replaceChildren(...(open ? [h('b', { text: label }), h('p', { text: t })] : [])); text.classList.toggle('is-open', open); if (open && !still) { text.classList.remove('is-swap'); void text.offsetWidth; text.classList.add('is-swap'); } }); return b; });
     const card = h('article', { class: `rw-person rw-person-${who}` },
       h('p', { class: 'rw-person-k', text: who === 'bride' ? 'The bride' : who === 'groom' ? 'The groom' : '' }),
-      h('div', { class: 'rw-person-pic' }, artSrc ? h('img', { class: 'rw-person-art', src: artSrc, alt: name, loading: 'lazy', decoding: 'async' }) : ph ? img(ph, '(min-width: 800px) 300px, 70vw', 'rw-person-img', name) : h('span', { class: 'rw-person-ini', 'aria-hidden': 'true' }, mandala(14, 'rw-person-mandala'), h('b', { text: initials([name]).join('') })), archSVG('rw-person-arch')),
+      h('div', { class: 'rw-person-pic' }, ph ? img(ph, '(min-width: 800px) 300px, 70vw', 'rw-person-img', name) : artSrc ? h('img', { class: 'rw-person-art', src: artSrc, alt: `Sample portrait for ${name}`, loading: 'lazy', decoding: 'async' }) : h('span', { class: 'rw-person-ini', 'aria-hidden': 'true' }, mandala(14, 'rw-person-mandala'), h('b', { text: initials([name]).join('') })), archSVG('rw-person-arch')),
       h('h2', { class: 'rw-person-n', text: name }), c['nickname' + k] ? h('p', { class: 'rw-person-nick', text: `Fondly called ${c['nickname' + k]}` }) : null,
       c['bio' + k] ? h('p', { class: 'rw-person-bio', text: c['bio' + k] }) : null,
       notes.length ? h('div', { class: 'rw-pnotes' }, btns) : null, text,
@@ -519,6 +582,7 @@ function storyPage(p, c, { A, B, art, realPhoto, still, reveal }) {
     reveal(card); return card;
   };
   const sideA = c.sideA === 'groom' ? 'groom' : 'bride', sideB = sideA === 'bride' ? 'groom' : 'bride';
+  if (art.ring && art.tender) { const rg = h('div', { class: 'rw-ring', 'aria-hidden': 'true' }, art.ribbon ? h('img', { class: 'rw-ring-rb', src: art.ribbon, alt: '', loading: 'lazy', decoding: 'async' }) : null, h('div', { class: 'rw-ring-in' }, h('img', { src: art.tender, alt: '', loading: 'lazy', decoding: 'async' })), h('img', { class: 'rw-ring-fr', src: art.ring, alt: '', loading: 'lazy', decoding: 'async' })); p.append(rg); reveal(rg); }
   p.append(h('div', { class: 'rw-pair' }, person('A', A, sideA, art[sideA]), person('B', B, sideB, art[sideB])));
   const lt = (c.littleThings || []).filter(x => x.label && (x.a || x.b));
   if (lt.length) { const t = h('div', { class: 'rw-little' }, h('p', { class: 'rw-eyebrow', text: 'Favourites, habits and dreams' }), h('h2', { class: 'rw-h2', text: 'The little things that make us, us' }),
