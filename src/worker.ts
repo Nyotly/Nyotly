@@ -5,7 +5,7 @@ import { forHost } from '../public/engine/library/host.js';
 import { PORTRAIT_WEBP_B64 } from './admin-portrait';
 import { adminSummary } from './admin-summary';
 import { validateContent } from '../public/engine/schema.js';
-import { getTemplate } from '../public/engine/templates/registry.js';
+import { getTemplate, RENAMED } from '../public/engine/templates/registry.js';
 import { index as DESIGN_INDEX } from '../public/engine/templates/index.js';
 import { wantsFormer } from '../public/engine/templates/setup.js';
 import { OPENINGS } from '../public/engine/openings/list.js';
@@ -1098,6 +1098,8 @@ export default {
       url.hostname = 'nyotly.com'; url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }
+    const was = req.method === 'GET' || req.method === 'HEAD' ? Object.keys(RENAMED).find(id => url.pathname.split('/').includes(id)) : undefined;   // a design that was renamed
+    if (was) { url.pathname = url.pathname.split('/').map(p => p === was ? (RENAMED as Record<string, string>)[was] : p).join('/'); return Response.redirect(url.toString(), 301); }
     // One URL per page: no trailing slash, no .html (permanent redirects)
     if (url.pathname.length > 1 && url.pathname.endsWith('/')) { url.pathname = url.pathname.replace(/\/+$/, '') || '/'; return Response.redirect(url.toString(), 301); }
     if (/\.html$/.test(url.pathname) && !url.pathname.startsWith('/lab/')) { url.pathname = url.pathname === '/index.html' ? '/' : url.pathname.replace(/\.html$/, ''); return Response.redirect(url.toString(), 301); }

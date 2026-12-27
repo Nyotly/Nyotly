@@ -1,7 +1,7 @@
 // One family's card: its own functions, its own order of names; everything saved earlier stays as it was.
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { coverNames, forHost, functionNames, mixedSides, fieldSide, sideLinks, guestLabel } from '../public/engine/library/host.js'; import { validateContent } from '../public/engine/schema.js';
-import { config } from '../public/engine/templates/rajwada-wedding-001/config.js';
+import { config } from '../public/engine/templates/nyota-wedding-001/config.js';
 const C = { cover: { partnerA: 'Janaki', partnerB: 'Amit' }, couple: { show: true, nameA: 'Janaki', nameB: 'Amit', bioA: 'a', bioB: 'b', littleThings: [{ label: 'x', a: '1', b: '2' }] },
   events: { show: true, items: [{ name: 'Haldi', side: 'bride' }, { name: 'Haldi', side: 'groom' }, { name: 'Wedding' }] } };
 const from = hostSide => ({ ...C, cover: { ...C.cover, hostSide } });

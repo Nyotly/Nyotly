@@ -197,3 +197,9 @@ test('a combined wedding card opens as one side’s card, and that side’s RSVP
   assert.equal((await get('')).events.items.length, 3); const b = await get('?from=bride'), g = await get('?from=groom'); assert.ok(!JSON.stringify(b).includes('His home')); assert.ok(!JSON.stringify(g).includes('Her home')); assert.equal(g.cover.partnerA, 'Amit');
   assert.equal((await get('?from=evil')).events.items.length, 3);
   c.cover.hostSide = 'bride'; assert.ok(!JSON.stringify(await get('')).includes('His home')); assert.ok(!JSON.stringify(await get('?from=groom')).includes('His home')); });
+
+test('the renamed design: old Rajwada links forward to Nyota Wedding, and anything saved under the old id still opens', async () => {
+  const r = await call('/preview/rajwada-wedding-001?from=groom'); assert.equal(r.status, 301); assert.equal(r.headers.get('location'), 'https://nyotly.com/preview/nyota-wedding-001?from=groom');
+  const { getTemplate, templateIds } = await import('../public/engine/templates/registry.js');
+  assert.equal(getTemplate('rajwada-wedding-001').id, 'nyota-wedding-001'); assert.ok(!templateIds.includes('rajwada-wedding-001')); assert.equal(getTemplate('constructor'), null);
+});

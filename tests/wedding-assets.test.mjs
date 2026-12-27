@@ -27,7 +27,7 @@ test('guest information and food artwork is in place', () => {
   assert.equal(getWeddingAssets('diet').length, 6); assert.ok(getWeddingAssets('guest-information').length > 12); assert.ok(getWeddingAssets('food-and-dining').length > 20);
 });
 test('every ritual picture Rajwada can show exists in the library', async () => {
-  const src = (await import('node:fs')).readFileSync(new URL('../public/engine/templates/rajwada-wedding-001/own.js', import.meta.url), 'utf8');
+  const src = (await import('node:fs')).readFileSync(new URL('../public/engine/templates/nyota-wedding-001/own.js', import.meta.url), 'utf8');
   const block = src.slice(src.indexOf('const RITUALS'), src.indexOf('const evIcon')), ids = [...block.matchAll(/', '([a-z0-9-]+)'\]/g)].map(m => m[1]);
   assert.equal(ids.length, 14);
   for (const id of ids) assert.ok(getWeddingAsset(id)?.ready, id);

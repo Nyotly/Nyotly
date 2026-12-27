@@ -1,9 +1,9 @@
 @import url('/engine/wedding-assets/components.css');
 /* Nyota Wedding · न्योता — ivory, royal maroon and champagne gold. Bodoni Moda for titles, Parisienne for a few words, Mulish to read. */
-body[data-theme="rajwada-wedding-001"]{--iv:#F8F3E8;--iv2:#F1E8D6;--mr:#74182B;--mr2:#5A1121;--gd:#C5A15B;--ag:#A88745;--bl:#E8C8C5;--sg:#A7AD91;--ink:#33231F;--mut:#6E5A50;
+body[data-theme="nyota-wedding-001"]{--iv:#F8F3E8;--iv2:#F1E8D6;--mr:#74182B;--mr2:#5A1121;--gd:#C5A15B;--ag:#A88745;--bl:#E8C8C5;--sg:#A7AD91;--ink:#33231F;--mut:#6E5A50;
   --serif:'Bodoni Moda','Cormorant Garamond',Georgia,serif;--foil:linear-gradient(100deg,#B98232 0%,#F6DC97 22%,#FFF6D8 38%,#DDAE58 56%,#FBE6AC 74%,#B98232 100%);--night:#2A0810;--wine:#4B0F1F;--hh:60px;--hf:132px;--sans:'Mulish',system-ui,sans-serif;--deva:'Tiro Devanagari Hindi',serif;
   --page-bg:var(--iv);--ink-c:var(--ink);background:var(--iv);color:var(--ink);font-family:var(--sans);--ease:cubic-bezier(.2,.7,.2,1)}
-body[data-theme="rajwada-wedding-001"] ::selection{background:var(--bl)}
+body[data-theme="nyota-wedding-001"] ::selection{background:var(--bl)}
 .rw-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .rw-ic{width:20px;height:20px;flex:none}
 .rw-defs{position:absolute;width:0;height:0}
@@ -80,7 +80,7 @@ svg.rw-gn,.rw-gn>svg,.rw-gn{inset:0;width:100%;height:100%;overflow:visible}
 .env.ow.rw.is-through{background:transparent;transition:background .9s}
 
 /* ═════════════ the website ═════════════ */
-body[data-theme="rajwada-wedding-001"] .inv.rw-on:not(.inv-story){--inv-max:100%;width:100%;max-width:none;margin:0;background:var(--iv);overflow:visible;overflow-x:clip;box-shadow:none}
+body[data-theme="nyota-wedding-001"] .inv.rw-on:not(.inv-story){--inv-max:100%;width:100%;max-width:none;margin:0;background:var(--iv);overflow:visible;overflow-x:clip;box-shadow:none}
 .rw-app{min-height:100svh;font:400 1.02rem/1.65 var(--sans)}
 .rw-page{--bg:var(--iv);--pad:max(18px,calc(50% - 560px));position:relative;padding:76px var(--pad) 84px;background:var(--bg);scroll-margin-top:calc(var(--hh) - 2px)}
 .rw-p-home{padding:0 0 84px;scroll-margin-top:300px}
@@ -182,7 +182,7 @@ body[data-theme="rajwada-wedding-001"] .inv.rw-on:not(.inv-story){--inv-max:100%
 .rw-nav-a .rw-ic{width:22px;height:22px}
 .rw-nav-a[aria-current]{color:var(--mr)}
 .rw-nav-a[aria-current]::before{content:"";position:absolute;top:-5px;left:50%;width:34px;height:3px;translate:-50% 0;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--gd),var(--mr),var(--gd))}
-body[data-theme="rajwada-wedding-001"] .music-ctl{right:12px;bottom:calc(74px + env(safe-area-inset-bottom));background:#4B0F1F}
+body[data-theme="nyota-wedding-001"] .music-ctl{right:12px;bottom:calc(74px + env(safe-area-inset-bottom));background:#4B0F1F}
 
 /* ── hero: the palace at dusk; its door opens as the guest scrolls ── */
 .rw-hero-wrap{position:relative;height:calc(185svh - var(--hh))}
@@ -647,7 +647,7 @@ html:has(.rw-menu[open]){overflow:hidden}
   .rw-hero-n i{margin:0 .1em}
 }
 @media (min-width:1080px){
-  body[data-theme="rajwada-wedding-001"]{--hh:72px;--hf:164px}.rw-bar.no-date{--hf:140px}
+  body[data-theme="nyota-wedding-001"]{--hh:72px;--hf:164px}.rw-bar.no-date{--hf:140px}
   .rw-bar{--by:calc(var(--hf)/2);--ny:calc(var(--hf)/2)}.rw-bar.no-date{--ny:calc(var(--hf)/2 + 8px)}
   .rw-bar-eb{top:28px;display:block;font-size:.76rem;letter-spacing:.3em}.rw-bar-d{bottom:16px;font-size:1.08rem}.rw-bar-d i{flex-basis:120px}.rw-bar-nn{font-size:calc(3.3rem*var(--nk))}
   .rw-burger{left:20px}.rw-bar-rsvp{right:28px;min-height:46px;padding:0 26px;font-size:.95rem}
@@ -656,7 +656,7 @@ html:has(.rw-menu[open]){overflow:hidden}
   .rw-bar-links a::after{content:"";position:absolute;left:11px;right:11px;bottom:6px;height:1px;background:#A87C2E;transform:scaleX(0);transition:transform .45s var(--ease)}
   .rw-bar-links a:is(:hover,[aria-current])::after{transform:none}
   .rw-nav{display:none}
-  body[data-theme="rajwada-wedding-001"] .music-ctl{bottom:20px;right:20px}
+  body[data-theme="nyota-wedding-001"] .music-ctl{bottom:20px;right:20px}
   .rw-foot{padding-bottom:50px}
 }
 
@@ -713,8 +713,8 @@ html:has(.rw-menu[open]){overflow:hidden}
 .has-couple .guest-greet+.rw-hero-k+.rw-hero-n{margin-top:0}
 .rw-hero-in .demo-badge{margin:10px 0 0;background:none;color:#E5C4AC}
 /* gold dividers and lace, corner flowers, emblems */
-.rw-ph .rw-hl,.rw-ft-in .rw-hl{width:min(46vw,190px);aspect-ratio:754/212;height:auto;margin-top:14px;background:url(/engine/templates/rajwada-wedding-001/assets/orn-lotus.webp) center/contain no-repeat}
-.rw-p-events::after,.rw-p-rsvp::after,.rw-foot::after{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:url(/engine/templates/rajwada-wedding-001/assets/orn-lace.webp) 50% 0/auto 30px repeat-x;pointer-events:none}
+.rw-ph .rw-hl,.rw-ft-in .rw-hl{width:min(46vw,190px);aspect-ratio:754/212;height:auto;margin-top:14px;background:url(/engine/templates/nyota-wedding-001/assets/orn-lotus.webp) center/contain no-repeat}
+.rw-p-events::after,.rw-p-rsvp::after,.rw-foot::after{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:url(/engine/templates/nyota-wedding-001/assets/orn-lace.webp) 50% 0/auto 30px repeat-x;pointer-events:none}
 .rw-welcome{position:relative;z-index:1;margin-top:-76svh;opacity:var(--wl,1)}.rw-wl-gn{display:block;width:min(38vw,170px);height:auto;margin:0 auto 10px}
 .rw-corners{position:absolute;top:0;left:50%;width:min(100vw,1200px);height:0;translate:-50% 0}
 .rw-corners img{position:absolute;top:-10px;width:min(31vw,250px);height:auto}.rw-corners img:first-child{left:0}.rw-corners img:last-child{right:0;transform:scaleX(-1)}
@@ -795,8 +795,8 @@ html:has(.rw-menu[open]){overflow:hidden}
 .rw-foil-btn{min-height:46px;padding:0 22px;border:1.5px solid #B7883C;border-radius:99px;background:#FFFCF4;color:var(--mr2);font:700 .92rem/1 var(--sans);cursor:pointer}.rw-foil-btn:hover{background:#F9EDD0}
 .rw-burst{position:absolute;left:50%;top:60%;width:0;height:0;pointer-events:none;z-index:3}.rw-burst i{position:absolute;width:64px;height:64px;background:var(--pt) calc(var(--k)*-64px) 0;opacity:0}
 /* short screens (most phones with the browser's bars showing): the masthead already says who and when, so the couple gets the room */
-@media (max-height:760px) and (max-width:1079px){body[data-theme="rajwada-wedding-001"]{--hf:120px}.rw-bar{--by:28px;--ny:72px}.rw-bar-d{bottom:8px}.rw-bar.no-date{--hf:104px}}
-@media (max-height:820px) and (min-width:1080px){body[data-theme="rajwada-wedding-001"]{--hf:146px}.rw-bar-eb{top:22px}.rw-bar-d{bottom:12px}}
+@media (max-height:760px) and (max-width:1079px){body[data-theme="nyota-wedding-001"]{--hf:120px}.rw-bar{--by:28px;--ny:72px}.rw-bar-d{bottom:8px}.rw-bar.no-date{--hf:104px}}
+@media (max-height:820px) and (min-width:1080px){body[data-theme="nyota-wedding-001"]{--hf:146px}.rw-bar-eb{top:22px}.rw-bar-d{bottom:12px}}
 @media (max-height:760px) and (max-width:1079px),(max-height:820px) and (min-width:1080px){.has-couple .rw-hero-n,.has-couple .rw-hero-d time{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.has-couple .rw-hero-d span{font:500 1.15rem/1.3 var(--serif)}}
 .rw-foil-note,.is-foiled .rw-cd-tiles{-webkit-user-select:none;user-select:none}
 /* very long names */

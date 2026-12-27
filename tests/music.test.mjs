@@ -36,7 +36,7 @@ test('no design offers the YouTube song while it is switched off', () => {
 });
 
 test('Nyota Wedding plays its own music; other weddings keep theirs, and a family can still choose', async () => {
-  const cfg = (await import('../public/engine/templates/rajwada-wedding-001/config.js')).default;
+  const cfg = (await import('../public/engine/templates/nyota-wedding-001/config.js')).default;
   assert.equal(resolveTrack(cfg, {}), 'shubh-milan'); assert.equal(resolveTrack(cfg, { music: { track: 'romantic-raag' } }), 'romantic-raag');
   assert.equal(resolveTrack({ occasion: 'wedding' }, {}), 'romantic-raag');
   const { existsSync } = await import('node:fs'), { tracks, trackFiles } = await import('../public/engine/music/library.js');

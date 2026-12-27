@@ -3,7 +3,7 @@
 export const PRICE = { small: 299, standard: 499, wedding: 999, big: 1999 };
 
 /** Signature designs: complete wedding websites with a price of their own (set by the owner). */
-export const SIGNATURE = { 'rajwada-wedding-001': 2100 };
+export const SIGNATURE = { 'nyota-wedding-001': 2100 };
 
 const list = s => s.trim().split(/\s+/);
 /** Big functions: every corporate event, large school and college functions, concerts and big launches. */
