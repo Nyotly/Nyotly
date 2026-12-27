@@ -14,37 +14,31 @@ export const config = {
   version: 1,
   timezoneOffset: '+05:30',
   layout: 'classic',
+  own: true, since: '2026-12-25T20:50:00Z',
 
   catalogue: {
-    opening: 'envelope', palette: 'sunlit', style: 'Royal',
+    opening: 'envelope', opens: 'Untie a satin bow on an ivory envelope', palette: 'sunlit', style: 'Royal',
     cover: '/img/designs/ivory-floral',
-    summary: 'Break an ivory lotus wax seal and watch an embossed envelope unfold into a luxurious floral wedding invitation, with a scratch-to-reveal date.',
+    summary: 'Untie a satin bow, unfold an embossed ivory envelope, and watch one 3D rose open between two names as you scroll into the wedding.',
     formats: ['Invitation website'],
-    features: ['Embossed envelope opening', 'Lotus wax seal', 'Scratch-to-reveal date', 'Live countdown', 'Gold-icon timeline', 'Meet the couple', 'Our story', 'Venue & directions', 'Photo gallery', 'Guest RSVP', 'Background music'],
+    features: ['Satin bow guests untie', 'Embossed envelope with four flaps', '3D rose that opens as guests scroll', 'Invitation in a flowered arch', 'Rub-the-gold date and live countdown', 'Portraits that drift as you read', 'Deck of celebration cards to slide', 'What to wear guide', 'Magazine photo gallery', 'Illustrated route map', 'Reply in an envelope', 'A last rose that drops its petals', 'Background music'],
     price: 999
   },
 
   theme: {
     stylesheet: '/engine/templates/ivory-floral-wedding-001/theme.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap',
-    palette: { ivory: '#FFF8EC', champagne: '#E4C98E', gold: '#B78A42', blush: '#E9A6A6', ink: '#3A2E2A' }
+    fonts: 'https://fonts.googleapis.com/css2?family=Italiana&family=Figtree:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap',
+    palette: { ivory: '#F8F3E9', white: '#FFFDF8', satin: '#D7B48A', gold: '#9A7234', leaf: '#66744F', ink: '#33301F' }
   },
 
-  opening: {
-    type: 'flaps',
-    base: `${L}/envelope/ivory-envelope-back-v1.webp`,
-    top: `${L}/envelope/ivory-flap-top-v1.webp`, bottom: `${L}/envelope/ivory-flap-bottom-v1.webp`,
-    left: `${L}/envelope/ivory-flap-left-v1.webp`, right: `${L}/envelope/ivory-flap-right-v1.webp`,
-    seal: `${L}/wax-seal/ivory-wax-seal-v1-800.webp`,
-    prompt: 'Tap the seal to open'
-  },
+  opening: { type: 'own', prompt: 'Pull the ribbon to open' },
   envelope: { seal: '/seal.webp', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },   // unused fallback
   scratchDate: { foil: `${L}/textures/ivory-gold-foil-v1-800.webp` },
 
-  music: { mood: 'romantic', volume: .35, fadeInMs: 2500 },
+  music: { mood: 'romantic', optIn: true, volume: .35, fadeInMs: 2500 },
   gallery: { variant: 'grid' },
 
-  sectionOrder: ['cover', 'invite', 'countdown', 'couple', 'story', 'family', 'events', 'venue', 'stay', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
+  sectionOrder: ['cover', 'invite', 'countdown', 'couple', 'events', 'story', 'family', 'gallery', 'venue', 'stay', 'info', 'contacts', 'faq', 'custom', 'roots', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Save the date', couple: 'The couple', story: 'Our story', family: 'With blessings', events: 'The celebrations', venue: 'Where', stay: 'For our guests', gallery: 'Moments', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
 
   assets: {
@@ -55,7 +49,12 @@ export const config = {
     'ev-baraat': { alt: 'Gold baraat horse with umbrella', w: 488, h: 366 },
     'ev-vivah': { alt: 'Gold mandap with sacred fire', w: 484, h: 363 },
     'ev-dinner': { alt: 'Gold dinner cloche', w: 484, h: 363 },
-    'ev-reception': { alt: 'Gold champagne toast', w: 483, h: 362 }
+    'ev-reception': { alt: 'Gold champagne toast', w: 483, h: 362 },
+    'photo-laughing': { alt: 'Laughing together under the garlands', w: 1400, h: 933 },
+    'photo-courtyard': { alt: 'A walk through the courtyard', w: 1400, h: 933 },
+    'photo-candle': { alt: 'The couple among white flowers', w: 1400, h: 933 },
+    'photo-arches': { alt: 'The couple in the palace arches', w: 1400, h: 933 },
+    'photo-us': { alt: 'The couple close together', w: 1100, h: 1375 }
   },
 
   schema: weddingSchema({ defaults: {
@@ -65,35 +64,33 @@ export const config = {
   } }),
 
   demo: {
-    cover: { partnerA: 'Janaki', partnerB: 'Amit', heading: 'Together with their families', message: 'invite you to celebrate their wedding', date: '2027-02-20', time: '19:00', city: 'Udaipur, Rajasthan' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. & Shri Sharma and Smt. & Shri Verma (demo)',
-      request: 'request the pleasure of your company at the wedding of their children', connector: 'weds', message: 'With the blessings of our elders, two families come together in love.' },
-    countdown: { show: true, title: 'The celebration begins in', style: 'minimal' },
-    couple: { show: true, title: 'The Bride & Groom', nameA: 'Janaki', bioA: 'Architect who sketches every place she loves (demo).', nameB: 'Amit', bioB: 'Musician and the family’s best cook (demo).' },
-    story: { show: true, title: 'Our Story', intro: 'A chance meeting at a friend’s Sangeet turned into a lifetime of music and laughter.',
-      milestones: [{ title: 'First meeting', when: 'Winter 2022', text: 'One dance, one conversation that lasted all night.' }, { title: 'The proposal', when: 'Spring 2026', text: 'Under the lanterns of an old haveli in Udaipur.' }],
-      coupleMessage: 'We can’t wait to begin this journey surrounded by the people we love.' },
-    family: { show: false, title: 'With the blessings of', brideTitle: 'The bride’s family', brideFamily: '', groomTitle: 'The groom’s family', groomFamily: '', message: '' },
-    events: { show: true, title: 'Wedding Celebrations', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Mehendi', date: '2027-02-18', start: '16:00', end: '', venue: 'Garden courtyard (demo)', description: 'Henna, music and marigolds.', photo: 'asset:ev-mehendi', style: 'classic', tone: 'auto', dressCode: 'Shades of green' },
-      { name: 'Haldi', date: '2027-02-19', start: '10:00', end: '', venue: 'Poolside lawn (demo)', description: 'Turmeric, laughter and yellow flowers.', photo: 'asset:ev-haldi', style: 'classic', tone: 'auto', dressCode: 'Yellow' },
-      { name: 'Sangeet', date: '2027-02-19', start: '20:00', end: '', venue: 'Grand ballroom (demo)', description: 'Both families on the dance floor.', photo: 'asset:ev-sangeet', style: 'classic', tone: 'auto', dressCode: 'Indo-western glam' },
-      { name: 'Baraat', date: '2027-02-20', start: '18:00', end: '', venue: 'Palace gates (demo)', description: 'The groom arrives with music and dance.', photo: 'asset:ev-baraat', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Vivah', date: '2027-02-20', start: '19:00', end: '', venue: 'Lakeside mandap (demo)', description: 'Pheras under the stars.', photo: 'asset:ev-vivah', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
-      { name: 'Dinner', date: '2027-02-20', start: '21:30', end: '', venue: 'Courtyard (demo)', description: 'A royal Rajasthani feast.', photo: 'asset:ev-dinner', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Reception', date: '2027-02-21', start: '19:30', end: '', venue: 'Grand ballroom (demo)', description: 'Dinner, toasts and celebration.', photo: 'asset:ev-reception', style: 'classic', tone: 'auto', dressCode: 'Black tie' } ]},
-    venue: { show: true, title: 'Venue & Directions', showMap: true, locations: [{ label: 'Wedding', name: 'Lakeside palace (demo venue)', address: 'Lake Pichola, Udaipur, Rajasthan', mapsUrl: '' }], parking: 'Valet parking at the main gate (demo).', note: 'The venue in this demo is illustrative.' },
-    stay: { show: false, title: 'Stay & Travel', hotels: [], shuttles: [], contacts: [] },
-    gallery: { show: false, title: 'Moments', items: [] },
-    info: { show: true, title: 'Good to Know', intro: 'A few details for a perfect celebration.', items: [
-      { icon: 'dress', title: 'Dress code', text: 'Festive Indian — pastels for the day, rich colours for the evening.' },
-      { icon: 'weather', title: 'Weather', text: 'Pleasant days and cool evenings (12–26 °C).' },
-      { icon: 'transport', title: 'Travel', text: 'Udaipur airport is about 25 km away; cabs will be arranged.' } ]},
-    contacts: { show: false, title: 'For any help', items: [] },
-    faq: { show: false, title: 'Questions & Answers', items: [] },
+    cover: { partnerA: 'Janaki', partnerB: 'Amit', heading: 'Together with their families', message: 'are getting married', date: '2027-02-20', time: '19:00', city: 'Udaipur, Rajasthan' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: '', hosts: 'Smt. & Shri Sharma and Smt. & Shri Verma', request: 'invite you to the wedding of their children', connector: 'and', message: '' },
+    countdown: { show: true, title: 'Save the date', style: 'minimal' },
+    couple: { show: true, title: 'The two of us', nameA: 'Janaki', bioA: 'An architect who sketches every place she loves.', workA: 'Architect', hobbiesA: 'Watercolours and long walks', messageA: 'Come for the flowers, stay for the dancing.', nameB: 'Amit', bioB: 'A musician, and the best cook in the family.', workB: 'Composer', hobbiesB: 'Sitar and slow Sunday lunches', messageB: 'I will save you a plate.' },
+    events: { show: true, title: 'Four days', layout: 'spotlight', timer: 'none', items: [
+      { name: 'Mehendi', date: '2027-02-18', start: '16:00', end: '', venue: 'Garden courtyard', description: 'Henna, music and marigolds.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Shades of green' },
+      { name: 'Haldi', date: '2027-02-19', start: '10:00', end: '', venue: 'Poolside lawn', description: 'Turmeric, laughter and yellow flowers.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Yellow' },
+      { name: 'Sangeet', date: '2027-02-19', start: '20:00', end: '', venue: 'The long hall', description: 'Both families on the dance floor.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Indo-western' },
+      { name: 'Baraat', date: '2027-02-20', start: '18:00', end: '', venue: 'The main gate', description: 'The groom arrives with music and dance.', photo: '', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Vivah', date: '2027-02-20', start: '19:00', end: '', venue: 'Lakeside mandap', description: 'The pheras, under the stars.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
+      { name: 'Reception', date: '2027-02-21', start: '19:30', end: '', venue: 'The long hall', description: 'Dinner, toasts and one last dance.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Evening wear' } ]},
+    story: { show: true, title: 'How it began', intro: '', milestones: [
+      { title: 'One dance', when: 'Winter 2022', text: 'A friend’s sangeet, and a conversation that lasted all night.', photo: '' },
+      { title: 'A hundred letters', when: 'Monsoon 2024', text: 'He was away for a year. She kept every one of them.', photo: 'asset:photo-candle' },
+      { title: 'Yes', when: 'Spring 2026', text: 'Under the lanterns of an old haveli in Udaipur.', photo: '' } ], coupleMessage: 'We cannot wait to begin, with all of you around us.' },
+    family: { show: true, title: 'Our families', brideTitle: 'The bride’s family', brideFamily: 'Smt. Kavita & Shri Mahesh Sharma', groomTitle: 'The groom’s family', groomFamily: 'Smt. Rekha & Shri Suresh Verma', message: '',
+      members: [{ name: 'Smt. Savitri Sharma', relation: 'Grandmother of the bride', side: 'bride' }, { name: 'Shri Harish Verma', relation: 'Grandfather of the groom', side: 'groom' }, { name: 'Rohan', relation: 'Brother of the bride', side: 'bride' }, { name: 'Ananya', relation: 'Sister of the groom', side: 'groom' }] },
+    gallery: { show: true, title: 'Us, lately', items: [{ photo: 'asset:photo-laughing', caption: 'She told the joke first' }, { photo: 'asset:photo-us', caption: 'Almost home' }, { photo: 'asset:photo-courtyard', caption: 'The long way round' }, { photo: 'asset:photo-arches', caption: 'Looking for the band' }, { photo: 'asset:photo-candle', caption: 'After dinner' }] },
+    venue: { show: true, title: 'Getting there', showMap: true, locations: [{ label: 'The wedding', name: 'The Lakeside Palace', address: 'Lake Pichola, Udaipur, Rajasthan', mapsUrl: '' }], parking: 'Leave your car at the main gate.', valet: true, transport: 'Cars will meet you at the airport, about 25 km away.', note: '' },
+    stay: { show: true, title: 'Stay and travel', hotels: [{ name: 'The Garden House', address: 'Lake Pichola, Udaipur', rooms: 'Rooms are held for our guests from 18 to 22 February.', checkIn: '14:00' }], shuttles: [], contacts: [] },
+    info: { show: true, title: 'Good to know', intro: '', items: [
+      { icon: 'weather', title: 'Weather', text: 'Pleasant days and cool evenings, 12 to 26 °C. Bring a shawl.' }, { icon: 'food', title: 'Food', text: 'Every meal is vegetarian. Tell us about allergies in your reply.' }, { icon: 'gift', title: 'Gifts', text: 'Your blessings are the only gift we hope for.' } ]},
+    contacts: { show: true, title: 'Ask us', items: [{ name: 'Rohan', role: 'Travel and stay', phone: '+91 98765 43210' }] },
+    faq: { show: true, title: 'Questions', items: [{ q: 'Can I bring my children?', a: 'Yes, please do. Add them to your count when you reply.' }, { q: 'When should I arrive?', a: 'The afternoon of 18 February, in time for the mehendi.' }] },
     custom: { show: false, items: [] },
-    rsvp: { show: true, title: 'Kindly Respond', note: 'Please let us know by 1 February.', deadline: '2027-02-01', allowGuestCount: true, maxGuests: 5, askEvents: true, askDiet: true },
-    closing: { show: true, title: 'With Love & Gratitude', monogram: 'J & A', message: 'Thank you for being part of our story.', coupleMessage: 'We can’t wait to celebrate with you.', signature: 'Janaki & Amit' }
+    rsvp: { show: true, title: 'Will you come?', note: 'A line from you by 1 February would help.', deadline: '2027-02-01', allowGuestCount: true, maxGuests: 5, askEvents: true, askDiet: true },
+    closing: { show: true, title: 'With all our love', monogram: '', message: 'Thank you for being part of our story.', coupleMessage: '', signature: 'Janaki & Amit' }
   }
 };
 

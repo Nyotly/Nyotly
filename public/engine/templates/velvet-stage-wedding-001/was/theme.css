@@ -1,0 +1,139 @@
+/* Rangmanch — visual theme (velvet stage: crimson velvet, warm gold, ivory programme paper) */
+[data-theme="velvet-stage-wedding-001"]{
+  --velvet:#8E0F22; --velvet-deep:#4E0613; --night:#12040A; --gold:#C99A48; --gold-light:#E7C27A; --gold-pale:#F6E3B8;
+  --ivory:#FBF4EA; --paper:#FFFBF4; --paper-2:#F4E9DA; --ink:#2C1418; --muted:#6F5A5C;
+  --serif:"Cormorant Garamond","Times New Roman",serif; --script:"Great Vibes","Snell Roundhand",cursive; --ui-font:"Manrope",system-ui,sans-serif;
+  --page-bg:var(--night);
+}
+body[data-theme="velvet-stage-wedding-001"]{background:radial-gradient(80% 50% at 50% 0,#3A0812,var(--night) 70%) fixed,var(--night)}
+
+/* opening: themed text */
+[data-theme="velvet-stage-wedding-001"] .env-ctrl{background:rgba(18,4,10,.45);color:var(--gold-pale);border:1px solid rgba(231,194,122,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+/* page */
+[data-theme="velvet-stage-wedding-001"] .inv{--inv-max:680px;background:linear-gradient(180deg,var(--paper),var(--ivory));color:var(--ink);font-family:var(--serif);font-size:1.15rem;line-height:1.6;box-shadow:0 0 90px rgba(0,0,0,.6)}
+[data-theme="velvet-stage-wedding-001"] .sec-title{font-family:var(--script);font-weight:400;font-size:clamp(2.5rem,10vw,3.4rem);line-height:1.1;color:var(--velvet)}
+[data-theme="velvet-stage-wedding-001"] .orn{color:var(--gold)}
+[data-theme="velvet-stage-wedding-001"] .eyebrow{font-family:var(--ui-font);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+[data-theme="velvet-stage-wedding-001"] .demo-badge{background:rgba(18,4,10,.75);color:var(--gold-pale);font-family:var(--ui-font);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+[data-theme="velvet-stage-wedding-001"] .sec:nth-of-type(even):not(.sec-closing):not(.sec-cover){background:linear-gradient(180deg,rgba(244,233,218,0),rgba(244,233,218,.9) 12%,rgba(244,233,218,.9) 88%,rgba(244,233,218,0))}
+
+/* cover = the stage after the curtains part */
+[data-theme="velvet-stage-wedding-001"] .sec-cover{overflow:hidden;color:var(--gold-pale);
+  background:radial-gradient(46% 32% at 50% 46%,rgba(255,226,170,.22),transparent 70%),
+    radial-gradient(60% 30% at 50% 100%,rgba(255,214,150,.16),transparent 70%),
+    linear-gradient(180deg,#2A0710,var(--night) 75%)}
+[data-theme="velvet-stage-wedding-001"] .sec-cover::before,[data-theme="velvet-stage-wedding-001"] .sec-cover::after{content:"";position:absolute;top:0;bottom:0;width:15%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 20%,transparent 80%,rgba(0,0,0,.5)),repeating-linear-gradient(90deg,#4E0613 0,var(--velvet) 18%,#B3243A 30%,var(--velvet) 42%,#4E0613 60%);box-shadow:0 0 30px rgba(0,0,0,.6)}
+[data-theme="velvet-stage-wedding-001"] .sec-cover::before{left:0;border-radius:0 0 60% 0/0 0 12% 0}
+[data-theme="velvet-stage-wedding-001"] .sec-cover::after{right:0;border-radius:0 0 0 60%/0 0 0 12%}
+[data-theme="velvet-stage-wedding-001"] .cover-arch{color:rgba(231,194,122,.55)}
+[data-theme="velvet-stage-wedding-001"] .cover-heading{font-family:var(--ui-font);font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);margin:0}
+[data-theme="velvet-stage-wedding-001"] .cover-names{font-family:var(--script);font-weight:400;color:var(--gold-pale);font-size:clamp(3.6rem,17vw,5.4rem);text-shadow:0 0 24px rgba(255,200,120,.35)}
+[data-theme="velvet-stage-wedding-001"] .cover-names .amp{font-size:.5em;color:var(--gold-light)}
+[data-theme="velvet-stage-wedding-001"] .cover-msg{color:#F3DDB4;font-style:italic}
+[data-theme="velvet-stage-wedding-001"] .cover-date{font-size:1.25rem;font-weight:600;letter-spacing:.04em;color:var(--gold-pale)}
+[data-theme="velvet-stage-wedding-001"] .cover-time,[data-theme="velvet-stage-wedding-001"] .cover-city{font-family:var(--ui-font);font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
+[data-theme="velvet-stage-wedding-001"] .scroll-cue{color:var(--gold-light);font-family:var(--serif);font-style:italic;font-size:1rem}
+[data-theme="velvet-stage-wedding-001"] .scroll-cue i{background:var(--gold-light)}
+
+/* invitation card */
+[data-theme="velvet-stage-wedding-001"] .invite-card{background:var(--paper);border-radius:220px 220px 14px 14px/150px 150px 14px 14px;box-shadow:0 0 0 7px var(--paper),0 0 0 8px rgba(201,154,72,.75),0 30px 60px -30px rgba(78,6,19,.5)}
+[data-theme="velvet-stage-wedding-001"] .invite-card .cover-arch{color:var(--gold);inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
+[data-theme="velvet-stage-wedding-001"] .invite-blessing{font-family:"Tiro Devanagari Hindi",serif;color:var(--gold);font-size:1.15rem}
+[data-theme="velvet-stage-wedding-001"] .invite-hosts{font-weight:600}
+[data-theme="velvet-stage-wedding-001"] .invite-request{font-style:italic;color:var(--muted)}
+[data-theme="velvet-stage-wedding-001"] .invite-names{font-family:var(--script);font-size:clamp(2.8rem,12vw,3.6rem);color:var(--velvet)}
+[data-theme="velvet-stage-wedding-001"] .invite-names .amp{font-family:var(--serif);font-style:italic;font-size:.36em;color:var(--gold);margin:.2em 0}
+[data-theme="velvet-stage-wedding-001"] .invite-msg{font-size:1rem;color:var(--muted)}
+
+/* events: classic timeline */
+[data-theme="velvet-stage-wedding-001"] .ev-date{font-family:var(--ui-font);font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+[data-theme="velvet-stage-wedding-001"] .ev::before{background:linear-gradient(var(--gold),rgba(201,154,72,.25))}
+[data-theme="velvet-stage-wedding-001"] .ev-time time{font-size:1.25rem;font-weight:600;color:var(--ink)}
+[data-theme="velvet-stage-wedding-001"] .ev-time small{font-size:.85rem;color:var(--muted)}
+[data-theme="velvet-stage-wedding-001"] .ev-mark .rose{color:var(--velvet)}
+[data-theme="velvet-stage-wedding-001"] .ev-body h3{font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--velvet)}
+[data-theme="velvet-stage-wedding-001"] .ev-venue{font-style:italic;color:var(--muted)}
+[data-theme="velvet-stage-wedding-001"] .ev-desc{font-size:1.02rem}
+
+/* couple */
+[data-theme="velvet-stage-wedding-001"] .cp-portrait{box-shadow:0 0 0 5px var(--paper),0 0 0 6px rgba(201,154,72,.7),0 20px 30px -20px rgba(78,6,19,.6);background:var(--paper-2)}
+[data-theme="velvet-stage-wedding-001"] .cp-person figcaption b{font-family:var(--script);font-weight:400;font-size:2rem;color:var(--velvet)}
+[data-theme="velvet-stage-wedding-001"] .cp-person figcaption span{font-family:var(--ui-font);font-size:.78rem;color:var(--muted);line-height:1.4}
+[data-theme="velvet-stage-wedding-001"] .cp-amp{font-family:var(--script);font-size:2rem;color:var(--gold)}
+[data-theme="velvet-stage-wedding-001"] .cp-story{font-style:italic}
+
+/* gallery */
+[data-theme="velvet-stage-wedding-001"] .gal-item{box-shadow:0 0 0 1px rgba(201,154,72,.45),0 12px 24px -16px rgba(78,6,19,.5)}
+
+/* venue, rsvp, info, family */
+[data-theme="velvet-stage-wedding-001"] .vn-tab{background:var(--paper-2);color:var(--velvet);font-family:var(--ui-font)}
+[data-theme="velvet-stage-wedding-001"] .vn-tab[aria-selected="true"]{background:var(--velvet);color:var(--gold-pale)}
+[data-theme="velvet-stage-wedding-001"] .vn-map-box{box-shadow:0 0 0 1px rgba(201,154,72,.5),0 20px 40px -26px rgba(78,6,19,.6);background:var(--paper-2)}
+[data-theme="velvet-stage-wedding-001"] .vn-card{background:var(--paper);box-shadow:0 0 0 1px rgba(201,154,72,.5)}
+[data-theme="velvet-stage-wedding-001"] .vn-label{font-family:var(--ui-font);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+[data-theme="velvet-stage-wedding-001"] .venue-name{font-weight:600;font-size:1.45rem;color:var(--velvet)}
+[data-theme="velvet-stage-wedding-001"] .venue-note{font-size:.95rem;font-style:italic;color:var(--muted)}
+[data-theme="velvet-stage-wedding-001"] .sec-venue .btn-line{color:var(--velvet)}
+[data-theme="velvet-stage-wedding-001"] .rsvp-deadline{font-family:var(--ui-font);font-size:.85rem;font-weight:600;color:var(--gold)}
+[data-theme="velvet-stage-wedding-001"] .rsvp-seal{background:radial-gradient(circle at 35% 30%,#C4263F,var(--velvet) 55%,var(--velvet-deep));box-shadow:0 0 0 6px #A11A30,0 0 0 7px rgba(231,194,122,.55),0 14px 26px -8px rgba(78,6,19,.7),inset 0 -6px 12px rgba(0,0,0,.35)}
+[data-theme="velvet-stage-wedding-001"] .rsvp-seal span{font-family:var(--serif);font-weight:600;font-size:1.3rem;letter-spacing:.18em;color:var(--gold-pale)}
+[data-theme="velvet-stage-wedding-001"] .rsvp-hint{font-style:italic;color:var(--muted);font-size:1rem}
+[data-theme="velvet-stage-wedding-001"] .rsvp-form,[data-theme="velvet-stage-wedding-001"] .rsvp-thanks{background:var(--paper);box-shadow:0 0 0 1px rgba(201,154,72,.45),0 20px 40px -24px rgba(78,6,19,.5);font-family:var(--ui-font);font-size:1rem}
+[data-theme="velvet-stage-wedding-001"] .field input:not([type=radio]),[data-theme="velvet-stage-wedding-001"] .field textarea{border:1px solid rgba(44,20,24,.2);background:#fff;color:var(--ink)}
+[data-theme="velvet-stage-wedding-001"] .opt{background:var(--paper-2)}
+[data-theme="velvet-stage-wedding-001"] .opt input{accent-color:var(--velvet)}
+[data-theme="velvet-stage-wedding-001"] .rsvp-status.err{color:#A3203F}
+[data-theme="velvet-stage-wedding-001"] .thanks-title{font-family:var(--script);font-size:2.2rem;color:var(--velvet)}
+[data-theme="velvet-stage-wedding-001"] .info-intro{color:var(--muted);font-style:italic}
+[data-theme="velvet-stage-wedding-001"] .info-item{background:var(--paper);box-shadow:0 0 0 1px rgba(201,154,72,.4)}
+[data-theme="velvet-stage-wedding-001"] .info-ico{background:var(--paper-2);color:var(--velvet)}
+[data-theme="velvet-stage-wedding-001"] .info-item h3{font-family:var(--ui-font);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--velvet)}
+[data-theme="velvet-stage-wedding-001"] .info-item p{font-size:.98rem;line-height:1.45}
+[data-theme="velvet-stage-wedding-001"] .blessing{font-family:"Tiro Devanagari Hindi",serif;color:var(--gold)}
+[data-theme="velvet-stage-wedding-001"] .fam-col h3{font-family:var(--ui-font);font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+[data-theme="velvet-stage-wedding-001"] .fam-msg{font-style:italic;color:var(--muted)}
+
+/* countdown */
+[data-theme="velvet-stage-wedding-001"] .cd-cell{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(201,154,72,.45)}
+[data-theme="velvet-stage-wedding-001"] .cd-cell b{font-size:clamp(1.9rem,8vw,2.7rem);font-weight:500;color:var(--velvet);line-height:1}
+[data-theme="velvet-stage-wedding-001"] .cd-cell span{font-family:var(--ui-font);font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+[data-theme="velvet-stage-wedding-001"] .cd-done{font-family:var(--script);font-size:2.2rem;color:var(--velvet)}
+
+/* closing: curtain call */
+[data-theme="velvet-stage-wedding-001"] .sec-closing{color:var(--gold-pale);background:radial-gradient(50% 40% at 50% 30%,rgba(255,220,160,.16),transparent 70%),linear-gradient(180deg,var(--velvet),var(--velvet-deep) 70%,var(--night))}
+[data-theme="velvet-stage-wedding-001"] .closing-title{font-family:var(--script);font-weight:400;font-size:clamp(2.5rem,10vw,3.3rem);line-height:1.1;color:var(--gold-pale)}
+[data-theme="velvet-stage-wedding-001"] .closing-msg{color:#F3DDB4;font-style:italic}
+[data-theme="velvet-stage-wedding-001"] .closing-sig{font-family:var(--script);font-size:2rem;color:var(--gold-light)}
+[data-theme="velvet-stage-wedding-001"] .sec-closing .orn{color:var(--gold-light)}
+[data-theme="velvet-stage-wedding-001"] .share-status{font-family:var(--ui-font);font-size:.85rem;color:#F3DDB4}
+[data-theme="velvet-stage-wedding-001"] .made-with{color:rgba(246,227,184,.7);font-family:var(--ui-font)}
+[data-theme="velvet-stage-wedding-001"] .made-with b{letter-spacing:.12em;color:var(--gold-light)}
+
+[data-theme="velvet-stage-wedding-001"] .btn{font-family:var(--ui-font)}
+[data-theme="velvet-stage-wedding-001"] .btn-gold{background:linear-gradient(180deg,#F1CF86,#C99A48);color:var(--night);box-shadow:0 10px 22px -12px rgba(201,154,72,.9)}
+[data-theme="velvet-stage-wedding-001"] .btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+[data-theme="velvet-stage-wedding-001"] .btn-burgundy{background:var(--velvet);color:var(--gold-pale)}
+[data-theme="velvet-stage-wedding-001"] .btn-text{color:inherit}
+[data-theme="velvet-stage-wedding-001"] .lightbox{background:transparent;color:var(--gold-pale);font-family:var(--ui-font)}
+[data-theme="velvet-stage-wedding-001"] .lb-nav,[data-theme="velvet-stage-wedding-001"] .lb-close{background:rgba(255,255,255,.12);color:#fff}
+
+/* v2 (20 Dec 2026, design studio): the gold arch line ran behind the curtains and read as a mistake, so it is gone; a
+   velvet pelmet with a gold fringe now hangs across the top of the stage, over the curtains, and the footlights glow a
+   little warmer. */
+[data-theme="velvet-stage-wedding-001"] .sec-cover .cover-arch{display:none}
+[data-theme="velvet-stage-wedding-001"] .sec-cover>.cover-inner{position:relative;z-index:1}
+[data-theme="velvet-stage-wedding-001"] .sec-cover>.cover-inner::after{content:"";position:absolute;top:0;left:50%;width:100vw;height:56px;transform:translateX(-50%);pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='56' viewBox='0 0 120 56'%3E%3Cdefs%3E%3ClinearGradient id='v' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='#3E0510'/%3E%3Cstop offset='.6' stop-color='#8E0F22'/%3E%3Cstop offset='1' stop-color='#5E0817'/%3E%3C/linearGradient%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='#9E7430'/%3E%3Cstop offset='.5' stop-color='#F6E3B8'/%3E%3Cstop offset='1' stop-color='#9E7430'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0H120V26C110 26 100 44 60 44C20 44 10 26 0 26Z' fill='url%28#v%29'/%3E%3Cpath d='M0 0H120V3H0Z' fill='#2A0308'/%3E%3Cpath d='M0 26C10 26 20 44 60 44C100 44 110 26 120 26' fill='none' stroke='url%28#f%29' stroke-width='3'/%3E%3Cpath d='M4 27.9 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M8 29.7 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M12 31.6 v9' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M16 33.3 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M20 35.0 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M24 36.6 v9' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M28 38.0 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M32 39.4 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M36 40.6 v9' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M40 41.6 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M44 42.4 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M48 43.1 v9' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M52 43.6 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M56 43.9 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M60 44.0 v9' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M64 43.9 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M68 43.6 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M72 43.1 v9' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M76 42.4 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M80 41.6 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M84 40.6 v9' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M88 39.4 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M92 38.0 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M96 36.6 v9' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M100 35.0 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M104 33.3 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M108 31.6 v9' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M112 29.7 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M116 27.9 v6' stroke='#E7C27A' stroke-width='1.2' opacity='.9'/%3E%3Cpath d='M10 12C30 18 90 18 110 12' stroke='#B3243A' stroke-width='1.2' fill='none' opacity='.6'/%3E%3Cpath d='M0 8H120' stroke='#E7C27A' stroke-width='1' opacity='.55'/%3E%3Ccircle cx='60' cy='50' r='3.4' fill='#E7C27A'/%3E%3Cpath d='M57 51 l3 6 l3 -6z' fill='#C99A48'/%3E%3C/svg%3E") 0 0/120px 56px repeat-x;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+[data-theme="velvet-stage-wedding-001"] .sec-cover{background:radial-gradient(46% 32% at 50% 46%,rgba(255,226,170,.22),transparent 70%),
+    radial-gradient(70% 22% at 50% 100%,rgba(255,206,130,.3),transparent 72%),
+    linear-gradient(180deg,#2A0710,var(--night) 75%)}
+/* 2026-12 upgrade */
+/* the stage is dressed: valance, footlights and roses */
+[data-theme="velvet-stage-wedding-001"] .sec-cover .cover-inner{position:relative;z-index:1}
+[data-theme="velvet-stage-wedding-001"] .sec-cover .sec-decor{position:absolute;inset:0;z-index:2;pointer-events:none}[data-theme="velvet-stage-wedding-001"] .vs-top,[data-theme="velvet-stage-wedding-001"] .vs-foot{position:absolute;left:0;width:100%;height:auto;max-width:none}[data-theme="velvet-stage-wedding-001"] .vs-top{top:0}[data-theme="velvet-stage-wedding-001"] .vs-foot{bottom:0}
+[data-theme="velvet-stage-wedding-001"] .sec-cover{padding-bottom:min(42vw,280px);min-height:max(100svh,740px)}[data-theme="velvet-stage-wedding-001"] .sec-cover .scroll-cue{display:none}
+[data-theme="velvet-stage-wedding-001"] .vn-label{color:#83591A}
+[data-theme="velvet-stage-wedding-001"] :is(.invite-blessing,.ev-date,.vn-label,.rsvp-deadline,.blessing,.fam-col h3,.invite-names .amp,.invite-names .and,.cp-amp){color:#85591A}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="velvet-stage-wedding-001"] .sec-cover{padding-top:215px;padding-bottom:170px}}
