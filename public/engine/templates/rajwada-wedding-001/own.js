@@ -266,7 +266,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     h('p', { class: 'rw-hero-k', text: cover.heading || 'Two souls. One beautiful journey.' }),
     h('h1', { class: `rw-hero-n${Math.max(A.length, B.length) > 14 ? ' is-long' : ''}` }, h('span', { class: 'rw-hn rw-hn-a', text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { class: 'rw-hn rw-hn-b', text: B }) : null),
     h('p', { class: 'rw-hero-d' }, d0 ? h('time', { datetime: cover.date, text: longDate(d0) }) : null, cover.city ? h('span', { text: cover.city }) : null),
-    h('div', { class: 'rw-hero-acts' }, rsvpSec ? h('a', { class: 'rw-btn rw-btn-g', href: '#rw-rsvp' }, 'RSVP') : null, h('a', { class: 'rw-btn rw-btn-o', href: '#rw-events' }, 'Celebrations')), demoBadge || null);
+    h('div', { class: 'rw-hero-acts' }, on('events') && (content.events.items || []).some(e => e.name && e.date) ? h('a', { class: 'rw-btn rw-btn-g', href: '#rw-events' }, 'Celebrations') : null), demoBadge || null);
   const hang = art.lantern ? h('div', { class: 'rw-hang', 'aria-hidden': 'true' }, h('img', { src: art.lantern, alt: '', decoding: 'async' }), h('img', { src: art.lantern, alt: '', decoding: 'async' })) : null;
   const toranEl = L('toran', art.toran ? h('img', { src: art.toran, alt: '', decoding: 'async' }) : toranSVG());
   const hero = h('div', { class: 'rw-hero' }, sky, sun, lamps, pal, hang, toranEl, inner, gateG, gate);
