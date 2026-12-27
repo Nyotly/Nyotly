@@ -194,7 +194,7 @@ export const opening = args => ownOpening(args, 'rw', s => {
 /* ═════════════════════ the website ═════════════════════ */
 const PAGES = [['home', 'Home', 'home'], ['events', 'Events', 'wheel'], ['families', 'Families', 'family'], ['gallery', 'Gallery', 'frame'], ['venue', 'Venue', 'pin'], ['more', 'More', 'more']];
 // the chapters in reading order, with their name in the menu
-const CHAPTERS = ['home', 'story', 'events', 'families', 'gallery', 'guide', 'venue', 'rsvp', 'live', 'wishes', 'extra', 'faq', 'contact'];
+const CHAPTERS = ['home', 'story', 'events', 'families', 'gallery', 'guide', 'venue', 'rsvp', 'live', 'wishes', 'details', 'extra', 'faq', 'contact'];
 
 export function page(root, { config, content, image, cleanups, still }) {
   const doc = root.ownerDocument, win = doc.defaultView || window, art = config.rajwada?.art || {};
@@ -217,7 +217,9 @@ export function page(root, { config, content, image, cleanups, still }) {
     const to = k => { const u = new URL(win.location.href); u.hash = ''; u.searchParams.delete('from'); if (k !== 'both') u.searchParams.set('from', k); u.searchParams.set('open', ''); return u.pathname + u.search; };
     demoBadge.replaceChildren(h('span', { text: 'Sample invitation. See the card made by:' }), h('span', { class: 'rw-ver' }, [['bride', 'Bride'], ['groom', 'Groom'], ['both', 'Both']].map(([k, t]) => h('a', { href: to(k), 'aria-current': k === host ? 'true' : null, text: t }))));
   }
-  const keep = new Set([rsvpSec, closingSec, customSec, root.querySelector(':scope > .sec-memories')].filter(Boolean))   /* guest extras wait here until their pages exist */;
+  // the parts a family may add in the editor (muhurat, menu, dress code, gifts …): the engine draws them, this design gives them a chapter
+  const added = [...root.querySelectorAll(':scope > .sec')].filter(s => ['star', 'journey', 'muhurat', 'people', 'dress', 'menu', 'activities', 'gifts', 'live', 'tickets', 'social'].includes(s.dataset.section || [...s.classList].find(c => c.startsWith('sec-'))?.slice(4)));
+  const keep = new Set([...added, rsvpSec, closingSec, customSec, root.querySelector(':scope > .sec-memories')].filter(Boolean))   /* guest extras wait here until their pages exist */;
   root.querySelectorAll(':scope > .sec').forEach(s => { if (!keep.has(s)) s.remove(); });
   keep.forEach(s => s.classList.add('in'));
   root.classList.add('rw-on');
@@ -476,6 +478,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     const list = h('div', { class: 'rw-faq' }, fq.map((x, i) => { const [, id, to] = TOPIC.find(([re]) => re.test(x.q)) || [0, 'rmg-x22-diya-lotus-v1'], a = getWeddingAsset(id), can = to && pages[to] && !(to === 'gallery' && !hasGallery && !isLive);
       const d = h('details', { class: 'rw-faq-i', name: 'rw-faq', style: `--i:${i % 6}`, ...(i ? {} : { open: true }) }, h('summary', {}, h('span', { class: `rw-faq-p${id === 'card-rsvp' || id === 'outfit-kids-group' || id === 'hourglass-a' ? ' is-tall' : ''}`, 'aria-hidden': 'true' }, a ? h('img', { src: a.src, alt: '', loading: 'lazy', decoding: 'async' }) : icon('question')), h('span', { class: 'rw-faq-q', text: x.q }), h('i', { 'aria-hidden': 'true' })),
         h('div', { class: 'rw-faq-a' }, x.a ? h('p', { text: x.a }) : null, can ? h('a', { href: `#rw-${to}` }, GO[to], icon('right')) : null)); reveal(d); return d; })); p.append(list); door('faq', 'FAQs', 'Answers to common questions', 'question'); }
+  if (added.length) { const nameOf = s => clean(s.querySelector('.sec-title')?.textContent), one = added.length === 1 && nameOf(added[0]) || 'Good to know', p = mk('details', one); added.forEach(s => { p.append(h('div', { class: 'rw-add' }, s)); }); door('details', one, added.map(nameOf).filter(Boolean).slice(0, 3).join(' · '), 'star'); }
   // the couple's own sections
   if (customSec) { const p = mk('extra', clean(content.custom?.title) || 'From us'); pageHead(p, 'हमारी ओर से', clean(content.custom?.title) || 'From us'); p.append(customSec);
     customSec.querySelectorAll('.sec-custom').forEach(x => { if (!x.querySelector('.custom-photo') && /live.?stream|watch.{0,24}\blive|\blive (video|telecast|webcast)/i.test(x.textContent)) x.prepend(libArt('live-stream-player-f')); });   // the family's own live-stream section gets the player picture
@@ -564,7 +567,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     const col = (t, ks) => { const l = ks.filter(k => pages[k] && !pages[k].hidden); return l.length ? h('nav', { 'aria-label': t }, h('b', { text: t }), l.map(k => h('a', { href: `#rw-${k}`, text: titles[k] }))) : null; };
     const place = [content.venue?.name, content.venue?.address].map(clean).filter(Boolean);
     // every page behind a small golden palace door
-    const SHORT = { guide: 'Guest info', faq: 'Questions', wishes: 'Wishes', live: 'Live', extra: titles.extra }, DOOR = { story: 'heart', events: 'wheel', families: 'family', gallery: 'frame', guide: 'book', venue: 'pin', wishes: 'quill', faq: 'question', contact: 'phone', live: 'live', extra: 'star', rsvp: 'letter' };
+    const SHORT = { guide: 'Guest info', faq: 'Questions', wishes: 'Wishes', live: 'Live', extra: titles.extra, details: titles.details }, DOOR = { story: 'heart', events: 'wheel', families: 'family', gallery: 'frame', guide: 'book', venue: 'pin', wishes: 'quill', faq: 'question', contact: 'phone', live: 'live', details: 'star', extra: 'star', rsvp: 'letter' };
     cols.replaceChildren(...[h('nav', { class: 'rw-ft-doors', 'aria-label': 'All pages' }, Object.keys(DOOR).filter(k => pages[k] && !pages[k].hidden).map(k => h('a', { href: `#rw-${k}`, class: k === 'rsvp' ? 'is-r' : '' }, h('span', { 'aria-hidden': 'true' }, icon(DOOR[k])), h('b', { text: SHORT[k] || titles[k] })))),
       on('venue') && place.length ? h('a', { class: 'rw-ft-place', href: `https://www.google.com/maps/dir/?api=1&destination=${mapsQ(...place)}`, ...ext }, icon('pin'), h('span', {}, h('b', { text: place[0] }), place[1] ? h('small', { text: place[1] }) : null), h('em', { text: 'Directions' })) : null].filter(Boolean)); }
   drawMenu();
@@ -660,18 +663,18 @@ function revolve(list, { realPhoto, sheet, still, side, faces }) {
 
 /* Our story: the bride and the groom come in from either side; each opens four notes */
 function storyPage(p, c, { A, B, art, realPhoto, still, reveal }) {
-  const NOTES = [['roots', 'Roots', 'roots'], ['journey', 'Journey', 'path'], ['world', 'World', 'globe'], ['secrets', 'Little Secrets', 'key']];
+  const NOTES = [['roots', 'Roots', 'roots', 'lotus-pink-bud'], ['journey', 'Journey', 'path', 'info-map'], ['world', 'World', 'globe', 'rmg-x28-birdcage-v1'], ['secrets', 'Little Secrets', 'key', 'palace-jharokha']], artOf = id => { const a = getWeddingAsset(id); return a && h('img', { src: a.src, width: a.width, height: a.height, alt: '', loading: 'lazy', decoding: 'async' }); };
   const person = (k, first, who, artSrc) => {
     const name = clean(c['name' + k]) || first, ph = realPhoto(c['photo' + k]), pos = k === 'A' ? 'Her' : 'His';
-    const notes = NOTES.map(([f, label, ic]) => [f, `${who === 'bride' ? 'Her' : who === 'groom' ? 'His' : pos} ${label}`, ic, clean(c[f + k]) || (f === 'journey' ? [c['edu' + k], c['work' + k]].filter(Boolean).join(' · ') : f === 'world' ? clean(c['hobbies' + k]) : '')]).filter(n => n[3]);
+    const notes = NOTES.map(([f, label, ic, pc]) => [f, `${who === 'bride' ? 'Her' : who === 'groom' ? 'His' : pos} ${label}`, ic, clean(c[f + k]) || (f === 'journey' ? [c['edu' + k], c['work' + k]].filter(Boolean).join(' · ') : f === 'world' ? clean(c['hobbies' + k]) : ''), pc]).filter(n => n[3]);
     const text = h('div', { class: 'rw-note-open', 'aria-live': 'polite' });
-    const btns = notes.map(([f, label, ic, t], i) => { const b = h('button', { type: 'button', class: 'rw-pn', 'aria-expanded': 'false', style: `--i:${i}` }, icon(ic), h('span', { text: label }));
+    const btns = notes.map(([f, label, ic, t, pc], i) => { const b = h('button', { type: 'button', class: 'rw-pn', 'aria-expanded': 'false', style: `--i:${i}` }, h('i', { 'aria-hidden': 'true' }, artOf(pc) || icon(ic)), h('span', { text: label }));
       b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') !== 'true'; btns.forEach(x => x.setAttribute('aria-expanded', 'false')); b.setAttribute('aria-expanded', String(open));
-        text.replaceChildren(...(open ? [h('b', { text: label }), h('p', { text: t })] : [])); text.classList.toggle('is-open', open); if (open && !still) { text.classList.remove('is-swap'); void text.offsetWidth; text.classList.add('is-swap'); } }); return b; });
+        text.replaceChildren(...(open ? [h('div', { class: 'rw-letter-in' }, h('b', { text: label }), h('p', { text: t }))] : [])); text.classList.toggle('is-open', open); if (open && !still) { text.classList.remove('is-swap'); void text.offsetWidth; text.classList.add('is-swap'); } }); return b; });
     const card = h('article', { class: `rw-person rw-person-${who}` },
       h('p', { class: 'rw-person-k', text: who === 'bride' ? 'The bride' : who === 'groom' ? 'The groom' : '' }),
-      h('div', { class: 'rw-person-pic' }, ph ? img(ph, '(min-width: 800px) 300px, 70vw', 'rw-person-img', name) : artSrc ? h('img', { class: 'rw-person-art', src: artSrc, alt: `Sample portrait for ${name}`, loading: 'lazy', decoding: 'async' }) : h('span', { class: 'rw-person-ini', 'aria-hidden': 'true' }, mandala(14, 'rw-person-mandala'), h('b', { text: initials([name]).join('') })), archSVG('rw-person-arch')),
-      h('h2', { class: 'rw-person-n', text: name }), c['nickname' + k] ? h('p', { class: 'rw-person-nick', text: `Fondly called ${c['nickname' + k]}` }) : null,
+      h('div', { class: 'rw-person-pic' }, jharokha(ph ? { src: ph.src, photo: true, alt: name } : { src: artSrc, person: true, alt: artSrc ? `Sample portrait for ${name}` : '' }), ph || artSrc ? null : h('b', { class: 'rw-person-ini', 'aria-hidden': 'true', text: initials([name]).join('') }), h('div', { class: 'rw-petals', 'aria-hidden': 'true' }, Array.from({ length: 7 }, (_, i) => h('i', { style: `--x:${[8, 24, 41, 58, 73, 88, 50][i]}%;--d:${-i * 1.7}s;--t:${8 + (i * 3) % 5}s` })))),
+      h('h2', { class: 'rw-person-n', style: `--w:${Math.max(...name.split(/\s+/).map(x => x.length))}`, text: name }), c['nickname' + k] ? h('p', { class: 'rw-person-nick', text: `Fondly called ${c['nickname' + k]}` }) : null,
       c['bio' + k] ? h('p', { class: 'rw-person-bio', text: c['bio' + k] }) : null,
       notes.length ? h('div', { class: 'rw-pnotes' }, btns) : null, text,
       c['message' + k] ? h('blockquote', { class: 'rw-person-q', text: c['message' + k] }) : null);
@@ -753,10 +756,11 @@ function journal(pages, { still }) {
 const JHAROKHA = 'M8 398V176C8 150 22 134 40 126C44 98 64 80 88 76C98 48 126 34 146 30C152 20 156 12 160 4C164 12 168 20 174 30C194 34 222 48 232 76C256 80 276 98 280 126C298 134 312 150 312 176V398Z';
 let windowN = 0;
 function jharokha(pic) {   // a scalloped window; the picture inside is the family's own venue photo, or the painted courtyard at dusk
-  const id = `rwjh${++windowN}`, el = svg(`<svg class="rw-jh" viewBox="0 0 320 404" ${pic.alt ? `role="img"` : 'aria-hidden="true"'} focusable="false"><defs><clipPath id="${id}c"><path d="${JHAROKHA}"/></clipPath><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A1230"/><stop offset=".34" stop-color="#A23A47"/><stop offset=".58" stop-color="#EE9A62"/><stop offset=".78" stop-color="#FCDDA6"/><stop offset="1" stop-color="#F6E3BE"/></linearGradient><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E3A6"/><stop offset=".45" stop-color="#BE8C3C"/><stop offset=".7" stop-color="#F3D68E"/><stop offset="1" stop-color="#A8752B"/></linearGradient></defs>
-    <g clip-path="url(#${id}c)"><rect width="320" height="404" fill="url(#${id}s)"/><g class="rw-jh-stars" fill="#FFF1C9"><circle cx="96" cy="108" r="1.3"/><circle cx="128" cy="78" r="1"/><circle cx="206" cy="92" r="1.4"/><circle cx="240" cy="122" r="1"/><circle cx="70" cy="146" r="1"/><circle cx="182" cy="62" r="1"/><circle cx="262" cy="150" r="1.3"/></g>${pic.photo ? '' : '<circle class="rw-jh-sun" cx="160" cy="176" r="34" fill="#FFE9B0"/>'}<image class="rw-jh-pic" ${pic.photo ? 'x="0" y="0" width="320" height="404" preserveAspectRatio="xMidYMid slice"' : 'x="-94" y="96" width="438" height="310" preserveAspectRatio="xMidYMax slice"'}/></g>
-    <path d="${JHAROKHA}" fill="none" stroke="url(#${id}g)" stroke-width="7" stroke-linejoin="round"/></svg>`);
-  el.querySelector('image').setAttribute('href', pic.src); if (pic.alt) el.setAttribute('aria-label', pic.alt); return el;
+  const id = `rwjh${++windowN}`, image = `<image class="rw-jh-pic" ${pic.photo ? 'x="0" y="0" width="320" height="404" preserveAspectRatio="xMidYMid slice"' : pic.person ? 'x="12" y="-26" width="296" height="424" preserveAspectRatio="xMidYMax meet"' : 'x="-94" y="96" width="438" height="310" preserveAspectRatio="xMidYMax slice"'}/>`, el = svg(`<svg class="rw-jh" viewBox="0 0 320 404" ${pic.alt ? `role="img"` : 'aria-hidden="true"'} focusable="false"><defs><clipPath id="${id}c"><path d="${JHAROKHA}"/></clipPath><clipPath id="${id}p"><path d="M8 396V-40H312V396Z"/></clipPath><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A1230"/><stop offset=".34" stop-color="#A23A47"/><stop offset=".58" stop-color="#EE9A62"/><stop offset=".78" stop-color="#FCDDA6"/><stop offset="1" stop-color="#F6E3BE"/></linearGradient><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E3A6"/><stop offset=".45" stop-color="#BE8C3C"/><stop offset=".7" stop-color="#F3D68E"/><stop offset="1" stop-color="#A8752B"/></linearGradient></defs>
+    <g clip-path="url(#${id}c)"><rect width="320" height="404" fill="url(#${id}s)"/><g class="rw-jh-stars" fill="#FFF1C9"><circle cx="96" cy="108" r="1.3"/><circle cx="128" cy="78" r="1"/><circle cx="206" cy="92" r="1.4"/><circle cx="240" cy="122" r="1"/><circle cx="70" cy="146" r="1"/><circle cx="182" cy="62" r="1"/><circle cx="262" cy="150" r="1.3"/></g>${pic.person ? `<g class="rw-jh-halo" fill="none" stroke="#FFE2A0">${Array.from({ length: 24 }, (_, i) => `<path d="M160 ${i % 2 ? 74 : 60}V96" stroke-width="${i % 2 ? 1.2 : 2}" transform="rotate(${i * 15} 160 172)"/>`).join('')}<circle cx="160" cy="172" r="70" stroke-width="1.4"/><circle cx="160" cy="172" r="62" stroke-width="3" stroke-dasharray=".1 9.6" stroke-linecap="round"/></g><circle cx="160" cy="172" r="58" fill="#FFE9B0" opacity=".55"/>` : pic.photo ? '' : '<circle class="rw-jh-sun" cx="160" cy="176" r="34" fill="#FFE9B0"/>'}${pic.person ? '' : image}</g>
+    <path d="${JHAROKHA}" fill="none" stroke="url(#${id}g)" stroke-width="7" stroke-linejoin="round"/>${pic.person ? `<g clip-path="url(#${id}p)">${image}</g><path d="M8 398H312" stroke="url(#${id}g)" stroke-width="7"/>` : ''}</svg>`);
+  if (pic.src) el.querySelector('image').setAttribute('href', pic.src); else el.querySelector('image').remove();
+  if (pic.alt) el.setAttribute('aria-label', pic.alt); return el;
 }
 function venuePage(p, vn, content, { still, evs, art, realPhoto, reveal }) {
   const key = t => clean(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), named = (vn.locations || []).filter(l => l.name || l.address);
