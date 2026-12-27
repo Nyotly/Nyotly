@@ -1,8 +1,8 @@
 // Orchid Palace — the reception. A crystal chandelier with white orchids, modelled and lit in 3D (scripts/art/chandelier3d) one ring of lamps at a time;
 // the guest's finger is the dimmer, and the page adds the lights together. Then the evening: a revolving door the couple comes through, a piano whose
 // keys are the programme, a dinner of four courses for the story, a fountain that writes the days, a split-flap board, and a place at the table.
-import { h, svg, para, fmtDate, timeOf, scriptLang, safeLink, calendarLinks, namesText } from '../../render.js';
-import { ownOpening } from '../../openings/shell.js';
+import { h, para, fmtDate, timeOf, scriptLang, safeLink, calendarLinks, namesText } from '../../render.js';
+import { ownOpening, svg } from '../../openings/shell.js';
 import { kit, art } from '../../wedding-kit/kit.js';
 const G = '/engine/templates/reception-001/assets', clean = v => String(v || '').trim(), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t);
 
