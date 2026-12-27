@@ -17,7 +17,11 @@ export { PRICE_OVERRIDE } from './setup.js';
 
 const all = new Map([${ids.map((_, i) => `t${i}`).join(', ')}].map(t => [t.id, t])), ready = new Map();
 
+/** Designs whose id changed: old links, and anything saved under the old id, still open. */
+export const RENAMED = { 'rajwada-wedding-001': 'nyota-wedding-001' };
+
 export function getTemplate(id) {
+  if (Object.hasOwn(RENAMED, id)) id = RENAMED[id];
   if (!ready.has(id) && all.has(id)) ready.set(id, withEngineFeatures(all.get(id)));
   return ready.get(id) || null;
 }

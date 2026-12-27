@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-28T00:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { weddingSchema } from '../../../library/wedding.js';
 // Template: Royal Mirror Garden (royal-mirror-garden-wedding-001)
 // Arched peacock card — tap the lotus seal, the carved doors swing open → layered palace-garden hero (sky, drifting clouds,

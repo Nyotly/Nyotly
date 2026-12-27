@@ -7,7 +7,7 @@
 // Secrets: personal guest links, collaborator invites and mobile hashes are keyed with CUSTOMER_SECRET
 // (falls back to RATE_SALT). Changing that secret would invalidate every guest link and stored mobile hash.
 
-import { functionNames } from '../public/engine/library/host.js';
+import { coverNames, functionNames } from '../public/engine/library/host.js';
 type Json = Record<string, unknown>;
 export interface PEnv { MEDIA?: R2Bucket; SUPABASE_URL: string; SUPABASE_SECRET_KEY: string; RATE_SALT: string; CUSTOMER_SECRET?: string; RAZORPAY_KEY_ID?: string }
 export interface Inv { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string; payment_status: string }
@@ -176,6 +176,14 @@ export function studioSettings(settings: any, content: any) {
   return { ...(settings || {}), memories: { ...(settings?.memories || {}), photosOpen: doc.gp === true && settings?.memories?.photosOpen !== false } };
 }
 /** Validate host settings from the dashboard; anything unknown is dropped. */
+/** Personal invitation messages, one per guest, kept in settings.guestMsg { guestId: text }. Never part of publicSettings: a guest's own
+ *  link gets only that guest's message. The settings column holds under 20,000 bytes, so there is room for about 40 long ones. */
+export const guestMessage = (settings: any, guestId: string): string | null => { const v = settings?.guestMsg?.[guestId]; return typeof v === 'string' && v ? v : null; };
+export function withGuestMessage(settings: any, guestId: string, text: string): any | null {   // null: no room left
+  const all: Record<string, string> = { ...(settings?.guestMsg || {}) }; if (text) all[guestId] = text; else delete all[guestId];
+  const next = { ...(settings || {}), guestMsg: all }; if (!Object.keys(all).length) delete next.guestMsg;
+  return text && new TextEncoder().encode(JSON.stringify(next)).length > 17000 ? null : next;
+}
 export function cleanSettings(input: any, prev: any) {
   const t = (v: unknown, n: number) => typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000B-\u001F\u007F<>]/g, '').trim().slice(0, n) : '';
   const out: any = { ...(prev || {}) };
@@ -299,7 +307,7 @@ async function listInvitations(env: PEnv, h: H, s: Session, req: Request): Promi
     const cfg = h.getTemplate(inv.template_id);
     const g = guests.filter(x => x.invitation_id === inv.id), rs = rsvps.filter(x => x.invitation_id === inv.id);
     out.push({
-      slug: inv.slug, role, roleLabel: ROLE_LABEL[role], names: [content.cover?.partnerA, content.cover?.partnerB].filter(Boolean).join(' & ') || cfg?.name || 'Invitation',
+      slug: inv.slug, role, roleLabel: ROLE_LABEL[role], names: coverNames(content) || cfg?.name || 'Invitation',
       design: cfg?.name || inv.template_id, occasion: cfg?.occasion || '', thumb: `/img/designs/${inv.template_id}-phone-400.webp`, date: content.cover?.date || null,
       status: inv.status !== 'active' ? inv.status : inv.payment_status === 'unpaid' ? 'practice' : 'live', updated: inv.updated_at,
       orders: role === 'owner' ? orders.filter(o => o.invitation_id === inv.id).map(o => ({ ref: o.ref, mode: o.mode, paidAt: o.paid_at })) : [],

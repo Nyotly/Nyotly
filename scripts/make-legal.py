@@ -172,7 +172,7 @@ details = ''.join(x for x in [
     f'<div class="contact-card"><h2>Email</h2><p>{MAIL}</p><p class="muted">We reply within 1 working day.</p></div>',
     f'<div class="contact-card"><h2>Phone</h2><p><a href="tel:{E(B["phone"].replace(" ", ""))}">{E(B["phone"])}</a></p><p class="muted">{E(B["support_hours"])}</p></div>' if B['phone'] else '',
     f'<div class="contact-card"><h2>Address</h2><p>{E(B["address"])}</p></div>' if B['address'] else '',
-    '<div class="contact-card"><h2>Social</h2><p><a href="https://www.instagram.com/nyotly/" target="_blank" rel="noopener">Instagram @nyotly</a><br><a href="https://www.youtube.com/@nyotly" target="_blank" rel="noopener">YouTube @nyotly</a></p></div>',
+    '<div class="contact-card"><h2>Social</h2><p><a href="https://www.instagram.com/nyotly/" target="_blank" rel="noopener">Instagram @nyotly</a><br><a href="https://www.facebook.com/TheNyotly" target="_blank" rel="noopener">Facebook @TheNyotly</a><br><a href="https://www.youtube.com/@nyotly" target="_blank" rel="noopener">YouTube @nyotly</a></p></div>',
 ])
 page('contact.html', 'contact', 'Contact us · NYOTLY', 'Contact NYOTLY for help with your invitation, orders, refunds or anything else.', f'''
 <section class="page-hero"><div class="wrap"><h1>Contact us</h1><p>Questions about a design, your order, a refund or your invitation? We’re happy to help.</p></div></section>

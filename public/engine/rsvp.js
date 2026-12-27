@@ -3,6 +3,7 @@ import { Motion } from '/motion/motion.js';
 import { h, longDate } from './render.js';
 import { eventInstant } from './schema.js';
 import { functionNames, guestLabel } from './library/host.js';
+import { inviteLetter } from './library/letter.js';
 
 const keyFor = slug => `nyotly-rsvp-${slug}`;
 const store = {
@@ -180,10 +181,13 @@ export function rsvpSection({ slug, mode, guest = null, settings = null }) {
         h('button', { type: 'button', class: 'btn-text', onclick: () => { store.del(keyFor(slug)); thanks.replaceChildren(); thanks.hidden = true; form.hidden = false; } }, 'Respond for another guest'));
     }
 
-    return h('section', { class: 'sec sec-rsvp' },
+    const sec = h('section', { class: 'sec sec-rsvp' },
       h('h2', { class: 'sec-title', text: c.title }),
+      inviteLetter({ content: ctx?.content, guest }),
       c.note ? h('p', { class: 'rsvp-note', text: c.note }) : null,
       deadline ? h('p', { class: 'rsvp-deadline', text: closed ? 'Responses are now closed.' : `Kindly respond by ${longDate(deadline)}` }) : null,
       closed ? (reply ? passView(guest.pass) : null) : [seal, h('p', { class: 'rsvp-hint', text: reply ? 'Tap the seal to see or change your response' : 'Tap the seal to respond' }), panel]);
+    sec._guest = guest;   // for a design that writes the invitation message in its own style
+    return sec;
   };
 }

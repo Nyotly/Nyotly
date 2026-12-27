@@ -36,6 +36,7 @@ export function defaultImageResolver(config) {
     if (ref.startsWith('asset:')) {
       const name = ref.slice(6), a = config.assets[name];
       if (!a) return null;
+      if (a.src) return { src: a.src, alt: a.alt, w: a.w, h: a.h };   // a picture kept once, in the shared library
       return { src: `${base}${name}.webp`, srcset: `${base}${name}-800.webp 800w, ${base}${name}.webp 1600w`, alt: a.alt, w: a.w, h: a.h };
     }
     if (ref.startsWith('media:')) {

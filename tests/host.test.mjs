@@ -1,7 +1,7 @@
 // One family's card: its own functions, its own order of names; everything saved earlier stays as it was.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { forHost, functionNames, mixedSides, fieldSide, sideLinks, guestLabel } from '../public/engine/library/host.js'; import { validateContent } from '../public/engine/schema.js';
-import { config } from '../public/engine/templates/rajwada-wedding-001/config.js';
+import { coverNames, forHost, functionNames, mixedSides, fieldSide, sideLinks, guestLabel } from '../public/engine/library/host.js'; import { validateContent } from '../public/engine/schema.js';
+import { config } from '../public/engine/templates/nyota-wedding-001/config.js';
 const C = { cover: { partnerA: 'Janaki', partnerB: 'Amit' }, couple: { show: true, nameA: 'Janaki', nameB: 'Amit', bioA: 'a', bioB: 'b', littleThings: [{ label: 'x', a: '1', b: '2' }] },
   events: { show: true, items: [{ name: 'Haldi', side: 'bride' }, { name: 'Haldi', side: 'groom' }, { name: 'Wedding' }] } };
 const from = hostSide => ({ ...C, cover: { ...C.cover, hostSide } });
@@ -22,3 +22,11 @@ test('one combined card, a link for each side: right functions, and RSVP names t
 test('the closing line follows the names only when it is the names', () => { const c = { ...from('groom'), closing: { signature: 'Janaki & Amit', monogram: 'Our own' } }; assert.equal(forHost(c).closing.signature, 'Amit & Janaki'); assert.equal(forHost(c).closing.monogram, 'Our own'); });
 test('one family’s card never says whose side it is', () => { const g = forHost(C, 'groom'); assert.equal(guestLabel(g, functionNames(g)[0]), 'Haldi'); assert.equal(guestLabel(C, functionNames(C)[0]), 'Haldi (Bride’s side)');
   const c = { ...from('groom'), family: { groomTitle: 'Groom’s family', groomFamily: 'Saxena', brideTitle: 'Bride’s family', brideFamily: '' } }; assert.equal(forHost(c).family.groomTitle, 'Our family'); assert.equal(forHost({ ...c, family: { ...c.family, brideFamily: 'Tiwari' } }).family.groomTitle, 'Groom’s family'); assert.equal(forHost({ ...c, family: { ...c.family, groomTitle: 'The Saxenas' } }).family.groomTitle, 'The Saxenas'); });
+
+test('the couple is named groom first only on the groom’s own card', () => {
+  const c = hostSide => ({ cover: { partnerA: 'Janaki', partnerB: 'Amit', hostSide }, couple: { show: true } });
+  assert.equal(coverNames(c('groom')), 'Amit & Janaki');
+  for (const k of ['bride', 'both', undefined]) assert.equal(coverNames(c(k)), 'Janaki & Amit');
+  assert.equal(coverNames(forHost(c('groom'))), 'Amit & Janaki');   // not swapped twice
+  assert.equal(coverNames({}), '');
+});

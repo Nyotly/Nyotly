@@ -62,7 +62,7 @@ export function coverage(c: Catalogue, ds: Design[]) {
 }
 export function coverageHTML(c: Catalogue, ds: Design[]): string {
   const v = coverage(c, ds);
-  return `<section class="wrap oz-cover" aria-labelledby="oz-cover-h"><h2 class="occ-h2" id="oz-cover-h">Every occasion NYOTLY covers</h2><p>${v.designs} invitation designs in ${v.rows.length} categories, for ${v.occasions} occasions. Prices, once per event: ₹1999 for corporate events and big school functions, concerts and launches; ₹999 for a wedding; ₹499 for most other occasions; ₹299 for small events and regional festivals. Open a category to see its occasions.</p>
+  return `<section class="wrap oz-cover" aria-labelledby="oz-cover-h"><h2 class="occ-h2" id="oz-cover-h">Every occasion NYOTLY covers</h2><p>${v.designs} invitation designs in ${v.rows.length} categories, for ${v.occasions} occasions. Prices, once per event: ₹1999 for corporate events and big school functions, concerts and launches; ₹999 for a wedding (₹2100 for the complete Nyota Wedding website); ₹499 for most other occasions; ₹299 for small events and regional festivals. Open a category to see its occasions.</p>
 ${v.rows.map(r => `<details><summary><b>${esc(r.cat.name)}</b><span>${r.designs} design${r.designs > 1 ? 's' : ''}</span></summary><p><a href="${esc(catUrl(r.cat.slug))}">All ${esc(r.cat.name)}</a>${r.occs.map(o => ` · <a href="${esc(occUrl(o))}">${esc(o.name)}</a>`).join('')}</p></details>`).join('')}
 <p>Something else to celebrate? <a href="/create-your-own-invitation">Design your own invitation</a>.</p></section>`;
 }

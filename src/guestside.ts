@@ -3,7 +3,7 @@
 // invitation analytics beacons, wishes, guest photos and the memories feed.
 // Guests never need an account. A personal link only reveals that guest's own name, greeting and reply.
 import { putFile, getFile, roomForPhotos, FULL } from './store';
-import { type H, type PEnv, type Inv, openKey, publicSettings, MEALS, fnNamesOf, respOf } from './platform';
+import { type H, type PEnv, type Inv, openKey, publicSettings, guestMessage, MEALS, fnNamesOf, respOf } from './platform';
 
 type Json = Record<string, unknown>;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -27,7 +27,7 @@ export async function guestPayload(env: PEnv, h: H, g: GuestRow, settings: any, 
   const ps = publicSettings(settings);
   const fns = fnNamesOf(content);
   const response = r ? respOf(r) : null;
-  return { name: g.name, greeting: g.greeting, family: g.family, allowed: g.allowed, functions: g.functions ? g.functions.filter(f => fns.includes(f)) : fns,
+  return { name: g.name, greeting: g.greeting, message: guestMessage(settings, g.id), family: g.family, allowed: g.allowed, functions: g.functions ? g.functions.filter(f => fns.includes(f)) : fns,
     reply: r ? { response, count: r.guest_count, meals: r.meals, functions: r.function_responses, answers: r.answers, details: r.details, message: r.message, at: r.updated_at } : null,
     pass: response === 'yes' && ps.rsvp.showPass ? g.checkin_code : null };
 }

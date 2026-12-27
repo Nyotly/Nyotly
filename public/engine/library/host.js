@@ -34,6 +34,9 @@ export function forHost(content, as) {
   return out;
 }
 
+/** The couple as this card names them: the groom's family puts his name first; the bride's card and a combined card put hers first. */
+export const coverNames = content => { const c = content?.cover || {}, l = [c.partnerA, c.partnerB].filter(Boolean); return (sideOf({ side: c.hostSide }) === 'groom' && content?.couple?.sideA !== 'groom' ? l.reverse() : l).join(' & '); };
+
 /** Names of the functions for RSVPs. Two functions with the same name (a Haldi at each home) are told apart by family. */
 export function functionNames(content) {
   const list = (forHost(content || {})?.events?.items || []).filter(e => typeof e?.name === 'string' && e.name), seen = new Set();
