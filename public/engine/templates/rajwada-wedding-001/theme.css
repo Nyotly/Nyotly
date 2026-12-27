@@ -1,7 +1,7 @@
 @import url('/engine/wedding-assets/components.css');
 /* Rajwada · राजवाड़ा — ivory, royal maroon and champagne gold. Bodoni Moda for titles, Parisienne for a few words, Mulish to read. */
 body[data-theme="rajwada-wedding-001"]{--iv:#F8F3E8;--iv2:#F1E8D6;--mr:#74182B;--mr2:#5A1121;--gd:#C5A15B;--ag:#A88745;--bl:#E8C8C5;--sg:#A7AD91;--ink:#33231F;--mut:#6E5A50;
-  --serif:'Bodoni Moda','Cormorant Garamond',Georgia,serif;--script:'Pinyon Script','Parisienne',cursive;--foil:linear-gradient(100deg,#B98232 0%,#F6DC97 22%,#FFF6D8 38%,#DDAE58 56%,#FBE6AC 74%,#B98232 100%);--night:#2A0810;--wine:#4B0F1F;--hh:60px;--hf:132px;--sans:'Mulish',system-ui,sans-serif;--deva:'Tiro Devanagari Hindi',serif;
+  --serif:'Bodoni Moda','Cormorant Garamond',Georgia,serif;--foil:linear-gradient(100deg,#B98232 0%,#F6DC97 22%,#FFF6D8 38%,#DDAE58 56%,#FBE6AC 74%,#B98232 100%);--night:#2A0810;--wine:#4B0F1F;--hh:60px;--hf:132px;--sans:'Mulish',system-ui,sans-serif;--deva:'Tiro Devanagari Hindi',serif;
   --page-bg:var(--iv);--ink-c:var(--ink);background:var(--iv);color:var(--ink);font-family:var(--sans);--ease:cubic-bezier(.2,.7,.2,1)}
 body[data-theme="rajwada-wedding-001"] ::selection{background:var(--bl)}
 .rw-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -52,7 +52,7 @@ svg.rw-gn,.rw-gn>svg,.rw-gn{inset:0;width:100%;height:100%;overflow:visible}
 .rw.is-mala .rw-knot{animation:rwPop .8s cubic-bezier(.3,1.6,.5,1) 1.05s both}
 @keyframes rwPop{from{scale:0}to{scale:1}}
 .rw .rw-words{left:0;right:0;bottom:max(6vh,34px);z-index:5;text-align:center;padding:0 16px}
-.rw-w-n{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .25em;font:400 clamp(2.9rem,14.5vw,5rem)/1.05 var(--script)}
+.rw-w-n{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .25em;font:500 clamp(2.3rem,11.4vw,4.2rem)/1.1 var(--serif)}
 .rw-w-n i{font:italic 400 .42em/1 var(--serif);color:#E9BF68}
 .rw-w-d{margin:8px 0 0;font:600 .86rem/1.4 var(--sans);letter-spacing:.04em;color:#F0D9BE}
 :is(.rw-w-n,.rw-hero-n,.rw-ft-n) span{padding:.14em .22em .12em;margin:0 -.1em;background:var(--foil) 0 0/240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -137,7 +137,7 @@ body[data-theme="rajwada-wedding-001"] .inv.rw-on:not(.inv-story){--inv-max:100%
 .rw-bar-eb{position:absolute;left:0;right:0;top:var(--by);margin:0;transform:translateY(-50%);display:grid;justify-items:center;text-align:center;color:#80612A;font:600 .7rem/1.45 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:calc(1 - var(--c)*1.9);pointer-events:none}
 .rw-bar-eb span{margin-right:-.2em}
 .rw-bar-n{position:absolute;left:50%;top:var(--ny);color:var(--mr);text-decoration:none;transform:translate(calc(-50% + var(--c)*var(--nx,0px)),calc(-50% + var(--c)*(var(--hf) - var(--hh)/2 - var(--ny)))) scale(calc(1 - var(--c)*(1 - var(--ns))));will-change:transform;border-radius:10px}
-.rw-bar-nn{display:flex;align-items:baseline;gap:.2em;padding:0 .12em;font:400 calc(clamp(2.75rem,12.6vw,3.7rem)*var(--nk))/1.12 var(--script);white-space:nowrap}
+.rw-bar-nn{display:flex;align-items:baseline;gap:.2em;padding:0 .12em;font:500 calc(clamp(2.1rem,10vw,2.9rem)*var(--nk))/1.12 var(--serif);white-space:nowrap}
 .rw-bar-n i{font:italic 400 .56em/1 var(--serif);color:var(--ag);background:linear-gradient(100deg,#9A7328,#CDA24E 45%,#9A7328);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.1em .06em}
 .rw-bar-d{position:absolute;left:14px;right:14px;bottom:10px;margin:0;display:flex;justify-content:center;align-items:center;gap:10px;color:var(--mr2);font:500 .92rem/1.2 var(--serif);letter-spacing:.03em;white-space:nowrap;opacity:calc(1 - var(--c)*2.4);pointer-events:none}
 .rw-bar-d i{position:relative;flex:0 1 74px;height:1px;background:linear-gradient(90deg,transparent,#C5A15B)}.rw-bar-d i:last-child{background:linear-gradient(90deg,#C5A15B,transparent)}
@@ -216,7 +216,7 @@ body[data-theme="rajwada-wedding-001"] .music-ctl{right:12px;bottom:calc(74px + 
 .rw-entered .rw-hero-in>:nth-child(2){animation-delay:.12s}.rw-entered .rw-hero-in>:nth-child(3){animation-delay:.24s}.rw-entered .rw-hero-in>:nth-child(4){animation-delay:.36s}.rw-entered .rw-hero-in>:nth-child(5){animation-delay:.6s}.rw-entered .rw-hero-in>:nth-child(n+6){animation-delay:.9s}
 @keyframes rwRise{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
 .rw-on .guest-greet{margin:0 0 8px;display:grid;gap:2px;font:600 .92rem/1.3 var(--sans);color:#F0D9BE}
-.rw-on .guest-greet b{font:400 1.9rem/1.1 var(--script);color:#FFE6AE}
+.rw-on .guest-greet b{font:500 1.55rem/1.15 var(--serif);color:#FFE6AE}
 .rw-on .demo-badge{position:static;transform:none;margin:0 0 10px;padding:5px 12px;border-radius:99px;background:rgba(28,5,11,.5);color:#F0D9BE;font:600 .74rem/1.2 var(--sans);letter-spacing:0}
 .rw-hero-gn{display:grid;justify-items:center;gap:4px}
 .rw-hero-gn>svg{display:block;width:clamp(62px,10.5svh,104px);height:auto}
@@ -228,14 +228,14 @@ body[data-theme="rajwada-wedding-001"] .music-ctl{right:12px;bottom:calc(74px + 
 .rw-hero-photo-img{position:absolute;inset:4% 4% 0;width:92%;height:96%;object-fit:cover;border-radius:46% 46% 4px 4px/34% 34% 4px 4px}
 .rw-hero-photo-arch{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .rw-hero-k{margin:clamp(12px,2.6svh,26px) 0 0;font:italic 400 clamp(1.08rem,4.6vw,1.45rem)/1.4 var(--serif);color:#FFE9C6}
-.rw-hero-n{margin:.02em 0 0;display:grid;justify-items:center;font:400 clamp(4.4rem,min(23vw,14svh),9.5rem)/.86 var(--script);filter:drop-shadow(0 3px 10px rgba(28,5,11,.55))}
+.rw-hero-n{margin:.02em 0 0;display:grid;justify-items:center;font:500 clamp(3.4rem,min(17vw,11svh),7.4rem)/1 var(--serif);filter:drop-shadow(0 3px 10px rgba(28,5,11,.55))}
 .rw-hero-n i{font:italic 400 .3em/1 var(--serif);color:#FFDF9A;margin:.12em 0 .02em}
 .rw-hero-n .rw-hn{animation:rwFoil 9s ease-in-out infinite alternate}
 @keyframes rwFoil{to{background-position:100% 0}}
 .rw-hero-d{margin:clamp(12px,2.2svh,22px) 0 0;display:grid;gap:3px;font:500 clamp(1.2rem,5.2vw,1.55rem)/1.3 var(--serif);color:#FFF3DC;text-shadow:0 1px 10px rgba(28,5,11,.6)}
 .rw-hero-d span{font:600 1rem/1.3 var(--sans);color:#FBE3C6}
 .rw-hero-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(14px,2.6svh,26px)}
-.has-couple .rw-hero-n{font-size:clamp(3.2rem,min(16vw,9svh),6rem)}
+.has-couple .rw-hero-n{font-size:clamp(2.5rem,min(12vw,7svh),4.6rem)}
 
 /* bands on Home */
 .rw-band{display:block;max-width:760px;margin:34px auto 0;padding:0 18px}
@@ -254,7 +254,7 @@ body[data-theme="rajwada-wedding-001"] .music-ctl{right:12px;bottom:calc(74px + 
 .rw-sc-g{margin:0;font:italic 400 1.05rem/1.4 var(--serif)}
 .rw-sc-h{margin:0;font:600 .95rem/1.5 var(--sans);color:var(--ink)}
 .rw-sc-r{margin:0;font:italic 400 .98rem/1.5 var(--serif);color:var(--mut)}
-.rw-sc-n{margin:4px 0;display:grid;font:400 2.5rem/1.05 var(--script);color:var(--mr)}
+.rw-sc-n{margin:4px 0;display:grid;font:500 2rem/1.15 var(--serif);color:var(--mr)}
 .rw-sc-n i{font:italic .5em/1.4 var(--serif);color:var(--ag)}
 .rw-sc-m{margin:0;font:400 .95rem/1.6 var(--sans);color:var(--ink)}
 
@@ -389,7 +389,7 @@ body[data-theme="rajwada-wedding-001"] .music-ctl{right:12px;bottom:calc(74px + 
 .rw-person-groom .rw-person-ini{background:radial-gradient(circle at 50% 38%,#FAF8EF,#DEE0CC)}
 .rw-person-mandala{position:absolute;width:82%;height:auto}
 .rw-person-ini b{position:relative;font:italic 500 2.6rem/1 var(--serif);color:var(--mr)}
-.rw-person-n{margin:16px 0 0;font:400 2.6rem/1 var(--script);color:var(--mr)}
+.rw-person-n{margin:16px 0 0;font:500 2.05rem/1.1 var(--serif);color:var(--mr)}
 .rw-person-nick{margin:6px 0 0;font:italic 400 .95rem/1.3 var(--serif);color:var(--ag)}
 .rw-person-bio{margin:8px auto 0;max-width:36ch;color:var(--ink);line-height:1.55}
 .rw-pnotes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0 0}
@@ -407,7 +407,7 @@ body[data-theme="rajwada-wedding-001"] .music-ctl{right:12px;bottom:calc(74px + 
 .rw-person-q::before{content:"“"}.rw-person-q::after{content:"”"}
 .rw-little{max-width:720px;margin:40px auto 0;text-align:center}
 .rw-lt-head{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;margin:16px 0 6px}
-.rw-lt-head b{font:400 1.7rem/1 var(--script);color:var(--mr)}
+.rw-lt-head b{font:500 1.35rem/1.1 var(--serif);color:var(--mr)}
 .rw-lt-head i{width:9px;height:9px;margin:auto;rotate:45deg;background:var(--gd)}
 .rw-lt{margin:0;display:grid;gap:8px}
 .rw-lt-row{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;padding:12px 14px;border-radius:16px;background:#FFFCF5;box-shadow:0 0 0 1px rgba(197,161,91,.4);position:relative;opacity:0;transform:translateY(12px)}
@@ -509,7 +509,7 @@ body[data-theme="rajwada-wedding-001"] .music-ctl{right:12px;bottom:calc(74px + 
 .rw-note{position:relative;padding:22px 18px 16px;background:#FFF8E6;box-shadow:0 14px 22px -16px rgba(70,30,20,.6);rotate:var(--r);border-radius:2px}
 .rw-note:nth-child(3n+2){background:#F7E3E1}.rw-note:nth-child(3n){background:#EEF0E2}
 .rw-note::before{content:"";position:absolute;top:-8px;left:50%;width:60px;height:18px;translate:-50% 0;background:rgba(197,161,91,.45)}
-.rw-note p{margin:0;font:400 1.35rem/1.35 var(--script);color:var(--ink)}
+.rw-note p{margin:0;font:italic 500 1.12rem/1.45 var(--serif);color:var(--ink)}
 .rw-note b{display:block;margin-top:10px;font:600 .8rem/1 var(--sans);color:var(--mr)}
 
 /* ── Live updates ── */
@@ -573,7 +573,7 @@ html:has(.rw-menu[open]){overflow:hidden}
 .is-out .rw-mn-in{opacity:0;transition:opacity .2s}
 .rw-mn-in{position:relative;height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:70px 20px 34px;text-align:center}
 .rw-mn-x{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;background:rgba(28,5,11,.5);color:#FFE6AE}
-.rw-mn-n{margin:0 0 16px;font:400 2.5rem/1.1 var(--script);color:#FBE0A0}
+.rw-mn-n{margin:0 0 16px;font:500 2rem/1.15 var(--serif);color:#FBE0A0}
 .rw-mn-l{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .rw-mn-l li{animation:rwRise .7s var(--ease) calc(.3s + var(--i) * .045s) both}
 .rw-mn-l a{display:block;padding:7px 18px;color:#FFEFD6;text-decoration:none;font:500 clamp(1.35rem,min(6.2vw,4svh),2.1rem)/1.25 var(--serif);transition:color .25s,letter-spacing .35s}
@@ -585,7 +585,7 @@ html:has(.rw-menu[open]){overflow:hidden}
 .rw-foot::before{--bg:#5E1627}
 .rw-ft-sky{overflow:hidden;padding-top:34px}
 .rw-ft-sky svg{display:block;width:max(100%,560px);margin-left:50%;translate:-50% 0;height:auto;opacity:.8}
-.rw-ft-n{margin:22px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .2em;font:400 clamp(3.5rem,17vw,8rem)/1 var(--script)}
+.rw-ft-n{margin:22px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .2em;font:500 clamp(2.6rem,11vw,6rem)/1.1 var(--serif)}
 .rw-ft-n i{font:italic 400 .36em/1 var(--serif);color:#E9BF68}
 .rw-ft-n span{background-position:100% 0;transition:background-position 2.6s ease}.rw-foot.is-in .rw-ft-n span{background-position:0 0}
 .rw-ft-d{margin:10px 0 0;font:500 1.1rem/1.4 var(--serif);color:#FBE6C6}
@@ -644,13 +644,13 @@ html:has(.rw-menu[open]){overflow:hidden}
   .rw-pair{grid-template-columns:1fr 1fr;align-items:start}
   .rw-tiles{grid-template-columns:repeat(3,1fr)}
   .rw-ft-cols{grid-template-columns:repeat(4,1fr)}
-  .rw-hero-n{display:flex;align-items:baseline;gap:.06em;font-size:clamp(6rem,min(13vw,23svh),12.5rem);line-height:1}
+  .rw-hero-n{display:flex;align-items:baseline;gap:.06em;font-size:clamp(4.6rem,min(9.6vw,17svh),9rem);line-height:1.05}
   .rw-hero-n i{margin:0 .1em}
 }
 @media (min-width:1080px){
   body[data-theme="rajwada-wedding-001"]{--hh:72px;--hf:164px}.rw-bar.no-date{--hf:140px}
   .rw-bar{--by:calc(var(--hf)/2);--ny:calc(var(--hf)/2)}.rw-bar.no-date{--ny:calc(var(--hf)/2 + 8px)}
-  .rw-bar-eb{top:28px;display:block;font-size:.76rem;letter-spacing:.3em}.rw-bar-d{bottom:16px;font-size:1.08rem}.rw-bar-d i{flex-basis:120px}.rw-bar-nn{font-size:calc(4.2rem*var(--nk))}
+  .rw-bar-eb{top:28px;display:block;font-size:.76rem;letter-spacing:.3em}.rw-bar-d{bottom:16px;font-size:1.08rem}.rw-bar-d i{flex-basis:120px}.rw-bar-nn{font-size:calc(3.3rem*var(--nk))}
   .rw-burger{left:20px}.rw-bar-rsvp{right:28px;min-height:46px;padding:0 26px;font-size:.95rem}
   .rw-bar-links{display:flex}.rw-bar-l{left:78px}.rw-bar-r{right:142px}
   .rw-bar-links a{position:relative;padding:14px 11px;color:var(--mr2);text-decoration:none;font:500 1.02rem/1 var(--serif)}
@@ -672,7 +672,7 @@ html:has(.rw-menu[open]){overflow:hidden}
 .has-couple .rw-hero-photo{height:100%;width:auto}
 .has-couple .rw-hero::after{content:"";position:absolute;inset:42% 0 0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(42,8,16,.88) 46%,#2A0810)}
 .has-couple .rw-hl-gate{z-index:3}
-.has-couple .rw-hero-n{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .1em;margin-top:-.42em;font-size:clamp(2.9rem,min(13.4vw,10svh),7rem);line-height:1.05}
+.has-couple .rw-hero-n{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .1em;margin-top:-.1em;font-size:clamp(2.2rem,min(10.8vw,7.6svh),5.2rem);line-height:1.12}
 .has-couple .rw-hero-n i{margin:0 .1em;font-size:.4em}
 .has-couple .rw-hero-d{margin-top:4px}.has-couple .rw-hero-acts{margin-top:14px;flex-wrap:nowrap}
 .has-couple .rw-hero-acts .rw-btn{padding:0 20px;white-space:nowrap}
@@ -732,7 +732,7 @@ html:has(.rw-menu[open]){overflow:hidden}
 
 .rw-app .rw-next{width:calc(100% - 36px);max-width:560px;margin:44px auto 0;padding:14px 16px}
 .rw-app :is(.cal-links,.cal-links *){letter-spacing:.01em!important;text-transform:none!important}.rw-app .cal-links a{font-size:.92rem}
-.rw-ft-n{font-size:clamp(2.9rem,13.4vw,8rem)}
+.rw-ft-n{font-size:clamp(2.3rem,10.6vw,6rem)}
 
 /* the couple in a floral ring, a ribbon flowing behind */
 .rw-ring{position:relative;width:min(74vw,340px);aspect-ratio:1;margin:0 auto 34px;isolation:isolate}
@@ -803,7 +803,7 @@ html:has(.rw-menu[open]){overflow:hidden}
 /* very long names */
 .rw-bar.is-two{--hf:158px;--ny:92px}.rw-bar.is-two .rw-bar-nn{display:block;text-align:center;line-height:.92}.is-two .rw-bar-nn span:first-child{display:block}.is-two .rw-bar-nn i{margin-right:.2em}
 @media (min-width:1080px){.rw-bar.is-two{--hf:176px;--ny:88px}}
-.has-couple .rw-hero-n.is-long{display:block;font-size:clamp(1.5rem,7.1vw,3.6rem);line-height:1.12}
+.has-couple .rw-hero-n.is-long{display:block;font-size:clamp(1.3rem,6vw,2.8rem);line-height:1.12}
 
 .rw-ch-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 0}
 @keyframes rwSwap{from{opacity:0;transform:translateY(14px)}}
@@ -823,7 +823,7 @@ html:has(.rw-menu[open]){overflow:hidden}
 .rw-evc-ic{position:absolute;inset:0;display:grid;place-items:center;color:#FFF6E3}.rw-evc-ic .rw-ic{width:120px;height:120px}
 .rw-evc-b{padding:24px 22px 26px;text-align:center}
 .rw-evc-d{margin:0;font:700 1rem/1.3 var(--sans);color:#80612A}
-.rw-evc-n{margin:5px 0 0;font:400 clamp(3rem,14vw,4.1rem)/1.12 var(--script);color:color-mix(in srgb,var(--ev) 70%,#4B0F1F);text-wrap:balance}
+.rw-evc-n{margin:5px 0 0;font:500 clamp(2.2rem,10vw,3.1rem)/1.15 var(--serif);color:color-mix(in srgb,var(--ev) 70%,#4B0F1F);text-wrap:balance}
 .rw-evc-b .rw-tk-desc{margin:8px auto 0;max-width:34ch;font-size:1.08rem;text-wrap:pretty}
 .rw-evc-l{margin:20px 0 0;text-align:left;border-top:1px solid rgba(183,136,60,.45)}
 .rw-evc-l div{display:grid;grid-template-columns:24px 92px 1fr;gap:0 10px;align-items:baseline;padding:13px 2px;border-bottom:1px solid rgba(183,136,60,.45)}
@@ -835,3 +835,5 @@ html:has(.rw-menu[open]){overflow:hidden}
   .rw-evc{display:grid;grid-template-columns:400px 1fr;align-items:center;gap:0 20px;border-radius:26px;padding:26px}.rw-evc:nth-child(even){grid-template-columns:1fr 400px}.rw-evc:nth-child(even) .rw-evc-art{order:2}
   .rw-evc-art{height:460px;border:0;border-radius:200px 200px 14px 14px;box-shadow:0 0 0 2px #C5A15B,0 0 0 7px #FFFCF6,0 0 0 8px rgba(197,161,91,.7)}.rw-evc-b{padding:10px 40px}}
 @media (prefers-reduced-motion:reduce){.rw-evc{opacity:1!important;translate:none!important}.rw-evc-art>img{scale:1!important}}
+/* names in the small optical size: sturdier thin strokes, easy to read on a phone */
+:is(.rw-w-n,.rw-bar-nn,.rw-hero-n,.rw-sc-n,.rw-person-n,.rw-mn-n,.rw-ft-n,.rw-evc-n,.guest-greet b){font-variation-settings:'opsz' 18}

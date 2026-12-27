@@ -29,7 +29,7 @@ export const config = {
 
   theme: {
     stylesheet: '/engine/templates/rajwada-wedding-001/theme.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Pinyon+Script&family=Mulish:wght@300;400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap',
+    fonts: 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Mulish:wght@300;400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap',
     palette: { ivory: '#F8F3E8', maroon: '#74182B', champagne: '#C5A15B', antique: '#A88745', blush: '#E8C8C5', sage: '#A7AD91', ink: '#33231F' }
   },
 
