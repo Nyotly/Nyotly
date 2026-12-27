@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-27T23:51:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { weddingSchema } from '../../../library/wedding.js';
 // Template: Thapa (thapa-haldi-wedding-001) — Wedding, the Haldi. Design studio batch 16, 21 Dec 2026.
 // Concept: the haldi thapa. On the morning of the Haldi, hands dipped in turmeric paste are pressed on the wall of the

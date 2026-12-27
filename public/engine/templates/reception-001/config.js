@@ -8,7 +8,7 @@ export const config = design({
     features: ['A 3D crystal chandelier guests light by hand', 'The couple in a revolving door', 'Your programme on piano keys', 'Your story as a dinner of four courses', 'A fountain that writes the days', 'Photographs through a cut glass', 'A split-flap board for the way there', 'A place card with every guest’s name', 'Guest RSVP', 'Elegant music'] },
   fonts: ['Poiret One', 'Jost:wght@400;500;600', 'Tiro Devanagari Hindi'],
   palette: { ink: '#0B1636', royal: '#1F3D86', silver: '#DCE6F5', pearl: '#F1F5FB', orchid: '#7C6BC4' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z', first: '2026-12-25T21:08:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-27T23:51:00Z', first: '2026-12-25T21:08:00Z',
   live: true,
   order: ['cover', 'invite', 'couple', 'events', 'countdown', 'story', 'gallery', 'family', 'venue', 'stay', 'info', 'faq', 'contacts', 'custom', 'rsvp', 'closing'],
   opening: { type: 'own', kicker: 'Turn up the lights', prompt: 'Slide the lights up', label: 'Invitation: a wedding reception' },
