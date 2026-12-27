@@ -1,6 +1,7 @@
 // NYOTLY — Cloudflare Worker (server side of the Invitation Engine).
 // Static files in /public are served by Workers Assets; this script handles
 // everything dynamic. The Supabase secret key lives only here (Worker secret).
+import { forHost } from '../public/engine/library/host.js';
 import { PORTRAIT_WEBP_B64 } from './admin-portrait';
 import { adminSummary } from './admin-summary';
 import { validateContent } from '../public/engine/schema.js';
@@ -583,7 +584,8 @@ async function guestPage(env: Env, req: Request, slug: string, ctx?: ExecutionCo
     try { const g = await guestFromToken(env, H_, inv, guestToken); if (g) { guestId = g.id; guest = { ...(await guestPayload(env, H_, g, settings, content)), token: guestToken }; } } catch { /* fall back to the general page */ }
   }
   logRequest(env, H_, ctx, req, inv, guestId);
-  const cover = (content.cover || {}) as Json;
+  content = forHost(content) as typeof content;   // one family's card: the other family's own functions never reach the page
+  const cover = (content!.cover || {}) as Json;
   const names = [cover.partnerA, cover.partnerB].filter(x => typeof x === 'string' && x.trim()).join(' & ');
   const tcfg = getTemplate(inv.template_id) as any;
   const title = `${names} · ${tcfg?.titleSuffix || 'Wedding invitation'}`;

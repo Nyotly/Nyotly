@@ -21,9 +21,9 @@ export const config = {
   catalogue: {
     opening: 'moment', opens: 'Ring the temple bell: Ganesh ji appears in gold light, two garlands tie over your names, and the palace opens', palette: 'rich', style: 'Royal',
     cover: '/img/designs/rajwada',
-    summary: 'A complete wedding website. The guest rings a temple bell, Ganesh ji appears in gold light and two garlands tie over your names. Then the guest walks through a palace door at dusk into the couple’s own website: their names at the top, announcements, a live countdown, a turning wheel of celebrations, both families in revolving galleries, a photo exhibition, RSVP, directions, questions, contacts and wishes.',
+    summary: 'A complete wedding website. The guest rings a temple bell, Ganesh ji appears in gold light and two garlands tie over your names. Then the guest walks through a palace door at dusk into the couple’s own website: their names at the top, announcements, a live countdown, a card for every celebration, both families in revolving galleries, a photo exhibition, RSVP, directions, questions, contacts and wishes.',
     formats: ['Invitation website'],
-    features: ['Temple-bell opening with Ganesh ji’s blessing', 'Two garlands that tie over your names', 'Your names at the top, an announcement bar and a satin ribbon', 'A palace at dusk that opens as guests scroll', 'Palace-door menu and full footer', 'Live countdown', 'Turning wheel of celebrations', 'Every celebration with time, venue, dress code, map and calendar', 'Bride’s and groom’s families in revolving 3D galleries', 'The bride and the groom: four stories each', 'The little things that make us, us', 'Photo exhibition with full-screen viewing', 'Guest journal: dress code, travel, stay, food, gifts and more', 'Venue with live map and directions', 'Guest RSVP', 'Wishes for the couple', 'Guests share photos, shown after you approve them', 'Background music'],
+    features: ['Temple-bell opening with Ganesh ji’s blessing', 'Two garlands that tie over your names', 'Your names at the top, an announcement bar and a satin ribbon', 'A palace at dusk that opens as guests scroll', 'Palace-door menu and full footer', 'Live countdown', 'For one family’s card or both together: each side can show its own functions', 'A card for every celebration, each with its own address, map and calendar', 'Every part can be switched off: no hotel, no dress code, no problem', 'Bride’s and groom’s families in revolving 3D galleries', 'The bride and the groom: four stories each', 'The little things that make us, us', 'Photo exhibition with full-screen viewing', 'Guest journal: dress code, travel, stay, food, gifts and more', 'Venue with live map and directions', 'Guest RSVP', 'Wishes for the couple', 'Guests share photos, shown after you approve them', 'Background music'],
     price: 999
   },
 
@@ -80,6 +80,14 @@ export const config = {
     'couple.title': 'Meet the couple', 'family.title': 'Two families, one celebration', 'events.title': 'Our wedding celebrations', 'events.layout': 'spotlight', 'events.timer': 'none',
     'venue.title': 'Venue & location', 'gallery.title': 'Our memories', 'info.title': 'Good to know', 'rsvp.title': 'Will you join us?', 'closing.title': 'With love and gratitude'
   } }),
+  // the same sample as each family would send it on its own (/preview/<id>?from=bride | groom)
+  versions: {
+    bride: { cover: { familyLine: 'The Tiwari family' }, invite: { hosts: 'Smt. & Shri Tiwari', request: 'request the pleasure of your company at the wedding of their daughter' },
+      family: { title: 'With our family’s blessings', message: '', hosts: '' }, contacts: { items: [{ name: 'Kunal Tiwari', role: 'Bride’s brother', phone: '+91 00000 00001', whatsapp: true }] } },
+    groom: { cover: { familyLine: 'The Saxena family' }, invite: { hosts: 'Smt. & Shri Saxena', request: 'request the pleasure of your company at the wedding of their son' },
+      family: { title: 'With our family’s blessings', message: '', hosts: '' }, contacts: { items: [{ name: 'Rahul Saxena', role: 'Groom’s brother', phone: '+91 00000 00002', whatsapp: true }] },
+      closing: { monogram: 'A & J', signature: 'Amit & Janaki' } }
+  },
   demo: {
     cover: { partnerA: 'Janaki', partnerB: 'Amit', heading: 'Two souls. One beautiful journey.', message: 'With the blessings of our families, we invite you to celebrate our wedding', date: '2027-01-29', time: '19:30', city: 'Jaipur, Rajasthan', familyLine: 'The Tiwari and Saxena families' },
     invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. & Shri Tiwari and Smt. & Shri Saxena',
@@ -122,25 +130,17 @@ export const config = {
         { side: 'groom', relation: 'Sister', name: 'Neha Saxena', photo: '' } ],
       message: 'Two families. One beautiful bond.' },
     events: { show: true, title: 'Our wedding celebrations', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Haldi', date: '2027-01-27', start: '10:00', end: '13:00', venue: 'Tiwari family home, Jaipur', description: 'Turmeric, marigolds, folk songs and a lot of laughter.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Shades of yellow' },
-      { name: 'Mehendi', date: '2027-01-27', start: '16:00', end: '20:00', venue: 'The garden courtyard', description: 'Henna, dholak and chai as the sun goes down.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Greens and pastels' },
-      { name: 'Sangeet', date: '2027-01-28', start: '19:30', end: '', venue: 'The durbar hall', description: 'Two families, one dance floor, and performances we have practised for weeks.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Glamorous evening wear' },
-      { name: 'Baraat', date: '2027-01-29', start: '18:30', end: '', venue: 'From the palace gate', description: 'Dhol, dancing and the groom’s grand arrival.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Bright safas and festive colours' },
-      { name: 'Jaimala & Pheras', date: '2027-01-29', start: '20:30', end: '', venue: 'The lotus mandap', description: 'Garlands, seven promises and the sacred fire.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional Indian' },
-      { name: 'Vidaai', date: '2027-01-30', start: '06:30', end: '', venue: 'Palace courtyard', description: 'A tender farewell at dawn.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Soft pastels' },
-      { name: 'Reception', date: '2027-01-31', start: '19:30', end: '', venue: 'The palace terrace', description: 'Dinner, music and celebration under the stars.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Maroon, ivory and gold' } ]},
-    venue: { show: true, title: 'Venue & location', showMap: true, name: 'A palace in Jaipur', address: 'Amer Road, Jaipur, Rajasthan', landmark: 'Opposite Jal Mahal',
-      parking: 'Valet at the main gate; parking for 200 cars.', valet: true, transport: 'Shuttles from the guest hotels every 30 minutes.', publicTransport: 'Jaipur Junction is 25 minutes by car; Jaipur airport 35 minutes.', note: 'The venue shown here is illustrative.' },
-    stay: { show: true, title: 'Your stay', intro: 'Rooms are held for our guests.', hotels: [
-        { name: 'The palace guest wing', address: 'Amer Road, Jaipur', rooms: 'Rooms held for wedding guests', checkIn: '14:00', checkOut: '12:00', note: 'Mention the Tiwari–Saxena wedding when you book.' } ],
-      pickup: 'Airport and railway station pickups on 26–29 January.', shuttles: [{ route: 'Jaipur airport → venue', times: 'Every hour, 26–29 Jan' }], contacts: [] },
-    gallery: { show: true, title: 'Our memories', items: [
-      { photo: 'asset:art-pool', caption: 'Where it began · sample artwork', album: 'The Beginning' },
-      { photo: 'asset:art-arches', caption: 'Our first walk · sample artwork', album: 'The Beginning' },
-      { photo: 'asset:art-lanterns', caption: 'Festival nights · sample artwork', album: 'Beautiful Memories' },
-      { photo: 'asset:art-diyas', caption: 'Diwali together · sample artwork', album: 'Pre-wedding Moments' },
-      { photo: 'asset:art-palace', caption: 'The promise · sample artwork', album: 'Engagement' },
-      { photo: 'asset:art-mandap', caption: 'Forever begins · sample artwork', album: 'Forever Together' } ]},
+      { name: 'Haldi', side: 'bride', date: '2027-01-27', start: '10:00', end: '13:00', venue: 'At Janaki’s home', address: 'Bapu Nagar, Jaipur', description: 'Turmeric, marigolds, folk songs and a lot of laughter.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Shades of yellow' },
+      { name: 'Haldi', side: 'groom', date: '2027-01-27', start: '11:00', end: '', venue: 'At Amit’s home', address: 'Malviya Nagar, Jaipur', description: 'Haldi, dhol and Dadi’s blessings.', photo: '', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Mehendi', side: 'bride', date: '2027-01-27', start: '16:00', end: '20:00', venue: 'At Janaki’s home', address: 'Bapu Nagar, Jaipur', description: 'Henna, dholak and chai as the sun goes down.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Greens and pastels' },
+      { name: 'Sangeet', side: 'both', date: '2027-01-28', start: '19:30', end: '', venue: 'The community hall', address: 'Vaishali Nagar, Jaipur', description: 'Two families, one dance floor, and performances we have practised for weeks.', photo: '', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Baraat', side: 'groom', date: '2027-01-29', start: '18:30', end: '', venue: 'From Amit’s home', address: 'Malviya Nagar, Jaipur', description: 'Dhol, dancing and the groom’s grand arrival.', photo: '', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Jaimala & Pheras', side: 'both', date: '2027-01-29', start: '20:30', end: '', venue: 'The community hall', address: 'Vaishali Nagar, Jaipur', description: 'Garlands, seven promises and the sacred fire.', photo: '', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Vidaai', side: 'bride', date: '2027-01-30', start: '06:30', end: '', venue: 'The community hall', address: 'Vaishali Nagar, Jaipur', description: 'A tender farewell at dawn.', photo: '', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Reception', side: 'groom', date: '2027-01-31', start: '19:30', end: '', venue: 'The garden banquet hall', address: 'Malviya Nagar, Jaipur', description: 'Dinner, music and blessings for the new couple.', photo: '', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Venue & location', showMap: true, name: 'The community hall', address: 'Vaishali Nagar, Jaipur', landmark: 'Beside the city park',
+      parking: 'Parking is beside the hall.', valet: false, transport: '', publicTransport: 'About 20 minutes by car from Jaipur Junction.', note: 'The venue shown here is illustrative.' },
+    stay: { show: false, title: 'Your stay', hotels: [], shuttles: [], contacts: [] },   // most families do not arrange a stay; it can be switched on
     info: { show: true, title: 'Good to know', intro: 'Everything you need, one page at a time.', items: [
       { icon: 'food', title: 'Food & dining', text: 'A vegetarian Rajasthani and Awadhi buffet, chaat counters and a mithai table, with Jain options on request.' },
       { icon: 'weather', title: 'Travel & weather', text: 'Sunny days and cold nights in January. Bring a warm shawl or jacket for the evenings.' },
@@ -148,13 +148,12 @@ export const config = {
       { icon: 'info', title: 'Special requests', text: 'Tell us about accessibility or dietary needs in your RSVP and we will take care of it.' } ]},
     contacts: { show: true, title: 'We are here to help', intro: 'Lost, late or simply excited? Call or message us (demo numbers).', items: [
       { name: 'Kunal Tiwari', role: 'Bride’s brother', phone: '+91 00000 00001', whatsapp: true },
-      { name: 'Rahul Saxena', role: 'Groom’s brother', phone: '+91 00000 00002', whatsapp: true },
-      { name: 'Hospitality desk', role: 'Travel and rooms', phone: '+91 00000 00003', whatsapp: true } ]},
+      { name: 'Rahul Saxena', role: 'Groom’s brother', phone: '+91 00000 00002', whatsapp: true } ]},
     faq: { show: true, title: 'Everything you may ask', items: [
       { q: 'How do I tell you I am coming?', a: 'Tap RSVP, choose the celebrations you will join and tell us how many of you are coming.' },
-      { q: 'What should I wear?', a: 'Every celebration has its own colours. You will find them on its event card and in the guest notebook.' },
+      { q: 'Is there a dress code?', a: 'Only for the functions where a colour is written on the event card. For the rest, wear what makes you happy.' },
       { q: 'Can I bring my children?', a: 'Of course. Please add them to your RSVP so we can plan seating and food.' },
-      { q: 'Is there a place to change at the venue?', a: 'Yes, changing rooms are kept near the main hall for every function.' },
+      { q: 'Which functions are at home?', a: 'Haldi and Mehendi are at each family’s own home. The address is on every event card.' },
       { q: 'What time should I arrive for the pheras?', a: 'Please be seated by 8:15 PM; the muhurat is at 8:45 PM.' },
       { q: 'May I take photos?', a: 'Please do. On the wedding day you can add them from your personal link.' } ] },
     custom: { show: false, items: [] },

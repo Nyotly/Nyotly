@@ -5,6 +5,8 @@
 // scrolls, then every chapter in turn and a footer. A palace-door menu and a bottom bar jump to any chapter.
 // Everything is built from the couple's content with textContent; empty parts hide themselves. The engine's RSVP form and the
 // guest extras (wishes, guest photos) are moved in, never copied, so they keep talking to the real backend.
+import { mixedSides, sideOf } from '../../library/host.js';
+import { pageOrder } from '../../library/details.js';
 import { DressCodeIllustration, getWeddingAsset } from '/engine/wedding-assets/components.js';
 import { h, img, longDate, timeOf, fmtDate, safeLink, calendarLinks } from '../../render.js';
 import { ownOpening, svg, loop } from '../../openings/shell.js';
@@ -191,12 +193,15 @@ export const opening = args => ownOpening(args, 'rw', s => {
 /* ═════════════════════ the website ═════════════════════ */
 const PAGES = [['home', 'Home', 'home'], ['events', 'Events', 'wheel'], ['families', 'Families', 'family'], ['gallery', 'Gallery', 'frame'], ['more', 'More', 'more']];
 // the chapters in reading order, with their name in the menu
-const ORDER = ['home', 'story', 'events', 'families', 'gallery', 'guide', 'venue', 'rsvp', 'live', 'wishes', 'extra', 'faq', 'contact'];
+const CHAPTERS = ['home', 'story', 'events', 'families', 'gallery', 'guide', 'venue', 'rsvp', 'live', 'wishes', 'extra', 'faq', 'contact'];
 
 export function page(root, { config, content, image, cleanups, still }) {
   const doc = root.ownerDocument, win = doc.defaultView || window, art = config.rajwada?.art || {};
   const cover = content.cover || {}, A = clean(cover.partnerA), B = clean(cover.partnerB), monoTxt = monogramOf(content);
   const isLive = /^\/i\//.test(win.location.pathname);
+  // on the groom's family's own card his name comes first; "bride" and "groom" stay with the right person
+  const groomFirst = content.couple?.sideA === 'groom', nameOf = { bride: groomFirst ? B : A, groom: groomFirst ? A : B }, host = sideOf({ side: cover.hostSide });
+  const sideName = k => nameOf[k] ? `${nameOf[k]}’s side` : k === 'bride' ? 'Bride’s side' : 'Groom’s side';
   const sec = k => root.querySelector(`.sec[data-section="${k}"]`);
   const on = k => content[k] && content[k].show !== false;
   const realPhoto = ref => typeof ref === 'string' && ref.startsWith('media:') ? image(ref) : null;   // painted sample scenes never stand in for people
@@ -207,11 +212,16 @@ export function page(root, { config, content, image, cleanups, still }) {
   // what the engine built that keeps working as it is: the RSVP form, the closing (sharing), the guest greeting and the guest extras
   const rsvpSec = sec('rsvp'), closingSec = sec('closing'), customSec = root.querySelector('[data-section="custom"]'), greet = root.querySelector('.guest-greet'), demoBadge = root.querySelector('.demo-badge');
   if (demoBadge) demoBadge.textContent = 'Sample invitation';
+  if (demoBadge && /^\/preview\//.test(win.location.pathname)) {   // the three versions of the sample
+    const to = k => { const u = new URL(win.location.href); u.hash = ''; u.searchParams.delete('from'); if (k !== 'both') u.searchParams.set('from', k); u.searchParams.set('open', ''); return u.pathname + u.search; };
+    demoBadge.replaceChildren(h('span', { text: 'Sample invitation. See the card made by:' }), h('span', { class: 'rw-ver' }, [['bride', 'Bride'], ['groom', 'Groom'], ['both', 'Both']].map(([k, t]) => h('a', { href: to(k), 'aria-current': k === host ? 'true' : null, text: t }))));
+  }
   const keep = new Set([rsvpSec, closingSec, customSec].filter(Boolean));
   root.querySelectorAll(':scope > .sec').forEach(s => { if (!keep.has(s)) s.remove(); });
   keep.forEach(s => s.classList.add('in'));
   root.classList.add('rw-on');
 
+  const ORDER = [...CHAPTERS];
   /* ── the shell: announcement · name bar · ribbon · chapters · footer · bottom bar ── */
   const names = [A, B].filter(Boolean).join(' & ');
   const pages = {}, titles = {}, main = h('main', { class: 'rw-pages' });
@@ -322,36 +332,43 @@ export function page(root, { config, content, image, cleanups, still }) {
       h('span', { class: 'rw-next-t' }, h('small', { text: next.at > Date.now() ? 'Next celebration' : 'The celebrations' }), h('b', { text: next.name }), h('span', { text: `${fmtDate(next.at, { weekday: 'short', day: 'numeric', month: 'short' })} · ${timeOf(next.at)}` })), icon('right', 'rw-ic rw-next-go'));
     home.append(nx); reveal(nx);
     if (evs.length > 1) home.append(h('p', { class: 'rw-next-all' }, h('a', { class: 'rw-btn rw-btn-s', href: '#rw-events' }, `See all ${evs.length} celebrations`)));
-    p.append(h('ol', { class: 'rw-evs' }, evs.map((e, i) => { const ic = evIcon(e.name), venue = clean(e.venue), photo = realPhoto(e.photo), q = mapsQ(venue, venue === clean(content.venue?.name) ? content.venue?.address : '');
-      const scene = !photo && art.events?.[/griha|gruh/i.test(e.name) ? 'griha' : /roka/i.test(e.name) ? 'roka' : /cocktail/i.test(e.name) ? 'cocktail' : ic];
+    const mixed = mixedSides(evs), listEl = h('ol', { class: 'rw-evs' });
+    if (mixed) {   // each family holds some functions at its own home: guests can look at one side at a time
+      const tabs = [['all', 'All'], ...['bride', 'groom'].filter(k => evs.some(e => sideOf(e) === k)).map(k => [k, sideName(k)])].map(([k, label], i) => h('button', { type: 'button', class: 'rw-side', 'data-side': k, 'aria-pressed': String(!i) }, label));
+      tabs.forEach(b => b.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b))); const k = b.dataset.side; [...listEl.children].forEach(li => { li.hidden = k !== 'all' && li.dataset.side !== k && li.dataset.side !== 'both'; if (!li.hidden) li.classList.add('is-in'); }); }));
+      p.append(h('div', { class: 'rw-sides', role: 'group', 'aria-label': 'Show celebrations of' }, tabs)); p._all = () => tabs[0].click(); }
+    p.append(listEl); listEl.append(...evs.map((e, i) => { const ic = evIcon(e.name), main = clean(content.venue?.name), venue = clean(e.venue), addr = clean(e.address) || (venue && venue === main ? clean(content.venue?.address) : ''), photo = realPhoto(e.photo), place = [venue, addr].filter(Boolean).join(', '), sd = sideOf(e);
+      const his = (sd === 'groom' || host === 'groom') && ['haldi', 'mehendi'].includes(ic);   // the bride's pictures do not belong on his function
+      const scene = !photo && his ? art.emblem?.rsvp : !photo && art.events?.[/griha|gruh/i.test(e.name) ? 'griha' : /roka/i.test(e.name) ? 'roka' : /cocktail/i.test(e.name) ? 'cocktail' : ic];
       const rites = RITUALS.filter(([re]) => re.test(`${e.name} ${e.description || ''}`)).slice(0, 4).map(([, n, id]) => [getWeddingAsset(id), n]).filter(([a]) => a);
-      const card = h('li', { class: 'rw-evc', id: `rw-event-${i + 1}`, style: `--ev:${TONE[ic]}` },
+      const card = h('li', { class: 'rw-evc', 'data-side': sd, id: `rw-event-${i + 1}`, style: `--ev:${TONE[ic]}` },
         h('div', { class: `rw-evc-art${photo ? ' has-photo' : ''}` }, photo ? img(photo, '(min-width: 800px) 460px, 92vw', 'rw-evc-photo', e.name) : [mandala(20, 'rw-tk-man'), scene ? h('img', { src: scene, alt: '', loading: i ? 'lazy' : 'eager', decoding: 'async' }) : h('span', { class: 'rw-evc-ic', 'aria-hidden': 'true' }, icon(ic))]),
         h('div', { class: 'rw-evc-b' },
           h('p', { class: 'rw-evc-d' }, h('time', { datetime: e.date, text: fmtDate(e.at, { weekday: 'long', day: 'numeric', month: 'long' }) })),
           h('h3', { class: 'rw-evc-n', text: e.name }),
+          mixed && sd !== 'both' ? h('p', { class: 'rw-evc-side', text: sideName(sd) }) : null,
           e.description ? h('p', { class: 'rw-tk-desc', text: e.description }) : null,
-          h('dl', { class: 'rw-evc-l' }, [['clock', 'Time', e.end ? `${timeOf(e.at)} – ${timeOf(e.end)}` : timeOf(e.at)], ['pin', 'Venue', venue], ['dress', 'Dress code', clean(e.dressCode)]].filter(x => x[2]).map(([k, t, v]) => h('div', {}, icon(k), h('dt', { text: t }), h('dd', { text: v })))),
+          h('dl', { class: 'rw-evc-l' }, [['clock', 'Time', e.end ? `${timeOf(e.at)} – ${timeOf(e.end)}` : timeOf(e.at)], ['pin', 'Venue', venue || addr, venue && addr], ['dress', 'Dress code', clean(e.dressCode)], ['hand', 'Hosted by', clean(e.hosts)], ['info', 'Please note', clean(e.instructions)], ['phone', 'Contact', clean(e.coordinator), '', e.coordinatorPhone]].filter(x => x[2]).map(([k, t, v, more, ph]) => h('div', {}, icon(k), h('dt', { text: t }), h('dd', {}, ph ? h('a', { href: `tel:${tel(ph)}`, text: v }) : v, more ? h('small', { text: more }) : null)))),
           rites.length ? h('ul', { class: 'rw-tk-rites', 'aria-label': 'Rituals' }, rites.map(([a, n]) => h('li', {}, h('span', {}, h('img', { src: a.src, width: a.width, height: a.height, alt: '', loading: 'lazy', decoding: 'async' })), h('b', { text: n })))) : null,
           h('div', { class: 'rw-tk-acts' },
-            venue ? h('a', { class: 'rw-btn rw-btn-s', href: `https://www.google.com/maps/dir/?api=1&destination=${q}`, 'aria-label': `Directions to ${e.name}`, ...ext }, icon('pin'), 'Directions') : null,
-            calendarLinks({ title: `${e.name} · ${names}`, start: e.at, end: e.end, location: venue }, true))));
-      reveal(card); return card; })));
+            place || e.mapsUrl ? h('a', { class: 'rw-btn rw-btn-s', href: safeLink(e.mapsUrl) || `https://www.google.com/maps/dir/?api=1&destination=${mapsQ(place)}`, 'aria-label': `Directions to ${e.name}`, ...ext }, icon('pin'), 'Directions') : null,
+            calendarLinks({ title: `${e.name} · ${names}`, start: e.at, end: e.end, location: place }, true))));
+      reveal(card); return card; }));
   }
 
   /* ═════ FAMILIES: each side on its own revolving gallery, then together ═════ */
   const fam = on('family') ? content.family : null, members = (fam?.members || []).filter(m => m.name);
-  if (fam && (members.length || fam.brideFamily || fam.groomFamily)) {
-    const p = mk('families', 'Families'); pageHead(p, 'हमारा परिवार', fam.title || 'Two families, one celebration', fam.intro);
-    const sides = [['bride', fam.brideTitle || 'The bride’s family', fam.brideFamily, demoBadge && art.brideFamily, A], ['groom', fam.groomTitle || 'The groom’s family', fam.groomFamily, demoBadge && art.groomFamily, B]]
-      .filter(([k, , line]) => line || members.some(m => m.side === k));
+  if (fam && (members.length || fam.brideFamily || fam.groomFamily || realPhoto(fam.bridePhoto) || realPhoto(fam.groomPhoto))) {
+    const p = mk('families', 'Families'); pageHead(p, 'हमारा परिवार', fam.title || (host === 'both' ? 'Two families, one celebration' : 'With our family’s blessings'), fam.intro);
+    const sides = [['bride', fam.brideTitle || 'The bride’s family', fam.brideFamily, demoBadge && art.brideFamily, nameOf.bride], ['groom', fam.groomTitle || 'The groom’s family', fam.groomFamily, demoBadge && art.groomFamily, nameOf.groom]]
+      .filter(([k, , line]) => line || realPhoto(fam[`${k}Photo`]) || members.some(m => m.side === k)).sort((a, b) => (b[0] === host) - (a[0] === host));   // the family sending the card comes first
     const sheet = makeSheet(app);
     const switcher = h('div', { class: 'rw-fam-sw', role: 'tablist', 'aria-label': 'Families' });
     const panels = sides.map(([k, title, line, artSrc, who], si) => {
-      const list = members.filter(m => m.side === k);
-      const tab = h('button', { type: 'button', role: 'tab', class: 'rw-fam-tab', id: `rw-fam-t${si}`, 'aria-controls': `rw-fam-p${si}` }, h('small', { text: who ? `${who}’s side` : (k === 'bride' ? 'Bride’s side' : 'Groom’s side') }), h('b', { text: title }));
+      const list = members.filter(m => m.side === k), own = realPhoto(fam[`${k}Photo`]);
+      const tab = h('button', { type: 'button', role: 'tab', class: 'rw-fam-tab', id: `rw-fam-t${si}`, 'aria-controls': `rw-fam-p${si}` }, h('small', { text: sideName(k) }), h('b', { text: title }));
       switcher.append(tab);
-      const intro = h('div', { class: 'rw-fam-intro' }, artSrc ? h('img', { class: 'rw-fam-art', src: artSrc, alt: title, loading: 'lazy', decoding: 'async' }) : h('div', { class: 'rw-fam-crest', 'aria-hidden': 'true' }, mandala(12, 'rw-fam-mandala'), h('b', { text: initials([who]).join('') || (k === 'bride' ? 'B' : 'G') })),
+      const intro = h('div', { class: 'rw-fam-intro' }, own ? h('figure', { class: 'rw-fam-photo' }, img(own, '(min-width: 800px) 720px, 90vw', '', title)) : artSrc ? h('img', { class: 'rw-fam-art', src: artSrc, alt: title, loading: 'lazy', decoding: 'async' }) : h('div', { class: 'rw-fam-crest', 'aria-hidden': 'true' }, mandala(12, 'rw-fam-mandala'), h('b', { text: initials([who]).join('') || (k === 'bride' ? 'B' : 'G') })),
         h('h2', { class: 'rw-h2', text: title }), line ? h('p', { class: 'rw-fam-line', text: line }) : null);
       const panel = h('div', { class: 'rw-fam-p', id: `rw-fam-p${si}`, role: 'tabpanel', 'aria-labelledby': `rw-fam-t${si}`, hidden: true }, intro);
       if (list.length) panel.append(revolve(list, { realPhoto, sheet, still, side: k, faces: demoBadge ? art.people?.[k] : null }));
@@ -370,7 +387,7 @@ export function page(root, { config, content, image, cleanups, still }) {
       fam.message && !/two families\.? one beautiful bond/i.test(fam.message) ? h('p', { class: 'rw-tog-m', text: fam.message }) : null,
       fam.hosts ? h('p', { class: 'rw-tog-m', text: `Hosted by ${fam.hosts}` }) : null,
       both.length ? h('ul', { class: 'rw-tog-list' }, both.map(m => h('li', {}, h('b', { text: m.name }), m.relation ? h('span', { text: m.relation }) : null))) : null);
-    p.append(tog); reveal(tog);
+    if (sides.length > 1 || both.length || fam.message || fam.hosts) { p.append(tog); reveal(tog); }   // one family's card needs no "two families" panel
   }
 
   /* ═════ GALLERY: an exhibition wall, then the celebration in real time ═════ */
@@ -409,7 +426,7 @@ export function page(root, { config, content, image, cleanups, still }) {
   if (cp && (cp.nameA || cp.bioA || cp.rootsA || cp.nameB)) { const p = mk('story', 'Our story'); pageHead(p, 'हमारी कहानी', cp.title || 'Meet the couple'); storyPage(p, cp, { A, B, art: demoBadge ? art : {}, realPhoto, still, reveal }); door('story', 'Our story', 'The bride, the groom and the little things', 'heart'); }
   // Guest information: a spiral-bound journal
   const guide = guidePages(content, { evs, A, B });
-  if (guide.length) { const p = mk('guide', 'Good to know'); pageHead(p, 'अतिथि देवो भव', content.info?.title || 'Good to know', content.info?.intro); p.append(journal(guide, { still })); door('guide', 'Guest information', 'Dress code, travel, stay, food and more', 'book'); }
+  if (guide.length > 1 || (guide.length && !evs.length) || on('info') && content.info.items?.length) { const p = mk('guide', 'Good to know'); pageHead(p, 'अतिथि देवो भव', content.info?.title || 'Good to know', content.info?.intro); p.append(journal(guide, { still })); door('guide', 'Guest information', 'Dress code, travel, stay, food and more', 'book'); }
   // Venue
   const vn = on('venue') ? content.venue : null;
   if (vn && (vn.name || vn.address || (vn.locations || []).length)) { const p = mk('venue', 'Venue'); pageHead(p, 'विवाह स्थल', vn.title || 'Venue & location'); if (art.venue) p.append(h('img', { class: 'rw-venue-art', src: art.venue, alt: '', loading: 'lazy', decoding: 'async' })); venuePage(p, vn, content, { still }); door('venue', 'Venue', clean(vn.name) || 'Map and directions', 'pin'); }
@@ -454,12 +471,12 @@ export function page(root, { config, content, image, cleanups, still }) {
   const adopt = () => {
     const m = root.querySelector(':scope > .sec-memories'); if (!m) return false;
     const form = m.querySelector('.wish-form'), up = m.querySelector('.mem-up'), feed = m.querySelector('.mem-feed'), ann = m.querySelector('.mem-ann'), thanks = m.querySelector('.mem-thanks');
-    if (form) wishSlot.append(h('div', { class: 'rw-wish-card' }, form));
+    if (form) { wishSlot.append(h('div', { class: 'rw-wish-card' }, form)); wp.hidden = false; }
     if (up) rtBody.append(up); if (feed) rtBody.append(feed);
     if (ann) { lp.hidden = false; announce(ann.textContent); drawMenu(); lp.querySelector('.rw-live-empty')?.replaceWith(h('div', { class: 'rw-live-now' }, h('span', { class: 'rw-live-dot', 'aria-hidden': 'true' }), h('p', { text: ann.textContent }))); }
     if (thanks) cols.before(h('p', { class: 'rw-cl-thanks', text: thanks.textContent }));
-    if (feed) new MutationObserver(() => { const w = feed.querySelector('.mem-wishes'); if (w) { wall2.append(...[...w.children].map((li, i) => { li.className = 'rw-note'; li.style.setProperty('--r', `${((i * 37) % 7) - 3}deg`); return li; })); w.remove(); } }).observe(feed, { childList: true });
-    m.remove(); return true;
+    if (feed) new MutationObserver(() => { const w = feed.querySelector('.mem-wishes'); if (w) { wall2.append(...[...w.children].map((li, i) => { li.className = 'rw-note'; li.style.setProperty('--r', `${((i * 37) % 7) - 3}deg`); return li; })); w.remove(); wp.hidden = false; drawMenu(); } }).observe(feed, { childList: true });
+    drawMenu(); m.remove(); return true;
   };
   if (!adopt()) { if (isLive) { const mo = new MutationObserver(() => { if (adopt()) mo.disconnect(); }); mo.observe(root, { childList: true }); cleanups.push(() => mo.disconnect()); } }
   if (!isLive) {   // preview: say honestly what happens on a real invitation
@@ -468,7 +485,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     const f = h('form', { class: 'rw-wish-form', novalidate: true }, h('label', { for: 'rw-wish-n', text: 'Your name' }), nm, h('label', { for: 'rw-wish-m', text: 'Your wishes for the couple' }), tx, h('button', { type: 'submit', class: 'rw-btn rw-btn-m' }, 'Send my wishes'), status);
     f.addEventListener('submit', e => { e.preventDefault(); if (!nm.value.trim() || !tx.value.trim()) { status.textContent = 'Please write your name and your wishes.'; return; } status.textContent = 'Preview only: this wish was not sent. On a real invitation it reaches the couple, who approve it before others see it.'; });
     wishSlot.append(h('div', { class: 'rw-wish-card' }, f));
-  } else if (!wishSlot.childElementCount) { wishSlot.append(h('p', { class: 'rw-muted', text: 'The couple has not opened wishes yet.' })); }
+  } else if (!wishSlot.childElementCount) { wp.hidden = true; }   // wishes are switched off: no empty page
 
   /* ── announcement bar: the family's own announcement first, then what is true today ── */
   const nextEv = evs.find(e => (e.end || new Date(+e.at + 3 * 36e5)) > Date.now());
@@ -485,7 +502,7 @@ export function page(root, { config, content, image, cleanups, still }) {
   drawNews(); if (!still) { const id = setInterval(() => root.isConnected ? turnNews() : clearInterval(id), 4800); cleanups.push(() => clearInterval(id)); }
 
   /* ── satin ribbon: the celebrations, running past ── */
-  const rb = evs.length ? evs.map(e => [e.name, e.date, fmtDate(e.at, { day: 'numeric', month: 'short' })]) : [[names], d0 && [longDate(d0)], [cover.city]].filter(x => x && x[0]);
+  const rb = evs.length ? evs.filter((e, i) => evs.findIndex(o => o.name === e.name && o.date === e.date) === i).map(e => [e.name, e.date, fmtDate(e.at, { day: 'numeric', month: 'short' })]) : [[names], d0 && [longDate(d0)], [cover.city]].filter(x => x && x[0]);
   let runW = 0; const runFit = () => { const one = ribbon.querySelector('.rw-rb-s'); if (!one || still) return; const w = one.offsetWidth; if (w && w !== runW) { runW = w; ribbon.style.setProperty('--run', `${Math.max(14, w / 38).toFixed(1)}s`); } };   // the same calm pace for two events or ten
   if (rb.length) { const item = ([n, iso, d]) => h('li', {}, h('b', { text: n }), d ? h('time', { datetime: iso, text: d }) : null), strip = (times, hide) => h('ul', { class: 'rw-rb-s', ...(hide ? { 'aria-hidden': 'true' } : {}) }, Array.from({ length: times }, () => rb).flat().map(item));
     const many = Math.ceil(9 / rb.length);
@@ -496,6 +513,10 @@ export function page(root, { config, content, image, cleanups, still }) {
 
   /* ── every chapter in order; the menu: two palace doors part on the list ── */
   const here = () => ORDER.filter(k => pages[k] && !pages[k].hidden);
+  if (content.page?.order?.length) {   // the family moved the parts of their page
+    const from = { story: 'couple', events: 'events', families: 'family', gallery: 'gallery', guide: 'info', venue: 'venue', rsvp: 'rsvp', extra: 'custom', faq: 'faq', contact: 'contacts' }, want = pageOrder(config, content);
+    const movable = ORDER.filter(k => from[k] && want.includes(from[k])).sort((a, b) => want.indexOf(from[a]) - want.indexOf(from[b]));
+    ORDER.splice(0, ORDER.length, ...ORDER.map(k => from[k] && want.includes(from[k]) ? movable.shift() : k)); }
   ORDER.forEach(k => { if (pages[k]) main.append(pages[k]); });
   // Events, Families and Gallery are pages of their own; the other chapters follow one another on the invitation
   const SOLO = ['events', 'families', 'gallery'].filter(k => pages[k]);
@@ -546,7 +567,7 @@ export function page(root, { config, content, image, cleanups, still }) {
   // going back from a page of its own returns to the same place on the invitation
   let homeY = 0, byLink = false;
   const route = first => { const id = win.location.hash.slice(1), el = /^rw-[a-z0-9-]+$/.test(id) ? doc.getElementById(id) : null, pg = el?.closest('.rw-page')?.dataset.page, want = SOLO.includes(pg) ? pg : '', was = solo;
-    if (want !== was) { if (want && !was) homeY = win.scrollY; solo = want; app.classList.toggle('rw-solo', !!want); SOLO.forEach(k => pages[k].classList.toggle('is-open', k === want)); if (want === 'gallery') pages.gallery._show?.(); }
+    if (want !== was) { if (want && !was) homeY = win.scrollY; if (want === 'events') pages.events._all?.(); solo = want; app.classList.toggle('rw-solo', !!want); SOLO.forEach(k => pages[k].classList.toggle('is-open', k === want)); if (want === 'gallery') pages.gallery._show?.(); }
     if (was && !want && !byLink && !first) win.scrollTo({ top: homeY, behavior: 'instant' });
     else if (el) el.scrollIntoView({ behavior: want && want === was && !still ? 'smooth' : 'instant' });
     if (want && want !== was && !first) { const t = pages[want].querySelector('.rw-ph-t'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } }
@@ -656,7 +677,7 @@ function guidePages(content, { evs }) {
     x.checkIn || x.checkOut ? h('p', { class: 'rw-muted', text: txt(x.checkIn ? `Check-in ${timeOf(new Date(`2000-01-01T${x.checkIn}:00+05:30`))}` : '', x.checkOut ? `Check-out ${timeOf(new Date(`2000-01-01T${x.checkOut}:00+05:30`))}` : '').join(' · ') }) : null,
     x.note ? h('p', { text: x.note }) : null, h('p', { class: 'rw-j-acts' }, safeLink(x.bookingUrl) ? h('a', { class: 'rw-btn rw-btn-s', href: safeLink(x.bookingUrl), ...ext }, 'Book') : null, x.phone ? h('a', { class: 'rw-btn rw-btn-s', href: `tel:${tel(x.phone)}` }, 'Call') : null))), ...infoBlocks(take(/stay|hotel|accommod/i))]);
   P('travel', 'Travel', 'plane', [blk('Getting there', vn.transport), blk('Pickup & drop', st.pickup), (st.shuttles || []).filter(x => x.route).length ? h('ul', { class: 'rw-jl' }, st.shuttles.filter(x => x.route).map(x => h('li', {}, h('b', { text: x.route }), x.times ? h('span', { text: x.times }) : null))) : null, ...infoBlocks(take(/travel|weather|transport|flight|train/i))]);
-  P('schedule', 'Event schedule', 'clock', [evs.length ? h('ol', { class: 'rw-jl' }, evs.map(e => h('li', {}, h('b', { text: e.name }), h('span', { text: `${fmtDate(e.at, { weekday: 'short', day: 'numeric', month: 'short' })} · ${timeOf(e.at)}${e.venue ? ' · ' + e.venue : ''}` })))) : null]);
+  P('schedule', 'Event schedule', 'clock', [evs.length ? h('ol', { class: 'rw-jl' }, evs.map(e => h('li', {}, h('b', { text: e.name + (mixedSides(evs) && sideOf(e) !== 'both' ? sideOf(e) === 'bride' ? ' (bride’s side)' : ' (groom’s side)' : '') }), h('span', { text: `${fmtDate(e.at, { weekday: 'short', day: 'numeric', month: 'short' })} · ${timeOf(e.at)}${e.venue ? ' · ' + e.venue : ''}` })))) : null]);
   P('food', 'Food & dining', 'food', infoBlocks(take(/food|dining|menu|meal|cuisine/i)));
   P('requests', 'Special requests', 'hand', infoBlocks(take(/request|access|need/i)));
   P('gifts', 'Gifts', 'gift', infoBlocks(take(/gift|shagun|present/i)));

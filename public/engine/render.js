@@ -5,6 +5,7 @@ import { Motion } from '/motion/motion.js';
 import { toneFor } from './fields.js';
 import { eventInstant } from './schema.js';
 import { pageOrder } from './library/details.js';
+import { forHost, mixedSides, sideOf, SIDE_LABEL } from './library/host.js';
 import { details } from './details.js';
 
 export function h(tag, attrs = {}, ...kids) {
@@ -169,14 +170,14 @@ function eventIcon(name, icons) {
 
 function eventSpotlight(c, items, ctx) {
   const cover = ctx.content.cover;
-  const timerStyle = c.timer || 'minimal';
+  const timerStyle = c.timer || 'minimal', mixed = mixedSides(items);
   return h('section', { class: 'sec sec-events sec-events-spotlight' }, secHead(c.title),
     h('div', { class: 'evs-list' }, items.map(e => {
       const style = ['classic', 'photo', 'arch', 'minimal'].includes(e.style) ? e.style : 'classic';
       const tone = toneFor(e.name, e.tone);
       const res = ctx.image(e.photo);
-      const q = encodeURIComponent([e.venue].filter(Boolean).join(', '));
-      const maps = e.mapsUrl || (e.venue ? `https://www.google.com/maps/search/?api=1&query=${q}` : null);
+      const q = encodeURIComponent([e.venue, e.address].filter(Boolean).join(', '));
+      const maps = e.mapsUrl || (e.venue || e.address ? `https://www.google.com/maps/search/?api=1&query=${q}` : null);
       const when = `${fmtDate(e.at, { weekday: 'long', day: 'numeric', month: 'long' })}`;
       const time = `${timeOf(e.at)}${e.endAt ? ' – ' + timeOf(e.endAt) : ''}`;
       const media = res ? h('div', { class: 'evs-media' }, img(res, '(min-width: 700px) 600px, 92vw', null, e.name)) : (style === 'photo' || style === 'arch' ? h('div', { class: 'evs-media evs-media-empty', 'aria-hidden': 'true' }) : null);
@@ -187,13 +188,14 @@ function eventSpotlight(c, items, ctx) {
           h('p', { class: 'evs-when', text: when }),
           h('h3', { class: 'evs-name', text: e.name }),
           h('p', { class: 'evs-time' }, h('time', { datetime: e.at.toISOString(), text: time })),
-          e.venue ? h('p', { class: 'evs-venue', text: e.venue }) : null,
+          mixed && sideOf(e) !== 'both' ? h('p', { class: 'evs-venue evs-side', text: SIDE_LABEL[sideOf(e)] }) : null,
+          e.venue || e.address ? h('p', { class: 'evs-venue', text: [e.venue, e.address].filter(Boolean).join(', ') }) : null,
           e.dressCode ? h('p', { class: 'evs-dress' }, h('span', { text: 'Dress code' }), ' ', h('b', { text: e.dressCode }), ctx.config.dressDots ? dressDots(e.dressCode) : null) : null,
           e.description ? h('p', { class: 'evs-desc', text: e.description }) : null,
           timerStyle !== 'none' && e.at > Date.now() ? timer(e.at, timerStyle, ctx, { short: true }) : null,
           h('div', { class: 'evs-actions' },
             maps ? h('a', { class: 'evs-link', href: maps, target: '_blank', rel: 'noopener noreferrer' }, 'Directions') : null,
-            ctx.config.calendar !== false ? calendarLinks({ title: `${e.name} · ${namesText(cover)}`, start: e.at, end: e.endAt, location: e.venue, details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }, true) : null)));
+            ctx.config.calendar !== false ? calendarLinks({ title: `${e.name} · ${namesText(cover)}`, start: e.at, end: e.endAt, location: [e.venue, e.address].filter(Boolean).join(', '), details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }, true) : null)));
     })));
 }
 
@@ -281,9 +283,10 @@ export const sections = {
           h('div', { class: 'ev-mark' }, rose()),
           h('div', { class: 'ev-body' },
             h('h3', { text: e.name }),
-            e.venue ? h('p', { class: 'ev-venue', text: e.venue }) : null,
+            mixedSides(items) && sideOf(e) !== 'both' ? h('p', { class: 'ev-venue ev-side', text: SIDE_LABEL[sideOf(e)] }) : null,
+            e.venue || e.address ? h('p', { class: 'ev-venue', text: [e.venue, e.address].filter(Boolean).join(', ') }) : null,
             e.description ? h('p', { class: 'ev-desc', text: e.description }) : null,
-            ctx.config.calendar !== false ? calendarLinks({ title: `${e.name} · ${namesText(ctx.content.cover)}`, start: e.at, end: e.endAt, location: e.venue, details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }, true) : null,
+            ctx.config.calendar !== false ? calendarLinks({ title: `${e.name} · ${namesText(ctx.content.cover)}`, start: e.at, end: e.endAt, location: [e.venue, e.address].filter(Boolean).join(', '), details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }, true) : null,
             img(ctx.image(e.photo), '(min-width: 700px) 300px, 60vw', 'ev-photo', e.name))
         )))
       ))
@@ -319,17 +322,17 @@ export const sections = {
 
   family(c, ctx) {
     const members = (c.members || []).filter(m => m.name);
-    if (!c.brideFamily && !c.groomFamily && !c.message && !c.intro && !members.length && !c.hosts) return null;
-    const col = (t, txt) => txt ? h('div', { class: 'fam-col' }, h('h3', { text: t }), h('p', { text: txt })) : null;
-    const side = k => members.filter(m => m.side === k);
+    if (!c.brideFamily && !c.groomFamily && !c.bridePhoto && !c.groomPhoto && !c.message && !c.intro && !members.length && !c.hosts) return null;
+    const col = (t, txt, ph) => { const res = ctx.image(ph); return txt || res ? h('div', { class: 'fam-col' }, img(res, '(min-width: 700px) 260px, 86vw', 'fam-side-photo', t), h('h3', { text: t }), txt ? h('p', { text: txt }) : null) : null; };
+    const side = k => members.filter(m => m.side === k), own = l => ctx.content.cover?.hostSide === 'groom' ? l.reverse() : l;   // the family sending the card comes first
     const memberList = (title, list) => list.length ? h('div', { class: 'fam-members' }, title ? h('h3', { text: title }) : null,
       h('ul', {}, list.map(m => h('li', { class: 'fam-m' }, img(ctx.image(m.photo), '96px', 'fam-photo', m.name), h('b', { text: m.name }), m.relation ? h('span', { text: m.relation }) : null)))) : null;
     return h('section', { class: 'sec sec-family' },
       c.blessing ? h('p', { class: 'blessing', lang: scriptLang(c.blessing), text: c.blessing }) : null,
       secHead(c.title),
       para(c.intro, 'fam-intro'),
-      h('div', { class: 'fam-grid' }, col(c.brideTitle, c.brideFamily), col(c.groomTitle, c.groomFamily)),
-      memberList(c.brideTitle, side('bride')), memberList(c.groomTitle, side('groom')), memberList(null, side('both')),
+      h('div', { class: 'fam-grid' }, ...own([col(c.brideTitle, c.brideFamily, c.bridePhoto), col(c.groomTitle, c.groomFamily, c.groomPhoto)])),
+      ...own([memberList(c.brideTitle, side('bride')), memberList(c.groomTitle, side('groom'))]), memberList(null, side('both')),
       c.hosts ? h('p', { class: 'fam-hosts' }, h('span', { text: 'Hosted by ' }), h('b', { text: c.hosts })) : null,
       c.message ? h('p', { class: 'fam-msg', text: c.message }) : null);
   },
@@ -608,6 +611,7 @@ function buildScene(sc, config, eager) {
 }
 
 export function renderInvitation(opts) {
+  opts = { ...opts, content: forHost(opts.content) };
   const { config, content } = opts;
   const ctx = { ...opts, image: opts.image || defaultImageResolver(config), cleanups: [] };
   const root = h('article', { class: config.layout === 'story' ? 'inv inv-story' : 'inv', 'data-template': config.id });

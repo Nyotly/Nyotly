@@ -7,6 +7,7 @@
 // Secrets: personal guest links, collaborator invites and mobile hashes are keyed with CUSTOMER_SECRET
 // (falls back to RATE_SALT). Changing that secret would invalidate every guest link and stored mobile hash.
 
+import { functionNames } from '../public/engine/library/host.js';
 type Json = Record<string, unknown>;
 export interface PEnv { MEDIA?: R2Bucket; SUPABASE_URL: string; SUPABASE_SECRET_KEY: string; RATE_SALT: string; CUSTOMER_SECRET?: string; RAZORPAY_KEY_ID?: string }
 export interface Inv { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string; payment_status: string }
@@ -157,7 +158,7 @@ export function functionCounts(list: any[], fnNames: string[]) {
   }
   return out;
 }
-export const fnNamesOf = (content: any): string[] => ((content?.events?.items || []) as any[]).map(e => e?.name).filter((x: unknown) => typeof x === 'string' && x).slice(0, 12);
+export const fnNamesOf = (content: any): string[] => functionNames(content);
 
 // ───────── public settings (safe to send to guests) ─────────
 export function publicSettings(settings: any) {

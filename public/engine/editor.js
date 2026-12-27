@@ -2,6 +2,7 @@
 // Access: /manage#t=<secret>. The token stays in the URL fragment, which browsers
 // never send to the server, and is passed to the API only in an Authorization header.
 // Manual save: edits stay a local draft until "Save changes" publishes a new version.
+import { fieldSide, sideOf } from './library/host.js';
 import { PLANS, planOf, upgradeCost } from './studio/plan.js';
 import { makeBook } from './book.js';
 import { loadTemplate } from './templates/setup.js';
@@ -158,6 +159,12 @@ function fieldWidget(f, path) {
       return wrap;
     }
     case 'select': {
+      if (f.look === 'cards') {   // a question with a few big answers
+        const now = val || f.default, box = h('div', { class: 'ed-cards', role: 'radiogroup', 'aria-label': f.label }, f.options.map(([v, l]) => { const r = h('input', { type: 'radio', name: id, value: v }); r.checked = v === now;
+          r.addEventListener('change', () => { setAt(S.draft, path, v); touch(); changed(true); S.panel.querySelector(`[data-path="${path}"] input[value="${v}"]`)?.focus({ preventScroll: true }); });
+          return h('label', { class: 'ed-card-opt' }, r, h('span', {}, h('b', { text: l }), f.notes?.[v] ? h('small', { text: f.notes[v] }) : null)); }));
+        wrap.append(h('span', { class: 'ed-label', text: f.label }), box, ...[help, errBox].filter(Boolean)); return wrap;
+      }
       input = h('select', { id }, (f.options || []).map(([v, l]) => h('option', { value: v, text: l })));
       input.value = val ?? f.default ?? '';
       input.addEventListener('change', () => { setAt(S.draft, path, input.value); touch(); changed(); });
@@ -221,6 +228,23 @@ function fieldWidget(f, path) {
   return wrap;
 }
 
+/** Whose card is being made: 'bride', 'groom' or 'both'. */
+const hostNow = () => sideOf({ side: S.draft?.cover?.hostSide });
+/** One family's card: its own fields come first, the other family's are folded away and optional. rows: [{ sec, f, make }] */
+function ownSideFirst(rows) {
+  const host = hostNow(), other = host === 'bride' ? 'groom' : 'bride', of = r => r.f && fieldSide(r.sec.key, r.f.key);
+  if (host === 'both' || !rows.some(r => of(r) === other)) return rows.flatMap(r => r.make());
+  const theirs = rows.filter(r => of(r) === other), last = rows.reduce((n, r, i) => of(r) ? i : n, 0), out = [];
+  rows.forEach((r, i) => {
+    if (of(r) !== other) out.push(...[r.make()].flat());
+    if (i !== last) return;
+    const filled = theirs.some(r => { const v = getAt(S.draft, `${r.sec.key}.${r.f.key}`); return v && v !== r.f.default; }), key = `side-${theirs[0].sec.key}`;
+    const d = h('details', { class: 'ed-other' }, h('summary', { text: `Add the ${other}’s side too (optional)` }), theirs.flatMap(r => r.make())); d.open = (S.openSides ||= {})[key] ?? filled;
+    d.addEventListener('toggle', () => { S.openSides[key] = d.open; }); out.push(d);
+  });
+  return out;
+}
+
 function listWidget(f, path) {
   const items = getAt(S.draft, path) || [];
   const box = h('div', { class: 'ed-list', 'data-path': path });
@@ -233,11 +257,11 @@ function listWidget(f, path) {
         h('button', { type: 'button', class: 'ed-icon', 'aria-label': `Move ${f.itemLabel} ${i + 1} up`, disabled: i === 0, onclick: () => move(i, -1) }, '↑'),
         h('button', { type: 'button', class: 'ed-icon', 'aria-label': `Move ${f.itemLabel} ${i + 1} down`, disabled: i === items.length - 1, onclick: () => move(i, 1) }, '↓'),
         h('button', { type: 'button', class: 'ed-icon ed-danger', 'aria-label': `Remove ${f.itemLabel} ${i + 1}`, onclick: () => { if (confirm(`Remove ${f.itemLabel.toLowerCase()} ${i + 1}?`)) { getAt(S.draft, path).splice(i, 1); changed(true); } } }, '✕')),
-      f.itemFields.map(sf => fieldWidget(sf, `${path}.${i}.${sf.key}`))));
+      f.itemFields.filter(sf => !(path === 'events.items' && sf.key === 'side' && hostNow() !== 'both' && [undefined, 'both', hostNow()].includes(item.side || undefined))).map(sf => fieldWidget(sf, `${path}.${i}.${sf.key}`))));
   });
   const blank = () => Object.fromEntries(f.itemFields.map(sf => [sf.key, sf.type === 'id' ? newId() : sf.type === 'toggle' ? !!sf.default : sf.type === 'select' ? (sf.default ?? sf.options?.[0]?.[0] ?? '') : '']));
   box.append(h('button', { type: 'button', class: 'ed-btn ed-add', disabled: items.length >= f.maxItems,
-    onclick: () => { getAt(S.draft, path).push(blank()); changed(true); requestAnimationFrame(() => box.querySelector('.ed-item:last-of-type input')?.focus()); } },
+    onclick: () => { const b = blank(); if (path === 'family.members' && hostNow() !== 'both') b.side = hostNow(); getAt(S.draft, path).push(b); changed(true); requestAnimationFrame(() => box.querySelector('.ed-item:last-of-type input')?.focus()); } },
     items.length >= f.maxItems ? `Maximum ${f.maxItems} reached` : `+ Add ${f.itemLabel.toLowerCase()}`),
   h('p', { class: 'ed-err', hidden: true }));
   return box;
@@ -269,8 +293,8 @@ function sectionPanel(sec, inside) {
     if (!cb.checked) { parts.push(h('p', { class: 'ed-muted', text: 'This section is hidden from guests. Turn it on to edit and show it.' })); return parts; }
   }
   let grp = null;
-  for (const f of sec.fields) { if (f.group && f.group !== grp) { grp = f.group; parts.push(h('h3', { class: 'ed-group', text: f.group })); }
-    parts.push(f.type === 'list' ? h('div', { class: 'ed-field' }, h('span', { class: 'ed-label', text: f.label }), listWidget(f, `${sec.key}.${f.key}`)) : fieldWidget(f, `${sec.key}.${f.key}`)); }
+  parts.push(...ownSideFirst(sec.fields.map(f => ({ sec, f, make: () => { const out = []; if (f.group && f.group !== grp) { grp = f.group; out.push(h('h3', { class: 'ed-group', text: f.group })); }
+    out.push(f.type === 'list' ? h('div', { class: 'ed-field' }, h('span', { class: 'ed-label', text: f.label }), listWidget(f, `${sec.key}.${f.key}`)) : fieldWidget(f, `${sec.key}.${f.key}`)); return out; } }))));
   return parts;
 }
 
@@ -766,6 +790,7 @@ function stepItem(it) {
   const el = f.type === 'list' ? h('div', { class: 'ed-field' }, h('span', { class: 'ed-label', text: f.label }), listWidget(f, path)) : fieldWidget(f, path);
   const lab = el?.querySelector(':scope > label, :scope > .ed-label');
   if (lab && f.type !== 'toggle') lab.append(h('span', { class: f.required ? 'bd-req' : 'bd-opt', text: f.required ? 'Required' : 'Optional' }));
+  if (f.look === 'cards') lab?.querySelector('.bd-opt')?.remove();
   return el;
 }
 function reviewStep() {
@@ -792,7 +817,7 @@ function renderStep() {
   S.progress.replaceChildren(journey(S.steps, S.step, i => goStep(i), !S.isNew), h('p', { class: 'bd-count', text: `Step ${S.step + 1} of ${n}` }), h('h1', { tabindex: '-1', class: 'bd-title', 'aria-label': st.title }, ...st.title.split(' ').map((w, k) => h('span', { style: `--w:${k}`, text: w }))),
     h('span', { class: 'bd-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${((S.step + 1) / n) * 100}%` })));
   S.panel.dataset.dir = S.dir || 'next'; S.panel.classList.remove('is-enter'); void S.panel.offsetWidth; S.panel.classList.add('is-enter');
-  S.panel.replaceChildren(...[st.help ? h('p', { class: 'bd-help', text: st.help }) : null, ...(st.review ? reviewStep() : st.items.flatMap(it => [stepItem(it)].flat()))].filter(Boolean));
+  S.panel.replaceChildren(...[st.help ? h('p', { class: 'bd-help', text: st.help }) : null, ...(st.review ? reviewStep() : ownSideFirst(st.items.map(it => ({ sec: it.sec, f: it.f, make: () => [stepItem(it)].flat() }))))].filter(Boolean));
   S.back.textContent = S.step === 0 ? 'Exit' : 'Back';
   S.next.textContent = st.review ? (S.paid ? 'Save & publish' : 'Save invitation') : 'Next';
   S.next.classList.toggle('is-final', !!st.review);

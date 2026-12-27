@@ -125,6 +125,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .blessing{margin:0 0 18px}
 .fam-grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:520px;margin:0 auto}
 .fam-col h3{margin:0 0 6px}
+.fam-side-photo{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;border-radius:14px;margin:0 0 12px}
 .fam-col p{margin:0;white-space:pre-line}
 .fam-msg{margin:24px auto 0;max-width:34ch}
 @media (min-width:520px){.fam-grid{grid-template-columns:1fr 1fr}}

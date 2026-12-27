@@ -3,6 +3,7 @@
 // /preview/<template>  → template preview with demo content (nothing is saved)
 import { loadTemplate } from './templates/setup.js';
 import { renderInvitation, longDate, h, nameSpan, namesText } from './render.js';
+import { forHost } from './library/host.js';
 import { rsvpSection } from './rsvp.js';
 import { OPENINGS } from './openings/list.js';
 import { makeBook } from './book.js';
@@ -68,6 +69,10 @@ async function main() {
     // the Heirloom seal shows the demo monogram; with a visitor's names it takes their initials instead
     if ((clean(qs.get('a')) || clean(qs.get('b'))) && config.opening?.type === 'heirloom') content = { ...content, closing: { ...content.closing, monogram: '' } };
     // try the owner's-own-song option in a preview: ?song=<YouTube link> (only designs that offer it; only real YouTube links play)
+    // the three versions of a wedding card: ?from=bride | groom shows the sample as one family would send it
+    if (/^(bride|groom)$/.test(qs.get('from') || '') && config.versions) { const from = qs.get('from'), v = config.versions[from] || {}, fam = content.family || {}, off = from === 'groom' ? 'bride' : 'groom';
+      content = { ...content, family: { ...fam, members: (fam.members || []).filter(m => m.side !== off), [`${off}Family`]: '' } };
+      for (const k of Object.keys(v)) content[k] = { ...content[k], ...v[k] }; content.cover = { ...content.cover, hostSide: from }; }
     if (qs.get('song')) content = { ...content, music: { ...content.music, enabled: true, track: 'youtube', youtube: String(qs.get('song')).slice(0, 500) } };
   } else if (parts[0] === 'i' && parts[1]) {
     slug = parts[1].toLowerCase();
@@ -93,6 +98,7 @@ async function main() {
   } else return fail('Invitation not found', 'Please check the link you were sent.');
 
   if (config.studio) return studioPage({ config, content, slug, mode, guest, settings, isDemo });
+  content = forHost(content);
   document.body.dataset.theme = config.id;
   // only this design's opening is downloaded; it travels alongside the styles
   const type = Object.hasOwn(OPENINGS, config.opening?.type || '') ? config.opening.type : 'envelope';

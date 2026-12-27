@@ -15,6 +15,9 @@ const ta = (key, label, max, extra = {}) => ({ key, label, type: 'textarea', max
 const g = (group, f) => ({ ...f, group });   // editor sub-heading
 
 const SIDES = [['bride', 'Bride’s side'], ['groom', 'Groom’s side'], ['both', 'Both families']];
+const HOSTS = [['bride', 'Bride’s side'], ['groom', 'Groom’s side'], ['both', 'Both together']],
+  HOST_NOTES = { bride: 'Her family and her functions. Her name comes first.', groom: 'His family and his functions. His name comes first.', both: 'One card for both families and all the functions.' },
+  EVENT_SIDES = [['both', 'Both families'], ['bride', 'Bride’s side only'], ['groom', 'Groom’s side only']];
 const ENQUIRY_TOPICS = [['travel', 'Travel & transport'], ['stay', 'Stay & hotels'], ['venue', 'Venue & directions'], ['rsvp', 'RSVP'], ['other', 'Something else']];
 
 /* Each entry: key, number (1–16), name (library name), label (editor tab), description, fields. */
@@ -33,6 +36,7 @@ export const WEDDING_SECTIONS = [
   { n: 2, key: 'cover', name: 'The Wedding Announcement', label: 'Main details',
     description: 'Couple names, date, time, place, family line and hashtag — the first thing guests see.',
     fields: [
+      { key: 'hostSide', label: 'Who is creating this card?', type: 'select', look: 'cards', default: 'both', options: HOSTS, notes: HOST_NOTES, help: 'You can change this at any time. Nothing you have typed is lost.' },
       t('partnerA', 'Bride’s name', 30, { required: true, placeholder: 'e.g. Janaki' }),
       t('partnerB', 'Groom’s name', 30, { required: true, placeholder: 'e.g. Amit' }),
       t('heading', 'Line above the names', 80, { default: 'Together with their families' }),
@@ -72,21 +76,21 @@ export const WEDDING_SECTIONS = [
     description: 'Portraits and profiles of the couple.',
     fields: [
       t('title', 'Heading', 60, { default: 'Meet the Bride & Groom' }),
-      g('First person', { key: 'photoA', label: 'Portrait', type: 'image' }), g('First person', t('nameA', 'Full name', 60)), g('First person', ta('bioA', 'Introduction', 300)),
-      g('First person', t('eduA', 'Education', 100)), g('First person', t('workA', 'Profession', 100)), g('First person', t('hobbiesA', 'Hobbies & interests', 140)),
-      g('First person', t('langsA', 'Languages', 100)), g('First person', ta('messageA', 'Personal message', 300)),
-      g('First person', t('nicknameA', 'Nickname (optional)', 40)), g('First person', ta('rootsA', 'Roots: family, hometown, ancestral village (optional)', 400)),
-      g('First person', ta('journeyA', 'Journey: achievements & milestones (optional)', 400)), g('First person', ta('worldA', 'World: passions, favourite things, personality (optional)', 400)),
-      g('First person', ta('secretsA', 'Little secrets: childhood memories, fun facts, dreams (optional)', 400)),
-      g('Second person', { key: 'photoB', label: 'Portrait', type: 'image' }), g('Second person', t('nameB', 'Full name', 60)), g('Second person', ta('bioB', 'Introduction', 300)),
-      g('Second person', t('eduB', 'Education', 100)), g('Second person', t('workB', 'Profession', 100)), g('Second person', t('hobbiesB', 'Hobbies & interests', 140)),
-      g('Second person', t('langsB', 'Languages', 100)), g('Second person', ta('messageB', 'Personal message', 300)),
-      g('Second person', t('nicknameB', 'Nickname (optional)', 40)), g('Second person', ta('rootsB', 'Roots: family, hometown, ancestral village (optional)', 400)),
-      g('Second person', ta('journeyB', 'Journey: achievements & milestones (optional)', 400)), g('Second person', ta('worldB', 'World: passions, favourite things, personality (optional)', 400)),
-      g('Second person', ta('secretsB', 'Little secrets: childhood memories, fun facts, dreams (optional)', 400)),
+      g('The bride', { key: 'photoA', label: 'Portrait', type: 'image' }), g('The bride', t('nameA', 'Full name', 60)), g('The bride', ta('bioA', 'Introduction', 300)),
+      g('The bride', t('eduA', 'Education', 100)), g('The bride', t('workA', 'Profession', 100)), g('The bride', t('hobbiesA', 'Hobbies & interests', 140)),
+      g('The bride', t('langsA', 'Languages', 100)), g('The bride', ta('messageA', 'Personal message', 300)),
+      g('The bride', t('nicknameA', 'Nickname (optional)', 40)), g('The bride', ta('rootsA', 'Roots: family, hometown, ancestral village (optional)', 400)),
+      g('The bride', ta('journeyA', 'Journey: achievements & milestones (optional)', 400)), g('The bride', ta('worldA', 'World: passions, favourite things, personality (optional)', 400)),
+      g('The bride', ta('secretsA', 'Little secrets: childhood memories, fun facts, dreams (optional)', 400)),
+      g('The groom', { key: 'photoB', label: 'Portrait', type: 'image' }), g('The groom', t('nameB', 'Full name', 60)), g('The groom', ta('bioB', 'Introduction', 300)),
+      g('The groom', t('eduB', 'Education', 100)), g('The groom', t('workB', 'Profession', 100)), g('The groom', t('hobbiesB', 'Hobbies & interests', 140)),
+      g('The groom', t('langsB', 'Languages', 100)), g('The groom', ta('messageB', 'Personal message', 300)),
+      g('The groom', t('nicknameB', 'Nickname (optional)', 40)), g('The groom', ta('rootsB', 'Roots: family, hometown, ancestral village (optional)', 400)),
+      g('The groom', ta('journeyB', 'Journey: achievements & milestones (optional)', 400)), g('The groom', ta('worldB', 'World: passions, favourite things, personality (optional)', 400)),
+      g('The groom', ta('secretsB', 'Little secrets: childhood memories, fun facts, dreams (optional)', 400)),
       g('Together', ta('story', 'Short story (optional — use “Our story” for the full version)', 1200)),
       g('Together', { key: 'littleThings', label: 'The little things that make us, us (optional)', type: 'list', maxItems: 10, itemLabel: 'Little thing', itemFields: [
-        t('label', 'What', 40, { required: true, placeholder: 'e.g. Favourite food' }), t('a', 'First person', 80), t('b', 'Second person', 80)] })
+        t('label', 'What', 40, { required: true, placeholder: 'e.g. Favourite food' }), t('a', 'The bride', 80), t('b', 'The groom', 80)] })
     ] },
   { n: 6, key: 'family', name: 'Our Families', label: 'Families', toggleable: true,
     description: 'Parents, grandparents, siblings, hosts and blessings.',
@@ -94,8 +98,10 @@ export const WEDDING_SECTIONS = [
       t('blessing', 'Blessing (optional)', 80, { placeholder: '॥ श्री गणेशाय नमः ॥' }),
       t('title', 'Heading', 60, { default: 'With the blessings of' }),
       ta('intro', 'Family introduction', 400),
-      t('brideTitle', 'Bride’s family heading', 60, { default: 'Bride’s family' }), ta('brideFamily', 'Bride’s family', 300),
-      t('groomTitle', 'Groom’s family heading', 60, { default: 'Groom’s family' }), ta('groomFamily', 'Groom’s family', 300),
+      { key: 'brideShow', label: 'Show the bride’s family on this card', type: 'toggle', default: true },
+      t('brideTitle', 'Bride’s family heading', 60, { default: 'Bride’s family' }), ta('brideFamily', 'Bride’s family: names or a few lines', 300), { key: 'bridePhoto', label: 'Bride’s family photo (optional)', type: 'image' },
+      { key: 'groomShow', label: 'Show the groom’s family on this card', type: 'toggle', default: true },
+      t('groomTitle', 'Groom’s family heading', 60, { default: 'Groom’s family' }), ta('groomFamily', 'Groom’s family: names or a few lines', 300), { key: 'groomPhoto', label: 'Groom’s family photo (optional)', type: 'image' },
       { key: 'members', label: 'Family members (optional)', type: 'list', maxItems: 24, itemLabel: 'Member', itemFields: [
         { key: 'side', label: 'Side', type: 'select', default: 'bride', options: SIDES }, t('relation', 'Relation', 40, { placeholder: 'e.g. Grandmother' }),
         t('name', 'Name', 80, { required: true }), { key: 'photo', label: 'Photo', type: 'image' }] },
@@ -114,7 +120,7 @@ export const WEDDING_SECTIONS = [
         { key: 'id', label: 'ID', type: 'id' },
         t('name', 'Function name', 60, { required: true, placeholder: 'e.g. Haldi' }),
         { key: 'date', label: 'Date', type: 'date', required: true }, { key: 'start', label: 'Start time', type: 'time', required: true }, { key: 'end', label: 'End time (optional)', type: 'time' },
-        t('venue', 'Venue', 120), ta('description', 'Description', 300), { key: 'photo', label: 'Photo (optional)', type: 'image' },
+        { key: 'side', label: 'Whose function is it?', type: 'select', default: 'both', options: EVENT_SIDES }, t('venue', 'Venue: home, community hall, hotel… (optional)', 120, { placeholder: 'e.g. At our home' }), ta('address', 'Address (optional)', 250), ta('description', 'Description', 300), { key: 'photo', label: 'Photo (optional)', type: 'image' },
         ...eventDesignFields,
         ta('rituals', 'Rituals (optional)', 300), t('hosts', 'Hosted by (optional)', 120),
         t('coordinator', 'Coordinator (optional)', 60), { key: 'coordinatorPhone', label: 'Coordinator phone', type: 'phone' },

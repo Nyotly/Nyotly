@@ -2,6 +2,7 @@ import { Motion } from '/motion/motion.js';
 // NYOTLY Invitation Engine — RSVPModule.
 import { h, longDate } from './render.js';
 import { eventInstant } from './schema.js';
+import { functionNames } from './library/host.js';
 
 const keyFor = slug => `nyotly-rsvp-${slug}`;
 const store = {
@@ -46,7 +47,7 @@ export function rsvpSection({ slug, mode, guest = null, settings = null }) {
     const msg = h('textarea', { id: 'rsvp-msg', name: 'message', maxlength: '500', rows: '3' }); if (reply?.message) msg.value = reply.message;
 
     // functions: guest sees only those they are invited to
-    const allFns = (ctx?.content?.events?.show !== false ? (ctx?.content?.events?.items || []) : []).filter(e => e.name).slice(0, 12).map(e => e.name);
+    const allFns = ctx?.content?.events?.show !== false ? functionNames(ctx?.content) : [];
     const myFns = guest?.functions?.length ? allFns.filter(f => guest.functions.includes(f)) : allFns;
     let fnRows = null, fnSel = [];
     if (opt.perFunction && myFns.length > 1) {

@@ -124,7 +124,7 @@ export function page(root, { config, content, image, cleanups, still }) {
   inviteSection(sec('invite'), content.invite, cover, { A, B, reveal, still });
 
   coupleSection(sec('couple'), content.couple, { image, reveal });
-  familySection(sec('family'), content.family, { image, sheet });
+  familySection(sec('family'), content.family, { image, sheet, host: content.cover?.hostSide });
   wheelSection(sec('events'), { monoTxt });
   countdownSection(sec('countdown'), cover, { A, B, reveal, still, cleanups });
   memoriesSection(sec('gallery'), gal, { image, doc, reveal, still, cleanups });
@@ -209,14 +209,15 @@ function coupleSection(el, c, { image, reveal }) {
 }
 
 /* ── Meet our families: the house coverflow — a lit centre frame, the others turning away in depth ── */
-function familySection(el, c, { image, sheet }) {
+function familySection(el, c, { image, sheet, host }) {
   if (!el || !c) return;
   const head = el.querySelector('.sec-head');
   const SIDE = { bride: c.brideTitle || 'The bride’s family', groom: c.groomTitle || 'The groom’s family', both: 'Together' };
   let people = (c.members || []).filter(m => m.name || m.photo).map(m => ({ ...m, side: SIDE[m.side] ? m.side : 'both' }));
   if (!people.length) people = [['bride', c.brideFamily], ['groom', c.groomFamily]].filter(x => x[1]).map(([side, name]) => ({ side, name, relation: SIDE[side] }));
+  for (const k of ['groom', 'bride']) if (c[`${k}Photo`]) { people = people.filter(m => !(m.side === k && !m.photo && m.relation === SIDE[k])); people.unshift({ side: k, name: c[`${k}Family`] || SIDE[k], relation: SIDE[k], photo: c[`${k}Photo`] }); }   // the family's own photo comes first
   if (!people.length) return;
-  people.sort((x, y) => ['bride', 'groom', 'both'].indexOf(x.side) - ['bride', 'groom', 'both'].indexOf(y.side));
+  const turn = host === 'groom' ? ['groom', 'bride', 'both'] : ['bride', 'groom', 'both']; people.sort((x, y) => turn.indexOf(x.side) - turn.indexOf(y.side));
   const n = people.length; let i = 0;
   const ini = m => initials(clean(m.name).split(/\s*&\s*|\s+/).filter(w => !/^(smt|shri|sri|the|family|families|and)\.?$/i.test(w)).slice(0, 2)) || '❀';
   const cards = people.map((m, k) => { const res = image(m.photo);
