@@ -103,3 +103,6 @@ body[data-theme="velvet-stage-wedding-001"] .music-ctl{background:radial-gradien
 @media(min-width:761px){body[data-theme="velvet-stage-wedding-001"] .vs.inv:not(.inv-story) .cover-names{flex-flow:row nowrap;width:max-content;max-width:94vw;margin-inline:auto}body[data-theme="velvet-stage-wedding-001"] .vs.inv:not(.inv-story) .cover-names>span{white-space:nowrap}}
 /* the ticket and the lamp sit on the valance, above the stage picture, so neither is ever over words */
 body[data-theme="velvet-stage-wedding-001"] .music-ctl{top:max(8px,env(safe-area-inset-top));bottom:auto;right:10px}body[data-theme="velvet-stage-wedding-001"]:is(.kit-reading,.kit-typing) .vs-menu:not(:focus-within),body[data-theme="velvet-stage-wedding-001"]:is(.kit-reading,.kit-typing) .music-ctl:not(:focus-within){translate:0 -190%}@media(min-width:900px){body[data-theme="velvet-stage-wedding-001"] .music-ctl{right:auto;left:calc(56vw - 78px)}.vs-menu{left:20px;top:12px}}
+/* short phones: the date needs a little more floor, so the couple stand higher and the names are smaller */
+@media(max-width:760px){.vs-actor{bottom:max(calc(8% + 6%*var(--full)),calc(104px*var(--full)))}}
+@media(max-width:760px) and (max-height:720px){.vs-actor{height:calc(var(--h)*.96%)}body[data-theme="velvet-stage-wedding-001"] .vs.inv:not(.inv-story) .cover-names{font-size:2.6rem}}
