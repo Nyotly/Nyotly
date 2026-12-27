@@ -1,5 +1,6 @@
 /* Ivory Floral — ivory paper, an ivory rose, champagne satin. Mostly air: size and space do the work that boxes do elsewhere. */
 @import url('/engine/wedding-kit/kit.css');
+[data-theme="ivory-floral-wedding-001"] .inv{--inv-max:100%;width:100%}body[data-theme="ivory-floral-wedding-001"] .inv:not(.inv-story){width:100%;max-width:none}
 [data-theme="ivory-floral-wedding-001"]{--ivory:#F8F3E9;--white:#FFFDF8;--ink:#33301F;--soft:#625D49;--leaf:#66744F;--gold:#9A7234;--satin:#D7B48A;--display:"Italiana","Tiro Devanagari Hindi",Didot,Georgia,serif;--serif:var(--display);--body:"Figtree","Noto Sans Devanagari",system-ui,sans-serif;--ui-font:var(--body);--page-bg:#F8F3E9;--card-bg:var(--white)}
 body[data-theme="ivory-floral-wedding-001"]{background:#F8F3E9}
 [data-theme="ivory-floral-wedding-001"] .demo-badge{background:rgba(255,253,248,.86);color:#33301F;font-family:var(--body);z-index:7}

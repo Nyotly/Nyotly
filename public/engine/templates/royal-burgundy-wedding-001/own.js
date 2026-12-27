@@ -9,7 +9,7 @@ import { film } from '../../wedding-kit/film.js';
 const G = '/engine/templates/royal-burgundy-wedding-001/assets', clean = v => String(v || '').trim(), clamp = v => Math.min(1, Math.max(0, v)), pad = n => String(n).padStart(2, '0');
 // pictures 0–7: the doors open. From 7 on each picture is 60 cm further; a wall with a doorway stands every seven metres.
 const N = 73, metres = i => 3 + .6 * Math.max(0, i - 7), at = m => 7 + (m - 3) / .6;
-const rooms = film({ src: (k, i) => `${G}/suite/${k[0]}${pad(i)}.webp`, step: i => i < 7 ? 0 : .6, depth: i => { const y = metres(i); if (y > 41) return 20; const next = Math.ceil((y + .35) / 7) * 7 - .25 - y; return next < .9 ? 6.5 : next; }, tall: { count: N, size: [640, 1388], vp: [.5, .534], anchor: .5 }, wide: { count: N, size: [1280, 720], vp: [.5, .583], anchor: .5 } });
+const rooms = film({ src: (k, i) => `${G}/suite/${k[0]}${pad(i)}.webp`, step: i => i < 7 ? 0 : .6, depth: i => { const y = metres(i); if (y > 41) return 20; const next = Math.ceil((y + .35) / 7) * 7 - .25 - y; return next < .9 ? 6.5 : next; }, tall: { count: N, size: [640, 1388], vp: [.5, .534], anchor: .5 }, wide: { count: N, has: Array.from({ length: N }, (_, i) => i).filter(i => i < 8 || i % 2 || i === N - 1), size: [1280, 720], vp: [.5, .583], anchor: .5 } });
 
 export const opening = args => ownOpening(args, 'bo', s => {
   const c = h('canvas', { class: 'bo-rooms', 'aria-hidden': 'true' }), draw = rooms.on(c), size = () => [s.stage.clientWidth, s.stage.clientHeight]; let i = 0, done = false, id = 0;
