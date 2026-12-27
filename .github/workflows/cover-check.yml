@@ -31,7 +31,7 @@ jobs:
         if: always()
         with: { name: 'covers-${{ matrix.shard }}', path: /tmp/shots, retention-days: 7 }
   journeys:
-    if: contains(github.event.head_commit.message, '[journeys]')
+    if: contains(github.event.head_commit.message, '[journeys]') && !contains(github.event.head_commit.message, '[one]')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -53,6 +53,8 @@ jobs:
         shard: ${{ fromJSON(contains(github.event.head_commit.message, '[one]') && '[0]' || '[0, 1, 2]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -71,12 +73,19 @@ jobs:
           case "$MSG" in *"[show]"*) node scripts/check/show.cjs $ids;; esac
           case "$MSG" in *"[details]"*) node scripts/check/details.cjs $(grep -v '^#' .github/details-check.txt);; esac
           case "$MSG" in *"[audit]"*|*"[mirror]"*|*"[near]"*|*"[parts]"*|*"[details]"*|*"[show]"*) ;; *) node scripts/check/motion.cjs $ids;; esac
+          case "$MSG" in *"[one]"*"[journeys]"*|*"[journeys]"*"[one]"*) cp -r /tmp/tools/node_modules/playwright-core node_modules/; MEMORIES=1 BROWSER=1 OUT=/tmp/shots node scripts/check/journeys.mjs $ids | tee /tmp/j.txt; cp /tmp/j.txt /tmp/shots/journeys.txt;; esac
+      # one small check brings its own pictures back, so no second machine is started for it
+      - if: always() && contains(github.event.head_commit.message, '[one]')
+        run: |
+          cd /tmp/shots && git init -q -b "design-pictures-${{ github.run_id }}" && git add -A
+          git -c user.name="design-check" -c user.email="design-check@users.noreply.github.com" commit -qm "Results of cover check ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'covers-motion-${{ matrix.shard }}', path: /tmp/shots, retention-days: 7 }
   results:
     needs: [covers, journeys, motion]
-    if: always()
+    if: always() && !contains(github.event.head_commit.message, '[one]')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
