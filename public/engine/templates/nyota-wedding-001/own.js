@@ -277,12 +277,34 @@ export function page(root, { config, content, image, cleanups, still }) {
   // welcome: the invitation, on a scroll that unrolls
   const inv = on('invite') ? content.invite : null;
   if (inv && (inv.hosts || inv.request || inv.message || inv.verse)) {
-    const scroll = h('div', { class: 'rw-scroll' }, h('i', { class: 'rw-roll rw-roll-t' }), h('div', { class: 'rw-scroll-p' },
-      inv.blessing ? h('p', { class: 'rw-sc-b', lang: 'hi', text: inv.blessing }) : null, inv.verse ? h('p', { class: 'rw-sc-v', lang: 'sa', text: inv.verse }) : null,
-      inv.greeting ? h('p', { class: 'rw-sc-g', text: inv.greeting }) : null, inv.hosts ? h('p', { class: 'rw-sc-h', text: inv.hosts }) : null, inv.request ? h('p', { class: 'rw-sc-r', text: inv.request }) : null,
-      h('p', { class: 'rw-sc-n' }, h('span', { text: A }), B ? h('i', { text: inv.connector || '&' }) : null, B ? h('span', { text: B }) : null),
-      inv.message ? h('p', { class: 'rw-sc-m', text: inv.message }) : null), h('i', { class: 'rw-roll rw-roll-b' }));
-    const w = h('div', { class: 'rw-band rw-welcome' }, corners(), art.ganesha ? h('img', { class: 'rw-wl-gn', src: art.ganesha, alt: 'Shri Ganesh', loading: 'lazy', decoding: 'async' }) : null, h('p', { class: 'rw-ph-hi', lang: 'hi', text: 'शुभ विवाह' }), h('h2', { class: 'rw-h2', text: 'With the blessings of our families' }), cover.message ? h('p', { class: 'rw-lead', text: cover.message }) : null, scroll); home.append(w); reveal(w);
+    // both families on lines of their own; anything else stays as the family wrote it
+    const hosts = clean(inv.hosts), two = /^(.{8,}?)\s+(and|&|और|एवं|तथा)\s+((?:smt|shri|sh|mr|mrs|dr|श्री|श्रीमती)\b.{6,}|(?:श्री|श्रीमती).{6,})$/i.exec(hosts);
+    const ink = (el, i) => { if (el) el.style.setProperty('--i', i); return el; };
+    const lines = [inv.blessing ? h('p', { class: 'rw-sc-b', lang: 'hi', text: inv.blessing }) : null, inv.verse ? h('p', { class: 'rw-sc-v', lang: 'sa', text: inv.verse }) : null,
+      inv.blessing || inv.verse ? h('div', { class: 'rw-sc-line', 'aria-hidden': 'true' }, libArt('rmg-x04-divider-lotus-gold-v1')) : null,
+      inv.greeting ? h('p', { class: 'rw-sc-g', text: inv.greeting }) : null,
+      hosts ? h('p', { class: 'rw-sc-h' }, two ? [h('span', { text: two[1] }), ' ', h('i', { text: two[2] }), ' ', h('span', { text: two[3] })] : h('span', { text: hosts })) : null, inv.request ? h('p', { class: 'rw-sc-r', text: inv.request }) : null,
+      h('p', { class: 'rw-sc-n', style: `--w:${Math.max(4, ...`${A} ${B || ''}`.split(/\s+/).map(x => x.length))}` }, h('span', { text: A }), B ? h('i', { text: inv.connector || '&' }) : null, B ? h('span', { text: B }) : null),
+      inv.message ? h('p', { class: 'rw-sc-m', text: inv.message }) : null].filter(Boolean).map(ink);
+    const scroll = h('div', { class: 'rw-scroll' }, h('i', { class: 'rw-roll rw-roll-t', 'aria-hidden': 'true' }),
+      h('div', { class: 'rw-scroll-p' }, h('div', { class: 'rw-sc-paper' }, h('div', { class: 'rw-sc-toran', 'aria-hidden': 'true' }, libArt('rmg-x39-toran-jasmine-v1')), lines)),
+      h('i', { class: 'rw-roll rw-roll-b', 'aria-hidden': 'true' }, h('b'), h('b')), h('span', { class: 'rw-sc-seal', 'aria-hidden': 'true', text: monogramOf(content) }));
+    // the lower rod travels down with the cloth, so it needs to know how long the cloth is
+    const long = () => scroll.style.setProperty('--H', `${scroll.querySelector('.rw-scroll-p').offsetHeight}px`);
+    if (!still && 'ResizeObserver' in win) { const ro = new ResizeObserver(long); ro.observe(scroll.querySelector('.rw-scroll-p')); cleanups.push(() => ro.disconnect()); }
+    // Shri Ganesh between two lamps; a tap offers flowers
+    let shrine = null;
+    if (art.ganesha) {
+      const fall = h('div', { class: 'rw-of', 'aria-hidden': 'true' }), said = h('span', { class: 'rw-pj-say', 'aria-live': 'polite' }), lamp = () => h('span', { class: 'rw-pj-dp', 'aria-hidden': 'true' }, libArt('rmg-x22-diya-lotus-v1'));
+      const offer = h('button', { type: 'button', class: 'rw-pj-btn' }, h('span', { lang: 'hi', text: 'पुष्प अर्पण' }), h('span', { text: 'Offer flowers' }));
+      shrine = h('div', { class: 'rw-pj' }, h('div', { class: 'rw-pj-st' }, lamp(), h('img', { class: 'rw-wl-gn', src: art.ganesha, alt: 'Shri Ganesh', loading: 'lazy', decoding: 'async' }), lamp(), fall), offer, said);
+      const give = () => {
+        fall.replaceChildren(...Array.from({ length: 26 }, (_, i) => h('i', { style: `--x:${(i * 37 + Math.random() * 14) % 100}%;--p:${i % 8};--d:${(i % 9) * .13 + Math.random() * .2}s;--t:${1.7 + Math.random() * .9}s;--y:${Math.random() * 16}px;--r:${Math.round(Math.random() * 500 - 250)}deg` })));
+        shrine.classList.remove('is-lit'); void shrine.offsetWidth; shrine.classList.add('is-lit'); said.textContent = ''; said.append(h('span', { lang: 'hi', text: 'शुभं भवतु' }), ' · May all be well');
+      };
+      offer.addEventListener('click', give); shrine.querySelector('.rw-wl-gn').addEventListener('click', give);
+    }
+    const w = h('div', { class: 'rw-band rw-welcome' }, corners(), shrine, h('p', { class: 'rw-ph-hi', lang: 'hi', text: 'शुभ विवाह' }), h('h2', { class: 'rw-h2', text: 'With the blessings of our families' }), cover.message ? h('p', { class: 'rw-lead', text: cover.message }) : null, scroll); home.append(w); reveal(w); reveal(scroll);
   }
   if (art.cloudPalace) { const cl = h('div', { class: 'rw-cloud', 'aria-hidden': 'true' }, h('img', { src: art.cloudPalace, alt: '', loading: 'lazy', decoding: 'async' })); home.append(cl); reveal(cl); }
   // the scratch: gold foil lies over the three tiles; a finger, a mouse or the button lifts it
@@ -600,7 +622,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     if (r.bottom > 0 && span > 0) { const q = clamp((bar.offsetHeight - r.top) / span), g = clamp((q - .22) / .66), e = g * g * (3 - 2 * g);
       inner.style.transform = `translate3d(0,${(-q * 26).toFixed(2)}vh,0)`; inner.style.opacity = (1 - clamp((q - .08) / .34)).toFixed(3); inner.style.visibility = q > .45 ? 'hidden' : '';
       sun.style.transform = `translate3d(-50%,${(q * 16).toFixed(2)}vh,0) rotate(${(q * 40).toFixed(1)}deg)`; pal.style.transform = `translate3d(-50%,0,0) scale(${(1 + e * 1.9).toFixed(4)})`; toranEl.style.transform = `translate3d(0,${(-q * 60).toFixed(1)}%,0)`;
-      const w = e * Math.max(W * 1.5, H * .95), t = e * H * 2.05; gate.style.clipPath = archPath(W / 2, H + 1, w, t); gateG.style.clipPath = archPath(W / 2, H + 1, w + 14 + e * 26, t + 14 + e * 40); home.style.setProperty('--wl', clamp((q - .6) / .22).toFixed(3)); gate.style.opacity = gateG.style.opacity = g > .01 ? 1 : 0; }
+      const w = e * Math.max(W * 1.5, H * .95), t = e * H * 2.05; gate.style.clipPath = archPath(W / 2, H + 1, w, t); gateG.style.clipPath = archPath(W / 2, H + 1, w + 14 + e * 26, t + 14 + e * 40); home.style.setProperty('--wl', clamp((q - .5) / .22).toFixed(3)); home.classList.toggle('is-hero', q < .5); gate.style.opacity = gateG.style.opacity = g > .01 ? 1 : 0; }
     turning.forEach(m => { const b = m.getBoundingClientRect(); if (b.bottom > 0 && b.top < vh) m.style.transform = `translate(-50%,-50%) rotate(${((vh - b.top) * .09).toFixed(2)}deg)`; }); };
   const ask = () => { tickQ ||= win.requestAnimationFrame(move); };
   win.addEventListener('scroll', ask, { passive: true }); win.addEventListener('resize', ask); cleanups.push(() => { win.removeEventListener('scroll', ask); win.removeEventListener('resize', ask); });
