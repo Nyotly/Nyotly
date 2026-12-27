@@ -229,8 +229,8 @@ export function page(root, { config, content, image, cleanups, still }) {
   const mk = (k, title) => { const p = h('section', { class: `rw-page rw-p-${k}`, id: `rw-${k}`, 'data-page': k, 'aria-label': title }); pages[k] = p; titles[k] = title; return p; };
   const turning = [];   // the mandala behind each heading turns as the page moves
   const libArt = id => { const a = getWeddingAsset(id); return a ? h('img', { class: 'rw-lib-art', src: a.src, width: a.width, height: a.height, alt: '', loading: 'lazy', decoding: 'async' }) : ''; };   // one picture from the shared wedding library
-  const pageHead = (p, hindi, title, line) => { const m = mandala(16, 'rw-ph-man'); turning.push(m);
-    const em = art.emblem?.[p.id.slice(3)], hd = h('header', { class: `rw-ph${em ? ' has-em' : ''}` }, m, em ? h('img', { class: 'rw-ph-em', src: em, alt: '', loading: 'lazy', decoding: 'async' }) : null, h('p', { class: 'rw-ph-hi', lang: 'hi', text: hindi }), h('h2', { class: 'rw-ph-t' }, h('span', { text: title })), line ? h('p', { class: 'rw-ph-l', text: line }) : null, h('i', { class: 'rw-hl', 'aria-hidden': 'true' })); p.append(hd); reveal(hd); };
+  const pageHead = (p, hindi, title, line) => {
+    const em = art.emblem?.[p.id.slice(3)], hd = h('header', { class: `rw-ph${em ? ' has-em' : ''}` }, em ? h('img', { class: 'rw-ph-em', src: em, alt: '', loading: 'lazy', decoding: 'async' }) : null, h('p', { class: 'rw-ph-hi', lang: 'hi', text: hindi }), h('h2', { class: 'rw-ph-t' }, h('span', { text: title })), line ? h('p', { class: 'rw-ph-l', text: line }) : null, h('i', { class: 'rw-hl', 'aria-hidden': 'true' })); p.append(hd); reveal(hd); };
   const corners = () => art.floral ? h('div', { class: 'rw-corners', 'aria-hidden': 'true' }, h('img', { src: art.floral, alt: '', loading: 'lazy', decoding: 'async' }), h('img', { src: art.floral, alt: '', loading: 'lazy', decoding: 'async' })) : null;
   const rsvpHref = rsvpSec ? '#rw-rsvp' : null;
   const menuBtn = (cls, ...kids) => h('button', { type: 'button', class: cls, 'aria-haspopup': 'dialog', 'aria-expanded': 'false', onclick: () => openMenu() }, kids);
@@ -448,33 +448,52 @@ export function page(root, { config, content, image, cleanups, still }) {
     h('div', { class: 'rw-lv-t' }, h('p', { class: 'rw-lv-hi', lang: 'hi', text: 'आज का उत्सव' }), h('h2', { class: 'rw-lv-h', text: 'Live updates' }), liveSay)); lp.append(liveCard); reveal(liveCard);
   door('live', 'Live updates', 'What is happening now', 'live'); if (isLive) lp.hidden = true;   // appears when the family posts an announcement
   // Wishes
-  const wp = mk('wishes', 'Wishes'); pageHead(wp, 'आशीर्वाद', 'Wedding wishes', 'Leave your blessings for the couple'); wp.append(libArt('guestbook-maroon'));
+  const wp = mk('wishes', 'Wishes'), night = h('div', { class: 'rw-ws-sky', 'aria-hidden': 'true' }, Array.from({ length: 7 }, (_, i) => h('i', { style: `--x:${[8, 84, 26, 68, 46, 94, 15][i]}%;--s:${[1, .8, .6, .95, .5, .6, .7][i]};--d:${-i * 3.7}s;--t:${[19, 23, 29, 21, 31, 26, 24][i]}s` }))); wp.append(night);
+  pageHead(wp, 'आशीर्वाद', 'Wedding wishes', 'Write in our wedding book, and your blessing rises like a lantern');
   const wall2 = h('div', { class: 'rw-notes' }), wishSlot = h('div', { class: 'rw-wish-slot' }); wp.append(wishSlot, wall2);
+  // the open book: a few ready blessings to begin with; the form itself is the engine's own
+  const wishBook = form => { const says = h('div', { class: 'rw-ws-chips', role: 'group', 'aria-label': 'Begin with a blessing' }, [['सदा सुखी रहो', 'hi'], ['Stay happy, always'], ['Congratulations to you both!']].map(([t, lang]) => h('button', { type: 'button', ...(lang ? { lang } : {}), text: t, onclick: () => { const x = form.querySelector('textarea'); if (!x || x.value.includes(t)) return; x.value = `${x.value.trim()}${x.value.trim() ? ' ' : ''}${t}`.slice(0, 500); x.focus({ preventScroll: true }); } })));
+    const book = h('div', { class: 'rw-wish-card' }, h('i', { class: 'rw-ws-mark', 'aria-hidden': 'true' }), h('p', { class: 'rw-ws-k', text: 'Begin with a blessing' }), says, form); reveal(book); return book; };
+  const lanternsUp = () => { if (still) return; const up = h('div', { class: 'rw-ws-up', 'aria-hidden': 'true' }, Array.from({ length: 9 }, (_, i) => h('i', { style: `--x:${8 + i * 10.5}%;--s:${(.7 + (i * 7 % 5) / 8).toFixed(2)};--d:${(i * 5 % 9) * .16}s` }))); wp.append(up); setTimeout(() => up.remove(), 7500); };
+  const onWish = e => { if (e.detail?.d === 'wish') { wishSlot.querySelectorAll('.rw-ws-chips,.rw-ws-k').forEach(x => x.remove()); lanternsUp(); } }; doc.addEventListener('nyotly:ev', onWish); cleanups.push(() => doc.removeEventListener('nyotly:ev', onWish));
   door('wishes', 'Wedding wishes', 'Leave your blessings', 'quill');
   // Contact
   const ct = (on('contacts') && content.contacts.items || []).filter(x => x.name && x.phone);
   if (ct.length) { const p = mk('contact', 'Contact'); pageHead(p, 'संपर्क', content.contacts.title || 'Contact the family', content.contacts.intro);
-    p.append(h('ul', { class: 'rw-contacts' }, ct.map(x => h('li', { class: 'rw-contact' }, h('span', { class: 'rw-ct-ini', 'aria-hidden': 'true', text: initials([x.name]).join('') }), h('div', {}, h('b', { text: x.name }), x.role ? h('small', { text: x.role }) : null),
-      h('div', { class: 'rw-ct-acts' }, h('a', { class: 'rw-round', href: `tel:${tel(x.phone)}`, 'aria-label': `Call ${x.name}` }, icon('phone')), x.whatsapp !== false ? h('a', { class: 'rw-round', href: `https://wa.me/${wa(x.phone)}`, ...ext, 'aria-label': `WhatsApp ${x.name}` }, icon('chat')) : null)))));
+    const ring = () => { const b = p.querySelector('.rw-ph-em'); if (!b || still) return; b.classList.remove('is-rung'); void b.offsetWidth; b.classList.add('is-rung'); };
+    const face = role => { if (!demoBadge) return null; const m = /^(bride|groom).*?(father|mother|brother|sister)$/i.exec(role); return m && art.people?.[m[1].toLowerCase()]?.[m[2].toLowerCase()]; };   // painted people only on the sample; a family's card shows initials
+    p.append(h('ul', { class: `rw-contacts${ct.length > 1 ? '' : ' is-one'}` }, ct.map((x, i) => { const f = face(clean(x.role)), li = h('li', { class: 'rw-contact', style: `--i:${i}` },
+      h('span', { class: 'rw-ct-pic', 'aria-hidden': 'true' }, f ? h('img', { src: f, alt: '', loading: 'lazy', decoding: 'async' }) : [mandala(12, 'rw-ct-man'), h('b', { text: initials([x.name]).join('') })]),
+      h('div', { class: 'rw-ct-t' }, h('h3', { text: x.name }), x.role ? h('p', { text: x.role }) : null),
+      h('div', { class: 'rw-ct-acts' }, h('a', { class: 'rw-ct-call', href: `tel:${tel(x.phone)}`, 'aria-label': `Call ${x.name}`, onclick: ring }, icon('phone'), 'Call'), x.whatsapp !== false ? h('a', { class: 'rw-ct-wa', href: `https://wa.me/${wa(x.phone)}`, ...ext, 'aria-label': `WhatsApp ${x.name}`, onclick: ring }, icon('chat'), 'WhatsApp') : null)); reveal(li); return li; })));
     door('contact', 'Contact', 'Call or message the family', 'phone'); }
   // FAQs
   const fq = (on('faq') && content.faq.items || []).filter(x => x.q);
   if (fq.length) { const p = mk('faq', 'FAQs'); pageHead(p, 'आपके प्रश्न', content.faq.title || 'Questions');
-    p.append(h('div', { class: 'rw-faq' }, fq.map(x => h('details', { class: 'rw-faq-i' }, h('summary', {}, h('span', { text: x.q }), h('i', { 'aria-hidden': 'true' })), x.a ? h('p', { text: x.a }) : null)))); door('faq', 'FAQs', 'Answers to common questions', 'question'); }
+    // each question gets a picture that fits it, and a button when another page answers it better
+    const TOPIC = [[/child|kids|bachch|baby/i, 'outfit-kids-group', 'rsvp'], [/dress|wear|outfit|colou?r|attire/i, 'info-dress-code', 'events'], [/photo|picture|camera|video/i, 'photo-camera', 'gallery'], [/food|meal|dinner|lunch|veg|diet|jain/i, 'info-dining-thali'], [/gift|shagun|registry/i, 'info-gift', 'guide'], [/park|valet/i, 'info-parking', 'venue'], [/stay|hotel|room/i, 'info-hotel', 'guide'], [/\btime\b|arrive|when|late|early|schedule/i, 'hourglass-a', 'events'], [/where|venue|home|address|reach|location|direction/i, 'info-venue', 'events'], [/rsvp|coming|attend|reply|confirm|guests?\b/i, 'card-rsvp', 'rsvp'], [/call|contact|phone/i, 'info-phone']];
+    const GO = { rsvp: 'Open the RSVP', events: 'See the events', venue: 'See the venue', guide: 'Guest information', gallery: 'Open the gallery' };
+    const list = h('div', { class: 'rw-faq' }, fq.map((x, i) => { const [, id, to] = TOPIC.find(([re]) => re.test(x.q)) || [0, 'rmg-x22-diya-lotus-v1'], a = getWeddingAsset(id), can = to && pages[to] && !(to === 'gallery' && !hasGallery && !isLive);
+      const d = h('details', { class: 'rw-faq-i', name: 'rw-faq', style: `--i:${i % 6}`, ...(i ? {} : { open: true }) }, h('summary', {}, h('span', { class: `rw-faq-p${id === 'card-rsvp' || id === 'outfit-kids-group' || id === 'hourglass-a' ? ' is-tall' : ''}`, 'aria-hidden': 'true' }, a ? h('img', { src: a.src, alt: '', loading: 'lazy', decoding: 'async' }) : icon('question')), h('span', { class: 'rw-faq-q', text: x.q }), h('i', { 'aria-hidden': 'true' })),
+        h('div', { class: 'rw-faq-a' }, x.a ? h('p', { text: x.a }) : null, can ? h('a', { href: `#rw-${to}` }, GO[to], icon('right')) : null)); reveal(d); return d; })); p.append(list); door('faq', 'FAQs', 'Answers to common questions', 'question'); }
   // the couple's own sections
   if (customSec) { const p = mk('extra', clean(content.custom?.title) || 'From us'); pageHead(p, 'हमारी ओर से', clean(content.custom?.title) || 'From us'); p.append(customSec);
     customSec.querySelectorAll('.sec-custom').forEach(x => { if (!x.querySelector('.custom-photo') && /live.?stream|watch.{0,24}\blive|\blive (video|telecast|webcast)/i.test(x.textContent)) x.prepend(libArt('live-stream-player-f')); });   // the family's own live-stream section gets the player picture
     door('extra', clean(content.custom?.title) || 'From us', '', 'star'); }
 
   /* ═════ FOOTER ═════ */
-  if (closingSec) { closingSec.querySelector('.closing-msg')?.remove(); closingSec.querySelector('.closing-sig')?.remove(); }
-  const cols = h('div', { class: 'rw-ft-cols' });
-  foot.append(h('div', { class: 'rw-ft-sky', 'aria-hidden': 'true' }, palaceSVG(), art.farewell ? h('div', { class: 'rw-ft-art' }, art.sparks ? h('img', { class: 'rw-ft-sp', src: art.sparks, alt: '', loading: 'lazy', decoding: 'async' }) : null, art.doves ? h('img', { class: 'rw-ft-dv', src: art.doves, alt: '', loading: 'lazy', decoding: 'async' }) : null, art.farewellArch ? h('img', { class: 'rw-ft-arch', src: art.farewellArch, alt: '', loading: 'lazy', decoding: 'async' }) : null, h('img', { class: 'rw-ft-two', src: art.farewell, alt: '', loading: 'lazy', decoding: 'async' })) : null),
+  if (closingSec) { closingSec.querySelector('.closing-msg')?.remove(); closingSec.querySelector('.closing-sig')?.remove();
+    const ti = closingSec.querySelector('.closing-title'); if (ti && !ti.textContent.trim()) ti.textContent = 'With love and gratitude';   // the card is never empty
+    if (!closingSec.querySelector('.closing-mono')) closingSec.prepend(h('p', { class: 'closing-mono', 'aria-hidden': 'true', text: initials([A, B].filter(Boolean)).join(' & ') })); reveal(closingSec); }
+  const cols = h('div', { class: 'rw-ft-cols' }), gateArt = getWeddingAsset('rmg-x07-arch-peacock-frame-v1');
+  const stars = () => svg(`<svg class="rw-ft-stars" viewBox="0 0 400 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">${Array.from({ length: 34 }, (_, i) => `<circle cx="${(i * 97) % 400}" cy="${(i * 53) % 290}" r="${(.5 + (i % 4) * .28).toFixed(2)}" style="--d:${(i % 7) * .6}s"/>`).join('')}</svg>`);
+  const burst = n => svg(`<svg class="rw-ft-fire rw-ft-f${n}" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">${Array.from({ length: 18 }, (_, i) => `<path d="M0 -6V${i % 2 ? -34 : -47}" pathLength="1" transform="rotate(${i * 20})"/>`).join('')}</svg>`);
+  foot.append(h('div', { class: 'rw-ft-sky', 'aria-hidden': 'true' }, palaceSVG(), stars(), art.farewell ? [burst(0), burst(1), burst(2), h('div', { class: 'rw-ft-art' }, h('i', { class: 'rw-ft-glow' }), gateArt ? h('img', { class: 'rw-ft-arch', src: gateArt.src, alt: '', loading: 'lazy', decoding: 'async' }) : null, h('img', { class: 'rw-ft-two', src: art.farewell, alt: '', loading: 'lazy', decoding: 'async' }))] : null),
     h('div', { class: 'rw-ft-in' },
-      h('p', { class: 'rw-ft-n' }, h('span', { text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { text: B }) : null),
+      h('p', { class: 'rw-ft-n', style: `--L:${Math.max(A.length, (B || '').length)}` }, h('span', { text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { text: B }) : null),
       h('p', { class: 'rw-ft-d', text: [d0 && longDate(d0), cover.city].filter(Boolean).join(' · ') }),
       h('p', { class: 'rw-cl-q', text: clean(content.closing?.message) || 'Some celebrations last a day. Beautiful memories last forever.' }),
-      cols, closingSec, h('a', { class: 'rw-round rw-totop', href: '#rw-home', 'aria-label': 'Back to the top' }, icon('up'))));
+      cols, closingSec, closingSec?.querySelector('.made-with'), h('a', { class: 'rw-totop', href: '#rw-home' }, icon('up'), 'Back to the beginning')));
   reveal(foot);
 
   /* ── guest extras (live invitations only): wishes form, guest photo upload, approved photos and wishes ── */
@@ -487,7 +506,7 @@ export function page(root, { config, content, image, cleanups, still }) {
   const adopt = () => {
     const m = root.querySelector('.sec-memories'); if (!m) return false;
     const form = m.querySelector('.wish-form'), up = m.querySelector('.mem-up'), feed = m.querySelector('.mem-feed'), ann = m.querySelector('.mem-ann'), thanks = m.querySelector('.mem-thanks');
-    if (form) { wishSlot.append(h('div', { class: 'rw-wish-card' }, form)); wp.hidden = false; }
+    if (form) { wishSlot.append(wishBook(form)); wp.hidden = false; }
     if (up) rtBody.append(up); if (feed) rtBody.append(feed);
     if (ann) { lp.hidden = false; announce(ann.textContent); drawMenu(); liveSay.textContent = ann.textContent; liveCard.classList.add('is-now'); }
     if (thanks) cols.before(h('p', { class: 'rw-cl-thanks', text: thanks.textContent }));
@@ -499,8 +518,8 @@ export function page(root, { config, content, image, cleanups, still }) {
     rtBody.append(h('div', { class: 'rw-rt-demo' }, icon('camera', 'rw-ic rw-rt-ic'), h('p', { text: 'On the wedding day, guests add their photos here from their personal link. Each photo appears only after the couple approves it, and approved photos can be downloaded.' })));
     const status = h('p', { class: 'rw-status', role: 'status', 'aria-live': 'polite' }), nm = h('input', { id: 'rw-wish-n', maxlength: '80', autocomplete: 'name' }), tx = h('textarea', { id: 'rw-wish-m', rows: '3', maxlength: '500' });
     const f = h('form', { class: 'rw-wish-form', novalidate: true }, h('label', { for: 'rw-wish-n', text: 'Your name' }), nm, h('label', { for: 'rw-wish-m', text: 'Your wishes for the couple' }), tx, h('button', { type: 'submit', class: 'rw-btn rw-btn-m' }, 'Send my wishes'), status);
-    f.addEventListener('submit', e => { e.preventDefault(); if (!nm.value.trim() || !tx.value.trim()) { status.textContent = 'Please write your name and your wishes.'; return; } status.textContent = 'Preview only: this wish was not sent. On a real invitation it reaches the couple, who approve it before others see it.'; });
-    wishSlot.append(h('div', { class: 'rw-wish-card' }, f));
+    f.addEventListener('submit', e => { e.preventDefault(); if (!nm.value.trim() || !tx.value.trim()) { status.textContent = 'Please write your name and your wishes.'; return; } status.textContent = 'Preview only: this wish was not sent. On a real invitation it reaches the couple, who approve it before others see it.'; lanternsUp(); });
+    wishSlot.append(wishBook(f));
   } else if (!wishSlot.childElementCount) { wp.hidden = true; }   // wishes are switched off: no empty page
 
   /* ── announcement bar: the family's own announcement first, then what is true today ── */
@@ -544,8 +563,10 @@ export function page(root, { config, content, image, cleanups, still }) {
     [['story', 'events', 'families'], ['gallery', 'venue', 'faq']].forEach((ks, i) => barLinks[i].replaceChildren(...ks.filter(k => pages[k] && !pages[k].hidden).map(k => h('a', { href: `#rw-${k}`, 'data-k': k, text: titles[k] }))));
     const col = (t, ks) => { const l = ks.filter(k => pages[k] && !pages[k].hidden); return l.length ? h('nav', { 'aria-label': t }, h('b', { text: t }), l.map(k => h('a', { href: `#rw-${k}`, text: titles[k] }))) : null; };
     const place = [content.venue?.name, content.venue?.address].map(clean).filter(Boolean);
-    cols.replaceChildren(...[col('The wedding', ['story', 'events', 'families', 'gallery']), col('For our guests', ['guide', 'venue', 'faq', 'contact']), col('Be a part of it', ['rsvp', 'live', 'wishes']),
-      on('venue') && place.length ? h('div', {}, h('b', { text: 'The venue' }), place.map(t => h('span', { text: t })), h('a', { href: `https://www.google.com/maps/dir/?api=1&destination=${mapsQ(...place)}`, ...ext, text: 'Get directions' })) : null].filter(Boolean)); }
+    // every page behind a small golden palace door
+    const SHORT = { guide: 'Guest info', faq: 'Questions', wishes: 'Wishes', live: 'Live', extra: titles.extra }, DOOR = { story: 'heart', events: 'wheel', families: 'family', gallery: 'frame', guide: 'book', venue: 'pin', wishes: 'quill', faq: 'question', contact: 'phone', live: 'live', extra: 'star', rsvp: 'letter' };
+    cols.replaceChildren(...[h('nav', { class: 'rw-ft-doors', 'aria-label': 'All pages' }, Object.keys(DOOR).filter(k => pages[k] && !pages[k].hidden).map(k => h('a', { href: `#rw-${k}`, class: k === 'rsvp' ? 'is-r' : '' }, h('span', { 'aria-hidden': 'true' }, icon(DOOR[k])), h('b', { text: SHORT[k] || titles[k] })))),
+      on('venue') && place.length ? h('a', { class: 'rw-ft-place', href: `https://www.google.com/maps/dir/?api=1&destination=${mapsQ(...place)}`, ...ext }, icon('pin'), h('span', {}, h('b', { text: place[0] }), place[1] ? h('small', { text: place[1] }) : null), h('em', { text: 'Directions' })) : null].filter(Boolean)); }
   drawMenu();
   const opens = [burger, nav.lastElementChild], shut = () => { if (!menu.open || menu.classList.contains('is-out')) return; if (still) { menu.close(); return; } menu.classList.add('is-out'); setTimeout(() => { menu.classList.remove('is-out'); menu.close(); }, 420); };
   function openMenu() { if (!menu.open) { menu.showModal(); opens.forEach(b => b.setAttribute('aria-expanded', 'true')); } }
@@ -555,7 +576,7 @@ export function page(root, { config, content, image, cleanups, still }) {
 
   /* ── moving through the page: the palace door opens, headings turn, the bars follow ── */
   if (!adopt()) { if (isLive) { const mo = new MutationObserver(() => { if (adopt()) mo.disconnect(); }); mo.observe(root, { childList: true, subtree: true }); cleanups.push(() => mo.disconnect()); } }
-  galSync();
+  galSync(); drawMenu();
   let current = null, tickQ = 0, solo = '';   // solo: which page is open on its own
   const spy = () => { const y = win.innerHeight * .42; let k = solo || 'home'; if (!solo) here().forEach(x => { if (!SOLO.includes(x) && pages[x].getBoundingClientRect().top <= y) k = x; }); if (k === current) return; current = k; root.dataset.page = k;
     const n = k === 'story' ? 'home' : pages[k] && nav.querySelector(`a[data-k="${k}"]:not([hidden])`) ? k : 'more';
