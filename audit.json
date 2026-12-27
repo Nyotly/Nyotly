@@ -1,0 +1,1961 @@
+{
+ "anand-karaj-001": {
+  "390": {
+   "first": 661,
+   "all": 729,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.004,
+   "tall": 8.1,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 661,
+   "all": 729,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.003,
+   "tall": 9.4,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "buddhist-wedding-001": {
+  "390": {
+   "first": 616,
+   "all": 667,
+   "files": 44,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 7.4,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 575,
+   "all": 625,
+   "files": 42,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 8.8,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "christian-wedding-001": {
+  "390": {
+   "first": 658,
+   "all": 757,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.003,
+   "tall": 7.7,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 658,
+   "all": 757,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.001,
+   "tall": 8.4,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "church-wedding-001": {
+  "390": {
+   "first": 880,
+   "all": 943,
+   "files": 44,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 7.9,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 735,
+   "all": 797,
+   "files": 42,
+   "big": [],
+   "wide": 0,
+   "cls": 0.001,
+   "tall": 9.5,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "gathbandhan-wedding-001": {
+  "390": {
+   "first": 1158,
+   "all": 1180,
+   "files": 40,
+   "big": [
+    [
+     "romantic-raag.v1.webm",
+     602
+    ]
+   ],
+   "wide": 0,
+   "cls": 0.006,
+   "tall": 7.8,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "couple*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 556,
+   "all": 578,
+   "files": 40,
+   "big": [],
+   "wide": 0,
+   "cls": 0.001,
+   "tall": 9.3,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "couple*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "hatheli-wedding-001": {
+  "390": {
+   "first": 805,
+   "all": 805,
+   "files": 37,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 7.6,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "couple*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp*",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 805,
+   "all": 805,
+   "files": 37,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 7.8,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "couple*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp*",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "heirloom-wedding-001": {
+  "390": {
+   "first": 793,
+   "all": 793,
+   "files": 34,
+   "big": [],
+   "wide": 0,
+   "cls": 0.086,
+   "tall": 7.7,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 19,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "couple*",
+    "events",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing"
+   ]
+  },
+  "1366": {
+   "first": 793,
+   "all": 793,
+   "files": 34,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 8.5,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 20,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "couple*",
+    "events",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing"
+   ]
+  },
+  "errors": []
+ },
+ "interfaith-wedding-001": {
+  "390": {
+   "first": 683,
+   "all": 751,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 8.5,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "family*",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "faq*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 683,
+   "all": 751,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 9.8,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "family*",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "faq*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "ivory-floral-wedding-001": {
+  "390": {
+   "first": 1514,
+   "all": 1848,
+   "files": 42,
+   "big": [
+    [
+     "couple-800.webp",
+     374
+    ]
+   ],
+   "wide": 0,
+   "cls": 0,
+   "tall": 11,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 33,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "couple*",
+    "story*",
+    "events",
+    "venue*",
+    "info*",
+    "rsvp*",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 1729,
+   "all": 1895,
+   "files": 42,
+   "big": [
+    [
+     "couple.webp",
+     421
+    ]
+   ],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 10.6,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 29,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "couple*",
+    "story*",
+    "events",
+    "venue*",
+    "info*",
+    "rsvp*",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "jain-wedding-001": {
+  "390": {
+   "first": 650,
+   "all": 706,
+   "files": 44,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 7.7,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 575,
+   "all": 631,
+   "files": 42,
+   "big": [],
+   "wide": 0,
+   "cls": 0.001,
+   "tall": 9.1,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "mandap-wedding-001": {
+  "390": {
+   "first": 998,
+   "all": 1248,
+   "files": 45,
+   "big": [],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 10.3,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "couple",
+    "events",
+    "venue*",
+    "info",
+    "rsvp*",
+    "closing"
+   ]
+  },
+  "1366": {
+   "first": 855,
+   "all": 1165,
+   "files": 45,
+   "big": [],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 12.1,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "couple",
+    "events",
+    "venue*",
+    "info",
+    "rsvp*",
+    "closing"
+   ]
+  },
+  "errors": []
+ },
+ "mithila-wedding-001": {
+  "390": {
+   "first": 861,
+   "all": 3336,
+   "files": 61,
+   "big": [
+    [
+     "mandap-800.webp",
+     256
+    ]
+   ],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 19.3,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 32,
+   "parts": [
+    "cover",
+    "invite",
+    "couple",
+    "story",
+    "roots*",
+    "family*",
+    "countdown*",
+    "events",
+    "sec-custom",
+    "venue*",
+    "gallery",
+    "info*",
+    "rsvp*",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 689,
+   "all": 3336,
+   "files": 61,
+   "big": [
+    [
+     "mandap-800.webp",
+     256
+    ]
+   ],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 20,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 32,
+   "parts": [
+    "cover",
+    "invite",
+    "couple",
+    "story",
+    "roots*",
+    "family*",
+    "countdown*",
+    "events",
+    "sec-custom",
+    "venue*",
+    "gallery",
+    "info*",
+    "rsvp*",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "moti-mahal-blush-wedding-001": {
+  "390": {
+   "first": 671,
+   "all": 1090,
+   "files": 47,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 14.1,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 39,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "couple",
+    "story",
+    "family*",
+    "events",
+    "venue",
+    "stay*",
+    "gallery",
+    "info*",
+    "faq*",
+    "rsvp",
+    "closing"
+   ]
+  },
+  "1366": {
+   "first": 671,
+   "all": 1090,
+   "files": 47,
+   "big": [],
+   "wide": 0,
+   "cls": 0.005,
+   "tall": 15.6,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 40,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "couple",
+    "story",
+    "family*",
+    "events",
+    "venue",
+    "stay*",
+    "gallery",
+    "info*",
+    "faq*",
+    "rsvp",
+    "closing"
+   ]
+  },
+  "errors": []
+ },
+ "moti-mahal-ivory-wedding-001": {
+  "390": {
+   "first": 859,
+   "all": 1277,
+   "files": 47,
+   "big": [],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 14.1,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 39,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "couple",
+    "story",
+    "family*",
+    "events",
+    "venue",
+    "stay*",
+    "gallery",
+    "info*",
+    "faq*",
+    "rsvp",
+    "closing"
+   ]
+  },
+  "1366": {
+   "first": 859,
+   "all": 1277,
+   "files": 47,
+   "big": [],
+   "wide": 0,
+   "cls": 0.005,
+   "tall": 15.6,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 40,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "couple",
+    "story",
+    "family*",
+    "events",
+    "venue",
+    "stay*",
+    "gallery",
+    "info*",
+    "faq*",
+    "rsvp",
+    "closing"
+   ]
+  },
+  "errors": []
+ },
+ "nikah-001": {
+  "390": {
+   "first": 690,
+   "all": 1292,
+   "files": 41,
+   "big": [
+    [
+     "romantic-raag.v1.webm",
+     602
+    ]
+   ],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 9.7,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp*",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 610,
+   "all": 610,
+   "files": 39,
+   "big": [],
+   "wide": 0,
+   "cls": 0.001,
+   "tall": 10.3,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp*",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "patrika-wedding-001": {
+  "390": {
+   "first": 522,
+   "all": 522,
+   "files": 35,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 1,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 18,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "couple*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp*",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 522,
+   "all": 522,
+   "files": 35,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 1,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 18,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "couple*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp*",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "rajwada-wedding-001": {
+  "390": {
+   "first": 2253,
+   "all": 3298,
+   "files": 67,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 16.5,
+   "broken": [],
+   "noalt": 0,
+   "small": 2,
+   "tiny": 5,
+   "parts": [
+    "rsvp*",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 2253,
+   "all": 3298,
+   "files": 67,
+   "big": [],
+   "wide": 0,
+   "cls": 0.094,
+   "tall": 18.8,
+   "broken": [],
+   "noalt": 0,
+   "small": 1,
+   "tiny": 0,
+   "parts": [
+    "rsvp*",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "reception-001": {
+  "390": {
+   "first": 667,
+   "all": 667,
+   "files": 41,
+   "big": [],
+   "wide": 0,
+   "cls": 0.003,
+   "tall": 9.7,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp*",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 641,
+   "all": 641,
+   "files": 40,
+   "big": [],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 10.5,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp*",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "royal-burgundy-wedding-001": {
+  "390": {
+   "first": 505,
+   "all": 706,
+   "files": 41,
+   "big": [],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 12.7,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 28,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events",
+    "couple",
+    "venue",
+    "gallery",
+    "info*",
+    "family*",
+    "contacts*",
+    "faq*",
+    "rsvp*",
+    "closing"
+   ]
+  },
+  "1366": {
+   "first": 505,
+   "all": 706,
+   "files": 41,
+   "big": [],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 16.3,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 28,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events",
+    "couple",
+    "venue",
+    "gallery",
+    "info*",
+    "family*",
+    "contacts*",
+    "faq*",
+    "rsvp*",
+    "closing"
+   ]
+  },
+  "errors": []
+ },
+ "royal-mirror-garden-wedding-001": {
+  "390": {
+   "first": 2075,
+   "all": 2454,
+   "files": 60,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 10.3,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 29,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "couple*",
+    "story*",
+    "events",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing"
+   ]
+  },
+  "1366": {
+   "first": 4161,
+   "all": 4879,
+   "files": 62,
+   "big": [
+    [
+     "rmg-015-mandap-v1.webp",
+     351
+    ],
+    [
+     "rmg-013-palace-wall-v1.webp",
+     467
+    ],
+    [
+     "rmg-014-arches-cypress-v1.webp",
+     500
+    ],
+    [
+     "rmg-017-reflecting-pool-v1.webp",
+     328
+    ],
+    [
+     "romantic-raag.v1.webm",
+     602
+    ]
+   ],
+   "wide": 0,
+   "cls": 0.001,
+   "tall": 10.3,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 25,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "couple*",
+    "story*",
+    "events",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing"
+   ]
+  },
+  "errors": []
+ },
+ "swarn-sutra-wedding-001": {
+  "390": {
+   "first": 1505,
+   "all": 1555,
+   "files": 42,
+   "big": [],
+   "wide": 0,
+   "cls": 0.015,
+   "tall": 17.7,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 73,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "couple",
+    "family",
+    "events",
+    "gallery",
+    "wear",
+    "venue",
+    "stay*",
+    "info",
+    "wishes*",
+    "rsvp*",
+    "closing"
+   ]
+  },
+  "1366": {
+   "first": 1505,
+   "all": 1555,
+   "files": 42,
+   "big": [],
+   "wide": 0,
+   "cls": 0.003,
+   "tall": 16.7,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 65,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "couple",
+    "family",
+    "events",
+    "gallery",
+    "wear",
+    "venue",
+    "stay*",
+    "info",
+    "wishes*",
+    "rsvp*",
+    "closing"
+   ]
+  },
+  "errors": []
+ },
+ "temple-dawn-wedding-001": {
+  "390": {
+   "first": 600,
+   "all": 910,
+   "files": 49,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 11.8,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 12,
+   "parts": [
+    "cover",
+    "invite",
+    "events",
+    "couple",
+    "gallery",
+    "venue*",
+    "rsvp*",
+    "info*",
+    "countdown*",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 709,
+   "all": 1167,
+   "files": 49,
+   "big": [],
+   "wide": 0,
+   "cls": 0.003,
+   "tall": 14.1,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 10,
+   "parts": [
+    "cover",
+    "invite",
+    "events",
+    "couple",
+    "gallery",
+    "venue*",
+    "rsvp*",
+    "info*",
+    "countdown*",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "thapa-haldi-wedding-001": {
+  "390": {
+   "first": 596,
+   "all": 638,
+   "files": 40,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 8.5,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "couple*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 596,
+   "all": 638,
+   "files": 40,
+   "big": [],
+   "wide": 0,
+   "cls": 0.001,
+   "tall": 9.2,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "couple*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "velvet-stage-wedding-001": {
+  "390": {
+   "first": 499,
+   "all": 688,
+   "files": 39,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 8.6,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 11,
+   "parts": [
+    "cover",
+    "invite",
+    "events",
+    "couple",
+    "gallery",
+    "venue*",
+    "rsvp*",
+    "info*",
+    "countdown*",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 499,
+   "all": 688,
+   "files": 39,
+   "big": [],
+   "wide": 0,
+   "cls": 0.001,
+   "tall": 10.5,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 11,
+   "parts": [
+    "cover",
+    "invite",
+    "events",
+    "couple",
+    "gallery",
+    "venue*",
+    "rsvp*",
+    "info*",
+    "countdown*",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "walima-001": {
+  "390": {
+   "first": 611,
+   "all": 670,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 7.7,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 1259,
+   "all": 1318,
+   "files": 43,
+   "big": [
+    [
+     "elegant-evening.v1.webm",
+     648
+    ]
+   ],
+   "wide": 0,
+   "cls": 0.001,
+   "tall": 9,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "wedding-functions-001": {
+  "390": {
+   "first": 726,
+   "all": 855,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.001,
+   "tall": 9.2,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 726,
+   "all": 855,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 9.2,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "family*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "engagement-001": {
+  "390": {
+   "first": 602,
+   "all": 657,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 7.3,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 602,
+   "all": 657,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.001,
+   "tall": 7.7,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "ring-ceremony-001": {
+  "390": {
+   "first": 596,
+   "all": 633,
+   "files": 44,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 7.1,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 567,
+   "all": 604,
+   "files": 42,
+   "big": [],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 8.5,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "roka-001": {
+  "390": {
+   "first": 618,
+   "all": 684,
+   "files": 44,
+   "big": [],
+   "wide": 0,
+   "cls": 0.006,
+   "tall": 7.5,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 618,
+   "all": 684,
+   "files": 44,
+   "big": [],
+   "wide": 0,
+   "cls": 0.001,
+   "tall": 8.8,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "sagai-001": {
+  "390": {
+   "first": 796,
+   "all": 894,
+   "files": 44,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 7.1,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 674,
+   "all": 772,
+   "files": 42,
+   "big": [],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 8.1,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "sangeet-001": {
+  "390": {
+   "first": 609,
+   "all": 671,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.006,
+   "tall": 7.6,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 609,
+   "all": 671,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 8.2,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "save-the-date-001": {
+  "390": {
+   "first": 580,
+   "all": 612,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.005,
+   "tall": 4.5,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "countdown*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 580,
+   "all": 612,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.002,
+   "tall": 5.3,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "countdown*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "wedding-cocktail-001": {
+  "390": {
+   "first": 704,
+   "all": 760,
+   "files": 44,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 7,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 643,
+   "all": 699,
+   "files": 42,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 8.5,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "bridal-shower-001": {
+  "390": {
+   "first": 692,
+   "all": 825,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 7.5,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 692,
+   "all": 825,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.001,
+   "tall": 7.7,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "couple-celebration-001": {
+  "390": {
+   "first": 728,
+   "all": 829,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 7.2,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 728,
+   "all": 829,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 7.8,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "bachelor-party-001": {
+  "390": {
+   "first": 587,
+   "all": 627,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.013,
+   "tall": 7,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 587,
+   "all": 627,
+   "files": 43,
+   "big": [],
+   "wide": 0,
+   "cls": 0.007,
+   "tall": 8.2,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ },
+ "bachelorette-party-001": {
+  "390": {
+   "first": 644,
+   "all": 698,
+   "files": 44,
+   "big": [],
+   "wide": 0,
+   "cls": 0,
+   "tall": 7.1,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "1366": {
+   "first": 629,
+   "all": 682,
+   "files": 44,
+   "big": [],
+   "wide": 0,
+   "cls": 0.001,
+   "tall": 7.9,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "countdown*",
+    "events*",
+    "venue*",
+    "info*",
+    "rsvp",
+    "closing*"
+   ]
+  },
+  "errors": []
+ }
+}
