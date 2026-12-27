@@ -21,8 +21,9 @@ Checked against the catalogue on 27 December 2026. No image generator is availab
 | 20 photography and memories | Now well covered. Still missing: a photographer with a couple |
 | 21 guest upload | Now covered. Still missing: guests taking a picture together |
 | 22 timeline and countdown | Now well covered. Still missing: timeline markers |
-| 23 travel and weather | Hotel shuttle with a host, moon, winter shawl (airport, train, bus, car and weather now exist) |
-| 09 baraat | Horse alone, dhol alone, band player, doli, decorated car, elephant |
+| 23 travel and weather | Now well covered. Still missing: hotel shuttle with a host, winter shawl |
+| 08 wedding rituals | Now well covered. Still missing: mangalsutra on its own, sindoor box, bridal chooda on its own |
+| 09 baraat | Dhol, shehnai, elephant, safa and umbrella now exist. Still missing: groom on a horse alone, band players, doli, decorated car for vidaai |
 
 ## 3. Dress code
 | Artwork | Note |

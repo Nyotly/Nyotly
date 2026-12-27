@@ -23,11 +23,17 @@ test('original sheets are kept, and pieces with the unofficial "N" are never pub
   assert.ok(man.referencePieces.length); for (const r of man.referencePieces) { assert.ok(r.file.startsWith('design-library/')); assert.ok(existsSync(new URL(r.file, R))); assert.equal(getWeddingAsset(r.id), null); }
 });
 test('guest information and food artwork is in place', () => {
-  for (const id of ['info-venue', 'info-map', 'info-parking', 'info-valet', 'info-hotel', 'info-airport', 'info-railway', 'info-bus', 'info-pickup-car', 'info-weather', 'info-wheelchair', 'info-coordinator', 'info-gift', 'info-phone', 'info-help-desk', 'food-mithila-thali', 'food-chaat', 'food-live-counter', 'food-buffet', 'food-mithai', 'food-desserts', 'food-kids-plate', 'food-handi-flowers']) assert.ok(getWeddingAsset(id)?.ready, id);
+  for (const id of ['info-venue', 'info-map', 'info-parking', 'info-valet', 'info-hotel', 'info-airport', 'info-railway', 'info-bus', 'info-pickup-car', 'info-weather', 'weather-rain', 'weather-sunny', 'weather-night', 'hotel-key', 'info-wheelchair', 'info-coordinator', 'info-gift', 'info-phone', 'info-help-desk', 'food-mithila-thali', 'food-chaat', 'food-live-counter', 'food-buffet', 'food-mithai', 'food-desserts', 'food-kids-plate', 'food-handi-flowers']) assert.ok(getWeddingAsset(id)?.ready, id);
   assert.equal(getWeddingAssets('diet').length, 6); assert.ok(getWeddingAssets('guest-information').length > 12); assert.ok(getWeddingAssets('food-and-dining').length > 20);
 });
+test('every ritual picture Rajwada can show exists in the library', async () => {
+  const src = (await import('node:fs')).readFileSync(new URL('../public/engine/templates/rajwada-wedding-001/own.js', import.meta.url), 'utf8');
+  const block = src.slice(src.indexOf('const RITUALS'), src.indexOf('const evIcon')), ids = [...block.matchAll(/', '([a-z0-9-]+)'\]/g)].map(m => m[1]);
+  assert.equal(ids.length, 14);
+  for (const id of ids) assert.ok(getWeddingAsset(id)?.ready, id);
+});
 test('gifts, stationery and photo artwork: samples stay out of normal searches, blank cards are ready', () => {
-  for (const id of ['blessing-thali-b', 'shagun-envelopes-om', 'gift-registry-clipboard', 'gift-hamper-lily', 'return-favours', 'gift-box-lotus-tag', 'guestbook-maroon', 'upload-moments', 'photo-camera', 'upload-card', 'photo-prints-e', 'countdown-board-e-blank', 'hourglass-a', 'calendar-heart-c']) assert.ok(getWeddingAsset(id)?.ready, id);
+  for (const id of ['blessing-thali-b', 'shagun-envelopes-om', 'gift-registry-clipboard', 'gift-hamper-lily', 'return-favours', 'gift-box-lotus-tag', 'guestbook-maroon', 'upload-moments', 'photo-camera', 'upload-card', 'photo-prints-e', 'countdown-board-e-blank', 'hourglass-a', 'calendar-heart-c', 'live-stream-player-f', 'qr-frame-f-blank', 'calendar-f-blank']) assert.ok(getWeddingAsset(id)?.ready, id);
   const blank = getWeddingAssets('blank').map(a => a.id), all = getWeddingAssets('stationery').map(a => a.id);
   for (const n of ['save-the-date', 'rsvp', 'itinerary', 'schedule', 'table-number', 'place-card', 'thank-you', 'wishes', 'countdown', 'calendar', 'qr-invite']) assert.ok(blank.includes(`card-${n}-blank`), n);
   for (const id of ['countdown-board-e', 'upload-qr-sign-a', 'countdown-board-d', 'stopwatch-c']) assert.equal(getWeddingAsset(id).ready, false, id);

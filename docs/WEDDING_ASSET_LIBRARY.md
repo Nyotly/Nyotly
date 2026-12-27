@@ -2,7 +2,7 @@
 
 **Create once. Catalogue once. Reuse across every NYOTLY wedding invitation.**
 
-644 pieces are catalogued: 428 cut from the owner's 25 sheets of 27 December 2026, and 216 from the three earlier libraries, listed where they already live (nothing was copied).
+720 pieces are catalogued: 504 cut from the owner's 30 sheets of 27 December 2026, and 216 from the three earlier libraries, listed where they already live (nothing was copied).
 
 ## Rule for every new wedding invitation
 1. **Search first:** Nyota HQ → Designs → Artwork library, or `getWeddingAssets('lotus')`.
@@ -48,7 +48,7 @@ The supplied stationery shows sample names, dates, a QR drawing and a month that
 
 ## Adding artwork
 1. Put the sheet's entry in `SHEETS` and each piece in the list `P` in `scripts/art/wedding_library.py`.
-2. Add its upload ID, then run (set `ONLY="sheet-key"` to cut just the new sheet) `python3 -I scripts/art/wedding_library.py <folder with the uploads>`. It copies the original unchanged, cuts the pieces, measures them and rewrites the catalogue and registry.
+2. Add its upload ID, then run (afterwards run `python3 scripts/art/wedding_docs.py` to refresh this page) (set `ONLY="sheet-key"` to cut just the new sheet) `python3 -I scripts/art/wedding_library.py <folder with the uploads>`. It copies the original unchanged, cuts the pieces, measures them and rewrites the catalogue and registry.
 3. Look at every new piece on a dark and a light background, then run `npm test`.
 4. A replacement gets a new ID ending `-v2`; published invitations must never change by themselves.
 
@@ -63,26 +63,26 @@ The supplied stationery shows sample names, dates, a QR drawing and a month that
 | `01-bride` | 14 | 1 |
 | `02-groom` | 14 | 1 |
 | `03-couple` | 13 | 2 |
-| `04-ganesh-and-pooja` | 33 | 2 |
+| `04-ganesh-and-pooja` | 43 | 2 |
 | `05-bride-family` | 8 | 0 |
 | `06-groom-family` | 8 | 0 |
 | `07-wedding-events` | 7 | 7 |
-| `08-wedding-rituals` | 7 | 4 |
-| `09-baraat-and-celebrations` | 1 | 2 |
+| `08-wedding-rituals` | 32 | 4 |
+| `09-baraat-and-celebrations` | 6 | 2 |
 | `10-palace-and-architecture` | 11 | 4 |
-| `11-wedding-mandap` | 4 | 2 |
+| `11-wedding-mandap` | 6 | 2 |
 | `12-floral-elements` | 20 | 17 |
 | `13-decorative-elements` | 15 | 44 |
 | `14-opening-and-envelope` | 0 | 28 |
 | `15-dress-code-fashion` | 36 | 1 |
 | `16-guest-information` | 14 | 4 |
-| `17-food-and-dining` | 23 | 2 |
+| `17-food-and-dining` | 24 | 2 |
 | `18-gifts-and-blessings` | 35 | 1 |
 | `19-invitation-stationery` | 24 | 15 |
-| `20-photography-and-memories` | 46 | 1 |
-| `21-guest-upload` | 26 | 0 |
-| `22-timeline-and-countdown` | 20 | 2 |
-| `23-travel-and-weather` | 5 | 4 |
+| `20-photography-and-memories` | 53 | 1 |
+| `21-guest-upload` | 30 | 0 |
+| `22-timeline-and-countdown` | 23 | 2 |
+| `23-travel-and-weather` | 24 | 4 |
 | `24-family-moments` | 6 | 0 |
 | `25-micro-decorations` | 20 | 15 |
 | `26-backgrounds` | 0 | 43 |
@@ -117,5 +117,10 @@ The supplied stationery shows sample names, dates, a QR drawing and a month that
 | `sheet-23-photography-set-c.png` | Photography, sharing and countdown, set C | 1536×1024 | yes | 22 | Real transparency with clean edges; the best photography pieces. QR codes and countdown numbers are drawings. |
 | `sheet-24-photography-set-d.png` | Photography, sharing and countdown, set D | 1536×1024 | yes | 13 | Real transparency with clean edges; the best photography pieces. QR codes and countdown numbers are drawings. |
 | `sheet-25-photography-set-e.png` | Photography, sharing and countdown, set E | 1536×1024 | yes | 12 | Real transparency with clean edges; the best photography pieces. QR codes and countdown numbers are drawings. |
+| `sheet-26-photography-set-f.png` | Guest participation and memories, set F | 1536×1024 | yes | 14 | Real transparency with clean edges. The sign, countdown board and calendar were supplied blank. |
+| `sheet-27-sacred-symbols-and-rituals.png` | Sacred symbols and wedding rituals | 1536×1024 | yes | 23 | Real transparency with clean edges. |
+| `sheet-28-wedding-ceremonies-set-a.png` | Wedding ceremonies and Mithila Kohbar, set A | 1536×1024 | yes | 10 | Real transparency. Close-up scenes end in straight edges. |
+| `sheet-29-wedding-ceremonies-set-b.png` | Wedding ceremonies and Mithila Kohbar, set B | 1536×1024 | yes | 10 | Real transparency. Close-up scenes end in straight edges. |
+| `sheet-30-travel-weather-accommodation.png` | Travel, weather and accommodation | 1536×1024 | yes | 19 | Real transparency with clean edges. |
 
 Not cut separately from the boards: the small copies of outfits, shoes and jewellery that are already in the library from a better sheet, the text panels, and the redrawn logos.

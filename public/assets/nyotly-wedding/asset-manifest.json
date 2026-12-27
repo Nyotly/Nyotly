@@ -21,7 +21,7 @@
   {
    "key": "ganesh-and-pooja",
    "folder": "04-ganesh-and-pooja",
-   "count": 35
+   "count": 45
   },
   {
    "key": "bride-family",
@@ -41,12 +41,12 @@
   {
    "key": "wedding-rituals",
    "folder": "08-wedding-rituals",
-   "count": 11
+   "count": 36
   },
   {
    "key": "baraat-and-celebrations",
    "folder": "09-baraat-and-celebrations",
-   "count": 3
+   "count": 8
   },
   {
    "key": "palace-and-architecture",
@@ -56,7 +56,7 @@
   {
    "key": "wedding-mandap",
    "folder": "11-wedding-mandap",
-   "count": 6
+   "count": 8
   },
   {
    "key": "floral-elements",
@@ -86,7 +86,7 @@
   {
    "key": "food-and-dining",
    "folder": "17-food-and-dining",
-   "count": 25
+   "count": 26
   },
   {
    "key": "gifts-and-blessings",
@@ -101,22 +101,22 @@
   {
    "key": "photography-and-memories",
    "folder": "20-photography-and-memories",
-   "count": 47
+   "count": 54
   },
   {
    "key": "guest-upload",
    "folder": "21-guest-upload",
-   "count": 26
+   "count": 30
   },
   {
    "key": "timeline-and-countdown",
    "folder": "22-timeline-and-countdown",
-   "count": 22
+   "count": 25
   },
   {
    "key": "travel-and-weather",
    "folder": "23-travel-and-weather",
-   "count": 9
+   "count": 28
   },
   {
    "key": "family-moments",
@@ -15176,6 +15176,2616 @@
    "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
   },
   {
+   "id": "upload-phone-f",
+   "name": "Phone with six guest photos",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-phone-f.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-phone-f.webp",
+   "format": "png",
+   "width": 328,
+   "height": 352,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "phone",
+    "upload"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 164,
+    "height": 176
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-26-photography-set-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-laptop-f",
+   "name": "Laptop uploading three photos",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-laptop-f.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-laptop-f.webp",
+   "format": "png",
+   "width": 435,
+   "height": 297,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "laptop",
+    "upload"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 217,
+    "height": 148
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-26-photography-set-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "qr-frame-f-blank",
+   "name": "Ornate easel for a QR code, blank",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/qr-frame-f-blank.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/qr-frame-f-blank.webp",
+   "format": "png",
+   "width": 317,
+   "height": 360,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "blank",
+    "qr",
+    "scan",
+    "easel",
+    "frame"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 158,
+    "height": 180
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-26-photography-set-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-prints-f",
+   "name": "Sunset prints with wide golden bow",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-prints-f.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-prints-f.webp",
+   "format": "png",
+   "width": 349,
+   "height": 336,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "prints",
+    "polaroid",
+    "bow"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 174,
+    "height": 168
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-26-photography-set-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-camera-f",
+   "name": "Golden camera with cherry blossom",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-camera-f.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-camera-f.webp",
+   "format": "png",
+   "width": 346,
+   "height": 284,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "camera"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 173,
+    "height": 142
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-26-photography-set-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-film-camera-f",
+   "name": "Golden film camera on a black tripod",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-film-camera-f.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-film-camera-f.webp",
+   "format": "png",
+   "width": 220,
+   "height": 322,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "video",
+    "film"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 110,
+    "height": 161
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-26-photography-set-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-clapper-reel-f",
+   "name": "Maroon clapperboard with film strip",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-clapper-reel-f.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-clapper-reel-f.webp",
+   "format": "png",
+   "width": 322,
+   "height": 295,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "highlight",
+    "video",
+    "reel"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 161,
+    "height": 147
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-26-photography-set-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-booth-f",
+   "name": "Photo booth with hat and heart glasses",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-booth-f.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-booth-f.webp",
+   "format": "png",
+   "width": 371,
+   "height": 339,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "photo-booth",
+    "props"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 185,
+    "height": 169
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-26-photography-set-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-cloud-f",
+   "name": "Upload cloud with two sunset photos",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-cloud-f.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-cloud-f.webp",
+   "format": "png",
+   "width": 254,
+   "height": 284,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "cloud",
+    "upload",
+    "polaroid"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 127,
+    "height": 142
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-26-photography-set-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "countdown-board-f-blank",
+   "name": "Maroon palace countdown board, blank",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-f-blank.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-f-blank.webp",
+   "format": "png",
+   "width": 455,
+   "height": 318,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "countdown",
+    "blank",
+    "palace",
+    "lantern"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 227,
+    "height": 159
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-26-photography-set-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Supplied blank, ready for real numbers. The centre dome carries a small cross, so it suits Christian weddings; choose another board for other faiths."
+  },
+  {
+   "id": "hourglass-f",
+   "name": "Golden hourglass with pink blossom",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/hourglass-f.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/hourglass-f.webp",
+   "format": "png",
+   "width": 217,
+   "height": 270,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "countdown",
+    "hourglass",
+    "time"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 108,
+    "height": 135
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-26-photography-set-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "calendar-f-blank",
+   "name": "Desk calendar, blank",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/calendar-f-blank.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/calendar-f-blank.webp",
+   "format": "png",
+   "width": 283,
+   "height": 242,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "countdown",
+    "blank",
+    "calendar",
+    "date"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 141,
+    "height": 121
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-26-photography-set-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-gallery-icon-f",
+   "name": "Stack of photos, gallery symbol",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-gallery-icon-f.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-gallery-icon-f.webp",
+   "format": "png",
+   "width": 208,
+   "height": 203,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "gallery",
+    "icon"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 104,
+    "height": 101
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-26-photography-set-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "live-stream-player-f",
+   "name": "Live-stream player",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/live-stream-player-f.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/live-stream-player-f.webp",
+   "format": "png",
+   "width": 328,
+   "height": 261,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "live-stream",
+    "live",
+    "video",
+    "player",
+    "watch"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 164,
+    "height": 130
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-26-photography-set-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "mandap-royal-sofa",
+   "name": "Floral mandap with royal sofa",
+   "category": "wedding-mandap",
+   "folder": "11-wedding-mandap",
+   "path": "/assets/nyotly-wedding/11-wedding-mandap/mandap-royal-sofa.png",
+   "webPath": "/assets/nyotly-wedding/11-wedding-mandap/mandap-royal-sofa.webp",
+   "format": "png",
+   "width": 447,
+   "height": 316,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "mandap",
+    "stage"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 223,
+    "height": 158
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "havan-kund-square",
+   "name": "Square havan kund with flowers",
+   "category": "ganesh-and-pooja",
+   "folder": "04-ganesh-and-pooja",
+   "path": "/assets/nyotly-wedding/04-ganesh-and-pooja/havan-kund-square.png",
+   "webPath": "/assets/nyotly-wedding/04-ganesh-and-pooja/havan-kund-square.webp",
+   "format": "png",
+   "width": 365,
+   "height": 292,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "havan",
+    "fire",
+    "agni"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 182,
+    "height": 146
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "kalash-pooja-thali",
+   "name": "Pooja thali with kalash, haldi and kumkum",
+   "category": "ganesh-and-pooja",
+   "folder": "04-ganesh-and-pooja",
+   "path": "/assets/nyotly-wedding/04-ganesh-and-pooja/kalash-pooja-thali.png",
+   "webPath": "/assets/nyotly-wedding/04-ganesh-and-pooja/kalash-pooja-thali.webp",
+   "format": "png",
+   "width": 334,
+   "height": 297,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "kalash",
+    "thali",
+    "haldi",
+    "kumkum",
+    "sindoor"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 167,
+    "height": 148
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Carries the Hindu swastik, a sign of blessing. For Hindu families; guests abroad may not know its meaning."
+  },
+  {
+   "id": "shankh-golden",
+   "name": "White shankh with gold carving",
+   "category": "ganesh-and-pooja",
+   "folder": "04-ganesh-and-pooja",
+   "path": "/assets/nyotly-wedding/04-ganesh-and-pooja/shankh-golden.png",
+   "webPath": "/assets/nyotly-wedding/04-ganesh-and-pooja/shankh-golden.webp",
+   "format": "png",
+   "width": 254,
+   "height": 151,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "shankh",
+    "conch"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 127,
+    "height": 75
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "temple-bell-chain",
+   "name": "Temple bell on a chain",
+   "category": "ganesh-and-pooja",
+   "folder": "04-ganesh-and-pooja",
+   "path": "/assets/nyotly-wedding/04-ganesh-and-pooja/temple-bell-chain.png",
+   "webPath": "/assets/nyotly-wedding/04-ganesh-and-pooja/temple-bell-chain.webp",
+   "format": "png",
+   "width": 175,
+   "height": 297,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "bell",
+    "ghanti"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 87,
+    "height": 148
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "wedding-rings-blossom",
+   "name": "Wedding rings with blossom",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/wedding-rings-blossom.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/wedding-rings-blossom.webp",
+   "format": "png",
+   "width": 325,
+   "height": 209,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "rings",
+    "ring",
+    "engagement",
+    "sagai"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 162,
+    "height": 104
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "jaimala-rose-mogra",
+   "name": "Jaimala of roses and mogra",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/jaimala-rose-mogra.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/jaimala-rose-mogra.webp",
+   "format": "png",
+   "width": 190,
+   "height": 292,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "jaimala",
+    "varmala",
+    "garland"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 95,
+    "height": 146
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "panigrahan-hands",
+   "name": "Bride and groom joining hands",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/panigrahan-hands.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/panigrahan-hands.webp",
+   "format": "png",
+   "width": 454,
+   "height": 262,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "hands",
+    "panigrahan",
+    "chooda",
+    "hast-milap"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 227,
+    "height": 131
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A close-up: the sleeves end in a straight edge, so place it against a frame or the side of the page."
+  },
+  {
+   "id": "safa-royal-kalgi",
+   "name": "Royal red safa with kalgi",
+   "category": "baraat-and-celebrations",
+   "folder": "09-baraat-and-celebrations",
+   "path": "/assets/nyotly-wedding/09-baraat-and-celebrations/safa-royal-kalgi.png",
+   "webPath": "/assets/nyotly-wedding/09-baraat-and-celebrations/safa-royal-kalgi.webp",
+   "format": "png",
+   "width": 282,
+   "height": 257,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "safa",
+    "turban",
+    "pagdi",
+    "groom"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 141,
+    "height": 128
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "dupatta-bridal-red",
+   "name": "Red bridal dupatta",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/dupatta-bridal-red.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/dupatta-bridal-red.webp",
+   "format": "png",
+   "width": 282,
+   "height": 253,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "dupatta",
+    "chunni",
+    "bride"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 141,
+    "height": 126
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "kalash-coconut-blossom",
+   "name": "Kalash with coconut and blossom",
+   "category": "ganesh-and-pooja",
+   "folder": "04-ganesh-and-pooja",
+   "path": "/assets/nyotly-wedding/04-ganesh-and-pooja/kalash-coconut-blossom.png",
+   "webPath": "/assets/nyotly-wedding/04-ganesh-and-pooja/kalash-coconut-blossom.webp",
+   "format": "png",
+   "width": 256,
+   "height": 257,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "kalash",
+    "coconut"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 128,
+    "height": 128
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Carries the Hindu swastik, a sign of blessing. For Hindu families; guests abroad may not know its meaning."
+  },
+  {
+   "id": "elephant-royal",
+   "name": "Royal elephant with red jhool",
+   "category": "baraat-and-celebrations",
+   "folder": "09-baraat-and-celebrations",
+   "path": "/assets/nyotly-wedding/09-baraat-and-celebrations/elephant-royal.png",
+   "webPath": "/assets/nyotly-wedding/09-baraat-and-celebrations/elephant-royal.webp",
+   "format": "png",
+   "width": 227,
+   "height": 176,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "elephant",
+    "hathi"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 113,
+    "height": 88
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "dhol-tassels",
+   "name": "Dhol with bright tassels",
+   "category": "baraat-and-celebrations",
+   "folder": "09-baraat-and-celebrations",
+   "path": "/assets/nyotly-wedding/09-baraat-and-celebrations/dhol-tassels.png",
+   "webPath": "/assets/nyotly-wedding/09-baraat-and-celebrations/dhol-tassels.webp",
+   "format": "png",
+   "width": 257,
+   "height": 211,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "dhol",
+    "drum"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 128,
+    "height": 105
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "shehnai-pair",
+   "name": "Pair of shehnai",
+   "category": "baraat-and-celebrations",
+   "folder": "09-baraat-and-celebrations",
+   "path": "/assets/nyotly-wedding/09-baraat-and-celebrations/shehnai-pair.png",
+   "webPath": "/assets/nyotly-wedding/09-baraat-and-celebrations/shehnai-pair.webp",
+   "format": "png",
+   "width": 209,
+   "height": 232,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "shehnai",
+    "music"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 104,
+    "height": 116
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "chhatra-umbrella",
+   "name": "Ceremonial wedding umbrella",
+   "category": "baraat-and-celebrations",
+   "folder": "09-baraat-and-celebrations",
+   "path": "/assets/nyotly-wedding/09-baraat-and-celebrations/chhatra-umbrella.png",
+   "webPath": "/assets/nyotly-wedding/09-baraat-and-celebrations/chhatra-umbrella.webp",
+   "format": "png",
+   "width": 308,
+   "height": 271,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "umbrella",
+    "chhatri"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 154,
+    "height": 135
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "jhoola-floral",
+   "name": "Floral jhoola",
+   "category": "wedding-mandap",
+   "folder": "11-wedding-mandap",
+   "path": "/assets/nyotly-wedding/11-wedding-mandap/jhoola-floral.png",
+   "webPath": "/assets/nyotly-wedding/11-wedding-mandap/jhoola-floral.webp",
+   "format": "png",
+   "width": 306,
+   "height": 258,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "swing",
+    "jhoola"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 153,
+    "height": 129
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "deepak-five-flame",
+   "name": "Standing deepak with five flames",
+   "category": "ganesh-and-pooja",
+   "folder": "04-ganesh-and-pooja",
+   "path": "/assets/nyotly-wedding/04-ganesh-and-pooja/deepak-five-flame.png",
+   "webPath": "/assets/nyotly-wedding/04-ganesh-and-pooja/deepak-five-flame.webp",
+   "format": "png",
+   "width": 179,
+   "height": 204,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "diya",
+    "lamp",
+    "deepak"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 89,
+    "height": 102
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "lotus-pink-large",
+   "name": "Pink lotus in bloom",
+   "category": "ganesh-and-pooja",
+   "folder": "04-ganesh-and-pooja",
+   "path": "/assets/nyotly-wedding/04-ganesh-and-pooja/lotus-pink-large.png",
+   "webPath": "/assets/nyotly-wedding/04-ganesh-and-pooja/lotus-pink-large.webp",
+   "format": "png",
+   "width": 227,
+   "height": 149,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "lotus",
+    "kamal"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 113,
+    "height": 74
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "petal-bowl-brass",
+   "name": "Brass bowl of rose petals",
+   "category": "ganesh-and-pooja",
+   "folder": "04-ganesh-and-pooja",
+   "path": "/assets/nyotly-wedding/04-ganesh-and-pooja/petal-bowl-brass.png",
+   "webPath": "/assets/nyotly-wedding/04-ganesh-and-pooja/petal-bowl-brass.webp",
+   "format": "png",
+   "width": 188,
+   "height": 152,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "petals",
+    "flowers",
+    "bowl"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 94,
+    "height": 76
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "coconut-open",
+   "name": "Open coconut with blossom",
+   "category": "ganesh-and-pooja",
+   "folder": "04-ganesh-and-pooja",
+   "path": "/assets/nyotly-wedding/04-ganesh-and-pooja/coconut-open.png",
+   "webPath": "/assets/nyotly-wedding/04-ganesh-and-pooja/coconut-open.webp",
+   "format": "png",
+   "width": 197,
+   "height": 178,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "coconut",
+    "nariyal"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 98,
+    "height": 89
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "laddu-platter",
+   "name": "Laddu platter",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/laddu-platter.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/laddu-platter.webp",
+   "format": "png",
+   "width": 216,
+   "height": 162,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "laddu",
+    "mithai",
+    "prasad",
+    "sweets"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 108,
+    "height": 81
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "paan-supari-thali",
+   "name": "Paan and supari thali",
+   "category": "ganesh-and-pooja",
+   "folder": "04-ganesh-and-pooja",
+   "path": "/assets/nyotly-wedding/04-ganesh-and-pooja/paan-supari-thali.png",
+   "webPath": "/assets/nyotly-wedding/04-ganesh-and-pooja/paan-supari-thali.webp",
+   "format": "png",
+   "width": 254,
+   "height": 174,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "paan",
+    "supari",
+    "haldi",
+    "offering"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 127,
+    "height": 87
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "potli-embroidered",
+   "name": "Embroidered potli with tassels",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/potli-embroidered.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/potli-embroidered.webp",
+   "format": "png",
+   "width": 270,
+   "height": 202,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "potli",
+    "shagun",
+    "gift"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 135,
+    "height": 101
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-27-sacred-symbols-and-rituals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "ritual-pheras-front",
+   "name": "Seven pheras under a floral arch",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/ritual-pheras-front.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/ritual-pheras-front.webp",
+   "format": "png",
+   "width": 416,
+   "height": 358,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "pheras",
+    "saptapadi",
+    "agni"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 208,
+    "height": 179
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-28-wedding-ceremonies-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "saptapadi-footprints",
+   "name": "Saptapadi footprints with marigold",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/saptapadi-footprints.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/saptapadi-footprints.webp",
+   "format": "png",
+   "width": 293,
+   "height": 349,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "saptapadi",
+    "footprints",
+    "pheras"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 146,
+    "height": 174
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-28-wedding-ceremonies-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "ritual-kanyadaan-a",
+   "name": "Kanyadaan, water over joined hands",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/ritual-kanyadaan-a.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/ritual-kanyadaan-a.webp",
+   "format": "png",
+   "width": 383,
+   "height": 331,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "kanyadaan",
+    "hands"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 191,
+    "height": 165
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-28-wedding-ceremonies-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A close-up: the sleeves end in a straight edge, so place it against a frame or the side of the page."
+  },
+  {
+   "id": "ritual-sindoor-daan-a",
+   "name": "Sindoor daan, bride looking down",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/ritual-sindoor-daan-a.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/ritual-sindoor-daan-a.webp",
+   "format": "png",
+   "width": 389,
+   "height": 343,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "sindoor",
+    "sindoordaan",
+    "couple"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 194,
+    "height": 171
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-28-wedding-ceremonies-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A close-up: the sleeves end in a straight edge, so place it against a frame or the side of the page. The faces are not those of couple set A or B."
+  },
+  {
+   "id": "ritual-gathbandhan-a",
+   "name": "Gathbandhan knot, red and ivory",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/ritual-gathbandhan-a.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/ritual-gathbandhan-a.webp",
+   "format": "png",
+   "width": 489,
+   "height": 281,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "gathbandhan",
+    "knot"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 244,
+    "height": 140
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-28-wedding-ceremonies-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The cloth ends in straight edges, so place it across the full width or inside a frame."
+  },
+  {
+   "id": "ritual-vidaai-rice-a",
+   "name": "Vidaai rice ritual",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/ritual-vidaai-rice-a.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/ritual-vidaai-rice-a.webp",
+   "format": "png",
+   "width": 397,
+   "height": 281,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "vidaai",
+    "rice",
+    "akshat"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 198,
+    "height": 140
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-28-wedding-ceremonies-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft painted background; use it as a framed picture."
+  },
+  {
+   "id": "ritual-griha-pravesh-foot",
+   "name": "Griha pravesh, first step in alta",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/ritual-griha-pravesh-foot.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/ritual-griha-pravesh-foot.webp",
+   "format": "png",
+   "width": 581,
+   "height": 239,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "griha-pravesh",
+    "alta",
+    "footprints",
+    "kalash"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 290,
+    "height": 119
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-28-wedding-ceremonies-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Carries the Hindu swastik, a sign of blessing. For Hindu families; guests abroad may not know its meaning."
+  },
+  {
+   "id": "ritual-kalire-a",
+   "name": "Kalire on a bridal hand",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/ritual-kalire-a.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/ritual-kalire-a.webp",
+   "format": "png",
+   "width": 410,
+   "height": 333,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "kalire",
+    "chooda",
+    "bride"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 205,
+    "height": 166
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-28-wedding-ceremonies-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A close-up: the sleeves end in a straight edge, so place it against a frame or the side of the page."
+  },
+  {
+   "id": "groom-sehra-veil",
+   "name": "Groom with floral sehra",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/groom-sehra-veil.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/groom-sehra-veil.webp",
+   "format": "png",
+   "width": 383,
+   "height": 346,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "sehra",
+    "groom",
+    "safa"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 191,
+    "height": 173
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-28-wedding-ceremonies-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Ends in a straight edge at the shoulders."
+  },
+  {
+   "id": "kohbar-fish-lotus",
+   "name": "Mithila Kohbar with fish and lotus",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/kohbar-fish-lotus.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/kohbar-fish-lotus.webp",
+   "format": "png",
+   "width": 680,
+   "height": 323,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "kohbar",
+    "mithila",
+    "madhubani",
+    "maithil",
+    "fish",
+    "lotus",
+    "painting"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 340,
+    "height": 161
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-28-wedding-ceremonies-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "ritual-pheras-back",
+   "name": "Seven pheras, couple walking",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/ritual-pheras-back.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/ritual-pheras-back.webp",
+   "format": "png",
+   "width": 453,
+   "height": 414,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "pheras",
+    "saptapadi",
+    "agni"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 226,
+    "height": 207
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-29-wedding-ceremonies-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "griha-pravesh-footprints",
+   "name": "Griha pravesh footprints with petals",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/griha-pravesh-footprints.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/griha-pravesh-footprints.webp",
+   "format": "png",
+   "width": 288,
+   "height": 308,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "griha-pravesh",
+    "footprints",
+    "alta",
+    "lakshmi"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 144,
+    "height": 154
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-29-wedding-ceremonies-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "ritual-kanyadaan-b",
+   "name": "Kanyadaan with flowers",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/ritual-kanyadaan-b.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/ritual-kanyadaan-b.webp",
+   "format": "png",
+   "width": 384,
+   "height": 379,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "kanyadaan",
+    "hands"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 192,
+    "height": 189
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-29-wedding-ceremonies-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A close-up: the sleeves end in a straight edge, so place it against a frame or the side of the page."
+  },
+  {
+   "id": "ritual-sindoor-daan-b",
+   "name": "Sindoor daan, smiling bride",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/ritual-sindoor-daan-b.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/ritual-sindoor-daan-b.webp",
+   "format": "png",
+   "width": 387,
+   "height": 343,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "sindoor",
+    "sindoordaan",
+    "couple"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 193,
+    "height": 171
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-29-wedding-ceremonies-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A close-up: the sleeves end in a straight edge, so place it against a frame or the side of the page. The faces are not those of couple set A or B."
+  },
+  {
+   "id": "ritual-gathbandhan-b",
+   "name": "Gathbandhan knot with tassels",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/ritual-gathbandhan-b.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/ritual-gathbandhan-b.webp",
+   "format": "png",
+   "width": 556,
+   "height": 271,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "gathbandhan",
+    "knot"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 278,
+    "height": 135
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-29-wedding-ceremonies-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "ritual-vidaai-rice-b",
+   "name": "Vidaai rice from the bride’s hand",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/ritual-vidaai-rice-b.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/ritual-vidaai-rice-b.webp",
+   "format": "png",
+   "width": 434,
+   "height": 297,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "vidaai",
+    "rice",
+    "akshat"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 217,
+    "height": 148
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-29-wedding-ceremonies-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A close-up: the sleeves end in a straight edge, so place it against a frame or the side of the page."
+  },
+  {
+   "id": "griha-pravesh-thali",
+   "name": "Griha pravesh thali with footprints",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/griha-pravesh-thali.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/griha-pravesh-thali.webp",
+   "format": "png",
+   "width": 469,
+   "height": 300,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "griha-pravesh",
+    "thali",
+    "kalash",
+    "diya",
+    "footprints"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 234,
+    "height": 150
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-29-wedding-ceremonies-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Carries the Hindu swastik, a sign of blessing. For Hindu families; guests abroad may not know its meaning."
+  },
+  {
+   "id": "ritual-kalire-b",
+   "name": "Kalire on both hands",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/ritual-kalire-b.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/ritual-kalire-b.webp",
+   "format": "png",
+   "width": 390,
+   "height": 363,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "kalire",
+    "chooda",
+    "bride"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 195,
+    "height": 181
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-29-wedding-ceremonies-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "sehra-floral",
+   "name": "Groom’s sehra with roses and mogra",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/sehra-floral.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/sehra-floral.webp",
+   "format": "png",
+   "width": 254,
+   "height": 392,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "sehra",
+    "groom",
+    "safa"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 127,
+    "height": 196
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-29-wedding-ceremonies-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "kohbar-peacock-kalash",
+   "name": "Mithila Kohbar with birds and kalash",
+   "category": "wedding-rituals",
+   "folder": "08-wedding-rituals",
+   "path": "/assets/nyotly-wedding/08-wedding-rituals/kohbar-peacock-kalash.png",
+   "webPath": "/assets/nyotly-wedding/08-wedding-rituals/kohbar-peacock-kalash.webp",
+   "format": "png",
+   "width": 733,
+   "height": 352,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "ritual",
+    "kohbar",
+    "mithila",
+    "madhubani",
+    "maithil",
+    "birds",
+    "fish",
+    "kalash",
+    "painting"
+   ],
+   "recommendedUsage": [
+    "events",
+    "timeline",
+    "blessing"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 366,
+    "height": 176
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-29-wedding-ceremonies-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "travel-airplane-blossom",
+   "name": "Aeroplane above the clouds",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/travel-airplane-blossom.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/travel-airplane-blossom.webp",
+   "format": "png",
+   "width": 471,
+   "height": 216,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "airport",
+    "flight",
+    "plane"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 235,
+    "height": 108
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "travel-train-red",
+   "name": "Red Indian train",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/travel-train-red.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/travel-train-red.webp",
+   "format": "png",
+   "width": 421,
+   "height": 211,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "train",
+    "railway"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 210,
+    "height": 105
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "travel-coach-ivory",
+   "name": "Ivory guest coach",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/travel-coach-ivory.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/travel-coach-ivory.webp",
+   "format": "png",
+   "width": 336,
+   "height": 198,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "bus",
+    "coach",
+    "shuttle"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 168,
+    "height": 99
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "travel-wedding-car",
+   "name": "Ivory car with flowers",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/travel-wedding-car.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/travel-wedding-car.webp",
+   "format": "png",
+   "width": 325,
+   "height": 192,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "car",
+    "pickup",
+    "cab"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 162,
+    "height": 96
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "travel-luggage",
+   "name": "Suitcases with a hat",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/travel-luggage.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/travel-luggage.webp",
+   "format": "png",
+   "width": 373,
+   "height": 316,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "luggage",
+    "packing",
+    "suitcase"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 186,
+    "height": 158
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "hotel-palace",
+   "name": "Palace hotel with red carpet",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/hotel-palace.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/hotel-palace.webp",
+   "format": "png",
+   "width": 470,
+   "height": 284,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "hotel",
+    "stay",
+    "palace"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 235,
+    "height": 142
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "hotel-room",
+   "name": "Hotel room in a palace frame",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/hotel-room.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/hotel-room.webp",
+   "format": "png",
+   "width": 431,
+   "height": 326,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "hotel",
+    "stay",
+    "room",
+    "bed"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 215,
+    "height": 163
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "hotel-key",
+   "name": "Hotel key with maroon tag",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/hotel-key.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/hotel-key.webp",
+   "format": "png",
+   "width": 242,
+   "height": 262,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "hotel",
+    "key",
+    "room",
+    "stay"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 121,
+    "height": 131
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "map-pin-blossom",
+   "name": "Map with one pin",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/map-pin-blossom.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/map-pin-blossom.webp",
+   "format": "png",
+   "width": 319,
+   "height": 240,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "map",
+    "location",
+    "directions"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 159,
+    "height": 120
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "signpost-blank",
+   "name": "Golden signpost, blank",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/signpost-blank.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/signpost-blank.webp",
+   "format": "png",
+   "width": 217,
+   "height": 260,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "blank",
+    "signpost",
+    "directions"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 108,
+    "height": 130
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "map-route",
+   "name": "Map with a route",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/map-route.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/map-route.webp",
+   "format": "png",
+   "width": 343,
+   "height": 222,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "map",
+    "route",
+    "directions"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 171,
+    "height": 111
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "calendar-clock",
+   "name": "Calendar with clock",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/calendar-clock.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/calendar-clock.webp",
+   "format": "png",
+   "width": 372,
+   "height": 236,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "calendar",
+    "clock",
+    "check-in",
+    "time"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 186,
+    "height": 118
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The clock hands are drawn at ten past ten and do not move."
+  },
+  {
+   "id": "hotel-bell",
+   "name": "Reception bell",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/hotel-bell.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/hotel-bell.webp",
+   "format": "png",
+   "width": 274,
+   "height": 221,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "hotel",
+    "bell",
+    "reception",
+    "concierge"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 137,
+    "height": 110
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "weather-sunny",
+   "name": "Sunny",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/weather-sunny.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/weather-sunny.webp",
+   "format": "png",
+   "width": 262,
+   "height": 217,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "weather",
+    "sun"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 131,
+    "height": 108
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "weather-partly-cloudy",
+   "name": "Partly cloudy",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/weather-partly-cloudy.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/weather-partly-cloudy.webp",
+   "format": "png",
+   "width": 243,
+   "height": 211,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "weather",
+    "sun",
+    "cloud"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 121,
+    "height": 105
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "weather-cloudy",
+   "name": "Cloudy",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/weather-cloudy.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/weather-cloudy.webp",
+   "format": "png",
+   "width": 240,
+   "height": 211,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "weather",
+    "cloud"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 120,
+    "height": 105
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "weather-rain",
+   "name": "Rain",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/weather-rain.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/weather-rain.webp",
+   "format": "png",
+   "width": 248,
+   "height": 214,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "weather",
+    "rain",
+    "monsoon"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 124,
+    "height": 107
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "weather-storm",
+   "name": "Thunderstorm",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/weather-storm.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/weather-storm.webp",
+   "format": "png",
+   "width": 236,
+   "height": 205,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "weather",
+    "storm",
+    "lightning"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 118,
+    "height": 102
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "weather-night",
+   "name": "Clear night",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/weather-night.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/weather-night.webp",
+   "format": "png",
+   "width": 239,
+   "height": 217,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "travel",
+    "weather",
+    "moon",
+    "night"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "travel",
+    "stay"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 119,
+    "height": 108
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-30-travel-weather-accommodation",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
    "id": "mw-wedding-entrance-v1",
    "name": "Mithila wedding entrance",
    "category": "opening-and-envelope",
@@ -22939,6 +25549,152 @@
     "photo-clapper-reel-e"
    ],
    "sha256": "26268fd17890a9950aea92af2e78ffe8eca46e89f704d7b6c6dbd114881f0ba8"
+  },
+  {
+   "id": "photos-f",
+   "name": "Guest participation and memories, set F",
+   "file": "design-library/originals/nyotly-wedding/sheet-26-photography-set-f.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": true,
+   "quality": "Real transparency with clean edges. The sign, countdown board and calendar were supplied blank.",
+   "pieces": [
+    "upload-phone-f",
+    "upload-laptop-f",
+    "qr-frame-f-blank",
+    "photo-prints-f",
+    "photo-camera-f",
+    "photo-film-camera-f",
+    "photo-clapper-reel-f",
+    "photo-booth-f",
+    "upload-cloud-f",
+    "countdown-board-f-blank",
+    "hourglass-f",
+    "calendar-f-blank",
+    "photo-gallery-icon-f",
+    "live-stream-player-f"
+   ],
+   "sha256": "962d7df6feda9cbd32b699224b188eee04ed73f74435e9bdef609198f7645f2c"
+  },
+  {
+   "id": "rituals-a",
+   "name": "Sacred symbols and wedding rituals",
+   "file": "design-library/originals/nyotly-wedding/sheet-27-sacred-symbols-and-rituals.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": true,
+   "quality": "Real transparency with clean edges.",
+   "pieces": [
+    "mandap-royal-sofa",
+    "havan-kund-square",
+    "kalash-pooja-thali",
+    "shankh-golden",
+    "temple-bell-chain",
+    "wedding-rings-blossom",
+    "jaimala-rose-mogra",
+    "panigrahan-hands",
+    "safa-royal-kalgi",
+    "dupatta-bridal-red",
+    "kalash-coconut-blossom",
+    "elephant-royal",
+    "dhol-tassels",
+    "shehnai-pair",
+    "chhatra-umbrella",
+    "jhoola-floral",
+    "deepak-five-flame",
+    "lotus-pink-large",
+    "petal-bowl-brass",
+    "coconut-open",
+    "laddu-platter",
+    "paan-supari-thali",
+    "potli-embroidered"
+   ],
+   "sha256": "7786910b323007e44ab49ae51ff80d65dd6d46a4e4e593c1873d3c17da9ba05d"
+  },
+  {
+   "id": "rituals-b",
+   "name": "Wedding ceremonies and Mithila Kohbar, set A",
+   "file": "design-library/originals/nyotly-wedding/sheet-28-wedding-ceremonies-set-a.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": true,
+   "quality": "Real transparency. Close-up scenes end in straight edges.",
+   "pieces": [
+    "ritual-pheras-front",
+    "saptapadi-footprints",
+    "ritual-kanyadaan-a",
+    "ritual-sindoor-daan-a",
+    "ritual-gathbandhan-a",
+    "ritual-vidaai-rice-a",
+    "ritual-griha-pravesh-foot",
+    "ritual-kalire-a",
+    "groom-sehra-veil",
+    "kohbar-fish-lotus"
+   ],
+   "sha256": "ea97975e7bd8285ab7d7fe929312373b481c0b51cbd912962834066489f61efd"
+  },
+  {
+   "id": "rituals-c",
+   "name": "Wedding ceremonies and Mithila Kohbar, set B",
+   "file": "design-library/originals/nyotly-wedding/sheet-29-wedding-ceremonies-set-b.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": true,
+   "quality": "Real transparency. Close-up scenes end in straight edges.",
+   "pieces": [
+    "ritual-pheras-back",
+    "griha-pravesh-footprints",
+    "ritual-kanyadaan-b",
+    "ritual-sindoor-daan-b",
+    "ritual-gathbandhan-b",
+    "ritual-vidaai-rice-b",
+    "griha-pravesh-thali",
+    "ritual-kalire-b",
+    "sehra-floral",
+    "kohbar-peacock-kalash"
+   ],
+   "sha256": "213d10e482ef94ad7364fc9325fbde60622f3232f5998915e30a0c2fec870a45"
+  },
+  {
+   "id": "travel",
+   "name": "Travel, weather and accommodation",
+   "file": "design-library/originals/nyotly-wedding/sheet-30-travel-weather-accommodation.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": true,
+   "quality": "Real transparency with clean edges.",
+   "pieces": [
+    "travel-airplane-blossom",
+    "travel-train-red",
+    "travel-coach-ivory",
+    "travel-wedding-car",
+    "travel-luggage",
+    "hotel-palace",
+    "hotel-room",
+    "hotel-key",
+    "map-pin-blossom",
+    "signpost-blank",
+    "map-route",
+    "calendar-clock",
+    "hotel-bell",
+    "weather-sunny",
+    "weather-partly-cloudy",
+    "weather-cloudy",
+    "weather-rain",
+    "weather-storm",
+    "weather-night"
+   ],
+   "sha256": "b71dc4716fbada146e9cd2d08a02220b2620224d2d400d8b69a811ddec7909af"
   }
  ]
 }

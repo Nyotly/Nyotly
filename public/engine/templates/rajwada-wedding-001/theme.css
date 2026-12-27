@@ -308,6 +308,8 @@ body[data-theme="rajwada-wedding-001"] .music-ctl{right:12px;bottom:calc(74px + 
 .rw-tk-row .rw-ic{width:18px;height:18px;color:var(--ev);margin-top:1px}
 .rw-tk-dress span{display:grid}.rw-tk-dress small{font:700 .58rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ag)}
 .rw-tk-desc{margin:2px 0 0;font:italic 400 1rem/1.5 var(--serif);color:var(--ink)}
+.rw-tk-rites{list-style:none;margin:6px 0 2px;padding:0;display:flex;flex-wrap:wrap;gap:10px}.rw-tk-rites li{display:grid;justify-items:center;gap:6px;flex:1 1 80px;max-width:104px}
+.rw-tk-rites span{display:grid;place-items:center;width:100%;height:92px;padding:8px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#FFFDF7,#F7EAD2);box-shadow:inset 0 0 0 1px rgba(183,136,60,.38)}.rw-tk-rites img{max-width:100%;max-height:76px;width:auto;height:auto;object-fit:contain}.rw-tk-rites b{font:600 .84rem/1.25 var(--sans);color:#6B4A1C;text-align:center}
 .rw-tk-photo{width:100%;border-radius:12px;aspect-ratio:4/3;object-fit:cover}
 .rw-tk-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:4px}
 .rw-tk-acts .cal-links{margin:0}
@@ -809,3 +811,8 @@ html:has(.rw-menu[open]){overflow:hidden}
   .rw .rw-mala use[style],.rw .rw-knot{scale:1!important}
   .rw-ribbon{display:none}
 }
+/* the family's own sections */
+.rw-app .sec-custom{padding:26px 0 34px;text-align:center;background:none}.rw-app .sec-custom h2{font:500 clamp(1.7rem,6.6vw,2.4rem)/1.15 var(--serif);color:var(--mr)}
+.rw-app .sec-custom .custom-text{max-width:60ch;margin-inline:auto}
+.rw-app .sec-custom .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 28px;margin-top:16px;border-radius:999px;background:var(--mr);color:#FFF6E3;font:700 .95rem/1 var(--sans);text-decoration:none;box-shadow:0 12px 22px -12px rgba(116,24,43,.7)}
+.rw-app .sec-custom .btn:focus-visible{outline:3px solid #B7883C;outline-offset:3px}
