@@ -1,0 +1,159 @@
+/* Mandir Bagh — visual theme (dawn temple garden: saffron, ivory, garden greens, terracotta rose) */
+[data-theme="temple-dawn-wedding-001"]{
+  --saffron:#E07A2E; --marigold:#F0A12B; --ivory:#FBF6EC; --paper:#FFFBF3; --blush:#F8E6D6;
+  --rose:#A2463A; --rose-deep:#7E2F26; --gold:#B78A42; --gold-pale:#F3DDA6; --leaf:#4E7A3E; --leaf-deep:#2F4F27;
+  --ink:#3A2A22; --muted:#7A6658;
+  --serif:"Cormorant Garamond","Times New Roman",serif; --ui-font:"Manrope",system-ui,sans-serif;
+  --page-bg:var(--ivory);
+}
+body[data-theme="temple-dawn-wedding-001"]{background:var(--ivory)}
+
+/* full-width canvas; sections keep a readable measure */
+[data-theme="temple-dawn-wedding-001"] .inv{--inv-max:100%;background:var(--ivory);color:var(--ink);font-family:var(--serif);font-size:1.14rem;line-height:1.6}
+[data-theme="temple-dawn-wedding-001"] .sec{max-width:880px;margin:0 auto}
+[data-theme="temple-dawn-wedding-001"] .sec-title{font-family:var(--serif);font-weight:300;font-size:clamp(2.1rem,8.5vw,3.4rem);line-height:1.08;color:var(--rose);letter-spacing:.01em}
+[data-theme="temple-dawn-wedding-001"] .orn{color:var(--gold)}
+[data-theme="temple-dawn-wedding-001"] .eyebrow{font-family:var(--ui-font);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--saffron)}
+[data-theme="temple-dawn-wedding-001"] .demo-badge{background:rgba(58,42,34,.72);color:#FFF3DA;font-family:var(--ui-font);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+/* ───── Door opening ───── */
+[data-theme="temple-dawn-wedding-001"] .dr-over span{font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(243,221,166,.8)}
+[data-theme="temple-dawn-wedding-001"] .dr-over b{font-family:var(--serif);font-weight:300;font-size:clamp(1.8rem,7vw,2.4rem);color:#F6E2B0;letter-spacing:.12em}
+[data-theme="temple-dawn-wedding-001"] .dr-prompt{color:#F6E2B0;font-family:var(--serif);font-style:italic;font-size:1.2rem}
+[data-theme="temple-dawn-wedding-001"] .dr-prompt small{font-family:var(--ui-font);font-style:normal;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+[data-theme="temple-dawn-wedding-001"] .env-pulse{background:var(--marigold)}
+[data-theme="temple-dawn-wedding-001"] .env-ctrl{background:rgba(29,6,3,.45);color:#F6E2B0;border:1px solid rgba(243,221,166,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+/* ───── Cover over the dawn temple ───── */
+[data-theme="temple-dawn-wedding-001"] .scene-dawn .sec-cover{background:none;justify-content:flex-start;padding-top:clamp(96px,16svh,150px)}
+[data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-inner{padding:0 20px}
+[data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-arch{display:none}
+[data-theme="temple-dawn-wedding-001"] .cover-heading{font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--rose-deep);margin:0}
+[data-theme="temple-dawn-wedding-001"] .cover-names{font-family:var(--serif);font-weight:300;color:var(--rose);font-size:clamp(3.2rem,15vw,6rem);letter-spacing:.01em;text-shadow:0 1px 18px rgba(255,248,232,.9)}
+[data-theme="temple-dawn-wedding-001"] .cover-names .amp{font-style:italic;font-size:.42em;color:var(--saffron);margin:.1em 0}
+@media (min-aspect-ratio:1/1){
+  [data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-inner{max-width:900px}
+  [data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-names{flex-direction:row;align-items:baseline;gap:.25em;font-size:clamp(3.2rem,6.4vw,5.6rem)}
+  [data-theme="temple-dawn-wedding-001"] .scene-dawn .sec-cover{padding-top:clamp(70px,10svh,110px)}
+  [data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-content{gap:4px}
+}
+[data-theme="temple-dawn-wedding-001"] .cover-msg{color:var(--ink);font-style:italic;text-shadow:0 1px 10px rgba(255,248,232,.9)}
+[data-theme="temple-dawn-wedding-001"] .cover-date{font-weight:600;font-size:1.2rem;color:var(--rose-deep);letter-spacing:.04em;text-shadow:0 1px 10px rgba(255,248,232,.9)}
+[data-theme="temple-dawn-wedding-001"] .cover-time,[data-theme="temple-dawn-wedding-001"] .cover-city{font-family:var(--ui-font);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-deep);text-shadow:0 1px 10px rgba(255,248,232,.9)}
+[data-theme="temple-dawn-wedding-001"] .scroll-cue{color:#FFF6E2;font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+[data-theme="temple-dawn-wedding-001"] .scroll-cue i{background:#FFF6E2}
+[data-theme="temple-dawn-wedding-001"] .scene-dawn{background:linear-gradient(#FCE7CB,#F7D3AA)}
+
+/* ───── Invitation card (cusped arch, ivory) ───── */
+[data-theme="temple-dawn-wedding-001"] .sec-invite{background:radial-gradient(70% 50% at 50% 40%,#FFFBF0,var(--ivory))}
+[data-theme="temple-dawn-wedding-001"] .invite-card{background:var(--paper);border-radius:220px 220px 18px 18px/150px 150px 18px 18px;box-shadow:0 0 0 8px var(--paper),0 0 0 9px rgba(183,138,66,.7),0 0 0 14px var(--paper),0 0 0 15px rgba(183,138,66,.35),0 30px 60px -30px rgba(122,70,40,.45)}
+[data-theme="temple-dawn-wedding-001"] .invite-card .cover-arch{color:var(--gold);inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
+[data-theme="temple-dawn-wedding-001"] .invite-blessing{font-family:"Tiro Devanagari Hindi",serif;color:var(--saffron);font-size:1.15rem}
+[data-theme="temple-dawn-wedding-001"] .invite-hosts{font-weight:600;color:var(--ink)}
+[data-theme="temple-dawn-wedding-001"] .invite-request{font-style:italic;color:var(--muted)}
+[data-theme="temple-dawn-wedding-001"] .invite-names{font-weight:300;font-size:clamp(2.6rem,12vw,3.6rem);color:var(--rose)}
+[data-theme="temple-dawn-wedding-001"] .invite-names .amp{font-style:italic;font-size:.4em;color:var(--gold);margin:.2em 0}
+[data-theme="temple-dawn-wedding-001"] .invite-msg{font-size:1rem;color:var(--muted)}
+
+/* ───── Garden: timeline of arch cards ───── */
+[data-theme="temple-dawn-wedding-001"] .scene-garden{background:linear-gradient(180deg,var(--ivory),#EEF3E2 30%,#E7EFD9)}
+[data-theme="temple-dawn-wedding-001"] .scene-garden .sec-title{color:var(--leaf-deep)}
+[data-theme="temple-dawn-wedding-001"] .ev-date{font-family:var(--ui-font);font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--leaf)}
+[data-theme="temple-dawn-wedding-001"] .ev-list{display:grid;gap:14px}
+[data-theme="temple-dawn-wedding-001"] .ev{grid-template-columns:1fr;text-align:center;padding:34px 20px 22px;background:var(--paper);border-radius:120px 120px 14px 14px/70px 70px 14px 14px;box-shadow:0 0 0 1px rgba(183,138,66,.45),0 18px 30px -22px rgba(47,79,39,.5)}
+[data-theme="temple-dawn-wedding-001"] .ev::before,[data-theme="temple-dawn-wedding-001"] .ev-mark{display:none}
+[data-theme="temple-dawn-wedding-001"] .ev-time{order:2;text-align:center;padding:0;align-items:center}
+[data-theme="temple-dawn-wedding-001"] .ev-time time{font-family:var(--ui-font);font-size:.82rem;font-weight:700;letter-spacing:.14em;color:var(--saffron)}
+[data-theme="temple-dawn-wedding-001"] .ev-time small{font-size:.8rem;color:var(--muted)}
+[data-theme="temple-dawn-wedding-001"] .ev-body{order:1}
+[data-theme="temple-dawn-wedding-001"] .ev-body h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;color:var(--rose)}
+[data-theme="temple-dawn-wedding-001"] .ev-venue{font-style:italic;color:var(--muted)}
+[data-theme="temple-dawn-wedding-001"] .ev-desc{font-size:1rem}
+@media (min-width:700px){[data-theme="temple-dawn-wedding-001"] .ev-day{max-width:780px}[data-theme="temple-dawn-wedding-001"] .ev-list{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+
+/* ───── Mandap: meet the couple ───── */
+[data-theme="temple-dawn-wedding-001"] .scene-mandap{background:linear-gradient(180deg,#E7EFD9,#FBEFE2 30%,var(--ivory))}
+[data-theme="temple-dawn-wedding-001"] .cp-portrait{box-shadow:0 0 0 5px var(--paper),0 0 0 6px rgba(183,138,66,.6),0 20px 30px -20px rgba(122,70,40,.6);background:var(--blush)}
+[data-theme="temple-dawn-wedding-001"] .cp-person figcaption b{font-weight:400;font-size:1.7rem;color:var(--rose)}
+[data-theme="temple-dawn-wedding-001"] .cp-person figcaption span{font-family:var(--ui-font);font-size:.78rem;color:var(--muted);line-height:1.4}
+[data-theme="temple-dawn-wedding-001"] .cp-amp{font-style:italic;font-size:2rem;color:var(--gold)}
+[data-theme="temple-dawn-wedding-001"] .cp-story{font-style:italic;color:var(--ink)}
+
+/* ───── Gallery arc ───── */
+[data-theme="temple-dawn-wedding-001"] .sec-gallery-arc{max-width:none;overflow:hidden}
+[data-theme="temple-dawn-wedding-001"] .arc-photo{box-shadow:0 0 0 4px #fff,0 14px 24px -12px rgba(58,42,34,.55)}
+[data-theme="temple-dawn-wedding-001"] .arc-feature img{border-radius:0}
+
+/* ───── Venue + RSVP + info ───── */
+[data-theme="temple-dawn-wedding-001"] .vn-tab{background:var(--blush);color:var(--rose-deep);font-family:var(--ui-font)}
+[data-theme="temple-dawn-wedding-001"] .vn-tab[aria-selected="true"]{background:var(--rose);color:#FFF6EA}
+[data-theme="temple-dawn-wedding-001"] .vn-map-box{box-shadow:0 0 0 1px rgba(183,138,66,.45),0 20px 40px -26px rgba(58,42,34,.6);background:var(--blush)}
+[data-theme="temple-dawn-wedding-001"] .vn-card{background:var(--paper);box-shadow:0 0 0 1px rgba(183,138,66,.45)}
+[data-theme="temple-dawn-wedding-001"] .vn-label{font-family:var(--ui-font);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--saffron)}
+[data-theme="temple-dawn-wedding-001"] .venue-name{font-weight:500;font-size:1.5rem;color:var(--rose)}
+[data-theme="temple-dawn-wedding-001"] .venue-note{font-size:.95rem;font-style:italic;color:var(--muted)}
+[data-theme="temple-dawn-wedding-001"] .sec-venue .btn-line{color:var(--rose)}
+
+[data-theme="temple-dawn-wedding-001"] .rsvp-note{color:var(--ink)}
+[data-theme="temple-dawn-wedding-001"] .rsvp-deadline{font-family:var(--ui-font);font-size:.85rem;font-weight:600;color:var(--saffron)}
+[data-theme="temple-dawn-wedding-001"] .rsvp-seal{background:radial-gradient(circle at 35% 30%,#F5B55A,#E07A2E 55%,#A14E17);box-shadow:0 0 0 6px #F0A12B,0 0 0 7px rgba(162,70,58,.4),0 14px 26px -8px rgba(161,78,23,.7),inset 0 -6px 12px rgba(0,0,0,.2)}
+[data-theme="temple-dawn-wedding-001"] .rsvp-seal span{font-family:var(--serif);font-weight:600;font-size:1.3rem;letter-spacing:.18em;color:#FFF6E2}
+[data-theme="temple-dawn-wedding-001"] .rsvp-hint{font-style:italic;color:var(--muted);font-size:1rem}
+[data-theme="temple-dawn-wedding-001"] .rsvp-form,[data-theme="temple-dawn-wedding-001"] .rsvp-thanks{background:var(--paper);box-shadow:0 0 0 1px rgba(183,138,66,.4),0 20px 40px -24px rgba(58,42,34,.5);font-family:var(--ui-font);font-size:1rem}
+[data-theme="temple-dawn-wedding-001"] .field input:not([type=radio]),[data-theme="temple-dawn-wedding-001"] .field textarea{border:1px solid rgba(58,42,34,.2);background:#fff;color:var(--ink)}
+[data-theme="temple-dawn-wedding-001"] .opt{background:var(--blush)}
+[data-theme="temple-dawn-wedding-001"] .opt input{accent-color:var(--rose)}
+[data-theme="temple-dawn-wedding-001"] .rsvp-status.err{color:#A3203F}
+[data-theme="temple-dawn-wedding-001"] .thanks-title{font-size:2rem;color:var(--rose)}
+
+[data-theme="temple-dawn-wedding-001"] .info-intro{color:var(--muted);font-style:italic}
+[data-theme="temple-dawn-wedding-001"] .info-item{background:var(--paper);box-shadow:0 0 0 1px rgba(183,138,66,.35)}
+[data-theme="temple-dawn-wedding-001"] .info-ico{background:var(--blush);color:var(--rose)}
+[data-theme="temple-dawn-wedding-001"] .info-item h3{font-family:var(--ui-font);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-deep)}
+[data-theme="temple-dawn-wedding-001"] .info-item p{font-size:.98rem;line-height:1.45}
+
+[data-theme="temple-dawn-wedding-001"] .blessing{font-family:"Tiro Devanagari Hindi",serif;color:var(--saffron)}
+[data-theme="temple-dawn-wedding-001"] .fam-col h3{font-family:var(--ui-font);font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--saffron)}
+[data-theme="temple-dawn-wedding-001"] .fam-msg{font-style:italic;color:var(--muted)}
+
+/* ───── Countdown in blossoms ───── */
+[data-theme="temple-dawn-wedding-001"] .scene-blossom{background:radial-gradient(70% 60% at 50% 50%,#FFF8EC,var(--blush))}
+[data-theme="temple-dawn-wedding-001"] .scene-blossom .sec-title{max-width:64%;margin:0 auto}
+[data-theme="temple-dawn-wedding-001"] .scene-blossom .sec{padding-top:clamp(90px,20vw,140px);padding-bottom:clamp(90px,20vw,140px)}
+[data-theme="temple-dawn-wedding-001"] .cd-cell{background:rgba(255,251,243,.85);box-shadow:inset 0 0 0 1px rgba(183,138,66,.45)}
+[data-theme="temple-dawn-wedding-001"] .cd-cell b{font-family:var(--serif);font-size:clamp(1.9rem,8vw,2.8rem);font-weight:400;color:var(--gold);line-height:1}
+[data-theme="temple-dawn-wedding-001"] .cd-cell span{font-family:var(--ui-font);font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+[data-theme="temple-dawn-wedding-001"] .cd-done{font-size:2rem;color:var(--rose)}
+
+/* ───── Finale: lotus pond ───── */
+[data-theme="temple-dawn-wedding-001"] .scene-pond{background:linear-gradient(180deg,var(--ivory),#F6E3CC)}
+[data-theme="temple-dawn-wedding-001"] .sec-closing{color:var(--ink);padding-bottom:20px}
+[data-theme="temple-dawn-wedding-001"] .closing-title{font-family:var(--serif);font-weight:300;font-size:clamp(2.1rem,8.5vw,3.2rem);line-height:1.1;color:var(--rose)}
+[data-theme="temple-dawn-wedding-001"] .closing-msg{color:var(--muted);font-style:italic}
+[data-theme="temple-dawn-wedding-001"] .closing-sig{font-size:1.6rem;color:var(--saffron)}
+[data-theme="temple-dawn-wedding-001"] .share-status{font-family:var(--ui-font);font-size:.85rem;color:var(--muted)}
+[data-theme="temple-dawn-wedding-001"] .made-with{color:var(--muted);font-family:var(--ui-font)}
+[data-theme="temple-dawn-wedding-001"] .made-with b{letter-spacing:.12em;color:var(--rose)}
+
+[data-theme="temple-dawn-wedding-001"] .btn{font-family:var(--ui-font)}
+[data-theme="temple-dawn-wedding-001"] .btn-gold{background:linear-gradient(180deg,#F2A54A,#E07A2E);color:#fff;box-shadow:0 10px 22px -12px rgba(224,122,46,.9)}
+[data-theme="temple-dawn-wedding-001"] .btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+[data-theme="temple-dawn-wedding-001"] .btn-burgundy{background:var(--rose);color:#FFF6EA}
+[data-theme="temple-dawn-wedding-001"] .btn-text{color:inherit}
+[data-theme="temple-dawn-wedding-001"] .lightbox{background:transparent;color:#FFF3DA;font-family:var(--ui-font)}
+[data-theme="temple-dawn-wedding-001"] .lb-nav,[data-theme="temple-dawn-wedding-001"] .lb-close{background:rgba(255,255,255,.14);color:#fff}
+/* long personalised text stays legible over the artwork */
+[data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-content{position:relative;isolation:isolate}
+[data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-content::before{content:"";position:absolute;inset:-18% -12%;z-index:-1;background:radial-gradient(closest-side,rgba(255,246,228,.82),rgba(255,246,228,.5) 55%,rgba(255,246,228,0));pointer-events:none}
+/* 2026-12 upgrade */
+/* phones: the words keep the sky, the temple keeps the ground */
+[data-theme="temple-dawn-wedding-001"] .ev-time time,[data-theme="temple-dawn-wedding-001"] .vn-label,[data-theme="temple-dawn-wedding-001"] .rsvp-deadline,[data-theme="temple-dawn-wedding-001"] .fam-col h3,[data-theme="temple-dawn-wedding-001"] .eyebrow{color:#A8480F}
+@media (max-width:700px){[data-theme="temple-dawn-wedding-001"] .scene-dawn{min-height:max(100svh,780px)}[data-theme="temple-dawn-wedding-001"] .scene-dawn .sec-cover{min-height:max(100svh,780px);padding-top:max(112px,30vw)}
+[data-theme="temple-dawn-wedding-001"] .scene-dawn .garland-l,[data-theme="temple-dawn-wedding-001"] .scene-dawn .garland-r{height:auto;max-height:96px;object-fit:contain;object-position:50% 0}
+[data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-names{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .22em;font-weight:400;font-size:clamp(2.7rem,13vw,3.6rem)}
+[data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-content{gap:5px}[data-theme="temple-dawn-wedding-001"] .scene-dawn .layer:nth-child(3){width:84%;left:8%;height:84%;bottom:3.6%}}
+@media (max-width:480px){[data-theme="temple-dawn-wedding-001"] .cal-links:not(.cal-compact){font-size:.62rem;letter-spacing:.08em;column-gap:14px;margin-top:4px}[data-theme="temple-dawn-wedding-001"] .cal-links:not(.cal-compact)::before{display:none}}
+[data-theme="temple-dawn-wedding-001"] .btn-gold{background:linear-gradient(180deg,#C9641C,#A8480F);color:#FFF8EA}[data-theme="temple-dawn-wedding-001"] .rsvp-seal span{color:#3A1505;text-shadow:0 1px 0 rgba(255,240,200,.45)}[data-theme="temple-dawn-wedding-001"] .scroll-cue{color:#FFFAEC;text-shadow:0 1px 2px rgba(30,50,20,.8),0 0 10px rgba(30,50,20,.7)}
+@media (min-width:701px) and (max-aspect-ratio:1/1){[data-theme="temple-dawn-wedding-001"] .scene-dawn .sec-cover{padding-top:clamp(200px,23svh,260px)}[data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-names{flex-direction:row;align-items:baseline;gap:.25em;font-size:clamp(3.6rem,9vw,5rem)}[data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-inner{max-width:680px}[data-theme="temple-dawn-wedding-001"] .scene-dawn .cover-content{gap:4px}}
+@media (min-width:701px){[data-theme="temple-dawn-wedding-001"] .cal-links:not(.cal-compact)::before{display:none}[data-theme="temple-dawn-wedding-001"] .cal-links:not(.cal-compact){margin-top:0}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="temple-dawn-wedding-001"] .scene-dawn .layer:nth-child(3){translate:0 7svh}}

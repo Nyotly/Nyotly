@@ -95,3 +95,5 @@ body[data-theme="velvet-stage-wedding-001"] .vs.inv:not(.inv-story) .cover-names
 [data-theme="velvet-stage-wedding-001"] .vs .cover-msg{display:none}
 @media(min-width:900px){.vs-rail{margin:0 -44px}}
 @media(prefers-reduced-motion:reduce){.vs-playbill{animation:none}}
+/* the music button belongs to this design too */
+body[data-theme="velvet-stage-wedding-001"] .music-ctl{background:radial-gradient(circle at 50% 34%,#FFFBEA,#F6D88C 46%,#C68A2E 82%,#7A4A12);color:#5A0D1C;border-radius:50% 50% 14px 14px;padding:5px 5px 9px;box-shadow:0 0 26px 4px rgba(255,214,130,.45),0 10px 16px -8px #000}body[data-theme="velvet-stage-wedding-001"] .music-btn{background:none;color:#5A0D1C}body[data-theme="velvet-stage-wedding-001"] .music-btn~.music-btn,body[data-theme="velvet-stage-wedding-001"] .music-title,body[data-theme="velvet-stage-wedding-001"] .music-eq{display:none}
