@@ -104,3 +104,9 @@ body[data-theme="heirloom-wedding-001"] .music-ctl{background:repeating-radial-g
 [data-theme="heirloom-wedding-001"] .hl :is(.sec-faq,.sec-contacts) .sec-head :is(.orn,.eyebrow){display:none}[data-theme="heirloom-wedding-001"] .hl :is(.sec-faq,.sec-contacts) .sec-head{margin-bottom:30px}[data-theme="heirloom-wedding-001"] .hl .ct-list :is(a,button){font:600 1rem/1 var(--body);letter-spacing:0;text-transform:none}
 /* wide screens: the site lays a cover out in a column of its own; this one keeps its own layout */
 body[data-theme="heirloom-wedding-001"] .hl.inv:not(.inv-story) .sec-cover{display:block;padding:0}
+/* phones and tablets that are wider than the picture: the whole lid stays in view, and the table runs on at both sides */
+@media(max-aspect-ratio:94/100){.hl-fit{width:clamp(calc(100svh*var(--r)),100vw,calc(100svh*var(--r)*1.07));top:0;translate:-50% 0;min-height:0}}
+@media(min-aspect-ratio:51/100) and (max-aspect-ratio:94/100){.hl-stage,.env.ho .ow-stage{background:linear-gradient(#443E3D,#63544A 17%,#806C5C 34%,#887666 50%,#8D7E6F 67%,#948678 84%,#8E8071)}.hl-fit::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(128,110,94,.95),transparent 5%,transparent 95%,rgba(128,110,94,.95));mix-blend-mode:normal;opacity:.75}}
+@media(min-aspect-ratio:95/100){body[data-theme="heirloom-wedding-001"] .hl.inv:not(.inv-story) .cover-names{flex-flow:row nowrap;justify-content:center;width:max-content;margin:0 auto}}
+/* the map: words stay on top of the folds, and the route runs behind them */
+.hl-chart>*:not(.hl-creases){position:relative;z-index:1}.hl-stops li>*{position:relative}.hl-stops li::before{content:"";position:absolute;z-index:0;inset:14px 4px 8px 27%;border-radius:40px;background:#F3E3BE;filter:blur(9px)}.hl-stops .is-r::before{inset:14px 27% 8px 4px}.hl-stops .is-venue::before{inset:14px 4px 8px 32%}.hl-stops i{position:absolute!important}

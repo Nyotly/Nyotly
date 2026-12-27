@@ -16,37 +16,30 @@ export const config = {
   version: 1,
   timezoneOffset: '+05:30',
   layout: 'classic',
+  own: true, since: '2026-12-27T23:59:00Z',
 
   catalogue: {
-    opening: 'moment', opens: 'Mehndi draws itself', palette: 'sunlit', style: 'Traditional',   // finder buckets; the opening draws bridal mehndi
+    opening: 'moment', opens: 'Draw the mehndi yourself', palette: 'sunlit', style: 'Traditional',   // finder buckets; the opening draws bridal mehndi
     cover: '/img/designs/hatheli-wedding',
-    summary: 'Bridal mehndi drawn on the palm as your guests watch, ring by ring, until your initials appear hidden at its heart.',
+    summary: 'A hand in 3D and 512 lines of mehndi. Your guest’s finger is the cone; the paste goes on dark, flakes away and leaves your initials in the palm.',
     formats: ['Invitation website'],
-    features: ['Mehndi-drawing opening', 'Initials hidden in the mehndi', 'Hand-drawn henna artwork', 'Countdown', 'Meet the couple', 'Wedding celebrations', 'Venue with Google Maps', 'Good to know', 'Guest RSVP', 'Background music'],
+    features: ['Mehndi your guests draw themselves', 'A 3D hand', 'A celebration on every finger, and a ring that moves', 'Your story in the lines of the palm', 'Two hidden letters to find', 'Henna that darkens as the day comes', 'A cone that mixes the dress colours', 'Photographs on a leafy stem', 'Reply palm to palm', 'Background music'],
     price: 999   // weddings ₹999 (owner, 19 Dec 2026)
   },
 
   theme: {
     stylesheet: '/engine/templates/hatheli-wedding-001/theme.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Prata&family=Jost:wght@400;500;600;700&family=Parisienne&family=Tiro+Devanagari+Hindi&display=swap',
+    fonts: 'https://fonts.googleapis.com/css2?family=Federo&family=Albert+Sans:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap',
     palette: { blush: '#FBEFE6', henna: '#7A2E0E', leaf: '#3E5E2A', gold: '#C79A3E', ink: '#3A1E12' }
   },
 
-  look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'round', info: 'chips', side: 'right' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/hatheli-wedding-001/assets/stage.svg' }] },
   live: true,
-  opening: {
-    type: 'mehndi',
-    motif: A + 'motif.json', skin: A + 'skin.svg', cone: A + 'cone.svg', leaf: A + 'leaf.svg',
-    kicker: 'Our names are hidden in the mehndi', kickerHi: 'शुभ विवाह',
-    prompt: 'Tap to draw the mehndi',
-    label: 'Invitation: bridal mehndi with our initials hidden in it'
-  },
-  music: { mood: 'romantic', volume: .35, fadeInMs: 2500 },
+  opening: { type: 'own', kicker: 'Your finger is the cone. Draw on the palm', prompt: 'Draw the mehndi', label: 'Invitation: a palm waiting for its mehndi' },
+  music: { mood: 'romantic', volume: .35, fadeInMs: 2500, optIn: true },
 
-  sectionOrder: ['cover', 'invite', 'countdown', 'couple', 'story', 'family', 'events', 'venue', 'stay', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
+  sectionOrder: ['cover', 'invite', 'events', 'story', 'couple', 'family', 'countdown', 'gallery', 'venue', 'stay', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Shubh muhurat', couple: 'The couple', story: 'Our story', family: 'With blessings', events: 'The celebrations', venue: 'Where', stay: 'For our guests', gallery: 'Moments', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: { palm: A + 'palm.svg', leaf: A + 'leaf.svg', border: A + 'border.svg' },
+  assets: { 'photo-candle': { alt: 'The couple by candlelight', w: 1400, h: 933 }, 'photo-courtyard': { alt: 'In the courtyard', w: 1400, h: 933 }, 'photo-laughing': { alt: 'Laughing together', w: 1400, h: 933 }, 'photo-palace': { alt: 'In the old hall', w: 1400, h: 933 }, palm: A + 'palm.svg', leaf: A + 'leaf.svg', border: A + 'border.svg' },
 
   schema: weddingSchema({ defaults: {
     'cover.heading': 'Together with their families', 'invite.connector': 'weds', 'countdown.title': 'Until the pheras', 'countdown.style': 'classic',
@@ -55,27 +48,31 @@ export const config = {
   } }),
 
   demo: {
-    cover: { partnerA: 'Riya', partnerB: 'Kabir', heading: 'Together with their families', message: 'invite you to celebrate their wedding', date: '2027-01-29', time: '20:00', city: 'Jodhpur, Rajasthan', familyLine: 'With the blessings of the Bhandari and Sethi families (demo)' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. & Shri Bhandari and Smt. & Shri Sethi (demo)',
+    cover: { partnerA: 'Riya', partnerB: 'Kabir', heading: 'Together with their families', message: 'invite you to celebrate their wedding', date: '2027-01-29', time: '20:00', city: 'Jodhpur, Rajasthan', familyLine: 'With the blessings of the Bhandari and Sethi families' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. & Shri Bhandari and Smt. & Shri Sethi',
       request: 'request the pleasure of your company at the wedding of their children', connector: 'weds', message: 'Riya’s mehndi has Kabir’s initials hidden in it somewhere. He has until the pheras to find them.' },
     countdown: { show: true, title: 'Until the pheras', style: 'classic' },
-    couple: { show: true, title: 'The bride & groom', nameA: 'Riya', bioA: 'Architect, early riser, keeper of every family recipe (demo).', nameB: 'Kabir', bioB: 'Pilot, late riser, has promised to learn the recipes (demo).' },
-    story: { show: false, title: 'Our story', intro: '', milestones: [], coupleMessage: '' },
-    family: { show: false, title: 'With the blessings of', brideTitle: 'The bride’s family', brideFamily: '', groomTitle: 'The groom’s family', groomFamily: '', message: '' },
+    couple: { show: true, title: 'The bride & groom', nameA: 'Riya', bioA: 'Up before the birds, and keeper of every family recipe.', workA: 'Architect', nameB: 'Kabir', bioB: 'A late riser who has promised to learn the recipes.', workB: 'Pilot' },
+    story: { show: true, title: 'Read our palm', intro: '', milestones: [
+      { title: 'It ran straight into him', when: 'March 2022', text: 'A departure gate in Jaipur, one wrong queue, one coffee on his shirt.', photo: '' },
+      { title: 'She made a list', when: 'That summer', text: 'Reasons for and against. He still has the list. He won by one.', photo: '' },
+      { title: 'Two cities, one long line', when: '2023 to 2025', text: 'He flew the Jodhpur route whenever he could.', photo: '' },
+      { title: 'It was always there', when: 'October 2026', text: 'He asked on the terrace. She had already told her mother.', photo: '' } ], coupleMessage: 'The rest is still being drawn.' },
+    family: { show: true, title: 'The hands that raised us', brideTitle: 'The Bhandaris', brideFamily: 'Smt. Neeta & Shri Arvind Bhandari', groomTitle: 'The Sethis', groomFamily: 'Smt. Ritu & Shri Manoj Sethi', message: '', members: [{ name: 'Smt. Kamla Bhandari', relation: 'Grandmother of the bride', side: 'bride' }, { name: 'Tanvi', relation: 'Sister of the bride', side: 'bride' }, { name: 'Shri Hari Sethi', relation: 'Grandfather of the groom', side: 'groom' }, { name: 'Arjun', relation: 'Brother of the groom', side: 'groom' }] },
     events: { show: true, title: 'The celebrations', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Mehndi', date: '2027-01-28', start: '15:00', end: '', venue: 'The courtyard (demo)', description: 'Henna, folk songs and a hunt for two hidden letters.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Green' },
-      { name: 'Sangeet', date: '2027-01-28', start: '20:00', end: '', venue: 'The haveli terrace (demo)', description: 'Both families on the dance floor, under the fort lights.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Festive' },
-      { name: 'Vivah', date: '2027-01-29', start: '20:00', end: '', venue: 'The mandap in the garden (demo)', description: 'The pheras at the muhurat, then dinner under the stars.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional' } ]},
-    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Wedding', name: 'A haveli in the old city (demo venue)', address: 'Old City, Jodhpur, Rajasthan', mapsUrl: '' }], parking: 'Parking at the clock tower car park; a shuttle runs to the gate (demo).', note: 'The venue in this demo is illustrative.' },
+      { name: 'Mehndi', date: '2027-01-28', start: '15:00', end: '', venue: 'The courtyard', description: 'Henna, folk songs and a search for two hidden letters.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Green' },
+      { name: 'Sangeet', date: '2027-01-28', start: '20:00', end: '', venue: 'The haveli terrace', description: 'Both families on the dance floor, under the fort lights.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Festive' },
+      { name: 'Vivah', date: '2027-01-29', start: '20:00', end: '', venue: 'The mandap in the garden', description: 'The pheras at the muhurat, then dinner under the stars.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional' } ]},
+    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Wedding', name: 'A haveli in the old city', address: 'Old City, Jodhpur, Rajasthan', mapsUrl: '' }], parking: 'Parking at the clock tower car park; a shuttle runs to the gate.', note: '' },
     stay: { show: false, title: 'Stay & travel', hotels: [], shuttles: [], contacts: [] },
-    gallery: { show: false, title: 'Moments', items: [] },
+    gallery: { show: true, title: 'How we grew', items: [{ photo: 'asset:photo-courtyard', caption: 'The haveli courtyard' }, { photo: 'asset:photo-laughing', caption: 'She won by one' }, { photo: 'asset:photo-palace', caption: 'Mehrangarh' }, { photo: 'asset:photo-candle', caption: 'The terrace' }] },
     info: { show: true, title: 'Good to know', intro: 'A few details for the two days.', items: [
       { icon: 'dress', title: 'Dress', text: 'Green for the mehndi, anything festive for the sangeet, traditional for the wedding.' },
       { icon: 'weather', title: 'Weather', text: 'Warm afternoons, cold desert nights; bring a shawl.' },
       { icon: 'food', title: 'Food', text: 'Vegetarian Rajasthani food throughout; tell us about allergies.' },
       { icon: 'info', title: 'Mehndi', text: 'Our mehndi artists will be there for every guest who wants it.' } ]},
-    contacts: { show: false, title: 'For any help', items: [] },
-    faq: { show: false, title: 'Questions & answers', items: [] },
+    contacts: { show: true, title: 'Ask us', items: [{ name: 'Arjun', role: 'Travel and stay', phone: '+91 98765 43210' }] },
+    faq: { show: true, title: 'Questions', items: [{ q: 'Can I have mehndi too?', a: 'Yes. Four artists will be there from 3 PM. Come early for the full arm.' }, { q: 'Can I bring my children?', a: 'Yes, please do. Add them to your count when you reply.' }] },
     custom: { show: false, items: [] },
     rsvp: { show: true, title: 'Will you bless us?', note: 'Please let us know by 10 January.', deadline: '2027-01-10', allowGuestCount: true, maxGuests: 5, askEvents: true, askDiet: true },
     closing: { show: true, title: 'With love & gratitude', monogram: 'R & K', message: 'Thank you for being part of our story.', coupleMessage: 'We can’t wait to celebrate with you.', signature: 'Riya & Kabir' }
