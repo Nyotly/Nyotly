@@ -264,10 +264,11 @@ export function page(root, { config, content, image, cleanups, still }) {
     const w = h('div', { class: 'rw-band rw-welcome' }, corners(), art.ganesha ? h('img', { class: 'rw-wl-gn', src: art.ganesha, alt: 'Shri Ganesh', loading: 'lazy', decoding: 'async' }) : null, h('p', { class: 'rw-ph-hi', lang: 'hi', text: 'शुभ विवाह' }), h('h2', { class: 'rw-h2', text: 'With the blessings of our families' }), cover.message ? h('p', { class: 'rw-lead', text: cover.message }) : null, scroll); home.append(w); reveal(w);
   }
   if (art.cloudPalace) { const cl = h('div', { class: 'rw-cloud', 'aria-hidden': 'true' }, h('img', { src: art.cloudPalace, alt: '', loading: 'lazy', decoding: 'async' })); home.append(cl); reveal(cl); }
-  // countdown: four palace windows
+  // countdown: the royal arch board from the shared wedding library, with real numbers on its three tiles
   if (d0 && on('countdown')) {
-    const cells = ['Days', 'Hours', 'Minutes', 'Seconds'].map(l => { const v = h('b', { text: '00' }); return { v, el: h('div', { class: 'rw-cd-w' }, archSVG('rw-cd-arch'), v, h('small', { text: l })) }; });
-    const msg = h('p', { class: 'rw-cd-done', hidden: true }), row = h('div', { class: 'rw-cd-row', role: 'timer', 'aria-live': 'off' }, cells.map(c => c.el));
+    const cells = ['Days', 'Hours', 'Minutes', 'Seconds'].map(l => { const v = h('b', { text: '00' }); return { v, el: h('div', { class: 'rw-cd-w' }, v, h('small', { text: l })) }; });
+    const board = getWeddingAsset('countdown-board-e-blank');
+    const msg = h('p', { class: 'rw-cd-done', hidden: true }), row = h('div', { class: 'rw-cd-row', role: 'timer', 'aria-live': 'off' }, h('div', { class: 'rw-cd-board' }, h('img', { src: board.src, width: board.width, height: board.height, alt: '', loading: 'lazy', decoding: 'async' }), h('div', { class: 'rw-cd-tiles' }, cells.slice(0, 3).map(c => c.el))), cells[3].el);
     const cd = h('div', { class: 'rw-band rw-cd' }, h('h2', { class: 'rw-h2', text: content.countdown?.title || 'Until we say forever' }), row, msg,
       calendarLinks({ title: `Wedding of ${[A, B].filter(Boolean).join(' & ')}`, start: d0, location: [content.venue?.name, content.venue?.address].filter(Boolean).join(', ') }));
     home.append(cd); reveal(cd);
@@ -398,7 +399,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     gp._show = flow;
   } else pageHead(gp, 'सुनहरी यादें', 'Gallery');
   // the celebration in real time: guests' photos (engine guest extras), shown after the hosts approve them
-  const rt = h('div', { class: 'rw-live-gal' }, h('p', { class: 'rw-eyebrow', text: 'From our guests' }), h('h2', { class: 'rw-h2', text: 'The celebration in real time' }), libArt('upload-moments'));
+  const rt = h('div', { class: 'rw-live-gal' }, h('p', { class: 'rw-eyebrow', text: 'From our guests' }), h('h2', { class: 'rw-h2', text: 'The celebration in real time' }), libArt('photo-prints-e'));
   const rtBody = h('div', { class: 'rw-rt-body' }); rt.append(rtBody);
   gp.append(rt);
 

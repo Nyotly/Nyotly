@@ -101,17 +101,17 @@
   {
    "key": "photography-and-memories",
    "folder": "20-photography-and-memories",
-   "count": 14
+   "count": 47
   },
   {
    "key": "guest-upload",
    "folder": "21-guest-upload",
-   "count": 5
+   "count": 26
   },
   {
    "key": "timeline-and-countdown",
    "folder": "22-timeline-and-countdown",
-   "count": 6
+   "count": 22
   },
   {
    "key": "travel-and-weather",
@@ -12781,6 +12781,2401 @@
    "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
   },
   {
+   "id": "photo-camera-a",
+   "name": "Golden camera with lilies",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-camera-a.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-camera-a.webp",
+   "format": "png",
+   "width": 489,
+   "height": 308,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "camera"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 244,
+    "height": 154
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-21-photography-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-film-camera-a",
+   "name": "Golden film camera",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-film-camera-a.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-film-camera-a.webp",
+   "format": "png",
+   "width": 307,
+   "height": 366,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "video",
+    "film"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 153,
+    "height": 183
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-21-photography-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-gimbal-camera-a",
+   "name": "Video camera on a gimbal",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-gimbal-camera-a.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-gimbal-camera-a.webp",
+   "format": "png",
+   "width": 273,
+   "height": 330,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "video",
+    "videography",
+    "gimbal"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 136,
+    "height": 165
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-21-photography-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-drone-a",
+   "name": "White and gold drone",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-drone-a.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-drone-a.webp",
+   "format": "png",
+   "width": 423,
+   "height": 241,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "drone",
+    "aerial"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 211,
+    "height": 120
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-21-photography-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-laptop-gallery-a",
+   "name": "Laptop with a photo gallery",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-laptop-gallery-a.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-laptop-gallery-a.webp",
+   "format": "png",
+   "width": 490,
+   "height": 278,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "laptop",
+    "gallery"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 245,
+    "height": 139
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-21-photography-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-cloud-a",
+   "name": "Upload cloud with polaroids",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-cloud-a.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-cloud-a.webp",
+   "format": "png",
+   "width": 330,
+   "height": 310,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "cloud",
+    "upload",
+    "polaroid"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 165,
+    "height": 155
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-21-photography-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-phone-a",
+   "name": "Phone with photo upload",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-phone-a.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-phone-a.webp",
+   "format": "png",
+   "width": 333,
+   "height": 296,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "phone",
+    "upload"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 166,
+    "height": 148
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-21-photography-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-qr-sign-a-blank",
+   "name": "Scan-to-upload easel, blank",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-a-blank.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-a-blank.webp",
+   "format": "png",
+   "width": 347,
+   "height": 336,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "blank",
+    "photos",
+    "memories",
+    "qr",
+    "scan",
+    "easel"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 173,
+    "height": 168
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-21-photography-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The numbers or QR drawing were lifted off the supplied piece so that real ones can be placed on it."
+  },
+  {
+   "id": "upload-qr-sign-a",
+   "name": "Scan-to-upload easel (sample)",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-a.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-a.webp",
+   "format": "png",
+   "width": 347,
+   "height": 336,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "qr",
+    "scan",
+    "easel"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 173,
+    "height": 168
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-21-photography-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows a QR drawing or sample numbers. For mock-ups only, never on a real invitation."
+  },
+  {
+   "id": "photo-string-a",
+   "name": "Three photos on a string",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-string-a.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-string-a.webp",
+   "format": "png",
+   "width": 507,
+   "height": 318,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "our-story",
+    "polaroid",
+    "string"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 253,
+    "height": 159
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-21-photography-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "countdown-board-a-blank",
+   "name": "Palace countdown board with lanterns, blank",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-a-blank.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-a-blank.webp",
+   "format": "png",
+   "width": 711,
+   "height": 362,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "blank",
+    "countdown",
+    "palace",
+    "lantern"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 355,
+    "height": 181
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-21-photography-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The numbers or QR drawing were lifted off the supplied piece so that real ones can be placed on it."
+  },
+  {
+   "id": "countdown-board-a",
+   "name": "Palace countdown board with lanterns (sample)",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-a.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-a.webp",
+   "format": "png",
+   "width": 711,
+   "height": 362,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "countdown",
+    "palace",
+    "lantern"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 355,
+    "height": 181
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-21-photography-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows a QR drawing or sample numbers. For mock-ups only, never on a real invitation."
+  },
+  {
+   "id": "hourglass-a",
+   "name": "Golden hourglass with flowers",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/hourglass-a.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/hourglass-a.webp",
+   "format": "png",
+   "width": 321,
+   "height": 342,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "countdown",
+    "hourglass",
+    "time"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 160,
+    "height": 171
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-21-photography-set-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-camera-b",
+   "name": "Golden camera with peonies",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-camera-b.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-camera-b.webp",
+   "format": "png",
+   "width": 507,
+   "height": 342,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "camera"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 253,
+    "height": 171
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-22-photography-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-film-camera-b",
+   "name": "Film camera on a wooden tripod",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-film-camera-b.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-film-camera-b.webp",
+   "format": "png",
+   "width": 330,
+   "height": 366,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "video",
+    "film"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 165,
+    "height": 183
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-22-photography-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-booth-b",
+   "name": "Maroon photo booth",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-booth-b.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-booth-b.webp",
+   "format": "png",
+   "width": 573,
+   "height": 376,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "photo-booth",
+    "props"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 286,
+    "height": 188
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-22-photography-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-laptop-phone-b",
+   "name": "Laptop and phone for uploads",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-laptop-phone-b.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-laptop-phone-b.webp",
+   "format": "png",
+   "width": 590,
+   "height": 345,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "laptop",
+    "phone",
+    "upload"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 295,
+    "height": 172
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-22-photography-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-cloud-b",
+   "name": "Upload cloud with three polaroids",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-cloud-b.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-cloud-b.webp",
+   "format": "png",
+   "width": 499,
+   "height": 336,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "cloud",
+    "upload",
+    "polaroid"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 249,
+    "height": 168
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-22-photography-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-qr-sign-b-blank",
+   "name": "Scan-to-upload easel, blank",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-b-blank.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-b-blank.webp",
+   "format": "png",
+   "width": 344,
+   "height": 360,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "blank",
+    "photos",
+    "memories",
+    "qr",
+    "scan",
+    "easel"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 172,
+    "height": 180
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-22-photography-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The numbers or QR drawing were lifted off the supplied piece so that real ones can be placed on it."
+  },
+  {
+   "id": "upload-qr-sign-b",
+   "name": "Scan-to-upload easel (sample)",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-b.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-b.webp",
+   "format": "png",
+   "width": 344,
+   "height": 360,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "qr",
+    "scan",
+    "easel"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 172,
+    "height": 180
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-22-photography-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows a QR drawing or sample numbers. For mock-ups only, never on a real invitation."
+  },
+  {
+   "id": "countdown-board-b-blank",
+   "name": "Ivory countdown board with hourglass, blank",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-b-blank.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-b-blank.webp",
+   "format": "png",
+   "width": 753,
+   "height": 285,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "blank",
+    "countdown",
+    "hourglass"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 376,
+    "height": 142
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-22-photography-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The numbers or QR drawing were lifted off the supplied piece so that real ones can be placed on it."
+  },
+  {
+   "id": "countdown-board-b",
+   "name": "Ivory countdown board with hourglass (sample)",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-b.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-b.webp",
+   "format": "png",
+   "width": 753,
+   "height": 285,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "countdown",
+    "hourglass"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 376,
+    "height": 142
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-22-photography-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows a QR drawing or sample numbers. For mock-ups only, never on a real invitation."
+  },
+  {
+   "id": "photo-string-b",
+   "name": "Four photos on a string",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-string-b.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-string-b.webp",
+   "format": "png",
+   "width": 729,
+   "height": 286,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "our-story",
+    "polaroid",
+    "string"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 364,
+    "height": 143
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-22-photography-set-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-camera-c",
+   "name": "Black and gold camera",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-camera-c.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-camera-c.webp",
+   "format": "png",
+   "width": 372,
+   "height": 274,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "camera"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 186,
+    "height": 137
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-film-camera-c",
+   "name": "Small film camera",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-film-camera-c.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-film-camera-c.webp",
+   "format": "png",
+   "width": 282,
+   "height": 295,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "video",
+    "film"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 141,
+    "height": 147
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-drone-c",
+   "name": "Ivory and gold drone",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-drone-c.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-drone-c.webp",
+   "format": "png",
+   "width": 416,
+   "height": 200,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "drone",
+    "aerial"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 208,
+    "height": 100
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-booth-c",
+   "name": "Photo booth with crown and hat",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-booth-c.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-booth-c.webp",
+   "format": "png",
+   "width": 454,
+   "height": 316,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "photo-booth",
+    "props"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 227,
+    "height": 158
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-polaroids-c",
+   "name": "Palace, couple and mehendi polaroids",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-polaroids-c.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-polaroids-c.webp",
+   "format": "png",
+   "width": 451,
+   "height": 235,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "polaroid",
+    "gallery"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 225,
+    "height": 117
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-clapper-reel-c",
+   "name": "Clapperboard with golden reel",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-clapper-reel-c.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-clapper-reel-c.webp",
+   "format": "png",
+   "width": 320,
+   "height": 271,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "highlight",
+    "video",
+    "reel"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 160,
+    "height": 135
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-album-open-c",
+   "name": "Open wedding album",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-album-open-c.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-album-open-c.webp",
+   "format": "png",
+   "width": 358,
+   "height": 206,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "album"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 179,
+    "height": 103
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-laptop-c",
+   "name": "Laptop with upload symbol",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-laptop-c.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-laptop-c.webp",
+   "format": "png",
+   "width": 392,
+   "height": 209,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "laptop",
+    "upload"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 196,
+    "height": 104
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-qr-sign-c-blank",
+   "name": "Scan-to-upload easel, blank",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-c-blank.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-c-blank.webp",
+   "format": "png",
+   "width": 275,
+   "height": 283,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "blank",
+    "photos",
+    "memories",
+    "qr",
+    "scan",
+    "easel"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 137,
+    "height": 141
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The numbers or QR drawing were lifted off the supplied piece so that real ones can be placed on it."
+  },
+  {
+   "id": "upload-qr-sign-c",
+   "name": "Scan-to-upload easel (sample)",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-c.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-c.webp",
+   "format": "png",
+   "width": 275,
+   "height": 283,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "qr",
+    "scan",
+    "easel"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 137,
+    "height": 141
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows a QR drawing or sample numbers. For mock-ups only, never on a real invitation."
+  },
+  {
+   "id": "upload-phone-c",
+   "name": "Phone with approved photos",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-phone-c.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-phone-c.webp",
+   "format": "png",
+   "width": 278,
+   "height": 259,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "phone",
+    "upload",
+    "approved"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 139,
+    "height": 129
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-cloud-c",
+   "name": "Golden cloud with photos",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-cloud-c.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-cloud-c.webp",
+   "format": "png",
+   "width": 256,
+   "height": 226,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "cloud"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 128,
+    "height": 113
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-prints-c",
+   "name": "Photo prints with heart tag",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-prints-c.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-prints-c.webp",
+   "format": "png",
+   "width": 327,
+   "height": 262,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "prints",
+    "polaroid"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 163,
+    "height": 131
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-instant-camera-c",
+   "name": "Golden instant camera",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-instant-camera-c.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-instant-camera-c.webp",
+   "format": "png",
+   "width": 330,
+   "height": 229,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "instant-camera",
+    "polaroid"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 165,
+    "height": 114
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "countdown-board-c-blank",
+   "name": "Small ivory countdown board, blank",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-c-blank.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-c-blank.webp",
+   "format": "png",
+   "width": 459,
+   "height": 201,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "blank",
+    "countdown"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 229,
+    "height": 100
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The numbers or QR drawing were lifted off the supplied piece so that real ones can be placed on it."
+  },
+  {
+   "id": "countdown-board-c",
+   "name": "Small ivory countdown board (sample)",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-c.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-c.webp",
+   "format": "png",
+   "width": 459,
+   "height": 201,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "countdown"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 229,
+    "height": 100
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows a QR drawing or sample numbers. For mock-ups only, never on a real invitation."
+  },
+  {
+   "id": "countdown-medallion-c-blank",
+   "name": "Countdown medallion, blank",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-medallion-c-blank.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-medallion-c-blank.webp",
+   "format": "png",
+   "width": 249,
+   "height": 233,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "blank",
+    "countdown",
+    "days",
+    "medallion"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 124,
+    "height": 116
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The numbers or QR drawing were lifted off the supplied piece so that real ones can be placed on it."
+  },
+  {
+   "id": "countdown-medallion-c",
+   "name": "Countdown medallion (sample)",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-medallion-c.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-medallion-c.webp",
+   "format": "png",
+   "width": 249,
+   "height": 233,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "countdown",
+    "days",
+    "medallion"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 124,
+    "height": 116
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows a QR drawing or sample numbers. For mock-ups only, never on a real invitation."
+  },
+  {
+   "id": "hourglass-c",
+   "name": "Hourglass with pink sand",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/hourglass-c.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/hourglass-c.webp",
+   "format": "png",
+   "width": 206,
+   "height": 219,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "countdown",
+    "hourglass",
+    "time"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 103,
+    "height": 109
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "calendar-heart-c",
+   "name": "Desk calendar with a heart",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/calendar-heart-c.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/calendar-heart-c.webp",
+   "format": "png",
+   "width": 294,
+   "height": 201,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "countdown",
+    "calendar",
+    "date",
+    "heart"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 147,
+    "height": 100
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "stopwatch-c-blank",
+   "name": "Golden stopwatch, blank",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/stopwatch-c-blank.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/stopwatch-c-blank.webp",
+   "format": "png",
+   "width": 244,
+   "height": 231,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "blank",
+    "countdown",
+    "stopwatch",
+    "days"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 122,
+    "height": 115
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The numbers or QR drawing were lifted off the supplied piece so that real ones can be placed on it."
+  },
+  {
+   "id": "stopwatch-c",
+   "name": "Golden stopwatch (sample)",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/stopwatch-c.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/stopwatch-c.webp",
+   "format": "png",
+   "width": 244,
+   "height": 231,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "countdown",
+    "stopwatch",
+    "days"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 122,
+    "height": 115
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-23-photography-set-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows a QR drawing or sample numbers. For mock-ups only, never on a real invitation."
+  },
+  {
+   "id": "photo-camera-d",
+   "name": "Camera with pink peonies",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-camera-d.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-camera-d.webp",
+   "format": "png",
+   "width": 464,
+   "height": 287,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "camera"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 232,
+    "height": 143
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-24-photography-set-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-film-camera-d",
+   "name": "Film camera with golden tripod",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-film-camera-d.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-film-camera-d.webp",
+   "format": "png",
+   "width": 271,
+   "height": 293,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "video",
+    "film"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 135,
+    "height": 146
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-24-photography-set-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-drone-d",
+   "name": "Drone with garland of leaves",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-drone-d.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-drone-d.webp",
+   "format": "png",
+   "width": 418,
+   "height": 265,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "drone",
+    "aerial"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 209,
+    "height": 132
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-24-photography-set-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-studio-light-d",
+   "name": "Studio umbrella light and camera",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-studio-light-d.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-studio-light-d.webp",
+   "format": "png",
+   "width": 306,
+   "height": 295,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "studio",
+    "light",
+    "tripod"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 153,
+    "height": 147
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-24-photography-set-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-booth-d",
+   "name": "Maroon photo booth with fairy lights",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-booth-d.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-booth-d.webp",
+   "format": "png",
+   "width": 507,
+   "height": 369,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "photo-booth",
+    "lights"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 253,
+    "height": 184
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-24-photography-set-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-laptop-d",
+   "name": "Laptop uploading guest photos",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-laptop-d.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-laptop-d.webp",
+   "format": "png",
+   "width": 468,
+   "height": 303,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "laptop",
+    "upload"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 234,
+    "height": 151
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-24-photography-set-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-phone-d",
+   "name": "Phone uploading guest photos",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-phone-d.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-phone-d.webp",
+   "format": "png",
+   "width": 229,
+   "height": 315,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "phone",
+    "upload"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 114,
+    "height": 157
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-24-photography-set-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-qr-sign-d-blank",
+   "name": "Ornate scan-to-upload easel, blank",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-d-blank.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-d-blank.webp",
+   "format": "png",
+   "width": 326,
+   "height": 369,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "blank",
+    "photos",
+    "memories",
+    "qr",
+    "scan",
+    "easel"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 163,
+    "height": 184
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-24-photography-set-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The numbers or QR drawing were lifted off the supplied piece so that real ones can be placed on it."
+  },
+  {
+   "id": "upload-qr-sign-d",
+   "name": "Ornate scan-to-upload easel (sample)",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-d.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-d.webp",
+   "format": "png",
+   "width": 326,
+   "height": 369,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "qr",
+    "scan",
+    "easel"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 163,
+    "height": 184
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-24-photography-set-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows a QR drawing or sample numbers. For mock-ups only, never on a real invitation."
+  },
+  {
+   "id": "photo-printer-d",
+   "name": "Instant photo printer",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-printer-d.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-printer-d.webp",
+   "format": "png",
+   "width": 313,
+   "height": 278,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "printer",
+    "prints",
+    "instant"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 156,
+    "height": 139
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-24-photography-set-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-album-open-d",
+   "name": "Large open wedding album",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-album-open-d.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-album-open-d.webp",
+   "format": "png",
+   "width": 446,
+   "height": 305,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "album"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 223,
+    "height": 152
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-24-photography-set-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-prints-d",
+   "name": "Photo prints tied with rope",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-prints-d.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-prints-d.webp",
+   "format": "png",
+   "width": 295,
+   "height": 300,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "prints",
+    "polaroid"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 147,
+    "height": 150
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-24-photography-set-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "countdown-board-d",
+   "name": "Maroon countdown board with hourglass (sample)",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-d.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-d.webp",
+   "format": "png",
+   "width": 450,
+   "height": 315,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "countdown",
+    "hourglass",
+    "maroon"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 225,
+    "height": 157
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-24-photography-set-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows a QR drawing or sample numbers. For mock-ups only, never on a real invitation."
+  },
+  {
+   "id": "photo-camera-e",
+   "name": "Bronze camera with lilies",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-camera-e.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-camera-e.webp",
+   "format": "png",
+   "width": 446,
+   "height": 321,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "camera"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 223,
+    "height": 160
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-25-photography-set-e",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-film-camera-e",
+   "name": "Bronze film camera",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-film-camera-e.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-film-camera-e.webp",
+   "format": "png",
+   "width": 303,
+   "height": 346,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "video",
+    "film"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 151,
+    "height": 173
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-25-photography-set-e",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-drone-e",
+   "name": "Silver and gold drone",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-drone-e.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-drone-e.webp",
+   "format": "png",
+   "width": 371,
+   "height": 245,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "drone",
+    "aerial"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 185,
+    "height": 122
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-25-photography-set-e",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-booth-e",
+   "name": "Pink photo booth with hats",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-booth-e.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-booth-e.webp",
+   "format": "png",
+   "width": 427,
+   "height": 340,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "photo-booth",
+    "props"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 213,
+    "height": 170
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-25-photography-set-e",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "photo-string-e",
+   "name": "Three sunset photos on a string",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-string-e.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-string-e.webp",
+   "format": "png",
+   "width": 421,
+   "height": 287,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "our-story",
+    "polaroid",
+    "string"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 210,
+    "height": 143
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-25-photography-set-e",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-laptop-phone-e",
+   "name": "Laptop and phone at sunset",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-laptop-phone-e.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-laptop-phone-e.webp",
+   "format": "png",
+   "width": 416,
+   "height": 261,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "laptop",
+    "phone",
+    "upload"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 208,
+    "height": 130
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-25-photography-set-e",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "upload-qr-sign-e-blank",
+   "name": "Floral scan-to-upload easel, blank",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-e-blank.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-e-blank.webp",
+   "format": "png",
+   "width": 305,
+   "height": 332,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "blank",
+    "photos",
+    "memories",
+    "qr",
+    "scan",
+    "easel"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 152,
+    "height": 166
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-25-photography-set-e",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The numbers or QR drawing were lifted off the supplied piece so that real ones can be placed on it."
+  },
+  {
+   "id": "upload-qr-sign-e",
+   "name": "Floral scan-to-upload easel (sample)",
+   "category": "guest-upload",
+   "folder": "21-guest-upload",
+   "path": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-e.png",
+   "webPath": "/assets/nyotly-wedding/21-guest-upload/upload-qr-sign-e.webp",
+   "format": "png",
+   "width": 305,
+   "height": 332,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "qr",
+    "scan",
+    "easel"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 152,
+    "height": 166
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-25-photography-set-e",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows a QR drawing or sample numbers. For mock-ups only, never on a real invitation."
+  },
+  {
+   "id": "photo-prints-e",
+   "name": "Sunset prints with golden bow",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-prints-e.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-prints-e.webp",
+   "format": "png",
+   "width": 373,
+   "height": 298,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "prints",
+    "polaroid",
+    "bow"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 186,
+    "height": 149
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-25-photography-set-e",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "countdown-board-e-blank",
+   "name": "Royal arch countdown board, blank",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-e-blank.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-e-blank.webp",
+   "format": "png",
+   "width": 686,
+   "height": 361,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "blank",
+    "countdown",
+    "palace",
+    "arch",
+    "lantern"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 343,
+    "height": 180
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-25-photography-set-e",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The numbers or QR drawing were lifted off the supplied piece so that real ones can be placed on it."
+  },
+  {
+   "id": "countdown-board-e",
+   "name": "Royal arch countdown board (sample)",
+   "category": "timeline-and-countdown",
+   "folder": "22-timeline-and-countdown",
+   "path": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-e.png",
+   "webPath": "/assets/nyotly-wedding/22-timeline-and-countdown/countdown-board-e.webp",
+   "format": "png",
+   "width": 686,
+   "height": 361,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "countdown",
+    "palace",
+    "arch",
+    "lantern"
+   ],
+   "recommendedUsage": [
+    "homepage",
+    "countdown"
+   ],
+   "animationReady": true,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 343,
+    "height": 180
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-25-photography-set-e",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows a QR drawing or sample numbers. For mock-ups only, never on a real invitation."
+  },
+  {
+   "id": "photo-clapper-reel-e",
+   "name": "Clapperboard with film strip",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/photo-clapper-reel-e.png",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/photo-clapper-reel-e.webp",
+   "format": "png",
+   "width": 575,
+   "height": 331,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "photos",
+    "memories",
+    "highlight",
+    "video",
+    "reel"
+   ],
+   "recommendedUsage": [
+    "gallery",
+    "guest-upload",
+    "homepage"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 287,
+    "height": 165
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-25-photography-set-e",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
    "id": "mw-wedding-entrance-v1",
    "name": "Mithila wedding entrance",
    "category": "opening-and-envelope",
@@ -20404,6 +22799,146 @@
     "photo-drone"
    ],
    "sha256": "3192fc8b802766fcfe0c2497f904292c8454ed7e00779d4423df9a4aba267bca"
+  },
+  {
+   "id": "photos-a",
+   "name": "Photography, sharing and countdown, set A",
+   "file": "design-library/originals/nyotly-wedding/sheet-21-photography-set-a.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": true,
+   "quality": "Real transparency with clean edges; the best photography pieces. QR codes and countdown numbers are drawings.",
+   "pieces": [
+    "photo-camera-a",
+    "photo-film-camera-a",
+    "photo-gimbal-camera-a",
+    "photo-drone-a",
+    "upload-laptop-gallery-a",
+    "upload-cloud-a",
+    "upload-phone-a",
+    "upload-qr-sign-a-blank",
+    "upload-qr-sign-a",
+    "photo-string-a",
+    "countdown-board-a-blank",
+    "countdown-board-a",
+    "hourglass-a"
+   ],
+   "sha256": "ad5718900c79e2f1311a8a0fa51a8525610a13f902f89eba99c3326ac34de1db"
+  },
+  {
+   "id": "photos-b",
+   "name": "Photography, sharing and countdown, set B",
+   "file": "design-library/originals/nyotly-wedding/sheet-22-photography-set-b.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": true,
+   "quality": "Real transparency with clean edges; the best photography pieces. QR codes and countdown numbers are drawings.",
+   "pieces": [
+    "photo-camera-b",
+    "photo-film-camera-b",
+    "photo-booth-b",
+    "upload-laptop-phone-b",
+    "upload-cloud-b",
+    "upload-qr-sign-b-blank",
+    "upload-qr-sign-b",
+    "countdown-board-b-blank",
+    "countdown-board-b",
+    "photo-string-b"
+   ],
+   "sha256": "9ba2d3636145222fcc91edbc167e040c43d976048308e64e3ed99b97b49fdcec"
+  },
+  {
+   "id": "photos-c",
+   "name": "Photography, sharing and countdown, set C",
+   "file": "design-library/originals/nyotly-wedding/sheet-23-photography-set-c.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": true,
+   "quality": "Real transparency with clean edges; the best photography pieces. QR codes and countdown numbers are drawings.",
+   "pieces": [
+    "photo-camera-c",
+    "photo-film-camera-c",
+    "photo-drone-c",
+    "photo-booth-c",
+    "photo-polaroids-c",
+    "photo-clapper-reel-c",
+    "photo-album-open-c",
+    "upload-laptop-c",
+    "upload-qr-sign-c-blank",
+    "upload-qr-sign-c",
+    "upload-phone-c",
+    "upload-cloud-c",
+    "photo-prints-c",
+    "photo-instant-camera-c",
+    "countdown-board-c-blank",
+    "countdown-board-c",
+    "countdown-medallion-c-blank",
+    "countdown-medallion-c",
+    "hourglass-c",
+    "calendar-heart-c",
+    "stopwatch-c-blank",
+    "stopwatch-c"
+   ],
+   "sha256": "26fc1826dc01dff5166b7a37c179360e1541e0849c662379627da286aa8333c6"
+  },
+  {
+   "id": "photos-d",
+   "name": "Photography, sharing and countdown, set D",
+   "file": "design-library/originals/nyotly-wedding/sheet-24-photography-set-d.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": true,
+   "quality": "Real transparency with clean edges; the best photography pieces. QR codes and countdown numbers are drawings.",
+   "pieces": [
+    "photo-camera-d",
+    "photo-film-camera-d",
+    "photo-drone-d",
+    "photo-studio-light-d",
+    "photo-booth-d",
+    "upload-laptop-d",
+    "upload-phone-d",
+    "upload-qr-sign-d-blank",
+    "upload-qr-sign-d",
+    "photo-printer-d",
+    "photo-album-open-d",
+    "photo-prints-d",
+    "countdown-board-d"
+   ],
+   "sha256": "fb23799749461c2bc7ad3eee145b2048b7c1869d26cc0d16d07aa79526c391c1"
+  },
+  {
+   "id": "photos-e",
+   "name": "Photography, sharing and countdown, set E",
+   "file": "design-library/originals/nyotly-wedding/sheet-25-photography-set-e.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": true,
+   "quality": "Real transparency with clean edges; the best photography pieces. QR codes and countdown numbers are drawings.",
+   "pieces": [
+    "photo-camera-e",
+    "photo-film-camera-e",
+    "photo-drone-e",
+    "photo-booth-e",
+    "photo-string-e",
+    "upload-laptop-phone-e",
+    "upload-qr-sign-e-blank",
+    "upload-qr-sign-e",
+    "photo-prints-e",
+    "countdown-board-e-blank",
+    "countdown-board-e",
+    "photo-clapper-reel-e"
+   ],
+   "sha256": "26268fd17890a9950aea92af2e78ffe8eca46e89f704d7b6c6dbd114881f0ba8"
   }
  ]
 }

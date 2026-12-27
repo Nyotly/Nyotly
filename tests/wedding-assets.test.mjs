@@ -27,9 +27,10 @@ test('guest information and food artwork is in place', () => {
   assert.equal(getWeddingAssets('diet').length, 6); assert.ok(getWeddingAssets('guest-information').length > 12); assert.ok(getWeddingAssets('food-and-dining').length > 20);
 });
 test('gifts, stationery and photo artwork: samples stay out of normal searches, blank cards are ready', () => {
-  for (const id of ['blessing-thali-b', 'shagun-envelopes-om', 'gift-registry-clipboard', 'gift-hamper-lily', 'return-favours', 'gift-box-lotus-tag', 'guestbook-maroon', 'upload-moments', 'photo-camera', 'upload-card']) assert.ok(getWeddingAsset(id)?.ready, id);
+  for (const id of ['blessing-thali-b', 'shagun-envelopes-om', 'gift-registry-clipboard', 'gift-hamper-lily', 'return-favours', 'gift-box-lotus-tag', 'guestbook-maroon', 'upload-moments', 'photo-camera', 'upload-card', 'photo-prints-e', 'countdown-board-e-blank', 'hourglass-a', 'calendar-heart-c']) assert.ok(getWeddingAsset(id)?.ready, id);
   const blank = getWeddingAssets('blank').map(a => a.id), all = getWeddingAssets('stationery').map(a => a.id);
   for (const n of ['save-the-date', 'rsvp', 'itinerary', 'schedule', 'table-number', 'place-card', 'thank-you', 'wishes', 'countdown', 'calendar', 'qr-invite']) assert.ok(blank.includes(`card-${n}-blank`), n);
+  for (const id of ['countdown-board-e', 'upload-qr-sign-a', 'countdown-board-d', 'stopwatch-c']) assert.equal(getWeddingAsset(id).ready, false, id);
   for (const n of ['schedule', 'guest-pass', 'place-card', 'table-number', 'countdown', 'calendar', 'qr-invite']) { assert.equal(getWeddingAsset(`card-${n}`).ready, false, n); assert.ok(!all.includes(`card-${n}`)); }
 });
 test('the registry finds artwork by ID, category and tag', () => {

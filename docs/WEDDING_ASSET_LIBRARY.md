@@ -2,7 +2,7 @@
 
 **Create once. Catalogue once. Reuse across every NYOTLY wedding invitation.**
 
-574 pieces are catalogued: 358 cut from the owner's 20 sheets of 27 December 2026, and 216 from the three earlier libraries, listed where they already live (nothing was copied).
+644 pieces are catalogued: 428 cut from the owner's 25 sheets of 27 December 2026, and 216 from the three earlier libraries, listed where they already live (nothing was copied).
 
 ## Rule for every new wedding invitation
 1. **Search first:** Nyota HQ → Designs → Artwork library, or `getWeddingAssets('lotus')`.
@@ -79,9 +79,9 @@ The supplied stationery shows sample names, dates, a QR drawing and a month that
 | `17-food-and-dining` | 23 | 2 |
 | `18-gifts-and-blessings` | 35 | 1 |
 | `19-invitation-stationery` | 24 | 15 |
-| `20-photography-and-memories` | 13 | 1 |
-| `21-guest-upload` | 5 | 0 |
-| `22-timeline-and-countdown` | 4 | 2 |
+| `20-photography-and-memories` | 46 | 1 |
+| `21-guest-upload` | 26 | 0 |
+| `22-timeline-and-countdown` | 20 | 2 |
 | `23-travel-and-weather` | 5 | 4 |
 | `24-family-moments` | 6 | 0 |
 | `25-micro-decorations` | 20 | 15 |
@@ -112,5 +112,10 @@ The supplied stationery shows sample names, dates, a QR drawing and a month that
 | `sheet-18-gifts-blessings.png` | Gifts and blessings collection | 1536×1024 | no | 21 | Finished board on a cream background with a redrawn NYOTLY logo: never publish the board itself. |
 | `sheet-19-invitation-stationery.png` | Wedding invitation stationery collection | 1536×1024 | no | 28 | Finished board with a redrawn NYOTLY logo. Cards carry sample names, dates and QR drawings, and the calendar is not a real month: use the blank versions. |
 | `sheet-20-photography-memories.png` | Photography and memories collection | 1536×1024 | no | 18 | Finished board on a cream background with a redrawn NYOTLY logo: never publish the board itself. The QR sign is a drawing. |
+| `sheet-21-photography-set-a.png` | Photography, sharing and countdown, set A | 1536×1024 | yes | 13 | Real transparency with clean edges; the best photography pieces. QR codes and countdown numbers are drawings. |
+| `sheet-22-photography-set-b.png` | Photography, sharing and countdown, set B | 1536×1024 | yes | 10 | Real transparency with clean edges; the best photography pieces. QR codes and countdown numbers are drawings. |
+| `sheet-23-photography-set-c.png` | Photography, sharing and countdown, set C | 1536×1024 | yes | 22 | Real transparency with clean edges; the best photography pieces. QR codes and countdown numbers are drawings. |
+| `sheet-24-photography-set-d.png` | Photography, sharing and countdown, set D | 1536×1024 | yes | 13 | Real transparency with clean edges; the best photography pieces. QR codes and countdown numbers are drawings. |
+| `sheet-25-photography-set-e.png` | Photography, sharing and countdown, set E | 1536×1024 | yes | 12 | Real transparency with clean edges; the best photography pieces. QR codes and countdown numbers are drawings. |
 
 Not cut separately from the boards: the small copies of outfits, shoes and jewellery that are already in the library from a better sheet, the text panels, and the redrawn logos.
