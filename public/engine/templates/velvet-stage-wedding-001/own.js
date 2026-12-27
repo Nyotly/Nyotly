@@ -18,7 +18,7 @@ function curtain(cls) { const c = h('canvas', { class: cls, 'aria-hidden': 'true
 
 /* the scenes: what flies in (back), what stands at the sides (wings), who is on (cast: picture, place 0–100 from the left, height, side they come from) and the light */
 const SC = {
-  bow: { back: 'mandap-royal-sofa', cast: [['couple-together-a', 50, 50, 'b']], gel: '#E2506A', wings: 'floral-urn' },
+  bow: { back: 'mandap-royal-sofa', cast: [['couple-together-a', 50, 46, 'b']], gel: '#E2506A', wings: 'floral-urn' },
   letter: { back: 'palace-front', cast: [['couple-hand-in-hand-a', 50, 62, 'l']], gel: '#E7A24A', wings: 'floral-urn' },
   meet: { back: 'palace-corridor', cast: [['bride-maroon-twirl-a', 31, 62, 'l'], ['groom-ivory-walking-a', 71, 64, 'r']], gel: '#D8607C' },
   story: { back: 'palace-in-clouds', cast: [['jhoola-floral', 50, 66, 't']], gel: '#5A78D8', moon: true },
