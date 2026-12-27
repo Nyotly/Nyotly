@@ -311,68 +311,31 @@ export function page(root, { config, content, image, cleanups, still }) {
     if (tick()) { const id = setInterval(() => { if (!root.isConnected || !tick()) clearInterval(id); }, 1000); cleanups.push(() => clearInterval(id)); }
   }
 
-  /* ═════ EVENTS: the chakra ═════ */
+  /* ═════ EVENTS: a page of its own, one arched card for each celebration ═════ */
   const evs = ((on('events') && content.events.items) || []).map((e, i) => ({ ...e, i, at: at(e.date, e.start), end: e.end ? at(e.date, e.end) : null })).filter(e => e.name && e.at).sort((a, b) => a.at - b.at);
   if (evs.length) {
-    const p = mk('events', 'Events'); pageHead(p, 'शुभ अवसर', content.events.title || 'Our wedding celebrations', evs.length > 1 ? 'Turn the wheel, or tap a celebration' : '');
-    if (art.trail) p.append(h('img', { class: 'rw-trail', src: art.trail, alt: '', loading: 'lazy', decoding: 'async' }));
-    if (art.petals && !still) p.append(h('div', { class: 'rw-fall', 'aria-hidden': 'true', style: `--pt:url(${art.petals})` }, Array.from({ length: 9 }, (_, i) => h('i', { style: `--x:${(i * 37 + 6) % 96}%;--k:${i % 8};--d:${-i * 2.3}s;--t:${13 + (i % 4) * 3}s;--s:${.36 + (i % 3) * .12}` }))));
+    const p = mk('events', 'Events'), dm = d => fmtDate(d, { day: 'numeric', month: 'long' }); pageHead(p, 'शुभ अवसर', content.events.title || 'Our wedding celebrations', evs.length > 1 ? `${evs.length} celebrations, ${dm(evs[0].at) === dm(evs[evs.length - 1].at) ? `on ${dm(evs[0].at)}` : `${dm(evs[0].at)} to ${dm(evs[evs.length - 1].at)}`}` : '');
     // next up on Home
     const next = evs.find(e => (e.end || new Date(+e.at + 3 * 36e5)) > Date.now()) || evs[evs.length - 1];
-    const nx = h('a', { class: 'rw-band rw-next', href: '#rw-events', style: `--ev:${TONE[evIcon(next.name)]}` }, h('span', { class: 'rw-next-ic' }, icon(evIcon(next.name))),
+    const nx = h('a', { class: 'rw-band rw-next', href: `#rw-event-${evs.indexOf(next) + 1}`, style: `--ev:${TONE[evIcon(next.name)]}` }, h('span', { class: 'rw-next-ic' }, icon(evIcon(next.name))),
       h('span', { class: 'rw-next-t' }, h('small', { text: next.at > Date.now() ? 'Next celebration' : 'The celebrations' }), h('b', { text: next.name }), h('span', { text: `${fmtDate(next.at, { weekday: 'short', day: 'numeric', month: 'short' })} · ${timeOf(next.at)}` })), icon('right', 'rw-ic rw-next-go'));
     home.append(nx); reveal(nx);
-    const N = evs.length, STEP = 360 / N;
-    const ring = h('div', { class: 'rw-ch-ring' }), disc = h('div', { class: 'rw-ch-disc', 'aria-hidden': 'true' });
-    const segs = svg(`<svg class="rw-ch-segs" viewBox="-110 -110 220 220" aria-hidden="true" focusable="false">${evs.map((e, i) => { const a0 = (i * STEP - STEP / 2 + 1.2 - 90) * Math.PI / 180, a1 = (i * STEP + STEP / 2 - 1.2 - 90) * Math.PI / 180, R = 104, r = 62, L = STEP > 180 ? 1 : 0;
-      const p = [[R * Math.cos(a0), R * Math.sin(a0)], [R * Math.cos(a1), R * Math.sin(a1)], [r * Math.cos(a1), r * Math.sin(a1)], [r * Math.cos(a0), r * Math.sin(a0)]].map(x => x.map(v => v.toFixed(2)));
-      return `<path class="rw-ch-seg" data-i="${i}" style="--ev:${TONE[evIcon(e.name)]}" d="M${p[0]}A${R} ${R} 0 ${L} 1 ${p[1]}L${p[2]}A${r} ${r} 0 ${L} 0 ${p[3]}Z"/>`; }).join('')}</svg>`);
-    disc.append(segs, mandala(Math.max(8, N * 2), 'rw-ch-mandala'));
-    const tabs = evs.map((e, i) => { const b = h('button', { type: 'button', role: 'tab', class: 'rw-ch-m', id: `rw-ev-t${i}`, 'aria-controls': 'rw-ev-detail', style: `--a:${i * STEP}deg;--ev:${TONE[evIcon(e.name)]}` },
-      h('span', { class: 'rw-ch-coin' }, icon(evIcon(e.name))), h('b', { text: e.name }), h('small', { text: fmtDate(e.at, { day: 'numeric', month: 'short' }) }));
-      ring.append(b); return b; });
-    const stage = h('div', { class: `rw-chakra${N > 8 ? ' is-many' : ''}`, role: 'tablist', 'aria-label': 'Celebrations' }, disc, ring);
-    const prev = h('button', { type: 'button', class: 'rw-round', 'aria-label': 'Previous celebration' }, icon('left')), nextB = h('button', { type: 'button', class: 'rw-round', 'aria-label': 'Next celebration' }, icon('right'));
-    const count = h('span', { class: 'rw-ch-count' });
-    const detail = h('article', { class: 'rw-ticket', id: 'rw-ev-detail', role: 'tabpanel', 'aria-live': 'polite' });
-    p.append(h('div', { class: 'rw-ch-wrap' }, stage, h('div', { class: 'rw-ch-ctrl' }, prev, count, nextB)), detail);
-    const list = h('ol', { class: 'rw-ev-list' }, evs.map((e, i) => h('li', {}, h('button', { type: 'button', style: `--ev:${TONE[evIcon(e.name)]}`, onclick: () => { select(i); stage.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); } },
-      h('time', { datetime: e.date, text: fmtDate(e.at, { day: 'numeric', month: 'short' }) }), h('b', { text: e.name }), h('span', { text: timeOf(e.at) })))));
-    p.append(h('div', { class: 'rw-ev-all' }, h('h2', { class: 'rw-h3', text: 'All celebrations at a glance' }), list));
-    let cur = 0, turn = 0;
-    const fill = e => { const ic = evIcon(e.name), venue = clean(e.venue), q = mapsQ(venue, venue === clean(content.venue?.name) ? content.venue?.address : '');
-      const photo = realPhoto(e.photo), rites = RITUALS.filter(([re]) => re.test(`${e.name} ${e.description || ''}`)).slice(0, 4).map(([, n, id]) => [getWeddingAsset(id), n]).filter(([a]) => a);
-      detail.style.setProperty('--ev', TONE[ic]);
-      const scene = !photo && art.events?.[/griha|gruh/i.test(e.name) ? 'griha' : /roka/i.test(e.name) ? 'roka' : /cocktail/i.test(e.name) ? 'cocktail' : ic]; detail.classList.toggle('has-art', !!scene);
-      detail.replaceChildren(
-        scene ? h('div', { class: 'rw-tk-scene', 'aria-hidden': 'true' }, mandala(20, 'rw-tk-man'), h('img', { src: scene, alt: '', decoding: 'async' })) : '',
-        h('div', { class: 'rw-tk-date' }, h('b', { text: fmtDate(e.at, { day: 'numeric' }) }), h('span', { text: fmtDate(e.at, { month: 'long' }) }), h('small', { text: fmtDate(e.at, { weekday: 'long' }) })),
-        h('div', { class: 'rw-tk-body' },
-          h('p', { class: 'rw-tk-k', text: `Celebration ${pad2(e.idx + 1)} of ${pad2(N)}` }), h('h2', { class: 'rw-tk-n', text: e.name }),
-          h('p', { class: 'rw-tk-row' }, icon('clock'), h('span', { text: e.end ? `${timeOf(e.at)} – ${timeOf(e.end)}` : timeOf(e.at) })),
-          venue ? h('p', { class: 'rw-tk-row' }, icon('pin'), h('span', { text: venue })) : null,
-          e.dressCode ? h('p', { class: 'rw-tk-row rw-tk-dress' }, icon('dress'), h('span', {}, h('small', { text: 'Dress code' }), h('b', { text: e.dressCode }))) : null,
+    if (evs.length > 1) home.append(h('p', { class: 'rw-next-all' }, h('a', { class: 'rw-btn rw-btn-s', href: '#rw-events' }, `See all ${evs.length} celebrations`)));
+    p.append(h('ol', { class: 'rw-evs' }, evs.map((e, i) => { const ic = evIcon(e.name), venue = clean(e.venue), photo = realPhoto(e.photo), q = mapsQ(venue, venue === clean(content.venue?.name) ? content.venue?.address : '');
+      const scene = !photo && art.events?.[/griha|gruh/i.test(e.name) ? 'griha' : /roka/i.test(e.name) ? 'roka' : /cocktail/i.test(e.name) ? 'cocktail' : ic];
+      const rites = RITUALS.filter(([re]) => re.test(`${e.name} ${e.description || ''}`)).slice(0, 4).map(([, n, id]) => [getWeddingAsset(id), n]).filter(([a]) => a);
+      const card = h('li', { class: 'rw-evc', id: `rw-event-${i + 1}`, style: `--ev:${TONE[ic]}` },
+        h('div', { class: `rw-evc-art${photo ? ' has-photo' : ''}` }, photo ? img(photo, '(min-width: 800px) 460px, 92vw', 'rw-evc-photo', e.name) : [mandala(20, 'rw-tk-man'), scene ? h('img', { src: scene, alt: '', loading: i ? 'lazy' : 'eager', decoding: 'async' }) : h('span', { class: 'rw-evc-ic', 'aria-hidden': 'true' }, icon(ic))]),
+        h('div', { class: 'rw-evc-b' },
+          h('p', { class: 'rw-evc-d' }, h('time', { datetime: e.date, text: fmtDate(e.at, { weekday: 'long', day: 'numeric', month: 'long' }) })),
+          h('h3', { class: 'rw-evc-n', text: e.name }),
           e.description ? h('p', { class: 'rw-tk-desc', text: e.description }) : null,
+          h('dl', { class: 'rw-evc-l' }, [['clock', 'Time', e.end ? `${timeOf(e.at)} – ${timeOf(e.end)}` : timeOf(e.at)], ['pin', 'Venue', venue], ['dress', 'Dress code', clean(e.dressCode)]].filter(x => x[2]).map(([k, t, v]) => h('div', {}, icon(k), h('dt', { text: t }), h('dd', { text: v })))),
           rites.length ? h('ul', { class: 'rw-tk-rites', 'aria-label': 'Rituals' }, rites.map(([a, n]) => h('li', {}, h('span', {}, h('img', { src: a.src, width: a.width, height: a.height, alt: '', loading: 'lazy', decoding: 'async' })), h('b', { text: n })))) : null,
-          photo ? img(photo, '(min-width: 800px) 420px, 86vw', 'rw-tk-photo', e.name) : null,
           h('div', { class: 'rw-tk-acts' },
-            venue ? h('a', { class: 'rw-btn rw-btn-s', href: `https://www.google.com/maps/dir/?api=1&destination=${q}`, ...ext }, icon('pin'), 'Directions') : null,
-            calendarLinks({ title: `${e.name} · ${[A, B].filter(Boolean).join(' & ')}`, start: e.at, end: e.end, location: venue }, true))),
-        h('span', { class: 'rw-tk-wm', 'aria-hidden': 'true' }, icon(ic)));
-      if (!still) { detail.classList.remove('is-swap'); void detail.offsetWidth; detail.classList.add('is-swap'); } };
-    evs.forEach((e, i) => { e.idx = i; });
-    const select = (k, focus) => { const n = ((k % N) + N) % N; turn += ((((n - cur) % N) + N + Math.floor(N / 2)) % N - Math.floor(N / 2)) * STEP; cur = n;
-      stage.style.setProperty('--turn', `${-turn}deg`);
-      tabs.forEach((t, j) => { const sel = j === n; t.setAttribute('aria-selected', String(sel)); t.tabIndex = sel ? 0 : -1; t.classList.toggle('on', sel); });
-      segs.querySelectorAll('.rw-ch-seg').forEach((s2, j) => s2.classList.toggle('on', j === n));
-      count.textContent = `${pad2(n + 1)} / ${pad2(N)}`; detail.setAttribute('aria-labelledby', tabs[n].id); fill(evs[n]); if (focus) tabs[n].focus({ preventScroll: true }); };
-    tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
-    segs.querySelectorAll('.rw-ch-seg').forEach((s2, i) => s2.addEventListener('click', () => select(i)));
-    prev.addEventListener('click', () => select(cur - 1)); nextB.addEventListener('click', () => select(cur + 1));
-    stage.addEventListener('keydown', e => { const m = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (m) { e.preventDefault(); select(cur + m, true); } else if (e.key === 'Home') { e.preventDefault(); select(0, true); } else if (e.key === 'End') { e.preventDefault(); select(N - 1, true); } });
-    swipe(stage, d => select(cur + d));
-    select(Math.max(0, evs.indexOf(next)));
-    nx.addEventListener('click', () => select(evs.indexOf(next)));
+            venue ? h('a', { class: 'rw-btn rw-btn-s', href: `https://www.google.com/maps/dir/?api=1&destination=${q}`, 'aria-label': `Directions to ${e.name}`, ...ext }, icon('pin'), 'Directions') : null,
+            calendarLinks({ title: `${e.name} · ${names}`, start: e.at, end: e.end, location: venue }, true))));
+      reveal(card); return card; })));
   }
 
   /* ═════ FAMILIES: each side on its own revolving gallery, then together ═════ */
@@ -533,6 +496,9 @@ export function page(root, { config, content, image, cleanups, still }) {
   /* ── every chapter in order; the menu: two palace doors part on the list ── */
   const here = () => ORDER.filter(k => pages[k] && !pages[k].hidden);
   ORDER.forEach(k => { if (pages[k]) main.append(pages[k]); });
+  // Events, Families and Gallery are pages of their own; the other chapters follow one another on the invitation
+  const SOLO = ['events', 'families', 'gallery'].filter(k => pages[k]);
+  SOLO.forEach(k => { pages[k].classList.add('is-solo'); pages[k].append(h('p', { class: 'rw-solo-back' }, h('a', { class: 'rw-btn rw-btn-o', href: '#rw-home' }, 'Back to the invitation'))); });
   const menuList = h('ol', { class: 'rw-mn-l' }), menu = h('dialog', { class: 'rw-menu', 'aria-label': 'Menu' }, h('i', { class: 'rw-mn-door rw-mn-l1', 'aria-hidden': 'true' }), h('i', { class: 'rw-mn-door rw-mn-r1', 'aria-hidden': 'true' }),
     h('div', { class: 'rw-mn-in' }, h('button', { type: 'button', class: 'rw-round rw-mn-x', 'aria-label': 'Close the menu', onclick: () => shut() }, icon('close')), h('p', { class: 'rw-mn-n', text: names }), menuList,
       h('p', { class: 'rw-mn-d', text: [d0 && longDate(d0), cover.city].filter(Boolean).join(' · ') }))); app.append(menu);
@@ -552,20 +518,20 @@ export function page(root, { config, content, image, cleanups, still }) {
   /* ── moving through the page: the palace door opens, headings turn, the bars follow ── */
   nav.querySelectorAll('a.rw-nav-a').forEach(a => { if (!pages[a.dataset.k]) a.remove(); });
   nav.style.setProperty('--n', String(nav.children.length));
-  let current = null, tickQ = 0;
-  const spy = () => { const y = win.innerHeight * .42; let k = 'home'; here().forEach(x => { if (pages[x].getBoundingClientRect().top <= y) k = x; }); if (k === current) return; current = k; root.dataset.page = k;
+  let current = null, tickQ = 0, solo = '';   // solo: which page is open on its own
+  const spy = () => { const y = win.innerHeight * .42; let k = solo || 'home'; if (!solo) here().forEach(x => { if (!SOLO.includes(x) && pages[x].getBoundingClientRect().top <= y) k = x; }); if (k === current) return; current = k; root.dataset.page = k;
     const n = k === 'story' ? 'home' : pages[k] && nav.querySelector(`a[data-k="${k}"]`) ? k : 'more';
     nav.querySelectorAll('.rw-nav-a').forEach(a => { if (a.dataset.k === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     barLinks.flatMap(l => [...l.children]).forEach(a => { if (a.dataset.k === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     doc.dispatchEvent(new CustomEvent('nyotly:ev', { detail: { k: 'section', d: k } })); };
   const clamp = v => Math.max(0, Math.min(1, v));
   // masthead: names always fit, whatever their length; --c goes from 0 (full) to 1 (compact)
-  let barY = 0, barD = 1; const barFit = () => { const W = bar.clientWidth, wide = W >= 1080, side = Math.max(burger.offsetWidth, bar.querySelector('.rw-bar-rsvp, .rw-bar-mono').offsetWidth) + 34; barY = annBar.hidden ? 0 : annBar.offsetHeight; barD = Math.max(1, -parseFloat(win.getComputedStyle(bar).top) || 1);
+  let barY = 0, barD = 1; const barFit = () => { const W = bar.clientWidth, wide = W >= 1080, gl = burger.offsetWidth + 14, gr = bar.querySelector('.rw-bar-rsvp, .rw-bar-mono').offsetWidth + 24; barY = annBar.hidden ? 0 : annBar.offsetHeight; barD = Math.max(1, -parseFloat(win.getComputedStyle(bar).top) || 1);
     const room = wide ? W - 2 * Math.max(...barLinks.map(l => l.offsetWidth)) - 330 : W - 36, [na, nb] = barNames.querySelectorAll('span'), first = n => n.trim().split(/\s+/)[0]; let w = 1;
     const size = two => { bar.classList.toggle('is-two', two); bar.style.setProperty('--nk', '1'); if (na) na.textContent = two ? first(A) : A; if (nb) nb.textContent = two ? first(B) : B; w = barNames.offsetWidth || 1; return Math.min(two ? .8 : 1, room / w); };
     let k = size(false); if (k < .62 && nb) k = size(true);   // very long names: first names, one above the other; the full names stay on the page below
     bar.style.setProperty('--nk', k.toFixed(3));
-    bar.style.setProperty('--ns', Math.min(bar.classList.contains('is-two') ? .74 : wide ? .6 : .66, (wide ? room : W - 2 * side) / (w * k)).toFixed(3)); runFit(); };
+    bar.style.setProperty('--ns', Math.min(bar.classList.contains('is-two') ? .74 : wide ? .6 : .66, (wide ? room : W - gl - gr) / (w * k)).toFixed(3)); bar.style.setProperty('--nx', wide ? '0px' : `${(gl - gr) / 2}px`); runFit(); };
   const move = () => { tickQ = 0; if (!root.isConnected) return; const vh = win.innerHeight, max = doc.documentElement.scrollHeight - vh;
     bar.style.setProperty('--done', clamp(win.scrollY / Math.max(1, max)).toFixed(4)); const c = clamp((win.scrollY - barY) / barD); bar.style.setProperty('--c', still ? String(+(c > .5)) : c.toFixed(3)); bar.classList.toggle('is-slim', c > .5); spy(); if (still) return;
     const r = wrap.getBoundingClientRect(), H = hero.clientHeight, W = hero.clientWidth, span = wrap.offsetHeight - H;
@@ -576,10 +542,19 @@ export function page(root, { config, content, image, cleanups, still }) {
     turning.forEach(m => { const b = m.getBoundingClientRect(); if (b.bottom > 0 && b.top < vh) m.style.transform = `translate(-50%,-50%) rotate(${((vh - b.top) * .09).toFixed(2)}deg)`; }); };
   const ask = () => { tickQ ||= win.requestAnimationFrame(move); };
   win.addEventListener('scroll', ask, { passive: true }); win.addEventListener('resize', ask); cleanups.push(() => { win.removeEventListener('scroll', ask); win.removeEventListener('resize', ask); });
-  const onHash = () => win.document.querySelectorAll('dialog.rw-lb[open], dialog.rw-sheet[open], dialog.rw-menu[open]').forEach(d => d.close());
+  // going back from a page of its own returns to the same place on the invitation
+  let homeY = 0, byLink = false;
+  const route = first => { const id = win.location.hash.slice(1), el = /^rw-[a-z0-9-]+$/.test(id) ? doc.getElementById(id) : null, pg = el?.closest('.rw-page')?.dataset.page, want = SOLO.includes(pg) ? pg : '', was = solo;
+    if (want !== was) { if (want && !was) homeY = win.scrollY; solo = want; app.classList.toggle('rw-solo', !!want); SOLO.forEach(k => pages[k].classList.toggle('is-open', k === want)); if (want === 'gallery') pages.gallery._show?.(); }
+    if (was && !want && !byLink && !first) win.scrollTo({ top: homeY, behavior: 'instant' });
+    else if (el) el.scrollIntoView({ behavior: want && want === was && !still ? 'smooth' : 'instant' });
+    if (want && want !== was && !first) { const t = pages[want].querySelector('.rw-ph-t'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } }
+    byLink = false; current = null; ask(); };
+  const onHash = () => { win.document.querySelectorAll('dialog.rw-lb[open], dialog.rw-sheet[open], dialog.rw-menu[open]').forEach(d => d.close()); route(); }, onLink = e => { const a = e.target.closest?.('a[href^="#rw-"]'); if (a && a.getAttribute('href') !== win.location.hash) byLink = true; };
+  root.addEventListener('click', onLink); cleanups.push(() => root.removeEventListener('click', onLink));
   win.addEventListener('hashchange', onHash); cleanups.push(() => win.removeEventListener('hashchange', onHash));
   const refit = () => { if (!root.isConnected) return; barFit(); move(); }, ro = new ResizeObserver(() => win.requestAnimationFrame(refit)); [bar, annBar, ...barLinks].forEach(x => ro.observe(x)); cleanups.push(() => ro.disconnect()); doc.fonts?.ready.then(refit);
-  win.requestAnimationFrame(() => { refit(); gp._show?.(); const m = /^#rw-([a-z]+)$/.exec(win.location.hash); if (m && pages[m[1]]) pages[m[1]].scrollIntoView({ behavior: 'instant' }); });
+  win.requestAnimationFrame(() => { refit(); gp._show?.(); route(true); });
   doc.addEventListener('nyotly:opened', () => root.classList.add('rw-entered'), { once: true });
   if (still || new URLSearchParams(win.location.search).has('open')) root.classList.add('rw-entered');
   doc.addEventListener('nyotly:replied', e => { if (e.detail === 'yes' && root.isConnected && !still) { const r = h('div', { class: 'rw-rain', 'aria-hidden': 'true' }, Array.from({ length: 30 }, () => h('i', { style: `--x:${Math.random() * 100}%;--d:${Math.random() * 1.5}s;--r:${Math.random() * 360}deg` }))); app.append(r); setTimeout(() => r.remove(), 5000); } });
