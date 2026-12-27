@@ -2,12 +2,12 @@
 // Access: /manage#t=<secret>. The token stays in the URL fragment, which browsers
 // never send to the server, and is passed to the API only in an Authorization header.
 // Manual save: edits stay a local draft until "Save changes" publishes a new version.
-import { fieldSide, sideOf, sideLinks, FUNCTION_PICKS } from './library/host.js';
+import { coverNames, fieldSide, sideOf, sideLinks, FUNCTION_PICKS } from './library/host.js';
 import { PLANS, planOf, upgradeCost } from './studio/plan.js';
 import { makeBook } from './book.js';
 import { loadTemplate } from './templates/setup.js';
 import { validateContent, newId } from './schema.js';
-import { renderInvitation, defaultImageResolver, h, namesText } from './render.js';
+import { renderInvitation, defaultImageResolver, h } from './render.js';
 import { stepsFor, pathsOf } from './builder/steps.js';
 import { detailsFor, pageOrder } from './library/details.js';
 import { journey, ticket, updateTicket, petals, markFilled } from './builder/delight.js';
@@ -580,7 +580,7 @@ function rememberInvite(d, config) {
   if (d.isDemo) return;
   try {
     const key = 'nyotly-my-invitations', list = JSON.parse(localStorage.getItem(key) || '[]').filter(x => x.slug !== d.slug);
-    list.unshift({ slug: d.slug, name: [d.content?.cover?.partnerA, d.content?.cover?.partnerB].filter(Boolean).join(' & '), design: config.name, manage: (location.pathname === '/build' ? '/build' : '/manage') + location.hash, guest: d.guestUrl, paid: d.paymentStatus !== 'unpaid', at: Date.now() });
+    list.unshift({ slug: d.slug, name: coverNames(d.content), design: config.name, manage: (location.pathname === '/build' ? '/build' : '/manage') + location.hash, guest: d.guestUrl, paid: d.paymentStatus !== 'unpaid', at: Date.now() });
     localStorage.setItem(key, JSON.stringify(list.slice(0, 20)));
   } catch { /* private mode: nothing stored */ }
 }
@@ -649,7 +649,7 @@ function studioCheckout() {
   const c = S.base.cover, back = `/studio${location.hash.replace(/&.*$/, '')}`;
   if (isDirty() || !S.base.studio?.doc?.secs?.length) { location.replace(back); return; }   // not yet sent for publishing: the Studio checks it first
   app.replaceChildren(h('main', { class: 'ed-main sc-buy', style: 'max-width:560px;margin:0 auto;padding:7vh 20px 60px' },
-    h('p', { class: 'ed-kicker', text: 'Your own design' }), h('h1', { style: 'font:400 clamp(2rem,7vw,2.8rem)/1.1 "Instrument Serif",serif;margin:.2em 0 .4em', text: namesText(c) || 'Your invitation' }),
+    h('p', { class: 'ed-kicker', text: 'Your own design' }), h('h1', { style: 'font:400 clamp(2rem,7vw,2.8rem)/1.1 "Instrument Serif",serif;margin:.2em 0 .4em', text: coverNames(S.base) || 'Your invitation' }),
     h('div', { class: 'ed-card' }, h('p', {}, h('b', { text: S.config.occasion === 'wedding' ? 'Wedding invitation website' : 'Invitation website' })),
       h('ul', { class: 'ed-list' }, ['Designed by you in NYOTLY Studio', `${PLANS[planOf(S.base)].name}: ${PLANS[planOf(S.base)].text.toLowerCase()}`, `${S.base.studio.doc.secs.filter(s => !s.hide).length} sections, ready for phones and computers`, 'Your own link, guest replies, maps and music', 'Edit any time after publishing'].map(t => h('li', { text: t }))), S.price ? h('p', { class: 'ed-price' }, h('b', { text: `₹${S.price}` }), ' one-time · inclusive of applicable taxes') : null),
     h('div', { class: 'ed-row', style: 'margin:18px 0 12px' }, h('button', { type: 'button', class: 'ed-btn ed-publish', onclick: openPublish }, S.price ? `Buy & publish · ₹${S.price}` : 'Buy & publish'), h('a', { class: 'ed-btn ed-btn-quiet', href: back }, 'Back to the Studio')),
@@ -712,7 +712,7 @@ async function main() {
   app.replaceChildren(...[
     h('header', { class: 'ed-top' },
       h('div', { class: 'ed-brand' }, h('img', { src: '/icon-192.png', alt: '', width: '36', height: '36' }),
-        h('div', {}, h('p', { class: 'ed-kicker', text: d.isDemo ? `Demo invitation · ${config.name}` : S.paid ? `${config.name} · design locked` : `${config.name} · draft (only you can see it)` }), h('h1', { text: namesText(c) }))),
+        h('div', {}, h('p', { class: 'ed-kicker', text: d.isDemo ? `Demo invitation · ${config.name}` : S.paid ? `${config.name} · design locked` : `${config.name} · draft (only you can see it)` }), h('h1', { text: coverNames(base) }))),
       h('div', { class: 'ed-actions' }, S.statusEl,
         h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: openPreview }, 'Preview'),
         S.paid ? h('button', { type: 'button', class: 'ed-btn ed-btn-quiet ed-hide-sm', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy guest link')
@@ -837,7 +837,7 @@ function reviewStep() {
   const summary = h('div', { class: 'bd-sum' },                       // what they are buying: design · their details · the real price
     h('img', { src: `/img/designs/${S.config.id}-phone-400.webp`, alt: '', width: '400', height: '866', onerror: e => e.target.remove() }),
     h('div', {}, h('small', { text: 'Your design' }), h('b', { text: S.config.name }),
-      h('p', { text: [namesText(c), when, c.city].filter(Boolean).join(' · ') }),
+      h('p', { text: [coverNames(S.draft), when, c.city].filter(Boolean).join(' · ') }),
       S.price ? h('p', { class: 'bd-sum-price' }, h('b', { text: `₹${S.price}` }), S.paid ? ' · paid' : ' · one-time') : null));
   return [summary, h('ul', { class: 'bd-review' }, rows),
     h('button', { type: 'button', class: 'bd-wide', onclick: openPreview }, 'Preview the complete invitation'),
@@ -891,7 +891,7 @@ function payGate(n) {
   S.panel.replaceChildren(...[
     h('div', { class: 'bd-sum bd-gate-sum' },
       h('div', {}, h('small', { text: 'Your design' }), h('b', { text: S.config.name }),
-        h('p', { text: [namesText(c), when].filter(Boolean).join(' · ') }),
+        h('p', { text: [coverNames(S.draft), when].filter(Boolean).join(' · ') }),
         priceEl)),
     h('ol', { class: 'bd-gate-steps' },
       h('li', {}, h('b', { text: 'Pay once, securely' }), h('span', { text: 'UPI, cards, net banking or wallets.' })),
@@ -922,7 +922,7 @@ function gatePay() {
   payNow(null, S.next, S.gateMsg, v);
 }
 function sharedDialog() {
-  const names = namesText(S.draft.cover);
+  const names = coverNames(S.draft);
   const wa = `https://wa.me/?text=${encodeURIComponent(`You're invited${names ? ` — ${names}` : ''}! Open the invitation: ${S.guestUrl}`)}`;
   const dlg = h('dialog', { class: 'ed-dialog', 'aria-label': 'Invitation saved' },
     h('h2', { class: 'ed-h2', text: 'Saved — guests now see your latest invitation' }),

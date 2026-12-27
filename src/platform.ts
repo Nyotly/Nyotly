@@ -7,7 +7,7 @@
 // Secrets: personal guest links, collaborator invites and mobile hashes are keyed with CUSTOMER_SECRET
 // (falls back to RATE_SALT). Changing that secret would invalidate every guest link and stored mobile hash.
 
-import { functionNames } from '../public/engine/library/host.js';
+import { coverNames, functionNames } from '../public/engine/library/host.js';
 type Json = Record<string, unknown>;
 export interface PEnv { MEDIA?: R2Bucket; SUPABASE_URL: string; SUPABASE_SECRET_KEY: string; RATE_SALT: string; CUSTOMER_SECRET?: string; RAZORPAY_KEY_ID?: string }
 export interface Inv { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string; payment_status: string }
@@ -299,7 +299,7 @@ async function listInvitations(env: PEnv, h: H, s: Session, req: Request): Promi
     const cfg = h.getTemplate(inv.template_id);
     const g = guests.filter(x => x.invitation_id === inv.id), rs = rsvps.filter(x => x.invitation_id === inv.id);
     out.push({
-      slug: inv.slug, role, roleLabel: ROLE_LABEL[role], names: [content.cover?.partnerA, content.cover?.partnerB].filter(Boolean).join(' & ') || cfg?.name || 'Invitation',
+      slug: inv.slug, role, roleLabel: ROLE_LABEL[role], names: coverNames(content) || cfg?.name || 'Invitation',
       design: cfg?.name || inv.template_id, occasion: cfg?.occasion || '', thumb: `/img/designs/${inv.template_id}-phone-400.webp`, date: content.cover?.date || null,
       status: inv.status !== 'active' ? inv.status : inv.payment_status === 'unpaid' ? 'practice' : 'live', updated: inv.updated_at,
       orders: role === 'owner' ? orders.filter(o => o.invitation_id === inv.id).map(o => ({ ref: o.ref, mode: o.mode, paidAt: o.paid_at })) : [],

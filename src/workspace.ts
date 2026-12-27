@@ -1,6 +1,6 @@
 // NYOTLY — one invitation's management workspace (/api/my/inv/<slug>/…). The caller has already resolved the
 // session and confirmed it may open this invitation; every handler below still checks the role's permission.
-import { sideLinks } from '../public/engine/library/host.js';
+import { coverNames, sideLinks } from '../public/engine/library/host.js';
 import { getFile } from './store';
 import { type H, type PEnv, type Session, type Role, type Inv, can, audit, signKey, randomKey, respOf, rsvpSummary, functionCounts, fnNamesOf, cleanSettings, publicSettings, studioSettings, maskMobile, ROLE_LABEL, MEALS, normMobile } from './platform';
 
@@ -83,7 +83,7 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
     const uniqueVisitors = new Set(events.map(e => e.visitor || e.guest_id).filter(Boolean)).size;
     return h.json({
       slug: inv.slug, role, roleLabel: ROLE_LABEL[role], perms: ['view', 'edit', 'guests_read', 'guests_write', 'contacts', 'export', 'messages', 'settings', 'eventday', 'moderate', 'analytics', 'collaborators', 'payments'].filter(p => can(role, p)),
-      names: [content.cover?.partnerA, content.cover?.partnerB].filter(Boolean).join(' & '), design: cfg?.name, templateId: inv.template_id, occasion: cfg?.occasion,
+      names: coverNames(content), design: cfg?.name, templateId: inv.template_id, occasion: cfg?.occasion,
       date: content.cover?.date || null, time: content.cover?.time || null, venue: content.venue?.name || content.cover?.city || null,
       status: inv.status !== 'active' ? inv.status : inv.payment_status === 'unpaid' ? 'practice' : 'live', guestUrl: `${origin}/i/${inv.slug}`, sideLinks: sideLinks(content, `${origin}/i/${inv.slug}`), functions: fnNames,
       deadline: content.rsvp?.deadline || null, rsvpOn: content.rsvp?.show !== false,
@@ -389,7 +389,7 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
     if (m === 'GET') {
       const v = await h.rows<any>(env, `invitation_versions?invitation_id=eq.${inv.id}&select=version,created_at,content&order=version.desc&limit=60`);
       const dr = (await h.rows<any>(env, `invitations?id=eq.${inv.id}&select=draft_rev,draft_saved_at&limit=1`))[0] || {};
-      return h.json({ published: inv.published_version, draftSavedAt: dr.draft_saved_at || null, versions: v.map(x => ({ version: x.version, at: x.created_at, names: [x.content?.cover?.partnerA, x.content?.cover?.partnerB].filter(Boolean).join(' & '), date: x.content?.cover?.date || null })) });
+      return h.json({ published: inv.published_version, draftSavedAt: dr.draft_saved_at || null, versions: v.map(x => ({ version: x.version, at: x.created_at, names: coverNames(x.content), date: x.content?.cover?.date || null })) });
     }
     if (m === 'POST' && id === 'restore') {   // copies an old version into the private draft; guests see it only after Publish
       const b = await body(); const n = Number(b?.version);
@@ -417,7 +417,7 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
 export function receiptOf(o: any, cfg: any, content: any, inv: Inv) {
   return { orderId: o.ref, paymentId: o.provider_payment_id, amount: o.amount_paise / 100, currency: o.currency, status: o.status, mode: o.mode, paidAt: o.paid_at,
     design: cfg?.name || o.template_id, product: 'Interactive Invitation Website', features: cfg?.catalogue?.features || [],
-    names: [content?.cover?.partnerA, content?.cover?.partnerB].filter(Boolean).join(' & '), eventDate: content?.cover?.date || null, venue: content?.venue?.name || content?.cover?.city || null,
+    names: coverNames(content), eventDate: content?.cover?.date || null, venue: content?.venue?.name || content?.cover?.city || null,
     thumb: `/img/designs/${inv.template_id}-phone-400.webp`, mobile: maskMobile(o.mobile_last4), guestUrl: `/i/${inv.slug}` };
 }
 
