@@ -1,0 +1,41 @@
+{
+ "mithila-wedding-001": [
+  "opening 0.5 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 100 ms",
+  "turning card: not on the page",
+  "book by button: not on the page",
+  "book by swipe: not on the page",
+  "wheel by tap: not on the page",
+  "wheel by turning: not on the page",
+  "function details: not on the page",
+  "timeline: not on the page",
+  "dress guide ok",
+  "clock: not on the page",
+  "journey stop ok",
+  "journey links https://www.google.com/maps/search/?api=1&query=airport%20near%20Madhu",
+  "photo wall ok",
+  "navigation ok",
+  "coloured with a finger ok",
+  "walk to a day ok"
+ ],
+ "velvet-stage-wedding-001": [
+  "opening 5.3 s",
+  "scrolling on a slow phone: frame 17 ms, slowest tenth 50 ms",
+  "turning card: not on the page",
+  "book by button: not on the page",
+  "book by swipe: not on the page",
+  "wheel by tap: not on the page",
+  "wheel by turning: not on the page",
+  "function details: not on the page",
+  "timeline: not on the page",
+  "dress guide ok",
+  "clock: not on the page",
+  "journey stop ok",
+  "journey links https://www.google.com/maps/search/?api=1&query=airport%20near%20The%2",
+  "photo wall: not on the page",
+  "next photo missing",
+  "navigation ok",
+  "photo on the screen: nothing changed (Exit, stage left)",
+  "encore: locator.tap: Timeout 30000ms exceeded."
+ ]
+}
