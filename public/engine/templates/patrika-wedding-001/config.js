@@ -16,40 +16,31 @@ export const config = {
   occasion: 'wedding',
   version: 1,
   timezoneOffset: '+05:30',
-  layout: 'book',
-  book: { labels: { prev: 'Previous page', next: 'Next page', page: 'Page', of: 'of' } },
+  layout: 'classic',
+  own: true, since: '2026-12-25T20:50:00Z',
 
   catalogue: {
-    opening: 'moment', opens: 'Turn the pages', palette: 'royal', style: 'Traditional',   // finder buckets; the opening is a book cover
+    opening: 'moment', opens: 'Lift the cover, a mandap stands up', palette: 'royal', style: 'Traditional',   // finder buckets; the opening is a book cover
     cover: '/img/designs/patrika-wedding',
-    summary: 'Your wedding patrika as a little book bound in red Banarasi-style brocade: open the cover and turn its ivory pages, left and right, through every celebration.',
+    summary: 'A pop-up book bound in red brocade. Guests lift the cover and a paper mandap stands up; every page after it has something to pull, tear, flick or unfold.',
     formats: ['Invitation website'],
-    features: ['Book you turn page by page', 'Brocade cover that opens', 'Kalash and kairi artwork', 'Countdown', 'Meet the couple', 'Wedding celebrations', 'Venue with Google Maps', 'Good to know', 'Guest RSVP', 'Background music'],
+    features: ['A cover your guests lift', 'Pages that stand up in 3D', 'A story card with a pull tab', 'Tear-off calendar to the day', 'Celebrations on a folded strip', 'Paper dolls for what to wear', 'Photos to flick through', 'Thumb tabs for the way there', 'A reply card in the back pocket', 'Background music'],
     price: 999   // weddings ₹999 (owner, 19 Dec 2026)
   },
 
   theme: {
     stylesheet: '/engine/templates/patrika-wedding-001/theme.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Gloock&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Tiro+Devanagari+Hindi&display=swap',
+    fonts: 'https://fonts.googleapis.com/css2?family=Gloock&family=Anek+Latin:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap',
     palette: { red: '#8A1C2B', redDeep: '#5E0F1B', gold: '#C9A24E', ivory: '#FBF4E6', leaf: '#4E7A3E' }
   },
 
-  decor: { cover: [{ cls: 'bk-art', src: '/engine/templates/patrika-wedding-001/assets/cover.svg' }] },
+  opening: { type: 'own', kickerHi: 'शुभ विवाह', kicker: 'Wedding invitation', prompt: 'Lift the cover', label: 'Invitation: a pop-up book bound in red brocade' },
+  music: { mood: 'romantic', volume: .35, fadeInMs: 2500, optIn: true },
 
-  opening: {
-    type: 'kitaab',
-    cloth: A + 'brocade.svg',
-    emblem: '/engine/templates/patrika-wedding-001/assets/cover.svg',
-    kicker: 'Wedding invitation', kickerHi: 'शुभ विवाह',
-    prompt: 'Tap to open the patrika',
-    label: 'Invitation: a brocade-bound wedding book to open',
-    openMs: 1300
-  },
-  music: { mood: 'romantic', volume: .35, fadeInMs: 2500 },
-
-  sectionOrder: ['cover', 'invite', 'countdown', 'couple', 'story', 'family', 'events', 'venue', 'stay', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
+  sectionOrder: ['cover', 'invite', 'story', 'couple', 'countdown', 'events', 'venue', 'gallery', 'family', 'stay', 'info', 'contacts', 'faq', 'roots', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Shubh muhurat', couple: 'The couple', story: 'Our story', family: 'With blessings', events: 'The celebrations', venue: 'Where', stay: 'For our guests', gallery: 'Moments', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: { kairi: A + 'kairi.svg', zari: A + 'zari.svg' },
+  assets: { kairi: A + 'kairi.svg', zari: A + 'zari.svg',
+    'photo-candle': { alt: 'The couple by candlelight', w: 1400, h: 933 }, 'photo-courtyard': { alt: 'In the courtyard', w: 1400, h: 933 }, 'photo-laughing': { alt: 'Laughing together', w: 1400, h: 933 }, 'photo-palace': { alt: 'In the old hall', w: 1400, h: 933 } },
 
   schema: weddingSchema({ defaults: {
     'cover.heading': 'Together with their families', 'invite.connector': 'weds', 'countdown.title': 'Until the pheras', 'countdown.style': 'classic',
@@ -58,27 +49,30 @@ export const config = {
   } }),
 
   demo: {
-    cover: { partnerA: 'Meera', partnerB: 'Arjun', heading: 'Together with their families', message: 'invite you to celebrate their wedding', date: '2027-02-12', time: '19:30', city: 'Varanasi, Uttar Pradesh', familyLine: 'With the blessings of the Pandey and Rao families (demo)' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. & Shri Pandey and Smt. & Shri Rao (demo)',
+    cover: { partnerA: 'Meera', partnerB: 'Arjun', heading: 'Together with their families', message: 'invite you to celebrate their wedding', date: '2027-02-12', time: '19:30', city: 'Varanasi, Uttar Pradesh', familyLine: 'With the blessings of the Pandey and Rao families' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. & Shri Pandey and Smt. & Shri Rao',
       request: 'request the pleasure of your company at the wedding of their children', connector: 'weds', message: 'The haldi is ground, the shehnai is booked, and the ghats are waiting. Come and bless them.' },
     countdown: { show: true, title: 'Until the pheras', style: 'classic' },
-    couple: { show: true, title: 'The bride & groom', nameA: 'Meera', bioA: 'Teaches sitar on weekdays and argues about chai on weekends (demo).', nameB: 'Arjun', bioB: 'Has promised to learn one raga before the wedding (demo).' },
-    story: { show: false, title: 'Our story', intro: '', milestones: [], coupleMessage: '' },
-    family: { show: false, title: 'With the blessings of', brideTitle: 'The bride’s family', brideFamily: '', groomTitle: 'The groom’s family', groomFamily: '', message: '' },
+    couple: { show: true, title: 'The bride & groom', nameA: 'Meera', bioA: 'She teaches sitar on weekdays and argues about chai on weekends.', workA: 'Sitar teacher', messageA: 'Bring your singing voice.', nameB: 'Arjun', bioB: 'He has promised to learn one raga before the wedding.', workB: 'Book designer', messageB: 'Please do not ask me to sing it.' },
+    story: { show: true, title: 'Pull here for our story', intro: '', milestones: [
+      { title: 'The wrong classroom', when: 'July 2021', text: 'He came to fix a bookshelf and stayed for the whole lesson.', photo: '' },
+      { title: 'A book with two names', when: 'Winter 2023', text: 'He bound her grandfather’s letters. She found one from him at the end.', photo: '' },
+      { title: 'Yes, on page one', when: 'Holi 2026', text: 'He printed the question. She wrote the answer in red.', photo: '' } ], coupleMessage: 'Come and be in the next chapter.' },
+    family: { show: true, title: 'With the blessings of', brideTitle: 'The bride’s family', brideFamily: 'Smt. Usha & Shri Dinesh Pandey', groomTitle: 'The groom’s family', groomFamily: 'Smt. Vasudha & Shri Mohan Rao', message: '', members: [{ name: 'Smt. Shanti Pandey', relation: 'Grandmother of the bride', side: 'bride' }, { name: 'Ishaan', relation: 'Brother of the bride', side: 'bride' }, { name: 'Shri Narayan Rao', relation: 'Grandfather of the groom', side: 'groom' }, { name: 'Pallavi', relation: 'Sister of the groom', side: 'groom' }] },
     events: { show: true, title: 'The celebrations', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Haldi', date: '2027-02-11', start: '10:00', end: '', venue: 'The courtyard (demo)', description: 'Turmeric, marigolds and a lot of laughter.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Yellow' },
-      { name: 'Sangeet', date: '2027-02-11', start: '19:00', end: '', venue: 'Riverside lawn (demo)', description: 'Both families sing; nobody is excused.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Festive' },
-      { name: 'Vivah', date: '2027-02-12', start: '19:30', end: '', venue: 'The mandap by the ghat (demo)', description: 'The pheras at the muhurat, with diyas on the river.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional' } ]},
-    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Wedding', name: 'Riverside haveli (demo venue)', address: 'Assi Ghat, Varanasi, Uttar Pradesh', mapsUrl: '' }], parking: 'Parking at the main gate; the lane is narrow (demo).', note: 'The venue in this demo is illustrative.' },
+      { name: 'Haldi', date: '2027-02-11', start: '10:00', end: '', venue: 'The courtyard', description: 'Turmeric, marigolds and a lot of laughter.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Yellow' },
+      { name: 'Sangeet', date: '2027-02-11', start: '19:00', end: '', venue: 'Riverside lawn', description: 'Both families sing; nobody is excused.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Festive' },
+      { name: 'Vivah', date: '2027-02-12', start: '19:30', end: '', venue: 'The mandap by the ghat', description: 'The pheras at the muhurat, with diyas on the river.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional' } ]},
+    venue: { show: true, title: 'How to find us', showMap: true, locations: [{ label: 'Wedding', name: 'Riverside haveli', address: 'Assi Ghat, Varanasi, Uttar Pradesh', mapsUrl: '' }], parking: 'Parking at the main gate; the lane is narrow.', note: '' },
     stay: { show: false, title: 'Stay & travel', hotels: [], shuttles: [], contacts: [] },
-    gallery: { show: false, title: 'Moments', items: [] },
+    gallery: { show: true, title: 'A small flick book', items: [{ photo: 'asset:photo-courtyard', caption: 'Page one' }, { photo: 'asset:photo-laughing', caption: 'Page two, still laughing' }, { photo: 'asset:photo-candle', caption: 'Page three' }, { photo: 'asset:photo-palace', caption: 'To be continued' }] },
     info: { show: true, title: 'Good to know', intro: 'A few details for the three days.', items: [
       { icon: 'dress', title: 'Dress', text: 'Yellow for the haldi, anything festive for the sangeet, traditional for the wedding.' },
       { icon: 'weather', title: 'Weather', text: 'Cool February evenings by the river; bring a shawl.' },
       { icon: 'food', title: 'Food', text: 'Vegetarian throughout; tell us about allergies.' },
       { icon: 'info', title: 'Boats', text: 'A boat leaves the ghat for the aarti after the pheras.' } ]},
-    contacts: { show: false, title: 'For any help', items: [] },
-    faq: { show: false, title: 'Questions & answers', items: [] },
+    contacts: { show: true, title: 'Ask us', items: [{ name: 'Ishaan', role: 'Travel and stay', phone: '+91 98765 43210' }] },
+    faq: { show: true, title: 'Questions', items: [{ q: 'Can I bring my children?', a: 'Yes, please do. Add them to your count when you reply.' }, { q: 'Is there a boat for everyone?', a: 'Yes. Two boats leave after the pheras, one with a ramp.' }] },
     custom: { show: false, items: [] },
     rsvp: { show: true, title: 'Will you bless us?', note: 'Please let us know by 20 January.', deadline: '2027-01-20', allowGuestCount: true, maxGuests: 5, askEvents: true, askDiet: true },
     closing: { show: true, title: 'With love & gratitude', monogram: 'M & A', message: 'Thank you for being part of our story.', coupleMessage: 'We can’t wait to celebrate with you.', signature: 'Meera & Arjun' }

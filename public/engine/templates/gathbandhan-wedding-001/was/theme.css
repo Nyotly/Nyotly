@@ -1,0 +1,26 @@
+@import url(/engine/kit.css);
+/* Gathbandhan (gathbandhan-wedding-001): two cloths, one knot. Deep maroon and gold cover, milk-white pages with a stitched gota edge.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="gathbandhan-wedding-001"]{--bg:#FBF1E2;--card:#FFFAF0;--ink:#3A0E14;--soft:#70434A;--main:#9E0B22;--main-d:#5E0A16;--accent:#C9922E;--title:#7E0A1C;--r:4px;--tw:600;--name-size:clamp(3.8rem,18vw,6rem);--art-h:54svh;--art-pos:50% 34%;--dw:250px;--dh:30px;
+  --display:"Cormorant Garamond","Tiro Devanagari Hindi",serif;--body:"Mukta","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/gathbandhan-wedding-001/assets/band.svg)}
+[data-theme="gathbandhan-wedding-001"]{--script:"Pinyon Script",var(--display);--hand:var(--script);--gota:repeating-linear-gradient(90deg,#C9922E 0 6px,#F6DFA0 6px 9px,#C9922E 9px 15px,#7E0A1C 15px 18px)}
+[data-theme="gathbandhan-wedding-001"] :is(.cover-names,.invite-names){font-family:var(--script);font-weight:400;line-height:.98}[data-theme="gathbandhan-wedding-001"] .invite-names{font-size:clamp(3rem,15vw,4.4rem)}[data-theme="gathbandhan-wedding-001"] :is(.cover-names,.invite-names) .amp{font-family:var(--display);font-style:italic;color:#A8741A}
+[data-theme="gathbandhan-wedding-001"] .inv[data-lcover=poster] .k-art{-webkit-mask:none;mask:none;border-bottom:0}
+[data-theme="gathbandhan-wedding-001"] .sec-cover::after{content:"";position:absolute;left:0;right:0;top:var(--art-h);height:10px;background:var(--gota)}
+[data-theme="gathbandhan-wedding-001"] .inv[data-lcover=poster] .cover-inner{padding-top:calc(var(--art-h) + 34px)}
+[data-theme="gathbandhan-wedding-001"] .invite-card{border:10px solid;border-image:var(--gota) 10;border-radius:0;box-shadow:0 24px 40px -34px #3A0E14}
+[data-theme="gathbandhan-wedding-001"] .sec-countdown{max-width:none;background:linear-gradient(#E2B04A,#E2B04A) 0 0/100% 5px no-repeat,linear-gradient(#E2B04A,#E2B04A) 0 100%/100% 5px no-repeat,radial-gradient(circle,rgba(255,226,160,.22) 0 1.8px,transparent 2.4px) 0 0/22px 22px,linear-gradient(120deg,#7E0A1C,#B0142C 60%,#7E0A1C);--ink:#3A0E14;--title:#FFE3A8;--main:#FFE3A8;color:#FFF3DC}
+[data-theme="gathbandhan-wedding-001"] .sec-countdown .cd-grid{background:#FFFAF0;border-radius:4px;box-shadow:0 0 0 1px #C9922E,0 20px 34px -24px #3A0E14;padding:12px 0}[data-theme="gathbandhan-wedding-001"] .sec-countdown .cd-cell b{color:#9E0B22}[data-theme="gathbandhan-wedding-001"] .sec-countdown .cd-cell span{color:#70434A}
+[data-theme="gathbandhan-wedding-001"] .sec-countdown .sec-title{color:#FFF6E2;text-shadow:0 1px 10px rgba(70,4,14,.85),0 0 2px rgba(70,4,14,.9)}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="gathbandhan-wedding-001"] .sec-cover::after{display:none}body[data-theme="gathbandhan-wedding-001"] .inv[data-lcover=poster]:not(.inv-story) .cover-inner{padding-top:60px}}
+[data-theme="gathbandhan-wedding-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="gathbandhan-wedding-001"] .env.sc{--sc-bg:#4A0713;--sc-ink:#FFE9C9;--sc-name:#F6D28A;--sc-accent:#F6D28A;--sc-hi:#F6D28A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:9%;--sc-size:16cqw}
+body[data-theme="gathbandhan-wedding-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+.sc .clA{transform:translate(62px,-8px)}.sc .clB{transform:translate(-62px,-8px)}.sc.s-go :is(.clA,.clB){transform:none;transition:transform 1.25s cubic-bezier(.5,0,.2,1)}
+.sc .knot{opacity:0;transform:scale(0)}.sc.s-go .knot{opacity:1;transform:none;transition:transform 0.7s calc(1.05s + var(--n,0)*0ms) cubic-bezier(.2,1.5,.4,1),opacity .35s calc(1.05s + var(--n,0)*0ms)}
+.sc .halo{opacity:0}.sc.s-fin .halo{opacity:1;transition:opacity 0.9s 0s ease}
+.sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
+/* end opening */
+[data-theme="gathbandhan-wedding-001"] .inv{--foot:url(/engine/templates/gathbandhan-wedding-001/assets/cover.svg);--foot-r:1.2}
+[data-theme="gathbandhan-wedding-001"] .cp-amp{color:var(--title,var(--main))}
