@@ -1,0 +1,24 @@
+@import url(/engine/kit.css);
+/* Thapa (thapa-haldi-wedding-001): turmeric morning. Lime-washed yellow, a brass urli of haldi, kumkum hand prints and banana-leaf green.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="thapa-haldi-wedding-001"]{--bg:#FFF4D2;--card:#FFFDF3;--ink:#3A2008;--soft:#6E4A1C;--main:#A8301A;--main-d:#7E2210;--accent:#F2A20E;--title:#A8301A;--on:#FFF7DE;--r:18px;--name-size:clamp(3.1rem,15vw,5rem);--art-h:50svh;--art-pos:50% 70%;--dw:230px;--dh:34px;--note:#FFE08A;
+  --display:"Yeseva One","Tiro Devanagari Hindi",serif;--body:"Work Sans","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/thapa-haldi-wedding-001/assets/band.svg)}
+[data-theme="thapa-haldi-wedding-001"]{--script:"Kaushan Script",var(--display);--hand:var(--script)}
+[data-theme="thapa-haldi-wedding-001"] :is(.cover-names,.invite-names){font-family:var(--script);line-height:1.08}[data-theme="thapa-haldi-wedding-001"] :is(.cover-names,.invite-names) .amp{color:#4E7F2E}
+[data-theme="thapa-haldi-wedding-001"] .sec-title{color:var(--on)}
+[data-theme="thapa-haldi-wedding-001"] .inv{background:radial-gradient(circle at 105px 120px,rgba(242,162,14,.16) 0 90px,transparent 91px) 0 0/420px 520px,radial-gradient(circle at 330px 390px,rgba(242,162,14,.13) 0 70px,transparent 71px) 0 0/420px 520px,var(--bg)}
+/* the invitation carries a banana-leaf edge */
+[data-theme="thapa-haldi-wedding-001"] .invite-card{border-top:14px solid #4E9A3E;border-image:repeating-linear-gradient(100deg,#4E9A3E 0 9px,#2F7A34 9px 12px,#7DBB58 12px 20px) 14;border-radius:0}
+[data-theme="thapa-haldi-wedding-001"] .sec-countdown{max-width:none;background:linear-gradient(transparent,#FFD766 18% 82%,transparent)}
+[data-theme="thapa-haldi-wedding-001"] .evs-dress{background:#FFE9A8}
+[data-theme="thapa-haldi-wedding-001"] .rsvp-seal{background:radial-gradient(circle at 38% 32%,#FFD65A,#F2A20E 62%,#C97A06);color:#5A1A08;box-shadow:0 0 0 5px #FFF4D2,0 0 0 9px #B98A3E,0 0 0 13px #FFF4D2}
+[data-theme="thapa-haldi-wedding-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="thapa-haldi-wedding-001"] .env.sc{--sc-bg:#D9781E;--sc-ink:#5A1808;--sc-name:#7A1A0C;--sc-accent:#FFD23A;--sc-hi:#7A1A0C;--sc-pill:#6E1C0C;--sc-pill-ink:#FFF6E6;--sc-say:16%;--sc-size:15cqw}
+body[data-theme="thapa-haldi-wedding-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+.sc .hd{opacity:0;transform:scale(1.45)}.sc.s-go .hd{opacity:1;transform:none;transition:transform 0.4s calc(0s + var(--n,0)*210ms) cubic-bezier(.3,0,.3,1),opacity .35s calc(0s + var(--n,0)*210ms)}
+.sc .sw{opacity:0;transform:scale(0)}.sc.s-fin .sw{opacity:1;transform:none;transition:transform 0.6s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,1.5,.4,1),opacity .35s calc(0s + var(--n,0)*0ms)}
+.sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
+/* end opening */
+[data-theme="thapa-haldi-wedding-001"] .inv{--foot:url(/engine/templates/thapa-haldi-wedding-001/assets/cover.svg);--foot-r:1.2}
+[data-theme="thapa-haldi-wedding-001"] .cp-amp{color:var(--title,var(--main))}

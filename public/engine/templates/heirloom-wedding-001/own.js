@@ -7,7 +7,7 @@ import { ownOpening } from '../../openings/shell.js';
 import { kit, art } from '../../wedding-kit/kit.js';
 import { HIT } from './box.js';
 const G = '/engine/templates/heirloom-wedding-001/assets', A0 = '/img/heirloom', clean = v => String(v || '').trim(), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t), pad = n => String(n).padStart(2, '0');
-const N = 30, LID = { p: 13, w: 12 }, kind = () => innerWidth > innerHeight * .95 ? 'w' : 'p', SIZE = { p: [640, 1388], w: [1280, 720] };
+const N = 30, LID = { p: 13, w: 12 }, kind = () => innerWidth > innerHeight * .95 ? 'w' : 'p', SIZE = { p: [860, 1388], w: [1280, 720] };
 
 /** the box as pictures, from locked to open and seen from above; shared by the opening, the first page and the last */
 const BOX = { im: { p: [], w: [] }, subs: new Set(), load(i, k = kind()) { return BOX.im[k][i] ||= Object.assign(new Image(), { decoding: 'async', onload() { const im = this, done = b => { b.ok = true; BOX.im[k][i] = b; BOX.subs.forEach(f => f(i)); }; if (window.createImageBitmap) createImageBitmap(im).then(done, () => done(im)); else done(im); }, src: `${G}/box/${k}${pad(i)}.webp` }); }, need(a, b) { for (let i = a; i <= b; i++) BOX.load(i); } };

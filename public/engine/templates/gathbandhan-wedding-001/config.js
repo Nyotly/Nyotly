@@ -16,7 +16,7 @@ export const config = {
   version: 1,
   timezoneOffset: '+05:30',
   layout: 'classic',
-  own: true, since: '2026-12-27T23:59:00Z',
+  own: true, since: '2026-12-27T23:10:00Z',
 
   catalogue: {
     opening: 'moment', opens: 'Pull the knot tight', palette: 'jewel', style: 'Traditional',   // finder buckets; the opening ties the gathbandhan
