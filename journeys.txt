@@ -1,0 +1,5 @@
+PASS reception-001 by touch
+PASS temple-dawn-wedding-001 by touch
+PASS wedding-functions-001 by touch
+PASS heirloom-wedding-001 by touch
+4 designs, 0 with notes; the stand-in database answered 1104 requests
