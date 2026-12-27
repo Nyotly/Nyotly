@@ -24,7 +24,7 @@ export const config = {
   version: 1,
   timezoneOffset: '+05:30',
   layout: 'classic',
-  own: true, since: '2026-12-27T23:10:00Z',
+  own: true, since: '2026-12-27T23:51:00Z',
 
   catalogue: {
     opening: 'doors',   // finder: envelope · doors · curtain

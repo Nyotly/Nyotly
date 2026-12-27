@@ -11,7 +11,7 @@ export const config = design({
     features: ['A 3D palace guests walk past', 'Shutters that open on every function', 'A story in coloured glass', 'The true moon of tonight and of the wedding night', 'Bamboo blinds over the couple', 'Curtains in the colours to wear', 'Photographs through a carved screen', 'A compass for the way there', 'A reply lights a window with the guest’s name'] },
   fonts: ['El Messiri:wght@400;500;600', 'Nunito Sans:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { dusk: '#4A3C82', lake: '#2F3268', peach: '#F2A28A', marble: '#F6F3FA', gold: '#C99A4A' },
-  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-27T23:10:00Z',
+  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-27T23:51:00Z',
   live: true,
   order: ['cover', 'events', 'invite', 'countdown', 'couple', 'story', 'family', 'gallery', 'venue', 'stay', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   opening: { type: 'own', kicker: 'Five windows, five functions', prompt: 'Open the shutters', label: 'Invitation: five palace windows' },
