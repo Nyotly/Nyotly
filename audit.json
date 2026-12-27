@@ -1,0 +1,93 @@
+{
+ "royal-mirror-garden-wedding-001": {
+  "390": {
+   "first": 3951,
+   "all": 7408,
+   "files": 133,
+   "big": [
+    [
+     "rmg-013-palace-wall-v1.webp",
+     467
+    ],
+    [
+     "arcade.webp",
+     494
+    ]
+   ],
+   "wide": 0,
+   "cls": 0.157,
+   "tall": 22.2,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "couple",
+    "story",
+    "family",
+    "events",
+    "sec-days",
+    "sec-wear",
+    "countdown",
+    "venue",
+    "gallery",
+    "info",
+    "faq*",
+    "contacts*",
+    "rsvp",
+    "closing"
+   ]
+  },
+  "1366": {
+   "first": 4624,
+   "all": 8081,
+   "files": 133,
+   "big": [
+    [
+     "rmg-017-reflecting-pool-v1.webp",
+     328
+    ],
+    [
+     "rmg-015-mandap-v1.webp",
+     351
+    ],
+    [
+     "rmg-013-palace-wall-v1.webp",
+     467
+    ],
+    [
+     "arcade.webp",
+     494
+    ]
+   ],
+   "wide": 0,
+   "cls": 0.05,
+   "tall": 23,
+   "broken": [],
+   "noalt": 0,
+   "small": 0,
+   "tiny": 0,
+   "parts": [
+    "cover",
+    "invite",
+    "couple",
+    "story",
+    "family",
+    "events",
+    "sec-days",
+    "sec-wear",
+    "countdown",
+    "venue",
+    "gallery",
+    "info",
+    "faq*",
+    "contacts*",
+    "rsvp",
+    "closing"
+   ]
+  },
+  "errors": []
+ }
+}
