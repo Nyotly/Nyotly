@@ -2,7 +2,7 @@ import { Motion } from '/motion/motion.js';
 // NYOTLY Invitation Engine — RSVPModule.
 import { h, longDate } from './render.js';
 import { eventInstant } from './schema.js';
-import { functionNames } from './library/host.js';
+import { functionNames, guestLabel } from './library/host.js';
 
 const keyFor = slug => `nyotly-rsvp-${slug}`;
 const store = {
@@ -49,15 +49,16 @@ export function rsvpSection({ slug, mode, guest = null, settings = null }) {
     // functions: guest sees only those they are invited to
     const allFns = ctx?.content?.events?.show !== false ? functionNames(ctx?.content) : [];
     const myFns = guest?.functions?.length ? allFns.filter(f => guest.functions.includes(f)) : allFns;
+    const say = f => guestLabel(ctx?.content, f);
     let fnRows = null, fnSel = [];
     if (opt.perFunction && myFns.length > 1) {
       fnSel = myFns.map((f, i) => {
-        const sel = h('select', { id: `rsvp-fr-${i}`, 'aria-label': `${f}: will you attend?` }, ['yes', 'no', ...(opt.allowMaybe ? ['maybe'] : [])].map(v => h('option', { value: v, text: FLABEL[v] })));
+        const sel = h('select', { id: `rsvp-fr-${i}`, 'aria-label': `${say(f)}: will you attend?` }, ['yes', 'no', ...(opt.allowMaybe ? ['maybe'] : [])].map(v => h('option', { value: v, text: FLABEL[v] })));
         const prev = reply?.functions?.[f]; if (prev?.r) sel.value = prev.r;
         return [f, sel];
       });
       fnRows = h('fieldset', { class: 'field choice rsvp-fns' }, h('legend', { text: 'Which functions will you attend?' }),
-        fnSel.map(([f, sel]) => h('div', { class: 'rsvp-fn' }, h('label', { for: sel.id, text: f }), sel)));
+        fnSel.map(([f, sel]) => h('div', { class: 'rsvp-fn' }, h('label', { for: sel.id, text: say(f) }), sel)));
     }
     // older simple "which functions" checklist (design setting) when per-function answers are off
     const fns = !fnRows && c.askEvents ? myFns : [];
@@ -85,7 +86,7 @@ export function rsvpSection({ slug, mode, guest = null, settings = null }) {
     const [travel, travelRow] = c.askTransport ? yn('rsvp-travel', 'I would like help with transport', d0.transport) : [null, null];
     const extras = h('div', { class: 'rsvp-extras' },
       fnRows,
-      fns.length ? h('fieldset', { class: 'field choice' }, h('legend', { text: 'Which functions will you attend?' }), fns.map((f, i) => h('label', { class: 'opt opt-check' }, fnBoxes[i], h('span', { text: f })))) : null,
+      fns.length ? h('fieldset', { class: 'field choice' }, h('legend', { text: 'Which functions will you attend?' }), fns.map((f, i) => h('label', { class: 'opt opt-check' }, fnBoxes[i], h('span', { text: say(f) })))) : null,
       mealRow, qs.map(x => x[2]), dietRow, accessRow, stayRow || travelRow ? h('div', { class: 'field choice' }, stayRow, travelRow) : null);
     const details = () => {
       const d = {};

@@ -366,7 +366,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     const switcher = h('div', { class: 'rw-fam-sw', role: 'tablist', 'aria-label': 'Families' });
     const panels = sides.map(([k, title, line, artSrc, who], si) => {
       const list = members.filter(m => m.side === k), own = realPhoto(fam[`${k}Photo`]);
-      const tab = h('button', { type: 'button', role: 'tab', class: 'rw-fam-tab', id: `rw-fam-t${si}`, 'aria-controls': `rw-fam-p${si}` }, h('small', { text: sideName(k) }), h('b', { text: title }));
+      const tab = h('button', { type: 'button', role: 'tab', class: 'rw-fam-tab', id: `rw-fam-t${si}`, 'aria-controls': `rw-fam-p${si}` }, host === 'both' ? h('small', { text: sideName(k) }) : null, h('b', { text: title }));
       switcher.append(tab);
       const intro = h('div', { class: 'rw-fam-intro' }, own ? h('figure', { class: 'rw-fam-photo' }, img(own, '(min-width: 800px) 720px, 90vw', '', title)) : artSrc ? h('img', { class: 'rw-fam-art', src: artSrc, alt: title, loading: 'lazy', decoding: 'async' }) : h('div', { class: 'rw-fam-crest', 'aria-hidden': 'true' }, mandala(12, 'rw-fam-mandala'), h('b', { text: initials([who]).join('') || (k === 'bride' ? 'B' : 'G') })),
         h('h2', { class: 'rw-h2', text: title }), line ? h('p', { class: 'rw-fam-line', text: line }) : null);

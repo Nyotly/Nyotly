@@ -17,6 +17,9 @@ export function forHost(content, as) {
   const host = sideOf({ side: content?.cover?.hostSide }); if (host === 'both') return content;
   const out = { ...content };
   if (Array.isArray(out.events?.items)) out.events = { ...out.events, items: out.events.items.filter(e => { const s = sideOf(e); return s === 'both' || s === host; }) };
+  // it is their own card, so nothing needs to say whose side it is: their family is simply “Our family”
+  const fm = out.family, other = host === 'bride' ? 'groom' : 'bride';
+  if (fm && !fm[`${other}Family`] && !fm[`${other}Photo`] && !(fm.members || []).some(m => m.side === other) && /^(the )?(bride|groom)[’']s family$/i.test(String(fm[`${host}Title`] || `${host}'s family`).trim())) out.family = { ...fm, [`${host}Title`]: 'Our family' };
   if (host === 'groom' && out.couple?.sideA !== 'groom') {
     const cv = out.cover, cp = out.couple || { show: false }, swapped = { ...cp, sideA: 'groom' };
     if (String(cv.partnerB || '').trim()) {
@@ -42,6 +45,9 @@ export function functionNames(content) {
     seen.add(n); return n;
   }).slice(0, 12);
 }
+
+/** How a function is named to the guest: on one family's card a second Haldi is not there, so its side is not mentioned. */
+export const guestLabel = (content, name) => sideOf({ side: content?.cover?.hostSide }) === 'both' ? name : String(name).replace(/ \((Bride|Groom)’s side\)/, '');
 
 /** Both families have functions of their own on this page, so each one says whose it is. */
 export const mixedSides = items => { const s = new Set((items || []).map(sideOf)); return s.has('bride') && s.has('groom'); };
