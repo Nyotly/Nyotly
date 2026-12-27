@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-27T21:19:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { weddingSchema } from '../../../library/wedding.js';
 // Template: Luxury Ivory Floral Wedding (ivory-floral-wedding-001)
 // Embossed ivory envelope with four layered flaps and a lotus wax seal → cover with the couple under a floral arch
