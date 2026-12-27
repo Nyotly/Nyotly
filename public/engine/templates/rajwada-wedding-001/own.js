@@ -239,9 +239,9 @@ export function page(root, { config, content, image, cleanups, still }) {
   const barNames = h('span', { class: 'rw-bar-nn' }, h('span', { text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { text: B }) : null);
   const bar = h('header', { class: `rw-bar${wed ? '' : ' no-date'}` }, burger, names ? h('p', { class: 'rw-bar-eb' }, h('span', { text: 'The wedding' }), ' ', h('span', { text: 'celebration of' })) : null, names ? h('a', { class: 'rw-bar-n', href: '#rw-home', 'aria-label': names }, barNames) : null,
     wed ? h('p', { class: 'rw-bar-d' }, h('i', { 'aria-hidden': 'true' }), h('time', { datetime: cover.date, text: longDate(wed) }), h('i', { 'aria-hidden': 'true' })) : null, barLinks,
-    rsvpHref ? h('a', { class: 'rw-bar-rsvp', href: rsvpHref }, 'RSVP') : h('span', { class: 'rw-bar-mono', 'aria-hidden': 'true', text: monoTxt }), h('i', { class: 'rw-bar-line', 'aria-hidden': 'true' }));
+    rsvpHref ? h('a', { class: 'rw-bar-rsvp', href: rsvpHref }, 'RSVP') : null, h('span', { class: `rw-bar-mono${rsvpHref ? ' is-phone' : ''}`, 'aria-hidden': 'true', text: monoTxt }), h('i', { class: 'rw-bar-line', 'aria-hidden': 'true' }));
   const annBar = h('div', { class: 'rw-ann', role: 'region', 'aria-label': 'Announcements' }), ribbon = h('section', { class: 'rw-ribbon', 'aria-label': 'Wedding events' });
-  const nav = h('nav', { class: 'rw-nav', 'aria-label': 'Wedding website' }, PAGES.map(([k, label, ic]) => k === 'more' ? Object.assign(menuBtn('rw-nav-a', icon(ic), h('span', { text: label })), { }) : h('a', { class: 'rw-nav-a', href: `#rw-${k}`, 'data-k': k }, icon(ic), h('span', { text: label }))));
+  const nav = h('nav', { class: 'rw-nav', 'aria-label': 'Wedding website' }, (rsvpHref ? [...PAGES.slice(0, 2), ['rsvp', 'RSVP', 'letter'], ...PAGES.slice(2)] : PAGES).map(([k, label, ic]) => k === 'more' ? Object.assign(menuBtn('rw-nav-a', icon(ic), h('span', { text: label })), { }) : h('a', { class: `rw-nav-a${k === 'rsvp' ? ' rw-nav-r' : ''}`, href: `#rw-${k}`, 'data-k': k }, icon(ic), h('span', { text: label }))));
   nav.lastElementChild.dataset.k = 'more';
   const foot = h('footer', { class: 'rw-foot' });
   const app = h('div', { class: 'rw-app' }, annBar, bar, ribbon, main, foot, nav);
@@ -540,6 +540,7 @@ export function page(root, { config, content, image, cleanups, still }) {
 
   /* ── moving through the page: the palace door opens, headings turn, the bars follow ── */
   nav.querySelectorAll('a.rw-nav-a').forEach(a => { if (!pages[a.dataset.k]) a.remove(); });
+  if (nav.children.length > 5) nav.querySelector('[data-k="gallery"]')?.remove();   // RSVP sits in the middle of five; the gallery stays in the menu
   nav.style.setProperty('--n', String(nav.children.length));
   let current = null, tickQ = 0, solo = '';   // solo: which page is open on its own
   const spy = () => { const y = win.innerHeight * .42; let k = solo || 'home'; if (!solo) here().forEach(x => { if (!SOLO.includes(x) && pages[x].getBoundingClientRect().top <= y) k = x; }); if (k === current) return; current = k; root.dataset.page = k;
@@ -549,7 +550,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     doc.dispatchEvent(new CustomEvent('nyotly:ev', { detail: { k: 'section', d: k } })); };
   const clamp = v => Math.max(0, Math.min(1, v));
   // masthead: names always fit, whatever their length; --c goes from 0 (full) to 1 (compact)
-  let barY = 0, barD = 1; const barFit = () => { const W = bar.clientWidth, wide = W >= 1080, gl = burger.offsetWidth + 14, gr = bar.querySelector('.rw-bar-rsvp, .rw-bar-mono').offsetWidth + 24; barY = annBar.hidden ? 0 : annBar.offsetHeight; barD = Math.max(1, -parseFloat(win.getComputedStyle(bar).top) || 1);
+  let barY = 0, barD = 1; const barFit = () => { const W = bar.clientWidth, wide = W >= 1080, gl = burger.offsetWidth + 14, gr = ([...bar.querySelectorAll('.rw-bar-rsvp, .rw-bar-mono')].find(x => x.offsetWidth)?.offsetWidth || 0) + 24; barY = annBar.hidden ? 0 : annBar.offsetHeight; barD = Math.max(1, -parseFloat(win.getComputedStyle(bar).top) || 1);
     const room = wide ? W - 2 * Math.max(...barLinks.map(l => l.offsetWidth)) - 330 : W - 36, [na, nb] = barNames.querySelectorAll('span'), first = n => n.trim().split(/\s+/)[0]; let w = 1;
     const size = two => { bar.classList.toggle('is-two', two); bar.style.setProperty('--nk', '1'); if (na) na.textContent = two ? first(A) : A; if (nb) nb.textContent = two ? first(B) : B; w = barNames.offsetWidth || 1; return Math.min(two ? .8 : 1, room / w); };
     let k = size(false); if (k < .62 && nb) k = size(true);   // very long names: first names, one above the other; the full names stay on the page below
@@ -567,10 +568,15 @@ export function page(root, { config, content, image, cleanups, still }) {
   win.addEventListener('scroll', ask, { passive: true }); win.addEventListener('resize', ask); cleanups.push(() => { win.removeEventListener('scroll', ask); win.removeEventListener('resize', ask); });
   // going back from a page of its own returns to the same place on the invitation
   let homeY = 0, byLink = false;
+  // pictures that load above the chapter would push it away: keep it in place for a moment, until the guest scrolls
+  let letGo = () => {}; const hold = el => { letGo(); const want = parseFloat(win.getComputedStyle(el).scrollMarginTop) || 0, ro = new ResizeObserver(() => { if (Math.abs(el.getBoundingClientRect().top - want) > 4) el.scrollIntoView({ behavior: 'instant' }); }), evs = ['wheel', 'touchmove', 'keydown', 'pointerdown'];
+    const stop = () => { ro.disconnect(); clearTimeout(t); evs.forEach(k => win.removeEventListener(k, stop)); }, t = setTimeout(stop, 2500); evs.forEach(k => win.addEventListener(k, stop, { passive: true })); ro.observe(main); letGo = stop; };
+  cleanups.push(() => letGo());
   const route = first => { const id = win.location.hash.slice(1), el = /^rw-[a-z0-9-]+$/.test(id) ? doc.getElementById(id) : null, pg = el?.closest('.rw-page')?.dataset.page, want = SOLO.includes(pg) ? pg : '', was = solo;
     if (want !== was) { if (want && !was) homeY = win.scrollY; if (want === 'events') pages.events._all?.(); solo = want; app.classList.toggle('rw-solo', !!want); SOLO.forEach(k => pages[k].classList.toggle('is-open', k === want)); if (want === 'gallery') pages.gallery._show?.(); }
     if (was && !want && !byLink && !first) win.scrollTo({ top: homeY, behavior: 'instant' });
     else if (el) el.scrollIntoView({ behavior: want && want === was && !still ? 'smooth' : 'instant' });
+    if (el && !want && !(was && !byLink)) hold(el);
     if (want && want !== was && !first) { const t = pages[want].querySelector('.rw-ph-t'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } }
     byLink = false; current = null; ask(); };
   const onHash = () => { win.document.querySelectorAll('dialog.rw-lb[open], dialog.rw-sheet[open], dialog.rw-menu[open]').forEach(d => d.close()); route(); }, onLink = e => { const a = e.target.closest?.('a[href^="#rw-"]'); if (a && a.getAttribute('href') !== win.location.hash) byLink = true; };
