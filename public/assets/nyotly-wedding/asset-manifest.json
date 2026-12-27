@@ -76,22 +76,22 @@
   {
    "key": "dress-code-fashion",
    "folder": "15-dress-code-fashion",
-   "count": 36
+   "count": 37
   },
   {
    "key": "guest-information",
    "folder": "16-guest-information",
-   "count": 4
+   "count": 17
   },
   {
    "key": "food-and-dining",
    "folder": "17-food-and-dining",
-   "count": 2
+   "count": 25
   },
   {
    "key": "gifts-and-blessings",
    "folder": "18-gifts-and-blessings",
-   "count": 1
+   "count": 2
   },
   {
    "key": "invitation-stationery",
@@ -116,7 +116,7 @@
   {
    "key": "travel-and-weather",
    "folder": "23-travel-and-weather",
-   "count": 4
+   "count": 9
   },
   {
    "key": "family-moments",
@@ -8378,6 +8378,1535 @@
    "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
   },
   {
+   "id": "info-venue",
+   "name": "Venue: palace entrance",
+   "category": "guest-information",
+   "folder": "16-guest-information",
+   "path": "/assets/nyotly-wedding/16-guest-information/info-venue.png",
+   "webPath": "/assets/nyotly-wedding/16-guest-information/info-venue.webp",
+   "format": "png",
+   "width": 214,
+   "height": 155,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "venue",
+    "palace",
+    "entrance"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 107,
+    "height": 77
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A picture in a palace-window shape; the scene keeps its cream background."
+  },
+  {
+   "id": "info-map",
+   "name": "Folded map with location pin",
+   "category": "guest-information",
+   "folder": "16-guest-information",
+   "path": "/assets/nyotly-wedding/16-guest-information/info-map.png",
+   "webPath": "/assets/nyotly-wedding/16-guest-information/info-map.webp",
+   "format": "png",
+   "width": 176,
+   "height": 123,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "location",
+    "map",
+    "pin",
+    "directions"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 88,
+    "height": 61
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "info-parking",
+   "name": "Parking pavilion with car",
+   "category": "guest-information",
+   "folder": "16-guest-information",
+   "path": "/assets/nyotly-wedding/16-guest-information/info-parking.png",
+   "webPath": "/assets/nyotly-wedding/16-guest-information/info-parking.webp",
+   "format": "png",
+   "width": 208,
+   "height": 155,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "parking",
+    "car"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 104,
+    "height": 77
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A picture in a palace-window shape; the scene keeps its cream background."
+  },
+  {
+   "id": "info-hotel",
+   "name": "Hotel with palms",
+   "category": "guest-information",
+   "folder": "16-guest-information",
+   "path": "/assets/nyotly-wedding/16-guest-information/info-hotel.png",
+   "webPath": "/assets/nyotly-wedding/16-guest-information/info-hotel.webp",
+   "format": "png",
+   "width": 216,
+   "height": 155,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "hotel",
+    "stay",
+    "accommodation"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 108,
+    "height": 77
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A picture in a palace-window shape; the scene keeps its cream background."
+  },
+  {
+   "id": "info-airport",
+   "name": "Airport with plane and tower",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/info-airport.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/info-airport.webp",
+   "format": "png",
+   "width": 200,
+   "height": 155,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "airport",
+    "plane",
+    "flight",
+    "travel"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 100,
+    "height": 77
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A picture in a palace-window shape; the scene keeps its cream background."
+  },
+  {
+   "id": "info-railway",
+   "name": "Railway station with train",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/info-railway.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/info-railway.webp",
+   "format": "png",
+   "width": 200,
+   "height": 155,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "railway",
+    "train",
+    "station",
+    "travel"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 100,
+    "height": 77
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A picture in a palace-window shape; the scene keeps its cream background."
+  },
+  {
+   "id": "info-bus",
+   "name": "Guest coach",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/info-bus.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/info-bus.webp",
+   "format": "png",
+   "width": 192,
+   "height": 155,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "bus",
+    "coach",
+    "shuttle",
+    "transport",
+    "travel"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 96,
+    "height": 77
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A picture in a palace-window shape; the scene keeps its cream background."
+  },
+  {
+   "id": "info-pickup-car",
+   "name": "Pickup car with flowers",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/info-pickup-car.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/info-pickup-car.webp",
+   "format": "png",
+   "width": 214,
+   "height": 141,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "pickup",
+    "drop",
+    "car",
+    "flowers",
+    "travel"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 107,
+    "height": 70
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A picture in a palace-window shape; the scene keeps its cream background."
+  },
+  {
+   "id": "info-valet",
+   "name": "Valet attendant with sign",
+   "category": "guest-information",
+   "folder": "16-guest-information",
+   "path": "/assets/nyotly-wedding/16-guest-information/info-valet.png",
+   "webPath": "/assets/nyotly-wedding/16-guest-information/info-valet.webp",
+   "format": "png",
+   "width": 200,
+   "height": 141,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "valet",
+    "parking",
+    "welcome",
+    "namaste"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 100,
+    "height": 70
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A picture in a palace-window shape; the scene keeps its cream background."
+  },
+  {
+   "id": "info-dining-thali",
+   "name": "Festive thali with drinks",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/info-dining-thali.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/info-dining-thali.webp",
+   "format": "png",
+   "width": 201,
+   "height": 117,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "food",
+    "dining",
+    "thali",
+    "drinks"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 100,
+    "height": 58
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "One glass is trimmed by the card edge; food-indian-thali is larger and complete. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "info-restrooms",
+   "name": "Restroom sign with flowers",
+   "category": "guest-information",
+   "folder": "16-guest-information",
+   "path": "/assets/nyotly-wedding/16-guest-information/info-restrooms.png",
+   "webPath": "/assets/nyotly-wedding/16-guest-information/info-restrooms.webp",
+   "format": "png",
+   "width": 165,
+   "height": 118,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "restroom",
+    "washroom",
+    "sign"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 82,
+    "height": 59
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "info-first-aid",
+   "name": "First aid case with flowers",
+   "category": "guest-information",
+   "folder": "16-guest-information",
+   "path": "/assets/nyotly-wedding/16-guest-information/info-first-aid.png",
+   "webPath": "/assets/nyotly-wedding/16-guest-information/info-first-aid.webp",
+   "format": "png",
+   "width": 181,
+   "height": 101,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "first-aid",
+    "medical",
+    "help"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 90,
+    "height": 50
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Shows a red cross on white, an emblem protected by law. Use a plain green or white cross on published invitations. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "info-wheelchair",
+   "name": "Wheelchair under a flower arch",
+   "category": "guest-information",
+   "folder": "16-guest-information",
+   "path": "/assets/nyotly-wedding/16-guest-information/info-wheelchair.png",
+   "webPath": "/assets/nyotly-wedding/16-guest-information/info-wheelchair.webp",
+   "format": "png",
+   "width": 180,
+   "height": 127,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "wheelchair",
+    "accessibility",
+    "access"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 90,
+    "height": 63
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "info-help-desk",
+   "name": "Check-in bell with key",
+   "category": "guest-information",
+   "folder": "16-guest-information",
+   "path": "/assets/nyotly-wedding/16-guest-information/info-help-desk.png",
+   "webPath": "/assets/nyotly-wedding/16-guest-information/info-help-desk.webp",
+   "format": "png",
+   "width": 186,
+   "height": 117,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "check-in",
+    "help-desk",
+    "bell",
+    "key"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 93,
+    "height": 58
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "info-weather",
+   "name": "Sun and rain cloud",
+   "category": "travel-and-weather",
+   "folder": "23-travel-and-weather",
+   "path": "/assets/nyotly-wedding/23-travel-and-weather/info-weather.png",
+   "webPath": "/assets/nyotly-wedding/23-travel-and-weather/info-weather.webp",
+   "format": "png",
+   "width": 184,
+   "height": 98,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "weather",
+    "sun",
+    "rain",
+    "cloud"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 92,
+    "height": 49
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "info-dress-code",
+   "name": "Sherwani and saree on hangers",
+   "category": "dress-code-fashion",
+   "folder": "15-dress-code-fashion",
+   "path": "/assets/nyotly-wedding/15-dress-code-fashion/info-dress-code.png",
+   "webPath": "/assets/nyotly-wedding/15-dress-code-fashion/info-dress-code.webp",
+   "format": "png",
+   "width": 200,
+   "height": 148,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "dress-code",
+    "sherwani",
+    "saree",
+    "hanger"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 100,
+    "height": 74
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A picture in a palace-window shape; the scene keeps its cream background."
+  },
+  {
+   "id": "info-entry-pass",
+   "name": "Event pass with flowers",
+   "category": "guest-information",
+   "folder": "16-guest-information",
+   "path": "/assets/nyotly-wedding/16-guest-information/info-entry-pass.png",
+   "webPath": "/assets/nyotly-wedding/16-guest-information/info-entry-pass.webp",
+   "format": "png",
+   "width": 155,
+   "height": 142,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "entry",
+    "pass",
+    "ticket",
+    "qr"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 77,
+    "height": 71
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The QR pattern is only a drawing and does not scan. Never show it as a real pass. Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "info-gift",
+   "name": "Gift box with golden bow",
+   "category": "gifts-and-blessings",
+   "folder": "18-gifts-and-blessings",
+   "path": "/assets/nyotly-wedding/18-gifts-and-blessings/info-gift.png",
+   "webPath": "/assets/nyotly-wedding/18-gifts-and-blessings/info-gift.webp",
+   "format": "png",
+   "width": 173,
+   "height": 122,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "gift",
+    "box",
+    "bow",
+    "blessings"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 86,
+    "height": 61
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "info-phone",
+   "name": "Phone with call button",
+   "category": "guest-information",
+   "folder": "16-guest-information",
+   "path": "/assets/nyotly-wedding/16-guest-information/info-phone.png",
+   "webPath": "/assets/nyotly-wedding/16-guest-information/info-phone.webp",
+   "format": "png",
+   "width": 159,
+   "height": 125,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "contact",
+    "phone",
+    "call"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 79,
+    "height": 62
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "info-coordinator",
+   "name": "Checklist and pen",
+   "category": "guest-information",
+   "folder": "16-guest-information",
+   "path": "/assets/nyotly-wedding/16-guest-information/info-coordinator.png",
+   "webPath": "/assets/nyotly-wedding/16-guest-information/info-coordinator.webp",
+   "format": "png",
+   "width": 169,
+   "height": 128,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "coordinator",
+    "checklist",
+    "planner",
+    "schedule"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 84,
+    "height": 64
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "info-wifi",
+   "name": "Wi-Fi sign with flowers",
+   "category": "guest-information",
+   "folder": "16-guest-information",
+   "path": "/assets/nyotly-wedding/16-guest-information/info-wifi.png",
+   "webPath": "/assets/nyotly-wedding/16-guest-information/info-wifi.webp",
+   "format": "png",
+   "width": 169,
+   "height": 130,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "guest-information",
+    "wifi",
+    "internet",
+    "sign"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "venue-page"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 84,
+    "height": 65
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-15-guest-information",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-indian-thali",
+   "name": "Indian thali",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-indian-thali.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-indian-thali.webp",
+   "format": "png",
+   "width": 302,
+   "height": 154,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "thali",
+    "vegetarian",
+    "rice",
+    "puri"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 151,
+    "height": 77
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-mithila-thali",
+   "name": "Mithila cuisine thali",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-mithila-thali.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-mithila-thali.webp",
+   "format": "png",
+   "width": 280,
+   "height": 143,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "thali",
+    "mithila",
+    "regional",
+    "rice",
+    "banana-leaf"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 140,
+    "height": 71
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-vegetarian",
+   "name": "Vegetarian dishes in brass",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-vegetarian.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-vegetarian.webp",
+   "format": "png",
+   "width": 298,
+   "height": 133,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "vegetarian",
+    "paneer",
+    "dal",
+    "curry"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 149,
+    "height": 66
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-chaat",
+   "name": "Chaat counter plates",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-chaat.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-chaat.webp",
+   "format": "png",
+   "width": 312,
+   "height": 139,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "chaat",
+    "golgappa",
+    "street-food",
+    "snacks"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 156,
+    "height": 69
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-live-counter",
+   "name": "Live counter wok",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-live-counter.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-live-counter.webp",
+   "format": "png",
+   "width": 267,
+   "height": 145,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "live-counter",
+    "wok",
+    "fire"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 133,
+    "height": 72
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-buffet",
+   "name": "Buffet in brass chafing dishes",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-buffet.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-buffet.webp",
+   "format": "png",
+   "width": 396,
+   "height": 126,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "buffet"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 198,
+    "height": 63
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-salad",
+   "name": "Salad bowl",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-salad.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-salad.webp",
+   "format": "png",
+   "width": 216,
+   "height": 121,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "salad",
+    "healthy",
+    "vegetarian"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 108,
+    "height": 60
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-mithai",
+   "name": "Mithai platter",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-mithai.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-mithai.webp",
+   "format": "png",
+   "width": 316,
+   "height": 145,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "mithai",
+    "sweets",
+    "laddu"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 158,
+    "height": 72
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-desserts",
+   "name": "Desserts and ice cream",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-desserts.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-desserts.webp",
+   "format": "png",
+   "width": 349,
+   "height": 136,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "dessert",
+    "ice-cream",
+    "gulab-jamun",
+    "kheer"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 174,
+    "height": 68
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-wedding-cake",
+   "name": "Wedding cake with flowers",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-wedding-cake.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-wedding-cake.webp",
+   "format": "png",
+   "width": 212,
+   "height": 143,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "cake"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 106,
+    "height": 71
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-dining-table",
+   "name": "Dining table setting",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-dining-table.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-dining-table.webp",
+   "format": "png",
+   "width": 321,
+   "height": 146,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "table",
+    "seating"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 160,
+    "height": 73
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-serveware",
+   "name": "Traditional brass serveware",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-serveware.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-serveware.webp",
+   "format": "png",
+   "width": 311,
+   "height": 140,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "brass",
+    "serveware",
+    "kheer",
+    "banana-leaf"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 155,
+    "height": 70
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-kids-plate",
+   "name": "Children's plate",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-kids-plate.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-kids-plate.webp",
+   "format": "png",
+   "width": 251,
+   "height": 131,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "children",
+    "kids"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 125,
+    "height": 65
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-handi-flowers",
+   "name": "Covered brass handi with flowers",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-handi-flowers.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-handi-flowers.webp",
+   "format": "png",
+   "width": 315,
+   "height": 209,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "handi",
+    "brass",
+    "flowers"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 157,
+    "height": 104
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "Keeps a soft cream shadow at its base; made for light backgrounds."
+  },
+  {
+   "id": "food-welcome-drinks",
+   "name": "Welcome drinks",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-welcome-drinks.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-welcome-drinks.webp",
+   "format": "png",
+   "width": 302,
+   "height": 216,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "drinks",
+    "mocktail",
+    "juice",
+    "welcome"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 151,
+    "height": 108
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A picture in a palace-window shape; the scene keeps its cream background."
+  },
+  {
+   "id": "food-non-vegetarian",
+   "name": "Non-vegetarian curry in brass",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/food-non-vegetarian.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/food-non-vegetarian.webp",
+   "format": "png",
+   "width": 284,
+   "height": 155,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dining",
+    "feast",
+    "non-vegetarian",
+    "chicken",
+    "curry"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "events",
+    "reception"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 142,
+    "height": 77
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A picture in a palace-window shape; the scene keeps its cream background."
+  },
+  {
+   "id": "diet-vegetarian",
+   "name": "Vegetarian symbol",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/diet-vegetarian.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/diet-vegetarian.webp",
+   "format": "png",
+   "width": 81,
+   "height": 81,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dietary",
+    "diet",
+    "icon",
+    "vegetarian",
+    "leaf"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "rsvp"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 40,
+    "height": 40
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "diet-non-vegetarian",
+   "name": "Non-vegetarian symbol",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/diet-non-vegetarian.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/diet-non-vegetarian.webp",
+   "format": "png",
+   "width": 81,
+   "height": 81,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dietary",
+    "diet",
+    "icon",
+    "non-vegetarian"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "rsvp"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 40,
+    "height": 40
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "diet-jain",
+   "name": "Jain meals symbol",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/diet-jain.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/diet-jain.webp",
+   "format": "png",
+   "width": 81,
+   "height": 81,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dietary",
+    "diet",
+    "icon",
+    "jain",
+    "leaf"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "rsvp"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 40,
+    "height": 40
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "diet-gluten-free",
+   "name": "Gluten-free symbol",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/diet-gluten-free.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/diet-gluten-free.webp",
+   "format": "png",
+   "width": 81,
+   "height": 81,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dietary",
+    "diet",
+    "icon",
+    "gluten-free"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "rsvp"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 40,
+    "height": 40
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "diet-lactose-free",
+   "name": "Lactose-free symbol",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/diet-lactose-free.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/diet-lactose-free.webp",
+   "format": "png",
+   "width": 81,
+   "height": 81,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dietary",
+    "diet",
+    "icon",
+    "lactose-free",
+    "dairy-free"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "rsvp"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 40,
+    "height": 40
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "diet-nut-free",
+   "name": "Nut-free symbol",
+   "category": "food-and-dining",
+   "folder": "17-food-and-dining",
+   "path": "/assets/nyotly-wedding/17-food-and-dining/diet-nut-free.png",
+   "webPath": "/assets/nyotly-wedding/17-food-and-dining/diet-nut-free.webp",
+   "format": "png",
+   "width": 81,
+   "height": 81,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "food",
+    "dietary",
+    "diet",
+    "icon",
+    "nut-free"
+   ],
+   "recommendedUsage": [
+    "guest-information",
+    "rsvp"
+   ],
+   "animationReady": true,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 40,
+    "height": 40
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-16-food-dining",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
    "id": "mw-wedding-entrance-v1",
    "name": "Mithila wedding entrance",
    "category": "opening-and-envelope",
@@ -15762,6 +17291,77 @@
     "outfit-kids-group"
    ],
    "sha256": "5185e816507985d33d0562e8b0324b78f65acf0dab2139f872ad15ccf0154ebf"
+  },
+  {
+   "id": "guest-info",
+   "name": "Guest information collection",
+   "file": "design-library/originals/nyotly-wedding/sheet-15-guest-information.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "Finished board on a cream background with a redrawn NYOTLY logo and sample venue, dates and phone number: never publish the board itself. Cards are about 210 px wide.",
+   "pieces": [
+    "info-venue",
+    "info-map",
+    "info-parking",
+    "info-hotel",
+    "info-airport",
+    "info-railway",
+    "info-bus",
+    "info-pickup-car",
+    "info-valet",
+    "info-dining-thali",
+    "info-restrooms",
+    "info-first-aid",
+    "info-wheelchair",
+    "info-help-desk",
+    "info-weather",
+    "info-dress-code",
+    "info-entry-pass",
+    "info-gift",
+    "info-phone",
+    "info-coordinator",
+    "info-wifi"
+   ],
+   "sha256": "0cea9426df5b5c05130e448cb89922b3b3a96c597b304b44fed5478c836bf29c"
+  },
+  {
+   "id": "food",
+   "name": "Food and dining collection",
+   "file": "design-library/originals/nyotly-wedding/sheet-16-food-dining.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "Finished board on a cream background with a redrawn NYOTLY logo and garbled Hindi: never publish the board itself. Name labels cover the lowest edge of some dishes.",
+   "pieces": [
+    "food-indian-thali",
+    "food-mithila-thali",
+    "food-vegetarian",
+    "food-chaat",
+    "food-live-counter",
+    "food-buffet",
+    "food-salad",
+    "food-mithai",
+    "food-desserts",
+    "food-wedding-cake",
+    "food-dining-table",
+    "food-serveware",
+    "food-kids-plate",
+    "food-handi-flowers",
+    "food-welcome-drinks",
+    "food-non-vegetarian",
+    "diet-vegetarian",
+    "diet-non-vegetarian",
+    "diet-jain",
+    "diet-gluten-free",
+    "diet-lactose-free",
+    "diet-nut-free"
+   ],
+   "sha256": "3d7b0a0c3d0b2eb612aa1f5d76897eda91e5d46ecc67bcaa0c7da28e4d2d05eb"
   }
  ]
 }

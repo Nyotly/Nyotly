@@ -27,6 +27,8 @@ SHEETS = {
  'dress-board-2': ('38687596', 'sheet-14-dress-code-complete-board', 'Dress code collection, complete wedding edition (inspiration board)', 'none', 'Finished collage with a redrawn NYOTLY logo and garbled Hindi: never publish the board itself.'),
  'dress-a': ('dcc325cc', 'sheet-12-dress-code-individual', 'Individual dress code inspiration', 'key', 'No real transparency (painted checkerboard); name labels cover the hems and shoes.'),
  'dress-b': ('fc3ad26a', 'sheet-13-dress-code-expanded', 'Expanded dress code collection', 'alpha', 'Real transparency; best source for the outfits. Neighbouring skirts touch and are separated along the hem.'),
+ 'guest-info': ('e97119b9', 'sheet-15-guest-information', 'Guest information collection', 'none', 'Finished board on a cream background with a redrawn NYOTLY logo and sample venue, dates and phone number: never publish the board itself. Cards are about 210 px wide.'),
+ 'food': ('e84b1e80', 'sheet-16-food-dining', 'Food and dining collection', 'none', 'Finished board on a cream background with a redrawn NYOTLY logo and garbled Hindi: never publish the board itself. Name labels cover the lowest edge of some dishes.'),
 }
 A, B, F = 'couple set A', 'couple set B', 'family set'
 P = []   # (sheet, id, name, category, detected parts, box, tags, uses, options)
@@ -96,6 +98,38 @@ for id,n,t,box in (('accessory-bangles','Gold bangles','jewellery bangles chooda
 for i,(ev,n) in enumerate((('haldi','yellow brocade'),('mehendi','green embroidery'),('sangeet','lilac embroidery'),('wedding','red bridal embroidery'),('reception','champagne sequins'),('pooja','cream zari'))):
     x=(34,107,179,250,323,396)[i]; p('dress-board-2',f'fabric-{ev}',f'{ev.title()} fabric swatch: {n}','colour-palettes-and-themes',(),(x,874,x+59,978),f'fabric swatch texture dress-code {ev}','dress-code guest-information',rect=1)
 
+GI = 'guest-information venue-page'
+def niche(id, name, cat, cx, half, top, bottom, tags, **o): p('guest-info', id, name, cat, (), (cx - half, top, cx + half, bottom), f'guest-information {tags}', GI, niche=1, **o)
+COL = [(123, 105), (341, 93), (556, 105), (777, 102), (995, 95), (1208, 94), (1421, 94)]
+def thing(id, name, cat, col, row, tags, **o): cx, half = COL[col]; t, b = ((249, 400), (460, 597), (657, 801))[row]; p('guest-info', id, name, cat, (), (cx - half + 3, t + 3, cx + half - 3, b), f'guest-information {tags}', GI, niche=1, cream=1, **o)
+niche('info-venue', 'Venue: palace entrance', 'guest-information', 123, 105, 249, 400, 'venue palace entrance')
+thing('info-map', 'Folded map with location pin', 'guest-information', 1, 0, 'location map pin directions')
+niche('info-parking', 'Parking pavilion with car', 'guest-information', 554, 102, 249, 400, 'parking car')
+niche('info-hotel', 'Hotel with palms', 'guest-information', 779, 106, 249, 400, 'hotel stay accommodation')
+niche('info-airport', 'Airport with plane and tower', 'travel-and-weather', 1000, 98, 249, 400, 'airport plane flight travel')
+niche('info-railway', 'Railway station with train', 'travel-and-weather', 1213, 98, 249, 400, 'railway train station travel')
+niche('info-bus', 'Guest coach', 'travel-and-weather', 1421, 94, 249, 400, 'bus coach shuttle transport travel')
+niche('info-pickup-car', 'Pickup car with flowers', 'travel-and-weather', 123, 105, 460, 597, 'pickup drop car flowers travel')
+niche('info-valet', 'Valet attendant with sign', 'guest-information', 342, 98, 460, 597, 'valet parking welcome namaste')
+thing('info-dining-thali', 'Festive thali with drinks', 'food-and-dining', 2, 1, 'food dining thali drinks', note='One glass is trimmed by the card edge; food-indian-thali is larger and complete.')
+thing('info-restrooms', 'Restroom sign with flowers', 'guest-information', 3, 1, 'restroom washroom sign')
+thing('info-first-aid', 'First aid case with flowers', 'guest-information', 4, 1, 'first-aid medical help', note='Shows a red cross on white, an emblem protected by law. Use a plain green or white cross on published invitations.')
+thing('info-wheelchair', 'Wheelchair under a flower arch', 'guest-information', 5, 1, 'wheelchair accessibility access', holes=9)
+thing('info-help-desk', 'Check-in bell with key', 'guest-information', 6, 1, 'check-in help-desk bell key')
+thing('info-weather', 'Sun and rain cloud', 'travel-and-weather', 0, 2, 'weather sun rain cloud')
+niche('info-dress-code', 'Sherwani and saree on hangers', 'dress-code-fashion', 342, 98, 657, 801, 'dress-code sherwani saree hanger')
+thing('info-entry-pass', 'Event pass with flowers', 'guest-information', 2, 2, 'entry pass ticket qr', note='The QR pattern is only a drawing and does not scan. Never show it as a real pass.')
+thing('info-gift', 'Gift box with golden bow', 'gifts-and-blessings', 3, 2, 'gift box bow blessings')
+thing('info-phone', 'Phone with call button', 'guest-information', 4, 2, 'contact phone call')
+thing('info-coordinator', 'Checklist and pen', 'guest-information', 5, 2, 'coordinator checklist planner schedule')
+thing('info-wifi', 'Wi-Fi sign with flowers', 'guest-information', 6, 2, 'wifi internet sign')
+for id, name, box, tags in (('food-indian-thali','Indian thali',(326,226,628,376),'thali vegetarian rice puri'),('food-mithila-thali','Mithila cuisine thali',(640,232,922,376),'thali mithila regional rice banana-leaf'),('food-vegetarian','Vegetarian dishes in brass',(930,240,1228,374),'vegetarian paneer dal curry'),
+  ('food-chaat','Chaat counter plates',(10,420,320,560),'chaat golgappa street-food snacks'),('food-live-counter','Live counter wok',(334,416,604,560),'live-counter wok fire'),('food-buffet','Buffet in brass chafing dishes',(594,432,986,560),'buffet'),('food-salad','Salad bowl',(992,438,1206,558),'salad healthy vegetarian'),
+  ('food-mithai','Mithai platter',(1208,418,1524,562),'mithai sweets laddu'),('food-desserts','Desserts and ice cream',(14,614,364,746),'dessert ice-cream gulab-jamun kheer'),('food-wedding-cake','Wedding cake with flowers',(382,604,590,746),'cake'),('food-dining-table','Dining table setting',(616,604,942,746),'dining table seating'),('food-serveware','Traditional brass serveware',(950,606,1262,746),'brass serveware kheer banana-leaf'),
+  ('food-kids-plate',"Children's plate",(1268,608,1522,745),'children kids'),('food-handi-flowers','Covered brass handi with flowers',(1216,796,1532,1006),'handi brass flowers')): p('food', id, name, 'food-and-dining', (), box, f'food dining feast {tags}', 'guest-information events reception', cream=1, **({'main': 1} if id in ('food-live-counter', 'food-buffet', 'food-indian-thali') else {}), **({'holes': 9} if id in ('food-serveware', 'food-live-counter') else {}))
+for id, name, box, tags in (('food-welcome-drinks','Welcome drinks',(20,164,318,376),'drinks mocktail juice welcome'),('food-non-vegetarian','Non-vegetarian curry in brass',(1230,224,1510,375),'non-vegetarian chicken curry')): p('food', id, name, 'food-and-dining', (), box, f'food dining feast {tags}', 'guest-information events reception', niche=1)
+for (id, name, t), x in zip((('vegetarian','Vegetarian','leaf'),('non-vegetarian','Non-vegetarian',''),('jain','Jain meals','leaf'),('gluten-free','Gluten-free',''),('lactose-free','Lactose-free','dairy-free'),('nut-free','Nut-free','')), (540, 658, 777, 895, 1014, 1133)): p('food', f'diet-{id}', f'{name} symbol', 'food-and-dining', (), (x - 38, 839, x + 39, 916), f'food dietary diet icon {id} {t}', 'guest-information rsvp', disc=1)
+
 def load(key):
     up, fn, _, mode, _ = SHEETS[key]; im = Image.open(ORIG/f'{fn}.png')
     a = np.array(im.convert('RGBA'))
@@ -107,6 +141,9 @@ def parts_of(a, ero=2, mina=700):   # separate objects; numbering is stable beca
     core = nd.binary_erosion(a[..., 3] > 120, iterations=ero); lab, n = nd.label(core, np.ones((3, 3))); sz = nd.sum(core, lab, range(n + 1))
     keep = [i for i in range(1, n + 1) if sz[i] > mina]; d, (iy, ix) = nd.distance_transform_edt(~np.isin(lab, keep), return_indices=True)
     return np.where(d <= ero + 3, lab[iy, ix], 0)
+def window(w, h):   # palace-window outline
+    s, hw = 4, w / 2; half = [(0, 0), (.12, 7), (.3, 16), (.5, 23), (.56, 31), (.7, 34), (.8, 41), (.83, 48), (.93, 52), (.99, 60), (1, 70), (1, h - 12), (.965, h - 3), (.9, h)]
+    im = Image.new('L', (w * s, h * s)); ImageDraw.Draw(im).polygon([((hw + u * hw) * s, v * s) for u, v in half] + [((hw - u * hw) * s, v * s) for u, v in half[::-1]], fill=255); return np.array(im.resize((w, h), Image.LANCZOS))
 def cut(a, raw, L, parts, box, o):
     H, W_ = L.shape; yy, xx = np.mgrid[:H, :W_]; m = np.isin(L, parts) if parts else np.zeros_like(L, bool)
     inb = np.ones_like(m)
@@ -121,6 +158,21 @@ def cut(a, raw, L, parts, box, o):
         if o.get('tone'): e = np.concatenate([c[0], c[-1], c[:, 0], c[:, -1]]); near = np.abs(c - np.median(e, 0)).max(2) < o['tone']
         lab, n = nd.label(near); sz = nd.sum(near, lab, range(n + 1)); bg = np.isin(lab, np.where(sz > 45)[0]) & (lab > 0); fg = nd.binary_opening(~nd.binary_dilation(bg)); lab, n = nd.label(fg, np.ones((3, 3))); sz = nd.sum(fg, lab, range(n + 1)); fg = np.isin(lab, np.where(sz > max(sz[1:]) * .12)[0]) & (lab > 0)
         a[..., 3] = 0; a[y0:y1, x0:x1, 3] = np.clip(nd.gaussian_filter(fg.astype(float), .8) * 1.3 - .15, 0, 1) * 255; m = inb
+    if o.get('cream'):   # solid object on a softly shaded cream board: the board's own colour is rebuilt under the object, then compared
+        x0, y0, x1, y1 = box; c = raw[y0:y1, x0:x1, :3].astype(float); g = c.mean(2); flat = nd.generic_gradient_magnitude(nd.gaussian_filter(g, 1.6), nd.sobel) < 16; pale = (c[..., 0] > 232) & (c[..., 2] > 178) & (c[..., 0] - c[..., 2] < 62)
+        seed = nd.binary_erosion(flat & pale, border_value=1); lab, n = nd.label(seed); sz = nd.sum(seed, lab, range(n + 1)); edge = set(np.unique(np.concatenate([lab[0], lab[:, 0], lab[:, -1]]))) - {0}; seed = np.isin(lab, [i for i in edge if sz[i] > 60])
+        if o.get('niche'): W = window(x1 - x0, y1 - y0) > 200; ring = nd.binary_erosion(W, iterations=5, border_value=1) & ~nd.binary_erosion(W, iterations=9, border_value=1); seed = np.isin(lab, [i for i in np.unique(lab[ring]) if i and sz[i] > 60])
+        w = nd.gaussian_filter(seed.astype(float), 14) + 1e-6; base = np.stack([nd.gaussian_filter(c[..., k] * seed, 14) / w for k in range(3)], 2); d = np.abs(c - base).max(2); near = nd.binary_opening((d < o.get("tol", 15)) & (c[..., 0] > 205)) | seed
+        lab, n = nd.label(near); fg = ~np.isin(lab, [i for i in np.unique(lab[seed]) if i])
+        if o.get('holes'): gap = nd.binary_opening((d < o['holes']) & flat & pale, iterations=2); lab, n = nd.label(gap); sz = nd.sum(gap, lab, range(n + 1)); fg &= ~nd.binary_dilation(np.isin(lab, np.where(sz > 60)[0]) & (lab > 0), iterations=2)
+        fg = nd.binary_opening(fg, np.ones((3, 3)))
+        if o.get('niche'): fg &= nd.binary_erosion(W, iterations=2, border_value=1)
+        lab, n = nd.label(fg, np.ones((3, 3))); sz = nd.sum(fg, lab, range(n + 1)); fg = np.isin(lab, np.where(sz > 30)[0]) & (lab > 0)
+        if not o.get('niche'): fg &= ~np.isin(lab, [i for i in np.unique(lab[0]) if i and sz[i] < 2500])   # scraps of the backdrop at the top edge
+        a[..., 3] = 0; a[y0:y1, x0:x1, 3] = np.clip(nd.gaussian_filter(fg.astype(float), .8) * 1.5 - .35, 0, 1) * 255; m = inb
+    if o.get('disc'): x0, y0, x1, y1 = box; yy, xx = np.mgrid[y0:y1, x0:x1]; a[..., 3] = 0; a[y0:y1, x0:x1, 3] = np.clip((x1 - x0) / 2 - np.hypot(xx - (x0 + x1 - 1) / 2, yy - (y0 + y1 - 1) / 2), 0, 1) * 255; m = inb
+    if o.get('niche'):   # the card's own palace-window shape, just inside its gold line
+        x0, y0, x1, y1 = box; w = window(x1 - x0, y1 - y0); k = a[y0:y1, x0:x1, 3].copy() if o.get('cream') else 255; a[..., 3] = 0; a[y0:y1, x0:x1, 3] = np.minimum(w, k); m = inb
     if o.get('soft'): f = np.clip((nd.gaussian_filter((L == parts[0]).astype(float), 13) - .35) / .6, 0, 1); a[..., 3] = (raw[..., 3] / 255 * f * np.clip((raw[..., 2].astype(float) - 60) / 150, .25, 1) * 255).astype(np.uint8)
     if o.get('arch'):
         x0, y0, x1, y1 = box; s = 4; im = Image.new('L', ((x1 - x0) * s, (y1 - y0) * s)); d = ImageDraw.Draw(im); w, sp = (x1 - x0) / 2, 78; pts = [(w - w * np.sin(t) , 8 + sp * (1 - np.cos(t))) for t in np.linspace(np.pi / 2, 0, 60)]
@@ -166,10 +218,10 @@ def catalogue():
         d = REFS if o.get('reference') else OUT/CAT[cat]; f = d/f'{id}.png'; w, h, al = measure(f)
         if o.get('reference'): refs.append(dict(id=id, name=name, file=str(f.relative_to(ROOT)), width=w, height=h, transparent=al, why=o['reference'], source=SHEETS[s][1])); continue
         a = dict(id=id, name=name, category=cat, folder=CAT[cat], path=web(f), webPath=web(f.with_suffix('.webp')), format='png', width=w, height=h, transparent=al, kind='scene' if o.get('group') else 'individual',
-            tags=list(dict.fromkeys(tags)), recommendedUsage=uses, animationReady=bool(al and not o.get('rect') and not o.get('arch') and not o.get('panel')), status='ready', sharpUpTo=dict(width=w // 2, height=h // 2), needsLargerVersion=max(w, h) < 2400,
+            tags=list(dict.fromkeys(tags)), recommendedUsage=uses, animationReady=bool(al and not o.get('rect') and (not o.get('niche') or o.get('cream')) and not o.get('arch') and not o.get('panel')), status='ready', sharpUpTo=dict(width=w // 2, height=h // 2), needsLargerVersion=max(w, h) < 2400,
             collection='Royal painted wedding', source=SHEETS[s][1], provenance='Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.')
         if o.get('who'): a['character'] = o['who']
-        n = ' '.join(x for x in (o.get('note'), 'Ends in a rounded panel; use it as a framed picture.' if o.get('panel') else '') if x)
+        n = ' '.join(x for x in (o.get('note'), 'Ends in a rounded panel; use it as a framed picture.' if o.get('panel') else 'A picture in a palace-window shape; the scene keeps its cream background.' if o.get('niche') and not o.get('cream') else 'Keeps a soft cream shadow at its base; made for light backgrounds.' if o.get('cream') else '') if x)
         if n: a['notes'] = n
         assets.append(a)
     for key, title in LEGACY.items():
@@ -204,5 +256,5 @@ if __name__ == '__main__':
             if f.exists() and not (ORIG/f'{fn}.png').exists(): shutil.copyfile(f, ORIG/f'{fn}.png')
     for c in CATS: (OUT/c).mkdir(parents=True, exist_ok=True)
     from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(4) as ex: list(ex.map(build, [k for k in SHEETS]))
+    with ProcessPoolExecutor(4) as ex: list(ex.map(build, os.environ.get('ONLY', '').split() or list(SHEETS)))   # ONLY='guest-info' cuts one sheet; the catalogue is always complete
     catalogue()

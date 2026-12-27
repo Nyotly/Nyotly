@@ -15,13 +15,13 @@ Checked against the catalogue on 27 December 2026. No image generator is availab
 ## 2. Categories with nothing, or almost nothing
 | Folder | Needed |
 |---|---|
-| 16 guest information | Welcome desk, help desk, seating chart, reception table |
-| 17 food and dining | Mithai platter, thali, chaat counter, paan, chai, welcome drink, dessert table |
-| 18 gifts and blessings | Gift boxes, shagun envelope, blessing hands, sweets box |
+| 16 guest information | Seating chart, welcome desk with people, a plain first-aid cross (the red cross is a protected emblem) |
+| 17 food and dining | Now well covered. Still missing: paan counter, chai and coffee |
+| 18 gifts and blessings | Shagun envelope, blessing hands (one gift box exists) |
 | 20 photography and memories | Camera, photo booth, photo frames, album, printed photographs |
 | 21 guest upload | Phone with photos, guests taking a picture, upload card |
 | 22 timeline and countdown | Ornate clock, hourglass, calendar page, timeline markers |
-| 23 travel and weather | Vintage car, airport car, train, hotel, map, sun, moon, winter shawl |
+| 23 travel and weather | Hotel shuttle with a host, moon, winter shawl (airport, train, bus, car and weather now exist) |
 | 09 baraat | Horse alone, dhol alone, band player, doli, decorated car, elephant |
 
 ## 3. Dress code

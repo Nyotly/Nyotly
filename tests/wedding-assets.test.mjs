@@ -22,6 +22,10 @@ test('original sheets are kept, and pieces with the unofficial "N" are never pub
   for (const s of man.referenceSheets) assert.ok(existsSync(new URL(s.file, R)), s.file);
   assert.ok(man.referencePieces.length); for (const r of man.referencePieces) { assert.ok(r.file.startsWith('design-library/')); assert.ok(existsSync(new URL(r.file, R))); assert.equal(getWeddingAsset(r.id), null); }
 });
+test('guest information and food artwork is in place', () => {
+  for (const id of ['info-venue', 'info-map', 'info-parking', 'info-valet', 'info-hotel', 'info-airport', 'info-railway', 'info-bus', 'info-pickup-car', 'info-weather', 'info-wheelchair', 'info-coordinator', 'info-gift', 'info-phone', 'info-help-desk', 'food-mithila-thali', 'food-chaat', 'food-live-counter', 'food-buffet', 'food-mithai', 'food-desserts', 'food-kids-plate', 'food-handi-flowers']) assert.ok(getWeddingAsset(id)?.ready, id);
+  assert.equal(getWeddingAssets('diet').length, 6); assert.ok(getWeddingAssets('guest-information').length > 12); assert.ok(getWeddingAssets('food-and-dining').length > 20);
+});
 test('the registry finds artwork by ID, category and tag', () => {
   assert.equal(weddingCategories().length, 28); assert.equal(getWeddingAsset('nothing-here'), null);
   assert.equal(getWeddingAsset('outfit-women-haldi').category, 'dress-code-fashion');

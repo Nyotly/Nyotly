@@ -5,7 +5,7 @@
 // scrolls, then every chapter in turn and a footer. A palace-door menu and a bottom bar jump to any chapter.
 // Everything is built from the couple's content with textContent; empty parts hide themselves. The engine's RSVP form and the
 // guest extras (wishes, guest photos) are moved in, never copied, so they keep talking to the real backend.
-import { DressCodeIllustration } from '/engine/wedding-assets/components.js';
+import { DressCodeIllustration, getWeddingAsset } from '/engine/wedding-assets/components.js';
 import { h, img, longDate, timeOf, fmtDate, safeLink, calendarLinks } from '../../render.js';
 import { ownOpening, svg, loop } from '../../openings/shell.js';
 import { ganeshSVG } from './ganesh.js';
@@ -602,7 +602,14 @@ function guidePages(content, { evs }) {
   const take = re => { const r = info.filter((x, i) => !used.has(i) && re.test(`${x.icon} ${x.title}`)); r.forEach(x => used.add(info.indexOf(x))); return r; };
   const txt = (...xs) => xs.flat().filter(Boolean);
   const vn = on('venue') ? content.venue : {}, st = on('stay') ? content.stay : {}, pages = [];
-  const P = (k, title, ic, body) => { if (body.filter(Boolean).length) pages.push({ k, title, ic, body: body.filter(Boolean) }); };
+  // pictures from the shared wedding library; travel and food pictures follow the family's own words, so nothing is shown that they did not mention
+  const says = (t, list) => list.filter(([re]) => re.test(t)).map(([, id]) => id);
+  const ART = { venue: () => ['info-venue'], directions: () => ['info-map'], parking: t => [/valet/i.test(t) ? 'info-valet' : 'info-parking'], stay: () => ['info-hotel'], schedule: () => ['info-coordinator'], gifts: () => ['info-gift'], contacts: () => ['info-phone'], faqs: () => ['info-help-desk'],
+    travel: t => says(t, [[/airport|flight|\bfly/i, 'info-airport'], [/railway|train|junction/i, 'info-railway'], [/\bbus|coach|shuttle/i, 'info-bus'], [/pick-?\s?up|\bcab|taxi/i, 'info-pickup-car'], [/\brain|shower|monsoon/i, 'info-weather']]),
+    requests: t => says(t, [[/wheelchair|step-free|ramp|accessib/i, 'info-wheelchair']]),
+    food: t => [...says(t, [[/mithila|maithil/i, 'food-mithila-thali'], [/chaat|golgapp|pani ?puri/i, 'food-chaat'], [/live (food )?(counter|station)/i, 'food-live-counter'], [/buffet/i, 'food-buffet'], [/mithai|sweets|laddu/i, 'food-mithai'], [/dessert|ice.?cream|kulfi/i, 'food-desserts'], [/children|kids/i, 'food-kids-plate']]), 'food-handi-flowers'].slice(0, 4) };
+  const artFor = (k, body) => { const a = (ART[k] ? ART[k](body.map(x => x.textContent).join(' ')) : []).map(getWeddingAsset).filter(Boolean); return a.length ? h('div', { class: `rw-jart${a.length > 1 ? ' is-many' : ''}`, 'aria-hidden': 'true' }, a.map(x => h('img', { src: x.src, width: x.width, height: x.height, alt: '', loading: 'lazy', decoding: 'async' }))) : null; };
+  const P = (k, title, ic, body) => { body = body.filter(Boolean); if (body.length) pages.push({ k, title, ic, body: [artFor(k, body), ...body].filter(Boolean) }); };
   const blk = (t, b) => b ? h('div', { class: 'rw-jb' }, t ? h('h4', { text: t }) : null, h('p', { text: b })) : null;
   const infoBlocks = list => list.map(x => blk(x.title, x.text));
   const dress = evs.filter(e => e.dressCode);

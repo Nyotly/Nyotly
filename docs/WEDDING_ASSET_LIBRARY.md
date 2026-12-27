@@ -2,10 +2,10 @@
 
 **Create once. Catalogue once. Reuse across every NYOTLY wedding invitation.**
 
-452 pieces are catalogued: 236 cut from the owner's 14 sheets of 27 December 2026, and 216 from the three earlier libraries, listed where they already live (nothing was copied).
+495 pieces are catalogued: 279 cut from the owner's 16 sheets of 27 December 2026, and 216 from the three earlier libraries, listed where they already live (nothing was copied).
 
 ## Rule for every new wedding invitation
-1. **Search first:** Nyota HQ → Catalogue → Artwork library, or `getWeddingAssets('lotus')`.
+1. **Search first:** Nyota HQ → Designs → Artwork library, or `getWeddingAssets('lotus')`.
 2. Reuse what fits, by ID. Do not copy files into the design's own folder and do not redraw a piece that exists.
 3. Keep one couple set per invitation. Set A and set B have different faces.
 4. Ask for new artwork only when nothing suits. Then add it here (below) and rebuild, so the next design has it too.
@@ -41,11 +41,11 @@ Add `@import url('/engine/wedding-assets/components.css');` at the top of the de
 
 Components: WeddingCharacter, WeddingCouple, FamilyGallery, WeddingEventIllustration, FloralDecoration, OrnamentalDivider, WeddingFrame, DressCodeIllustration, VenueIllustration, WeddingStationery, PhotoGalleryFrame, FloatingParticle, DecorativeBackground. All take `asset`, `alt`, `width`, `x`, `y`, `rotate`, `z`, `motion` (float, sway, glow, rise), `delay`, `duration`, `eager`. An unknown ID returns `null`. Motion stops for guests who prefer less motion.
 
-First design using it: Rajwada (outfit ideas on the Dress code page). Its other pictures keep their own copies, so nothing already built changed.
+First design using it: Rajwada (outfit ideas, and the pictures on the guest-information pages, chosen from the words the family wrote). Its other pictures keep their own copies, so nothing already built changed.
 
 ## Adding artwork
 1. Put the sheet's entry in `SHEETS` and each piece in the list `P` in `scripts/art/wedding_library.py`.
-2. Run `python3 -I scripts/art/wedding_library.py <folder with the uploads>`. It copies the original unchanged, cuts the pieces, measures them and rewrites the catalogue and registry.
+2. Add its upload ID, then run (set `ONLY="sheet-key"` to cut just the new sheet) `python3 -I scripts/art/wedding_library.py <folder with the uploads>`. It copies the original unchanged, cuts the pieces, measures them and rewrites the catalogue and registry.
 3. Look at every new piece on a dark and a light background, then run `npm test`.
 4. A replacement gets a new ID ending `-v2`; published invitations must never change by themselves.
 
@@ -71,15 +71,15 @@ First design using it: Rajwada (outfit ideas on the Dress code page). Its other 
 | `12-floral-elements` | 20 | 17 |
 | `13-decorative-elements` | 15 | 44 |
 | `14-opening-and-envelope` | 0 | 28 |
-| `15-dress-code-fashion` | 35 | 1 |
-| `16-guest-information` | 0 | 4 |
-| `17-food-and-dining` | 0 | 2 |
-| `18-gifts-and-blessings` | 0 | 1 |
+| `15-dress-code-fashion` | 36 | 1 |
+| `16-guest-information` | 13 | 4 |
+| `17-food-and-dining` | 23 | 2 |
+| `18-gifts-and-blessings` | 1 | 1 |
 | `19-invitation-stationery` | 2 | 15 |
 | `20-photography-and-memories` | 0 | 1 |
 | `21-guest-upload` | 0 | 0 |
 | `22-timeline-and-countdown` | 0 | 2 |
-| `23-travel-and-weather` | 0 | 4 |
+| `23-travel-and-weather` | 5 | 4 |
 | `24-family-moments` | 6 | 0 |
 | `25-micro-decorations` | 20 | 15 |
 | `26-backgrounds` | 0 | 43 |
@@ -103,5 +103,7 @@ First design using it: Rajwada (outfit ideas on the Dress code page). Its other 
 | `sheet-14-dress-code-complete-board.png` | Dress code collection, complete wedding edition (inspiration board) | 1536×1024 | no | 12 | Finished collage with a redrawn NYOTLY logo and garbled Hindi: never publish the board itself. |
 | `sheet-12-dress-code-individual.png` | Individual dress code inspiration | 1536×1024 | no | 10 | No real transparency (painted checkerboard); name labels cover the hems and shoes. |
 | `sheet-13-dress-code-expanded.png` | Expanded dress code collection | 1536×1024 | yes | 14 | Real transparency; best source for the outfits. Neighbouring skirts touch and are separated along the hem. |
+| `sheet-15-guest-information.png` | Guest information collection | 1536×1024 | no | 21 | Finished board on a cream background with a redrawn NYOTLY logo and sample venue, dates and phone number: never publish the board itself. Cards are about 210 px wide. |
+| `sheet-16-food-dining.png` | Food and dining collection | 1536×1024 | no | 22 | Finished board on a cream background with a redrawn NYOTLY logo and garbled Hindi: never publish the board itself. Name labels cover the lowest edge of some dishes. |
 
 Not cut separately from the boards: the small copies of outfits, shoes and jewellery that are already in the library from a better sheet, the text panels, and the redrawn logos.

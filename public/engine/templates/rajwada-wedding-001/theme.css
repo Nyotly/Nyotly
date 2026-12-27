@@ -780,6 +780,9 @@ html:has(.rw-menu[open]){overflow:hidden}
 .rw-ft-art .rw-ft-dv{right:-3%;top:-9%;width:27%;height:auto;z-index:2;animation:rwFloat 7s ease-in-out infinite}
 .rw-ft-art .rw-ft-sp{left:-14%;top:-16%;width:70%;height:auto;animation:rwTwinkle 4s ease-in-out infinite}
 .rw-foot .closing-couple{margin-inline:auto!important;text-align:center}
+/* pictures at the top of the notebook pages */
+.rw-jart{display:flex;justify-content:center;align-items:flex-end;margin:2px 0 14px}.rw-jart img{width:auto;height:auto;max-width:min(100%,250px);max-height:150px}
+.rw-jart.is-many{display:grid;grid-template-columns:1fr 1fr;gap:10px;justify-items:center}.rw-jart.is-many img{max-width:100%;max-height:112px;object-fit:contain}.rw-jart.is-many:has(img:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}.rw-jl a{color:var(--mr);text-underline-offset:3px}
 /* outfit ideas in the guest notebook */
 .rw-looks{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 0 14px;padding:4px 2px 12px;scrollbar-width:thin}
 .rw-looks .wa-dress{flex:0 0 min(46vw,190px);scroll-snap-align:start;padding:12px 6px;border-radius:16px;background:linear-gradient(#FFFDF7,#F6E8D2);box-shadow:0 0 0 1px rgba(197,161,91,.5)}

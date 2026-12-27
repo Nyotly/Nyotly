@@ -141,7 +141,7 @@ export const config = {
       { photo: 'asset:art-palace', caption: 'The promise · sample artwork', album: 'Engagement' },
       { photo: 'asset:art-mandap', caption: 'Forever begins · sample artwork', album: 'Forever Together' } ]},
     info: { show: true, title: 'Good to know', intro: 'Everything you need, one page at a time.', items: [
-      { icon: 'food', title: 'Food & dining', text: 'Vegetarian Rajasthani and Awadhi menus, with Jain options on request (demo).' },
+      { icon: 'food', title: 'Food & dining', text: 'A vegetarian Rajasthani and Awadhi buffet, chaat counters and a mithai table, with Jain options on request (demo).' },
       { icon: 'weather', title: 'Travel & weather', text: 'Sunny days and cold nights in January. Bring a warm shawl or jacket for the evenings (demo).' },
       { icon: 'gift', title: 'Gifts', text: 'Your presence is our present. If you wish to bless us, a card is more than enough (demo).' },
       { icon: 'info', title: 'Special requests', text: 'Tell us about accessibility or dietary needs in your RSVP and we will take care of it (demo).' } ]},
