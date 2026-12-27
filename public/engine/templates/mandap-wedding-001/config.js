@@ -32,7 +32,7 @@ export const config = {
     palette: { ivory: '#FFF8EC', crimson: '#8E1530', marigold: '#F29A1D', gold: '#E9C46A', night: '#1B1F4A', ink: '#2A1A14' }
   },
 
-  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-27T22:28:00Z',
   live: true,
   opening: { type: 'own', kickerHi: 'शुभ विवाह', kicker: 'Someone is waiting behind the flowers', sayKick: 'The wedding of', prompt: 'Part the garlands', label: 'Invitation: the wedding mandap' },
   music: { mood: 'festive', volume: .35, fadeInMs: 2500, optIn: true },

@@ -17,7 +17,7 @@ export const config = {
   version: 1,
   timezoneOffset: '+05:30',
   layout: 'classic',
-  own: true, since: '2026-12-25T20:50:00Z',
+  own: true, since: '2026-12-27T22:28:00Z',
 
   catalogue: {
     opening: 'moment', opens: 'Lift the cover, a mandap stands up', palette: 'royal', style: 'Traditional',   // finder buckets; the opening is a book cover

@@ -93,3 +93,5 @@ body[data-theme="mandap-wedding-001"] .music-ctl{background:radial-gradient(circ
 
 /* after the first look on phone and laptop */
 .mn-line{align-items:flex-start!important}.mn-line li:not(.is-parents){width:156px;margin-left:4px}[data-theme="mandap-wedding-001"] .inv.mn .is-open .mn-bowl>span{display:none}[data-theme="mandap-wedding-001"] .inv.mn .is-open .rsvp-seal.mn-bowl{padding-bottom:18px}[data-theme="mandap-wedding-001"] .inv.mn .faq summary{padding:17px 46px 17px 18px}[data-theme="mandap-wedding-001"] .inv.mn .faq p{padding:0 18px 10px}[data-theme="mandap-wedding-001"] .inv.mn :is(.wk-title,.sec-title,.closing-title){padding-bottom:.16em;margin-bottom:-.16em}
+.mn-in{position:absolute;left:12%;right:12%;bottom:19.5%;height:46%;display:grid;place-items:end center}.mn-in img{width:auto!important;height:auto!important;max-width:100%;max-height:100%;filter:drop-shadow(0 8px 8px rgba(0,0,0,.6))}
+@media(max-width:899px){[data-theme="mandap-wedding-001"] .inv.mn .mn-sec.mn-sec{padding:58px 24px 60px!important}[data-theme="mandap-wedding-001"] .inv.mn .sec-family.mn-sec{padding-top:0!important}}

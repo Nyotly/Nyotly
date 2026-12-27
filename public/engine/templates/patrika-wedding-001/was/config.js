@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-27T22:28:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { weddingSchema } from '../../../library/wedding.js';
 // Template: Patrika (patrika-wedding-001) — Wedding, a book. Design studio batch 5, 19 Dec 2026.
 // The second NYOTLY book design (layout: 'book'): guests turn pages left and right instead of scrolling down.
