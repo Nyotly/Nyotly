@@ -63,6 +63,6 @@ body[data-theme="wedding-functions-001"] .music-ctl{background:#F3ECF6;border-ra
 @media(prefers-reduced-motion:reduce){.pj-told.is-in,.pj-inside>i{animation:none}.pj-inside>i{display:none}}
 [data-theme="wedding-functions-001"] .pj .made-with{color:var(--soft)}
 [data-theme="wedding-functions-001"] .pj .ct-list :is(a,button)[href*="wa.me"],[data-theme="wedding-functions-001"] .pj .ct-list :is(a,button)[href*="whatsapp"]{color:#fff!important}
-.pw-row{transition:opacity .5s,transform .42s cubic-bezier(.5,0,.3,1)!important}.pj-mine .pj-bay{margin-top:calc(var(--b)*-1.12)!important}[data-theme="wedding-functions-001"] .pj .sec-events.pj-sec{max-width:none!important;width:100%}
+.pw-row{transition:opacity .5s,transform .42s cubic-bezier(.5,0,.3,1)!important}.pj-mine .pj-bay{margin-top:calc(var(--b)*-.56)!important}[data-theme="wedding-functions-001"] .pj .sec-events.pj-sec{max-width:none!important;width:100%}
 body[data-theme="wedding-functions-001"] .pj.pj.inv .sec-events.pj-sec{max-width:none!important;width:100%;margin-inline:0!important}
 @media(max-width:760px){.pj-txt{bottom:max(74px,9svh)}.pj-ev p{line-height:1.38}}
