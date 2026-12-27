@@ -1,0 +1,46 @@
+@import url(/engine/kit.css);
+/* Orchid Palace: ink-blue night, silver and white orchids, then pearl paper; Bodoni Moda as on engraved palace stationery. */
+[data-theme="reception-001"]{--bg:#EFF3FA;--card:#FFFFFF;--ink:#0F1C44;--soft:#46547C;--main:#1F3D86;--main-d:#13244F;--accent:#8FA6D4;--title:#13244F;--name:#13244F;--line:rgba(31,61,134,.24);--r:4px;--rb:2px;--track:0;
+  --display:"Bodoni Moda",Didot,Georgia,serif;--body:"Jost",system-ui,sans-serif;--divider:url(/engine/templates/reception-001/assets/divider.svg);--dw:230px;--dh:44px;--cover-at:29svh;--art-pos:50% 50%;--name-size:clamp(2.9rem,14vw,4.6rem);--name-size-wide:clamp(3.8rem,6.2vw,6rem)}
+[data-theme="reception-001"] .sec-cover{background:#0E1B45;color:#F1F5FB}
+[data-theme="reception-001"] .sec-cover :is(.cover-names,.cover-date){color:#FFFFFF}
+[data-theme="reception-001"] .cover-names{font-style:italic}[data-theme="reception-001"] .cover-names .amp{color:#C9D6EF}
+[data-theme="reception-001"] .sec-cover :is(.cover-heading,.cover-time,.cover-city,.cal-links,.cal-links a,.cal-links button){color:#DCE6F5}
+[data-theme="reception-001"] .cover-date{font-size:clamp(1.15rem,5vw,1.5rem);padding:12px 6px;margin:12px auto 6px;border-block:1px solid rgba(220,230,245,.55)}
+/* invitation: engraved card with a double silver rule */
+[data-theme="reception-001"] .invite-card{border:1px solid #8FA6D4;outline:1px solid #C3D0E8;outline-offset:-9px;box-shadow:0 30px 60px -36px #13244F;background:linear-gradient(160deg,#fff,#F4F7FD)}
+[data-theme="reception-001"] :is(.invite-names,.closing-sig){font-style:italic}
+/* the ink-blue carpet runs behind the countdown and the reply */
+[data-theme="reception-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;background:linear-gradient(90deg,transparent 10px,#DCE6F5 10px 13px,transparent 13px calc(100% - 13px),#DCE6F5 calc(100% - 13px) calc(100% - 10px),transparent calc(100% - 10px)),linear-gradient(#1C3A82,#13244F)}
+[data-theme="reception-001"] :is(.sec-countdown,.sec-rsvp) :is(.sec-title,.cd-cell,.cd-cell:first-child b,.cd-done,.rsvp-note,.rsvp-deadline,.rsvp-hint){color:#F4F8FF!important}
+[data-theme="reception-001"] .rsvp-seal{background:linear-gradient(140deg,#FFFFFF,#BFCDE8);color:#13244F;box-shadow:0 0 0 5px #162B63,0 0 0 6px #DCE6F5}
+[data-theme="reception-001"] .rsvp-seal span{font-style:italic}
+[data-theme="reception-001"] .evs-list{border-top-width:1px!important}
+[data-theme="reception-001"] .evs-dress{background:#E3EAF7}
+[data-theme="reception-001"] .info-ico{background:none;color:#1F3D86;box-shadow:inset 0 0 0 1px #8FA6D4}
+/* opening */
+body[data-theme="reception-001"] .env.sc{--sc-bg:#060C22;--sc-ink:#EAF1FF;--sc-accent:#DCE6F5;--sc-name:#FFFFFF;--sc-say:10%;--sc-size:12.5cqw;--sc-weight:500}
+[data-theme="reception-001"] .sc-name{font-style:italic}
+.sc .car{transform:translateX(112%)}.sc .beam{opacity:0}
+.sc.s-car .car{transform:none;transition:transform 1.5s cubic-bezier(.12,.62,.2,1)}.sc.s-car .beam{opacity:1}
+.sc.s-lit .beam{opacity:.35;transition:opacity .8s ease}
+.sc .cp{opacity:0;transform:scaleY(0);transform-origin:50% 0}
+.sc.s-carpet .cp{opacity:1;transform:none;transition:transform .14s linear,opacity .01s linear}
+.sc.s-carpet .p1{transition-delay:.13s}.sc.s-carpet .p2{transition-delay:.26s}.sc.s-carpet .p3{transition-delay:.39s}.sc.s-carpet .p4{transition-delay:.52s}.sc.s-carpet .p5{transition-delay:.65s}.sc.s-carpet .p6{transition-delay:.78s}
+.sc.s-carpet .roll{transform:translateY(170px) scale(1.75,.8);opacity:0;transition:transform .95s linear,opacity .1s linear .9s}
+.sc :is(.cl,.hallit,.spill){opacity:0}.sc .win{opacity:.16}
+.sc.s-lit .cl{animation:rcLight 1.1s ease-out both}
+@keyframes rcLight{0%{opacity:0}18%{opacity:.7}28%{opacity:.35}100%{opacity:1}}
+.sc.s-still .cl{opacity:1}
+.sc.s-lit :is(.hallit,.spill,.win){opacity:1;transition:opacity 1.3s ease .15s}
+.sc .stars{animation:rcTwinkle 6s ease-in-out infinite}@keyframes rcTwinkle{50%{opacity:.55}}
+.rcSpark i{left:calc(20% + var(--r)*60%);top:calc(33% + var(--q)*16%);width:2.6cqw;height:2.6cqw;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.sc.s-lit .rcSpark i{animation:rcSp 1.4s calc(var(--r)*1.8s) ease-in-out both}
+@keyframes rcSp{0%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(1) rotate(30deg)}100%{opacity:0;transform:scale(.2) rotate(60deg)}}
+[data-theme="reception-001"] .inv{--foot:url(/engine/templates/reception-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/reception-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="reception-001"] .inv{--sky:.26}
+@media (max-width:899px){body[data-theme="reception-001"] .inv .cover-inner{padding-bottom:14px}}
+[data-theme="reception-001"] .inv{--cover-at:64vw}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="reception-001"] .inv{--sky:.24}@media (max-width:899px){body[data-theme="reception-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

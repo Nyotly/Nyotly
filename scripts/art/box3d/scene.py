@@ -35,11 +35,11 @@ def tube(pts,r,m,close=False,parent=None):
     return o
 HIT={}
 def build(kind):
-    s=reset(); W,D=(2.24,4.30) if kind=='p' else (5.0,2.72); H=.62; T=.10; M={}
-    wal=wood('walnut',(.060,.024,.011),(.205,.092,.040)); tab=wood('table',(.050,.036,.028),(.125,.090,.066),(.5,5,5),.55); brass=mat('brass',(.80,.52,.20),.24,1,bump=(60,.03)); dark=mat('dk',(.05,.03,.02),.6); vel=mat('vel',(.105,.145,.075),.85,Sheen_Weight=1,Sheen_Roughness=.35,bump=(260,.06)); vel.node_tree.nodes['Principled BSDF'].inputs['Sheen Tint'].default_value=(.62,.74,.46,1)
-    pap=tex(mat('pap',(1,1,1),.8),A+'01-paper-texture.png'); cre=mat('cre',(.80,.68,.50),.8,bump=(120,.05)); iv=mat('iv',(.90,.83,.70),.8,bump=(120,.04)); satin=mat('satin',(.52,.37,.20),.32,Sheen_Weight=.4); 
+    s=reset(); W,D=(2.44,4.02) if kind=='p' else (4.44,2.74); H=.62; T=.10; M={}
+    wal=wood('walnut',(.235,.100,.038),(.47,.235,.100)); tab=wood('table',(.115,.066,.040),(.215,.135,.085),(.5,5,5),.78); brass=mat('brass',(.80,.52,.20),.24,1,bump=(60,.03)); dark=mat('dk',(.05,.03,.02),.6); vel=mat('vel',(.105,.145,.075),.85,Sheen_Weight=1,Sheen_Roughness=.35,bump=(260,.06)); vel.node_tree.nodes['Principled BSDF'].inputs['Sheen Tint'].default_value=(.62,.74,.46,1)
+    pap=tex(mat('pap',(1,1,1),.8),A+'01-paper-texture.png'); cre=mat('cre',(.80,.68,.50),.8,bump=(120,.05)); iv=mat('iv',(.90,.83,.70),.8,bump=(120,.04)); satin=mat('satin',(.52,.37,.20),.32,Sheen_Weight=.4); silk=mat('silk',(.90,.80,.66),.30,Sheen_Weight=.5,Coat_Weight=.15); 
     box(0,20,-.06,60,90,.1,tab,0)
-    box(-W/2+T/2,0,H/2,T,D,H,wal); box(W/2-T/2,0,H/2,T,D,H,wal); box(0,-D/2+T/2,H/2,W-.02,T,H,wal); box(0,D/2-T/2,H/2,W-.02,T,H,wal); box(0,0,.05,W-T,D-T,.1,vel,0); iw,idp=W-2*T,D-2*T
+    box(-W/2+T/2,0,H/2,T,D,H,wal); box(W/2-T/2,0,H/2,T,D,H,wal); box(0,-D/2+T/2-.004,H/2,W+.006,T,H,wal); box(0,D/2-T/2+.004,H/2,W+.006,T,H,wal); box(0,0,.05,W-T,D-T,.1,vel,0); iw,idp=W-2*T,D-2*T
     # velvet walls and wooden dividers
     for x in(-1,1): box(x*(iw/2-.012),0,.33,.024,idp,.5,vel,.008)
     for y in(-1,1): box(0,y*(idp/2-.012),.33,iw,.024,.5,vel,.008)
@@ -51,7 +51,7 @@ def build(kind):
     cell=lambda k:(-iw/2+(k%cols+.5)*cw,idp/2-(k//cols+.5)*ch); order=['invite','couple','story','countdown','family','events','venue','rsvp'] ; Z=.105
     def spot(k,o=0): x,y=cell(order.index(k)); HIT[k]=(x,y,.35,cw,ch); return x,y
     # the invitation: the card with its wings folded and the gold seal
-    x,y=spot('invite'); sheet(x,y,Z+.10,.80,.92,tex(mat('i1',(1,1,1),.8),A+'03-left-panel.png'),.05,.02,crop=(0,0,1,.78)); sheet(x+.02,y-.01,Z+.13,.80,.92,tex(mat('i2',(1,1,1),.8),A+'04-right-panel.png'),-.03,.02,crop=(0,0,1,.78)); se=tex(mat('se',(1,1,1),.30,.55),A+'07-wax-seal-blank.png')
+    x,y=spot('invite'); sheet(x,y,Z+.10,.80,.86,tex(mat('i1',(1,1,1),.8),A+'03-left-panel.png'),.05,.02,crop=(0,0,1,.78)); sheet(x+.02,y-.01,Z+.13,.80,.86,tex(mat('i2',(1,1,1),.8),A+'04-right-panel.png'),-.03,.02,crop=(0,0,1,.78)); se=tex(mat('se',(1,1,1),.30,.55),A+'07-wax-seal-blank.png')
     pr=[(.0005,.05),(.115,.05),(.125,.065),(.15,.07),(.168,.05),(.172,.015),(.165,0)]; q=lathe('seal',smoothprof(pr,4),mat('gw',(.72,.46,.20),.30,.75,bump=(14,.12)),40); q.location=(x,y-.02,Z+.14); q.scale=(1,.96,1); lf=tex(mat('lf',(1,1,1),.6),A+'08a-jasmine-flower.png')
     # two portraits in a brass case
     x,y=spot('couple'); 
@@ -88,38 +88,54 @@ def build(kind):
     for i in range(3): tube([(x-.24,y+.10-i*.10,Z+.082),(x+.20,y+.125-i*.10,Z+.082)],.003,dark)
     pe=lathe('pen',[(.0005,0),(.022,.07),(.026,.08),(.026,.62),(.022,.66),(.0005,.67)],pc,12); pe.rotation_euler=(PI/2,0,PI/2); pe.location=(x-.34,y-.33,Z+.05)
     # sprigs of jasmine laid across
-    for (px,py,sc,ro,n) in ([(-.05,.03,1.25,.5,'05-top-corner'),(.70,-1.80,.60,.3,'06-bottom-corner')] if kind=='p' else [(.05,.05,1.2,.4,'05-top-corner'),(2.04,-.98,.60,.3,'06-bottom-corner')]):
+    for (px,py,sc,ro,n) in ([(-.05,.03,1.25,.5,'05-top-corner'),(.80,-1.58,.60,.3,'06-bottom-corner')] if kind=='p' else [(.05,.05,1.2,.4,'05-top-corner'),(1.78,-.96,.60,.3,'06-bottom-corner')]):
         m=tex(mat('sp'+n,(1,1,1),.6),A+n+'.png'); nn=m.node_tree; im=[q for q in nn.nodes if q.type=='TEX_IMAGE'][0]; rp=nn.nodes.new('ShaderNodeMath'); rp.operation='GREATER_THAN'; rp.inputs[1].default_value=.75; nn.links.new(im.outputs['Alpha'],rp.inputs[0]); nn.links.new(rp.outputs[0],nn.nodes['Principled BSDF'].inputs['Alpha']); sheet(px,py,.52,sc,sc,m,ro,.03)
     # the lid
-    hinge=empty((0,D/2,H)); lid=[box(0,-D/2,.13,W,D,.08,wal,.03,hinge),box(-W/2+T/2,-D/2,.05,T,D,.12,wal,.012,hinge),box(W/2-T/2,-D/2,.05,T,D,.12,wal,.012,hinge),box(0,-T/2,.05,W-.02,T,.12,wal,.012,hinge),box(0,-D+T/2,.05,W-.02,T,.12,wal,.012,hinge)]
+    hinge=empty((0,D/2,H)); lid=[box(0,-D/2,.13,W,D,.08,wal,.03,hinge),box(-W/2+T/2,-D/2,.05,T,D,.12,wal,.012,hinge),box(W/2-T/2,-D/2,.05,T,D,.12,wal,.012,hinge),box(0,-T/2,.05,W+.004,T,.12,wal,.012,hinge),box(0,-D+T/2-.003,.05,W+.004,T,.12,wal,.012,hinge)]
     pn=sheet(0,-D/2,.082,W-2*T,D-2*T,tex(mat('ld',(1,1,1),.8),A+('03-left-panel.png' if kind=='p' else '02-top-panel.png')),0,0,parent=hinge); pn.rotation_euler=(PI,0,0)
     inl=[(sx*(W/2-.20),-D/2+sy*(D/2-.20),.176) for sx,sy in((-1,-1),(1,-1),(1,1),(-1,1))]; 
     for i in range(4): a,b=inl[i],inl[(i+1)%4]; o=box((a[0]+b[0])/2,(a[1]+b[1])/2,.171,abs(a[0]-b[0])+.02 or .02,abs(a[1]-b[1])+.02 or .02,.006,brass,0,hinge)
-    med=lathe('med',smoothprof([(.0005,.035),(.16,.035),(.20,.05),(.25,.045),(.27,.02),(.275,0)],4),brass,56); med.parent=hinge; med.location=(0,-D/2,.17)
-    pl=lathe('pl',[(.0005,0),(.19,0)],mat('plq',(.86,.62,.30),.35,1),56); pl.parent=hinge; pl.location=(0,-D/2,.2065)
+    # jasmine laid into the lid like ivory, and a silk ribbon tied across it: a box for keepsakes and jewels
+    def spray(px,py,sc,ro,n,z=.1745):
+        m=tex(mat('ly'+n+str(px),(1,1,1),.45,Coat_Weight=.4),A+n+'.png'); nn=m.node_tree; im=[q for q in nn.nodes if q.type=='TEX_IMAGE'][0]; rp=nn.nodes.new('ShaderNodeMath'); rp.operation='GREATER_THAN'; rp.inputs[1].default_value=.6; nn.links.new(im.outputs['Alpha'],rp.inputs[0]); nn.links.new(rp.outputs[0],nn.nodes['Principled BSDF'].inputs['Alpha']); return sheet(px,-D/2+py,z,sc,sc,m,ro,0,parent=hinge)
+    k=1.18; spray(-W/2+.24+k/2,D/2-.24-k/2,k,0,'05-top-corner'); spray(W/2-.24-k/2,-D/2+.24+k/2,k,PI,'05-top-corner')
+    def strip(path,wd,m,th=.012):
+        "a band of silk: path, and at every point the direction of its width"
+        v=[];f=[]
+        for (p,w) in path: p=Vector(p); w=Vector(w)*wd/2; v+=[tuple(p-w),tuple(p+w)]
+        for i in range(len(path)-1): f.append((2*i,2*i+1,2*i+3,2*i+2))
+        o=mesh('silk',v,f,m); q=o.modifiers.new('s','SOLIDIFY'); q.thickness=th; q=o.modifiers.new('u','SUBSURF'); q.levels=2; q.render_levels=2; o.parent=hinge; return o
+    yb=-D/2; zt=.182; wy=(0,1,0)
+    strip([((-W/2-.012,yb,-.02),wy),((-W/2-.012,yb,.13),wy),((-W/2+.02,yb,zt),wy),((-W*.25,yb,zt),wy),((0,yb,zt+.01),wy),((W*.25,yb,zt),wy),((W/2-.02,yb,zt),wy),((W/2+.012,yb,.13),wy),((W/2+.012,yb,-.02),wy)],.27,silk)
+    for sg in(-1,1):
+        L=[(0,0,.03),(.16,.03,.17),(.36,.07,.24),(.54,.10,.20),(.60,.10,.12),(.50,.08,.05),(.30,.05,.035),(.08,.0,.03)]; strip([((sg*x,yb+y,zt+z),(sg*-.12*(x/.6),1-.35*max(0,1-x/.22),.10*(1 if i<4 else -1))) for i,(x,y,z) in enumerate(L)],.30,silk)
+        T_=[(0,0,.05),(.10,-.12,.055),(.22,-.30,.03),(.33,-.46,.045),(.44,-.66,.012)]; strip([((sg*x,yb+y,zt+z),(.85,sg*.5,0)) for x,y,z in T_],.22,silk)
+    o=lathe('kn',smoothprof([(.0005,.06),(.05,.055),(.085,.03),(.09,0)],4),silk,24); o.parent=hinge; o.location=(0,yb,zt+.03); o.scale=(.95,1.25,1.3)
+    for (px,py,sc,ro,n) in((-.20,.17,.30,.4,'08a-jasmine-flower'),(.20,-.10,.24,2.0,'08a-jasmine-flower'),(.03,.24,.22,1.1,'08a-jasmine-flower')): spray(px,py,sc,ro,n,zt+.20)
     for x in(-W*.28,W*.28): tube([(x-.1,D/2+.02,H),(x+.1,D/2+.02,H)],.035,brass)
     # lock plate and key
     fy=-D/2-.006; box(0,fy,H*.58,.30,.02,.34,brass,.01); box(0,-D-.008,.07,.20,.02,.16,brass,.008,hinge); key=empty((0,fy-.01,H*.54)); cord=empty((0,fy-.01,H*.54)); st=lathe('ks',[(.022,0),(.022,.30),(.034,.31),(.034,.33),(.022,.34)],brass,16); st.rotation_euler=(PI/2,0,0); st.parent=key
     tube([(.105*math.cos(a),-.34-.02,.0+.105*math.sin(a)+0) for a in[2*PI*i/16 for i in range(16)]],.02,brass,True,key); 
     for sg in(-1,1): tube([(sg*.05+.045*math.cos(a),-.36,.04+.045*math.sin(a)) for a in[2*PI*i/12 for i in range(12)]],.010,brass,True,key)
     tube([(0,-.36,-.10),(.03,-.38,-.26),(-.02,-.37,-.42),(.01,-.36,-.50)],.012,satin,False,cord)
-    world((.95,.93,1),.30); light('AREA',(-4.6,2.6,5.6),900,(1,.90,.74),2.0,target=(0,0,.3)); light('AREA',(4.5,-4,5),190,(.84,.90,1),4,target=(0,0,.2)); light('AREA',(0,-6,2.2),110,(1,.86,.7),3,target=(0,0,.4)); return s,hinge,key,W,D
+    world((.95,.93,1),.30); light('AREA',(-4.6,2.6,5.6),900,(1,.88,.70),2.0,target=(0,0,.3)); light('AREA',(4.5,-4,5),190,(.84,.90,1),4,target=(0,0,.2)); light('AREA',(0,-6,2.2),110,(1,.86,.7),3,target=(0,0,.4)); return s,hinge,key,W,D
+PL=(52*2.24/2.44,64*2.24/2.44)
 def pose(kind,t,hinge,key,W,D):
     key.rotation_euler=(0,-S(t/.16)*PI/2,0); a=S((t-.16)/.52); hinge.rotation_euler=(-a*112*PI/180,0,0); u=S((t-.42)/.58); c=bpy.context.scene.camera
     if c: bpy.data.objects.remove(c,do_unlink=True)
-    if kind=='p': p0,p1,l0,l1,g0,g1=(0,-8.4,5.9),(0,-.62,9.6),52,64,(0,-.25,.35),(0,-.06,.2)
-    else: p0,p1,l0,l1,g0,g1=(0,-8.6,4.6),(0,-.5,7.6),60,80,(0,-.1,.35),(0,-.02,.2)
+    if kind=='p': p0,p1,l0,l1,g0,g1=(0,-8.4,5.9),(0,-.62,9.6),PL[0],PL[1],(0,-.25,.35),(0,-.06,.2)
+    else: p0,p1,l0,l1,g0,g1=(0,-8.6,4.6),(0,-.5,7.6),59,86,(0,-.1,.35),(0,-.02,.2)
     # an arc from the front of the box to above it
     e0=math.atan2(p0[2],-p0[1]); r0=math.hypot(p0[1],p0[2]); e1=math.atan2(p1[2],-p1[1]); r1=math.hypot(p1[1],p1[2]); e=e0+(e1-e0)*u; r=r0+(r1-r0)*u; g=tuple(g0[i]+(g1[i]-g0[i])*u for i in range(3)); return cam((0,-r*math.cos(e),r*math.sin(e)),g,l0+(l1-l0)*u)
 if __name__=='__main__':
-    mode,kind=sys.argv[1],(sys.argv[2] if len(sys.argv)>2 else 'p'); s,hi,ke,W,D=build(kind); w,h=(640,1388) if kind=='p' else (1280,720); N=30; O='/home/claude/r3d/box/'
+    mode,kind=sys.argv[1],(sys.argv[2] if len(sys.argv)>2 else 'p'); s,hi,ke,W,D=build(kind); w,h=(860,1388) if kind=='p' else (1280,720); N=30; O='/home/claude/r3d/box/'
     if mode=='test':
-        for i,t in enumerate((0,1)): pose(kind,t,hi,ke,W,D); render(f'{O}t{kind}{i}.png',w//2,h//2,20,exp=.1)
+        for i,t in enumerate((0,.45,1)): pose(kind,t,hi,ke,W,D); render(f'{O}t{kind}{i}.png',w//2,h//2,16,exp=.1)
     else:
         os.makedirs(O+'f'+kind,exist_ok=True)
         for i in range(N):
             f=f'{O}f{kind}/{i:02d}.png'
-            if not os.path.exists(f): pose(kind,i/(N-1),hi,ke,W,D); render(f,w,h,64,exp=.1)
+            if not os.path.exists(f): pose(kind,i/(N-1),hi,ke,W,D); render(f,w,h,48,exp=.1)
         bpy.context.scene.render.resolution_x=w; bpy.context.scene.render.resolution_y=h; c=pose(kind,1,hi,ke,W,D); bpy.context.view_layer.update(); J={'k':0}; J.pop('k'); P0=lambda x,y,z:(lambda p:[round(p.x,4),round(1-p.y,4)])(world_to_camera_view(s,c,Vector((x,y,z)))); lx,ly=HIT['couple'][:2]; J['oval']=[P0(lx-.215,ly,.205),P0(lx+.215,ly,.205),P0(lx-.215+.20,ly+.295,.205)]
         for k,(x,y,z,a,b) in HIT.items(): P=[world_to_camera_view(s,c,Vector((x+q*a/2,y+r*b/2,z))) for q in(-1,1) for r in(-1,1)]; J[k]=[round(min(p.x for p in P),4),round(1-max(p.y for p in P),4),round(max(p.x for p in P),4),round(1-min(p.y for p in P),4)]
         json.dump(J,open(O+f'hit{kind}.json','w'))

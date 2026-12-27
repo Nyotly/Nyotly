@@ -1,0 +1,42 @@
+@import url(/engine/kit.css);
+/* Paanch Jharokhe: white marble at dusk above Lake Pichola, one colour for each function. Marcellus, like letters cut in stone. */
+[data-theme="wedding-functions-001"]{--bg:#F6F3FA;--card:#FFFFFF;--ink:#2A2452;--soft:#554E78;--main:#4A3C82;--main-d:#2F3268;--accent:#E88E6E;--title:#3A3070;--r:14px;--art-h:63svh;--art-pos:50% 45%;--name-size:clamp(3rem,13.5vw,4.8rem);
+  --display:"Marcellus",Georgia,serif;--body:"Nunito Sans",system-ui,sans-serif;--divider:url(/engine/templates/wedding-functions-001/assets/divider.svg);--dw:190px;--dh:42px;--seal:50% 50% 12px 12px/62% 62% 12px 12px}
+[data-theme="wedding-functions-001"] .amp{color:#B4532F}
+/* the lake laps the page */
+[data-theme="wedding-functions-001"] .inv[data-lcover=split]{overflow-x:clip}
+@media (max-width:899px),(max-aspect-ratio:1/1){[data-theme="wedding-functions-001"] .inv[data-lcover=split] .k-art{-webkit-mask:radial-gradient(ellipse 27px 15px at 25px 100%,transparent 97%,#000) 0 0/50px 100%;mask:radial-gradient(ellipse 27px 15px at 25px 100%,transparent 97%,#000) 0 0/50px 100%}}
+/* invitation inside a jharokha: pillars, cusps, balustrade */
+[data-theme="wedding-functions-001"] .invite-card{border-radius:50% 50% 0 0/22% 22% 0 0;padding:86px 34px 74px;background:repeating-linear-gradient(45deg,transparent 0 7px,#C9BBDD 7px 8.5px) 0 100%/100% 34px no-repeat,repeating-linear-gradient(-45deg,transparent 0 7px,#C9BBDD 7px 8.5px) 0 100%/100% 34px no-repeat,#fff;box-shadow:inset 0 0 0 1px #C99A4A,inset 0 0 0 8px #fff,inset 0 0 0 9px #E4D3B4,0 5px 0 #E4DBEE,0 11px 0 #CDBFE0,0 30px 40px -24px rgba(47,50,104,.55)}
+/* one colour for each function */
+[data-theme="wedding-functions-001"] .evs{--fc:#4A3C82;box-shadow:none}
+[data-theme="wedding-functions-001"] .tone-haldi{--fc:#8F5600;--card:#FFF4D0}[data-theme="wedding-functions-001"] .tone-mehendi{--fc:#2B5E28;--card:#EAF4DD}[data-theme="wedding-functions-001"] .tone-sangeet{--fc:#6A2A96;--card:#F4E8FB}[data-theme="wedding-functions-001"] .tone-wedding{--fc:#A81C33;--card:#FDE8E4}[data-theme="wedding-functions-001"] .tone-reception{--fc:#1F4A8A;--card:#E4EFFB}
+[data-theme="wedding-functions-001"] .inv[data-lcards=ticket] .evs-body::before{background:var(--fc);background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.16) 2px,transparent 2.6px);background-size:13px 13px}
+[data-theme="wedding-functions-001"] .evs :is(.evs-name,.evs-link,.cal-compact,.cal-compact button){color:var(--fc)}
+[data-theme="wedding-functions-001"] .evs-dress{background:#fff}
+[data-theme="wedding-functions-001"] .cd-cell{border-radius:50% 50% 8px 8px/38% 38% 8px 8px;padding-top:24px}
+[data-theme="wedding-functions-001"] .cd-cell:nth-child(1){background:#A81C33}[data-theme="wedding-functions-001"] .cd-cell:nth-child(2){background:#2B5E28}[data-theme="wedding-functions-001"] .cd-cell:nth-child(3){background:#6A2A96}[data-theme="wedding-functions-001"] .cd-cell:nth-child(4){background:#1F4A8A}
+[data-theme="wedding-functions-001"] .info-item{--note:#FFF4D0;border-radius:6px}[data-theme="wedding-functions-001"] .info-item:nth-child(2){--note:#E4EFFB}[data-theme="wedding-functions-001"] .info-item:nth-child(3){--note:#F4E8FB}[data-theme="wedding-functions-001"] .info-item:nth-child(4){--note:#EAF4DD}
+/* dusk over the lake for the reply */
+[data-theme="wedding-functions-001"] .sec-rsvp{max-width:none;background:linear-gradient(#2F2F66,#54447F 60%,#6E4A7C);--title:#fff;--soft:#F1E8F8}[data-theme="wedding-functions-001"] .sec-rsvp .eyebrow{color:#FFD9C4}
+[data-theme="wedding-functions-001"] .rsvp-seal{background:radial-gradient(circle at 50% 60%,#FFF3C4,#FFC76A);color:#3A2050;box-shadow:0 0 0 5px #F6F3FA,0 0 0 7px #C99A4A}
+[data-theme="wedding-functions-001"] :is(.rsvp-form,.rsvp-thanks){--title:#3A3070;--soft:#554E78}
+/* opening */
+body[data-theme="wedding-functions-001"] .env.sc{--sc-bg:#1E1E46;--sc-ink:#FFF3EA;--sc-accent:#FFD79A;--sc-name:#FFFFFF;--sc-say:7.6%;--sc-size:12.4cqw;--sc-pill:rgba(30,28,70,.9)}
+body[data-theme="wedding-functions-001"] .sc-hi{font-size:1.5rem}
+.sc-pic .sl{transform-origin:0 50%}.sc-pic .sr{transform-origin:100% 50%}
+.sc .sh{transition:transform .9s cubic-bezier(.45,0,.2,1)}
+.sc .win.on .sh{transform:scaleX(.1)}
+.sc .win .in{transform:scale(.86)}.sc .win.on .in{transform:none;transition:transform 1.1s cubic-bezier(.2,.9,.3,1)}
+.sc :is(.rl,.cl,.gl){opacity:0;transition:opacity 1.1s ease}
+.sc:has(.w1.on) .l1,.sc:has(.w2.on) .l2,.sc:has(.w3.on) .l3,.sc:has(.w4.on) .l4,.sc:has(.w5.on) .l5{opacity:.95}
+.sc.s-lamps :is(.cl,.gl){opacity:1}
+.sc .fl{opacity:0;transform:translateY(8px) scale(.4)}.sc.s-lamps .fl{opacity:1;transform:none;transition:transform .9s cubic-bezier(.2,1.3,.4,1),opacity .5s ease}
+.sc.s-lamps .n1,.sc.s-lamps .n5{transition-delay:.2s}.sc.s-lamps .n2,.sc.s-lamps .n6{transition-delay:.4s}.sc.s-lamps .n3,.sc.s-lamps .n7{transition-delay:.6s}
+.sc .boat{transform:translateX(230px)}.sc.s-boat .boat{transform:none;transition:transform 3.2s cubic-bezier(.15,.7,.25,1)}
+.sc .rip{animation:wfRip 7s ease-in-out infinite alternate}@keyframes wfRip{to{transform:translateX(9px)}}
+.wfPetals i{left:calc(var(--r)*100%);top:-4%;width:2.6cqw;height:2cqw;border-radius:80% 10% 80% 10%;background:#F7A8BC}.wfPetals i:nth-child(3n){background:#FFC24A}.wfPetals i:nth-child(3n+1){background:#FFF3EA}
+.sc.s-boat .wfPetals i{animation:wfFall calc(3.6s + var(--q)*2s) calc(var(--r)*1.2s) ease-in both}
+@keyframes wfFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.85;transform:translate(calc((var(--q) - .5)*46cqw),106cqh) rotate(calc(var(--r)*800deg))}}
+@media (max-height:700px){body[data-theme="wedding-functions-001"] .env.sc>.sc-prompt{bottom:6px}}
+[data-theme="wedding-functions-001"] .inv{--foot:url(/engine/templates/wedding-functions-001/assets/cover.svg);--foot-r:1.35}

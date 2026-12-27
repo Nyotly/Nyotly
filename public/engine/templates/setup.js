@@ -27,15 +27,17 @@ export function wantsFormer(config, inv) {
   if (inv.look === 'new' || inv.look === 'was') return inv.look === 'was';
   return !(Date.parse(inv.made) >= Date.parse(config.since));
 }
+/** Which kept look: a design rebuilt twice also keeps its first one (was0/), for invitations made before config.first. */
+export const formerDir = (config, inv) => config.first && !(Date.parse(inv?.made) >= Date.parse(config.first)) ? 'was0' : 'was';
 const FORMER = new Map();
-async function former(config) {
-  const base = `/engine/templates/${config.id}/was`;
-  if (!FORMER.has(config.id)) { const load = q => import(`${base}/config.js${q}`); const w = { ...(await load('').catch(() => load('?again'))).default }; w.since = config.since; w.former = true; w.theme = { ...w.theme, stylesheet: `${base}/theme.css` }; FORMER.set(config.id, withEngineFeatures(w)); }
-  return FORMER.get(config.id);
+async function former(config, dir) {
+  const base = `/engine/templates/${config.id}/${dir}`;
+  if (!FORMER.has(base)) { const load = q => import(`${base}/config.js${q}`); const w = { ...(await load('').catch(() => load('?again'))).default }; w.since = config.since; w.former = true; w.dir = dir; w.theme = { ...w.theme, stylesheet: `${base}/theme.css` }; FORMER.set(base, withEngineFeatures(w)); }
+  return FORMER.get(base);
 }
 
 /** One design only. A guest's phone never downloads the other designs. Resolves to null when there is no such design. */
-export async function loadTemplate(id, inv) { const c = await current(id); return wantsFormer(c, inv) ? former(c) : c; }
+export async function loadTemplate(id, inv) { const c = await current(id); return wantsFormer(c, inv) ? former(c, formerDir(c, inv)) : c; }
 async function current(id) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)+$/.test(id || '')) return null;
   const path = `/engine/templates/${id}/config.js`;

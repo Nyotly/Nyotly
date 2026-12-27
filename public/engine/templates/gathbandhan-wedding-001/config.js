@@ -16,36 +16,32 @@ export const config = {
   version: 1,
   timezoneOffset: '+05:30',
   layout: 'classic',
+  own: true, since: '2026-12-27T23:51:00Z',
 
   catalogue: {
-    opening: 'moment', opens: 'The sacred knot is tied', palette: 'jewel', style: 'Traditional',   // finder buckets; the opening ties the gathbandhan
+    opening: 'moment', opens: 'Pull the knot tight', palette: 'jewel', style: 'Traditional',   // finder buckets; the opening ties the gathbandhan
     cover: '/img/designs/gathbandhan-wedding',
-    summary: 'The bride’s chunri and the groom’s patka are tied in the gathbandhan as your guests watch, and a gold medallion with your initials drops from the knot.',
+    summary: 'The bride’s bandhani and the groom’s silk, woven in 3D. Your guests take the ends and pull the knot tight; everything after it is made of cloth and thread.',
     formats: ['Invitation website'],
-    features: ['Knot-tying opening', 'Initials on a gold medallion', 'Bandhani and zari artwork', 'Countdown', 'Meet the couple', 'Wedding celebrations', 'Venue with Google Maps', 'Good to know', 'Guest RSVP', 'Background music'],
+    features: ['A knot your guests tie', '3D bandhani and silk', 'One picture, two halves and a seam', 'A braided love story', 'Celebrations inside tied bundles', 'Days counted in tied dots', 'A dupatta fan for what to wear', 'A quilt of photographs', 'Labels on a thread for the way there', 'A yes ties the knot', 'Background music'],
     price: 999   // weddings ₹999 (owner, 19 Dec 2026)
   },
 
   theme: {
     stylesheet: '/engine/templates/gathbandhan-wedding-001/theme.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Mukta:wght@400;500;600;700;800&family=Pinyon+Script&family=Tiro+Devanagari+Hindi&display=swap',
+    fonts: 'https://fonts.googleapis.com/css2?family=Rozha+One&family=DM+Sans:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap',
     palette: { milk: '#FBF3E6', sindoor: '#9E0B22', maroon: '#5E0A16', gold: '#C9922E', ink: '#3A0E14' }
   },
 
   look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'line', info: 'list' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/gathbandhan-wedding-001/assets/stage.svg' }] },
-  live: true, acts: { leave: [200, 460, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
-  opening: {
-    type: 'scene', act: 'tap', scene: '/engine/templates/gathbandhan-wedding-001/assets/scene.svg',
-    kicker: 'Two families, one knot', kickerHi: 'शुभ विवाह', sayKick: 'Shubh Vivah',
-    prompt: 'Tap to tie the knot', label: 'Invitation: the knot that ties two families',
-    steps: [[1500, 'fin']], nameAt: 1900, leaveAt: 5300
-  },
-  music: { mood: 'romantic', volume: .35, fadeInMs: 2500 },
+  live: true,
+  opening: { type: 'own', kicker: 'Take the ends, and pull', prompt: 'Tie the knot', label: 'Invitation: the knot that ties two families' },
+  music: { mood: 'romantic', volume: .35, fadeInMs: 2500, optIn: true },
 
-  sectionOrder: ['cover', 'invite', 'countdown', 'couple', 'story', 'family', 'events', 'venue', 'stay', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
+  sectionOrder: ['cover', 'invite', 'couple', 'story', 'events', 'countdown', 'family', 'gallery', 'venue', 'stay', 'info', 'contacts', 'faq', 'roots', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Shubh muhurat', couple: 'The couple', story: 'Our story', family: 'With blessings', events: 'The celebrations', venue: 'Where', stay: 'For our guests', gallery: 'Moments', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: { knot: A + 'knot.svg', band: A + 'band.svg', jaal: A + 'jaal.svg' },
+  assets: {
+    'photo-candle': { alt: 'The couple by candlelight', w: 1400, h: 933 }, 'photo-courtyard': { alt: 'In the courtyard', w: 1400, h: 933 }, 'photo-laughing': { alt: 'Laughing together', w: 1400, h: 933 }, 'photo-palace': { alt: 'In the old hall', w: 1400, h: 933 }, knot: A + 'knot.svg', band: A + 'band.svg', jaal: A + 'jaal.svg' },
 
   schema: weddingSchema({ defaults: {
     'cover.heading': 'Together with their families', 'invite.connector': 'weds', 'countdown.title': 'Until the pheras', 'countdown.style': 'classic',
@@ -54,27 +50,31 @@ export const config = {
   } }),
 
   demo: {
-    cover: { partnerA: 'Tara', partnerB: 'Dev', heading: 'Together with their families', message: 'invite you to celebrate their wedding', date: '2027-02-12', time: '19:30', city: 'Udaipur, Rajasthan', familyLine: 'With the blessings of the Chauhan and Rathore families (demo)' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. & Shri Chauhan and Smt. & Shri Rathore (demo)',
+    cover: { partnerA: 'Tara', partnerB: 'Dev', heading: 'Together with their families', message: 'invite you to celebrate their wedding', date: '2027-02-12', time: '19:30', city: 'Udaipur, Rajasthan', familyLine: 'With the blessings of the Chauhan and Rathore families' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. & Shri Chauhan and Smt. & Shri Rathore',
       request: 'request the pleasure of your company at the wedding of their children', connector: 'weds', message: 'At the mandap our families will tie Tara’s chunri to Dev’s patka. We would love you there to see the knot tied.' },
     countdown: { show: true, title: 'Until the pheras', style: 'classic' },
-    couple: { show: true, title: 'The bride & groom', nameA: 'Tara', bioA: 'Textile designer who can tell real zari from fake at ten paces (demo).', nameB: 'Dev', bioB: 'Doctor, terrible at knots, has been practising (demo).' },
-    story: { show: false, title: 'Our story', intro: '', milestones: [], coupleMessage: '' },
-    family: { show: false, title: 'With the blessings of', brideTitle: 'The bride’s family', brideFamily: '', groomTitle: 'The groom’s family', groomFamily: '', message: '' },
+    couple: { show: true, title: 'The bride & groom', nameA: 'Tara', bioA: 'She can tell real zari from fake at ten paces.', workA: 'Textile designer', messageA: 'Wear colour. I will be checking.', nameB: 'Dev', bioB: 'He is terrible at knots and has been practising.', workB: 'Doctor', messageB: 'It will hold. I tested it on a sofa.' },
+    story: { show: true, title: 'Two threads', intro: '', milestones: [
+      { title: 'A torn sleeve', when: 'Diwali 2021', text: 'His, at a cousin’s party. She had a needle.', photo: '' },
+      { title: 'One long call', when: 'All of 2022', text: 'Jaipur to Pune, every night at ten.', photo: '' },
+      { title: 'A scarf, badly knitted', when: 'Winter 2024', text: 'He made it himself. She wore it to work.', photo: '' },
+      { title: 'The knot', when: 'Teej 2026', text: 'Both mothers had the cloth ready.', photo: '' } ], coupleMessage: 'Come and see it tied.' },
+    family: { show: true, title: 'Two families', brideTitle: 'The Chauhans', brideFamily: 'Smt. Kiran & Shri Bhupendra Chauhan', groomTitle: 'The Rathores', groomFamily: 'Smt. Padma & Shri Lakshman Rathore', message: '', members: [{ name: 'Smt. Gulab Chauhan', relation: 'Grandmother of the bride', side: 'bride' }, { name: 'Veer', relation: 'Brother of the bride', side: 'bride' }, { name: 'Shri Onkar Rathore', relation: 'Grandfather of the groom', side: 'groom' }, { name: 'Isha', relation: 'Sister of the groom', side: 'groom' }] },
     events: { show: true, title: 'The celebrations', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Haldi', date: '2027-02-11', start: '10:00', end: '', venue: 'The lakeside lawn (demo)', description: 'Turmeric, marigolds and both families in yellow.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Yellow' },
-      { name: 'Sangeet', date: '2027-02-11', start: '19:30', end: '', venue: 'The palace courtyard (demo)', description: 'Folk songs, a dhol and both families on the dance floor.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Festive' },
-      { name: 'Vivah', date: '2027-02-12', start: '19:30', end: '', venue: 'The mandap by the lake (demo)', description: 'The gathbandhan, the pheras at the muhurat, then dinner under the lights.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional' } ]},
-    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Wedding', name: 'A lakeside palace (demo venue)', address: 'Lake Pichola, Udaipur, Rajasthan', mapsUrl: '' }], parking: 'Boats run to the palace from the city jetty every 15 minutes (demo).', note: 'The venue in this demo is illustrative.' },
+      { name: 'Haldi', date: '2027-02-11', start: '10:00', end: '', venue: 'The lakeside lawn', description: 'Turmeric, marigolds and both families in yellow.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Yellow' },
+      { name: 'Sangeet', date: '2027-02-11', start: '19:30', end: '', venue: 'The palace courtyard', description: 'Folk songs, a dhol and both families on the dance floor.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Festive' },
+      { name: 'Vivah', date: '2027-02-12', start: '19:30', end: '', venue: 'The mandap by the lake', description: 'The gathbandhan, the pheras at the muhurat, then dinner under the lights.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional' } ]},
+    venue: { show: true, title: 'The way to the lake', showMap: true, locations: [{ label: 'Wedding', name: 'A lakeside palace', address: 'Lake Pichola, Udaipur, Rajasthan', mapsUrl: '' }], parking: 'Boats run to the palace from the city jetty every 15 minutes.', note: '' },
     stay: { show: false, title: 'Stay & travel', hotels: [], shuttles: [], contacts: [] },
-    gallery: { show: false, title: 'Moments', items: [] },
+    gallery: { show: true, title: 'Stitched together', items: [{ photo: 'asset:photo-laughing', caption: 'Laughing at the scarf' }, { photo: 'asset:photo-candle', caption: 'Diwali, again' }, { photo: 'asset:photo-courtyard', caption: 'Late for lunch' }, { photo: 'asset:photo-palace', caption: 'By the lake' }] },
     info: { show: true, title: 'Good to know', intro: 'A few details for the two days.', items: [
       { icon: 'dress', title: 'Dress', text: 'Yellow for the haldi, anything festive for the sangeet, traditional for the wedding.' },
       { icon: 'weather', title: 'Weather', text: 'Mild days and cool evenings by the lake; bring a shawl.' },
       { icon: 'food', title: 'Food', text: 'Vegetarian Rajasthani food throughout; tell us about allergies.' },
       { icon: 'info', title: 'The knot', text: 'The gathbandhan is tied just before the pheras; please be seated by 7 PM.' } ]},
-    contacts: { show: false, title: 'For any help', items: [] },
-    faq: { show: false, title: 'Questions & answers', items: [] },
+    contacts: { show: true, title: 'Ask us', items: [{ name: 'Veer', role: 'Travel and stay', phone: '+91 98765 43210' }] },
+    faq: { show: true, title: 'Questions', items: [{ q: 'Can I bring my children?', a: 'Yes, please do. Add them to your count when you reply.' }, { q: 'When is the knot tied?', a: 'Just before the pheras. Please be seated by 7 PM.' }] },
     custom: { show: false, items: [] },
     rsvp: { show: true, title: 'Will you bless us?', note: 'Please let us know by 25 January.', deadline: '2027-01-25', allowGuestCount: true, maxGuests: 5, askEvents: true, askDiet: true },
     closing: { show: true, title: 'With love & gratitude', monogram: 'T & D', message: 'Thank you for being part of our story.', coupleMessage: 'We can’t wait to celebrate with you.', signature: 'Tara & Dev' }
