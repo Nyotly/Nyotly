@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Royal Mirror Garden</title>
+<meta name="claude:search" content="A private working preview of a digital wedding invitation. Sample names and dates only.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Manrope:wght@400;500;600;700&amp;family=Tiro+Devanagari+Hindi&amp;display=swap"><link rel="stylesheet" href="engine/engine.css"><link rel="stylesheet" href="engine/templates/royal-mirror-garden-wedding-001/theme.css">
+<style>.pv{position:fixed;z-index:90;right:12px;bottom:18px;width:50px;height:50px;border:0;border-radius:50%;background:rgba(46,20,38,.86);color:#FBE9CF;display:grid;place-items:center}body{margin:0;background:#05060F}</style></head>
+<body data-theme="royal-mirror-garden-wedding-001"><div id="app"></div><button class="pv" id="again" type="button" aria-label="Play the opening again" title="Play the opening again"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1L4.500 9.500M4.500 4.500v5h5"/></svg></button>
+<script type="module">
+import { config } from './engine/templates/royal-mirror-garden-wedding-001/config.js'; import { renderInvitation, longDate } from './engine/render.js'; import { rsvpSection } from './engine/rsvp.js'; import { eventInstant } from './engine/schema.js'; import { opening } from './engine/templates/royal-mirror-garden-wedding-001/own.js';
+const content = config.demo, c = content.cover, when = eventInstant(c.date, c.time, config.timezoneOffset), view = renderInvitation({ config, content, isDemo: true, shareUrl: 'https://nyotly.com/', rsvp: rsvpSection({ slug: null, mode: 'preview', guest: null, settings: null }) });
+document.getElementById('app').replaceChildren(view.el);
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .05 }); document.documentElement.classList.add('js-reveal'); view.el.querySelectorAll('.sec').forEach(s => io.observe(s));
+const music = { enabled: false, wanted: false, start() {}, setWanted() {} }, play = () => { scrollTo(0, 0); document.querySelector('.env')?.remove(); return opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '', content, motion: () => null }); };
+view.el.querySelectorAll('iframe').forEach(f => { f.remove(); }); view.el.querySelector('.gd-live')?.remove();
+document.getElementById('again').addEventListener('click', play); play();
+</script></body></html>
