@@ -907,9 +907,9 @@ html:has(.rw-menu[open]){overflow:hidden}
 .rw-lv-t{position:relative;z-index:1;min-width:0}.rw-lv-hi{margin:0;font:400 1rem/1.3 'Tiro Devanagari Hindi',serif;color:#E9BF68}
 .rw-lv-h{margin:2px 0 6px;font:500 1.6rem/1.1 var(--serif);color:#FBE6B4}.rw-lv-p{margin:0;font-size:1rem;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line}
 .rw-lv.is-now .rw-lv-h::after{content:"";display:inline-block;width:11px;height:11px;margin-left:10px;border-radius:50%;background:#FF5C6E;vertical-align:.18em;animation:rwLive 1.8s infinite}.rw-lv.is-now .rw-lv-p{font-weight:600;font-size:1.06rem;color:#FFF6E2}
-@keyframes rwRing{0%{opacity:0;transform:scale(.55)}18%{opacity:.8}100%{opacity:0;transform:scale(2.5)}}
+@keyframes rwEcho{0%{opacity:0;transform:scale(.55)}18%{opacity:.8}100%{opacity:0;transform:scale(2.5)}}
 @keyframes rwBlow{0%,30%,100%{transform:rotate(0)}8%{transform:rotate(-9deg) scale(1.07)}18%{transform:rotate(-6deg) scale(1.04)}}
-@keyframes rwSheen{0%{transform:translateX(-100%)}30%,100%{transform:translateX(100%)}}
-@media(prefers-reduced-motion:no-preference){.rw-lv.is-in .rw-lv-shell i{animation:rwRing 4.8s ease-out infinite}.rw-lv.is-in .rw-lv-shell i:nth-child(2){animation-delay:.5s}.rw-lv.is-in .rw-lv-shell i:nth-child(3){animation-delay:1s}.rw-lv.is-in .rw-lv-shell img{animation:rwBlow 4.8s ease-in-out infinite}.rw-lv.is-in::after{animation:rwSheen 4.8s ease-in-out .3s infinite}}
+@keyframes rwLvSheen{0%{transform:translateX(-100%)}30%,100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:no-preference){.rw-lv.is-in .rw-lv-shell i{animation:rwEcho 4.8s ease-out infinite}.rw-lv.is-in .rw-lv-shell i:nth-child(2){animation-delay:.5s}.rw-lv.is-in .rw-lv-shell i:nth-child(3){animation-delay:1s}.rw-lv.is-in .rw-lv-shell img{animation:rwBlow 4.8s ease-in-out infinite}.rw-lv.is-in::after{animation:rwLvSheen 4.8s ease-in-out .3s infinite}}
 @media(prefers-reduced-motion:reduce){.rw-lv-shell i{opacity:.35;transform:scale(1.25)}.rw-lv-shell i:nth-child(2){transform:scale(1.55);opacity:.2}}
 @media(min-width:760px){.rw-lv{grid-template-columns:130px minmax(0,1fr);padding:26px 34px 26px 24px}.rw-lv-shell img{width:104px}.rw-lv-h{font-size:2rem}}
