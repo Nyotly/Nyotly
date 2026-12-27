@@ -206,6 +206,7 @@ export function page(root, { config, content, image, cleanups, still }) {
 
   // what the engine built that keeps working as it is: the RSVP form, the closing (sharing), the guest greeting and the guest extras
   const rsvpSec = sec('rsvp'), closingSec = sec('closing'), customSec = root.querySelector('[data-section="custom"]'), greet = root.querySelector('.guest-greet'), demoBadge = root.querySelector('.demo-badge');
+  if (demoBadge) demoBadge.textContent = 'Sample invitation';
   const keep = new Set([rsvpSec, closingSec, customSec].filter(Boolean));
   root.querySelectorAll(':scope > .sec').forEach(s => { if (!keep.has(s)) s.remove(); });
   keep.forEach(s => s.classList.add('in'));
