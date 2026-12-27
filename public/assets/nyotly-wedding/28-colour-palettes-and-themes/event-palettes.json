@@ -1,0 +1,81 @@
+{
+ "events": {
+  "haldi": {
+   "colours": [
+    "#FBC205",
+    "#E4A217",
+    "#FBEBD3",
+    "#ADAD71"
+   ],
+   "mood": "Bright, cheerful and comfortable"
+  },
+  "mehendi": {
+   "colours": [
+    "#1E4B2B",
+    "#6C753B",
+    "#C9C472",
+    "#F4D9BA"
+   ],
+   "mood": "Vibrant greens and earthy tones"
+  },
+  "sangeet": {
+   "colours": [
+    "#784674",
+    "#BE91B9",
+    "#F9B7AE",
+    "#DAD3CD"
+   ],
+   "mood": "Glamorous, stylish and festive"
+  },
+  "wedding": {
+   "colours": [
+    "#6E0217",
+    "#A3092F",
+    "#E0AA51",
+    "#FBECD7"
+   ],
+   "mood": "Traditional, elegant and royal"
+  },
+  "reception": {
+   "colours": [
+    "#162244",
+    "#D9A24C",
+    "#E1C39F",
+    "#C3BFBA"
+   ],
+   "mood": "Sophisticated and celebratory"
+  },
+  "pooja": {
+   "colours": [
+    "#F9E3C7",
+    "#A21017",
+    "#E49D2E",
+    "#F8D8AE"
+   ],
+   "mood": "Traditional, graceful and spiritual"
+  },
+  "brunch": {
+   "colours": [
+    "#FAA09C",
+    "#F59B92",
+    "#C8C081",
+    "#F4DDBE"
+   ],
+   "mood": "Light, elegant and day-festive"
+  }
+ },
+ "wear": [
+  "Traditional and festive attire",
+  "Follow the colour theme of each event",
+  "Choose comfortable, season-friendly fabrics",
+  "Go for traditional or fusion looks",
+  "Accessorise to complete the look"
+ ],
+ "avoid": [
+  "Casual T-shirts and denims",
+  "Very dark colours for Haldi",
+  "Overly heavy outfits for day events",
+  "Sports shoes or casual footwear"
+ ],
+ "source": "Dress code sheets supplied by the NYOTLY owner, 27 December 2026"
+}

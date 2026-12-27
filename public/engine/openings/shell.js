@@ -23,6 +23,7 @@ export function ownOpening({ config, music, names, content }, cls, build) {
       leave: ms => { if (leaving || closed) return; leaving = true; el.classList.add('is-leaving'); document.dispatchEvent(new CustomEvent('nyotly:leaving')); s.after(ms, () => s.finish()); } };
     document.documentElement.classList.add('env-lock'); document.body.append(el);
     const act = build(s); requestAnimationFrame(() => go.focus({ preventScroll: true, focusVisible: false }));
+    if (s.still) stage.addEventListener('click', () => { if (!closed) act.auto(); });   // with less motion, the guest's first tap opens it straight away
     go.addEventListener('click', e => { e.stopPropagation(); if (!e.detail) act.auto(); });
     skip.addEventListener('click', e => { e.stopPropagation(); s.finish(200); });   // Skip opens quietly
     el.addEventListener('keydown', e => { if (e.key === 'Escape') s.finish(200); });

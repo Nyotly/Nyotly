@@ -2,7 +2,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { wantsFormer } from '../public/engine/templates/setup.js'; import { validateContent } from '../public/engine/schema.js';
 const T = new URL('../public/engine/templates/', import.meta.url), ids = readdirSync(T).filter(d => existsSync(new URL(`${d}/config.js`, T)));
-const all = await Promise.all(ids.map(async id => (await import(new URL(`${id}/config.js`, T))).default)), rebuilt = all.filter(c => c.own);
+const all = await Promise.all(ids.map(async id => (await import(new URL(`${id}/config.js`, T))).default)), rebuilt = all.filter(c => c.own && c.since);   // a rebuilt design carries the date it changed; a design born with its own page has nothing to keep
 test('who gets the former look', () => { const c = { since: '2026-12-25T20:35:15Z' }, w = i => wantsFormer(c, i);
   assert.equal(w({ made: '2026-12-25T20:35:14Z' }), true); assert.equal(w({ made: '2026-12-26T01:00:00.5+00:00' }), false); assert.equal(w({ made: '2026-12-26T01:00:00+05:30' }), true);
   for (const made of [null, undefined, '', 'x']) assert.equal(w({ made }), true); assert.equal(w(undefined), false); assert.equal(w({ made: '2026-01-01', isDemo: true }), false);

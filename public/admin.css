@@ -591,3 +591,16 @@ body::before{background:
 .ov-avatar .cc-holo-r2{inset:-6px}
 @media (min-width:900px){.ov-avatar{width:120px;height:120px}.ov-avatar img{width:100px;height:100px}}
 .ov-hero .cc-lede{margin-top:16px}
+/* Ready to publish */
+.pd-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.pd-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid rgba(40,90,140,.14);box-shadow:0 6px 18px -12px rgba(30,60,100,.35)}
+.pd-item div{display:grid;gap:3px}.pd-item a{font-size:.85rem}
+.pd-note{color:#5a6b7d}
+/* wedding artwork library */
+.wl-open{display:grid;place-items:center;width:100%;aspect-ratio:1;padding:0;border:0;cursor:zoom-in;background:#F6F1E8}.is-alpha .wl-open{background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/16px 16px}.wl-open:focus-visible{outline:3px solid #C5A15B;outline-offset:-3px}.wl-path{overflow-wrap:anywhere;font-size:.66rem}
+.wl>.ed-btn{margin:14px auto;display:block}.wl>.ed-btn[hidden]{display:none}
+.wl-dlg{width:min(94vw,620px);max-height:92vh;overflow:auto;padding:16px;border:0;border-radius:18px;background:#FFFDF8;color:#2B1A1E}.wl-dlg::backdrop{background:rgba(20,8,12,.72)}
+.wl-x{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:#74182B;color:#fff;font-size:1.5rem;cursor:pointer}
+.wl-stage{clear:both;display:grid;place-items:center;min-height:240px;padding:12px;border-radius:12px;background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/16px 16px}.wl-stage img{max-width:100%;max-height:46vh}.wl-stage.is-ivory{background:#F8F3E8}.wl-stage.is-maroon{background:#4A0F1D}.wl-stage.is-green{background:#1E4B2B}
+.wl-bgs,.wl-acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.wl-bgs button{min-height:40px;padding:0 14px;border:1px solid #D9C7A2;border-radius:999px;background:#fff;color:inherit;cursor:pointer}
+.wl-dlg h4{margin:6px 0;font-size:1.15rem}.wl-dlg dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:.86rem}.wl-dlg dt{color:#7A6468}.wl-dlg dd{margin:0;overflow-wrap:anywhere}

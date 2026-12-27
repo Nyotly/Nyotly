@@ -29,6 +29,10 @@
 /library/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/assets/nyotly-wedding/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  X-Robots-Tag: noindex
+
 /logo-t.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 

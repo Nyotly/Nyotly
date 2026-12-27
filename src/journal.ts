@@ -143,7 +143,7 @@ ${ps.length ? `<ol class="jr-index jr-index-full">${ps.map((p, i) => rowHTML(j, 
 ${c.occasion ? `<p class="jr-cat-cta">Looking for designs? <a href="/occasions/${esc(c.occasion)}">See ${esc(c.name.toLowerCase())} designs →</a></p>` : ''}`;
   const ld = graph({ '@type': 'CollectionPage', '@id': `${canonical}#page`, name: `${c.name} · NYOTLY Journal`, description: c.description || '', url: canonical, inLanguage: 'en-IN', isPartOf: { '@id': `${SITE}/blog#blog` },
     mainEntity: { '@type': 'ItemList', itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: postUrl(p), name: p.title })) } }, breadcrumbs([['Home', '/'], ['Journal', '/blog'], [c.name, `/blog/category/${slug}`]]));
-  return { title: `${c.name}${page > 1 ? ` (page ${page})` : ''} · NYOTLY Journal`, description: (d => d.length < 110 ? `${d} Articles on ${c.name.replace('&', 'and').toLowerCase()} from the NYOTLY Journal.` : d)((c.description || '').trim()).trim(), canonical, image: OG, html, ld, robots: ps.length ? undefined : 'noindex, follow' };
+  return { title: (t => t.length <= 64 ? t : `${c.name}${page > 1 ? ` (page ${page})` : ''} · NYOTLY Journal`)(`${c.name}${page > 1 ? ` (page ${page})` : ''} · Ideas, Tips & Guides · NYOTLY Journal`), description: (d => d.length < 110 ? `${d} Articles on ${c.name.replace('&', 'and').toLowerCase()} from the NYOTLY Journal.` : d)((c.description || '').trim()).trim(), canonical, image: OG, html, ld, robots: ps.length ? undefined : 'noindex, follow' };
 }
 
 export function authorPage(j: Journal, slug: string): PageOut | null {

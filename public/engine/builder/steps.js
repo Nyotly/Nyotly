@@ -12,8 +12,8 @@ const review = { id: 'review', title: 'Final Review', review: true };
 
 export const BUILDERS = {
   wedding: [
-    { id: 'couple', title: 'Couple Details', help: 'Start with your names and the wedding date. You can change anything later.', items: ['cover.partnerA', 'cover.partnerB', 'cover.date', 'cover.time', 'cover.city', 'cover.heading', 'cover.hashtag'] },
-    { id: 'family', title: 'Family Details', help: 'Who is inviting? Both families can be named — everything here is optional.', items: ['invite.hosts', 'invite.request', 'family.brideTitle', 'family.brideFamily', 'family.groomTitle', 'family.groomFamily', 'family.members', 'family.message', 'roots'] },
+    { id: 'couple', title: 'Couple Details', help: 'First tell us who is making the card, then the names and the wedding date. You can change anything later.', items: ['cover.hostSide', 'cover.partnerA', 'cover.partnerB', 'cover.date', 'cover.time', 'cover.city', 'cover.heading', 'cover.hashtag'] },
+    { id: 'family', title: 'Family Details', help: 'Who is inviting? Fill in your own side first. Everything here is optional.', items: ['invite.hosts', 'invite.request', 'family.brideShow', 'family.brideTitle', 'family.brideFamily', 'family.bridePhoto', 'family.groomShow', 'family.groomTitle', 'family.groomFamily', 'family.groomPhoto', 'family.members', 'family.message', 'roots'] },
     { id: 'events', title: 'Event Schedule', help: 'Add each ceremony — Haldi, Mehendi, Vivah, Reception… Use the arrows to reorder.', items: ['events.items'] },
     { id: 'venue', title: 'Venue & Directions', help: 'Add one venue, or a separate one for each ceremony. A Google Maps link gives guests one-tap directions.', items: ['venue.locations', 'venue.parking', 'venue.transport', 'venue.note'] },
     { id: 'photos', title: 'Photos & Gallery', help: 'Add your photos. They are resized on your phone before upload, and location data is removed.', items: ['couple.photoA', 'couple.photoB', 'gallery'] },

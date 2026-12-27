@@ -324,7 +324,9 @@ function hero(ws) {
     h('div', { class: 'hx-acts' },
         h('a', { class: 'hx-btn hx-btn-wa', href: waShare(ws), target: '_blank', rel: 'noopener' }, ico('wa'), 'Share'),
         h('button', { type: 'button', class: 'hx-btn', onclick: () => copy(ws.guestUrl, 'Invitation link copied.') }, ico('link'), 'Copy'),
-        h('button', { type: 'button', class: 'hx-btn', onclick: () => showQr(ws) }, ico('qr'), 'QR')));
+        h('button', { type: 'button', class: 'hx-btn', onclick: () => showQr(ws) }, ico('qr'), 'QR')),
+    // one combined card: each side's guests can get their own link
+    ws.sideLinks?.length ? h('div', { class: 'hx-sides' }, h('p', { text: 'Or send each side its own link' }), h('div', { class: 'hx-acts' }, ws.sideLinks.map(l => h('button', { type: 'button', class: 'hx-btn', onclick: () => copy(l.url, 'Link copied.') }, ico('link'), l.side === 'bride' ? 'Bride’s guests' : 'Groom’s guests')))) : null);
 }
 function overview(pane, ws) {
   const c = ws.counts, r = ws.rsvp || {}, replies = (r.yes || 0) + (r.no || 0) + (r.maybe || 0);

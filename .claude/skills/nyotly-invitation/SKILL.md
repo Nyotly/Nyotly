@@ -52,7 +52,7 @@ NYOTLY (nyotly.com) sells interactive invitation websites for Indian celebration
 ## Workflow for a new or upgraded design
 
 1. **Brief → concept.** Write one paragraph: occasion, tradition or region, mood, the single "moment" guests will remember, and the opening ritual. Ritual matters more than effect: breaking a seal, opening temple doors, untying a ribbon, unrolling a scroll, lighting a diya. Get approval when the brief is open.
-2. **Art inventory.** List every layer needed, then check the design library for reusable pieces (`design-library/README.md`, `reuse` tags) before making anything new. Follow `references/artwork.md`.
+2. **Art inventory.** For weddings, first search the master library (`docs/WEDDING_ASSET_LIBRARY.md`, `getWeddingAssets()` in `public/engine/wedding-assets/`): reuse by ID, add new approved pieces to it, never duplicate. List every layer needed, then check the design library for reusable pieces (`design-library/README.md`, `reuse` tags) before making anything new. Follow `references/artwork.md`.
 3. **Config + theme.**
    - Start from the closest existing design.
    - Reuse the occasion schema in `public/engine/library/`, so content stays portable between designs.

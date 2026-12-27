@@ -1,10 +1,12 @@
 // NYOTLY — Cloudflare Worker (server side of the Invitation Engine).
 // Static files in /public are served by Workers Assets; this script handles
 // everything dynamic. The Supabase secret key lives only here (Worker secret).
+import { forHost } from '../public/engine/library/host.js';
 import { PORTRAIT_WEBP_B64 } from './admin-portrait';
 import { adminSummary } from './admin-summary';
 import { validateContent } from '../public/engine/schema.js';
 import { getTemplate } from '../public/engine/templates/registry.js';
+import { index as DESIGN_INDEX } from '../public/engine/templates/index.js';
 import { wantsFormer } from '../public/engine/templates/setup.js';
 import { OPENINGS } from '../public/engine/openings/list.js';
 import { insideHTML } from './inside';
@@ -153,6 +155,43 @@ async function adminFromRequest(env: Env, req: Request, roles: string[]): Promis
   if (aal !== 'aal2' && (cfg?.require_two_step ?? true)) return null;
   return { id: user.id };
 }
+// ───────── Nyota HQ · designs ready to publish ─────────
+// GET  /api/admin/designs          designs that exist in the code (and are not private previews) but are not yet on sale
+// POST /api/admin/designs/publish  { id } — owner only: lists the design in the catalogue and makes it purchasable.
+// Only ids from the built design index are accepted; nothing else in the database can be touched from here.
+async function adminDesigns(env: Env, req: Request, action: string | undefined, ctx: ExecutionContext): Promise<Response> {
+  const noStore = { 'Cache-Control': 'private, no-store' };
+  if (!action && req.method === 'GET') {
+    if (!(await adminFromRequest(env, req, ['owner', 'admin']))) return err(403, 'Please sign in again.');
+    const known = new Set((await allRows<any>(env, 'templates?select=id')).map(t => t.id));   // any row at all: a design taken off sale on purpose is not offered again
+    const pending = (DESIGN_INDEX as any[]).filter(d => !known.has(d.id)).map(d => ({ id: d.id, name: d.name, occasion: d.occasion, preview: `/preview/${d.id}` }));
+    return json({ pending }, 200, noStore);
+  }
+  if (action === 'publish' && req.method === 'POST') {
+    if ((req.headers.get('Origin') || '') !== new URL(req.url).origin) return err(403, 'Not allowed');
+    if (!(await rateLimit(env, 'admin-publish', clientIp(req), 30, 3600))) return err(429, 'Too many changes. Please wait a while.');
+    if (!(await adminFromRequest(env, req, ['owner']))) return err(403, 'Only the owner can publish designs.');
+    let b: any; try { b = await req.json(); } catch { return err(400, 'Invalid data.'); }
+    const d = (DESIGN_INDEX as any[]).find(x => x.id === String(b?.id || ''));
+    if (!d) return err(404, 'Design not found.');
+    const cfg = getTemplate(d.id) as any; if (!cfg) return err(404, 'Design not found.');
+    const sort = Number((await rows<any>(env, `templates?select=sort&occasion=eq.${encodeURIComponent(cfg.occasion)}&order=sort.desc&limit=1`))[0]?.sort || 0) + 1;
+    const up = await sb(env, '/rest/v1/templates?on_conflict=id', { method: 'POST', body: JSON.stringify({ id: d.id, occasion: cfg.occasion, name: cfg.name, status: 'published', product_id: 'interactive-website', sort }) }, 'resolution=merge-duplicates,return=minimal');
+    if (!up.ok) return err(500, 'Could not publish just now. Please try again.');
+    // occasion pages: the occasions the design names, else the same occasions as the first design of its kind
+    let occ: string[] = [];
+    if (Array.isArray(d.for) && d.for.length) occ = (await rows<any>(env, `occasions?select=id&slug=in.(${d.for.map((x: string) => encodeURIComponent(x)).join(',')})`)).map(o => o.id);
+    if (!occ.length) {
+      const peer = (await rows<any>(env, `templates?select=id&occasion=eq.${encodeURIComponent(cfg.occasion)}&status=eq.published&id=neq.${encodeURIComponent(d.id)}&order=sort&limit=1`))[0];
+      if (peer) occ = (await rows<any>(env, `template_occasions?select=occasion_id&template_id=eq.${encodeURIComponent(peer.id)}`)).map(o => o.occasion_id);
+    }
+    if (occ.length) await sb(env, '/rest/v1/template_occasions?on_conflict=template_id,occasion_id', { method: 'POST', body: JSON.stringify(occ.map(o => ({ template_id: d.id, occasion_id: o }))) }, 'resolution=ignore-duplicates,return=minimal');
+    await getCatalogue(env, ctx, true).catch(() => {});
+    return json({ ok: true, id: d.id, occasions: occ.length }, 200, noStore);
+  }
+  return err(405, 'Method not allowed');
+}
+
 async function adminOrderMobile(env: Env, req: Request): Promise<Response> {
   if (req.method !== 'POST') return err(405, 'Method not allowed');
   if ((req.headers.get('Origin') || '') !== new URL(req.url).origin) return err(403, 'Not allowed');
@@ -545,7 +584,8 @@ async function guestPage(env: Env, req: Request, slug: string, ctx?: ExecutionCo
     try { const g = await guestFromToken(env, H_, inv, guestToken); if (g) { guestId = g.id; guest = { ...(await guestPayload(env, H_, g, settings, content)), token: guestToken }; } } catch { /* fall back to the general page */ }
   }
   logRequest(env, H_, ctx, req, inv, guestId);
-  const cover = (content.cover || {}) as Json;
+  content = forHost(content, new URL(req.url).searchParams.get('from')) as typeof content;   // one family's card: the other family's own functions never reach the page
+  const cover = (content!.cover || {}) as Json;
   const names = [cover.partnerA, cover.partnerB].filter(x => typeof x === 'string' && x.trim()).join(' & ');
   const tcfg = getTemplate(inv.template_id) as any;
   const title = `${names} · ${tcfg?.titleSuffix || 'Wedding invitation'}`;
@@ -567,7 +607,7 @@ async function apiPublic(env: Env, req: Request, slug: string, action: string | 
   if (!inv || !content) return err(404, 'Invitation not found');
   if (!isLive(inv)) return err(403, 'This invitation has not been published yet.', { code: 'not_published' });
 
-  if (!action && req.method === 'GET') return json({ templateId: inv.template_id, made: inv.created_at ?? null, isDemo: inv.is_demo, content });
+  if (!action && req.method === 'GET') return json({ templateId: inv.template_id, made: inv.created_at ?? null, isDemo: inv.is_demo, content: forHost(content, new URL(req.url).searchParams.get('from')) });
   const withSettings = async () => ({ ...inv, settings: studioSettings(await loadSettings(env, inv.id), content) });
   if (action === 'rsvp' && req.method === 'POST') {
     const res = await submitRsvp(env, H_, req, await withSettings(), content, ctx);
@@ -1009,10 +1049,11 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
       .on('head', { element(e) { e.append(graph(ORG, breadcrumbs([['Home', '/'], ['Occasions', '/occasions']])), { html: true }); } });
   }
   if (made && text) {
+    const pad = text.seo_title.replace(/ · NYOTLY$/, ' · Digital & Interactive · NYOTLY'), st = text.seo_title.length < 45 && pad.length <= 64 ? pad : text.seo_title;   // search engines want titles long enough to describe the page
     const d = text.seo_description || meta.description, img = (made as any).image || `${SITE}/img/og/${mine[0]?.id}.jpg`;
-    rw = rw.on('title', { element(e) { e.setInnerContent(text.seo_title); } })
+    rw = rw.on('title', { element(e) { e.setInnerContent(st); } })
       .on('meta[name="description"],meta[property="og:description"]', { element(e) { e.setAttribute('content', d); } })
-      .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', text.seo_title); } })
+      .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', st); } })
       .on('meta[property="og:image"]', { element(e) { e.setAttribute('content', img); } })
       .on('h1#occ-h1', { element(e) { e.setInnerContent(text.h1 || text.name); } })
       .on('p#occ-sub', { element(e) { if (text.description) e.setInnerContent(text.description); } })
@@ -1075,6 +1116,7 @@ export default {
         if (parts[1] === 'admin' && parts[2] === 'pin' && parts.length === 3) return await adminPin(env, req);
         if (parts[1] === 'admin' && parts[2] === 'pin' && parts[3] === 'set' && parts.length === 4) return await adminPinSet(env, req);
         if (parts[1] === 'admin' && parts[2] === 'portrait' && parts.length === 3) return await adminPortrait(env, req);
+        if (parts[1] === 'admin' && parts[2] === 'designs' && parts.length <= 4) return await adminDesigns(env, req, parts[3], ctx);
         if (parts[1] === 'admin' && parts[2] === 'summary' && parts.length === 3 && req.method === 'GET') {
           if (!(await adminFromRequest(env, req, ['owner', 'admin', 'support']))) return err(403, 'Please sign in again.');
           return json(await adminSummary((path, max) => allRows(env, path, max), path => rows(env, path)), 200, { 'Cache-Control': 'private, no-store' });
