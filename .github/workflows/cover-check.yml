@@ -40,7 +40,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci --no-audit --no-fund && npm run build && npm i --no-save --no-audit --no-fund playwright-core@1.56.1
       - env: { MSG: '${{ github.event.head_commit.message }}' }
-        run: BROWSER=1 OUT=/tmp/shots node scripts/check/journeys.mjs $(case "$MSG" in *'[mine]'*) grep -v '^#' .github/motion-check.txt;; *) echo occasions;; esac) | tee /tmp/shots-journeys.txt; mkdir -p /tmp/shots; cp /tmp/shots-journeys.txt /tmp/shots/journeys.txt
+        run: MEMORIES=$(case "$MSG" in *'[mine]'*) echo 1;; esac) BROWSER=1 OUT=/tmp/shots node scripts/check/journeys.mjs $(case "$MSG" in *'[mine]'*) grep -v '^#' .github/motion-check.txt;; *) echo occasions;; esac) | tee /tmp/shots-journeys.txt; mkdir -p /tmp/shots; cp /tmp/shots-journeys.txt /tmp/shots/journeys.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: covers-journeys, path: /tmp/shots, retention-days: 7 }
