@@ -1,0 +1,12 @@
+FIX  wedding-functions-001 by touch
+     · stopped: page.waitForSelector: Timeout 15000ms exceeded.
+FIX  gathbandhan-wedding-001 by touch
+     · guest: opens with the former look
+     · guest: wrong styles
+     · a new invitation is offered the former look
+FIX  hatheli-wedding-001 by touch
+     · guest: opens with the former look
+     · guest: wrong styles
+     · a new invitation is offered the former look
+PASS temple-dawn-wedding-001 by touch
+4 designs, 3 with notes; the stand-in database answered 955 requests
