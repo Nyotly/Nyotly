@@ -123,6 +123,17 @@ test('a host records, corrects and is limited to the people invited', async () =
   assert.equal((await call(`${G}/guests/${id(5001)}/reply`, { cookie, body: { response: 'no' } })).status, 200);
   assert.equal(db.rsvps.length, 1); assert.equal(db.rsvps[0].response, 'no'); assert.equal(db.rsvps[0].guest_count, 0); assert.equal(db.rsvps[0].function_responses, null);
 });
+test('a personal invitation message reaches only its own guest, and never the public settings', async () => {
+  const cookie = await replySetup(), guest = `${G}/guests/${id(5001)}`, inv = () => db.invitations.find(i => i.id === id(1));
+  assert.equal((await call(guest, { cookie, method: 'PATCH', body: { message: 'Rahul bhai,\nyou <b>must</b> dance!' } })).status, 200);
+  assert.equal(inv().settings.guestMsg[id(5001)], 'Rahul bhai,\nyou  b must /b  dance!');
+  const l = await (await call(`${G}/guests`, { cookie })).json(); assert.ok(l.guests.find(g => g.id === id(5001)).message.startsWith('Rahul bhai'));
+  const st = await (await call(`${G}/settings`, { cookie })).text(); assert.ok(!st.includes('Rahul bhai'));
+  assert.equal((await call(`${G}/settings`, { cookie, method: 'PUT', body: { tables: ['1'] } })).status < 300, true); assert.ok(inv().settings.guestMsg[id(5001)], 'saving other settings keeps it');
+  inv().settings.guestMsg.x = 'क'.repeat(5700); assert.equal((await call(guest, { cookie, method: 'PATCH', body: { message: 'One more' } })).status, 422); delete inv().settings.guestMsg.x;
+  assert.equal((await call(guest, { cookie, method: 'PATCH', body: { message: '' } })).status, 200); assert.equal(inv().settings.guestMsg, undefined);
+  assert.equal((await call(`${G}/guests/${id(5002)}`, { cookie, method: 'PATCH', body: { message: 'x' } })).status, 404);
+});
 test('a host cannot touch another host’s guests or replies', async () => {
   const cookie = await replySetup(); db.rsvps = [{ id: id(7001), invitation_id: id(3), guest_id: id(5002), guest_name: 'x', response: 'yes', guest_count: 1 }];
   assert.equal((await call(`${G}/guests/${id(5002)}/reply`, { cookie, body: { response: 'yes', count: 1 } })).status, 404);

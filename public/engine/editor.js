@@ -57,7 +57,7 @@ async function mediaUrl(id, thumb = true) {
 function refPreview(ref, imgEl) {
   imgEl.removeAttribute('src');
   if (!ref) return;
-  if (ref.startsWith('asset:')) { const r = defaultImageResolver(S.config)(ref); if (r) { imgEl.src = r.src.replace('.webp', '-800.webp'); imgEl.alt = r.alt; } return; }
+  if (ref.startsWith('asset:')) { const r = defaultImageResolver(S.config)(ref); if (r) { imgEl.src = r.srcset ? r.src.replace('.webp', '-800.webp') : r.src; imgEl.alt = r.alt; } return; }
   if (ref.startsWith('media:')) mediaUrl(ref.slice(6)).then(u => { if (u) imgEl.src = u; });
 }
 
@@ -309,7 +309,7 @@ function openLibrary(onPick) {
   if (!S.media.length && !Object.keys(S.config.assets).length) grid.append(h('p', { text: 'No photos yet. Use “Upload photo”.' }));
   S.media.forEach(m => add(`media:${m.id}`, 'Your photo'));
   if (S.media.length) grid.append(h('p', { class: 'ed-lib-sep', text: 'Design artwork' }));
-  Object.entries(S.config.assets).forEach(([k, a]) => add(`asset:${k}`, a.alt));
+  Object.entries(S.config.assets).filter(([, a]) => !a.sample).forEach(([k, a]) => add(`asset:${k}`, a.alt));
   dlg.addEventListener('close', () => dlg.remove());
   document.body.append(dlg); dlg.showModal();
 }

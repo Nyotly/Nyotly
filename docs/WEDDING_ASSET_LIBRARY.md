@@ -2,7 +2,7 @@
 
 **Create once. Catalogue once. Reuse across every NYOTLY wedding invitation.**
 
-732 pieces are catalogued: 516 cut from the owner's 36 sheets of 27 December 2026, and 216 from the three earlier libraries, listed where they already live (nothing was copied).
+736 pieces are catalogued: 520 cut from the owner's 40 sheets of 27 December 2026, and 216 from the three earlier libraries, listed where they already live (nothing was copied).
 
 ## Rule for every new wedding invitation
 1. **Search first:** Nyota HQ → Designs → Artwork library, or `getWeddingAssets('lotus')`.
@@ -79,7 +79,7 @@ The supplied stationery shows sample names, dates, a QR drawing and a month that
 | `17-food-and-dining` | 24 | 2 |
 | `18-gifts-and-blessings` | 35 | 1 |
 | `19-invitation-stationery` | 24 | 15 |
-| `20-photography-and-memories` | 53 | 1 |
+| `20-photography-and-memories` | 57 | 1 |
 | `21-guest-upload` | 30 | 0 |
 | `22-timeline-and-countdown` | 23 | 2 |
 | `23-travel-and-weather` | 24 | 4 |
@@ -128,5 +128,9 @@ The supplied stationery shows sample names, dates, a QR drawing and a month that
 | `sheet-34-groom-haldi-mehendi-d.png` | Groom's Haldi and Mehendi, set D | 1536×1024 | no | 2 | Two finished pictures side by side. Both Mehendi palms carry the letter A. |
 | `sheet-35-groom-haldi-mehendi-e.png` | Groom's Haldi and Mehendi, set E | 1536×1024 | no | 2 | Two finished pictures side by side. The Mehendi picture has a painted sign reading Mehendi. |
 | `sheet-36-groom-haldi-mehendi-f.png` | Groom's Haldi and Mehendi, set F | 1536×1024 | no | 2 | Two finished pictures side by side; the clearest pair. |
+| `photo-37-couple-courtyard-petals.png` | Couple walking through a haveli courtyard | 1536×1024 | no | 1 | One finished picture. |
+| `photo-38-couple-laughing-mandap.png` | Couple laughing together in the mandap | 1536×1024 | no | 1 | One finished picture. |
+| `photo-39-couple-palace-evening.png` | Couple in a palace by evening light | 1536×1024 | no | 1 | One finished picture. |
+| `photo-40-couple-candlelight.png` | Couple by candlelight | 1536×1024 | no | 1 | One finished picture. |
 
 Not cut separately from the boards: the small copies of outfits, shoes and jewellery that are already in the library from a better sheet, the text panels, and the redrawn logos.

@@ -101,7 +101,7 @@
   {
    "key": "photography-and-memories",
    "folder": "20-photography-and-memories",
-   "count": 54
+   "count": 58
   },
   {
    "key": "guest-upload",
@@ -18185,6 +18185,147 @@
    "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
   },
   {
+   "id": "couple-photo-courtyard",
+   "name": "Couple walking through a haveli courtyard",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/couple-photo-courtyard.webp",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/couple-photo-courtyard.webp",
+   "format": "webp",
+   "width": 1536,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "couple",
+    "photo",
+    "sample",
+    "landscape",
+    "haveli",
+    "petals",
+    "walk"
+   ],
+   "recommendedUsage": [
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 768,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "photo-37-couple-courtyard-petals",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A sample photograph for design previews. On a real invitation the family’s own photos take its place."
+  },
+  {
+   "id": "couple-photo-laughing",
+   "name": "Couple laughing together in the mandap",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/couple-photo-laughing.webp",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/couple-photo-laughing.webp",
+   "format": "webp",
+   "width": 1536,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "couple",
+    "photo",
+    "sample",
+    "landscape",
+    "mandap",
+    "laugh"
+   ],
+   "recommendedUsage": [
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 768,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "photo-38-couple-laughing-mandap",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A sample photograph for design previews. On a real invitation the family’s own photos take its place."
+  },
+  {
+   "id": "couple-photo-palace",
+   "name": "Couple in a palace by evening light",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/couple-photo-palace.webp",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/couple-photo-palace.webp",
+   "format": "webp",
+   "width": 1536,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "couple",
+    "photo",
+    "sample",
+    "landscape",
+    "palace",
+    "evening"
+   ],
+   "recommendedUsage": [
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 768,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "photo-39-couple-palace-evening",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A sample photograph for design previews. On a real invitation the family’s own photos take its place."
+  },
+  {
+   "id": "couple-photo-candlelight",
+   "name": "Couple by candlelight",
+   "category": "photography-and-memories",
+   "folder": "20-photography-and-memories",
+   "path": "/assets/nyotly-wedding/20-photography-and-memories/couple-photo-candlelight.webp",
+   "webPath": "/assets/nyotly-wedding/20-photography-and-memories/couple-photo-candlelight.webp",
+   "format": "webp",
+   "width": 1536,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "couple",
+    "photo",
+    "sample",
+    "landscape",
+    "candles",
+    "tender"
+   ],
+   "recommendedUsage": [
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 768,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "photo-40-couple-candlelight",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A sample photograph for design previews. On a real invitation the family’s own photos take its place."
+  },
+  {
    "id": "mw-wedding-entrance-v1",
    "name": "Mithila wedding entrance",
    "category": "opening-and-envelope",
@@ -26190,6 +26331,66 @@
     "groom-mehendi-f"
    ],
    "sha256": "d59698c53c7e397f7d65bcb1d8885b98f800f9c31b8ff6a58db3c6494b6fcd96"
+  },
+  {
+   "id": "couple-ph-a",
+   "name": "Couple walking through a haveli courtyard",
+   "file": "design-library/originals/nyotly-wedding/photo-37-couple-courtyard-petals.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "One finished picture.",
+   "pieces": [
+    "couple-photo-courtyard"
+   ],
+   "sha256": "4f8338db3f44e10486d642de36ea224c96edc1f673e3540dec3754a2b91aac99"
+  },
+  {
+   "id": "couple-ph-b",
+   "name": "Couple laughing together in the mandap",
+   "file": "design-library/originals/nyotly-wedding/photo-38-couple-laughing-mandap.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "One finished picture.",
+   "pieces": [
+    "couple-photo-laughing"
+   ],
+   "sha256": "942c6380e6eb508d871a452354dcad7abaf28d02d924c1d3cc84c60b0397e0e1"
+  },
+  {
+   "id": "couple-ph-c",
+   "name": "Couple in a palace by evening light",
+   "file": "design-library/originals/nyotly-wedding/photo-39-couple-palace-evening.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "One finished picture.",
+   "pieces": [
+    "couple-photo-palace"
+   ],
+   "sha256": "bc33849e49e0952a9bca88737de4fec0d4e909837d431f637d03f231663f7b7f"
+  },
+  {
+   "id": "couple-ph-d",
+   "name": "Couple by candlelight",
+   "file": "design-library/originals/nyotly-wedding/photo-40-couple-candlelight.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "One finished picture.",
+   "pieces": [
+    "couple-photo-candlelight"
+   ],
+   "sha256": "1713d287c2506675dec14b3ef7a65a537824edd801689960747622b05e13c02f"
   }
  ]
 }

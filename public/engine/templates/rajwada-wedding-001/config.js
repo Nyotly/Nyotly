@@ -1,3 +1,4 @@
+import { SIGNATURE } from '../../prices.js';
 import { weddingSchema } from '../../library/wedding.js';
 // Template: Nyota Wedding · न्योता (first called Rajwada; the ID and file paths keep that word) (rajwada-wedding-001). A complete wedding website, not a card.
 // The guest rings a temple bell and receives Ganesh ji's blessing; two garlands tie over the names and the palace opens.
@@ -21,10 +22,10 @@ export const config = {
   catalogue: {
     opening: 'moment', opens: 'Ring the temple bell: Ganesh ji appears in gold light, two garlands tie over your names, and the palace opens', palette: 'rich', style: 'Royal',
     cover: '/img/designs/rajwada',
-    summary: 'A complete wedding website. The guest rings a temple bell, Ganesh ji appears in gold light and two garlands tie over your names. Then the guest walks through a palace door at dusk into the couple’s own website: their names at the top, announcements, a live countdown, a card for every celebration, both families in revolving galleries, a photo exhibition, RSVP, directions, questions, contacts and wishes.',
+    summary: 'A complete wedding website. The guest rings a temple bell, Ganesh ji appears in gold light and two garlands tie over your names. Then the guest walks through a palace door at dusk into the couple’s own website: their names at the top, announcements, a live countdown, a card for every celebration, both families in revolving galleries, a photo exhibition, RSVP, directions, questions, contacts and wishes. Every guest gets a letter with their own name.',
     formats: ['Invitation website'],
-    features: ['Temple-bell opening with Ganesh ji’s blessing', 'Two garlands that tie over your names', 'Your names at the top, an announcement bar and a satin ribbon', 'A palace at dusk that opens as guests scroll', 'Palace-door menu and full footer', 'Live countdown', 'For one family’s card or both together: each side can show its own functions', 'A card for every celebration, each with its own address, map and calendar', 'Every part can be switched off: no hotel, no dress code, no problem', 'Bride’s and groom’s families in revolving 3D galleries', 'The bride and the groom: four stories each', 'The little things that make us, us', 'Photo exhibition with full-screen viewing', 'Guest journal: dress code, travel, stay, food, gifts and more', 'Venue with live map and directions', 'Guest RSVP', 'Wishes for the couple', 'Guests share photos, shown after you approve them', 'Background music'],
-    price: 999
+    features: ['Temple-bell opening with Ganesh ji’s blessing', 'Two garlands that tie over your names', 'Your names at the top, an announcement bar and a satin ribbon', 'A palace at dusk that opens as guests scroll', 'Palace-door menu and full footer', 'Live countdown', 'For one family’s card or both together: each side can show its own functions', 'A card for every celebration, each with its own address, map and calendar', 'Every part can be switched off: no hotel, no dress code, no problem', 'Bride’s and groom’s families in revolving 3D galleries', 'The bride and the groom: four stories each', 'The little things that make us, us', 'Photo exhibition with full-screen viewing', 'Guest journal: dress code, travel, stay, food, gifts and more', 'Venue with live map and directions', 'A letter to every guest with their own name, and your own words for anyone you choose', 'Guest RSVP', 'Wishes for the couple', 'Guests share photos, shown after you approve them', 'Background music'],
+    price: SIGNATURE['rajwada-wedding-001']
   },
 
   theme: {
@@ -73,7 +74,11 @@ export const config = {
     'art-arches': { alt: 'Painted sample scene: arches covered in bougainvillea', w: 1200, h: 1500 },
     'art-lanterns': { alt: 'Painted sample scene: golden lanterns under blossoms', w: 1200, h: 1500 },
     'art-palace': { alt: 'Painted sample scene: a pavilion beside the water', w: 1200, h: 1500 },
-    'art-diyas': { alt: 'Painted sample scene: lotus pool with lit diyas', w: 1200, h: 1500 }
+    'art-diyas': { alt: 'Painted sample scene: lotus pool with lit diyas', w: 1200, h: 1500 },
+    'photo-courtyard': { src: '/assets/nyotly-wedding/20-photography-and-memories/couple-photo-courtyard.webp', alt: 'Sample photo: a couple walking through a haveli courtyard among rose petals', w: 1536, h: 1024, sample: true },
+    'photo-laughing': { src: '/assets/nyotly-wedding/20-photography-and-memories/couple-photo-laughing.webp', alt: 'Sample photo: a couple laughing together under flowers', w: 1536, h: 1024, sample: true },
+    'photo-palace': { src: '/assets/nyotly-wedding/20-photography-and-memories/couple-photo-palace.webp', alt: 'Sample photo: a couple in a palace lit for the evening', w: 1536, h: 1024, sample: true },
+    'photo-candlelight': { src: '/assets/nyotly-wedding/20-photography-and-memories/couple-photo-candlelight.webp', alt: 'Sample photo: a couple by candlelight', w: 1536, h: 1024, sample: true }
   },
   schema: weddingSchema({ defaults: {
     'cover.heading': 'Two souls. One beautiful journey.', 'invite.connector': '&', 'countdown.title': 'Until we say forever', 'countdown.style': 'classic',
@@ -113,6 +118,12 @@ export const config = {
         { label: 'Hobby', a: 'Watercolours', b: 'Cooking for everyone' },
         { label: 'Dream', a: 'A clinic in every village', b: 'A house by the hills' },
         { label: 'Funny fact', a: 'Always early', b: 'Always ten minutes late' } ] },
+    gallery: { show: true, title: 'Our memories', items: [
+      { photo: 'asset:photo-courtyard', caption: 'Rose petals at every step', album: 'Together' },
+      { photo: 'asset:photo-laughing', caption: 'The joke only we know', album: 'Together' },
+      { photo: 'asset:photo-palace', caption: 'An evening to remember', album: 'Quiet moments' },
+      { photo: 'asset:photo-candlelight', caption: 'By candlelight', album: 'Quiet moments' },
+    ] },
     family: { show: true, title: 'Two families, one celebration', intro: 'The people who raised us, taught us and will cheer the loudest.',
       brideTitle: 'The bride’s family', brideFamily: 'The Tiwari family of Jaipur', groomTitle: 'The groom’s family', groomFamily: 'The Saxena family of Lucknow',
       members: [

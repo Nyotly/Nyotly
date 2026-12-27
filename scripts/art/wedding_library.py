@@ -50,6 +50,10 @@ SHEETS = {
  'groom-hm-d': ('2eccdcaa', 'sheet-34-groom-haldi-mehendi-d', "Groom's Haldi and Mehendi, set D", 'none', 'Two finished pictures side by side. Both Mehendi palms carry the letter A.'),
  'groom-hm-e': ('597f242e', 'sheet-35-groom-haldi-mehendi-e', "Groom's Haldi and Mehendi, set E", 'none', 'Two finished pictures side by side. The Mehendi picture has a painted sign reading Mehendi.'),
  'groom-hm-f': ('c72d16a9', 'sheet-36-groom-haldi-mehendi-f', "Groom's Haldi and Mehendi, set F", 'none', 'Two finished pictures side by side; the clearest pair.'),
+ 'couple-ph-a': ('4bb75074', 'photo-37-couple-courtyard-petals', 'Couple walking through a haveli courtyard', 'none', 'One finished picture.'),
+ 'couple-ph-b': ('31c11026', 'photo-38-couple-laughing-mandap', 'Couple laughing together in the mandap', 'none', 'One finished picture.'),
+ 'couple-ph-c': ('dccc8058', 'photo-39-couple-palace-evening', 'Couple in a palace by evening light', 'none', 'One finished picture.'),
+ 'couple-ph-d': ('151c92a0', 'photo-40-couple-candlelight', 'Couple by candlelight', 'none', 'One finished picture.'),
 }
 A, B, F = 'couple set A', 'couple set B', 'family set'
 P = []   # (sheet, id, name, category, detected parts, box, tags, uses, options)
@@ -229,6 +233,9 @@ for k, x1, x2, h, m in (('a', 761, 767, {}, {}), ('b', 769, 781, {}, LET), ('c',
     O = dict(rect=1, group=1, photo=1)
     p(f'groom-hm-{k}', f'groom-haldi-{k}', f'Groom at his Haldi with friends, {k.upper()}', 'wedding-events', (), (0, 0, x1, 1024), 'haldi groom friends picture', 'events gallery', **O, **h)
     p(f'groom-hm-{k}', f'groom-mehendi-{k}', f'Groom showing his Mehendi, {k.upper()}', 'wedding-events', (), (x2, 0, 1536, 1024), 'mehendi groom henna picture', 'events gallery', **O, **m)
+
+for k, id, n, t in (('a', 'courtyard', 'Couple walking through a haveli courtyard', 'haveli petals walk'), ('b', 'laughing', 'Couple laughing together in the mandap', 'mandap laugh'), ('c', 'palace', 'Couple in a palace by evening light', 'palace evening'), ('d', 'candlelight', 'Couple by candlelight', 'candles tender')):
+    p(f'couple-ph-{k}', f'couple-photo-{id}', n, 'photography-and-memories', (), (0, 0, 1536, 1024), f'couple photo sample landscape {t}', 'gallery', rect=1, group=1, photo=1, note='A sample photograph for design previews. On a real invitation the family\u2019s own photos take its place.')
 
 def load(key):
     up, fn, _, mode, _ = SHEETS[key]; im = Image.open(ORIG/f'{fn}.png')

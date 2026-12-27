@@ -879,3 +879,11 @@ html:has(.rw-menu[open]){overflow:hidden}
 .has-couple .guest-greet+.rw-hero-k{font-size:clamp(1.15rem,min(5vw,3svh),1.7rem);margin-top:2px}.has-couple .guest-greet~.rw-hero-acts{margin-top:8px}
 @media(max-width:1079px){.rw-app:has(.rw-bar.is-two) .has-couple{--hf:158px}}
 .rw-evc-photo.is-his{object-position:50% 14%}
+/* the invitation message: a letter with the guest's name */
+.rw-letter{position:relative;width:min(100% - 36px,560px);max-width:none;margin:22px auto 0;padding:34px 24px 26px;color:#33231F;background:linear-gradient(180deg,#FFFDF6,#F8EFDC);border:1px solid #C5A15B;border-radius:18px;box-shadow:inset 0 0 0 5px #FFFDF6,inset 0 0 0 6px rgba(197,161,91,.55),0 24px 40px -24px rgba(20,2,8,.8)}
+.rw-letter .rl-to{font:500 clamp(1.35rem,5.6vw,1.8rem)/1.25 var(--serif);color:#74182B;margin-bottom:12px;text-wrap:balance}.rw-letter .rl-text{font-size:1.05rem;line-height:1.7;color:#4A332C;text-wrap:pretty}
+.rw-letter .rl-fn{margin-top:14px;padding-top:12px;border-top:1px solid rgba(197,161,91,.5)}.rw-letter :is(.rl-fn,.rl-by) span{font-size:.92rem;color:#7A5A2A;opacity:1}.rw-letter .rl-fn b{font:500 1.15rem/1.4 var(--serif);color:#74182B}
+.rw-letter .rl-by{margin:14px 0 0}.rw-letter .rl-by b{font:italic 500 1.35rem/1.3 var(--serif);color:#74182B}.rw-letter .rl-demo{margin:14px 0 0;font-size:.82rem;color:#7A5A2A}
+.rw-lt-c{position:absolute;left:50%;top:-15px;width:30px;height:30px;translate:-50% 0;rotate:45deg;background:linear-gradient(135deg,#E5C77E,#B38A3E 40%,#F0D891 55%,#9C7531);box-shadow:inset 0 0 0 4px #74182B,inset 0 0 0 5px #F0D891}
+.rw-p-rsvp .rw-lt-note{padding:0 24px;text-align:center;opacity:1}
+.rw-letter+.rw-rsvp-card{margin-top:30px}.rw-lt-note+.rw-rsvp-card{margin-top:18px}

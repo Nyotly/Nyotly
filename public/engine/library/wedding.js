@@ -176,6 +176,7 @@ export const WEDDING_SECTIONS = [
     description: 'Attendance, guest count, function-wise attendance, dietary, accessibility, stay and transport.',
     fields: [
       t('title', 'Heading', 60, { default: 'Kindly respond' }),
+      ta('invite', 'Invitation message', 400, { help: 'Shown above the reply form, after each guest’s own name on their personal link. In Your invitations → Guests you can write a different message for any one guest.', placeholder: 'e.g. With joy in our hearts, we invite you to bless the couple.' }),
       ta('note', 'Note', 200),
       { key: 'deadline', label: 'Respond by (optional)', type: 'date' },
       { key: 'allowGuestCount', label: 'Ask how many guests are coming', type: 'toggle', default: true },

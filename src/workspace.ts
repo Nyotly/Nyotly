@@ -2,7 +2,7 @@
 // session and confirmed it may open this invitation; every handler below still checks the role's permission.
 import { coverNames, sideLinks } from '../public/engine/library/host.js';
 import { getFile } from './store';
-import { type H, type PEnv, type Session, type Role, type Inv, can, audit, signKey, randomKey, respOf, rsvpSummary, functionCounts, fnNamesOf, cleanSettings, publicSettings, studioSettings, maskMobile, ROLE_LABEL, MEALS, normMobile } from './platform';
+import { type H, type PEnv, type Session, type Role, type Inv, can, audit, signKey, randomKey, respOf, rsvpSummary, functionCounts, fnNamesOf, cleanSettings, guestMessage, withGuestMessage, publicSettings, studioSettings, maskMobile, ROLE_LABEL, MEALS, normMobile } from './platform';
 
 type Json = Record<string, unknown>;
 type Acc = { inv: Inv & { settings: any; updated_at: string }; role: Role };
@@ -42,7 +42,7 @@ const nameKey = (name: string, phone: unknown) => `${name.toLowerCase().replace(
 async function shapeGuest(env: PEnv, origin: string, slug: string, g: any, rs: any | undefined, role: Role, checks: any[] = []) {
   const contacts = can(role, 'contacts');
   return {
-    id: g.id, name: g.name, family: g.family, category: g.category, allowed: g.allowed, functions: g.functions, greeting: g.greeting, vip: g.vip, table: g.table_label,
+    id: g.id, name: g.name, family: g.family, category: g.category, allowed: g.allowed, functions: g.functions, greeting: g.greeting, message: g.message || null, vip: g.vip, table: g.table_label,
     phone: contacts ? g.phone : (g.phone ? 'hidden' : null), email: contacts ? g.email : null, notes: contacts ? g.notes : null,
     linkStatus: g.link_status, url: g.link_status === 'active' && can(role, 'guests_read') && role !== 'viewer' ? await guestUrl(env, origin, slug, g.link_key) : null,
     pass: role !== 'viewer' ? g.checkin_code : null,
@@ -103,6 +103,16 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
   }
 
   // ── guests ──
+  // one guest's own invitation message lives in the settings (no new column); returns an error response, or null when saved
+  const FULL_MSG = 'There is no room for more personal messages. Shorten or remove one, or use the family message in the RSVP step, which every guest sees.';
+  const msgOf = (v: unknown) => typeof v === 'string' ? v.replace(/\r/g, '').replace(/[\u0000-\u0009\u000B-\u001F\u007F<>]/g, ' ').trim().slice(0, 400) : '';
+  const saveMsg = async (guestId: string, text: string): Promise<Response | null> => {
+    const cur = (await h.rows<any>(env, `invitations?id=eq.${inv.id}&select=settings&limit=1`))[0]?.settings ?? inv.settings;   // the latest copy, so nobody's change is lost
+    if ((guestMessage(cur, guestId) || '') === text) return null;
+    const next = withGuestMessage(cur, guestId, text); if (!next) return h.err(422, FULL_MSG);
+    const r = await h.sb(env, `/rest/v1/invitations?id=eq.${inv.id}`, { method: 'PATCH', body: JSON.stringify({ settings: next }) }, 'return=minimal');
+    return r.ok ? null : h.err(500, 'The personal message could not be saved. Please try again.');
+  };
   if (what === 'guests') {
     if (m === 'GET' && !id) {
       const deny = need('guests_read'); if (deny) return deny;
@@ -112,7 +122,7 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
         h.all<any>(env, `checkins?invitation_id=eq.${inv.id}&select=id,guest_id,function_name,arrived,created_at`),
       ]);
       const byGuest = new Map(rsvps.map(r => [r.guest_id, r]));
-      return h.json({ guests: await Promise.all(guests.map(g => shapeGuest(env, origin, inv.slug, g, byGuest.get(g.id), role, checks))), functions: fnNames, tables: inv.settings?.tables || [] });
+      return h.json({ guests: await Promise.all(guests.map(g => shapeGuest(env, origin, inv.slug, { ...g, message: guestMessage(inv.settings, g.id) }, byGuest.get(g.id), role, checks))), functions: fnNames, tables: inv.settings?.tables || [] });
     }
     if (m === 'POST' && !id) {   // one guest or many (manual list / CSV import)
       const deny = need('guests_write'); if (deny) return deny;
@@ -128,7 +138,7 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
         const key = nameKey(c.row!.name as string, c.row!.phone);
         if (seen.has(key)) { skipped.push({ name: c.row!.name as string, reason: 'Already on the list' }); continue; }
         seen.add(key);
-        toAdd.push({ family: null, category: null, phone: null, email: null, allowed: 1, functions: null, greeting: null, notes: null, vip: false, table_label: null,   // same keys on every row (batch insert)
+        toAdd.push({ family: null, category: null, phone: null, email: null, allowed: 1, functions: null, greeting: null, notes: null, vip: false, table_label: null, id: crypto.randomUUID(),   // same keys on every row (batch insert)
           ...c.row, invitation_id: inv.id, name_key: key, link_key: randomKey(10), checkin_code: randomKey(8, CROCK) });
       }
       let added = 0;
@@ -138,6 +148,7 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
         added += Math.min(200, toAdd.length - i);
       }
       if (added) await log('guests_added', { count: added });
+      if (added === 1 && input.length === 1 && msgOf(b.message)) { const bad = await saveMsg(toAdd[0].id as string, msgOf(b.message)); if (bad) return h.json({ ok: true, added, skipped, warning: ((await bad.json()) as any).error }, 201); }
       return h.json({ ok: true, added, skipped }, 201);
     }
     if (id && UUID_RE.test(id)) {
@@ -147,6 +158,7 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
         const deny = need('guests_write'); if (deny) return deny;
         const b = await body(); if (!b) return h.err(400, 'Invalid data.');
         const c = cleanGuest(b, fnNames, true); if (c.error) return h.err(422, c.error);
+        if ('message' in b) { const bad = await saveMsg(id, msgOf(b.message)); if (bad) return bad; }
         const row: Json = { ...c.row, updated_at: nowIso() };
         if ('name' in row || 'phone' in row) row.name_key = nameKey((row.name as string) || g.name, 'phone' in row ? row.phone : g.phone);
         const r = await h.sb(env, `/rest/v1/guests?id=eq.${id}&invitation_id=eq.${inv.id}`, { method: 'PATCH', body: JSON.stringify(row) }, 'return=minimal');
@@ -157,6 +169,7 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
       if (m === 'DELETE' && !sub) {
         const deny = need('guests_write'); if (deny) return deny;
         await h.sb(env, `/rest/v1/guests?id=eq.${id}&invitation_id=eq.${inv.id}`, { method: 'DELETE' }, 'return=minimal');
+        if (guestMessage(inv.settings, id)) await saveMsg(id, '');
         await log('guest_removed', { name: g.name });
         return h.json({ ok: true });
       }

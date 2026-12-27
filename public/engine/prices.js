@@ -2,6 +2,9 @@
 // all read it. The admin Prices screen can still set a different price for one design. Every occasion not listed here is `standard`.
 export const PRICE = { small: 299, standard: 499, wedding: 999, big: 1999 };
 
+/** Signature designs: complete wedding websites with a price of their own (set by the owner). */
+export const SIGNATURE = { 'rajwada-wedding-001': 2100 };
+
 const list = s => s.trim().split(/\s+/);
 /** Big functions: every corporate event, large school and college functions, concerts and big launches. */
 export const BIG = new Set(list(`

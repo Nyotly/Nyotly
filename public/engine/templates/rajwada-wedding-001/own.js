@@ -7,6 +7,7 @@
 // guest extras (wishes, guest photos) are moved in, never copied, so they keep talking to the real backend.
 import { mixedSides, sideOf } from '../../library/host.js';
 import { pageOrder } from '../../library/details.js';
+import { inviteLetter } from '../../library/letter.js';
 import { DressCodeIllustration, getWeddingAsset } from '/engine/wedding-assets/components.js';
 import { h, img, longDate, timeOf, fmtDate, safeLink, calendarLinks } from '../../render.js';
 import { ownOpening, svg, loop } from '../../openings/shell.js';
@@ -412,7 +413,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     wall.addEventListener('scroll', () => { const x = wall.scrollLeft; vel = (x - last) / 40; last = x; if (!still && !raf) raf = requestAnimationFrame(settle); else if (still) flow(); }, { passive: true });
     wall.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); wall.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * wall.clientWidth * .6, behavior: still ? 'auto' : 'smooth' }); } });
     wall.append(rail); if (chips) gp.append(chips); gp.append(h('div', { class: 'rw-wall-wrap' }, wall)); draw(photos); win.addEventListener('resize', flow); cleanups.push(() => win.removeEventListener('resize', flow));
-    gp._show = flow;
+    gp._show = () => { flow(); const f = rail.children[1]; if (!gp._seen && f && wall.clientWidth > 800) { gp._seen = 1; wall.scrollLeft = f.offsetLeft + f.offsetWidth / 2 - wall.clientWidth / 2; } };   // on a wide screen the wall opens with frames on both sides
   } else pageHead(gp, 'सुनहरी यादें', 'Gallery');
   // the celebration in real time: guests' photos (engine guest extras), shown after the hosts approve them
   const rt = h('div', { class: 'rw-live-gal' }, h('p', { class: 'rw-eyebrow', text: 'From our guests' }), h('h2', { class: 'rw-h2', text: 'The celebration in real time' }), libArt('photo-prints-e'));
@@ -434,7 +435,12 @@ export function page(root, { config, content, image, cleanups, still }) {
   // RSVP: the engine's own form, in a palace card
   if (rsvpSec) { const p = mk('rsvp', 'RSVP'), panel = rsvpSec.querySelector('.rsvp-panel');
     if (panel) { panel.hidden = false; rsvpSec.querySelectorAll('.rsvp-seal, .rsvp-hint').forEach(x => { x.hidden = true; }); panel.addEventListener('focusin', () => doc.dispatchEvent(new CustomEvent('nyotly:ev', { detail: { k: 'rsvp_open' } })), { once: true }); }
-    pageHead(p, 'सादर आमंत्रण', content.rsvp?.title || 'Will you join us?', content.rsvp?.note); p.append(h('div', { class: 'rw-rsvp-card' }, archSVG('rw-rsvp-arch'), rsvpSec)); door('rsvp', 'RSVP', 'Tell us you are coming', 'letter');
+    pageHead(p, 'सादर आमंत्रण', content.rsvp?.title || 'Will you join us?');
+    rsvpSec.querySelector('.rsvp-letter')?.remove();   // here the message is a letter of its own, always there
+    const who = isLive ? rsvpSec._guest : { name: clean(new URLSearchParams(win.location.search).get('guest')).replace(/[<>]/g, '').slice(0, 60) }, letter = inviteLetter({ content, guest: who?.name ? who : null, auto: true });
+    if (letter) { letter.classList.add('rw-letter'); letter.prepend(h('i', { class: 'rw-lt-c', 'aria-hidden': 'true' })); if (!isLive && !who.name) letter.append(h('p', { class: 'rl-demo', text: 'Sample: on a personal link, each guest sees their own name here.' })); p.append(letter); reveal(letter); }
+    if (content.rsvp?.note) p.append(h('p', { class: 'rw-ph-l rw-lt-note', text: content.rsvp.note }));
+    p.append(h('div', { class: 'rw-rsvp-card' }, archSVG('rw-rsvp-arch'), rsvpSec)); door('rsvp', 'RSVP', 'Tell us you are coming', 'letter');
   }
   // Live updates (from the family's dashboard: switched on with the live-updates release)
   const lp = mk('live', 'Live updates'); pageHead(lp, 'आज का उत्सव', 'Live updates');

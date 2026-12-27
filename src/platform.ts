@@ -176,6 +176,14 @@ export function studioSettings(settings: any, content: any) {
   return { ...(settings || {}), memories: { ...(settings?.memories || {}), photosOpen: doc.gp === true && settings?.memories?.photosOpen !== false } };
 }
 /** Validate host settings from the dashboard; anything unknown is dropped. */
+/** Personal invitation messages, one per guest, kept in settings.guestMsg { guestId: text }. Never part of publicSettings: a guest's own
+ *  link gets only that guest's message. The settings column holds under 20,000 bytes, so there is room for about 40 long ones. */
+export const guestMessage = (settings: any, guestId: string): string | null => { const v = settings?.guestMsg?.[guestId]; return typeof v === 'string' && v ? v : null; };
+export function withGuestMessage(settings: any, guestId: string, text: string): any | null {   // null: no room left
+  const all: Record<string, string> = { ...(settings?.guestMsg || {}) }; if (text) all[guestId] = text; else delete all[guestId];
+  const next = { ...(settings || {}), guestMsg: all }; if (!Object.keys(all).length) delete next.guestMsg;
+  return text && new TextEncoder().encode(JSON.stringify(next)).length > 17000 ? null : next;
+}
 export function cleanSettings(input: any, prev: any) {
   const t = (v: unknown, n: number) => typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000B-\u001F\u007F<>]/g, '').trim().slice(0, n) : '';
   const out: any = { ...(prev || {}) };
