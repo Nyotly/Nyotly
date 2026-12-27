@@ -11,7 +11,7 @@ export const config = {
   version: 1,
   timezoneOffset: '+05:30',
   layout: 'classic',
-  own: true, since: '2026-12-25T20:50:00Z',
+  own: true, since: '2026-12-27T19:05:00Z',
 
   catalogue: {
     opening: 'doors', opens: 'Peacock doors swing open', palette: 'pastel', style: 'Royal',
