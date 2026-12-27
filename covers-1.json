@@ -1,0 +1,32 @@
+{
+ "silver-jubilee-001": {
+  "art": {},
+  "speed": {
+   "open": 3350,
+   "lcp": 2240,
+   "block": 196,
+   "kb": 300,
+   "top": [
+    "notoseriforiya/v6/MjQQmj56u-r69izk_LDqWN7w0cYByutv9qeWYrvLaxru_EygtUzNMA.woff2 37",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "dist/chunks/chunk-MFWV2QEA.js 17",
+    "bellefair/v15/kJExBuYY6AAuhiXUxG1N-Po3.woff2 16"
+   ]
+  }
+ },
+ "manor-christmas-001": {
+  "art": {},
+  "speed": {
+   "open": 3352,
+   "lcp": 2268,
+   "block": 307,
+   "kb": 330,
+   "top": [
+    "imfellenglish/v14/Ktk1ALSLW8zDe0rthJysWrnLsAzHEKOY.woff2 59",
+    "dist/chunks/chunk-RMPF43B6.js 27",
+    "ebgaramond/v33/SlGFmQSNjdsmc35JDF1K5GRwUjcdlttVFm-rI7e8QL99U6g.woff2 25",
+    "dist/chunks/chunk-MFWV2QEA.js 17"
+   ]
+  }
+ }
+}
