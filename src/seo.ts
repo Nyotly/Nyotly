@@ -31,7 +31,7 @@ export const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'NYOT
   description: 'NYOTLY makes digital invitations for Indian celebrations — interactive invitation websites, free PDF invitations and video invitations — for weddings, birthdays, Griha Pravesh, pujas and baby ceremonies. The name comes from न्योता (nyota), the Hindi word for an invitation.',
   founder: [{ '@type': 'Person', '@id': `${SITE}/about#janaki-jha`, name: 'Janaki Jha' }],
   knowsAbout: ['Digital invitations', 'Indian wedding invitations', 'Wedding invitation websites', 'Griha Pravesh invitations', 'Birthday invitations', 'Puja invitations', 'RSVP management'],
-  sameAs: ['https://www.instagram.com/nyotly/', 'https://www.youtube.com/@Nyotlyofficial'] };
+  sameAs: ['https://www.instagram.com/nyotly/', 'https://www.facebook.com/TheNyotly', 'https://www.youtube.com/@Nyotlyofficial'] };
 export const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'NYOTLY', alternateName: ['Nyotly', 'nyotly.com'], url: SITE, inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#org` } };
 export const breadcrumbs = (items: [string, string][]) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url.startsWith('http') ? url : SITE + url })) });
 export const graph = (...nodes: unknown[]) => ld({ '@context': 'https://schema.org', '@graph': nodes });
@@ -204,7 +204,7 @@ export function llmsTxt(c: Catalogue, more: { coverage: string; guides: string }
 - Name: NYOTLY comes from न्योता (nyota), the Hindi word for an invitation — a call to come and share in a celebration.
 - Founder: Janaki Jha.
 - Support: support@nyotly.com · WhatsApp +91 93074 49339.
-- Social: Instagram https://www.instagram.com/nyotly/ · YouTube https://www.youtube.com/@Nyotlyofficial
+- Social: Instagram https://www.instagram.com/nyotly/ · Facebook https://www.facebook.com/TheNyotly · YouTube https://www.youtube.com/@Nyotlyofficial
 
 ${more.coverage ? `## Occasions covered\n${more.coverage}\n\n` : ''}${more.guides ? `## Planning guides (programmes, checklists, wording)\n${more.guides}\n\n` : ''}## Designs
 ${ds.map(d => `- [${d.name}](${d.url}): ${d.tag}, ${d.style}. ${extraOf(d)?.line || d.summary} ₹${d.price}.`).join('\n')}
