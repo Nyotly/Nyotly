@@ -1,5 +1,5 @@
 import { weddingSchema } from '../../library/wedding.js';
-// Template: Rajwada · राजवाड़ा, "the royal quarter" (rajwada-wedding-001). A complete wedding website, not a card.
+// Template: Nyota Wedding · न्योता (first called Rajwada; the ID and file paths keep that word) (rajwada-wedding-001). A complete wedding website, not a card.
 // The guest rings a temple bell and receives Ganesh ji's blessing; two garlands tie over the names and the palace opens.
 // One long website follows, with a name bar, announcements, a ribbon, a door menu, a bottom bar and a footer:
 //   Home (the darbar: couple, monogram, date, live countdown, RSVP) · Events (a turning chakra of celebrations) ·
@@ -12,7 +12,7 @@ import { weddingSchema } from '../../library/wedding.js';
 const A = '/engine/templates/rajwada-wedding-001/assets';
 export const config = {
   id: 'rajwada-wedding-001',
-  name: 'Rajwada',
+  name: 'Nyota Wedding',
   occasion: 'wedding',
   version: 1,
   timezoneOffset: '+05:30',

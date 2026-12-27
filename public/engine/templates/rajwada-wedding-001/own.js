@@ -1,4 +1,4 @@
-// Rajwada · राजवाड़ा — a complete wedding website, entered with Ganesh ji's blessing.
+// Nyota Wedding · न्योता — a complete wedding website, entered with Ganesh ji's blessing.
 // Opening: a dark shrine. The guest rings the temple bell: Shri Ganesh is drawn in gold light, lamps catch one after another, petals
 // and rice fall, two garlands are threaded flower by flower and tie together over the couple's names, and the palace appears.
 // Page: one long website. Announcement bar, sticky name bar, satin ribbon, a palace at dusk whose door opens as the guest

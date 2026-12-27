@@ -41,7 +41,7 @@ Add `@import url('/engine/wedding-assets/components.css');` at the top of the de
 
 Components: WeddingCharacter, WeddingCouple, FamilyGallery, WeddingEventIllustration, FloralDecoration, OrnamentalDivider, WeddingFrame, DressCodeIllustration, VenueIllustration, WeddingStationery, PhotoGalleryFrame, FloatingParticle, DecorativeBackground. All take `asset`, `alt`, `width`, `x`, `y`, `rotate`, `z`, `motion` (float, sway, glow, rise), `delay`, `duration`, `eager`. An unknown ID returns `null`. Motion stops for guests who prefer less motion.
 
-First design using it: Rajwada (outfit ideas, and the pictures on the guest-information pages, chosen from the words the family wrote). Its other pictures keep their own copies, so nothing already built changed.
+First design using it: Nyota Wedding, `rajwada-wedding-001` (outfit ideas, and the pictures on the guest-information pages, chosen from the words the family wrote). Its other pictures keep their own copies, so nothing already built changed.
 
 ## Blank cards
 The supplied stationery shows sample names, dates, a QR drawing and a month that is not a real calendar. Those cards are marked *Concept only* and never appear in a normal search. Use the versions ending `-blank` (`getWeddingAssets('blank')`): the sample words were lifted off so real details can be placed on top with `WeddingStationery({ asset, content })`. A QR code on an invitation must always be a real one made by the site.
