@@ -6,7 +6,7 @@ body[data-theme="velvet-stage-wedding-001"]{background:#150711}
 [data-theme="velvet-stage-wedding-001"] .demo-badge{background:rgba(21,7,17,.8);color:#FFF1D8;font-family:var(--body);z-index:7}
 [data-theme="velvet-stage-wedding-001"] .vs{--wk-gold:#C99A48;--wk-gold2:#F1D48F;--wk-ink:#2A0F18;--wk-soft:#6B4650;--wk-paper:#FFF6E3;--wk-page:#150711;--wk-strong:#8E0F22;--wk-on:#FFF1D8;--wk-title:#FFE2A0;--wk-display:var(--display);--wk-body:var(--body);--wk-road:#8E0F22;--wk-road2:#4E0613;--wk-focus:#FFE08A;--base:50svh;color:var(--ivory);font-family:var(--body);background:#150711 radial-gradient(90% 60svh at 50% 100%,rgba(110,16,40,.35),transparent) fixed}
 [data-theme="velvet-stage-wedding-001"] .vs .vs-sec.vs-sec{background:none;max-width:none;padding:54px 22px 74px;scroll-margin-top:var(--base);position:relative;z-index:1}[data-theme="velvet-stage-wedding-001"] .vs :is(.sec-cover,.vs-sec)::before,[data-theme="velvet-stage-wedding-001"] .vs .sec::after{display:none}
-[data-theme="velvet-stage-wedding-001"] .vs :is(.wk-title,.vs-sec>.sec-title,.sec-memories .sec-title){font:400 clamp(2.1rem,9.400vw,3.6rem)/1.08 var(--display);letter-spacing:-.005em;color:#FFE2A0;text-wrap:balance;margin:0}[data-theme="velvet-stage-wedding-001"] .vs .wk-note{font:400 1.06rem/1.55 var(--body);color:var(--soft);max-width:36ch;margin:12px auto 0}
+[data-theme="velvet-stage-wedding-001"] .vs :is(.wk-title,.vs-sec>.sec-title,:is(.sec-memories,.sec-faq,.sec-contacts) .sec-title){font:400 clamp(2.1rem,9.400vw,3.6rem)/1.08 var(--display);letter-spacing:-.005em;color:#FFE2A0;text-wrap:balance;margin:0}[data-theme="velvet-stage-wedding-001"] .vs .wk-note{font:400 1.06rem/1.55 var(--body);color:var(--soft);max-width:36ch;margin:12px auto 0}
 .vs-act{margin:0 auto 32px}.vs-actn{margin:0 0 4px;font:500 1.04rem/1.4 var(--body);color:#F08A9A}
 
 /* the theatre */
@@ -97,3 +97,5 @@ body[data-theme="velvet-stage-wedding-001"] .vs.inv:not(.inv-story) .cover-names
 @media(prefers-reduced-motion:reduce){.vs-playbill{animation:none}}
 /* the music button belongs to this design too */
 body[data-theme="velvet-stage-wedding-001"] .music-ctl{background:radial-gradient(circle at 50% 34%,#FFFBEA,#F6D88C 46%,#C68A2E 82%,#7A4A12);color:#5A0D1C;border-radius:50% 50% 14px 14px;padding:5px 5px 9px;box-shadow:0 0 26px 4px rgba(255,214,130,.45),0 10px 16px -8px #000}body[data-theme="velvet-stage-wedding-001"] .music-btn{background:none;color:#5A0D1C}body[data-theme="velvet-stage-wedding-001"] .music-btn~.music-btn,body[data-theme="velvet-stage-wedding-001"] .music-title,body[data-theme="velvet-stage-wedding-001"] .music-eq{display:none}
+
+[data-theme="velvet-stage-wedding-001"] .vs :is(.sec-faq,.sec-contacts) .sec-head :is(.orn,.eyebrow){display:none}[data-theme="velvet-stage-wedding-001"] .vs :is(.sec-faq,.sec-contacts) .sec-head{margin-bottom:30px}[data-theme="velvet-stage-wedding-001"] .vs .ct-list :is(a,button){font:600 1rem/1 var(--body);letter-spacing:0;text-transform:none}
