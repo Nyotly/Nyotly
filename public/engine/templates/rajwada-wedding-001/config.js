@@ -64,6 +64,7 @@ export const config = {
       farewell: '/engine/templates/rajwada-wedding-001/assets/couple-walk.webp', farewellArch: '/engine/templates/rajwada-wedding-001/assets/flower-arch.webp' // footer
     }
   },
+  countdownReveal: 'scratch',   // gold foil over the countdown tiles; remove this line to show the numbers at once
   sectionOrder: ['cover', 'invite', 'countdown', 'couple', 'family', 'events', 'gallery', 'info', 'venue', 'stay', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { rsvp: 'RSVP' },
   assets: {

@@ -223,10 +223,13 @@ export function page(root, { config, content, image, cleanups, still }) {
   const rsvpHref = rsvpSec ? '#rw-rsvp' : null;
   const menuBtn = (cls, ...kids) => h('button', { type: 'button', class: cls, 'aria-haspopup': 'dialog', 'aria-expanded': 'false', onclick: () => openMenu() }, kids);
   const burger = menuBtn('rw-burger', h('i', { 'aria-hidden': 'true' }), h('span', { class: 'rw-sr', text: 'Open the menu' }));
-  const barLinks = h('nav', { class: 'rw-bar-links', 'aria-label': 'Chapters' });
-  const bar = h('header', { class: 'rw-bar' }, burger, h('a', { class: 'rw-bar-n', href: '#rw-home' }, h('span', { text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { text: B }) : null), barLinks,
+  // the masthead: who is marrying and when, from this invitation; the names glide up between the buttons as the page moves
+  const wed = at(cover.date, cover.time), barLinks = [h('nav', { class: 'rw-bar-links rw-bar-l', 'aria-label': 'The wedding' }), h('nav', { class: 'rw-bar-links rw-bar-r', 'aria-label': 'For guests' })];
+  const barNames = h('span', { class: 'rw-bar-nn' }, h('span', { text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { text: B }) : null);
+  const bar = h('header', { class: `rw-bar${wed ? '' : ' no-date'}` }, burger, names ? h('p', { class: 'rw-bar-eb' }, h('span', { text: 'The wedding' }), ' ', h('span', { text: 'celebration of' })) : null, names ? h('a', { class: 'rw-bar-n', href: '#rw-home', 'aria-label': names }, barNames) : null,
+    wed ? h('p', { class: 'rw-bar-d' }, h('i', { 'aria-hidden': 'true' }), h('time', { datetime: cover.date, text: longDate(wed) }), h('i', { 'aria-hidden': 'true' })) : null, barLinks,
     rsvpHref ? h('a', { class: 'rw-bar-rsvp', href: rsvpHref }, 'RSVP') : h('span', { class: 'rw-bar-mono', 'aria-hidden': 'true', text: monoTxt }), h('i', { class: 'rw-bar-line', 'aria-hidden': 'true' }));
-  const annBar = h('div', { class: 'rw-ann', role: 'region', 'aria-label': 'Announcements' }), ribbon = h('div', { class: 'rw-ribbon', 'aria-hidden': 'true' });
+  const annBar = h('div', { class: 'rw-ann', role: 'region', 'aria-label': 'Announcements' }), ribbon = h('section', { class: 'rw-ribbon', 'aria-label': 'Wedding events' });
   const nav = h('nav', { class: 'rw-nav', 'aria-label': 'Wedding website' }, PAGES.map(([k, label, ic]) => k === 'more' ? Object.assign(menuBtn('rw-nav-a', icon(ic), h('span', { text: label })), { }) : h('a', { class: 'rw-nav-a', href: `#rw-${k}`, 'data-k': k }, icon(ic), h('span', { text: label }))));
   nav.lastElementChild.dataset.k = 'more';
   const foot = h('footer', { class: 'rw-foot' });
@@ -250,7 +253,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     coupleArt ? h('div', { class: 'rw-hero-stage' }, coupleArt) : null,
     greet || null,
     h('p', { class: 'rw-hero-k', text: cover.heading || 'Two souls. One beautiful journey.' }),
-    h('h1', { class: 'rw-hero-n' }, h('span', { class: 'rw-hn rw-hn-a', text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { class: 'rw-hn rw-hn-b', text: B }) : null),
+    h('h1', { class: `rw-hero-n${Math.max(A.length, B.length) > 14 ? ' is-long' : ''}` }, h('span', { class: 'rw-hn rw-hn-a', text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { class: 'rw-hn rw-hn-b', text: B }) : null),
     h('p', { class: 'rw-hero-d' }, d0 ? h('time', { datetime: cover.date, text: longDate(d0) }) : null, cover.city ? h('span', { text: cover.city }) : null),
     h('div', { class: 'rw-hero-acts' }, rsvpSec ? h('a', { class: 'rw-btn rw-btn-g', href: '#rw-rsvp' }, 'RSVP') : null, h('a', { class: 'rw-btn rw-btn-o', href: '#rw-events' }, 'Celebrations')), demoBadge || null);
   const hang = art.lantern ? h('div', { class: 'rw-hang', 'aria-hidden': 'true' }, h('img', { src: art.lantern, alt: '', decoding: 'async' }), h('img', { src: art.lantern, alt: '', decoding: 'async' })) : null;
@@ -268,14 +271,40 @@ export function page(root, { config, content, image, cleanups, still }) {
     const w = h('div', { class: 'rw-band rw-welcome' }, corners(), art.ganesha ? h('img', { class: 'rw-wl-gn', src: art.ganesha, alt: 'Shri Ganesh', loading: 'lazy', decoding: 'async' }) : null, h('p', { class: 'rw-ph-hi', lang: 'hi', text: 'शुभ विवाह' }), h('h2', { class: 'rw-h2', text: 'With the blessings of our families' }), cover.message ? h('p', { class: 'rw-lead', text: cover.message }) : null, scroll); home.append(w); reveal(w);
   }
   if (art.cloudPalace) { const cl = h('div', { class: 'rw-cloud', 'aria-hidden': 'true' }, h('img', { src: art.cloudPalace, alt: '', loading: 'lazy', decoding: 'async' })); home.append(cl); reveal(cl); }
+  // the scratch: gold foil lies over the three tiles; a finger, a mouse or the button lifts it
+  const foiled = (cd, row, tilesEl) => {
+    const key = `nyotly-rw-foil:${win.location.pathname}`; let seen = false; try { seen = !demoBadge && win.localStorage.getItem(key) === '1'; } catch { /* private window */ }
+    if (seen || still) return null;
+    const cv = h('canvas', { class: 'rw-foil', 'aria-hidden': 'true' }), say = h('p', { class: 'rw-foil-say', 'aria-live': 'polite', text: 'Scratch the gold to see how close we are' });
+    const btn = h('button', { type: 'button', class: 'rw-foil-btn', onclick: () => lift() }, 'Reveal it for me'), note = h('div', { class: 'rw-foil-note' }, say, btn);
+    let g = null, W = 0, last = null, moved = 0, open = false; const im = new Image();
+    const box = () => { const o = tilesEl.getBoundingClientRect(); return [...tilesEl.querySelectorAll('.rw-cd-w')].map(t => { const b = t.getBoundingClientRect(); return [b.left - o.left, b.top - o.top, b.width, b.height]; }); };
+    const paint = () => { const o = tilesEl.getBoundingClientRect(); if (open || !o.width || Math.round(o.width) === W) return; W = Math.round(o.width); const k = Math.min(2, win.devicePixelRatio || 1); cv.width = o.width * k; cv.height = o.height * k; g = cv.getContext('2d', { willReadFrequently: true }); g.scale(k, k); moved = 0;
+      box().forEach(([x, y, w, t]) => { g.save(); g.beginPath(); g.roundRect(x, y, w, t, w * .1); g.clip(); const f = g.createLinearGradient(x, y, x + w, y + t); [[0, '#C28B33'], [.3, '#F3D68C'], [.5, '#FFF2C6'], [.7, '#DDB055'], [1, '#B47A28']].forEach(c => f.addColorStop(...c)); g.fillStyle = f; g.fillRect(x, y, w, t);
+        if (im.complete && im.naturalWidth) { g.globalAlpha = .55; g.drawImage(im, x, y, w, t); g.globalAlpha = 1; }
+        const cx = x + w / 2, cy = y + t / 2, R = Math.min(w, t) * .3; g.strokeStyle = 'rgba(104,38,20,.62)'; g.lineWidth = Math.max(1, w / 80); g.translate(cx, cy);   // a small mandala on each tile
+        for (let i = 0; i < 12; i++) { g.rotate(Math.PI / 6); g.beginPath(); g.moveTo(0, -R * .38); g.quadraticCurveTo(R * .3, -R * .72, 0, -R); g.quadraticCurveTo(-R * .3, -R * .72, 0, -R * .38); g.stroke(); }
+        [R * .3, R * 1.16].forEach(q => { g.beginPath(); g.arc(0, 0, q, 0, 7); g.stroke(); }); g.restore(); });
+      g.globalCompositeOperation = 'destination-out'; g.lineCap = g.lineJoin = 'round'; g.lineWidth = Math.max(24, o.height * .34); };
+    const left = () => { const d = g.getImageData(0, 0, cv.width, cv.height).data; let n = 0, all = 0; const k = cv.width / W; box().forEach(([x, y, w, t]) => { for (let j = 4; j < t - 4; j += 5) for (let i = 4; i < w - 4; i += 5) { all++; if (d[(Math.floor((y + j) * k) * cv.width + Math.floor((x + i) * k)) * 4 + 3] > 40) n++; } }); return n / all; };
+    const rub = e => { if (!g || open) return; const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; g.beginPath(); g.moveTo(...(last || [x - .1, y])); g.lineTo(x, y); g.stroke(); last = [x, y]; if (++moved % 5 === 0 && left() < .5) lift(); };
+    function lift() { if (open) return; const had = doc.activeElement === btn; open = true; cd.classList.add('is-open'); cd.classList.remove('is-foiled'); try { if (!demoBadge) win.localStorage.setItem(key, '1'); } catch { /* private window */ }
+      say.textContent = daysLine() || 'The celebration is near'; btn.remove(); if (had) { say.tabIndex = -1; say.focus({ preventScroll: true }); } setTimeout(() => cv.remove(), 900); onFoil();
+      if (art.petals && cd.animate) { const o = h('div', { class: 'rw-burst', 'aria-hidden': 'true', style: `--pt:url(${art.petals})` }, Array.from({ length: 18 }, (_, i) => h('i', { style: `--k:${i % 8}` }))); tilesEl.parentNode.append(o);
+        [...o.children].forEach((p, i) => { const a = (i / 18) * Math.PI * 2, d = 90 + (i * 47) % 110; p.animate([{ transform: 'translate(-50%,-50%) scale(.15)', opacity: 0 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px),calc(-50% + ${Math.sin(a) * d * .7 - 40}px)) rotate(${i * 50}deg) scale(.55)`, opacity: 1, offset: .35 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d * 1.35}px),calc(-50% + ${Math.sin(a) * d * .7 + 190}px)) rotate(${i * 50 + 260}deg) scale(.4)`, opacity: 0 }], { duration: 2300 + (i % 5) * 180, easing: 'cubic-bezier(.2,.6,.4,1)', fill: 'both' }); }); setTimeout(() => o.remove(), 3300); } }
+    cv.addEventListener('pointerdown', e => { cv.setPointerCapture?.(e.pointerId); last = null; rub(e); }); cv.addEventListener('pointermove', e => { if (e.buttons) rub(e); }); ['pointerup', 'pointercancel'].forEach(k => cv.addEventListener(k, () => { last = null; if (g && !open && moved && left() < .5) lift(); }));
+    cd.classList.add('is-foiled'); tilesEl.append(cv); const ro = new ResizeObserver(paint); ro.observe(tilesEl); cleanups.push(() => ro.disconnect()); im.onload = () => { if (!moved) { W = 0; paint(); } }; im.src = '/library/ivory-floral-wedding/textures/ivory-gold-foil-v1-800.webp';
+    return note; };
+  let foilOn = false, onFoil = () => {}; const daysLine = () => { const n = d0 ? Math.floor((d0 - Date.now()) / 864e5) : 0; return n > 1 ? `${n} days until we say forever` : n === 1 ? 'One day until we say forever' : n === 0 && d0 > Date.now() ? 'Today, we say forever' : ''; };
   // countdown: the royal arch board from the shared wedding library, with real numbers on its three tiles
   if (d0 && on('countdown')) {
     const cells = ['Days', 'Hours', 'Minutes', 'Seconds'].map(l => { const v = h('b', { text: '00' }); return { v, el: h('div', { class: 'rw-cd-w' }, v, h('small', { text: l })) }; });
     const board = getWeddingAsset('countdown-board-e-blank');
     const msg = h('p', { class: 'rw-cd-done', hidden: true }), row = h('div', { class: 'rw-cd-row', role: 'timer', 'aria-live': 'off' }, h('div', { class: 'rw-cd-board' }, h('img', { src: board.src, width: board.width, height: board.height, alt: '', loading: 'lazy', decoding: 'async' }), h('div', { class: 'rw-cd-tiles' }, cells.slice(0, 3).map(c => c.el))), cells[3].el);
-    const cd = h('div', { class: 'rw-band rw-cd' }, h('h2', { class: 'rw-h2', text: content.countdown?.title || 'Until we say forever' }), row, msg,
+    const cd = h('div', { class: 'rw-band rw-cd', id: 'rw-countdown' }, h('h2', { class: 'rw-h2', text: content.countdown?.title || 'Until we say forever' }), row, msg,
       calendarLinks({ title: `Wedding of ${[A, B].filter(Boolean).join(' & ')}`, start: d0, location: [content.venue?.name, content.venue?.address].filter(Boolean).join(', ') }));
     home.append(cd); reveal(cd);
+    if (config.countdownReveal === 'scratch' && d0 > Date.now()) { const note = foiled(cd, row, row.querySelector('.rw-cd-tiles')); if (note) { foilOn = true; row.after(note); } }
     const tick = () => { const ms = d0 - Date.now();
       if (ms <= 0) { row.hidden = true; msg.hidden = false; const days = Math.floor(-ms / 864e5); msg.textContent = days < 2 ? 'The celebration has begun. Thank you for being with us.' : `Married on ${longDate(d0)}. Thank you for your blessings.`; return false; }
       const s = Math.floor(ms / 1000); [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((n, i) => { const t = i ? pad2(n) : String(n).padStart(2, '0'); if (cells[i].v.textContent !== t) { cells[i].v.textContent = t; if (!still) { cells[i].el.classList.remove('is-tick'); void cells[i].el.offsetWidth; cells[i].el.classList.add('is-tick'); } } }); return true; };
@@ -478,20 +507,28 @@ export function page(root, { config, content, image, cleanups, still }) {
   } else if (!wishSlot.childElementCount) { wishSlot.append(h('p', { class: 'rw-muted', text: 'The couple has not opened wishes yet.' })); }
 
   /* ── announcement bar: the family's own announcement first, then what is true today ── */
-  const nextEv = evs.find(e => (e.end || new Date(+e.at + 3 * 36e5)) > Date.now()), days = d0 ? Math.ceil((d0 - Date.now()) / 864e5) : 0;
+  const nextEv = evs.find(e => (e.end || new Date(+e.at + 3 * 36e5)) > Date.now());
   const by = content.rsvp?.deadline ? at(content.rsvp.deadline, '23:59') : null;
-  const news = [days > 1 ? [`${days} days until we say forever`, 'home'] : days === 1 ? ['Tomorrow, we say forever', 'home'] : null,
+  const first = foilOn ? ['A surprise awaits: scratch the gold', 'countdown'] : daysLine() ? [daysLine(), 'countdown'] : null;   // the count stays a secret until the foil is off
+  const news = [first && pages.home.querySelector('#rw-countdown') ? first : first && !foilOn ? [first[0], 'home'] : null,
     nextEv ? [`Next: ${nextEv.name}, ${fmtDate(nextEv.at, { day: 'numeric', month: 'long' })} at ${timeOf(nextEv.at)}`, 'events'] : null,
     rsvpSec && by && by > Date.now() ? [`Kindly RSVP by ${fmtDate(by, { day: 'numeric', month: 'long' })}`, 'rsvp'] : null].filter(Boolean);
   let annI = 0; const drawNews = () => { annBar.replaceChildren(...news.map(([t, k], i) => h('a', { class: `rw-ann-i${i ? '' : ' on'}`, href: `#rw-${k}`, ...(i ? { 'aria-hidden': 'true', tabindex: '-1' } : {}) }, h('i', { 'aria-hidden': 'true' }), h('span', { text: t })))); annI = 0; annBar.hidden = !news.length; };
   const announce = t => { news.unshift([t, 'live']); drawNews(); };
   const turnNews = () => { if (news.length < 2 || annBar.matches(':hover, :focus-within') || doc.hidden) return; const it = [...annBar.children], was = it[annI]; annI = (annI + 1) % it.length;
     it.forEach((x, i) => { const on = i === annI; x.classList.toggle('on', on); x.classList.toggle('off', x === was); if (on) { x.removeAttribute('aria-hidden'); x.removeAttribute('tabindex'); } else { x.setAttribute('aria-hidden', 'true'); x.tabIndex = -1; } }); };
+  onFoil = () => { foilOn = false; const i = news.findIndex(x => x === first); if (i >= 0 && daysLine()) { news[i] = [daysLine(), 'countdown']; drawNews(); } };
   drawNews(); if (!still) { const id = setInterval(() => root.isConnected ? turnNews() : clearInterval(id), 4800); cleanups.push(() => clearInterval(id)); }
 
   /* ── satin ribbon: the celebrations, running past ── */
-  const rb = evs.length ? evs.map(e => `${e.name} · ${fmtDate(e.at, { day: 'numeric', month: 'short' })}`) : [names, d0 && longDate(d0), cover.city].filter(Boolean);
-  if (rb.length) { const strip = () => h('span', { class: 'rw-rb-s' }, Array.from({ length: Math.ceil(9 / rb.length) }, () => rb).flat().map(t => h('span', { text: t }))); ribbon.append(h('div', { class: 'rw-rb-run' }, strip(), strip())); } else ribbon.remove();
+  const rb = evs.length ? evs.map(e => [e.name, e.date, fmtDate(e.at, { day: 'numeric', month: 'short' })]) : [[names], d0 && [longDate(d0)], [cover.city]].filter(x => x && x[0]);
+  let runW = 0; const runFit = () => { const one = ribbon.querySelector('.rw-rb-s'); if (!one || still) return; const w = one.offsetWidth; if (w && w !== runW) { runW = w; ribbon.style.setProperty('--run', `${Math.max(14, w / 38).toFixed(1)}s`); } };   // the same calm pace for two events or ten
+  if (rb.length) { const item = ([n, iso, d]) => h('li', {}, h('b', { text: n }), d ? h('time', { datetime: iso, text: d }) : null), strip = (times, hide) => h('ul', { class: 'rw-rb-s', ...(hide ? { 'aria-hidden': 'true' } : {}) }, Array.from({ length: times }, () => rb).flat().map(item));
+    const many = Math.ceil(9 / rb.length);
+    if (still) ribbon.append(h('div', { class: 'rw-rb-run', tabindex: '0', role: 'group', 'aria-label': 'Events and dates' }, strip(1)));
+    else { const stop = h('button', { type: 'button', class: 'rw-rb-stop', 'aria-label': 'Pause the moving ribbon', onclick: () => { const p = ribbon.classList.toggle('is-still'); stop.setAttribute('aria-label', p ? 'Play the moving ribbon' : 'Pause the moving ribbon'); } }, h('i', { 'aria-hidden': 'true' }));
+      ribbon.append(h('ul', { class: 'rw-sr' }, rb.map(item)), h('div', { class: 'rw-rb-run', 'aria-hidden': 'true' }, strip(many), strip(many)), stop); }
+  } else ribbon.remove();
 
   /* ── every chapter in order; the menu: two palace doors part on the list ── */
   const here = () => ORDER.filter(k => pages[k] && !pages[k].hidden);
@@ -500,7 +537,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     h('div', { class: 'rw-mn-in' }, h('button', { type: 'button', class: 'rw-round rw-mn-x', 'aria-label': 'Close the menu', onclick: () => shut() }, icon('close')), h('p', { class: 'rw-mn-n', text: names }), menuList,
       h('p', { class: 'rw-mn-d', text: [d0 && longDate(d0), cover.city].filter(Boolean).join(' · ') }))); app.append(menu);
   function drawMenu() { menuList.replaceChildren(...here().map((k, i) => h('li', { style: `--i:${i}` }, h('a', { href: `#rw-${k}` }, h('span', { text: titles[k] }))))); 
-    barLinks.replaceChildren(...['story', 'events', 'families', 'gallery', 'venue', 'faq', 'contact'].filter(k => pages[k]).map(k => h('a', { href: `#rw-${k}`, 'data-k': k, text: titles[k] })));
+    [['story', 'events', 'families'], ['gallery', 'venue', 'faq']].forEach((ks, i) => barLinks[i].replaceChildren(...ks.filter(k => pages[k]).map(k => h('a', { href: `#rw-${k}`, 'data-k': k, text: titles[k] }))));
     const col = (t, ks) => { const l = ks.filter(k => pages[k] && !pages[k].hidden); return l.length ? h('nav', { 'aria-label': t }, h('b', { text: t }), l.map(k => h('a', { href: `#rw-${k}`, text: titles[k] }))) : null; };
     const place = [content.venue?.name, content.venue?.address].map(clean).filter(Boolean);
     cols.replaceChildren(...[col('The wedding', ['story', 'events', 'families', 'gallery']), col('For our guests', ['guide', 'venue', 'faq', 'contact']), col('Be a part of it', ['rsvp', 'live', 'wishes']),
@@ -519,11 +556,18 @@ export function page(root, { config, content, image, cleanups, still }) {
   const spy = () => { const y = win.innerHeight * .42; let k = 'home'; here().forEach(x => { if (pages[x].getBoundingClientRect().top <= y) k = x; }); if (k === current) return; current = k; root.dataset.page = k;
     const n = k === 'story' ? 'home' : pages[k] && nav.querySelector(`a[data-k="${k}"]`) ? k : 'more';
     nav.querySelectorAll('.rw-nav-a').forEach(a => { if (a.dataset.k === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-    barLinks.querySelectorAll('a').forEach(a => { if (a.dataset.k === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    barLinks.flatMap(l => [...l.children]).forEach(a => { if (a.dataset.k === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     doc.dispatchEvent(new CustomEvent('nyotly:ev', { detail: { k: 'section', d: k } })); };
   const clamp = v => Math.max(0, Math.min(1, v));
+  // masthead: names always fit, whatever their length; --c goes from 0 (full) to 1 (compact)
+  let barY = 0, barD = 1; const barFit = () => { const W = bar.clientWidth, wide = W >= 1080, side = Math.max(burger.offsetWidth, bar.querySelector('.rw-bar-rsvp, .rw-bar-mono').offsetWidth) + 34; barY = annBar.hidden ? 0 : annBar.offsetHeight; barD = Math.max(1, -parseFloat(win.getComputedStyle(bar).top) || 1);
+    const room = wide ? W - 2 * Math.max(...barLinks.map(l => l.offsetWidth)) - 330 : W - 36, [na, nb] = barNames.querySelectorAll('span'), first = n => n.trim().split(/\s+/)[0]; let w = 1;
+    const size = two => { bar.classList.toggle('is-two', two); bar.style.setProperty('--nk', '1'); if (na) na.textContent = two ? first(A) : A; if (nb) nb.textContent = two ? first(B) : B; w = barNames.offsetWidth || 1; return Math.min(two ? .8 : 1, room / w); };
+    let k = size(false); if (k < .62 && nb) k = size(true);   // very long names: first names, one above the other; the full names stay on the page below
+    bar.style.setProperty('--nk', k.toFixed(3));
+    bar.style.setProperty('--ns', Math.min(bar.classList.contains('is-two') ? .74 : wide ? .6 : .66, (wide ? room : W - 2 * side) / (w * k)).toFixed(3)); runFit(); };
   const move = () => { tickQ = 0; if (!root.isConnected) return; const vh = win.innerHeight, max = doc.documentElement.scrollHeight - vh;
-    bar.style.setProperty('--done', clamp(win.scrollY / Math.max(1, max)).toFixed(4)); spy(); if (still) return;
+    bar.style.setProperty('--done', clamp(win.scrollY / Math.max(1, max)).toFixed(4)); const c = clamp((win.scrollY - barY) / barD); bar.style.setProperty('--c', still ? String(+(c > .5)) : c.toFixed(3)); bar.classList.toggle('is-slim', c > .5); spy(); if (still) return;
     const r = wrap.getBoundingClientRect(), H = hero.clientHeight, W = hero.clientWidth, span = wrap.offsetHeight - H;
     if (r.bottom > 0 && span > 0) { const q = clamp((bar.offsetHeight - r.top) / span), g = clamp((q - .22) / .66), e = g * g * (3 - 2 * g);
       inner.style.transform = `translate3d(0,${(-q * 26).toFixed(2)}vh,0)`; inner.style.opacity = (1 - clamp((q - .08) / .34)).toFixed(3); inner.style.visibility = q > .45 ? 'hidden' : '';
@@ -534,7 +578,8 @@ export function page(root, { config, content, image, cleanups, still }) {
   win.addEventListener('scroll', ask, { passive: true }); win.addEventListener('resize', ask); cleanups.push(() => { win.removeEventListener('scroll', ask); win.removeEventListener('resize', ask); });
   const onHash = () => win.document.querySelectorAll('dialog.rw-lb[open], dialog.rw-sheet[open], dialog.rw-menu[open]').forEach(d => d.close());
   win.addEventListener('hashchange', onHash); cleanups.push(() => win.removeEventListener('hashchange', onHash));
-  win.requestAnimationFrame(() => { move(); gp._show?.(); const m = /^#rw-([a-z]+)$/.exec(win.location.hash); if (m && pages[m[1]]) pages[m[1]].scrollIntoView({ behavior: 'instant' }); });
+  const refit = () => { if (!root.isConnected) return; barFit(); move(); }, ro = new ResizeObserver(() => win.requestAnimationFrame(refit)); [bar, annBar, ...barLinks].forEach(x => ro.observe(x)); cleanups.push(() => ro.disconnect()); doc.fonts?.ready.then(refit);
+  win.requestAnimationFrame(() => { refit(); gp._show?.(); const m = /^#rw-([a-z]+)$/.exec(win.location.hash); if (m && pages[m[1]]) pages[m[1]].scrollIntoView({ behavior: 'instant' }); });
   doc.addEventListener('nyotly:opened', () => root.classList.add('rw-entered'), { once: true });
   if (still || new URLSearchParams(win.location.search).has('open')) root.classList.add('rw-entered');
   doc.addEventListener('nyotly:replied', e => { if (e.detail === 'yes' && root.isConnected && !still) { const r = h('div', { class: 'rw-rain', 'aria-hidden': 'true' }, Array.from({ length: 30 }, () => h('i', { style: `--x:${Math.random() * 100}%;--d:${Math.random() * 1.5}s;--r:${Math.random() * 360}deg` }))); app.append(r); setTimeout(() => r.remove(), 5000); } });
