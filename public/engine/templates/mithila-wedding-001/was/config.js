@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-27T20:47:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { weddingSchema } from '../../../library/wedding.js';
 // Template: Mithila Wedding — Madhubani Heritage (mithila-wedding-001)
 // Kohbar door opening → painted cover frame → invitation card → the couple (Mithila portraits or the couple's photos)

@@ -13,7 +13,7 @@ export const config = {
   version: 1,
   timezoneOffset: '+05:30',
   layout: 'classic',
-  own: true, since: '2026-12-25T20:50:00Z',
+  own: true, since: '2026-12-27T20:47:00Z',
 
   catalogue: {
     opening: 'doors', opens: 'A wall that paints itself from one red dot', palette: 'sunlit', style: 'Traditional',
