@@ -5,7 +5,7 @@
 //   getDressPalette('mehendi')                                the colours and mood of an event
 // Works in the browser, the Worker and Node. The full catalogue (usage, source, notes) is /assets/nyotly-wedding/asset-manifest.json.
 import { CATEGORIES, PALETTES, ROWS } from './data.js';
-const make = ([id, c, src, width, height, f, name, tags]) => Object.freeze({ id, name, category: CATEGORIES[c], src, png: src.startsWith('/assets/') ? src.replace(/\.webp$/, '.png') : null, width, height,
+const make = ([id, c, src, width, height, f, name, tags]) => Object.freeze({ id, name, category: CATEGORIES[c], src, png: src.startsWith('/assets/') && !(f & 16) ? src.replace(/\.webp$/, '.png') : null, width, height,
   transparent: !!(f & 1), animationReady: !!(f & 2), scene: !!(f & 4), ready: !(f & 8), tags: Object.freeze(tags.split(' ').filter(Boolean)) });
 let byId; const all = () => byId || (byId = new Map(ROWS.map(r => [r[0], make(r)])));
 const ALIAS = { 'dress-code': 'dress-code-fashion', palace: 'palace-and-architecture', mandap: 'wedding-mandap', events: 'wedding-events', rituals: 'wedding-rituals', baraat: 'baraat-and-celebrations', ganesh: 'ganesh-and-pooja', pooja: 'ganesh-and-pooja', florals: 'floral-elements', opening: 'opening-and-envelope', stationery: 'invitation-stationery', animation: 'animation-assets', family: 'family-moments' };

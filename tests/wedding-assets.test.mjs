@@ -27,7 +27,7 @@ test('guest information and food artwork is in place', () => {
   assert.equal(getWeddingAssets('diet').length, 6); assert.ok(getWeddingAssets('guest-information').length > 12); assert.ok(getWeddingAssets('food-and-dining').length > 20);
 });
 test('every ritual picture Rajwada can show exists in the library', async () => {
-  const src = (await import('node:fs')).readFileSync(new URL('../public/engine/templates/rajwada-wedding-001/own.js', import.meta.url), 'utf8');
+  const src = (await import('node:fs')).readFileSync(new URL('../public/engine/templates/nyota-wedding-001/own.js', import.meta.url), 'utf8');
   const block = src.slice(src.indexOf('const RITUALS'), src.indexOf('const evIcon')), ids = [...block.matchAll(/', '([a-z0-9-]+)'\]/g)].map(m => m[1]);
   assert.equal(ids.length, 14);
   for (const id of ids) assert.ok(getWeddingAsset(id)?.ready, id);
@@ -47,4 +47,9 @@ test('the registry finds artwork by ID, category and tag', () => {
   assert.ok(getWeddingAssets('opening', { includeDrafts: true }).length > getWeddingAssets('opening').length); assert.ok(getWeddingAssets('haldi', { tags: ['women'] }).some(a => a.id === 'outfit-women-haldi'));
   assert.equal(getDressPalette('Haldi').colours.length, 4); assert.equal(getDressPalette('unknown'), null);
   const by = new Map(man.assets.map(a => [a.id, a])); for (const a of getWeddingAssets('', { includeDrafts: true })) { const m = by.get(a.id); assert.deepEqual([a.src, a.width, a.height, a.transparent, a.category], [m.webPath, m.width, m.height, m.transparent, m.category], a.id); }
+});
+test("the groom's own Haldi and Mehendi pictures are ready; palms with painted initials are never picked", () => {
+  for (const id of ['groom-haldi-f', 'groom-mehendi-f']) { const a = getWeddingAsset(id); assert.ok(a.ready, id); assert.equal(a.png, null); assert.ok(existsSync(P + a.src)); }
+  assert.equal(getWeddingAssets('haldi', { tags: ['groom', 'picture'] }).length, 6);
+  for (const id of ['groom-mehendi-b', 'groom-mehendi-d']) assert.equal(getWeddingAsset(id).ready, false, id);
 });

@@ -6,7 +6,8 @@ export const tracks = {
   'cheerful-day':    { title: 'Cheerful Day',    mood: 'cheerful',   seconds: 69 },
   'devotional-dawn': { title: 'Devotional Dawn', mood: 'devotional', seconds: 64 },
   'elegant-evening': { title: 'Elegant Evening', mood: 'elegant',    seconds: 63 },
-  'festive-lights':  { title: 'Festive Lights',  mood: 'festive',    seconds: 65 }
+  'festive-lights':  { title: 'Festive Lights',  mood: 'festive',    seconds: 65 },
+  'shubh-milan':     { title: 'Shubh Milan',     mood: 'soft wedding', seconds: 85 }   // Nyota Wedding's own; any family can pick it
 };
 const VERSION = 'v1';
 export const trackFiles = id => ({ m4a: `/engine/music/${id}.${VERSION}.m4a`, webm: `/engine/music/${id}.${VERSION}.webm` });

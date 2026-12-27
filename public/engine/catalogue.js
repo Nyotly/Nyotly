@@ -70,10 +70,10 @@ export function mix(n) {
 }
 /* Our best designs, hand-picked (signature artwork and openings, plus the best sellers), in showcase order.
    Anything missing or unpublished is skipped and the rest is filled from mix(). */
-const BEST = ['ivory-floral-wedding', 'royal-burgundy-wedding', 'midnight-lanterns-birthday', 'diya-aarti-puja', 'temple-dawn-wedding', 'moon-cradle-baby',
+const BEST = ['nyota-wedding', 'ivory-floral-wedding', 'royal-burgundy-wedding', 'midnight-lanterns-birthday', 'diya-aarti-puja', 'temple-dawn-wedding', 'moon-cradle-baby',
   'green-threshold-housewarming', 'mithila-wedding', '18th-birthday', 'royal-mirror-garden-wedding', 'aangan-kolam-puja', 'anand-karaj',
   'sangeet', 'dehleez-housewarming', 'heirloom-wedding', 'mahashivratri', 'bachelorette-party', 'jhoola-baby',
-  'golden-jubilee', 'janmashtami', 'velvet-stage-wedding', '60th-birthday', 'save-the-date', 'nikah'].map(id => id + '-001');
+  'golden-jubilee', 'janmashtami', '60th-birthday', 'save-the-date', 'nikah'].map(id => id + '-001');
 export function best(n) {
   const out = BEST.map(id => designs.find(d => d.id === id && d.status === 'available')).filter(Boolean).slice(0, n);
   for (const d of mix(n * 2)) { if (out.length >= n) break; if (!out.includes(d)) out.push(d); }

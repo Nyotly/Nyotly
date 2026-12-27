@@ -1,9 +1,9 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { index } from '../public/engine/templates/index.js'; import { getTemplate, templateIds } from '../public/engine/templates/registry.js'; import { BIG, SMALL, PRICE } from '../public/engine/prices.js';
+import { index } from '../public/engine/templates/index.js'; import { getTemplate, templateIds } from '../public/engine/templates/registry.js'; import { BIG, SMALL, PRICE, SIGNATURE } from '../public/engine/prices.js';
 test('every design is sold at the price list, and cards and checkout agree', () => {
   const seen = new Set();
   for (const d of index) { const o = d.for?.[0]; seen.add(o);
-    const want = BIG.has(o) || d.occasion === 'corporate' ? PRICE.big : SMALL.has(o) ? PRICE.small : d.occasion === 'wedding' ? PRICE.wedding : PRICE.standard;
+    const want = SIGNATURE[d.id] ?? (BIG.has(o) || d.occasion === 'corporate' ? PRICE.big : SMALL.has(o) ? PRICE.small : d.occasion === 'wedding' ? PRICE.wedding : PRICE.standard);
     assert.equal(d.price, want, d.id); assert.equal(getTemplate(d.id).catalogue.price, want, d.id); }
   for (const o of [...BIG, ...SMALL]) { assert.ok(seen.has(o), `no design for ${o}`); assert.ok(!(BIG.has(o) && SMALL.has(o)), o); }
   assert.ok(templateIds.length > index.length);

@@ -548,7 +548,7 @@ async function guests(pane, ws) {
 }
 function inviteText(ws, g) {
   const greet = g.greeting || `Dear ${g.name}${g.family ? ' & family' : ''},`;
-  return `${greet}\n\nWith joy, we invite you to celebrate with ${ws.names || 'us'}${ws.date ? ` on ${fmtDate(ws.date)}` : ''}.\n\nYour personal invitation (please reply here): ${g.url}\n\nWith love`;
+  return `${greet}\n\n${g.message || `With joy, we invite you to celebrate with ${ws.names || 'us'}${ws.date ? ` on ${fmtDate(ws.date)}` : ''}.`}\n\nYour personal invitation (please reply here): ${g.url}\n\nWith love`;
 }
 /* a reply given by phone or in person: the host records or corrects it; the earlier reply stays in History */
 function replyDlg(g) {
@@ -583,6 +583,7 @@ function guestForm(g = null) {
     category: h('input', { id: 'gf-cat', maxlength: '40', value: g?.category || '', placeholder: "e.g. Bride's side, Office", list: 'gf-cats' }),
     table: h('input', { id: 'gf-table', maxlength: '40', value: g?.table || '' }),
     greeting: h('input', { id: 'gf-greet', maxlength: '160', value: g?.greeting || '', placeholder: 'e.g. Respected Sharma ji,' }),
+    message: h('textarea', { id: 'gf-inv', maxlength: '400', rows: '3', placeholder: 'e.g. Chacha ji, no celebration of ours is complete without you.' }, g?.message || ''),
     notes: h('textarea', { id: 'gf-notes', maxlength: '500', rows: '2' }, g?.notes || ''),
     vip: h('input', { type: 'checkbox', id: 'gf-vip', checked: g?.vip }),
   };
@@ -595,6 +596,7 @@ function guestForm(g = null) {
     h('div', { class: 'grid2' }, fld('gf-allowed', 'People on this invitation', f.allowed, 'They cannot RSVP for more.'), fld('gf-cat', 'Group (optional)', f.category)),
     fns.length > 1 ? h('fieldset', { class: 'field', style: 'border:0;padding:0;margin:0' }, h('legend', { class: 'lbl', text: 'Invited to' }), fns.map((x, i) => h('label', { class: 'chk' }, fnBoxes[i], h('span', { text: x })))) : null,
     h('div', { class: 'grid2' }, fld('gf-table', 'Table (optional)', f.table), fld('gf-greet', 'Personal greeting (optional)', f.greeting)),
+    fld('gf-inv', 'Personal invitation message (optional)', f.message, 'Only this guest sees it, above the reply form on their link and in the WhatsApp message. Leave it empty to use the family message.'),
     fld('gf-notes', 'Private notes (optional)', f.notes), h('label', { class: 'chk' }, f.vip, h('span', { text: 'VIP guest' })),
     msg, h('div', { class: 'row' }, save,
       g ? h('button', { type: 'button', class: 'btn btn-sm', onclick: () => linkAction(g, 'relink', 'Create a new personal link? The old link stops working.') }, 'New link') : null,
@@ -602,14 +604,14 @@ function guestForm(g = null) {
       g ? h('button', { type: 'button', class: 'btn btn-d btn-sm', onclick: async () => { if (!confirm(`Remove ${g.name} from the guest list? Their RSVP stays in your RSVP list.`)) return; await send(P(`/guests/${g.id}`), 'DELETE'); dlg.close(); toast('Guest removed.'); refresh(); } }, 'Remove') : null));
   form.addEventListener('submit', async e => {
     e.preventDefault(); msg.textContent = '';
-    const body = { name: f.name.value, family: f.family.value, phone: f.phone.value, allowed: Number(f.allowed.value), category: f.category.value, table: f.table.value, greeting: f.greeting.value, notes: f.notes.value, vip: f.vip.checked,
+    const body = { name: f.name.value, family: f.family.value, phone: f.phone.value, allowed: Number(f.allowed.value), category: f.category.value, table: f.table.value, greeting: f.greeting.value, message: f.message.value, notes: f.notes.value, vip: f.vip.checked,
       functions: fnBoxes.length > 1 ? fnBoxes.filter(b => b.checked).map(b => b.value) : null };
     if (!body.name.trim()) { msg.textContent = 'Please enter a name.'; msg.className = 'msg bad'; f.name.focus(); return; }
     if (fnBoxes.length > 1 && !body.functions.length) { msg.textContent = 'Choose at least one function.'; msg.className = 'msg bad'; return; }
     save.disabled = true;
     try {
       if (g) await send(P(`/guests/${g.id}`), 'PATCH', body);
-      else { const r = await send(P('/guests'), 'POST', body); if (!r.added) throw new Error(r.skipped?.[0]?.reason || 'Not added.'); }
+      else { const r = await send(P('/guests'), 'POST', body); if (!r.added) throw new Error(r.skipped?.[0]?.reason || 'Not added.'); if (r.warning) alert(`${body.name.trim()} was added, but: ${r.warning}`); }
       dlg.close(); toast(g ? 'Saved.' : `${body.name.trim()} added.`, 'good'); refresh();
     } catch (err) { msg.textContent = err.message; msg.className = 'msg bad'; save.disabled = false; }
   });
