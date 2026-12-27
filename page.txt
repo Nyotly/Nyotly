@@ -1,0 +1,9 @@
+404 http://localhost:8790/pv/engine/templates/royal-mirror-garden-wedding-001/assets/evening-800.webp
+404 http://localhost:8790/pv/engine/templates/royal-mirror-garden-wedding-001/assets/swing-800.webp
+404 http://localhost:8790/pv/engine/templates/royal-mirror-garden-wedding-001/assets/throne-800.webp
+404 http://localhost:8790/pv/engine/templates/royal-mirror-garden-wedding-001/assets/twirl-800.webp
+404 http://localhost:8790/pv/engine/templates/royal-mirror-garden-wedding-001/assets/walk-800.webp
+404 http://localhost:8790/pv/engine/templates/royal-mirror-garden-wedding-001/assets/courtyard-800.webp
+height 16963
+sideways 0
+opening again: true
