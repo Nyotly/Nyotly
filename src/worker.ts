@@ -584,7 +584,7 @@ async function guestPage(env: Env, req: Request, slug: string, ctx?: ExecutionCo
     try { const g = await guestFromToken(env, H_, inv, guestToken); if (g) { guestId = g.id; guest = { ...(await guestPayload(env, H_, g, settings, content)), token: guestToken }; } } catch { /* fall back to the general page */ }
   }
   logRequest(env, H_, ctx, req, inv, guestId);
-  content = forHost(content) as typeof content;   // one family's card: the other family's own functions never reach the page
+  content = forHost(content, new URL(req.url).searchParams.get('from')) as typeof content;   // one family's card: the other family's own functions never reach the page
   const cover = (content!.cover || {}) as Json;
   const names = [cover.partnerA, cover.partnerB].filter(x => typeof x === 'string' && x.trim()).join(' & ');
   const tcfg = getTemplate(inv.template_id) as any;
@@ -607,7 +607,7 @@ async function apiPublic(env: Env, req: Request, slug: string, action: string | 
   if (!inv || !content) return err(404, 'Invitation not found');
   if (!isLive(inv)) return err(403, 'This invitation has not been published yet.', { code: 'not_published' });
 
-  if (!action && req.method === 'GET') return json({ templateId: inv.template_id, made: inv.created_at ?? null, isDemo: inv.is_demo, content });
+  if (!action && req.method === 'GET') return json({ templateId: inv.template_id, made: inv.created_at ?? null, isDemo: inv.is_demo, content: forHost(content, new URL(req.url).searchParams.get('from')) });
   const withSettings = async () => ({ ...inv, settings: studioSettings(await loadSettings(env, inv.id), content) });
   if (action === 'rsvp' && req.method === 'POST') {
     const res = await submitRsvp(env, H_, req, await withSettings(), content, ctx);

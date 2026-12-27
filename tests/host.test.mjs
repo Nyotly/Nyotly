@@ -1,6 +1,6 @@
 // One family's card: its own functions, its own order of names; everything saved earlier stays as it was.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { forHost, functionNames, mixedSides, fieldSide } from '../public/engine/library/host.js'; import { validateContent } from '../public/engine/schema.js';
+import { forHost, functionNames, mixedSides, fieldSide, sideLinks } from '../public/engine/library/host.js'; import { validateContent } from '../public/engine/schema.js';
 import { config } from '../public/engine/templates/rajwada-wedding-001/config.js';
 const C = { cover: { partnerA: 'Janaki', partnerB: 'Amit' }, couple: { show: true, nameA: 'Janaki', nameB: 'Amit', bioA: 'a', bioB: 'b', littleThings: [{ label: 'x', a: '1', b: '2' }] },
   events: { show: true, items: [{ name: 'Haldi', side: 'bride' }, { name: 'Haldi', side: 'groom' }, { name: 'Wedding' }] } };
@@ -15,3 +15,8 @@ test('the form knows which side a field belongs to', () => { assert.equal(fieldS
   for (const k of ['couple', 'family']) { const n = { bride: 0, groom: 0 }; for (const f of config.schema.sections.find(x => x.key === k).fields) { const w = fieldSide(k, f.key); if (w) n[w]++; } assert.ok(n.bride > 1); assert.equal(n.bride, n.groom); } });
 test('a family can be taken off the card without losing its words', () => { const c = { cover: {}, family: { brideFamily: 'Tiwari', bridePhoto: 'media:x', groomFamily: 'Saxena', members: [{ side: 'bride', name: 'a' }, { side: 'groom', name: 'b' }], brideShow: false } }, r = forHost(c);
   assert.equal(r.family.brideFamily, ''); assert.equal(r.family.bridePhoto, ''); assert.deepEqual(r.family.members.map(m => m.name), ['b']); assert.equal(r.family.groomFamily, 'Saxena'); assert.equal(c.family.brideFamily, 'Tiwari'); });
+test('one combined card, a link for each side: right functions, and RSVP names the server accepts', () => { const b = forHost(C, 'bride'), g = forHost(C, 'groom'), all = functionNames(C);
+  assert.deepEqual(functionNames(b), ['Haldi (Bride’s side)', 'Wedding']); assert.deepEqual(functionNames(g), ['Haldi (Groom’s side)', 'Wedding']); for (const n of [...functionNames(b), ...functionNames(g)]) assert.ok(all.includes(n));
+  assert.equal(g.cover.partnerA, 'Amit'); assert.equal(forHost(C, 'x'), C); assert.equal(forHost(from('bride'), 'groom').events.items.length, 2); assert.equal(forHost(from('bride'), 'groom').cover.partnerA, 'Janaki');
+  assert.deepEqual(sideLinks(C, '/i/a').map(l => l.url), ['/i/a?from=bride', '/i/a?from=groom']); assert.deepEqual(sideLinks(from('bride'), '/i/a'), []); });
+test('the closing line follows the names only when it is the names', () => { const c = { ...from('groom'), closing: { signature: 'Janaki & Amit', monogram: 'Our own' } }; assert.equal(forHost(c).closing.signature, 'Amit & Janaki'); assert.equal(forHost(c).closing.monogram, 'Our own'); });

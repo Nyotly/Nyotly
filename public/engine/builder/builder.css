@@ -193,3 +193,4 @@ button.bj-m:focus-visible{outline:2px solid #B78A42;outline-offset:3px}
 
 body:has(.bd-main){overflow-x:clip}
 .bj-l{color:#6B5F58}.bd-count{color:#80591C}
+.bd-form .ed-item .ed-field::after{display:none}

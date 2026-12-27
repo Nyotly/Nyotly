@@ -98,7 +98,7 @@ async function main() {
   } else return fail('Invitation not found', 'Please check the link you were sent.');
 
   if (config.studio) return studioPage({ config, content, slug, mode, guest, settings, isDemo });
-  content = forHost(content);
+  const from = mode === 'live' && /^(bride|groom)$/.exec(new URLSearchParams(location.search).get('from') || '')?.[0]; content = forHost(content, from);
   document.body.dataset.theme = config.id;
   // only this design's opening is downloaded; it travels alongside the styles
   const type = Object.hasOwn(OPENINGS, config.opening?.type || '') ? config.opening.type : 'envelope';
@@ -111,7 +111,7 @@ async function main() {
   document.title = `${namesText(c)} · ${config.titleSuffix || 'Wedding invitation'}`;
   const when = eventInstant(c.date, c.time, config.timezoneOffset);
 
-  const shareUrl = slug ? `${location.origin}/i/${slug}` : location.href;
+  const shareUrl = slug ? `${location.origin}/i/${slug}${from ? `?from=${from}` : ''}` : location.href;   // shared on as the same side's card
   const view = renderInvitation({ config, content, isDemo, shareUrl, rsvp: rsvpSection({ slug, mode, guest, settings }) });
   app.replaceChildren(view.el);
   if (config.layout === 'book') makeBook(view.el, config);   // pages turned sideways (book designs)

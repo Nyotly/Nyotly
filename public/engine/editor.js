@@ -2,7 +2,7 @@
 // Access: /manage#t=<secret>. The token stays in the URL fragment, which browsers
 // never send to the server, and is passed to the API only in an Authorization header.
 // Manual save: edits stay a local draft until "Save changes" publishes a new version.
-import { fieldSide, sideOf } from './library/host.js';
+import { fieldSide, sideOf, sideLinks, FUNCTION_PICKS } from './library/host.js';
 import { PLANS, planOf, upgradeCost } from './studio/plan.js';
 import { makeBook } from './book.js';
 import { loadTemplate } from './templates/setup.js';
@@ -245,6 +245,37 @@ function ownSideFirst(rows) {
   return out;
 }
 
+/** Usual functions to add with one tap; the wedding itself takes the date and time already given. */
+function functionPicks(path) {
+  if (S.config.occasion !== 'wedding') return null;
+  const have = new Set((getAt(S.draft, path) || []).map(e => String(e.name || '').trim().toLowerCase())), left = FUNCTION_PICKS[hostNow()].filter(n => !have.has(n.toLowerCase()));
+  if (!left.length || (getAt(S.draft, path) || []).length >= 16) return null;
+  const f = S.config.schema.sections.find(x => x.key === 'events').fields.find(x => x.key === 'items'), cv = S.draft.cover || {};
+  return h('div', { class: 'ed-picks' }, h('p', { class: 'ed-help', text: 'Tap the functions you are having. Skip the rest.' }), h('div', { class: 'ed-row' }, left.map(n => h('button', { type: 'button', class: 'ed-pick', onclick: () => {
+    const e = Object.fromEntries(f.itemFields.map(sf => [sf.key, sf.type === 'id' ? newId() : sf.default ?? (sf.type === 'toggle' ? false : '')])); e.name = n; if (n === 'Wedding') { e.date = cv.date || ''; e.start = cv.time || ''; }
+    if (!Array.isArray(getAt(S.draft, path))) setAt(S.draft, path, []); getAt(S.draft, path).push(e); changed(true); S.panel.querySelector('.ed-pick')?.focus({ preventScroll: true }); } }, `+ ${n}`))));
+}
+/** Many functions share a place: copy it from a function that already has one. */
+function samePlace(path, i) {
+  const all = getAt(S.draft, path), e = all[i]; if (e.venue || e.address || e.mapsUrl) return null;
+  const seen = new Set(), from = all.filter(o => o !== e && (o.venue || o.address) && !seen.has(o.venue + '|' + o.address) && seen.add(o.venue + '|' + o.address)).slice(0, 4); if (!from.length) return null;
+  return h('div', { class: 'ed-picks' }, h('p', { class: 'ed-help', text: 'Same place as another function?' }), h('div', { class: 'ed-row' }, from.map(o => h('button', { type: 'button', class: 'ed-pick', onclick: () => { for (const k of ['venue', 'address', 'mapsUrl']) e[k] = o[k] || ''; changed(true); } }, `${o.venue || o.address}${o.name ? ` (${o.name})` : ''}`))));
+}
+/** One combined card, separate links: each side's guests see their own functions and the shared ones. */
+const linkRows = () => { const l = sideLinks(S.draft, S.guestUrl); return l.length ? h('div', { class: 'ed-sidelinks' }, h('h3', { text: 'Separate links for each side' }), h('p', { class: 'ed-muted', text: 'Each side’s guests see their own functions and the shared ones. The main link shows everything.' }),
+  l.map(x => h('div', { class: 'ed-row' }, h('b', { text: x.label }), h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => copy(x.url, 'Link copied.') }, 'Copy link'), h('a', { class: 'ed-btn ed-btn-quiet', href: x.url, target: '_blank', rel: 'noopener' }, 'Open')))) : null; };
+
+/** A wedding function needs a name, day, time and place; everything else waits under one line until it is wanted. */
+const FN_MAIN = ['id', 'name', 'date', 'start', 'end', 'side', 'venue', 'address', 'mapsUrl'];
+function foldMore(path, i, item, els, f) {
+  if (path !== 'events.items' || S.config.occasion !== 'wedding') return els;
+  const last = `${path}.${i}.`, more = els.filter(el => { const k = el?.dataset?.path; return k && !FN_MAIN.includes(k.replace(last, '')); }); if (!more.length) return els;
+  const used = f.itemFields.some(sf => !FN_MAIN.includes(sf.key) && !['toggle', 'select'].includes(sf.type) && item[sf.key]), key = `fn-${item.id || i}`;
+  const d = h('details', { class: 'ed-other' }, h('summary', { text: 'More details: photo, dress code, rituals… (optional)' }), more); d.open = (S.openSides ||= {})[key] ?? used;
+  d.addEventListener('toggle', () => { S.openSides[key] = d.open; });
+  return [...els.filter(el => !more.includes(el)), d];
+}
+
 function listWidget(f, path) {
   const items = getAt(S.draft, path) || [];
   const box = h('div', { class: 'ed-list', 'data-path': path });
@@ -257,9 +288,10 @@ function listWidget(f, path) {
         h('button', { type: 'button', class: 'ed-icon', 'aria-label': `Move ${f.itemLabel} ${i + 1} up`, disabled: i === 0, onclick: () => move(i, -1) }, '↑'),
         h('button', { type: 'button', class: 'ed-icon', 'aria-label': `Move ${f.itemLabel} ${i + 1} down`, disabled: i === items.length - 1, onclick: () => move(i, 1) }, '↓'),
         h('button', { type: 'button', class: 'ed-icon ed-danger', 'aria-label': `Remove ${f.itemLabel} ${i + 1}`, onclick: () => { if (confirm(`Remove ${f.itemLabel.toLowerCase()} ${i + 1}?`)) { getAt(S.draft, path).splice(i, 1); changed(true); } } }, '✕')),
-      f.itemFields.filter(sf => !(path === 'events.items' && sf.key === 'side' && hostNow() !== 'both' && [undefined, 'both', hostNow()].includes(item.side || undefined))).map(sf => fieldWidget(sf, `${path}.${i}.${sf.key}`))));
+      foldMore(path, i, item, f.itemFields.filter(sf => !(path === 'events.items' && sf.key === 'side' && hostNow() !== 'both' && [undefined, 'both', hostNow()].includes(item.side || undefined))).flatMap(sf => [path === 'events.items' && sf.key === 'venue' && S.config.occasion === 'wedding' ? samePlace(path, i) : null, fieldWidget(sf, `${path}.${i}.${sf.key}`)]), f)));
   });
   const blank = () => Object.fromEntries(f.itemFields.map(sf => [sf.key, sf.type === 'id' ? newId() : sf.type === 'toggle' ? !!sf.default : sf.type === 'select' ? (sf.default ?? sf.options?.[0]?.[0] ?? '') : '']));
+  if (path === 'events.items') { const pk = functionPicks(path); if (pk) box.append(pk); }
   box.append(h('button', { type: 'button', class: 'ed-btn ed-add', disabled: items.length >= f.maxItems,
     onclick: () => { const b = blank(); if (path === 'family.members' && hostNow() !== 'both') b.side = hostNow(); getAt(S.draft, path).push(b); changed(true); requestAnimationFrame(() => box.querySelector('.ed-item:last-of-type input')?.focus()); } },
     items.length >= f.maxItems ? `Maximum ${f.maxItems} reached` : `+ Add ${f.itemLabel.toLowerCase()}`),
@@ -368,7 +400,7 @@ function securityPanel() {
     h('div', { class: 'ed-card' }, h('h3', { text: 'Guest link (public)' }), h('p', { class: 'ed-muted', text: 'Share this with your guests. They can view the invitation and RSVP, but cannot edit anything.' }),
       h('code', { class: 'ed-url', text: S.guestUrl }), h('div', { class: 'ed-row' },
         h('button', { type: 'button', class: 'ed-btn', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy guest link'),
-        h('a', { class: 'ed-btn ed-btn-quiet', href: S.guestUrl, target: '_blank', rel: 'noopener' }, 'Open guest page'))),
+        h('a', { class: 'ed-btn ed-btn-quiet', href: S.guestUrl, target: '_blank', rel: 'noopener' }, 'Open guest page')), linkRows()),
     sessionSlug ? h('div', { class: 'ed-card' }, h('h3', { text: 'Signed in with your mobile number' }),
       h('p', { class: 'ed-muted', text: 'You opened this editor from My Invitations. Guest lists, RSVPs, helpers and receipts are in your dashboard.' }),
       h('a', { class: 'ed-btn', href: `/my-invitations#inv=${sessionSlug}` }, 'Back to dashboard')) :
@@ -895,6 +927,7 @@ function sharedDialog() {
   const dlg = h('dialog', { class: 'ed-dialog', 'aria-label': 'Invitation saved' },
     h('h2', { class: 'ed-h2', text: 'Saved — guests now see your latest invitation' }),
     h('code', { class: 'ed-url', text: S.guestUrl }),
+    linkRows(),
     h('p', { class: 'ed-muted', text: 'You can come back and change anything, any time. Guests always see the latest saved version.' }),
     h('div', { class: 'ed-row' },
       h('a', { class: 'ed-btn', href: wa, target: '_blank', rel: 'noopener' }, 'Share on WhatsApp'),

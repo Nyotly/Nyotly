@@ -359,7 +359,7 @@ export function page(root, { config, content, image, cleanups, still }) {
   /* ═════ FAMILIES: each side on its own revolving gallery, then together ═════ */
   const fam = on('family') ? content.family : null, members = (fam?.members || []).filter(m => m.name);
   if (fam && (members.length || fam.brideFamily || fam.groomFamily || realPhoto(fam.bridePhoto) || realPhoto(fam.groomPhoto))) {
-    const p = mk('families', 'Families'); pageHead(p, 'हमारा परिवार', fam.title || (host === 'both' ? 'Two families, one celebration' : 'With our family’s blessings'), fam.intro);
+    const p = mk('families', 'Families'); pageHead(p, 'हमारा परिवार', (host === 'both' || !/two families/i.test(fam.title || '')) && fam.title || (host === 'both' ? 'Two families, one celebration' : 'With our family’s blessings'), fam.intro);
     const sides = [['bride', fam.brideTitle || 'The bride’s family', fam.brideFamily, demoBadge && art.brideFamily, nameOf.bride], ['groom', fam.groomTitle || 'The groom’s family', fam.groomFamily, demoBadge && art.groomFamily, nameOf.groom]]
       .filter(([k, , line]) => line || realPhoto(fam[`${k}Photo`]) || members.some(m => m.side === k)).sort((a, b) => (b[0] === host) - (a[0] === host));   // the family sending the card comes first
     const sheet = makeSheet(app);

@@ -179,3 +179,10 @@ test('Studio: guests can add photos only when that is part of the design', async
   const seen = async (c, set = {}) => { await buySetup(c, 3); db.invitations[0].settings = set; const r = await call('/api/i/victim-wedding/photo', { body: {} }); return (await r.json()).error; };
   assert.match(await seen(page(2), { memories: { photosOpen: true } }), /not open/); assert.doesNotMatch(await seen(page(1, { gp: true })), /not open/); assert.match(await seen(page(1, { gp: true }), { memories: { photosOpen: false } }), /not open/);
 });
+
+test('a combined wedding card opens as one side’s card, and that side’s RSVP is accepted', async () => {
+  await reset(); const c = { cover: { partnerA: 'Janaki', partnerB: 'Amit', date: '2027-01-29' }, couple: { show: true }, rsvp: { show: true, allowGuestCount: true, maxGuests: 5 }, events: { show: true, items: [{ name: 'Haldi', side: 'bride', address: 'Her home' }, { name: 'Haldi', side: 'groom', address: 'His home' }, { name: 'Wedding', side: 'both' }] } };
+  db.invitation_versions[0].content = c; const get = async q => { const r = await call(`/api/i/victim-wedding${q}`); return (await r.json()).content; };
+  assert.equal((await get('')).events.items.length, 3); const b = await get('?from=bride'), g = await get('?from=groom'); assert.ok(!JSON.stringify(b).includes('His home')); assert.ok(!JSON.stringify(g).includes('Her home')); assert.equal(g.cover.partnerA, 'Amit');
+  assert.equal((await get('?from=evil')).events.items.length, 3);
+  c.cover.hostSide = 'bride'; assert.ok(!JSON.stringify(await get('')).includes('His home')); assert.ok(!JSON.stringify(await get('?from=groom')).includes('His home')); });

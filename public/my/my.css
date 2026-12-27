@@ -344,3 +344,4 @@ dialog.dlg::backdrop{background:rgba(30,20,24,.45)}
 @media (max-width:759px){.hx-mini{grid-template-columns:44px 1fr;gap:8px 12px;padding:12px 14px}.hx-mini .hx-art{width:44px;border-radius:9px}.hx-mini .hx-art-tap,.hx-mini .hx-cd,.hx-mini .hx-cd-done,.hx-mini .hx-until,.hx-mini .hx-eye,.hx-mini .hx-acts{display:none}.hx-mini .hx-names{font-size:1.4rem;margin:0}}
 .chip-n{margin-left:6px;font-style:normal;font-weight:600;opacity:.62;font-variant-numeric:tabular-nums}
 .toolbar .sel{width:auto;flex:1 1 130px;min-width:0;max-width:260px}
+.hx-sides{flex-basis:100%;margin-top:10px}.hx-sides>p{margin:0 0 6px;font-size:.86rem;opacity:.85}.hx-sides .hx-btn{white-space:nowrap}
