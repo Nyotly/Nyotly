@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-27T23:10:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Wedding reception: a moonlit palace porch. One touch: the car draws up, the carpet rolls down the steps to its door and the
 // chandelier lights in the hall. Art: scripts/art/d_reception.py.

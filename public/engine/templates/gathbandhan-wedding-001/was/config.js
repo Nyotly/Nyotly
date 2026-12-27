@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-27T23:10:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { weddingSchema } from '../../../library/wedding.js';
 // Template: Gathbandhan (gathbandhan-wedding-001) — Wedding, traditional. Design studio batch 12, 20 Dec 2026.
 // Concept: the gathbandhan, the knot that ties the end of the bride's chunri to the groom's patka before the pheras, with

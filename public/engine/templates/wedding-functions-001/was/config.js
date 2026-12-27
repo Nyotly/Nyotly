@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-27T23:10:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Wedding functions: one invitation for the whole wedding. A white lake palace in Udaipur (an imagined façade, not a real hotel)
 // has five jharokhas; the guest opens each one: haldi, mehendi, sangeet, pheras and reception, each in its own colour, and the
