@@ -43,6 +43,13 @@ SHEETS = {
  'rituals-b': ('9024cc9e', 'sheet-28-wedding-ceremonies-set-a', 'Wedding ceremonies and Mithila Kohbar, set A', 'alpha', 'Real transparency. Close-up scenes end in straight edges.'),
  'rituals-c': ('aa8a867c', 'sheet-29-wedding-ceremonies-set-b', 'Wedding ceremonies and Mithila Kohbar, set B', 'alpha', 'Real transparency. Close-up scenes end in straight edges.'),
  'travel': ('dcad5edc', 'sheet-30-travel-weather-accommodation', 'Travel, weather and accommodation', 'alpha', 'Real transparency with clean edges.'),
+ # groom's Haldi (left half) and Mehendi (right half): finished pictures, not cut-outs
+ 'groom-hm-a': ('08ee25b1', 'sheet-31-groom-haldi-mehendi-a', "Groom's Haldi and Mehendi, set A", 'none', 'Two finished pictures side by side with soft painted edges.'),
+ 'groom-hm-b': ('ab5ea318', 'sheet-32-groom-haldi-mehendi-b', "Groom's Haldi and Mehendi, set B, floral arch", 'none', 'Two finished pictures, each inside its own floral arch card. The Mehendi palms carry the letters A and J.'),
+ 'groom-hm-c': ('5ee6e9ad', 'sheet-33-groom-haldi-mehendi-c', "Groom's Haldi and Mehendi, set C", 'none', 'Two finished pictures under a floral arch that ends at the picture edge.'),
+ 'groom-hm-d': ('2eccdcaa', 'sheet-34-groom-haldi-mehendi-d', "Groom's Haldi and Mehendi, set D", 'none', 'Two finished pictures side by side. Both Mehendi palms carry the letter A.'),
+ 'groom-hm-e': ('597f242e', 'sheet-35-groom-haldi-mehendi-e', "Groom's Haldi and Mehendi, set E", 'none', 'Two finished pictures side by side. The Mehendi picture has a painted sign reading Mehendi.'),
+ 'groom-hm-f': ('c72d16a9', 'sheet-36-groom-haldi-mehendi-f', "Groom's Haldi and Mehendi, set F", 'none', 'Two finished pictures side by side; the clearest pair.'),
 }
 A, B, F = 'couple set A', 'couple set B', 'family set'
 P = []   # (sheet, id, name, category, detected parts, box, tags, uses, options)
@@ -217,6 +224,12 @@ for S, rows in (
     for id, k, name, parts, box, t, *o in rows:
         p(S, id, name, k, parts, box, ('travel ' if S == 'travel' else 'ritual ') + t, 'guest-information travel stay' if S == 'travel' else 'events timeline blessing', **{'near': 16, **(o[0] if o else {})})
 
+LET = dict(status='concept', note='The palms show painted initials, so it suits only a couple with those letters. Never on another family\u2019s invitation.')
+for k, x1, x2, h, m in (('a', 761, 767, {}, {}), ('b', 769, 781, {}, LET), ('c', 762, 775, {}, {}), ('d', 764, 773, {}, LET), ('e', 764, 772, {}, dict(note='A painted sign in the picture reads Mehendi.')), ('f', 763, 779, {}, {})):
+    O = dict(rect=1, group=1, photo=1)
+    p(f'groom-hm-{k}', f'groom-haldi-{k}', f'Groom at his Haldi with friends, {k.upper()}', 'wedding-events', (), (0, 0, x1, 1024), 'haldi groom friends picture', 'events gallery', **O, **h)
+    p(f'groom-hm-{k}', f'groom-mehendi-{k}', f'Groom showing his Mehendi, {k.upper()}', 'wedding-events', (), (x2, 0, 1536, 1024), 'mehendi groom henna picture', 'events gallery', **O, **m)
+
 def load(key):
     up, fn, _, mode, _ = SHEETS[key]; im = Image.open(ORIG/f'{fn}.png')
     a = np.array(im.convert('RGBA'))
@@ -290,7 +303,9 @@ def build(sheet):
     a, raw = load(sheet); L = parts_of(a) if SHEETS[sheet][3] != 'none' else np.zeros(a.shape[:2], int); n = 0
     for s, id, name, cat, parts, box, tags, uses, o in P:
         if s != sheet: continue
-        im = cut(a, raw, L, parts, box, o); d = REFS if o.get('reference') else OUT/CAT[cat]; d.mkdir(parents=True, exist_ok=True); im.save(d/f'{id}.png', optimize=True); n += 1
+        im = cut(a, raw, L, parts, box, o); d = REFS if o.get('reference') else OUT/CAT[cat]; d.mkdir(parents=True, exist_ok=True); n += 1
+        if o.get('photo'): im.convert('RGB').save(d/f'{id}.webp', quality=86, method=6); continue   # a full picture: the PNG would only repeat the original sheet
+        im.save(d/f'{id}.png', optimize=True)
         if not o.get('reference'): im.save(d/f'{id}.webp', quality=88, alpha_quality=95, method=5)
     print(sheet, n)
 
@@ -316,9 +331,9 @@ def measure(f):
 def catalogue():
     assets, refs = [], []; web = lambda f: '/' + str(Path(f).relative_to(ROOT/'public'))
     for s, id, name, cat, parts, box, tags, uses, o in P:
-        d = REFS if o.get('reference') else OUT/CAT[cat]; f = d/f'{id}.png'; w, h, al = measure(f)
+        d = REFS if o.get('reference') else OUT/CAT[cat]; f = d/f'{id}.{"webp" if o.get("photo") else "png"}'; w, h, al = measure(f)
         if o.get('reference'): refs.append(dict(id=id, name=name, file=str(f.relative_to(ROOT)), width=w, height=h, transparent=al, why=o['reference'], source=SHEETS[s][1])); continue
-        a = dict(id=id, name=name, category=cat, folder=CAT[cat], path=web(f), webPath=web(f.with_suffix('.webp')), format='png', width=w, height=h, transparent=al, kind='scene' if o.get('group') else 'individual',
+        a = dict(id=id, name=name, category=cat, folder=CAT[cat], path=web(f), webPath=web(f.with_suffix('.webp')), format=f.suffix[1:], width=w, height=h, transparent=al, kind='scene' if o.get('group') else 'individual',
             tags=list(dict.fromkeys(tags)), recommendedUsage=uses, animationReady=bool(al and not o.get('rect') and (not o.get('niche') or o.get('cream')) and not o.get('arch') and not o.get('panel')), status=o.get('status', 'ready'), sharpUpTo=dict(width=w // 2, height=h // 2), needsLargerVersion=max(w, h) < 2400,
             collection='Royal painted wedding', source=SHEETS[s][1], provenance='Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.')
         if o.get('who'): a['character'] = o['who']
@@ -337,8 +352,8 @@ def catalogue():
     pal = palettes(); (OUT/CAT['colour-palettes-and-themes']/'event-palettes.json').write_text(json.dumps(pal, indent=1, ensure_ascii=False))
     man = dict(library='NYOTLY wedding artwork', generatedBy='scripts/art/wedding_library.py', note='Sizes and transparency are measured from the files. "sharpUpTo" is the largest size, in screen points, that stays crisp on a modern phone.', categories=[dict(key=c[3:], folder=c, count=sum(a['category'] == c[3:] for a in assets)) for c in CATS], assets=assets, referencePieces=refs, referenceSheets=sheets)
     (OUT/'asset-manifest.json').write_text(json.dumps(man, indent=1, ensure_ascii=False))
-    keys = [c[3:] for c in CATS]; rows = [[a['id'], keys.index(a['category']), a['webPath'], a['width'], a['height'], a['transparent'] * 1 + a['animationReady'] * 2 + (a['kind'] == 'scene') * 4 + (a['status'] != 'ready') * 8, a['name'], ' '.join(a['tags'])] for a in assets]
-    js = '// Made by scripts/art/wedding_library.py from asset-manifest.json. Do not edit by hand.\n// [id, category, web file, width, height, flags (1 transparent, 2 can animate, 4 group scene, 8 not ready), name, tags]\n'
+    keys = [c[3:] for c in CATS]; rows = [[a['id'], keys.index(a['category']), a['webPath'], a['width'], a['height'], a['transparent'] * 1 + a['animationReady'] * 2 + (a['kind'] == 'scene') * 4 + (a['status'] != 'ready') * 8 + (a['format'] == 'webp') * 16, a['name'], ' '.join(a['tags'])] for a in assets]
+    js = '// Made by scripts/art/wedding_library.py from asset-manifest.json. Do not edit by hand.\n// [id, category, web file, width, height, flags (1 transparent, 2 can animate, 4 group scene, 8 not ready, 16 WebP only), name, tags]\n'
     js += 'export const CATEGORIES = ' + json.dumps(keys) + ';\nexport const PALETTES = ' + json.dumps(pal['events'], ensure_ascii=False) + ';\nexport const ROWS = [\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in rows) + '\n];\n'
     (ROOT/'public/engine/wedding-assets/data.js').parent.mkdir(exist_ok=True); (ROOT/'public/engine/wedding-assets/data.js').write_text(js)
     print(len(assets), 'assets,', len(refs), 'reference pieces,', len(sheets), 'sheets'); return man

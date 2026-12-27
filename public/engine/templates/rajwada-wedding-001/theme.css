@@ -849,3 +849,33 @@ html:has(.rw-menu[open]){overflow:hidden}
 .rw-nav .rw-nav-r{margin:-16px 3px 0;padding-top:10px;min-height:70px;border-radius:44px 44px 14px 14px;background:linear-gradient(180deg,#96293F,var(--mr) 55%,#5E1022);color:#FBE9B8;box-shadow:inset 0 0 0 1.5px #74182B,inset 0 0 0 3px rgba(240,212,146,.75),0 -4px 16px rgba(116,24,43,.28)}
 .rw-nav .rw-nav-r[aria-current]{color:#FFF6DC;background:linear-gradient(180deg,#AD3650,#84203A 55%,#6A1528)}.rw-nav .rw-nav-r[aria-current]::before{display:none}.rw-nav .rw-nav-r span{letter-spacing:.06em;font-size:.8rem}.rw-nav .rw-nav-r:focus-visible{outline:3px solid #C5A15B;outline-offset:2px}
 @media(max-width:1079px){.rw-bar-rsvp{display:none}}
+/* phones: the music button lives in the header, opposite the menu */
+.rw-bar>.music-ctl:not(.music-yt-pill){position:absolute!important;inset:var(--by) 10px auto auto!important;z-index:1;transform:translateY(calc(-50% + var(--c)*(var(--hf) - var(--hh)/2 - var(--by))));padding:0!important;gap:0;background:none!important;box-shadow:none!important;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.rw-bar>.music-ctl .music-btn{width:44px;height:44px;background:none;color:var(--mr);box-shadow:none}.rw-bar>.music-ctl .music-btn::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(197,161,91,.75)}.rw-bar>.music-ctl .music-btn{position:relative}.rw-bar>.music-ctl .music-btn+.music-btn{display:none}
+.rw-bar>.music-ctl[data-state="playing"] .music-btn::before{border-color:var(--mr);animation:rwBeat 2.4s ease-in-out infinite}@keyframes rwBeat{50%{transform:scale(1.1);opacity:.45}}@media(prefers-reduced-motion:reduce){.rw-bar>.music-ctl .music-btn::before{animation:none!important}}
+/* first screen: the header already says the names and the date, so the picture carries the couple's own line instead */
+.has-couple .rw-hero-n,.has-couple .rw-hero-d time{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.has-couple .rw-hero-k{position:relative;z-index:1;width:auto;height:auto;overflow:visible;clip-path:none;margin:0 auto;padding:0 20px;max-width:15em;font:500 clamp(1.75rem,min(8vw,4.6svh),3rem)/1.16 var(--serif);color:#FFE6AE;text-wrap:balance;text-shadow:0 2px 14px #1C050B,0 0 2px #1C050B}
+.has-couple .rw-hero-d{margin-top:8px}.has-couple .rw-hero-d span{font:500 1.15rem/1.3 var(--serif)}
+.has-couple .rw-hero-k span{display:inline-block}
+@media (max-height:760px) and (max-width:1079px),(max-height:820px) and (min-width:1080px){.has-couple .rw-hero-k{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* small things that were hard to read or tap */
+.rw-app .rw-evc .cal-link{font-size:.86rem;min-height:44px}
+.rw-tile-a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px 0 0;margin:0}
+@media(max-width:759px){.rw-tile:last-child:nth-child(odd){grid-column:1/-1}}
+.rw-foot nav a,.rw-foot a[href*="maps"]{min-height:40px;display:inline-flex;align-items:center}
+.rw-bar>.music-ctl :is(.music-title,.music-eq){display:none}
+.rw-bar>.music-ctl:not([data-state="playing"]) .music-btn svg{display:none}.rw-bar>.music-ctl:not([data-state="playing"]) .music-btn::after{content:"";width:20px;height:20px;background:var(--mr);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 4.5v10.2A3.4 3.4 0 1 0 11 17.8V8.4l7-1.6v5.9a3.4 3.4 0 1 0 2 3.1V2z'/%3E%3C/svg%3E") 50%/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 4.5v10.2A3.4 3.4 0 1 0 11 17.8V8.4l7-1.6v5.9a3.4 3.4 0 1 0 2 3.1V2z'/%3E%3C/svg%3E") 50%/contain no-repeat}
+/* the RSVP card grows with the answers: its gold line is a frame that keeps its shape, never a stretched drawing across the words */
+.rw-rsvp-card .rw-rsvp-arch{display:none}.rw-rsvp-card::before,.rw-rsvp-card::after{content:"";position:absolute;pointer-events:none;inset:9px;border:1.5px solid #C5A15B;border-radius:290px 290px 19px 19px/141px 141px 19px 19px}.rw-rsvp-card::after{inset:15px;border-width:1px;opacity:.5;border-radius:284px 284px 14px 14px/135px 135px 14px 14px}
+/* RSVP choices: the same quiet rows for every question */
+.rw-rsvp-card :is(input[type=radio],input[type=checkbox]){accent-color:var(--mr);flex:none;width:22px!important;height:22px!important;min-height:0!important;margin:0;padding:0}
+.rw-rsvp-card label:has(>:is(input[type=radio],input[type=checkbox])){display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:48px;margin:0 0 8px;padding:8px 14px;border-radius:12px;background:#FFFEFA;box-shadow:inset 0 0 0 1px rgba(197,161,91,.55);text-align:left;line-height:1.3;cursor:pointer;box-sizing:border-box}
+.rw-rsvp-card label:has(>:is(input[type=radio],input[type=checkbox]):checked){background:#FBF0E2;box-shadow:inset 0 0 0 1.5px var(--mr);color:var(--mr2);font-weight:600}
+.rw-rsvp-card fieldset{gap:0}.rw-rsvp-card fieldset legend{margin-bottom:10px;font-weight:700}
+.has-couple .rw-hero-k{max-width:none;padding:0 12px;font-size:clamp(1.5rem,min(7vw,4.2svh),2.9rem)}
+.rw-nav-a[hidden],.rw-page[hidden],.rw-live-gal[hidden]{display:none!important}
+.rw-rsvp-card .rsvp-fn{margin-bottom:10px}
+.has-couple .guest-greet+.rw-hero-k{font-size:clamp(1.15rem,min(5vw,3svh),1.7rem);margin-top:2px}.has-couple .guest-greet~.rw-hero-acts{margin-top:8px}
+@media(max-width:1079px){.rw-app:has(.rw-bar.is-two) .has-couple{--hf:158px}}
+.rw-evc-photo.is-his{object-position:50% 14%}

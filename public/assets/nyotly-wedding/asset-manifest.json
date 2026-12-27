@@ -36,7 +36,7 @@
   {
    "key": "wedding-events",
    "folder": "07-wedding-events",
-   "count": 14
+   "count": 26
   },
   {
    "key": "wedding-rituals",
@@ -17786,6 +17786,405 @@
    "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
   },
   {
+   "id": "groom-haldi-a",
+   "name": "Groom at his Haldi with friends, A",
+   "category": "wedding-events",
+   "folder": "07-wedding-events",
+   "path": "/assets/nyotly-wedding/07-wedding-events/groom-haldi-a.webp",
+   "webPath": "/assets/nyotly-wedding/07-wedding-events/groom-haldi-a.webp",
+   "format": "webp",
+   "width": 763,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "haldi",
+    "groom",
+    "friends",
+    "picture"
+   ],
+   "recommendedUsage": [
+    "events",
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 381,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-31-groom-haldi-mehendi-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "groom-mehendi-a",
+   "name": "Groom showing his Mehendi, A",
+   "category": "wedding-events",
+   "folder": "07-wedding-events",
+   "path": "/assets/nyotly-wedding/07-wedding-events/groom-mehendi-a.webp",
+   "webPath": "/assets/nyotly-wedding/07-wedding-events/groom-mehendi-a.webp",
+   "format": "webp",
+   "width": 771,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "mehendi",
+    "groom",
+    "henna",
+    "picture"
+   ],
+   "recommendedUsage": [
+    "events",
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 385,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-31-groom-haldi-mehendi-a",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "groom-haldi-b",
+   "name": "Groom at his Haldi with friends, B",
+   "category": "wedding-events",
+   "folder": "07-wedding-events",
+   "path": "/assets/nyotly-wedding/07-wedding-events/groom-haldi-b.webp",
+   "webPath": "/assets/nyotly-wedding/07-wedding-events/groom-haldi-b.webp",
+   "format": "webp",
+   "width": 771,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "haldi",
+    "groom",
+    "friends",
+    "picture"
+   ],
+   "recommendedUsage": [
+    "events",
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 385,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-32-groom-haldi-mehendi-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "groom-mehendi-b",
+   "name": "Groom showing his Mehendi, B",
+   "category": "wedding-events",
+   "folder": "07-wedding-events",
+   "path": "/assets/nyotly-wedding/07-wedding-events/groom-mehendi-b.webp",
+   "webPath": "/assets/nyotly-wedding/07-wedding-events/groom-mehendi-b.webp",
+   "format": "webp",
+   "width": 757,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "mehendi",
+    "groom",
+    "henna",
+    "picture"
+   ],
+   "recommendedUsage": [
+    "events",
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 378,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-32-groom-haldi-mehendi-b",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The palms show painted initials, so it suits only a couple with those letters. Never on another family’s invitation."
+  },
+  {
+   "id": "groom-haldi-c",
+   "name": "Groom at his Haldi with friends, C",
+   "category": "wedding-events",
+   "folder": "07-wedding-events",
+   "path": "/assets/nyotly-wedding/07-wedding-events/groom-haldi-c.webp",
+   "webPath": "/assets/nyotly-wedding/07-wedding-events/groom-haldi-c.webp",
+   "format": "webp",
+   "width": 764,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "haldi",
+    "groom",
+    "friends",
+    "picture"
+   ],
+   "recommendedUsage": [
+    "events",
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 382,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-33-groom-haldi-mehendi-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "groom-mehendi-c",
+   "name": "Groom showing his Mehendi, C",
+   "category": "wedding-events",
+   "folder": "07-wedding-events",
+   "path": "/assets/nyotly-wedding/07-wedding-events/groom-mehendi-c.webp",
+   "webPath": "/assets/nyotly-wedding/07-wedding-events/groom-mehendi-c.webp",
+   "format": "webp",
+   "width": 763,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "mehendi",
+    "groom",
+    "henna",
+    "picture"
+   ],
+   "recommendedUsage": [
+    "events",
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 381,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-33-groom-haldi-mehendi-c",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "groom-haldi-d",
+   "name": "Groom at his Haldi with friends, D",
+   "category": "wedding-events",
+   "folder": "07-wedding-events",
+   "path": "/assets/nyotly-wedding/07-wedding-events/groom-haldi-d.webp",
+   "webPath": "/assets/nyotly-wedding/07-wedding-events/groom-haldi-d.webp",
+   "format": "webp",
+   "width": 766,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "haldi",
+    "groom",
+    "friends",
+    "picture"
+   ],
+   "recommendedUsage": [
+    "events",
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 383,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-34-groom-haldi-mehendi-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "groom-mehendi-d",
+   "name": "Groom showing his Mehendi, D",
+   "category": "wedding-events",
+   "folder": "07-wedding-events",
+   "path": "/assets/nyotly-wedding/07-wedding-events/groom-mehendi-d.webp",
+   "webPath": "/assets/nyotly-wedding/07-wedding-events/groom-mehendi-d.webp",
+   "format": "webp",
+   "width": 765,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "mehendi",
+    "groom",
+    "henna",
+    "picture"
+   ],
+   "recommendedUsage": [
+    "events",
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "concept",
+   "sharpUpTo": {
+    "width": 382,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-34-groom-haldi-mehendi-d",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "The palms show painted initials, so it suits only a couple with those letters. Never on another family’s invitation."
+  },
+  {
+   "id": "groom-haldi-e",
+   "name": "Groom at his Haldi with friends, E",
+   "category": "wedding-events",
+   "folder": "07-wedding-events",
+   "path": "/assets/nyotly-wedding/07-wedding-events/groom-haldi-e.webp",
+   "webPath": "/assets/nyotly-wedding/07-wedding-events/groom-haldi-e.webp",
+   "format": "webp",
+   "width": 766,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "haldi",
+    "groom",
+    "friends",
+    "picture"
+   ],
+   "recommendedUsage": [
+    "events",
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 383,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-35-groom-haldi-mehendi-e",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "groom-mehendi-e",
+   "name": "Groom showing his Mehendi, E",
+   "category": "wedding-events",
+   "folder": "07-wedding-events",
+   "path": "/assets/nyotly-wedding/07-wedding-events/groom-mehendi-e.webp",
+   "webPath": "/assets/nyotly-wedding/07-wedding-events/groom-mehendi-e.webp",
+   "format": "webp",
+   "width": 766,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "mehendi",
+    "groom",
+    "henna",
+    "picture"
+   ],
+   "recommendedUsage": [
+    "events",
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 383,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-35-groom-haldi-mehendi-e",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied.",
+   "notes": "A painted sign in the picture reads Mehendi."
+  },
+  {
+   "id": "groom-haldi-f",
+   "name": "Groom at his Haldi with friends, F",
+   "category": "wedding-events",
+   "folder": "07-wedding-events",
+   "path": "/assets/nyotly-wedding/07-wedding-events/groom-haldi-f.webp",
+   "webPath": "/assets/nyotly-wedding/07-wedding-events/groom-haldi-f.webp",
+   "format": "webp",
+   "width": 765,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "haldi",
+    "groom",
+    "friends",
+    "picture"
+   ],
+   "recommendedUsage": [
+    "events",
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 382,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-36-groom-haldi-mehendi-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "groom-mehendi-f",
+   "name": "Groom showing his Mehendi, F",
+   "category": "wedding-events",
+   "folder": "07-wedding-events",
+   "path": "/assets/nyotly-wedding/07-wedding-events/groom-mehendi-f.webp",
+   "webPath": "/assets/nyotly-wedding/07-wedding-events/groom-mehendi-f.webp",
+   "format": "webp",
+   "width": 759,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "mehendi",
+    "groom",
+    "henna",
+    "picture"
+   ],
+   "recommendedUsage": [
+    "events",
+    "gallery"
+   ],
+   "animationReady": false,
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 379,
+    "height": 512
+   },
+   "needsLargerVersion": true,
+   "collection": "Royal painted wedding",
+   "source": "sheet-36-groom-haldi-mehendi-f",
+   "provenance": "Artwork supplied by the NYOTLY owner on 27 December 2026; licence documents not supplied."
+  },
+  {
    "id": "mw-wedding-entrance-v1",
    "name": "Mithila wedding entrance",
    "category": "opening-and-envelope",
@@ -25695,6 +26094,102 @@
     "weather-night"
    ],
    "sha256": "b71dc4716fbada146e9cd2d08a02220b2620224d2d400d8b69a811ddec7909af"
+  },
+  {
+   "id": "groom-hm-a",
+   "name": "Groom's Haldi and Mehendi, set A",
+   "file": "design-library/originals/nyotly-wedding/sheet-31-groom-haldi-mehendi-a.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "Two finished pictures side by side with soft painted edges.",
+   "pieces": [
+    "groom-haldi-a",
+    "groom-mehendi-a"
+   ],
+   "sha256": "7940ed5802e0dbce783b2586601945f3e15a59cf794281ec1dacf2e0cb8b67f7"
+  },
+  {
+   "id": "groom-hm-b",
+   "name": "Groom's Haldi and Mehendi, set B, floral arch",
+   "file": "design-library/originals/nyotly-wedding/sheet-32-groom-haldi-mehendi-b.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "Two finished pictures, each inside its own floral arch card. The Mehendi palms carry the letters A and J.",
+   "pieces": [
+    "groom-haldi-b",
+    "groom-mehendi-b"
+   ],
+   "sha256": "f487b3baadc7109449f1741f995311da27b4c6dc1431e9a88995438cfb1be406"
+  },
+  {
+   "id": "groom-hm-c",
+   "name": "Groom's Haldi and Mehendi, set C",
+   "file": "design-library/originals/nyotly-wedding/sheet-33-groom-haldi-mehendi-c.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "Two finished pictures under a floral arch that ends at the picture edge.",
+   "pieces": [
+    "groom-haldi-c",
+    "groom-mehendi-c"
+   ],
+   "sha256": "f912979e0f3f49a7d5a312a952aeeb90f8b1d6a6c055a817be716ce429377a03"
+  },
+  {
+   "id": "groom-hm-d",
+   "name": "Groom's Haldi and Mehendi, set D",
+   "file": "design-library/originals/nyotly-wedding/sheet-34-groom-haldi-mehendi-d.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "Two finished pictures side by side. Both Mehendi palms carry the letter A.",
+   "pieces": [
+    "groom-haldi-d",
+    "groom-mehendi-d"
+   ],
+   "sha256": "8fbb22d1e59140869b4595af1224bfc3e1abc985a7c2916b865cdc59c097cd1e"
+  },
+  {
+   "id": "groom-hm-e",
+   "name": "Groom's Haldi and Mehendi, set E",
+   "file": "design-library/originals/nyotly-wedding/sheet-35-groom-haldi-mehendi-e.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "Two finished pictures side by side. The Mehendi picture has a painted sign reading Mehendi.",
+   "pieces": [
+    "groom-haldi-e",
+    "groom-mehendi-e"
+   ],
+   "sha256": "75b01da7d54e5d3b5a019424be651c75f78676dd2e8f62822907d55d90e5dfa8"
+  },
+  {
+   "id": "groom-hm-f",
+   "name": "Groom's Haldi and Mehendi, set F",
+   "file": "design-library/originals/nyotly-wedding/sheet-36-groom-haldi-mehendi-f.png",
+   "kind": "reference sheet",
+   "format": "png",
+   "width": 1536,
+   "height": 1024,
+   "realTransparency": false,
+   "quality": "Two finished pictures side by side; the clearest pair.",
+   "pieces": [
+    "groom-haldi-f",
+    "groom-mehendi-f"
+   ],
+   "sha256": "d59698c53c7e397f7d65bcb1d8885b98f800f9c31b8ff6a58db3c6494b6fcd96"
   }
  ]
 }

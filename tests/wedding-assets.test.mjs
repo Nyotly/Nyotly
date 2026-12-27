@@ -48,3 +48,8 @@ test('the registry finds artwork by ID, category and tag', () => {
   assert.equal(getDressPalette('Haldi').colours.length, 4); assert.equal(getDressPalette('unknown'), null);
   const by = new Map(man.assets.map(a => [a.id, a])); for (const a of getWeddingAssets('', { includeDrafts: true })) { const m = by.get(a.id); assert.deepEqual([a.src, a.width, a.height, a.transparent, a.category], [m.webPath, m.width, m.height, m.transparent, m.category], a.id); }
 });
+test("the groom's own Haldi and Mehendi pictures are ready; palms with painted initials are never picked", () => {
+  for (const id of ['groom-haldi-f', 'groom-mehendi-f']) { const a = getWeddingAsset(id); assert.ok(a.ready, id); assert.equal(a.png, null); assert.ok(existsSync(P + a.src)); }
+  assert.equal(getWeddingAssets('haldi', { tags: ['groom', 'picture'] }).length, 6);
+  for (const id of ['groom-mehendi-b', 'groom-mehendi-d']) assert.equal(getWeddingAsset(id).ready, false, id);
+});

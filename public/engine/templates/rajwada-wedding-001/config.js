@@ -89,7 +89,7 @@ export const config = {
       closing: { monogram: 'A & J', signature: 'Amit & Janaki' } }
   },
   demo: {
-    cover: { partnerA: 'Janaki', partnerB: 'Amit', heading: 'Two souls. One beautiful journey.', message: 'With the blessings of our families, we invite you to celebrate our wedding', date: '2027-01-29', time: '19:30', city: 'Jaipur, Rajasthan', familyLine: 'The Tiwari and Saxena families' },
+    cover: { partnerA: 'Janaki', partnerB: 'Amit', heading: 'Two souls. One beautiful journey.', message: 'Come laugh, dance and celebrate with us as we begin our life together', date: '2027-01-29', time: '19:30', city: 'Jaipur, Rajasthan', familyLine: 'The Tiwari and Saxena families' },
     invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. & Shri Tiwari and Smt. & Shri Saxena',
       request: 'request the pleasure of your company at the wedding of their children', connector: '&',
       verse: 'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥',
@@ -157,7 +157,7 @@ export const config = {
       { q: 'What time should I arrive for the pheras?', a: 'Please be seated by 8:15 PM; the muhurat is at 8:45 PM.' },
       { q: 'May I take photos?', a: 'Please do. On the wedding day you can add them from your personal link.' } ] },
     custom: { show: false, items: [] },
-    rsvp: { show: true, title: 'Will you join us?', note: 'Please let us know by 15 January.', deadline: '2027-01-15', allowGuestCount: true, maxGuests: 6, askEvents: true, askDiet: true },
+    rsvp: { show: true, title: 'Will you join us?', note: 'Your reply helps us save you a seat and a warm plate.', deadline: '2027-01-15', allowGuestCount: true, maxGuests: 6, askEvents: true, askDiet: true },
     closing: { show: true, title: 'With love and gratitude', monogram: 'J & A', message: 'Some celebrations last a day. Beautiful memories last forever.', coupleMessage: 'We can’t wait to celebrate with you.', signature: 'Janaki & Amit' }
   }
 };

@@ -2,7 +2,7 @@
 
 **Create once. Catalogue once. Reuse across every NYOTLY wedding invitation.**
 
-720 pieces are catalogued: 504 cut from the owner's 30 sheets of 27 December 2026, and 216 from the three earlier libraries, listed where they already live (nothing was copied).
+732 pieces are catalogued: 516 cut from the owner's 36 sheets of 27 December 2026, and 216 from the three earlier libraries, listed where they already live (nothing was copied).
 
 ## Rule for every new wedding invitation
 1. **Search first:** Nyota HQ → Designs → Artwork library, or `getWeddingAssets('lotus')`.
@@ -14,7 +14,7 @@
 ## Where things are
 | What | Where |
 |---|---|
-| Ready pieces (PNG cut-out + WebP for pages) | `public/assets/nyotly-wedding/<category>/` |
+| Ready pieces (PNG cut-out + WebP for pages; full pictures are WebP only) | `public/assets/nyotly-wedding/<category>/` |
 | Catalogue, one entry per piece | `public/assets/nyotly-wedding/asset-manifest.json` |
 | Event colours, moods and dress tips | `28-colour-palettes-and-themes/event-palettes.json` |
 | Registry for code | `public/engine/wedding-assets/index.js` |
@@ -66,7 +66,7 @@ The supplied stationery shows sample names, dates, a QR drawing and a month that
 | `04-ganesh-and-pooja` | 43 | 2 |
 | `05-bride-family` | 8 | 0 |
 | `06-groom-family` | 8 | 0 |
-| `07-wedding-events` | 7 | 7 |
+| `07-wedding-events` | 19 | 7 |
 | `08-wedding-rituals` | 32 | 4 |
 | `09-baraat-and-celebrations` | 6 | 2 |
 | `10-palace-and-architecture` | 11 | 4 |
@@ -122,5 +122,11 @@ The supplied stationery shows sample names, dates, a QR drawing and a month that
 | `sheet-28-wedding-ceremonies-set-a.png` | Wedding ceremonies and Mithila Kohbar, set A | 1536×1024 | yes | 10 | Real transparency. Close-up scenes end in straight edges. |
 | `sheet-29-wedding-ceremonies-set-b.png` | Wedding ceremonies and Mithila Kohbar, set B | 1536×1024 | yes | 10 | Real transparency. Close-up scenes end in straight edges. |
 | `sheet-30-travel-weather-accommodation.png` | Travel, weather and accommodation | 1536×1024 | yes | 19 | Real transparency with clean edges. |
+| `sheet-31-groom-haldi-mehendi-a.png` | Groom's Haldi and Mehendi, set A | 1536×1024 | no | 2 | Two finished pictures side by side with soft painted edges. |
+| `sheet-32-groom-haldi-mehendi-b.png` | Groom's Haldi and Mehendi, set B, floral arch | 1536×1024 | no | 2 | Two finished pictures, each inside its own floral arch card. The Mehendi palms carry the letters A and J. |
+| `sheet-33-groom-haldi-mehendi-c.png` | Groom's Haldi and Mehendi, set C | 1536×1024 | no | 2 | Two finished pictures under a floral arch that ends at the picture edge. |
+| `sheet-34-groom-haldi-mehendi-d.png` | Groom's Haldi and Mehendi, set D | 1536×1024 | no | 2 | Two finished pictures side by side. Both Mehendi palms carry the letter A. |
+| `sheet-35-groom-haldi-mehendi-e.png` | Groom's Haldi and Mehendi, set E | 1536×1024 | no | 2 | Two finished pictures side by side. The Mehendi picture has a painted sign reading Mehendi. |
+| `sheet-36-groom-haldi-mehendi-f.png` | Groom's Haldi and Mehendi, set F | 1536×1024 | no | 2 | Two finished pictures side by side; the clearest pair. |
 
 Not cut separately from the boards: the small copies of outfits, shoes and jewellery that are already in the library from a better sheet, the text panels, and the redrawn logos.
