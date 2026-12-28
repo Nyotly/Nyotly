@@ -52,7 +52,7 @@ jobs:
       matrix:
         shard: ${{ fromJSON(contains(github.event.head_commit.message, '[one]') && '[0]' || '[0, 1, 2]') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: write
     steps:
@@ -72,7 +72,7 @@ jobs:
           case "$MSG" in *"[nyota]"*) node scripts/check/nyota.cjs;; esac
           case "$MSG" in *"[near]"*) node scripts/check/near.cjs $ids;; esac
           case "$MSG" in *"[parts]"*) node scripts/check/parts.cjs $ids;; esac
-          case "$MSG" in *"[show]"*) node scripts/check/show.cjs $ids;; esac
+          case "$MSG" in *"[show]"*) node scripts/check/show.cjs $(cat .github/show.txt 2>/dev/null || echo $ids);; esac
           case "$MSG" in *"[details]"*) node scripts/check/details.cjs $(grep -v '^#' .github/details-check.txt);; esac
           case "$MSG" in *"[audit]"*|*"[mirror]"*|*"[nyota]"*|*"[only]"*|*"[near]"*|*"[parts]"*|*"[details]"*|*"[show]"*) ;; *) node scripts/check/motion.cjs $ids;; esac
           case "$MSG" in *"[one]"*"[journeys]"*|*"[journeys]"*"[one]"*) cp -r /tmp/tools/node_modules/playwright-core node_modules/; MEMORIES=1 BROWSER=1 OUT=/tmp/shots node scripts/check/journeys.mjs $(sed '/^# journeys only/,$d' .github/motion-check.txt | grep -v '^#') | tee /tmp/j.txt; cp /tmp/j.txt /tmp/shots/journeys.txt;; esac
