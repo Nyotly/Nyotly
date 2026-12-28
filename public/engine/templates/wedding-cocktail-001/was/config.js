@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T03:45:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Wedding cocktail: an Art Deco rooftop bar. One touch opens the brass spout; the coupe tower fills level by level and the city's
 // windows light with it. No drink or brand is named and a zero-proof bar is offered. Art: scripts/art/d_wedding_cocktail.py.

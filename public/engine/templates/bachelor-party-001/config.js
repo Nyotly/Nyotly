@@ -9,7 +9,7 @@ export const config = design({
     features: ['A seat belt that starts the engine', 'Hold the pedal to drive', 'Morning turns to night as you scroll', 'The plan on highway signs', 'Photographs in the rear-view mirror', 'Notes on a radio you tune', 'An odometer that counts down', 'A sat-nav for the way there', 'A seat in the jeep for every yes', 'Upbeat music'] },
   fonts: ['Bowlby One', 'Overpass:wght@600;700;800;900'],
   palette: { sand: '#FFF4E0', sign: '#0B6B45', tangerine: '#FF8E46', rust: '#C2401F', night: '#2A1720' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T03:45:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Buckle up', prompt: 'Clip in the seat belt', label: 'Invitation: a bachelor road trip' },
   music: { mood: 'cheerful', optIn: true },

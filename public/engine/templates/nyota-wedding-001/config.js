@@ -46,6 +46,7 @@ export const config = {
     art: {
       ganesha: '/engine/templates/nyota-wedding-001/assets/ganesha.webp',          // opening: the gold line drawing becomes this; the welcome
       couple: '/engine/templates/nyota-wedding-001/assets/couple-namaste.webp',    // Home, unless the family has added its own photo
+      flowers: '/engine/templates/nyota-wedding-001/assets/flower-bank.webp',       // Home, at the couple's feet: the owner's rose spray
       palace: '/engine/templates/nyota-wedding-001/assets/palace.webp',            // Home, behind the couple
       toran: '/engine/templates/nyota-wedding-001/assets/toran.webp', lantern: '/engine/templates/nyota-wedding-001/assets/lantern.webp', petals: '/engine/templates/nyota-wedding-001/assets/petal-set.webp',
       divider: '/engine/templates/nyota-wedding-001/assets/orn-lotus.webp',

@@ -24,7 +24,7 @@ export const config = {
   timezoneOffset: '+05:30',
 
   layout: 'classic',
-  own: true, since: '2026-12-25T20:50:00Z',
+  own: true, since: '2026-12-28T03:45:00Z',
 
   catalogue: {
     opening: 'doors', opens: 'Velvet doors open on a palace by candlelight', palette: 'jewel', style: 'Royal',
