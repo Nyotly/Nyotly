@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T11:14:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Birthday dinner: a corner table by candlelight. The guest lifts the brass cloche, the menu card stands up on the plate and the
 // name is on it. Small guest list, so the reply date and food notes come first. Art: scripts/art/d_birthday_dinner.py.

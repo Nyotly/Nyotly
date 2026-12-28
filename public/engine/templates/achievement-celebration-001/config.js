@@ -8,7 +8,7 @@ export const config = design({
     features: ['A flag to haul up by hand', 'A paper mountain that turns', 'A map that unfolds', 'A medal for the hero of the day', 'Camps that light up at night', 'A cairn guests add stones to', 'Photographs on a climbing rope', 'A zip line to the venue', 'A backpack to pack', 'Clip on to the rope to reply', 'An echo from the summit'] },
   fonts: ['Big Shoulders Display:wght@700;800;900', 'Albert Sans:wght@400;500;600;700;800'],
   palette: { vermilion: '#D63C1E', snow: '#FBFCFD', ice: '#C9D8E4', ink: '#1B2A3A', flag: '#FFC53A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T11:14:00Z',
   live: true,
   opening: { type: 'own', kicker: 'The last stretch', sayKick: 'All the way to the top', prompt: 'Pull the rope down', label: 'Invitation: achievement celebration' },
   music: { mood: 'cheerful', optIn: true },

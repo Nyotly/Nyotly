@@ -9,7 +9,7 @@ export const config = design({
     features: ['A napkin to unfold', 'One candle you can move', 'Courses under brass covers', 'A portrait in a spoon that turns', 'Candles that melt as time passes', 'Pictures passed down the table', 'A thread sewn to the door', 'A spice box that holds the notes', 'An empty chair with your name', 'Two glasses to clink'] },
   fonts: ['Gloock', 'Karla:wght@400;500;600;700'],
   palette: { oxblood: '#4A0C18', linen: '#FBF3E6', brass: '#E3B565', coral: '#F0826B', leaf: '#6E8B57' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T11:14:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Your table is ready', word: 'Sit down, you are home', prompt: 'Unfold the napkin', label: 'Invitation: a birthday dinner' },
   music: { mood: 'elegant', optIn: true },

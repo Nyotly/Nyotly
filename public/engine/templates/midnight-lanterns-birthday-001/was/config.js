@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T11:14:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Midnight Lanterns v2 (midnight-lanterns-birthday-001) — Birthday, cinematic. Premium pass, Dec 2026.
 // "Lanterns over the lake": light the wick, the sky lantern lifts over a lake palace at night; the invitation reads like a

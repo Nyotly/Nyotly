@@ -8,7 +8,7 @@ export const config = design({
     features: ['A rattle guests shake', 'A parade of animals to pull', 'Peekaboo with the birthday star', 'Animals that rise from the grass', 'An abacus that counts the days', 'Wooden photo blocks to tumble', 'Footprints to the party', 'A xylophone of notes', 'A lion in a box for the reply', 'A night light at the end'] },
   fonts: ['Grandstander:wght@600;700;800', 'Hind:wght@400;500;600;700'],
   palette: { sky: '#58B4DE', honey: '#F9B934', brick: '#E4683F', leaf: '#5FAE67', ink: '#1E3A4C' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-25T22:16:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T11:14:00Z', first: '2026-12-25T22:16:00Z',
   live: true,
   opening: { type: 'own', kicker: 'One whole year', sayKick: 'Everyone, this is', prompt: 'Shake the rattle', label: 'Invitation: a first birthday party' },
   music: { mood: 'cheerful', optIn: true },

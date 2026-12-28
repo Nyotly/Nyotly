@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-28T09:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T11:14:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // First birthday: the guest pulls a wooden ring, a big foil 1 rises from behind the hill and three wooden safari toys roll past.
 // Art: scripts/art/d_first_birthday.py. Demo date: Sunday 14 March 2027.

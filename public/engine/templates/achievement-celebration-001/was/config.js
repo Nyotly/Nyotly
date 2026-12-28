@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T11:14:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Personal achievement celebration: a snow mountain drawn like a contour map. The guest pulls a flag up the switchbacks; three camps light
 // as it passes (the people who helped along the way), and at the top the whole sky turns vermilion.

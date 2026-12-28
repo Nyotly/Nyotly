@@ -27,7 +27,7 @@ export const config = {
   },
 
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
-  own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-25T21:08:00Z',
+  own: true, since: '2026-12-28T11:14:00Z', first: '2026-12-25T21:08:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Make a wish', sayKick: 'Come and celebrate', prompt: 'Sweep across to blow them out', label: 'Invitation: blow out the birthday candles' },
   music: { mood: 'cheerful', optIn: true, volume: .32, fadeInMs: 2500 },

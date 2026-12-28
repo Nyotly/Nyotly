@@ -29,7 +29,7 @@ export const config = {
   },
 
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
-  own: true, since: '2026-12-25T20:50:00Z',
+  own: true, since: '2026-12-28T11:14:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Something is coming up', word: 'Say cheese', prompt: 'Rock the tray', label: 'Invitation: a photograph to develop' },
   music: { mood: 'cheerful', optIn: true, volume: .3, fadeInMs: 2000 },
