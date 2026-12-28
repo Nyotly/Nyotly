@@ -1,0 +1,5 @@
+FIX  neel-housewarming-001@old by touch
+     · wish: ["Your wishes for the hosts\nSend my wishes\n\nPlease write your wishes.",[49,291,291,46],"btn btn-burgundy"]
+     · stopped: no thanks for the wish
+PASS neel-housewarming-001 by touch
+2 designs, 1 with notes; the stand-in database answered 460 requests
