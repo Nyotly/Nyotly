@@ -1,5 +1,4 @@
-achievement-celebration-001
-farewell-party-001
-retirement-party-001
-first-birthday-001
-make-a-wish-birthday-001
+50th-birthday-001
+60th-birthday-001
+patang-birthday-001
+pet-birthday-001

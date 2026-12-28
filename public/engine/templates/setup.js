@@ -15,6 +15,7 @@ export function withEngineFeatures(config) {
   const price = ADMIN_PRICES[config.id] ?? PRICE_OVERRIDE;
   if (price != null && config.catalogue) config.catalogue = { ...config.catalogue, price };
   if (!config.schema.sections.some(s => s.key === 'music')) config.schema.sections.push(musicSection(config.id));
+  config.assets ||= {};   // a design without sample photographs still has a photo picker
   config.music = { volume: .35, fadeInMs: 2500, ...(config.music || {}) };
   return config;
 }

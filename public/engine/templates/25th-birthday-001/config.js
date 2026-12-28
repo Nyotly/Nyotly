@@ -11,7 +11,7 @@ export const config = design({
   palette: { orange: '#FF6A1A', cream: '#FFF1D6', red: '#D3281C', yellow: '#FFC02E', plum: '#7A1F0A' },
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T11:14:00Z', first: '2026-12-25T20:35:15Z',
   live: true,
-  opening: { type: 'own', kicker: 'One match. Twenty-five to go.', prompt: 'Strike the match, fast', label: 'Invitation: a 25th birthday party' },
+  opening: { type: 'own', kicker: 'One match. Twenty-⁠five to go.', prompt: 'Strike the match, fast', label: 'Invitation: a 25th birthday party' },
   music: { mood: 'festive', optIn: true },
   order: ['cover', 'invite', 'star', 'events', 'countdown', 'gallery', 'venue', 'info', 'family', 'stay', 'faq', 'contacts', 'custom', 'rsvp', 'closing'],
   titles: { countdown: 'Days on the clock', events: 'How it burns down', venue: 'Where the fire is', info: 'Before you come', rsvp: 'Coming?' },
