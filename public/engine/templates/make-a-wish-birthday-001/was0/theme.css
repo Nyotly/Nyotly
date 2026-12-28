@@ -1,0 +1,28 @@
+@import url(/engine/kit.css);
+/* Make a Wish (make-a-wish-birthday-001): lights down, candles up. Plum night, candle gold, icing pink and mint.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="make-a-wish-birthday-001"]{--bg:#FFE9E0;--card:#FFFAF6;--ink:#4A1846;--soft:#74456E;--main:#A8286A;--main-d:#6E1F5A;--accent:#F2A93B;--title:#A8286A;--name:#A8286A;--r:24px;--name-size:clamp(3rem,14vw,4.8rem);--art-h:57svh;--art-pos:50% 86%;--dw:200px;--dh:38px;
+  --display:"Chewy";--body:"Nunito","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/make-a-wish-birthday-001/assets/divider.svg)}
+[data-theme="make-a-wish-birthday-001"] .cover-sub{color:#1E6E62}
+[data-theme="make-a-wish-birthday-001"] .inv[data-lcover=poster] .k-art{-webkit-mask:none;mask:none}
+[data-theme="make-a-wish-birthday-001"] .sec-cover::after{content:"";position:absolute;left:0;right:0;top:calc(var(--art-h) - 1px);height:30px;background:radial-gradient(circle at 50% 0,#F9B8A8 0 19px,transparent 19.6px) 0 0/40px 30px}
+[data-theme="make-a-wish-birthday-001"] .inv[data-lcover=poster] .cover-inner{padding-top:calc(var(--art-h) + 40px)}
+/* icing drips over the tops of things */
+[data-theme="make-a-wish-birthday-001"] .invite-card{border-radius:0 0 24px 24px;padding-top:76px;background:radial-gradient(circle at 50% 0,#FF9DB0 0 22px,transparent 22.6px) 0 20px/46px 40px repeat-x,linear-gradient(#FF9DB0,#FF9DB0) 0 0/100% 21px no-repeat,var(--card)}
+[data-theme="make-a-wish-birthday-001"] .cd-cell{background:linear-gradient(#7E2470,#5A1A54)}[data-theme="make-a-wish-birthday-001"] .cd-cell :is(.cd-flap,.m-flap){color:#FFE3A0}
+[data-theme="make-a-wish-birthday-001"] .sec-rsvp{max-width:none;background:radial-gradient(70% 70% at 50% 60%,#FFC98A,transparent)}
+[data-theme="make-a-wish-birthday-001"] .rsvp-seal{box-shadow:0 0 0 7px #FFD36E,0 0 0 14px #7ED6C1,0 0 40px 18px rgba(255,190,90,.55)}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="make-a-wish-birthday-001"] .sec-cover::after{display:none}body[data-theme="make-a-wish-birthday-001"] .inv[data-lcover=poster]:not(.inv-story) .cover-inner{padding-top:60px}}
+/* saved invitations that use the timeline layout */
+[data-theme="make-a-wish-birthday-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="make-a-wish-birthday-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="make-a-wish-birthday-001"] .ev-time small{color:var(--soft)}[data-theme="make-a-wish-birthday-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="make-a-wish-birthday-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="make-a-wish-birthday-001"] .ev-mark .rose{color:var(--accent)}
+[data-theme="make-a-wish-birthday-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="make-a-wish-birthday-001"] .env.sc{--sc-bg:#1E0828;--sc-ink:#FFF1DC;--sc-name:#FFE08A;--sc-accent:#FFE08A;--sc-hi:#FFE08A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:13%;--sc-size:15cqw}
+body[data-theme="make-a-wish-birthday-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+body[data-theme="make-a-wish-birthday-001"] .env.sc>.sc-plaque{flex-direction:column-reverse}
+.sc:not(.s-go) .flame{animation:scFl 1.4s ease-in-out infinite;transform-origin:50% 100%}.sc.s-go .flame{opacity:0;transform:translateX(9px) scale(.5,.2);transition:opacity .35s,transform .35s}
+@keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
+.sc .smoke{opacity:0}.sc.s-go .smoke{animation:scSm 1.7s .3s ease-out both}@keyframes scSm{0%{opacity:0;transform:translateY(14px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}.sc .bal{animation:scBl 5s calc(var(--n)*-900ms) ease-in-out infinite}@keyframes scBl{50%{transform:translateY(-8px)}}
+.sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
+/* end opening */
+[data-theme="make-a-wish-birthday-001"] .inv{--foot:url(/engine/templates/make-a-wish-birthday-001/assets/cover.svg);--foot-r:1.2}
