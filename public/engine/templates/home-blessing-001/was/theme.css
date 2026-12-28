@@ -1,0 +1,26 @@
+@import url(/engine/kit.css);
+/* Knock and Enter: linen, slate blue and olive; Gilda Display like letters cut in a brass plate. */
+[data-theme="home-blessing-001"]{--bg:#F4F1EA;--card:#FFFEFB;--ink:#24303D;--soft:#4E5B68;--main:#36536E;--main-d:#22384D;--accent:#B68A3A;--title:#2B455E;--r:6px;--track:.005em;
+  --display:"Gilda Display",Georgia,serif;--body:"Nunito Sans",system-ui,sans-serif;--divider:url(/engine/templates/home-blessing-001/assets/divider.svg);--dw:230px;--dh:38px;--seal:50% 50% 8px 8px;--art-h:50svh;--art-pos:50% 60%;--rb:6px}
+/* the invitation panel is a door: two raised panels and a brass knob */
+[data-theme="home-blessing-001"] .invite-card{background:#466079;border-radius:8px 8px 2px 2px;padding:46px 34px;box-shadow:0 0 0 9px #FFFEFB,0 0 0 10px #CFC3B0,0 30px 40px -24px rgba(36,48,61,.5)}
+[data-theme="home-blessing-001"] .invite-card::after{content:"";position:absolute;inset:14px;border:1px solid #8AA5BC;border-radius:4px;pointer-events:none}
+[data-theme="home-blessing-001"] .invite-card :is(p,div,span,.invite-names,.invite-blessing,.invite-msg,.invite-request){color:#fff}
+[data-theme="home-blessing-001"] .invite-blessing{font-family:var(--display);font-size:1.5rem}
+[data-theme="home-blessing-001"] .sec-countdown,[data-theme="home-blessing-001"] .sec-info{max-width:none;background:#E4E8DC}
+[data-theme="home-blessing-001"] .evs{border-top:4px solid #7F9570}
+[data-theme="home-blessing-001"] .info-ico{border-radius:50% 50% 6px 6px}
+/* opening */
+body[data-theme="home-blessing-001"] .env.sc{--sc-bg:#C9C3B8;--sc-ink:#1C2938;--sc-pill:rgba(28,41,56,.86);--sc-pill-ink:#fff;--sc-accent:#E9C67A;--sc-name:#22384D;--sc-say:8%;--sc-size:10cqw}
+.sc .leaf{transform-origin:0 50%}.sc .knock{transform-origin:50% 0}
+.sc :is(.spill,.halo){opacity:0}.sc .fan{opacity:.6}.sc .dusk{opacity:1}
+.sc .flame{transform-origin:50% 100%}
+.sc .knock{animation:hbHint 5s ease-in-out infinite}
+@keyframes hbHint{0%,84%,100%{transform:none}90%{transform:scaleY(.8)}95%{transform:scaleY(1.04)}}
+.sc.s-go .knock{animation:hbKnock .75s ease-in both}
+@keyframes hbKnock{0%,38%,76%,100%{transform:none}18%,56%{transform:scaleY(.45)}}
+.sc .flame{transform:scale(0)}.sc.s-lit .flame{transform:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.sc.s-open .leaf{transform:scale(.17,.985);transition:transform 1.7s cubic-bezier(.45,.05,.25,1)}
+.sc.s-open :is(.fan,.spill,.halo){opacity:1;transition:opacity 1.5s .25s ease}
+.sc.s-open .dusk{opacity:.12;transition:opacity 1.8s ease}
+[data-theme="home-blessing-001"] .inv{--foot:url(/engine/templates/home-blessing-001/assets/cover.svg);--foot-r:1.2}

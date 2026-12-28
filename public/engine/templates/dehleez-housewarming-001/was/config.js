@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T21:08:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T09:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Dehleez (dehleez-housewarming-001) — Housewarming, warm and full of people. Design studio, 21 Dec 2026.
 // Concept: the threshold of a new home on the day of the party. A teak front door under a marigold toran, a rangoli in
@@ -20,11 +20,11 @@ export const config = {
   singleName: true, slugWord: 'griha-pravesh', titleSuffix: 'Housewarming invitation',
 
   catalogue: {
-    opening: 'moment', opens: 'The front door swings open', palette: 'sunlit', style: 'Playful',   // finder buckets; the opening fills a doorstep with shoes
+    opening: 'moment', opens: 'Slip off your shoes at the door', palette: 'sunlit', style: 'Playful',   // finder buckets; the opening fills a doorstep with shoes
     cover: '/img/designs/dehleez-housewarming',
-    summary: 'Your new front door on the day of the party: the diyas light, the door swings open, guests’ shoes pile up outside pair by pair, and your nameplate gets your names.',
+    summary: 'Guests slip off their shoes on the doormat and the front door opens on your brass nameplate. Inside, a corridor of teak doors opens one by one as they scroll.',
     formats: ['Invitation website'],
-    features: ['Doorstep opening', 'Your names on the brass nameplate', 'Door, toran and rangoli artwork', 'Countdown to the day', 'Puja & lunch programme', 'Venue with Google Maps', 'Good to know', 'Guest RSVP', 'Background music'],
+    features: ['Shoes guests take off by hand', 'A teak door for every part', 'A doorbell for the reply', 'Your names on the brass nameplate', 'Door, toran and rangoli artwork', 'Countdown to the day', 'Puja & lunch programme', 'Venue with Google Maps', 'Good to know', 'Guest RSVP', 'Background music'],
     price: 499   // same as the other housewarming designs; the owner sets the real price (admin Prices may override)
   },
 
@@ -34,15 +34,11 @@ export const config = {
     palette: { cream: '#FBF6EC', sage: '#CFE3DC', teal: '#2F6B5A', teak: '#8A5A34', brass: '#D4A43A', marigold: '#F29A1D', ink: '#2E2218' }
   },
 
-  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'list' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/dehleez-housewarming-001/assets/stage.svg' }] },
-  live: true, acts: { leave: [200, 560, 2.6], rsvp: { cam: [200, 560, 400], ar: 1 } },
-  opening: {
-    type: 'scene', act: 'tap', scene: '/engine/templates/dehleez-housewarming-001/assets/scene.svg',
-    kicker: 'The door is open', kickerHi: 'शुभ गृह प्रवेश', sayKick: 'Come home with us',
-    prompt: 'Tap to open the door', label: 'Invitation: the front door of a new home',
-    steps: [[1500, 'fin']], nameAt: 1900, leaveAt: 5400
-  },
+  live: true,
+  own: true, since: '2026-12-25T21:08:00Z',   // own.js: the opening and the page
+  opening: { type: 'own', sayKick: 'Come home with us', mat: 'Shoes off, please', prompt: 'Slip off your shoes', label: 'Invitation: the front door of a new home' },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2200 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
