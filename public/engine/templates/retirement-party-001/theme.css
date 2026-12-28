@@ -38,3 +38,5 @@
 @media (prefers-reduced-motion:reduce){.oo *{transition:none!important;animation:none!important}}
 @media (min-width:900px){.sd:not(#_) .cover-inner{left:4%;right:50%;top:8svh}.sd:not(#_) .cover-names{font-size:clamp(4.600rem,min(8vw,13svh),8rem)}.sd-view .is-sun{left:74%;width:36svh;top:20svh}.sd-desk{left:74%}.sd-chair{left:74%;width:320px}.sd-pair{grid-template-columns:1fr 1fr;align-items:center}.sd-pad{max-width:1080px;padding:70px 50px 50px}.sd-list{grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:40px}.sd-shore,.sd-dusk{margin-left:-40px;margin-right:-40px}.sd-boards{height:360px;gap:44px}.sd-huts{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:40px}.sd-screen{aspect-ratio:4/3}.sd-screen img{object-fit:contain}}
 @media (max-height:700px){.sd-desk{scale:.78;bottom:17svh}}
+
+.sd:not(#_) .made-with{padding:0 16px;border-radius:22px;background:rgba(255,248,230,.86);color:#14343B}
