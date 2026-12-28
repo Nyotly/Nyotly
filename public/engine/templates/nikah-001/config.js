@@ -9,7 +9,7 @@ export const config = design({
     features: ['Rose petals guests part with a finger', 'A 3D garden of marble inlay and roses, with no figures', 'Bismillah in Arabic', 'A letter that unrolls', 'The evening, read by drawing the sun across the sky', 'A brass astrolabe for the days', 'Your story, written by a reed pen', 'Photographs as star tiles', 'Two family trees in cut stone', 'A book that writes every guest’s name', 'Romantic music'] },
   fonts: ['Bellefair', 'Hanken Grotesk:wght@400;500;600;700', 'Amiri:wght@400;700'],
   palette: { marble: '#FBF8F5', emerald: '#1B5E49', rose: '#C9536E', blush: '#FAE3DD', ink: '#12392F' },
-  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T06:00:00Z', blessingLang: 'ar',
+  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z', blessingLang: 'ar',
   live: true,
   order: ['cover', 'invite', 'events', 'couple', 'story', 'countdown', 'family', 'gallery', 'venue', 'stay', 'info', 'faq', 'contacts', 'custom', 'rsvp', 'closing'],
   opening: { type: 'own', kickerHi: 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', kickerLang: 'ar', sayKick: 'The nikah of', prompt: 'Sweep the petals aside', label: 'Invitation: a nikah' },

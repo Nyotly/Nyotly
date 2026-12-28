@@ -44,7 +44,7 @@ for y,r in enumerate(R):
   for i in r: S.paste(i,(x,y*(h+8))); x+=i.width+8
 S.save(o,quality=80)`, out, String(h), String(cols), ...files]); files.forEach(f => fs.rmSync(f, { force: true })); };
 (async () => {
-  const b = await chromium.launch({ channel: 'chrome' });
+  const b = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] });
   const run = async id => { const E = rep[id] = [], F = n => `${OUT}/_${id}-${n}`, url = `${BASE}/preview/${id}`;
     const open = async (w, h, o = {}) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 900, isMobile: w < 700, ...o }), p = await c.newPage(); p.on('pageerror', e => E.push('script error: ' + e.message.slice(0, 200))); p.on('console', m => m.type() === 'error' && E.push('console: ' + m.text().slice(0, 140))); p.on('response', r => r.status() > 399 && E.push(r.status() + ' ' + r.url().replace(BASE, ''))); return p; };
     try {

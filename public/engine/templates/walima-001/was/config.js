@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-28T06:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Walima: evening in an Awadhi courtyard. The guest pulls the rolled dastarkhwan down the floor; dishes and plates are laid as it
 // opens, then the dough-sealed lid of the deg lifts. "Dawat-e-Walima" is written in Urdu. No figures. Art: scripts/art/d_walima.py.
