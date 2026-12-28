@@ -1175,3 +1175,5 @@ html:has(.rw-menu[open]){overflow:hidden}
 /* the road: every picture fills its circle */
 .rw-stop-m img{width:var(--m);height:var(--m);object-fit:cover;object-position:50% 22%}
 
+/* a field or button reached from the keyboard is never hidden behind the bottom bar */
+@media (max-width:1079px){html:has(body[data-theme="nyota-wedding-001"]){scroll-padding-bottom:110px}}
