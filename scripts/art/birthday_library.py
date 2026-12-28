@@ -12,6 +12,7 @@ REFS = ROOT/'design-library/nyotly-birthday/reference-pieces'
 ORIG, MASK, OUT = ROOT/'design-library/originals/nyotly-birthday', ROOT/'design-library/nyotly-birthday/masks', ROOT/'public/assets/nyotly-birthday'
 CATS = '''01-babies 02-children 03-teenagers 04-adults 05-couples 06-seniors 07-cakes-and-desserts 08-candles-and-sparklers 09-balloons 10-party-decorations 11-flowers 12-lights-and-lanterns 13-gifts 14-crowns-and-hats 15-confetti-and-ribbons 16-animals-and-characters 17-party-scenes 18-hobbies 19-travel-and-adventure 20-space 21-outfits 22-fashion-accessories 23-birthday-moments 24-games-and-entertainment 25-photography-and-memories 26-numbers 27-backgrounds 28-food-and-drinks 29-interactive-pieces 30-indian-traditions 31-opening-and-closing 32-family-moments 33-name-frames 34-ribbons-and-banners 35-borders-and-dividers'''.split()
 CAT = {c[3:]: c for c in CATS}
+LIB = dict(name='NYOTLY birthday artwork', script='scripts/art/birthday_library.py', tag='birthday')   # the housewarming library reuses these tools with its own values
 # key: (file, title, how the background is removed, honest quality note)
 SHEETS = {
  'people-a': ('sheet-01-people-a', 'Birthday people, set A', 'alpha', 'Clean transparency, hair included. Teenagers, adults and couples end at the chest or waist.'),
@@ -150,12 +151,12 @@ def catalogue():
     for s, id, name, cat, _, tags, o in P:
         if o.get('reference'): f = REFS/f'{id}.png'; w, h, al = measure(f); R.append(dict(id=id, name=name, file=str(f.relative_to(ROOT)), width=w, height=h, why=o['reference'], source=SHEETS[s][0])); continue
         f = OUT/CAT[cat]/f'{id}.{"webp" if o.get("photo") else "png"}'; w, h, al = measure(f)
-        a = dict(id=id, name=name, category=cat, path=web(f), webPath=web(f.with_suffix('.webp')), format=f.suffix[1:], width=w, height=h, transparent=al, kind='scene' if o.get('group') or o.get('photo') else 'individual', tags=list(dict.fromkeys(['birthday'] + tags)), status=o.get('status', 'ready'), sharpUpTo=dict(width=w // 2, height=h // 2), source=SHEETS[s][0], provenance='Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied.')
+        a = dict(id=id, name=name, category=cat, path=web(f), webPath=web(f.with_suffix('.webp')), format=f.suffix[1:], width=w, height=h, transparent=al, kind='scene' if o.get('group') or o.get('photo') else 'individual', tags=list(dict.fromkeys([LIB['tag']] + tags)), status=o.get('status', 'ready'), sharpUpTo=dict(width=w // 2, height=h // 2), source=SHEETS[s][0], provenance='Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied.')
         if o.get('note'): a['notes'] = o['note']
         A.append(a)
     ids = [a['id'] for a in A]; assert len(ids) == len(set(ids)), 'two pieces share an id'
     S = [dict(id=k, name=t, file=str((ORIG/f'{fn}.png').relative_to(ROOT)), realTransparency=m in ('alpha', 'haze'), quality=q, pieces=[p[1] for p in P if p[0] == k], sha256=hashlib.sha256((ORIG/f'{fn}.png').read_bytes()).hexdigest()) for k, (fn, t, m, q) in SHEETS.items()]
-    (OUT/'asset-manifest.json').write_text(json.dumps(dict(library='NYOTLY birthday artwork', generatedBy='scripts/art/birthday_library.py', note='Sizes and transparency are measured from the files. "sharpUpTo" is the largest size, in screen points, that stays crisp on a modern phone.', categories=[dict(key=c[3:], folder=c, count=sum(a['category'] == c[3:] for a in A)) for c in CATS], assets=A, referencePieces=R, referenceSheets=S), indent=1, ensure_ascii=False))
+    (OUT/'asset-manifest.json').write_text(json.dumps(dict(library=LIB['name'], generatedBy=LIB['script'], note='Sizes and transparency are measured from the files. "sharpUpTo" is the largest size, in screen points, that stays crisp on a modern phone.', categories=[dict(key=c[3:], folder=c, count=sum(a['category'] == c[3:] for a in A)) for c in CATS], assets=A, referencePieces=R, referenceSheets=S), indent=1, ensure_ascii=False))
     print(len(A), 'pieces,', len(R), 'reference pieces from', len(S), 'sheets')
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
