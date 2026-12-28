@@ -51,6 +51,6 @@ export function party(root, ctx, cls) {
       hiss: ({ d = .15, g = .08, hz = 5000, type = 'highpass', at = 0 } = {}) => { const a = on(); if (!a) return; const n = Math.floor(a.sampleRate * d), b = a.createBuffer(1, n, a.sampleRate), z = b.getChannelData(0); for (let i = 0; i < n; i++) z[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2; const s = a.createBufferSource(), q = a.createBiquadFilter(), v = a.createGain(); s.buffer = b; q.type = type; q.frequency.value = hz; v.gain.value = g; s.connect(q); q.connect(v); v.connect(a.destination); s.start(a.currentTime + at); } }; };
 
   /** parts that a design does not draw itself still belong to it: they get its letters, colours and panels from party.css */
-  P.rest = (...done) => { root.querySelectorAll('[data-section]').forEach(el => { if (!done.includes(el) && !el.classList.contains('sec-cover')) P.mark(el, 'is-plain'); }); };
+  P.rest = (...done) => { root.querySelectorAll('[data-section]').forEach(el => { if (!done.includes(el) && !el.classList.contains('sec-cover') && !el.classList.contains('pk-sec')) P.mark(el, 'is-plain'); }); };
   return P;
 }
