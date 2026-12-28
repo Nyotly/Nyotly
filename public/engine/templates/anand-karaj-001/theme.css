@@ -79,3 +79,4 @@ body[data-theme="anand-karaj-001"] .music-ctl{background:#F5B400;border-radius:5
 [data-theme="anand-karaj-001"] .sn .sec-cover :is(.cover-heading,.cover-date,.cover-time,.cover-city){color:#1B2F6B;text-shadow:0 0 10px rgba(255,255,255,.45);font-weight:700}
 [data-theme="anand-karaj-001"] .sn .sec-closing.sn-sec{min-height:calc(100svh + 250px);background:linear-gradient(#8F97CB,#AAA5CE 46%)}
 [data-theme="anand-karaj-001"] .sn .sec-closing .sn-way{top:auto;height:100svh;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}[data-theme="anand-karaj-001"] .sn .sec-closing .sn-stand{height:52svh}
+.so-say{padding-bottom:40px}.so-say::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-30svh;bottom:-20px;background:linear-gradient(rgba(27,36,78,.92) 64%,rgba(27,36,78,.72) 82%,rgba(27,36,78,0))}

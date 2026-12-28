@@ -11,7 +11,7 @@ export const config = design({
     features: ['Two bells that swing and ring', 'A paper light box with real depth', 'Three small boxes that light up, one for each day', 'The days left, cut through five sheets', 'Your story on one folded strip', 'The families as a hanging paper mobile', 'Photographs under cut lace', 'A paper lake with a boat that sails to the church', 'A rose that opens for every yes', 'Romantic music'] },
   fonts: ['Gilda Display', 'Albert Sans:wght@500;600;700'],
   palette: { white: '#FFFFFF', mist: '#F1F8F5', seagreen: '#17544D', aqua: '#9CCFC2', bronze: '#C39A4B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z', blessingLang: 'en',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T01:08:00Z', blessingLang: 'en',
   live: true,
   opening: { type: 'own', kicker: 'Two bells, one wedding', prompt: 'Ring the bells', label: 'Invitation: a church wedding' },
   music: { mood: 'romantic', optIn: true },

@@ -18,7 +18,7 @@ b,c=bell(); sv(b,'bell'); sv(c,'clap')
 def night(z,w): [z.e(x,y,r,f=0) for x,y,r in [(R.uniform(40,w-40),R.uniform(40,330),R.uniform(2,6)) for _ in range(46)]]
 # light boxes, 800 square: a far sheet and a near sheet each; the light behind them is CSS
 w=h=800
-z=Sheet(w,h); z.r(0,0,w,h); night(z,w); z.arch(400,560,260,360,0); z.l([(400,200),(400,560)],9); z.l([(272,390),(528,390)],9); z.p([(272,560),(272,430),(330,470),(300,560)]); z.p([(528,560),(528,430),(470,470),(500,560)]); sv(z.cut('box0a',(46,92,132),(0,14,14,.5),tone=(30,64,104)),'box0a')
+z=Sheet(w,h); z.r(0,0,w,h); night(z,w); z.arch(400,560,260,360,0); z.l([(400,200),(400,560)],9); z.l([(272,390),(528,390)],9); sv(z.cut('box0a',(46,92,132),(0,14,14,.5),tone=(30,64,104)),'box0a')
 z=Sheet(w,h); z.p([(0,800),(0,640),(800,640),(800,800)]); z.p([(300,640),(270,560),(530,560),(500,640)]); [z.e(300+i*22,556,15,13) for i in range(10)]; [z.e(320+i*22,538,14,12) for i in range(8)]; [z.e(350+i*22,522,13,11) for i in range(5)]
 for x in(150,650): z.p([(x-54,640),(x-46,610),(x+46,610),(x+54,640)]); z.l([(x,610),(x,540)],9); z.e(x,522,13,20)
 [z.r(40+i*60,676,72+i*60,684,0) for i in range(12)]; [leaf(z,70+i*66,740,54,-.5+(i%2)*1.0,.32,0) for i in range(11)];
