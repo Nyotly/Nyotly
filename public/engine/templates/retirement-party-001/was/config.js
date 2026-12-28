@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T11:14:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Retirement party, hosted by the family: a necktie hangs on the cord of an office blind. The guest pulls it, the blind gathers up, the
 // clock loses its hands and turns into the sun, and the office gives way to a beach with a chair kept ready.

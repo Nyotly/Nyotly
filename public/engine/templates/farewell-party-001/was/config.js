@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T11:14:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Farewell party before a move abroad: a packed suitcase by the airport window. The guest turns over three luggage tags, each with a small
 // wish (eat well, call home, come back); then a paper plane folded from an airmail letter loops through the sky.

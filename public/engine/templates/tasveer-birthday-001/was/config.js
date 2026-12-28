@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T11:14:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Tasveer (tasveer-birthday-001) — Birthday (grown-ups and teens), bright and modern. Design studio, 21 Dec 2026.
 // Concept: the birthday photo, printed. A mint-and-cream instant camera in a paper party hat sits on a peach backdrop

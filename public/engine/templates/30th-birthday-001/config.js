@@ -9,7 +9,7 @@ export const config = design({
     features: ['A printing press worked by hand', 'New headlines at every print', 'A picture of ink dots that swell', 'The evening as a comic strip', 'A crossword that knows the city', 'Small ads with strips to tear', 'A picture supplement that turns', 'A weather report counting down', 'A coupon to cut for the reply', 'A paper plane to throw'] },
   fonts: ['League Gothic', 'Libre Franklin:wght@500;600;700;800', 'UnifrakturCook:wght@700'],
   palette: { newsprint: '#F6F1E6', ink: '#1A1718', red: '#C4122A', yellow: '#F7C32E', grey: '#565051' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-25T21:08:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T11:14:00Z', first: '2026-12-25T21:08:00Z',
   live: true,
   opening: { type: 'own', kicker: 'The Daily Birthday', sayKick: 'Special edition', plate: 'Hot off the press', prompt: 'Pull the lever down', label: 'Invitation: a 30th birthday party' },
   music: { mood: 'cheerful', optIn: true },

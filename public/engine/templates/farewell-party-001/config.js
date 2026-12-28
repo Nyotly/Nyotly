@@ -8,7 +8,7 @@ export const config = design({
     features: ['Three tags guests turn by hand', 'A suitcase to pack on a scale', 'An airmail letter with a postmark', 'A passport guests may stamp', 'Programme on a departures board', 'Days left on the baggage belt', 'Photographs behind window shades', 'A flight map to the party', 'Notes seen by X-ray', 'A case to shut for the reply', 'A plane to clear for take-off'] },
   fonts: ['Caprasimo', 'Public Sans:wght@400;500;600;700;800'],
   palette: { sky: '#CBDFF4', blue: '#24509E', red: '#D5332B', navy: '#14264F', sun: '#FFC94D' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T11:14:00Z',
   live: true,
   opening: { type: 'own', kicker: 'One bag, three tags', sayKick: 'Come and wave off', prompt: 'Turn over the three tags', label: 'Invitation: farewell party' },
   music: { mood: 'cheerful', optIn: true },

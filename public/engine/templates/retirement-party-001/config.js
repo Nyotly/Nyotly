@@ -8,7 +8,7 @@ export const config = design({
     features: ['A tie that lifts the office blind', 'A tide that takes the desk away', 'An out of office reply as the invitation', 'A staff badge that swings and turns', 'An agenda with every meeting crossed out', 'Days written in the sand', 'A slide projector for photographs', 'Surfboards for directions', 'Notes inside beach huts', 'A time clock for the reply', 'A sunset guests can pull down'] },
   fonts: ['Shrikhand', 'Figtree:wght@400;500;600;700;800'],
   palette: { slate: '#43525F', sea: '#1F7F78', mist: '#CDEBDD', sand: '#F6E6C6', coral: '#E8705A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T11:14:00Z',
   live: true,
   opening: { type: 'own', kicker: 'It is six o’clock', sayKick: 'No more meetings for', prompt: 'Pull the tie down', label: 'Invitation: retirement party' },
   music: { mood: 'elegant', optIn: true },

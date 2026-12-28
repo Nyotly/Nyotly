@@ -1,0 +1,38 @@
+@import url(/engine/kit.css);
+/* Lights Off, Shh: the page is the room with the lights on. Party yellow, night violet and loud paper colours; Bagel Fat One is round and bouncy. */
+[data-theme="surprise-birthday-001"]{--bg:#FFE88F;--card:#FFFDF6;--ink:#2A1A5E;--soft:#54447C;--main:#5A2FD6;--main-d:#2A1A5E;--accent:#FF4F8B;--title:#2A1A5E;--name:#C4185A;--r:24px;--tw:400;
+  --display:"Bagel Fat One","Baloo 2",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/surprise-birthday-001/assets/divider.svg);--dw:160px;--dh:46px;--art-h:52svh;--name-size:clamp(3.4rem,17vw,5.4rem);--name-size-wide:clamp(4rem,7vw,6.6rem)}
+[data-theme="surprise-birthday-001"] .inv{background:repeating-linear-gradient(90deg,#FFE88F 0 24px,#FFEDA6 24px 48px)}
+.inv[data-lcover=card] .cover-inner{box-shadow:0 0 0 4px #2A1A5E,8px 10px 0 4px #FF4F8B!important}
+[data-theme="surprise-birthday-001"] .cover-heading{text-transform:none;letter-spacing:0;font-size:1rem;padding:5px 16px;border-radius:99px;background:#2A1A5E;color:#FFE88F}
+[data-theme="surprise-birthday-001"] .cover-names{line-height:.95}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="surprise-birthday-001"] .inv[data-lcover=card]:not(.inv-story) .cover-inner{width:min(40%,520px);margin-left:55%;padding:36px 34px;background:var(--card)}}
+[data-theme="surprise-birthday-001"] .sec:not(.sec-cover)::before{animation:supBlink 5s infinite}@keyframes supBlink{0%,94%,100%{transform:none}97%{transform:scaleY(.12)}}
+[data-theme="surprise-birthday-001"] .invite-card{box-shadow:0 0 0 3px #2A1A5E}[data-theme="surprise-birthday-001"] .invite-hosts{font:400 1.7rem/1.1 var(--display)}
+[data-theme="surprise-birthday-001"] .sec-title{border-radius:14px;transform:rotate(-1.5deg)}
+/* the countdown stays in the dark */
+[data-theme="surprise-birthday-001"] .sec-countdown{max-width:none;background:#1A1140;--main:#1A1140;--title:#FFE88F;--on:#FFE88F}[data-theme="surprise-birthday-001"] .sec-countdown>*{max-width:560px;margin-inline:auto}
+[data-theme="surprise-birthday-001"] .cd-cell b{font-size:clamp(2.4rem,12vw,4rem)}[data-theme="surprise-birthday-001"] .cd-cell span{color:#fff}
+/* loud paper: one colour per card */
+[data-theme="surprise-birthday-001"] .evs{box-shadow:0 0 0 3px #2A1A5E!important}[data-theme="surprise-birthday-001"] .evs-time{border:3px solid #2A1A5E;font-size:1rem!important}
+[data-theme="surprise-birthday-001"] .evs:nth-child(4n+1){background:#D6F7F1}[data-theme="surprise-birthday-001"] .evs:nth-child(4n+2){background:#E6DDFF}[data-theme="surprise-birthday-001"] .evs:nth-child(4n+3){background:#FFD6E4}[data-theme="surprise-birthday-001"] .evs:nth-child(4n){background:#FFE4D0}
+[data-theme="surprise-birthday-001"] .evs :is(.evs-desc,.evs-venue,.evs-when){color:#43336D}[data-theme="surprise-birthday-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:#4A22BC}
+[data-theme="surprise-birthday-001"] .info-item:nth-child(4n+1){--note:#FFB8D0}[data-theme="surprise-birthday-001"] .info-item:nth-child(4n+2){--note:#A8EDE2}[data-theme="surprise-birthday-001"] .info-item:nth-child(4n+3){--note:#D3C4FF}[data-theme="surprise-birthday-001"] .info-item:nth-child(4n){--note:#FFCBA6}
+[data-theme="surprise-birthday-001"] .info-item>span:not(.info-ico){color:#3D2C6B}
+/* the reply is a light switch */
+[data-theme="surprise-birthday-001"] .rsvp-seal{position:relative;margin-block:16px 26px;border-radius:16px;width:92px;height:120px;background:linear-gradient(#fff,#DAD3CA);color:#2A1A5E;box-shadow:0 0 0 10px #F4EFE8,0 0 0 12px #2A1A5E,0 18px 26px -8px #2A1A5E99}
+[data-theme="surprise-birthday-001"] .rsvp-seal::after{content:"";position:absolute;bottom:16px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#E5283A;box-shadow:0 0 10px 3px #ff3b3b8c;inset-inline-end:auto;border:0}
+/* opening */
+.env.sc:has(.supnight){--sc-bg:#0C0922;--sc-ink:#FFF6E5;--sc-accent:#FFC62E;--sc-say-ink:#2A1A5E;--sc-name:#C4185A;--sc-pill:#2A1A5E;--sc-say:8.78%;--sc-size:calc(70*max(.25cqw,.12195cqh))}
+.sc:has(.supnight) .sc-say{gap:.5cqw}.sc:has(.supnight) .sc-sk{letter-spacing:.02em;text-transform:none;font-weight:800;font-size:max(14px,4cqw)}.sc:has(.supnight) .sc-name{line-height:.98}.sc:has(.supnight) .sc-line{font-weight:700}
+.sc .supeyes{animation:supBlink 4.4s infinite}.sc .suprockon{opacity:0}
+.sc.s-go .suprock{opacity:0}.sc.s-go .suprockon{opacity:1}.sc.s-go .supled{opacity:0}
+.sc.s-light .supnight{opacity:0;transition:opacity .12s linear}.sc.s-light .supeyes{opacity:0;animation:none}
+.sc .supfr{opacity:0;transform:translateY(120px)}.sc .supball{opacity:0;transform:translateY(300px)}.sc .supdrop{transform:translateY(-300px)}
+.sc.s-jump .supfr{opacity:1;transform:none;transition:transform .62s cubic-bezier(.25,1.75,.45,1),opacity .1s}.sc.s-jump .sf2{transition-delay:.1s}.sc.s-jump .sf3{transition-delay:.18s}.sc.s-jump .sf0{transition-delay:.26s}.sc.s-jump .sf4{transition-delay:.34s}
+.sc.s-jump .supball{opacity:1;transform:none;transition:transform 1.3s cubic-bezier(.2,.9,.3,1),opacity .2s}.sc.s-jump .sb1{transition-delay:.15s}.sc.s-jump .sb2{transition-delay:.08s}.sc.s-jump .sb3{transition-delay:.25s}
+.sc.s-jump .supdrop{transform:none;transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.supbits i{left:50%;top:62%;width:2.6cqw;height:1.7cqw;background:#FF4F8B}.supbits i:nth-child(4n){background:#14B8A6}.supbits i:nth-child(4n+1){background:#7B4DFF;border-radius:50%;height:2.2cqw;width:2.2cqw}.supbits i:nth-child(4n+2){background:#fff}
+.sc.s-bang .supbits i{animation:supBang calc(1.7s + var(--r)*1.1s) calc(var(--q)*.25s) cubic-bezier(.15,.7,.4,1) both}
+@keyframes supBang{0%{opacity:0;transform:none}6%{opacity:1}50%{opacity:1;transform:translate(calc((var(--r) - .5)*110cqw),calc(-14cqh - var(--q)*44cqh)) rotate(400deg)}100%{opacity:0;transform:translate(calc((var(--r) - .5)*130cqw),40cqh) rotate(900deg)}}
+[data-theme="surprise-birthday-001"] .inv{--foot:url(/engine/templates/surprise-birthday-001/assets/cover.svg);--foot-r:1.2}

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T11:14:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // 25th birthday: a matchbox-label poster. The guest strikes one long match along the box and twenty-five matches catch in a wave, column by column.
 // Art: scripts/art/d_25th_birthday.py. Demo date: Saturday 20 November 2027.
