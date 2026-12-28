@@ -37,6 +37,10 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   X-Robots-Tag: noindex
 
+/assets/nyotly-housewarming/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  X-Robots-Tag: noindex
+
 /assets/nyotly-birthday/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   X-Robots-Tag: noindex
