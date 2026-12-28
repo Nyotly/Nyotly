@@ -28,7 +28,7 @@ export const config = {
     palette: { cream: '#FBF4EA', kraft: '#C8955A', terracotta: '#B8402E', sage: '#4E9B60', mustard: '#F0BE55', ink: '#3A2A20' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T23:22:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Forty-two boxes. Start with this one', sayKick: 'Come and unpack with', prompt: 'Cut down the tape', label: 'Invitation: open the first box in a new home' },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2200, optIn: true },

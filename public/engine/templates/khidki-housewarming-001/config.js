@@ -29,7 +29,7 @@ export const config = {
     palette: { paper: '#F7F2EC', indigo: '#26306A', marigold: '#F2A93B', rose: '#C2405A', ink: '#1E2452' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T23:22:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Everyone is home but one', sayKick: 'The lights are on at last for', prompt: 'Touch the dark window', label: 'Invitation: light our window' },
   music: { mood: 'cheerful', volume: .35, fadeInMs: 2500, optIn: true },

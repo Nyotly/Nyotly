@@ -27,7 +27,7 @@ export const config = {
     palette: { leaf: '#3F7A35', leafDeep: '#2E5A2B', marigold: '#F5A623', terracotta: '#B5452E', ivory: '#FFF8EA' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T23:22:00Z',
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/green-threshold-housewarming-001/assets/stage.svg' }] },
   live: true,
   opening: { type: 'own', kicker: 'First, there was a drawing', sayKick: 'Now there is a home for', prompt: 'Draw with a finger', label: 'Invitation: draw our new home' },

@@ -28,7 +28,7 @@ export const config = {
     palette: { milk: '#FBF5E8', oxide: '#9E3B22', ochre: '#D39A2C', brass: '#B98A3E', leaf: '#4F7A3A', ink: '#2A211C' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T23:22:00Z',
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/barkat-housewarming-001/assets/stage.svg' }] },
   live: true,
   opening: { type: 'own', kicker: 'The first milk in our new kitchen', sayKick: 'Come and bless the home of', prompt: 'Turn the knob to light the stove', label: 'Invitation: the first milk in our new kitchen' },

@@ -25,7 +25,7 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Bevan&family=Gothic+A1:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T23:22:00Z',
   live: true,
   opening: { type: 'own', kicker: 'You hold the first key', sayKick: 'Welcome to the home of', prompt: 'Put the key in the lock', label: 'Invitation: turn the key of our new home' },
   music: { mood: 'festive', volume: .32, fadeInMs: 2500, optIn: true },

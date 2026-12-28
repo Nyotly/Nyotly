@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T23:22:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Home Blessing: a slate-blue front door with an olive wreath at dusk. The guest knocks; the door swings in, the candles light and
 // the family's name appears on the wall above. No emblem of any one faith is drawn, so any family can use it.

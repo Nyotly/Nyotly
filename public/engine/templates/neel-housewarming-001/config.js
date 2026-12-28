@@ -29,7 +29,7 @@ export const config = {
     palette: { indigo: '#1F2D5A', indigoDeep: '#141D3B', paper: '#F4ECDC', madder: '#B4432F', mustard: '#D8A23E' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T23:22:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Print us a cloth for the new house', sayKick: 'It is ready, from the home of', prompt: 'Press the block on the cloth', label: 'Invitation: print the cloth' },
   music: { mood: 'festive', volume: .35, fadeInMs: 2500, optIn: true },

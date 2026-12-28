@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T23:22:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Barkat (barkat-housewarming-001) — Housewarming, warm traditional. Design studio batch 8, 19 Dec 2026.
 // Concept: doodh ubalna, the first milk boiled over in a new kitchen so that the home always has plenty (barkat).

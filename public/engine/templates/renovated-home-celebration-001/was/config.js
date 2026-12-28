@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T23:22:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Renovated home: the guest pulls down three drops of tired old wallpaper and finds the wall already painted; the dust sheet comes
 // off the armchair, the ladder and tins leave, the new lamp lights. A party for a home everybody already knew.
