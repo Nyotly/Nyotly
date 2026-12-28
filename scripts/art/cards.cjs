@@ -7,7 +7,7 @@ const [K, N] = (process.env.SHARD || '0/1').split('/').map(Number), ids = proces
 for (const d of [D, `${OUT}/img/og`]) fs.mkdirSync(d, { recursive: true });
 (async () => {
   const { index } = await import(`${R}/engine/templates/index.js`), { labelOf } = await import(`${R}/engine/occasions.js`), by = new Map(index.map(d => [d.id, d]));
-  const b = await chromium.launch({ channel: 'chrome' }), serif = uri(`${R}/fonts/instrument-serif-latin.woff2`, 'font/woff2'), sans = uri(`${R}/fonts/manrope-latin.woff2`, 'font/woff2'), logo = uri(`${R}/logo-t-480.webp`, 'image/webp'), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const b = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] }), serif = uri(`${R}/fonts/instrument-serif-latin.woff2`, 'font/woff2'), sans = uri(`${R}/fonts/manrope-latin.woff2`, 'font/woff2'), logo = uri(`${R}/logo-t-480.webp`, 'image/webp'), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const one = async id => {
     const d = by.get(id), svg = `${R}/engine/templates/${id}/assets/cover.svg`; if (!d) return console.log('unknown design:', id); const drawn = fs.existsSync(svg); // no drawn cover: only the phone pictures are made
     const cover = d.cover.split('/').pop();
