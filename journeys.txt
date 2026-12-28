@@ -1,0 +1,28 @@
+PASS pet-birthday-001 by touch
+PASS 60th-birthday-001 by touch
+PASS 50th-birthday-001 by touch
+FIX  50th-birthday-001@old by touch
+     · stopped: page.waitForSelector: Timeout 15000ms exceeded. ¦ Call log: ¦   - waiting for locator('.env') to be visible ¦ 
+FIX  60th-birthday-001@old by touch
+     · stopped: page.waitForSelector: Timeout 15000ms exceeded. ¦ Call log: ¦   - waiting for locator('.env') to be visible ¦ 
+FIX  pet-birthday-001@old by touch
+     · stopped: page.waitForSelector: Timeout 15000ms exceeded. ¦ Call log: ¦   - waiting for locator('.env') to be visible ¦ 
+PASS patang-birthday-001 by touch
+PASS surprise-birthday-001 by touch
+FIX  surprise-birthday-001@old by touch
+     · stopped: page.waitForSelector: Timeout 15000ms exceeded. ¦ Call log: ¦   - waiting for locator('.env') to be visible ¦ 
+FIX  25th-birthday-001@old by touch
+     · stopped: page.waitForSelector: Timeout 15000ms exceeded. ¦ Call log: ¦   - waiting for locator('.env') to be visible ¦ 
+FIX  30th-birthday-001@old by touch
+     · stopped: page.waitForSelector: Timeout 15000ms exceeded. ¦ Call log: ¦   - waiting for locator('.env') to be visible ¦ 
+PASS patang-birthday-001@old by touch
+FIX  tasveer-birthday-001@old by touch
+     · the approved photo does not show
+FIX  first-birthday-001@old by touch
+     · stopped: page.waitForSelector: Timeout 15000ms exceeded. ¦ Call log: ¦   - waiting for locator('.env') to be visible ¦ 
+FIX  farewell-party-001@old by touch
+     · stopped: page.waitForSelector: Timeout 15000ms exceeded. ¦ Call log: ¦   - waiting for locator('.env') to be visible ¦ 
+FIX  make-a-wish-birthday-001@old by touch
+     · guest: wrong styles
+     · after the owner goes back: wrong styles
+16 designs, 10 with notes; the stand-in database answered 2579 requests
