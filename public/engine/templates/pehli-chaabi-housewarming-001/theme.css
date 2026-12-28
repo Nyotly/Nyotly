@@ -35,3 +35,4 @@
 
 @media (prefers-reduced-motion:reduce){.pq *,.pc *{transition:none!important;animation:none!important}.is-open.pq .pq-room .is-light{transform:scale(62)}}
 @media (min-width:900px){.pc:not(#_) .cover-inner{left:50%;right:auto;width:640px;margin-left:-320px}.pc-holes{max-width:1080px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.pc-bolts{max-width:1000px;grid-template-columns:1fr 1fr;align-items:start}.pq-key,.pq-lock{will-change:transform}}
+@media (max-height:620px){.pq-ask{top:46px;font-size:1.750rem}}
