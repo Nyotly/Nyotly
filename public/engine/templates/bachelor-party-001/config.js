@@ -11,7 +11,7 @@ export const config = design({
   palette: { sand: '#FFF4E0', sign: '#0B6B45', tangerine: '#FF8E46', rust: '#C2401F', night: '#2A1720' },
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
   live: true,
-  opening: { type: 'own', kicker: 'Buckle up, boys', prompt: 'Clip in the seat belt', label: 'Invitation: a bachelor road trip' },
+  opening: { type: 'own', kicker: 'Buckle up', prompt: 'Clip in the seat belt', label: 'Invitation: a bachelor road trip' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'events', 'couple', 'countdown', 'gallery', 'info', 'story', 'venue', 'stay', 'faq', 'contacts', 'custom', 'rsvp', 'closing'],
   titles: { countdown: 'Engine starts in', events: 'The road plan', venue: 'Where we meet', info: 'Before we leave', rsvp: 'Are you in the car?', closing: 'Keep the aux ready' },
