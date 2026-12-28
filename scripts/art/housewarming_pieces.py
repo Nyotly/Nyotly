@@ -94,3 +94,8 @@ B.SHEETS['lock'] = ('sheet-12-brass-lock', 'Engraved brass lock', 'mask', 'No re
 for id, name, x0, x1, t in [('key-brass-scroll', 'Brass key with a scrollwork head', 21, 466, 'brass scroll flower'), ('key-copper-heart', 'Copper key with a heart head', 564, 999, 'copper heart'), ('key-steel-ring', 'Steel key with a round head', 1172, 1542, 'steel silver ring'), ('key-bronze-star', 'Dark bronze key with a star head', 1694, 2128, 'bronze star')]:
     box('keys', id, name, KY, (x0, 0, x1, 724), 'key single antique turning opening ' + t)
 box('lock', 'brass-lock-engraved', 'Engraved brass lock with lotus and flowers', KY, (0, 0, 1297, 1212), 'lock padlock brass lotus engraved antique opening large')
+# 13 The ginger cat: one cat, two moods, and the room it moves into
+B.SHEETS['ginger'] = ('sheet-13-ginger-cat', 'Ginger cat and empty room', 'alpha', 'Real, clean transparency, whiskers included. The room is a finished picture.')
+box('ginger', 'cat-ginger-peeking', 'Ginger cat peeking out of a box', MV, (0, 0, 680, 724), 'cat kitten ginger tabby box peeking awake moving', own=True)
+box('ginger', 'cat-ginger-asleep', 'The same ginger cat asleep in a box', MV, (655, 0, 1342, 724), 'cat kitten ginger tabby box sleeping blanket moving', own=True)
+scene('ginger', 'room-empty-boxes', 'Sunlit empty room with moving boxes', RM, (1348, 0, 2172, 724), 'room empty apartment balcony boxes sunlight')
