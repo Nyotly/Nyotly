@@ -39,3 +39,5 @@ body .pk:not(#_) .sec.sec{max-width:none!important}
 .pk-menu{position:fixed;z-index:73;left:0;right:0;bottom:0;height:0;opacity:0;pointer-events:none;transition:opacity .3s}.pk-menu.is-up{opacity:1}.pk-menu.is-up>*{pointer-events:auto}.pk-menu.is-away{opacity:0}.pk-menu.is-away>*{pointer-events:none!important}.pk-menu a{text-decoration:none}
 @media (min-width:900px){.pk{--pk-pad:130px 40px}}
 @media (prefers-reduced-motion:reduce){.pk *,.pk *::before,.pk *::after{animation:none!important;transition:none!important}}
+/* a blessing in another script keeps its own letters */
+.pk:not(#_) .invite-in [lang="hi"],.pk:not(#_) .invite-in [lang="mr"]{font-family:"Tiro Devanagari Hindi","Noto Serif Devanagari","Kohinoor Devanagari",serif;font-size:1.3rem}
