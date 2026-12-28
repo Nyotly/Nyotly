@@ -68,3 +68,6 @@ body[data-theme="nikah-001"] .music-ctl{background:#17604B;border-radius:0;rotat
 [data-theme="nikah-001"] .ni .closing-title{font-size:clamp(2.1rem,min(9.4vw,5.4svh),4.4rem)}
 [data-theme="nikah-001"] .ni .is-book .rsvp-hint{margin-top:26px;color:#FFE9DC}
 @media(min-aspect-ratio:1/1){.ni-end{transform:none}}
+
+[data-theme="nikah-001"] .ni .sec-closing.ni-sec .made-with.made-with{position:absolute;z-index:1}[data-theme="nikah-001"] .ni .sec-closing.ni-sec{padding:150px 34px 110px}
+@media(min-width:761px){.ni-tiles.ni-tiles{grid-template-columns:repeat(auto-fit,minmax(200px,250px));justify-content:center}}
