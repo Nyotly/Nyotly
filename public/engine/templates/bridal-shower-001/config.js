@@ -9,7 +9,7 @@ export const config = design({
     features: ['A peony that opens under the finger', 'Lace that crochets itself', 'The morning inside macarons', 'One pearl for every day left', 'Photographs in hat boxes', 'Notes with sugar', 'A parasol that turns to show the way', 'A bud that blooms for every yes', 'Romantic music'] },
   fonts: ['Chonburi', 'Wix Madefor Text:wght@500;600;700;800'],
   palette: { peony: '#B3244F', blush: '#FBD9D9', petal: '#EE8197', leaf: '#2F5D42', pistachio: '#D5E4BB' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T03:45:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Help her bloom', prompt: 'Draw the petals outwards', label: 'Invitation: a bridal shower' },
   music: { mood: 'romantic', optIn: true },

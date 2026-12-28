@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T03:45:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Couple celebration: a city balcony at dusk. Four instant photographs of dates (chai in the rain, an auto ride, a record, the sea)
 // stand on a bench; the guest touches each one and it clips itself to the string, then bulbs and windows light up. A cat is asleep

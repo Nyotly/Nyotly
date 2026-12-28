@@ -9,7 +9,7 @@ export const config = design({
     features: ['A doorbell and a door that opens', 'A balcony that turns from dusk to night', 'Names in fridge letters to push about', 'Rooms with working light switches', 'A quiz made from your own answers', 'An oven clock for the days', 'Photographs in a crate of records', 'Notes that grow in pots', 'Shoes on the mat for every yes', 'Romantic music'] },
   fonts: ['Baloo 2:wght@800', 'Onest:wght@500;600;700;800'],
   palette: { lilac: '#C9BEF0', ink: '#231A5C', marigold: '#F9B233', raspberry: '#C2334F', teal: '#0F5A5C' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T03:45:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Someone is home', prompt: 'Ring the bell', label: 'Invitation: a couple celebration' },
   music: { mood: 'romantic', optIn: true },

@@ -9,7 +9,7 @@ export const config = design({
     features: ['A coupe tower your guests pour', 'Your evening frozen in clear ice', 'Two names, one jigger to turn', 'The days left, made of bubbles', 'Photographs that slide down the bar', 'A shaker full of notes', 'A street that lights up on the way', 'A glass set for every guest', 'Zero-proof friendly wording', 'Elegant music'] },
   fonts: ['Federo', 'Red Hat Display:wght@500;600;700;800;900'],
   palette: { bottle: '#063832', velvet: '#0B4A3B', brass: '#F3C878', poured: '#EDB04E', cream: '#FBF3E0' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T03:45:00Z',
   live: true,
   opening: { type: 'own', kicker: 'The roof is open', prompt: 'Hold to pour', label: 'Invitation: a wedding cocktail evening' },
   music: { mood: 'elegant', optIn: true },

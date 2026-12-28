@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T03:45:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Bachelor party: a weekend road trip to Jaisalmer. The guest pulls the gear down; the road runs, the sun drops and the dhaba's
 // neon sign flickers on. Right-hand drive, sober drivers, seatbelts. Art: scripts/art/d_bachelor_party.py.
