@@ -1,18 +1,18 @@
 import { design } from '../../kit.js';
-// First birthday: the guest pulls a wooden ring, a big foil 1 rises from behind the hill and three wooden safari toys roll past.
-// Art: scripts/art/d_first_birthday.py. Demo date: Sunday 14 March 2027.
+// Safari Toy Parade: shake the rattle, then pull a string and a parade of wooden animals rolls over the nursery floor, out into the grass and home to bed.
 export const config = design({
   id: 'first-birthday-001', name: 'Safari Toy Parade', occasion: 'birthday', for: ['first-birthday'], titleSuffix: 'First birthday invitation',
   words: { name: 'Baby’s name', sub: 'Line below (e.g. turns one)', date: 'Party date', time: 'Party time' },
   card: { opens: 'Shake the rattle, wake the animals', style: 'Playful', palette: 'pastel',
-    summary: 'A first birthday invitation: guests shake a rattle and the animals look over the hill one by one, until the big 1 rises. Inside, every part is a wagon of a painted toy train that rolls in on its own wheels.',
-    features: ['A rattle guests shake', 'Four original toy animals', 'A wooden train that rolls in', 'Cake time planned around the nap', 'Good to know for little guests', 'Venue with Google Maps', 'Guest RSVP with head count'] },
-  fonts: ['Grandstander:wght@600;700;800', 'Nunito:wght@400;600;700;800'],
+    summary: 'A first birthday in a nursery: shake a rattle, pull a string to roll five animals past, find them again in the tall grass, and switch on the night light at the end.',
+    features: ['A rattle guests shake', 'A parade of animals to pull', 'Peekaboo with the birthday star', 'Animals that rise from the grass', 'An abacus that counts the days', 'Wooden photo blocks to tumble', 'Footprints to the party', 'A xylophone of notes', 'A lion in a box for the reply', 'A night light at the end'] },
+  fonts: ['Grandstander:wght@600;700;800', 'Hind:wght@400;500;600;700'],
   palette: { sky: '#58B4DE', honey: '#F9B934', brick: '#E4683F', leaf: '#5FAE67', ink: '#1E3A4C' },
-  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T22:16:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-25T22:16:00Z',
   live: true,
-  opening: { kicker: 'One whole year', sayKick: 'Everyone, this is', prompt: 'Shake the rattle', label: 'Invitation: a first birthday party' },
-  music: { mood: 'cheerful' },
+  opening: { type: 'own', kicker: 'One whole year', sayKick: 'Everyone, this is', prompt: 'Shake the rattle', label: 'Invitation: a first birthday party' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'star', 'events', 'countdown', 'gallery', 'venue', 'info', 'family', 'stay', 'faq', 'contacts', 'custom', 'rsvp', 'closing'],
   titles: { countdown: 'Party time in', events: 'The little plan', venue: 'Where we are playing', info: 'For little guests', rsvp: 'Joining the parade?' },
   demo: {
     cover: { partnerA: 'Tara', subtitle: 'turns one', heading: 'Our first safari party', message: 'Twelve months, eight teeth and one very good wave. Come and meet her properly, over cake.', date: '2027-03-14', time: '11:00', city: 'Nashik, Maharashtra' },
@@ -23,4 +23,15 @@ export const config = design({
     rsvp: 'Tell us how many grown-ups and how many little ones.', deadline: '2027-03-08', closing: ['See you at the parade', 'Thank you for every visit, call and lullaby in her first year.', 'Tara, Meenal & Rohit']
   }
 });
+Object.assign(config.demo, {
+  star: { show: true, title: 'Peekaboo', photo: 'asset:tara', line: 'Twelve months of opinions', text: '', facts: [{ k: 'Teeth', v: 'Eight' }, { k: 'Best word', v: 'Baba' }, { k: 'Can walk', v: 'Four steps, then sit' }] },
+  gallery: { show: true, title: 'Her first year', items: [{ photo: 'asset:new', caption: 'Week two, mostly asleep' }, { photo: 'asset:six', caption: 'Month nine, learning to clap' }, { photo: 'asset:smash', caption: 'Cake practice went well' }] }
+});
+const LIB = '/assets/nyotly-birthday/';
+config.assets = {
+  tara: { src: `${LIB}01-babies/baby-girl-pink-tutu-c.webp`, alt: 'A sample portrait' },
+  new: { src: `${LIB}01-babies/newborn-bear-wrap-b.webp`, alt: 'A newborn asleep' },
+  six: { src: `${LIB}01-babies/baby-girl-clapping-b.webp`, alt: 'A baby clapping' },
+  smash: { src: `${LIB}23-birthday-moments/moment-cake-smash.webp`, alt: 'A baby with a cake' }
+};
 export default config;
