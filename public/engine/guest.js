@@ -12,6 +12,7 @@ import { createMusic, mountMusicControls } from './music.js';
 import { mountExtras } from './guest-extras.js';
 
 const app = document.getElementById('app');
+const FONT_WAIT = 2500;   // lettering comes from another company's server; a slow or blocked one must never hold the invitation back
 
 function fail(title, text) {
   app.replaceChildren(h('div', { class: 'boot' }, h('div', {},
@@ -19,9 +20,11 @@ function fail(title, text) {
     h('h1', { text: title }), h('p', { text }), h('p', {}, h('a', { href: '/' }, 'Go to NYOTLY')))));
 }
 
-function loadCss(href) {
+/** `wait`: go on after this many ms even if the file has not answered (it still applies when it arrives). */
+function loadCss(href, wait = 0) {
   if (!href) return Promise.resolve();
   return new Promise(res => {
+    if (wait) setTimeout(res, wait);
     if (document.querySelector(`link[rel="stylesheet"][href="${href}"]`)) return res();   // a rel=preload hint for the same file is not a loaded stylesheet
     const l = h('link', { rel: 'stylesheet', href }); l.onload = l.onerror = () => res(); document.head.append(l);
   });
@@ -41,7 +44,7 @@ async function studioPage({ config, content, slug = null, mode, guest = null, se
   document.body.dataset.theme = config.id;
   const [{ renderStudio, animate, fontsUrl }, { mountStudioOpening }, { cleanDoc }] = await Promise.all([import('./studio/render.js'), import('./studio/opening.js'), import('./studio/model.js')]);
   content = { ...content, studio: { ...content.studio, doc: cleanDoc(content.studio?.doc) } };
-  const doc = content.studio.doc; await Promise.all([loadCss(config.theme.stylesheet), loadCss(fontsUrl(doc, content))]);
+  const doc = content.studio.doc; await Promise.all([loadCss(config.theme.stylesheet), loadCss(fontsUrl(doc, content), FONT_WAIT)]);
   document.title = `${namesText(content.cover) || 'Invitation'} · ${config.titleSuffix || 'Invitation'}`; document.querySelector('meta[name=theme-color]')?.setAttribute('content', doc.pal[0]);
   const image = media ? ref => ref?.startsWith('media:') ? (media[ref.slice(6)] ? { src: media[ref.slice(6)], alt: '' } : null) : null : undefined;
   const view = renderStudio({ config, content, image, isDemo, shareUrl: slug ? `${location.origin}/i/${slug}` : location.href, rsvp: rsvpSection({ slug, mode, guest, settings }) });
@@ -105,7 +108,7 @@ async function main() {
   const own = config.own ? import(`/engine/templates/${config.id}/own.js`).catch(() => null) : null;   // a design that directs its own opening and page
   const openingMod = own ? own.then(m => m || import(OPENINGS.envelope[0])) : import(OPENINGS[type][0]), heirloom = type === 'heirloom' ? await openingMod : null;
   openingMod.catch(() => {});
-  await Promise.all([loadCss(config.theme.stylesheet), loadCss(config.theme.fonts), own]);
+  await Promise.all([loadCss(config.theme.stylesheet), loadCss(config.theme.fonts, FONT_WAIT), own]);
 
   const c = content.cover;
   document.title = `${namesText(c)} · ${config.titleSuffix || 'Wedding invitation'}`;
