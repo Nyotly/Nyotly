@@ -1,0 +1,46 @@
+@import url(/engine/kit.css);
+/* Rooftop Neon: midnight indigo with hot pink, cyan and yellow tubes; Tilt Neon's bent-glass letters. */
+[data-theme="18th-birthday-001"]{--bg:#0D0B2B;--card:#17143F;--ink:#F4F0FF;--soft:#C6BFE6;--main:#FF7DB4;--main-d:#FF9CC6;--on:#1C0418;--accent:#22E3FF;--title:#FFFFFF;--r:14px;--name-size:clamp(3.4rem,18vw,5.4rem);--name-size-wide:clamp(4.6rem,8.5vw,8rem);--cover-at:9svh;--line:rgba(160,150,230,.34);
+  --display:"Tilt Neon","Sora",sans-serif;--body:"Sora",system-ui,sans-serif;--divider:url(/engine/templates/18th-birthday-001/assets/divider.svg);--dw:180px;--dh:45px;
+  --hot:0 0 .06em #fff,0 0 .28em #FF2E88,0 0 .7em #FF2E88;--cy:0 0 .06em #fff,0 0 .28em #22C8FF,0 0 .7em #1696E8}
+[data-theme="18th-birthday-001"] :is(.cover-names,.closing-title){text-shadow:var(--hot)}
+[data-theme="18th-birthday-001"] .sec-title{text-shadow:var(--cy)}
+[data-theme="18th-birthday-001"] .cover-heading{color:#22E3FF}
+[data-theme="18th-birthday-001"] .cover-date{color:#FFE14A}
+@media (max-width:899px),(max-aspect-ratio:1/1){[data-theme="18th-birthday-001"] .inv .cover-inner{padding-bottom:min(38svh,340px)}}
+/* the invitation hangs in the same bulb frame as the sign */
+[data-theme="18th-birthday-001"] .invite-card{border:20px solid transparent;border-radius:22px;padding:30px 18px;
+  background:linear-gradient(#0F0D2B,#0F0D2B) padding-box,radial-gradient(circle at 50% 50%,#FFF0C0 0 3px,rgba(255,122,60,.5) 4px,transparent 8px) 0 0/20px 20px round border-box,linear-gradient(#2B2752,#171436) border-box;box-shadow:0 0 0 2px #6A6596,0 0 50px -8px rgba(255,46,136,.5)}
+[data-theme="18th-birthday-001"] .invite-names{text-shadow:var(--hot)}
+[data-theme="18th-birthday-001"] .sec-countdown{max-width:none;background:linear-gradient(#0D0B2B,#3A1A66 55%,#0D0B2B)}
+[data-theme="18th-birthday-001"] .sec-countdown>*{max-width:560px;margin-left:auto;margin-right:auto}
+[data-theme="18th-birthday-001"] .inv .cd-cell b{color:#fff;font-size:clamp(2.5rem,12vw,3.8rem);text-shadow:var(--hot)}[data-theme="18th-birthday-001"] .inv .cd-cell:nth-child(even) b{text-shadow:var(--cy)}
+[data-theme="18th-birthday-001"] .inv .evs-list{border-top:0}
+[data-theme="18th-birthday-001"] .inv .evs{border-bottom:0;position:relative}
+[data-theme="18th-birthday-001"] .inv .evs::after{content:"";display:block;height:3px;border-radius:3px;background:#FFE3F0;box-shadow:0 0 6px 1px #FF2E88,0 0 18px 2px #FF2E88;margin:8px 2px}
+[data-theme="18th-birthday-001"] .inv .evs:nth-child(2)::after{background:#E2FBFF;box-shadow:0 0 6px 1px #22C8FF,0 0 18px 2px #1696E8}[data-theme="18th-birthday-001"] .inv .evs:nth-child(3)::after{background:#FFFBE0;box-shadow:0 0 6px 1px #FFD21F,0 0 18px 2px #D98A00}
+[data-theme="18th-birthday-001"] .evs-time{color:#FFE14A}
+[data-theme="18th-birthday-001"] .info-ico{background:none;color:#8FF1FF;box-shadow:inset 0 0 0 2px #C9F8FF,0 0 12px #1696E8,inset 0 0 10px #1696E8}
+[data-theme="18th-birthday-001"] .rsvp-seal{background:#0F0D2B;color:#fff;box-shadow:inset 0 0 0 3px #FFE3F0,inset 0 0 18px #FF2E88,0 0 8px #FF2E88,0 0 34px #FF2E88}
+[data-theme="18th-birthday-001"] .rsvp-seal span{text-shadow:var(--hot);font-size:1.5rem}
+/* opening */
+body[data-theme="18th-birthday-001"] .env.sc{--sc-bg:#0B0A26;--sc-ink:#E9E4FF;--sc-accent:#FF7DB4;--sc-name:#fff;--sc-say:8%;--sc-size:12.6cqw;--sc-weight:400;--sc-pill:#40359A}
+body[data-theme="18th-birthday-001"] .sc-name{text-shadow:var(--hot)}
+.sc :is(.nk-l,.nk-ch,.nk-win,.nk-beam,.nk-ref){opacity:0}
+.sc .on .nk-l{opacity:1;animation:nkFlick .62s linear both}@keyframes nkFlick{0%,6%{opacity:0}10%,34%{opacity:.4}38%,62%{opacity:.7}68%,100%{opacity:1}}
+.sc:not(.s-begun) .nk-t0 .nk-l{animation:nkTease 5s linear infinite}@keyframes nkTease{0%,80%,86%,92%,100%{opacity:0}82%{opacity:.55}89%{opacity:.35}}
+.sc:has(.nk-t.on) .nk-ref{opacity:.4;transition:opacity .4s}
+.sc.s-chase .nk-ch{opacity:1}.sc.s-chase:not(.s-still) .nk-ch{animation:nkChase .7s steps(1) infinite}.sc.s-chase:not(.s-still) .nk-ch1{animation-delay:-.35s}@keyframes nkChase{0%{opacity:1}50%{opacity:.18}}
+.sc.s-roof :is(.nk-win,.nk-ref){opacity:1;transition:opacity .9s ease}.sc.s-roof .nk-beam{opacity:.9;transition:opacity 1.2s ease}
+.nk-sparks i{left:calc(12% + var(--r)*76%);top:58%;width:.9cqw;height:3cqw;border-radius:1cqw;background:#FFE9A8}.nk-sparks i:nth-child(odd){background:#FF9AC4}
+.sc.s-chase .nk-sparks i{animation:nkSpark calc(.8s + var(--q)*.9s) calc(var(--r)*.5s) ease-in both}
+@keyframes nkSpark{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(calc((var(--q) - .5)*30cqw),30cqh) rotate(20deg)}}
+@media (min-aspect-ratio:9/16){body[data-theme="18th-birthday-001"] .env.sc{--sc-size:11.6cqw}}
+[data-theme="18th-birthday-001"] .inv{--foot:url(/engine/templates/18th-birthday-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/18th-birthday-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="18th-birthday-001"] .inv{--sky:.37}
+@media (max-width:899px){body[data-theme="18th-birthday-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="18th-birthday-001"] .inv{--sky:.46}@media (max-width:899px){body[data-theme="18th-birthday-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="18th-birthday-001"] .inv,body[data-theme="18th-birthday-001"] .inv .sec-cover{--sky:0.49!important}}

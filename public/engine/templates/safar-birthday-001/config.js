@@ -1,14 +1,8 @@
 import { celebrationSchema } from '../../library/celebration.js';
-// Template: Safar (safar-birthday-001) — Birthday, typographic. Design studio batch 2, 19 Dec 2026.
-// Concept: a birthday is a journey, and this is the departure board. On a night platform, a railway split-flap board
-// sits blank; one tap and every flap clatters through the alphabet and settles on the birthday person's name, the age,
-// the day and the place, with the party's time in the corner. The lamp turns amber (BOARDING) and the board lifts away.
-// The invitation keeps the language of a timetable: condensed caps, flap-style countdown, the evening's plan as
-// departures, a ticket for the invitation and the RSVP, a route line that ends at a bright last station.
-// Made for milestone birthdays (18, 21, 30, 40, 50, 60); it suits any age, and a trip or a farewell party too.
-// Artwork: original, made for this design (route line, station clock); the board is built in code. No stock, no AI images.
+// Template: Safar (safar-birthday-001), a birthday told as a night on the sleeper train. The guest pulls the signal lever, the train is let through, and the
+// country goes by behind the name board at a speed the guest sets (own.js).
 
-const A = '/engine/templates/safar-birthday-001/assets/';
+const LIB = '/assets/nyotly-birthday/';
 
 export const config = {
   id: 'safar-birthday-001',
@@ -20,36 +14,39 @@ export const config = {
   singleName: true, slugWord: 'birthday', titleSuffix: 'Birthday invitation',
 
   catalogue: {
-    opening: 'moment', opens: 'The departure board turns', palette: 'midnight', style: 'Modern',   // finder buckets; the opening is its own (a departure board)
+    opening: 'moment', opens: 'Pull the signal lever', palette: 'midnight', style: 'Illustrated',
     cover: '/img/designs/safar-birthday',
-    summary: 'A railway departure board clatters into life and spells out the birthday star’s name, the age and the place; the invitation follows as a timetable for the evening.',
+    summary: 'A birthday as a night on the sleeper train: pull the signal, set the speed, walk through a carriage for every ten years, and punch your ticket to say yes.',
     formats: ['Invitation website'],
-    features: ['Departure board opening', 'Flap countdown', 'The evening as a timetable', 'Venue with Google Maps', 'Good to know', 'Ticket-style RSVP', 'Background music'],
+    features: ['A signal lever to pull', 'A night train whose speed you set', 'A carriage for every ten years', 'A window seat with a shutter', 'Stops with signals that turn green', 'Photographs in curtained berths', 'A junction that switches for directions', 'A chain to pull', 'A station clock counting down', 'A ticket to punch for the reply'],
     price: 499   // placeholder, same as Midnight Lanterns; the owner sets the real price (a site-wide override may apply)
   },
 
   theme: {
     stylesheet: '/engine/templates/safar-birthday-001/theme.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Barlow+Condensed:wght@500;600;700&family=DM+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap',
+    fonts: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hind:wght@500;600;700&display=swap',
     palette: { night: '#0E1416', board: '#121A1D', cream: '#F3E9D2', amber: '#FFB02E', signal: '#E5533D', ticket: '#F1E4C6' }
   },
 
-  look: { foot: 'scene', foot: 'scene' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
+  own: true, since: '2026-12-28T10:16:00Z',
+  live: true,
+  opening: { type: 'own', kicker: 'The line is almost clear', prompt: 'Pull the lever', label: 'Invitation: a signal to clear for the night train' },
+  music: { mood: 'festive', optIn: true, volume: .35, fadeInMs: 2500 },
 
-  decor: { cover: [{ cls: 'sf-art', src: '/engine/templates/safar-birthday-001/assets/cover.svg' }] },
-  opening: {
-    type: 'safar',
-    kicker: 'Departures', kickerHi: 'प्रस्थान',
-    prompt: 'Tap the board to see where you’re going',
-    label: 'Invitation: a departure board',
-    station: 'NYOTLY CENTRAL',
-    waiting: 'WAITING', boarding: 'BOARDING'
-  },
-  music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
-
-  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'gallery', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
+  sectionOrder: ['cover', 'invite', 'star', 'journey', 'events', 'countdown', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Departs in', events: 'Timetable', venue: 'Platform', gallery: 'Moments', info: 'Good to know', family: 'With love', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: { route: A + 'route.svg', clock: A + 'clock.svg' },
+  assets: {
+    baby: { src: `${LIB}01-babies/baby-girl-rose-clapping-d.webp`, alt: 'A baby' },
+    girl: { src: `${LIB}02-children/girl-sunflowers-hat-d.webp`, alt: 'A girl in a sun hat' },
+    case: { src: `${LIB}19-travel-and-adventure/suitcase-hat.webp`, alt: 'A suitcase with a hat on it' },
+    two: { src: `${LIB}05-couples/couple-thirties-pink-saree-c.webp`, alt: 'A couple' },
+    ira: { src: `${LIB}04-adults/woman-lilac-dress-d.webp`, alt: 'A sample portrait' },
+    grandma: { src: `${LIB}32-family-moments/family-mother-blessing.webp`, alt: 'A mother and her daughter' },
+    three: { src: `${LIB}32-family-moments/family-three-generations.webp`, alt: 'Three generations together' },
+    friends: { src: `${LIB}23-birthday-moments/moment-group-selfie.webp`, alt: 'Friends taking a picture together' },
+    cake: { src: `${LIB}23-birthday-moments/moment-cake-cutting.webp`, alt: 'A cake being cut' }
+  },
 
   schema: celebrationSchema({
     cover: { nameLabel: 'Birthday star’s name', subtitleLabel: 'Line below the name (e.g. turns 40)', dateLabel: 'Party date', timeLabel: 'Party time' },
@@ -66,7 +63,9 @@ export const config = {
       { name: 'Dinner & the cake', date: '2027-06-12', start: '21:00', end: '', venue: 'The long table (demo)', description: 'A long table, Ira’s favourite dishes, and one candle for every decade.', style: 'classic', tone: 'auto', dressCode: '' },
       { name: 'Last train', date: '2027-06-12', start: '22:30', end: '00:30', venue: 'The terrace (demo)', description: 'The dance floor opens. It closes when the last train leaves.', style: 'classic', tone: 'auto', dressCode: '' } ]},
     venue: { show: true, title: 'Where we’ll be', showMap: true, locations: [{ label: 'Party', name: 'Sea-facing terrace (demo venue)', address: 'Bandstand, Bandra West, Mumbai', mapsUrl: '' }], note: 'The venue in this demo is illustrative.' },
-    gallery: { show: false, title: 'Moments', items: [] },
+    star: { show: true, title: 'The window seat', photo: 'asset:ira', line: 'Ira has never once given it up.', text: '', facts: [{ k: 'Travels with', v: 'One bag and four snacks' }, { k: 'Wakes for', v: 'Tea at any station' }, { k: 'Always asks', v: 'Which stop is this?' }] },
+    journey: { show: true, title: 'Forty years, five carriages', intro: 'Walk through, or let them roll', items: [{ when: '1987', photo: 'asset:baby', title: 'Upper berth', text: 'Born in Bhopal, three hours after a train her father nearly missed.' }, { when: '1997', photo: 'asset:girl', title: 'Window seat', text: 'Every summer to Nani’s house, counting bridges.' }, { when: '2007', photo: 'asset:case', title: 'One way', text: 'A suitcase, a hostel in Bombay and no idea how to cook.' }, { when: '2017', photo: 'asset:two', title: 'Seat for two', text: 'Nikhil offered her his window. That settled it.' }, { when: '2027', photo: 'asset:three', title: 'Family coach', text: 'Two children, one dog, and still no seat to herself.' }] },
+    gallery: { show: true, title: 'Behind the curtains', items: [{ photo: 'asset:friends', caption: 'The hostel gang, slightly older' }, { photo: 'asset:three', caption: 'Nani, who packed the food' }, { photo: 'asset:cake', caption: 'Last year’s rehearsal' }] },
     info: { show: true, title: 'Good to know', intro: 'A few details before you board.', items: [
       { icon: 'dress', title: 'Dress code', text: 'Black and white, with one bright thing.' },
       { icon: 'parking', title: 'Getting there', text: 'Bandra station is ten minutes away; valet at the gate.' },
