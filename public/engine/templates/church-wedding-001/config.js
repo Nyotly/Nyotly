@@ -11,7 +11,7 @@ export const config = design({
     features: ['A rose window that turns', 'A stone nave in 3D with candles and flowers', 'Coloured light that moves as you scroll', 'A hymn board that counts the days', 'An organ with a pipe for every part of the day', 'Your story in four stained glass windows', 'Both families in their pews', 'Photographs behind leaded glass', 'A clear pane that takes your guest’s name', 'Elegant music'] },
   fonts: ['Goudy Bookletter 1911', 'Source Sans 3:wght@400;600;700'],
   palette: { limestone: '#F6F3EF', ruby: '#8E1733', cobalt: '#2A55B0', amber: '#EFA92B', ink: '#2B2238' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z', blessingLang: 'en',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T01:33:00Z', blessingLang: 'en',
   live: true,
   opening: { type: 'own', kicker: 'Turn the window to the light', prompt: 'Turn the glass', label: 'Invitation: a church wedding' },
   music: { mood: 'elegant', optIn: true },

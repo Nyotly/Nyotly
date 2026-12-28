@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T01:33:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Church wedding: a stone Gothic nave. The guest pulls and walks up the aisle, past pews with lilies and one pointed arch after another,
 // to the chancel, where the rose window fills with light. Art: scripts/art/d_church_wedding.py.
