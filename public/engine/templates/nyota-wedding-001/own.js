@@ -12,6 +12,7 @@ import { DressCodeIllustration, getWeddingAsset } from '/engine/wedding-assets/c
 import { h, img, longDate, timeOf, fmtDate, safeLink, calendarLinks } from '../../render.js';
 import { ownOpening, svg, loop } from '../../openings/shell.js';
 import { ganeshSVG } from './ganesh.js';
+import { utsav } from './utsav.js';
 
 const clean = n => String(n || '').trim();
 const plain = n => clean(n).replace(/^(smt|shri|sri|dr|mr|mrs|ms)\.?\s+/i, '');
@@ -22,6 +23,8 @@ const at = (d, t) => d ? new Date(`${d}T${/^\d{2}:\d{2}$/.test(t || '') ? t : '1
 const tel = p => String(p || '').replace(/[^\d+]/g, '');
 const wa = p => { const d = String(p || '').replace(/\D/g, ''); return d.length === 10 ? '91' + d : d; };
 const mapsQ = (...p) => encodeURIComponent(p.filter(Boolean).join(', '));
+// "At Janaki’s home" is a name for guests, not one a map knows: a home is found by its address alone
+const HOME = /^(at|from)\s|(\bhome|\bhouse|\bresidence|\bghar|घर|निवास)$/i, bare = n => clean(n).replace(/^(at|from)\s+/i, ''), placeQ = (n, a) => mapsQ(...(clean(a) && HOME.test(clean(n)) ? [a] : [bare(n), a]));
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
 /* ───── drawn ornament (only lines and shapes; never a face) ───── */
@@ -264,7 +267,7 @@ export function page(root, { config, content, image, cleanups, still }) {
   const gateG = L('gate rw-gate-g'), gate = L('gate rw-gate-i');
   const inner = h('div', { class: 'rw-hero-in' },
     !coupleArt && (content.invite?.blessing ? h('div', { class: 'rw-hero-gn' }, svg(ganeshSVG('', 'rwh')), h('p', { class: 'rw-hero-bless', lang: 'hi', text: content.invite.blessing })) : null),
-    coupleArt ? h('div', { class: 'rw-hero-stage' }, coupleArt) : null,
+    coupleArt ? h('div', { class: 'rw-hero-stage' }, coupleArt, !couplePhoto && art.flowers ? h('img', { class: 'rw-hero-rose', src: art.flowers, alt: '', decoding: 'async' }) : null) : null,
     greet || null,
     h('p', { class: 'rw-hero-k' }, (cover.heading || 'Two souls. One beautiful journey.').split(/(?<=[.!?।]) +/).flatMap((x, i) => [i ? ' ' : null, h('span', { text: x })])),
     h('h1', { class: `rw-hero-n${Math.max(A.length, B.length) > 14 ? ' is-long' : ''}` }, h('span', { class: 'rw-hn rw-hn-a', text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { class: 'rw-hn rw-hn-b', text: B }) : null),
@@ -357,28 +360,15 @@ export function page(root, { config, content, image, cleanups, still }) {
       h('span', { class: 'rw-next-t' }, h('small', { text: next.at > Date.now() ? 'Next celebration' : 'The celebrations' }), h('b', { text: next.name }), h('span', { text: `${fmtDate(next.at, { weekday: 'short', day: 'numeric', month: 'short' })} · ${timeOf(next.at)}` })), icon('right', 'rw-ic rw-next-go'));
     home.append(nx); reveal(nx);
     if (evs.length > 1) home.append(h('p', { class: 'rw-next-all' }, h('a', { class: 'rw-btn rw-btn-s', href: '#rw-events' }, `See all ${evs.length} celebrations`)));
-    const mixed = mixedSides(evs), listEl = h('ol', { class: 'rw-evs' });
+    const mixed = mixedSides(evs), venueOf = e => clean(e.address) || (clean(e.venue) && clean(e.venue) === clean(content.venue?.name) ? clean(content.venue?.address) : '');
+    const ut = utsav(evs, { icon, evIcon, sideOf, sideName, mixed, hostSide: host, still, reveal, realPhoto, getAsset: getWeddingAsset, art, mandala, names, tel, clean, venueOf,
+      rituals: e => RITUALS.filter(([re]) => re.test(`${e.name} ${e.description || ''}`)).slice(0, 4).map(([, n, id]) => [getWeddingAsset(id), n]).filter(([a, n]) => a && n.toLowerCase() !== clean(e.name).toLowerCase()),
+      directions: e => safeLink(e.mapsUrl) || (clean(e.venue) || venueOf(e) ? `https://www.google.com/maps/dir/?api=1&destination=${placeQ(e.venue, venueOf(e))}` : '') });
     if (mixed) {   // each family holds some functions at its own home: guests can look at one side at a time
       const tabs = [['all', 'All'], ...['bride', 'groom'].filter(k => evs.some(e => sideOf(e) === k)).map(k => [k, sideName(k)])].map(([k, label], i) => h('button', { type: 'button', class: 'rw-side', 'data-side': k, 'aria-pressed': String(!i) }, label));
-      tabs.forEach(b => b.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b))); const k = b.dataset.side; [...listEl.children].forEach(li => { li.hidden = k !== 'all' && li.dataset.side !== k && li.dataset.side !== 'both'; if (!li.hidden) li.classList.add('is-in'); }); }));
+      tabs.forEach(b => b.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b))); ut.show(b.dataset.side); ask(); }));
       p.append(h('div', { class: 'rw-sides', role: 'group', 'aria-label': 'Show celebrations of' }, tabs)); p._all = () => tabs[0].click(); }
-    p.append(listEl); listEl.append(...evs.map((e, i) => { const ic = evIcon(e.name), main = clean(content.venue?.name), venue = clean(e.venue), addr = clean(e.address) || (venue && venue === main ? clean(content.venue?.address) : ''), photo = realPhoto(e.photo), place = [venue, addr].filter(Boolean).join(', '), sd = sideOf(e);
-      const his = (sd === 'groom' || host === 'groom') && ['haldi', 'mehendi'].includes(ic), own = !photo && his ? getWeddingAsset(`groom-${ic}-f`) : null;   // his function shows him, not the bride
-      const scene = !photo && art.events?.[/griha|gruh/i.test(e.name) ? 'griha' : /roka/i.test(e.name) ? 'roka' : /cocktail/i.test(e.name) ? 'cocktail' : ic];
-      const rites = RITUALS.filter(([re]) => re.test(`${e.name} ${e.description || ''}`)).slice(0, 4).map(([, n, id]) => [getWeddingAsset(id), n]).filter(([a]) => a);
-      const card = h('li', { class: 'rw-evc', 'data-side': sd, id: `rw-event-${i + 1}`, style: `--ev:${TONE[ic]}` },
-        h('div', { class: `rw-evc-art${photo || own ? ' has-photo' : ''}` }, photo ? img(photo, '(min-width: 800px) 460px, 92vw', 'rw-evc-photo', e.name) : own ? h('img', { class: 'rw-evc-photo is-his', src: own.src, width: own.width, height: own.height, alt: '', loading: i ? 'lazy' : 'eager', decoding: 'async' }) : [mandala(20, 'rw-tk-man'), scene ? h('img', { src: scene, alt: '', loading: i ? 'lazy' : 'eager', decoding: 'async' }) : h('span', { class: 'rw-evc-ic', 'aria-hidden': 'true' }, icon(ic))]),
-        h('div', { class: 'rw-evc-b' },
-          h('p', { class: 'rw-evc-d' }, h('time', { datetime: e.date, text: fmtDate(e.at, { weekday: 'long', day: 'numeric', month: 'long' }) })),
-          h('h3', { class: 'rw-evc-n', text: e.name }),
-          mixed && sd !== 'both' ? h('p', { class: 'rw-evc-side', text: sideName(sd) }) : null,
-          e.description ? h('p', { class: 'rw-tk-desc', text: e.description }) : null,
-          h('dl', { class: 'rw-evc-l' }, [['clock', 'Time', e.end ? `${timeOf(e.at)} – ${timeOf(e.end)}` : timeOf(e.at)], ['pin', 'Venue', venue || addr, venue && addr], ['dress', 'Dress code', clean(e.dressCode)], ['hand', 'Hosted by', clean(e.hosts)], ['info', 'Please note', clean(e.instructions)], ['phone', 'Contact', clean(e.coordinator), '', e.coordinatorPhone]].filter(x => x[2]).map(([k, t, v, more, ph]) => h('div', {}, icon(k), h('dt', { text: t }), h('dd', {}, ph ? h('a', { href: `tel:${tel(ph)}`, text: v }) : v, more ? h('small', { text: more }) : null)))),
-          rites.length ? h('ul', { class: 'rw-tk-rites', 'aria-label': 'Rituals' }, rites.map(([a, n]) => h('li', {}, h('span', {}, h('img', { src: a.src, width: a.width, height: a.height, alt: '', loading: 'lazy', decoding: 'async' })), h('b', { text: n })))) : null,
-          h('div', { class: 'rw-tk-acts' },
-            place || e.mapsUrl ? h('a', { class: 'rw-btn rw-btn-s', href: safeLink(e.mapsUrl) || `https://www.google.com/maps/dir/?api=1&destination=${mapsQ(place)}`, 'aria-label': `Directions to ${e.name}`, ...ext }, icon('pin'), 'Directions') : null,
-            calendarLinks({ title: `${e.name} · ${names}`, start: e.at, end: e.end, location: place }, true))));
-      reveal(card); return card; }));
+    p.append(...[ut.nav, ut.list].filter(Boolean)); p._move = ut.move;
   }
 
   /* ═════ FAMILIES: each side on its own revolving gallery, then together ═════ */
@@ -591,7 +581,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     // every page behind a small golden palace door
     const SHORT = { guide: 'Guest info', faq: 'Questions', wishes: 'Wishes', live: 'Live', extra: titles.extra, details: titles.details }, DOOR = { story: 'heart', events: 'wheel', families: 'family', gallery: 'frame', guide: 'book', venue: 'pin', wishes: 'quill', faq: 'question', contact: 'phone', live: 'live', details: 'star', extra: 'star', rsvp: 'letter' };
     cols.replaceChildren(...[h('nav', { class: 'rw-ft-doors', 'aria-label': 'All pages' }, Object.keys(DOOR).filter(k => pages[k] && !pages[k].hidden).map(k => h('a', { href: `#rw-${k}`, class: k === 'rsvp' ? 'is-r' : '' }, h('span', { 'aria-hidden': 'true' }, icon(DOOR[k])), h('b', { text: SHORT[k] || titles[k] })))),
-      on('venue') && place.length ? h('a', { class: 'rw-ft-place', href: `https://www.google.com/maps/dir/?api=1&destination=${mapsQ(...place)}`, ...ext }, icon('pin'), h('span', {}, h('b', { text: place[0] }), place[1] ? h('small', { text: place[1] }) : null), h('em', { text: 'Directions' })) : null].filter(Boolean)); }
+      on('venue') && place.length ? h('a', { class: 'rw-ft-place', href: `https://www.google.com/maps/dir/?api=1&destination=${placeQ(place[0], place[1])}`, ...ext }, icon('pin'), h('span', {}, h('b', { text: place[0] }), place[1] ? h('small', { text: place[1] }) : null), h('em', { text: 'Directions' })) : null].filter(Boolean)); }
   drawMenu();
   const opens = [burger, nav.lastElementChild], shut = () => { if (!menu.open || menu.classList.contains('is-out')) return; if (still) { menu.close(); return; } menu.classList.add('is-out'); setTimeout(() => { menu.classList.remove('is-out'); menu.close(); }, 420); };
   function openMenu() { if (!menu.open) { menu.showModal(); opens.forEach(b => b.setAttribute('aria-expanded', 'true')); } }
@@ -617,7 +607,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     bar.style.setProperty('--nk', k.toFixed(3));
     bar.style.setProperty('--ns', Math.min(bar.classList.contains('is-two') ? .74 : wide ? .6 : .66, (wide ? room : W - gl - gr) / (w * k)).toFixed(3)); bar.style.setProperty('--nx', wide ? '0px' : `${(gl - gr) / 2}px`); runFit(); };
   const move = () => { tickQ = 0; if (!root.isConnected) return; const vh = win.innerHeight, max = doc.documentElement.scrollHeight - vh;
-    bar.style.setProperty('--done', clamp(win.scrollY / Math.max(1, max)).toFixed(4)); const c = clamp((win.scrollY - barY) / barD); bar.style.setProperty('--c', still ? String(+(c > .5)) : c.toFixed(3)); bar.classList.toggle('is-slim', c > .5); spy(); if (still) return;
+    bar.style.setProperty('--done', clamp(win.scrollY / Math.max(1, max)).toFixed(4)); const c = clamp((win.scrollY - barY) / barD); bar.style.setProperty('--c', still ? String(+(c > .5)) : c.toFixed(3)); bar.classList.toggle('is-slim', c > .5); spy(); if (solo === 'events') pages.events._move?.(vh); if (still) return;
     const r = wrap.getBoundingClientRect(), H = hero.clientHeight, W = hero.clientWidth, span = wrap.offsetHeight - H;
     if (r.bottom > 0 && span > 0) { const q = clamp((bar.offsetHeight - r.top) / span), g = clamp((q - .22) / .66), e = g * g * (3 - 2 * g);
       inner.style.transform = `translate3d(0,${(-q * 26).toFixed(2)}vh,0)`; inner.style.opacity = (1 - clamp((q - .08) / .34)).toFixed(3); inner.style.visibility = q > .45 ? 'hidden' : '';
@@ -706,11 +696,20 @@ function storyPage(p, c, { A, B, art, realPhoto, still, reveal }) {
   if (art.ring && art.tender) { const rg = h('div', { class: 'rw-ring', 'aria-hidden': 'true' }, art.ribbon ? h('img', { class: 'rw-ring-rb', src: art.ribbon, alt: '', loading: 'lazy', decoding: 'async' }) : null, h('div', { class: 'rw-ring-in' }, h('img', { src: art.tender, alt: '', loading: 'lazy', decoding: 'async' })), h('img', { class: 'rw-ring-fr', src: art.ring, alt: '', loading: 'lazy', decoding: 'async' })); p.append(rg); reveal(rg); }
   p.append(h('div', { class: 'rw-pair' }, person('A', A, sideA, art[sideA]), person('B', B, sideB, art[sideB])));
   const lt = (c.littleThings || []).filter(x => x.label && (x.a || x.b));
-  if (lt.length) { const t = h('div', { class: 'rw-little' }, h('p', { class: 'rw-eyebrow', text: 'Favourites, habits and dreams' }), h('h2', { class: 'rw-h2', text: 'The little things that make us, us' }),
-    h('div', { class: 'rw-lt-head', 'aria-hidden': 'true' }, h('b', { text: clean(c.nameA) || A }), h('i'), h('b', { text: clean(c.nameB) || B })),
-    h('dl', { class: 'rw-lt' }, lt.map((x, i) => h('div', { class: 'rw-lt-row', style: `--i:${i}` }, h('dt', { text: x.label }), h('dd', { class: 'rw-lt-a' }, h('span', { class: 'rw-sr', text: `${clean(c.nameA) || A}: ` }), x.a || '—'), h('dd', { class: 'rw-lt-b' }, h('span', { class: 'rw-sr', text: `${clean(c.nameB) || B}: ` }), x.b || '—')))));
+  // the ring game played after the pheras: a bowl of petals, and each time a hand goes in it finds one little thing about the two
+  if (lt.length) { const nA = clean(c.nameA) || A, nB = clean(c.nameB) || B, bowlArt = getWeddingAsset('petal-bowl-brass'), rows = lt.map(x => h('div', { class: 'rw-lt-row' }, h('dt', { text: x.label }), h('dd', { class: 'rw-lt-a' }, h('span', { class: 'rw-sr', text: `${nA}: ` }), x.a || '—'), h('dd', { class: 'rw-lt-b' }, h('span', { class: 'rw-sr', text: `${nB}: ` }), x.b || '—')));
+    const list = h('dl', { class: 'rw-lt', 'aria-live': 'polite' }, still ? rows : null), head = h('div', { class: 'rw-lt-head', 'aria-hidden': 'true' }, h('b', { text: nA }), h('i'), h('b', { text: nB })); let n = 0;
+    const t = h('div', { class: 'rw-little' }, h('h2', { class: 'rw-h2', text: 'The little things that make us, us' }));
+    if (still) t.append(head, list);
+    else {
+      const say = h('p', { class: 'rw-lt-say', text: 'Feel under the petals. Something about us is hidden there.' }), bowl = h('button', { type: 'button', class: 'rw-lt-bowl', 'aria-label': 'Reach into the bowl of petals' }, h('i', { class: 'rw-lt-ripple', 'aria-hidden': 'true' }), bowlArt ? h('img', { src: bowlArt.src, width: bowlArt.width, height: bowlArt.height, alt: '', loading: 'lazy', decoding: 'async' }) : null);
+      const all = h('button', { type: 'button', class: 'rw-lt-all', text: 'Show them all' }), done = () => { say.textContent = 'That is everything in the bowl.'; all.hidden = true; bowl.disabled = true; t.classList.add('is-done'); };
+      const take = () => { if (n >= rows.length) return; t.classList.add('is-on'); list.append(rows[n]); n++; if (n >= rows.length) done(); else say.textContent = `${n} found, ${rows.length - n} still under the petals.`; };
+      bowl.addEventListener('click', () => { take(); bowl.classList.remove('is-dip'); void bowl.offsetWidth; bowl.classList.add('is-dip'); const o = h('span', { class: 'rw-lt-toss', 'aria-hidden': 'true', style: art.petals ? `--pt:url(${art.petals})` : '' }, Array.from({ length: 12 }, (_, i) => h('i', { style: `--a:${-160 + i * 12}deg;--p:${i % 8};--l:${70 + (i * 37) % 60}px` }))); bowl.append(o); setTimeout(() => o.remove(), 1500); });
+      all.addEventListener('click', () => { while (n < rows.length) take(); });
+      t.append(bowl, say, all, head, list); }
     p.append(t); reveal(t); }
-  const tg = h('div', { class: 'rw-story-tog' }, h('div', { class: 'rw-st-pair', 'aria-hidden': 'true' }, h('span', { text: initials([A]).join('') }), h('i', { text: '&' }), h('span', { text: initials([B]).join('') })),
+  const tg = h('div', { class: 'rw-story-tog' }, h('div', { class: 'rw-st-knot', 'aria-hidden': 'true' }, svg(`<svg viewBox="0 0 360 120" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round">${[['#74182B', '#A93A50', 'M-6 34C60 20 96 88 150 74C196 62 206 26 180 24C152 22 156 78 188 84C214 88 224 62 206 52'], ['#C99A3F', '#F3D68C', 'M366 34C300 20 264 88 210 74C164 62 154 26 180 24C208 22 204 78 172 84C146 88 136 62 154 52']].map(([a, b, d]) => `<path d="${d}" pathLength="1" stroke="${a}" stroke-width="15"/><path d="${d}" pathLength="1" stroke="${b}" stroke-width="4" stroke-opacity=".75"/>`).join('')}<path class="t" d="M154 52l-10 -3M206 52l10 -3" stroke="#74182B" stroke-width="0"/></g></svg>`), h('b', { text: initials([A]).join('') }), h('b', { text: initials([B]).join('') })),
     c.story ? h('p', { class: 'rw-st-story', text: c.story }) : null, h('p', { class: 'rw-st-t', text: 'Two stories. One forever.' }));
   p.append(tg); reveal(tg);
 }
@@ -785,18 +784,18 @@ function jharokha(pic) {   // a scalloped window; the picture inside is the fami
   if (pic.alt) el.setAttribute('aria-label', pic.alt); return el;
 }
 function venuePage(p, vn, content, { still, evs, art, realPhoto, reveal }) {
-  const key = t => clean(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), named = (vn.locations || []).filter(l => l.name || l.address);
+  const key = t => bare(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), named = (vn.locations || []).filter(l => l.name || l.address);
   const places = []; const add = l => { const k = key(l.name || l.address), was = places.find(x => x.k === k && (!l.address || !x.address || key(l.address) === key(x.address))); if (was) { for (const f of ['address', 'landmark', 'mapsUrl', 'label']) was[f] ||= l[f]; return was; } const x = { ...l, k, name: clean(l.name), address: clean(l.address), evs: [] }; places.push(x); return x; };
   const main = vn.name || vn.address ? Object.assign(add({ name: vn.name, address: vn.address, landmark: vn.landmark, mapsUrl: vn.mapsUrl }), { main: true }) : null; named.forEach(add);
   evs.forEach(e => { if (clean(e.venue) || clean(e.address)) add({ name: e.venue, address: e.address, mapsUrl: e.mapsUrl }).evs.push(e); });
-  const star = main || places[0], go = l => safeLink(l.mapsUrl) || `https://www.google.com/maps/dir/?api=1&destination=${mapsQ(l.name, l.address)}`;
+  const star = main || places[0], go = l => safeLink(l.mapsUrl) || `https://www.google.com/maps/dir/?api=1&destination=${placeQ(l.name, l.address)}`;
   const when = e => `${fmtDate(e.at, { weekday: 'short', day: 'numeric', month: 'short' })}, ${timeOf(e.at)}`;
 
   // 1 · the window and the name plate
   const ph = realPhoto(vn.photo), pic = ph ? { src: ph.src, photo: true, alt: clean(star.name) || 'The venue' } : art.venue ? { src: art.venue } : null;
   const mapBox = h('div', { class: 'rw-vmap', hidden: true }), mapBtn = vn.showMap !== false ? h('button', { type: 'button', class: 'rw-btn rw-btn-o', 'aria-expanded': 'false' }, icon('globe'), h('span', { text: 'See the map' })) : null;
   mapBtn?.addEventListener('click', () => { const open = mapBox.hidden; mapBox.hidden = !open; mapBtn.setAttribute('aria-expanded', String(open)); mapBtn.lastChild.textContent = open ? 'Hide the map' : 'See the map';
-    if (open && !mapBox.childElementCount) mapBox.append(h('iframe', { title: `Map: ${clean(star.name) || 'venue'}`, src: `https://maps.google.com/maps?q=${mapsQ(star.name, star.address)}&z=15&output=embed`, loading: 'lazy', referrerpolicy: 'no-referrer-when-downgrade', allowfullscreen: true })); });
+    if (open && !mapBox.childElementCount) mapBox.append(h('iframe', { title: `Map: ${clean(star.name) || 'venue'}`, src: `https://maps.google.com/maps?q=${placeQ(star.name, star.address)}&z=15&output=embed`, loading: 'lazy', referrerpolicy: 'no-referrer-when-downgrade', allowfullscreen: true })); });
   const plate = h('div', { class: 'rw-vplate' }, star.label ? h('p', { class: 'rw-vplate-k', text: star.label }) : null, h('h3', { text: star.name || 'The venue' }), star.address ? h('p', { class: 'rw-vplate-a', text: star.address }) : null,
     star.landmark ? h('p', { class: 'rw-vplate-l' }, icon('pin'), h('span', { text: star.landmark })) : null,
     h('div', { class: 'rw-vplate-b' }, h('a', { class: 'rw-btn rw-btn-g', href: go(star), ...ext }, icon('path'), 'Get directions'), mapBtn), mapBox, vn.note ? h('p', { class: 'rw-vplate-n', text: vn.note }) : null);
@@ -811,7 +810,7 @@ function venuePage(p, vn, content, { still, evs, art, realPhoto, reveal }) {
         h('span', { class: `rw-stop-m${src ? '' : ' is-ic'}`, 'aria-hidden': 'true' }, src ? h('img', { src, alt: '', loading: 'lazy', decoding: 'async' }) : icon(ic), h('b', { text: String(i + 1) })),
         h('div', { class: 'rw-stop-t' }, h('h4', { text: l.name || l.address }), l.name && l.address ? h('p', { text: l.address }) : null,
           l.evs.length ? h('ul', {}, l.evs.map(e => h('li', {}, h('b', { text: e.name }), h('time', { datetime: e.date, text: when(e) })))) : l.label ? h('p', { class: 'rw-stop-k', text: l.label }) : null,
-          h('a', { class: 'rw-stop-g', href: go(l), 'aria-label': `Directions to ${l.name || l.address}`, ...ext }, icon('pin'), 'Directions')));
+          h('a', { class: 'rw-stop-g', href: go(l), 'aria-label': `Directions to ${bare(l.name) || l.address}`, ...ext }, icon('pin'), 'Directions')));
       reveal(li); return li; }));
     p.append(h('div', { class: 'rw-roadw' }, h('p', { class: 'rw-road-hi', lang: 'hi', text: 'उत्सव की राह' }), h('h3', { class: 'rw-h2', text: 'The road to our celebrations' }), road));
   }
