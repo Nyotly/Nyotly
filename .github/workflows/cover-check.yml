@@ -67,6 +67,7 @@ jobs:
           case "$MSG" in *"[page]"*) node scripts/check/page.cjs /pv/index.html;; esac
           case "$MSG" in *"[audit]"*) node scripts/check/audit.cjs $(cat .github/audit.txt);; esac
           case "$MSG" in *"[cards]"*) OPENING=1 OUT=/tmp/shots/public node scripts/art/cards.cjs $ids;; esac
+          case "$MSG" in *"[stills]"*) [ "${{ matrix.shard }}" = 0 ] && node scripts/check/still.cjs $(cat .github/stills.txt);; esac
           case "$MSG" in *"[mirror]"*) node scripts/check/mirror.cjs royal-mirror-garden-wedding-001;; esac
           case "$MSG" in *"[near]"*) node scripts/check/near.cjs $ids;; esac
           case "$MSG" in *"[parts]"*) node scripts/check/parts.cjs $ids;; esac

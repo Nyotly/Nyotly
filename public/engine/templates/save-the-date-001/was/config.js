@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T02:59:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Save the date: a flat-colour travel poster of the Shimla hills. One touch brings a wooden rubber stamp down on the sun; it lifts
 // away and the date is printed there. The printed date is live text: the "Date in figures" field (cover.subtitle), so it can be

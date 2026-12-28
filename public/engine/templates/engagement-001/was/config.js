@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T02:59:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Engagement: a cut-paper light box. Two paper birds each hold a ribbon, one for each family; the guest pulls the bow, the
 // birds lift their ribbons away, the box opens and the ring rises. Art: scripts/art/d_engagement.py.

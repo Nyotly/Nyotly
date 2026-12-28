@@ -9,7 +9,7 @@ export const config = design({
     features: ['Play-the-dholak opening', 'Colour powder that leaps to every beat', 'A rhythm for every part of the evening', 'The days left, thrown on a drum', 'Two families, two noise meters', 'Photographs in a peacock fan', 'Ankle bells that ring for the notes', 'The way there on a plucked string', 'Song requests with the reply', 'A dance floor full of colour'] },
   fonts: ['Rozha One', 'Hind:wght@400;600;700'],
   palette: { plum: '#4B0B3A', magenta: '#D81E72', peacock: '#0A5A62', bulb: '#FFD166', saffron: '#FF7A3A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T02:59:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Beat the drum three times', prompt: 'Tap the dholak', label: 'Invitation: a sangeet evening' },
   music: { mood: 'festive', optIn: true },

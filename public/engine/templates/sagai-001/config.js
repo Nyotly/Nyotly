@@ -9,7 +9,7 @@ export const config = design({
     features: ['A lamp that throws real patterns of light', 'Spin it with a finger', 'The wall goes from sunset to night with your evening', 'Two coloured lights that meet', 'The days left, thrown on the wall', 'A magic lantern for photographs', 'Brass stencils with moving shadows', 'A chain of lamps for the way there', 'A guest’s name in light for every yes', 'Elegant music'] },
   fonts: ['Eczar:wght@600;800', 'Catamaran:wght@500;600;700'],
   palette: { rose: '#C9604F', dusk: '#7A5296', night: '#4A54AC', leaf: '#33866A', brass: '#FFC873' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T02:59:00Z',
   live: true,
   opening: { type: 'own', kickerHi: 'सगाई', kicker: 'Close the lamp', prompt: 'Bring the halves together', label: 'Invitation: a sagai ceremony' },
   music: { mood: 'elegant', optIn: true },

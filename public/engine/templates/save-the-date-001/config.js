@@ -10,7 +10,7 @@ export const config = design({
     features: ['Screen-print opening', 'Original four-ink poster', 'A hill train that moves as you scroll', 'Circle the day in red pencil', 'A ticket to punch', 'Early notes as postage stamps', 'Quick yes, no or maybe on a postcard', 'Add to calendar'] },
   fonts: ['Josefin Sans:wght@400;600;700', 'Karla:wght@400;500;700'],
   palette: { cream: '#FBEFD6', brick: '#BF4A2D', teal: '#1F6A6B', pine: '#0F4347', apricot: '#F0B67A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T02:59:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Pull the ink down', prompt: 'Drag from top to bottom', label: 'Save the date' },
   music: { mood: 'cheerful', optIn: true },

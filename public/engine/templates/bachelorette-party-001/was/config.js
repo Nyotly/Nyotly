@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T02:59:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Bachelorette party: a pink satin lounge in half light. The guest pulls the heart cord: the room lights up, mirror light travels
 // round the walls and the ball puts on heart sunglasses. Art: scripts/art/d_bachelorette_party.py. Demo date: Saturday 17 April 2027 (free choice; after Ramzan, which is about 9 February to 9 March).
