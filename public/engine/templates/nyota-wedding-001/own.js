@@ -267,7 +267,7 @@ export function page(root, { config, content, image, cleanups, still }) {
   const gateG = L('gate rw-gate-g'), gate = L('gate rw-gate-i');
   const inner = h('div', { class: 'rw-hero-in' },
     !coupleArt && (content.invite?.blessing ? h('div', { class: 'rw-hero-gn' }, svg(ganeshSVG('', 'rwh')), h('p', { class: 'rw-hero-bless', lang: 'hi', text: content.invite.blessing })) : null),
-    coupleArt ? h('div', { class: 'rw-hero-stage' }, coupleArt, !couplePhoto && art.flowers ? h('img', { class: 'rw-hero-fl', src: art.flowers, alt: '', decoding: 'async' }) : null) : null,
+    coupleArt ? h('div', { class: 'rw-hero-stage' }, coupleArt, !couplePhoto && art.flowers ? h('img', { class: 'rw-hero-rose', src: art.flowers, alt: '', decoding: 'async' }) : null) : null,
     greet || null,
     h('p', { class: 'rw-hero-k' }, (cover.heading || 'Two souls. One beautiful journey.').split(/(?<=[.!?।]) +/).flatMap((x, i) => [i ? ' ' : null, h('span', { text: x })])),
     h('h1', { class: `rw-hero-n${Math.max(A.length, B.length) > 14 ? ' is-long' : ''}` }, h('span', { class: 'rw-hn rw-hn-a', text: A }), B ? h('i', { text: '&' }) : null, B ? h('span', { class: 'rw-hn rw-hn-b', text: B }) : null),
@@ -362,7 +362,7 @@ export function page(root, { config, content, image, cleanups, still }) {
     if (evs.length > 1) home.append(h('p', { class: 'rw-next-all' }, h('a', { class: 'rw-btn rw-btn-s', href: '#rw-events' }, `See all ${evs.length} celebrations`)));
     const mixed = mixedSides(evs), venueOf = e => clean(e.address) || (clean(e.venue) && clean(e.venue) === clean(content.venue?.name) ? clean(content.venue?.address) : '');
     const ut = utsav(evs, { icon, evIcon, sideOf, sideName, mixed, hostSide: host, still, reveal, realPhoto, getAsset: getWeddingAsset, art, mandala, names, tel, clean, venueOf,
-      rituals: e => RITUALS.filter(([re]) => re.test(`${e.name} ${e.description || ''}`)).slice(0, 4).map(([, n, id]) => [getWeddingAsset(id), n]).filter(([a]) => a),
+      rituals: e => RITUALS.filter(([re]) => re.test(`${e.name} ${e.description || ''}`)).slice(0, 4).map(([, n, id]) => [getWeddingAsset(id), n]).filter(([a, n]) => a && n.toLowerCase() !== clean(e.name).toLowerCase()),
       directions: e => safeLink(e.mapsUrl) || (clean(e.venue) || venueOf(e) ? `https://www.google.com/maps/dir/?api=1&destination=${placeQ(e.venue, venueOf(e))}` : '') });
     if (mixed) {   // each family holds some functions at its own home: guests can look at one side at a time
       const tabs = [['all', 'All'], ...['bride', 'groom'].filter(k => evs.some(e => sideOf(e) === k)).map(k => [k, sideName(k)])].map(([k, label], i) => h('button', { type: 'button', class: 'rw-side', 'data-side': k, 'aria-pressed': String(!i) }, label));

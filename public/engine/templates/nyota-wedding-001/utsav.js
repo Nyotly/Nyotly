@@ -45,7 +45,7 @@ function stage(kind, e, { photo, own, scene, art, icon, ic, mandala, still, eage
   if (kind === 'cocktail') { st.append(strings(2), win(inside)); return [st]; }
   if (kind === 'dhol') { st.append(h('i', { class: 'rw-ut-sun', 'aria-hidden': 'true' }), art.palace ? pic(art.palace, 'rw-ut-far', eager) : null, photo || own ? win(inside) : h('div', { class: 'rw-ut-walk' }, inside), h('i', { class: 'rw-ut-road', 'aria-hidden': 'true' })); return [st, still ? null : act('Shower the baraat with flowers', () => toss(st, 'is-petals', 40, still))]; }
   if (kind === 'garland' || kind === 'fire') {
-    const w = win(inside); st.append(h('i', { class: 'rw-ut-glow', 'aria-hidden': 'true' }), w); if (!vows) return [st];
+    const w = win(inside); st.append(h('i', { class: 'rw-ut-glow', 'aria-hidden': 'true' }), w, kind === 'garland' && scene && art.flowers ? pic(art.flowers, 'rw-ut-rose', false) : ''); if (!vows) return [st];
     const fire = kind === 'garland' && !photo && !own && art.events?.fire ? pic(art.events.fire, 'rw-ut-pic is-fire', false) : null; if (fire) w.append(fire);
     let n = 0; const lit = many(7, () => h('i', {}, svg(flame))), say = h('p', { class: 'rw-ut-vow', 'aria-live': 'polite', text: 'Seven steps around the fire, seven promises.' });
     const b = act('Walk the first phera', () => { if (n === 7) { n = 0; lit.forEach(x => x.classList.remove('on')); } else { lit[n].classList.add('on'); n++; } st.style.setProperty('--n', n); st.classList.toggle('is-lit', n > 0); st.classList.toggle('is-all', n === 7);
@@ -83,7 +83,7 @@ export function utsav(evs, o) {
     reveal(li); items.push(li); return li; }));
   const chips = evs.map((e, i) => h('li', { 'data-side': sideOf(e) }, h('a', { href: `#rw-event-${i + 1}`, style: `--g:${GROUND[kinds[i]] || GROUND.lotus}` }, h('b', { text: fmtDate(e.at, { day: 'numeric' }) }), h('span', { text: twice(e.name) && sideOf(e) !== 'both' ? `${e.name}, ${first(sideOf(e))}` : e.name })))), row = h('ul', {}, chips), nav = evs.length > 2 ? h('nav', { class: 'rw-utn', 'aria-label': 'Go to a celebration' }, row) : null;
   // each ground begins with the colour of the one before it
-  const flow = () => { let was = 'var(--bg)'; items.forEach(li => { if (li.hidden) return; li.style.setProperty('--pv', was); was = li.style.getPropertyValue('--g'); }); };
+  const flow = () => { let was = 'var(--bg)'; items.forEach(li => { if (li.hidden) return; li.style.setProperty('--pv', was); was = li.style.getPropertyValue('--g'); }); list.style.setProperty('--end', was); };
   const show = k => { [...items, ...chips].forEach(x => { x.hidden = k !== 'all' && x.dataset.side !== k && x.dataset.side !== 'both'; }); flow(); };
   flow(); if (still) items.forEach(li => li.style.setProperty('--p', 1));
   let on = -1;

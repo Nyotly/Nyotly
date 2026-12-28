@@ -31,5 +31,5 @@ S.save(o,quality=84)`, `${OUT}/${name}.jpg`, String(h), String(cols), ...files])
       await p.click('.rw-side:nth-child(2)'); await wait(500); rep.push('one side shows ' + await p.$$eval('.rw-ut:not([hidden])', l => l.length)); await p.evaluate(() => scrollTo(0, 0)); await wait(500); G.push(await shot(p)); }
     sheet(`${name}-events`, G, w > 900 ? 520 : 760, wideCols); await p.context().close(); }
   { const p = await open(390, 844, '', { reducedMotion: 'reduce' }); await p.evaluate(() => { location.hash = '#rw-events'; }); await wait(900); const f = []; for (const i of [1, 3, 5, 6]) { await to(p, '#rw-event-' + i, .1); f.push(await shot(p)); } await p.evaluate(() => { location.hash = '#rw-story'; }); await wait(700); await to(p, '.rw-little', .1); f.push(await shot(p)); sheet('calm', f, 760, 9); }
-  await b.close(); fs.writeFileSync(`${OUT}/show-0.json`, JSON.stringify(rep, null, 1)); console.log(rep.join('\n'));
-})().catch(e => { console.error(e); fs.writeFileSync(`${OUT}/show-0.json`, JSON.stringify([...rep, String(e)], null, 1)); process.exit(1); });
+  await b.close(); fs.writeFileSync(`${OUT}/nyota.json`, JSON.stringify(rep, null, 1)); console.log(rep.join('\n'));
+})().catch(e => { console.error(e); fs.writeFileSync(`${OUT}/nyota.json`, JSON.stringify([...rep, String(e)], null, 1)); process.exit(1); });
