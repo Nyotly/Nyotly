@@ -1,0 +1,49 @@
+@import url(/engine/kit.css);
+/* Solitaire: black velvet, champagne metal, ice light. Italiana for its thin, polished strokes; everything ruled, nothing decorated. */
+[data-theme="ring-ceremony-001"]{--bg:#111113;--card:#1B1A1D;--ink:#F6F0E6;--soft:#CBC3B6;--main:#E6CDA6;--main-d:#D8BC90;--on:#1A140A;--accent:#E6CDA6;--title:#F6F0E6;--name:#F6E7CC;--r:2px;--rb:2px;--track:.02em;--cover-at:44.5svh;--name-size:clamp(3.2rem,15vw,5rem);--name-size-wide:clamp(4rem,6.4vw,6.6rem);
+  --display:"Italiana",Georgia,serif;--body:"Jost",system-ui,sans-serif;--divider:url(/engine/templates/ring-ceremony-001/assets/divider.svg);--dw:180px;--dh:36px;--seal:0}
+[data-theme="ring-ceremony-001"] :is(.cover-names,.invite-names) .amp{font-size:.44em}
+[data-theme="ring-ceremony-001"] .sec-title{font-size:clamp(2.5rem,11.5vw,3.8rem)}
+[data-theme="ring-ceremony-001"] .inv[data-lhead=left] .sec-head{border-bottom:1px solid #6E5B3E}
+[data-theme="ring-ceremony-001"] .invite-card{background:linear-gradient(135deg,#29272B,#17161A 60%);box-shadow:none;max-width:500px;padding:48px 28px;clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 26px,100% calc(100% - 26px),calc(100% - 26px) 100%,26px 100%,0 calc(100% - 26px),0 26px);position:relative}
+[data-theme="ring-ceremony-001"] .invite-card::after{content:"";position:absolute;inset:0;padding:1px;pointer-events:none;background:linear-gradient(135deg,#FFF4DC,#6A4E2A 40%,#E6CDA6 60%,#6A4E2A);clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 26px,100% calc(100% - 26px),calc(100% - 26px) 100%,26px 100%,0 calc(100% - 26px),0 26px,26px 0,26.4px 1px,1px 26.4px,1px calc(100% - 26.4px),26.4px calc(100% - 1px),calc(100% - 26.4px) calc(100% - 1px),calc(100% - 1px) calc(100% - 26.4px),calc(100% - 1px) 26.4px,calc(100% - 26.4px) 1px,26.4px 1px)}
+[data-theme="ring-ceremony-001"] .inv[data-lcards=list] .evs-list{border-top:1px solid #6E5B3E}
+[data-theme="ring-ceremony-001"] .evs-dress{background:#2A282C}
+[data-theme="ring-ceremony-001"] .evs-name{font-size:clamp(1.9rem,8vw,2.4rem)}
+[data-theme="ring-ceremony-001"] .cd-cell:first-child b{background:linear-gradient(100deg,#B08A55,#FFF4DC 40%,#D8BC90 62%,#FFFDF6 80%,#B08A55);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+[data-theme="ring-ceremony-001"] .info-ico{background:none;color:#E6CDA6;border-radius:0;box-shadow:inset 0 0 0 1px #8A7048;transform:rotate(45deg) scale(.8)}[data-theme="ring-ceremony-001"] .info-ico>*{transform:rotate(-45deg) scale(1.15)}
+[data-theme="ring-ceremony-001"] .rsvp-seal{position:relative;border-radius:0;background:none;box-shadow:none;color:#1A140A;isolation:isolate;filter:none}
+[data-theme="ring-ceremony-001"] .rsvp-seal::before{content:"";position:absolute;inset:-6px;z-index:-1;background:conic-gradient(from 22.5deg,#FFF4DC 0 45deg,#D8BC90 0 90deg,#F3E2C2 0 135deg,#CDAE7E 0 180deg,#E6CDA6 0 225deg,#FFF8E8 0 270deg,#D3B585 0 315deg,#F0DDBA 0);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+/* the flat table facet in the middle keeps the word RSVP clear */
+[data-theme="ring-ceremony-001"] .rsvp-seal::after{content:"";position:absolute;inset:17px;z-index:-1;background:#FBF0DB;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+[data-theme="ring-ceremony-001"] .rsvp-seal span{font-size:1.6rem}
+/* opening */
+body[data-theme="ring-ceremony-001"] .env.sc{--sc-bg:#0B0B0D;--sc-ink:#F1E8DA;--sc-accent:#E6CDA6;--sc-name:#FBF0DB;--sc-say:9%;--sc-size:15cqw;--sc-pill:rgba(230,205,166,.95);--sc-pill-ink:#1A140A}
+body[data-theme="ring-ceremony-001"] .sc-prompt i{background:#6A4E2A}
+.sc .ring,.sc .rays,.sc .halo,.sc .band,.sc .fc,.sc .beam{--q:clamp(0,(var(--p) - .38)/.62,1)}
+.sc-pic .lid{transform-origin:50% 0}.sc-pic .lidin{transform-origin:50% 100%}
+.sc .lid{transform:scaleY(clamp(0,1 - var(--p)*4,1))}
+.sc .lidin{transform:scaleY(clamp(0,(var(--p) - .22)*5,1))}
+.sc .beam{opacity:calc(var(--p)*1)}
+.sc .ring{transform:translateY(calc((1 - var(--q))*210px)) scale(calc(.4 + var(--q)*.6));opacity:clamp(0,(var(--p) - .3)*12,1)}
+.sc .band{transform:scaleX(calc(.1 + var(--q)*.9))}
+.sc .fc{opacity:0}
+.sc .f0{opacity:clamp(0,min((var(--p) - .45)*14,(.62 - var(--p))*14),.95)}
+.sc .f1{opacity:clamp(0,min((var(--p) - .56)*14,(.73 - var(--p))*14),.95)}
+.sc .f2{opacity:clamp(0,min((var(--p) - .66)*14,(.83 - var(--p))*14),.95)}
+.sc .f3{opacity:clamp(0,min((var(--p) - .76)*14,(.93 - var(--p))*14),.95)}
+.sc .f4{opacity:clamp(0,min((var(--p) - .85)*14,(1 - var(--p))*14),.95)}
+.sc .halo{opacity:calc(var(--q)*.7)}
+.sc .rays{opacity:0;transform:scale(.3) rotate(-24deg)}
+.sc.s-shine .rays{opacity:1;transform:none;transition:transform 2.6s cubic-bezier(.15,.8,.2,1),opacity 1s ease}
+.sc.s-shine .fc{animation:rcFl 2.4s ease-in-out both}.sc.s-shine .f1{animation-delay:.35s}.sc.s-shine .f2{animation-delay:.7s}.sc.s-shine .f3{animation-delay:1.05s}.sc.s-shine .f4{animation-delay:1.4s}
+@keyframes rcFl{0%,40%,100%{opacity:0}20%{opacity:.85}}
+.sc .tw{opacity:0;transform:scale(0) rotate(-30deg)}.sc.s-tw .tw{opacity:1;transform:none;transition:transform .8s cubic-bezier(.2,1.5,.4,1),opacity .3s ease}.sc.s-tw .t1{transition-delay:.35s}.sc.s-tw .t2{transition-delay:.7s}
+@media (max-height:700px){body[data-theme="ring-ceremony-001"] .env.sc>.sc-prompt{bottom:6px}}
+.sc .bok{animation:rcBok 9s ease-in-out infinite alternate}@keyframes rcBok{to{transform:translateY(-10px)}}
+[data-theme="ring-ceremony-001"] .inv{--foot:url(/engine/templates/ring-ceremony-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/ring-ceremony-001/assets/wide.svg);--foot-wr:0.625}
+@media (max-width:480px){body[data-theme="ring-ceremony-001"] .inv .sec-cover{align-items:flex-start}body[data-theme="ring-ceremony-001"] .inv .cover-inner{padding-top:max(44svh,96vw)}}
+@media (max-width:899px){[data-theme="ring-ceremony-001"] .inv[data-lfoot] .sec-closing::after{background-position:50% -8vw;--foot-fade:12%}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="ring-ceremony-001"] .inv{--sky:.05}@media (max-width:899px){body[data-theme="ring-ceremony-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */
