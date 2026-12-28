@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T10:16:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Safar (safar-birthday-001) — Birthday, typographic. Design studio batch 2, 19 Dec 2026.
 // Concept: a birthday is a journey, and this is the departure board. On a night platform, a railway split-flap board

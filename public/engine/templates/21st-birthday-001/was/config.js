@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T10:16:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // 21st birthday: an art deco hand fan. While the guest holds, its fifteen leaves open; a mirror-tile 21 rises above it and a key swings below.
 // Art: scripts/art/d_21st_birthday.py. Demo date: Saturday 7 August 2027.

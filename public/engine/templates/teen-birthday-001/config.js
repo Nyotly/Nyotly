@@ -9,7 +9,7 @@ export const config = design({
     features: ['Notifications to flick away', 'A home screen with real apps', 'The invitation typed as a chat', 'The plan as stories', 'Stickers that peel and move', 'An alarm that spins to the time left', 'A map with a dropping pin', 'Pinned notes to tick off', 'Slide to answer the call', 'Stickers to throw at the end'] },
   fonts: ['Bricolage Grotesque:wght@600;700;800', 'DM Sans:wght@400;500;600;700'],
   palette: { lilac: '#B79BFF', lime: '#CDFF3A', black: '#15101F', pink: '#FF6FB5', violet: '#6B3FE0' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T10:16:00Z',
   live: true,
   opening: { type: 'own', kicker: 'You have been added', prompt: 'Flick them away', label: 'Invitation: a teen birthday party' },
   music: { mood: 'cheerful', optIn: true },

@@ -9,7 +9,7 @@ export const config = design({
     features: ['Draw the 18 in light', 'Your name in real bent neon', 'A city that wakes as you scroll', 'One cable that lights every sign', 'A clock of sixty tubes', 'Signs with pull cords for the evening', 'A turning billboard for photographs', 'Notes behind window blinds', 'A lift with directions', 'A plug to answer with'] },
   fonts: ['Tilt Neon', 'Sora:wght@400;600;700'],
   palette: { midnight: '#0D0B2B', hot: '#FF2E88', cyan: '#22E3FF', yellow: '#FFE14A', plum: '#7A2478' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T10:16:00Z',
   live: true,
   opening: { type: 'own', kicker: 'The power is off', prompt: 'Draw the 18', label: 'Invitation: an 18th birthday party' },
   music: { mood: 'festive', optIn: true },
