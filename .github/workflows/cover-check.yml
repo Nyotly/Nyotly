@@ -69,12 +69,13 @@ jobs:
           case "$MSG" in *"[cards]"*) OPENING=1 OUT=/tmp/shots/public node scripts/art/cards.cjs $ids;; esac
           case "$MSG" in *"[stills]"*) [ "${{ matrix.shard }}" = 0 ] && node scripts/check/still.cjs $(cat .github/stills.txt);; esac
           case "$MSG" in *"[mirror]"*) node scripts/check/mirror.cjs royal-mirror-garden-wedding-001;; esac
+          case "$MSG" in *"[nyota]"*) node scripts/check/nyota.cjs;; esac
           case "$MSG" in *"[near]"*) node scripts/check/near.cjs $ids;; esac
           case "$MSG" in *"[parts]"*) node scripts/check/parts.cjs $ids;; esac
           case "$MSG" in *"[show]"*) node scripts/check/show.cjs $ids;; esac
           case "$MSG" in *"[details]"*) node scripts/check/details.cjs $(grep -v '^#' .github/details-check.txt);; esac
-          case "$MSG" in *"[audit]"*|*"[mirror]"*|*"[near]"*|*"[parts]"*|*"[details]"*|*"[show]"*) ;; *) node scripts/check/motion.cjs $ids;; esac
-          case "$MSG" in *"[one]"*"[journeys]"*|*"[journeys]"*"[one]"*) cp -r /tmp/tools/node_modules/playwright-core node_modules/; MEMORIES=1 BROWSER=1 OUT=/tmp/shots node scripts/check/journeys.mjs $ids | tee /tmp/j.txt; cp /tmp/j.txt /tmp/shots/journeys.txt;; esac
+          case "$MSG" in *"[audit]"*|*"[mirror]"*|*"[nyota]"*|*"[only]"*|*"[near]"*|*"[parts]"*|*"[details]"*|*"[show]"*) ;; *) node scripts/check/motion.cjs $ids;; esac
+          case "$MSG" in *"[one]"*"[journeys]"*|*"[journeys]"*"[one]"*) cp -r /tmp/tools/node_modules/playwright-core node_modules/; MEMORIES=1 BROWSER=1 OUT=/tmp/shots node scripts/check/journeys.mjs $(sed '/^# journeys only/,$d' .github/motion-check.txt | grep -v '^#') | tee /tmp/j.txt; cp /tmp/j.txt /tmp/shots/journeys.txt;; esac
       # one small check brings its own pictures back, so no second machine is started for it
       - if: always() && contains(github.event.head_commit.message, '[one]')
         run: |

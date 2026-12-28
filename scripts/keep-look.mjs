@@ -13,7 +13,7 @@ for (const id of ids) { const d = `public/engine/templates/${id}`;
   mkdirSync(`${d}/was`, { recursive: true });
   const up = s => s.replace(/(from\s+['"])(\.\.?\/)/g, (_, a, b) => `${a}${b === './' ? '../' : '../../'}`);
   writeFileSync(`${d}/was/config.js`, `// The look this design had until ${since}. Invitations made before then open with it (templates/setup.js). Do not edit.\n` + up(git('show', `${ref}:${d}/config.js`)));
-  writeFileSync(`${d}/was/theme.css`, git('show', `${ref}:${d}/theme.css`)); if (first) writeFileSync(`${d}/was/own.js`, up(was('own.js')));
+  writeFileSync(`${d}/was/theme.css`, git('show', `${ref}:${d}/theme.css`)); if (first || was('own.js') && !/since: '/.test(was('config.js'))) writeFileSync(`${d}/was/own.js`, up(was('own.js')));   // also a design born with a page of its own
   const f = `${d}/config.js`, c = readFileSync(f, 'utf8'), had = /since: '[^']*'/; writeFileSync(f, had.test(c) ? c.replace(had, `since: '${since}'`) : c.replace(/own: true,/, `own: true, since: '${since}',`));
   if (first) writeFileSync(f, readFileSync(f, 'utf8').replace(/ first: '[^']*',/, '').replace(had, `$& , first: '${first}'`.replace(' ,', ',')));
   if (!had.test(readFileSync(f, 'utf8'))) throw new Error(`${id}: no "own: true," to put the date after`); console.log(`${id}: kept`); }
