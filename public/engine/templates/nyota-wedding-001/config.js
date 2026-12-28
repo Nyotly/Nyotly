@@ -35,7 +35,7 @@ export const config = {
   },
 
   dressDots: true,
-  own: true, since: '2026-12-25T20:50:00Z',
+  own: true, since: '2026-12-28T09:23:00Z',
   opening: { type: 'own', prompt: 'Ring the bell to open your invitation', label: 'Invitation: ring the temple bell for Ganesh ji’s blessing' },
   envelope: { seal: '/seal.webp', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },   // unused fallback
   music: { track: 'shubh-milan', mood: 'romantic', volume: .35, fadeInMs: 2500 },
