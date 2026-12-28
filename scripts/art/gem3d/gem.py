@@ -12,11 +12,10 @@ PL=planes()
 def fract(x): return x-np.floor(x)
 def hsh(x,y): x=fract(x*123.34); y=fract(y*456.21); q=x*(x+45.32)+y*(y+45.32); return fract((x+q)*(y+q))
 def env(d,L):
-    # a bright white room; the one looking is a dark shape straight ahead, which draws the arrows; a few small lamps give the flashes
-    v=np.clip(d[...,2],-1,1); sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1)); a=np.arctan2(d[...,1],d[...,0])
-    e=.05+1.25*sm(-.10,.45,v)*(1-.95*sm(.915,.975,v)); e=e*(.90+.16*np.cos(a*2-1.2)+.08*np.cos(a*3+L))
-    c=5.; cx=np.floor(d[...,0]*c+L*.7); cy=np.floor(d[...,1]*c); fx=fract(d[...,0]*c+L*.7)-.5; fy=fract(d[...,1]*c)-.5; e+=sm(.24,.08,np.hypot(fx,fy))*(hsh(cx,cy)>.80)*sm(.05,.3,v)*4.
-    return e
+    # a ring of bright windows round a dark room, in three groups; the one looking is the dark middle; a few small lamps give the flashes
+    sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1)); x,y=d[...,0],d[...,1]; v=np.clip(d[...,2],-1,1); r=np.hypot(x,y); a=np.arctan2(y,x)
+    e=.03+1.9*sm(.20,.36,r)*(1-sm(.74,.86,r))*sm(0,.2,v)*(.62+.38*sm(-.4,.4,np.cos(a*3+L)))+.35*sm(.88,.95,r)*sm(0,.1,v)
+    c=5.; cx=np.floor(x*c+L*.7); cy=np.floor(y*c); fx=fract(x*c+L*.7)-.5; fy=fract(y*c)-.5; return e+sm(.24,.08,np.hypot(fx,fy))*(hsh(cx,cy)>.72)*sm(.05,.3,v)*5.
 def render(S,tilt,turn,L,fov=1.12,bg=None):
     y,x=np.mgrid[0:S,0:S]; x=(x+.5)/S*2-1; y=1-(y+.5)/S*2; o=np.stack([x*fov,y*fov,np.full_like(x,4.)],-1); d=np.zeros_like(o); d[...,2]=-1
     ct,st=np.cos(tilt),np.sin(tilt); ca,sa=np.cos(turn),np.sin(turn); Rx=np.array([[1,0,0],[0,ct,-st],[0,st,ct]]); Rz=np.array([[ca,-sa,0],[sa,ca,0],[0,0,1]]); M=Rx@Rz   # stone → world
