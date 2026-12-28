@@ -66,3 +66,4 @@ body[data-theme="walima-001"] .music-ctl{background:#F6C667;border-radius:50%;bo
 
 .dk-pot{background:linear-gradient(#54193400,#4F1734 12%,#4C1633 97%,#4C163300);padding-bottom:20px}@media(min-width:1000px){.dk-pot{background:none}}.dk-jar canvas{border-radius:4% 4% 15% 15%/3% 3% 9% 9%}
 @media (max-aspect-ratio:1/1){[data-theme="walima-001"] .dk .sec-cover .dk-steam{-webkit-mask:linear-gradient(transparent 30%,#000 46%);mask:linear-gradient(transparent 30%,#000 46%)}}
+[data-theme="walima-001"] .dk .sec-cover .cover-city{text-shadow:0 0 4px #1F0B22,0 0 12px #1F0B22,0 0 20px #1F0B22}
