@@ -4,7 +4,12 @@
   var KEY = 'nyotly:boot-again', shown = false, gaveUp = false;
   function waiting() { return document.getElementById('boot'); }
   function store(set) { try { if (set) sessionStorage.setItem(KEY, String(Date.now())); return Date.now() - Number(sessionStorage.getItem(KEY) || 0) < 60000; } catch (e) { return true; } }
-  function again() { location.reload(); }
+  function again() {   // fetch every code file afresh first, so an out-of-date copy kept by the browser is replaced, then open the page again
+    var go = function () { go = function () {}; location.reload(); }, t = setTimeout(function () { go(); }, 6000), urls = {};
+    try { performance.getEntriesByType('resource').forEach(function (r) { var u = r.name.split('#')[0]; if (u.indexOf(location.origin + '/') === 0 && /\.(js|css)(\?|$)/.test(u)) urls[u] = 1; }); } catch (e) {}
+    if (!window.fetch || !window.Promise) return go();
+    Promise.all(Object.keys(urls).map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () {}); })).then(function () { clearTimeout(t); go(); });
+  }
   function slow(broken) {
     var boot = waiting(); if (!boot) return;
     var box = boot.firstElementChild, title = box.querySelector('h1'), p = box.querySelector('.boot-help');

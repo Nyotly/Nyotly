@@ -13,3 +13,14 @@ test('lettering from another server never holds an invitation back', () => {
   assert.match(js, /if \(wait\) setTimeout\(res, wait\)/);
   for (const call of js.match(/loadCss\((?:config\.theme\.fonts|fontsUrl\(doc, content\))[^\]]*?\)(?=[,\]])/g)) assert.match(call, /FONT_WAIT/);
 });
+test('code is never kept by browsers without checking for a newer copy', async () => {
+  const { globSync } = await import('node:fs');
+  const rules = read('_headers').split(/\n(?=\/)/).filter(r => /Cache-Control:.*(?:immutable|max-age=(?!0)\d)/.test(r)).map(r => r.split('\n')[0].trim());
+  const rx = rules.map(r => new RegExp(`^${r.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`));
+  const code = globSync('**/*.{js,css,html}', { cwd: new URL('../public/', import.meta.url) }).map(f => `/${f}`);
+  assert.ok(code.length > 100);
+  assert.deepEqual(code.filter(f => rx.some(r => r.test(f))), []);
+});
+test('no code imports the song list from the address browsers kept for a year', () => {
+  for (const f of ['music', 'schema', 'editor', 'templates/setup']) assert.doesNotMatch(read(`engine/${f}.js`), /music\/library/);
+});

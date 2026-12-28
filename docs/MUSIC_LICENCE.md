@@ -27,7 +27,7 @@ NYOTLY therefore owns all rights in the recordings and may use them commercially
 
 - Encoded at matched, gentle loudness (−20 LUFS), in AAC (`.m4a`, for Safari/iPhone) and Opus (`.webm`, for other browsers), about 0.6–0.85 MB each.
 - File names carry a version (`.v1.`) so they can be cached for a long time and updated safely.
-- They are served from Cloudflare's edge with the site's static files. When Cloudflare R2 is enabled, the files can move to R2 without code changes beyond the URL in `public/engine/music/library.js`.
+- They are served from Cloudflare's edge with the site's static files. When Cloudflare R2 is enabled, the files can move to R2 without code changes beyond the URL in `public/engine/songs.js`.
 
 ## Adding music later
 
