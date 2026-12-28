@@ -37,6 +37,10 @@ export const config = {
   sectionOrder: ['cover', 'invite', 'star', 'journey', 'events', 'countdown', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Departs in', events: 'Timetable', venue: 'Platform', gallery: 'Moments', info: 'Good to know', family: 'With love', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
   assets: {
+    baby: { src: `${LIB}01-babies/baby-girl-rose-clapping-d.webp`, alt: 'A baby' },
+    girl: { src: `${LIB}02-children/girl-sunflowers-hat-d.webp`, alt: 'A girl in a sun hat' },
+    case: { src: `${LIB}19-travel-and-adventure/suitcase-hat.webp`, alt: 'A suitcase with a hat on it' },
+    two: { src: `${LIB}05-couples/couple-thirties-pink-saree-c.webp`, alt: 'A couple' },
     ira: { src: `${LIB}04-adults/woman-lilac-dress-d.webp`, alt: 'A sample portrait' },
     grandma: { src: `${LIB}32-family-moments/family-mother-blessing.webp`, alt: 'A mother and her daughter' },
     three: { src: `${LIB}32-family-moments/family-three-generations.webp`, alt: 'Three generations together' },
@@ -60,7 +64,7 @@ export const config = {
       { name: 'Last train', date: '2027-06-12', start: '22:30', end: '00:30', venue: 'The terrace (demo)', description: 'The dance floor opens. It closes when the last train leaves.', style: 'classic', tone: 'auto', dressCode: '' } ]},
     venue: { show: true, title: 'Where we’ll be', showMap: true, locations: [{ label: 'Party', name: 'Sea-facing terrace (demo venue)', address: 'Bandstand, Bandra West, Mumbai', mapsUrl: '' }], note: 'The venue in this demo is illustrative.' },
     star: { show: true, title: 'The window seat', photo: 'asset:ira', line: 'Ira has never once given it up.', text: '', facts: [{ k: 'Travels with', v: 'One bag and four snacks' }, { k: 'Wakes for', v: 'Tea at any station' }, { k: 'Always asks', v: 'Which stop is this?' }] },
-    journey: { show: true, title: 'Forty years, five carriages', intro: 'Walk through, or let them roll', items: [{ when: '1987', title: 'Upper berth', text: 'Born in Bhopal, three hours after a train her father nearly missed.' }, { when: '1997', title: 'Window seat', text: 'Every summer to Nani’s house, counting bridges.' }, { when: '2007', title: 'One way', text: 'A suitcase, a hostel in Bombay and no idea how to cook.' }, { when: '2017', title: 'Seat for two', text: 'Nikhil offered her his window. That settled it.' }, { when: '2027', title: 'Family coach', text: 'Two children, one dog, and still no seat to herself.' }] },
+    journey: { show: true, title: 'Forty years, five carriages', intro: 'Walk through, or let them roll', items: [{ when: '1987', photo: 'asset:baby', title: 'Upper berth', text: 'Born in Bhopal, three hours after a train her father nearly missed.' }, { when: '1997', photo: 'asset:girl', title: 'Window seat', text: 'Every summer to Nani’s house, counting bridges.' }, { when: '2007', photo: 'asset:case', title: 'One way', text: 'A suitcase, a hostel in Bombay and no idea how to cook.' }, { when: '2017', photo: 'asset:two', title: 'Seat for two', text: 'Nikhil offered her his window. That settled it.' }, { when: '2027', photo: 'asset:three', title: 'Family coach', text: 'Two children, one dog, and still no seat to herself.' }] },
     gallery: { show: true, title: 'Behind the curtains', items: [{ photo: 'asset:friends', caption: 'The hostel gang, slightly older' }, { photo: 'asset:three', caption: 'Nani, who packed the food' }, { photo: 'asset:cake', caption: 'Last year’s rehearsal' }] },
     info: { show: true, title: 'Good to know', intro: 'A few details before you board.', items: [
       { icon: 'dress', title: 'Dress code', text: 'Black and white, with one bright thing.' },
