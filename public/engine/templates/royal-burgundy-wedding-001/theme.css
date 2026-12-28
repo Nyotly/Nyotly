@@ -1,221 +1,217 @@
-/* Royal Burgundy Wedding — visual theme */
-[data-theme="royal-burgundy-wedding-001"]{
-  --burg:#650D25; --burg-deep:#3A0614; --burg-mid:#7E1631; --plum:#24152F;
-  --gold:#B78A42; --gold-light:#F2B84B; --gold-pale:#F3DDA6; --ivory:#F7F3EE; --paper:#FBF6EE; --paper-2:#F3EADC;
-  --ink:#2E1A24; --muted:#6E5A62;
-  --serif:"Cormorant Garamond","Times New Roman",serif; --script:"Pinyon Script","Snell Roundhand",cursive; --ui-font:"Manrope",system-ui,sans-serif;
-  --page-bg:var(--burg-deep);
-  --emboss:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.22' stroke-width='1.6'%3E%3Cpath d='M60 18c10 8 10 26 0 34-10-8-10-26 0-34zM60 52c-14 0-26 8-30 20 14 2 26-6 30-20zM60 52c14 0 26 8 30 20-14 2-26-6-30-20zM60 52v30M44 96c6-8 26-8 32 0'/%3E%3Ccircle cx='60' cy='52' r='5'/%3E%3Cpath d='M0 0c10 10 10 20 0 30M120 0c-10 10-10 20 0 30M0 90c10 10 10 20 0 30M120 90c-10 10-10 20 0 30'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.07' stroke-width='1.6' transform='translate(-1 -1)'%3E%3Cpath d='M60 18c10 8 10 26 0 34-10-8-10-26 0-34zM60 52c-14 0-26 8-30 20 14 2 26-6 30-20zM60 52c14 0 26 8 30 20-14 2-26-6-30-20zM60 52v30M44 96c6-8 26-8 32 0'/%3E%3Ccircle cx='60' cy='52' r='5'/%3E%3C/g%3E%3C/svg%3E");
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
-}
+/* Royal Burgundy — velvet, gold and candlelight. The rooms are pictures behind the page (own.js); everything here is what hangs, stands or lies in them. */
+@import url('/engine/wedding-kit/kit.css');
+[data-theme="royal-burgundy-wedding-001"] .inv{--inv-max:100%;width:100%}body[data-theme="royal-burgundy-wedding-001"] .inv:not(.inv-story){width:100%;max-width:none}
+[data-theme="royal-burgundy-wedding-001"]{--ivory:#FBF1DE;--ink:#2E1220;--soft:#6A4A52;--gold:#C79A4E;--gold2:#F3D798;--burg:#5C1029;--night:#1A0A14;--display:"Bodoni Moda","Tiro Devanagari Hindi",Didot,Georgia,serif;--serif:var(--display);--body:"Hanken Grotesk","Noto Sans Devanagari",system-ui,sans-serif;--ui-font:var(--body);--page-bg:#1C0610;--card-bg:var(--ivory);--gilt:linear-gradient(135deg,#F8E5AE,#A9772F 18%,#F4DA9A 36%,#8A5B20 54%,#F1D48F 74%,#9C6B28 88%,#F6E1A8)}
+body[data-theme="royal-burgundy-wedding-001"]{background:#1C0610}
+[data-theme="royal-burgundy-wedding-001"] .demo-badge{background:rgba(36,8,20,.76);color:#F7E4BE;font-family:var(--body);z-index:7}
+[data-theme="royal-burgundy-wedding-001"] .bb{--wk-gold:#C79A4E;--wk-gold2:#F3D798;--wk-ink:#2E1220;--wk-soft:#6A4A52;--wk-paper:#FFF8E9;--wk-page:#1C0610;--wk-strong:#7A1533;--wk-on:#FFF3D9;--wk-title:#FBEBC8;--wk-display:var(--display);--wk-body:var(--body);--wk-road:#7A1533;--wk-road2:#4A0B20;--wk-focus:#FFE08A;position:relative;isolation:isolate;color:var(--ivory);font-family:var(--body)}
 
-/* Page backdrop (visible beside the invitation on wide screens) */
-body[data-theme="royal-burgundy-wedding-001"]{background:var(--grain),var(--emboss),linear-gradient(180deg,#5A0B21,var(--burg-deep) 600px);background-size:200px,120px,auto;background-color:var(--burg-deep)}
+/* the rooms */
+.bb-place{position:fixed;inset:0;height:100lvh;z-index:0;overflow:hidden;background:#1C0610 url(assets/damask.webp) 50% 0/210px}
+.bb-rooms{position:absolute;inset:0;width:100%;height:100%}
+.bb-place>i{position:absolute;inset:0;pointer-events:none}
+.bb-warm{background:radial-gradient(60% 34% at 50% 36%,rgba(255,176,84,.20),transparent 72%);animation:bbWarm 5.3s ease-in-out infinite}
+@keyframes bbWarm{0%,100%{opacity:.75}22%{opacity:1}38%{opacity:.82}61%{opacity:.96}80%{opacity:.7}}
+.bb-veil{background:radial-gradient(120% 80% at 50% 45%,rgba(24,4,14,.86),rgba(20,3,12,.98))}
+.bb-top{background:linear-gradient(rgba(26,4,14,.55),rgba(26,4,14,.66) 24%,rgba(26,4,14,.52) 44%,transparent 66%)}
+[data-theme="royal-burgundy-wedding-001"] .bb>.sec{z-index:2;background:none}
+[data-theme="royal-burgundy-wedding-001"] .bb .bb-sec.bb-sec{background:none;max-width:none;padding:84px 20px 96px;color:var(--ivory)}
+[data-theme="royal-burgundy-wedding-001"] .bb :is(.sec-cover,.bb-sec)::before,[data-theme="royal-burgundy-wedding-001"] .bb .sec::after{display:none}
+[data-theme="royal-burgundy-wedding-001"] .bb :is(.wk-title,.sec-title){font:500 clamp(2.5rem,11.500vw,4.6rem)/.98 var(--display);letter-spacing:-.02em;color:#FBEBC8;text-shadow:0 2px 22px rgba(20,2,10,.8);text-wrap:balance;margin:0}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-head{margin-bottom:38px}[data-theme="royal-burgundy-wedding-001"] .bb .wk-note{color:#F0D9C0;text-shadow:0 1px 10px rgba(20,2,10,.9)}
 
-/* ───── Envelope look ───── */
-[data-theme] .env{background:#1A0509}
-[data-theme] .env-inside{background:radial-gradient(70% 50% at 50% 38%,#5A1A1F,#1E0508 70%)}
-[data-theme] .env-glow{background:radial-gradient(closest-side,rgba(255,236,190,.95),rgba(242,184,75,.55) 30%,rgba(183,138,66,.15) 60%,transparent)}
-[data-theme] .env-rays{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,231,170,.35) 0 2deg,transparent 2deg 9deg);
-  -webkit-mask:radial-gradient(closest-side,#000 0,rgba(0,0,0,.6) 25%,transparent 60%);mask:radial-gradient(closest-side,#000 0,rgba(0,0,0,.6) 25%,transparent 60%)}
-[data-theme] .env-card{background:var(--grain),linear-gradient(180deg,#FFFDF8,#F4EADA);background-size:200px,cover;border-radius:6px;
-  box-shadow:inset 0 0 0 8px #FFFDF8,inset 0 0 0 9px rgba(183,138,66,.6),0 10px 40px rgba(0,0,0,.4)}
-.env-card-k{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1rem}
-.env-card-n{font-family:var(--script);color:var(--burg);font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.1}
-.env-card-d{font-family:var(--serif);color:var(--ink);font-size:.95rem;letter-spacing:.06em}
-[data-theme] .env-flap{background:var(--grain),var(--emboss),var(--flap-shade);background-size:200px,120px,cover}
-[data-theme] .env-left{--flap-shade:linear-gradient(90deg,#4A0A1C 0%,#650D25 55%,#56091F 100%)}
-[data-theme] .env-right{--flap-shade:linear-gradient(270deg,#4A0A1C 0%,#650D25 55%,#56091F 100%)}
-[data-theme] .env-bottom{--flap-shade:linear-gradient(0deg,#5A0B21 0%,#741430 70%,#6A1029 100%)}
-[data-theme] .env-top{--flap-shade:linear-gradient(180deg,#7E1631 0%,#6A1029 60%,#560A1F 100%)}
-[data-theme] .env-sides{filter:drop-shadow(0 0 18px rgba(0,0,0,.45))}
-[data-theme] .env-bottom-wrap{filter:drop-shadow(0 -8px 16px rgba(0,0,0,.4))}
-[data-theme] .env-top-wrap{filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
-[data-theme] .env-edges{color:rgba(214,170,92,.75)}
-[data-theme] .env-florals{opacity:.22;filter:saturate(.5) brightness(.7)}
-[data-theme] .env.s-glow .env-florals{opacity:1;filter:saturate(1.1) brightness(1.15) drop-shadow(0 0 6px rgba(242,184,75,.7))}
-[data-theme] .env-seal{filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
-[data-theme] .env-prompt{color:var(--gold-pale);font-family:var(--serif);font-size:1.15rem;font-style:italic;letter-spacing:.02em}
-[data-theme] .env-pulse{background:var(--gold-light)}
-[data-theme] .env-flash{background:radial-gradient(circle at 50% 42%,#FFFDF6 0,#FFF3D6 28%,#F6D98B 55%,rgba(242,184,75,0) 80%)}
-[data-theme] .env.s-light .env-flash{background:radial-gradient(circle at 50% 42%,#FFFDF6 0,#FFF6E4 45%,#F7EBD3 100%)}
-[data-theme] .env-ctrl{background:rgba(20,5,9,.45);color:var(--gold-pale);border:1px solid rgba(214,170,92,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* cover */
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-cover{height:100svh;min-height:600px;padding:0;display:block;overflow:hidden}
+[data-theme="royal-burgundy-wedding-001"] .bb .cover-inner{position:absolute;z-index:3;left:50%;translate:-50% 0;top:max(92px,15svh);width:min(90vw,1000px);max-width:none!important;padding:0;background:none;border:0;box-shadow:none}
+[data-theme="royal-burgundy-wedding-001"] .bb :is(.cover-inner::before,.cover-inner::after,.cover-arch,.scroll-cue,.cover-content>.orn,.cover-content>.ornament){display:none!important}
+[data-theme="royal-burgundy-wedding-001"] .bb .cover-content{display:grid;justify-items:center;gap:0;padding:0}
+[data-theme="royal-burgundy-wedding-001"] .bb .cover-heading{margin:0 0 min(14px,1.6svh);font:500 clamp(.98rem,4vw,1.16rem)/1.35 var(--body);letter-spacing:0;text-transform:none;color:#F2D9AE}
+body[data-theme="royal-burgundy-wedding-001"] .bb.inv:not(.inv-story) .cover-names{display:grid;justify-items:center;margin:0;font:500 clamp(3.4rem,min(19vw,10.4svh),8.5rem)/.86 var(--display);letter-spacing:-.045em;color:#FFF3D8;text-shadow:0 2px 0 rgba(92,16,41,.5),0 6px 34px rgba(20,2,10,.85)}
+[data-theme="royal-burgundy-wedding-001"] .bb .cover-names .amp{font-size:.40em;line-height:1.2;letter-spacing:0;color:#EBC277;margin:0}
+[data-theme="royal-burgundy-wedding-001"] .bb .cover-msg{margin:min(20px,2.4svh) 0 0;font:400 clamp(1.02rem,4.300vw,1.22rem)/1.4 var(--body);color:#F7E6CB}
+[data-theme="royal-burgundy-wedding-001"] .bb .cover-date{margin:min(10px,1.2svh) 0 0;font:600 clamp(1.05rem,4.500vw,1.3rem)/1.3 var(--body);letter-spacing:0;text-transform:none;color:#FFF3D8}
+[data-theme="royal-burgundy-wedding-001"] .bb :is(.cover-time,.cover-city){margin:0;font:400 clamp(1rem,4.100vw,1.14rem)/1.42 var(--body);letter-spacing:0;text-transform:none;color:#F0D9C0}
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-cover :is(p,time){text-shadow:0 1px 14px rgba(20,2,10,.95)}
 
-/* ───── Invitation look ───── */
-[data-theme] .inv{--inv-max:620px;background:var(--grain),linear-gradient(180deg,var(--paper),var(--ivory));background-size:200px,cover;box-shadow:0 0 80px rgba(0,0,0,.45);color:var(--ink);font-family:var(--serif);font-size:1.15rem;line-height:1.55}
-[data-theme] .sec:nth-of-type(even):not(.sec-closing){background:linear-gradient(180deg,rgba(243,234,220,.0),rgba(243,234,220,.85) 12%,rgba(243,234,220,.85) 88%,rgba(243,234,220,0))}
-.eyebrow{font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
-[data-theme] .sec-title{font-family:var(--script);font-weight:400;font-size:clamp(2.3rem,9vw,3.1rem);line-height:1.1;color:var(--burg)}
-[data-theme] .orn{color:var(--gold)}
-[data-theme] .demo-badge{background:rgba(36,21,47,.78);color:var(--gold-pale);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:var(--ui-font)}
+/* paper, frames and light: the three things everything is made of */
+.bb-sheet{box-sizing:border-box;position:relative;max-width:560px;margin:0 auto;padding:30px 24px;background:linear-gradient(168deg,#FFFAEE,#F6E6CB);color:var(--ink);border-radius:3px;box-shadow:inset 0 0 0 1px #CDA45D,inset 0 0 0 6px #FFFAEE,inset 0 0 0 7px rgba(199,154,78,.55),0 30px 40px -24px rgba(10,0,5,.95)}
+.bb-sheet p{margin:0;font:400 1.03rem/1.55 var(--body);color:var(--soft);text-wrap:pretty}
+.bb-sheet h3{margin:0 0 8px;font:500 1.9rem/1.05 var(--display);letter-spacing:-.015em;color:var(--burg)}
+[data-theme="royal-burgundy-wedding-001"] .bb .bb-sheet :is(.wk-title,.sec-title){color:var(--burg);text-shadow:none;font-size:clamp(2.1rem,9vw,3.2rem)}[data-theme="royal-burgundy-wedding-001"] .bb .bb-sheet .wk-note{color:var(--soft);text-shadow:none}
+.bb-frame{position:relative;padding:15px;background:var(--gilt);border-radius:3px;box-shadow:inset 0 0 0 1.500px #FBEBBB,inset 0 0 0 4px rgba(110,68,20,.65),inset 0 0 0 5.500px #F1D48F,0 34px 34px -18px rgba(8,0,4,.95),0 6px 10px rgba(8,0,4,.6)}
+.bb-mat{position:relative;overflow:hidden;aspect-ratio:4/5;display:grid;place-items:end center;box-shadow:0 0 0 2px #7A4E19,0 0 0 4px #F3DA9C;background:radial-gradient(90% 70% at 50% 34%,rgba(255,190,120,.38),transparent 70%),url(assets/damask.webp) 50% 20%/190px #5C1029}
+.bb-mat::after{content:"";position:absolute;inset:0;box-shadow:inset 0 12px 26px rgba(10,0,5,.55);pointer-events:none}
+.bb-mat>img{display:block}.is-photo>.bb-mat>img{width:100%;height:100%;object-fit:cover}.is-art>.bb-mat>img{width:auto;height:92%;max-width:94%;object-fit:contain;object-position:50% 100%}.is-wide>.bb-mat{aspect-ratio:5/4}
+.bb-lamp{position:absolute;z-index:2;left:50%;top:-30px;width:112px;height:16px;margin-left:-56px;border-radius:8px 8px 3px 3px;background:var(--gilt);box-shadow:0 6px 8px rgba(8,0,4,.6)}.bb-lamp::after{content:"";position:absolute;left:50%;top:13px;width:min(96vw,430px);height:330px;translate:-50% 0;background:linear-gradient(rgba(255,214,140,.62),rgba(255,196,110,.16) 55%,transparent);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);opacity:0;transition:opacity 1.2s .25s;mix-blend-mode:screen;pointer-events:none}
+.is-lit>.bb-lamp::after{opacity:1}
+:is(.bb-portrait,.bb-house) .bb-frame{filter:brightness(.42);transition:filter 1.3s .25s}:is(.bb-portrait,.bb-house).is-lit .bb-frame{filter:none}
+.bb-plate{width:88%;margin-top:-34px;padding:24px 20px 26px;z-index:3}
+.bb-pair{display:grid;gap:96px;max-width:360px;margin:52px auto 0}
+.bb-pair>article{position:relative}
+.bb-pair dl{margin:14px 0 0;padding:0;display:grid;gap:9px}.bb-pair dl>div{display:grid;gap:0}.bb-pair dt{font:600 .92rem/1.4 var(--body);color:#8C5A22}.bb-pair dd{margin:0;font:400 1rem/1.4 var(--body);color:var(--ink)}
+.bb-pair q{display:block;margin-top:16px;padding-top:14px;border-top:1px solid rgba(199,154,78,.6);font:500 1.24rem/1.35 var(--display);color:var(--burg)}
+.bb-say{max-width:26ch;margin:46px auto 0;font:500 clamp(1.35rem,6vw,2rem)/1.3 var(--display);color:#FBEBC8;text-wrap:balance;text-shadow:0 2px 18px rgba(20,2,10,.9)}
+.bb-bless{margin:0 0 16px;font:500 1.15rem/1.5 var(--display);color:#EBC277}
 
-[data-theme] .sec-cover{background:radial-gradient(90% 60% at 50% 30%,#FFFBF2,transparent 70%),radial-gradient(120% 60% at 50% 110%,rgba(183,138,66,.18),transparent 60%)}
-[data-theme] .cover-arch{color:var(--gold)}
-.cover-heading{font-style:italic;color:var(--muted);font-size:1.1rem;margin:0}
-[data-theme] .cover-names{font-family:var(--script);font-weight:400;color:var(--burg);font-size:clamp(3.6rem,17vw,5.2rem)}
-[data-theme] .cover-names .amp{font-size:.55em;color:var(--gold)}
-.cover-msg{color:var(--ink);font-size:1.12rem}
-[data-theme] .cover-date{font-size:1.25rem;font-weight:600;letter-spacing:.03em;color:var(--plum)}
-.cover-time{font-family:var(--ui-font);font-size:.82rem;font-weight:700;letter-spacing:.2em;color:var(--gold)}
-.cover-city{font-size:1.1rem;color:var(--muted);letter-spacing:.06em}
-[data-theme] .scroll-cue{color:var(--gold);font-family:var(--serif);font-style:italic;font-size:1rem}
-[data-theme] .scroll-cue i{background:var(--gold)}
+/* the letter */
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-invite.bb-sec{padding:16svh 20px 20svh}
+.bb-env{--up:0;position:relative;width:min(88vw,430px);margin:0 auto;padding-top:20px}
+.bb-letter{position:relative;z-index:2;padding:0 15px;transform:translate3d(0,calc((1 - var(--up))*62%),0)}
+.bb-env-back,.bb-env-front{position:absolute;left:0;right:0;bottom:-120px;height:230px;border-radius:4px}
+.bb-env-back{z-index:1;background:url(assets/damask.webp) 50% 0/150px;box-shadow:inset 0 24px 40px rgba(10,0,5,.7),0 34px 40px -20px rgba(8,0,4,.95)}
+.bb-env-front{z-index:3;background:linear-gradient(200deg,#8A1B3C,#57102A 64%);clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%);filter:drop-shadow(0 -2px 0 #D9AF66)}
+.bb-env::before{content:"";position:absolute;z-index:4;left:-1px;right:-1px;bottom:-120px;height:230px;background:linear-gradient(#E9C888,#A9772F);clip-path:polygon(0 0,50% 48%,100% 0,100% 1.200%,50% 49.600%,0 1.200%);pointer-events:none}
+.bb-env::after{content:"";position:absolute;z-index:5;left:50%;bottom:-62px;width:92px;height:92px;margin-left:-46px;background:url(/seal.webp) center/contain no-repeat;filter:drop-shadow(0 8px 8px rgba(10,0,5,.7))}
+[data-theme="royal-burgundy-wedding-001"] .bb .invite-card{box-sizing:border-box;width:auto;max-width:none;margin:0;padding:44px 22px 150px;border:0;border-radius:3px;background:linear-gradient(168deg,#FFFCF2,#F7E9D0);box-shadow:inset 0 0 0 1px #CDA45D,inset 0 0 0 7px #FFFBF0,inset 0 0 0 8px rgba(199,154,78,.6),0 -14px 40px -16px rgba(10,0,5,.7);color:var(--ink)}
+[data-theme="royal-burgundy-wedding-001"] .bb .invite-card :is(.cover-arch,.orn,.ornament),[data-theme="royal-burgundy-wedding-001"] .bb .invite-card::before,[data-theme="royal-burgundy-wedding-001"] .bb .invite-card::after{display:none}
+[data-theme="royal-burgundy-wedding-001"] .bb .invite-in{padding:0;margin:0;background:none;border:0;box-shadow:none}
+[data-theme="royal-burgundy-wedding-001"] .bb .invite-in p{margin:0 auto 14px;max-width:30ch;font:400 1.06rem/1.55 var(--body);letter-spacing:0;text-transform:none;color:var(--soft);text-wrap:balance}
+[data-theme="royal-burgundy-wedding-001"] .bb .invite-in .invite-blessing{font:500 1.12rem/1.5 var(--display);color:#8C5A22}
+[data-theme="royal-burgundy-wedding-001"] .bb .invite-in .invite-hosts{font-weight:600;color:var(--ink)}
+[data-theme="royal-burgundy-wedding-001"] .bb .invite-in .invite-names{display:grid;gap:0;max-width:none;margin:14px 0 8px;font:500 clamp(2.7rem,13.500vw,4rem)/.95 var(--display);letter-spacing:-.035em;color:var(--burg)}
 
-[data-theme] .cd-cell{background:rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px rgba(183,138,66,.35)}
-[data-theme] .cd-cell b{font-size:clamp(1.8rem,8vw,2.6rem);font-weight:500;color:var(--burg);line-height:1}
-.cd-cell span{font-family:var(--ui-font);font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
-.cd-done{font-family:var(--script);font-size:2rem;color:var(--burg)}
+/* they walk in */
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-couple.bb-sec{padding-left:0;padding-right:0}[data-theme="royal-burgundy-wedding-001"] .bb .sec-couple .bb-pair{padding:0 20px;margin-top:80px}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-meet{margin-top:-6svh}[data-theme="royal-burgundy-wedding-001"] .bb .wk-mt-side{top:12svh;bottom:9svh;width:46%;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-mt-n{order:-1;margin:0;font:500 clamp(2.5rem,12vw,4.4rem)/1 var(--display);letter-spacing:-.03em;color:#FFF3D8;text-shadow:0 3px 24px rgba(20,2,10,.95)}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-mt-side .wk-art{width:auto;max-width:none;height:min(58svh,570px,92vw);filter:drop-shadow(0 20px 14px rgba(8,0,4,.75))}[data-theme="royal-burgundy-wedding-001"] .bb .wk-mt-side .bb-m{height:min(62svh,610px,99vw)}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-mt-both{bottom:9svh;width:max-content}[data-theme="royal-burgundy-wedding-001"] .bb .wk-mt-both .wk-art{width:auto;max-width:none;height:min(64svh,640px,122vw);filter:drop-shadow(0 22px 16px rgba(8,0,4,.8))}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-mt-amp{display:none}[data-theme="royal-burgundy-wedding-001"] .bb .wk-mt-line{top:12svh;bottom:auto;max-width:22ch;font:500 clamp(1.5rem,6.400vw,2.3rem)/1.2 var(--display);color:#FFF3D8;text-shadow:0 2px 20px rgba(20,2,10,.95)}
 
-.ev-date{font-family:var(--ui-font);font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-[data-theme] .ev::before{background:linear-gradient(var(--gold),rgba(183,138,66,.25))}
-.ev-time time{font-size:1.25rem;font-weight:600;color:var(--plum)}
-.ev-time small{font-size:.85rem;color:var(--muted)}
-[data-theme] .ev-mark .rose{color:#8E1534}
-[data-theme] .ev-body h3{font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--burg)}
-.ev-venue{font-style:italic;color:var(--muted)}
-.ev-desc{font-size:1.02rem}
+/* their story, pulled along the wall */
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-story.bb-sec{padding-left:0;padding-right:0}
+.bb-row{list-style:none;display:flex;gap:22px;margin:0;padding:18px max(9vw,calc(50% - 540px)) 44px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.bb-row::-webkit-scrollbar{display:none}
+.bb-row>li{flex:none;width:min(80vw,340px);scroll-snap-align:center}.bb-row .bb-mat{aspect-ratio:1/1}
+.bb-when{font-weight:600!important;color:#8C5A22!important;margin-bottom:4px!important}
+.bb-ctl{display:flex;justify-content:center;gap:14px}
+[data-theme="royal-burgundy-wedding-001"] .bb .st-video{margin:26px auto 0}
 
-[data-theme] .venue-photo{box-shadow:0 0 0 6px #FFFDF8,0 0 0 7px rgba(183,138,66,.6),0 20px 40px -20px rgba(36,21,47,.5)}
-[data-theme] .venue-name{font-family:var(--serif);font-weight:600;font-size:1.45rem;color:var(--burg)}
-.venue-addr{color:var(--ink)}
-.venue-note{font-size:.95rem;font-style:italic;color:var(--muted)}
+/* the families */
+.bb-cameos{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:30px 16px;margin:72px auto 0;padding:0;max-width:760px}.bb-cameos>li{width:min(40vw,160px);display:grid;justify-items:center;gap:0}
+.bb-cameo{width:118px;height:146px;margin-bottom:14px;border-radius:50%;overflow:hidden;display:grid;place-items:end center;background:radial-gradient(circle at 50% 36%,#A33A55,#4A0B22);box-shadow:0 0 0 2px #7A4E19,0 0 0 7px #E2BC71,0 0 0 8.500px #8A5B20,0 0 0 10px #F3DA9C,0 24px 22px -8px rgba(8,0,4,.9)}
+.bb-cameo img{width:100%;height:92%;object-fit:contain;object-position:50% 100%}.bb-cameo>img:not(.wk-art){height:100%;object-fit:cover}.bb-cameo span{align-self:center;font:500 3.4rem/1 var(--display);color:#F3DA9C}
+.bb-cameos b{font:600 1.04rem/1.3 var(--body);color:#FFF3D8;text-shadow:0 1px 10px #1C0610}.bb-cameos li>span{font:400 .96rem/1.35 var(--body);color:#EBD3BA;text-shadow:0 1px 10px #1C0610}
 
-[data-theme] .gal-item{box-shadow:0 0 0 1px rgba(183,138,66,.4),0 12px 24px -16px rgba(36,21,47,.5)}
+/* the celebrations, by candlelight */
+.bb-ball{position:relative;max-width:1080px;margin:0 auto}
+.bb-glow{position:absolute;left:50%;top:-6%;width:min(150vw,900px);height:62%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,178,86,.46),rgba(255,140,70,.14) 60%,transparent);pointer-events:none}.bb-glow.is-up{animation:bbUp 1.1s cubic-bezier(.2,.7,.2,1)}@keyframes bbUp{from{opacity:0;transform:translateY(40%) scale(.5)}}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;margin:0;max-width:none}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-frame{order:0;width:min(82vw,380px);margin:0 auto -8px;padding:0;background:none;box-shadow:none}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-arch{height:min(86vw,390px);width:100%;border-radius:0;background:none;box-shadow:none;overflow:visible}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-pic{display:grid;place-items:end center}[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-pic>img{width:auto;height:100%;max-width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 22px 18px rgba(8,0,4,.75))}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-pic[data-photo]>img{height:100%;width:auto;aspect-ratio:.82;object-fit:cover;object-position:50% 20%;border-radius:2px;filter:none;box-shadow:0 0 0 2px #7A4E19,0 0 0 9px #D9AF66,0 0 0 10.500px #8A5B20,0 0 0 12px #F6E1A8,0 28px 30px -12px rgba(8,0,4,.95)}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-body{position:relative;margin:26px auto 0;padding:0 12px;color:#F7E6CB;background:none;box-shadow:none;max-width:520px;min-height:290px}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-body p{color:#F3DEC4;text-shadow:0 1px 12px rgba(20,2,10,.95)}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-when{font:600 1.04rem/1.4 var(--body);color:#EBC277!important;margin:0}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-name{margin:2px 0 8px;font:500 clamp(3rem,15vw,5.6rem)/.95 var(--display);letter-spacing:-.035em;color:#FFF3D8;text-shadow:0 4px 30px rgba(20,2,10,.9)}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-body .wk-btn{background:linear-gradient(160deg,#F8E3AA,#C79A4E);color:#3A0A1A}[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-body :is(.wk-link,.cal-link){color:#F6DDA6!important}
+.bb-candles{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:0;margin:34px auto 0;padding:0 0 46px;max-width:520px;min-height:190px}
+.bb-arm{position:absolute;left:8%;right:8%;bottom:32px;height:22px;border-radius:0 0 50% 50%/0 0 100% 100%;border:solid #C79A4E;border-width:0 0 7px;filter:drop-shadow(0 2px 0 #F6E1A8) drop-shadow(0 8px 6px rgba(8,0,4,.8))}.bb-arm::after{content:"";position:absolute;left:50%;top:18px;width:26px;height:46px;margin-left:-13px;border-radius:40% 40% 50% 50%;background:linear-gradient(90deg,#8A5B20,#F8E5AE 38%,#A9772F 72%,#6E4414)}
+.bb-candle{position:relative;z-index:1;flex:1 1 0;min-width:44px;max-width:92px;padding:0 0 4px;border:0;background:none;display:grid;justify-items:center;align-content:end;color:#F0D9C0;cursor:pointer;transform:translateY(calc(var(--lift)*.62 - 14px))}
+.bb-wax{width:15px;height:var(--h);border-radius:5px 7px 0 0/4px 5px 0 0;background:linear-gradient(90deg,#C9A67C,#FFF4DC 36%,#F1DDB8 66%,#B78D5F);box-shadow:inset 0 10px 10px -5px rgba(255,190,96,.0);transition:box-shadow .5s,filter .5s;filter:brightness(.62)}
+.bb-cup{width:30px;height:11px;margin-top:-1px;border-radius:3px 3px 50% 50%/3px 3px 100% 100%;background:linear-gradient(90deg,#8A5B20,#F8E5AE 38%,#A9772F 72%,#6E4414)}
+.bb-candle>span{position:absolute;top:calc(100% + 34px - var(--lift)*.62);white-space:nowrap;font:500 .9rem/1.2 var(--body);text-shadow:0 1px 8px #1C0610}
+.bb-flame{position:relative;width:13px;height:27px;margin-bottom:-2px;opacity:0;transform:scale(.2);transform-origin:50% 100%;transition:opacity .35s,transform .5s cubic-bezier(.2,1.6,.4,1);border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(60% 46% at 50% 76%,#FFFDF0 30%,#FFD873 62%,#FF9A35 86%,rgba(255,110,30,.2));filter:drop-shadow(0 0 7px rgba(255,170,70,.95)) drop-shadow(0 0 22px rgba(255,150,60,.8))}
+.is-lit>.bb-flame{opacity:.8;transform:scale(.82);animation:bbFl 1.7s calc(var(--i)*-.37s) ease-in-out infinite}.bb-candle[aria-selected=true]>.bb-flame{opacity:1;transform:scale(1.3);animation-name:bbFl2}
+@keyframes bbFl{0%,100%{rotate:-2deg;scale:1 1}30%{rotate:2.500deg;scale:.94 1.08}55%{rotate:-1deg;scale:1.04 .95}78%{rotate:1.500deg;scale:.97 1.05}}@keyframes bbFl2{0%,100%{rotate:-2deg;scale:1 1}26%{rotate:3deg;scale:.92 1.12}52%{rotate:-2deg;scale:1.05 .96}76%{rotate:1deg;scale:.96 1.07}}
+.is-lit>.bb-wax{filter:none;box-shadow:inset 0 16px 12px -6px rgba(255,170,72,.85)}.bb-candle[aria-selected=true]{color:#FFF3D8}.bb-candle[aria-selected=true]>span{font-weight:700}
+.bb-candles.is-many{gap:0}.bb-candles.is-many>.bb-candle{min-width:0;flex-basis:11%}.bb-candles.is-many>.bb-candle:not([aria-selected=true])>span{opacity:0}
 
-[data-theme] .blessing{font-family:"Tiro Devanagari Hindi",serif;color:var(--gold);font-size:1.25rem}
-[data-theme] .fam-col h3{font-family:var(--ui-font);font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.fam-col p{font-size:1.15rem}
-.fam-msg{font-style:italic;color:var(--muted)}
+/* what to wear */
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-chips{gap:8px}[data-theme="royal-burgundy-wedding-001"] .bb .wk-chip{color:#F7E6CB;background:rgba(40,6,20,.66)}[data-theme="royal-burgundy-wedding-001"] .bb .wk-chip[aria-selected=true]{background:linear-gradient(160deg,#F8E3AA,#C79A4E);color:#3A0A1A}
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-wear .wk-dr-stage{position:relative;height:auto;width:min(76vw,340px);aspect-ratio:10/17;margin:30px auto 96px;overflow:visible}
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-wear .wk-dr-glow{inset:0;border-radius:2px;box-shadow:0 0 0 2px #7A4E19,0 0 0 13px #D9AF66,0 0 0 15px #8A5B20,0 0 0 18px #F6E1A8,0 0 0 20px #8A5B20,0 44px 40px -10px rgba(8,0,4,.95),inset 0 0 60px rgba(30,4,14,.55)}
+.bb-glass{position:absolute;inset:0;z-index:2;background:linear-gradient(116deg,transparent 14%,rgba(255,255,255,.30) 22%,transparent 31%,transparent 58%,rgba(255,255,255,.16) 66%,transparent 74%);pointer-events:none}
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-wear .wk-dr-rail{inset:0;z-index:3}[data-theme="royal-burgundy-wedding-001"] .bb .sec-wear .wk-dr-look{overflow:visible}[data-theme="royal-burgundy-wedding-001"] .bb .sec-wear .wk-dr-look .wk-art{position:absolute;left:50%;translate:-50% 0;bottom:-3%;height:88%;width:auto;max-width:none;max-height:none}[data-theme="royal-burgundy-wedding-001"] .bb .sec-wear .wk-dr-look.is-kids .wk-art{width:104%;height:auto}
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-wear .wk-dr-acc{z-index:4;top:auto!important;bottom:-86px!important;width:66px;left:auto!important;right:auto!important}[data-theme="royal-burgundy-wedding-001"] .bb .sec-wear .wk-dr-acc.a0{left:4%!important}[data-theme="royal-burgundy-wedding-001"] .bb .sec-wear .wk-dr-acc.a1{left:calc(50% - 33px)!important}[data-theme="royal-burgundy-wedding-001"] .bb .sec-wear .wk-dr-acc.a2{right:4%!important}[data-theme="royal-burgundy-wedding-001"] .bb .sec-wear .wk-dr-acc .wk-art{width:100%;height:60px;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 9px 6px rgba(8,0,4,.85))}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-segs{background:rgba(40,6,20,.72)}[data-theme="royal-burgundy-wedding-001"] .bb .wk-seg{color:#F7E6CB}[data-theme="royal-burgundy-wedding-001"] .bb .wk-seg[aria-selected=true]{color:var(--burg)}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-dr-sw{color:#F7E6CB}[data-theme="royal-burgundy-wedding-001"] .bb .wk-dr-say{box-sizing:border-box;max-width:480px;margin:20px auto 0;padding:22px;background:linear-gradient(168deg,#FFFAEE,#F6E6CB);color:var(--ink);border-radius:3px;box-shadow:inset 0 0 0 1px #CDA45D,0 28px 36px -24px rgba(8,0,4,.95)}
 
-.rsvp-note{color:var(--ink)}
-.rsvp-deadline{font-family:var(--ui-font);font-size:.85rem;font-weight:600;color:var(--gold)}
-[data-theme] .rsvp-seal{background:radial-gradient(circle at 35% 30%,#A3203F,#650D25 55%,#3A0614);
-  box-shadow:0 0 0 6px #7A1530,0 0 0 7px rgba(242,184,75,.5),0 14px 26px -8px rgba(58,6,20,.7),inset 0 -6px 12px rgba(0,0,0,.35),inset 0 6px 10px rgba(255,255,255,.12)}
-[data-theme] .rsvp-seal span{font-family:var(--serif);font-weight:600;font-size:1.3rem;letter-spacing:.18em;color:var(--gold-pale)}
-.rsvp-hint{font-style:italic;color:var(--muted);font-size:1rem}
-[data-theme] .rsvp-form,[data-theme] .rsvp-thanks{background:#FFFDF8;box-shadow:0 0 0 1px rgba(183,138,66,.35),0 20px 40px -24px rgba(36,21,47,.5);font-family:var(--ui-font);font-size:1rem}
-[data-theme] .field input:not([type=radio]),[data-theme] .field textarea{border:1px solid rgba(36,21,47,.2);background:#fff;color:var(--ink)}
-[data-theme] .opt{background:var(--paper-2)}
-.opt input{accent-color:#650D25}
-.rsvp-status.err{color:#A3203F}
-.thanks-title{font-family:var(--script);font-size:2rem;color:var(--burg)}
+/* the gallery, hung in gold */
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-wall{gap:34px 26px;max-width:1080px;margin:0 auto;padding:0 6px;grid-template-columns:1fr}[data-theme="royal-burgundy-wedding-001"] .bb .wk-wall>li{transform:none;opacity:0;transition:opacity .9s}[data-theme="royal-burgundy-wedding-001"] .bb .wk-wall>li.is-seen{opacity:1;transform:none}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-pol{display:block;width:100%;padding:13px;border-radius:3px;background:var(--gilt);box-shadow:inset 0 0 0 1.500px #FBEBBB,inset 0 0 0 4px rgba(110,68,20,.65),0 30px 30px -16px rgba(8,0,4,.95)}[data-theme="royal-burgundy-wedding-001"] .bb .wk-pol img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;box-shadow:0 0 0 2px #7A4E19,0 0 0 4px #F3DA9C}[data-theme="royal-burgundy-wedding-001"] .bb .wk-pin{display:none}[data-theme="royal-burgundy-wedding-001"] .bb .wk-pol span{display:block;margin:12px auto 0;padding:6px 12px 7px;width:fit-content;border-radius:2px;background:#FFF6E0;font:600 .98rem/1.3 var(--body);color:var(--burg);box-shadow:0 0 0 1px #8A5B20}
 
-[data-theme] .sec-closing{background:var(--grain),var(--emboss),linear-gradient(180deg,#650D25,#3A0614);background-size:200px,120px,cover;color:var(--gold-pale)}
-[data-theme] .closing-title{font-family:var(--script);font-weight:400;font-size:clamp(2.4rem,10vw,3.2rem);line-height:1.1;color:#F6D98B}
-.closing-msg{color:#F3E6CF}
-.closing-sig{font-family:var(--script);font-size:1.8rem;color:#F6D98B}
-[data-theme] .sec-closing .orn{color:var(--gold-light)}
-.share-status{font-family:var(--ui-font);font-size:.85rem;color:#F3E6CF}
-.made-with{color:rgba(243,230,207,.7);font-family:var(--ui-font)}
-.made-with b{letter-spacing:.12em;color:#F6D98B}
+/* the road, notes, questions */
+.bb-way{max-width:620px;padding:34px 14px 30px}[data-theme="royal-burgundy-wedding-001"] .bb .bb-way .wk-jr-sheet{background:none;box-shadow:none;border-top:1px solid rgba(199,154,78,.6);border-radius:0}
+.bb-live{margin-top:22px}[data-theme="royal-burgundy-wedding-001"] .bb .bb-live{background:rgba(40,6,20,.8);box-shadow:inset 0 0 0 1px #D9AF66}.bb-map{margin-top:18px}
+[data-theme="royal-burgundy-wedding-001"] .bb .bb-card .wk-head{margin-bottom:22px}.bb-notes{margin:0;display:grid;gap:0;text-align:left}.bb-notes>div{padding:15px 4px;border-top:1px solid rgba(199,154,78,.5)}.bb-notes dt{font:500 1.4rem/1.2 var(--display);color:var(--burg)}.bb-notes dd{margin:3px 0 0;font:400 1.03rem/1.5 var(--body);color:var(--soft)}
+[data-theme="royal-burgundy-wedding-001"] .bb :is(.ct-list>li,.faq,.stay-card,.st-card){background:linear-gradient(168deg,#FFFAEE,#F6E6CB);color:var(--ink);border:0;border-radius:3px;box-shadow:inset 0 0 0 1px #CDA45D,0 20px 26px -18px rgba(8,0,4,.95)}
+[data-theme="royal-burgundy-wedding-001"] .bb .faq summary{padding:16px 44px 16px 18px;font:600 1.06rem/1.4 var(--body);text-align:left}[data-theme="royal-burgundy-wedding-001"] .bb .faq summary::after{right:16px;top:14px}[data-theme="royal-burgundy-wedding-001"] .bb .faq p{padding:0 18px 8px;text-align:left;color:var(--soft)}
 
-.btn{font-family:var(--ui-font)}
-[data-theme] .btn-gold{background:linear-gradient(180deg,#F5C766,#D9A040);color:var(--plum);box-shadow:0 10px 22px -12px rgba(183,138,66,.9)}
-[data-theme] .btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
-.sec-venue .btn-line{color:var(--burg)}
-[data-theme] .btn-burgundy{background:#650D25;color:#FFF6E4}
-[data-theme] .btn-text{color:inherit}
+/* the place card */
+.bb-tent{position:relative;width:min(84vw,420px);margin:34px auto 0;perspective:1100px}
+.bb-tent-back{position:absolute;left:3%;right:3%;top:-16px;height:40px;background:#D9C39C;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+.bb-tent-front{position:relative;box-sizing:border-box;min-height:236px;padding:32px 20px 64px;display:grid;align-content:center;justify-items:center;background:linear-gradient(178deg,#FFFDF5,#F3E2C4);border-radius:3px;transform:rotateX(7deg);transform-origin:50% 0;box-shadow:inset 0 0 0 1px #CDA45D,inset 0 0 0 8px #FFFBF1,inset 0 0 0 9px rgba(199,154,78,.6),0 46px 36px -22px rgba(8,0,4,.95)}
+.bb-tent p{margin:0 0 6px;font:500 1.04rem/1.4 var(--body);color:#8C5A22}.bb-tent b{font:500 clamp(2.2rem,11vw,3.4rem)/1.02 var(--display);letter-spacing:-.03em;color:var(--burg);overflow-wrap:anywhere}
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-rsvp{padding-bottom:110px}[data-theme="royal-burgundy-wedding-001"] .bb :is(.rsvp-note,.rsvp-deadline,.rsvp-hint){font:400 1.05rem/1.5 var(--body);color:#F3DEC4;margin:8px auto 0;max-width:34ch;text-shadow:0 1px 12px rgba(20,2,10,.95)}[data-theme="royal-burgundy-wedding-001"] .bb .rsvp-hint{margin-top:66px}
+[data-theme="royal-burgundy-wedding-001"] .bb .rsvp-seal{position:absolute;left:50%;bottom:-50px;width:104px;height:104px;margin:0 0 0 -52px;background:url(/seal.webp) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 10px 9px rgba(10,0,5,.65))}[data-theme="royal-burgundy-wedding-001"] .bb .rsvp-seal::before,[data-theme="royal-burgundy-wedding-001"] .bb .rsvp-seal::after{display:none}[data-theme="royal-burgundy-wedding-001"] .bb .rsvp-seal span{padding:6px 12px;border-radius:999px;background:rgba(58,10,26,.86);font:700 .94rem/1 var(--body);letter-spacing:0;color:#F8E3AA}
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-rsvp.is-open .rsvp-hint{display:none}[data-theme="royal-burgundy-wedding-001"] .bb .rsvp-panel{margin-top:72px}
+[data-theme="royal-burgundy-wedding-001"] .bb :is(.rsvp-form,.rsvp-thanks){box-sizing:border-box;padding:28px 22px;border-radius:3px;background:linear-gradient(170deg,#FFFCF3,#F7E9D0);box-shadow:inset 0 0 0 1px #CDA45D,0 34px 40px -24px rgba(8,0,4,.95);color:var(--ink)}[data-theme="royal-burgundy-wedding-001"] .bb .rsvp-thanks :is(p,h3,.thanks-title){color:var(--burg)}
+[data-theme="royal-burgundy-wedding-001"] .bb .rsvp-form :is(input:not([type=radio]):not([type=checkbox]),textarea,select){background:#fff;border:1px solid #C9A969;border-radius:3px;color:var(--ink)}[data-theme="royal-burgundy-wedding-001"] .bb .rsvp-form :is(label,legend){font:600 1rem/1.4 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
+[data-theme="royal-burgundy-wedding-001"] .bb .rsvp-form input:is([type=checkbox],[type=radio]){flex:none;width:22px;height:22px;min-height:0;margin:0;padding:0;accent-color:#7A1533}[data-theme="royal-burgundy-wedding-001"] .bb .rsvp-form .opt{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:48px;padding:6px 14px;border-radius:3px;background:#F6E3D2;font-weight:400;text-align:left}[data-theme="royal-burgundy-wedding-001"] .bb .rsvp-form .opt>span{flex:1;text-align:left}
+.is-yes .bb-tent-front{animation:bbYes 1.2s cubic-bezier(.2,.8,.2,1)}@keyframes bbYes{35%{transform:rotateX(-10deg) translateY(-22px)}}
 
-[data-theme] .lightbox{background:transparent;color:#F3E6CF;font-family:var(--ui-font)}
-[data-theme] .lb-nav,[data-theme] .lb-close{background:rgba(255,255,255,.12);color:#fff}
+/* the terrace */
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-countdown.bb-sec{min-height:100svh;padding-top:11svh}
+.bb-count b{display:block;font:500 1em/.9 var(--display);letter-spacing:-.05em;font-variant-numeric:lining-nums tabular-nums;color:#FFF6E2;text-shadow:0 4px 40px rgba(6,8,40,.9)}.bb-count span{display:block;font:500 1.04rem/1.4 var(--body);color:#E4DCEB;text-shadow:0 1px 10px rgba(6,8,40,1)}
+.is-days{font-size:clamp(8rem,44vw,17rem)}.bb-hms{display:flex;justify-content:center;gap:clamp(18px,7vw,54px);margin-top:16px;font-size:clamp(2.7rem,13vw,4.6rem)}.bb-hms>div{min-width:1.500em}
+.bb-today{font:500 3rem/1.1 var(--display);color:#FFF6E2}[data-theme="royal-burgundy-wedding-001"] .bb .sec-countdown .bb-card{margin-top:30svh}
+[data-theme="royal-burgundy-wedding-001"] .bb .sd-status,[data-theme="royal-burgundy-wedding-001"] .bb .sec-countdown :is(.cal-links,.cal-k,.cal-label),[data-theme="royal-burgundy-wedding-001"] .bb .sec-countdown .cal-links::before{font:400 1rem/1.45 var(--body);letter-spacing:0;text-transform:none;opacity:1;color:var(--soft)}[data-theme="royal-burgundy-wedding-001"] .bb .sd-cell b{font-family:var(--display);font-weight:400;color:var(--burg)}[data-theme="royal-burgundy-wedding-001"] .bb .sd-cell small{font:600 .92rem/1.2 var(--body);letter-spacing:0;text-transform:none;color:#8C5A22}[data-theme="royal-burgundy-wedding-001"] .bb .sec-countdown .cal-link{font:600 1rem/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--burg);text-decoration:underline;text-underline-offset:5px}
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-closing.bb-sec{min-height:112svh;padding:13svh 20px 150px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.bb-sparks{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}[data-theme="royal-burgundy-wedding-001"] .bb .sec-closing>:not(.bb-sparks){position:relative;z-index:1}
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-closing :is(.orn,.ornament,.cover-arch,.closing-mono,.monogram){display:none}
+[data-theme="royal-burgundy-wedding-001"] .bb .closing-title{max-width:12ch;font:500 clamp(2.9rem,14vw,5.6rem)/.95 var(--display);letter-spacing:-.035em;color:#FFF6E2;text-shadow:0 4px 30px rgba(6,8,40,.95);margin:0 0 18px}[data-theme="royal-burgundy-wedding-001"] .bb .sec-closing p{font:400 1.1rem/1.5 var(--body);color:#EFE6F2;text-shadow:0 1px 12px rgba(6,8,40,1);max-width:32ch}
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-closing .closing-sig{font:500 1.7rem/1.2 var(--display);color:#F3D798}
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-closing .share-row{display:flex;flex-wrap:nowrap;justify-content:center;gap:8px;margin:20px auto 0}[data-theme="royal-burgundy-wedding-001"] .bb .sec-closing .share-row .btn{min-height:46px;padding:0 14px;font:600 .9rem/1 var(--body);letter-spacing:0;text-transform:none;white-space:nowrap;border-radius:999px;background:linear-gradient(160deg,#F8E3AA,#C79A4E);color:#3A0A1A;border:0}[data-theme="royal-burgundy-wedding-001"] .bb .sec-closing .share-row .btn-line{background:rgba(14,12,44,.7);color:#FFF1D2;box-shadow:inset 0 0 0 1px #D9AF66}
+[data-theme="royal-burgundy-wedding-001"] .bb .made-with{margin-top:auto;padding:9px 16px;border-radius:999px;background:rgba(14,12,44,.66);color:#EFE6F2;font:400 .98rem/1.4 var(--body)}
 
-/* ═════ Quality pass (flagship benchmark) ═════
-   Script is reserved for the couple's names and signatures; headings are editorial serif with small-caps eyebrows.
-   One continuous ivory paper (no banding), gold line-art rose ornaments, quieter buttons, frameless countdown,
-   matted gallery with a feature photo. */
-[data-theme="royal-burgundy-wedding-001"]{--ph:#EFE4D3;--rose-orn:url("/engine/templates/royal-burgundy-wedding-001/assets/rose-ornament.svg")}
-[data-theme] .sec:nth-of-type(even):not(.sec-closing){background:none}
-[data-theme] .inv{background:var(--grain),radial-gradient(120% 40% at 50% 0,#FFFDF8,transparent 60%),linear-gradient(180deg,var(--paper),var(--ivory));background-size:200px,auto,auto}
-[data-theme] .sec{padding-top:clamp(64px,15vw,96px);padding-bottom:clamp(64px,15vw,96px)}
-[data-theme] .sec+.sec:not(.sec-closing)::before{content:"";position:absolute;top:0;left:50%;width:min(180px,46%);height:60px;transform:translate(-50%,-50%);
-  background:var(--gold);-webkit-mask:var(--rose-orn) center/contain no-repeat;mask:var(--rose-orn) center/contain no-repeat;opacity:.75}
-[data-theme] .sec-title{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,8.6vw,2.8rem);line-height:1.12;letter-spacing:.005em;color:var(--burg)}
-[data-theme] .sec-head{margin-bottom:34px}
-[data-theme] .sec-head .orn{width:min(150px,40%);opacity:.8}
-.eyebrow{font-size:.68rem;letter-spacing:.26em}
+/* guests' own photos and wishes */
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-memories{background:none;padding:84px 20px 96px;max-width:none}[data-theme="royal-burgundy-wedding-001"] .bb .sec-memories :is(.mem-thanks,.mem-ann){color:#F7E6CB}
+/* the way about */
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-nav{background:rgba(44,8,24,.82);color:#F0D9C0;box-shadow:inset 0 0 0 1px rgba(217,175,102,.6),0 14px 26px -12px rgba(8,0,4,.9)}[data-theme="royal-burgundy-wedding-001"] .bb .wk-nav-a{color:#F0D9C0}[data-theme="royal-burgundy-wedding-001"] .bb .wk-nav-a[aria-current=true]{color:#3A0A1A}[data-theme="royal-burgundy-wedding-001"] .bb .wk-nav-on{background:linear-gradient(160deg,#F8E3AA,#C79A4E)}
 
-/* cover: rose crown above the names, generous rhythm */
-[data-theme] .cover-content::before{content:"";width:min(210px,62%);height:70px;margin:0 auto 2px;background:var(--gold);-webkit-mask:var(--rose-orn) center/contain no-repeat;mask:var(--rose-orn) center/contain no-repeat}
-[data-theme] .cover-heading{font-family:var(--ui-font);font-style:normal;font-size:.66rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
-[data-theme] .cover-names .amp{font-family:var(--serif);font-style:italic;font-size:.34em;margin:.15em 0}
-[data-theme] .cover-date{font-weight:500;font-size:1.3rem}
-[data-theme] .cover .cal-links,[data-theme] .sec-cover .cal-links{color:var(--burg);margin-top:18px}
+/* the opening */
+.env.bo{background:#1C0610}.bo .ow-stage{cursor:pointer;overflow:hidden}.bo-rooms{position:absolute;inset:0;width:100%;height:100%}.bo-warm{position:absolute;inset:0;background:radial-gradient(80% 40% at 50% 60%,rgba(255,176,84,.22),transparent 72%);animation:bbWarm 5.3s ease-in-out infinite;pointer-events:none}
+.bo-card{position:absolute;left:50%;top:53.500%;width:min(74vw,330px);translate:-50% 0;z-index:2;transition:transform 1.1s cubic-bezier(.5,0,.8,.4),opacity .5s .55s}
+.bo-tie{position:absolute;left:50%;top:-46px;width:min(40vw,176px);height:56px;translate:-50% 0;background:linear-gradient(90deg,#4A0B20,#A32447 24%,#6E1230 50%,#A32447 76%,#4A0B20);clip-path:polygon(0 0,8% 0,53% 100%,47% 100%,0 12%,0 0,100% 0,100% 12%,53% 100%,47% 100%,92% 0,100% 0)}
+.bo-paper{position:relative;box-sizing:border-box;padding:56px 18px 28px;text-align:center;background:linear-gradient(168deg,#FFFCF2,#F4E3C6);border-radius:3px;box-shadow:inset 0 0 0 1px #CDA45D,inset 0 0 0 6px #FFFBF0,inset 0 0 0 7px rgba(199,154,78,.6),0 30px 34px -16px rgba(8,0,4,.95)}
+.bo-paper p{margin:0 0 4px;font:500 1rem/1.4 "Hanken Grotesk",system-ui,sans-serif;color:#6A4A52}.bo-paper b{display:block;font:400 clamp(1.7rem,8vw,2.4rem)/1.05 "Bodoni Moda","Tiro Devanagari Hindi",Didot,Georgia,serif;letter-spacing:-.03em;color:#5C1029;overflow-wrap:anywhere;text-wrap:balance}
+.bo-seal{position:absolute;left:50%;top:-44px;width:92px;height:92px;margin-left:-46px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 9px 8px rgba(8,0,4,.75));animation:boBeat 2.8s ease-in-out infinite}@keyframes boBeat{0%,100%{scale:1}50%{scale:1.045}}
+.bo-seal i{position:absolute;inset:0;background:url(/seal.webp) center/contain no-repeat;transition:transform .7s cubic-bezier(.3,0,.7,.4),opacity .4s .3s}.bo-seal i:first-child{clip-path:polygon(0 0,54% 0,44% 30%,57% 52%,45% 74%,52% 100%,0 100%)}.bo-seal i:last-child{clip-path:polygon(54% 0,100% 0,100% 100%,52% 100%,45% 74%,57% 52%,44% 30%)}
+.is-broken .bo-seal{animation:none}.is-broken .bo-seal i:first-child{transform:translate(-34px,50px) rotate(-38deg);opacity:0}.is-broken .bo-seal i:last-child{transform:translate(34px,54px) rotate(34deg);opacity:0}
+.bo.is-open .bo-card{transform:translateY(70vh) rotate(5deg);opacity:0}.env.bo.is-leaving{opacity:0;transition:opacity .7s}
+.bo .ow-prompt{color:#FBEBC8;text-shadow:0 1px 12px #1C0610}
 
-/* countdown: frameless numerals with hairline dividers */
-[data-theme] .cd-grid{gap:0;max-width:400px}
-[data-theme] .cd-cell{background:none;box-shadow:none;border-radius:0;padding:4px 2px;position:relative}
-[data-theme] .cd-cell+.cd-cell::before{content:"";position:absolute;left:0;top:14%;bottom:24%;width:1px;background:linear-gradient(transparent,rgba(183,138,66,.7),transparent)}
-[data-theme] .cd-cell b{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,11vw,3.3rem);color:var(--burg)}
+@media(min-width:761px){
+[data-theme="royal-burgundy-wedding-001"] .bb .bb-sec.bb-sec{padding:120px 40px 130px}
+[data-theme="royal-burgundy-wedding-001"] .bb .cover-inner{top:9svh}body[data-theme="royal-burgundy-wedding-001"] .bb.inv:not(.inv-story) .cover-names{display:flex;align-items:baseline;justify-content:center;gap:.16em;font-size:min(11vw,20svh)}
+[data-theme="royal-burgundy-wedding-001"] .bb .cover-content>:is(.cover-date,.cover-time,.cover-city){font-size:1.2rem}
+.bb-pair{grid-template-columns:1fr 1fr;max-width:860px;gap:70px;align-items:start}.bb-row .bb-mat{aspect-ratio:5/4}.bb-row>li{width:400px}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-mt-side .wk-art{height:min(62svh,620px)}[data-theme="royal-burgundy-wedding-001"] .bb .wk-mt-side .bb-m{height:min(66svh,660px)}[data-theme="royal-burgundy-wedding-001"] .bb .wk-mt-both .wk-art{height:min(68svh,680px)}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-stage{flex-direction:row;justify-content:center;gap:50px;align-items:center}[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-frame{margin:0;width:400px}[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-body{margin:0;text-align:left;min-height:330px;width:440px}[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-body :is(.wk-st-act,.wk-st-dress){justify-content:flex-start}
+[data-theme="royal-burgundy-wedding-001"] .bb .wk-wall{grid-template-columns:1fr 1fr;gap:54px 60px}[data-theme="royal-burgundy-wedding-001"] .bb .wk-wall>li:nth-child(even){margin-top:70px}
+[data-theme="royal-burgundy-wedding-001"] .bb .sec-countdown.bb-sec{padding-top:7svh}.is-days{font-size:min(21vw,34svh)}[data-theme="royal-burgundy-wedding-001"] .bb .sec-countdown .bb-card{margin-top:40svh}
+.bo-card{top:50%}}
+@media(prefers-reduced-motion:reduce){.bb-warm,.bo-warm,.bb-flame,.bo-seal{animation:none!important}.bb-letter{transform:none}[data-theme="royal-burgundy-wedding-001"] .bb .wk-meet{margin:0}}
 
-/* timeline */
-[data-theme] .ev-date{display:flex;align-items:center;gap:12px;justify-content:center}
-[data-theme] .ev-date::before,[data-theme] .ev-date::after{content:"";flex:0 1 48px;height:1px;background:rgba(183,138,66,.55)}
-[data-theme] .ev-time time{font-family:var(--ui-font);font-size:.8rem;font-weight:700;letter-spacing:.12em;color:var(--gold)}
-[data-theme] .ev-body h3{font-weight:500;font-size:1.45rem;line-height:1.2}
-[data-theme] .ev-body .cal-links{color:var(--burg);opacity:.85}
+/* how to dress: two guests are announced at the door */
+.bb-announced{max-width:760px;margin:0 auto}.bb-hall{position:relative;overflow:hidden;padding-bottom:18px}.bb-name{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;margin-bottom:6px}.bb-name h3{grid-column:2;margin:0;font:500 clamp(2.6rem,12.500vw,4.6rem)/1 var(--display);letter-spacing:-.03em;color:#F3D798;text-shadow:0 3px 24px rgba(20,2,10,.95)}.bb-turn{width:52px;height:52px;border:0;background:none;color:#F3D798;font:500 3rem/.8 var(--display);cursor:pointer;grid-row:1}.bb-turn.is-l{grid-column:1}.bb-turn.is-r{grid-column:3}.bb-turn span{display:block;translate:0 -4px}
+.bb-two{position:relative;z-index:1;display:flex;justify-content:center;height:min(112vw,520px);touch-action:pan-y;cursor:grab}.bb-guest{flex:0 0 50%;max-width:300px;display:grid;place-items:end center;animation:bbIn .9s cubic-bezier(.2,.8,.2,1) both}.bb-guest.is-men{animation-delay:.14s;margin-left:-9%}.bb-guest img{height:min(110vw,510px)!important;width:auto!important;max-width:none;filter:drop-shadow(0 16px 12px rgba(8,0,4,.8))}@keyframes bbIn{from{opacity:0;transform:translateX(calc(var(--d,1)*70px))}}.bb-floor{position:absolute;left:-10%;right:-10%;bottom:0;height:92px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,130,.5),rgba(255,180,90,.14) 60%,transparent)}
+.bb-gems{list-style:none;display:flex;justify-content:center;gap:16px;margin:14px 0 26px;padding:0}.bb-gems li{display:grid;justify-items:center;gap:8px;font:500 1rem/1.2 var(--body);color:#FBEBC8;text-shadow:0 1px 10px #1C0610}.bb-gems i{width:52px;height:52px;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);background:conic-gradient(from 22deg,rgba(255,255,255,.62),rgba(255,255,255,.06) 12%,rgba(0,0,0,.28) 26%,rgba(255,255,255,.28) 38%,rgba(0,0,0,.34) 52%,rgba(255,255,255,.12) 66%,rgba(0,0,0,.20) 80%,rgba(255,255,255,.5)),var(--c)}.bb-dress{text-align:left;max-width:520px}.bb-dress p+p{margin-top:9px}.bb-dress b{color:var(--burg);font-weight:600}
+/* the way here: the keys at the front desk */
+.bb-keys{max-width:680px;margin:0 auto}.bb-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:4px 8px;padding:24px 12px 14px;border-radius:4px;background:repeating-linear-gradient(92deg,rgba(255,200,140,.05) 0 3px,transparent 3px 9px),linear-gradient(#4B1B12,#2E0D0A);box-shadow:0 0 0 2px #7A4E19,0 0 0 10px #C99C52,0 0 0 12px #7A4E19,0 34px 34px -10px rgba(8,0,4,.95)}
+.bb-key{position:relative;display:grid;justify-items:center;padding:0 0 6px;border:0;background:none;color:#FBEBC8;cursor:pointer;transform-origin:50% 4px}.bb-key::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gilt);box-shadow:0 3px 3px rgba(0,0,0,.6);z-index:1}.bb-key i{display:block;width:44px;height:104px;margin-top:-8px;background:radial-gradient(circle at 22px 20px,transparent 9px,#F1D48F 9.500px 13px,#A9772F 16px,transparent 16.500px),linear-gradient(90deg,transparent 19px,#A9772F 19px,#F8E5AE 21px,#C79A4E 25px,transparent 25px) 0 34px/100% 62px no-repeat,linear-gradient(#D9AF66,#A9772F) 25px 72px/12px 7px no-repeat,linear-gradient(#D9AF66,#A9772F) 25px 84px/9px 7px no-repeat;filter:drop-shadow(0 6px 4px rgba(0,0,0,.65))}.bb-key span{display:grid;place-items:center;min-height:42px;padding:3px 8px;font:600 1rem/1.1 var(--body);text-wrap:balance}.bb-key[aria-pressed=true] span{background:var(--gilt);color:#3A0A1A;border-radius:2px}.bb-key.is-swung{animation:bbSwing 1.500s cubic-bezier(.3,.6,.4,1)}@keyframes bbSwing{0%{transform:none}18%{transform:rotate(15deg)}42%{transform:rotate(-10deg)}64%{transform:rotate(6deg)}82%{transform:rotate(-3deg)}}
+.bb-keycard{margin-top:34px}.bb-keyacts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin-top:14px}
+/* the menu: candles down the side of the page */
+.bb-rail{position:fixed;z-index:70;right:0;top:50%;display:grid;transform:translate(110%,-50%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}.bb-rail.is-up{transform:translate(0,-50%)}.bb-rail.is-away{transform:translate(110%,-50%)}.bb-rail a{position:relative;display:block;width:44px;height:50px;text-decoration:none}.bb-rail a::before{content:"";position:absolute;right:11px;bottom:8px;width:9px;height:20px;border-radius:2px 2px 0 0;background:linear-gradient(90deg,#CDB98F,#FFF6DF 50%,#BFA878);box-shadow:0 0 0 1px rgba(40,5,15,.4),0 3px 0 2px #C79A4E}.bb-rail a::after{content:"";position:absolute;right:11.500px;bottom:29px;width:8px;height:14px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:radial-gradient(circle at 50% 80%,#FFF8D8,#FFB43C 60%,#FF7A1A);opacity:0;transform:scaleY(.2);transform-origin:50% 100%;transition:.4s;box-shadow:0 0 14px 5px rgba(255,170,60,.55)}.bb-rail a[aria-current=true]::after{opacity:1;transform:none}
+.bb-rail span{position:absolute;right:38px;top:50%;translate:0 -30%;padding:7px 12px;border-radius:2px;background:rgba(44,8,24,.92);box-shadow:0 0 0 1px #C79A4E;color:#FBEBC8;font:600 1rem/1 var(--body);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s}.bb-rail a:is(:focus-visible,:hover) span,.bb-rail a[aria-current=true] span{animation:bbLabel 2.600s both}.bb-rail a:is(:focus-visible,:hover) span{animation:none;opacity:1}@keyframes bbLabel{0%{opacity:0}10%,72%{opacity:1}100%{opacity:0}}
+@media(min-width:761px){.bb-board{grid-template-columns:repeat(6,1fr)}.bb-two{height:560px}.bb-guest img{height:550px!important}.bb-rail{right:12px}}
+@media(prefers-reduced-motion:reduce){.bb-guest,.bb-key.is-swung,.bb-rail span{animation:none!important}}
+/* the music button belongs to this design too */
+body[data-theme="royal-burgundy-wedding-001"] .music-ctl{background:radial-gradient(circle at 36% 30%,#B32A4B,#6E0F28 60%,#470718);border-radius:47% 53% 50% 50%/52% 48% 53% 47%;padding:7px;box-shadow:inset 0 0 0 4px rgba(255,190,190,.10),inset 0 -4px 8px rgba(20,0,6,.6),0 10px 14px -6px rgba(8,0,4,.9)}body[data-theme="royal-burgundy-wedding-001"] .music-btn{background:none;color:#F7DCA6;box-shadow:inset 0 0 0 1.500px rgba(247,220,166,.5)}body[data-theme="royal-burgundy-wedding-001"] .music-btn~.music-btn,body[data-theme="royal-burgundy-wedding-001"] .music-title,body[data-theme="royal-burgundy-wedding-001"] .music-eq{display:none}
+/* wide screens: the site lays a cover out in a column of its own; this one keeps its own layout */
+@media(min-width:761px){body[data-theme="royal-burgundy-wedding-001"] .bb.inv:not(.inv-story) .cover-names{flex-flow:row nowrap;width:max-content;max-width:94vw;margin-inline:auto}body[data-theme="royal-burgundy-wedding-001"] .bb.inv:not(.inv-story) .cover-names>span{white-space:nowrap}}
+[data-theme="royal-burgundy-wedding-001"] .bb .made-with{color:var(--soft)}
 
-/* venue */
-[data-theme] .venue-name{font-weight:500;font-size:1.6rem}
-
-/* gallery: feature photo + matted pairs */
-[data-theme] .gal-grid{columns:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-[data-theme] .gal-item{margin:0;padding:6px;background:#FFFDF8;border-radius:4px;aspect-ratio:4/5;box-shadow:0 1px 0 rgba(183,138,66,.35),0 14px 28px -18px rgba(36,21,47,.55)}
-[data-theme] .gal-item:first-child{grid-column:1/-1;aspect-ratio:3/2}
-[data-theme] .gal-item img{width:100%;height:100%;object-fit:cover;border-radius:2px}
-
-/* quieter, more refined buttons */
-[data-theme] .btn{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;min-height:48px;padding:0 24px}
-[data-theme] .btn-gold{background:var(--burg);color:var(--gold-pale);box-shadow:0 10px 22px -14px rgba(58,6,20,.8),inset 0 0 0 1px rgba(242,184,75,.35)}
-[data-theme] .btn-line{box-shadow:inset 0 0 0 1px rgba(183,138,66,.8);color:var(--burg)}
-[data-theme] .sec-closing .btn-gold{background:linear-gradient(180deg,#F5D488,#D9A84E);color:var(--plum)}
-[data-theme] .sec-closing .btn-line{color:var(--gold-pale);box-shadow:inset 0 0 0 1px rgba(242,184,75,.6)}
-
-/* family + closing */
-[data-theme] .fam-col p{font-size:1.18rem;line-height:1.5}
-[data-theme] .closing-title{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,8.6vw,2.8rem);color:#F6E3B0}
-[data-theme] .closing-sig{font-size:2.4rem}
-[data-theme] .sec-closing::before{content:"";display:block;width:min(210px,60%);height:70px;margin:0 auto 18px;background:var(--gold-light);-webkit-mask:var(--rose-orn) center/contain no-repeat;mask:var(--rose-orn) center/contain no-repeat;opacity:.9}
-[data-theme] .gal-item:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:3/2}
-[data-theme] .sec-cover .cover-content{padding:0 4%}
-[data-theme] .cover-heading{max-width:24ch;text-wrap:balance;line-height:1.7}
-
-/* readable body text: upright Mukta (also covers Hindi), warm deep-wine ink, comfortable size */
-[data-theme="royal-burgundy-wedding-001"]{--body-font:"Mukta","Manrope",system-ui,sans-serif;--accent:#650D25;--accent-soft:#F6E9E4;--accent-ink:#3A0614;--body-ink:#4A1424}
-[data-theme] :is(.cover-msg,.ev-desc,.evs-desc,.venue-addr,.fam-col p,.rsvp-note,.cp-story .line){font-style:normal;font-size:1.08rem;line-height:1.7;color:var(--body-ink)}
-[data-theme] :is(.ev-venue,.venue-note,.fam-msg,.rsvp-hint){font-style:normal;font-size:1rem;line-height:1.6;color:#6A4450}
-[data-theme] .closing-msg{font-style:normal;font-size:1.08rem;line-height:1.7}
-[data-theme] .cover-msg{max-width:30ch}
-
-/* shared sections in the Royal look */
-[data-theme="royal-burgundy-wedding-001"]{--card-bg:#FFFDF8}
-[data-theme] .invite-card{background:#FFFDF8;border-radius:220px 220px 14px 14px/150px 150px 14px 14px;box-shadow:0 0 0 7px #FFFDF8,0 0 0 8px rgba(183,138,66,.7),0 30px 60px -30px rgba(58,6,20,.45)}
-[data-theme] .invite-card .cover-arch{color:var(--gold);inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
-[data-theme] .invite-blessing{font-family:"Tiro Devanagari Hindi",serif;color:var(--gold);font-size:1.15rem}
-[data-theme] .invite-hosts{font-family:var(--body-font);font-weight:600;color:var(--body-ink)}
-[data-theme] .invite-request{font-family:var(--body-font);color:#6A4450;font-size:1rem}
-[data-theme] .invite-names{font-family:var(--script);font-size:clamp(2.8rem,12vw,3.6rem);color:var(--burg)}
-[data-theme] .invite-names .amp{font-family:var(--serif);font-style:italic;font-size:.36em;color:var(--gold);margin:.2em 0}
-[data-theme] .cp-portrait{box-shadow:0 0 0 5px #FFFDF8,0 0 0 6px rgba(183,138,66,.7),0 20px 30px -20px rgba(58,6,20,.6);background:var(--ph)}
-[data-theme] .cp-person figcaption b{font-family:var(--script);font-weight:400;font-size:2.1rem;color:var(--burg)}
-[data-theme] .cp-person figcaption span{font-size:.92rem;line-height:1.45;color:#6A4450}
-[data-theme] .cp-amp{font-family:var(--serif);font-style:italic;font-size:1.8rem;color:var(--gold)}
-[data-theme] .info-item{background:#FFFDF8;box-shadow:0 0 0 1px rgba(183,138,66,.35)}
-[data-theme] .info-ico{background:#F6E9E4;color:var(--burg)}
-[data-theme] .info-item b{font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burg)}
-[data-theme] .info-item span{font-size:1rem;line-height:1.5;color:var(--body-ink)}
-[data-theme] .ct-who b{font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--burg)}
-[data-theme] .ct-who span{color:#6A4450}
-[data-theme] .ct-btn{color:var(--burg)}
-[data-theme] .ct-wa{color:#fff}
-[data-theme] .faq summary{font-family:var(--serif);font-size:1.2rem;color:var(--burg)}
-[data-theme] .faq p,[data-theme] .custom-text p{color:var(--body-ink);font-size:1.05rem}
-/* 2026-12 upgrade */
-/* the ivory page stands in a carved burgundy arch, with the palace and garden roses at its foot */
-[data-theme="royal-burgundy-wedding-001"] .sec-cover{background:url(/engine/templates/royal-burgundy-wedding-001/assets/foot.svg) 50% 100%/100% auto no-repeat,url(/engine/templates/royal-burgundy-wedding-001/assets/arch.svg) 0 0/100% 100% no-repeat,radial-gradient(90% 60% at 50% 34%,#FFFDF6,#F6E9D2);padding-top:clamp(74px,11svh,104px);padding-bottom:min(64vw,400px);min-height:max(100svh,760px)}
-[data-theme="royal-burgundy-wedding-001"] .sec-cover>.cover-arch,[data-theme="royal-burgundy-wedding-001"] .sec-cover .cover-inner>.cover-arch{display:none}
-[data-theme="royal-burgundy-wedding-001"] .cover-time,[data-theme="royal-burgundy-wedding-001"] .cover-heading{color:#7A5518}[data-theme="royal-burgundy-wedding-001"] .cover-city{color:#5E4650}[data-theme="royal-burgundy-wedding-001"] .cover-names .amp{color:#9A6C22}
-[data-theme="royal-burgundy-wedding-001"] .sec-cover .cover-content{max-width:min(78%,430px);margin-inline:auto}
-[data-theme="royal-burgundy-wedding-001"] .sec-cover .scroll-cue{display:none}
-[data-theme="royal-burgundy-wedding-001"] .sec-closing{padding-bottom:min(80vw,470px);background:url(/engine/templates/royal-burgundy-wedding-001/assets/foot.svg) 50% 100%/100% auto no-repeat,linear-gradient(180deg,#650D25,#3A0614)}
-[data-theme="royal-burgundy-wedding-001"] .cover-date{white-space:nowrap;font-size:clamp(1rem,4.7vw,1.25rem)}
-[data-theme="royal-burgundy-wedding-001"] .inv{background:radial-gradient(120% 40% at 50% 0,#FFFDF8,transparent 60%),linear-gradient(180deg,#FCF6EA,#F8EEDD)}[data-theme="royal-burgundy-wedding-001"] .faq summary{padding-inline:16px}[data-theme="royal-burgundy-wedding-001"] .faq p{padding-inline:16px}
+/* the letters keep their thin strokes on a small screen, and words over the rooms sit on shade */
+[data-theme="royal-burgundy-wedding-001"] .bb,.env.bo{font-variation-settings:"opsz" 13}[data-theme="royal-burgundy-wedding-001"] .bb .wk-mt-stage::before{content:"";position:absolute;z-index:0;left:0;right:0;top:0;height:46%;background:linear-gradient(transparent,rgba(24,4,14,.86) 24%,rgba(24,4,14,.8) 60%,transparent)}[data-theme="royal-burgundy-wedding-001"] .bb .sec-couple>.wk-head{position:relative;z-index:3}[data-theme="royal-burgundy-wedding-001"] .bb .wk-st-body{margin-top:44px}.bb-rail a:first-child span{display:none}

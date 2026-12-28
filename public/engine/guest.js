@@ -105,7 +105,7 @@ async function main() {
   document.body.dataset.theme = config.id;
   // only this design's opening is downloaded; it travels alongside the styles
   const type = Object.hasOwn(OPENINGS, config.opening?.type || '') ? config.opening.type : 'envelope';
-  const own = config.own ? import(`/engine/templates/${config.id}/own.js`).catch(() => null) : null;   // a design that directs its own opening and page
+  const own = config.own ? import(`/engine/templates/${config.id}/${config.dir ? `${config.dir}/` : ''}own.js`).catch(() => null) : null;   // a design that directs its own opening and page
   const openingMod = own ? own.then(m => m || import(OPENINGS.envelope[0])) : import(OPENINGS[type][0]), heirloom = type === 'heirloom' ? await openingMod : null;
   openingMod.catch(() => {});
   await Promise.all([loadCss(config.theme.stylesheet), loadCss(config.theme.fonts, FONT_WAIT), own]);

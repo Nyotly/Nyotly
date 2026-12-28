@@ -22,6 +22,7 @@ export function ownOpening({ config, music, names, content }, cls, build) {
       finish: (ms = 0) => { if (closed) return; closed = true; timers.forEach(clearTimeout); ends.forEach(f => f()); el.classList.add('is-done'); document.documentElement.classList.remove('env-lock'); setTimeout(() => { el.remove(); resolve(); }, ms); },
       leave: ms => { if (leaving || closed) return; leaving = true; el.classList.add('is-leaving'); document.dispatchEvent(new CustomEvent('nyotly:leaving')); s.after(ms, () => s.finish()); } };
     document.documentElement.classList.add('env-lock'); document.body.append(el);
+    el.addEventListener('dragstart', e => e.preventDefault());   // a picture on the stage is never picked up in place of the act
     const act = build(s); requestAnimationFrame(() => go.focus({ preventScroll: true, focusVisible: false }));
     if (s.still) stage.addEventListener('click', () => { if (!closed) act.auto(); });   // with less motion, the guest's first tap opens it straight away
     go.addEventListener('click', e => { e.stopPropagation(); if (!e.detail) act.auto(); });

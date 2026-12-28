@@ -1,0 +1,39 @@
+@import url(/engine/kit.css);
+/* Two Bodhi Leaves: washed white cotton, morning blue, a little leaf green and saffron. Forum's calm Roman capitals. */
+[data-theme="buddhist-wedding-001"]{--bg:#F6FAFD;--card:#FFFFFF;--ink:#16304C;--soft:#48607A;--main:#27517F;--main-d:#193A5E;--accent:#F0A03C;--title:#27517F;--name:#1D4470;--line:rgba(39,81,127,.2);--r:4px;--track:.015em;--name-size:clamp(3rem,14vw,4.6rem);--name-size-wide:clamp(4rem,6vw,6rem);
+  --display:"Forum","Tiro Devanagari Marathi",Georgia,serif;--body:"Mukta",system-ui,sans-serif;--divider:url(/engine/templates/buddhist-wedding-001/assets/divider.svg);--dw:230px;--dh:44px;--seal:50% 50% 50% 50%/42% 42% 58% 58%}
+[data-theme="buddhist-wedding-001"] [lang="mr"]{font-family:"Tiro Devanagari Marathi","Noto Serif Devanagari",serif}
+[data-theme="buddhist-wedding-001"] .inv[data-lcover=frame] .cover-inner{padding:max(15svh,130px) 40px 17svh}
+[data-theme="buddhist-wedding-001"] :is(.cover-names,.invite-names) .amp{color:#2C5F4B}
+/* a fold of white cloth: soft blue pleats, held by a saffron-tipped thread */
+[data-theme="buddhist-wedding-001"] .invite-card{border-radius:0;box-shadow:0 30px 50px -36px rgba(22,48,76,.55);background:repeating-linear-gradient(90deg,#fff 0 34px,#F4F9FC 34px 46px,#fff 46px 60px);border-top:3px solid #27517F;position:relative;padding-bottom:58px}
+[data-theme="buddhist-wedding-001"] .invite-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(#27517F 0 2px,transparent 2px 7px,#F0A03C 7px 9px,transparent 9px 14px,#2C5F4B 14px 16px,transparent 16px)}
+[data-theme="buddhist-wedding-001"] .sec-countdown{max-width:none;background:linear-gradient(#F6FAFD,#DCEAF4 22%,#DCEAF4 78%,#F6FAFD)}
+[data-theme="buddhist-wedding-001"] .cd-cell{box-shadow:inset 0 0 0 1.5px #27517F,0 0 0 6px #fff,0 0 0 7px rgba(39,81,127,.28)!important}
+[data-theme="buddhist-wedding-001"] .cd-grid{gap:20px}
+[data-theme="buddhist-wedding-001"] .evs-list{border-top-color:#27517F!important}
+[data-theme="buddhist-wedding-001"] .evs .evs-dress{background:#E3EEF6}
+[data-theme="buddhist-wedding-001"] .fam-col{border-top:3px solid #2C5F4B;border-radius:0}[data-theme="buddhist-wedding-001"] .fam-col+.fam-col{border-top-color:#5F92BC}
+[data-theme="buddhist-wedding-001"] .info-item:nth-child(even) .info-ico{background:#2C5F4B}
+[data-theme="buddhist-wedding-001"] .sec-rsvp{max-width:none;background:#1F4670;color:#fff;--soft:#D8E6F1;--title:#fff;--main:#FFD08A;--ink:#fff;--divider:none;--dh:0px}
+[data-theme="buddhist-wedding-001"] .rsvp-seal{background:#fff;color:#1F4670;box-shadow:0 0 0 5px #1F4670,0 0 0 7px #F0A03C}
+[data-theme="buddhist-wedding-001"] :is(.rsvp-form,.rsvp-thanks){--ink:#16304C;--soft:#48607A;--title:#27517F;--main:#27517F}
+/* opening */
+body[data-theme="buddhist-wedding-001"] .env.sc{--sc-bg:#9FC2DC;--sc-ink:#16304C;--sc-accent:#F7B04F;--sc-hi:#27517F;--sc-name:#1D4470;--sc-say:9.5%;--sc-size:14cqw;--sc-pill:rgba(20,47,78,.92);--sc-pill-ink:#fff}
+.sc :is(.bwl,.bwr){transform:translateX(calc(var(--p)*64px))}.sc .bwr{transform:translateX(calc(var(--p)*-64px))}
+.sc-pic :is(.bwlt,.bwrt){transform-origin:50% 0}
+.sc .bwlt{transform:rotate(calc(-60.3deg + var(--p)*40.5deg))}.sc .bwrt{transform:rotate(calc(60.3deg - var(--p)*40.5deg))}
+.sc .bwtas{transform:translateY(calc(var(--p)*(84px - var(--p)*30px)))}
+.sc:not(.is-down) :is(.bwl,.bwr,.bwlt,.bwrt,.bwtas){transition:transform .45s ease-out}
+.sc .bwknot{opacity:0;transform:scale(.3)}.sc.s-tied .bwknot{opacity:1;transform:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.sc .bwf{transform:scale(0);transform-origin:50% 86%}.sc.s-lit .bwf{transform:none;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.sc .bwwheel{opacity:.16;transform:rotate(-67.5deg)}.sc.s-wheel .bwwheel{opacity:1;transform:none;transition:opacity 1.4s ease,transform 2.6s cubic-bezier(.2,.8,.2,1)}
+.sc .bwray{opacity:0;transform:scale(.8)}.sc.s-wheel .bwray{opacity:1;transform:none;transition:opacity 1.6s ease,transform 2s ease-out}
+.bwPet i{left:calc(var(--r)*100%);top:-4%;width:calc(2.2cqw + var(--q)*1.6cqw);aspect-ratio:1.5;border-radius:80% 20% 80% 20%;background:#fff;box-shadow:0 0 1px #6E9DC4}.bwPet i:nth-child(3n){background:#F7B04F}
+.sc.s-lit .bwPet i{animation:bwFall calc(3.6s + var(--q)*2.4s) calc(var(--r)*1.4s) ease-in both}
+@keyframes bwFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.95;transform:translate(calc((var(--q) - .5)*44cqw),108cqh) rotate(calc(var(--r)*700deg))}}
+[data-theme="buddhist-wedding-001"] .inv{--foot:url(/engine/templates/buddhist-wedding-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/buddhist-wedding-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="buddhist-wedding-001"] .inv{--rim-t:.17;--rim-b:.13}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="buddhist-wedding-001"] .inv{--rim-t:.16;--rim-b:.28}@media (max-width:899px){body[data-theme="buddhist-wedding-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:16fr 56fr 28fr;justify-content:stretch;align-content:stretch}body[data-theme="buddhist-wedding-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */

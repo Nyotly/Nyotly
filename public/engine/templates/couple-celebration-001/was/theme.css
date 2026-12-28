@@ -1,0 +1,35 @@
+@import url(/engine/kit.css);
+/* Balcony of Us: lilac dusk, terracotta jali, bougainvillea. Bricolage Grotesque, a warm, slightly crooked modern face. */
+[data-theme="couple-celebration-001"]{--bg:#E9E0F5;--card:#FFFDFB;--ink:#2B1A45;--soft:#574474;--main:#9A3E20;--main-d:#4A2F68;--accent:#E0487F;--title:#4A2F68;--name:#4A2F68;--r:4px;--tw:700;--track:-.02em;--art-h:52svh;--name-size:clamp(3.2rem,16vw,5.4rem);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Albert Sans",system-ui,sans-serif;--divider:url(/engine/templates/couple-celebration-001/assets/divider.svg);--dw:240px;--dh:54px;--seal:4px;
+  --jali:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cpath fill='%23C4623E' d='M0 0h34v34H0z'/%3E%3Cg fill='%236A3F8C'%3E%3Cpath d='M17 6q9 11 0 22q-9-11 0-22M6 17q11 9 22 0q-11-9-22 0'/%3E%3Ccircle r='7'/%3E%3Ccircle cx='34' r='7'/%3E%3Ccircle cy='34' r='7'/%3E%3Ccircle cx='34' cy='34' r='7'/%3E%3C/g%3E%3Cg fill='%23C4623E'%3E%3Ccircle r='3'/%3E%3Ccircle cx='34' r='3'/%3E%3Ccircle cy='34' r='3'/%3E%3Ccircle cx='34' cy='34' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --clip:linear-gradient(90deg,#E9BD84,#B47C42)}
+[data-theme="couple-celebration-001"] :is(.cover-names,.invite-names) .amp{color:#C22F66;font-weight:500}
+/* photographs on a string */
+[data-theme="couple-celebration-001"] :is(.invite-card,.vn-card,.rsvp-form,.rsvp-thanks){position:relative;box-shadow:0 14px 22px -14px rgba(58,27,82,.55),0 1px 3px rgba(58,27,82,.25)}
+[data-theme="couple-celebration-001"] :is(.invite-card,.vn-card)::after{content:"";position:absolute;top:-16px;left:calc(50% - 6px);width:12px;height:34px;border-radius:2px;background:var(--clip);box-shadow:inset 0 -18px 0 -16px #8C5A2A}
+[data-theme="couple-celebration-001"] .invite-card{transform:rotate(-1.2deg);border-bottom:46px solid #FFFDFB}
+[data-theme="couple-celebration-001"] .inv .evs{box-shadow:0 14px 22px -14px rgba(58,27,82,.5),0 1px 3px rgba(58,27,82,.22)}
+[data-theme="couple-celebration-001"] .inv .evs-list{gap:26px}
+[data-theme="couple-celebration-001"] .inv .evs-time{border-radius:3px;transform:rotate(-1.6deg)}
+[data-theme="couple-celebration-001"] .inv .evs:nth-child(2) .evs-time{background:#4A2F68;transform:rotate(1.4deg)}[data-theme="couple-celebration-001"] .inv .evs:nth-child(3) .evs-time{background:#1F5F4C}
+[data-theme="couple-celebration-001"] .evs-dress{background:#F6E1D6}
+[data-theme="couple-celebration-001"] .inv .info-item:nth-child(4n+1){background:#FFE3D3}[data-theme="couple-celebration-001"] .inv .info-item:nth-child(4n+2){background:#DDEFE2}[data-theme="couple-celebration-001"] .inv .info-item:nth-child(4n+3){background:#FFF3C9}[data-theme="couple-celebration-001"] .inv .info-item:nth-child(4n+4){background:#FBD9E5}
+/* the jali parapet */
+[data-theme="couple-celebration-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;position:relative;background:#4A2F68;--title:#fff;--soft:#E9E0F5;--ink:#fff;border-top:12px solid #E08A63;padding-top:104px}
+[data-theme="couple-celebration-001"] .inv :is(.sec-countdown,.sec-rsvp)::before{position:absolute;left:0;top:0;width:100%;max-width:none;height:68px;margin:0;background:var(--jali) 50% 0/34px 34px;box-shadow:inset 0 14px 14px -10px rgba(58,27,82,.6),0 5px 0 #8F3D22}
+[data-theme="couple-celebration-001"] .sec-countdown{padding-bottom:64px}
+[data-theme="couple-celebration-001"] .inv .cd-cell{background:#FFFDFB;color:#2B1A45;border-radius:3px;border-bottom:8px solid #FFFDFB}[data-theme="couple-celebration-001"] .cd-cell:nth-child(odd){transform:rotate(-2deg)}[data-theme="couple-celebration-001"] .cd-cell:nth-child(even){transform:rotate(1.6deg)}[data-theme="couple-celebration-001"] .cd-cell b{color:#9A3E20}
+[data-theme="couple-celebration-001"] .rsvp-seal{width:128px;height:146px;background:linear-gradient(160deg,#F47BA5,#C22F66) 50% 10px/108px 98px no-repeat #FFFDFB;color:#fff;box-shadow:0 14px 24px -10px rgba(20,5,40,.7);transform:rotate(-3deg);padding-bottom:30px}
+[data-theme="couple-celebration-001"] :is(.rsvp-form,.rsvp-thanks){--title:#4A2F68;--soft:#574474;--ink:#2B1A45}
+/* opening */
+body[data-theme="couple-celebration-001"] .env.sc{--sc-bg:#3A2358;--sc-ink:#FFF7EC;--sc-accent:#FFD98A;--sc-name:#FFF;--sc-say:8.6%;--sc-size:14.5cqw;--sc-weight:700;--sc-pill:rgba(43,20,66,.94)}
+body[data-theme="couple-celebration-001"] .sc-name{letter-spacing:-.025em;line-height:1}
+.sc .lit{opacity:0}.sc-pic .ph{transform-origin:50% 0;transition:transform .85s cubic-bezier(.3,1.25,.45,1)}
+.sc .ph0{transform:translate(42px,312px) rotate(-5deg) scale(.88)}.sc .ph1{transform:translate(14px,300px) rotate(1deg) scale(.88)}.sc .ph2{transform:translate(-14px,300px) rotate(-1deg) scale(.88)}.sc .ph3{transform:translate(-42px,312px) rotate(4deg) scale(.88)}
+.sc-pic .ph.on{transform:none}
+.sc .steam{animation:ccSteam 4s ease-in-out infinite}@keyframes ccSteam{50%{transform:translateY(-3px);opacity:.5}}
+.sc.s-dusk .lit:not(.bulb){opacity:1;transition:opacity .9s ease}
+.sc.s-glow .bulb{opacity:1;transition:opacity .4s ease}.sc.s-glow .bulb{animation:ccGlow 2.8s .5s ease-in-out infinite}@keyframes ccGlow{50%{opacity:.62}}
+.sc.s-glow .ph>g{transform-box:fill-box;transform-origin:50% 0}
+[data-theme="couple-celebration-001"] .inv{--foot:url(/engine/templates/couple-celebration-001/assets/cover.svg);--foot-r:1.2}

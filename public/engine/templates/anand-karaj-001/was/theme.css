@@ -1,0 +1,35 @@
+@import url(/engine/kit.css);
+/* Four Laavan: blush dawn, royal blue rumala, saffron petals, white marble. Yeseva One, full and warm; Noto Serif Gurmukhi. */
+[data-theme="anand-karaj-001"]{--bg:#FDF4EE;--card:#FFFFFF;--ink:#142A63;--soft:#4A5680;--main:#1F3C88;--main-d:#142A63;--accent:#F29A3C;--title:#1F3C88;--name:#1F3C88;--r:18px;--line:rgba(31,60,136,.18);--art-h:50svh;--name-size:clamp(2.1rem,9.6vw,3.3rem);--name-size-wide:clamp(2.6rem,3.9vw,4rem);
+  --display:"Yeseva One",Georgia,serif;--body:"Mukta Mahee",system-ui,sans-serif;--divider:url(/engine/templates/anand-karaj-001/assets/divider.svg);--dw:240px;--dh:40px;--path:solid;
+  --mark:radial-gradient(circle,#fff 22%,#F29A3C 24% 42%,#fff 44% 52%,#1F3C88 54%);
+  --dado:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='30'%3E%3Cpath d='M0 1H44M0 29H44' stroke='%23C9944A' stroke-width='1.4'/%3E%3Cg fill='%234C6FC0'%3E%3Cpath d='M22 15C18 11 19 7 22 5C25 7 26 11 22 15M22 15C18 19 19 23 22 25C25 23 26 19 22 15M22 15C18 11 14 12 12 15C14 18 18 19 22 15M22 15C26 11 30 12 32 15C30 18 26 19 22 15'/%3E%3C/g%3E%3Ccircle cx='22' cy='15' r='2.4' fill='%23F29A3C'/%3E%3Cpath d='M0 5Q9 15 0 25M44 5Q35 15 44 25' fill='none' stroke='%234C6FC0' stroke-width='1.5'/%3E%3C/svg%3E")}
+[data-theme="anand-karaj-001"] [lang="pa"]{font-family:"Noto Serif Gurmukhi",serif;font-size:1.45rem;line-height:1.6;letter-spacing:0;color:#1F3C88}
+[data-theme="anand-karaj-001"] .cover-names .amp,[data-theme="anand-karaj-001"] .invite-names .amp{color:#B9501A}
+[data-theme="anand-karaj-001"] .invite-names{font-size:clamp(1.8rem,8vw,2.5rem)}
+.inv[data-lcover=card] .sec-cover .cover-inner{border-top:0}
+[data-theme="anand-karaj-001"] .invite-card{border-radius:0;max-width:480px;padding-block:68px 64px;background:var(--dado) 50% 14px/44px 30px repeat-x,var(--dado) 50% calc(100% - 14px)/44px 30px repeat-x,#fff;box-shadow:0 24px 44px -30px rgba(20,42,99,.5)}
+[data-theme="anand-karaj-001"] .sec-countdown{max-width:none;background:radial-gradient(ellipse at 50% 60%,#FFF3E2,#FAD8C6 75%)}
+[data-theme="anand-karaj-001"] .cd-cell{box-shadow:inset 0 0 0 2px #1F3C88,inset 0 0 0 5px #fff,inset 0 0 0 6.5px #F29A3C!important}
+/* the programme sits on the royal blue of the rumala */
+[data-theme="anand-karaj-001"] .sec-events{max-width:none;--bg:#1F3C88;--ink:#fff;--soft:#DFE6F8;--main:#FFD28A;--on:#142A63;--title:#fff;background:var(--dado) 50% 0/44px 30px repeat-x,var(--dado) 50% 100%/44px 30px repeat-x,#1F3C88;padding-block:70px 74px;background-color:#1F3C88}
+[data-theme="anand-karaj-001"] .sec-events{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cg fill='%23FFD28A' opacity='.13'%3E%3Cellipse cx='23' cy='17' rx='2.4' ry='6'/%3E%3Cellipse cx='23' cy='29' rx='2.4' ry='6'/%3E%3Cellipse cx='17' cy='23' rx='6' ry='2.4'/%3E%3Cellipse cx='29' cy='23' rx='6' ry='2.4'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(#142A63,#1F3C88 20% 80%,#142A63);border-block:6px solid #F29A3C}
+[data-theme="anand-karaj-001"] .inv .sec-events::before{display:none}
+[data-theme="anand-karaj-001"] .sec-events .evs-dress{background:#FFD28A;color:#142A63}
+[data-theme="anand-karaj-001"] .info-ico{background:#FCE3D4;color:#1F3C88}
+[data-theme="anand-karaj-001"] .fam-col{border-bottom:4px solid #F29A3C}
+[data-theme="anand-karaj-001"] .rsvp-seal{background:#1F3C88;box-shadow:0 0 0 5px var(--bg),0 0 0 8px #F29A3C,0 0 0 13px var(--bg),0 0 0 15px #F2A488,0 0 0 20px var(--bg),0 0 0 21.5px #1F3C88}[data-theme="anand-karaj-001"] .rsvp-hint{margin-top:26px}
+/* opening */
+body[data-theme="anand-karaj-001"] .env.sc{--sc-bg:#E9D5CC;--sc-ink:#142A63;--sc-accent:#F29A3C;--sc-name:#1F3C88;--sc-hi:#1F3C88;--sc-say:8.8%;--sc-size:10cqw;--sc-pill:rgba(20,42,99,.93);--sc-pill-ink:#fff}
+body[data-theme="anand-karaj-001"] .sc-name{--k:1!important}
+body[data-theme="anand-karaj-001"] .sc-hi{font-family:"Noto Serif Gurmukhi",serif;font-weight:600;font-size:1.4rem}
+.sc .pt{opacity:0}.sc .tr{opacity:0}
+.sc:has(.o0.on) .r0 .pt,.sc:has(.o1.on) .r1 .pt,.sc:has(.o2.on) .r2 .pt,.sc:has(.o3.on) .r3 .pt{opacity:1;transition:opacity .25s calc(var(--i)*26ms) ease}
+.sc:has(.o0.on) .r0 .tr,.sc:has(.o1.on) .r1 .tr,.sc:has(.o2.on) .r2 .tr,.sc:has(.o3.on) .r3 .tr{opacity:.75;transition:opacity 1s .3s ease}
+.sc .lv:not(.on){animation:akBob 4.8s ease-in-out infinite}.sc .o1:not(.on){animation-delay:-1.2s!important}.sc .o2:not(.on){animation-delay:-2.4s!important}.sc .o3:not(.on){animation-delay:-3.6s!important}@keyframes akBob{50%{transform:translateY(-5px)}}
+.sc .heap{transform-origin:50% 100%}.sc .lv.on .heap{transform:translateY(5px) scale(.72,.4);transition:transform .7s ease}
+.sc .halo{opacity:.45}.sc .light{opacity:.2}.sc.s-glow :is(.halo,.light){opacity:1;transition:opacity 1.2s ease}
+.akPetal i{left:calc(var(--r)*100%);top:-3%;width:2.7cqw;height:2.1cqw;border-radius:80% 20% 80% 20%;background:#F2A488}.akPetal i:nth-child(3n){background:#F29A3C}.akPetal i:nth-child(4n){background:#fff}
+.sc.s-shower .akPetal i{animation:akFall calc(3s + var(--q)*2s) calc(var(--q)*1.3s) ease-in both}
+@keyframes akFall{0%{opacity:0;transform:none}8%{opacity:1}85%{opacity:.9}100%{opacity:0;transform:translate(calc((var(--q) - .5)*30cqw),92cqh) rotate(calc(var(--r)*600deg))}}
+[data-theme="anand-karaj-001"] .inv{--foot:url(/engine/templates/anand-karaj-001/assets/cover.svg);--foot-r:1.2}
