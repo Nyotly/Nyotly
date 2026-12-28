@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:35:15Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T23:22:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Renovated home: the guest pulls down three drops of tired old wallpaper and finds the wall already painted; the dust sheet comes
 // off the armchair, the ladder and tins leave, the new lamp lights. A party for a home everybody already knew.
@@ -6,15 +6,13 @@ import { design } from '../../../kit.js';
 export const config = design({
   id: 'renovated-home-celebration-001', name: 'Under the Old Paper', occasion: 'housewarming', for: ['renovated-home-celebration'], titleSuffix: 'Renovated home invitation',
   words: { name: 'Family or house name', sub: 'Line below the name', date: 'Date', time: 'Start time' },
-  card: { opens: 'Peel the old wallpaper', style: 'Playful', palette: 'festive',
-    summary: 'A renovated home invitation: guests peel off the old wallpaper to find a freshly painted room, then the dust sheet slides away and the new lamp comes on.',
-    features: ['Peeling wallpaper opening', 'Before and after cover', 'Programme for the day', 'Countdown to the reveal', 'Venue with Google Maps', 'RSVP with guest count'] },
+  card: { opens: 'Roll the new paint on', style: 'Playful', palette: 'festive',
+    summary: 'A renovated home invitation: guests roll new paint across the old room, or back again to compare. The page is the house cut open, room by room, and the last wall takes handprints.',
+    features: ['Before and after opening with a paint roller', 'A painted room for every part', 'Lamps guests can switch', 'A wall for handprints', 'Programme for the day', 'Countdown to the reveal', 'Venue with Google Maps', 'RSVP with guest count'] },
   fonts: ['Chango', 'Albert Sans:wght@400;600;700', 'Noto Serif Bengali:wght@500'],
   palette: { butter: '#FFE7B0', coral: '#F2684A', tangerine: '#FF8A3D', aubergine: '#4F1740', sky: '#3FA7C9' },
-  look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'tiles', info: 'grid', head: 'badge' },
-  live: true, acts: { leave: [200, 560, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 260, dir: 1 }, kicker: 'It was time', sayKick: 'Come and see the new', prompt: 'Pull the old wallpaper down', label: 'Invitation to celebrate a renovated home',
-    steps: [[150, 'clear'], [700, 'lit']], nameAt: 1300, leaveAt: 4800 },
+  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:35:15Z', live: true,
+  opening: { sayKick: 'Come and see the new', prompt: 'Roll the new paint across', label: 'Invitation to celebrate a renovated home' },
   music: { mood: 'cheerful' },
   titles: { countdown: 'Paint dries in', events: 'The day', venue: 'Same old address', info: 'House notes', rsvp: 'Coming to see it?' },
   demo: {
