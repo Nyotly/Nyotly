@@ -28,7 +28,7 @@ export const config = {
   },
 
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
-  own: true, since: '2026-12-25T20:50:00Z',
+  own: true, since: '2026-12-28T12:00:00Z',
   live: true,
   opening: { type: 'own', kicker: 'There is wind on the terrace', sayKick: 'Come and fly with', prompt: 'Pull the string down', label: 'Invitation: a kite to fly' },
   music: { mood: 'cheerful', optIn: true, volume: .3, fadeInMs: 2000 },

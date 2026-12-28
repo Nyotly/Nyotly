@@ -8,7 +8,7 @@ export const config = design({
     features: ['A torch to find the light switch', 'Friends who jump up behind the sofa', 'A cord that hides them again', 'An invitation read through a keyhole', 'A secret file with ink to lift', 'The plan, one floor of the building at a time', 'A noise meter to hush', 'Photographs behind curtains', 'An entry phone for directions', 'Whispered rules to promise', 'A party horn for the reply', 'A zip for your lips'] },
   fonts: ['Bagel Fat One', 'Figtree:wght@400;500;600;700;800'],
   palette: { yellow: '#FFE88F', night: '#2A1A5E', pink: '#FF4F8B', teal: '#14B8A6', violet: '#5A2FD6' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T12:00:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Shh. Find the light switch', sayKick: 'Surprise! It is for', prompt: 'Move the torch', label: 'Invitation: a surprise birthday party' },
   music: { mood: 'festive', optIn: true },

@@ -8,7 +8,7 @@ export const config = design({
     features: ['A scoreboard to flip by hand', 'A ball to hit for six', 'The invitation on a cricket sweater', 'A player card that shines as it tilts', 'The evening told in overs', 'A hand-hung countdown board', 'Photographs as TV replays', 'A throw across the field for directions', 'Umpires who signal the notes', 'A coin toss for the reply', 'A crowd that does the wave'] },
   fonts: ['Staatliches', 'Barlow:wght@400;500;600;700'],
   palette: { pitch: '#0B3A2C', grass: '#2E9152', amber: '#F6C445', cream: '#F2F0E4', ball: '#C93A2B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T12:00:00Z',
   live: true,
   opening: { type: 'own', kicker: 'One run to go', sayKick: 'Raise your bats for', prompt: 'Flip both numbers', label: 'Invitation: a 50th birthday party' },
   music: { mood: 'cheerful', optIn: true },

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T12:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Patang (patang-birthday-001) — Birthday (children), bright and playful. Design studio batch 12, 20 Dec 2026.
 // Concept: a child's birthday as a kite flown from the terrace. On a clear afternoon over the rooftops of an old city,
