@@ -25,7 +25,7 @@ n=normalize(n+w*(Q.z*.62*sin(Q.x*9.+Q.y*1.7)+.05*sin(Q.y*2.3+Q.x*2.)));
 vec3 L=normalize(vec3(-.42,.66,.72)),H=normalize(L+vec3(0.,0.,1.));vec3 T=normalize(cross(w,n));float d=dot(n,L),th=dot(T,H),nh=max(dot(n,H),0.);
 float sheen=pow(sqrt(max(0.,1.-th*th)),26.)*smoothstep(.05,.9,nh);float g=pow(nh,40.);
 vec3 r=k*(.70+.38*smoothstep(-.35,1.,d));r=mix(r,k*k*.74,(1.-n.z)*.36);r+=(mix(k,vec3(1.),.62))*(sheen*mix(.40,.12,f)+g*mix(.30,.05,f));
-r*=1.-.035*sin(Q.y*95.);float e=abs(Q.x);r*=1.-.16*smoothstep(.90,.93,e)*(1.-smoothstep(.95,.98,e));r*=1.-.34*Q.z*(.5+.5*sin(Q.x*9.+Q.y*1.7+1.));
+r*=1.-.012*sin(Q.y*210.);float e=abs(Q.x);r*=1.-.16*smoothstep(.90,.93,e)*(1.-smoothstep(.95,.98,e));r*=1.-.34*Q.z*(.5+.5*sin(Q.x*9.+Q.y*1.7+1.));
 gl_FragColor=vec4(r,1.);}`;
 /** paint(list, asp): list of { a: shape, c: colour, b: back colour } */
 export function silk(cv) {
