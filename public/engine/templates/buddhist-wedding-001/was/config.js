@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T01:08:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Buddhist wedding: a Navayana (Ambedkarite) wedding in Maharashtra, morning light, white cotton. The guest pulls one white
 // thread; two bodhi boughs come together, the thread is tied, the candles are lit. The eight-spoked Dhamma wheel is on the sun.

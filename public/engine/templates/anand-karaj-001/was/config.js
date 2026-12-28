@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T01:08:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Anand Karaj: the darbar hall at first light. Sri Guru Granth Sahib rests in the palki sahib, covered with a rumala. The guest touches
 // four bowls of petals, one for each laav, and a ring of petals is laid round the palki each time, in the direction the couple walks

@@ -10,7 +10,7 @@ export const config = design({
     features: ['Pull the white thread opening', 'Two bodhi leaves that swing on a real string', 'One thread redraws itself for every part of the day', 'Days, hours and seconds in the thread’s handwriting', 'Your story, bent out of the same line', 'Family names as knots you can pluck', 'Photographs in parcels that come undone', 'The way there, drawn stop by stop', 'A reply that ties the knot', 'Calm, romantic music'] },
   fonts: ['Forum', 'Mukta:wght@500;600;700', 'Tiro Devanagari Marathi'],
   palette: { white: '#F6FAFD', sky: '#BFD9EC', blue: '#27517F', leaf: '#2C5F4B', saffron: '#F39A2E' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z', blessingLang: 'mr',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T01:08:00Z', blessingLang: 'mr',
   live: true,
   opening: { type: 'own', kickerHi: 'नमो बुद्धाय', kicker: 'One thread, two lives', prompt: 'Pull the thread', label: 'Invitation: a Buddhist wedding' },
   music: { mood: 'romantic', optIn: true },

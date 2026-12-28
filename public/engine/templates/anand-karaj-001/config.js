@@ -10,7 +10,7 @@ export const config = design({
     features: ['Part the mustard opening', 'Four laavan explained, path by path', 'Every part of the morning as a field to open', 'A Persian wheel that counts the days', 'Your story on one growing stalk', 'Both families as sparrows on a wire', 'Photographs behind the flowers', 'A fingerpost with real directions', 'Turban colours and gurdwara notes', 'A flower grows for every guest who says yes'] },
   fonts: ['Yeseva One', 'Mukta Mahee:wght@500;600;700', 'Noto Serif Gurmukhi:wght@500;600'],
   palette: { blush: '#FDF4EE', royal: '#1F3C88', saffron: '#F29A3C', rose: '#F9C9B4', ink: '#142A63' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z', blessingLang: 'pa',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T01:08:00Z', blessingLang: 'pa',
   live: true,
   opening: { type: 'own', kickerHi: 'ੴ ਸਤਿਗੁਰ ਪ੍ਰਸਾਦਿ ॥', kicker: 'The way is through the mustard', prompt: 'Part the flowers', label: 'Invitation: an Anand Karaj' },
   music: { mood: 'devotional', optIn: true },
