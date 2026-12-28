@@ -1,0 +1,15 @@
+PASS tasveer-birthday-001 by touch
+PASS midnight-lanterns-birthday-001 by touch
+PASS birthday-dinner-001 by touch
+FIX  30th-birthday-001 by touch
+     · guest: the former page
+FIX  25th-birthday-001 by touch
+     · guest: the former page
+FIX  make-a-wish-birthday-001 by touch
+     · guest: the former page
+FIX  first-birthday-001 by touch
+     · guest: the former page
+PASS achievement-celebration-001 by touch
+PASS farewell-party-001 by touch
+PASS retirement-party-001 by touch
+10 designs, 4 with notes; the stand-in database answered 2623 requests
