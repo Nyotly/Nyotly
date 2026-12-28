@@ -50,6 +50,7 @@ export function design(d) {
     music: { mood: 'festive', volume: .35, fadeInMs: 2500, ...d.music },
     sectionOrder: d.order || ORDER,
     eyebrows: d.eyebrows || {},
+    assets: {},
     ...(d.live ? { live: true } : {}),
     ...(d.own ? { own: true } : {}), ...(d.since ? { since: d.since } : {}), ...(d.first ? { first: d.first } : {}),
     ...(d.parts ? { parts: d.parts } : {}),
