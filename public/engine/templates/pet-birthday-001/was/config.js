@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T12:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Pet birthday: an Indie dog and a grey cat wait by the cake. The guest throws the ball, the dog wags and watches it bounce,
 // the candle lights and the bunting drops. Art: scripts/art/d_pet_birthday.py. Demo date: Sunday 13 June 2027 (no festival).

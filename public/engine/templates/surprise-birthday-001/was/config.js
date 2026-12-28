@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T12:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Surprise birthday: a dark living room, a door ajar and four pairs of blinking eyes. One tap on the wall switch and the lights,
 // balloons and hidden friends jump up. The page leads with the two times that matter: be hidden by, and the birthday person

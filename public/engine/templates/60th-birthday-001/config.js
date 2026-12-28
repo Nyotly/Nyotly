@@ -8,7 +8,7 @@ export const config = design({
     features: ['Sixty lanterns that light as you hold', 'A swing to push under the tree', 'The invitation served on a banana leaf', 'A life told in tree rings', 'The sun crossing the farm through the day', 'A carrom board you can play', 'Photographs opening like leaves', 'A bus that drives you to the farm', 'Notes on a blackboard with a duster', 'A plant that grows when a guest says yes', 'A last lantern to light'] },
   fonts: ['Laila:wght@500;600;700', 'Mukta:wght@400;500;600;700'],
   palette: { light: '#FFF1D0', banyan: '#17553A', amber: '#F39A1E', coral: '#B5312F', bark: '#6E4A2E' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T12:00:00Z',
   live: true,
   opening: { type: 'own', kicker: 'One lantern for every year', sayKick: 'Come and celebrate', prompt: 'Hold to light the tree', label: 'Invitation: a 60th birthday celebration' },
   music: { mood: 'cheerful', optIn: true },

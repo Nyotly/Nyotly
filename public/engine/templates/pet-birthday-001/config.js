@@ -8,7 +8,7 @@ export const config = design({
     features: ['A pet door that bursts open', 'A ball he runs after and brings back', 'A letter somebody has chewed', 'Ears to scratch, with a happiness meter', 'A lead that runs through the plan', 'A biscuit jar countdown to shake', 'A cat who pushes photographs off the shelf', 'Paw prints to the party', 'House rules beside squeaky toys', 'A paw to shake for the reply', 'A sleeping dog at the end'] },
   fonts: ['Grandstander:wght@600;700;800', 'Nunito:wght@400;600;700;800'],
   palette: { teal: '#1D7F80', deep: '#0E5558', tan: '#D99A5B', cream: '#FFF1DC', coral: '#F0623F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T12:00:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Somebody is behind this door', sayKick: 'It is a birthday for', prompt: 'Roll the ball in', label: 'Invitation: a pet’s birthday party' },
   music: { mood: 'cheerful', optIn: true },

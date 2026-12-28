@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T12:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // 50th birthday: a hand-worked cricket scoreboard stands on 49. The guest flips both number plates, it reads 50, the floodlights
 // come on, the stand rises and the name lights up the sky. Art: scripts/art/d_50th_birthday.py. Demo date: Saturday 20 November 2027.
