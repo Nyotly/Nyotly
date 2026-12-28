@@ -1,0 +1,40 @@
+@import url(/engine/kit.css);
+/* Coupe Tower: emerald velvet, brass and marble; Poiret One's fine compass-drawn capitals. */
+[data-theme="wedding-cocktail-001"]{--bg:#063D31;--card:#052E25;--ink:#F7F2E6;--soft:#CFE0D3;--main:#F3D58C;--main-d:#F3D58C;--on:#07291F;--accent:#D9B267;--title:#FFE9B4;--name:#FFE9B4;--line:rgba(217,178,103,.42);--r:0px;--rb:0;--track:.04em;
+  --display:"Poiret One","Josefin Sans",sans-serif;--body:"Josefin Sans",system-ui,sans-serif;--divider:url(/engine/templates/wedding-cocktail-001/assets/divider.svg);--dw:230px;--dh:40px;--name-size:clamp(3rem,15vw,4.6rem);--name-size-wide:clamp(4rem,6.6vw,6.4rem);--seal:0}
+[data-theme="wedding-cocktail-001"] .inv{line-height:1.6}
+[data-theme="wedding-cocktail-001"] :is(.cover-names,.sec-title,.closing-title,.invite-names){text-transform:uppercase;-webkit-text-stroke:.5px currentColor}
+[data-theme="wedding-cocktail-001"] .sec-title{font-size:clamp(1.7rem,7.4vw,2.6rem)}
+[data-theme="wedding-cocktail-001"] .cover-date{-webkit-text-stroke:.4px currentColor}
+/* invitation: a stepped deco panel */
+[data-theme="wedding-cocktail-001"] .invite-card{box-shadow:none;background:linear-gradient(#D9B267,#D9B267) 0 0/100% 100%;padding:2px;clip-path:polygon(28px 0,calc(100% - 28px) 0,calc(100% - 28px) 14px,calc(100% - 14px) 14px,calc(100% - 14px) 28px,100% 28px,100% calc(100% - 28px),calc(100% - 14px) calc(100% - 28px),calc(100% - 14px) calc(100% - 14px),calc(100% - 28px) calc(100% - 14px),calc(100% - 28px) 100%,28px 100%,28px calc(100% - 14px),14px calc(100% - 14px),14px calc(100% - 28px),0 calc(100% - 28px),0 28px,14px 28px,14px 14px,28px 14px)}
+[data-theme="wedding-cocktail-001"] .invite-in{background:#052E25;padding:44px 22px 40px;clip-path:polygon(28px 0,calc(100% - 28px) 0,calc(100% - 28px) 14px,calc(100% - 14px) 14px,calc(100% - 14px) 28px,100% 28px,100% calc(100% - 28px),calc(100% - 14px) calc(100% - 28px),calc(100% - 14px) calc(100% - 14px),calc(100% - 28px) calc(100% - 14px),calc(100% - 28px) 100%,28px 100%,28px calc(100% - 14px),14px calc(100% - 14px),14px calc(100% - 28px),0 calc(100% - 28px),0 28px,14px 28px,14px 14px,28px 14px)}
+/* velvet band behind the countdown and the reply */
+[data-theme="wedding-cocktail-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;border-block:3px double #D9B267;padding-inline:34px;background:linear-gradient(#052E25,#052E25) 50%/calc(min(100%,560px) - 34px) calc(100% - 50px) no-repeat,linear-gradient(#D9B267,#D9B267) 50%/calc(min(100%,560px) - 31px) calc(100% - 47px) no-repeat,linear-gradient(#052E25,#052E25) 50%/calc(min(100%,560px) - 22px) calc(100% - 38px) no-repeat,linear-gradient(#D9B267,#D9B267) 50%/calc(min(100%,560px) - 19px) calc(100% - 35px) no-repeat,radial-gradient(circle,#D9B267 1.6px,transparent 2.2px) 0 0/34px 34px,radial-gradient(circle,#D9B267 1.6px,transparent 2.2px) 17px 17px/34px 34px,radial-gradient(circle,#0C5544,#07382C 68%) 17px 0/34px 34px,#07382C}
+[data-theme="wedding-cocktail-001"] .evs-list{background:linear-gradient(120deg,#E6BE6C,#FBE7B2 45%,#DDB261)}
+[data-theme="wedding-cocktail-001"] .evs-name{-webkit-text-stroke:.9px currentColor}
+[data-theme="wedding-cocktail-001"] .evs-dress{background:#063D31!important;color:#FFE9B4!important}
+[data-theme="wedding-cocktail-001"] .info-ico{border-radius:0;transform:rotate(45deg) scale(.8)}[data-theme="wedding-cocktail-001"] .info-ico>*{transform:rotate(-45deg) scale(1.2)}
+[data-theme="wedding-cocktail-001"] .rsvp-seal{margin-block:28px 26px;transform:rotate(45deg) scale(.82);box-shadow:0 0 0 6px #052E25,0 0 0 8px #D9B267}[data-theme="wedding-cocktail-001"] .rsvp-seal span{transform:rotate(-45deg);font-family:var(--body);font-weight:700}
+/* opening */
+body[data-theme="wedding-cocktail-001"] .env.sc{--sc-bg:#021A14;--sc-accent:#F3D58C;--sc-name:#FFF1C4;--sc-say:9%;--sc-size:12.5cqw}
+[data-theme="wedding-cocktail-001"] .sc-name{text-transform:uppercase;-webkit-text-stroke:.6px currentColor}
+.sc .stream{opacity:0;transform:scaleY(0);transform-origin:50% 0}
+.sc .dr{opacity:0;transform:scaleY(0);transform-origin:50% 100%}
+.sc .dp{opacity:0;transform:scaleY(.1);transform-origin:50% 0}
+.sc :is(.win,.moonl,.spark){opacity:0}.sc .n0{opacity:.45}.sc .sun{opacity:.5}
+.sc.s-go .stream{opacity:1;transform:none;transition:transform .22s ease-in}
+.sc.s-lit .stream{opacity:0;transition:opacity .35s ease .1s}
+.sc.s-l0 .l0,.sc.s-l1 .l1,.sc.s-l2 .l2,.sc.s-l3 .l3{opacity:1;transform:none;transition:transform .62s cubic-bezier(.3,.7,.4,1),opacity .12s linear}
+.sc.s-l1 .d0,.sc.s-l2 .d1,.sc.s-l3 .d2{animation:wcDrip .75s ease-in both}
+@keyframes wcDrip{0%{opacity:0;transform:scaleY(.1)}25%{opacity:1}65%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.sc.s-l1 .n0,.sc.s-l2 .n1,.sc.s-l3 .n2{opacity:1;transition:opacity .7s ease}
+.sc.s-lit :is(.moonl,.sun,.spark){opacity:1;transition:opacity 1s ease}
+.wcFizz i{left:calc(16% + var(--r)*68%);top:calc(48% + var(--q)*20%);width:1.5cqw;height:1.5cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#FFD58A 70%)}
+.sc.s-l2 .wcFizz i{animation:wcRise calc(1.8s + var(--q)*1.8s) calc(var(--r)*1.4s) ease-out both}
+@keyframes wcRise{0%{opacity:0;transform:none}25%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--q) - .5)*14cqw),-32cqh)}}
+[data-theme="wedding-cocktail-001"] .inv{--foot:url(/engine/templates/wedding-cocktail-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/wedding-cocktail-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="wedding-cocktail-001"] .inv{--rim-t:.15;--rim-b:.15}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="wedding-cocktail-001"] .inv{--rim-t:.16;--rim-b:.24}@media (max-width:899px){body[data-theme="wedding-cocktail-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:16fr 60fr 24fr;justify-content:stretch;align-content:stretch}body[data-theme="wedding-cocktail-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */
