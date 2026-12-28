@@ -1,0 +1,6 @@
+PASS christian-wedding-001 by touch
+PASS anand-karaj-001 by touch
+PASS buddhist-wedding-001 by touch
+PASS jain-wedding-001 by touch
+PASS walima-001 by touch
+5 designs, 0 with notes; the stand-in database answered 1459 requests
