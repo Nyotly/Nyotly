@@ -56,3 +56,8 @@ body[data-theme="interfaith-wedding-001"] .music-ctl{background:#A8452A;border-r
 @media (min-width:1000px){[data-theme="interfaith-wedding-001"] .rv .rv-sec.rv-sec{padding:96px 40px}[data-theme="interfaith-wedding-001"] .rv .sec-invite.rv-sec{padding-top:0}.rv-band{margin-inline:-40px}body[data-theme="interfaith-wedding-001"] .rv.rv.inv:not(.inv-story) .sec:is(.sec-gallery,.sec-events){max-width:none!important}.rv-day{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}.rv-lanes{margin:0}}
 @media (min-aspect-ratio:1/1){[data-theme="interfaith-wedding-001"] .rv .sec-cover{height:100svh}.rv-hang{position:absolute;left:5vw;top:0;height:auto}[data-theme="interfaith-wedding-001"] .rv .cover-inner{position:absolute;left:auto;right:4vw;top:50%;translate:0 -50%;width:30vw;padding:0}[data-theme="interfaith-wedding-001"] .rv :is(.cover-heading,.cover-date,.cover-time,.cover-city){font-size:1.4rem}.ro-beam{top:9svh}.ro-say{top:max(20px,2svh);left:0;right:auto;width:26vw;text-align:left}}
 @media (prefers-reduced-motion:reduce){.rv *,.ro *{animation:none!important;transition:none!important}}
+
+[data-theme="interfaith-wedding-001"] .rv .sec-cover>:is(.scene-art,.scene-glow,.scene){display:none!important}
+@media (min-aspect-ratio:1/1){.ro-say.ro-say{top:30svh;left:2.4vw;width:15vw;font-size:clamp(1.5rem,2.3vw,2.4rem)}}
+
+[data-theme="interfaith-wedding-001"] .rv .sec-cover>.k-art,[data-theme="interfaith-wedding-001"] .rv .sec-cover .k-art{display:none!important}

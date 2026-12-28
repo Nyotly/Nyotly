@@ -34,7 +34,7 @@ Object.assign(config.demo, {
     { title: 'Onam, then Christmas', when: '2023', text: 'He learned to fold the banana leaf the right way. She sang bass by mistake.', photo: '' },
     { title: 'Four parents, one table', when: '2025', text: 'The first dinner was polite. By the third they were trading recipes.', photo: '' },
     { title: 'On the water', when: 'January 2027', text: 'He built the boat. She asked the question.', photo: '' } ], coupleMessage: 'We kept the best threads from both.' },
-  gallery: { show: true, title: 'Woven together', items: [{ photo: 'asset:photo-laughing', caption: 'The umbrella story, again' }, { photo: 'asset:photo-courtyard', caption: 'The day we told them' }, { photo: 'asset:photo-candle', caption: 'Christmas in Kottayam' }, { photo: 'asset:photo-palace', caption: 'Onam in Thrissur' }] },
+  gallery: { show: true, title: 'Woven together', items: [{ photo: 'asset:photo-laughing', caption: 'The umbrella story, again' }, { photo: 'asset:photo-courtyard', caption: 'Dressed by two aunts' }, { photo: 'asset:photo-candle', caption: 'By candlelight' }, { photo: 'asset:photo-palace', caption: 'Both sets of parents took this one' }] },
   contacts: { show: true, title: 'Ask us', items: [{ name: 'Nikhil', role: 'Shuttles and rooms', phone: '+91 98765 43210' }] }
 });
 config.demo.family.members = [{ name: 'Bhavani', relation: 'Naina’s grandmother', side: 'bride' }, { name: 'Nikhil', relation: 'Naina’s brother', side: 'bride' }, { name: 'Mariamma', relation: 'Joel’s grandmother', side: 'groom' }, { name: 'Anna', relation: 'Joel’s sister', side: 'groom' }];

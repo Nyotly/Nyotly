@@ -37,7 +37,7 @@ Object.assign(config.demo, {
     { title: 'A pot of water', when: 'That summer', text: 'He carried it up the hill for her grandmother, twice.', photo: '' },
     { title: 'An honest answer', when: '2025', text: 'She told him his first design was dull. He started again.', photo: '' },
     { title: 'Side by side', when: 'Akshaya Tritiya, 2027', text: 'Both families said yes over sugarcane juice.', photo: '' } ], coupleMessage: 'The next one is yours to light.' },
-  gallery: { show: true, title: 'Behind the stone', items: [{ photo: 'asset:photo-courtyard', caption: 'After the engagement' }, { photo: 'asset:photo-laughing', caption: 'The dull design' }, { photo: 'asset:photo-candle', caption: 'Diwali at home' }, { photo: 'asset:photo-palace', caption: 'Old pillars, new shoes' }] },
+  gallery: { show: true, title: 'Behind the stone', items: [{ photo: 'asset:photo-courtyard', caption: 'After the engagement' }, { photo: 'asset:photo-laughing', caption: 'The dull design' }, { photo: 'asset:photo-candle', caption: 'A hundred lamps' }, { photo: 'asset:photo-palace', caption: 'Old pillars, new shoes' }] },
   contacts: { show: true, title: 'Ask us', items: [{ name: 'Jinay', role: 'Travel and rooms', phone: '+91 98765 43210' }] },
   faq: { show: true, title: 'Questions', items: [{ q: 'When is the last meal?', a: 'Dinner closes at 5:30 PM, before the sun goes down.' }, { q: 'Is boiled water served?', a: 'All day, at both counters.' }] }
 });
