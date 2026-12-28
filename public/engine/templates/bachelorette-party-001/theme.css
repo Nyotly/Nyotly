@@ -65,3 +65,6 @@ body[data-theme="bachelorette-party-001"] .music-ctl{background:#8E0846;border-r
 @media (min-width:1000px){[data-theme="bachelorette-party-001"] .pm .pm-sec.pm-sec{padding:110px 40px 116px}body[data-theme="bachelorette-party-001"] .pm.pm.inv:not(.inv-story) .sec:is(.sec-gallery,.sec-events){max-width:none!important}.pm-stage{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}.pm-tv{width:100%;box-sizing:border-box}}
 @media (min-aspect-ratio:1/1){[data-theme="bachelorette-party-001"] .pm .cover-inner{bottom:max(26px,5svh)}body[data-theme="bachelorette-party-001"] .pm.pm.inv .cover-names{font-size:clamp(4.6rem,min(15vw,19svh),12rem)}.po-cord{right:23%;height:calc(54svh + var(--v)*110px)}.po-say{bottom:13svh}.po-say p{max-width:none}}
 @media (prefers-reduced-motion:reduce){.pm *,.po *{animation:none!important;transition:none!important}}
+
+[data-theme="bachelorette-party-001"] .pm .cover-names+*{margin-top:.62em}[data-theme="bachelorette-party-001"] .pm .sec-rsvp .sec-title{margin-bottom:14px}[data-theme="bachelorette-party-001"] .pm .rsvp-seal.pm-pair{margin-bottom:max(74px,17vw)}[data-theme="bachelorette-party-001"] .pm .wk-note{margin-top:12px}
+@media (min-width:760px){[data-theme="bachelorette-party-001"] .pm .rsvp-seal.pm-pair{margin-bottom:76px}}

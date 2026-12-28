@@ -17,8 +17,8 @@ export const curl = (a, b, n, R, ph, t, hw = .13) => mk(p => { const th = 2 * PI
 /** two of these (ph 0 and PI) twist round one another between two posts; cut 0..1 lets the ends fall */
 export const span = (from, to, asp, ph, t, cut, hw = .085) => { const L = from < .5, k = cut < 1 ? 1 - (1 - cut) ** 3 * C(cut * 9) : 1; return mk(p => { const q = from + (to - from) * p, X = (q * 2 - 1) * asp * 1.06, a = q * 15 + ph, up = [X, .05 - .16 * S(PI * q) + .062 * S(a) + .008 * S(t * 1.2 + q * 6), .10 * C(a)], d = L ? q / .5 : (1 - q) / .5, s = L ? -1 : 1, dn = [s * asp * (1.06 - .10 * S(d * 2.4) - .07 * d) + s * -.03 * S(t * 1.1 + d * 3 + ph), .05 - d * .92, .07 * S(d * 6 + ph)], g = .5 * S(d * 4 + ph); return [up[0] + (dn[0] - up[0]) * k, up[1] + (dn[1] - up[1]) * k, up[2] + (dn[2] - up[2]) * k, S(k * 1.5) * C(g), (1 - k) * .9 + .1, (1 - k) * .42 * S(a) + S(g) * k, hw * (1 + .25 * k), 0]; }); };
 
-const VS = 'attribute vec3 p;attribute vec3 n;attribute vec3 w;attribute vec3 q;uniform vec2 a;uniform vec4 o;varying vec3 N,W;varying vec3 Q;void main(){N=n;W=w;Q=q;float k=3.6/(3.6-p.z);vec2 s=p.xy*k+o.xy;gl_Position=vec4(s.x/a.x,s.y,o.z>0.?o.w:-p.z*.4,1.);}';
-const FS = `precision mediump float;varying vec3 N,W,Q;uniform vec3 c,b;uniform vec4 o;uniform float al;
+const VS = 'attribute vec3 p;attribute vec3 n;attribute vec3 w;attribute vec3 q;uniform vec2 a;uniform mediump vec4 o;varying vec3 N,W;varying vec3 Q;void main(){N=n;W=w;Q=q;float k=3.6/(3.6-p.z);vec2 s=p.xy*k+o.xy;gl_Position=vec4(s.x/a.x,s.y,o.z>0.?o.w:-p.z*.4,1.);}';
+const FS = `precision mediump float;varying vec3 N,W,Q;uniform vec3 c,b;uniform mediump vec4 o;
 void main(){if(o.z>0.){gl_FragColor=vec4(.20,.07,.16,1.)*o.z;return;}
 vec3 n=normalize(N),w=normalize(W);float f=n.z<0.?1.:0.;n*=1.-2.*f;vec3 k=mix(c,b,f);
 n=normalize(n+w*(Q.z*.62*sin(Q.x*9.+Q.y*1.7)+.05*sin(Q.y*2.3+Q.x*2.)));
