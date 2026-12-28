@@ -1,19 +1,18 @@
-// The look this design had until 2026-12-25T22:16:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T11:14:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // First birthday: the guest pulls a wooden ring, a big foil 1 rises from behind the hill and three wooden safari toys roll past.
 // Art: scripts/art/d_first_birthday.py. Demo date: Sunday 14 March 2027.
 export const config = design({
   id: 'first-birthday-001', name: 'Safari Toy Parade', occasion: 'birthday', for: ['first-birthday'], titleSuffix: 'First birthday invitation',
   words: { name: 'Baby’s name', sub: 'Line below (e.g. turns one)', date: 'Party date', time: 'Party time' },
-  card: { opens: 'Pull the ring, raise the 1', style: 'Playful', palette: 'pastel',
-    summary: 'A first birthday invitation: guests pull a wooden ring, a big golden 1 rises over the hill, and an elephant, a giraffe and a lion roll by on wheels.',
-    features: ['Pull-the-ring opening', 'Original wooden safari toys', 'Cake time planned around the nap', 'Good to know for little guests', 'Countdown to the party', 'Venue with Google Maps', 'Guest RSVP with head count'] },
+  card: { opens: 'Shake the rattle, wake the animals', style: 'Playful', palette: 'pastel',
+    summary: 'A first birthday invitation: guests shake a rattle and the animals look over the hill one by one, until the big 1 rises. Inside, every part is a wagon of a painted toy train that rolls in on its own wheels.',
+    features: ['A rattle guests shake', 'Four original toy animals', 'A wooden train that rolls in', 'Cake time planned around the nap', 'Good to know for little guests', 'Venue with Google Maps', 'Guest RSVP with head count'] },
   fonts: ['Grandstander:wght@600;700;800', 'Nunito:wght@400;600;700;800'],
   palette: { sky: '#58B4DE', honey: '#F9B934', brick: '#E4683F', leaf: '#5FAE67', ink: '#1E3A4C' },
-  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'round', info: 'chips' },
-  live: true, acts: { leave: [200, 360, 2.4], rsvp: { cam: [200, 420, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: 1 }, kicker: 'One whole year', sayKick: 'Look who turns one', prompt: 'Pull the ring down', label: 'Invitation: a first birthday party',
-    steps: [[80, 'up'], [650, 'roll']], nameAt: 1300, leaveAt: 4700, bits: { n: 26, cls: 'fb-conf' } },
+  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T22:16:00Z',
+  live: true,
+  opening: { kicker: 'One whole year', sayKick: 'Everyone, this is', prompt: 'Shake the rattle', label: 'Invitation: a first birthday party' },
   music: { mood: 'cheerful' },
   titles: { countdown: 'Party time in', events: 'The little plan', venue: 'Where we are playing', info: 'For little guests', rsvp: 'Joining the parade?' },
   demo: {

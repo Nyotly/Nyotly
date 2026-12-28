@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Farewell party before a move abroad: a packed suitcase by the airport window. The guest turns over three luggage tags, each with a small
-// wish (eat well, call home, come back); then a paper plane folded from an airmail letter loops through the sky.
-// Art: scripts/art/d_farewell_party.py. No fixed date. Demo: Saturday, 28 August 2027, three days before a flight for the September term.
+// Three Luggage Tags: turn the tags on the handle, help to pack twenty-three kilos, then go through the airport in order, from passport to runway.
 export const config = design({
   id: 'farewell-party-001', name: 'Three Luggage Tags', occasion: 'birthday', for: ['farewell-party'], titleSuffix: 'Farewell Party invitation',
   words: { name: 'Name of the person leaving', sub: 'Line below (e.g. is moving to Dublin)', date: 'Party date', time: 'Doors open at' },
   card: { opens: 'Turn over three luggage tags', style: 'Playful', palette: 'light',
-    summary: 'A farewell party invitation: guests turn over three luggage tags to find small wishes, and a paper plane folded from an airmail letter loops into the sky.',
-    features: ['Three-luggage-tags opening', 'Original airport and window-seat artwork', 'Boarding-pass programme', 'Gift notes that respect the baggage limit', 'Countdown to the party', 'Map and directions', 'Guest RSVP'] },
-  fonts: ['Caprasimo', 'Public Sans:wght@400;500;600;700'],
+    summary: 'A farewell party told as one trip through an airport: turn three tags, pack a case the scale will accept, stamp the passport, and clear the plane for take-off.',
+    features: ['Three tags guests turn by hand', 'A suitcase to pack on a scale', 'An airmail letter with a postmark', 'A passport guests may stamp', 'Programme on a departures board', 'Days left on the baggage belt', 'Photographs behind window shades', 'A flight map to the party', 'Notes seen by X-ray', 'A case to shut for the reply', 'A plane to clear for take-off'] },
+  fonts: ['Caprasimo', 'Public Sans:wght@400;500;600;700;800'],
   palette: { sky: '#CBDFF4', blue: '#24509E', red: '#D5332B', navy: '#14264F', sun: '#FFC94D' },
-  look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'strip', info: 'grid' },
-  live: true, acts: { leave: [200, 520, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
-  opening: { act: 'each', kicker: 'One bag, three tags', sayKick: 'Come and wave off', prompt: 'Turn over the three tags', label: 'Invitation: farewell party', eachWait: 900,
-    steps: [[50, 'fly'], [500, 'pole']], nameAt: 2300, leaveAt: 5800 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T11:14:00Z',
+  live: true,
+  opening: { type: 'own', kicker: 'One bag, three tags', sayKick: 'Come and wave off', prompt: 'Turn over the three tags', label: 'Invitation: farewell party' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'star', 'events', 'countdown', 'gallery', 'venue', 'info', 'family', 'stay', 'faq', 'contacts', 'custom', 'rsvp', 'closing'],
   titles: { countdown: 'Boarding begins in', events: 'Before the airport run', venue: 'Departure lounge', info: 'Baggage rules', rsvp: 'Are you on the list?' },
   demo: {
     cover: { partnerA: 'Tanvi', subtitle: 'is moving to Dublin', heading: 'Farewell party', message: 'One suitcase, twenty-three kilos, and far too many people to hug. Come early.', date: '2027-08-28', time: '17:00', city: 'Guwahati, Assam' },
@@ -25,4 +23,15 @@ export const config = design({
     rsvp: 'Tell us if you are coming, and add a line of advice for her first winter.', deadline: '2027-08-24', closing: ['Not goodbye', 'She will be back for Bihu, with stories and an empty suitcase.', 'Rupam, Mitali and Tanvi']
   }
 });
+Object.assign(config.demo, {
+  star: { show: true, title: 'Holder of this passport', photo: 'asset:tanvi', line: 'Will answer to “beta” in any country', text: '', facts: [{ k: 'Purpose of visit', v: 'Food science' }, { k: 'Length of stay', v: 'Too long' }, { k: 'Anything to declare', v: 'Six jars of pickle' }] },
+  gallery: { show: true, title: 'Window seat, please', items: [{ photo: 'asset:gang', caption: 'The verandah committee' }, { photo: 'asset:hug', caption: 'Rehearsing the goodbye' }, { photo: 'asset:elders', caption: 'Three generations of advice' }] }
+});
+const LIB = '/assets/nyotly-birthday/';
+config.assets = {
+  tanvi: { src: `${LIB}04-adults/woman-lilac-dress-d.webp`, alt: 'A sample portrait' },
+  gang: { src: `${LIB}23-birthday-moments/moment-group-selfie.webp`, alt: 'Friends taking a picture together' },
+  hug: { src: `${LIB}32-family-moments/family-mother-hug.webp`, alt: 'A mother and daughter hugging' },
+  elders: { src: `${LIB}32-family-moments/family-three-generations.webp`, alt: 'Three generations together' }
+};
 export default config;
