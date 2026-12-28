@@ -1,0 +1,37 @@
+@import url(/engine/kit.css);
+/* Two Bells: white walls, sea green shutters, white roses and lace. Names in Pinyon Script, the rest in EB Garamond. */
+[data-theme="christian-wedding-001"]{--bg:#F1F8F5;--card:#FFFFFF;--ink:#163F3A;--soft:#456660;--main:#17544D;--main-d:#0F3F3A;--accent:#C39A4B;--title:#17544D;--name:#17544D;--r:4px;--tw:500;--line:rgba(23,84,77,.18);--art-h:47svh;--art-pos:50% 100%;--name-size:clamp(3.4rem,16vw,5.4rem);--name-size-wide:clamp(4rem,7vw,6.6rem);
+  --display:"EB Garamond",Georgia,serif;--hand:"Pinyon Script",cursive;--body:"Lato",system-ui,sans-serif;--divider:url(/engine/templates/christian-wedding-001/assets/divider.svg);--dw:230px;--dh:40px;
+  --lace:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='34'%3E%3Cpath d='M0 0H44V10A22 22 0 0 1 0 10Z' fill='%23fff'/%3E%3Cg fill='%239CCFC2'%3E%3Cellipse cx='22' cy='7' rx='1.8' ry='4.4'/%3E%3Cellipse cx='22' cy='18' rx='1.8' ry='4.4'/%3E%3Cellipse cx='16.5' cy='12.5' rx='4.4' ry='1.8'/%3E%3Cellipse cx='27.5' cy='12.5' rx='4.4' ry='1.8'/%3E%3Ccircle cx='5' cy='13' r='1.5'/%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='15' cy='25.5' r='1.5'/%3E%3Ccircle cx='22' cy='27.6' r='1.5'/%3E%3Ccircle cx='29' cy='25.5' r='1.5'/%3E%3Ccircle cx='35' cy='20' r='1.5'/%3E%3Ccircle cx='39' cy='13' r='1.5'/%3E%3C/g%3E%3Cpath d='M0 2H44' stroke='%239CCFC2' stroke-dasharray='3 3'/%3E%3C/svg%3E")}
+[data-theme="christian-wedding-001"] :is(.cover-names,.invite-names,.closing-sig){font-family:var(--hand);font-weight:400;letter-spacing:0;line-height:1}
+[data-theme="christian-wedding-001"] .invite-names{font-size:clamp(3rem,14vw,4.2rem)}[data-theme="christian-wedding-001"] .closing-sig{font-size:2.5rem}
+[data-theme="christian-wedding-001"] :is(.cover-names,.invite-names) .amp{font-family:var(--display);font-style:italic;font-size:.34em;color:#80601F}
+[data-theme="christian-wedding-001"] .cover-heading{letter-spacing:.12em}
+[data-theme="christian-wedding-001"] :is(.sec-title,.closing-title){font-style:italic;font-weight:400}
+[data-theme="christian-wedding-001"] .invite-blessing{font:italic 400 1.28rem/1.45 var(--display);max-width:20ch;color:#17544D}
+/* lace falls over the edge of every panel */
+[data-theme="christian-wedding-001"] .invite-card{padding-block:44px 52px;background:#fff;box-shadow:inset 0 0 0 1px rgba(156,207,194,.9),inset 0 0 0 7px #fff,inset 0 0 0 8px rgba(156,207,194,.9),0 26px 46px -34px rgba(15,63,58,.6)}
+[data-theme="christian-wedding-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;margin-top:28px;background:var(--lace) 50% 0/44px 34px repeat-x,linear-gradient(#2F7F74,#17544D);background-color:#17544D;padding-block:78px 62px;--title:#fff;--ink:#fff;--soft:#E1F1EC;--bg:#17544D}
+[data-theme="christian-wedding-001"] .inv :is(.sec-countdown,.sec-rsvp)::before{display:none}
+[data-theme="christian-wedding-001"] .sec-countdown .cd-cell{background:#fff;color:#163F3A;border-radius:60px 60px 4px 4px;padding-top:24px}
+[data-theme="christian-wedding-001"] .sec-rsvp{--main:#fff;--on:#17544D}
+[data-theme="christian-wedding-001"] .sec-rsvp :is(.rsvp-form,.rsvp-thanks){--main:#17544D;--on:#fff;--ink:#163F3A;--soft:#456660;--title:#17544D;--line:rgba(23,84,77,.18)}
+[data-theme="christian-wedding-001"] .rsvp-seal{background:radial-gradient(circle at 38% 30%,#FFFFFF,#F1F3EA 60%,#D9DFCF);color:#17544D;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;box-shadow:0 0 0 5px #17544D,0 0 0 6.5px #E7D09A,0 14px 26px -8px rgba(0,30,26,.6)}
+[data-theme="christian-wedding-001"] .evs-dress{background:#E3F1EC}[data-theme="christian-wedding-001"] .inv[data-lcards=tag] .evs{border-top:3px solid #9CCFC2}
+[data-theme="christian-wedding-001"] .info-item{border-radius:90px 90px 4px 4px;padding-top:26px}[data-theme="christian-wedding-001"] .info-ico{background:#DDF0EA;color:#17544D}
+/* opening */
+body[data-theme="christian-wedding-001"] .env.sc{--sc-bg:#8FC3B3;--sc-ink:#123F3A;--sc-accent:#C39A4B;--sc-name:#0F443E;--sc-say:7.2%;--sc-size:15.6cqw;--sc-pill:rgba(15,63,58,.94);--sc-pill-ink:#fff}
+body[data-theme="christian-wedding-001"] .sc-name{font-family:"Pinyon Script",cursive;line-height:.94}
+.sc .bell{transform-origin:50% 4%}.sc:not(.s-go) .bell{animation:cwIdle 5s ease-in-out infinite}.sc:not(.s-go) .blb{animation-delay:-2.5s}@keyframes cwIdle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.sc.s-ring .bell{animation:cwRing 4.4s ease-in-out both}.sc.s-ring .blb{animation-delay:.24s;animation-name:cwRing2}
+@keyframes cwRing{0%,100%{transform:none}8%{transform:rotate(28deg)}22%{transform:rotate(-27deg)}36%{transform:rotate(23deg)}50%{transform:rotate(-18deg)}64%{transform:rotate(12deg)}78%{transform:rotate(-6deg)}90%{transform:rotate(2deg)}}
+@keyframes cwRing2{0%,100%{transform:none}8%{transform:rotate(-28deg)}22%{transform:rotate(27deg)}36%{transform:rotate(-23deg)}50%{transform:rotate(18deg)}64%{transform:rotate(-12deg)}78%{transform:rotate(6deg)}90%{transform:rotate(-2deg)}}
+.sc .waves{opacity:0}.sc.s-ring .waves{animation:cwWave 1.2s ease-out 3 both}@keyframes cwWave{0%{opacity:0;transform:scale(.8)}30%{opacity:.85}100%{opacity:0;transform:scale(1.14)}}
+.sc .bud{transform:scale(.001) rotate(-30deg);opacity:0}.sc.s-bloom .bud{transform:none;opacity:1;transition:transform .9s calc(var(--i)*.15s) cubic-bezier(.3,1.3,.5,1),opacity .2s calc(var(--i)*.15s)}
+.sc .dl{transform-origin:0 50%}.sc .dd{transform-origin:100% 50%}
+.sc.s-doors :is(.dl,.dd){transform:scaleX(.16);transition:transform 1.3s cubic-bezier(.5,.05,.2,1)}
+.sc .sunrise{opacity:.3}.sc.s-doors .sunrise{opacity:1;transition:opacity 1.5s ease}
+.cwPetal i{left:calc(var(--r)*100%);top:-3%;width:2.8cqw;height:2.2cqw;border-radius:80% 20% 80% 20%;background:#fff}.cwPetal i:nth-child(3n){background:#FBEDE6}
+.sc.s-bloom .cwPetal i{animation:cwFall calc(3.2s + var(--q)*2s) calc(var(--q)*1.5s) ease-in both}
+@keyframes cwFall{0%{opacity:0;transform:none}8%{opacity:1}88%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--q) - .3)*36cqw),96cqh) rotate(calc(var(--r)*560deg))}}
+[data-theme="christian-wedding-001"] .inv{--foot:url(/engine/templates/christian-wedding-001/assets/cover.svg);--foot-r:1.2}
