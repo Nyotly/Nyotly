@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Personal achievement celebration: a snow mountain drawn like a contour map. The guest pulls a flag up the switchbacks; three camps light
-// as it passes (the people who helped along the way), and at the top the whole sky turns vermilion.
-// Art: scripts/art/d_achievement_celebration.py. No fixed date. Demo: a first full marathon (42.195 km); lunch on Saturday, 20 November 2027.
+// Flag on the Summit: haul a rope until the flag is up, turn a paper mountain, and climb the page past camps, snow and a cairn to the top.
 export const config = design({
   id: 'achievement-celebration-001', name: 'Flag on the Summit', occasion: 'birthday', for: ['achievement-celebration'], titleSuffix: 'Achievement Celebration invitation',
   words: { name: 'Name of the person', sub: 'The achievement (e.g. finished her first marathon)', date: 'Party date', time: 'Starts at' },
-  card: { opens: 'Pull the flag to the top', style: 'Modern', palette: 'light',
-    summary: 'An achievement celebration invitation: guests pull a flag up a snowy contour-map mountain, three camps light on the way, and the sky turns vermilion at the top.',
-    features: ['Pull-the-flag opening', 'Original contour-map mountain artwork', 'Space for the story behind the win', 'Thank-you note to the people who helped', 'Programme with timings', 'Countdown to the party', 'Map and directions', 'Guest RSVP'] },
-  fonts: ['Big Shoulders Display:wght@700;800;900', 'Albert Sans:wght@400;500;600;700'],
+  card: { opens: 'Haul the rope until the flag is up', style: 'Modern', palette: 'light',
+    summary: 'An achievement told as a climb: haul up the flag, turn a paper mountain in your hand, pass the lit camps and the cairn, and shout from the top.',
+    features: ['A flag to haul up by hand', 'A paper mountain that turns', 'A map that unfolds', 'A medal for the hero of the day', 'Camps that light up at night', 'A cairn guests add stones to', 'Photographs on a climbing rope', 'A zip line to the venue', 'A backpack to pack', 'Clip on to the rope to reply', 'An echo from the summit'] },
+  fonts: ['Big Shoulders Display:wght@700;800;900', 'Albert Sans:wght@400;500;600;700;800'],
   palette: { vermilion: '#D63C1E', snow: '#FBFCFD', ice: '#C9D8E4', ink: '#1B2A3A', flag: '#FFC53A' },
-  look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'big', info: 'chips', head: 'left' },
-  live: true, acts: { leave: [200, 300, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 330, dir: -1 }, kicker: 'The last stretch', sayKick: 'All the way to the top', prompt: 'Pull the flag up', label: 'Invitation: achievement celebration',
-    steps: [[80, 'top'], [420, 'sky']], nameAt: 1500, leaveAt: 4900, bits: { n: 26, cls: 'acbits' } },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T11:14:00Z',
+  live: true,
+  opening: { type: 'own', kicker: 'The last stretch', sayKick: 'All the way to the top', prompt: 'Pull the rope down', label: 'Invitation: achievement celebration' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'star', 'events', 'countdown', 'gallery', 'venue', 'info', 'family', 'stay', 'faq', 'contacts', 'custom', 'rsvp', 'closing'],
   titles: { countdown: 'Days to the summit lunch', events: 'The easy part', venue: 'Base camp', info: 'Pack light', rsvp: 'Are you climbing with us?' },
   demo: {
     cover: { partnerA: 'Kavita Negi', subtitle: 'finished her first marathon at 46', heading: 'Achievement celebration', message: 'Forty-two kilometres, two old knees and one stubborn woman. Come and eat with her.', date: '2027-11-20', time: '11:00', city: 'Shimla, Himachal Pradesh' },
@@ -25,4 +23,15 @@ export const config = design({
     rsvp: 'Tell us how many plates, and whether you will walk the kilometre.', deadline: '2027-11-14', closing: ['See you at the top', 'Nobody gets up a hill alone. Thank you for every push.', 'Kavita, Rajeev, Tanya and Kabir']
   }
 });
+Object.assign(config.demo, {
+  star: { show: true, title: 'The climber', photo: 'asset:kavita', line: 'Slow is still a speed', text: '', facts: [{ k: 'First run', v: '400 metres, then tea' }, { k: 'Alarm set for', v: '4:45 AM, three years' }, { k: 'At the finish line', v: 'Asked for pickle' }] },
+  gallery: { show: true, title: 'On the way up', items: [{ photo: 'asset:team', caption: 'The support team, very loud' }, { photo: 'asset:hug', caption: 'Kilometre forty-two' }, { photo: 'asset:cake', caption: 'Recovery food' }] }
+});
+const LIB = '/assets/nyotly-birthday/';
+config.assets = {
+  kavita: { src: `${LIB}04-adults/woman-maroon-saree-b.webp`, alt: 'A sample portrait' },
+  team: { src: `${LIB}23-birthday-moments/moment-confetti-poppers.webp`, alt: 'Friends with confetti' },
+  hug: { src: `${LIB}32-family-moments/family-mother-hug.webp`, alt: 'A mother and daughter hugging' },
+  cake: { src: `${LIB}23-birthday-moments/moment-family-cake.webp`, alt: 'A family with a cake' }
+};
 export default config;

@@ -1,0 +1,34 @@
+@import url(/engine/kit.css);
+/* Sixty Lanterns: warm lantern light on the page, banyan green for words and bands, coral and amber glass. Laila is soft and easy for older eyes. */
+[data-theme="60th-birthday-001"]{--bg:#FFF1D0;--card:#FFFBF0;--ink:#1B3326;--soft:#49594A;--main:#17553A;--main-d:#0E3D2C;--accent:#E2782B;--title:#0E3D2C;--name:#A92C2A;--r:20px;--tw:700;--path:solid;
+  --display:"Laila",Georgia,serif;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/60th-birthday-001/assets/divider.svg);--dw:230px;--dh:44px;--name-size:clamp(2.5rem,11.4vw,4rem)}
+[data-theme="60th-birthday-001"] .inv{font-size:1.1rem}
+[data-theme="60th-birthday-001"] .cover-heading{font-size:1rem;letter-spacing:.02em;text-transform:none}[data-theme="60th-birthday-001"] .cover-msg{margin-top:4px}
+.inv[data-lcover=frame] .cover-inner{padding-top:max(25svh,190px);padding-bottom:max(12svh,100px)}
+/* lantern-shaped countdown, root-like path with lanterns for stops */
+[data-theme="60th-birthday-001"] .cd-cell{aspect-ratio:.82!important;border-radius:36%/30%!important;background:linear-gradient(90deg,#F6B23A,#FFF3C8 50%,#F6B23A)!important;box-shadow:0 0 26px #F39A1E8c!important}
+[data-theme="60th-birthday-001"] .cd-cell b{color:#7E2018!important}[data-theme="60th-birthday-001"] .cd-cell span{color:#43200E}
+[data-theme="60th-birthday-001"] .cd-cell::before,[data-theme="60th-birthday-001"] .cd-cell::after{content:"";position:absolute;left:28%;right:28%;height:8px;border-radius:3px;background:#5B3318}[data-theme="60th-birthday-001"] .cd-cell{position:relative;overflow:visible}[data-theme="60th-birthday-001"] .cd-cell::before{top:-5px}[data-theme="60th-birthday-001"] .cd-cell::after{bottom:-5px}
+[data-theme="60th-birthday-001"] .evs::before{border-color:#94683E!important}[data-theme="60th-birthday-001"] .evs::after{border-radius:36%/30%!important;background:linear-gradient(90deg,#E2542B,#FFD08A 50%,#E2542B)!important}
+/* the shade of the tree: green band for the notes and the last words */
+[data-theme="60th-birthday-001"] .sec-info{max-width:none;background:#17553A;--title:#FFE9B0;--ink:#1B3326}[data-theme="60th-birthday-001"] .sec-info>*{max-width:600px;margin-inline:auto}
+[data-theme="60th-birthday-001"] .info-item{border-radius:26px!important;box-shadow:none!important}[data-theme="60th-birthday-001"] .info-ico{background:#F6B23A;color:#43200E}
+[data-theme="60th-birthday-001"] .rsvp-seal{background:radial-gradient(circle at 50% 45%,#E8663C,#A92C2A);box-shadow:0 0 0 5px var(--bg),0 0 34px 8px #F39A1E99}
+[data-theme="60th-birthday-001"] .rsvp-seal span{background:none;text-shadow:0 1px 2px #5a100c}
+/* opening */
+.env.sc:has(.bylamp){--sc-bg:#052220;--sc-ink:#FFF3D0;--sc-accent:#FFC94A;--sc-name:#FFD97A;--sc-weight:700;--sc-pill:#06211A;--sc-say:8.17%;--sc-size:calc(41*max(.25cqw,.12195cqh))}
+.sc:has(.bylamp) .sc-say{gap:.4cqw}.sc:has(.bylamp) .sc-name{line-height:1.02}
+.sc .bylamp{opacity:clamp(0,calc(var(--p)*13 - var(--y)),1)}
+.sc .y0{--y:0}.sc .y1{--y:1}.sc .y2{--y:2}.sc .y3{--y:3}.sc .y4{--y:4}.sc .y5{--y:5}.sc .y6{--y:6}.sc .y7{--y:7}.sc .y8{--y:8}.sc .y9{--y:9}.sc .y10{--y:10}.sc .y11{--y:11}
+.sc .bywarm{opacity:var(--p)}
+.sc .byswing{transform-origin:76px 424px;animation:bySwing 5s ease-in-out infinite}@keyframes bySwing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.sc.s-sway .byswing{animation:bySwing2 2.6s ease-in-out infinite}@keyframes bySwing2{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.bybits i{left:calc(8% + var(--r)*84%);top:calc(56% + var(--q)*24%);width:1.5cqw;height:1.5cqw;border-radius:50%;background:#FFE59A;box-shadow:0 0 8px 2px #FFC94A}
+.sc.s-go .bybits i{animation:byFly calc(2.6s + var(--r)*2s) calc(var(--q)*.8s) ease-in-out both}@keyframes byFly{0%{opacity:0}25%{opacity:1}70%{opacity:.8}100%{opacity:0;transform:translate(calc((var(--q) - .5)*40cqw),-34cqh)}}
+[data-theme="60th-birthday-001"] .inv{--foot:url(/engine/templates/60th-birthday-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/60th-birthday-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="60th-birthday-001"] .inv{--rim-t:.26;--rim-b:.09}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="60th-birthday-001"] .inv{--rim-t:.22;--rim-b:.2}@media (max-width:899px){body[data-theme="60th-birthday-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:22fr 58fr 20fr;justify-content:stretch;align-content:stretch}body[data-theme="60th-birthday-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="60th-birthday-001"] .inv,body[data-theme="60th-birthday-001"] .inv .sec-cover{--rim-t:0.26!important;--rim-b:0.2!important}body[data-theme="60th-birthday-001"] .inv .sec-cover.sec-cover{grid-template-rows:26fr 54fr 20fr!important}}

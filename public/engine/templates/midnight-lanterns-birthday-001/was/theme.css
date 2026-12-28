@@ -1,0 +1,30 @@
+@import url(/engine/kit.css);
+/* Midnight Lanterns (midnight-lanterns-birthday-001): hundreds of paper lanterns over the lake palace. Ink blue, ember orange, reflected gold.
+   Cover scene: scripts/art/upgrade_batch2.py. */
+[data-theme="midnight-lanterns-birthday-001"]{--bg:#101638;--card:#1C2456;--ink:#FFF4E2;--soft:#CFCFEA;--main:#FFC06A;--main-d:#F5A94A;--on:#23153A;--accent:#FF8A4A;--title:#FFDFA6;--name:#FFE9C0;--line:rgba(255,208,140,.3);--r:20px;--name-size:clamp(3.2rem,15vw,5.4rem);--cover-at:8svh;--dw:220px;--dh:46px;--track:0;
+  --display:"Bodoni Moda","Tiro Devanagari Hindi",serif;--body:"Jost","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/midnight-lanterns-birthday-001/assets/divider.svg)}
+[data-theme="midnight-lanterns-birthday-001"] .cover-names{font-style:italic}
+[data-theme="midnight-lanterns-birthday-001"] .inv{background:linear-gradient(#101638,#2C2050 40%,#5A2E58 62%,#1A1C48 85%,#101638)}
+/* a paper lantern, lit from inside */
+[data-theme="midnight-lanterns-birthday-001"] .invite-card{background:radial-gradient(80% 60% at 50% 62%,#FFE9B0,#FFC77A 60%,#F29A4E);--ink:#4A1E12;--soft:#6A3418;--name:#8A2410;--title:#8A2410;--main:#8A2410;color:#4A1E12;border-radius:50% 50% 18px 18px/9% 9% 2% 2%;box-shadow:0 0 90px -10px #FF9A3A}
+[data-theme="midnight-lanterns-birthday-001"] .rsvp-seal{background:radial-gradient(circle at 50% 66%,#FFF6C8,#FFB04A 55%,#E0622A);color:#4A1E12;box-shadow:0 0 60px 10px rgba(255,150,60,.55)}
+[data-theme="midnight-lanterns-birthday-001"] .sec-cover{--sky:.42;background-color:#0C1130}
+/* laptops: the words stand in the open sky, above the scene */
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="midnight-lanterns-birthday-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="midnight-lanterns-birthday-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}
+/* saved invitations that use the timeline layout */
+[data-theme="midnight-lanterns-birthday-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="midnight-lanterns-birthday-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="midnight-lanterns-birthday-001"] .ev-time small{color:var(--soft)}[data-theme="midnight-lanterns-birthday-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="midnight-lanterns-birthday-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="midnight-lanterns-birthday-001"] .ev-mark .rose{color:var(--accent)}
+[data-theme="midnight-lanterns-birthday-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="midnight-lanterns-birthday-001"] .inv{--foot:url(/engine/templates/midnight-lanterns-birthday-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/midnight-lanterns-birthday-001/assets/wide.svg);--foot-wr:0.625}
+/* new opening */
+body[data-theme="midnight-lanterns-birthday-001"] .env.sc{--sc-bg:#070B26;--sc-ink:#FFEBD0;--sc-name:#FFD98A;--sc-accent:#FFD98A;--sc-hi:#FFD98A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:19%;--sc-size:14cqw}
+body[data-theme="midnight-lanterns-birthday-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+body[data-theme="midnight-lanterns-birthday-001"] .env.sc>.sc-plaque{flex-direction:column-reverse}
+.sc .lit{opacity:0}.sc.s-go .lit{opacity:1;transition:opacity 0.8s 0s ease}
+.sc.s-lit .mine{transform:translate(-128px,-470px) scale(.42);transition:transform 3.4s cubic-bezier(.4,.1,.3,1)}
+.sc .ln{opacity:0;transform:translateY(130px)}.sc.s-lit .ln{opacity:1;transform:none;transition:transform 3s calc(var(--n)*45ms) cubic-bezier(.2,.6,.3,1),opacity .9s calc(var(--n)*45ms)}
+/* end opening */
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="midnight-lanterns-birthday-001"] .inv{--sky:.5}@media (max-width:899px){body[data-theme="midnight-lanterns-birthday-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="midnight-lanterns-birthday-001"] .inv,body[data-theme="midnight-lanterns-birthday-001"] .inv .sec-cover{--sky:0.5!important}body[data-theme="midnight-lanterns-birthday-001"] .inv .cover-heading{letter-spacing:.05em}body[data-theme="midnight-lanterns-birthday-001"] .inv .sec-cover .cover-inner{padding-top:12svh!important}}

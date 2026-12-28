@@ -1,0 +1,24 @@
+@import url(/engine/kit.css);
+/* Tasveer (tasveer-birthday-001): the camera in mid-flash. Coral burst, mint body, prints on white borders.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="tasveer-birthday-001"]{--bg:#FFF6EE;--card:#FFFFFF;--ink:#2B2B3A;--soft:#5A5A70;--main:#B83620;--main-d:#2B2B3A;--accent:#7ED6C1;--title:#2B2B3A;--name:#2B2B3A;--r:4px;--tw:600;--name-size:clamp(4rem,20vw,6.6rem);--art-h:56svh;--art-pos:50% 60%;--dw:200px;--dh:36px;--note:#fff;
+  --display:"Unbounded","Tiro Devanagari Hindi",serif;--body:"Rubik","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/tasveer-birthday-001/assets/band.svg)}
+[data-theme="tasveer-birthday-001"] .sec-title{font-size:clamp(1.5rem,6.6vw,2.2rem)}[data-theme="tasveer-birthday-001"] .cover-date{font-size:clamp(1rem,4.6vw,1.4rem)}
+[data-theme="tasveer-birthday-001"] :is(.cover-names,.invite-names,.closing-sig){font-family:"Gochi Hand",var(--display);line-height:.95}[data-theme="tasveer-birthday-001"] .invite-names{font-size:clamp(3rem,15vw,4.4rem)}
+[data-theme="tasveer-birthday-001"] .cover-sub{background:#7ED6C1;padding:4px 18px;border-radius:99px;align-self:center}
+/* every card is a print: white border, wide foot, a little crooked */
+[data-theme="tasveer-birthday-001"] .invite-card{background:#fff;border:14px solid #fff;border-bottom-width:54px;padding:26px 16px;box-shadow:0 18px 30px -16px rgba(43,43,58,.5);transform:rotate(-1.4deg)}[data-theme="tasveer-birthday-001"] .invite-in{background:linear-gradient(#FFE3D6,#EFE6FF);padding:30px 14px}
+[data-theme="tasveer-birthday-001"] .evs{padding:10px 10px 30px;box-shadow:0 16px 26px -16px rgba(43,43,58,.5)}[data-theme="tasveer-birthday-001"] .evs-body{background:#FFE9DC}[data-theme="tasveer-birthday-001"] .evs:nth-child(2) .evs-body{background:#DDF5EE}[data-theme="tasveer-birthday-001"] .evs:nth-child(3) .evs-body{background:#ECE6FF}[data-theme="tasveer-birthday-001"] .evs:nth-child(odd){transform:rotate(-.9deg)}[data-theme="tasveer-birthday-001"] .evs:nth-child(even){transform:rotate(.9deg)}
+[data-theme="tasveer-birthday-001"] .sec-countdown{max-width:none;background:linear-gradient(90deg,#FF6F59 25%,#FFD36E 0 50%,#7ED6C1 0 75%,#B9A6F2 0) 0 0/100% 12px no-repeat,linear-gradient(90deg,#FF6F59 25%,#FFD36E 0 50%,#7ED6C1 0 75%,#B9A6F2 0) 0 100%/100% 12px no-repeat,#fff;--main:#2B2B3A}
+/* a lens to tap */
+[data-theme="tasveer-birthday-001"] .rsvp-seal{background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.8) 0 6%,transparent 7%),radial-gradient(circle,#7A6AE8,#2A2060 44%,#15151F 58%,#44445A 60% 70%,#2B2B3A 72%);color:#fff;box-shadow:0 0 0 5px #FFF6EE,0 0 0 8px #7ED6C1}
+[data-theme="tasveer-birthday-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="tasveer-birthday-001"] .env.sc{--sc-bg:#FF6F59;--sc-ink:#4A0F18;--sc-name:#6E0A24;--sc-accent:#6E0A24;--sc-hi:#6E0A24;--sc-pill:#4A0F18;--sc-pill-ink:#FFF6E6;--sc-say:12%;--sc-size:12cqw}
+body[data-theme="tasveer-birthday-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+.sc .flash{opacity:0}.sc.s-go .flash{animation:scFs .7s ease-out}@keyframes scFs{0%{opacity:0}12%{opacity:.95}100%{opacity:0}}
+.sc .prt{transform:translateY(-108px)}.sc.s-go .prt{transform:none;transition:transform 1.5s .4s cubic-bezier(.3,.1,.4,1)}
+.sc .pol{opacity:0;transform:scale(0)}.sc.s-go .pol{opacity:1;transform:none;transition:transform 0.7s calc(1.1s + var(--n,0)*170ms) cubic-bezier(.2,1.5,.4,1),opacity .35s calc(1.1s + var(--n,0)*170ms)}
+.sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
+/* end opening */
+[data-theme="tasveer-birthday-001"] .inv{--foot:url(/engine/templates/tasveer-birthday-001/assets/cover.svg);--foot-r:1.2}
