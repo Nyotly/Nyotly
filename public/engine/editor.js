@@ -13,7 +13,7 @@ import { detailsFor, pageOrder } from './library/details.js';
 import { journey, ticket, updateTicket, petals, markFilled } from './builder/delight.js';
 import { rsvpSection } from './rsvp.js';
 import { dressHeirloomCover } from './openings/heirloom.js';
-import { resolveTrack, trackFiles } from './music/library.js';
+import { resolveTrack, trackFiles } from './songs.js';
 
 const app = document.getElementById('ed-app');
 let token = new URLSearchParams(location.hash.slice(1)).get('t') || '';

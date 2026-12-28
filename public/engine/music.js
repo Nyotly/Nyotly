@@ -2,7 +2,7 @@
 // • Never autoplays: playback starts only inside the guest's tap on the seal/opening element.
 // • Gentle default volume with a fade-in; visible pause/resume and mute controls.
 // • Remembers the guest's choice; pauses when the tab is hidden; degrades gracefully if blocked.
-import { tracks, trackFiles, resolveTrack, youtubeId, allowsYouTubeSong } from './music/library.js';
+import { tracks, trackFiles, resolveTrack, youtubeId, allowsYouTubeSong } from './songs.js';
 
 const PREF = 'nyotly-music';
 const pref = {

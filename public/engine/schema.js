@@ -3,7 +3,7 @@
 // Pure functions only: no DOM, no network.
 
 import { cleanDoc, syncContent } from './studio/model.js';
-import { youtubeId } from './music/library.js';
+import { youtubeId } from './songs.js';
 
 const MAPS_HOSTS = ['google.com', 'www.google.com', 'maps.google.com', 'maps.app.goo.gl', 'goo.gl', 'g.co'];
 const IMAGE_REF = /^(media:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|asset:[a-z0-9-]{1,40})$/;
