@@ -1,21 +1,18 @@
 import { design } from '../../kit.js';
-// Retirement party, hosted by the family: a necktie hangs on the cord of an office blind. The guest pulls it, the blind gathers up, the
-// clock loses its hands and turns into the sun, and the office gives way to a beach with a chair kept ready.
-// Art: scripts/art/d_retirement_party.py. No fixed date. Demo: he signs out on Tuesday, 30 November 2027 (many Indian services retire
-// people on the last day of the month); the party is on Saturday, 4 December 2027, dry weather on the Mangaluru coast.
+// Out of Office: pull the tie loose, let the tide take the desk, and end the day by pulling down the sun.
 export const config = design({
   id: 'retirement-party-001', name: 'Out of Office', occasion: 'birthday', for: ['retirement-party'], titleSuffix: 'Retirement Party invitation',
   words: { name: 'Name of the person retiring', sub: 'Line below (e.g. retires after 36 years)', date: 'Party date', time: 'Starts at' },
   card: { opens: 'Pull the tie loose', style: 'Modern', palette: 'light',
-    summary: 'A retirement party invitation: guests pull a necktie, the office blind rises, the clock drops its hands and becomes the sun, and a beach chair waits by the sea.',
-    features: ['Pull-the-tie opening', 'Original office and beach artwork', 'Wide picture for laptops', 'Party plan with timings', 'Notes on gifts, photos and parking', 'Countdown to the party', 'Map and directions', 'Guest RSVP'] },
-  fonts: ['Young Serif', 'Figtree:wght@400;500;600;700'],
+    summary: 'A retirement told at the seaside: pull the tie loose, watch the tide carry the desk away, cross out the old meetings, and pull the sun down yourself.',
+    features: ['A tie that lifts the office blind', 'A tide that takes the desk away', 'An out of office reply as the invitation', 'A staff badge that swings and turns', 'An agenda with every meeting crossed out', 'Days written in the sand', 'A slide projector for photographs', 'Surfboards for directions', 'Notes inside beach huts', 'A time clock for the reply', 'A sunset guests can pull down'] },
+  fonts: ['Shrikhand', 'Figtree:wght@400;500;600;700;800'],
   palette: { slate: '#43525F', sea: '#1F7F78', mist: '#CDEBDD', sand: '#F6E6C6', coral: '#E8705A' },
-  look: { foot: 'wide', cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'left', side: 'right' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [200, 400, 2.4], rsvp: { cam: [200, 460, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: 1 }, kicker: 'It is six o’clock', sayKick: 'No more meetings for', prompt: 'Pull the tie loose', label: 'Invitation: retirement party',
-    steps: [[250, 'free'], [1000, 'sea']], nameAt: 2100, leaveAt: 5500 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  live: true,
+  opening: { type: 'own', kicker: 'It is six o’clock', sayKick: 'No more meetings for', prompt: 'Pull the tie down', label: 'Invitation: retirement party' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'star', 'events', 'countdown', 'gallery', 'venue', 'info', 'family', 'stay', 'faq', 'contacts', 'custom', 'rsvp', 'closing'],
   titles: { countdown: 'The long weekend starts in', events: 'The only agenda left', venue: 'Where we are meeting', info: 'Before you come', rsvp: 'Shall we save you a chair?' },
   demo: {
     cover: { partnerA: 'Mohan Shenoy', subtitle: 'retires after thirty-six years', heading: 'Retirement party', message: 'The alarm clock has been given away. Come and celebrate the man who never once missed the 8:10 bus.', date: '2027-12-04', time: '17:30', city: 'Mangaluru, Karnataka' },
@@ -26,4 +23,15 @@ export const config = design({
     rsvp: 'Tell us how many of you are coming, so there is a chair and a hot dosa for each.', deadline: '2027-11-27', closing: ['See you at sundown', 'Thank you for walking beside him all these years. Now come and sit down with him.', 'Sudha, Nikhil and Pallavi']
   }
 });
+Object.assign(config.demo, {
+  star: { show: true, title: 'Return your badge', photo: 'asset:mohan', line: 'Never once missed the 8:10 bus', text: '', facts: [{ k: 'Joined', v: '1991, junior clerk' }, { k: 'Cups of office tea', v: 'About twenty thousand' }, { k: 'First plan', v: 'Learn to swim' }] },
+  gallery: { show: true, title: 'Next slide, please', items: [{ photo: 'asset:elders', caption: 'He said one photo. We took ninety' }, { photo: 'asset:cake', caption: 'Accounts brought the cake' }, { photo: 'asset:bless', caption: 'The new management' }] }
+});
+const LIB = '/assets/nyotly-birthday/';
+config.assets = {
+  mohan: { src: `${LIB}04-adults/man-navy-waistcoat-d.webp`, alt: 'A sample portrait' },
+  elders: { src: `${LIB}32-family-moments/family-three-generations.webp`, alt: 'Three generations together' },
+  cake: { src: `${LIB}23-birthday-moments/moment-family-cake.webp`, alt: 'A family with a cake' },
+  bless: { src: `${LIB}32-family-moments/family-grandparents-blessing.webp`, alt: 'Grandparents with a child' }
+};
 export default config;
