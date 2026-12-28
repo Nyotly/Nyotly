@@ -11,3 +11,4 @@ first-birthday-001@old
 farewell-party-001@old
 18th-birthday-001@old
 teen-birthday-001@old
+surprise-birthday-001
