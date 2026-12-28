@@ -9,7 +9,7 @@ export const config = design({
     features: ['A 3D deg of biryani guests open by hand', 'A dastarkhwan that unrolls with your words', 'Two glasses of sherbet for the couple', 'Your programme on naan from the tandoor', 'A jar with a pistachio for every day', 'Your story in the layers of a biryani', 'Both families at their own round tables', 'A lantern-lit lane to the venue', 'Guest RSVP that lays a plate for everyone', 'Dawat-e-Walima in Urdu', 'Elegant music'] },
   fonts: ['Forum', 'Figtree:wght@400;500;600;700', 'Noto Nastaliq Urdu:wght@400;600'],
   palette: { aubergine: '#2B1230', plum: '#5D2A61', pistachio: '#D5E2B4', brass: '#E3B55E', rose: '#D3607A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z', blessingLang: 'ur',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T00:40:00Z', blessingLang: 'ur',
   live: true,
   order: ['cover', 'invite', 'couple', 'events', 'countdown', 'story', 'gallery', 'family', 'venue', 'stay', 'info', 'faq', 'contacts', 'custom', 'rsvp', 'closing'],
   opening: { type: 'own', kickerHi: 'دعوتِ ولیمہ', kicker: 'Dinner is ready', prompt: 'Lift the lid', label: 'Invitation: a walima' },

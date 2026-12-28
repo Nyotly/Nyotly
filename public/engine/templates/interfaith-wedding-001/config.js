@@ -9,7 +9,7 @@ export const config = design({
     features: ['A working loom guests weave on', 'Your names woven, thread over thread', 'A shuttle for every part of the day', 'Two photographs woven into one cloth', 'Days left, one woven row a second', 'Both families as sewn name tapes', 'Your own ceremony, in your own words', 'Questions and answers for guests', 'Guest RSVP woven into the edge', 'Romantic music'] },
   fonts: ['Gloock', 'Instrument Sans:ital,wght@0,400;0,500;0,600;0,700;1,500'],
   palette: { mist: '#F4F6F1', teal: '#145B5C', rust: '#A8452A', sea: '#8CC7C0', apricot: '#E9A06C' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T00:40:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Two families, one cloth', prompt: 'Throw the shuttle', label: 'Invitation: a wedding of two families' },
   music: { mood: 'romantic', optIn: true },

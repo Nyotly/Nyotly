@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T00:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Jain wedding: a carved marble ceiling rose on a vermilion wall. The guest presses and holds; the light passes from the centre
 // lotus outward, ring by ring (petals, elephants, niches, garland). No Tirthankara image is drawn.

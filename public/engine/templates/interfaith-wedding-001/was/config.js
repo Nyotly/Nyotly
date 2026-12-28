@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T00:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Interfaith wedding: rust warp and teal weft on a small hand loom. The guest draws the shuttle across and two family cloths
 // become one; the cover shows two rivers meeting. No religious symbol is drawn, and no ritual is assumed: the programme names a
