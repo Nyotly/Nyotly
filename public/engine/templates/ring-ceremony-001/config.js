@@ -9,7 +9,7 @@ export const config = design({
     features: ['A diamond that bends real light', 'Turn it with a finger', 'Your names engraved inside a turning ring', 'The evening on a cutter’s drawing', 'One small stone for every day left', 'Photographs seen by torchlight', 'A prism that opens the notes', 'The bay at night with your venue lit', 'A yes sets the stone in its ring', 'Elegant music'] },
   fonts: ['Italiana', 'Jost:wght@400;500;600;700'],
   palette: { velvet: '#0B3234', champagne: '#E6CDA6', ice: '#DDF1EF', gold: '#C88F3A', ivory: '#F4EDDF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T02:59:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Bring it a little light', prompt: 'Hold the light to the stone', label: 'Invitation: a ring ceremony' },
   music: { mood: 'elegant', optIn: true },

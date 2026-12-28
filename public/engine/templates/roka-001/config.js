@@ -9,7 +9,7 @@ export const config = design({
     features: ['A phulkari sewn by the guest', 'Silk that changes with the light', 'The day in three embroidered pictures', 'Your initials filled in silk', 'A heap of ladoos, one for each day', 'Photographs in embroidery hoops', 'Notes in shagun envelopes', 'A needle that sews the way to the house', 'A coin on the thaal for every yes', 'Cheerful music'] },
   fonts: ['Paytone One', 'Mukta Mahee:wght@500;700'],
   palette: { maroon: '#8B0F35', khaddar: '#FBF1DC', mustard: '#F6B733', leaf: '#0F5B3E', ink: '#4A0A24' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z', blessingLang: 'pa',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T02:59:00Z', blessingLang: 'pa',
   live: true,
   opening: { type: 'own', kickerHi: 'ਰੋਕਾ', kickerLang: 'pa', kicker: 'Lay the first stitch', prompt: 'Sew with your finger', label: 'Invitation: a roka ceremony' },
   music: { mood: 'cheerful', optIn: true },

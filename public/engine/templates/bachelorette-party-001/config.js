@@ -9,7 +9,7 @@ export const config = design({
     features: ['Pull-the-cord opening', 'A mirror ball that spins when it is pushed', 'An invitation that arrives as a group chat', 'The plan of the night as karaoke', 'Days counted in mirror tiles', 'Photo booth strips', 'House rules in lipstick', 'A street with one pink door', 'A dance floor that lights under your finger', 'Cheerful music'] },
   fonts: ['Bagel Fat One', 'DM Sans:wght@400;500;600;700'],
   palette: { pink: '#FF8CBE', fuchsia: '#D01C6E', chrome: '#C8D2E6', wine: '#5B0A36', white: '#FFF6FA' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T02:59:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Pull the cord', prompt: 'Pull the heart down', label: 'Invitation: a bachelorette party' },
   music: { mood: 'cheerful', optIn: true },

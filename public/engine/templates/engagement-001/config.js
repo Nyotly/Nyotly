@@ -9,7 +9,7 @@ export const config = design({
     features: ['A satin bow that really comes undone', 'Ribbons that curl in the wind over your names', 'The evening wound on spools', 'A tape that measures the days', 'Two rosettes to spin', 'Photographs under a ribbon board', 'Notes behind press studs', 'The way there on a folded ribbon', 'Scissors that cut the ribbon on a yes', 'Romantic music'] },
   fonts: ['Syne:wght@600;700;800', 'Outfit:wght@400;500;600;700'],
   palette: { tomato: '#E63C29', lilac: '#BC99F4', butter: '#FFF0B5', plum: '#35183F', paper: '#FFFBEC' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T02:59:00Z',
   live: true,
   opening: { type: 'own', kicker: 'It only takes one pull', prompt: 'Pull an end of the bow', label: 'Invitation: an engagement' },
   music: { mood: 'romantic', optIn: true },

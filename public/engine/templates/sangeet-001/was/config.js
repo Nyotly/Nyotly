@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T02:59:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Sangeet: a dholak on a round stage before a peacock fan. The guest plays both heads and shakes the ghungroo; each beat lights
 // one row of feathers and bulbs, then a bandhani dupatta swirls in. Art: scripts/art/d_sangeet.py.

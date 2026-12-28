@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T02:59:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Sagai: two families, one jewel. Each half of a pierced-gold (jali) pendant hangs on its own family's pearls; the guest slides
 // them together, a rose opens in the middle and holds the ring. Set in a painted Shekhawati haveli.

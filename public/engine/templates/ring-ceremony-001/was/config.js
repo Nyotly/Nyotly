@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T02:59:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Ring ceremony: a modern city evening. The guest presses and holds; the velvet box opens, the ring rises and turns to face them
 // while the stone's facets catch the light one group after another. Behind it the Bandra-Worli Sea Link, Mumbai.
