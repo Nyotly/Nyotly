@@ -22,9 +22,9 @@ export const config = {
   catalogue: {
     opening: 'moment', opens: 'Ring the temple bell: Ganesh ji appears in gold light, two garlands tie over your names, and the palace opens', palette: 'rich', style: 'Royal',
     cover: '/img/designs/nyota-wedding',
-    summary: 'A complete wedding website. The guest rings a temple bell, Ganesh ji appears in gold light and two garlands tie over your names. Then the guest walks through a palace door at dusk into the couple’s own website: their names at the top, announcements, a live countdown, a card for every celebration, both families in revolving galleries, a photo exhibition, RSVP, directions, questions, contacts and wishes. Every guest gets a letter with their own name.',
+    summary: 'A complete wedding website. The guest rings a temple bell, Ganesh ji appears in gold light and two garlands tie over your names. Then the guest walks through a palace door at dusk into the couple’s own website: their names at the top, announcements, a live countdown, a scene for every celebration, both families in revolving galleries, a photo exhibition, RSVP, directions, questions, contacts and wishes. Every guest gets a letter with their own name.',
     formats: ['Invitation website'],
-    features: ['Temple-bell opening with Ganesh ji’s blessing', 'Two garlands that tie over your names', 'Your names at the top, an announcement bar and a satin ribbon', 'A palace at dusk that opens as guests scroll', 'Palace-door menu and full footer', 'Live countdown', 'For one family’s card or both together: each side can show its own functions', 'A card for every celebration, each with its own address, map and calendar', 'Every part can be switched off: no hotel, no dress code, no problem', 'Bride’s and groom’s families in revolving 3D galleries', 'The bride and the groom: four stories each', 'The little things that make us, us', 'Photo exhibition with full-screen viewing', 'Guest journal: dress code, travel, stay, food, gifts and more', 'Venue with live map and directions', 'A letter to every guest with their own name, and your own words for anyone you choose', 'Guest RSVP', 'Wishes for the couple', 'Guests share photos, shown after you approve them', 'Its own soft music: bansuri, santoor and strings'],
+    features: ['Temple-bell opening with Ganesh ji’s blessing', 'Two garlands that tie over your names', 'Your names at the top, an announcement bar and a satin ribbon', 'A palace at dusk that opens as guests scroll', 'Palace-door menu and full footer', 'Live countdown', 'For one family’s card or both together: each side can show its own functions', 'Every celebration in a scene of its own: a marigold wreath, a sangeet stage, a baraat that walks past, seven flames for the pheras, each with its address, map and calendar', 'Every part can be switched off: no hotel, no dress code, no problem', 'Bride’s and groom’s families in revolving 3D galleries', 'The bride and the groom: four stories each', 'The little things that make us, us', 'Photo exhibition with full-screen viewing', 'Guest journal: dress code, travel, stay, food, gifts and more', 'Venue with live map and directions', 'A letter to every guest with their own name, and your own words for anyone you choose', 'Guest RSVP', 'Wishes for the couple', 'Guests share photos, shown after you approve them', 'Its own soft music: bansuri, santoor and strings'],
     price: SIGNATURE['nyota-wedding-001']
   },
 
@@ -35,7 +35,7 @@ export const config = {
   },
 
   dressDots: true,
-  own: true,
+  own: true, since: '2026-12-25T20:50:00Z',
   opening: { type: 'own', prompt: 'Ring the bell to open your invitation', label: 'Invitation: ring the temple bell for Ganesh ji’s blessing' },
   envelope: { seal: '/seal.webp', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },   // unused fallback
   music: { track: 'shubh-milan', mood: 'romantic', volume: .35, fadeInMs: 2500 },
