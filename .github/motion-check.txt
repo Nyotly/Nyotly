@@ -1,14 +1,2 @@
-50th-birthday-001@old
-60th-birthday-001@old
-pet-birthday-001@old
-surprise-birthday-001@old
-patang-birthday-001@old
-tasveer-birthday-001@old
-25th-birthday-001@old
-30th-birthday-001@old
-make-a-wish-birthday-001@old
-first-birthday-001@old
-farewell-party-001@old
-18th-birthday-001@old
-teen-birthday-001@old
-surprise-birthday-001
+pet-birthday-001
+patang-birthday-001
