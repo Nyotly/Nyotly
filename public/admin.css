@@ -596,7 +596,8 @@ body::before{background:
 .pd-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid rgba(40,90,140,.14);box-shadow:0 6px 18px -12px rgba(30,60,100,.35)}
 .pd-item div{display:grid;gap:3px}.pd-item a{font-size:.85rem}
 .pd-note{color:#5a6b7d}
-/* wedding artwork library */
+/* artwork libraries */
+.wl-kinds { display: flex; gap: 8px; margin: 4px 0 10px; } .wl-kinds [aria-pressed="true"] { background: #6b1a33; color: #fff; border-color: #6b1a33; }
 .wl-open{display:grid;place-items:center;width:100%;aspect-ratio:1;padding:0;border:0;cursor:zoom-in;background:#F6F1E8}.is-alpha .wl-open{background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/16px 16px}.wl-open:focus-visible{outline:3px solid #C5A15B;outline-offset:-3px}.wl-path{overflow-wrap:anywhere;font-size:.66rem}
 .wl>.ed-btn{margin:14px auto;display:block}.wl>.ed-btn[hidden]{display:none}
 .wl-dlg{width:min(94vw,620px);max-height:92vh;overflow:auto;padding:16px;border:0;border-radius:18px;background:#FFFDF8;color:#2B1A1E}.wl-dlg::backdrop{background:rgba(20,8,12,.72)}

@@ -5,7 +5,7 @@ Two neighbours that touch are separated by a seam that follows the edge between 
 import sys, json, hashlib
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 ROOT = Path(__file__).resolve().parents[2]
 REFS = ROOT/'design-library/nyotly-birthday/reference-pieces'
@@ -140,6 +140,8 @@ def build(key):
             l, n = nd.label(rgba[..., 3] > .2); full = np.bincount(l.ravel(), minlength=n + 1); part = np.bincount(l[m], minlength=n + 1); ok = [j for j in range(1, n + 1) if part[j] > .8 * full[j]]
             if ok and part[ok].max() > .5 * part[1:].max(): m = nd.binary_dilation(np.isin(l, ok), iterations=3)
             else: print('  touches a neighbour, cut on its box:', id)
+        if o.get('only'):   # hand-drawn outline where a neighbour touches
+            big = Image.new('L', (W * 4, H * 4)); ImageDraw.Draw(big).polygon([(x * 4, y * 4) for x, y in o['only']], fill=255); m = m * (np.array(big.resize((W, H), Image.BOX)) / 255.)
         save(rgba, m, id, cat, o)
     return key
 def measure(f): im = Image.open(f); return im.width, im.height, im.mode == 'RGBA' and im.getextrema()[3][0] < 255
