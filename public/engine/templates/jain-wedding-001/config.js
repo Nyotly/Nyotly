@@ -13,7 +13,7 @@ export const config = design({
     features: ['A carved lotus ceiling lit by the guest’s own lamp', 'Your names cut into marble, letter by letter', 'Lamp niches for every hour of the day', 'Portraits and photographs seen through stone', 'Days left, carved fresh each day', 'A wish tree for both families', 'Jain meals before sunset', 'Guest RSVP that carves the guest’s name', 'Elegant music'] },
   fonts: ['Bellefair', 'Commissioner:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { marble: '#F8F5F3', vermilion: '#A8321F', deep: '#6E170F', leaf: '#23602F', brass: '#D9A45A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T06:00:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
   live: true,
   order: ['cover', 'invite', 'couple', 'events', 'countdown', 'story', 'family', 'gallery', 'venue', 'stay', 'info', 'faq', 'contacts', 'custom', 'rsvp', 'closing'],
   opening: { type: 'own', kickerHi: 'जय जिनेन्द्र', kicker: 'Hold up your lamp', prompt: 'Press and hold', label: 'Invitation: a Jain wedding' },

@@ -9,7 +9,7 @@ export const config = design({
     features: ['A 3D deg of biryani guests open by hand', 'A dastarkhwan that unrolls with your words', 'Two glasses of sherbet for the couple', 'Your programme on naan from the tandoor', 'A jar with a pistachio for every day', 'Your story in the layers of a biryani', 'Both families at their own round tables', 'A lantern-lit lane to the venue', 'Guest RSVP that lays a plate for everyone', 'Dawat-e-Walima in Urdu', 'Elegant music'] },
   fonts: ['Forum', 'Figtree:wght@400;500;600;700', 'Noto Nastaliq Urdu:wght@400;600'],
   palette: { aubergine: '#2B1230', plum: '#5D2A61', pistachio: '#D5E2B4', brass: '#E3B55E', rose: '#D3607A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T06:00:00Z', blessingLang: 'ur',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z', blessingLang: 'ur',
   live: true,
   order: ['cover', 'invite', 'couple', 'events', 'countdown', 'story', 'gallery', 'family', 'venue', 'stay', 'info', 'faq', 'contacts', 'custom', 'rsvp', 'closing'],
   opening: { type: 'own', kickerHi: 'دعوتِ ولیمہ', kicker: 'Dinner is ready', prompt: 'Lift the lid', label: 'Invitation: a walima' },
@@ -38,5 +38,5 @@ Object.assign(config.demo, {
   faq: { show: true, title: 'Questions', items: [{ q: 'Is there vegetarian food?', a: 'A whole spread of it, cooked in its own kitchen.' }, { q: 'Can we bring the children?', a: 'Please do. Kheer is served early for them.' }] }
 });
 config.demo.family.members = [{ name: 'Zubaida', relation: 'Areeba’s nani', side: 'bride' }, { name: 'Faisal', relation: 'Areeba’s brother', side: 'bride' }, { name: 'Sana', relation: 'Areeba’s sister', side: 'bride' }, { name: 'Iqbal', relation: 'Danish’s dada', side: 'groom' }, { name: 'Hina', relation: 'Danish’s sister', side: 'groom' }, { name: 'Omar', relation: 'Danish’s brother', side: 'groom' }];
-config.assets = { 'photo-lane': { alt: 'Old houses in a lane at night', w: 1050, h: 900 }, 'photo-table': { alt: 'Lanterns, a copper deg and plates of food', w: 1600, h: 900 }, 'photo-spice': { alt: 'A round spice box with seven bowls', w: 1100, h: 1100 } };
+config.assets = { 'photo-lane': { alt: 'Old houses in a lane at night', w: 1400, h: 868 }, 'photo-table': { alt: 'Lanterns, a copper deg and plates of food', w: 1600, h: 900 }, 'photo-spice': { alt: 'A round spice box with seven bowls', w: 1100, h: 1100 } };
 export default config;

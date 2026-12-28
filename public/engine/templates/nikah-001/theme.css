@@ -62,3 +62,9 @@ body[data-theme="nikah-001"] .music-ctl{background:#17604B;border-radius:0;rotat
 @media(min-width:761px){[data-theme="nikah-001"] .ni .ni-sec.ni-sec{padding:104px 40px 116px}.ni-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-items:start}.ni-water{grid-column:1/-1;order:3;width:100%;max-width:none;margin-top:26px}.ni-water canvas{height:220px}.ni-grove{grid-template-columns:1fr 1fr}.ni-tiles{grid-template-columns:repeat(4,1fr);max-width:1060px}.ni-tiles li:nth-child(n){grid-column:auto}.ni-page ol{gap:60px}.ni-info{grid-template-columns:1fr 1fr;gap:26px 34px}.ni-slab.is-info{max-width:880px}}
 @media(prefers-reduced-motion:reduce){.ni *,.no *{animation:none!important}.ni-tiles button{transform:none;opacity:1}}
 @media (min-width:900px){body[data-theme="nikah-001"] .ni.ni.inv:not(.inv-story) .sec:is(.sec-gallery,.sec-events){max-width:none!important}}
+.ni-tree li,.ni-tree li:nth-child(even){border-radius:24px 3px 24px 3px;border:1px solid #D9A850}
+.ni-end{transform:scale(1.24)}
+.ni-shower{-webkit-mask:radial-gradient(58% 32% at 50% 50%,transparent 80%,#000);mask:radial-gradient(58% 32% at 50% 50%,transparent 80%,#000)}
+[data-theme="nikah-001"] .ni .closing-title{font-size:clamp(2.1rem,min(9.4vw,5.4svh),4.4rem)}
+[data-theme="nikah-001"] .ni .is-book .rsvp-hint{margin-top:26px;color:#FFE9DC}
+@media(min-aspect-ratio:1/1){.ni-end{transform:none}}
