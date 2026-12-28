@@ -1,0 +1,28 @@
+@import url(/engine/kit.css);
+/* Barkat (barkat-housewarming-001): the first milk boils over. Oxide red and ochre, hand-painted kitchen tiles, brass.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="barkat-housewarming-001"]{--bg:#FBF1DC;--card:#FFFBF0;--ink:#2A211C;--soft:#65503F;--main:#8E3218;--main-d:#6E2612;--accent:#1F6F8A;--title:#8E3218;--r:4px;--name-size:clamp(2.8rem,13vw,4.6rem);--art-h:56svh;--art-pos:50% 40%;--dw:200px;--dh:36px;
+  --display:"Kurale";--body:"Figtree","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/barkat-housewarming-001/assets/divider.svg)}
+[data-theme="barkat-housewarming-001"]{--tiles:url(/engine/templates/barkat-housewarming-001/assets/tile.svg)}
+[data-theme="barkat-housewarming-001"] .cover-sub{color:#1A5E76}
+/* bands of kitchen tile */
+[data-theme="barkat-housewarming-001"] .sec-countdown{max-width:none;background:var(--tiles) 0 0/52px 52px repeat-x,var(--tiles) 0 100%/52px 52px repeat-x,#F6DFB0;padding-top:98px;padding-bottom:98px}
+[data-theme="barkat-housewarming-001"] .cd-cell{border-radius:4px 4px 40px 40px;padding-bottom:20px;background:linear-gradient(105deg,#C08A2A,#FCE9A2 40%,#D9A63A);color:#4A1C08}
+[data-theme="barkat-housewarming-001"] .invite-card{border:26px solid;border-image:var(--tiles) 30% round;background-clip:padding-box;padding:26px 18px}
+[data-theme="barkat-housewarming-001"] .rsvp-seal{background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.85) 0 7%,transparent 22%),linear-gradient(105deg,#A8741A,#FCE9A2 45%,#C08A2A);color:#4A1C08}
+[data-theme="barkat-housewarming-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="barkat-housewarming-001"] .env.sc{--sc-bg:#2E130C;--sc-ink:#5A2410;--sc-name:#8E1E14;--sc-accent:#FFC46A;--sc-hi:#8E1E14;--sc-pill:#5A2410;--sc-pill-ink:#FFF6E6;--sc-say:10%;--sc-size:14cqw}
+body[data-theme="barkat-housewarming-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+.sc .flm{opacity:0}.sc.s-go .flm{opacity:1;transition:opacity 0.4s 0s ease}
+.sc.s-go .flm{animation:scFl .9s calc(var(--n,1)*-90ms) ease-in-out infinite;transform-origin:50% 100%}
+@keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
+.sc .foam{opacity:0;transform:translateY(26px) scaleY(.1);transform-origin:50% 100%}.sc.s-go .foam{opacity:1;transform:none;transition:transform 1.3s calc(0.7s + var(--n,0)*0ms) cubic-bezier(.2,1.5,.4,1),opacity .35s calc(0.7s + var(--n,0)*0ms)}
+.sc .milk{opacity:0;transform:scaleY(0);transform-origin:50% 0}.sc.s-go .milk{opacity:1;transform:none;transition:transform 1.2s calc(1.6s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(1.6s + var(--n,0)*0ms)}
+.sc .steam{opacity:0}.sc.s-go .steam{opacity:1;transition:opacity 1.2s 1.4s ease}
+.sc.s-go .steam{animation:scSt 3s ease-in-out infinite}@keyframes scSt{50%{transform:translateY(-10px)}}
+.sc .flame{opacity:0}.sc.s-fin .flame{opacity:1;transition:opacity 0.5s 0s ease}
+.sc.s-fin .flame{animation:scFl 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
+/* end opening */
+[data-theme="barkat-housewarming-001"] .inv{--foot:url(/engine/templates/barkat-housewarming-001/assets/cover.svg);--foot-r:1.2}
