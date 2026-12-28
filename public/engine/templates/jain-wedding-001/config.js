@@ -34,7 +34,7 @@ Object.assign(config.demo, {
   couple: { show: true, title: 'By lamplight', nameA: 'Hetvi', bioA: 'Counts to ten before she answers. Usually the answer is yes.', workA: 'Chartered accountant', nameB: 'Moksh', bioB: 'Feeds the birds first, and himself second.', workB: 'Textile designer' },
   story: { show: true, title: 'Four carvings', intro: 'Each one took its time.', milestones: [
     { title: 'A morning at the derasar', when: 'Paryushan, 2023', text: 'Two families asked for forgiveness on the same steps.', photo: '' },
-    { title: 'A pot of water', when: 'That summer', text: 'He carried it up the hill for her grandmother, twice.', photo: '' },
+    { title: 'A pot of water', when: 'Summer 2024', text: 'He carried it up the hill for her grandmother, twice.', photo: '' },
     { title: 'An honest answer', when: '2025', text: 'She told him his first design was dull. He started again.', photo: '' },
     { title: 'Side by side', when: 'Akshaya Tritiya, 2027', text: 'Both families said yes over sugarcane juice.', photo: '' } ], coupleMessage: 'The next one is yours to light.' },
   gallery: { show: true, title: 'Behind the stone', items: [{ photo: 'asset:photo-courtyard', caption: 'After the engagement' }, { photo: 'asset:photo-laughing', caption: 'The dull design' }, { photo: 'asset:photo-candle', caption: 'A hundred lamps' }, { photo: 'asset:photo-palace', caption: 'Old pillars, new shoes' }] },
