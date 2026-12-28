@@ -1,0 +1,45 @@
+@import url(/engine/kit.css);
+/* Front Page: newsprint, black ink and one red. League Gothic headlines, Newsreader for reading, a blackletter masthead. */
+[data-theme="30th-birthday-001"]{--bg:#F6F1E6;--card:#FFFDF7;--ink:#1A1718;--soft:#565051;--main:#C4122A;--main-d:#1A1718;--accent:#1A1718;--title:#1A1718;--line:#1a17184d;--r:0px;--rb:0px;--seal:0;--tw:400;--track:.005em;
+  --display:"League Gothic","Oswald",Impact,sans-serif;--body:"Newsreader",Georgia,serif;--divider:url(/engine/templates/30th-birthday-001/assets/divider.svg);--dw:100%;--dh:12px;--name-size:clamp(6rem,33vw,9.6rem);--name-size-wide:clamp(7rem,14vw,13rem);--cover-at:62px}
+[data-theme="30th-birthday-001"] .sec:not(.sec-cover)::before{max-width:none;background-size:100% 100%}
+[data-theme="30th-birthday-001"] :is(.sec-title,.closing-title){text-transform:uppercase;font-size:clamp(3rem,14.5vw,4.6rem);line-height:.95}
+[data-theme="30th-birthday-001"] .sec-head{border:0!important;padding:0!important;margin-bottom:18px}
+/* front page: masthead between rules, then the headline, the story and the picture */
+[data-theme="30th-birthday-001"] .cover-content{gap:4px}
+[data-theme="30th-birthday-001"] .cover-heading{align-self:stretch;padding:2px 0 7px;border-bottom:4px double var(--ink);font:700 clamp(1.9rem,9.4vw,2.7rem)/1.1 "UnifrakturCook",var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
+[data-theme="30th-birthday-001"] .cover-names{margin-top:12px;line-height:.86;text-transform:uppercase}
+[data-theme="30th-birthday-001"] .cover-sub{font:400 clamp(2rem,9.5vw,2.7rem)/1 var(--display);text-transform:uppercase;color:var(--main)}
+[data-theme="30th-birthday-001"] .cover-msg{font-size:1.1rem;color:var(--ink);line-height:1.42}
+[data-theme="30th-birthday-001"] .cover-date{align-self:stretch;margin-top:8px;padding-top:9px;border-top:1px solid var(--ink);font-size:clamp(1.6rem,7vw,2rem);text-transform:uppercase}
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="30th-birthday-001"] .k-tall{top:auto;bottom:0;height:100svh}[data-theme="30th-birthday-001"] .cover-inner{padding-bottom:calc(max(39svh,78vw) + 52px)}}
+/* story, countdown, notices */
+[data-theme="30th-birthday-001"] .invite-card{max-width:none;padding:0;background:none;box-shadow:none;text-align:left}
+[data-theme="30th-birthday-001"] .invite-in{align-items:flex-start}[data-theme="30th-birthday-001"] .invite-greeting{color:var(--main)}
+[data-theme="30th-birthday-001"] .invite-hosts{font:400 clamp(2.3rem,10.6vw,3.3rem)/1 var(--display);text-transform:uppercase}
+[data-theme="30th-birthday-001"] :is(.invite-request,.invite-msg){max-width:none;font-size:1.14rem;text-align:left}[data-theme="30th-birthday-001"] .invite-request{font-weight:600;color:var(--ink)}
+[data-theme="30th-birthday-001"] .invite-msg::first-letter{float:left;margin:.06em .1em 0 0;font:400 4.1em/.78 var(--display);color:var(--main)}
+[data-theme="30th-birthday-001"] .sec-countdown{max-width:none;background:var(--main);--title:#fff;--ink:#fff;--line:#ffffff80}[data-theme="30th-birthday-001"] .sec-countdown::before{display:none!important}
+[data-theme="30th-birthday-001"] .sec-countdown>*{max-width:600px;margin-inline:auto}[data-theme="30th-birthday-001"] .sec-countdown .cd-cell b{font-size:clamp(3.4rem,17vw,6rem);line-height:.95}[data-theme="30th-birthday-001"] .sec-countdown .cd-cell span{color:#fff}
+[data-theme="30th-birthday-001"] :is(.evs-name,.info-item b){font:400 1.95rem/1.02 var(--display);text-transform:uppercase}[data-theme="30th-birthday-001"] .info-item b{font-size:1.6rem}
+[data-theme="30th-birthday-001"] :is(.info-ico){border-radius:0}
+[data-theme="30th-birthday-001"] .sec-closing{max-width:none;background:#1A1718;--title:#fff;--soft:#d9d2c6;--main:#FFD04A;--ink:#fff;--on:#1A1718}[data-theme="30th-birthday-001"] .sec-closing::before{display:none!important}
+/* opening */
+.env.sc:has(.nwband){--sc-bg:#8E0C1D;--sc-ink:#fff;--sc-accent:#F7C32E;--sc-name:#1A1718;--sc-say-ink:#1A1718;--sc-pill:#1A1718;--sc-say:32.80%;--sc-size:calc(68*max(.25cqw,.12195cqh))}
+.sc:has(.nwband) .sc-say{gap:0}.sc:has(.nwband) .sc-name{line-height:1;text-transform:uppercase}.sc:has(.nwband) .sc-line{font:400 calc(21*max(.25cqw,.12195cqh))/1.1 var(--display);text-transform:uppercase;color:#C4122A;letter-spacing:.03em}
+.sc:has(.nwband) .sc-sk{letter-spacing:.08em;text-transform:none;font-weight:700}
+.sc .nwlow{transform-origin:200px 440px;transform:scaleY(var(--p))}.sc .nwshade{opacity:calc((1 - var(--p))*.85)}
+.sc .nwband{transform:translateY(calc(var(--p)*250px))}
+.sc.s-go .nwband{transform:translateY(660px) rotate(5deg);transition:transform .75s cubic-bezier(.5,0,.8,.5)}
+.sc .nwarrow{animation:nwNudge 2.6s ease-in-out infinite}@keyframes nwNudge{50%{transform:translateY(5px)}}
+.sc .nwsteam{opacity:.7;animation:nwSteam 4s ease-in-out infinite}@keyframes nwSteam{50%{transform:translateY(-5px);opacity:.25}}
+.nwbits i{left:calc(var(--r)*100%);top:60%;width:3cqw;height:2cqw;background:#F7C32E}.nwbits i:nth-child(3n){background:#fff}.nwbits i:nth-child(3n+1){background:#1A1718;border-radius:50%;height:2.4cqw;width:2.4cqw}
+.sc.s-pop .nwbits i{animation:nwPop calc(1.6s + var(--r)*1.2s) calc(var(--q)*.3s) cubic-bezier(.2,.7,.4,1) both}
+@keyframes nwPop{0%{opacity:0;transform:none}12%{opacity:1}55%{transform:translate(calc((var(--r) - .5)*60cqw),calc(-20cqh - var(--q)*50cqh)) rotate(300deg);opacity:1}100%{opacity:0;transform:translate(calc((var(--r) - .5)*80cqw),50cqh) rotate(700deg)}}
+[data-theme="30th-birthday-001"] .inv{--foot:url(/engine/templates/30th-birthday-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/30th-birthday-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="30th-birthday-001"] .inv{--seam:0%}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="30th-birthday-001"] .inv{--sky:.45}@media (max-width:899px){body[data-theme="30th-birthday-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="30th-birthday-001"] .inv,body[data-theme="30th-birthday-001"] .inv .sec-cover{--sky:0.5!important}}
