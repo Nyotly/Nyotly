@@ -30,3 +30,4 @@
 .gt:not(#_) .is-plain.pk-sec:not(.sec-closing){background:#CFE6E0}.gt-cut{margin-bottom:12px}.gt-rooms li{position:relative}
 @media (prefers-reduced-motion:reduce){.gb *,.gt *{transition:none!important;animation:none!important}}
 @media (min-width:900px){.gt:not(#_) .cover-inner{top:7svh}.gt-rooms{max-width:1080px;gap:30px}.gt-rooms li{display:grid;grid-template-columns:1.150fr 1fr;align-items:center;gap:30px}.gt-rooms li:nth-child(2n) .gt-cut{order:2}.gt-cut{width:100%;height:440px;margin:0}.gt-tape{width:min(900px,100%);margin-inline:auto}.gt-tape .is-case{left:0}.gt-tape .is-blade{left:124px;width:calc((100% - 140px)*var(--o))}.gt-rolls{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));max-width:1080px;gap:60px 50px}.gt-tiles{grid-template-columns:1fr 1fr;max-width:1000px;gap:44px}.gt-tiles li:nth-child(2n){grid-template-columns:116px 1fr;text-align:left}.gt-tiles li:nth-child(2n) .is-tile{order:0}}
+.gt:not(#_) .fam-col{padding:20px 16px}
