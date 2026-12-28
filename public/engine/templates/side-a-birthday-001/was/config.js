@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T10:16:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Side A (side-a-birthday-001) — Birthday, retro. Design studio batch 7, 19 Dec 2026.
 // Concept: a milestone birthday (50, 60, 70) as a long-playing record from the years the birthday star grew up in.

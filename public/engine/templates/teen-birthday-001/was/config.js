@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T10:16:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Teen birthday (13 to 17): a dark bedroom, a phone with one unread message. A tap fills the chat with bubbles and the LED strip lights the wall.
 // Art: scripts/art/d_teen_birthday.py. Demo date: Saturday 22 May 2027.

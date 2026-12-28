@@ -29,7 +29,7 @@ export const config = {
   },
 
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
-  own: true, since: '2026-12-25T20:50:00Z',
+  own: true, since: '2026-12-28T10:16:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Put this one on', prompt: 'Move the needle to the record', label: 'Invitation: a record to put on' },
   music: { mood: 'festive', optIn: true, volume: .35, fadeInMs: 2000 },

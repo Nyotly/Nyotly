@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T10:16:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Inaam (inaam-birthday-001) — Birthday (children), bright and playful. Design studio, 21 Dec 2026.
 // Concept: a child's birthday as the prize in a toy claw machine. A candy-coloured arcade machine stands lit up, its

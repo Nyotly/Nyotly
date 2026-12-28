@@ -9,7 +9,7 @@ export const config = design({
     features: ['A gold key to turn', 'A piano you can play', 'Trumpet, bass and drums that answer', 'A dressing-room mirror that lights', 'Photographs on a hand fan', 'A metronome counting down', 'Street lamps to the door', 'Coat-check notes', 'The key as the reply', 'A curtain call'] },
   fonts: ['Limelight', 'Josefin Sans:wght@400;600;700'],
   palette: { black: '#15110F', champagne: '#EBD3A6', coral: '#FF7461', blush: '#FBE4D9', brass: '#A9803F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T10:16:00Z',
   live: true,
   opening: { type: 'own', kicker: 'You are expected inside', prompt: 'Turn the key', label: 'Invitation: a 21st birthday evening' },
   music: { mood: 'elegant', optIn: true },

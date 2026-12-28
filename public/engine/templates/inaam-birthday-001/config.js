@@ -29,7 +29,7 @@ export const config = {
   },
 
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
-  own: true, since: '2026-12-25T20:50:00Z',
+  own: true, since: '2026-12-28T10:16:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Fun starts here', prompt: 'Drop the coin in the slot', label: 'Invitation: a toy arcade to switch on' },
   music: { mood: 'cheerful', optIn: true, volume: .3, fadeInMs: 2000 },

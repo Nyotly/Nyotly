@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T10:16:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // 18th birthday: a rooftop neon sign at midnight. The guest switches on the 1, the two rings of the 8 and the key, tube by tube.
 // Art: scripts/art/d_18th_birthday.py. Demo date: Saturday 19 June 2027; the cake is cut at midnight, when the birthday starts.
