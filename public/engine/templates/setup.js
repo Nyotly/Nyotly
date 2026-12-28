@@ -1,5 +1,5 @@
 // What every design gets, whether it is loaded with all the others (registry.js) or on its own (loadTemplate).
-import { musicSection } from '../music/library.js';
+import { musicSection } from '../songs.js';
 
 // Engine-standard features every template inherits without extra work.
 /** Temporary site-wide price (₹) — every design, every order. null = each design's own price. */

@@ -15,7 +15,11 @@
 /engine/templates/*/assets/*
   Cache-Control: public, max-age=2592000, immutable
 
-/engine/music/*
+# Songs only, never code: a code file kept for a year stops old visitors' invitations from opening
+/engine/music/*.m4a
+  Cache-Control: public, max-age=31536000, immutable
+
+/engine/music/*.webm
   Cache-Control: public, max-age=31536000, immutable
 
 # Brand fonts: file names never change content

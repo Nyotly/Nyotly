@@ -15,6 +15,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .boot-seal{width:72px;height:72px;border-radius:50%;animation:bootpulse 1.4s ease-in-out infinite}
 @keyframes bootpulse{50%{transform:scale(.92);opacity:.7}}
 .boot h1{font-family:var(--serif,serif);font-weight:500;font-size:1.8rem;margin:16px 0 8px}
+.boot-again{margin-top:18px;background:#6B0F24;color:#FFF8EC;cursor:pointer}.boot-lost{display:block;margin-top:16px;color:var(--muted,#655B67)}
 .boot p{color:var(--muted,#655B67);max-width:36ch;margin:0 auto}
 
 /* ───────── Envelope (structure + motion) ───────── */

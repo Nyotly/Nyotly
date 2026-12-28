@@ -551,7 +551,7 @@ function openingPreloads(templateId: string): string {
   if (c.layout === 'book') imgs.push('<link rel="preload" as="style" href="/engine/book.css">');   // book designs: the page structure
   const css = c.theme?.stylesheet ? `<link rel="preload" as="style" href="${c.theme.stylesheet}">` : '';
   // the scripts this one design needs, all at once instead of one after another
-  const js = [`/engine/templates/${c.id}/config.js`, '/engine/templates/setup.js', '/engine/render.js', '/engine/fields.js', '/engine/schema.js', '/engine/library/wedding.js', '/engine/library/celebration.js', '/engine/library/details.js', '/engine/details.js', '/engine/music/library.js', ...(c.own ? [`/engine/templates/${c.id}/own.js`, '/engine/openings/shell.js'] : []), ...(c.own ? [] : [((OPENINGS as any)[o.type] || OPENINGS.envelope)[0]])]
+  const js = [`/engine/templates/${c.id}/config.js`, '/engine/templates/setup.js', '/engine/render.js', '/engine/fields.js', '/engine/schema.js', '/engine/library/wedding.js', '/engine/library/celebration.js', '/engine/library/details.js', '/engine/details.js', '/engine/songs.js', ...(c.own ? [`/engine/templates/${c.id}/own.js`, '/engine/openings/shell.js'] : []), ...(c.own ? [] : [((OPENINGS as any)[o.type] || OPENINGS.envelope)[0]])]
     .map(u => `<link rel="modulepreload" href="${u}">`).join('');
   const fonts = typeof c.theme?.fonts === 'string' && /^https:\/\/fonts\.googleapis\.com\/[^"<>\s]+$/.test(c.theme.fonts) ? `<link rel="preload" as="style" href="${c.theme.fonts.replace(/&/g, '&amp;')}">` : '';
   return js + css + fonts + imgs.join('');
