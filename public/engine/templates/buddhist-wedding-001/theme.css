@@ -62,3 +62,4 @@ body[data-theme="buddhist-wedding-001"] .music-ctl{background:#F39A2E;border-rad
 [data-theme="buddhist-wedding-001"] .bd .bd-sec.bd-sec:has(.bd-tale){overflow:visible;overflow:clip}
 
 [data-theme="buddhist-wedding-001"] .bd .is-open .rsvp-hint{display:none}
+.bo-say::before{content:"";position:absolute;z-index:-1;left:50%;top:-20%;width:min(120%,620px);height:150%;translate:-50% 0;background:radial-gradient(closest-side,#1D4C84 58%,rgba(29,76,132,0))}
