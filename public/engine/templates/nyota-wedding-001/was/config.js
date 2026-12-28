@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T09:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { SIGNATURE } from '../../../prices.js';
 import { weddingSchema } from '../../../library/wedding.js';
 // Template: Nyota Wedding · न्योता (first called Rajwada; the ID and file paths keep that word) (nyota-wedding-001). A complete wedding website, not a card.
