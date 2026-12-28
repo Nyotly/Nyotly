@@ -5,7 +5,7 @@ const G = { A: ['M0 6L2.1 0L4.2 6M.8 4H3.4', 4.2], B: ['M0 0V6H2.3Q4 6 4 4.4T2.4
   '&': ['M4.200 6L.8 1.700Q.4 0 1.9 0T3 1.6Q2.8 2.500 1.300 3.100Q0 3.700 0 4.600Q.200 6 1.800 6Q3.600 6 4 3.700', 4.2], '.': ['M0 5.900V6', 0], ',': ['M.2 5.8L-.2 6.700', .2], '!': ['M0 0V4M0 5.900V6', 0], '?': ['M0 1.200Q.4 0 1.700 0Q3.300 0 3.300 1.500Q3.300 2.500 1.700 3.200V4.200M1.700 5.900V6', 3.3], '-': ['M0 3H2', 2], "'": ['M0 0V1.200', 0], ':': ['M0 1.900V2M0 4.900V5', 0] };
 export const plain = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").replace(/[–—]/g, '-').toUpperCase();
 export const canBend = s => { const t = plain(s); return !!t && [...t].every(c => c === ' ' || G[c]); };
-const GAP = 1.55, SP = 2.6;
+const GAP = 1.55, SP = 3.9;
 const wide = w => [...w].reduce((n, c) => n + G[c][1] + GAP, -GAP), mat = (u, x, y) => new DOMMatrix([u, 0, 0, u, x, y]);
 
 /** lay words out in a box: { u unit, w tube width, lines, H, path } */
