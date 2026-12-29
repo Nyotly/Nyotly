@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Ganpati Darshan: a mandal's public pandal by night. One ring of the big bell and the strings of bulbs switch on row by row,
-// until Ganpati shines at the far end of the queue. Art: scripts/art/d_ganpati_darshan.py.
+// Ganpati Darshan: a mandal's public pandal by night. The guest walks the queue under one lit gate after another, the bulbs come on row by
+// row, and Ganpati shines at the end of it (own.js). Art: scripts/art/d_ganpati_darshan.py and puja_pieces.py.
 // Ganeshotsav 2027: Saturday 4 September to Anant Chaturdashi, Tuesday 14 September (Drik Panchang, Hindutone).
 export const config = design({
   id: 'ganpati-darshan-001', name: 'Mandal Lights', occasion: 'puja', for: ['ganpati-darshan'], titleSuffix: 'Ganpati Darshan invitation',
   words: { name: 'Mandal or host name', sub: 'Line below (e.g. invites you for darshan)', date: 'First day of darshan', time: 'Lights and aarti time' },
-  card: { opens: 'Ring the bell at the gate', style: 'Modern', palette: 'dark',
-    summary: 'A pandal waits in the dark. Guests ring the big bell, strings of bulbs switch on row by row, and Ganpati appears at the end of the queue.',
-    features: ['Ring-the-bell opening', 'Bulbs that light row by row', 'Darshan and aarti timings', 'Countdown to the lights', 'Venue with Google Maps', 'Guest RSVP', 'Festive music'] },
+  card: { opens: 'Walk the queue to Bappa', style: 'Modern', palette: 'dark',
+    summary: 'A Ganpati Darshan invitation: your guest drags forward under one lit gate after another, until the pandal stands full size and every bulb is on.',
+    features: ['A walk through lit gates', 'Lights that change at a touch', 'Invitation as a donation receipt', 'Token machine for the days', 'Darshan passes on straps', 'Selfie point for photos', 'The queue from above', 'Walkie-talkies for the notes', 'Placard with the guest’s name', 'Switchboard behind the stage'] },
   fonts: ['Khand:wght@500;600;700', 'Mukta:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { night: '#0B1238', bulb: '#FFC24A', pink: '#FF4F8B', aqua: '#2FD6C0', royal: '#1D2A72' },
-  look: { foot: 'scene', cover: 'full', cards: 'ticket', count: 'strip', info: 'grid' },
-  live: true, acts: { leave: [200, 570, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
-  opening: { act: 'tap', kickerHi: 'गणपती बाप्पा मोरया', kicker: 'The queue starts here', sayKick: 'Come for darshan at', prompt: 'Ring the big bell', label: 'Invitation: Ganpati Darshan at the mandal',
-    steps: [[350, 'r0'], [650, 'r1'], [950, 'r2'], [1250, 'r3'], [1550, 'r4'], [1900, 'lit']], nameAt: 2500, leaveAt: 5800 },
-  music: { mood: 'festive' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kickerHi: 'गणपती बाप्पा मोरया', kickerLang: 'mr', kicker: 'The queue starts here', sayKick: 'Come for darshan at', prompt: 'Drag up to walk in', label: 'Invitation: Ganpati Darshan at the mandal' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Lights come on in', events: 'Darshan passes', venue: 'Find the pandal', info: 'For an easy darshan', rsvp: 'When are you coming?', closing: 'Ganpati Bappa Morya!' },
   demo: {
     cover: { partnerA: 'Vatsalya Nagar Mitra Mandal', subtitle: 'invites you for Ganpati darshan', heading: 'Sarvajanik Ganeshotsav', message: 'Our children built Bappa a palace.', date: '2027-09-04', time: '19:00', city: 'Dadar, Mumbai' },
@@ -25,4 +23,10 @@ export const config = design({
     rsvp: 'Tell us your evening and how many you are. Our volunteers will look out for you.', deadline: '2027-09-03', closing: ['Ganpati Bappa Morya!', 'Come once for the lights, and once in the quiet morning.', 'Vatsalya Nagar Mitra Mandal']
   }
 });
+config.demo.gallery = { show: true, title: 'Selfie point', items: [{ photo: 'asset:photo', caption: 'Fourth hour, still smiling' }, { photo: 'asset:kids', caption: 'Our youngest volunteers' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  photo: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' },
+  kids: { src: `${LIB}family-siblings-hug.webp`, alt: 'A sample photograph of two children' }
+};
 export default config;
