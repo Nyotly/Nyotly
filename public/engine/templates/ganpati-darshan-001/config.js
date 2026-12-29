@@ -10,7 +10,7 @@ export const config = design({
     features: ['A walk through lit gates', 'Lights that change at a touch', 'Invitation as a donation receipt', 'Token machine for the days', 'Darshan passes on straps', 'Selfie point for photos', 'The queue from above', 'Walkie-talkies for the notes', 'Placard with the guest’s name', 'Switchboard behind the stage'] },
   fonts: ['Khand:wght@500;600;700', 'Mukta:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { night: '#0B1238', bulb: '#FFC24A', pink: '#FF4F8B', aqua: '#2FD6C0', royal: '#1D2A72' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T23:44:00Z',
   opening: { kickerHi: 'गणपती बाप्पा मोरया', kickerLang: 'mr', kicker: 'The queue starts here', sayKick: 'Come for darshan at', prompt: 'Drag up to walk in', label: 'Invitation: Ganpati Darshan at the mandal' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Lights come on in', events: 'Darshan passes', venue: 'Find the pandal', info: 'For an easy darshan', rsvp: 'When are you coming?', closing: 'Ganpati Bappa Morya!' },

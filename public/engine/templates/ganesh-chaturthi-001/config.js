@@ -10,7 +10,7 @@ export const config = design({
     features: ['Bappa drawn in one line', 'Modaks to offer', 'Cymbals round the days', 'Programme as an aarti book', 'Marigolds spring up round the photos', 'His mouse runs the lanes', 'Four offerings for the notes', 'Modak steamer with the guest’s name', 'Rangoli that grows ring by ring'] },
   fonts: ['Baloo 2:wght@500;600;700', 'Mukta:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { ivory: '#FFF7E8', crimson: '#A3163A', marigold: '#F29A1C', leaf: '#2F7034', ink: '#3A0E1C' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T23:44:00Z',
   opening: { kickerHi: '॥ गणपती बाप्पा मोरया ॥', kickerLang: 'mr', kicker: 'Bappa is coming home', sayKick: 'Ganeshotsav at home with', prompt: 'Follow the chalk line', label: 'Invitation: Ganesh Chaturthi at home' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Bappa arrives in', events: 'Aarti & darshan', venue: 'Come home to us', rsvp: 'Will you join the aarti?' },

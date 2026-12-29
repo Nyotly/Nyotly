@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T23:44:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Ganpati Darshan: a mandal's public pandal by night. One ring of the big bell and the strings of bulbs switch on row by row,
 // until Ganpati shines at the far end of the queue. Art: scripts/art/d_ganpati_darshan.py.

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T23:44:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Ganesh Chaturthi: Bappa sits in a flower makhar at home. The guest makes the three classic offerings (durva, red hibiscus,
 // modak); each one travels to the thali, then the samai lamps light and the family's name appears.
