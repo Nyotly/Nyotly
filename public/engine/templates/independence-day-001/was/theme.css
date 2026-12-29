@@ -1,0 +1,36 @@
+@import url(/engine/kit.css);
+/* Pandrah August: a printed poster of kites over the rooftops. Paper white, navy type, one accent ink at a time. */
+[data-theme="independence-day-001"]{--bg:#FBF8F1;--card:#FFFFFF;--ink:#14145A;--soft:#45466E;--main:#0A0A7A;--main-d:#0A0A7A;--accent:#FF671F;--title:#0A0A7A;--name:#0A0A7A;--r:4px;--tw:800;--art-h:52svh;--art-pos:50% 30%;--line:rgba(20,20,90,.24);--rb:4px;
+  --display:"Big Shoulders Display","Tiro Devanagari Hindi",sans-serif;--body:"Work Sans",system-ui,sans-serif;--divider:url(/engine/templates/independence-day-001/assets/divider.svg);--dw:170px;--dh:36px;--name-size:clamp(3.3rem,16vw,5.6rem);--name-size-wide:clamp(4.4rem,7.4vw,7.4rem);--track:.005em}
+[data-theme="independence-day-001"] :is(.sec-title,.cover-names,.closing-title,.invite-names){text-transform:uppercase;line-height:.98}
+[data-theme="independence-day-001"] .sec-title{font-size:clamp(2.6rem,12vw,3.8rem)}
+[data-theme="independence-day-001"] .cover-date{font-size:clamp(1.6rem,7vw,2.1rem)}
+@media (max-width:899px){[data-theme="independence-day-001"] .cover-content{text-align:left;align-items:flex-start}[data-theme="independence-day-001"] .cover-names{text-align:left}[data-theme="independence-day-001"] .cover-msg{margin-left:0}}
+[data-theme="independence-day-001"] .cover-heading{color:#B23A00}
+/* the invitation: a plain printed notice with one saffron margin */
+[data-theme="independence-day-001"] .invite-card{border-radius:0;box-shadow:none;border-top:3px solid #0A0A7A;border-bottom:3px solid #0A0A7A;background:none;max-width:560px}
+[data-theme="independence-day-001"] .sec-countdown{max-width:none;background:#1B6B42;color:#fff;--ink:#fff;--title:#fff;--line:rgba(255,255,255,.4)}
+[data-theme="independence-day-001"] .sec-countdown>*{max-width:600px;margin-inline:auto}
+[data-theme="independence-day-001"] .sec-countdown::before{display:none!important}
+[data-theme="independence-day-001"] .inv[data-lcount=line] .cd-cell{color:#fff}[data-theme="independence-day-001"] .inv[data-lcount=line] .cd-cell b{color:#fff;font-size:clamp(2.8rem,13vw,4.4rem)}
+[data-theme="independence-day-001"] .inv[data-lcards=list] .evs-time{font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1.1;color:#B23A00}
+[data-theme="independence-day-001"] .evs-name{text-transform:uppercase}
+[data-theme="independence-day-001"] .info-ico{border-radius:4px}[data-theme="independence-day-001"] .info-item:nth-child(even) .info-ico{background:#1B6B42}
+[data-theme="independence-day-001"] .sec-rsvp{max-width:none;background:radial-gradient(#FFC9A6 1.6px,transparent 2px) 0 0/11px 11px,#FFE6D6}
+[data-theme="independence-day-001"] .sec-rsvp>*{max-width:560px;margin-inline:auto}
+[data-theme="independence-day-001"] .rsvp-seal{border-radius:6px;width:170px;height:84px;box-shadow:7px 7px 0 #FF9A62}
+[data-theme="independence-day-001"] .rsvp-seal span{font-size:2rem;letter-spacing:.06em}
+/* opening */
+body[data-theme="independence-day-001"] .env.sc{--sc-bg:#DDE3F3;--sc-ink:#14145A;--sc-hi:#B23A00;--sc-accent:#FF8A4A;--sc-name:#0A0A7A;--sc-say:7.6%;--sc-size:14.5cqw;--sc-weight:800;--sc-pill:#0A0A7A;--sc-pill-ink:#fff}
+body[data-theme="independence-day-001"] .sc-name{text-transform:uppercase;line-height:.96}
+.sc{--k:calc(.3 + var(--p)*.7)}
+.sc .id-kite{transform:translate(calc((1 - var(--k))*-22px),calc((1 - var(--k))*354px)) scale(calc(.42 + var(--p)*.58))}
+.sc-pic svg .id-str{transform-origin:204px 706px}.sc .id-str{transform:scale(var(--k))}
+.sc:not(.is-down,.s-begun) .id-kite{animation:idBob 4s ease-in-out infinite}@keyframes idBob{50%{translate:3px -5px}}
+.sc .id-kites{opacity:0;transform:translateY(40px)}.sc.s-open .id-kites{opacity:1;transform:none;transition:opacity .7s ease,transform 1.3s cubic-bezier(.2,.8,.3,1)}
+.sc .id-dove{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}.sc .d0{--dx:80px;--dy:300px}.sc .d1{--dx:90px;--dy:250px}.sc .d2{--dx:-90px;--dy:270px}.sc .d3{--dx:-80px;--dy:330px}
+.sc.s-open .id-dove{opacity:1;transform:none;transition:transform 1.5s cubic-bezier(.2,.7,.3,1),opacity .3s ease}.sc.s-open :is(.d1,.d3){transition-delay:.18s}
+.id-pet i{left:calc(20% + var(--r)*60%);top:4%;width:2.8cqw;height:1.9cqw;border-radius:70% 20% 70% 20%;background:#F08A14}.id-pet i:nth-child(3n){background:#E84A6F}.id-pet i:nth-child(3n+1){background:#FFC83A}
+.sc.s-petals .id-pet i{animation:idFall calc(2.4s + var(--q)*1.8s) calc(var(--r)*.5s) cubic-bezier(.3,.3,.6,1) both}
+@keyframes idFall{0%{opacity:0;transform:none}8%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*40cqw),76cqh) rotate(calc(var(--r)*640deg))}}
+[data-theme="independence-day-001"] .inv{--foot:url(/engine/templates/independence-day-001/assets/cover.svg);--foot-r:1.2}
