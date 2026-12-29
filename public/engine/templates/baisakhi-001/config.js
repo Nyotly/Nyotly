@@ -23,11 +23,11 @@ export const config = design({
   }
 });
 config.demo.events.items[0].venue = 'Village gurdwara (demo)';
-config.demo.gallery = { show: true, title: 'Last year at the mela', items: [{ photo: 'asset:family', caption: 'Three generations, one lunch' }, { photo: 'asset:friends', caption: 'The cousins from Ludhiana' }, { photo: 'asset:kids', caption: 'After the tractor ride' }] };
+config.demo.gallery = { show: true, title: 'Last year at the mela', items: [{ photo: 'asset:family', caption: 'All of us, before lunch' }, { photo: 'asset:friends', caption: 'Home from Ludhiana for the day' }, { photo: 'asset:kids', caption: 'After the tractor ride' }] };
 const LIB = '/assets/nyotly-birthday/32-family-moments/';
 config.assets = {
   family: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' },
-  friends: { src: `${LIB}family-friends-surprise.webp`, alt: 'A sample photograph of friends together' },
+  friends: { src: `${LIB}family-mother-hug.webp`, alt: 'A sample photograph of a mother and her daughter' },
   kids: { src: `${LIB}family-siblings-hug.webp`, alt: 'A sample photograph of two children' }
 };
 export default config;

@@ -26,7 +26,7 @@ export const config = design({
 config.demo.gallery = { show: true, title: 'Fished out from last year', items: [{ photo: 'asset:friends', caption: 'Before anyone got wet' }, { photo: 'asset:kids', caption: 'The two who would not come out' }] };
 const LIB = '/assets/nyotly-birthday/32-family-moments/';
 config.assets = {
-  friends: { src: `${LIB}family-friends-surprise.webp`, alt: 'A sample photograph of friends together' },
-  kids: { src: `${LIB}family-children-bubbles.webp`, alt: 'A sample photograph of children playing' }
+  friends: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' },
+  kids: { src: `${LIB}family-siblings-hug.webp`, alt: 'A sample photograph of two children' }
 };
 export default config;

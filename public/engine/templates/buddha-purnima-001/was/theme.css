@@ -1,0 +1,37 @@
+@import url(/engine/kit.css);
+/* Vaishakha Moon: moonlit blue-grey, pale gold and a little lotus pink; calm open letters. */
+[data-theme="buddha-purnima-001"]{--bg:#16233A;--card:#203150;--ink:#F1F3F0;--soft:#C4CFDB;--main:#E9CF94;--main-d:#2E4467;--on:#1A2438;--accent:#F2B7C4;--title:#F3E3B8;--r:20px;--tw:700;
+  --display:"Philosopher","Tiro Devanagari Hindi",Georgia,serif;--body:"Nunito Sans",system-ui,sans-serif;--divider:url(/engine/templates/buddha-purnima-001/assets/divider.svg);--dw:230px;--dh:42px;--name-size:clamp(2.5rem,11.5vw,4.1rem);--cover-at:13svh;
+  --path:solid}
+body[data-theme="buddha-purnima-001"] .music-ctl{color:#F1F3F0}body[data-theme="buddha-purnima-001"] .music-btn{color:#F1F3F0}body[data-theme="buddha-purnima-001"] .music-eq i{background:#E9CF94}
+[data-theme="buddha-purnima-001"] .cover-heading{color:#E9CF94}
+[data-theme="buddha-purnima-001"] .inv[data-lcards=path] .evs::after{width:27px;height:27px;left:2px;background:#E9CF94 url(/engine/templates/buddha-purnima-001/assets/seal.svg) center/94% no-repeat}
+[data-theme="buddha-purnima-001"] .inv[data-lcards=path] .evs::before{border-left-width:2px;opacity:.55}
+/* the invitation is a moonlit panel; the countdown cells are four moons */
+[data-theme="buddha-purnima-001"] .invite-card{border-radius:240px 240px 22px 22px;padding-top:76px;background:linear-gradient(#34496C,#203150 70%);box-shadow:inset 0 0 0 1px rgba(233,207,148,.45)}
+[data-theme="buddha-purnima-001"] .inv[data-lcount] .cd-cell{background:radial-gradient(circle at 40% 36%,#FFFDF0,#F3E3B8 70%,#DEC88F);color:#2A2A2C;box-shadow:0 0 34px rgba(248,235,192,.26)}[data-theme="buddha-purnima-001"] .inv[data-lcount] .cd-cell b{color:#22304C}
+[data-theme="buddha-purnima-001"] .sec-countdown{max-width:none;background:linear-gradient(#16233A,#2C4263 60%,#16233A)}
+/* the five colours of the Buddhist flag, once, above the reply */
+[data-theme="buddha-purnima-001"] .sec-rsvp{max-width:none;background:linear-gradient(90deg,#2F57B5 0 20%,#F4C430 0 40%,#C93636 0 60%,#fff 0 80%,#E98232 0) top/100% 5px no-repeat,#1C2C48}
+[data-theme="buddha-purnima-001"] .rsvp-seal{background:url(/engine/templates/buddha-purnima-001/assets/seal.svg) center/92% no-repeat,radial-gradient(circle at 40% 36%,#FFFDF0,#F3E3B8 65%,#DEC88F);width:142px;height:142px;box-shadow:0 0 60px rgba(248,235,192,.35)}
+[data-theme="buddha-purnima-001"] .rsvp-seal span{background:#F6E9C6;border-radius:50%;padding:12px 6px;font-size:1.12rem}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="buddha-purnima-001"] .inv:not(.inv-story) .cover-inner{padding-top:60px}}
+/* opening */
+body[data-theme="buddha-purnima-001"] .env.sc{--sc-bg:#101B31;--sc-ink:#F1F3F0;--sc-accent:#E9CF94;--sc-name:#F8EBC0;--sc-pill:rgba(14,24,44,.82);--sc-pill-ink:#F1F3F0;--sc-say:8.6%;--sc-size:11cqw;--sc-weight:700}
+.sc .bp-moon{transform:translateY(178px)}
+.sc :is(.bp-light,.bp-leaves,.bp-path){opacity:0}
+.sc .bp-lamp{opacity:0}
+.sc .l0{transform:translate(-74px,36px) scale(.8)}.sc .l1{transform:translate(20px,38px) scale(.8)}.sc .l2{transform:translate(-64px,40px) scale(.8)}.sc .l3{transform:translate(-26px,42px) scale(.8)}.sc .l4{transform:translate(-90px,20px) scale(.8)}
+.sc .bp-stars{animation:bpTwinkle 7s ease-in-out infinite}
+@keyframes bpTwinkle{50%{opacity:.6}}
+.sc.s-moon .bp-moon{transform:none;transition:transform 2.3s cubic-bezier(.22,.7,.25,1)}
+.sc.s-moon .bp-light{opacity:1;transition:opacity 2.2s ease}
+.sc.s-leaves :is(.bp-leaves,.bp-path){opacity:1;transition:opacity 1.4s ease}
+.sc.s-lamps .bp-lamp{opacity:1;transform:none;transition:opacity .7s ease,transform 2.8s cubic-bezier(.2,.7,.25,1)}
+.sc.s-lamps .l1{transition-delay:.15s}.sc.s-lamps .l0{transition-delay:.3s}.sc.s-lamps .l3{transition-delay:.45s}.sc.s-lamps .l4{transition-delay:.6s}
+[data-theme="buddha-purnima-001"] .inv{--foot:url(/engine/templates/buddha-purnima-001/assets/cover.svg);--foot-r:2.05}
+[data-theme="buddha-purnima-001"] .inv{--sky:.36}
+@media (max-width:899px){body[data-theme="buddha-purnima-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="buddha-purnima-001"] .inv{--sky:.53}@media (max-width:899px){body[data-theme="buddha-purnima-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */
