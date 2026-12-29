@@ -1,22 +1,19 @@
 import { design } from '../../kit.js';
-// Vishu: the Vishukkani. The guest comes with eyes closed, as everyone in a Kerala home does; one touch opens them, and the
-// uruli with konna, kani vellari, valkannadi, coconut, fruit and gold is the first sight of the new year.
-// Art: scripts/art/d_vishu.py. Vishu 2027 (1 Medam): Thursday 15 April 2027 (Prokerala, Office Holidays). The sun enters Mesha on the
+// Vishu: everyone in a Kerala home comes to the Vishukkani with closed eyes. The guest lifts their own eyelids and the kani is the first sight (own.js).
+// Art: scripts/art/d_vishu.py and puja_pieces.py. Vishu 2027 (1 Medam): Thursday 15 April 2027 (Prokerala, Office Holidays). The sun enters Mesha on the
 // afternoon of 14 April, so in Kerala the kani is seen before dawn on the 15th.
 export const config = design({
   id: 'vishu-001', name: 'First Sight', occasion: 'festivals', for: ['vishu'], titleSuffix: 'Vishu invitation',
   words: { name: 'Family or host name', sub: 'Line below (e.g. invites you for Vishukkani and sadya)', date: 'Vishu date', time: 'Kani time' },
-  card: { opens: 'Open your eyes to the kani', style: 'Traditional', palette: 'dark',
-    summary: 'A Vishu invitation: guests begin with eyes closed. One touch opens them on the golden kani, and the lamps burn while your family’s name appears.',
-    features: ['Opening-eyes moment', 'Original Vishukkani in a bell-metal uruli', 'Kani, kaineettam and sadya timings', 'Countdown to Vishu morning', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
+  card: { opens: 'Lift your eyelids to the kani', style: 'Traditional', palette: 'dark',
+    summary: 'A Vishu invitation: guests come with closed eyes, lift their eyelids, and the golden kani slowly comes into focus with your family’s name above it.',
+    features: ['Opening-eyes moment', 'A kani that names what you touch', 'Kasavu cloth that unfolds', 'Konna tree that fills until the day', 'A window for each hour of the day', 'Photos in the valkannadi', 'Canoe up the canal to the venue', 'Crackers with notes', 'A leaf laid with the guest’s name', 'Kaineettam at the end'] },
   fonts: ['Manjari:wght@400;700', 'Mulish:wght@400;600;700', 'Noto Serif Malayalam:wght@500;600'],
   palette: { teak: '#2A130A', konna: '#FFD23F', kasavu: '#FFF9EA', bronze: '#C08A2A', leaf: '#3F7A2E' },
-  look: { foot: 'wide', cover: 'full', cards: 'list', count: 'round', info: 'chips' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [200, 440, 2.2], rsvp: { cam: [200, 500, 400], ar: 1 } },
-  opening: { act: 'tap', kickerHi: 'വിഷുക്കണി', kickerLang: 'ml', kicker: 'Keep your eyes closed', sayKick: 'Happy Vishu from', prompt: 'Now open your eyes', label: 'Invitation: Vishu at home',
-    steps: [[1000, 'lit'], [1500, 'gold']], nameAt: 2400, leaveAt: 6200, bits: { n: 20, cls: 'vsPetals' } },
-  music: { mood: 'devotional' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kickerHi: 'വിഷുക്കണി', kickerLang: 'ml', kicker: 'Your eyes are closed', sayKick: 'Happy Vishu from', prompt: 'Slide up to open them', label: 'Invitation: Vishu at home' },
   blessingLang: 'ml',
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until Vishu morning', events: 'From kani to sadya', venue: 'Our house', info: 'Before you come', rsvp: 'Shall we lay a leaf for you?' },
   demo: {
     cover: { partnerA: 'The Puthenveettil Family', subtitle: 'invites you for Vishukkani and sadya', heading: 'Vishu 2027', message: 'Let the first thing you see this year be konna flowers, a lit lamp and people who are happy you came.', date: '2027-04-15', time: '05:00', city: 'Thrissur, Kerala' },
@@ -27,4 +24,10 @@ export const config = design({
     rsvp: 'Tell us how many, and if you will come for the kani, the sadya or both.', deadline: '2027-04-12', closing: ['Happy Vishu', 'May the year be as full as the uruli.', 'Everyone at Puthenveettil']
   }
 });
+config.demo.gallery = { show: true, title: 'In the mirror, last year', items: [{ photo: 'asset:elder', caption: 'Ammamma, who sets the kani' }, { photo: 'asset:kids', caption: 'Two who tried to peep' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  elder: { src: `${LIB}family-grandparents-blessing.webp`, alt: 'A sample photograph of grandparents giving a blessing' },
+  kids: { src: `${LIB}family-siblings-hug.webp`, alt: 'A sample photograph of two children' }
+};
 export default config;
