@@ -1,5 +1,5 @@
-lohri-001
-makar-sankranti-001
-pongal-001
-uttarayan-001
-saraswati-puja-001
+lohri-001@old
+makar-sankranti-001@old
+pongal-001@old
+uttarayan-001@old
+saraswati-puja-001@old
