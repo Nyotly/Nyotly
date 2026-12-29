@@ -5,6 +5,7 @@ import { Motion } from '/motion/motion.js';
 import { toneFor } from './fields.js';
 import { eventInstant } from './schema.js';
 import { pageOrder } from './library/details.js';
+import { inviteMessage } from './library/message.js';
 import { forHost, mixedSides, sideOf, SIDE_LABEL } from './library/host.js';
 import { details } from './details.js';
 
@@ -489,11 +490,11 @@ export const sections = {
 
   closing(c, ctx) {
     const url = ctx.shareUrl;
-    const text = `${namesText(ctx.content.cover)} — you're invited!`;
+    const text = inviteMessage(ctx.content, { url, occasion: ctx.config?.occasion, id: ctx.config?.id });
     const status = h('p', { class: 'share-status', 'aria-live': 'polite' });
     const share = async () => {
       try {
-        if (navigator.share) { await navigator.share({ title: text, url }); return; }
+        if (navigator.share) { await navigator.share({ title: namesText(ctx.content.cover), text }); return; }
         await navigator.clipboard.writeText(url); status.textContent = 'Link copied.';
       } catch (e) { if (e && e.name !== 'AbortError') status.textContent = url; }
     };
@@ -507,7 +508,7 @@ export const sections = {
       ornament(),
       url && c.share !== false ? h('div', { class: 'share-row' },
         h('button', { type: 'button', class: 'btn btn-gold', onclick: share }, 'Share invitation'),
-        h('a', { class: 'btn btn-line', href: `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, target: '_blank', rel: 'noopener noreferrer' }, 'Share on WhatsApp')) : null,
+        h('a', { class: 'btn btn-line', href: `https://wa.me/?text=${encodeURIComponent(text)}`, target: '_blank', rel: 'noopener noreferrer' }, 'Share on WhatsApp')) : null,
       status,
       h('a', { class: 'made-with', href: '/' }, 'Created with ', h('b', { text: 'NYOTLY' })));
   }

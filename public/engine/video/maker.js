@@ -3,6 +3,7 @@
 // and the soundtrack into a video file. Nothing is uploaded; the server only sells the clean version (src/video.ts).
 import { VIDEO_PRICE } from '../prices.js';
 import { DESIGNS, CATS, lengthOf } from './designs.js';
+import { openPdf } from '../pdf/go.js';
 
 const W = 720, H = 1280, FORM = 'ny_video_form';
 let D = DESIGNS[0];
@@ -340,6 +341,7 @@ export async function mount(root) {
   root.replaceChildren($('div', { class: 'vm' },
     $('div', { class: 'vm-stage' }, canvas, bar),
     $('div', { class: 'vm-side' }, cats, pick, form, $('div', { class: 'vm-actions' }, prev, buy, check), note,
+      $('button', { type: 'button', class: 'vm-link vm-pdf', onclick: () => { if (!S.bride.trim() || !S.groom.trim()) { say('Please add both names first. Then the PDF is filled in for you.'); return; } store.set(FORM, S); openPdf({ video: true }); } }, 'Free PDF invitation with these details →'),
       $('p', { class: 'vm-small', text: `The free preview carries a PREVIEW mark. ₹${VIDEO_PRICE} gives the clean HD video (with a small NYOTLY mark), made on your phone. Change the details and make it again any time on this phone, free.` }))));
   setBuy(); checkPaid().then(setBuy);
   try { await assets(say); say(''); paintPoster(); } catch (e) { say(e.message); }

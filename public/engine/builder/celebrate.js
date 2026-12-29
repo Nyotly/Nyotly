@@ -71,7 +71,7 @@ function particles(canvas, kind) {
 }
 
 /* ── the overlay ─────────────────────────────────────────────────────── */
-export function open({ config, draft, guestUrl, price, start = false }) {
+export function open({ config, draft, guestUrl, price, start = false, waText = '' }) {
   loadCss();
   const occ = config?.occasion || 'wedding', wish = wishFor(occ);
   const names = namesText(draft?.cover) || '';
@@ -152,7 +152,7 @@ export function open({ config, draft, guestUrl, price, start = false }) {
     clip.append(paper);
     const roller = el('div', 'cel-roller'); roller.setAttribute('aria-hidden', 'true');
 
-    const wa = `https://wa.me/?text=${encodeURIComponent(`You're invited${names ? ` — ${names}` : ''}! Open the invitation: ${guestUrl}`)}`;
+    const wa = `https://wa.me/?text=${encodeURIComponent(waText || `You're invited${names ? ` — ${names}` : ''}! Open the invitation: ${guestUrl}`)}`;
     const acts = el('div', 'cel-acts');
     const pr = el('button', 'cel-btn', 'Print / save PDF'); pr.type = 'button';
     const share = el('a', 'cel-btn cel-btn-wa', 'Share on WhatsApp'); share.href = wa; share.target = '_blank'; share.rel = 'noopener';
