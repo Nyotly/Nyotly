@@ -388,3 +388,21 @@ def pankha(a): return rect(148, 0, 6, 40, '#5B6B8C') + circ(151, 48, 14, '#7C8BA
 def katta(a, r=100):   # the fortune teller of folded paper from above, 200 x 200
     c = ('#FF4F8B', '#FFE04A', '#1FC7B6', '#8A6BFF'); return ''.join(at(100, 100, path('M0 0L-96 0L-96 -96L0 -96Z', '#fff') + path('M0 0L-96 -96L0 -96Z', '#EEF1FA') + path('M-14 -14L-90 -14L-90 -90L-14 -90Z', c[i], o=.94) + path('M-14 -14L-90 -90L-14 -90Z', '#fff', o=.22) + line('M0 0L-96 -96M0 0V-96M0 0H-96', '#1B2F66', 1.6), r=i * 90) for i in range(4))
 out('friendship-day', FD, {'bench': (380, 150, 0, 0, bench), 'sir': (130, 220, 0, 0, sir), 'pankha': (302, 64, 0, 0, pankha), 'katta': (200, 200, 0, 0, katta), 'smiley': (40, 40, 20, 20, lambda a: FD['smiley'](17))})
+# ── Independence Day ── print-poster pieces; by design no National Flag, chakra or emblem
+ID = load('independence_day'); at, rect, circ, path, line, ell = (ID[k] for k in 'at rect circ path line ell'.split())
+def shehar(a, W=900, H=300):   # the rooftops, cut like a two-colour print
+    o = ''
+    for x, w, h, c, lt, n, m in ((0, 96, 150, '#7C89C9', '#E8ECFA', 3, 5), (88, 110, 206, '#4A59B0', '#DDE3F8', 4, 7), (206, 90, 130, '#A6B0DC', '#F2F4FC', 3, 4), (290, 128, 236, '#7C89C9', '#E8ECFA', 4, 8), (426, 92, 168, '#4A59B0', '#DDE3F8', 3, 5), (512, 124, 122, '#A6B0DC', '#F2F4FC', 5, 4), (640, 100, 220, '#4A59B0', '#DDE3F8', 3, 7), (736, 92, 150, '#7C89C9', '#E8ECFA', 3, 5), (822, 90, 190, '#A6B0DC', '#F2F4FC', 3, 6)): o += ID['block'](a, x, H - h, w, h, c, lt, n, m)
+    return o + ''.join(at(x, H, ID['peepal'](a, h, '#3D9A63', '#1F6B42')) for x, h in ((66, 110), (250, 84), (470, 120), (610, 90), (800, 116)))
+def kabutar(a): return at(60, 62, ID['dove'](a, 84))
+out('independence-day', ID, {'shehar': (900, 300, 0, 0, shehar), 'kabutar': (124, 100, 0, 0, kabutar), 'laddu': (120, 84, 60, 74, lambda a: ID['laddus'](a, 104)), 'patang': (90, 90, 45, 45, lambda a: ID['patang'](a, 40, '#E84A6F', '#FFB2C2'))})
+# ── Milad-un-Nabi ── the lane without its lights, and the lights alone
+MN = load('milad_un_nabi'); at, circ, path, rect, ell = (MN[k] for k in 'at circ path rect ell'.split())
+def gali(a, lit):
+    s = open(f'{D}/d_milad_un_nabi.py').read(); s = s[s.index('def scene()'):s.index('def cover()')].replace('a = Art(400, 820)', 'a = A0').replace("a.save(OUT + 'scene.svg')", 'pass').replace('L.layers()', 'KEEP(L)').replace("g('madlit', at(194, 420, glow(a, 110, '#EFFFF3', .5)))", "''").replace("g('noor', at(196, 440, glow(a, 230, '#D9FFE4', .75)))", "''"); K = []
+    MN.update(A0=a, KEEP=lambda L: K.append(L.layers()) or L.wire); exec(s, MN); MN['scene']()
+    if lit: a.body = [at(196, 440, MN['glow'](a, 230, '#D9FFE4', .5)), at(194, 420, MN['glow'](a, 110, '#EFFFF3', .5)), K[0]]
+    return ''
+def dabba(a):   # a carton for the ration drive, open at the top; 200 x 190
+    return path('M20 60L60 34H180L140 60Z', '#8A5A2E') + path('M20 60H140V180H20Z', a.lin('#D9A566', '#C08645')) + path('M140 60L180 34V150L140 180Z', '#A66E34') + path('M20 60L4 84H122L140 60Z', '#E8BC82') + path('M140 60L180 34L196 58L158 86Z', '#CF9753')
+out('milad-un-nabi', MN, {'gali': (400, 820, 0, 0, lambda a: gali(a, 0)), 'noor': (400, 820, 0, 0, lambda a: gali(a, 1)), 'gulab': (30, 30, 15, 15, lambda a: MN['rose'](a, 12, ('#F7A3B8', '#DB4F78', '#97264B'))), 'jhaad': (160, 80, 80, 66, lambda a: MN['rosebush'](a, 14, 130, 2)), 'dabba': (200, 190, 0, 0, dabba), 'gumbad': (150, 170, 75, 118, lambda a: MN['dome'](a, 66))})
