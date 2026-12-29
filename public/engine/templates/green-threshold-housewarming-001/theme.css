@@ -33,3 +33,5 @@
 .gt:not(#_) .fam-col{padding:20px 16px}
 
 .gb-pen{width:32px;height:107px;margin:-107px 0 0 -16px}.gb-ask{top:max(60px,8svh)}.gt-keys{display:block;width:min(72vw,360px);aspect-ratio:553/437;margin:0 auto 18px;background:url(/assets/nyotly-housewarming/01-keys-and-locks/hands-key-handover.webp) 50% 50%/contain no-repeat;filter:drop-shadow(0 13px 11px rgba(0,20,14,.45))}
+
+@media (max-height:640px){.gb-pen{width:24px;height:80px;margin:-80px 0 0 -12px}}@media (min-width:900px){.gb-ask{top:3svh;font-size:3rem}}
