@@ -1,0 +1,4 @@
+FIX  gudi-padwa-001 by touch
+     · stopped: locator.tap: Timeout 30000ms exceeded. ¦ Call log: ¦   - waiting for locator('.rsvp-seal') ¦     - locator resolved to <button type="button" aria-expanded="false" aria-controls="rsvp-panel" class="rsvp-seal gx-mine pk-touch" aria-label="Answer the invitation">…</button> ¦   - attempting tap action ¦     2 × waiting for element to be visible, enabled and stable ¦       - element is not visible ¦     - retrying tap action ¦     - waiting 20ms ¦     2 × waiting for element to be visible, enabled and stable ¦       - element is not visible ¦     - retrying tap action ¦       - waiting 100ms ¦     56 × waiting for element to be visible, enabled and stable
+PASS holika-dahan-001 by touch
+2 designs, 1 with notes; the stand-in database answered 406 requests
