@@ -9,7 +9,7 @@ export const config = design({
     features: ['Harvest opening', 'Wheat that bows from the finger', 'Phulkari stitched round the invitation', 'Days painted on a trolley', 'The day’s plan on hand fans', 'Photos in a mela wheel', 'A drive in to the venue', 'Notes over a glass of lassi', 'Bhangra to finish'] },
   fonts: ['Rozha One', 'Mukta Mahee:wght@400;600;700', 'Baloo Paaji 2:wght@600;700'],
   palette: { wheat: '#FFF0C2', turquoise: '#0B5F68', mustard: '#F2B019', phulkari: '#A3163F', ink: '#2B2118' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:17:00Z',
   opening: { kickerHi: 'ਵਿਸਾਖੀ', kickerLang: 'pa', kicker: 'The wheat is ready', sayKick: 'Celebrate Baisakhi with', prompt: 'Sweep the sickle across', label: 'Invitation: Baisakhi harvest mela' },
   blessingLang: 'pa', order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Baisakhi is in', events: 'The day on the farm', venue: 'Come to the village', info: 'Before you come', rsvp: 'Shall we expect you?' },

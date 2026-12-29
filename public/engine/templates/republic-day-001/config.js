@@ -10,7 +10,7 @@ export const config = design({
     features: ['Fly-past you lead with a finger', 'Four words of the Preamble, said together', 'Cadets who carry the countdown', 'Programme pinned as medals', 'Photos as floats in the parade', 'School bus up the hill to the venue', 'Loudspeaker notices', 'A chair with the guest’s name', 'Bugle call at the end'] },
   fonts: ['Cinzel:wght@500;600;700', 'Source Sans 3:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { navy: '#0C1D45', mist: '#A98FA6', sandstone: '#F4E3BF', saffron: '#FF7A2A', green: '#1F8F55' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:17:00Z',
   opening: { kickerHi: 'गणतंत्र दिवस', kicker: 'The sky is clear for the fly-past', sayKick: 'Republic Day at', prompt: 'Lead them across the sky', label: 'Invitation: Republic Day function' },
   order: ['cover', 'invite', 'custom', 'countdown', 'events', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the unfurling', events: 'Order of the day', venue: 'The parade ground', info: 'For our guests', rsvp: 'Will you be with us?', closing: 'Jai Hind' },

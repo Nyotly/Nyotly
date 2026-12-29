@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:17:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Rang Panchami: the guest stands in the court of a Nashik wada holding a brass pichkari. Pushing the handle up drives out five jets of
 // five colours; behind it lies a rahad, the square stone colour tank that Nashik fills only for this day.

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:17:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Vishu: the Vishukkani. The guest comes with eyes closed, as everyone in a Kerala home does; one touch opens them, and the
 // uruli with konna, kani vellari, valkannadi, coconut, fruit and gold is the first sight of the new year.

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:17:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Rongali (Bohag) Bihu. The guest taps the dhol; the pepa answers and a gamosa, white with red woven phul, is let down with the
 // host's name on it. Japi, kopou phool (foxtail orchid) and tea slopes set the place.

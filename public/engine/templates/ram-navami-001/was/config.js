@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:17:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Ram Navami: Shri Ram was born at midday, so the invitation opens at noon. One touch: the sun climbs over Ayodhya and the Sarayu to
 // the top of the sky, a ray falls through the bow-shaped rail into the cradle (the feeling of the Surya Tilak), and the bells ring.

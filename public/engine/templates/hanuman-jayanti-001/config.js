@@ -10,7 +10,7 @@ export const config = design({
     features: ['Three leaps to the sun', 'A gada that shakes the hill', 'Invitation on a shendur wall', 'Wrestlers’ stone countdown', 'The day on a lamp tower', 'Photos in a wall calendar', 'One leap to the mandir', 'Notes on the mountain of herbs', 'The guest’s name on rui leaves', 'A langur at the laddoos'] },
   fonts: ['Rozha One', 'Mukta:wght@400;500;600;700;800'],
   palette: { peach: '#FFF1E3', sindoor: '#C4210F', kesari: '#FF8A1E', plum: '#4E0F35', forest: '#2F5A3C' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:17:00Z',
   opening: { kickerHi: 'जय बजरंगबली', kicker: 'He saw a ripe fruit in the sky', sayKick: 'Hanuman Jayanti at', prompt: 'Swipe up to leap', label: 'Invitation: Hanuman Jayanti' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Days to sunrise', events: 'From dawn to the palkhi', venue: 'The temple', info: 'Good to know', rsvp: 'Will you come at dawn?' },

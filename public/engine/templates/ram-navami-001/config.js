@@ -10,7 +10,7 @@ export const config = design({
     features: ['Surya Tilak opening with a mirror', 'Conch and a rain of flowers over Ayodhya', 'Invitation on a page of Ram naam', 'Sundial countdown to noon', 'The day on temple pennants', 'Photos in lotuses', 'Floating stones to your home', 'Arrows that carry a note', 'A cradle with the guest’s name', 'The squirrel’s pebbles'] },
   fonts: ['Yatra One', 'Sarala:wght@400;700', 'Tiro Devanagari Hindi'],
   palette: { sun: '#FFD84A', sky: '#7CC4E4', sarayu: '#1D5F80', kesari: '#E8501E', cream: '#FFF9E0' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:17:00Z',
   opening: { kickerHi: '॥ जय श्री राम ॥', kicker: 'Bring the sun to him', sayKick: 'At noon, Ram Janm with', prompt: 'Lead the light with a finger', label: 'Invitation: Ram Navami' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Noon on Ram Navami is in', events: 'The day', venue: 'Come to our home', info: 'Good to know', rsvp: 'Will you rock the cradle?' },

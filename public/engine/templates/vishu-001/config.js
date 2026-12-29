@@ -10,7 +10,7 @@ export const config = design({
     features: ['Opening-eyes moment', 'A kani that names what you touch', 'Kasavu cloth that unfolds', 'Konna tree that fills until the day', 'A window for each hour of the day', 'Photos in the valkannadi', 'Canoe up the canal to the venue', 'Crackers with notes', 'A leaf laid with the guest’s name', 'Kaineettam at the end'] },
   fonts: ['Manjari:wght@400;700', 'Mulish:wght@400;600;700', 'Noto Serif Malayalam:wght@500;600'],
   palette: { teak: '#2A130A', konna: '#FFD23F', kasavu: '#FFF9EA', bronze: '#C08A2A', leaf: '#3F7A2E' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:17:00Z',
   opening: { kickerHi: 'വിഷുക്കണി', kickerLang: 'ml', kicker: 'Your eyes are closed', sayKick: 'Happy Vishu from', prompt: 'Slide up to open them', label: 'Invitation: Vishu at home' },
   blessingLang: 'ml',
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

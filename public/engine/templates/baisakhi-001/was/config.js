@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:17:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Baisakhi: a wall of ripe wheat fills the screen. One tap sends a gust through it: the wheat parts, sparrows fly up and the
 // village mela appears, with the dhol, tied sheaves, a sickle and lassi on a phulkari cloth. The gurdwara stands far across the fields.

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:17:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Republic Day: a misty January morning on the parade road. One touch and three aircraft cross the sky with saffron, white and green smoke,
 // the lamps glow and the band steps off. Smoke colours only, no flag is drawn, so nothing can lie over it. Art: scripts/art/d_republic_day.py.
