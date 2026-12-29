@@ -1,0 +1,19 @@
+@import url(/engine/kit.css);
+/* Bappa Morya: warm ivory, crimson and marigold; Baloo 2's round letters like a hand-painted mandal sign. */
+[data-theme="ganesh-chaturthi-001"]{--bg:#FFF7E8;--card:#FFFDF6;--ink:#3A0E1C;--soft:#6B3F49;--main:#A3163A;--main-d:#6B0D25;--accent:#F29A1C;--title:#8E1230;--r:22px;--tw:700;
+  --display:"Baloo 2","Mukta",sans-serif;--body:"Mukta",system-ui,sans-serif;--divider:url(/engine/templates/ganesh-chaturthi-001/assets/divider.svg);--dw:220px;--dh:38px;--mark:#F29A1C}
+[data-theme="ganesh-chaturthi-001"] .evs::after{background:radial-gradient(circle,#FFC83A 32%,#F08A14 34% 68%,#C9560C 70%)}
+[data-theme="ganesh-chaturthi-001"] .sec-rsvp,[data-theme="ganesh-chaturthi-001"] .sec-countdown{max-width:none;background:#FCE7BE}
+/* opening */
+.env.sc[data-act=each]:has(.bappa){--sc-bg:#3A0819;--sc-accent:#FFC83A;--sc-say:9%;--sc-size:11cqw;--sc-weight:700}
+.sc .lit{opacity:0}.sc .flame{transform:scale(0);transform-origin:50% 100%}
+.sc .offer{transition:transform .9s cubic-bezier(.3,.9,.3,1)}
+.sc .offer:not(.on){animation:bmBob 4.4s ease-in-out infinite}.sc .o1:not(.on){animation-delay:-1.5s}.sc .o2:not(.on){animation-delay:-2.9s}
+@keyframes bmBob{50%{transform:translateY(-6px)}}
+.sc .o0.on{transform:translate(64px,-100px) scale(.86)}.sc .o1.on{transform:translate(0,-92px) scale(.9)}.sc .o2.on{transform:translate(-64px,-100px) scale(.86)}
+.sc.s-lamps .flame{transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.sc.s-lit .lit{opacity:1;transition:opacity 1s ease}
+.sc.s-lit .petals i{animation:bmFall calc(2.6s + var(--r)*2s) calc(var(--q)*1.4s) ease-in both}
+.petals i{left:calc(var(--r)*100%);top:-4%;width:3.4cqw;height:2.6cqw;border-radius:70% 20% 70% 20%;background:#FFB02E}.petals i:nth-child(3n){background:#E4405F}
+@keyframes bmFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*40cqw),108cqh) rotate(calc(var(--r)*720deg))}}
+[data-theme="ganesh-chaturthi-001"] .inv{--foot:url(/engine/templates/ganesh-chaturthi-001/assets/cover.svg);--foot-r:1.2}

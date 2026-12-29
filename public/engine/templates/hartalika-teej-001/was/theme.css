@@ -1,0 +1,41 @@
+@import url(/engine/kit.css);
+/* Phulera: a deep green night, tuberose white, bangle red and one warm lamp. */
+[data-theme="hartalika-teej-001"]{--bg:#0B3227;--card:#124336;--ink:#F8F5E6;--soft:#CFE0D2;--main:#F0C24B;--on:#17281C;--main-d:#1D5B47;--accent:#D62A45;--title:#FBE9B5;--name:#FFF9E3;--r:20px;--tw:600;--line:rgba(214,231,208,.24);--path:solid;
+  --display:"Laila","Tiro Devanagari Hindi",serif;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/hartalika-teej-001/assets/divider.svg);--dw:240px;--dh:42px;--cover-at:15svh;--name-size:clamp(2.6rem,11.6vw,4.2rem)}
+body[data-theme="hartalika-teej-001"] .music-ctl{--on:#F8F5E6}
+[data-theme="hartalika-teej-001"] .cover-msg{max-width:27ch}
+@media (max-width:899px){[data-theme="hartalika-teej-001"] .cover-inner{padding-inline:46px}[data-theme="hartalika-teej-001"] .cover-names{font-size:clamp(2.5rem,11.4vw,4.2rem)}}
+/* the invitation hangs from a garland */
+[data-theme="hartalika-teej-001"] .invite-card{position:relative;border-radius:14px 14px 130px 130px;padding:46px 26px 64px;background:linear-gradient(#174E3F,#0F3C30);box-shadow:inset 0 0 0 1px rgba(240,194,75,.45),inset 0 0 0 7px #0F3C30,inset 0 0 0 8px rgba(240,194,75,.28)}
+/* red and green glass bangles in place of plain rules */
+[data-theme="hartalika-teej-001"] .sec-countdown{max-width:none;background:linear-gradient(#0B3227,#7A1430 30%,#6A1029);background-color:#6A1029;--soft:#F6DDE0;--line:rgba(255,226,190,.35)}
+[data-theme="hartalika-teej-001"] .inv[data-lcount=line] .cd-cell b{color:#FFE7A6}
+[data-theme="hartalika-teej-001"] .inv[data-lcards=path] .evs::before{border-left:2px solid #C9D3A4;opacity:.55}
+[data-theme="hartalika-teej-001"] .inv[data-lcards=path] .evs::after{width:19px;height:19px;left:6px;background:none;background:#0B3227;border:4px solid #E5485F;box-shadow:0 0 0 3px #2BA362,0 0 0 5px #F0C24B;border-radius:50%}
+[data-theme="hartalika-teej-001"] .sec-events{padding-top:70px}
+[data-theme="hartalika-teej-001"] .evs-dress{background:#7A1430;color:#FFF1E6}
+[data-theme="hartalika-teej-001"] .info-ico{background:#C42A44;color:#fff}
+[data-theme="hartalika-teej-001"] .sec-rsvp{max-width:none;background:linear-gradient(#0B3227,#15503F)}
+[data-theme="hartalika-teej-001"] .rsvp-seal{background:#C42A44;color:#fff;box-shadow:0 0 0 5px #124336,0 0 0 9px #2BA362,0 0 0 12px #124336,0 0 0 16px #F0C24B;margin-bottom:22px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="hartalika-teej-001"] .inv:not(.inv-story) .cover-msg{max-width:36ch}body[data-theme="hartalika-teej-001"] .inv:not(.inv-story,[data-lcover=frame]) .k-wide{width:100%}}
+@media (max-width:899px){[data-theme="hartalika-teej-001"] .scroll-cue{display:none}}
+/* opening */
+body[data-theme="hartalika-teej-001"] .env.sc{--sc-bg:#08271E;--sc-ink:#F8F5E6;--sc-accent:#F0C24B;--sc-name:#FFF3C9;--sc-say:8.4%;--sc-size:10.5cqw;--sc-weight:600;--sc-pill:rgba(5,28,21,.86)}
+.sc .tj-ph{transform:translateY(-352px)}
+.sc:not(.s-down) .tj-ph{animation:tjHang 6s ease-in-out infinite}@keyframes tjHang{0%,100%{transform:translateY(-352px)}50%{transform:translateY(-346px)}}
+.sc :is(.tj-lit,.tj-pool){opacity:0}.sc .tj-fl{transform:scale(0)}.sc-pic svg .tj-fl{transform-origin:50% 92%}
+.sc.s-down .tj-ph{transform:none;transition:transform 2s cubic-bezier(.22,.9,.3,1.06)}
+.sc.s-l0 .f0,.sc.s-l1 .f1,.sc.s-l2 .f2,.sc.s-l3 .f3{transform:none;transition:transform .6s cubic-bezier(.3,1.7,.5,1)}
+.sc.s-l1 .tj-pool{opacity:1;transition:opacity 1.2s ease}
+.sc.s-lit .tj-lit{opacity:1;transition:opacity 1.4s ease}
+.sc.s-l0 .tj-petals i{animation:tjFall calc(3.2s + var(--r)*2s) calc(var(--q)*1.2s) ease-in both}
+.tj-petals i{left:calc(18% + var(--r)*64%);top:36%;width:2.8cqw;height:2cqw;border-radius:70% 20% 70% 20%;background:#F4F0DC}.tj-petals i:nth-child(3n){background:#E5485F}.tj-petals i:nth-child(4n){background:#F6A53A}
+@keyframes tjFall{0%{opacity:0;transform:none}12%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*30cqw),46cqh) rotate(calc(var(--r)*600deg))}}
+[data-theme="hartalika-teej-001"] .inv{--foot:url(/engine/templates/hartalika-teej-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/hartalika-teej-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="hartalika-teej-001"] .inv{--sky:.22}
+@media (max-width:899px){body[data-theme="hartalika-teej-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="hartalika-teej-001"] .inv{--sky:.5}
+@media (max-width:899px){body[data-theme="hartalika-teej-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="hartalika-teej-001"] .inv,body[data-theme="hartalika-teej-001"] .inv .sec-cover{--sky:0.55!important}body[data-theme="hartalika-teej-001"] .inv{--name-size:clamp(2.3rem,9.4vw,3.2rem)}}
