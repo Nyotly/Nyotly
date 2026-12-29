@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T13:10:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Ugadi: shadruchulu, the six tastes. On a red-oxide floor with muggu the guest drops neem flowers, jaggery, raw mango, tamarind,
 // salt and green chilli into a bell-metal bowl, and they turn into Ugadi pachadi (bevu-bella in Karnataka).

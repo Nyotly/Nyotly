@@ -11,7 +11,7 @@ export const config = design({
   palette: { mango: '#F3F7DA', leaf: '#2F6B1F', floor: '#8C3522', turmeric: '#F2C53A', jaggery: '#7A3E10' },
   look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'tiles', info: 'grid' },
   live: true, acts: { leave: [200, 460, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T13:10:00Z',
   opening: { kickerHi: 'ఉగాది శుభాకాంక్షలు', kickerLang: 'te', kicker: 'Hang the mango leaves', sayKick: 'Happy Ugadi from', prompt: 'Run a finger across the door', label: 'Invitation: Ugadi at home' },
   blessingLang: 'te',
   order: ['cover', 'invite', 'custom', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

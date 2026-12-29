@@ -11,7 +11,7 @@ export const config = design({
   palette: { night: '#0A1F27', teal: '#1D5663', silver: '#D3E4E8', ash: '#E9EEEC', copper: '#E59A62' },
   look: { foot: 'scene', cover: 'full', cards: 'list', count: 'line', info: 'list', head: 'center' },
   live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T13:10:00Z',
   opening: { kickerHi: 'ॐ नमः शिवाय', kicker: 'The great night of Shiva', sayKick: 'Mahashivratri at', prompt: 'Ring the bell three times', label: 'Invitation: Mahashivratri' },
   titles: { countdown: 'Until the first prahar', events: 'Four prahars, one night', venue: 'The temple', info: 'For the vigil', rsvp: 'Will you keep the night with us?' },
   demo: {

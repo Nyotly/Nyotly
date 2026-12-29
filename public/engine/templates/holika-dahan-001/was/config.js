@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T13:10:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Holika Dahan: the holi of wood, straw and cow-dung garlands (badkulla) waits under the full moon of Phalgun. The guest presses
 // and holds, the fire climbs, sparks go up. Art: scripts/art/d_holika_dahan.py.
