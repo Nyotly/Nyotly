@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Hanuman Jayanti: he was born at sunrise and leapt at the sun, thinking it a ripe fruit. The guest pulls that red sun up over the
-// forest until it stands behind the gada; the temple flag opens and the herbs on Dronagiri glow.
-// Art: scripts/art/d_hanuman_jayanti.py. Hanuman Jayanti (Chaitra Purnima) 2027: Tuesday 20 April. Telugu and Tamil dates differ.
+// Hanuman Jayanti: he was born at sunrise and leapt at the sun, thinking it a ripe fruit. The guest leaps with him, past the forest
+// and the clouds, until the red fruit fills the sky and the gada comes down before it (own.js). He is not drawn.
+// Art: scripts/art/d_hanuman_jayanti.py and puja_pieces.py. Hanuman Jayanti (Chaitra Purnima) 2027: Tuesday 20 April. Telugu and Tamil dates differ.
 export const config = design({
   id: 'hanuman-jayanti-001', name: 'Sun Like a Fruit', occasion: 'puja', for: ['hanuman-jayanti'], titleSuffix: 'Hanuman Jayanti invitation',
   words: { name: 'Temple, group or family name', sub: 'Line below (e.g. invites you for the sunrise janma)', date: 'Hanuman Jayanti date', time: 'First kirtan or aarti time' },
-  card: { opens: 'Pull the red sun up', style: 'Traditional', palette: 'festive',
-    summary: 'A Hanuman Jayanti invitation: guests pull the red sun up over a dark forest, it stops behind the shining gada, and the temple flag flies.',
-    features: ['Pull-up sunrise opening', 'Original gada, temple flag and Dronagiri', 'Kirtan, janma and palkhi timings', 'Countdown', 'Venue with Google Maps', 'Guest RSVP', 'Devotional music'] },
+  card: { opens: 'Leap at the sun', style: 'Traditional', palette: 'festive',
+    summary: 'A Hanuman Jayanti invitation: guests leap past the forest and the clouds to a sun like a ripe fruit, and the gada comes down before it with your name.',
+    features: ['Three leaps to the sun', 'A gada that shakes the hill', 'Invitation on a shendur wall', 'Wrestlers’ stone countdown', 'The day on a lamp tower', 'Photos in a wall calendar', 'One leap to the mandir', 'Notes on the mountain of herbs', 'The guest’s name on rui leaves', 'A langur at the laddoos'] },
   fonts: ['Rozha One', 'Mukta:wght@400;500;600;700;800'],
   palette: { peach: '#FFF1E3', sindoor: '#C4210F', kesari: '#FF8A1E', plum: '#4E0F35', forest: '#2F5A3C' },
-  look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'big', info: 'notes', head: 'left' },
-  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 230, dir: -1 }, kickerHi: 'जय बजरंगबली', kicker: 'Before sunrise', sayKick: 'Hanuman Jayanti at', prompt: 'Pull the sun up', label: 'Invitation: Hanuman Jayanti',
-    steps: [[150, 'flag'], [600, 'shine'], [900, 'herbs']], nameAt: 1500, leaveAt: 5000, bits: { n: 18, cls: 'hjp' } },
-  music: { mood: 'devotional' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:17:00Z',
+  opening: { kickerHi: 'जय बजरंगबली', kicker: 'He saw a ripe fruit in the sky', sayKick: 'Hanuman Jayanti at', prompt: 'Swipe up to leap', label: 'Invitation: Hanuman Jayanti' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Days to sunrise', events: 'From dawn to the palkhi', venue: 'The temple', info: 'Good to know', rsvp: 'Will you come at dawn?' },
   demo: {
     cover: { partnerA: 'Shri Maruti Mandir', subtitle: 'invites you for the sunrise janma', heading: 'Hanuman Jayanti 2027', message: 'Come in the dark, sing the kirtan, and be there when the first sun touches the gada.', date: '2027-04-20', time: '05:00', city: 'Satara, Maharashtra' },
@@ -25,4 +23,10 @@ export const config = design({
     rsvp: 'Tell us how many are coming, so the kitchen can cook for all.', deadline: '2027-04-17', closing: ['Jai Bajrangbali', 'May he give you strength, courage and a light heart. See you before the sun.', 'Shri Maruti Mandir Trust']
   }
 });
+config.demo.gallery = { show: true, title: 'Before the sun, last year', items: [{ photo: 'asset:kids', caption: 'First in the prasad line' }, { photo: 'asset:three', caption: 'Aaji and Ajoba, up at four with him' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  kids: { src: `${LIB}family-siblings-hug.webp`, alt: 'A sample photograph of two children' },
+  three: { src: `${LIB}family-grandparents-blessing.webp`, alt: 'A sample photograph of grandparents giving a blessing' }
+};
 export default config;

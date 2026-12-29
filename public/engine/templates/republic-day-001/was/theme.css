@@ -1,0 +1,38 @@
+@import url(/engine/kit.css);
+/* Republic Day: navy before sunrise, sandstone, and pages with illuminated corners like the hand-made Constitution. */
+[data-theme="republic-day-001"]{--bg:#0C1D45;--card:#162C60;--ink:#F6F1E6;--soft:#D2D9EC;--main:#F4E3BF;--on:#10204A;--main-d:#1D3670;--accent:#FF9A52;--title:#F9E9C8;--name:#FFFFFF;--r:6px;--tw:600;--line:rgba(244,227,191,.28);--rb:6px;
+  --display:"Cinzel","Tiro Devanagari Hindi",serif;--body:"Source Sans 3",system-ui,sans-serif;--divider:url(/engine/templates/republic-day-001/assets/divider.svg);--dw:230px;--dh:44px;--cover-at:12svh;--art-pos:50% 100%;--name-size:clamp(2.3rem,10.6vw,3.8rem);--name-size-wide:clamp(3rem,4.4vw,4.6rem);
+  --corner:url(/engine/templates/republic-day-001/assets/corner.svg)}
+body[data-theme="republic-day-001"] .music-ctl{--on:#F9E9C8}
+[data-theme="republic-day-001"] .cover-heading{color:#FFC08A}
+@media (max-width:899px){[data-theme="republic-day-001"] .scroll-cue{display:none}[data-theme="republic-day-001"] .cover-msg{max-width:28ch}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="republic-day-001"] .inv:not(.inv-story,[data-lcover=frame]) .k-wide{width:100%}}
+/* the invitation is one page of parchment with four painted corners */
+[data-theme="republic-day-001"] .invite-card{--ink:#1B2350;--soft:#4A4A66;--main:#8A2B1C;--name:#14245A;color:#1B2350;position:relative;background:linear-gradient(#F8ECD0,#F1DFB8);border-radius:3px;padding:92px 34px;box-shadow:0 24px 50px -24px #000}
+[data-theme="republic-day-001"] .invite-card::before,[data-theme="republic-day-001"] .invite-card::after{content:"";position:absolute;left:8px;right:8px;height:88px;background:var(--corner) left top/88px no-repeat;pointer-events:none}
+[data-theme="republic-day-001"] .invite-card::before{top:8px;-webkit-mask:linear-gradient(90deg,#000 88px,transparent 0);mask:linear-gradient(90deg,#000 88px,transparent 0)}[data-theme="republic-day-001"] .invite-card::after{bottom:8px;transform:rotate(180deg)}
+/* countdown on the parade road at first light */
+[data-theme="republic-day-001"] .sec-countdown{max-width:none;background:linear-gradient(#0C1D45,#2E4682)}
+[data-theme="republic-day-001"] .inv[data-lcount=strip] .cd-grid{border-radius:0;box-shadow:0 0 0 5px #0C1D45,0 0 0 7px #C9973F;max-width:520px;margin-inline:auto;overflow:visible}
+[data-theme="republic-day-001"] .sec-events{max-width:none;background:linear-gradient(#2E4682,#0C1D45 60%)}
+[data-theme="republic-day-001"] .inv[data-lcards=panel] .evs-list{background:linear-gradient(#F8ECD0,#F1DFB8);border-radius:3px;box-shadow:inset 0 0 0 8px #F6E7C6,inset 0 0 0 10px #B98A34}
+[data-theme="republic-day-001"] .inv[data-lcards=panel] .evs-time{color:#8A2B1C}
+[data-theme="republic-day-001"] .evs-dress{background:#14245A!important;color:#fff!important}
+[data-theme="republic-day-001"] .info-item{border-top:3px solid #C9973F}
+[data-theme="republic-day-001"] .sec-rsvp{max-width:none;background:#142A5E}
+/* the seal is a navy and gold paper rosette */
+[data-theme="republic-day-001"] .rsvp-seal{width:156px;height:156px;color:#fff;background:radial-gradient(circle,#14245A 0 39%,transparent 40%),radial-gradient(circle,#C9973F 0 44%,#F4E3BF 45% 58%,#C9973F 59% 62%,#1D3670 63% 70%,transparent 71%);box-shadow:none}
+/* opening */
+body[data-theme="republic-day-001"] .env.sc{--sc-bg:#081434;--sc-ink:#F6F1E6;--sc-accent:#FFC08A;--sc-name:#FFFFFF;--sc-say:8.4%;--sc-size:10.6cqw;--sc-weight:600;--sc-pill:rgba(8,18,48,.92)}
+.sc .rd-fly{transform:translate(-352px,30px)}
+.sc.s-fly .rd-fly{transform:translate(38px,-3px);transition:transform 2.6s cubic-bezier(.25,.55,.25,1)}
+.sc .rd-band{transform:translateY(12px)}
+.sc.s-march .rd-band{transform:none;transition:transform 4s linear;animation:rdStep .56s ease-in-out 9 alternate}
+@keyframes rdStep{from{translate:0 0}to{translate:0 -3px}}
+.sc .rd-mist{animation:rdDrift 12s ease-in-out infinite alternate}@keyframes rdDrift{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
+[data-theme="republic-day-001"] .inv{--foot:url(/engine/templates/republic-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/republic-day-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="republic-day-001"] .inv{--sky:.43}
+@media (max-width:899px){body[data-theme="republic-day-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="republic-day-001"] .inv{--sky:0.46}
+@media (max-width:899px){body[data-theme="republic-day-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
