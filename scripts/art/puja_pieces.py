@@ -375,7 +375,7 @@ def baag(a, W=800, H=300):   # hills, the fort and the wet garden; the bottom ed
     o = at(400, 112, TJ['fort'](a), s=1.1) + path('M0 104Q180 56 400 92T800 78V300H0Z', '#8DBD84') + path('M0 150Q240 104 480 142T800 126V300H0Z', '#5FA35C'); r = random.Random(4)
     for i in range(16): x = 20 + i * 51 + r.uniform(-12, 12); y = 132 + 14 * math.sin(i); s = r.uniform(18, 34); o += rect(x - 2, y, 4, 20, '#4A3522') + circ(x, y - s * .4, s, r.choice(('#4E9446', '#2C6A38', '#3C8040')))
     return o + path('M0 196Q200 168 400 190T800 182V300H0Z', a.lin('#4C9A48', '#1F6636'))
-def daal(a, W=560, H=210): return path('M-20 0H580V34C470 70 330 66 210 58C120 54 50 64 -20 86Z', a.lin('#4A3522', '#7A5A3A', '#3A2818')) + TJ['leaves'](a, 6, 554, 40, 26, 3, .7, 1.2)
+def daal(a, W=560, H=210): return path('M-2 20C90 6 180 24 280 14S470 8 562 20V44C470 36 380 50 280 44S90 34 -2 44Z', a.lin('#4A3522', '#8A6A46', '#3A2818')) + TJ['leaves'](a, 10, 550, 34, 26, 3, .7, 1.2)
 out('teej', TJ, {'jhoola': (190, 470, 95, 8, lambda a: TJ['swing'](a, 390, w=150)), 'mor': (260, 280, 0, 0, mor), 'morband': (260, 280, 0, 0, morband), 'ghewar': (200, 200, 100, 100, lambda a: TJ['ghewar'](a, 92)), 'chhata': (200, 200, 0, 0, chhata), 'baag': (800, 300, 0, 0, baag), 'daal': (560, 210, 0, 0, daal), 'lehar': (60, 60, 0, 0, lambda a: TJ['lehar']()), 'badal': (300, 130, 150, 90, lambda a: TJ['cloudbank'](a, 250, '#4E8570', '#5F9881', 3))})
 # ── Friendship Day ── a classroom seen from the last bench
 FD = load('friendship_day'); at, rect, circ, path, line = (FD[k] for k in 'at rect circ path line'.split())
