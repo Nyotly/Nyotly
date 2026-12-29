@@ -1,10 +1,11 @@
-// Nyota HQ · Artwork libraries (wedding, birthday): find a piece, look at it closely, copy its ID or file location. Read only.
+// Nyota HQ · Artwork libraries (wedding, birthday, housewarming): find a piece, look at it closely, copy its ID or file location. Read only.
 import { $, toast } from './core.js';
 const STEP = 60, label = k => k.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
 const ST = { ready: 'Ready', draft: 'Draft', concept: 'Concept only', regenerate: 'To be redrawn' };
 const KINDS = {
   wedding: { name: 'Wedding', folder: 'nyotly-wedding', hint: 'haldi, lotus, palace, groom…', miss: 'haldi, lotus or palace', kept: 'pieces with an unofficial “N”' },
   birthday: { name: 'Birthday', folder: 'nyotly-birthday', hint: 'cake, balloon, princess, 50th…', miss: 'cake, balloon or princess', kept: 'pieces with painted-in words, fixed numbers or a film character’s emblem' },
+  housewarming: { name: 'Housewarming', folder: 'nyotly-housewarming', hint: 'key, lamp, toran, family…', miss: 'key, lamp or toran', kept: '' },
 };
 export async function artworkLibrary(p, kind = 'wedding', old) {
   const K = KINDS[kind], box = $('section', { class: 'ed-item wl' }); if (old) old.replaceWith(box); else p.append(box);
@@ -31,6 +32,6 @@ export async function artworkLibrary(p, kind = 'wedding', old) {
   const sel = (name, opts, on) => $('select', { 'aria-label': name, onchange: e => { on(e.target.value); run(); } }, opts.map(([v, t]) => $('option', { value: v, text: t })));
   box.append($('div', { class: 'lib-bar' }, $('input', { type: 'search', 'aria-label': `Search ${kind} artwork`, placeholder: `Search: ${K.hint}`, oninput: e => { q = e.target.value.trim().toLowerCase(); run(); } }),
     sel('Category', [['all', 'All categories'], ...m.categories.map(c => [c.key, `${label(c.key)} (${c.count})`])], v => { cat = v; }), sel('Background', [['all', 'Any background'], ['yes', 'Transparent'], ['no', 'With background']], v => { bg = v; }), sel('Status', [['ready', 'Ready to use'], ['all', 'Any status'], ['draft', 'Draft'], ['concept', 'Concept only'], ['regenerate', 'To be redrawn']], v => { st = v; })), count, grid, more, dlg,
-    $('p', { class: 'ed-muted', text: `${m.referenceSheets.length} original sheets and ${m.referencePieces.length} ${K.kept} are kept safely in the project for reference and are not offered here.` }));
+    $('p', { class: 'ed-muted', text: `${m.referenceSheets.length} original sheets${m.referencePieces.length ? ` and ${m.referencePieces.length} ${K.kept}` : ''} are kept safely in the project for reference and are not offered here.` }));
   run();
 }

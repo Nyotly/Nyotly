@@ -1,0 +1,2450 @@
+{
+ "library": "NYOTLY housewarming artwork",
+ "generatedBy": "scripts/art/housewarming_library.py",
+ "note": "Sizes and transparency are measured from the files. \"sharpUpTo\" is the largest size, in screen points, that stays crisp on a modern phone.",
+ "categories": [
+  {
+   "key": "keys-and-locks",
+   "folder": "01-keys-and-locks",
+   "count": 12
+  },
+  {
+   "key": "moving-day",
+   "folder": "02-moving-day",
+   "count": 6
+  },
+  {
+   "key": "rooms-and-windows",
+   "folder": "03-rooms-and-windows",
+   "count": 7
+  },
+  {
+   "key": "families",
+   "folder": "04-families",
+   "count": 12
+  },
+  {
+   "key": "first-milk",
+   "folder": "05-first-milk",
+   "count": 5
+  },
+  {
+   "key": "shoes-at-the-door",
+   "folder": "06-shoes-at-the-door",
+   "count": 4
+  },
+  {
+   "key": "puja-and-lamps",
+   "folder": "07-puja-and-lamps",
+   "count": 10
+  },
+  {
+   "key": "entrance",
+   "folder": "08-entrance",
+   "count": 2
+  },
+  {
+   "key": "plants-and-flowers",
+   "folder": "09-plants-and-flowers",
+   "count": 9
+  },
+  {
+   "key": "indigo-block-print",
+   "folder": "10-indigo-block-print",
+   "count": 12
+  }
+ ],
+ "assets": [
+  {
+   "id": "brass-lock-lotus",
+   "name": "Brass lock with lotus and keyhole",
+   "category": "keys-and-locks",
+   "path": "/assets/nyotly-housewarming/01-keys-and-locks/brass-lock-lotus.png",
+   "webPath": "/assets/nyotly-housewarming/01-keys-and-locks/brass-lock-lotus.webp",
+   "format": "png",
+   "width": 398,
+   "height": 512,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "lock",
+    "padlock",
+    "brass",
+    "lotus",
+    "antique",
+    "opening"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 199,
+    "height": 256
+   },
+   "source": "sheet-01-pehli-chaabi",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "keys-brass-four",
+   "name": "Four brass keys on a ring",
+   "category": "keys-and-locks",
+   "path": "/assets/nyotly-housewarming/01-keys-and-locks/keys-brass-four.png",
+   "webPath": "/assets/nyotly-housewarming/01-keys-and-locks/keys-brass-four.webp",
+   "format": "png",
+   "width": 563,
+   "height": 477,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "keys",
+    "key",
+    "ring",
+    "brass",
+    "antique"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 281,
+    "height": 238
+   },
+   "source": "sheet-01-pehli-chaabi",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "keychain-house-tassel",
+   "name": "House keychain with burgundy tassel",
+   "category": "keys-and-locks",
+   "path": "/assets/nyotly-housewarming/01-keys-and-locks/keychain-house-tassel.png",
+   "webPath": "/assets/nyotly-housewarming/01-keys-and-locks/keychain-house-tassel.webp",
+   "format": "png",
+   "width": 443,
+   "height": 390,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "keychain",
+    "house",
+    "charm",
+    "tassel",
+    "gold"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 221,
+    "height": 195
+   },
+   "source": "sheet-01-pehli-chaabi",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "hands-key-handover",
+   "name": "Hands passing the first key",
+   "category": "keys-and-locks",
+   "path": "/assets/nyotly-housewarming/01-keys-and-locks/hands-key-handover.png",
+   "webPath": "/assets/nyotly-housewarming/01-keys-and-locks/hands-key-handover.webp",
+   "format": "png",
+   "width": 553,
+   "height": 437,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "hands",
+    "key",
+    "handover",
+    "first",
+    "giving"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 276,
+    "height": 218
+   },
+   "source": "sheet-01-pehli-chaabi",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "key-brass-daisy",
+   "name": "Single brass key with a daisy head",
+   "category": "keys-and-locks",
+   "path": "/assets/nyotly-housewarming/01-keys-and-locks/key-brass-daisy.png",
+   "webPath": "/assets/nyotly-housewarming/01-keys-and-locks/key-brass-daisy.webp",
+   "format": "png",
+   "width": 203,
+   "height": 302,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "key",
+    "single",
+    "brass",
+    "antique",
+    "turning"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 101,
+    "height": 151
+   },
+   "source": "sheet-01-pehli-chaabi",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "kitten-in-box",
+   "name": "Curious kitten in a moving box",
+   "category": "moving-day",
+   "path": "/assets/nyotly-housewarming/02-moving-day/kitten-in-box.png",
+   "webPath": "/assets/nyotly-housewarming/02-moving-day/kitten-in-box.webp",
+   "format": "png",
+   "width": 483,
+   "height": 418,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "kitten",
+    "cat",
+    "box",
+    "moving",
+    "paw",
+    "cardboard"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 241,
+    "height": 209
+   },
+   "source": "sheet-02-saamaan",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "kitten-sleeping-box",
+   "name": "Kitten asleep in a box of blankets",
+   "category": "moving-day",
+   "path": "/assets/nyotly-housewarming/02-moving-day/kitten-sleeping-box.png",
+   "webPath": "/assets/nyotly-housewarming/02-moving-day/kitten-sleeping-box.webp",
+   "format": "png",
+   "width": 498,
+   "height": 317,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "kitten",
+    "cat",
+    "sleeping",
+    "blanket",
+    "box",
+    "moving"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 249,
+    "height": 158
+   },
+   "source": "sheet-02-saamaan",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "belongings-boxes-plants",
+   "name": "Boxes, plants, lamp and books",
+   "category": "moving-day",
+   "path": "/assets/nyotly-housewarming/02-moving-day/belongings-boxes-plants.png",
+   "webPath": "/assets/nyotly-housewarming/02-moving-day/belongings-boxes-plants.webp",
+   "format": "png",
+   "width": 491,
+   "height": 465,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "boxes",
+    "plants",
+    "lamp",
+    "books",
+    "basket",
+    "belongings",
+    "moving"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 245,
+    "height": 232
+   },
+   "source": "sheet-02-saamaan",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "moving-truck",
+   "name": "Moving truck packed with furniture",
+   "category": "moving-day",
+   "path": "/assets/nyotly-housewarming/02-moving-day/moving-truck.png",
+   "webPath": "/assets/nyotly-housewarming/02-moving-day/moving-truck.webp",
+   "format": "png",
+   "width": 414,
+   "height": 435,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "truck",
+    "moving",
+    "furniture",
+    "boxes",
+    "van"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 207,
+    "height": 217
+   },
+   "source": "sheet-02-saamaan",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "lantern-brass-window",
+   "name": "Glowing brass lantern",
+   "category": "puja-and-lamps",
+   "path": "/assets/nyotly-housewarming/07-puja-and-lamps/lantern-brass-window.png",
+   "webPath": "/assets/nyotly-housewarming/07-puja-and-lamps/lantern-brass-window.webp",
+   "format": "png",
+   "width": 113,
+   "height": 202,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "lantern",
+    "brass",
+    "glow",
+    "light"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 56,
+    "height": 101
+   },
+   "source": "sheet-03-khidki",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "couple-first-home",
+   "name": "Young couple with tea, cut out",
+   "category": "families",
+   "path": "/assets/nyotly-housewarming/04-families/couple-first-home.png",
+   "webPath": "/assets/nyotly-housewarming/04-families/couple-first-home.webp",
+   "format": "png",
+   "width": 445,
+   "height": 303,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "couple",
+    "husband",
+    "wife",
+    "tea",
+    "saree"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 222,
+    "height": 151
+   },
+   "source": "sheet-05-families",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "grandparents-grandchildren",
+   "name": "Grandparents with grandchildren, cut out",
+   "category": "families",
+   "path": "/assets/nyotly-housewarming/04-families/grandparents-grandchildren.png",
+   "webPath": "/assets/nyotly-housewarming/04-families/grandparents-grandchildren.webp",
+   "format": "png",
+   "width": 490,
+   "height": 311,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "grandparents",
+    "grandchildren",
+    "three",
+    "generations"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 245,
+    "height": 155
+   },
+   "source": "sheet-05-families",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "parents-baby",
+   "name": "Young parents with their baby, cut out",
+   "category": "families",
+   "path": "/assets/nyotly-housewarming/04-families/parents-baby.png",
+   "webPath": "/assets/nyotly-housewarming/04-families/parents-baby.webp",
+   "format": "png",
+   "width": 493,
+   "height": 318,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "parents",
+    "baby",
+    "mother",
+    "father"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 246,
+    "height": 159
+   },
+   "source": "sheet-05-families",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "family-dog",
+   "name": "Family with their dog, cut out",
+   "category": "families",
+   "path": "/assets/nyotly-housewarming/04-families/family-dog.png",
+   "webPath": "/assets/nyotly-housewarming/04-families/family-dog.webp",
+   "format": "png",
+   "width": 484,
+   "height": 292,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "family",
+    "daughter",
+    "dog",
+    "golden",
+    "retriever"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 242,
+    "height": 146
+   },
+   "source": "sheet-05-families",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "children-box-house",
+   "name": "Children in a box house, cut out",
+   "category": "families",
+   "path": "/assets/nyotly-housewarming/04-families/children-box-house.png",
+   "webPath": "/assets/nyotly-housewarming/04-families/children-box-house.webp",
+   "format": "png",
+   "width": 442,
+   "height": 417,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "children",
+    "boy",
+    "girl",
+    "box",
+    "play",
+    "house"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 221,
+    "height": 208
+   },
+   "source": "sheet-05-families",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "family-elders-blessing",
+   "name": "Elders with the younger couple, cut out",
+   "category": "families",
+   "path": "/assets/nyotly-housewarming/04-families/family-elders-blessing.png",
+   "webPath": "/assets/nyotly-housewarming/04-families/family-elders-blessing.webp",
+   "format": "png",
+   "width": 427,
+   "height": 353,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "elders",
+    "couple",
+    "blessing",
+    "grandparents"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 213,
+    "height": 176
+   },
+   "source": "sheet-05-families",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "milk-pot-overflowing",
+   "name": "Brass pot with milk boiling over",
+   "category": "first-milk",
+   "path": "/assets/nyotly-housewarming/05-first-milk/milk-pot-overflowing.png",
+   "webPath": "/assets/nyotly-housewarming/05-first-milk/milk-pot-overflowing.webp",
+   "format": "png",
+   "width": 552,
+   "height": 462,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "milk",
+    "pot",
+    "overflow",
+    "boiling",
+    "brass",
+    "barkat",
+    "griha",
+    "pravesh"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 276,
+    "height": 231
+   },
+   "source": "sheet-06-barkat",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "milk-pots-jasmine",
+   "name": "Brass milk pot and cup with jasmine",
+   "category": "first-milk",
+   "path": "/assets/nyotly-housewarming/05-first-milk/milk-pots-jasmine.png",
+   "webPath": "/assets/nyotly-housewarming/05-first-milk/milk-pots-jasmine.webp",
+   "format": "png",
+   "width": 583,
+   "height": 488,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "milk",
+    "pot",
+    "cup",
+    "brass",
+    "fresh",
+    "jasmine",
+    "petals",
+    "offering"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 291,
+    "height": 244
+   },
+   "source": "sheet-06-barkat",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "milk-cup-brass",
+   "name": "Small brass cup of milk",
+   "category": "first-milk",
+   "path": "/assets/nyotly-housewarming/05-first-milk/milk-cup-brass.png",
+   "webPath": "/assets/nyotly-housewarming/05-first-milk/milk-cup-brass.webp",
+   "format": "png",
+   "width": 195,
+   "height": 222,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "milk",
+    "cup",
+    "brass",
+    "offering"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 97,
+    "height": 111
+   },
+   "source": "sheet-06-barkat",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "shoe-rack-plant-lantern",
+   "name": "Shoe rack with plant and lantern",
+   "category": "shoes-at-the-door",
+   "path": "/assets/nyotly-housewarming/06-shoes-at-the-door/shoe-rack-plant-lantern.png",
+   "webPath": "/assets/nyotly-housewarming/06-shoes-at-the-door/shoe-rack-plant-lantern.webp",
+   "format": "png",
+   "width": 508,
+   "height": 734,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "shoe",
+    "rack",
+    "shoes",
+    "plant",
+    "lantern",
+    "wood"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 254,
+    "height": 367
+   },
+   "source": "sheet-07-dehleez",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "juttis-burgundy",
+   "name": "Embroidered burgundy juttis",
+   "category": "shoes-at-the-door",
+   "path": "/assets/nyotly-housewarming/06-shoes-at-the-door/juttis-burgundy.png",
+   "webPath": "/assets/nyotly-housewarming/06-shoes-at-the-door/juttis-burgundy.webp",
+   "format": "png",
+   "width": 314,
+   "height": 193,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "juttis",
+    "mojari",
+    "shoes",
+    "embroidered",
+    "burgundy"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 157,
+    "height": 96
+   },
+   "source": "sheet-07-dehleez",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "sandals-leather",
+   "name": "Brown leather sandals",
+   "category": "shoes-at-the-door",
+   "path": "/assets/nyotly-housewarming/06-shoes-at-the-door/sandals-leather.png",
+   "webPath": "/assets/nyotly-housewarming/06-shoes-at-the-door/sandals-leather.webp",
+   "format": "png",
+   "width": 289,
+   "height": 161,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "sandals",
+    "chappal",
+    "leather",
+    "brown"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 144,
+    "height": 80
+   },
+   "source": "sheet-07-dehleez",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "puja-thali-kalash",
+   "name": "Puja thali with kalash and diya",
+   "category": "puja-and-lamps",
+   "path": "/assets/nyotly-housewarming/07-puja-and-lamps/puja-thali-kalash.png",
+   "webPath": "/assets/nyotly-housewarming/07-puja-and-lamps/puja-thali-kalash.webp",
+   "format": "png",
+   "width": 585,
+   "height": 558,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "puja",
+    "thali",
+    "kalash",
+    "diya",
+    "coconut",
+    "kumkum",
+    "rice",
+    "incense"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 292,
+    "height": 279
+   },
+   "source": "sheet-08-home-blessing",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "woman-aarti",
+   "name": "Woman carrying the aarti thali",
+   "category": "puja-and-lamps",
+   "path": "/assets/nyotly-housewarming/07-puja-and-lamps/woman-aarti.png",
+   "webPath": "/assets/nyotly-housewarming/07-puja-and-lamps/woman-aarti.webp",
+   "format": "png",
+   "width": 400,
+   "height": 612,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "woman",
+    "aarti",
+    "saree",
+    "thali",
+    "first"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 200,
+    "height": 306
+   },
+   "source": "sheet-08-home-blessing",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "lamp-brass-standing",
+   "name": "Standing brass lamp",
+   "category": "puja-and-lamps",
+   "path": "/assets/nyotly-housewarming/07-puja-and-lamps/lamp-brass-standing.png",
+   "webPath": "/assets/nyotly-housewarming/07-puja-and-lamps/lamp-brass-standing.webp",
+   "format": "png",
+   "width": 96,
+   "height": 246,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "lamp",
+    "samai",
+    "brass",
+    "standing",
+    "diya"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 48,
+    "height": 123
+   },
+   "source": "sheet-08-home-blessing",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "temple-arch-ganesha",
+   "name": "Ganesh ji in a carved arch",
+   "category": "puja-and-lamps",
+   "path": "/assets/nyotly-housewarming/07-puja-and-lamps/temple-arch-ganesha.png",
+   "webPath": "/assets/nyotly-housewarming/07-puja-and-lamps/temple-arch-ganesha.webp",
+   "format": "png",
+   "width": 133,
+   "height": 233,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "ganesha",
+    "temple",
+    "mandir",
+    "arch",
+    "diya"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 66,
+    "height": 116
+   },
+   "source": "sheet-08-home-blessing",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied.",
+   "notes": "The right edge of the arch is cut by the edge of the supplied sheet."
+  },
+  {
+   "id": "toran-marigold-mango",
+   "name": "Marigold, jasmine and mango-leaf toran",
+   "category": "entrance",
+   "path": "/assets/nyotly-housewarming/08-entrance/toran-marigold-mango.png",
+   "webPath": "/assets/nyotly-housewarming/08-entrance/toran-marigold-mango.webp",
+   "format": "png",
+   "width": 723,
+   "height": 465,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "toran",
+    "marigold",
+    "jasmine",
+    "mango",
+    "garland",
+    "door"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 361,
+    "height": 232
+   },
+   "source": "sheet-09-grand-entrance",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "lamp-brass-tall",
+   "name": "Tall brass lamp, lit",
+   "category": "puja-and-lamps",
+   "path": "/assets/nyotly-housewarming/07-puja-and-lamps/lamp-brass-tall.png",
+   "webPath": "/assets/nyotly-housewarming/07-puja-and-lamps/lamp-brass-tall.webp",
+   "format": "png",
+   "width": 113,
+   "height": 312,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "lamp",
+    "samai",
+    "brass",
+    "standing",
+    "diya"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 56,
+    "height": 156
+   },
+   "source": "sheet-09-grand-entrance",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "urli-lotus",
+   "name": "Brass urli with floating lotus",
+   "category": "puja-and-lamps",
+   "path": "/assets/nyotly-housewarming/07-puja-and-lamps/urli-lotus.png",
+   "webPath": "/assets/nyotly-housewarming/07-puja-and-lamps/urli-lotus.webp",
+   "format": "png",
+   "width": 250,
+   "height": 108,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "urli",
+    "lotus",
+    "brass",
+    "flowers",
+    "water"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 125,
+    "height": 54
+   },
+   "source": "sheet-09-grand-entrance",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "urli-small-lotus",
+   "name": "Small brass bowl with lotus and flame",
+   "category": "puja-and-lamps",
+   "path": "/assets/nyotly-housewarming/07-puja-and-lamps/urli-small-lotus.png",
+   "webPath": "/assets/nyotly-housewarming/07-puja-and-lamps/urli-small-lotus.webp",
+   "format": "png",
+   "width": 123,
+   "height": 87,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "urli",
+    "lotus",
+    "diya",
+    "brass",
+    "small"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 61,
+    "height": 43
+   },
+   "source": "sheet-09-grand-entrance",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "planter-brass-leafy",
+   "name": "Leafy plant in a brass pot",
+   "category": "plants-and-flowers",
+   "path": "/assets/nyotly-housewarming/09-plants-and-flowers/planter-brass-leafy.png",
+   "webPath": "/assets/nyotly-housewarming/09-plants-and-flowers/planter-brass-leafy.webp",
+   "format": "png",
+   "width": 242,
+   "height": 286,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "plant",
+    "planter",
+    "brass",
+    "pot",
+    "leaves"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 121,
+    "height": 143
+   },
+   "source": "sheet-09-grand-entrance",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "jasmine-corner-left-a",
+   "name": "Jasmine spray for a top left corner",
+   "category": "plants-and-flowers",
+   "path": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-left-a.png",
+   "webPath": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-left-a.webp",
+   "format": "png",
+   "width": 267,
+   "height": 175,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "jasmine",
+    "flowers",
+    "corner",
+    "leaves",
+    "white"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 133,
+    "height": 87
+   },
+   "source": "sheet-02-saamaan",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "jasmine-corner-right-a",
+   "name": "Jasmine spray for a top right corner",
+   "category": "plants-and-flowers",
+   "path": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-right-a.png",
+   "webPath": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-right-a.webp",
+   "format": "png",
+   "width": 272,
+   "height": 143,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "jasmine",
+    "flowers",
+    "corner",
+    "leaves",
+    "white"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 136,
+    "height": 71
+   },
+   "source": "sheet-02-saamaan",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "jasmine-corner-left-b",
+   "name": "Jasmine spray for a top left corner",
+   "category": "plants-and-flowers",
+   "path": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-left-b.png",
+   "webPath": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-left-b.webp",
+   "format": "png",
+   "width": 350,
+   "height": 245,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "jasmine",
+    "flowers",
+    "corner",
+    "leaves",
+    "white"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 175,
+    "height": 122
+   },
+   "source": "sheet-03-khidki",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "jasmine-corner-right-b",
+   "name": "Jasmine spray for a top right corner",
+   "category": "plants-and-flowers",
+   "path": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-right-b.png",
+   "webPath": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-right-b.webp",
+   "format": "png",
+   "width": 488,
+   "height": 214,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "jasmine",
+    "flowers",
+    "corner",
+    "leaves",
+    "white"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 244,
+    "height": 107
+   },
+   "source": "sheet-03-khidki",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "jasmine-corner-left-c",
+   "name": "Jasmine spray for a top left corner",
+   "category": "plants-and-flowers",
+   "path": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-left-c.png",
+   "webPath": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-left-c.webp",
+   "format": "png",
+   "width": 354,
+   "height": 230,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "jasmine",
+    "flowers",
+    "corner",
+    "leaves",
+    "white"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 177,
+    "height": 115
+   },
+   "source": "sheet-07-dehleez",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "jasmine-corner-right-c",
+   "name": "Jasmine spray for a top right corner",
+   "category": "plants-and-flowers",
+   "path": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-right-c.png",
+   "webPath": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-right-c.webp",
+   "format": "png",
+   "width": 331,
+   "height": 191,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "jasmine",
+    "flowers",
+    "corner",
+    "leaves",
+    "white"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 165,
+    "height": 95
+   },
+   "source": "sheet-07-dehleez",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "jasmine-corner-left-d",
+   "name": "Jasmine spray for a top left corner",
+   "category": "plants-and-flowers",
+   "path": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-left-d.png",
+   "webPath": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-left-d.webp",
+   "format": "png",
+   "width": 279,
+   "height": 237,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "jasmine",
+    "flowers",
+    "corner",
+    "leaves",
+    "white"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 139,
+    "height": 118
+   },
+   "source": "sheet-08-home-blessing",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "jasmine-corner-right-d",
+   "name": "Jasmine spray for a top right corner",
+   "category": "plants-and-flowers",
+   "path": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-right-d.png",
+   "webPath": "/assets/nyotly-housewarming/09-plants-and-flowers/jasmine-corner-right-d.webp",
+   "format": "png",
+   "width": 280,
+   "height": 178,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "jasmine",
+    "flowers",
+    "corner",
+    "leaves",
+    "white"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 140,
+    "height": 89
+   },
+   "source": "sheet-08-home-blessing",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "textiles-cushion-stack",
+   "name": "Block-print cushion on folded indigo cloth",
+   "category": "indigo-block-print",
+   "path": "/assets/nyotly-housewarming/10-indigo-block-print/textiles-cushion-stack.png",
+   "webPath": "/assets/nyotly-housewarming/10-indigo-block-print/textiles-cushion-stack.webp",
+   "format": "png",
+   "width": 625,
+   "height": 815,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "textile",
+    "cushion",
+    "fabric",
+    "stack",
+    "indigo"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 312,
+    "height": 407
+   },
+   "source": "sheet-10-indigo-block-print",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "cushion-indigo",
+   "name": "Indigo block-print cushion",
+   "category": "indigo-block-print",
+   "path": "/assets/nyotly-housewarming/10-indigo-block-print/cushion-indigo.png",
+   "webPath": "/assets/nyotly-housewarming/10-indigo-block-print/cushion-indigo.webp",
+   "format": "png",
+   "width": 438,
+   "height": 394,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "cushion",
+    "pillow",
+    "textile",
+    "indigo"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 219,
+    "height": 197
+   },
+   "source": "sheet-10-indigo-block-print",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "bell-ceramic-hanging",
+   "name": "Blue and white hanging bell",
+   "category": "indigo-block-print",
+   "path": "/assets/nyotly-housewarming/10-indigo-block-print/bell-ceramic-hanging.png",
+   "webPath": "/assets/nyotly-housewarming/10-indigo-block-print/bell-ceramic-hanging.webp",
+   "format": "png",
+   "width": 180,
+   "height": 272,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "bell",
+    "ceramic",
+    "hanging",
+    "blue",
+    "pottery"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 90,
+    "height": 136
+   },
+   "source": "sheet-10-indigo-block-print",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "vase-jasmine-blue",
+   "name": "Blue and white pot with jasmine",
+   "category": "indigo-block-print",
+   "path": "/assets/nyotly-housewarming/10-indigo-block-print/vase-jasmine-blue.png",
+   "webPath": "/assets/nyotly-housewarming/10-indigo-block-print/vase-jasmine-blue.webp",
+   "format": "png",
+   "width": 305,
+   "height": 329,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "vase",
+    "pot",
+    "jasmine",
+    "ceramic",
+    "blue",
+    "pottery"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 152,
+    "height": 164
+   },
+   "source": "sheet-10-indigo-block-print",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "jar-ceramic-lidded",
+   "name": "Blue and white lidded jar",
+   "category": "indigo-block-print",
+   "path": "/assets/nyotly-housewarming/10-indigo-block-print/jar-ceramic-lidded.png",
+   "webPath": "/assets/nyotly-housewarming/10-indigo-block-print/jar-ceramic-lidded.webp",
+   "format": "png",
+   "width": 216,
+   "height": 238,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "jar",
+    "ceramic",
+    "lid",
+    "blue",
+    "pottery"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 108,
+    "height": 119
+   },
+   "source": "sheet-10-indigo-block-print",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "print-block-paisley",
+   "name": "Paisley printing block",
+   "category": "indigo-block-print",
+   "path": "/assets/nyotly-housewarming/10-indigo-block-print/print-block-paisley.png",
+   "webPath": "/assets/nyotly-housewarming/10-indigo-block-print/print-block-paisley.webp",
+   "format": "png",
+   "width": 220,
+   "height": 325,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "block",
+    "print",
+    "wood",
+    "paisley"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 110,
+    "height": 162
+   },
+   "source": "sheet-10-indigo-block-print",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "print-block-flower",
+   "name": "Square flower printing block",
+   "category": "indigo-block-print",
+   "path": "/assets/nyotly-housewarming/10-indigo-block-print/print-block-flower.png",
+   "webPath": "/assets/nyotly-housewarming/10-indigo-block-print/print-block-flower.webp",
+   "format": "png",
+   "width": 242,
+   "height": 217,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "block",
+    "print",
+    "wood",
+    "flower",
+    "square"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 121,
+    "height": 108
+   },
+   "source": "sheet-10-indigo-block-print",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "print-block-leaf",
+   "name": "Leaf printing block",
+   "category": "indigo-block-print",
+   "path": "/assets/nyotly-housewarming/10-indigo-block-print/print-block-leaf.png",
+   "webPath": "/assets/nyotly-housewarming/10-indigo-block-print/print-block-leaf.webp",
+   "format": "png",
+   "width": 167,
+   "height": 174,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "block",
+    "print",
+    "wood",
+    "leaf"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 83,
+    "height": 87
+   },
+   "source": "sheet-10-indigo-block-print",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "dye-powder-bowl",
+   "name": "Wooden bowl of indigo powder",
+   "category": "indigo-block-print",
+   "path": "/assets/nyotly-housewarming/10-indigo-block-print/dye-powder-bowl.png",
+   "webPath": "/assets/nyotly-housewarming/10-indigo-block-print/dye-powder-bowl.webp",
+   "format": "png",
+   "width": 254,
+   "height": 171,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "dye",
+    "powder",
+    "bowl",
+    "indigo",
+    "wood"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 127,
+    "height": 85
+   },
+   "source": "sheet-10-indigo-block-print",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "cotton-branch",
+   "name": "Cotton flowers on a branch",
+   "category": "indigo-block-print",
+   "path": "/assets/nyotly-housewarming/10-indigo-block-print/cotton-branch.png",
+   "webPath": "/assets/nyotly-housewarming/10-indigo-block-print/cotton-branch.webp",
+   "format": "png",
+   "width": 294,
+   "height": 185,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "cotton",
+    "flowers",
+    "branch",
+    "leaves"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 147,
+    "height": 92
+   },
+   "source": "sheet-10-indigo-block-print",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "fabric-drape-indigo",
+   "name": "Draped indigo block-print cloth",
+   "category": "indigo-block-print",
+   "path": "/assets/nyotly-housewarming/10-indigo-block-print/fabric-drape-indigo.png",
+   "webPath": "/assets/nyotly-housewarming/10-indigo-block-print/fabric-drape-indigo.webp",
+   "format": "png",
+   "width": 922,
+   "height": 1024,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "fabric",
+    "drape",
+    "textile",
+    "curtain",
+    "border"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 461,
+    "height": 512
+   },
+   "source": "sheet-10-indigo-block-print",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "key-brass-scroll",
+   "name": "Brass key with a scrollwork head",
+   "category": "keys-and-locks",
+   "path": "/assets/nyotly-housewarming/01-keys-and-locks/key-brass-scroll.png",
+   "webPath": "/assets/nyotly-housewarming/01-keys-and-locks/key-brass-scroll.webp",
+   "format": "png",
+   "width": 353,
+   "height": 703,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "key",
+    "single",
+    "antique",
+    "turning",
+    "opening",
+    "brass",
+    "scroll",
+    "flower"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 176,
+    "height": 351
+   },
+   "source": "sheet-11-four-keys",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "key-copper-heart",
+   "name": "Copper key with a heart head",
+   "category": "keys-and-locks",
+   "path": "/assets/nyotly-housewarming/01-keys-and-locks/key-copper-heart.png",
+   "webPath": "/assets/nyotly-housewarming/01-keys-and-locks/key-copper-heart.webp",
+   "format": "png",
+   "width": 340,
+   "height": 682,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "key",
+    "single",
+    "antique",
+    "turning",
+    "opening",
+    "copper",
+    "heart"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 170,
+    "height": 341
+   },
+   "source": "sheet-11-four-keys",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "key-steel-ring",
+   "name": "Steel key with a round head",
+   "category": "keys-and-locks",
+   "path": "/assets/nyotly-housewarming/01-keys-and-locks/key-steel-ring.png",
+   "webPath": "/assets/nyotly-housewarming/01-keys-and-locks/key-steel-ring.webp",
+   "format": "png",
+   "width": 275,
+   "height": 666,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "key",
+    "single",
+    "antique",
+    "turning",
+    "opening",
+    "steel",
+    "silver",
+    "ring"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 137,
+    "height": 333
+   },
+   "source": "sheet-11-four-keys",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "key-bronze-star",
+   "name": "Dark bronze key with a star head",
+   "category": "keys-and-locks",
+   "path": "/assets/nyotly-housewarming/01-keys-and-locks/key-bronze-star.png",
+   "webPath": "/assets/nyotly-housewarming/01-keys-and-locks/key-bronze-star.webp",
+   "format": "png",
+   "width": 340,
+   "height": 694,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "key",
+    "single",
+    "antique",
+    "turning",
+    "opening",
+    "bronze",
+    "star"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 170,
+    "height": 347
+   },
+   "source": "sheet-11-four-keys",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "brass-lock-engraved",
+   "name": "Engraved brass lock with lotus and flowers",
+   "category": "keys-and-locks",
+   "path": "/assets/nyotly-housewarming/01-keys-and-locks/brass-lock-engraved.png",
+   "webPath": "/assets/nyotly-housewarming/01-keys-and-locks/brass-lock-engraved.webp",
+   "format": "png",
+   "width": 903,
+   "height": 1187,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "lock",
+    "padlock",
+    "brass",
+    "lotus",
+    "engraved",
+    "antique",
+    "opening",
+    "large"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 451,
+    "height": 593
+   },
+   "source": "sheet-12-brass-lock",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "cat-ginger-peeking",
+   "name": "Ginger cat peeking out of a box",
+   "category": "moving-day",
+   "path": "/assets/nyotly-housewarming/02-moving-day/cat-ginger-peeking.png",
+   "webPath": "/assets/nyotly-housewarming/02-moving-day/cat-ginger-peeking.webp",
+   "format": "png",
+   "width": 666,
+   "height": 689,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "cat",
+    "kitten",
+    "ginger",
+    "tabby",
+    "box",
+    "peeking",
+    "awake",
+    "moving"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 333,
+    "height": 344
+   },
+   "source": "sheet-13-ginger-cat",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "cat-ginger-asleep",
+   "name": "The same ginger cat asleep in a box",
+   "category": "moving-day",
+   "path": "/assets/nyotly-housewarming/02-moving-day/cat-ginger-asleep.png",
+   "webPath": "/assets/nyotly-housewarming/02-moving-day/cat-ginger-asleep.webp",
+   "format": "png",
+   "width": 675,
+   "height": 694,
+   "transparent": true,
+   "kind": "individual",
+   "tags": [
+    "housewarming",
+    "cat",
+    "kitten",
+    "ginger",
+    "tabby",
+    "box",
+    "sleeping",
+    "blanket",
+    "moving"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 337,
+    "height": 347
+   },
+   "source": "sheet-13-ginger-cat",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-key-handover",
+   "name": "The key is handed over",
+   "category": "keys-and-locks",
+   "path": "/assets/nyotly-housewarming/01-keys-and-locks/scene-key-handover.webp",
+   "webPath": "/assets/nyotly-housewarming/01-keys-and-locks/scene-key-handover.webp",
+   "format": "webp",
+   "width": 551,
+   "height": 467,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "hands",
+    "key",
+    "handover",
+    "first",
+    "giving"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 275,
+    "height": 233
+   },
+   "source": "sheet-01-pehli-chaabi",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-unlocking-door",
+   "name": "Unlocking the carved door",
+   "category": "keys-and-locks",
+   "path": "/assets/nyotly-housewarming/01-keys-and-locks/scene-unlocking-door.webp",
+   "webPath": "/assets/nyotly-housewarming/01-keys-and-locks/scene-unlocking-door.webp",
+   "format": "webp",
+   "width": 455,
+   "height": 467,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "door",
+    "key",
+    "unlocking",
+    "keyhole",
+    "hand",
+    "wood"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 227,
+    "height": 233
+   },
+   "source": "sheet-01-pehli-chaabi",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "room-empty-sunlight",
+   "name": "Empty new flat in the sunlight",
+   "category": "rooms-and-windows",
+   "path": "/assets/nyotly-housewarming/03-rooms-and-windows/room-empty-sunlight.webp",
+   "webPath": "/assets/nyotly-housewarming/03-rooms-and-windows/room-empty-sunlight.webp",
+   "format": "webp",
+   "width": 516,
+   "height": 304,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "room",
+    "empty",
+    "apartment",
+    "flat",
+    "sunlight",
+    "balcony"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 258,
+    "height": 152
+   },
+   "source": "sheet-02-saamaan",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "living-room-unpacking",
+   "name": "Living room while unpacking",
+   "category": "rooms-and-windows",
+   "path": "/assets/nyotly-housewarming/03-rooms-and-windows/living-room-unpacking.webp",
+   "webPath": "/assets/nyotly-housewarming/03-rooms-and-windows/living-room-unpacking.webp",
+   "format": "webp",
+   "width": 579,
+   "height": 485,
+   "transparent": true,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "living",
+    "room",
+    "sofa",
+    "boxes",
+    "unpacking",
+    "flowers",
+    "plants"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 289,
+    "height": 242
+   },
+   "source": "sheet-02-saamaan",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "window-day",
+   "name": "The window by day",
+   "category": "rooms-and-windows",
+   "path": "/assets/nyotly-housewarming/03-rooms-and-windows/window-day.webp",
+   "webPath": "/assets/nyotly-housewarming/03-rooms-and-windows/window-day.webp",
+   "format": "webp",
+   "width": 752,
+   "height": 725,
+   "transparent": true,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "window",
+    "khidki",
+    "day",
+    "skyline",
+    "sun",
+    "cushions",
+    "cup"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 376,
+    "height": 362
+   },
+   "source": "sheet-03-khidki",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "window-night",
+   "name": "The window by night",
+   "category": "rooms-and-windows",
+   "path": "/assets/nyotly-housewarming/03-rooms-and-windows/window-night.webp",
+   "webPath": "/assets/nyotly-housewarming/03-rooms-and-windows/window-night.webp",
+   "format": "webp",
+   "width": 752,
+   "height": 725,
+   "transparent": true,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "window",
+    "khidki",
+    "night",
+    "moon",
+    "skyline",
+    "lantern"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 376,
+    "height": 362
+   },
+   "source": "sheet-03-khidki",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "room-before",
+   "name": "The room before: bare walls and paint",
+   "category": "rooms-and-windows",
+   "path": "/assets/nyotly-housewarming/03-rooms-and-windows/room-before.webp",
+   "webPath": "/assets/nyotly-housewarming/03-rooms-and-windows/room-before.webp",
+   "format": "webp",
+   "width": 1080,
+   "height": 724,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "room",
+    "before",
+    "unfinished",
+    "ladder",
+    "paint",
+    "buckets"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 540,
+    "height": 362
+   },
+   "source": "sheet-04-room-before-after",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "room-after",
+   "name": "The room after: warm and furnished",
+   "category": "rooms-and-windows",
+   "path": "/assets/nyotly-housewarming/03-rooms-and-windows/room-after.webp",
+   "webPath": "/assets/nyotly-housewarming/03-rooms-and-windows/room-after.webp",
+   "format": "webp",
+   "width": 1080,
+   "height": 724,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "room",
+    "after",
+    "sofa",
+    "living",
+    "lamp",
+    "plants",
+    "furnished"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 540,
+    "height": 362
+   },
+   "source": "sheet-04-room-before-after",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-couple-first-home",
+   "name": "Young couple with tea",
+   "category": "families",
+   "path": "/assets/nyotly-housewarming/04-families/scene-couple-first-home.webp",
+   "webPath": "/assets/nyotly-housewarming/04-families/scene-couple-first-home.webp",
+   "format": "webp",
+   "width": 508,
+   "height": 407,
+   "transparent": true,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "couple",
+    "husband",
+    "wife",
+    "tea",
+    "saree"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 254,
+    "height": 203
+   },
+   "source": "sheet-05-families",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-grandparents-grandchildren",
+   "name": "Grandparents with grandchildren",
+   "category": "families",
+   "path": "/assets/nyotly-housewarming/04-families/scene-grandparents-grandchildren.webp",
+   "webPath": "/assets/nyotly-housewarming/04-families/scene-grandparents-grandchildren.webp",
+   "format": "webp",
+   "width": 486,
+   "height": 407,
+   "transparent": true,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "grandparents",
+    "grandchildren",
+    "three",
+    "generations"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 243,
+    "height": 203
+   },
+   "source": "sheet-05-families",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-parents-baby",
+   "name": "Young parents with their baby",
+   "category": "families",
+   "path": "/assets/nyotly-housewarming/04-families/scene-parents-baby.webp",
+   "webPath": "/assets/nyotly-housewarming/04-families/scene-parents-baby.webp",
+   "format": "webp",
+   "width": 498,
+   "height": 407,
+   "transparent": true,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "parents",
+    "baby",
+    "mother",
+    "father"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 249,
+    "height": 203
+   },
+   "source": "sheet-05-families",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-family-dog",
+   "name": "Family with their dog",
+   "category": "families",
+   "path": "/assets/nyotly-housewarming/04-families/scene-family-dog.webp",
+   "webPath": "/assets/nyotly-housewarming/04-families/scene-family-dog.webp",
+   "format": "webp",
+   "width": 508,
+   "height": 422,
+   "transparent": true,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "family",
+    "daughter",
+    "dog",
+    "golden",
+    "retriever"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 254,
+    "height": 211
+   },
+   "source": "sheet-05-families",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-children-box-house",
+   "name": "Children in a box house",
+   "category": "families",
+   "path": "/assets/nyotly-housewarming/04-families/scene-children-box-house.webp",
+   "webPath": "/assets/nyotly-housewarming/04-families/scene-children-box-house.webp",
+   "format": "webp",
+   "width": 486,
+   "height": 422,
+   "transparent": true,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "children",
+    "boy",
+    "girl",
+    "box",
+    "play",
+    "house"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 243,
+    "height": 211
+   },
+   "source": "sheet-05-families",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-family-elders-blessing",
+   "name": "Elders with the younger couple",
+   "category": "families",
+   "path": "/assets/nyotly-housewarming/04-families/scene-family-elders-blessing.webp",
+   "webPath": "/assets/nyotly-housewarming/04-families/scene-family-elders-blessing.webp",
+   "format": "webp",
+   "width": 498,
+   "height": 422,
+   "transparent": true,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "elders",
+    "couple",
+    "blessing",
+    "grandparents"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 249,
+    "height": 211
+   },
+   "source": "sheet-05-families",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-milk-boiling",
+   "name": "Milk boiling over on the stove",
+   "category": "first-milk",
+   "path": "/assets/nyotly-housewarming/05-first-milk/scene-milk-boiling.webp",
+   "webPath": "/assets/nyotly-housewarming/05-first-milk/scene-milk-boiling.webp",
+   "format": "webp",
+   "width": 790,
+   "height": 667,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "milk",
+    "pot",
+    "stove",
+    "flame",
+    "kitchen",
+    "lamp",
+    "barkat"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 395,
+    "height": 333
+   },
+   "source": "sheet-06-barkat",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-milk-offering",
+   "name": "Milk pot and cup on a woven mat",
+   "category": "first-milk",
+   "path": "/assets/nyotly-housewarming/05-first-milk/scene-milk-offering.webp",
+   "webPath": "/assets/nyotly-housewarming/05-first-milk/scene-milk-offering.webp",
+   "format": "webp",
+   "width": 643,
+   "height": 667,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "milk",
+    "pot",
+    "cup",
+    "mat",
+    "jasmine",
+    "offering"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 321,
+    "height": 333
+   },
+   "source": "sheet-06-barkat",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-doorstep-shoes",
+   "name": "Shoes, rangoli and diya at the open door",
+   "category": "shoes-at-the-door",
+   "path": "/assets/nyotly-housewarming/06-shoes-at-the-door/scene-doorstep-shoes.webp",
+   "webPath": "/assets/nyotly-housewarming/06-shoes-at-the-door/scene-doorstep-shoes.webp",
+   "format": "webp",
+   "width": 1004,
+   "height": 727,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "door",
+    "shoes",
+    "rangoli",
+    "diya",
+    "threshold",
+    "dehleez"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 502,
+    "height": 363
+   },
+   "source": "sheet-07-dehleez",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-puja-thali",
+   "name": "The puja thali",
+   "category": "puja-and-lamps",
+   "path": "/assets/nyotly-housewarming/07-puja-and-lamps/scene-puja-thali.webp",
+   "webPath": "/assets/nyotly-housewarming/07-puja-and-lamps/scene-puja-thali.webp",
+   "format": "webp",
+   "width": 584,
+   "height": 727,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "puja",
+    "thali",
+    "kalash",
+    "diya"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 292,
+    "height": 363
+   },
+   "source": "sheet-08-home-blessing",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-first-aarti",
+   "name": "The first aarti in the new home",
+   "category": "puja-and-lamps",
+   "path": "/assets/nyotly-housewarming/07-puja-and-lamps/scene-first-aarti.webp",
+   "webPath": "/assets/nyotly-housewarming/07-puja-and-lamps/scene-first-aarti.webp",
+   "format": "webp",
+   "width": 940,
+   "height": 727,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "aarti",
+    "woman",
+    "home",
+    "door",
+    "garland",
+    "ganesha"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 470,
+    "height": 363
+   },
+   "source": "sheet-08-home-blessing",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-grand-entrance",
+   "name": "Grand carved entrance with toran",
+   "category": "entrance",
+   "path": "/assets/nyotly-housewarming/08-entrance/scene-grand-entrance.webp",
+   "webPath": "/assets/nyotly-housewarming/08-entrance/scene-grand-entrance.webp",
+   "format": "webp",
+   "width": 1536,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "entrance",
+    "door",
+    "carved",
+    "toran",
+    "lamps",
+    "urli",
+    "rangoli",
+    "plants",
+    "opening"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 768,
+    "height": 512
+   },
+   "source": "sheet-09-grand-entrance",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "scene-indigo-craft",
+   "name": "Indigo craft still life",
+   "category": "indigo-block-print",
+   "path": "/assets/nyotly-housewarming/10-indigo-block-print/scene-indigo-craft.webp",
+   "webPath": "/assets/nyotly-housewarming/10-indigo-block-print/scene-indigo-craft.webp",
+   "format": "webp",
+   "width": 1536,
+   "height": 1024,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "indigo",
+    "block",
+    "print",
+    "textile",
+    "ceramic",
+    "background"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 768,
+    "height": 512
+   },
+   "source": "sheet-10-indigo-block-print",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  },
+  {
+   "id": "room-empty-boxes",
+   "name": "Sunlit empty room with moving boxes",
+   "category": "rooms-and-windows",
+   "path": "/assets/nyotly-housewarming/03-rooms-and-windows/room-empty-boxes.webp",
+   "webPath": "/assets/nyotly-housewarming/03-rooms-and-windows/room-empty-boxes.webp",
+   "format": "webp",
+   "width": 824,
+   "height": 724,
+   "transparent": false,
+   "kind": "scene",
+   "tags": [
+    "housewarming",
+    "room",
+    "empty",
+    "apartment",
+    "balcony",
+    "boxes",
+    "sunlight"
+   ],
+   "status": "ready",
+   "sharpUpTo": {
+    "width": 412,
+    "height": 362
+   },
+   "source": "sheet-13-ginger-cat",
+   "provenance": "Artwork supplied by the NYOTLY owner on 28 December 2026; licence documents not supplied."
+  }
+ ],
+ "referencePieces": [],
+ "referenceSheets": [
+  {
+   "id": "chaabi",
+   "name": "Collection 1, Pehli Chaabi: the first key",
+   "file": "design-library/originals/nyotly-housewarming/sheet-01-pehli-chaabi.png",
+   "realTransparency": false,
+   "quality": "No real transparency: one flat picture. Cut with a saved mask.",
+   "pieces": [
+    "brass-lock-lotus",
+    "keys-brass-four",
+    "keychain-house-tassel",
+    "hands-key-handover",
+    "key-brass-daisy",
+    "scene-key-handover",
+    "scene-unlocking-door"
+   ],
+   "sha256": "b4effda1d357fdeffcfac238fae51c58af34da1885f2603523db49426ad0079d"
+  },
+  {
+   "id": "saamaan",
+   "name": "Collection 2, Saamaan: moving day",
+   "file": "design-library/originals/nyotly-housewarming/sheet-02-saamaan.png",
+   "realTransparency": false,
+   "quality": "No real transparency: one flat picture. Cut with a saved mask.",
+   "pieces": [
+    "kitten-in-box",
+    "kitten-sleeping-box",
+    "belongings-boxes-plants",
+    "moving-truck",
+    "jasmine-corner-left-a",
+    "jasmine-corner-right-a",
+    "room-empty-sunlight",
+    "living-room-unpacking"
+   ],
+   "sha256": "f2dd438315d4fffc4b498c0440a5c15ec7e2b480ff4589993cb5961098b102e0"
+  },
+  {
+   "id": "khidki",
+   "name": "Collection 3, Khidki: the window",
+   "file": "design-library/originals/nyotly-housewarming/sheet-03-khidki.png",
+   "realTransparency": false,
+   "quality": "Two finished pictures of the same window, day and night, lined up with each other so one can fade into the other.",
+   "pieces": [
+    "lantern-brass-window",
+    "jasmine-corner-left-b",
+    "jasmine-corner-right-b",
+    "window-day",
+    "window-night"
+   ],
+   "sha256": "b65fb1c177b71309e25c1c371412f8365ced19dd2fe169ea4d3e1310a485a3b9"
+  },
+  {
+   "id": "before-after",
+   "name": "The same room, before and after",
+   "file": "design-library/originals/nyotly-housewarming/sheet-04-room-before-after.png",
+   "realTransparency": false,
+   "quality": "Two finished pictures. The arrow painted across both was removed from the pieces; the original keeps it.",
+   "pieces": [
+    "room-before",
+    "room-after"
+   ],
+   "sha256": "db1427a06125cea02677958d4b0b9c9f174cf8df975a09f836f35e3ef684031e"
+  },
+  {
+   "id": "families",
+   "name": "Collection 5, Families in their new home",
+   "file": "design-library/originals/nyotly-housewarming/sheet-05-families.png",
+   "realTransparency": false,
+   "quality": "No real transparency: one flat picture. Cut with a saved mask. Figures end where their picture ends.",
+   "pieces": [
+    "couple-first-home",
+    "grandparents-grandchildren",
+    "parents-baby",
+    "family-dog",
+    "children-box-house",
+    "family-elders-blessing",
+    "scene-couple-first-home",
+    "scene-grandparents-grandchildren",
+    "scene-parents-baby",
+    "scene-family-dog",
+    "scene-children-box-house",
+    "scene-family-elders-blessing"
+   ],
+   "sha256": "3bd96973d4a7acc0c0985ca9651006a7f6b3145b8efc3155342f24fa78e7bd65"
+  },
+  {
+   "id": "barkat",
+   "name": "Collection 6, Barkat: the first milk",
+   "file": "design-library/originals/nyotly-housewarming/sheet-06-barkat.png",
+   "realTransparency": false,
+   "quality": "No real transparency: one flat picture. Cut with a saved mask.",
+   "pieces": [
+    "milk-pot-overflowing",
+    "milk-pots-jasmine",
+    "milk-cup-brass",
+    "scene-milk-boiling",
+    "scene-milk-offering"
+   ],
+   "sha256": "7a1448e0ed15a47bb548ac2d088c2a7f713960e86ff838b9d2dbc2612a69588c"
+  },
+  {
+   "id": "dehleez",
+   "name": "Collection 7, Dehleez: shoes at the door",
+   "file": "design-library/originals/nyotly-housewarming/sheet-07-dehleez.png",
+   "realTransparency": false,
+   "quality": "No real transparency: one flat picture. Cut with a saved mask.",
+   "pieces": [
+    "shoe-rack-plant-lantern",
+    "juttis-burgundy",
+    "sandals-leather",
+    "jasmine-corner-left-c",
+    "jasmine-corner-right-c",
+    "scene-doorstep-shoes"
+   ],
+   "sha256": "be1cebcb7821a72a1bc636baf315e67cf8e45d49cc703af15bf8c7fba3effc35"
+  },
+  {
+   "id": "blessing",
+   "name": "Collection 8, Home blessing",
+   "file": "design-library/originals/nyotly-housewarming/sheet-08-home-blessing.png",
+   "realTransparency": false,
+   "quality": "No real transparency: one flat picture. Cut with a saved mask.",
+   "pieces": [
+    "puja-thali-kalash",
+    "woman-aarti",
+    "lamp-brass-standing",
+    "temple-arch-ganesha",
+    "jasmine-corner-left-d",
+    "jasmine-corner-right-d",
+    "scene-puja-thali",
+    "scene-first-aarti"
+   ],
+   "sha256": "64641556c55711001082852ae50dad276b88ceb13a7ecc8d3cb6e47cb553b26e"
+  },
+  {
+   "id": "entrance",
+   "name": "Grand entrance",
+   "file": "design-library/originals/nyotly-housewarming/sheet-09-grand-entrance.png",
+   "realTransparency": false,
+   "quality": "One finished picture of the whole entrance, 1536 x 1024.",
+   "pieces": [
+    "toran-marigold-mango",
+    "lamp-brass-tall",
+    "urli-lotus",
+    "urli-small-lotus",
+    "planter-brass-leafy",
+    "scene-grand-entrance"
+   ],
+   "sha256": "819c34c6553102f07acf985f51bf170de7046c17629028d8349481548c790a07"
+  },
+  {
+   "id": "indigo",
+   "name": "Indigo block print",
+   "file": "design-library/originals/nyotly-housewarming/sheet-10-indigo-block-print.png",
+   "realTransparency": false,
+   "quality": "No real transparency: one flat picture. Cut with a saved mask. Objects that overlap each other are separated along the edge between them.",
+   "pieces": [
+    "textiles-cushion-stack",
+    "cushion-indigo",
+    "bell-ceramic-hanging",
+    "vase-jasmine-blue",
+    "jar-ceramic-lidded",
+    "print-block-paisley",
+    "print-block-flower",
+    "print-block-leaf",
+    "dye-powder-bowl",
+    "cotton-branch",
+    "fabric-drape-indigo",
+    "scene-indigo-craft"
+   ],
+   "sha256": "fba2ddb7a53c2091716d30718f8d974b13b6827c65c668176101ee3268e93aaa"
+  },
+  {
+   "id": "keys",
+   "name": "Four keys in four metals",
+   "file": "design-library/originals/nyotly-housewarming/sheet-11-four-keys.png",
+   "realTransparency": false,
+   "quality": "No real transparency: a faint checkerboard is painted into the picture. Cut with a saved mask. Large, upright and separate, so each key can turn.",
+   "pieces": [
+    "key-brass-scroll",
+    "key-copper-heart",
+    "key-steel-ring",
+    "key-bronze-star"
+   ],
+   "sha256": "eda20b3cfce4bf6500e75cac1ebb32aa70cdc1c9f5bb54cbbcd6e5317e3c8c4e"
+  },
+  {
+   "id": "lock",
+   "name": "Engraved brass lock",
+   "file": "design-library/originals/nyotly-housewarming/sheet-12-brass-lock.png",
+   "realTransparency": false,
+   "quality": "No real transparency: a checkerboard is painted into the picture. Cut with a saved mask. The largest single object in the library.",
+   "pieces": [
+    "brass-lock-engraved"
+   ],
+   "sha256": "aa3a4a083f9f318645d59b4765e7b76b1a923d2012d63177a8fd294ba1df049c"
+  },
+  {
+   "id": "ginger",
+   "name": "Ginger cat and empty room",
+   "file": "design-library/originals/nyotly-housewarming/sheet-13-ginger-cat.png",
+   "realTransparency": true,
+   "quality": "Real, clean transparency, whiskers included. The room is a finished picture.",
+   "pieces": [
+    "cat-ginger-peeking",
+    "cat-ginger-asleep",
+    "room-empty-boxes"
+   ],
+   "sha256": "5f424a4f15d31ad8471ab8cabc74778814754176cee6fb603b02ab5673f886f5"
+  }
+ ]
+}
