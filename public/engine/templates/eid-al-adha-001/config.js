@@ -10,7 +10,7 @@ export const config = design({
     features: ['Tile star that guests finish', 'Courtyard fountain that starts at a touch', 'Frame laid tile by tile', 'One pierced star for every day left', 'Cloth bundles that untie', 'Photos in star windows', 'Doors to knock at', 'Notes in attar bottles', 'A tile with the guest’s name', 'Three equal shares'] },
   fonts: ['El Messiri:wght@500;600;700', 'Mulish:wght@400;600;700', 'Noto Nastaliq Urdu:wght@500'],
   palette: { terracotta: '#9A3B22', teal: '#1F7A78', sand: '#FBF1E1', apricot: '#E3A548', brown: '#3E1B10' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:37:00Z',
   opening: { kickerHi: 'عید الاضحیٰ مبارک', kickerLang: 'ur', kicker: 'The star needs three tiles', sayKick: 'Eid al-Adha with', prompt: 'Set a tile in the star', label: 'Invitation: Eid al-Adha at home' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until Eid morning', events: 'How the day goes', venue: 'Our courtyard', info: 'Good to know', rsvp: 'Join us for lunch' },

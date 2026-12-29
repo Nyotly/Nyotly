@@ -10,7 +10,7 @@ export const config = design({
     features: ['Chit passed under the teacher’s nose', 'Paper planes for the blackboard', 'Board that is wiped clean', 'The plan in covered notebooks', 'Photos developed from the negative', 'Map in blue pen', 'Folded fortune teller', 'Band with the guest’s name in beads', 'A game of FLAMES'] },
   fonts: ['Bagel Fat One', 'DM Sans:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { denim: '#33549B', pink: '#FF4F8B', yellow: '#FFE04A', turquoise: '#1FC7B6', violet: '#8A6BFF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:37:00Z',
   opening: { kickerHi: 'यारों के नाम', kicker: 'Pass it to the last bench', sayKick: 'Same bench, same people', prompt: 'Slide the chit down', label: 'Invitation: Friendship Day meet' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'See you in', events: 'The plan, more or less', venue: 'Where', info: 'House rules', rsvp: 'In or out?', closing: 'Do not cancel' },

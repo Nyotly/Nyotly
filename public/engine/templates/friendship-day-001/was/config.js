@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:37:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Friendship Day: a band is pinned to a jeans pocket, as we did at school. Each touch weaves in one of five threads; when all five are in,
 // the smiley charm is tied on and the photos fall into place. Art: scripts/art/d_friendship_day.py.

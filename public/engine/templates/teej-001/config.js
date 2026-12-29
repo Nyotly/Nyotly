@@ -10,7 +10,7 @@ export const config = design({
     features: ['Leheriya that guests untie', 'Swing and dancing peacock', 'Invitation on an odhni', 'Green bangles that count the weeks', 'Two days hung on swings', 'Photos in rolling bangles', 'Umbrella on the lane', 'Ghewar with a note in every piece', 'Lac bangle with the guest’s name', 'Rain at a touch'] },
   fonts: ['Laila:wght@500;600;700', 'Martel Sans:wght@400;600;700'],
   palette: { sawan: '#EEF6DF', leaf: '#1B6239', leheriya: '#F2C233', gulabi: '#B52860', rain: '#7FB693' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:37:00Z',
   opening: { kickerHi: 'आया सावन, आई तीज', kicker: 'The leheriya is still tied', sayKick: 'Happy Teej from', prompt: 'Run a finger along the roll', label: 'Invitation: Hariyali Teej' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the swing goes up', events: 'Two days of Teej', venue: 'Under this tree', info: 'Little notes', rsvp: 'Will you come and swing?' },

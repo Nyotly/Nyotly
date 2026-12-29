@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:37:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Hariyali Teej: the Sawan swing. In the rain below a hill fort near Jaipur, the guest pulls a flower-wound rope swing on a neem
 // branch. Let go, and it swings, the rain clouds part and a peacock opens its tail. Leheriya, ghewar, green bangles and mehndi are the day's own things.

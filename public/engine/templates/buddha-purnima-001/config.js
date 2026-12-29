@@ -10,7 +10,7 @@ export const config = design({
     features: ['Water that settles when you are still', 'Lamps set afloat at a touch', 'Invitation on palm-leaf folios', 'The real moon of every night until the day', 'The day as a slow walk', 'Photos at the water’s edge', 'Night map with one light', 'Bronze bowls that sing', 'A lotus lamp with the guest’s name', 'A wish that widens'] },
   fonts: ['Philosopher:wght@400;700', 'Nunito Sans:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { night: '#16233A', moon: '#E9CF94', lotus: '#F2B7C4', leaf: '#9FB596', mist: '#C4CFDB' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:37:00Z',
   opening: { kickerHi: 'बुद्धं सरणं गच्छामि', kicker: 'Be still, and the moon will come', sayKick: 'Buddha Purnima at', prompt: 'Rest your finger on the water', label: 'Invitation: Buddha Purnima' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The full moon in', events: 'From dawn to moonrise', venue: 'The vihara', rsvp: 'Will you light a lamp with us?', info: 'Before you come' },
