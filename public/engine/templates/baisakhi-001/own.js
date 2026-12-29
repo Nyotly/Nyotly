@@ -42,7 +42,7 @@ export function page(root, ctx) {
 
   // a glass of lassi for every note
   const nf = sec('info', 'is-lassi'); if (nf && P.notes.length) { const told = h('div', { class: 'wh-told', 'aria-live': 'polite' }), B = P.notes.map((q, i) => h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => pick(i, true) }, pic('lassi'), h('span', { text: q.title || `Note ${i + 1}` }))), pick = (i, go) => { B.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j))); P.fill(told, h('h3', { text: P.notes[i].title || '' }), para(P.notes[i].text)); if (go) { again(told, 'is-new'); again(B[i], 'is-drunk'); [0, .16, .32, .46].forEach((t, j) => Z.note(300 + j * 50, { d: .1, g: .12, type: 'sine', to: 420 + j * 60, at: t })); buzz(7); } }; P.fill(nf, P.head(c.info.title, c.info.intro), told, h('div', { class: 'wh-tray' }, B)); pick(0); }
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   // a sheaf, tied with the guest's name
   const rs = sec('rsvp', 'is-sheaf'); if (rs) { const nm = h('b', { text: 'Your name' }); P.reply(rs, { hint: 'Tie the last sheaf', cls: 'wh-gaddi', art: [pic('sheaf'), h('i', { class: 'is-band' }, nm)], yes: n => { nm.textContent = n; nm.style.setProperty('--n', String(Math.max(6, [...n].length))); again(nm.parentElement, 'is-tied'); chaal(2); } })?.seal.addEventListener('click', () => { rustle(); buzz(10); }); }

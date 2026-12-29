@@ -34,7 +34,7 @@ export function page(root, ctx) {
     return [art, (i, hand) => { stop?.(); const t = i === W.at ? .97 : .06 + (i > W.at ? i - 1 : i) * .3, a = mine, p0 = ph; if (still || !hand) { mine = t; return put(); } stop = glide(win, 0, 1, 1800, v => { mine = a + (t - a) * v; ph = p0 + v * 3 / N; put(); }); for (let q = 0; q < 6; q++) Z.note(200 + q % 2 * 40, { d: .06, g: .06, type: 'triangle', at: q * .28 }); }]; });
 
   const nf = B.notes('is-walkie', 'Press to talk', () => svg('<svg class="is-walkie1" viewBox="0 0 90 150" aria-hidden="true"><path d="M22 4h9v44h-9z" fill="#2A2F5E"/><rect x="12" y="42" width="66" height="104" rx="12" fill="#2A2F5E"/><rect x="21" y="52" width="48" height="24" rx="4" fill="#2FD6C0"/><path d="M26 88h38M26 96h38M26 104h38" stroke="#7E88C8" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="126" r="11" fill="#FF4F8B"/><g class="is-lehren" fill="none" stroke="#FFC24A" stroke-width="4" stroke-linecap="round"><path d="M38 6q8 8 0 18"/><path d="M48 0q14 14 0 32"/></g></svg>'), () => { Z.hiss({ d: .5, g: .09, hz: 2400, type: 'bandpass' }); Z.note(1200, { d: .08, g: .06, type: 'square', at: .5 }); });
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   const rs = B.sec('rsvp', 'is-phalak'); if (rs) { const nm = h('b', { text: 'Your name' }), set = n => { nm.textContent = n; nm.style.setProperty('--n', String(Math.max(6, [...n].length))); }; set('Your name'); P.reply(rs, { hint: 'Touch the board to answer', cls: 'md-phalak', art: [h('i', { class: 'is-danda' }), h('i', { class: 'is-takht' }, h('i', { class: 'is-bulb4' }), nm)], yes: n => { set(n); [0, .12, .24, .36].forEach(khat); ghanta(.6); } })?.seal.addEventListener('click', () => khat()); }
 

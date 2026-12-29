@@ -1,0 +1,37 @@
+@import url(/engine/kit.css);
+/* Pudhchya Varshi: coral dusk and sea teal. The parts of the page meet like waves on sand. */
+[data-theme="ganpati-visarjan-001"]{--bg:#FFF1EA;--card:#FFFFFF;--ink:#2B2338;--soft:#5B4B5E;--main:#0B5B66;--main-d:#5A3A78;--accent:#E8705E;--title:#8F2C49;--name:#8F2C49;--r:20px;--tw:600;--rb:20px 20px 20px 4px;--art-h:54svh;--art-pos:50% 100%;--note:#FFD9C4;
+  --display:"Laila","Tiro Devanagari Hindi",serif;--body:"Nunito Sans",system-ui,sans-serif;--divider:url(/engine/templates/ganpati-visarjan-001/assets/divider.svg);--dw:200px;--dh:38px;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22Q60 2 120 18T240 20T400 10V40Z'/%3E%3C/svg%3E")}
+[data-theme="ganpati-visarjan-001"] .inv[data-lcover=split] .cover-inner{padding-top:calc(var(--art-h) - 6px)}
+[data-theme="ganpati-visarjan-001"] .inv .sec-rsvp :is(.sec-head,.rsvp-note,.rsvp-deadline){text-align:center;margin-inline:auto}[data-theme="ganpati-visarjan-001"] .inv .sec-rsvp::before{margin-inline:auto!important;background-position:50% 50%!important}
+[data-theme="ganpati-visarjan-001"] .sec-countdown{max-width:none;margin:34px 0 0;position:relative;background:#0B5B66;--title:#FFE3C2;--ink:#fff;--line:rgba(255,255,255,.35);color:#fff}
+[data-theme="ganpati-visarjan-001"] .sec-countdown::after{content:"";position:absolute;left:0;right:0;top:-33px;height:34px;background:#0B5B66;-webkit-mask:var(--wave) center/100% 100%;mask:var(--wave) center/100% 100%}
+[data-theme="ganpati-visarjan-001"] .sec-countdown .eyebrow{color:#FFD2B8}
+[data-theme="ganpati-visarjan-001"] .sec-countdown :is(.sec-head,.cd-grid){max-width:600px;margin-inline:auto}
+[data-theme="ganpati-visarjan-001"] .invite-card{border-radius:4px 64px 4px 64px;background:linear-gradient(160deg,#FFE0CC,#fff 55%);background-color:#fff}
+/* the evening sinks from sunset into night, row by row */
+[data-theme="ganpati-visarjan-001"] .evs-list{border-top:0!important;border-radius:20px;overflow:hidden}
+[data-theme="ganpati-visarjan-001"] .inv .evs{border:0;padding:0 18px;background:var(--row);color:var(--ri);--title:var(--ri);--soft:var(--ri);--main:var(--ri);--row:#FFD2A8;--ri:#3A1E3E}
+[data-theme="ganpati-visarjan-001"] .inv .evs:nth-child(2){--row:#F6A58A;--ri:#33152F}
+[data-theme="ganpati-visarjan-001"] .inv .evs:nth-child(3){--row:#8F3560;--ri:#FFF3EC}
+[data-theme="ganpati-visarjan-001"] .inv .evs:nth-child(n+4){--row:#46305F;--ri:#FFF3EC}
+[data-theme="ganpati-visarjan-001"] .evs-dress{background:rgba(255,255,255,.5);color:#33152F}
+[data-theme="ganpati-visarjan-001"] .rsvp-seal{--seal:50% 50% 50% 50%/58% 58% 42% 42%}
+/* opening */
+body[data-theme="ganpati-visarjan-001"] .env.sc{--sc-bg:#3E2A5E;--sc-ink:#FFFFFF;--sc-accent:#FFD59A;--sc-name:#FFFFFF;--sc-say:10%;--sc-size:12cqw;--sc-weight:700;--sc-pill:rgba(6,48,58,.88)}
+.env.sc .raft{transform-origin:50% 100%;transform:translateY(calc(var(--p)*-104px)) scale(calc(1 - var(--p)*.42))}
+.env.sc .bob{transform-origin:50% 90%;animation:gvBob 5s ease-in-out infinite}
+@keyframes gvBob{0%,100%{transform:rotate(-1.1deg)}50%{transform:translateY(3px) rotate(1.1deg)}}
+.env.sc .wake{transform:scale(calc(.8 + var(--p)*.5),calc(1 + var(--p)))}
+.env.sc .sunset{transform:translateY(calc(var(--p)*24px))}
+.env.sc .dip{transform:translateY(calc(var(--p)*-26px)) scale(calc(1 - var(--p)*.22))}
+.env.sc .foam{transform:translateY(calc(var(--p)*-14px))}
+.env.sc.s-go :is(.raft,.sunset,.dip,.foam,.wake){transition:transform .9s ease-out}
+.env.sc.s-name .foam{transform:translateY(6px);transition:transform 1.8s ease-in-out}
+.env.sc .gulal{opacity:0;transform:translateY(70px) scale(.25)}
+.env.sc:is(.s-u0) .u0,.env.sc.s-u1 .u1,.env.sc.s-u2 .u2,.env.sc.s-u3 .u3{opacity:1;transform:none;transition:transform 1.1s cubic-bezier(.12,.8,.3,1),opacity .4s ease}
+.env.sc.s-u1 .gvDust i{animation:gvUp calc(1.8s + var(--r)*2s) calc(var(--q)*1.2s) ease-out both}
+.gvDust i{left:calc(var(--r)*100%);top:52%;width:1.5cqw;height:1.5cqw;border-radius:50%;background:#FFC23A}.gvDust i:nth-child(3n){background:#E4305F}.gvDust i:nth-child(3n+1){background:#FF8A4A}
+@keyframes gvUp{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*46cqw),calc(-16cqh - var(--q)*30cqh))}}
+[data-theme="ganpati-visarjan-001"] .inv{--foot:url(/engine/templates/ganpati-visarjan-001/assets/cover.svg);--foot-r:1.2}

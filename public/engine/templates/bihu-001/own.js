@@ -41,7 +41,7 @@ export function page(root, ctx) {
 
   // a plate of pitha
   const nf = sec('info', 'is-pitha'); if (nf && P.notes.length) { P.fill(nf, P.head(c.info.title, c.info.intro), h('p', { class: 'bu-hint', text: 'Take a bite of each' }), h('ul', { class: 'bu-plate' }, P.notes.map((q, i) => { const b = h('button', { type: 'button', 'aria-expanded': String(!!still), onclick: () => { const v = !li.classList.contains('is-bitten'); li.classList.toggle('is-bitten', v); b.setAttribute('aria-expanded', String(v)); if (v) { [0, .07, .15].forEach(t => Z.hiss({ d: .05, g: .26, hz: 2200 - t * 6000, type: 'bandpass', at: t })); buzz([10, 40, 10]); } } }, pic(`pit${i % 4}`), h('b', { text: q.title || `Note ${i + 1}` })), li = h('li', { class: still ? 'is-bitten' : '' }, b, h('div', {}, h('div', {}, para(q.text)))); return li; }))); }
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   // a gamosa, folded, with a name in red
   const rs = sec('rsvp', 'is-bihuwan'); if (rs) { const nm = h('b', { text: 'Your name' }); P.reply(rs, { hint: 'Touch the gamosa', cls: 'bu-fold', art: [h('i', { class: 'is-flap' }, h('i', { class: 'is-phul' })), h('i', { class: 'is-named' }, nm), h('i', { class: 'is-phul is-low' })], yes: n => { nm.textContent = n; nm.style.setProperty('--n', String(Math.max(6, [...n].length))); again(nm, 'is-sewn2'); bar(0); [523, 587, 659].forEach((f, i) => horn(f, .3 + i * .3)); } })?.seal.addEventListener('click', () => { Z.hiss({ d: .3, g: .08, hz: 1800, type: 'bandpass' }); buzz(8); }); }
