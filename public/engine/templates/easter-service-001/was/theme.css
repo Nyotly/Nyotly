@@ -1,0 +1,31 @@
+@import url(/engine/kit.css);
+/* The Third Morning: white, sunrise peach and spring green, limestone for lines. Bellota's ends open like petals. */
+[data-theme="easter-service-001"]{--bg:#FFFAF2;--card:#FFFFFF;--ink:#3D2630;--soft:#69505A;--main:#2F6B3C;--main-d:#1F4E2A;--accent:#F0A878;--title:#2F6B3C;--name:#4A2A35;--r:22px;--tw:700;--track:0;
+  --display:"Bellota","Nunito",sans-serif;--body:"Nunito",system-ui,sans-serif;--divider:url(/engine/templates/easter-service-001/assets/divider.svg);--dw:230px;--dh:46px;--name-size:clamp(2.3rem,10.6vw,3.9rem);--art-h:54svh;--art-pos:50% 70%;
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='12' fill='%232F6B3C'/%3E%3Cg fill='%23fff'%3E%3Cpath id='p' d='M0 0C-4-3-3-8 0-10 3-8 4-3 0 0Z'/%3E%3Cpath transform='rotate(60)' d='M0 0C-4-3-3-8 0-10 3-8 4-3 0 0Z'/%3E%3Cpath transform='rotate(120)' d='M0 0C-4-3-3-8 0-10 3-8 4-3 0 0Z'/%3E%3Cpath transform='rotate(180)' d='M0 0C-4-3-3-8 0-10 3-8 4-3 0 0Z'/%3E%3Cpath transform='rotate(240)' d='M0 0C-4-3-3-8 0-10 3-8 4-3 0 0Z'/%3E%3Cpath transform='rotate(300)' d='M0 0C-4-3-3-8 0-10 3-8 4-3 0 0Z'/%3E%3C/g%3E%3Ccircle r='2.2' fill='%23E8901F'/%3E%3C/svg%3E")}
+[data-theme="easter-service-001"] :is(.invite-blessing,.blessing)[lang]{font-family:var(--display);font-weight:700;font-size:1.32rem;line-height:1.35;text-wrap:balance}
+[data-theme="easter-service-001"] .invite-card{background:linear-gradient(#FFE6D3,#FFFFFF 46%);border-radius:200px 200px 22px 22px;padding-top:86px;box-shadow:0 0 0 1px #EBC9AF,0 0 0 9px #FFF3E6,0 0 0 10px #EBC9AF}
+/* countdown: the sun coming up */
+[data-theme="easter-service-001"] .sec-countdown{max-width:none;background:radial-gradient(ellipse 62% 74% at 50% 100%,#FFFDF3 0 30%,#FFE9C4 52%,#FFD3B0 78%,#FBC9AE)}
+[data-theme="easter-service-001"] .sec-countdown :is(.cd-cell b,.cd-cell span,.sec-title){color:#4A2A35}
+[data-theme="easter-service-001"] .inv[data-lcount=big] .cd-cell:first-child b{color:#1F4E2A}
+[data-theme="easter-service-001"] .evs::after{box-shadow:0 0 0 4px var(--bg)}
+[data-theme="easter-service-001"] .evs{--path:solid}
+[data-theme="easter-service-001"] .info-ico{background:#E2F0DA;color:#1F4E2A}
+[data-theme="easter-service-001"] .sec-rsvp{max-width:none;background:#EAF4E2}
+[data-theme="easter-service-001"] .rsvp-seal{background:radial-gradient(circle at 38% 32%,#F6E4D2,#DDBFA5 62%,#C09A83);color:#3D2630;box-shadow:0 0 0 2px #8F6556,0 10px 18px -8px rgba(74,42,53,.6)}
+/* opening */
+body[data-theme="easter-service-001"] .env.sc{--sc-bg:#2B3563;--sc-ink:#FFF5EA;--sc-accent:#FFD9A8;--sc-name:#4A2A35;--sc-say-ink:#4A2A35;--sc-say:8.6%;--sc-size:10.6cqw;--sc-weight:700;--sc-pill:rgba(24,30,62,.86)}
+body[data-theme="easter-service-001"] .sc-hi{font-family:"Noto Serif Tamil",serif;font-weight:600;font-size:1.2rem;line-height:1.6}
+body[data-theme="easter-service-001"] .sc-kick{letter-spacing:.12em}
+.sc .sc-pic svg .bl{transform-origin:50% 88%}.sc .bl{opacity:0;transform:scale(.35)}
+.sc :is(.inner,.pour,.path){opacity:0}
+.sc.s-roll .stone{transform:translateX(-150px) rotate(-113deg);transition:transform 1.9s cubic-bezier(.55,.02,.25,1)}
+.sc.s-light .inner{opacity:1;transition:opacity .9s ease}.sc.s-light :is(.pour,.path){opacity:1;transition:opacity 1.6s ease}
+.sc.s-light .dusk{opacity:0;transition:opacity 1.9s ease}
+.sc.s-bloom .bl{opacity:1;transform:none;transition:transform 1.1s cubic-bezier(.25,1.35,.5,1),opacity .35s ease}.sc.s-bloom .bud{opacity:0;transition:opacity .4s ease}
+.sc.s-bloom .b1{transition-delay:.15s}.sc.s-bloom .b2{transition-delay:.3s}.sc.s-bloom .b3{transition-delay:.45s}.sc.s-bloom .b4{transition-delay:.6s}
+.esMotes i{left:calc(30% + var(--r)*56%);top:calc(52% + var(--q)*22%);width:1.4cqw;height:1.4cqw;border-radius:50%;background:#FFFFFF}
+.sc.s-bloom .esMotes i{animation:esRise calc(2.8s + var(--r)*2s) calc(var(--q)*.8s) ease-out both}
+@keyframes esRise{0%{opacity:0;transform:none}30%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--r) - .5)*30cqw),-22cqh)}}
+[data-theme="easter-service-001"] .inv{--foot:url(/engine/templates/easter-service-001/assets/cover.svg);--foot-r:1.2}
