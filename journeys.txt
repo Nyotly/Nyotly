@@ -1,0 +1,9 @@
+PASS onam-001 by touch
+PASS ganpati-visarjan-001 by touch
+PASS onam-001@old by touch
+PASS vishwakarma-puja-001 by touch
+PASS ganpati-visarjan-001@old by touch
+PASS vishwakarma-puja-001@old by touch
+PASS navratri-001 by touch
+PASS navratri-001@old by touch
+8 designs, 0 with notes; the stand-in database answered 2471 requests
