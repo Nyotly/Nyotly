@@ -11,7 +11,7 @@ export const config = design({
     features: ['Lights that follow the finger', 'Roses over the lane', 'Border that draws itself', 'Days counted in bulbs', 'Gates of light for the programme', 'Photos inside a rose', 'A signpost for the way', 'Rose water for every note', 'Ration box with the guest’s name', 'Quiet: no music and no sounds'] },
   fonts: ['Aref Ruqaa:wght@400;700', 'Hind:wght@400;600;700', 'Noto Nastaliq Urdu:wght@500'],
   palette: { forest: '#14593A', white: '#F5FAF6', rose: '#A92C55', light: '#2F9463', night: '#07301F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:57:00Z',
   opening: { kickerHi: 'جشنِ عید میلاد النبی ﷺ', kickerLang: 'ur', kicker: 'The lane is waiting for light', sayKick: 'Milad Mubarak from', prompt: 'Draw along the lane', label: 'Invitation: Milad-un-Nabi gathering' },
   music: { enabled: false },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

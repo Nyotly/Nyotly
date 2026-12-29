@@ -154,7 +154,7 @@ export const FORMAT_TO_PRODUCT: Record<string, string> = { website: 'interactive
 /** Only canonical, indexable public pages: main pages, live design pages, occasion categories that have live designs. */
 export function sitemapXml(c: Catalogue): string {
   const ds = liveDesigns(c);
-  const urls = ['', 'invitations', 'create', 'create-your-own-invitation', 'free-pdf-invitation', 'video-invitation', 'online-rsvp', 'occasions', 'finder', 'pricing', 'features', 'about', 'help', 'contact', 'terms', 'privacy', 'refund-policy', 'delivery-policy'].map(u => `${SITE}/${u}`.replace(/\/$/, '/'));
+  const urls = ['', 'invitations', 'signature', 'wedding-card-designer', 'birthday-card-designer', 'housewarming-card-designer', 'create', 'create-your-own-invitation', 'free-pdf-invitation', 'video-invitation', 'online-rsvp', 'occasions', 'finder', 'pricing', 'features', 'about', 'help', 'contact', 'terms', 'privacy', 'refund-policy', 'delivery-policy'].map(u => `${SITE}/${u}`.replace(/\/$/, '/'));
   urls.push(`${SITE}/guides`, ...GUIDES.map(g => `${SITE}/guides/${g.slug}`));
   for (const d of ds) urls.push(d.url);
   for (const k of new Set([...ds.map(d => d.category), ...c.categories.filter(x => !x.parent && designsIn(c, ds, x.slug).length).map(x => x.slug)])) if ((OCCASION_CONTENT[k] || c.categories.some(x => x.slug === k && x.text)) && k !== 'christmas' && k !== 'new-years-eve') urls.push(`${SITE}/occasions/${k}`);

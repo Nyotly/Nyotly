@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:57:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Milad-un-Nabi: a mohalla lane at night. The guest holds a finger down and strings of green and white lights run along the
 // lane until they reach the Green Dome and a white minaret of Madinah. No people and no picture of the Prophet, on purpose.

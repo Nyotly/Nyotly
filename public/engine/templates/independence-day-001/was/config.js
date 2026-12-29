@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:57:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Independence Day: the guest pulls the string and a paper kite climbs over the rooftops, as it does on terraces every 15 August; doves lift off.
 // By design no National Flag, Ashoka chakra or State Emblem is drawn (paid product). The hosts hoist their own flag; the page only gives the time.

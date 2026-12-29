@@ -1,0 +1,29 @@
+// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+import { design } from '../../../kit.js';
+// Paryushan: a marble lotus in a carved Jain torana opens its eight petals, one for each day; the hand of ahimsa is at its heart.
+// Below wait the things people take to samayik and pratikraman: charvalo, muhapatti, mala, sand clock, and the Kalpa Sutra.
+// Art: scripts/art/d_paryushan.py. Shvetambar Paryushan 2027: 28 August to 4 September (Samvatsari). A sangh's own panchang decides.
+export const config = design({
+  id: 'paryushan-001', name: 'Ashta Pankhudi', occasion: 'puja', for: ['paryushan'], titleSuffix: 'Paryushan invitation',
+  words: { name: 'Sangh or family name', sub: 'Line below (e.g. invites you to Paryushan)', date: 'First day of Paryushan', time: 'Pravachan time' },
+  card: { opens: 'Touch the lotus of eight days', style: 'Traditional', palette: 'light',
+    summary: 'A Paryushan invitation: guests touch a marble lotus, eight petals open for the eight days, and your sangh invites them to pravachan and pratikraman.',
+    features: ['Eight-petal lotus opening', 'Original marble torana and Jain emblem', 'Pravachan and pratikraman timings', 'Countdown to the first day', 'Upashray with Google Maps', 'Guest RSVP', 'Calm devotional music'] },
+  fonts: ['Marcellus', 'Alegreya Sans:wght@400;500;700', 'Tiro Devanagari Hindi'],
+  palette: { marble: '#FBFAF6', sandal: '#84501F', gold: '#C79A4B', kesar: '#F5DDB0', ink: '#3A2A1D' },
+  look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'big', info: 'grid' },
+  live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
+  opening: { act: 'tap', kickerHi: 'जय जिनेन्द्र', kicker: 'Eight days for the soul', sayKick: 'Paryushan Parva with', prompt: 'Touch the lotus', label: 'Invitation: Paryushan Parva',
+    steps: [[60, 'open'], [2100, 'heart']], nameAt: 2500 },
+  music: { mood: 'devotional', volume: .28 },
+  titles: { countdown: 'Paryushan begins in', events: 'Our eight days', venue: 'At the upashray', rsvp: 'Will you be with us?' },
+  demo: {
+    cover: { partnerA: 'Shree Shantinath Jain Sangh', subtitle: 'invites you to eight days of Paryushan', heading: 'Paryushan Parva 2027', message: 'Eight days to slow down, listen, fast as far as we are able, and forgive.', date: '2027-08-28', time: '09:00', city: 'Paldi, Ahmedabad' },
+    invite: { blessing: 'णमो अरिहंताणं', greeting: 'Jai Jinendra', hosts: 'Trustees and families of the sangh (demo)', request: 'invite you and your whole family to Paryushan with', message: 'Come for the whole eight days or for one quiet hour. Whatever tapasya you choose, small or large, we will be glad beside you.' },
+    events: [['Daily pravachan', '09:00', '10:30', 'Every morning in the main hall. The Kalpa Sutra reading begins on the fourth day.', 'White or simple cotton', '2027-08-28'], ['Mahavir Janma Vanchan', '14:30', '17:00', 'We hear of the birth of Bhagwan Mahavir and Mata Trishala’s fourteen dreams.', '', '2027-09-01'], ['Samvatsari Pratikraman', '16:00', '19:15', 'We look back on the year and ask forgiveness of every living being.', '', '2027-09-04'], ['Parna', '07:30', '10:00', 'We serve those who fasted. Please come and honour them.', '', '2027-09-05']],
+    venue: ['Shantinath Jain Upashray (demo)', 'Near Paldi cross roads, Ahmedabad, Gujarat', 'Behind the derasar (demo)'],
+    info: [['etiquette', 'Please bring', 'Your katasanu, charvalo and muhapatti. We keep a few spare sets.'], ['diet', 'Food', 'Jain meals before sunset, no root or green vegetables. Boiled water all day.'], ['kids', 'Children', 'A pathshala corner each morning, with stories.'], ['info', 'Quiet hall', 'Phones off, and shoes outside, please.']],
+    rsvp: 'Please tell us which days you will come, and if you are taking up a fast.', deadline: '2027-08-22', closing: ['Micchami Dukkadam', 'If we have hurt you in thought, word or deed, knowingly or unknowingly, we ask your forgiveness.', 'Shree Shantinath Jain Sangh']
+  }
+});
+export default config;
