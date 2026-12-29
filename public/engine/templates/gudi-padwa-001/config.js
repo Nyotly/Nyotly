@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Gudi Padwa: the gudi goes up. From the carved gallery of an old Pune wada the guest pulls the gudi into the sunrise: bamboo, a
-// Paithani with peacock border, neem and mango leaves, saakhar gathi, an upturned kalash. Then the rangoli and the neighbours' gudis appear.
-// Art: scripts/art/d_gudi_padwa.py. Gudi Padwa 2027: Wednesday 7 April 2027, Shaka 1949 (Drik Panchang, Astromedha).
+// Gudi Padwa: the guest dresses the gudi (Paithani, neem, saakhar gathi, an upturned kalash) and it goes up over the lane at sunrise (own.js).
+// Art: scripts/art/d_gudi_padwa.py and puja_pieces.py. Gudi Padwa 2027: Wednesday 7 April 2027, Shaka 1949 (Drik Panchang, Astromedha).
 export const config = design({
   id: 'gudi-padwa-001', name: 'Gudi at Sunrise', occasion: 'festivals', for: ['gudi-padwa'], titleSuffix: 'Gudi Padwa invitation',
   words: { name: 'Family or host name', sub: 'Line below (e.g. invites you for Gudi Padwa)', date: 'Gudi Padwa date', time: 'Gudi puja time' },
-  card: { opens: 'Pull up to raise the gudi', style: 'Traditional', palette: 'royal',
-    summary: 'A Gudi Padwa invitation: guests raise a gudi of Paithani silk, neem and saakhar gathi into the sunrise, and your family’s name appears above it.',
-    features: ['Raise-the-gudi opening', 'Original Paithani, kalash and wada artwork', 'Gudi puja, shobha yatra and lunch timings', 'Countdown to Padwa morning', 'Venue with Google Maps', 'Guest RSVP', 'Festive music'] },
+  card: { opens: 'Dress the gudi and raise it', style: 'Traditional', palette: 'royal',
+    summary: 'A Gudi Padwa invitation: guests dress the gudi with silk, neem, gathi and kalash, and it rises over the lane at sunrise. Then a shuttle weaves your Paithani border.',
+    features: ['Dress-the-gudi opening', 'Paithani border woven on a loom', 'Timings in Marathi numerals', 'Hung-curd countdown', 'Family photos on the wada wall', 'Rickshaw directions with Google Maps', 'Notes as Puneri signboards', 'Guest RSVP on a gudi', 'Dhol and tasha to play'] },
   fonts: ['Rozha One', 'Anek Devanagari:wght@400;600;700'],
   palette: { silk: '#C2186B', peacock: '#0C7A78', zari: '#F4C443', dusk: '#5B2A7A', blush: '#FFF3F4' },
   look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'big', info: 'list', side: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 460, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 220, dir: -1 }, kickerHi: 'गुढीपाडव्याच्या हार्दिक शुभेच्छा', kickerLang: 'mr', kicker: 'It is almost sunrise', sayKick: 'Happy Gudi Padwa from', prompt: 'Pull up to raise the gudi', label: 'Invitation: Gudi Padwa at home',
-    steps: [[100, 'rang'], [700, 'mini']], nameAt: 1400, leaveAt: 5000, bits: { n: 20, cls: 'gpPak' } },
-  music: { mood: 'festive' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kickerHi: 'गुढीपाडव्याच्या हार्दिक शुभेच्छा', kickerLang: 'mr', kicker: 'Dress the gudi', sayKick: 'Happy Gudi Padwa from', prompt: 'Touch what goes on first', label: 'Invitation: Gudi Padwa at home' },
   blessingLang: 'mr',
   titles: { countdown: 'Until we raise the gudi', events: 'Padwa morning', venue: 'Our wada', info: 'A few small things', rsvp: 'Shall we expect you?' },
   demo: {
@@ -26,4 +24,13 @@ export const config = design({
     rsvp: 'Tell us how many puris to roll.', deadline: '2027-04-04', closing: ['Happy Gudi Padwa', 'May your gudi stand tall all year.', 'The Kelkars and Aaji']
   }
 });
+Object.assign(config.demo, {
+  gallery: { show: true, title: 'On our wall', items: [{ photo: 'asset:elders', caption: 'Aaji and Aajoba, with Ishaan' }, { photo: 'asset:family', caption: 'Padwa morning, the year of the new camera' }, { photo: 'asset:mother', caption: 'New clothes and a blessing' }] }
+});
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  elders: { src: `${LIB}family-grandparents-blessing.webp`, alt: 'A sample photograph of grandparents blessing a child' },
+  family: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' },
+  mother: { src: `${LIB}family-mother-blessing.webp`, alt: 'A sample photograph of a mother blessing her daughter' }
+};
 export default config;
