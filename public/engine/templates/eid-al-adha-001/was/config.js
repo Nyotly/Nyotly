@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:37:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Eid al-Adha: a carved wooden jaali screen in a tiled courtyard arch. One touch folds it open on the sunrise of Eid morning:
 // a mosque, date palms and potted olive trees. No animals or people anywhere, on purpose.

@@ -1,21 +1,20 @@
 import { design } from '../../kit.js';
-// Milad-un-Nabi: a mohalla lane at night. The guest holds a finger down and strings of green and white lights run along the
-// lane until they reach the Green Dome and a white minaret of Madinah. No people and no picture of the Prophet, on purpose.
+// Milad-un-Nabi: a mohalla lane at night. The guest draws a finger along the lane and its green and white lights come on where it passes,
+// up to the Green Dome and a white minaret of Madinah. No people and no picture of the Prophet, on purpose.
 // No background music either: many families prefer only naat on this day.
-// Art: scripts/art/d_milad_un_nabi.py. 12 Rabi al-Awwal 2027 in India: expected Sunday 15 August 2027 (Government of India list), by moon sighting.
+// Art: scripts/art/d_milad_un_nabi.py and puja_pieces.py. 12 Rabi al-Awwal 2027 in India: expected Sunday 15 August 2027 (Government of India list), by moon sighting.
 export const config = design({
   id: 'milad-un-nabi-001', name: 'Noor ki Gali', occasion: 'puja', for: ['milad-un-nabi'], titleSuffix: 'Milad-un-Nabi invitation',
   words: { name: 'Family, mosque or committee name', sub: 'Line below (e.g. invites you to a Milad gathering)', date: 'Milad date', time: 'Gathering from' },
-  card: { opens: 'Hold to light the lane', style: 'Traditional', palette: 'festive',
-    summary: 'A Milad-un-Nabi invitation: hold a finger down and green and white lights run along the lane until they reach the Green Dome of Madinah.',
-    features: ['Lane-of-lights opening', 'Original Green Dome, minaret and rose artwork', 'Naat, durood and niaz timings', 'Countdown to the gathering', 'Venue with Google Maps', 'Guest RSVP', 'Quiet: no background music'] },
+  card: { opens: 'Draw light along the lane', style: 'Traditional', palette: 'festive',
+    summary: 'A Milad-un-Nabi invitation: the lane is dark until your guest’s finger passes; then its green and white lights come on, up to the Green Dome of Madinah.',
+    features: ['Lights that follow the finger', 'Roses over the lane', 'Border that draws itself', 'Days counted in bulbs', 'Gates of light for the programme', 'Photos inside a rose', 'A signpost for the way', 'Rose water for every note', 'Ration box with the guest’s name', 'Quiet: no music and no sounds'] },
   fonts: ['Aref Ruqaa:wght@400;700', 'Hind:wght@400;600;700', 'Noto Nastaliq Urdu:wght@500'],
   palette: { forest: '#14593A', white: '#F5FAF6', rose: '#A92C55', light: '#2F9463', night: '#07301F' },
-  look: { foot: 'scene', cover: 'card', cards: 'list', count: 'round', info: 'chips', head: 'left' },
-  live: true, acts: { leave: [200, 520, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
-  opening: { act: 'hold', holdMs: 2200, kickerHi: 'جشنِ عید میلاد النبی ﷺ', kickerLang: 'ur', kicker: 'A lane full of light', sayKick: 'Milad Mubarak from', prompt: 'Press and hold to light the lane', label: 'Invitation: Milad-un-Nabi gathering',
-    steps: [[100, 'noor'], [600, 'petals']], nameAt: 1300, bits: { n: 20, cls: 'mnPetals' } },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kickerHi: 'جشنِ عید میلاد النبی ﷺ', kickerLang: 'ur', kicker: 'The lane is waiting for light', sayKick: 'Milad Mubarak from', prompt: 'Draw along the lane', label: 'Invitation: Milad-un-Nabi gathering' },
   music: { enabled: false },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until we gather', events: 'Naat, durood & niaz', venue: 'The lane', info: 'Please note', rsvp: 'Will you join us?' },
   demo: {
     cover: { partnerA: 'Noor Manzil Mohalla', subtitle: 'invites you to a Milad gathering', heading: 'Eid Milad-un-Nabi Mubarak', message: 'An evening of naat under the lights, then a morning of durood, sharing and food.', date: '2027-08-15', time: '10:30', city: 'Bhopal, Madhya Pradesh' },
@@ -26,4 +25,10 @@ export const config = design({
     rsvp: 'Tell us how many will eat, so that nothing is wasted.', deadline: '2027-08-11', closing: ['Milad Mubarak', 'May his kindness guide our homes. We will keep the lights on for you.', 'Noor Manzil Mohalla']
   }
 });
+config.demo.gallery = { show: true, title: 'The lane, last year', items: [{ photo: 'asset:elder', caption: 'After Isha, before the naat' }, { photo: 'asset:kids', caption: 'They hung the last string' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  elder: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' },
+  kids: { src: `${LIB}family-siblings-hug.webp`, alt: 'A sample photograph of two children' }
+};
 export default config;

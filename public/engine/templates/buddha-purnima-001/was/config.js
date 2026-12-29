@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:37:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Buddha Purnima (Vaishakha full moon): seen from under a Bodhi tree, the moon climbs behind a stupa drawn after Sanchi, the leaves
 // catch its light and lotus lamps drift out. The Buddha is not pictured: the empty seat under the tree is the early sign for him.
