@@ -23,10 +23,10 @@ export const config = design({
     rsvp: 'Tell us how many are coming, so the kitchen can cook for all.', deadline: '2027-04-17', closing: ['Jai Bajrangbali', 'May he give you strength, courage and a light heart. See you before the sun.', 'Shri Maruti Mandir Trust']
   }
 });
-config.demo.gallery = { show: true, title: 'Before the sun, last year', items: [{ photo: 'asset:kids', caption: 'First in the prasad line' }, { photo: 'asset:three', caption: 'Up at four, all of us' }] };
+config.demo.gallery = { show: true, title: 'Before the sun, last year', items: [{ photo: 'asset:kids', caption: 'First in the prasad line' }, { photo: 'asset:three', caption: 'Aaji and Ajoba, up at four with him' }] };
 const LIB = '/assets/nyotly-birthday/32-family-moments/';
 config.assets = {
   kids: { src: `${LIB}family-siblings-hug.webp`, alt: 'A sample photograph of two children' },
-  three: { src: `${LIB}family-three-generations.webp`, alt: 'A sample photograph of three generations of a family' }
+  three: { src: `${LIB}family-grandparents-blessing.webp`, alt: 'A sample photograph of grandparents giving a blessing' }
 };
 export default config;

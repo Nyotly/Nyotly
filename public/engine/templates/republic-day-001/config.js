@@ -25,10 +25,10 @@ export const config = design({
 });
 // four words with their lines, as "word · line"; with three to six such lines under a title that names the Preamble the page lets guests say them, any other text shows as plain words
 config.demo.custom = { show: true, items: [{ title: 'The Preamble, in one voice', text: 'We, the people of India, promised all our citizens\nJustice · social, economic and political\nLiberty · of thought, expression, belief, faith and worship\nEquality · of status and of opportunity\nFraternity · assuring the dignity of the individual and the unity and integrity of the Nation\nClass 5 will read it on the day. Everyone may join.' }] };
-config.demo.gallery = { show: true, title: 'Last year’s parade', items: [{ photo: 'asset:friends', caption: 'The house captains, just after the march past' }, { photo: 'asset:family', caption: 'Three generations of old students' }] };
+config.demo.gallery = { show: true, title: 'Last year’s parade', items: [{ photo: 'asset:friends', caption: 'The house captains, just after the march past' }, { photo: 'asset:family', caption: 'Two old students and two new ones' }] };
 const LIB = '/assets/nyotly-birthday/32-family-moments/';
 config.assets = {
   friends: { src: `${LIB}family-siblings-hug.webp`, alt: 'A sample photograph of two children' },
-  family: { src: `${LIB}family-three-generations.webp`, alt: 'A sample photograph of three generations of a family' }
+  family: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' }
 };
 export default config;

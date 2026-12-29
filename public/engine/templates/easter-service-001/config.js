@@ -23,10 +23,10 @@ export const config = design({
     rsvp: 'Tell us who is coming so we can put out chairs and make breakfast.', deadline: '2027-03-24', closing: ['He is risen indeed', 'If you wake up late, come at half past nine. There will be tea.', 'Hillside Church']
   }
 });
-config.demo.gallery = { show: true, title: 'Last Easter', items: [{ photo: 'asset:child', caption: 'The first flower on the cross' }, { photo: 'asset:three', caption: 'Three generations, up before the sun' }] };
+config.demo.gallery = { show: true, title: 'Last Easter', items: [{ photo: 'asset:child', caption: 'The first flower on the cross' }, { photo: 'asset:three', caption: 'All four of us, up before the sun' }] };
 const LIB = '/assets/nyotly-birthday/32-family-moments/';
 config.assets = {
   child: { src: `${LIB}family-flowers-girl.webp`, alt: 'A sample photograph of a girl with flowers' },
-  three: { src: `${LIB}family-three-generations.webp`, alt: 'A sample photograph of three generations of a family' }
+  three: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' }
 };
 export default config;
