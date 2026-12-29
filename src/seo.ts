@@ -30,7 +30,7 @@ export const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'NYOT
   email: 'support@nyotly.com', contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@nyotly.com', availableLanguage: ['English', 'Hindi'], areaServed: 'IN' },
   description: 'NYOTLY makes digital invitations for Indian celebrations — interactive invitation websites, free PDF invitations and video invitations — for weddings, birthdays, Griha Pravesh, pujas and baby ceremonies. The name comes from न्योता (nyota), the Hindi word for an invitation.',
   founder: [{ '@type': 'Person', '@id': `${SITE}/about#janaki-jha`, name: 'Janaki Jha' }],
-  knowsAbout: ['Digital invitations', 'Indian wedding invitations', 'Wedding invitation websites', 'Griha Pravesh invitations', 'Birthday invitations', 'Puja invitations', 'RSVP management'],
+  knowsAbout: ['Digital invitations', 'Custom invitation design', 'Wedding card design', 'Indian wedding invitations', 'Wedding invitation websites', 'Griha Pravesh invitations', 'Birthday invitations', 'Puja invitations', 'RSVP management'],
   sameAs: ['https://www.instagram.com/nyotly/', 'https://www.facebook.com/TheNyotly', 'https://www.youtube.com/@Nyotlyofficial'] };
 export const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'NYOTLY', alternateName: ['Nyotly', 'nyotly.com'], url: SITE, inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#org` } };
 export const breadcrumbs = (items: [string, string][]) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url.startsWith('http') ? url : SITE + url })) });
@@ -91,7 +91,7 @@ export const OCCASION_CONTENT: Record<string, { title: string; description: stri
     body: `<h2>A wedding invitation your guests can open, explore and reply to</h2>
 <p>A NYOTLY wedding invitation is an interactive website for your wedding: a digital wedding card and an online invitation in one link. (Weighing it up? Read <a href="/blog/digital-vs-traditional-wedding-cards">digital vs printed invitations</a>.) It opens with an animated envelope, carved temple doors or a stage curtain, then walks guests through your names, the wedding date and every function — Tilak, Haldi, Mehendi, Sangeet, Vivah, Reception or any ceremony your family follows.</p>
 ${COMMON('wedding')}
-<p>Want a full wedding website? <a href="/invitations/nyota-wedding-001">Nyota Wedding</a> gives the functions, both families, the gallery, the venue and RSVP a page each, and greets each guest by name (₹2100).</p>
+<p>Want a full wedding website? <a href="/invitations/nyota-wedding-001">Nyota Wedding</a> gives the functions, both families, the gallery, the venue and RSVP a page each, and greets each guest by name (₹2100). Want a card nobody else has? Our <a href="/wedding-card-designer">wedding card designers</a> make one from scratch (₹4999).</p>
 <h3>Made for Indian weddings</h3>
 <ul><li>Any number of functions, each with its own date, time, venue, dress code and countdown</li><li>Names in English, Hindi or any script, and blessings such as ॥ श्री गणेशाय नमः ॥</li><li>Family details, your story, ancestral village, gotra and mool if you wish to include them</li><li>Photo gallery, background music that plays only when a guest taps, and an RSVP that can ask about functions, food preferences and travel</li></ul>
 <h3>How it works</h3>
@@ -106,6 +106,7 @@ ${COMMON('wedding')}
 ${COMMON('birthday')}
 <h3>What you can add</h3>
 <ul><li>The programme — welcome drinks, cake cutting, dinner, games — with times</li><li>Venue with Google Maps, parking and dress code</li><li>Photos, a message from the hosts, and music guests can play</li><li>RSVP with guest count and food preferences</li></ul>
+<p>Want an idea made only for them? Our <a href="/birthday-card-designer">birthday card designers</a> make one from scratch (₹4999).</p>
 <h3>How it works</h3>
 <ol><li>Choose a birthday design and press Buy; the builder asks for the name, date and venue step by step.</li><li>Pay ₹499 once, then fill in the rest and edit any time.</li><li>Share the link on WhatsApp.</li></ol>`
   },
@@ -118,6 +119,7 @@ ${COMMON('birthday')}
 ${COMMON('housewarming')}
 <h3>Useful for a new home</h3>
 <ul><li>The new address with Google Maps, landmark and parking — so guests find a home they have never visited</li><li>Blessing lines in Hindi, such as ॥ श्री गणेशाय नमः ॥</li><li>Timings for each part of the puja, plus food notes such as a satvik lunch</li><li>RSVP with headcount</li></ul>
+<p>Want your own home drawn into the card? Our <a href="/housewarming-card-designer">housewarming card designers</a> make it from scratch (₹4999).</p>
 <h3>How it works</h3>
 <ol><li>Choose a housewarming design and press Buy; the builder asks for the family name, muhurat and address.</li><li>Pay ₹499 once, then fill in the rest and edit any time.</li><li>Share one link.</li></ol>`
   },
@@ -185,6 +187,7 @@ export function llmsTxt(c: Catalogue, more: { coverage: string; guides: string }
 - Occasions with live designs: ${[...new Set(ds.map(d => d.occasionLabel))].join(', ')}.
 - Catalogue: ${ds.length} live designs, each with its own artwork and opening.
 - Two ways to begin: personalise a ready design, or design your own from a blank page in NYOTLY Studio (free to design, pay to publish, same price): ${SITE}/create-your-own-invitation
+- Custom design service, Nyota Signature: ${SITE}/signature. NYOTLY's team designs a digital invitation from scratch for any occasion: ₹4999, paid in full once the idea and date are agreed. Ready at least 48 hours after all details are received. Original design, opening and animation, a personal link for each guest, 3 rounds of changes (NYOTLY's own mistakes corrected free). Full refund before design work starts, none after. Customers start on WhatsApp, Instagram or email. Digital only, not printed. For weddings: ${SITE}/wedding-card-designer · birthdays: ${SITE}/birthday-card-designer · Griha Pravesh and housewarming: ${SITE}/housewarming-card-designer
 - Free PDF invitation maker: ${SITE}/free-pdf-invitation. 14 occasions (wedding, engagement, Nikah, birthday, Griha Pravesh, Ganesh Chaturthi, puja, Naamkaran, Mundan, Godh Bharai, anniversary, Diwali, shop opening, prayer meeting), each with its own wording, family page, programme and notes for guests; tappable map and WhatsApp reply buttons, no sign-up. Free; every page carries a small NYOTLY mark. Made on the visitor's own device; it does not count replies and cannot be changed after sending.
 - Video invitation maker: ${SITE}/video-invitation. 5 film designs (Shiv Vivah, Bal Ganesh, Kailash Ganesh, Retro TV, Train Journey), grouped as Wedding, Save the Date and Religious; each ends with the couple's names, date, time, venue and family, in Hindi or English. Free preview with a PREVIEW mark; ₹499 per design for the clean HD video, recorded on the customer's own phone (about 1 minute; MP4 where the phone supports it). Each design has its own music; no photo upload or music choice. Keeps a small NYOTLY mark.
 - NYOTLY does not sell printed cards.
@@ -212,6 +215,10 @@ ${ds.map(d => `- [${d.name}](${d.url}): ${d.tag}, ${d.style}. ${extraOf(d)?.line
 ## Pages
 - [All designs](${SITE}/invitations)
 ${c.categories.filter(x => !x.parent && ds.some(d => d.category === x.slug)).map(x => `- [${OCCASION_CONTENT[x.slug]?.h1 || `${x.name} invitations`}](${SITE}/occasions/${x.slug})${x.description ? `: ${x.description}` : ''}`).join('\n')}
+- [Nyota Signature](${SITE}/signature): a custom invitation designed from scratch by our team, any occasion, ₹4999
+- [Wedding card designers](${SITE}/wedding-card-designer): what a designer does, what it costs in India, how to choose one, our process
+- [Birthday card designers](${SITE}/birthday-card-designer): custom birthday invitations by age, cost, what to tell a designer
+- [Housewarming card designers](${SITE}/housewarming-card-designer): custom Griha Pravesh and housewarming invitations, puja or party, cost, process
 - [Create your own invitation](${SITE}/create-your-own-invitation): design from a blank page and make it live
 - [Free PDF invitation maker](${SITE}/free-pdf-invitation): make and share a PDF invitation free, no sign-up
 - [Video invitation maker](${SITE}/video-invitation): a wedding video invitation in Hindi or English, free preview, ₹499 for the HD video
