@@ -1,0 +1,35 @@
+@import url(/engine/kit.css);
+/* Gudi at Sunrise: blush page, Paithani magenta, a peacock-green border with zari. Rozha One has the weight of a Marathi signboard. */
+[data-theme="gudi-padwa-001"]{--bg:#FFF3F4;--card:#FFFBFA;--ink:#35102F;--soft:#684460;--main:#A3125A;--main-d:#6A1B6E;--accent:#E3AE2C;--title:#6A1B6E;--line:#EBC3D2;--r:6px;--rb:6px;--tw:400;--track:0;
+  --display:"Rozha One",serif;--body:"Anek Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/gudi-padwa-001/assets/divider.svg);--dw:230px;--dh:42px;--name-size:clamp(2.6rem,12vw,4.2rem);--art-h:54svh;--art-pos:50% 20%;
+  --kath:url(/engine/templates/gudi-padwa-001/assets/paithani.svg)}
+[data-theme="gudi-padwa-001"] [lang="mr"]{font-family:"Rozha One","Anek Devanagari",serif}
+[data-theme="gudi-padwa-001"] .inv{font-size:1.08rem}
+/* the Paithani border (kath) runs round the page */
+[data-theme="gudi-padwa-001"] .sec-invite,[data-theme="gudi-padwa-001"] .sec-rsvp,[data-theme="gudi-padwa-001"] .sec-closing{max-width:none;background:var(--kath) 50% 0/276px 33px repeat-x}
+[data-theme="gudi-padwa-001"] :is(.sec-invite,.sec-rsvp,.sec-closing){padding-top:92px}
+[data-theme="gudi-padwa-001"] .sec-rsvp{background-color:#FBE3EA}
+[data-theme="gudi-padwa-001"] .invite-card{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);box-shadow:none;background:linear-gradient(90deg,var(--accent) 0 3px,transparent 3px calc(100% - 3px),var(--accent) 0) 0 0/100% 100%,var(--card)}
+[data-theme="gudi-padwa-001"] .invite-blessing{font-size:1.5rem}
+/* the programme is one length of pleated silk with its pallu */
+[data-theme="gudi-padwa-001"] .inv[data-lcards=panel] .evs-list{border-radius:0;padding:14px 0 52px;box-shadow:inset 0 5px 0 var(--accent),0 22px 34px -26px #35102F;background:var(--kath) 50% calc(100% + 1px)/276px 33px repeat-x,repeating-linear-gradient(90deg,rgba(60,0,34,.26) 0,transparent 16px 34px,rgba(60,0,34,.26) 52px),#A3125A}
+[data-theme="gudi-padwa-001"] .cd-cell:first-child b{color:var(--main)}
+[data-theme="gudi-padwa-001"] .info-ico{background:#0B6563;border-radius:50% 50% 6px 6px}
+[data-theme="gudi-padwa-001"] .rsvp-seal{border-radius:46% 46% 30% 30%/62% 62% 20% 20%;background:#A3125A;box-shadow:0 0 0 5px #FBE3EA,0 0 0 9px var(--accent)}
+/* opening */
+body[data-theme="gudi-padwa-001"] .env.sc{--sc-bg:#1E0D36;--sc-ink:#FFF3F4;--sc-accent:#F7CE57;--sc-name:#FFFFFF;--sc-say:11.6%;--sc-size:11cqw;--sc-pill:rgba(38,10,32,.88)}
+body[data-theme="gudi-padwa-001"] .env.sc>.sc-plaque{top:max(108px,13svh)}
+body[data-theme="gudi-padwa-001"] .sc-hi{font-family:"Rozha One",serif;font-size:1.42rem}
+.sc .gudi{transform:translateY(calc((1 - var(--p))*258px))}
+.sc .sol{transform:translateY(calc((1 - var(--p))*150px))}
+.sc .dusk{opacity:calc(1 - var(--p))}
+.sc:not(.is-down) :is(.gudi,.sol){transition:transform .4s ease-out}.sc:not(.is-down) .dusk{transition:opacity .4s ease-out}
+.sc .birds{opacity:var(--p)}
+.sc .rang{opacity:.16;transform:scale(.86)}.sc.s-rang .rang{opacity:1;transform:none;transition:transform 1.1s cubic-bezier(.2,1.3,.4,1),opacity .8s ease}
+.sc .mini{transform:translateY(84px)}.sc.s-mini .mini{transform:none;transition:transform 1s cubic-bezier(.2,1,.3,1)}
+.sc.s-rang .tor{animation:gpTor 1.6s ease-in-out both}@keyframes gpTor{30%{transform:rotate(.8deg)}65%{transform:rotate(-.5deg)}100%{transform:none}}
+.gpPak i{left:calc(var(--r)*100%);top:-4%;width:3.4cqw;height:2.6cqw;border-radius:70% 20% 70% 20%;background:#F7CE57}.gpPak i:nth-child(3n){background:#F06BA0}
+.gpPak i:nth-child(odd){left:calc(9% + var(--r)*12%)}.gpPak i:nth-child(even){left:calc(78% + var(--r)*12%)}
+.sc.s-mini .gpPak i{animation:gpFall calc(2.8s + var(--r)*2s) calc(var(--q)*1.4s) ease-in both}
+@keyframes gpFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*10cqw),108cqh) rotate(calc(var(--r)*640deg))}}
+[data-theme="gudi-padwa-001"] .inv{--foot:url(/engine/templates/gudi-padwa-001/assets/cover.svg);--foot-r:1.2}
