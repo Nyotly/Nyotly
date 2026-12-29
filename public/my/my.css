@@ -256,7 +256,7 @@ dialog.dlg::backdrop{background:rgba(30,20,24,.45)}
 .hx-btn:hover{background:rgba(255,253,247,.14);transform:translateY(-1px)}
 .hx-btn-wa{background:#F6E3B8;border-color:#F6E3B8;color:#4A0A1C}
 .hx-btn-wa:hover{background:#FFF1CF}
-@media (min-width:760px){.hx{grid-template-columns:150px 1fr;grid-template-rows:1fr auto auto;gap:14px 28px;padding:26px 30px}.hx-body{align-self:end}.hx-art{grid-row:1/4;width:150px;border-radius:18px}.hx-cd,.hx-acts{grid-column:2;max-width:460px}.hx-cd-c b{font-size:1.8rem}}
+@media (min-width:760px){.hx{grid-template-columns:150px 1fr;grid-template-rows:1fr auto auto;gap:14px 28px;padding:26px 30px}.hx-body{align-self:end}.hx-art{grid-row:1/span 4;width:150px;border-radius:18px}.hx-cd,.hx-acts{grid-column:2;max-width:460px}.hx-cd-c b{font-size:1.8rem}}
 .hx.is-enter .hx-art{animation:hx-in .9s cubic-bezier(.2,.8,.2,1) both,hx-float 6s ease-in-out .9s infinite}
 .hx.is-enter .hx-body>*{animation:hx-up .7s cubic-bezier(.2,.8,.2,1) both}
 .hx.is-enter .hx-cd,.hx.is-enter .hx-acts{animation:hx-up .7s .3s cubic-bezier(.2,.8,.2,1) both}.hx.is-enter .hx-body>:nth-child(2){animation-delay:.08s}.hx.is-enter .hx-body>:nth-child(3){animation-delay:.16s}.hx.is-enter .hx-body>:nth-child(4){animation-delay:.24s}.hx.is-enter .hx-body>:nth-child(5){animation-delay:.32s}
@@ -344,4 +344,4 @@ dialog.dlg::backdrop{background:rgba(30,20,24,.45)}
 @media (max-width:759px){.hx-mini{grid-template-columns:44px 1fr;gap:8px 12px;padding:12px 14px}.hx-mini .hx-art{width:44px;border-radius:9px}.hx-mini .hx-art-tap,.hx-mini .hx-cd,.hx-mini .hx-cd-done,.hx-mini .hx-until,.hx-mini .hx-eye,.hx-mini .hx-acts{display:none}.hx-mini .hx-names{font-size:1.4rem;margin:0}}
 .chip-n{margin-left:6px;font-style:normal;font-weight:600;opacity:.62;font-variant-numeric:tabular-nums}
 .toolbar .sel{width:auto;flex:1 1 130px;min-width:0;max-width:260px}
-.hx-sides{flex-basis:100%;margin-top:10px}.hx-sides>p{margin:0 0 6px;font-size:.86rem;opacity:.85}.hx-sides .hx-btn{white-space:nowrap}
+.hx-sides{grid-column:1/-1;margin-top:2px}.hx-mini .hx-sides{display:none}@media (min-width:760px){.hx-sides{grid-column:2;max-width:460px}}.hx-sides>p{margin:0 0 6px;font-size:.86rem;opacity:.85}.hx-sides .hx-btn{white-space:nowrap}

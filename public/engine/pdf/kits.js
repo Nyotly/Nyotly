@@ -36,7 +36,7 @@ export const KITS = [
     people: { title: 'The Families', rows: [['aOf', 'Daughter of', 'Mrs. Sunita & Mr. Rajesh Sharma'], ['bOf', 'Son of', 'Mrs. Kavita & Mr. Anil Mehra'], ['bless', 'With the blessings of', 'Our grandparents', 1]] },
     fns: [['Welcome & refreshments', 'icon-glass!'], ['Ring exchange', 'rings!'], ['Blessings & photographs', 'icon-camera!'], ['Dinner', 'icon-dine!']],
     notes: { dress: 'Indo-western · pastels', gift: 'Your blessings are enough', help: 'Neha Sharma · 98765 43210' },
-    msgTitle: 'Two families, one promise', msg: 'Two hearts and two families are coming together. We would love you to be there as Aditi and Rohan exchange rings and begin a new chapter.',
+    msgTitle: 'Two families, one promise', msg: 'Two hearts and two families are coming together. We would love you to be there as they exchange rings and begin a new chapter.',
     reply: 'Hello! We have received the engagement invitation of {names}. We will be there!', sign: 'The Sharma & Mehra families' },
 
   { id: 'nikah', n: 'Nikah', occ: 'wedding', looks: ['mor', 'chandni', 'art-deco', 'neel', 'phoolwari'],
@@ -145,7 +145,16 @@ export const KITS = [
     fns: [['Bhajan & prayers', 'lotus-line!'], ['Shraddhanjali', 'diya']],
     notes: { note: 'Please wear white or light colours', help: 'Rajesh Sharma · 98765 43210' },
     msgTitle: 'With heavy hearts', msg: 'Our beloved father left for his heavenly abode. We request you to join us in prayer for the peace of the departed soul.',
-    reply: null, sign: 'The Sharma family', when: 'Prayer meeting' }
+    reply: null, sign: 'The Sharma family', when: 'Prayer meeting' },
+
+  /* any other celebration: only for details that come from an invitation website, so it is not in the list of occasions */
+  { id: 'celebration', n: 'Invitation', occ: 'other', looks: ['seedha', 'genda-subah', 'phoolwari', 'chandni', 'baagh', 'art-deco', 'gubbare', 'neon-party', 'school', 'chalk', 'skyline', 'gala', 'pine', 'lori', 'teddy', 'aasman', 'diya-raat', 'mandir', 'neel'], any: true, rest: 'plain',
+    names: [['a', 'Name', 'Our celebration']], tops: ['With joy, we invite you', ''], lead: 'You are warmly invited', sub: () => '',
+    people: { title: 'Your hosts', art: 'bouquet-blush', rows: [['host', 'Hosted by', 'The Sharma family'], ['await', 'Awaiting you', 'Our family and friends', 1]] },
+    fns: [['Welcome', 'bouquet-blush'], ['Dinner', 'icon-dine!']],
+    notes: { dress: 'Come as you like', food: 'Dinner will be served', park: 'Parking at the venue', note: 'Please come a little early', help: 'Rahul · 98765 43210' },
+    msgTitle: 'You are invited', msg: 'Your presence will make the day special. We look forward to celebrating with you.',
+    reply: 'Hello! We received your invitation. We will be there!', sign: 'With love' }
 ];
 export const KIT = Object.fromEntries(KITS.map(k => [k.id, k]));
 /** Old links (?occasion=festivals…) still open the nearest occasion. */

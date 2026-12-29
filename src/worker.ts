@@ -2,6 +2,7 @@
 // Static files in /public are served by Workers Assets; this script handles
 // everything dynamic. The Supabase secret key lives only here (Worker secret).
 import { forHost } from '../public/engine/library/host.js';
+import { dayText, timeText } from '../public/engine/library/message.js';
 import { PORTRAIT_WEBP_B64 } from './admin-portrait';
 import { adminSummary } from './admin-summary';
 import { validateContent } from '../public/engine/schema.js';
@@ -594,7 +595,7 @@ async function guestPage(env: Env, req: Request, slug: string, ctx?: ExecutionCo
     .on('title', { element(e) { e.setInnerContent(title); } })
     .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', title); } })
     .on('meta[property="og:image"]', { element(e) { const c = tcfg?.catalogue?.cover; if (typeof c === 'string' && /^\/img\/designs\/[a-z0-9-]+$/.test(c)) e.setAttribute('content', `${new URL(req.url).origin}${c}-og.jpg`); } })
-    .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', `You're invited to celebrate with ${names}. Tap to open your invitation.`); } })
+    .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', [`You're invited to celebrate with ${names}.`, [dayText(cover.date as string), timeText(cover.time as string), cover.city].filter(Boolean).join(' · ').replace(/(.)$/, '$1.'), 'Tap to open your invitation.'].filter(Boolean).join(' ')); } })
     .on('main#app', { element(e) { e.before(`<script type="application/json" id="inv-data">${payload}</script>`, { html: true }); } })
     .on('head', { element(e) { const h = wantsFormer(tcfg, { made: inv!.created_at, look: (content!.page as Json | undefined)?.look, isDemo: inv!.is_demo }) ? `<link rel="modulepreload" href="/engine/templates/${tcfg.id}/${formerDir(tcfg, { made: inv!.created_at })}/config.js"><link rel="preload" as="style" href="/engine/templates/${tcfg.id}/${formerDir(tcfg, { made: inv!.created_at })}/theme.css">` : openingPreloads(inv!.template_id); if (h) e.append(h, { html: true }); } })
     .transform(page);
@@ -715,7 +716,7 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
     const media = await rows(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&select=id,width,height,bytes,created_at&order=created_at.desc&limit=${MAX_MEDIA_PER_INVITATION}`);
     const dr = (await rows<any>(env, `invitations?id=eq.${inv.id}&select=draft,draft_rev,draft_saved_at&limit=1`))[0] || {};
     const q = await quote(env as any, inv, config), price = q.price || null, bought = config.studio && inv.payment_status !== 'unpaid' ? await paidPlan(env as any, inv.id) : null, special = price ? offerPrice(inv.template_id, price) : null;
-    return json({ slug: inv.slug, templateId: inv.template_id, made: inv.created_at ?? null, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price, ...(config.studio ? { flatPrice: q.plan ? null : price, paidPlan: bought } : {}), memberOffer: special ? { price: special, percent: MJ.percent } : null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
+    return json({ slug: inv.slug, templateId: inv.template_id, occasion: config.occasion, made: inv.created_at ?? null, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price, ...(config.studio ? { flatPrice: q.plan ? null : price, paidPlan: bought } : {}), memberOffer: special ? { price: special, percent: MJ.percent } : null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
       draft: dr.draft ?? null, draftRev: dr.draft_rev ?? 0, draftSavedAt: dr.draft_saved_at ?? null });
   }
 

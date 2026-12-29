@@ -2,6 +2,9 @@
 import { h, toast } from './site.js';
 import { designs, getDesign, favourites, recent } from '/engine/catalogue.js';
 import { tagOf } from '/engine/occasions.js';
+import { sideLinks } from '/engine/library/host.js';
+import { shareDialog } from '/engine/share.js';
+import { detailsOf, keyOf, openPdf } from '/engine/pdf/go.js';
 
 const $ = id => document.getElementById(id);
 
@@ -69,7 +72,8 @@ $('recent-clear').addEventListener('click', () => { try { localStorage.removeIte
           h('a', { class: 'hb-btn hb-gold', href: x.manage }, 'Edit'),
           x.paid && guest ? h('a', { class: 'hb-btn hb-ghost', href: guest }, 'Open') : null,
           x.paid && guest ? h('button', { type: 'button', class: 'hb-btn hb-ghost', onclick: async () => { try { await navigator.clipboard.writeText(guest); toast('Invitation link copied'); } catch { toast(guest); } } }, 'Copy link') : null,
-          x.paid && guest ? h('a', { class: 'hb-btn hb-wa', href: `https://wa.me/?text=${encodeURIComponent(`You're invited! ${x.name}\n${guest}`)}`, target: '_blank', rel: 'noopener' }, 'WhatsApp') : null),
+          x.paid && guest ? h('button', { type: 'button', class: 'hb-btn hb-wa', onclick: () => shareDialog(async () => { const d = await detailsOf(keyOf(x)); return { content: d.content, url: guest, occasion: d.occasion, id: d.templateId, sides: sideLinks(d.content, guest) }; }) }, 'WhatsApp') : null,
+          keyOf(x) ? h('button', { type: 'button', class: 'hb-btn hb-pdf', onclick: () => openPdf(x) }, 'Free PDF') : null),
         x.paid ? null : h('p', { class: 'hb-inv-note', text: 'Only you can see a draft. It goes live for guests once it’s published.' })));
   }));
 })();

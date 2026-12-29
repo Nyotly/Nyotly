@@ -3,6 +3,9 @@
 // never send to the server, and is passed to the API only in an Authorization header.
 // Manual save: edits stay a local draft until "Save changes" publishes a new version.
 import { coverNames, fieldSide, sideOf, sideLinks, FUNCTION_PICKS } from './library/host.js';
+import { inviteMessage, waHref } from './library/message.js';
+import { shareDialog } from './share.js';
+import { openPdf } from './pdf/go.js';
 import { PLANS, planOf, upgradeCost } from './studio/plan.js';
 import { makeBook } from './book.js';
 import { loadTemplate } from './templates/setup.js';
@@ -261,6 +264,9 @@ function samePlace(path, i) {
   const seen = new Set(), from = all.filter(o => o !== e && (o.venue || o.address) && !seen.has(o.venue + '|' + o.address) && seen.add(o.venue + '|' + o.address)).slice(0, 4); if (!from.length) return null;
   return h('div', { class: 'ed-picks' }, h('p', { class: 'ed-help', text: 'Same place as another function?' }), h('div', { class: 'ed-row' }, from.map(o => h('button', { type: 'button', class: 'ed-pick', onclick: () => { for (const k of ['venue', 'address', 'mapsUrl']) e[k] = o[k] || ''; changed(true); } }, `${o.venue || o.address}${o.name ? ` (${o.name})` : ''}`))));
 }
+/* the full message for WhatsApp, from what guests see now (the saved invitation), and the free PDF with the same details */
+const about = () => ({ url: S.guestUrl, occasion: S.config.occasion, id: S.config.id }), share = () => shareDialog({ content: S.base, ...about(), sides: sideLinks(S.base, S.guestUrl) });
+const pdfBtn = () => h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => { if (isDirty() && !confirm('You have changes that are not saved yet. The PDF uses your saved details. Open it now?')) return; openPdf(sessionSlug ? { inv: sessionSlug } : { manage: `#t=${token}` }); } }, 'Free PDF with these details');
 /** One combined card, separate links: each side's guests see their own functions and the shared ones. */
 const linkRows = () => { const l = sideLinks(S.draft, S.guestUrl); return l.length ? h('div', { class: 'ed-sidelinks' }, h('h3', { text: 'Separate links for each side' }), h('p', { class: 'ed-muted', text: 'Each side’s guests see their own functions and the shared ones. The main link shows everything.' }),
   l.map(x => h('div', { class: 'ed-row' }, h('b', { text: x.label }), h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => copy(x.url, 'Link copied.') }, 'Copy link'), h('a', { class: 'ed-btn ed-btn-quiet', href: x.url, target: '_blank', rel: 'noopener' }, 'Open')))) : null; };
@@ -399,8 +405,10 @@ function securityPanel() {
       h('code', { class: 'ed-url', text: S.guestUrl }), h('div', { class: 'ed-row' }, h('button', { type: 'button', class: 'ed-btn ed-publish', onclick: openPublish }, 'Publish & share'))) :
     h('div', { class: 'ed-card' }, h('h3', { text: 'Guest link (public)' }), h('p', { class: 'ed-muted', text: 'Share this with your guests. They can view the invitation and RSVP, but cannot edit anything.' }),
       h('code', { class: 'ed-url', text: S.guestUrl }), h('div', { class: 'ed-row' },
-        h('button', { type: 'button', class: 'ed-btn', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy guest link'),
+        h('button', { type: 'button', class: 'ed-btn', onclick: share }, 'Share on WhatsApp'),
+        h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy guest link'),
         h('a', { class: 'ed-btn ed-btn-quiet', href: S.guestUrl, target: '_blank', rel: 'noopener' }, 'Open guest page')), linkRows()),
+    h('div', { class: 'ed-card' }, h('h3', { text: 'PDF invitation, free' }), h('p', { class: 'ed-muted', text: 'The same names, dates, functions and venue as a PDF you can send on WhatsApp. Nothing to type again.' }), h('div', { class: 'ed-row' }, pdfBtn())),
     sessionSlug ? h('div', { class: 'ed-card' }, h('h3', { text: 'Signed in with your mobile number' }),
       h('p', { class: 'ed-muted', text: 'You opened this editor from My Invitations. Guest lists, RSVPs, helpers and receipts are in your dashboard.' }),
       h('a', { class: 'ed-btn', href: `/my-invitations#inv=${sessionSlug}` }, 'Back to dashboard')) :
@@ -518,7 +526,7 @@ async function payNow(dlg, btn, msg, mobile = '', up = null) {   // up: { plan, 
       handler: async (res) => {
         // A neutral "confirming" screen first; the celebration plays only once the server has verified the payment.
         const start = gated();
-        const cel = up ? null : await import('./builder/celebrate.js').then(m => m.open({ config: S.config, draft: S.draft, guestUrl: S.guestUrl, price: payPrice(), start })).catch(() => null);
+        const cel = up ? null : await import('./builder/celebrate.js').then(m => m.open({ config: S.config, draft: S.draft, guestUrl: S.guestUrl, price: payPrice(), start, waText: inviteMessage(S.draft, about()) })).catch(() => null);
         if (!cel) toast('Confirming your payment… please keep this page open.');
         try {
           const v = await api('/checkout/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(res) });
@@ -922,16 +930,14 @@ function gatePay() {
   payNow(null, S.next, S.gateMsg, v);
 }
 function sharedDialog() {
-  const names = coverNames(S.draft);
-  const wa = `https://wa.me/?text=${encodeURIComponent(`You're invited${names ? ` — ${names}` : ''}! Open the invitation: ${S.guestUrl}`)}`;
   const dlg = h('dialog', { class: 'ed-dialog', 'aria-label': 'Invitation saved' },
     h('h2', { class: 'ed-h2', text: 'Saved — guests now see your latest invitation' }),
     h('code', { class: 'ed-url', text: S.guestUrl }),
     linkRows(),
     h('p', { class: 'ed-muted', text: 'You can come back and change anything, any time. Guests always see the latest saved version.' }),
     h('div', { class: 'ed-row' },
-      h('a', { class: 'ed-btn', href: wa, target: '_blank', rel: 'noopener' }, 'Share on WhatsApp'),
-      h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy link'),
+      h('button', { type: 'button', class: 'ed-btn', onclick: share }, 'Share on WhatsApp'),
+      h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy link'), pdfBtn(),
       h('a', { class: 'ed-btn ed-btn-quiet', href: S.guestUrl, target: '_blank', rel: 'noopener' }, 'Open invitation'),
       h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: () => dlg.close() }, 'Keep editing')));
   dlg.addEventListener('close', () => dlg.remove());
