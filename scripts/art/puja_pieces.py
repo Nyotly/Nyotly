@@ -361,3 +361,30 @@ def katori(a):   # a bronze singing bowl, 160 x 96
     m = a.lin('#4A3414', '#E9C67A', '#A87A30', '#4A3414', a=0); return ell(80, 90, 52, 6, '#000', o=.4) + path('M8 20C12 66 42 90 62 90H98C118 90 148 66 152 20Z', m) + ell(80, 20, 72, 13, '#3A2810') + ell(80, 20, 72, 13, 'none', stroke='#F2DCA0', sw=4) + path('M16 42Q80 62 144 42M22 54Q80 74 138 54', 'none', stroke='#4A3414', sw=1.6, o=.7) + path('M20 32C26 58 38 74 50 82', 'none', stroke='#FFF3CC', sw=5, o=.6, cap='round')
 def paan(a): return at(50, 14, BP['peepal']('#9FB596', '#6E8A70', '#E9F0D2'), s=1.7)
 out('buddha-purnima', BP, {'bough': (520, 250, 0, 0, boughs), 'moon': (220, 220, 110, 110, lambda a: BP['moon'](a, 106)), 'stupa': (300, 260, 150, 250, lambda a: BP['stupa'](a, 260)), 'deep': (200, 180, 100, 118, lambda a: BP['lotuslamp'](a, 86)), 'kamal': (120, 100, 60, 86, lambda a: BP['lotus'](a, 100, ('#FFF4F2', '#F2B7C4', '#C9708C'))), 'aasan': (200, 100, 100, 92, lambda a: BP['seat'](a, 180)), 'katori': (160, 98, 0, 0, katori), 'leaf': (100, 124, 0, 0, paan), 'chakra': (120, 120, 60, 60, lambda a: BP['chakra'](50, '#E9CF94', 3))})
+# ── Teej ── the garden after rain; the swing, the peacock and the ghewar stand apart so each can move
+TJ = load('teej'); at, rect, circ, path, line, ell, glow = (TJ[k] for k in 'at rect circ path line ell glow'.split())
+def mor(a): return at(130, 178, TJ['fan'](a, False), s=.94) + at(130, 262, TJ['peacock'](a), s=1.04)
+def morband(a): return at(130, 262, TJ['peacock'](a), s=1.04)
+def chhata(a):   # an umbrella of leheriya seen from above, 200 x 200
+    c = ('#1F7A45', '#F2C233', '#E0457B', '#F7F3C9'); o = ''
+    for i in range(8):
+        for k, r in enumerate((96, 78, 60, 42, 24)): p, q = (tuple(100 + r * f((i + j) * math.pi / 4) for f in (math.cos, math.sin)) for j in (0, 1)); m = tuple(100 + r * .86 * f((i + .5) * math.pi / 4) for f in (math.cos, math.sin)); o += path(f'M100 100L{p[0]:.1f} {p[1]:.1f}Q{m[0]:.1f} {m[1]:.1f} {q[0]:.1f} {q[1]:.1f}Z', c[(k + i % 2) % 4])
+        o += line(f'M100 100L{100+97*math.cos(i*math.pi/4):.1f} {100+97*math.sin(i*math.pi/4):.1f}', '#12422A', 2.4)
+    return o + circ(100, 100, 7, '#F2C233', stroke='#12422A', sw=2)
+def baag(a, W=800, H=300):   # hills, the fort and the wet garden; the bottom edge is grass
+    o = at(400, 112, TJ['fort'](a), s=1.1) + path('M0 104Q180 56 400 92T800 78V300H0Z', '#8DBD84') + path('M0 150Q240 104 480 142T800 126V300H0Z', '#5FA35C'); r = random.Random(4)
+    for i in range(16): x = 20 + i * 51 + r.uniform(-12, 12); y = 132 + 14 * math.sin(i); s = r.uniform(18, 34); o += rect(x - 2, y, 4, 20, '#4A3522') + circ(x, y - s * .4, s, r.choice(('#4E9446', '#2C6A38', '#3C8040')))
+    return o + path('M0 196Q200 168 400 190T800 182V300H0Z', a.lin('#4C9A48', '#1F6636'))
+def daal(a, W=560, H=210): return path('M-2 20C90 6 180 24 280 14S470 8 562 20V44C470 36 380 50 280 44S90 34 -2 44Z', a.lin('#4A3522', '#8A6A46', '#3A2818')) + TJ['leaves'](a, 10, 550, 34, 26, 3, .7, 1.2)
+out('teej', TJ, {'jhoola': (190, 470, 95, 8, lambda a: TJ['swing'](a, 390, w=150)), 'mor': (260, 280, 0, 0, mor), 'morband': (260, 280, 0, 0, morband), 'ghewar': (200, 200, 100, 100, lambda a: TJ['ghewar'](a, 92)), 'chhata': (200, 200, 0, 0, chhata), 'baag': (800, 300, 0, 0, baag), 'daal': (560, 210, 0, 0, daal), 'lehar': (60, 60, 0, 0, lambda a: TJ['lehar']()), 'badal': (300, 130, 150, 90, lambda a: TJ['cloudbank'](a, 250, '#4E8570', '#5F9881', 3))})
+# ── Friendship Day ── a classroom seen from the last bench
+FD = load('friendship_day'); at, rect, circ, path, line = (FD[k] for k in 'at rect circ path line'.split())
+def bench(a):   # one long school bench with its desk, 380 x 150, scratched by five batches
+    w = a.lin('#C98B4E', '#A5672F'); o = rect(30, 40, 14, 106, '#6B3F1C') + rect(336, 40, 14, 106, '#6B3F1C') + rect(0, 14, 380, 34, w, 4) + rect(0, 14, 380, 6, '#E3AC6E', 3) + rect(0, 48, 380, 34, '#8A5426', 2) + rect(14, 108, 352, 14, '#A5672F', 3)
+    return o + ''.join(line(d, '#6B3F1C', 2, o=.8) for d in ('M60 28q10 -8 20 0t20 0', 'M150 24l8 12l8 -12M176 24v12', 'M250 30c-8 -10 8 -12 8 -2c0 -10 16 -8 8 2l-8 8z', 'M306 24h18M306 30h12', 'M110 60h30M112 68h40', 'M220 58l6 14l6 -14l6 14')) 
+def sir(a):   # the teacher from behind, writing; 130 x 220. A plain saree and a bun
+    s = a.lin('#8A6BFF', '#5B3FC4', a=0); return path('M34 218L42 96C44 78 86 78 88 96L98 218Z', s) + path('M42 98C52 130 84 150 96 206L84 218C70 160 50 140 40 118Z', '#FFE04A') + path('M86 92C104 84 106 60 112 34L122 36C120 70 114 104 90 112Z', '#8A6BFF') + path('M111 36q2 -14 8 -14q7 2 3 15z', '#A56A45') + rect(116, 10, 5, 14, '#fff', 2) + rect(58, 66, 14, 20, '#A56A45') + circ(65, 50, 23, '#2B1A14') + circ(65, 66, 12, '#2B1A14') + circ(65, 66, 12, 'none', stroke='#FF4F8B', sw=3) + ''.join(circ(65 + x, 77 + y, 3, '#fff') for x, y in ((-9, 0), (-3, 2), (3, 2), (9, 0)))
+def pankha(a): return rect(148, 0, 6, 40, '#5B6B8C') + circ(151, 48, 14, '#7C8BAA') + path('M137 46Q70 34 6 44L6 54Q70 58 137 52ZM165 46Q232 34 296 44L296 54Q232 58 165 52Z', '#9FB0CE')
+def katta(a, r=100):   # the fortune teller of folded paper from above, 200 x 200
+    c = ('#FF4F8B', '#FFE04A', '#1FC7B6', '#8A6BFF'); return ''.join(at(100, 100, path('M0 0L-96 0L-96 -96L0 -96Z', '#fff') + path('M0 0L-96 -96L0 -96Z', '#EEF1FA') + path('M-14 -14L-90 -14L-90 -90L-14 -90Z', c[i], o=.94) + path('M-14 -14L-90 -90L-14 -90Z', '#fff', o=.22) + line('M0 0L-96 -96M0 0V-96M0 0H-96', '#1B2F66', 1.6), r=i * 90) for i in range(4))
+out('friendship-day', FD, {'bench': (380, 150, 0, 0, bench), 'sir': (130, 220, 0, 0, sir), 'pankha': (302, 64, 0, 0, pankha), 'katta': (200, 200, 0, 0, katta), 'smiley': (40, 40, 20, 20, lambda a: FD['smiley'](17))})

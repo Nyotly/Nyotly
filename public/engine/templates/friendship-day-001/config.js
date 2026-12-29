@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Friendship Day: a band is pinned to a jeans pocket, as we did at school. Each touch weaves in one of five threads; when all five are in,
-// the smiley charm is tied on and the photos fall into place. Art: scripts/art/d_friendship_day.py.
+// Friendship Day: a class is in session and a folded chit has to reach the last bench while the teacher writes on the board (own.js).
+// The friendship band is in the reply, with the guest's name in beads. Art: scripts/art/d_friendship_day.py and puja_pieces.py.
 // Friendship Day in India is the first Sunday of August: Sunday 1 August 2027. (The UN's International Day of Friendship is 30 July.)
 export const config = design({
   id: 'friendship-day-001', name: 'Five Threads', occasion: 'festivals', for: ['friendship-day'], titleSuffix: 'Friendship Day invitation',
   words: { name: 'Your group’s name', sub: 'Line below (e.g. are finally meeting again)', date: 'Date of the meet', time: 'Start time' },
-  card: { opens: 'Weave the friendship band', style: 'Playful', palette: 'festive',
-    summary: 'Guests touch five spools, and each thread weaves itself into a friendship band on a jeans pocket. A charm and old photos finish it.',
-    features: ['Five-thread weaving opening', 'Original band, denim and photo artwork', 'Plan for the day', 'Countdown to the meet', 'Venue with Google Maps', 'Guest RSVP', 'Cheerful music'] },
+  card: { opens: 'Pass the chit to the last bench', style: 'Playful', palette: 'festive',
+    summary: 'A Friendship Day invitation from the classroom: guests slide a folded chit from bench to bench while the teacher writes, and open it at the last one.',
+    features: ['Chit passed under the teacher’s nose', 'Paper planes for the blackboard', 'Board that is wiped clean', 'The plan in covered notebooks', 'Photos developed from the negative', 'Map in blue pen', 'Folded fortune teller', 'Band with the guest’s name in beads', 'A game of FLAMES'] },
   fonts: ['Bagel Fat One', 'DM Sans:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { denim: '#33549B', pink: '#FF4F8B', yellow: '#FFE04A', turquoise: '#1FC7B6', violet: '#8A6BFF' },
-  look: { foot: 'wide', cover: 'frame', cards: 'path', count: 'round', info: 'grid', head: 'left' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 460, 400], ar: 1 } },
-  opening: { act: 'each', eachWait: 900, kickerHi: 'यारों के नाम', kicker: 'One thread for each of us', sayKick: 'Same bench, same people', prompt: 'Touch the five spools', label: 'Invitation: Friendship Day meet',
-    steps: [[40, 'charm'], [450, 'photos'], [900, 'doodle']], nameAt: 900, leaveAt: 4600, bits: { n: 20, cls: 'fd-bits' } },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:37:00Z',
+  opening: { kickerHi: 'यारों के नाम', kicker: 'Pass it to the last bench', sayKick: 'Same bench, same people', prompt: 'Slide the chit down', label: 'Invitation: Friendship Day meet' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'See you in', events: 'The plan, more or less', venue: 'Where', info: 'House rules', rsvp: 'In or out?', closing: 'Do not cancel' },
   demo: {
     cover: { partnerA: 'The Last Bench Gang', subtitle: 'is meeting again after nine years', heading: 'Friendship Day', message: 'Farah has the photos. Joel has the guitar. You only have to turn up.', date: '2027-08-01', time: '11:00', city: 'Indiranagar, Bengaluru' },
@@ -25,4 +23,10 @@ export const config = design({
     rsvp: 'Reply by Wednesday. Silence will be counted as yes, plus dishes.', deadline: '2027-07-28', closing: ['Do not cancel', 'We have moved this date four times. This one is real.', 'The Last Bench Gang']
   }
 });
+config.demo.gallery = { show: true, title: 'Embarrassing photos', items: [{ photo: 'asset:photo', caption: 'Farah still has this camera' }, { photo: 'asset:kids', caption: 'Lakshmi and Dev, class two' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  photo: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of friends and family' },
+  kids: { src: `${LIB}family-siblings-hug.webp`, alt: 'A sample photograph of two children' }
+};
 export default config;
