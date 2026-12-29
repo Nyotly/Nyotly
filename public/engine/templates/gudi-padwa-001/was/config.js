@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T13:10:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Gudi Padwa: the gudi goes up. From the carved gallery of an old Pune wada the guest pulls the gudi into the sunrise: bamboo, a
 // Paithani with peacock border, neem and mango leaves, saakhar gathi, an upturned kalash. Then the rangoli and the neighbours' gudis appear.

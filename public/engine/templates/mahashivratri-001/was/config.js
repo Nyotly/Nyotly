@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T13:10:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Mahashivratri: the abhishek. The guest holds; milk runs from the brass pot (many families never put milk in copper) over the Shivling, then bilva leaves settle, the
 // thin moon of Chaturdashi stands beside Kailash and the lamps of the vigil are lit.

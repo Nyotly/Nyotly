@@ -11,7 +11,7 @@ export const config = design({
   palette: { silk: '#C2186B', peacock: '#0C7A78', zari: '#F4C443', dusk: '#5B2A7A', blush: '#FFF3F4' },
   look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'big', info: 'list', side: 'right' },
   live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 460, 400], ar: 1 } },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T13:10:00Z',
   opening: { kickerHi: 'गुढीपाडव्याच्या हार्दिक शुभेच्छा', kickerLang: 'mr', kicker: 'Dress the gudi', sayKick: 'Happy Gudi Padwa from', prompt: 'Touch what goes on first', label: 'Invitation: Gudi Padwa at home' },
   blessingLang: 'mr',
   titles: { countdown: 'Until we raise the gudi', events: 'Padwa morning', venue: 'Our wada', info: 'A few small things', rsvp: 'Shall we expect you?' },

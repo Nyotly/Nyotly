@@ -13,7 +13,7 @@ export const config = design({
   palette: { charcoal: '#171116', wood: '#6E4630', ember: '#E8431A', flame: '#FFB13C', moon: '#FBE9C2' },
   look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'strip', info: 'list', head: 'left' },
   live: true, acts: { leave: [200, 520, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T13:10:00Z',
   opening: { kickerHi: 'होलिका दहन', kicker: 'Wind the thread three times', sayKick: 'Holika Dahan with', prompt: 'Swipe round the holi', label: 'Invitation: Holika Dahan' },
   order: ['cover', 'invite', 'custom', 'events', 'countdown', 'venue', 'info', 'family', 'gallery', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the fire is lit', events: 'The evening, by the clock', venue: 'Where the holi stands', info: 'Before the fire', rsvp: 'Will you stand with us?' },
