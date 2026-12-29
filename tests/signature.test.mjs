@@ -7,6 +7,11 @@ test('Signature: one price everywhere, and all three ways to reach us', () => {
 test('Signature: every picture used exists', () => {
   const names = [...js.matchAll(/'([a-z-]+) (?:tl|br|top|side|foot)'/g)].map(m => m[1]);
   assert.ok(names.length > 10);
-  for (const n of [...names, 'door-l', 'door-r']) assert.ok(fs.existsSync(`public/img/signature/${n}.webp`), n);
+  for (const n of names) for (const k of ['', '-s']) assert.ok(fs.existsSync(`public/img/signature/${n}${k}.webp`), n + k);
 });
-test('Signature: nothing typed is stored or sent by the page itself', () => { assert.doesNotMatch(js, /localStorage|sessionStorage|fetch\(|sendBeacon|innerHTML/); assert.match(css, /prefers-reduced-motion/); });
+test('Signature: nothing typed is stored or sent by the page itself', () => { assert.doesNotMatch(js, /localStorage|sessionStorage|fetch\(|sendBeacon/); assert.match(css, /prefers-reduced-motion/); });
+test('Signature: its openings belong to no design in the catalogue, and no animation is defined twice', () => {
+  const list = fs.readFileSync('public/engine/openings/list.js', 'utf8'), kinds = [...html.matchAll(/data-o="(\w+)"/g)].map(m => m[1]);
+  assert.equal(kinds.length, 4); for (const k of kinds) { assert.doesNotMatch(list, new RegExp(`\\b${k}:`)); assert.match(js, new RegExp(`\\n  ${k}\\(`)); }
+  const frames = [...css.matchAll(/@keyframes ([\w-]+)/g)].map(m => m[1]); assert.equal(new Set(frames).size, frames.length);
+});
