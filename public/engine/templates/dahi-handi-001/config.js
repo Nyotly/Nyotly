@@ -10,7 +10,7 @@ export const config = design({
     features: ['A climb up four thar', 'Pot that guests break', 'Loudspeaker invitation', 'Days on wet jerseys', 'Programme behind chawl windows', 'Photos on a mandal hoarding', 'Pot passed from hand to hand', 'Safety notes under helmets', 'Trophy with the guest’s name', 'Four drums to play'] },
   fonts: ['Shrikhand', 'Hind:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { yellow: '#FFCF33', magenta: '#E0186C', cobalt: '#2438B8', teal: '#00998A', curd: '#FFFFFF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T23:23:00Z',
   opening: { kickerHi: 'गोविंदा आला रे आला', kickerLang: 'mr', kicker: 'Four thar to the handi', sayKick: 'Break the handi with', prompt: 'Drag up to climb', label: 'Invitation: Dahi Handi utsav' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Days to the handi', events: 'On the street', venue: 'Where the pot hangs', info: 'Safety first', rsvp: 'Is your pathak coming?', closing: 'Govinda aala re aala!' },

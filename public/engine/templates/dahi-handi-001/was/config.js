@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T23:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Dahi Handi: the first thar already stands in the street. Each touch sends up the next one; the climber at the top (helmet and harness on)
 // breaks the pot and the curd flies. Art: scripts/art/d_dahi_handi.py.

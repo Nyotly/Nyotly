@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T23:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Janmashtami: the cell at Mathura, just before midnight. The guest pulls the silk cord of Laddu Gopal's cradle (crown, feather
 // and flute stand for him); the clock reaches twelve, the half moon of Ashtami rises and the barred gates open on the Yamuna.
