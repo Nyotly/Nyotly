@@ -27,7 +27,7 @@ export function page(root, ctx) {
   B.count('is-ginti2', d => { num.textContent = d; num.style.setProperty('--n', String(Math.max(2, String(d).length))); }, ring, { today: 'Keep the night with us' });
 
   const SKY = t => t < 5 ? ['#04101F', '#0F2C4A', '#F3F6FF', 'is-chand'] : t < 8 ? ['#2B3A77', '#F2A07A', '#3A1230', 'is-suraj2'] : t < 17 ? ['#6CB7D8', '#D9F0EA', '#0B3227', 'is-suraj2'] : t < 20 ? ['#3B1E5A', '#E8735A', '#FFF6E6', 'is-suraj2'] : ['#081A33', '#173F55', '#F3F6FF', 'is-chand'];
-  const ev = B.events('is-aasman', (e, i, li) => { const d = new Date(e.at), t = d.getHours() + d.getMinutes() / 60, [a, b, ink, disc] = SKY(t); li.style.cssText += `--a:${a};--b:${b};--ink:${ink}`; li.classList.add(disc); return [h('i', { class: 'is-gola3', 'aria-hidden': 'true' }), h('b', { class: 'is-samay', text: timeOf(e.at) }), h('h3', { text: e.name }), B.own(e), P.facts(e), P.act(e)]; });
+  const ev = B.events('is-aasman', (e, i, li) => { const q = timeOf(e.at).match(/(\d+):(\d+)\s*(AM|PM)?/i) || [0, 12, 0], t = q[1] % (q[3] ? 12 : 24) + (/pm/i.test(q[3] || '') ? 12 : 0) + q[2] / 60, [a, b, ink, disc] = SKY(t); li.style.cssText += `--a:${a};--b:${b};--ink:${ink}`; li.classList.add(disc); return [h('i', { class: 'is-gola3', 'aria-hidden': 'true' }), h('b', { class: 'is-samay', text: timeOf(e.at) }), h('h3', { text: e.name }), B.own(e), P.facts(e), P.act(e)]; });
 
   const gl = B.photos('is-parda3', (q, i, img) => [h('span', {}, img, h('i', { class: 'is-ladiyan', 'aria-hidden': 'true' }, Array.from({ length: 10 }, (_, k) => h('i', { style: `--k:${k};--m:${k < 5 ? -1 : 1};--j:${k < 5 ? k : 9 - k}` }, pic('ladi'), pic('ladi')))), q.caption ? h('b', { text: q.caption }) : null)], 'is-hata2');
 
