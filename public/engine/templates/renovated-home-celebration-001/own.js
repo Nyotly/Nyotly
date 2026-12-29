@@ -3,13 +3,11 @@
 // days, photographs before and after, a lane of houses to paint, shade cards for the notes, and a last wall for handprints.
 import { party, h, svg, para, clamp, mix } from '../../party-kit/party.js';
 import { ownOpening, loop } from '../../openings/shell.js';
-const A = '/engine/templates/renovated-home-celebration-001/assets/';
 const ROLLER = '<svg viewBox="0 0 90 260" aria-hidden="true"><path d="M20 62H8v44h38v36" fill="none" stroke="#8C97A3" stroke-width="7" stroke-linejoin="round"/><rect x="36" y="140" width="20" height="104" rx="9" fill="#4F1740"/><rect x="40" y="148" width="5" height="84" rx="2.5" fill="#8A4A78"/><rect x="18" y="4" width="46" height="116" rx="10" fill="#F2684A"/><g class="rn-nap" stroke="#FFA58C" stroke-width="3" stroke-linecap="round"><path d="M22 18h38M22 34h38M22 50h38M22 66h38M22 82h38M22 98h38"/></g></svg>';
 
 export const opening = args => ownOpening(args, 'rn', s => {
-  const old = h('div', { class: 'rn-room sc' }), neu = h('div', { class: 'rn-room sc s-go s-clear s-lit', style: '--p:1' }), bar = h('div', { class: 'rn-bar' }), name = h('b', { class: 'rn-name' }), line = h('span', { class: 'rn-line' });
+  const old = h('div', { class: 'rn-room is-old' }), neu = h('div', { class: 'rn-room is-new' }), bar = h('div', { class: 'rn-bar' }), name = h('b', { class: 'rn-name' }), line = h('span', { class: 'rn-line' });
   bar.append(svg(ROLLER)); s.stage.append(old, neu, h('span', { class: 'rn-tag rn-b', text: 'Before' }), h('span', { class: 'rn-tag rn-a', text: 'After' }), h('p', { class: 'rn-say', 'aria-hidden': 'true' }, h('span', { text: args.config.opening.sayKick || '' }), name, line), bar);
-  fetch(A + 'scene.svg').then(r => r.text()).then(t => { for (const r of [old, neu]) { const e = document.importNode(new DOMParser().parseFromString(t, 'image/svg+xml').documentElement, true); e.setAttribute('preserveAspectRatio', 'xMidYMax slice'); r.append(e); } }).catch(() => {});
   const words = () => { name.textContent = s.names.join(' & '); line.textContent = s.line; name.style.setProperty('--n', String(Math.max(6, [...name.textContent].length))); };
   if (s.still) return { auto: () => { s.begin(); words(); s.set('is-open'); s.set('is-name'); neu.style.clipPath = 'none'; s.after(2400, () => s.finish()); } };
   let W = 0, H = 0, x = .12, want = .12, y = .5, held = false, done = false, idle = 0, wet = 0, lx = 0; const size = () => { W = s.stage.clientWidth; H = s.stage.clientHeight; }; size(); addEventListener('resize', size); s.onEnd(() => removeEventListener('resize', size));
