@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:17:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Hanuman Jayanti: he was born at sunrise and leapt at the sun, thinking it a ripe fruit. The guest pulls that red sun up over the
 // forest until it stands behind the gada; the temple flag opens and the herbs on Dronagiri glow.

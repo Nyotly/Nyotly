@@ -10,7 +10,7 @@ export const config = design({
     features: ['Bamboo gate opening', 'Husori that dances at a touch', 'Invitation woven into a gamosa', 'Japi countdown to spin', 'Mats that unroll for each event', 'Photos on bamboo swings', 'Painted map that travels', 'Notes on a plate of pitha', 'A gamosa with the guest’s name', 'Dhol, taal and pepa to play'] },
   fonts: ['Bree Serif', 'Hind Siliguri:wght@400;600;700', 'Noto Serif Bengali:wght@600'],
   palette: { cotton: '#FFFDF8', red: '#B5121B', tea: '#2F6B3A', kopou: '#E58FC0', bamboo: '#C99A4C' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:17:00Z',
   opening: { kickerHi: 'ৰঙালী বিহুৰ শুভেচ্ছা', kickerLang: 'as', kicker: 'The gate is only bamboo', sayKick: 'Rongali Bihu with', prompt: 'Slide a pole out', label: 'Invitation: Rongali Bihu' },
   blessingLang: 'as',
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

@@ -10,7 +10,7 @@ export const config = design({
     features: ['Jump-in opening', 'Pichkari that hits where you touch', 'Countdown in a brass barrel', 'Wet footprints between events', 'Photos afloat in the tank', 'Five colours that run to your gate', 'Water balloons with notes inside', 'A bucket with the guest’s name', 'Halgi to beat at the end'] },
   fonts: ['Shrikhand', 'Karla:wght@400;500;600;700', 'Baloo 2:wght@700'],
   palette: { sun: '#FFDC52', gulabi: '#E5106F', kesari: '#F4601A', jambhala: '#7A3EC8', hirva: '#159C5B', nila: '#1E6FD9' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:17:00Z',
   opening: { kickerLang: 'mr', kickerHi: 'रंगपंचमी', kicker: 'The tank is full. Shoes off', sayKick: 'Rang Panchami with', prompt: 'Hold to bend, let go to jump', label: 'Invitation: Rang Panchami' },
   blessingLang: 'mr', order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The barrel is filling', events: 'A morning in the wada', venue: 'Find our gate', info: 'Good to know', rsvp: 'Shall we fill one for you?' },

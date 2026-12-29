@@ -10,7 +10,7 @@ export const config = design({
     features: ['Stone that rolls under your hand', 'Easter greeting the hill answers', 'Invitation on folded linen', 'Hymn-board countdown', 'Each service under its own sky', 'Photos behind chapel shutters', 'Hill train to the church', 'Easter buns that break open', 'A flower cross with the guest’s name', 'Three bells to ring'] },
   fonts: ['Bellota:wght@700', 'Nunito:wght@400;600;700', 'Noto Serif Tamil:wght@600'],
   palette: { dawn: '#FFFAF2', peach: '#FFD9BD', green: '#2F6B3C', stone: '#A47964', plum: '#4A2A35' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:17:00Z',
   opening: { kickerHi: 'கிறிஸ்து உயிர்த்தெழுந்தார்', kickerLang: 'ta', kicker: 'Early on the first day of the week', sayKick: 'Easter morning with', prompt: 'Roll the stone away', label: 'Invitation: Easter service' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until Easter morning', events: 'Easter morning', venue: 'Where we meet', info: 'Good to know', rsvp: 'Will you be with us?' },

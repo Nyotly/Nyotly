@@ -11,7 +11,7 @@ export const config = design({
     features: ['Rath you pull hand over hand', 'Rath that goes by at a touch', 'Invitation on a manuscript page', 'Mata Trishala’s dreams round the countdown', 'The day along the rope', 'Photos in jharokhas', 'Street plan to the mandir', 'Water bowls and sparrows', 'Rice gahuli with the guest’s name', 'A cage to open'] },
   fonts: ['Suez One', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { marble: '#FFFFFF', red: '#B92B2B', yellow: '#F5B325', green: '#237A41', blue: '#1F3A73' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T22:17:00Z',
   opening: { kickerHi: 'अहिंसा परमो धर्मः', kicker: 'Take the rope', sayKick: 'Walk with the rath of', prompt: 'Pull to the right', label: 'Invitation: Mahavir Jayanti rath yatra' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The rath sets out in', events: 'The day together', venue: 'Where we gather', rsvp: 'Will you walk with us?' },

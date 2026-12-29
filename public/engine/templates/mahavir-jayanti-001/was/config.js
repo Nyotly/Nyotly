@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:17:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Mahavir Jayanti (Mahavir Janma Kalyanak): the guest takes the rope and pulls the silver rath into the street of a white marble
 // temple; the five-colour Jain flags drop open. No idol is shown: the lotus seat carries the swastik, three jewels and siddhashila.

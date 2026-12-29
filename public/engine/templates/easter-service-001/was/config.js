@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T22:17:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Easter service: the garden before sunrise. One touch rolls the round stone from the empty tomb; light comes out, the folded
 // linen is seen inside (John 20), the day breaks and the lilies open. No figures. No eggs or rabbits: this is a church invitation.
