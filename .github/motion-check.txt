@@ -1,5 +1,5 @@
-lohri-001@old
-makar-sankranti-001@old
-pongal-001@old
-uttarayan-001@old
-saraswati-puja-001@old
+mahashivratri-001@old
+holika-dahan-001@old
+gudi-padwa-001@old
+ugadi-001@old
+ugadi-001
