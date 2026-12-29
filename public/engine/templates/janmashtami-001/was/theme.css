@@ -1,0 +1,41 @@
+@import url(/engine/kit.css);
+/* Midnight in Mathura: peacock green-blue, night river, a little pitambar yellow; Yatra One like a painted Braj signboard. */
+[data-theme="janmashtami-001"]{--bg:#E6F4EF;--card:#FBFFFC;--ink:#08303B;--soft:#355A62;--main:#0B5C66;--main-d:#06303E;--accent:#F6B92B;--title:#0B4C8C;--r:20px;--track:0;
+  --display:"Yatra One","Tiro Devanagari Hindi",serif;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/janmashtami-001/assets/divider.svg);--dw:230px;--dh:42px;--name-size:clamp(2.3rem,10.6vw,3.8rem)}
+[data-theme="janmashtami-001"] .sec-cover::after{content:none}
+[data-theme="janmashtami-001"] .cover-inner{border-top:6px solid var(--accent)}
+[data-theme="janmashtami-001"] .invite-card{border-radius:200px 200px 24px 24px;padding-top:74px;box-shadow:inset 0 0 0 2px #0B5C66,inset 0 0 0 7px #FBFFFC,inset 0 0 0 8px #F6B92B}
+/* the countdown and the reply belong to the night */
+[data-theme="janmashtami-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;--title:#FFE08A;--soft:#CDE9E4;background:radial-gradient(120% 90% at 50% 0,#0F6672,#06303E)}
+[data-theme="janmashtami-001"] :is(.sec-countdown,.sec-rsvp)>:not(.rsvp-form,.rsvp-seal){color:#CDE9E4}
+[data-theme="janmashtami-001"] :is(.sec-countdown,.sec-rsvp) .sec-title{color:#FFE08A}
+[data-theme="janmashtami-001"] .cd-grid{background:none!important;border:2px solid #F6B92B;color:#fff}
+[data-theme="janmashtami-001"] .cd-cell+.cd-cell{border-left:1px solid rgba(255,224,138,.4)}
+[data-theme="janmashtami-001"] .rsvp-seal{--on:#06303E;--main:#FFD04F;--bg:#0B4452}
+[data-theme="janmashtami-001"] .rsvp-form{--soft:#355A62;--title:#0B4C8C}
+/* tickets: midnight is the golden one */
+[data-theme="janmashtami-001"] .evs:nth-child(2){--card:#FFF4D2}
+[data-theme="janmashtami-001"] .evs:nth-child(2) .evs-body::before{background:#8E1230}
+[data-theme="janmashtami-001"] .info-item{border-bottom:4px solid var(--accent)}
+/* opening */
+body[data-theme="janmashtami-001"] .env.sc{--sc-bg:#04222D;--sc-accent:#F6C445;--sc-name:#FFE08A;--sc-say:8.5%;--sc-size:10.6cqw;--sc-ink:#E3F7F1}
+.sc .sc-pic .jhula{transform-box:view-box;transform-origin:200px 312px;transform:rotate(calc(var(--p)*-7deg))}
+.sc .sc-pic .cord{transform-origin:50% 0}.sc .cord{transform:scaleY(calc(1 + var(--p)*.3))}.sc .tass{transform:translateY(calc(var(--p)*28px))}
+.sc .hh{transform:rotate(calc((1 - var(--p))*-8deg))}.sc .mh{transform:rotate(calc((1 - var(--p))*-96deg))}
+.sc .moon{transform:translate(calc((1 - var(--p))*-14px),calc((1 - var(--p))*78px))}
+.sc .sc-pic .gl{transform-origin:0 50%}.sc .sc-pic .gr{transform-origin:100% 50%}
+.sc .rain{animation:jmRain 1.6s linear infinite}@keyframes jmRain{to{transform:translate(-14px,58px)}}
+.sc .sc-pic .flame{transform-origin:50% 100%}.sc .flame{transform:scale(0)}.sc .lit,.sc .ft{opacity:0}
+.sc.s-go .sc-pic .jhula{transform:none;animation:jmRock 4.6s ease-in-out both}
+@keyframes jmRock{0%{transform:rotate(-7deg)}17%{transform:rotate(7deg)}34%{transform:rotate(-5.4deg)}51%{transform:rotate(4deg)}68%{transform:rotate(-2.6deg)}85%{transform:rotate(1.2deg)}100%{transform:rotate(0)}}
+.sc.s-go :is(.cord,.tass){transform:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.sc.s-twelve .flame{transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.sc.s-open :is(.gl,.gr){transform:scaleX(.13);transition:transform 1.3s cubic-bezier(.6,0,.2,1)}
+.sc.s-open .rain{opacity:0;transition:opacity 1s}
+.sc.s-lit .lit{opacity:1;transition:opacity 1s}
+.sc.s-feet .ft{opacity:1;transition:opacity .4s}.sc .f1{transition-delay:.3s!important}.sc .f2{transition-delay:.6s!important}.sc .f3{transition-delay:.9s!important}
+.sc.s-open .jmp i{animation:jmFall calc(3s + var(--r)*2s) calc(var(--q)*1.6s) ease-in both}
+.jmp i{left:calc(var(--r)*100%);top:-4%;width:3.2cqw;height:2.4cqw;border-radius:70% 20% 70% 20%;background:#FFD447}.jmp i:nth-child(3n){background:#fff}.jmp i:nth-child(4n){background:#F28BAE}
+@keyframes jmFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*40cqw),108cqh) rotate(calc(var(--r)*720deg))}}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="janmashtami-001"] .cover-inner{border-top:0;border-radius:0}}
+[data-theme="janmashtami-001"] .inv{--foot:url(/engine/templates/janmashtami-001/assets/cover.svg);--foot-r:1.2}

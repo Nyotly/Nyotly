@@ -1,0 +1,36 @@
+@import url(/engine/kit.css);
+/* Dhaaga: coral, turquoise and navy blocks, round beads and a thread that runs down the page. */
+[data-theme="raksha-bandhan-001"]{--bg:#FFF3EA;--card:#FFFFFF;--ink:#17265A;--soft:#46527D;--main:#0B6E70;--main-d:#17265A;--accent:#FFC93C;--title:#17265A;--name:#C8265B;--r:24px;--tw:600;--art-h:50svh;--art-pos:50% 30%;
+  --display:"Fredoka","Tiro Devanagari Hindi",sans-serif;--body:"Nunito",system-ui,sans-serif;--divider:url(/engine/templates/raksha-bandhan-001/assets/divider.svg);--dw:220px;--dh:44px;--name-size:clamp(2.5rem,11.4vw,4rem);--track:0}
+[data-theme="raksha-bandhan-001"] .sec-cover{background:linear-gradient(#12999A 0 74%,#FFF3EA 74%)}
+[data-theme="raksha-bandhan-001"] .scroll-cue{display:none}
+[data-theme="raksha-bandhan-001"] .invite-card{border-radius:36px;box-shadow:0 0 0 5px #fff,0 0 0 8px #F2447A,0 0 0 13px #FFF3EA,0 0 0 16px #FFC93C}
+/* countdown: four beads on a cord */
+[data-theme="raksha-bandhan-001"] .sec-countdown{max-width:none;background:#FF9A7C;--title:#17265A}
+[data-theme="raksha-bandhan-001"] .sec-countdown>*{max-width:560px;margin-inline:auto}
+[data-theme="raksha-bandhan-001"] .cd-grid{position:relative;isolation:isolate;gap:12px}
+[data-theme="raksha-bandhan-001"] .cd-grid::before{content:"";position:absolute;z-index:-1;left:-40px;right:-40px;top:50%;height:7px;translate:0 -50%;background:repeating-linear-gradient(115deg,#F2447A 0 7px,#FFC93C 7px 13px)}
+[data-theme="raksha-bandhan-001"] .cd-cell{border-radius:26px;background:#17265A}[data-theme="raksha-bandhan-001"] .cd-cell:nth-child(even){background:#0B6E70}
+/* programme tags are little cloth labels */
+[data-theme="raksha-bandhan-001"] .evs{border-radius:6px 26px 26px 26px;box-shadow:0 0 0 2px #17265A}
+[data-theme="raksha-bandhan-001"] .evs:nth-child(1) .evs-time{background:#C8265B}[data-theme="raksha-bandhan-001"] .evs:nth-child(2) .evs-time{background:#0B6E70}[data-theme="raksha-bandhan-001"] .evs:nth-child(3) .evs-time{background:#17265A}
+[data-theme="raksha-bandhan-001"] .info-item:nth-child(4n+1){--note:#FFDFD2}[data-theme="raksha-bandhan-001"] .info-item:nth-child(4n+2){--note:#FFEDB8}[data-theme="raksha-bandhan-001"] .info-item:nth-child(4n+3){--note:#CDEFEA}[data-theme="raksha-bandhan-001"] .info-item:nth-child(4n+4){--note:#FFD9E5}
+[data-theme="raksha-bandhan-001"] .sec-rsvp{max-width:none;background:#CDEFEA}[data-theme="raksha-bandhan-001"] .sec-rsvp>*{max-width:560px;margin-inline:auto}
+[data-theme="raksha-bandhan-001"] .rsvp-seal{width:176px;height:176px;background:radial-gradient(circle,#17265A 0 35%,transparent 36%),url(/engine/templates/raksha-bandhan-001/assets/seal.svg) center/100% no-repeat;box-shadow:none;color:#fff}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="raksha-bandhan-001"] .sec-cover{background:#FFF3EA}}
+/* opening */
+body[data-theme="raksha-bandhan-001"] .env.sc{--sc-bg:#0C7D80;--sc-ink:#17265A;--sc-hi:#17265A;--sc-accent:#FFC93C;--sc-name:#17265A;--sc-say:9.6%;--sc-size:12cqw;--sc-weight:600;--sc-pill:rgba(23,38,90,.94);--sc-pill-ink:#fff}
+.sc .rk-all{transform:translateY(calc((1 - var(--p))*-152px))}
+.sc:not(.is-down,.s-begun) .rk-all{animation:rkHang 4.4s ease-in-out infinite}@keyframes rkHang{0%,100%{transform:translateY(-152px)}50%{transform:translateY(-143px)}}
+.sc-pic svg :is(.rk-tl,.rk-tr){transform-box:view-box;transform-origin:182px 446px}
+.sc .rk-tl{transform:rotate(calc(var(--p)*-62deg)) scale(calc(1 - var(--p)*.35))}.sc .rk-tr{transform:rotate(calc(var(--p)*62deg)) scale(calc(1 - var(--p)*.35))}
+.sc .rk-band{opacity:0;transform:scaleY(.7)}
+.sc.s-tie :is(.rk-tl,.rk-tr){opacity:0;transition:opacity .3s ease}
+.sc.s-tie .rk-band{opacity:1;transform:none;transition:opacity .25s ease,transform .5s cubic-bezier(.3,1.8,.5,1)}
+.sc.s-spin .rk-out{transform:rotate(180deg);transition:transform 4.2s cubic-bezier(.12,.8,.2,1)}.sc.s-spin .rk-in{transform:rotate(-270deg);transition:transform 4.2s cubic-bezier(.12,.8,.2,1)}
+.sc.s-spin .rk-sun{transform:rotate(26deg);transition:transform 5s cubic-bezier(.12,.7,.2,1)}
+.sc .rk-fl{transform:scale(0);transform-origin:50% 90%}.sc.s-spin .rk-fl{transform:none;transition:transform .6s cubic-bezier(.3,1.7,.5,1)}
+.rk-bits i{left:45%;top:54%;width:2.6cqw;height:2.6cqw;border-radius:50%;background:#FFC93C;box-shadow:inset -.4cqw -.4cqw 0 rgba(0,0,0,.12)}.rk-bits i:nth-child(3n){background:#F2447A}.rk-bits i:nth-child(3n+1){background:#16A5A3}.rk-bits i:nth-child(5n){background:#fff}
+.sc.s-tie .rk-bits i{animation:rkPop calc(1.3s + var(--q)*.9s) calc(var(--r)*.2s) cubic-bezier(.1,.7,.4,1) both}
+@keyframes rkPop{0%{opacity:0;transform:scale(.3)}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--r)*360deg)) translate(calc(24cqw + var(--q)*30cqw)) scale(1)}}
+[data-theme="raksha-bandhan-001"] .inv{--foot:url(/engine/templates/raksha-bandhan-001/assets/cover.svg);--foot-r:1.2}
