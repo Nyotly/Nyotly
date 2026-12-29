@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T12:24:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Makar Sankranti in Maharashtra: the sun leaves Dhanu (Sagittarius) and enters Makar (Capricorn) and the days grow longer.
 // One tap moves the sun along the zodiac wheel into Makar above the Godavari ghats; the river lights up and til-gul laddus go

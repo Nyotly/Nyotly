@@ -10,7 +10,7 @@ export const config = design({
     features: ['Seven strings that flower', 'A veena you can play', 'Words that arrive as ink', 'The day on a veena’s frets', 'A mustard field that counts the days', 'Photographs behind yellow silk', 'A bee that shows the way', 'Books to open for the notes', 'A slate with your guest’s name', 'Sa Re Ga Ma on palash flowers', 'Venue with Google Maps', 'RSVP with guest count'] },
   fonts: ['Laila:wght@500;600;700', 'Mulish:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { mustard: '#FFD21F', white: '#FFFDF2', ink: '#1F3F7A', palash: '#E8481A', leaf: '#4F7F2C' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T12:24:00Z',
   live: true,
   opening: { kickerHi: '॥ ॐ सरस्वत्यै नमः ॥', kicker: 'Basant Panchami', sayKick: 'Saraswati Puja with', prompt: 'Run a finger across the strings', label: 'Invitation: Saraswati Puja on Basant Panchami' },
   music: { mood: 'devotional' },

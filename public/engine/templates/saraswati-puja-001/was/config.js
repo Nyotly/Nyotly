@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T12:24:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Saraswati Puja / Basant Panchami: a veena rests on a white lotus beside a mustard field. One touch plucks its strings; the
 // four strings flow out across the sky and mustard and palash flowers open along them.
