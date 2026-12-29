@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Dahi Handi: the first thar already stands in the street. Each touch sends up the next one; the climber at the top (helmet and harness on)
-// breaks the pot and the curd flies. Art: scripts/art/d_dahi_handi.py.
+// Dahi Handi: the guest drags upward and climbs with the pathak, thar after thar; the climber at the top wears a helmet and harness. A touch
+// breaks the pot and the curd fills the screen (own.js). Art: scripts/art/d_dahi_handi.py and puja_pieces.py.
 // Dahi Handi 2027: Thursday 26 August, the day after Krishna Janmashtami (Drik Panchang, Mumbai; vrindavanmathuratourism.com).
 export const config = design({
   id: 'dahi-handi-001', name: 'Govinda Aala Re', occasion: 'festivals', for: ['dahi-handi'], titleSuffix: 'Dahi Handi invitation',
   words: { name: 'Mandal or host name', sub: 'Line below (e.g. invites you to the Dahi Handi)', date: 'Dahi Handi date', time: 'Start time' },
-  card: { opens: 'Raise the pyramid, break the pot', style: 'Playful', palette: 'festive',
-    summary: 'Each touch sends up another level of the Govinda pyramid. The climber at the top breaks the handi and the curd splashes over the street.',
-    features: ['Build-the-pyramid opening', 'Original street poster artwork', 'Utsav timings and rounds', 'Countdown to the first salaami', 'Venue with Google Maps', 'Guest RSVP', 'Festive music'] },
+  card: { opens: 'Climb to the handi, break the pot', style: 'Playful', palette: 'festive',
+    summary: 'A Dahi Handi invitation: your guest drags up and climbs with the pathak, thar after thar, to the rope. One touch breaks the pot and the curd fills the screen.',
+    features: ['A climb up four thar', 'Pot that guests break', 'Loudspeaker invitation', 'Days on wet jerseys', 'Programme behind chawl windows', 'Photos on a mandal hoarding', 'Pot passed from hand to hand', 'Safety notes under helmets', 'Trophy with the guest’s name', 'Four drums to play'] },
   fonts: ['Shrikhand', 'Hind:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { yellow: '#FFCF33', magenta: '#E0186C', cobalt: '#2438B8', teal: '#00998A', curd: '#FFFFFF' },
-  look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'big', info: 'grid', head: 'badge' },
-  live: true, acts: { leave: [200, 340, 2.6], rsvp: { cam: [200, 440, 400], ar: 1 } },
-  opening: { act: 'each', eachWait: 650, kickerLang: 'mr', kickerHi: 'गोविंदा आला रे आला', kicker: 'Four thar to the handi', sayKick: 'Break the handi with', prompt: 'Touch to raise each thar', label: 'Invitation: Dahi Handi utsav',
-    steps: [[60, 'reach'], [340, 'break'], [420, 'fly']], nameAt: 1200, leaveAt: 4400, bits: { n: 34, cls: 'dh-bits' } },
-  music: { mood: 'festive' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T23:23:00Z',
+  opening: { kickerHi: 'गोविंदा आला रे आला', kickerLang: 'mr', kicker: 'Four thar to the handi', sayKick: 'Break the handi with', prompt: 'Drag up to climb', label: 'Invitation: Dahi Handi utsav' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Days to the handi', events: 'On the street', venue: 'Where the pot hangs', info: 'Safety first', rsvp: 'Is your pathak coming?', closing: 'Govinda aala re aala!' },
   demo: {
     cover: { partnerA: 'Jai Malhar Mitra Mandal', subtitle: 'invites you to its Dahi Handi utsav', heading: 'Dahi Handi 2027', message: 'One street, nine pathaks and a pot of curd hung between two chawls. Come and shout.', date: '2027-08-26', time: '15:00', city: 'Girgaon, Mumbai' },
@@ -25,4 +23,10 @@ export const config = design({
     rsvp: 'Tell us how many are coming. Pathaks, please add your team name in the message.', deadline: '2027-08-20', closing: ['Govinda aala re aala!', 'Eat well, tie your bandana and be there by three.', 'Jai Malhar Mitra Mandal']
   }
 });
+config.demo.gallery = { show: true, title: 'Last year’s crowd', items: [{ photo: 'asset:photo', caption: 'Front row, wet by four' }, { photo: 'asset:kids', caption: 'Future top climbers' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  photo: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' },
+  kids: { src: `${LIB}family-siblings-hug.webp`, alt: 'A sample photograph of two children' }
+};
 export default config;
