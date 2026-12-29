@@ -121,3 +121,36 @@ out('gudi-padwa', GP, {'silk': (170, 310, 85, 14, lambda a: GP['silk'](a, 140, 2
   'wada0': (170, 240, 21, 236, lambda a: GP['wada'](a, 0, 128, 190, '#C9748A', '#6A2A5A', 0, False)), 'wada1': (180, 280, 20, 276, lambda a: GP['wada'](a, 0, 140, 230, '#B9628A', '#5A2350', 1, False)), 'wada2': (150, 200, 24, 196, lambda a: GP['wada'](a, 0, 102, 150, '#E09A92', '#8A3F62', 2, False)),
   'mini': (50, 110, 25, 24, lambda a: line('M0 -10V84', '#C9A24A', 3.5) + at(0, 0, GP['silk'](a, 140, 280), s=.23) + at(0, 2, GP['kal'](a, 21))), 'border': (460, 56, 0, 4, lambda a: GP['border_h'](a, 460, 44)), 'mor': (60, 60, 26, 32, lambda a: GP['mor'](a, 1.1)), 'nauvari1': (100, 140, 0, 0, lambda a: nauvari(a, '#C2186B', '#0C7A78')), 'nauvari2': (100, 140, 0, 0, lambda a: nauvari(a, '#2F8A4A', '#F08A14')), 'pheta1': (100, 140, 0, 0, lambda a: pheta(a, '#F08A14', '#FFFDF6')), 'pheta2': (100, 140, 0, 0, lambda a: pheta(a, '#C2186B', '#FFE9A8')),
   'dhol': (190, 200, 0, 0, lambda a: dhol(a, 190, 192, '#C2186B')), 'tasha': (150, 104, 0, 0, lambda a: dhol(a, 150, 96, '#C98F2A')), 'rickshaw': (260, 276, 0, 0, rickshaw), 'potli': (200, 260, 0, 0, potli), 'bowl': (200, 92, 0, 0, bowl), 'dhota': (120, 40, 0, 0, dhota)})
+# ── Ugadi ──
+UG = load('ugadi'); at, leaf = UG['at'], UG['leaf']; RO, CHK, TUR = '#8C3522', '#FFF6E6', '#F2C53A'
+def koel(a, open_=False):   # the koel on nothing, looking left; 200 x 150
+    b = a.lin('#2E3A5A', '#141826', '#0A0C14'); o = path('M150 92L196 128L184 134L132 108Z', '#0D101A') + path('M46 46C56 26 86 26 96 46C120 54 146 78 152 98C132 118 92 116 72 98C58 86 50 72 46 46Z', b) + path('M84 60C112 62 134 80 146 100C122 108 96 100 84 82Z', '#3D4E78', o=.75) + path('M92 72Q116 78 134 98M88 82Q106 90 122 102', 'none', stroke='#6E82B0', sw=1.6, o=.8)
+    o += (path('M50 42L20 32L48 50Z', '#C9D3A8') + path('M50 52L26 58L52 60Z', '#A9B884') + path('M50 48L30 45L51 55Z', '#B5372B')) if open_ else path('M50 42L18 50L50 58Z', '#C9D3A8') + line('M20 50H50', '#6E7A52', 1.4)
+    return o + circ(63, 45, 7, '#D8301F') + circ(63, 45, 3.4, '#14060A') + circ(61.5, 43.5, 1.2, '#fff') + path('M88 108v18M104 110v16', 'none', stroke='#6E7A52', sw=4, cap='round') + path('M80 127h16M96 127h16', 'none', stroke='#6E7A52', sw=4, cap='round')
+def mamidi(a, ripe=False):   # a whole mango on its stalk; 160 x 200, stalk at (80,4)
+    f = a.rad('#FFE98A', '#F9B62A', '#DE7A14', cx=.36, cy=.34, r=.85) if ripe else a.rad('#C4E270', '#6BA53A', '#37701F', cx=.36, cy=.34, r=.85)
+    o = line('M80 0C82 14 78 22 80 34', '#6B4A22', 6) + path('M80 30C128 24 158 66 150 116C144 162 110 196 72 194C32 190 6 152 12 110C16 64 40 34 80 30Z', f) + (path('M118 40C146 60 156 96 146 130C142 96 136 66 118 40Z', '#E8542A', o=.45) if ripe else '')
+    return o + path('M34 78C40 60 52 50 64 46', 'none', stroke='#fff', sw=9, cap='round', o=.5) + ''.join(circ(80 + 50 * math.cos(i * 2.4) * (i / 26) ** .5, 116 + 62 * math.sin(i * 2.4) * (i / 26) ** .5, 1.4, '#fff', o=.4) for i in range(26))
+math = UG['math']
+def bough(a):   # a mango bough from the right; 400 x 210
+    b = a.lin('#7A4E2A', '#3F2412'); o = path('M400 38C330 44 270 66 196 70C150 72 90 92 30 116L26 108C84 82 144 60 194 58C262 54 330 28 400 18Z', b); r = random.Random(6)
+    for i in range(52): x = r.uniform(14, 396); y = 108 - (x - 30) * .21 + r.uniform(-14, 12); o += at(x, y, leaf(r.uniform(46, 70), 10, *(('#5FA63C', '#2F7428'), ('#4A8A2E', '#24601E'), ('#8CBF45', '#4A8A2E'))[i % 3]), r=r.uniform(100, 260))
+    return o
+random = UG['random']
+def tier(a, top=False):   # one brass tiffin tier, 300 x 96
+    m = a.lin('#6B430C', '#FCE39A', '#C08A2A', '#F6D675', '#7A4C0E', a=0); return path('M10 14H290V74Q290 88 274 88H26Q10 88 10 74Z', m) + rect(4, 6, 292, 14, m, 7) + path('M12 64Q150 78 288 64', 'none', stroke='#6B430C', sw=1.6, o=.55) + path('M12 34H288', 'none', stroke='#FFF3C4', sw=1.4, o=.6) + ''.join(at(30 + i * 30, 49, ring(6, 0, petal(8, 3, '#8A5A12'))) for i in range(9))
+def lid(a):   # its lid and handle; 340 x 130, foot at y=126
+    m = a.lin('#6B430C', '#FCE39A', '#C08A2A', '#F6D675', '#7A4C0E', a=0); return path('M24 126V60Q24 14 90 14H250Q316 14 316 60V126', 'none', stroke=m, sw=12) + path('M34 116Q40 76 170 72Q300 76 306 116Z', m) + rect(26, 110, 288, 16, m, 7) + rect(150, 58, 40, 18, m, 6) + rect(120, 4, 100, 20, '#6B3A1C', 10) + path('M70 100Q170 80 270 100', 'none', stroke='#FFF3C4', sw=2, o=.7)
+def cycle(a):   # a bicycle with a basket of mangoes; 260 x 190
+    k = '#1E2A2A'; o = ''
+    for x in (56, 200): o += circ(x, 138, 44, 'none', stroke=k, sw=6) + circ(x, 138, 39, 'none', stroke='#C9D3D3', sw=2) + ''.join(line(f'M{x} 138L{x+40*math.cos(t):.1f} {138+40*math.sin(t):.1f}', '#8A9A9A', 1.2) for t in [q * .5236 for q in range(12)]) + circ(x, 138, 6, k)
+    o += path('M56 138L98 78H172L128 138H56L88 62M172 78L128 138M200 138L170 62', 'none', stroke='#2F6B1F', sw=7, join='round', cap='round') + path('M170 62V50H188Q196 50 194 58', 'none', stroke=k, sw=6, cap='round') + path('M70 58H106Q112 58 108 66L78 68Z', k) + circ(128, 138, 11, 'none', stroke=k, sw=4) + line('M128 138l14 12M136 152h14', k, 4)
+    o += ''.join(at(16 + x, y, at(0, 0, mamidi(a, True), s=.155)) for x, y in ((2, 30), (22, 26), (42, 30), (12, 14), (32, 12))) + path('M8 56H74L66 96H16Z', a.lin('#D9A860', '#8A5A2A')) + ''.join(line(f'M{12+i*3} {64+i*9}H{70-i*3}', '#6B3F16', 1.6) for i in range(4)) + line('M41 96V112L56 138', k, 4)
+    return o
+def dish(a, f): return circ(45, 47, 40, '#240803', o=.4) + circ(45, 44, 40, a.lin('#8A5A12', '#FCE39A', '#A8741E', a=40)) + circ(45, 44, 34, a.rad('#6B430C', '#8E6420')) + (at(45, 44, f(a, 28)) if f else '')
+def powder(c, d): return lambda a, r: circ(0, 0, r, a.rad(c, d, cx=.4, cy=.35)) + ell(-r * .2, -r * .25, r * .45, r * .25, '#fff', o=.18)
+def seeds(c, d): return lambda a, r: circ(0, 0, r, d) + ''.join(ell(r * .9 * math.sqrt((i + .5) / 70) * math.cos(i * 2.4), r * .9 * math.sqrt((i + .5) / 70) * math.sin(i * 2.4), 2.6, 1.9, c, t='') for i in range(70))
+out('ugadi', UG, {'koel': (200, 150, 0, 8, koel), 'koelo': (200, 150, 0, 8, lambda a: koel(a, True)), 'mango': (160, 200, 0, 0, mamidi), 'mangor': (160, 200, 0, 0, lambda a: mamidi(a, True)), 'bough': (400, 210, 0, 0, bough), 'leaf': (34, 84, 17, 6, lambda a: leaf(-72, 14, '#5FA63C', '#2F7428') + line('M0 4V62', '#C9E88A', 1)), 'gold': (30, 30, 15, 15, lambda a: marigold(a, 14, ('#FFE45C', '#F2B81E', '#C98A0C'))),
+  'tier': (300, 96, 0, 0, tier), 'lid': (340, 130, 0, 0, lid), 'cycle': (260, 190, 0, 0, cycle), 'muggu': (300, 300, 150, 150, lambda a: UG['muggu'](a, 132)), 'pachadi': (240, 240, 120, 114, lambda a: UG['bowl'](a, 108) + UG['pachadi'](a, 93)), 'bowlb': (240, 240, 120, 114, lambda a: UG['bowl'](a, 108)), 'spoon': (60, 250, 30, 172, lambda a: UG['spoon'](a)),
+  **{f't{i}': (90, 92, 45, 46, (lambda f: lambda a: UG['donne'](a, 38) + f(a, 25))(f)) for i, f in enumerate((UG['neem'], UG['jaggery'], UG['raw_mango'], UG['tamarind'], UG['salt'], UG['chilli']))},
+  **{f'd{i}': (90, 90, 0, 0, (lambda f: lambda a: dish(a, f))(f)) for i, f in enumerate((powder('#FFC928', '#E09A0A'), powder('#E8432E', '#A3171B'), seeds('#3A2A24', '#1E1210'), seeds('#F2D27A', '#C98F2A')))}})

@@ -1,0 +1,44 @@
+@import url(/engine/kit.css);
+/* Six Tastes: raw-mango page, mango-leaf green, the red-oxide floor and white muggu. Ramaraja and Mandali are Telugu typefaces. */
+[data-theme="ugadi-001"]{--bg:#F3F7DA;--card:#FFFFF6;--ink:#2B1A0C;--soft:#5A4630;--main:#2F6B1F;--main-d:#204C15;--accent:#F2B81E;--title:#8C3522;--line:#CBD5A0;--r:18px;--tw:400;--track:0;
+  --display:"Ramaraja","Noto Serif Telugu",sans-serif;--body:"Mandali",system-ui,sans-serif;--divider:url(/engine/templates/ugadi-001/assets/divider.svg);--dw:230px;--dh:41px;--name-size:clamp(2.7rem,12.6vw,4.2rem);--art-pos:50% 55%;--art-h:52svh;
+  --muggu:url(/engine/templates/ugadi-001/assets/muggu.svg)}
+[data-theme="ugadi-001"] [lang="te"]{font-family:"Noto Serif Telugu","Mandali",serif;line-height:1.6}
+[data-theme="ugadi-001"] .inv{font-size:1.08rem}
+[data-theme="ugadi-001"] .invite-blessing{max-width:17em;font-weight:600}
+[data-theme="ugadi-001"] .sec-title{font-size:clamp(2.3rem,10vw,3.2rem);line-height:1}
+[data-theme="ugadi-001"] .evs-name{font-size:clamp(1.8rem,8vw,2.3rem);line-height:1.05}[data-theme="ugadi-001"] :is(.invite-names,.cover-date){font-size:clamp(1.7rem,7.4vw,2.3rem);line-height:1.05}[data-theme="ugadi-001"] :is(.vn-card h3,.closing-sig){font-size:1.8rem;line-height:1.05}
+[data-theme="ugadi-001"] .sec-countdown,[data-theme="ugadi-001"] .sec-closing{padding-bottom:62px}
+/* red-oxide bands edged with muggu */
+[data-theme="ugadi-001"] :is(.sec-countdown,.sec-closing){max-width:none;--title:#FFF6E6;--ink:#FFF6E6;--soft:#FFE6CF;--main:#FFD75A;--main-d:#FFD75A;--on:#3A1509;color:var(--ink);background:var(--muggu) 50% 10px/40px 28px repeat-x,var(--muggu) 50% calc(100% - 10px)/40px 28px repeat-x,radial-gradient(circle at 50% 40%,#A04530,#7E2E1C)}
+[data-theme="ugadi-001"] .cd-cell{border-radius:50% 50% 14px 14px/34% 34% 14px 14px;padding-top:20px}
+[data-theme="ugadi-001"] .made-with,[data-theme="ugadi-001"] .made-with *{color:#FFE6CF}
+/* the six tastes: a bowl row each */
+[data-theme="ugadi-001"] .custom-text{max-width:420px;display:grid;gap:8px}
+[data-theme="ugadi-001"] .custom-text p{position:relative;margin:0;padding:11px 16px 11px 58px;background:var(--card);border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);text-align:left;line-height:1.4}
+[data-theme="ugadi-001"] .custom-text p::before{content:"";position:absolute;left:7px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff8 0 12%,transparent 40%),var(--t,#ccc);box-shadow:0 0 0 3px #7E9C3C}
+[data-theme="ugadi-001"] .custom-text p:nth-child(1){--t:#F3EDB6}[data-theme="ugadi-001"] .custom-text p:nth-child(2){--t:#A9611C}[data-theme="ugadi-001"] .custom-text p:nth-child(3){--t:#7DB53F}[data-theme="ugadi-001"] .custom-text p:nth-child(4){--t:#5A2A10}[data-theme="ugadi-001"] .custom-text p:nth-child(5){--t:#EDEBE6}[data-theme="ugadi-001"] .custom-text p:nth-child(6){--t:#C8321F}
+[data-theme="ugadi-001"] .custom-text p:nth-child(n+7){background:none;box-shadow:none;padding:8px;text-align:center;color:var(--soft)}[data-theme="ugadi-001"] .custom-text p:nth-child(n+7)::before{display:none}
+/* cards hang from a turmeric string */
+[data-theme="ugadi-001"] .evs{border-top:5px solid #F2B81E;border-radius:4px 4px 18px 18px}
+[data-theme="ugadi-001"] .evs-dress{background:#FBE9B0}
+[data-theme="ugadi-001"] .info-ico{border-radius:50% 0 50% 50%}
+[data-theme="ugadi-001"] .rsvp-seal{border-radius:50% 0 50% 50%}
+/* opening */
+body[data-theme="ugadi-001"] .env.sc{--sc-bg:#4E1A10;--sc-ink:#FFF6E6;--sc-accent:#FFD75A;--sc-name:#FFD75A;--sc-say:7.6%;--sc-size:12cqw;--sc-pill:rgba(58,18,9,.9)}
+body[data-theme="ugadi-001"] .sc-hi{font-family:"Noto Serif Telugu",serif;font-weight:600;font-size:1.4rem;line-height:1.5}
+body[data-theme="ugadi-001"] .sc-kick{letter-spacing:.12em}
+.sc .taste{transition:transform .75s cubic-bezier(.4,-.2,.3,1),opacity .35s ease}
+.sc .taste:not(.on){animation:ugHint 5s ease-in-out infinite}.sc .taste:nth-of-type(even):not(.on){animation-delay:-2.5s}@keyframes ugHint{50%{transform:scale(1.07)}}
+.sc .t-neem.on{transform:translate(0,129px) scale(.94)}.sc .t-jag.on{transform:translate(-94px,76px) scale(.94)}.sc .t-mango.on{transform:translate(-94px,-78px) scale(.94)}
+.sc .t-tam.on{transform:translate(0,-128px) scale(.94)}.sc .t-salt.on{transform:translate(94px,-78px) scale(.94)}.sc .t-chil.on{transform:translate(94px,76px) scale(.94)}
+.sc .mix{opacity:0;transform:rotate(-240deg) scale(.7)}
+.sc.s-mix .mix{opacity:1;transform:none;transition:transform 1.5s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
+.sc.s-mix .taste.on{opacity:0;transition:opacity .45s .1s ease}
+.sc .mg{opacity:.55;transform:scale(.9) rotate(-15deg)}.sc.s-bloom .mg{opacity:1;transform:none;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.sc .tor{transform:translateY(-14px)}.sc.s-bloom .tor{transform:none;transition:transform .9s cubic-bezier(.3,1.7,.5,1)}
+.ugPuvvu i{left:calc(var(--r)*100%);top:-3%;width:2.6cqw;height:2.6cqw;background:#FFFDF0;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,82% 100%,50% 74%,18% 100%,30% 60%,0 38%,38% 36%)}
+.ugPuvvu i:nth-child(odd){left:calc(var(--r)*12%)}.ugPuvvu i:nth-child(even){left:calc(86% + var(--r)*12%)}
+.sc.s-bloom .ugPuvvu i{animation:ugFall calc(3s + var(--r)*2s) calc(var(--q)*1.6s) ease-in both}
+@keyframes ugFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.95;transform:translate(calc((var(--q) - .5)*10cqw),106cqh) rotate(calc(var(--r)*540deg))}}
+[data-theme="ugadi-001"] .inv{--foot:url(/engine/templates/ugadi-001/assets/cover.svg);--foot-r:1.2}
