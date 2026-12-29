@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T23:44:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Ganpati Sthapana: Bappa has come home in a palkhi, still covered with a red cloth. The guest lifts the cloth at the threshold,
 // the dhol-tasha beats and the family's name appears. Art: scripts/art/d_ganpati_sthapana.py.

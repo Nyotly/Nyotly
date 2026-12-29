@@ -10,7 +10,7 @@ export const config = design({
     features: ['A cloth that moves like cloth', 'Palkhi that dances to the dhol', 'Letter under the same cloth', 'Days on a tasha to play', 'The morning as steps to the door', 'Photos under a tasselled canopy', 'Follow the sound of the dhol', 'Temple bells for the notes', 'Guest’s name on mango leaves', 'Twenty-one modaks to stack'] },
   fonts: ['Yatra One', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { turquoise: '#17A398', vermilion: '#B42A12', marigold: '#F2A71B', peacock: '#0A5F62', mint: '#E9F7F3' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T23:44:00Z',
   opening: { kickerHi: '॥ श्री गणेशाय नमः ॥', kicker: 'Someone has come home', sayKick: 'Bappa is home with', prompt: 'Hold the cloth and pull', label: 'Invitation: Ganpati Sthapana at home' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until Bappa is seated', events: 'The morning of the sthapana', venue: 'Follow the dhol', info: 'Before you come', rsvp: 'Will you be at the door?' },

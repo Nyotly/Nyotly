@@ -41,7 +41,7 @@ export function page(root, ctx) {
 
   // arrows
   const nf = sec('info', 'is-baan'); if (nf && P.notes.length) P.fill(nf, P.head(c.info.title, c.info.intro), h('p', { class: 'rb-hint', text: 'Let one fly' }), h('ul', { class: 'rb-range' }, P.notes.map((q, i) => { const li = h('li', { class: still ? 'is-shot1' : '' }), b = h('button', { type: 'button', 'aria-expanded': String(!!still), onclick: () => { const v = !li.classList.contains('is-shot1'); li.classList.toggle('is-shot1', v); b.setAttribute('aria-expanded', String(v)); if (v) { Z.note(196, { d: .5, g: .16, type: 'sawtooth', to: 180, cut: 900 }); Z.hiss({ d: .22, g: .1, hz: 2400, type: 'bandpass', at: .02 }); Z.note(120, { d: .14, g: .3, type: 'sine', to: 70, at: .26 }); buzz([8, 220, 18]); } } }, h('b', { text: q.title || `Note ${i + 1}` }), h('i', { class: 'is-lane', 'aria-hidden': 'true' }, h('i', { class: 'is-mark' }), pic('baan'))); li.append(b, h('div', {}, h('div', {}, para(q.text)))); return li; })));
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   // the cradle
   const rs = sec('rsvp', 'is-palna'); if (rs) { const nm = h('b', { text: 'Your name' }); P.reply(rs, { hint: 'Give it one gentle push', cls: 'rb-palna', art: [pic('bowrail', 'is-rail'), h('i', { class: 'is-rock' }, pic('cradle'), h('i', { class: 'is-patta' }, nm))], yes: n => { nm.textContent = n; nm.style.setProperty('--n', String(Math.max(6, [...n].length))); [523, 587, 659, 587, 523, 440, 523].forEach((f, i) => Z.note(f, { d: .7, g: .07, type: 'triangle', at: i * .42 })); } })?.seal.addEventListener('click', e => { again(e.currentTarget, 'is-swung'); bell(880, .1, .05); buzz([8, 500, 8]); }); }

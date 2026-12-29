@@ -41,7 +41,7 @@ export function page(root, ctx) {
 
   // pick a colour
   const nf = sec('info', 'is-bhavishya'); if (nf && P.notes.length) { const groups = []; P.notes.forEach((q, i) => (groups[i >> 2] ??= []).push(q)); P.fill(nf, P.head(c.info.title, c.info.intro), h('p', { class: 'lc-hint', text: 'Pick a flap' }), groups.map(g => { const say = h('div', { class: 'lc-fate', 'aria-live': 'polite' }), B = g.map((q, i) => h('button', { type: 'button', class: `is-q${i}`, 'aria-pressed': 'false', onclick: () => pick(i, true) }, h('b', { text: q.title || `Note ${i + 1}` }))), box = h('div', { class: 'lc-katta' }, pic('katta'), B), pick = (i, snd) => { B.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j))); again(box, 'is-snap'); P.fill(say, h('h3', { text: g[i].title || '' }), para(g[i].text)); if (snd) { [0, .22, .44].forEach(paper); strum(C, .5); buzz([8, 160, 8, 160, 8]); } }; pick(0); return h('div', { class: 'is-khel' }, box, say); })); }
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   // the band
   const rs = sec('rsvp', 'is-dhaaga'); if (rs) { const beads = h('span', { class: 'is-beads' }), set = w => { const L = [...w.toUpperCase()].slice(0, 10); beads.style.setProperty('--n', String(Math.max(5, L.length))); beads.replaceChildren(...L.map((q, i) => h('b', { style: `--i:${i}`, text: q }))); }; set('You?'); P.reply(rs, { hint: 'Touch the band to answer', cls: 'lc-band', art: [h('i', { class: 'is-plait' }), beads, h('i', { class: 'is-ends' })], yes: n => { set(n); [...n].forEach((q, i) => Z.note(520 + i * 60, { d: .16, g: .1, type: 'triangle', at: .3 + i * .16 })); strum(G, .5 + n.length * .16); } })?.seal.addEventListener('click', () => { strum(C); buzz(8); }); }

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T23:44:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Hartalika Teej: one touch lowers the phulera (the canopy of five kinds of flowers) over a shivling shaped from river sand, then the
 // four lamps of the night watch are lit one by one. Art: scripts/art/d_hartalika_teej.py.

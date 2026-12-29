@@ -10,7 +10,7 @@ export const config = design({
     features: ['Sand that takes shape under a finger', 'Phulera of five flowers', 'Letter under four lamps', 'Days in a ring of flowers', 'A sky that moves from dusk to dawn', 'Photos behind flower strings', 'Lamps along the river', 'Notes in glass bangles', 'A wave brings the guest’s name', 'Four watches to stay awake'] },
   fonts: ['Laila:wght@500;600;700', 'Hind:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { night: '#0B3227', leaf: '#1B6049', bangle: '#D62A45', tuberose: '#F4F0DC', lamp: '#F0C24B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T23:44:00Z',
   opening: { kickerHi: 'ॐ उमामहेश्वराभ्यां नमः', kicker: 'A night of flowers', sayKick: 'Hartalika Teej with', prompt: 'Let the river sand fall', label: 'Invitation: Hartalika Teej puja and jagran' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The puja begins in', events: 'Evening to first light', venue: 'Where we gather', info: 'For the vrat and the vigil', rsvp: 'Will you keep the night with us?' },

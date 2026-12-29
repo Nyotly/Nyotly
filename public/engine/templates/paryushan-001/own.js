@@ -34,7 +34,7 @@ export function page(root, ctx) {
     put(1); return [[art, broom], (i, hand) => { stop?.(); const t = n > 1 ? ord.indexOf(i) / (n - 1) : 1; if (still || !hand) return put(t); again(broom, 'is-jhaad'); for (let q = 0; q < 5; q++) Z.hiss({ d: .24, g: .05, hz: 2100, type: 'bandpass', at: q * .32 }); stop = glide(win, v0, t, 1700, put); }]; });
 
   const nf = B.notes('is-kapda', 'Unfold a cloth', () => h('i', { class: 'is-tah', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')), soft);
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   const rs = B.sec('rsvp', 'is-shila'); if (rs) { const nm = h('span', { class: 'is-khudai' }), set = n => { const L = [...n].slice(0, 12); nm.style.setProperty('--n', String(Math.max(7, L.length))); nm.replaceChildren(...L.map((q, i) => h('b', { style: `--i:${i}`, text: q === ' ' ? '\u00a0' : q }))); }; set('Your name'); P.reply(rs, { hint: 'Touch the marble to answer', cls: 'py-shila', art: [nm], yes: n => { set(n); [...n].slice(0, 12).forEach((_, i) => { Z.note(1500 + i % 3 * 160, { d: .05, g: .06, type: 'triangle', at: .2 + i * .22 }); Z.hiss({ d: .06, g: .05, hz: 4200, at: .2 + i * .22 }); }); } })?.seal.addEventListener('click', () => ghant(528, .04)); }
 

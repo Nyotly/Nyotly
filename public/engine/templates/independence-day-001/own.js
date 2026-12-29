@@ -39,7 +39,7 @@ export function page(root, ctx) {
 
   // the morning paper
   const nf = sec('info', 'is-akhbar'); if (nf && P.notes.length) P.fill(nf, P.head(c.info.title, c.info.intro), h('div', { class: 'iz-paper' }, h('div', { class: 'is-masthead', 'aria-hidden': 'true' }, h('b', { text: P.name || 'The Morning' }), h('span', { text: 'Morning edition' })), h('ul', {}, P.notes.map((q, i) => { const b = h('button', { type: 'button', 'aria-expanded': String(still || i === 0), onclick: () => { const v = !li.classList.contains('is-khula2'); li.classList.toggle('is-khula2', v); b.setAttribute('aria-expanded', String(v)); Z.hiss({ d: .26, g: .12, hz: 2200, type: 'bandpass' }); buzz(6); } }, h('b', { text: q.title || `Note ${i + 1}` }), h('i', { 'aria-hidden': 'true' })), li = h('li', { class: still || i === 0 ? 'is-khula2' : '' }, b, h('div', {}, h('div', {}, para(q.text)))); return li; }))));
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   // set in type
   const rs = sec('rsvp', 'is-chhapai'); if (rs) { const sorts = h('span', { class: 'is-sorts' }), print = h('span', { class: 'is-print' }), set = w => { const L = [...w.toUpperCase()].slice(0, 10); for (const el of [sorts, print]) { el.style.setProperty('--n', String(Math.max(4, L.length))); el.replaceChildren(...L.map((q, i) => h('b', { style: `--i:${i}`, text: q }))); } }; set('Name'); P.reply(rs, { hint: 'Touch the type to answer', cls: 'iz-press', art: [sorts, h('i', { class: 'is-kagaz' }, print), h('i', { class: 'is-belan3' })], yes: n => { set(n); [0, .1, .2, .3, .4].forEach(tick); press(1); brass([392, 523, 659, 784], .15, 1.5); } })?.seal.addEventListener('click', () => { tick(); buzz(8); }); }

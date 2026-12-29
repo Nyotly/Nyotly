@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Vishwakarma Puja: a small engineering works dressed for the puja. The guest pulls the lever; a real gear train (24, 16 and 12
-// teeth, turning at the right speeds) starts, Bengal's puja-day kites climb over the saw-tooth roof and the diyas light.
-// Art: scripts/art/d_vishwakarma_puja.py. Vishwakarma Puja 2027 (Kanya Sankranti): Friday 17 September (prokerala.com, two pages).
+// Vishwakarma Puja: a small engineering works dressed for the puja. The guest sets the missing gear in its place; a real gear
+// train (24, 16 and 12 teeth, turning at the right speeds) starts and Bengal's puja-day kites climb over the roof (own.js).
+// Art: scripts/art/d_vishwakarma_puja.py and puja_pieces.py. Vishwakarma Puja 2027 (Kanya Sankranti): Friday 17 September (prokerala.com, two pages).
 export const config = design({
   id: 'vishwakarma-puja-001', name: 'Workshop Kites', occasion: 'puja', for: ['vishwakarma-puja'], titleSuffix: 'Vishwakarma Puja invitation',
   words: { name: 'Workshop, factory or host name', sub: 'Line below (e.g. invites you for Vishwakarma Puja)', date: 'Puja date', time: 'Puja time' },
-  card: { opens: 'Pull the workshop lever', style: 'Playful', palette: 'festive',
-    summary: 'A Vishwakarma Puja invitation: guests pull the workshop lever, three garlanded gears turn together, and kites climb over the factory roof.',
-    features: ['Lever and gears opening', 'Original workshop and kite art', 'Puja and lunch timings', 'Countdown', 'Venue with Google Maps', 'Guest RSVP for staff and customers', 'Festive music'] },
+  card: { opens: 'Set the last gear in place', style: 'Playful', palette: 'festive',
+    summary: 'A Vishwakarma Puja invitation: one gear is missing from the machine. Your guest sets it in, the teeth meet, and the whole workshop starts to turn.',
+    features: ['Gears that truly mesh', 'Whistle that sends up the kites', 'Letter as a blueprint', 'Counting wheels for the days', 'Programme on a conveyor', 'Photos let down by a crane', 'Tools on their board', 'Press that stamps the guest’s name', 'A last nut to tighten'] },
   fonts: ['Big Shoulders Display:wght@600;700;800', 'Barlow:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { steel: '#1D4C6C', sky: '#8FD0EA', orange: '#F08A14', copper: '#B4501A', paper: '#EDF4F8' },
-  look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'strip', info: 'grid', head: 'left' },
-  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 200, dir: 1 }, kickerHi: '॥ ॐ विश्वकर्मणे नमः ॥', kicker: 'Today the tools are honoured', sayKick: 'Vishwakarma Puja at', prompt: 'Pull the lever down', label: 'Invitation: Vishwakarma Puja at the workshop',
-    steps: [[100, 'run'], [500, 'lamps'], [700, 'petals']], nameAt: 1400, leaveAt: 4800, bits: { n: 24, cls: 'vkp' } },
-  music: { mood: 'festive' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kickerHi: '॥ ॐ विश्वकर्मणे नमः ॥', kicker: 'One gear is missing', sayKick: 'Vishwakarma Puja at', prompt: 'Set the gear in its place', label: 'Invitation: Vishwakarma Puja at the workshop' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the lamps are lit', events: 'Order of the day', venue: 'Find the workshop', info: 'On the shop floor', rsvp: 'Shall we count you in?' },
   demo: {
     cover: { partnerA: 'Dutta Engineering Works', subtitle: 'invites you for Vishwakarma Puja', heading: 'Forty years at the lathe', message: 'On this one day the machines rest. We clean them, garland them and thank the hands that run them. Come and eat with us.', date: '2027-09-17', time: '10:00', city: 'Howrah, West Bengal' },
@@ -25,4 +23,10 @@ export const config = design({
     rsvp: 'Tell us how many are coming, so the cook can plan.', deadline: '2027-09-14', closing: ['Come, the kites are ready', 'May your tools stay sharp and your hands stay safe all year.', 'Everyone at Dutta Engineering']
   }
 });
+config.demo.gallery = { show: true, title: 'On the shop floor, last year', items: [{ photo: 'asset:photo', caption: 'After the pushpanjali' }, { photo: 'asset:kids', caption: 'The youngest on the roof' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  photo: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' },
+  kids: { src: `${LIB}family-siblings-hug.webp`, alt: 'A sample photograph of two children' }
+};
 export default config;
