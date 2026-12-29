@@ -1,4 +1,6 @@
-bihu-001
-ram-navami-001
-bihu-001@old
-ram-navami-001@old
+easter-service-001
+mahavir-jayanti-001
+hanuman-jayanti-001
+easter-service-001@old
+mahavir-jayanti-001@old
+hanuman-jayanti-001@old
