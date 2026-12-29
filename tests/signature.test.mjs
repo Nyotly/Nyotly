@@ -17,10 +17,10 @@ test('Signature: its openings belong to no design in the catalogue, and no anima
 });
 test('Signature and the wedding card designer page are public and say the same rules everywhere', () => {
   const read = f => fs.readFileSync(f, 'utf8'), landing = read('src/landing.ts');
-  assert.doesNotMatch(html, /noindex/); assert.match(read('src/catalogue.ts'), /'signature', 'wedding-card-designer'/);
+  assert.doesNotMatch(html, /noindex/); assert.match(read('src/catalogue.ts'), /'signature', 'wedding-card-designer', 'birthday-card-designer', 'housewarming-card-designer'/);
   for (const f of ['public/signature.html', 'public/refund-policy.html', 'public/terms.html', 'public/pricing.html', 'public/help.html']) assert.match(read(f), /three rounds of changes|Three rounds/i, f);
   for (const f of ['public/signature.html', 'public/refund-policy.html', 'src/landing.ts', 'src/seo.ts']) assert.match(read(f), /before (<b>)?design work starts/, f);
-  assert.match(landing, /price: 4999, of: '\/signature#service'/);
-  for (const f of ['og-signature.jpg', 'og-wedding-card-designer.jpg', 'wedding-card-designer.webp']) assert.ok(fs.existsSync(`public/img/landing/${f}`), f);
-  for (const [, id] of landing.matchAll(/\['([a-z-]+-001)', '/g)) assert.ok(fs.existsSync(`public/img/designs/${id}-phone-400.webp`), id);
+  assert.equal((landing.match(/price: 4999 }/g) || []).length, 3);
+  for (const f of ['og-signature.jpg', ...['wedding', 'birthday', 'housewarming'].flatMap(k => [`og-${k}-card-designer.jpg`, `${k}-card-designer.webp`])]) assert.ok(fs.existsSync(`public/img/landing/${f}`), f);
+  for (const [, id] of landing.matchAll(/\['([\w-]+-001)', '/g)) assert.ok(fs.existsSync(`public/img/designs/${id}-phone-400.webp`), id);
 });

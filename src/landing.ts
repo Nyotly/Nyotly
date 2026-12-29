@@ -6,8 +6,10 @@ import { PALETTES } from '../public/engine/studio/ideas.js';
 import library from '../public/engine/studio/library.json';
 
 const art = Math.floor((library as any).art.length / 10) * 10, tex = (library as any).tex.length + (library as any).pat.length;
-interface Landing { path: string; title: string; h1: string; eyebrow: string; description: string; lede: string; cta: [string, string][]; shot: { src: string; w: number; h: number; alt: string }; service?: { name: string; price: number; of: string }; body: string }
+interface Landing { path: string; title: string; h1: string; eyebrow: string; description: string; lede: string; cta: [string, string][]; shot: { src: string; w: number; h: number; alt: string }; service?: { name: string; type: string; price: number }; body: string }
 const table = (head: string[], rows: string[][]) => `<div class="gd-table"><table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([a, ...r]) => `<tr><th scope="row">${a}</th>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+/** Finished designs as phones: [design id, name, one line]. */
+const gal = (items: string[][], what: string) => `<ul class="gd-gal">${items.map(([id, n, t]) => `<li><a href="/invitations/${id}"><img src="/img/designs/${id}-phone-400.webp" width="400" height="866" alt="${n}, ${what} on a phone" loading="lazy" decoding="async"><b>${n}</b><span>${t}</span></a></li>`).join('')}</ul>`;
 
 export const LANDINGS: Landing[] = [
   {
@@ -73,7 +75,7 @@ ${table(['', 'Calls and chat', 'A general online form', 'NYOTLY'], [['Where the 
     lede: 'NYOTLY’s team designs digital wedding cards from a blank page for families anywhere in India. Tell us your idea on WhatsApp, Instagram or email. A custom design is ₹4999 and is ready in as little as 48 hours after we have all your details. We make digital cards, not printed ones.',
     cta: [['/signature', 'Tell us your idea'], ['/occasions/wedding', 'See ready wedding designs']],
     shot: { src: '/img/landing/wedding-card-designer', w: 1280, h: 800, alt: 'One digital wedding card at three moments: the pencil sketch, the opening and the finished design' },
-    service: { name: 'Nyota Signature: custom digital wedding card design', price: 4999, of: '/signature#service' },
+    service: { name: 'Nyota Signature: custom digital wedding card design', type: 'Digital wedding card design', price: 4999 },
     body: `<h2>What does a wedding card designer do?</h2>
 <p>A wedding card designer turns your names, functions, families and taste into one invitation. For a digital card, that also means deciding how it opens, how each page moves and how it reads on a phone. With NYOTLY you get all of it from one team, and your guests get a link instead of a file.</p>
 <ul class="gd-check"><li>Colours, lettering and artwork made around your idea</li><li>An opening made for you, and animation on the pages</li><li>Your families, in the names and order you want</li><li>Haldi, Mehendi, Sangeet, wedding and reception, each with its time and map</li><li>Your message, in the language your family speaks</li><li>A personal link for each guest</li></ul>
@@ -90,7 +92,7 @@ ${table(['', 'Ready design', 'Design it yourself', 'Our designers'], [['Best if 
 </ol>
 <h2>See wedding cards our team has designed</h2>
 <p>Each of these is a finished NYOTLY design. Open one and go through it as a guest would.</p>
-<ul class="gd-gal">${([['royal-burgundy-wedding-001', 'Royal Burgundy', 'Palace doors and candlelight'], ['mithila-wedding-001', 'Mithila Wedding', 'Madhubani art that paints itself'], ['ivory-floral-wedding-001', 'Ivory Floral', 'A satin bow and a 3D rose'], ['patrika-wedding-001', 'Patrika', 'A pop-up book in red brocade'], ['nikah-001', 'Marble & Rose', 'A Nikah in a Mughal garden'], ['christian-wedding-001', 'Two Bells', 'A church wedding cut from paper']] as string[][]).map(([id, n, t]) => `<li><a href="/invitations/${id}"><img src="/img/designs/${id}-phone-400.webp" width="400" height="866" alt="${n.replace('&', '&amp;')} digital wedding card on a phone" loading="lazy" decoding="async"><b>${n.replace('&', '&amp;')}</b><span>${t}</span></a></li>`).join('')}</ul>
+${gal([['royal-burgundy-wedding-001', 'Royal Burgundy', 'Palace doors and candlelight'], ['mithila-wedding-001', 'Mithila Wedding', 'Madhubani art that paints itself'], ['ivory-floral-wedding-001', 'Ivory Floral', 'A satin bow and a 3D rose'], ['patrika-wedding-001', 'Patrika', 'A pop-up book in red brocade'], ['nikah-001', 'Marble &amp; Rose', 'A Nikah in a Mughal garden'], ['christian-wedding-001', 'Two Bells', 'A church wedding cut from paper']], 'digital wedding card')}
 <h2>How do I choose a wedding card designer?</h2>
 <p>Ask these questions before you pay anyone, including us.</p>
 ${table(['Ask', 'Our answer'], [['Is the design original?', 'Yes. We draw it for you and do not copy another designer’s card.'], ['What is the full price?', '₹4999. No subscription and no extra charge for your occasion.'], ['How many changes are included?', 'Three rounds. Correcting our own mistakes is always free and is not counted.'], ['When will it be ready?', 'At least 48 hours after we have all your details. We agree the date before you pay.'], ['Can I get a refund?', 'A full refund before design work starts. None after it starts. If something goes wrong on our side, our <a href="/refund-policy#problems">refund promise</a> applies.'], ['Will older guests manage it?', 'They tap a link on WhatsApp. There is no app and no login.']])}
@@ -99,12 +101,91 @@ ${table(['Ask', 'Our answer'], [['Is the design original?', 'Yes. We draw it for
 <h2 lang="hi">शादी का डिजिटल कार्ड किससे बनवाएँ?</h2>
 <p lang="hi">NYOTLY की टीम आपकी पसंद से शादी का डिजिटल कार्ड शुरू से बनाती है: आपके रंग, आपका परिवार, आपकी भाषा और हर मेहमान के लिए अलग लिंक। कीमत ₹4999 है। सारी जानकारी मिलने के बाद कम से कम 48 घंटे लगते हैं और तीन बार बदलाव शामिल हैं। अपनी बात WhatsApp पर लिखकर भेजिए।</p>
 <h2>Common questions</h2>
-<h3>Do you design cards for other occasions?</h3><p>Yes, for any occasion: birthdays, Griha Pravesh, baby celebrations, pujas, anniversaries and office events. The price and the rules are the same. <a href="/signature">See Nyota Signature</a>.</p>
+<h3>Do you design cards for other occasions?</h3><p>Yes, for any occasion: <a href="/birthday-card-designer">birthdays</a>, <a href="/housewarming-card-designer">Griha Pravesh and housewarming</a>, baby celebrations, pujas, anniversaries and office events. The price and the rules are the same. <a href="/signature">See Nyota Signature</a>.</p>
 <h3>Do you print wedding cards?</h3><p>No. NYOTLY makes digital invitations only, and nothing is shipped.</p>
 <h3>Can you design the bride’s side and the groom’s side separately?</h3><p>Tell us at the start. We will agree with you what each family needs, and the price, before you pay.</p>
 <h3>Can you make it from a design I found online?</h3><p>Send it so that we understand your taste. We will then draw something original for you.</p>
 <h3>What does one round of changes mean?</h3><p>One list of changes, sent together. Collect what the family says, send it in one message, and that is one round.</p>
-<h3>What should I keep ready?</h3><p>Names, date, venues with times, family members, your message, photos you have the right to use, and the guest list. This guide helps: <a href="/guides/what-to-include-indian-wedding-invitation">what to include in an Indian wedding invitation</a>.</p>`
+<h3>What should I keep ready?</h3><p>Names, date, venues with times, family members, your message, photos you have the right to use, and the guest list. This guide helps: <a href="/blog/what-to-include-in-wedding-invitation">what to include in an Indian wedding invitation</a>.</p>`
+  },
+  {
+    path: 'birthday-card-designer', eyebrow: 'Birthday card designers',
+    title: 'Birthday Invitation Card Designers Online, ₹4999 · NYOTLY',
+    h1: 'Birthday invitation card designers, from first birthday to sixtieth',
+    description: 'Online birthday invitation card designers: a digital card built around the birthday person, with animation and guest links. ₹4999, ready designs ₹499.',
+    lede: 'Tell NYOTLY’s designers who the birthday is for, and they build a digital invitation around that one person: the toys, the songs, the family jokes. A custom card is ₹4999 and is ready in as little as 48 hours after we have all your details. If you need something today, ready birthday designs are ₹499.',
+    cta: [['/signature', 'Tell us about the birthday'], ['/occasions/birthday', 'See ready birthday designs']],
+    shot: { src: '/img/landing/birthday-card-designer', w: 1280, h: 800, alt: 'One digital birthday invitation at three moments: the pencil sketch, the opening and the finished design' },
+    service: { name: 'Nyota Signature: custom digital birthday invitation design', type: 'Digital birthday invitation design', price: 4999 },
+    body: `<h2>What can a designer do that a template cannot?</h2>
+<p>A template changes the name. A designer changes the idea. If your daughter only talks about dinosaurs, the whole card can happen in her dinosaur park. If your father has kept every train ticket since 1984, his sixtieth can open like a ticket window.</p>
+<ul class="gd-check"><li>One idea taken from the person’s life, carried through every page</li><li>An opening that guests touch, pull or play</li><li>Baby photos, then-and-now pictures or a small timeline</li><li>A message in the child’s words, or from the grandchildren</li><li>Party plan, venue map, dress code and food notes</li><li>A personal link that greets each guest by name</li></ul>
+<h2>Which birthday invitation suits which age?</h2>
+<p>These ready designs cost ₹499 and show what each age can look like. Use one as it is, or tell our designers what you liked about it.</p>
+${table(['Birthday', 'What usually matters', 'A ready design to look at'], [['First birthday', 'Photos, nap time, grandparents who need the map', '<a href="/invitations/first-birthday-001">Safari Toy Parade</a>'], ['Children', 'A game to play and a clear pick-up time', '<a href="/invitations/inaam-birthday-001">Inaam</a>, a toy arcade'], ['Teenagers', 'Nothing that looks childish', '<a href="/invitations/teen-birthday-001">Group Chat</a>'], ['18th and 21st', 'Dress code, music and the time it ends', '<a href="/invitations/18th-birthday-001">Rooftop Neon</a>'], ['30th to 50th', 'Humour, old friends and old photos', '<a href="/invitations/50th-birthday-001">Half Century</a>, a cricket match'], ['60th and above', 'Large, readable text and the family’s names', '<a href="/invitations/60th-birthday-001">Sixty Lanterns</a>'], ['Surprise party', 'A clear request to keep the secret', '<a href="/invitations/surprise-birthday-001">Lights Off, Shh</a>']])}
+<h2>How much does a custom birthday invitation cost?</h2>
+<p>A birthday invitation designed from scratch by NYOTLY costs <b>₹4999</b>, paid once, for any age. A ready birthday design costs ₹499, and one you design yourself in our Studio costs ₹499 to ₹1999 depending on photos. For a small party at home, a ready design or our <a href="/free-pdf-invitation">free PDF invitation</a> is usually enough. Choose a designer when the person, or the milestone, deserves its own idea.</p>
+<h2>Birthday designs our team has made</h2>
+${gal([['make-a-wish-birthday-001', 'Make a Wish', 'Blow out the candles, ice the cake'], ['patang-birthday-001', 'Patang', 'A kite you fly with one finger'], ['side-a-birthday-001', 'Side A', 'A milestone on a vinyl record'], ['safar-birthday-001', 'Safar', 'A night on the sleeper train'], ['tasveer-birthday-001', 'Tasveer', 'Photos that develop in a darkroom'], ['midnight-lanterns-birthday-001', 'Midnight Lanterns', 'One lantern over a lake palace']], 'digital birthday invitation')}
+<h2>What should I tell the designer?</h2>
+<p>You do not need a design idea. Answer these and we will find it.</p>
+<ol class="gd-steps">
+<li><h3>Who is it for?</h3><p>Name, age, and three things they love just now.</p></li>
+<li><h3>Is there a story?</h3><p>A nickname, a hobby, a place, or something the family always laughs about.</p></li>
+<li><h3>What is the plan?</h3><p>Date, time, venue, cake cutting, games, dinner, and when children should be collected.</p></li>
+<li><h3>Who is coming?</h3><p>The guest list, so that each guest gets their own link.</p></li>
+</ol>
+<p>Send it on WhatsApp, Instagram or email. We agree the idea and the date with you, then you pay in full, and our 48 hours start when we have everything.</p>
+<h2>When should I book a birthday card designer?</h2>
+<p>Two to three weeks before the party is comfortable: a few days to design and correct it, and time for guests to plan. If your date is closer, message us first and we will tell you honestly whether we can make it.</p>
+<h2 lang="hi">जन्मदिन का कार्ड किससे बनवाएँ?</h2>
+<p lang="hi">जिसका जन्मदिन है, उसके बारे में हमें बताइए। NYOTLY की टीम उसी के हिसाब से डिजिटल कार्ड शुरू से बनाती है। कीमत ₹4999 है और सारी जानकारी मिलने के बाद कम से कम 48 घंटे लगते हैं। तैयार डिज़ाइन ₹499 में मिलते हैं।</p>
+<h2>Common questions</h2>
+<h3>Can you use a cartoon or film character?</h3><p>We cannot copy characters that belong to someone else. We can draw an original world in the same mood, such as our own jungle, space station or superhero with your child’s name.</p>
+<h3>How many changes can I ask for?</h3><p>Three rounds are included. One round is one list of changes, sent together. Correcting our own mistakes is free and is not counted.</p>
+<h3>Can I cancel?</h3><p>You get a full refund if you cancel before design work starts, and none after it starts. The full rules are in our <a href="/refund-policy#signature">refund policy</a>.</p>
+<h3>Is it safe to share my child’s photo?</h3><p>Send only photos you are happy for your guests to see. Anyone who has the link can open the invitation, so many parents leave out the school’s name and the child’s full name.</p>
+<h3>Do you print birthday cards?</h3><p>No. We make digital invitations only.</p>
+<h3>What should the invitation say?</h3><p>Start with our <a href="/guides/birthday-invitation-wording">birthday invitation wording</a>, or let us write it with you.</p>`
+  },
+  {
+    path: 'housewarming-card-designer', eyebrow: 'Housewarming card designers',
+    title: 'Housewarming & Griha Pravesh Card Designers · NYOTLY',
+    h1: 'Housewarming card designers who draw your new home',
+    description: 'Griha Pravesh and housewarming invitation card designers: a digital card made around your new home, with muhurat, map and a link for each guest. ₹4999.',
+    lede: 'NYOTLY’s designers make digital Griha Pravesh and housewarming invitations from a blank page. Your own door, balcony or nameplate can become the design. A custom card is ₹4999 and is ready in as little as 48 hours after we have all your details. Ready designs are ₹499.',
+    cta: [['/signature', 'Tell us about your home'], ['/occasions/housewarming', 'See ready housewarming designs']],
+    shot: { src: '/img/landing/housewarming-card-designer', w: 1280, h: 800, alt: 'One digital Griha Pravesh invitation at three moments: the pencil sketch, the opening and the finished design' },
+    service: { name: 'Nyota Signature: custom digital Griha Pravesh and housewarming invitation design', type: 'Digital housewarming invitation design', price: 4999 },
+    body: `<h2>What makes a housewarming invitation different?</h2>
+<p>Most guests have never been to the address. So the card has two jobs: to carry the blessing, and to bring everyone to the right gate. We design for both.</p>
+<ul class="gd-check"><li>Your home as the artwork: send a photo of the door, the building or the view</li><li>The muhurat, large and easy to find</li><li>A map to the exact gate, with tower, floor, flat number and landmark</li><li>Parking, lift and entry notes for a new building</li><li>The puja and the lunch or evening party, each with its own time</li><li>Names of the elders who are inviting, in the order your family wants</li></ul>
+<h2>Puja invitation or housewarming party: which card do I need?</h2>
+${table(['', 'Griha Pravesh puja', 'Housewarming party'], [['Mood', 'A blessing, with a shlok or Ganesh ji', 'Relaxed, warm, often playful'], ['The most important line', 'The muhurat', 'The time to arrive'], ['Usually includes', 'Kalash, Vastu puja, havan, prasad, lunch', 'Snacks, dinner, a tour of the house'], ['Good to mention', 'Satvik food, shoes, seating for elders', 'Children welcome, parking, no gifts if you prefer'], ['Doing both?', 'One link can show both, each with its time', 'Each guest can have their own link']])}
+<h2>What is it called in your language?</h2>
+<p>The ceremony has many names: Griha Pravesh in Hindi, Gruhapravesam in Telugu, Puthumanai Puguvizha in Tamil, Gruhapravesha in Kannada and Vastu Shanti in many Marathi homes. Tell us the name your family uses and the language of the message, and we will design the card around it. Your family checks every word before guests see it.</p>
+<h2>How much does a housewarming card designer charge?</h2>
+<p>A Griha Pravesh or housewarming invitation designed from scratch by NYOTLY costs <b>₹4999</b>, paid once. A ready design costs <b>₹499</b>, and our <a href="/free-pdf-invitation">PDF invitation</a> is free. If you only need the muhurat and the address for close family, the free one will do the job.</p>
+${table(['You want', 'Choose', 'Price', 'Ready in'], [['A simple file to send today', '<a href="/free-pdf-invitation">Free PDF</a>', '₹0', 'Minutes'], ['A finished design with map and RSVP', '<a href="/occasions/housewarming">Ready design</a>', '₹499', 'The same day'], ['Your own home drawn into the card', '<a href="/signature">Our designers</a>', '₹4999', '48 hours or more after your details']])}
+<h2>Housewarming designs our team has made</h2>
+${gal([['pehli-chaabi-housewarming-001', 'Pehli Chaabi', 'The first key turns in a brass lock'], ['khidki-housewarming-001', 'Khidki', 'One window lights up across the road'], ['barkat-housewarming-001', 'Barkat', 'The first milk boils over'], ['green-threshold-housewarming-001', 'Green Threshold', 'A floor plan rises into a house'], ['neel-housewarming-001', 'Neel', 'Block print in an indigo vat'], ['dehleez-housewarming-001', 'Dehleez', 'Shoes off, and the door opens']], 'digital housewarming invitation')}
+<h2>How do we make your card?</h2>
+<ol class="gd-steps">
+<li><h3>Show us the house</h3><p>Send two or three photos on WhatsApp, Instagram or email. A house that is still being painted is fine.</p></li>
+<li><h3>Agree the idea and the date</h3><p>We tell you what we will make and when it will be ready. Then you pay in full.</p></li>
+<li><h3>Send the details</h3><p>Muhurat, address, family names, programme and guest list. Our 48 hours start here.</p></li>
+<li><h3>Check it with your family</h3><p>Three rounds of changes are included.</p></li>
+<li><h3>Share the links</h3><p>One for each guest, ready for WhatsApp.</p></li>
+</ol>
+<h2 lang="hi">गृह प्रवेश का कार्ड किससे बनवाएँ?</h2>
+<p lang="hi">अपने नए घर की एक तस्वीर भेजिए। NYOTLY की टीम उसी से आपका डिजिटल गृह प्रवेश कार्ड बनाती है, जिसमें मुहूर्त, पूजा का कार्यक्रम, घर पहुँचने का नक्शा और परिवार के नाम होते हैं। कीमत ₹4999 है और सारी जानकारी मिलने के बाद कम से कम 48 घंटे लगते हैं। तैयार डिज़ाइन ₹499 में मिलते हैं।</p>
+<h2>Common questions</h2>
+<h3>The muhurat may change. Can the card change too?</h3><p>Yes. The guest links stay the same when the time is corrected. Tell us as soon as you know, and message the guests you have already invited.</p>
+<h3>Our building is not on Google Maps yet. What can we do?</h3><p>Send us a dropped pin from the gate. We use that exact point and add a landmark in words.</p>
+<h3>Can you find the muhurat for us?</h3><p>No. Please take the date and time from your family priest. We design the card around it.</p>
+<h3>Can I cancel?</h3><p>You get a full refund if you cancel before design work starts, and none after it starts. The full rules are in our <a href="/refund-policy#signature">refund policy</a>.</p>
+<h3>Do you print Griha Pravesh cards?</h3><p>No. We make digital invitations only, so there is nothing to courier.</p>
+<h3>What should I write in it?</h3><p>See our <a href="/blog/griha-pravesh-invitation-wording-hindi-english">Griha Pravesh invitation wording in English and Hindi</a>.</p>`
   }
 ];
 
@@ -119,7 +200,7 @@ export function landingHTML(l: Landing): string {
 }
 export function landingLD(l: Landing): string {
   const url = `${SITE}/${l.path}`;
-  return graph(ORG, { '@type': 'WebPage', '@id': `${url}#page`, name: l.h1, description: l.description, url, inLanguage: 'en-IN', isPartOf: { '@id': `${SITE}/#website` }, primaryImageOfPage: `${SITE}${l.shot.src}.webp`, ...(l.service ? { mainEntity: { '@id': `${SITE}${l.service.of}` } } : {}) }, ...(l.service ? [{ '@type': 'Service', '@id': `${SITE}${l.service.of}`, name: l.service.name, serviceType: 'Digital wedding card design', provider: { '@id': ORG['@id'] }, areaServed: { '@type': 'Country', name: 'India' }, availableLanguage: ['en', 'hi'], offers: { '@type': 'Offer', price: String(l.service.price), priceCurrency: 'INR', url: `${SITE}/signature` } }] : []), breadcrumbs([['Home', '/'], [l.eyebrow, `/${l.path}`]]));
+  return graph(ORG, { '@type': 'WebPage', '@id': `${url}#page`, name: l.h1, description: l.description, url, inLanguage: 'en-IN', isPartOf: { '@id': `${SITE}/#website` }, primaryImageOfPage: `${SITE}${l.shot.src}.webp`, ...(l.service ? { mainEntity: { '@id': `${url}#service` } } : {}) }, ...(l.service ? [{ '@type': 'Service', '@id': `${url}#service`, name: l.service.name, serviceType: l.service.type, provider: { '@id': ORG['@id'] }, areaServed: { '@type': 'Country', name: 'India' }, availableLanguage: ['en', 'hi'], offers: { '@type': 'Offer', price: String(l.service.price), priceCurrency: 'INR', url: `${SITE}/signature` } }] : []), breadcrumbs([['Home', '/'], [l.eyebrow, `/${l.path}`]]));
 }
 
 /** Prices as plain text, for people and tools that read files. The amounts come from the live designs. */
@@ -139,7 +220,7 @@ ${[...new Set(ds.map(d => d.price))].sort((a, b) => b - a).map(p => `## ₹${p} 
 - Ready: at least 48 hours after all details are received; a bigger idea can take longer, and the date is agreed before payment
 - Includes: original design, opening and animation, a personal link for each guest, 3 rounds of changes; NYOTLY's own mistakes are corrected free
 - Refund: full before design work starts, none after
-- Start on WhatsApp, Instagram or email: ${SITE}/signature · about our wedding card designers: ${SITE}/wedding-card-designer
+- Start on WhatsApp, Instagram or email: ${SITE}/signature · for weddings: ${SITE}/wedding-card-designer · birthdays: ${SITE}/birthday-card-designer · housewarming and Griha Pravesh: ${SITE}/housewarming-card-designer
 
 ## Included with every ready or self-made invitation
 - A guest link that opens in any phone browser; guests need no app and no login
