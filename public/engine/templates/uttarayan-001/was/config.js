@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T12:24:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Uttarayan in Ahmedabad: the whole old city is on its terraces. The guest pulls the string down; our kite climbs from the
 // parapet, crosses the string of a violet kite and cuts it. "Kai po che!" is what the terrace shouts when a string is cut.

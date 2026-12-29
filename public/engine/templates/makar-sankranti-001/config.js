@@ -11,7 +11,7 @@ export const config = design({
     features: ['A sun you carry into Makar', 'A river that shines', 'A sugar-bead necklace that swings', 'Sugad pots that fill', 'A sundial for the countdown', 'Photographs to swipe', 'A boat across the river', 'Haldi-kunku boxes for the notes', 'A leaf bowl with your guest’s name', 'Til-gul with a sweet word', 'Venue with Google Maps', 'RSVP with guest count'] },
   fonts: ['Vesper Libre:wght@400;500;700;900', 'Mukta:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { black: '#141014', cotton: '#FBF7EF', orange: '#F26A1B', til: '#E3A65A', kunku: '#A83208' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T12:24:00Z',
   live: true,
   opening: { kickerHi: 'मकर संक्रांत', kickerLang: 'mr', kicker: 'Makar Sankranti', sayKick: 'Til-gul is ready with', prompt: 'Carry the sun into Makar', label: 'Invitation: Makar Sankranti' },
   music: { mood: 'elegant' },

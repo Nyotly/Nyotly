@@ -10,7 +10,7 @@ export const config = design({
     features: ['Milk to pour, and a pot that boils over', 'A kolam that draws itself', 'A daily calendar to tear', 'A cow whose bell you ring', 'Athangudi tiles that turn into photographs', 'An egret over the paddy', 'Notes served on a banana leaf', 'A pot that grows with the family', 'Sugarcane that opens the way', 'Venue with Google Maps', 'RSVP with guest count'] },
   fonts: ['Arima:wght@600;700', 'Catamaran:wght@400;500;600;700'],
   palette: { paddy: '#F1F6DC', brick: '#9A3412', turmeric: '#FFC02E', cane: '#7A2546', leaf: '#2F6B2B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T12:24:00Z',
   live: true,
   opening: { kickerHi: 'பொங்கலோ பொங்கல்', kickerLang: 'ta', kicker: 'The milk is about to rise', sayKick: 'Pongalo Pongal! Come to', prompt: 'Press to pour the milk', label: 'Invitation: Pongal' },
   music: { mood: 'festive' },

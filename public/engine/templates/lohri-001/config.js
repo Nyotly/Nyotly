@@ -12,7 +12,7 @@ export const config = design({
     features: ['A living bonfire to feed', 'The family name written in sparks', 'A phulkari that shines as it moves', 'Ho! The song to answer', 'Razais that unroll on manjis', 'Days left in glowing coals', 'Photographs on swings', 'A tractor through the fog', 'Corn that pops for the notes', 'A log with your guest’s name', 'Venue with Google Maps', 'RSVP with guest count'] },
   fonts: ['Langar', 'Mukta Mahee:wght@400;500;600;700'],
   palette: { khaddar: '#7A1230', silk: '#FFC63A', orange: '#FF7A1F', pink: '#F0488A', night: '#1C2A56' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T12:24:00Z',
   live: true,
   opening: { kickerHi: 'ਲੋਹੜੀ ਦੀਆਂ ਲੱਖ ਲੱਖ ਵਧਾਈਆਂ', kickerLang: 'pa', kicker: 'Happy Lohri', sayKick: 'Come round the fire with', prompt: 'Throw all three into the fire', label: 'Invitation: Lohri bonfire' },
   music: { mood: 'festive' },

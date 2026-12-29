@@ -12,7 +12,7 @@ export const config = design({
     features: ['A pol house to climb', 'A sky of kites to cut', 'Loudspeakers that shake the page', 'One roof in four lights', 'A sun in dark glasses', 'Photographs flown as kites', 'A walk through the lanes', 'Chalk notes on the terrace wall', 'A paper cap with your guest’s name', 'Lanterns to hang', 'Venue with Google Maps', 'RSVP with guest count'] },
   fonts: ['Mogra', 'Mukta Vaani:wght@400;500;600;700'],
   palette: { sky: '#EAF6FB', blue: '#125390', kite: '#E63B2E', marigold: '#FFC21F', manja: '#F0569B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T12:24:00Z',
   live: true,
   opening: { kickerHi: 'ઉત્તરાયણની શુભકામનાઓ', kickerLang: 'gu', kicker: 'Uttarayan', sayKick: 'Fly from the terrace of', prompt: 'Tap to climb the stairs', label: 'Invitation: Uttarayan on our terrace' },
   music: { mood: 'cheerful' },

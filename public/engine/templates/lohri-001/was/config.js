@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T12:24:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Lohri: on the last cold night before Sankranti (Maghi) a bonfire is lit and rewri, peanuts and popcorn are offered to it;
 // families go round it and sing "Sunder mundriye, ho!", the song of Dulla Bhatti. The guest throws the three offerings and each

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T12:24:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Pongal: the guest presses and holds to keep the fire going. The milk climbs in the clay pot and, at the end, boils over while the
 // sun comes up between the sugarcanes: the moment when everyone calls "Pongalo Pongal!". Fresh turmeric is tied to the pot's neck.
