@@ -10,7 +10,7 @@ export const config = design({
     features: ['Before and after, with a paint roller', 'A wall to paint in any colour', 'Old wallpaper that peels away', 'Paint tins for every part of the day', 'A stencil that counts the days', 'Photographs before and after', 'A lane where you paint the right house', 'Shade cards for the notes', 'A reply with your hand', 'A wall for handprints', 'Venue with Google Maps', 'RSVP with guest count'] },
   fonts: ['Chango', 'Albert Sans:wght@400;600;700', 'Noto Serif Bengali:wght@500'],
   palette: { butter: '#FFE7B0', coral: '#F2684A', tangerine: '#FF8A3D', aubergine: '#4F1740', sky: '#3FA7C9' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z', first: '2026-12-25T20:35:15Z', live: true,
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T23:22:00Z', first: '2026-12-25T20:35:15Z', live: true,
   opening: { sayKick: 'Come and see the new', prompt: 'Roll the new paint across', label: 'Invitation to celebrate a renovated home' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'events', 'countdown', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],

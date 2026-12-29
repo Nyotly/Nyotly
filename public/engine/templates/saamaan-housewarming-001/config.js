@@ -28,14 +28,14 @@ export const config = {
     palette: { cream: '#FBF4EA', kraft: '#C8955A', terracotta: '#B8402E', sage: '#4E9B60', mustard: '#F0BE55', ink: '#3A2A20' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T23:22:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Forty-two boxes. Start with this one', sayKick: 'Come and unpack with', prompt: 'Cut down the tape', label: 'Invitation: open the first box in a new home' },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2200, optIn: true },
 
   sectionOrder: ['cover', 'invite', 'events', 'countdown', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Counting the days', events: 'The day', venue: 'Our new address', family: 'With blessings', gallery: 'Our home', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: { us: { src: `${LIB}05-couples/couple-young-floral-e.webp`, alt: 'A sample photograph of a couple' }, help: { src: `${LIB}32-family-moments/family-photo.webp`, alt: 'A sample photograph of a family' }, boy: { src: `${LIB}32-family-moments/family-boy-present.webp`, alt: 'A sample photograph of a boy with a present' }, box: { src: A + 'box.svg', alt: '' } },
+  assets: { us: { src: `/assets/nyotly-housewarming/04-families/scene-couple-first-home.webp`, alt: 'A sample photograph of a couple' }, help: { src: `${LIB}32-family-moments/family-photo.webp`, alt: 'A sample photograph of a family' }, boy: { src: `/assets/nyotly-housewarming/04-families/scene-children-box-house.webp`, alt: 'A sample picture of two children in a moving box' }, box: { src: A + 'box.svg', alt: '' } },
 
   schema: celebrationSchema({
     cover: { nameLabel: 'Your names or family name (e.g. Tanvi & Rahul)', subtitleLabel: 'Line below (e.g. Our new home)', dateLabel: 'Date', timeLabel: 'Time' },
@@ -53,7 +53,7 @@ export const config = {
       { name: 'Chai under the fairy lights', date: '2027-11-28', start: '17:30', end: '20:00', venue: 'The balcony (demo)', description: 'Filter coffee for the purists, chai for everyone else, and the lights on.', style: 'classic', tone: 'auto', dressCode: 'Comfortable' } ]},
     venue: { show: true, title: 'Our new address', showMap: true, locations: [{ label: 'Home', name: 'Flat 3B, Jacaranda Court (demo)', address: 'Indiranagar, Bengaluru, Karnataka', landmark: 'Next to the corner bakery (demo)', mapsUrl: '' }], note: 'The address in this demo is illustrative.' },
     family: { show: false, title: 'With the blessings of', blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
-    gallery: { show: true, title: 'Wrapped with care', items: [{ photo: 'asset:us', caption: 'Us, on box thirty-one' }, { photo: 'asset:help', caption: 'The people who carried the sofa' }, { photo: 'asset:boy', caption: 'He opened the wrong one first' }] },
+    gallery: { show: true, title: 'Wrapped with care', items: [{ photo: 'asset:us', caption: 'Us, on box thirty-one' }, { photo: 'asset:help', caption: 'The people who carried the sofa' }, { photo: 'asset:boy', caption: 'They have already moved in' }] },
     info: { show: true, title: 'Good to know', intro: 'A few things before you ring the bell.', items: [
       { icon: 'clock', title: 'Timing', text: 'Come for the puja at 10, or any time after lunch.' },
       { icon: 'parking', title: 'Parking', text: 'Street parking on the cross road; the building lot is full of moving vans.' },

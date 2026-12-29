@@ -9,7 +9,7 @@ export const config = design({
     summary: 'Guests carry one small flame from candle to candle until the room is lit. The blessing is sewn in cross-stitch, the evening is painted on blue tiles, and there is bread to break and a wind chime by the door.',
     features: ['Candles lit by hand', 'A cross-stitch sampler that sews itself', 'Blue tiles that come together', 'A candle marked with the days', 'Photographs in oval frames', 'A lane sewn in thread', 'Bread to break for the notes', 'A candle with your guest’s name', 'A wind chime to play', 'Venue with Google Maps', 'RSVP with guest count'] },
   fonts: ['Alice', 'Mulish:wght@400;500;600;700;800'], palette: ['#466079', '#E9E1D3', '#7F9570', '#B68A3A'],
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z', live: true,
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T23:22:00Z', live: true,
   opening: { kicker: 'One small flame, a whole house', sayKick: 'Come and bless the home of', prompt: 'Carry the flame to the candles', label: 'Invitation: a home blessing' },
   music: { mood: 'elegant', optIn: true }, blessingLang: 'en',
   order: ['cover', 'invite', 'events', 'countdown', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],

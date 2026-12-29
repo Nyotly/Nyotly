@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T23:22:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Green Threshold (green-threshold-housewarming-001) — Housewarming / Griha Pravesh, traditional.
 // v2 (premium pass, Dec 2026) — “The Architect’s Drawing”: the guest taps and the new home is drawn line by line on drafting

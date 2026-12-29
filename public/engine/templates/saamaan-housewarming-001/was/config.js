@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T23:22:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Saamaan (saamaan-housewarming-001) — Housewarming, modern and warm. Design studio, 21 Dec 2026.
 // Concept: the first moving box opened in a new home. A sunny room with nothing in it yet but a monstera, a stack of

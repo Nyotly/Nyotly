@@ -46,3 +46,5 @@
 @media (min-aspect-ratio:3/4){.rn .ow-stage{background:#FFE0A6}.rn-room>svg{object-fit:contain}}
 @media (prefers-reduced-motion:reduce){.rn *{transition:none!important;animation:none!important}.rn .rn-bar{display:none}}
 @media (min-aspect-ratio:3/4){.env.ow.rn>.ow-stage{left:50%;right:auto;width:62vh;margin-left:-31vh;border-radius:0}.env.rn{background:#B7A067}.env.rn.is-open{background:#FFE0A6;transition:background 1s}}
+
+.rn-room.is-old{background:url(/assets/nyotly-housewarming/03-rooms-and-windows/room-before.webp) 50% 50%/cover #A9A39A}.rn-room.is-new{background:linear-gradient(rgba(255,244,222,.93) 0 26%,rgba(255,244,222,0) 47%),url(/assets/nyotly-housewarming/03-rooms-and-windows/room-after.webp) 50% 50%/cover #F6E3C4}

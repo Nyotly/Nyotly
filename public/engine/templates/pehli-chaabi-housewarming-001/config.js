@@ -25,14 +25,14 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Bevan&family=Gothic+A1:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T23:22:00Z',
   live: true,
   opening: { type: 'own', kicker: 'You hold the first key', sayKick: 'Welcome to the home of', prompt: 'Put the key in the lock', label: 'Invitation: turn the key of our new home' },
   music: { mood: 'festive', volume: .32, fadeInMs: 2500, optIn: true },
 
   sectionOrder: ['cover', 'invite', 'events', 'countdown', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: {"countdown": "The door opens in", "events": "The day", "venue": "Our address", "info": "Good to know", "rsvp": "RSVP"},
-  assets: { us: { src: '/assets/nyotly-birthday/05-couples/couple-forties-maroon-c.webp', alt: 'A sample photograph of a couple' }, three: { src: '/assets/nyotly-birthday/32-family-moments/family-three-generations.webp', alt: 'A sample photograph of three generations' }, twins: { src: '/assets/nyotly-birthday/32-family-moments/family-twins.webp', alt: 'A sample photograph of twins' } },
+  assets: { us: { src: '/assets/nyotly-housewarming/01-keys-and-locks/scene-key-handover.webp', alt: 'A sample picture of the keys being handed over' }, three: { src: '/assets/nyotly-birthday/32-family-moments/family-three-generations.webp', alt: 'A sample photograph of three generations' }, twins: { src: '/assets/nyotly-birthday/32-family-moments/family-twins.webp', alt: 'A sample photograph of twins' } },
 
   schema: celebrationSchema({
     cover: { nameLabel: "Your names or family name (e.g. Manoj & Babita)", subtitleLabel: "Line below (e.g. Our new home)", dateLabel: 'Date', timeLabel: 'Start time' },
@@ -132,7 +132,7 @@ export const config = {
   "gallery": {
     "show": true,
     "title": "Look inside",
-    "items": [{ "photo": "asset:us", "caption": "The two who signed the papers" }, { "photo": "asset:three", "caption": "Everyone with a spare key" }, { "photo": "asset:twins", "caption": "Not to be given a key yet" }]
+    "items": [{ "photo": "asset:us", "caption": "The moment they became ours" }, { "photo": "asset:three", "caption": "Everyone with a spare key" }, { "photo": "asset:twins", "caption": "Not to be given a key yet" }]
   },
   "info": {
     "show": true,

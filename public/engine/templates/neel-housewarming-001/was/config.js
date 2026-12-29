@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T23:22:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Neel (neel-housewarming-001) — Housewarming / Griha Pravesh, a book. Design studio batch 3, 19 Dec 2026.
 // The first NYOTLY book design: guests turn pages left and right instead of scrolling down (layout: 'book').

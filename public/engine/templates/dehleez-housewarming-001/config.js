@@ -34,7 +34,7 @@ export const config = {
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/dehleez-housewarming-001/assets/stage.svg' }] },
   live: true,
-  own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-25T21:08:00Z',   // own.js: the opening and the page
+  own: true, since: '2026-12-28T23:22:00Z', first: '2026-12-25T21:08:00Z',   // own.js: the opening and the page
   opening: { type: 'own', sayKick: 'Come home with us', mat: 'Shoes off, please', prompt: 'Slip off your shoes', label: 'Invitation: the front door of a new home' },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2200, optIn: true },
 

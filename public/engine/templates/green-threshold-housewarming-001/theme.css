@@ -31,3 +31,5 @@
 @media (prefers-reduced-motion:reduce){.gb *,.gt *{transition:none!important;animation:none!important}}
 @media (min-width:900px){.gt:not(#_) .cover-inner{top:7svh}.gt-rooms{max-width:1080px;gap:30px}.gt-rooms li{display:grid;grid-template-columns:1.150fr 1fr;align-items:center;gap:30px}.gt-rooms li:nth-child(2n) .gt-cut{order:2}.gt-cut{width:100%;height:440px;margin:0}.gt-tape{width:min(900px,100%);margin-inline:auto}.gt-tape .is-case{left:0}.gt-tape .is-blade{left:124px;width:calc((100% - 140px)*var(--o))}.gt-rolls{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));max-width:1080px;gap:60px 50px}.gt-tiles{grid-template-columns:1fr 1fr;max-width:1000px;gap:44px}.gt-tiles li:nth-child(2n){grid-template-columns:116px 1fr;text-align:left}.gt-tiles li:nth-child(2n) .is-tile{order:0}}
 .gt:not(#_) .fam-col{padding:20px 16px}
+
+.gb-pen{width:32px;height:107px;margin:-107px 0 0 -16px}.gb-ask{top:max(60px,8svh)}.gt-keys{display:block;width:min(72vw,360px);aspect-ratio:553/437;margin:0 auto 18px;background:url(/assets/nyotly-housewarming/01-keys-and-locks/hands-key-handover.webp) 50% 50%/contain no-repeat;filter:drop-shadow(0 13px 11px rgba(0,20,14,.45))}

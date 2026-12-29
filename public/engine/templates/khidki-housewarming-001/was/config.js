@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T23:22:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Khidki (khidki-housewarming-001) — Housewarming, modern city. Design studio batch 13, 20 Dec 2026.
 // Concept: a first home in a city tower. At blue hour the building stands dark against a rose and indigo sky, the city
