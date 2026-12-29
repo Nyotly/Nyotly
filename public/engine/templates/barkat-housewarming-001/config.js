@@ -36,7 +36,7 @@ export const config = {
 
   sectionOrder: ['cover', 'invite', 'events', 'countdown', 'gallery', 'venue', 'family', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Counting the days', events: 'The day', venue: 'Our new address', family: 'With blessings', gallery: 'Our home', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: { us: { src: '/assets/nyotly-birthday/05-couples/couple-young-olive-c.webp', alt: 'A sample photograph of a couple' }, elders: { src: '/assets/nyotly-birthday/32-family-moments/family-grandparents-blessing.webp', alt: 'A sample photograph of a family' }, all: { src: '/assets/nyotly-birthday/32-family-moments/family-photo.webp', alt: 'A sample photograph of a family' } },
+  assets: { us: { src: '/assets/nyotly-birthday/05-couples/couple-young-olive-c.webp', alt: 'A sample photograph of a couple' }, elders: { src: '/assets/nyotly-birthday/32-family-moments/family-grandparents-blessing.webp', alt: 'A sample photograph of a family' }, all: { src: '/assets/nyotly-housewarming/04-families/scene-family-elders-blessing.webp', alt: 'A sample photograph of a family' } },
 
   schema: celebrationSchema({
     cover: { nameLabel: 'Your names or family name (e.g. Meera & Rohan)', subtitleLabel: 'Line below (e.g. Our new home)', dateLabel: 'Date', timeLabel: 'Time' },

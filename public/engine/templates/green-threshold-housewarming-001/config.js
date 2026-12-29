@@ -35,7 +35,7 @@ export const config = {
 
   sectionOrder: ['cover', 'invite', 'events', 'countdown', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Shubh muhurat', events: 'The programme', venue: 'Our new home', family: 'With blessings', gallery: 'Our home', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: { us: { src: '/assets/nyotly-birthday/05-couples/couple-thirties-pink-saree-c.webp', alt: 'A sample photograph of a couple' }, kids: { src: '/assets/nyotly-birthday/32-family-moments/family-siblings-hug.webp', alt: 'A sample photograph of two children' }, elders: { src: '/assets/nyotly-birthday/06-seniors/couple-seniors-laughing-b.webp', alt: 'A sample photograph of grandparents' } },
+  assets: { us: { src: '/assets/nyotly-housewarming/04-families/scene-parents-baby.webp', alt: 'A sample photograph of a couple' }, kids: { src: '/assets/nyotly-birthday/32-family-moments/family-siblings-hug.webp', alt: 'A sample photograph of two children' }, elders: { src: '/assets/nyotly-birthday/06-seniors/couple-seniors-laughing-b.webp', alt: 'A sample photograph of grandparents' } },
 
   schema: celebrationSchema({
     cover: { nameLabel: 'Family name (e.g. The Sharma Family)', subtitleLabel: 'Line below the name (e.g. Griha Pravesh)', dateLabel: 'Puja date', timeLabel: 'Puja time' },
