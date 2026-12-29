@@ -8,7 +8,7 @@ export const config = design({
   card: { opens: 'Ink the type, print the poster', style: 'Modern', palette: 'light',
     summary: 'An Independence Day invitation that guests print themselves: they roll ink over wooden letters, the paper goes down, and the poster comes up with your name.',
     features: ['Poster that guests print', 'Doves over the rooftops', 'A telegram for the invitation', 'Radio tuned from 1947 to today', 'The morning, hoisted card by card', 'Photos pasted on the wall', 'A dove that shows the way', 'Morning paper with your notes', 'Guest’s name set in type', 'One word in ten scripts'] },
-  fonts: ['Big Shoulders Display:wght@700;800', 'Work Sans:wght@400;600;700', 'Tiro Devanagari Hindi'],
+  fonts: ['Big Shoulders Display:wght@700;800', 'Work Sans:wght@400;600;700', 'Tiro Devanagari Hindi', 'Noto Sans Tamil:wght@700', 'Noto Sans Bengali:wght@700', 'Noto Sans Gurmukhi:wght@700', 'Noto Sans Telugu:wght@700', 'Noto Sans Gujarati:wght@700', 'Noto Sans Kannada:wght@700', 'Noto Sans Malayalam:wght@700', 'Noto Sans Oriya:wght@700', 'Noto Naskh Arabic:wght@700'],
   palette: { paper: '#FBF8F1', saffron: '#FF8A3D', green: '#1F7A4A', navy: '#0A0A7A', sky: '#7C89C9' },
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
   opening: { kickerHi: 'स्वतंत्रता दिवस', kicker: 'The type is set', sayKick: 'Independence Day at', prompt: 'Roll the ink down', label: 'Invitation: Independence Day flag hoisting' },
