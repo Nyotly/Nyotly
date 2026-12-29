@@ -58,3 +58,36 @@ out('mahashivratri', SH, {'bell': (200, 212, 0, 0, ghanta), 'clap': (40, 76, 0, 
 q = f'{D}/../../public/engine/templates/mahashivratri-001/assets/p-kailash'; t = open(q + '.svg').read()   # the same mountain in the first light
 for x, y in {'#F4FBFC': '#FFF6D2', '#A9C4CC': '#FFB765', '#4C707B': '#B4553A', '#2F5562': '#7A2F3A', '#3A606C': '#9A4A34', '#24454F': '#6A2A30'}.items(): t = t.replace(x, y)
 open(q + 'g.svg', 'w').write(t)
+# ── Holika Dahan ──
+HD = load('holika_dahan'); at, marigold = HD['at'], HD['marigold']
+def flames(a, front):   # the layered tongues of the drawing, foot at (180,372)
+    bk, fr = HD['fire'](a); return at(180, 372, fr if front else bk)
+def rooftops(a):   # a row of Rajasthani houses, foot at y=150
+    o = ''
+    for i, (x, w, h, k) in enumerate(((40, 90, 92, 0), (122, 74, 66, 1), (196, 84, 104, 2), (276, 78, 74, 3), (356, 92, 98, 0), (440, 74, 70, 2), (520, 90, 108, 1), (600, 80, 80, 3))): o += at(x, 150, HD['haveli'](a, w, h, ('#1C1422', '#231829', '#1F1624', '#19121F')[i % 4], k))
+    return o
+LE, LI, GO = '#4A0F12', '#8E1F1A', '#FFC04A'
+def dots(P, r=2): return ''.join(circ(x, y, r, GO) for x, y in P)
+def raja(a):   # the proud king, cut like a leather puppet; 190 x 250
+    arm = lambda d: path(d, 'none', stroke=LE, sw=15, cap='round', join='round'); o = arm('M82 98L50 116L66 144') + path('M70 132H130C142 170 152 200 148 228H112L101 172L90 228H50C48 200 60 166 70 132Z', LI) + path('M50 226H92V240H36Z M110 226H150L166 240H110Z', LE)
+    o += path('M82 84H118L132 132C126 148 76 148 70 132Z', LE) + path('M84 46C84 30 118 28 121 48L131 61L121 65L122 74C118 86 98 88 90 80C82 72 82 58 84 46Z', LE) + path('M78 48L72 14L88 28L100 2L112 28L128 16L124 48Z', LI) + path('M122 67C112 64 106 72 94 66C98 77 112 77 122 72Z', GO) + circ(112, 54, 3, GO)
+    o += arm('M118 98L150 88L158 56') + line('M158 98V22', '#6A3214', 7) + circ(158, 14, 15, LI) + dots(((158, 14), (150, 10), (166, 10), (158, 4)), 2)
+    return o + dots([(78 + i * 6, 126) for i in range(8)] + [(100, 92 + i * 9) for i in range(4)] + [(66 + i * 5, 212) for i in range(5)] + [(116 + i * 6, 212) for i in range(6)] + [(82 + i * 7, 42) for i in range(7)]) + path('M82 84Q100 104 118 84', 'none', stroke=GO, sw=3)
+def bal(a):   # Prahlad, seated with folded hands; foot at (40,96), 80 x 100
+    return path('M8 92C6 76 28 70 40 70C52 70 74 76 72 92Q40 100 8 92Z', '#C98A1E') + path('M28 44H52L56 74H24Z', '#7A2A12') + circ(40, 28, 15, '#7A2A12') + path('M26 24C24 8 56 8 54 24Q40 14 26 24Z', '#2A0A0A') + circ(40, 7, 5, '#2A0A0A') + path('M30 50L40 58L50 50', 'none', stroke='#7A2A12', sw=8, cap='round', join='round') + path('M36 62L40 42L44 62Z', '#F2C48A') + path('M40 16V24', 'none', stroke=GO, sw=2.5) + path('M34 28q3 2 5 0M42 28q3 2 5 0', 'none', stroke=GO, sw=1.5) + dots([(16 + i * 8, 86) for i in range(7)], 1.6)
+def holika(a):   # Holika seated with the child in her lap, her shawl round her
+    o = path('M16 232C14 190 66 172 100 170C134 172 186 190 184 232Q100 244 16 232Z', LE) + path('M76 98H124L132 178H68Z', LE) + path('M80 62C80 40 120 40 120 62C122 82 112 94 100 94C88 94 78 82 80 62Z', LE) + circ(122, 44, 12, LE) + rect(91, 86, 18, 18, LE)
+    o += path('M88 62q5 3 9 0M104 62q5 3 9 0', 'none', stroke=GO, sw=2) + path('M92 78Q100 83 108 78', 'none', stroke=GO, sw=2) + circ(100, 52, 2.5, GO) + path('M72 112C48 140 44 176 66 190M128 112C152 140 156 176 134 190', 'none', stroke=LE, sw=15, cap='round') + at(60, 126, bal(a)) + dots([(30 + i * 12, 224) for i in range(12)])
+    return o
+def odhni(a):   # the shawl that was meant to keep her safe
+    return path('M70 74C60 14 140 14 130 74C150 110 176 160 170 214C150 200 140 150 128 110C120 100 80 100 72 110C60 150 50 200 30 214C24 160 50 110 70 74Z', '#D9382A', o=.86) + dots([(60 - i * 5, 110 + i * 18) for i in range(6)] + [(140 + i * 5, 110 + i * 18) for i in range(6)] + [(76 + i * 12, 34 - (2 - abs(i - 2)) * 5) for i in range(5)], 2.4)
+def thela(a, n):   # the children's hand cart with n logs
+    w = a.lin('#8C5A3A', '#4A2A1C'); o = ''.join(HD['log'](a, 26 + (i % 4) * 9, 66 - (i // 4) * 15 - (i % 4) * 2, 176 - (i % 3) * 12, 62 - (i // 4) * 15 - (i % 4) * 4, 15, i) for i in range(n))
+    o += rect(14, 70, 176, 13, w, 3) + line('M188 74L236 46', '#6E4630', 7)
+    for x in (56, 146): o += circ(x, 98, 25, 'none', stroke='#2B1A16', sw=7) + circ(x, 98, 21, 'none', stroke='#A8844A', sw=2) + ''.join(line(f'M{x} 98L{x+21*HD["math"].cos(t):.1f} {98+21*HD["math"].sin(t):.1f}', '#8C5A3A', 3) for t in [k * .7854 for k in range(8)]) + circ(x, 98, 6, '#2B1A16')
+    return o
+def kurta(a):   # an old white kurta, pegged for tomorrow
+    s = a.lin('#FFFFFF', '#E3E7EE'); return path('M62 8Q80 22 98 8L124 20L156 78L130 92L118 66L122 190Q80 198 38 190L42 66L30 92L4 78L36 20Z', s, stroke='#B9C2D0', sw=1.5) + path('M80 16V76', 'none', stroke='#B9C2D0', sw=1.5) + ''.join(circ(80, y, 2, '#8FA0B8') for y in (28, 42, 56, 70)) + path('M42 66L40 40M118 66L120 40M56 190L58 120M104 190L102 130', 'none', stroke='#CBD3DF', sw=1.5)
+out('holika-dahan', HD, {'pyre': (260, 300, 130, 284, lambda a: HD['pyre'](a)), 'pyrelit': (260, 300, 130, 284, lambda a: HD['pyre'](a, True)), 'flameb': (360, 400, 0, 0, lambda a: flames(a, 0)), 'flamef': (360, 400, 0, 0, lambda a: flames(a, 1)), 'moon': (220, 220, 110, 110, lambda a: at(0, 0, HD['moon'](a, 100))), 'roofs': (640, 152, 0, 0, rooftops),
+  'ear': (70, 210, 35, 200, lambda a: HD['barley'](a, 160, ('#B9CF6A', '#6E8E34'), 12)), 'eargold': (70, 210, 35, 200, lambda a: HD['barley'](a, 160, ('#F2CE84', '#A8682A'), 12)), 'badkulla': (40, 40, 20, 20, lambda a: HD['at'](0, 0, HD['badkulla'](a), s=2.4)),
+  'raja': (190, 250, 0, 0, raja), 'holika': (200, 246, 0, 0, holika), 'odhni': (200, 246, 0, 0, odhni), 'bal': (80, 100, 0, 0, bal), 'cart1': (244, 128, 0, 0, lambda a: thela(a, 3)), 'cart2': (244, 128, 0, 0, lambda a: thela(a, 7)), 'cart3': (244, 128, 0, 0, lambda a: thela(a, 11)), 'kurta': (160, 200, 0, 0, kurta)})
