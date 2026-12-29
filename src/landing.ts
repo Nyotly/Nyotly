@@ -6,7 +6,7 @@ import { PALETTES } from '../public/engine/studio/ideas.js';
 import library from '../public/engine/studio/library.json';
 
 const art = Math.floor((library as any).art.length / 10) * 10, tex = (library as any).tex.length + (library as any).pat.length;
-interface Landing { path: string; title: string; h1: string; eyebrow: string; description: string; lede: string; cta: [string, string][]; shot: { src: string; w: number; h: number; alt: string }; body: string }
+interface Landing { path: string; title: string; h1: string; eyebrow: string; description: string; lede: string; cta: [string, string][]; shot: { src: string; w: number; h: number; alt: string }; service?: { name: string; price: number; of: string }; body: string }
 const table = (head: string[], rows: string[][]) => `<div class="gd-table"><table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([a, ...r]) => `<tr><th scope="row">${a}</th>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 export const LANDINGS: Landing[] = [
@@ -64,6 +64,47 @@ ${table(['', 'Calls and chat', 'A general online form', 'NYOTLY'], [['Where the 
 <h3>Does NYOTLY message my guests?</h3><p>No. It prepares the message; you send it from your own WhatsApp. NYOTLY cannot see whether a message was delivered or read.</p>
 <h3>Can I add a reply that came by phone?</h3><p>Yes. Add or correct any reply yourself, so that the count is complete.</p>
 <h3>Can I use the RSVP without a NYOTLY invitation?</h3><p>No. RSVP is a part of the invitation. It works with every ready design and with <a href="/create-your-own-invitation">one you design yourself</a>.</p>`
+  },
+  {
+    path: 'wedding-card-designer', eyebrow: 'Wedding card designers',
+    title: 'Wedding Card Designers Online in India, ₹4999 · NYOTLY',
+    h1: 'Wedding card designers who start with your story',
+    description: 'Online wedding card designers for a digital invitation made only for you: artwork, animation and a link for each guest. ₹4999, with 3 rounds of changes.',
+    lede: 'NYOTLY’s team designs digital wedding cards from a blank page for families anywhere in India. Tell us your idea on WhatsApp, Instagram or email. A custom design is ₹4999 and is ready in as little as 48 hours after we have all your details. We make digital cards, not printed ones.',
+    cta: [['/signature', 'Tell us your idea'], ['/occasions/wedding', 'See ready wedding designs']],
+    shot: { src: '/img/landing/wedding-card-designer', w: 1280, h: 800, alt: 'One digital wedding card at three moments: the pencil sketch, the opening and the finished design' },
+    service: { name: 'Nyota Signature: custom digital wedding card design', price: 4999, of: '/signature#service' },
+    body: `<h2>What does a wedding card designer do?</h2>
+<p>A wedding card designer turns your names, functions, families and taste into one invitation. For a digital card, that also means deciding how it opens, how each page moves and how it reads on a phone. With NYOTLY you get all of it from one team, and your guests get a link instead of a file.</p>
+<ul class="gd-check"><li>Colours, lettering and artwork made around your idea</li><li>An opening made for you, and animation on the pages</li><li>Your families, in the names and order you want</li><li>Haldi, Mehendi, Sangeet, wedding and reception, each with its time and map</li><li>Your message, in the language your family speaks</li><li>A personal link for each guest</li></ul>
+<h2>How much does a wedding card designer charge in India?</h2>
+<p>At NYOTLY a wedding card designed from scratch costs <b>₹4999</b>, paid once. Ready designs that you fill in yourself cost ₹999. Prices elsewhere vary widely: in a <a href="https://www.weddingwire.in/wedding-tips/e-wedding-cards--c1547" rel="noopener" target="_blank">WeddingWire India article from October 2018</a>, one studio quoted ₹3,000 to ₹5,000 for a digital card made from scratch and ₹5,000 to ₹7,000 as a GIF, and an illustrator quoted ₹9,000 to ₹15,000. Those are older prices, so ask each designer for today’s.</p>
+${table(['', 'Ready design', 'Design it yourself', 'Our designers'], [['Best if you', 'Found one you love', 'Enjoy designing', 'Want something nobody else has'], ['Who designs', 'Already done', 'You, in our Studio', 'Our team, only for you'], ['Ready in', 'The same day', 'Your own time', '48 hours or more after your details'], ['Price, paid once', '₹999, or ₹2100 for Nyota Wedding', '₹499 to ₹1999', '₹4999'], ['Start here', '<a href="/occasions/wedding">Wedding designs</a>', '<a href="/create-your-own-invitation">Studio</a>', '<a href="/signature">Nyota Signature</a>']])}
+<h2>How do I get a custom wedding card designed online?</h2>
+<ol class="gd-steps">
+<li><h3>Send your idea</h3><p>A theme, a colour, a memory or a photo of something you like. Use WhatsApp, Instagram or email.</p></li>
+<li><h3>Agree the plan</h3><p>We tell you what we will make and when it will be ready. Then you pay the full ₹4999.</p></li>
+<li><h3>Give us the details</h3><p>Names, families, functions, venues, photos and guest list. Our 48 hours start when we have everything.</p></li>
+<li><h3>Check it and ask for changes</h3><p>You see it before any guest does. Three rounds of changes are included.</p></li>
+<li><h3>Share it</h3><p>Send each guest their own link on WhatsApp.</p></li>
+</ol>
+<h2>See wedding cards our team has designed</h2>
+<p>Each of these is a finished NYOTLY design. Open one and go through it as a guest would.</p>
+<ul class="gd-gal">${([['royal-burgundy-wedding-001', 'Royal Burgundy', 'Palace doors and candlelight'], ['mithila-wedding-001', 'Mithila Wedding', 'Madhubani art that paints itself'], ['ivory-floral-wedding-001', 'Ivory Floral', 'A satin bow and a 3D rose'], ['patrika-wedding-001', 'Patrika', 'A pop-up book in red brocade'], ['nikah-001', 'Marble & Rose', 'A Nikah in a Mughal garden'], ['christian-wedding-001', 'Two Bells', 'A church wedding cut from paper']] as string[][]).map(([id, n, t]) => `<li><a href="/invitations/${id}"><img src="/img/designs/${id}-phone-400.webp" width="400" height="866" alt="${n.replace('&', '&amp;')} digital wedding card on a phone" loading="lazy" decoding="async"><b>${n.replace('&', '&amp;')}</b><span>${t}</span></a></li>`).join('')}</ul>
+<h2>How do I choose a wedding card designer?</h2>
+<p>Ask these questions before you pay anyone, including us.</p>
+${table(['Ask', 'Our answer'], [['Is the design original?', 'Yes. We draw it for you and do not copy another designer’s card.'], ['What is the full price?', '₹4999. No subscription and no extra charge for your occasion.'], ['How many changes are included?', 'Three rounds. Correcting our own mistakes is always free and is not counted.'], ['When will it be ready?', 'At least 48 hours after we have all your details. We agree the date before you pay.'], ['Can I get a refund?', 'A full refund before design work starts. None after it starts. If something goes wrong on our side, our <a href="/refund-policy#problems">refund promise</a> applies.'], ['Will older guests manage it?', 'They tap a link on WhatsApp. There is no app and no login.']])}
+<h2>Wedding card designer near me: does the city matter?</h2>
+<p>Not for a digital card. Everything happens on WhatsApp, Instagram or email, so the process is the same whether you live in Mumbai, Delhi, Bengaluru, Patna, Jaipur or a small town. If you want printed cards that you can touch before ordering, a local printer is the better choice. Many families do both: <a href="/blog/digital-vs-traditional-wedding-cards">digital and printed cards compared</a>.</p>
+<h2 lang="hi">शादी का डिजिटल कार्ड किससे बनवाएँ?</h2>
+<p lang="hi">NYOTLY की टीम आपकी पसंद से शादी का डिजिटल कार्ड शुरू से बनाती है: आपके रंग, आपका परिवार, आपकी भाषा और हर मेहमान के लिए अलग लिंक। कीमत ₹4999 है। सारी जानकारी मिलने के बाद कम से कम 48 घंटे लगते हैं और तीन बार बदलाव शामिल हैं। अपनी बात WhatsApp पर लिखकर भेजिए।</p>
+<h2>Common questions</h2>
+<h3>Do you design cards for other occasions?</h3><p>Yes, for any occasion: birthdays, Griha Pravesh, baby celebrations, pujas, anniversaries and office events. The price and the rules are the same. <a href="/signature">See Nyota Signature</a>.</p>
+<h3>Do you print wedding cards?</h3><p>No. NYOTLY makes digital invitations only, and nothing is shipped.</p>
+<h3>Can you design the bride’s side and the groom’s side separately?</h3><p>Tell us at the start. We will agree with you what each family needs, and the price, before you pay.</p>
+<h3>Can you make it from a design I found online?</h3><p>Send it so that we understand your taste. We will then draw something original for you.</p>
+<h3>What does one round of changes mean?</h3><p>One list of changes, sent together. Collect what the family says, send it in one message, and that is one round.</p>
+<h3>What should I keep ready?</h3><p>Names, date, venues with times, family members, your message, photos you have the right to use, and the guest list. This guide helps: <a href="/guides/what-to-include-indian-wedding-invitation">what to include in an Indian wedding invitation</a>.</p>`
   }
 ];
 
@@ -78,7 +119,7 @@ export function landingHTML(l: Landing): string {
 }
 export function landingLD(l: Landing): string {
   const url = `${SITE}/${l.path}`;
-  return graph(ORG, { '@type': 'WebPage', '@id': `${url}#page`, name: l.h1, description: l.description, url, inLanguage: 'en-IN', isPartOf: { '@id': `${SITE}/#website` }, primaryImageOfPage: `${SITE}${l.shot.src}.webp` }, breadcrumbs([['Home', '/'], [l.eyebrow, `/${l.path}`]]));
+  return graph(ORG, { '@type': 'WebPage', '@id': `${url}#page`, name: l.h1, description: l.description, url, inLanguage: 'en-IN', isPartOf: { '@id': `${SITE}/#website` }, primaryImageOfPage: `${SITE}${l.shot.src}.webp`, ...(l.service ? { mainEntity: { '@id': `${SITE}${l.service.of}` } } : {}) }, ...(l.service ? [{ '@type': 'Service', '@id': `${SITE}${l.service.of}`, name: l.service.name, serviceType: 'Digital wedding card design', provider: { '@id': ORG['@id'] }, areaServed: { '@type': 'Country', name: 'India' }, availableLanguage: ['en', 'hi'], offers: { '@type': 'Offer', price: String(l.service.price), priceCurrency: 'INR', url: `${SITE}/signature` } }] : []), breadcrumbs([['Home', '/'], [l.eyebrow, `/${l.path}`]]));
 }
 
 /** Prices as plain text, for people and tools that read files. The amounts come from the live designs. */
@@ -93,7 +134,14 @@ ${[...new Set(ds.map(d => d.price))].sort((a, b) => b - a).map(p => `## ₹${p} 
 ## Design your own (NYOTLY Studio)
 - Price: free to design and preview; for any occasion, ₹499 with photos on the card only, ₹999 with your own photos anywhere, ₹1999 when guests can add photos too
 
-## Included with every invitation
+## Designed for you from scratch (Nyota Signature)
+- Price: ₹4999 per invitation, any occasion, paid in full once the idea and date are agreed
+- Ready: at least 48 hours after all details are received; a bigger idea can take longer, and the date is agreed before payment
+- Includes: original design, opening and animation, a personal link for each guest, 3 rounds of changes; NYOTLY's own mistakes are corrected free
+- Refund: full before design work starts, none after
+- Start on WhatsApp, Instagram or email: ${SITE}/signature · about our wedding card designers: ${SITE}/wedding-card-designer
+
+## Included with every ready or self-made invitation
 - A guest link that opens in any phone browser; guests need no app and no login
 - Functions, venue map, countdown, photos and music, as included in the design
 - RSVP with headcount, for each function, and meal choices

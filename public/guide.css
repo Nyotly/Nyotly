@@ -52,3 +52,10 @@
 .gd-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .gd-shot{margin:0 0 26px}.gd-shot img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 1px rgba(183,138,66,.35),0 22px 50px -30px rgba(43,28,51,.5)}
 .gd-shot img[width="780"]{max-width:380px;margin:0 auto}
+
+/* Landing pages: finished designs as phones */
+.gd-body .gd-gal{list-style:none;padding:0;margin:16px 0 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+@media (min-width:640px){.gd-body .gd-gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gd-gal a{display:grid;gap:4px;text-decoration:none;color:var(--char)}.gd-gal img{width:100%;height:auto;border-radius:18px;margin-bottom:6px;box-shadow:0 14px 26px -18px rgba(43,28,51,.6)}
+.gd-gal b{font:400 1.25rem/1.15 var(--serif);color:var(--burg)}.gd-gal span{font-weight:400;font-size:.88rem;line-height:1.45;color:var(--muted)}
+.gd-check+h2{margin-top:32px}
