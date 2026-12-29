@@ -64,3 +64,7 @@
   .cx tbody tr{animation:cx-in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
   @keyframes cx-in{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}}}
 .cx-n,.cx-n i{color:#6F6258}
+/* details that came from a website or a video */
+.pm-src{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:14px 20px;border-radius:18px;background:#f6eedc;color:var(--char);font:500 .95rem/1.45 var(--sans)}.pm-src[hidden]{display:none}
+.pm-src p{margin:0;flex:1 1 260px}.pm-src b{display:block;color:var(--burg);font-size:1.02rem}.pm-src .pm-occ{flex:0 1 auto}
+.pm-check{display:flex!important;align-items:center;gap:12px;min-height:48px;font:600 .92rem/1.35 var(--sans);cursor:pointer}.pm-check input{width:22px;height:22px;flex:none;accent-color:var(--burg)}.pm-words{text-align:center;justify-self:center}

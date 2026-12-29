@@ -1,6 +1,9 @@
 // NYOTLY — My Invitations: the customer's dashboard.
 // Sign-in needs only the mobile number used at checkout + the Order ID. The session lives in an HttpOnly cookie;
 // this script never sees it. Every number shown comes from the server's real records — nothing is invented here.
+import { inviteMessage, timeText } from '/engine/library/message.js';
+import { shareDialog } from '/engine/share.js';
+import { openPdf, forgetPdfs } from '/engine/pdf/go.js';
 const main = document.getElementById('my-main');
 const topR = document.getElementById('my-top-r');
 
@@ -106,7 +109,7 @@ function openPass() {
 function topBar() {
   topR.replaceChildren(state.signedIn ? h('button', { type: 'button', class: 'btn btn-sm', onclick: logout }, 'Sign out') : h('a', { class: 'btn btn-sm btn-q', href: '/help' }, 'Help'));
 }
-async function logout() { try { await send('/logout', 'POST'); } catch {} state.signedIn = false; state.list = null; location.hash = ''; route(); }
+async function logout() { try { await send('/logout', 'POST'); } catch {} forgetPdfs(); state.signedIn = false; state.list = null; location.hash = ''; route(); }
 function go(slug, tab) { const q = new URLSearchParams(); if (slug) q.set('inv', slug); if (tab && tab !== 'overview') q.set('t', tab); location.hash = q.toString(); }
 
 /* ───────── sign in ───────── */
@@ -175,7 +178,7 @@ function listView() {
         h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { type: 'button', class: 'btn btn-p btn-sm', onclick: () => go(i.slug) }, 'Manage'), h('a', { class: 'btn btn-sm', href: i.guestUrl, target: '_blank', rel: 'noopener' }, 'View')))))) :
       h('div', { class: 'empty' }, h('p', { text: 'No invitations found for these details yet.' }), h('p', { class: 'my-small', text: 'If you paid recently, please wait a minute and refresh. Invitations activated by our team without online payment can be linked to your number on request.' })),
     state.list.role === 'owner' ? addOrder() : null,
-    state.list.role === 'owner' ? h('p', { class: 'my-small', style: 'margin-top:18px' }, h('button', { type: 'button', class: 'btn btn-q btn-sm', onclick: async () => { if (!confirm('Sign out on every phone and computer?')) return; await send('/logout-all', 'POST').catch(() => {}); state.signedIn = false; route(); } }, 'Sign out on all devices')) : null);
+    state.list.role === 'owner' ? h('p', { class: 'my-small', style: 'margin-top:18px' }, h('button', { type: 'button', class: 'btn btn-q btn-sm', onclick: async () => { if (!confirm('Sign out on every phone and computer?')) return; await send('/logout-all', 'POST').catch(() => {}); forgetPdfs(); state.signedIn = false; route(); } }, 'Sign out on all devices')) : null);
 }
 
 /* ───────── workspace ───────── */
@@ -245,7 +248,7 @@ const ICONS = {
   eventday: 'M4 6h16v14H4zM8 3v5M16 3v5M4 11h16M9 15l2 2 4-4', memories: 'M4 6h16v13H4zM8 15l3-3 3 3 2-2 4 4M15 9.5a1 1 0 1 0 0 .1',
   editor: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .2-1.3-1.3.2-2-3-1-1 2h-1.8l-1-2-3 1 .2 2L6.3 7.2l-2-.2-1 3 2 1v1.8l-2 1 1 3 2-.2 1.3 1.3-.2 2 3 1 1-2h1.8l1 2 3-1-.2-2 1.3-1.3 2 .2 1-3-2-1z',
   plus: 'M12 5v14M5 12h14', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', pen: 'M4 20h4L19 9l-4-4L4 16z', link: 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
-  wa: 'M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 1a5 5 0 0 1-3-3l1-1-1-2z', receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
+  wa: 'M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 1a5 5 0 0 1-3-3l1-1-1-2z', receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3', pdf: 'M7 3h7l4 4v14H7zM14 3v4h4M12.5 10v6m-2.5-2.5 2.5 2.5 2.5-2.5',
   qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2M14 18h2v2M18 18h2v2', eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
   check: 'M5 12l5 5L20 7',
 };
@@ -297,7 +300,8 @@ function countdown(ws) {
   tick(); cdTimer = setInterval(tick, 1000);
   return box;
 }
-function waShare(ws) { return `https://wa.me/?text=${encodeURIComponent(`You're invited${ws.names ? ` — ${ws.names}` : ''}! Open the invitation: ${ws.guestUrl}`)}`; }
+/* the full message (names, date, time, place, functions, link, wish), ready to read and send */
+const share = ws => shareDialog({ content: ws.share, url: ws.guestUrl, occasion: ws.occasion, id: ws.templateId, sides: ws.sideLinks });
 function showQr(ws) {
   const box = h('div', { class: 'qr-box' });
   dialog('Scan to open the invitation', box, h('p', { class: 'my-small', style: 'text-align:center', text: ws.guestUrl.replace(/^https?:\/\//, '') }),
@@ -322,7 +326,7 @@ function hero(ws) {
       removeOn(ws) ? h('p', { class: 'hx-until', text: `Online until ${fmtDate(removeOn(ws))}` }) : null),
     countdown(ws),
     h('div', { class: 'hx-acts' },
-        h('a', { class: 'hx-btn hx-btn-wa', href: waShare(ws), target: '_blank', rel: 'noopener' }, ico('wa'), 'Share'),
+        h('button', { type: 'button', class: 'hx-btn hx-btn-wa', onclick: () => share(ws) }, ico('wa'), 'Share'),
         h('button', { type: 'button', class: 'hx-btn', onclick: () => copy(ws.guestUrl, 'Invitation link copied.') }, ico('link'), 'Copy'),
         h('button', { type: 'button', class: 'hx-btn', onclick: () => showQr(ws) }, ico('qr'), 'QR')),
     // one combined card: each side's guests can get their own link
@@ -335,7 +339,7 @@ function overview(pane, ws) {
   const steps = [
     ['Invitation live', ws.status === 'live', null, 'Publish your invitation'],
     ['Guests added', c.guests > 0, can('guests_write') ? ['Add guests', () => go(ws.slug, 'guests')] : null, 'Add your guests'],
-    ['Link shared', c.visits > 0 || c.opened > 0, ['Share on WhatsApp', () => open(waShare(ws), '_blank', 'noopener')], 'Share your invitation'],
+    ['Link shared', c.visits > 0 || c.opened > 0, ['Share on WhatsApp', () => share(ws)], 'Share your invitation'],
     ['Replies arriving', replies > 0, can('messages') ? ['Send reminders', () => go(ws.slug, 'messages')] : null, 'Collect replies'],
     ['Event day', !!past || c.checkedIn > 0, can('eventday') ? ['Open event day', () => go(ws.slug, 'eventday')] : null, 'Get ready for the big day'],
   ];
@@ -369,7 +373,8 @@ function overview(pane, ws) {
     can('guests_write') ? act('plus', 'Add guests', 'Personal links by name', () => go(ws.slug, 'guests'), 'qa-p') : null,
     can('messages') ? act('bell', 'Reminders', 'Nudge who hasn’t replied', () => go(ws.slug, 'messages')) : null,
     can('edit') ? act('pen', 'Edit invitation', 'Change anything, any time', `/manage#inv=${ws.slug}`) : null,
-    act('wa', 'WhatsApp', 'Share the link', waShare(ws)),
+    act('wa', 'WhatsApp', 'A full message, ready to send', () => share(ws)),
+    can('edit') ? act('pdf', 'PDF invitation', 'Free, with the same details', () => openPdf({ inv: ws.slug })) : null,
     act('qr', 'QR code', 'For cards & welcome boards', () => showQr(ws)),
     can('payments') ? act('receipt', 'Receipt', 'Print or download', () => showReceipts()) : null,
   ].filter(Boolean));
@@ -415,14 +420,13 @@ async function showReceipts() {
   if (!receipts.length) { dialog('Receipt', h('p', { class: 'my-muted', text: 'No online payment is recorded for this invitation under your mobile number. If our team activated it for you, ask support@nyotly.com for the receipt.' })); return; }
   const r = receipts[0];
   // the Order ID is never put into a link: WhatsApp gets the invitation only, the ID stays on the receipt
-  const text = `My NYOTLY invitation is live: ${location.origin}${r.guestUrl}\nManage it at ${location.origin}/my-invitations`;
   const tp = thermal(r);
   dialog('Payment receipt', tp.el, h('div', { class: 'row tp-acts' },
     h('button', { type: 'button', class: 'btn btn-p', onclick: () => tp.reprint() }, 'Re-print'),
     h('button', { type: 'button', class: 'btn', onclick: () => tp.tear() }, 'Tear off'),
     h('button', { type: 'button', class: 'btn', onclick: () => copy(r.orderId, 'Order ID copied.') }, 'Copy Order ID'),
     h('button', { type: 'button', class: 'btn', onclick: () => printEl(receiptView(r)) }, 'Download PDF / Print'),
-    h('a', { class: 'btn btn-wa', href: `https://wa.me/?text=${encodeURIComponent(text)}`, target: '_blank', rel: 'noopener' }, 'Share invitation')),
+    h('button', { type: 'button', class: 'btn btn-wa', onclick: () => share(state.ws) }, 'Share invitation')),
     receipts.length > 1 ? h('p', { class: 'my-small', text: `${receipts.length} payments recorded; the latest is shown.` }) : null);
   tp.print();
 }
@@ -547,8 +551,7 @@ async function guests(pane, ws) {
   draw();
 }
 function inviteText(ws, g) {
-  const greet = g.greeting || `Dear ${g.name}${g.family ? ' & family' : ''},`;
-  return `${greet}\n\n${g.message || `With joy, we invite you to celebrate with ${ws.names || 'us'}${ws.date ? ` on ${fmtDate(ws.date)}` : ''}.`}\n\nYour personal invitation (please reply here): ${g.url}\n\nWith love`;
+  return inviteMessage(ws.share, { url: g.url, occasion: ws.occasion, id: ws.templateId, guest: g });
 }
 /* a reply given by phone or in person: the host records or corrects it; the earlier reply stays in History */
 function replyDlg(g) {
@@ -724,11 +727,12 @@ async function rsvp(pane, ws) {
 }
 
 /* ── messages (click-to-chat: WhatsApp opens with the text ready; you press send) ── */
+const whenWhere = ws => { const l = [ws.date && `*Date:* ${fmtDate(ws.date)}`, ws.time && `*Time:* ${timeText(ws.time)}`, ws.venue && `*Place:* ${ws.venue}`].filter(Boolean); return l.length ? `${l.join('\n')}\n\n` : ''; };
 const TEMPLATES = {
   invite: ['Invitation', g => inviteText(state.ws, g)],
-  reminder: ['Gentle reminder', g => `Dear ${g.name},\n\nA gentle reminder to let us know if you can join ${state.ws.names}'s celebration${state.ws.date ? ` on ${fmtDate(state.ws.date)}` : ''}.\n\nReply here: ${g.url}\n\nThank you!`],
+  reminder: ['Gentle reminder', g => `Dear ${g.name},\n\nA gentle reminder to let us know if you can join ${state.ws.names}'s celebration.\n\n${whenWhere(state.ws)}Reply here: ${g.url}\n\nThank you!`],
   deadline: ['RSVP deadline', g => `Dear ${g.name},\n\nWe are finalising arrangements${state.ws.deadline ? ` and would love your reply by ${fmtDate(state.ws.deadline)}` : ''}. It takes a few seconds: ${g.url}\n\nWith love`],
-  venue: ['Venue & directions', g => `Dear ${g.name},\n\nHere are the venue details and directions for ${state.ws.names}'s celebration: ${g.url}\n\nSee you there!`],
+  venue: ['Venue & directions', g => `Dear ${g.name},\n\nHere are the details for ${state.ws.names}'s celebration.\n\n${whenWhere(state.ws)}Venue, map and directions: ${g.url}\n\nSee you there!`],
   thanks: ['Thank you', g => `Dear ${g.name},\n\nThank you for being part of our celebration. Your presence and blessings meant the world to us.\n\nWith love, ${state.ws.names}`],
 };
 async function messages(pane, ws) {
@@ -943,7 +947,7 @@ async function settings(pane, ws) {
     } }, 'Replace private link')));
   if (can('settings')) blocks.push(await activity());
   blocks.push(h('div', { class: 'card' }, h('h2', { class: 'my-h3', text: 'Privacy & sign-out' }), h('p', { class: 'my-muted', text: 'Guest phone numbers are visible only to you and helpers you allow. We never message your guests ourselves.' }),
-    h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: logout }, 'Sign out'), state.list?.role === 'owner' ? h('button', { type: 'button', class: 'btn btn-q', onclick: async () => { if (!confirm('Sign out on every phone and computer?')) return; await send('/logout-all', 'POST').catch(() => {}); state.signedIn = false; route(); } }, 'Sign out on all devices') : null)));
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: logout }, 'Sign out'), state.list?.role === 'owner' ? h('button', { type: 'button', class: 'btn btn-q', onclick: async () => { if (!confirm('Sign out on every phone and computer?')) return; await send('/logout-all', 'POST').catch(() => {}); forgetPdfs(); state.signedIn = false; route(); } }, 'Sign out on all devices') : null)));
   if (state.list?.role === 'owner') blocks.push(addOrder());
   pane.replaceChildren(h('div', { class: 'stack' }, blocks));
 }

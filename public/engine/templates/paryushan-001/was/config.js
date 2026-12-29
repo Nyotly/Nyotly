@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T23:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Paryushan: a marble lotus in a carved Jain torana opens its eight petals, one for each day; the hand of ahimsa is at its heart.
 // Below wait the things people take to samayik and pratikraman: charvalo, muhapatti, mala, sand clock, and the Kalpa Sutra.

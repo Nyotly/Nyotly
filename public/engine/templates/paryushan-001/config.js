@@ -10,7 +10,7 @@ export const config = design({
     features: ['Lotus that opens day by day', 'A breath to keep with the lotus', 'Manuscript folio', 'Sand clock to turn', 'Eight days, petal by petal', 'Photos in a marble niche', 'Soft broom that clears the way', 'Notes in folded cloth', 'Guest’s name cut in marble', 'Five knots to untie'] },
   fonts: ['Marcellus', 'Alegreya Sans:wght@400;500;700', 'Tiro Devanagari Hindi'],
   palette: { marble: '#FBFAF6', sandal: '#84501F', gold: '#C79A4B', kesar: '#F5DDB0', ink: '#3A2A1D' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T23:23:00Z',
   opening: { kickerHi: 'जय जिनेन्द्र', kicker: 'Eight days for the soul', sayKick: 'Paryushan Parva with', prompt: 'Draw a slow circle round the lotus', label: 'Invitation: Paryushan Parva' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Paryushan begins in', events: 'Our eight days', venue: 'At the upashray', rsvp: 'Will you be with us?' },

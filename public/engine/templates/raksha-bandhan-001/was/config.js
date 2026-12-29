@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-29T23:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Raksha Bandhan: the guest draws the rakhi down to the wrist. The two threads swing round and tie, and the bead mandala turns.
 // Art: scripts/art/d_raksha_bandhan.py.

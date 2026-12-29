@@ -10,7 +10,7 @@ export const config = design({
     features: ['River crossing that guests lead', 'Cradle to rock', 'Days in the eye of a feather', 'A flute to play', 'Doors that unbolt hour by hour', 'Butter over the photos', 'Small footprints that show the way', 'Notes in hanging pots', 'A feather writes the guest’s name', 'Peacock that dances in the rain'] },
   fonts: ['Yatra One', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { mist: '#E6F4EF', peacock: '#0B5C66', night: '#06303E', pitambar: '#F6B92B', gulabi: '#B0243C' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T23:23:00Z',
   opening: { kickerHi: 'जय कन्हैया लाल की', kicker: 'It is almost midnight', sayKick: 'Janmashtami with', prompt: 'Take him across the river', label: 'Invitation: Krishna Janmashtami' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the bhajan begins', events: 'The night, hour by hour', venue: 'Where the cradle hangs', info: 'Before you come', rsvp: 'Will you rock the cradle?' },

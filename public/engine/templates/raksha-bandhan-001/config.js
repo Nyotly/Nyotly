@@ -10,7 +10,7 @@ export const config = design({
     features: ['Rakhi that guests string themselves', 'A turning rakhi of beads', 'Letter that slides from its envelope', 'Days on a bead abacus', 'A rakhi for every hour', 'Photos on one cord', 'Bead that rides the thread home', 'Notes in a box of kaju katli', 'Guest’s name in letter beads', 'The last sweet, if they are quick'] },
   fonts: ['Fredoka:wght@500;600;700', 'Nunito:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { coral: '#FF7F62', turquoise: '#16A5A3', navy: '#17265A', sun: '#FFC93C', pink: '#F2447A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-29T23:23:00Z',
   opening: { kickerHi: 'शुभ रक्षा बंधन', kicker: 'One thread, one promise', sayKick: 'Rakhi morning with', prompt: 'Pull the needle through', label: 'Invitation: Raksha Bandhan at home' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Rakhi is in', events: 'The day, in order', venue: 'Come over', info: 'Small notes', rsvp: 'Coming home for Rakhi?', closing: 'Keep your wrists free' },

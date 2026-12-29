@@ -1,6 +1,7 @@
 // NYOTLY — one invitation's management workspace (/api/my/inv/<slug>/…). The caller has already resolved the
 // session and confirmed it may open this invitation; every handler below still checks the role's permission.
 import { coverNames, sideLinks } from '../public/engine/library/host.js';
+import { messageParts } from '../public/engine/library/message.js';
 import { getFile } from './store';
 import { type H, type PEnv, type Session, type Role, type Inv, can, audit, signKey, randomKey, respOf, rsvpSummary, functionCounts, fnNamesOf, cleanSettings, guestMessage, withGuestMessage, publicSettings, studioSettings, maskMobile, ROLE_LABEL, MEALS, normMobile } from './platform';
 
@@ -85,7 +86,7 @@ export async function workspace(env: PEnv, h: H, req: Request, s: Session, acc: 
       slug: inv.slug, role, roleLabel: ROLE_LABEL[role], perms: ['view', 'edit', 'guests_read', 'guests_write', 'contacts', 'export', 'messages', 'settings', 'eventday', 'moderate', 'analytics', 'collaborators', 'payments'].filter(p => can(role, p)),
       names: coverNames(content), design: cfg?.name, templateId: inv.template_id, occasion: cfg?.occasion,
       date: content.cover?.date || null, time: content.cover?.time || null, venue: content.venue?.name || content.cover?.city || null,
-      status: inv.status !== 'active' ? inv.status : inv.payment_status === 'unpaid' ? 'practice' : 'live', guestUrl: `${origin}/i/${inv.slug}`, sideLinks: sideLinks(content, `${origin}/i/${inv.slug}`), functions: fnNames,
+      status: inv.status !== 'active' ? inv.status : inv.payment_status === 'unpaid' ? 'practice' : 'live', guestUrl: `${origin}/i/${inv.slug}`, sideLinks: sideLinks(content, `${origin}/i/${inv.slug}`), functions: fnNames, share: messageParts(content),   // the words of the WhatsApp message: the same details guests see on the page
       deadline: content.rsvp?.deadline || null, rsvpOn: content.rsvp?.show !== false,
       counts: { guests: guests.length, invitedPeople, opened, notOpened, openedNoReply, pendingReplies: guests.length - guests.filter(g => byGuest.has(g.id)).length,
         visits: events.length, uniqueVisitors, repeatVisits: Math.max(0, events.length - uniqueVisitors), checkedIn: checks.reduce((a, c) => a + c.arrived, 0), wishesPending: wishesP.length, photosPending: photosP.length },

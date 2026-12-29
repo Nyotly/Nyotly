@@ -4,6 +4,8 @@ import { validateContent } from '../../schema.js';
 import { count, S, api, backupKey, canRedo, canUndo, commit, doc, emit, flush, hp, keepPoint, loadMedia, on, objs, pick, redo, refsIn, replaceAll, secWith, sendJson, slugSession, startHistory, state, store, toast, token, undo, upload, blobOf } from './core.js';
 import { btn, closePop, h, head, icon, note } from './ui.js';
 import { elOf, mountCanvas, setZoom, showSel, zoomFit, zoomLevel, editText, addSection, scrollToSec, select } from './canvas.js';
+import { shareDialog } from '../../share.js';
+import { openPdf } from '../../pdf/go.js';
 import { inspect } from './inspect.js';
 import { PANEL, TOOLS } from './panels.js';
 import { openingStage } from './first.js';
@@ -57,13 +59,15 @@ async function open(tok) {
 }
 function remember(d) { if (d.isDemo) return; const k = 'nyotly-my-invitations', l = (store.get(k) || []).filter(x => x.slug !== d.slug), c = S.c.cover; l.unshift({ slug: d.slug, name: [c.partnerA, c.partnerB].filter(Boolean).join(' & '), design: 'My own design', manage: `/studio${location.hash}`, guest: d.guestUrl, paid: S.paid, at: Date.now() }); store.set(k, l.slice(0, 20)); }
 
+const shareNow = () => shareDialog({ content: S.c, url: S.guestUrl, occasion: S.c.studio.doc.occ === 'other' ? '' : S.c.studio.doc.occ, id: S.config.id });
+
 /* ───── the page ───── */
 let fresh = '', tool = null, panel, side, sheet, bar, ui = {};
 async function shell() {
   document.body.classList.remove('is-start'); const cv = h('div', { class: 'sx-stage' });
   ui.save = h('span', { class: 'sx-save', role: 'status', 'aria-live': 'polite' }); ui.undo = btn('Undo', undo, { icon: 'undo' }); ui.redo = btn('Redo', redo, { icon: 'redo' }); ui.zoom = h('button', { type: 'button', class: 'sx-b sx-pc', title: 'Fit to screen', onclick: zoomFit }, '100%');
   ui.pub = h('button', { type: 'button', class: 'sx-b is-main', onclick: publish }, h('span', { text: S.paid ? 'Update' : 'Publish' }), ui.cost = h('span', { class: 'sx-pc' }));
-  const more = h('details', { class: 'sx-menu' }, h('summary', { 'aria-label': 'More', title: 'More' }, icon('more')), h('div', {}, ...[['Save now', () => saveNow()], ['Earlier versions', versions], S.paid ? ['Copy guest link', () => copyText(S.guestUrl, 'Guest link copied.')] : null, ['Copy my private link', () => copyText(location.href, 'Copied. Keep this link safe: anyone who has it can edit your invitation.')], S.paid ? ['Guest replies & links', () => { location.href = `/manage${location.hash}&tools=1`; }] : null, ['Keyboard shortcuts', shortcuts], ['Ask us on WhatsApp', () => window.open('https://wa.me/919307449339', '_blank', 'noopener')], ['My Hub', async () => { await flush(); location.href = '/my-invites'; }]].filter(Boolean).map(([t, f]) => h('button', { type: 'button', onclick: () => { more.open = false; f(); } }, t))));
+  const more = h('details', { class: 'sx-menu' }, h('summary', { 'aria-label': 'More', title: 'More' }, icon('more')), h('div', {}, ...[['Save now', () => saveNow()], ['Earlier versions', versions], S.paid ? ['Share on WhatsApp', shareNow] : null, S.paid ? ['Copy guest link', () => copyText(S.guestUrl, 'Guest link copied.')] : null, ['Free PDF with these details', async () => { await flush(); openPdf({ manage: location.hash }); }], ['Copy my private link', () => copyText(location.href, 'Copied. Keep this link safe: anyone who has it can edit your invitation.')], S.paid ? ['Guest replies & links', () => { location.href = `/manage${location.hash}&tools=1`; }] : null, ['Keyboard shortcuts', shortcuts], ['Ask us on WhatsApp', () => window.open('https://wa.me/919307449339', '_blank', 'noopener')], ['My Hub', async () => { await flush(); location.href = '/my-invites'; }]].filter(Boolean).map(([t, f]) => h('button', { type: 'button', onclick: () => { more.open = false; f(); } }, t))));
   addEventListener('pointerdown', e => { if (more.open && !more.contains(e.target)) more.open = false; });
   panel = h('div', { class: 'sx-scroll' }); side = h('div', { class: 'sx-scroll' }); sheet = h('aside', { class: 'sx-panel', 'aria-label': 'Tools', hidden: true }, h('div', { class: 'sx-panel-h' }, h('h2', {}), btn('Close', () => openTool(null), { icon: 'close' })), panel); bar = h('div', { class: 'sx-ctx', hidden: true, role: 'toolbar', 'aria-label': 'Chosen object' });
   const nav = h('nav', { class: 'sx-nav', 'aria-label': 'Tools' }, TOOLS.map(([k, t]) => h('button', { type: 'button', 'data-k': k, 'aria-pressed': 'false', onclick: () => openTool(tool === k ? null : k) }, icon({ sections: 'sections', details: 'details', style: 'style', motion: 'motion', layers: 'layers' }[k] || k), h('span', { text: t }))));
@@ -129,7 +133,7 @@ async function publish() {
   const msg = h('p', { class: 'sx-err', role: 'alert', hidden: true }), goBtn = h('button', { type: 'button', class: 'sx-b is-main is-wide', disabled: !!must.length, onclick: async () => { goBtn.disabled = true; goBtn.textContent = 'One moment…'; const fail = m => { msg.textContent = m; msg.hidden = false; goBtn.disabled = false; label(); };
     if (!(await flush())) return fail('Your latest changes could not be saved. Please check your connection and try again.'); await keepPoint(S.paid ? 'Published' : 'Before publishing'); if (owes()) { location.href = `/manage${location.hash.replace(/&.*$/, '')}&upgrade=${planOf(S.c)}`; return; }
     const [r, j] = await sendJson('/content', 'PUT', { content: S.c, baseVersion: S.version, draftRev: S.rev }).catch(() => [{ ok: false }, {}]); if (!r.ok) return fail(j.errors?.[0]?.message || j.error || 'This could not be published. Please try again.');
-    S.version = j.version; if (j.draftRev != null) S.rev = j.draftRev; S.saved = JSON.stringify(S.c); if (S.paid) { d.close(); toast('Published. Guests now see this version.', 'good', ['Copy guest link', () => copyText(S.guestUrl, 'Guest link copied.')]); } else location.href = `/manage${location.hash.replace(/&.*$/, '')}&pay=1`; } });
+    S.version = j.version; if (j.draftRev != null) S.rev = j.draftRev; S.saved = JSON.stringify(S.c); if (S.paid) { d.close(); toast('Published. Guests now see this version.', 'good', ['Share on WhatsApp', shareNow]); } else location.href = `/manage${location.hash.replace(/&.*$/, '')}&pay=1`; } });
   const label = () => { goBtn.textContent = owes() ? `Pay ₹${owes()} and update` : S.paid ? 'Update for guests' : `Continue to payment · ₹${priceNow()}`; }; label();
   const plans = h('div', { class: 'sx-plans', role: 'group', 'aria-label': 'Price' }), drawPlans = () => { const p = planOf(S.c); label();
     plans.replaceChildren(...[1, 2, 3].map(n => h('div', { class: n === p ? 'is-on' : '' }, h('span', {}, h('b', { text: PLANS[n].name }), h('small', { text: PLANS[n].text }), n === p ? h('em', { text: S.paid && S.have >= n ? 'Included' : 'Your invitation now' }) : ''), h('strong', { text: S.paid && S.have >= n ? 'Paid' : `₹${S.paid ? upgradeCost(S.have, n) : PLAN_PRICE[n]}` }))),
