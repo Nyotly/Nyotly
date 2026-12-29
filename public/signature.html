@@ -33,23 +33,18 @@
   <div class="sg-grid">
     <div class="sg-hero">
       <h1>An invitation designed only for you</h1>
-      <p class="sg-lead"><b>Nyota Signature.</b> You bring the idea. Our team designs everything from a blank page: the look, the opening, the animation and every word. For any occasion.</p>
+      <p class="sg-lead"><b>Nyota Signature.</b> You bring the idea. Our team designs everything from a blank page, for any occasion.</p>
       <p class="sg-price"><b>₹4999</b><span>Ready in as little as 48 hours, once we have all your details</span></p>
       <p class="sg-acts"><a class="btn btn-gold" href="#idea">Start with my idea</a><a class="sg-link" data-chat="whatsapp" href="https://wa.me/919307449339" target="_blank" rel="noopener">Or just chat with us</a></p>
     </div>
 
     <div class="sg-stage">
-      <div class="sg-card" id="card" data-occ="" data-tone="ivory" role="img" aria-label="A blank invitation card, waiting for your idea">
-        <div class="sg-pencil" aria-hidden="true"><svg viewBox="0 0 300 420" fill="none"><g stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 5" stroke-linecap="round"><path d="M14 92V14h78M286 92V14h-78M14 328v78h78M286 328v78h-78"/><path d="M52 188h196M78 214h144"/><path d="M96 300c16-36 38-54 54-54s38 18 54 54v72H96z"/></g></svg><span class="p1">your names</span><span class="p2">your day, your place</span><span class="p3">your artwork</span></div>
-        <div class="sg-art" id="art" aria-hidden="true"></div>
-        <div class="sg-text" aria-hidden="true"><small id="c-occ"></small><b id="c-names"></b><span id="c-when"></span></div>
-        <div class="sg-open" id="open" aria-hidden="true"></div>
-      </div>
-      <p class="sg-cap">Only a sketch of your idea. Our designers make the real one.</p>
+      <div class="sg-pad"><div class="sg-paper" id="paper" role="img" aria-label="A blank sheet, waiting for your idea"></div><div class="sg-open" id="open" aria-hidden="true"></div></div>
+      <p class="sg-cap"><span id="cap">Only a sketch of your idea. Our designers make the real one.</span> <button type="button" id="pause" hidden>Pause</button></p>
     </div>
 
     <form class="sg-form" id="idea" novalidate>
-      <h2>Tell us your idea and watch the page fill</h2>
+      <h2>Tell us your idea and watch it being drawn</h2>
       <p class="sg-hint">Answer only what you know today. Nothing is saved or sent until you choose WhatsApp, email or Instagram below.</p>
 
       <fieldset><legend>What are you celebrating?</legend>
@@ -86,10 +81,10 @@
 
       <fieldset><legend>How should it open?</legend>
         <div class="sg-chips">
-          <label><input type="radio" name="open" value="Palace doors" data-o="doors"><span>Palace doors</span></label>
-          <label><input type="radio" name="open" value="Velvet curtain" data-o="curtain"><span>Velvet curtain</span></label>
-          <label><input type="radio" name="open" value="Sealed envelope" data-o="envelope"><span>Sealed envelope</span></label>
-          <label><input type="radio" name="open" value="Something new, please surprise me" data-o=""><span>Surprise me</span></label>
+          <label><input type="radio" name="open" value="Kaleidoscope" data-o="kaleido"><span>Kaleidoscope</span></label>
+          <label><input type="radio" name="open" value="Folded paper" data-o="fold"><span>Folded paper</span></label>
+          <label><input type="radio" name="open" value="Colour in water" data-o="ink"><span>Colour in water</span></label>
+          <label><input type="radio" name="open" value="Something new, please surprise me" data-o="ask"><span>Invent one for me</span></label>
         </div>
         <button type="button" class="sg-replay" id="replay" hidden>Play the opening again</button>
       </fieldset>
@@ -109,36 +104,40 @@
 </section>
 
 <section class="sg-guest" aria-labelledby="g-h">
-  <div class="wrap">
-    <h2 id="g-h">Every guest gets their own link</h2>
-    <p>When they open it, the invitation speaks to them by name. Type a name to see.</p>
-    <p class="sg-dear"><label for="g-name">Dear</label> <input id="g-name" type="text" maxlength="28" value="Meera Aunty" autocomplete="off" spellcheck="false" aria-label="Guest name">,</p>
-    <p class="sg-dear2">we would be so happy to have you with us.</p>
+  <div class="wrap sg-gin">
+    <div><h2 id="g-h">Every guest gets their own link</h2>
+    <p>When they open it, the invitation speaks to them by name.</p>
+    <label class="sg-gname">Try one of your guests<input id="g-name" type="text" maxlength="22" autocomplete="off" spellcheck="false" placeholder="Type a name"></label></div>
+    <div class="sg-dear"><span class="sg-d1">Dear</span><div class="sg-drum" id="drum" role="img" aria-label="Guest names turning on a wheel"></div><span class="sg-d2">we would be so happy to have you with us.</span></div>
   </div>
 </section>
 
 <section class="sg-you wrap" aria-labelledby="y-h">
   <h2 id="y-h">You decide. We design.</h2>
   <dl>
-    <div><dt>The look</dt><dd>Colours, lettering and artwork made around your idea, in any style you love.</dd></div>
-    <div><dt>The opening</dt><dd>The first moment your guests see and touch: doors, a letter, a film, or something nobody has done before.</dd></div>
-    <div><dt>The animation</dt><dd>How each page moves, from falling petals to a scene from your story.</dd></div>
-    <div><dt>Your people</dt><dd>Parents, grandparents, brothers and sisters, with the names and order your family wants.</dd></div>
-    <div><dt>Your places</dt><dd>One venue or many, each with its own time and map.</dd></div>
-    <div><dt>Your words</dt><dd>Your message, in the language your family speaks at home.</dd></div>
+    <div data-w="look"><dt>The look</dt><dd>Colours, lettering and artwork made around your idea, in any style you love.</dd></div>
+    <div data-w="opening"><dt>The opening</dt><dd>The first moment your guests see and touch: a film, a game, a letter, or something nobody has done before.</dd></div>
+    <div data-w="move"><dt>The animation</dt><dd>How each page moves, from falling petals to a scene from your story.</dd></div>
+    <div data-w="people"><dt>Your people</dt><dd>Parents, grandparents, brothers and sisters, with the names and order your family wants.</dd></div>
+    <div data-w="places"><dt>Your places</dt><dd>One venue or many, each with its own time and map.</dd></div>
+    <div data-w="words"><dt>Your words</dt><dd>Your message, in the language your family speaks at home.</dd></div>
   </dl>
 </section>
 
 <section class="sg-steps" aria-labelledby="h-h">
   <div class="wrap">
     <h2 id="h-h">From your first message to your guests</h2>
-    <ol>
+    <ol class="sg-before">
       <li><b>Talk to us</b><p>On WhatsApp, Instagram or email, whichever you like.</p></li>
       <li><b>We agree the idea and the date</b><p>You know what we will make, and when it will be ready, before you pay.</p></li>
-      <li><b>Send your details</b><p>Names, photos, functions, places and guest list. Our 48 hours start when we have everything.</p></li>
+      <li><b>Send your details</b><p>Names, photos, functions, places and guest list.</p></li>
+    </ol>
+    <div class="sg-ruler" id="ruler"><p>Our 48 hours start when we have everything</p><div class="sg-ticks" aria-hidden="true"></div><p class="sg-hour" aria-hidden="true"><b id="hour">0</b> hours</p></div>
+    <ol class="sg-after" start="4">
       <li><b>You see it first</b><p>Check every name and date before any guest sees it.</p></li>
       <li><b>Share it</b><p>One link for each guest, ready for WhatsApp.</p></li>
     </ol>
+    <p class="sg-small">A bigger idea can need more than 48 hours. We tell you before you pay.</p>
   </div>
 </section>
 
@@ -166,7 +165,8 @@
 
 <section class="sg-end" aria-labelledby="e-h">
   <div class="wrap"><h2 id="e-h">What are you dreaming of?</h2>
-  <p><a class="btn btn-gold" data-chat="whatsapp" href="https://wa.me/919307449339" target="_blank" rel="noopener">WhatsApp</a><a class="btn sg-ghost" href="https://ig.me/m/nyotly" target="_blank" rel="noopener">Instagram</a><a class="btn sg-ghost" href="mailto:support@nyotly.com?subject=Nyota%20Signature">Email</a></p></div>
+  <p class="sg-dream" id="dream" aria-hidden="true"><span>A wedding told like a film</span></p>
+  <p class="sg-ways"><a class="btn btn-gold" data-chat="whatsapp" href="https://wa.me/919307449339" target="_blank" rel="noopener">WhatsApp</a><a class="btn sg-ghost" href="https://ig.me/m/nyotly" target="_blank" rel="noopener">Instagram</a><a class="btn sg-ghost" href="mailto:support@nyotly.com?subject=Nyota%20Signature">Email</a></p></div>
 </section>
 </main>
 <site-footer></site-footer>
