@@ -1,0 +1,44 @@
+@import url(/engine/kit.css);
+/* Single Screen: deep teal, coral and bulb yellow of an old picture palace; Limelight on a cream screen. */
+[data-theme="film-screening-001"]{--bg:#FFF3E2;--card:#FFFBF3;--ink:#1D2430;--soft:#4B4A52;--main:#0E5C63;--main-d:#0A3C44;--accent:#E8604C;--title:#A62E20;--name:#A62E20;--r:14px;--rb:10px;
+  --display:"Limelight",Georgia,serif;--body:"Josefin Sans",system-ui,sans-serif;--divider:url(/engine/templates/film-screening-001/assets/divider.svg);--dw:210px;--dh:36px;--name-size:clamp(2.8rem,13.5vw,4.6rem);--name-size-wide:clamp(4.4rem,7.4vw,7.4rem)}
+[data-theme="film-screening-001"] .inv{font-size:1.1rem}
+[data-theme="film-screening-001"] .inv[data-lcover=frame] .cover-inner{padding:120px clamp(48px,13.5vw,90px) 150px}
+[data-theme="film-screening-001"] .cover-heading{letter-spacing:.08em}
+/* the invitation is a title card from a silent film */
+[data-theme="film-screening-001"] .invite-card{background:#0A3C44;--ink:#FFF3E2;--soft:#D5E3DF;--name:#FFD27A;--main:#FFD27A;color:#FFF3E2;border-radius:0;box-shadow:inset 0 0 0 8px #0A3C44,inset 0 0 0 10px #F5B84B,inset 0 0 0 15px #0A3C44,inset 0 0 0 16px #F5B84B;padding-top:52px;padding-bottom:52px}
+/* countdown numbers like film leader */
+[data-theme="film-screening-001"] .cd-cell{background:linear-gradient(#0E5C6355,#0E5C6355) 50% 50%/100% 1px no-repeat,linear-gradient(#0E5C6355,#0E5C6355) 50% 50%/1px 100% no-repeat,#FFFBF3!important;box-shadow:inset 0 0 0 2px #0E5C63,inset 0 0 0 6px #FFFBF3,inset 0 0 0 7px #0E5C63!important}
+[data-theme="film-screening-001"] .sec-countdown{max-width:none}
+[data-theme="film-screening-001"] .evs{background:#FFFBF3}[data-theme="film-screening-001"] .inv[data-lcards=ticket] .evs-body::before{background:#A62E20}
+[data-theme="film-screening-001"] .evs:nth-child(even) .evs-body::before{background:#0E5C63!important}
+[data-theme="film-screening-001"] .sec-events{max-width:none;background:#F9DDBE}
+[data-theme="film-screening-001"] .sec-rsvp{max-width:none;background:#0A3C44;--title:#FFD27A;--soft:#DCE8E3;--main:#FFD27A;--on:#1D2430;--bg:#0A3C44}
+[data-theme="film-screening-001"] .sec-rsvp :is(.rsvp-form,.rsvp-thanks){--title:#A62E20;--soft:#4B4A52;--main:#0E5C63;--on:#fff}
+/* a round marquee of bulbs */
+[data-theme="film-screening-001"] .rsvp-seal{position:relative;background:#C13F2E;color:#FFF6E2;box-shadow:0 0 0 5px #0A3C44,0 0 0 13px #7E2219}
+[data-theme="film-screening-001"] .rsvp-seal::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:6px dotted #FFD98A;pointer-events:none}
+/* opening */
+.env.sc:has(.fm-stub){--sc-bg:#0A2230;--sc-accent:#FFD27A;--sc-name:#FFF3D9;--sc-ink:#FFF3E2;--sc-say:7.4%;--sc-size:12.2cqw;--sc-pill:rgba(10,28,40,.93)}
+.sc :is(.fm-lit,.fm-hall,.fm-bulb,.fm-beam){opacity:0}
+.sc .fm-stub{transform-origin:262px 692px;transform:translate(calc(var(--p)*34px),calc(var(--p)*6px)) rotate(calc(var(--p)*19deg))}
+.sc .fm-tm{transform:rotate(calc(var(--p)*-3deg))}
+.sc:not(.s-begun) .fm-stub{animation:fmNudge 3.6s ease-in-out infinite}@keyframes fmNudge{0%,70%,100%{transform:none}82%{transform:rotate(3deg)}}
+.sc.s-torn .fm-stub{transform:translate(150px,190px) rotate(80deg);opacity:0;transition:transform .9s cubic-bezier(.5,0,.8,.6),opacity .3s .6s}
+.sc.s-torn .fm-tm{transform:translate(-60px,210px) rotate(-26deg);opacity:0;transition:transform 1s cubic-bezier(.5,0,.8,.6),opacity .3s .7s}
+.sc.s-open .fm-hall{opacity:1;transition:opacity .5s ease}
+.sc .fm-door{transform-origin:0 50%}.sc :is(.d1,.d3){transform-origin:100% 50%}
+.sc.s-open .fm-door{transform:scaleX(.16);transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.sc.s-lit .fm-lit{opacity:1;transition:opacity .5s ease}.sc.s-lit .fm-dim{opacity:0;transition:opacity .6s ease}
+.sc.s-lit .fm-bulb{opacity:1;animation:fmChase .7s steps(1) 6 both}.sc.s-lit .b1{animation-delay:.35s}
+@keyframes fmChase{0%{opacity:1}50%{opacity:.25}100%{opacity:1}}
+.sc .fm-beam.q0{transform-origin:112px 372px;transform:rotate(-14deg)}.sc .fm-beam.q1{transform-origin:288px 372px;transform:rotate(14deg)}
+.sc.s-lit .fm-beam{opacity:.8;transform:none;transition:opacity .5s ease,transform 1.6s cubic-bezier(.3,0,.2,1)}
+.fmbits i{left:calc(62% + var(--r)*8%);top:calc(74% + var(--q)*10%);width:1.3cqw;height:1cqw;background:#F9E3BC}
+.sc.s-torn .fmbits i{animation:fmCrumb calc(.7s + var(--r)*.6s) calc(var(--q)*.2s) ease-in both}
+@keyframes fmCrumb{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(calc((var(--r) - .5)*50cqw),24cqh) rotate(300deg)}}
+[data-theme="film-screening-001"] .inv{--foot:url(/engine/templates/film-screening-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/film-screening-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="film-screening-001"] .inv{--rim-t:.17;--rim-b:.11}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="film-screening-001"] .inv{--rim-t:.16;--rim-b:.2}@media (max-width:899px){body[data-theme="film-screening-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:16fr 64fr 20fr;justify-content:stretch;align-content:stretch}body[data-theme="film-screening-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */
