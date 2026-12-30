@@ -1,0 +1,36 @@
+@import url(/engine/kit.css);
+/* Caps in the Sky: navy gowns under a clear morning; Fraunces has the soft authority of a printed degree. */
+[data-theme="graduation-ceremony-001"]{--bg:#F3F8FE;--card:#fff;--ink:#16264F;--soft:#47577F;--main:#B8400F;--main-d:#16264F;--accent:#FF6A3D;--title:#16264F;--r:10px;--tw:600;--track:-.015em;
+  --display:"Fraunces",Georgia,serif;--body:"DM Sans",system-ui,sans-serif;--divider:url(/engine/templates/graduation-ceremony-001/assets/divider.svg);--dw:210px;--dh:36px;--cover-at:13.4svh;--name-size:clamp(3rem,14vw,4.6rem)}
+[data-theme="graduation-ceremony-001"] .cover-inner{padding-bottom:33svh}
+[data-theme="graduation-ceremony-001"] .sec-cover{--soft:#33446F;background:#EAF4FE}[data-theme="graduation-ceremony-001"] .sec-cover .scroll-cue{display:none}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="graduation-ceremony-001"] .inv[data-lcover=full]:not(.inv-story) .k-art{width:100%;object-position:50% 100%}
+  body[data-theme="graduation-ceremony-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{width:min(56%,760px);margin:0 auto;padding:8.5svh 0 40svh}}
+/* the invitation sits on the same certificate as in the opening */
+[data-theme="graduation-ceremony-001"] .invite-card{border-radius:2px;border:1.5px solid #2E5FB8;outline:12px solid #fff;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px #9DBCEC,0 26px 44px -18px rgba(22,38,79,.55)}
+[data-theme="graduation-ceremony-001"] .sec-countdown{max-width:none;background:#16264F;--bg:#16264F;--ink:#fff;--title:#fff;--main:#FFB08F;--line:rgba(255,255,255,.28)}
+[data-theme="graduation-ceremony-001"] .sec-countdown:not(.sec-cover)::before{display:none}
+/* the day: an orange tassel cord runs from stop to stop */
+[data-theme="graduation-ceremony-001"] .inv[data-lcards=path]{--path:solid;--mark:#16264F}
+[data-theme="graduation-ceremony-001"] .inv[data-lcards=path] .evs::after{border-radius:4px;transform:rotate(45deg) scale(.82)}
+[data-theme="graduation-ceremony-001"] .inv[data-lcards=path] .evs:last-child .evs-body::after{content:"";position:absolute;left:9px;top:26px;width:13px;height:46px;border-radius:3px 3px 0 0;background:repeating-linear-gradient(90deg,#FF6A3D 0 2px,#D94A20 2px 3px);border-top:7px solid #D94A20}
+[data-theme="graduation-ceremony-001"] .sec-info{max-width:none;background:#DCEBFC}[data-theme="graduation-ceremony-001"] .info-ico{background:#16264F;color:#fff}
+[data-theme="graduation-ceremony-001"] .rsvp-seal{border-radius:0;box-shadow:none;clip-path:polygon(50% 0,58% 9%,69% 4%,74% 15%,86% 14%,87% 26%,97% 31%,93% 42%,100% 50%,93% 58%,97% 69%,87% 74%,86% 86%,74% 85%,69% 96%,58% 91%,50% 100%,42% 91%,31% 96%,26% 85%,14% 86%,13% 74%,3% 69%,7% 58%,0 50%,7% 42%,3% 31%,13% 26%,14% 14%,26% 15%,31% 4%,42% 9%)}
+/* opening */
+body[data-theme="graduation-ceremony-001"] .env.sc{--sc-bg:#2C72C8;--sc-ink:#fff;--sc-say-ink:#33446F;--sc-accent:#FF8A5E;--sc-name:#16264F;--sc-say:37%;--sc-size:10.6cqw;--sc-weight:600;--sc-pill:#101C3D}
+[data-theme="graduation-ceremony-001"] .env.sc>.sc-plaque{color:#0E1A3A}
+[data-theme="graduation-ceremony-001"] .sc-say{left:20%;right:20%}[data-theme="graduation-ceremony-001"] .sc-line{font-size:max(12px,3.5cqw)}
+[data-theme="graduation-ceremony-001"] .sc .win{transform:translateY(calc((var(--p) - 1)*344px))}[data-theme="graduation-ceremony-001"] .sc .sheet{transform:translateY(calc((1 - var(--p))*344px))}
+[data-theme="graduation-ceremony-001"] .sc .broll{transform:translateY(calc(var(--p)*344px)) scaleY(calc(1 - var(--p)*.42))}
+[data-theme="graduation-ceremony-001"] .sc .bow{transform:translateY(calc(var(--p)*300px)) rotate(calc(var(--p)*50deg));opacity:calc(1.15 - var(--p)*2.2)}[data-theme="graduation-ceremony-001"] .sc .band{opacity:calc(1 - var(--p)*5)}
+[data-theme="graduation-ceremony-001"] .sc:not(.s-begun) .bow{animation:grBow 4s ease-in-out infinite}@keyframes grBow{50%{transform:rotate(3deg)}}
+[data-theme="graduation-ceremony-001"] .sc .seal{opacity:0;transform:scale(2.2) rotate(-40deg)}[data-theme="graduation-ceremony-001"] .sc.s-seal .seal{opacity:1;transform:none;transition:transform .45s cubic-bezier(.4,0,.3,1.4),opacity .2s}
+[data-theme="graduation-ceremony-001"] .sc .arms{transform:translateY(120px)}[data-theme="graduation-ceremony-001"] .sc.s-throw .arms{transform:none;transition:transform .45s cubic-bezier(.2,.8,.3,1.2)}
+[data-theme="graduation-ceremony-001"] .sc .cap{transform:translate(var(--x),var(--y)) scale(var(--z)) rotate(var(--t))}
+[data-theme="graduation-ceremony-001"] .sc.s-throw .cap{transform:none;transition:transform 1.5s cubic-bezier(.12,.75,.25,1.06)}[data-theme="graduation-ceremony-001"] .sc.s-throw .c1{transition-duration:1.25s}[data-theme="graduation-ceremony-001"] .sc.s-throw .c3{transition-duration:1.8s}[data-theme="graduation-ceremony-001"] .sc.s-throw .c4{transition-duration:1.65s}[data-theme="graduation-ceremony-001"] .sc.s-throw .c6{transition-duration:2s}
+[data-theme="graduation-ceremony-001"] .inv{--foot:url(/engine/templates/graduation-ceremony-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/graduation-ceremony-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="graduation-ceremony-001"] .inv{--sky:.32}
+@media (max-width:899px){body[data-theme="graduation-ceremony-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="graduation-ceremony-001"] .inv{--sky:.4}@media (max-width:899px){body[data-theme="graduation-ceremony-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

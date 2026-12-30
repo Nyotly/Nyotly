@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Graduation day: a tied scroll over the campus lawn. The guest pulls down, the ribbon falls away and the certificate unrolls;
-// the class throws its caps into the sky, the seal lands and the name is written on the certificate.
-// Art: scripts/art/d_graduation_ceremony.py. No fixed date in the year; the demo uses Saturday, 17 July 2027.
+// Graduation day: a mortarboard seen from above. The guest carries the tassel across to the left, as graduates do; the caps go up and the name comes down (own.js). College and people are invented.
+// Artwork: lit cap, gown and degree made by scripts/art/lit/degree.py, with the owner's painted books and camera. No fixed date in the year; the demo uses Saturday, 17 July 2027.
 export const config = design({
   id: 'graduation-ceremony-001', name: 'Caps in the Sky', occasion: 'education', for: ['graduation-ceremony'], titleSuffix: 'Graduation Day invitation',
   words: { name: 'Event, graduate or school name', sub: 'Line below (e.g. class and college)', date: 'Graduation date', time: 'Start time' },
-  card: { opens: 'Unroll the scroll, caps fly', style: 'Modern', palette: 'light',
-    summary: 'A graduation invitation: guests pull down to untie and unroll a certificate, and the graduating class throws its caps into a clear blue sky.',
-    features: ['Unrolling certificate opening', 'Original campus and graduates', 'Ceremony timings step by step', 'Notes for graduates and parents', 'Countdown to the ceremony', 'Venue with Google Maps', 'Guest RSVP', 'Elegant music'] },
+  card: { opens: 'Turn the tassel', style: 'Modern', palette: 'light',
+    summary: 'A graduation day invitation: a cap with its tassel on the right. Your guest carries it across to the left, as graduates do, the caps go up and the name comes down.',
+    features: ['A tassel to turn', 'Caps to throw over the lawn', 'A degree scroll that unrolls', 'Days on the clock tower', 'Gown, degree, cap and lunch', 'Signed yearbook portraits', 'A procession up the drive', 'Book spines for your notes', 'A certificate in the guest’s name', 'A photographer who counts to three'] },
   fonts: ['Fraunces:opsz,wght@9..144,500;9..144,600', 'DM Sans:wght@400;500;600;700'],
   palette: { sky: '#EAF4FE', navy: '#16264F', royal: '#2E5FB8', tangerine: '#FF6A3D', white: '#FFFFFF' },
-  look: { foot: 'wide', cover: 'full', cards: 'path', count: 'line', info: 'list' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 230, dir: 1 }, kicker: 'Four years, one scroll', sayKick: 'You are invited to', prompt: 'Pull down to unroll', label: 'Invitation: Graduation Day',
-    steps: [[120, 'throw'], [900, 'seal']], nameAt: 700, leaveAt: 4300 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:47:00Z',
+  opening: { kicker: 'Four years, one tassel', sayKick: 'You are invited to', prompt: 'Turn the tassel across', label: 'Invitation: Graduation Day' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the caps go up', events: 'How the day goes', venue: 'On campus', info: 'Before you come', rsvp: 'Who is coming with you?' },
   demo: {
     cover: { partnerA: 'Graduation Day', subtitle: 'Class of 2027, Aravali Crest College (demo)', heading: 'We made it', message: 'Come and watch us cross the stage, collect the scroll and throw our caps.', date: '2027-07-17', time: '10:30', city: 'Jaipur, Rajasthan' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Tell us the graduate’s name and how many guests will come.', deadline: '2027-07-05', closing: ['Caps up at 12:40', 'Thank you for every lift, every tiffin and every phone call.', 'The Class of 2027']
   }
 });
+config.demo.gallery = { show: true, title: 'From the yearbook', items: [{ photo: 'asset:mehul', caption: 'Mehul, most likely to be on time' }, { photo: 'asset:saanvi', caption: 'Saanvi, library, second table on the left' }] };
+config.assets = {
+  mehul: { src: '/assets/nyotly-birthday/04-adults/man-maroon-suit-b.webp', alt: 'A sample photograph of a man smiling' },
+  saanvi: { src: '/assets/nyotly-birthday/04-adults/woman-lilac-dress-d.webp', alt: 'A sample photograph of a woman smiling' }
+};
 export default config;
