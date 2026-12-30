@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-28T09:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:12:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Colour day: the guest spins a flat colour wheel (eight colours, one sign each). It stops on yellow, yellow floods the screen and a
 // grid of yellow things appears. The whole page is then one colour plus navy. The demo is a Yellow Day.

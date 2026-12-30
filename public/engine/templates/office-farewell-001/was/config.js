@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-28T09:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:12:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Office farewell: a colleague's last afternoon. The guest packs the five things left on the desk into a cardboard box, and the
 // team's doodles and signatures appear on it. Different from the travel suitcase of farewell-party: this one stays at the desk.

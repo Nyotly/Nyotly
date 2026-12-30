@@ -9,7 +9,7 @@ export const config = design({
     features: ['A wall to paint', 'Ducks that squeak', 'A letter with sponge prints', 'Days in a sunflower', 'Mango, paint pots and a tiffin', 'Photos in blots of paint', 'The yellow school bus', 'A sock and a banana for your notes', 'A paper crown with your child’s name', 'Paint to mix at the end'] },
   fonts: ['Unbounded:wght@600;800', 'Onest:wght@400;500;600;700'],
   palette: { yellow: '#FFD91F', amber: '#FFAE00', navy: '#1D1B4C', white: '#FFFFFF', blue: '#1F6FEB' }, coverWide: 'wide.svg',
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:12:00Z',
   opening: { kicker: 'This wall is far too white', sayKick: 'You are invited to', prompt: 'Roll it up and down', label: 'Invitation: Colour Day' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
