@@ -27,7 +27,7 @@ export const config = {
 
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
   live: true,
-  own: true, since: '2026-12-30T03:40:00Z', first: '2026-12-25T21:35:00Z',   // own.js: the opening and the page
+  own: true, since: '2026-12-30T11:23:00Z', first: '2026-12-25T21:35:00Z', mid: '2026-12-30T03:40:00Z',   // own.js: the opening and the page
   opening: { type: 'own', sayKick: 'You are invited to', prompt: 'Push the bangles aside', label: 'Invitation: push the glass bangles aside' },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2500, optIn: true },
 

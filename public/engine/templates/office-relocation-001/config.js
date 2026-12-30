@@ -9,7 +9,7 @@ export const config = design({
     features: ['Tape gun to run across the box', 'A box with something else in it', 'Letter in bubble wrap that pops', 'One carton a day until the move', 'Office chairs that spin for every hour', 'Photos that straighten themselves', 'A loaded tempo in traffic', 'File drawers for what changes', 'A mug with the guest’s name', 'An office cat to find'] },
   fonts: ['Barlow Condensed:wght@500;600;700', 'Barlow:wght@400;500;600;700'],
   palette: { orange: '#F2641C', slate: '#2C3138', concrete: '#BFC3C9', paper: '#F7F4EF', plant: '#3F8A62' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T03:40:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:23:00Z', first: '2026-12-30T03:40:00Z',
   opening: { kicker: 'We are moving', sayKick: 'New address for', prompt: 'Pull the tape across', label: 'Invitation: our office is moving' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

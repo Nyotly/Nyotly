@@ -9,7 +9,7 @@ export const config = design({
     features: ['A road of lamps to light by hand', 'A car to send home', 'Letter under a street lamp', 'Days as rings on the water', 'A lamp for every hour', 'Photos on an open-air screen', 'A shuttle with its lights on', 'Park signposts for your notes', 'A letter box with the guest’s name', 'Stones to skip across the lake'] },
   fonts: ['Marcellus', 'Mulish:wght@400;500;600;700'],
   palette: { night: '#041A15', forest: '#0B3A2D', gold: '#E3BE6E', lamp: '#FFD98A', water: '#1C6673' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T03:40:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:23:00Z', first: '2026-12-30T03:40:00Z',
   opening: { kicker: 'A new address, by night', sayKick: 'You are invited to see', prompt: 'Follow the road', label: 'Invitation: a real estate project launch' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
