@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T02:12:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Pothi (pothi-path-puja-001) — Puja / Path, a book. Design studio batch 6, 19 Dec 2026.
 // The third NYOTLY book design (layout: 'book') and the first for a puja: guests turn pages left and right.

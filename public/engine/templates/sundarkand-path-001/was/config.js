@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T02:12:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Sundarkand Path: the fifth kand of the Ramcharitmanas opens with Hanuman ji's leap over the ocean to Lanka. The guest pulls
 // upward and a gada with a saffron pennant crosses from Bharat's shore, past golden Mainak hill, to the gate of the golden city.

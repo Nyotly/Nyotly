@@ -10,7 +10,7 @@ export const config = design({
     features: ['A knot of thanks to untie', 'A chamar to wave at the darbar', 'Letter under a veil', 'Days inside a coconut', 'The evening on covered thalis', 'Photos with a gold-edged ribbon', 'A pinwheel that finds the way', 'Notes in little boxes of colour', 'Guest’s name tied to the grille', 'Her lion at the door'] },
   fonts: ['Rozha One', 'Martel Sans:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { chunri: '#C3143F', rani: '#8A0B34', gota: '#FFD98A', sindoor: '#E4305F', deep: '#4A0618' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:12:00Z',
   opening: { kickerHi: 'जय माता दी', kicker: 'A wish came true', sayKick: 'Mata ki Chowki with', prompt: 'Pull the loose end down', label: 'Invitation: Mata ki Chowki' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the jyot is lit', events: 'The evening', venue: 'Come to the darbar', info: 'Good to know', rsvp: 'Will you sit with us?' },

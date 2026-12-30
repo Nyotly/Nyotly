@@ -11,7 +11,7 @@ export const config = design({
     features: ['A branch to pull and let go', 'Ashoka flowers to shake down', 'Letter in leaf shade', 'Days on the ring', 'The evening on the backs of waves', 'Photos seen through the boughs', 'A parrot that knows the way', 'Gutkas to open', 'A gutka kept with the guest’s name', 'A tail that becomes a throne'] },
   fonts: ['Rozha One', 'Mukta:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { sky: '#EAF6F5', ocean: '#0B5478', wave: '#3FA6AE', saffron: '#F2701E', gold: '#F0B23A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:12:00Z',
   opening: { kickerHi: '॥ जय श्री राम ॥', kicker: 'Hope came as a small ring', sayKick: 'Read the Sundarkand with', prompt: 'Pull the branch, then let go', label: 'Invitation: Sundarkand Path' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The path begins in', events: 'Our evening of path', venue: 'Where we will read', info: 'Good to know', rsvp: 'Will you read with us?' },

@@ -13,7 +13,7 @@ export const config = {
   timezoneOffset: '+05:30',
   layout: 'classic',
   singleName: true, slugWord: 'puja', titleSuffix: 'Puja invitation',
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:12:00Z',
 
   catalogue: {
     opening: 'moment', opens: 'Draw the palm leaves down', palette: 'jewel', style: 'Traditional',   // finder buckets; palm leaves are drawn down

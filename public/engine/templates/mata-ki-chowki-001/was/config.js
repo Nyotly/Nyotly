@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T02:12:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Mata ki Chowki: the darbar at home. The guest offers a chunri, the shringar and the flame; the kalash that stands for the Devi is
 // dressed, the jyot rises and her mukut shines. No face or figure is drawn. Art: scripts/art/d_mata_ki_chowki.py.

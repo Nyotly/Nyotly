@@ -10,7 +10,7 @@ export const config = design({
     features: ['A name that only colour reveals', 'A white kurta to ruin', 'Letter dipped in three dyes', 'Days on a full water balloon', 'A pichkari for every hour', 'Photos that got hit', 'A dog of five colours finds the way', 'Notes on the washing line', 'Guest’s name on the last gujiya', 'Pink that will not wash off'] },
   fonts: ['Modak', 'Quicksand:wght@500;600;700', 'Tiro Devanagari Hindi'],
   palette: { white: '#FFFFFF', gulal: '#E5106F', neel: '#5A35D6', haldi: '#FFB800', hara: '#06AE90' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-25T21:35:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:12:00Z', first: '2026-12-25T21:35:00Z',
   opening: { kicker: 'This kurta is far too clean', sayKick: 'Come play Holi with', prompt: 'Throw some colour', label: 'Invitation: Holi party' },
   music: { mood: 'cheerful' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
