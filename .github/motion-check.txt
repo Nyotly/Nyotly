@@ -1,4 +1,6 @@
-office-farewell-001
-office-farewell-001@old
-colour-day-001
-colour-day-001@old
+company-anniversary-001
+company-anniversary-001@old
+graduation-party-001
+graduation-party-001@old
+memorial-gathering-001
+memorial-gathering-001@old
