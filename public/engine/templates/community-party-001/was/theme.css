@@ -1,0 +1,40 @@
+@import url(/engine/kit.css);
+/* Bunting Lane: mustard sky, cobalt stripes, painted doors. Bungee was drawn for street signs, which is what this name is. */
+[data-theme="community-party-001"]{--bg:#FFFBEC;--card:#FFFFFF;--ink:#231B45;--soft:#4C456B;--main:#2B3FA8;--main-d:#1B2A7A;--accent:#FFC928;--title:#2B3FA8;--name:#C22A35;--line:#2b3fa833;--r:12px;
+  --display:"Bungee",Impact,sans-serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/community-party-001/assets/divider.svg);--dw:240px;--dh:40px;--name-size:clamp(2.6rem,12vw,3.9rem);--name-size-wide:clamp(3.2rem,5vw,5.2rem);--track:0}
+[data-theme="community-party-001"] .sec-title{font-size:clamp(1.6rem,7vw,2.3rem)}
+[data-theme="community-party-001"] .cover-date{font-size:clamp(1.1rem,4.7vw,1.5rem)}
+[data-theme="community-party-001"] .cover-heading{letter-spacing:.02em;text-transform:none;font-size:1.1rem;font-weight:700}
+/* the letter is a striped tablecloth with a card on it */
+[data-theme="community-party-001"] .invite-card{border-radius:6px;padding:20px;background:repeating-linear-gradient(90deg,#2B3FA8 0 22px,#fff 22px 44px);box-shadow:0 0 0 6px #FFC928,0 24px 34px -22px #231B45}
+[data-theme="community-party-001"] .invite-in{background:#fff;padding:28px 18px;border-radius:4px}[data-theme="community-party-001"] .invite-names{font-size:clamp(1.7rem,7.6vw,2.3rem)}
+/* countdown: four front doors on a yellow street */
+[data-theme="community-party-001"] .sec-countdown{max-width:none;background:linear-gradient(#FFC928 0 calc(100% - 52px),#E3A07A 0);margin-block:34px;padding-bottom:44px}[data-theme="community-party-001"] .sec-countdown>*{max-width:500px;margin-inline:auto}
+[data-theme="community-party-001"] .inv .sec-countdown::before{display:none}[data-theme="community-party-001"] .sec-countdown .sec-title{color:#231B45}
+[data-theme="community-party-001"] .cd-cell{border-radius:60px 60px 0 0;padding:34px 2px 26px;border:5px solid #FFF8EA;border-bottom:0;position:relative}[data-theme="community-party-001"] .cd-cell b{font-size:clamp(1.35rem,6vw,2rem)}
+[data-theme="community-party-001"] .cd-cell::after{content:"";position:absolute;right:7px;bottom:12px;width:7px;height:7px;border-radius:50%;background:#FFC928}
+[data-theme="community-party-001"] .cd-cell:nth-child(1){background:#C22A35}[data-theme="community-party-001"] .cd-cell:nth-child(3){background:#1F7540}[data-theme="community-party-001"] .cd-cell:nth-child(4){background:#6B3FA0}
+/* each part of the evening is a house of its own colour */
+[data-theme="community-party-001"] .evs{border-top:8px solid var(--hs,#2B3FA8);--title:var(--hs)}[data-theme="community-party-001"] .inv .evs-time{background:var(--hs)}[data-theme="community-party-001"] .evs-name{font-size:clamp(1.25rem,5.4vw,1.6rem)}
+[data-theme="community-party-001"] .evs:nth-child(1){--hs:#C22A35}[data-theme="community-party-001"] .evs:nth-child(2){--hs:#1F7540}[data-theme="community-party-001"] .evs:nth-child(3){--hs:#2B3FA8}[data-theme="community-party-001"] .evs:nth-child(4){--hs:#6B3FA0}
+[data-theme="community-party-001"] .info-item{--note:#FFE58F}[data-theme="community-party-001"] .info-item:nth-child(2){--note:#CFEBD6}[data-theme="community-party-001"] .info-item:nth-child(3){--note:#D5DCFA}[data-theme="community-party-001"] .info-item:nth-child(4){--note:#FFD3DF}[data-theme="community-party-001"] .info-item>span:not(.info-ico){color:#3B3558}
+[data-theme="community-party-001"] :is(.vn-card h3,.venue-name){font-size:1.3rem}
+/* reply: knock on the red door */
+[data-theme="community-party-001"] .sec-rsvp{max-width:none;background:#DDE8FF;margin-block:34px}[data-theme="community-party-001"] .sec-rsvp>*{max-width:560px;margin-inline:auto}
+[data-theme="community-party-001"] .rsvp-seal{width:118px;height:168px;border-radius:60px 60px 0 0;background:linear-gradient(90deg,transparent calc(50% - 1px),#7d1520 0 calc(50% + 1px),transparent 0),radial-gradient(circle at 62% 74%,#FFC928 5px,transparent 6px),#C22A35;box-shadow:0 0 0 8px #fff,0 8px 0 8px #D9B48F}
+[data-theme="community-party-001"] .rsvp-seal span{background:#C22A35;padding:2px 6px;font-size:1.15rem}[data-theme="community-party-001"] .rsvp-hint{margin-top:26px}
+[data-theme="community-party-001"] .closing-sig{font-size:1.05rem;line-height:1.4}
+/* opening */
+body[data-theme="community-party-001"] .env.sc{--sc-bg:#FFC928;--sc-ink:#231B45;--sc-accent:#FFC928;--sc-name:#C22A35;--sc-say:7.4%;--sc-size:12.6cqw;--sc-pill:#231B45;--sc-pill-ink:#fff}
+body[data-theme="community-party-001"] .sc-name{line-height:1}
+.sc .cpBun{--q:calc(1 - var(--p));transform-origin:50% 0;transform:translateY(calc(var(--q)*var(--d))) scaleY(calc(1 + var(--q)*.5))}
+.sc .u0{--d:58px}.sc .u1{--d:78px}.sc .u2{--d:104px}.sc .u3{--d:140px}.sc .u4{--d:186px}
+.sc.s-up .cpBun{transform:none;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.sc.s-lit .cpBun{animation:cpWave 3.2s ease-in-out .5s infinite}.sc .u1,.sc .u3{animation-delay:1s!important}@keyframes cpWave{0%,100%{transform:none}50%{transform:scaleY(1.09)}}
+.sc .cpRope{transform:translateY(calc(var(--p)*150px))}.sc:not(.s-begun) .cpRope{animation:cpTug 2.6s ease-in-out infinite}@keyframes cpTug{0%,60%,100%{transform:none}75%{transform:translateY(14px)}}
+.sc .cpWin{opacity:0}.sc.s-lit .cpWin{opacity:1;transition:opacity .8s ease}
+.sc .cpDish{transform-origin:50% 100%;transform:scale(0)}.sc.s-food .cpDish{transform:none;transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.sc.s-food .d1{transition-delay:.06s}.sc.s-food .d2{transition-delay:.12s}.sc.s-food .d3{transition-delay:.18s}.sc.s-food .d4{transition-delay:.24s}.sc.s-food .d5{transition-delay:.3s}.sc.s-food .d6{transition-delay:.36s}.sc.s-food .d7{transition-delay:.42s}.sc.s-food .d8{transition-delay:.5s}
+.cpPap i{left:calc(var(--r)*100%);top:-3%;width:9px;height:6px;background:#E5383B}.cpPap i:nth-child(3n){background:#2B3FA8}.cpPap i:nth-child(3n+1){background:#2F9E58}
+.sc.s-lit .cpPap i{animation:cpFall calc(2.6s + var(--q)*2s) linear calc(var(--q)*1.4s) both}@keyframes cpFall{0%{opacity:0;transform:none}8%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(105cqh) rotate(620deg)}}
+[data-theme="community-party-001"] .inv{--foot:url(/engine/templates/community-party-001/assets/cover.svg);--foot-r:1.2}
