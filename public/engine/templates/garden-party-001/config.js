@@ -1,21 +1,19 @@
 import { design } from '../../kit.js';
-// Garden party: a white iron gate under a wisteria arch in a hill-town garden. The guest pulls the gate; the haze clears, the wisteria
-// opens and butterflies come out over the lawn and the lemonade. Art: scripts/art/d_garden_party.py.
-// Demo date: Sunday 4 April 2027 (free choice, wisteria season). Pukhlein is a Khasi sweet of rice flour and jaggery, fried; sha is tea.
+// Garden party: a glass jug of lemonade and an empty glass on a lawn, wisteria overhead. The guest tips the jug and pours until the glass is full (own.js). Artwork: lit pieces made by
+// scripts/art/lit/garden.py. Demo date: Sunday 4 April 2027 (free choice, wisteria season). Pukhlein is a Khasi sweet of rice flour and jaggery, fried; sha is tea.
 // A Khasi couple does not share a clan name (marriage within the clan is taboo), so the hosts have two surnames.
 export const config = design({
   id: 'garden-party-001', name: 'Wisteria Gate', occasion: 'parties', for: ['garden-party'], titleSuffix: 'Garden party invitation', single: true,
   words: { name: 'Party name or host', sub: 'Line below the name', date: 'Party date', time: 'Gate opens at' },
-  card: { opens: 'Pull the garden gate', style: 'Floral', palette: 'pastel',
-    summary: 'A garden party invitation: guests pull open a white iron gate, wisteria blooms over the arch, and butterflies fly out from the lawn.',
-    features: ['Garden-gate opening', 'Original wisteria and flower border', 'Afternoon plan on a garden path', 'Countdown to the gate', 'Garden address with map', 'Weather and shoe notes', 'Guest RSVP'] },
+  card: { opens: 'Pour the lemonade', style: 'Floral', palette: 'pastel',
+    summary: 'A garden party invitation: a glass jug, an empty glass and wisteria overhead. Your guest tips the jug, pours until the glass is full, and the butterflies come out.',
+    features: ['A jug of lemonade to pour', 'A border that flowers as you touch it', 'Letter under a straw hat', 'Days on a dandelion clock', 'A pot that grows for every hour', 'Photos behind two leaves', 'A bee that knows the way', 'Croquet balls for your notes', 'A deck chair with the guest’s name', 'Ice cubes to drop'] },
   fonts: ['Rozha One', 'Alegreya Sans:wght@400;500;700;800'],
   palette: { leaf: '#2C6B41', lilac: '#BF9BEB', violet: '#5E3A9E', petal: '#FBF8FF', lemon: '#FFD84D' },
-  look: { foot: 'wide', cover: 'frame', cards: 'path', count: 'strip', info: 'grid' }, coverWide: 'wide.svg',
-  live: 'wide', acts: { leave: [200, 480, 3.2], rsvp: { cam: [200, 470, 390], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'x', by: 170, dir: 1 }, kicker: 'The garden is in flower', sayKick: 'The gate is open for', prompt: 'Pull the gate open', label: 'Invitation: a garden party',
-    steps: [[80, 'open'], [500, 'bloom'], [800, 'fly']], nameAt: 1500, leaveAt: 5200, bits: { n: 20, cls: 'gpPet' } },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'Nothing to hurry for', sayKick: 'Come and sit outside for', prompt: 'Tip the jug and pour', label: 'Invitation: a garden party' },
+  music: { mood: 'romantic', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The gate opens in', events: 'Along the path', venue: 'The garden', info: 'Before you wander in', rsvp: 'Will you come and sit outside?' },
   demo: {
     cover: { partnerA: 'Lemonade on the Lawn', subtitle: 'a garden party with Daphi and Banri', heading: 'The wisteria is out', message: 'It flowers for two weeks and it seems a pity to look at it alone.', date: '2027-04-04', time: '14:00', city: 'Laitumkhrah, Shillong' },
@@ -26,4 +24,9 @@ export const config = design({
     rsvp: 'Tell us how many chairs to carry out.', deadline: '2027-03-30', closing: ['Mind the daisies', 'Come through the white gate and follow the sound of ice in glasses.', 'Daphi & Banri']
   }
 });
+config.demo.gallery = { show: true, title: 'Behind the leaves', items: [{ photo: 'asset:daphi', caption: 'Daphi, who planted all of this' }, { photo: 'asset:banri', caption: 'Banri, who watered some of it' }] };
+config.assets = {
+  daphi: { src: '/assets/nyotly-birthday/04-adults/woman-lilac-dress-d.webp', alt: 'A sample photograph of a woman smiling' },
+  banri: { src: '/assets/nyotly-birthday/04-adults/man-cream-shirt-d.webp', alt: 'A sample photograph of a man laughing' }
+};
 export default config;
