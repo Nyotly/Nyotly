@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Photography exhibition: a darkroom bench under the red safelight. While the guest holds, the timer runs and a print comes up in
-// the tray, darkest tones first, as it does in real developer; then the white light goes on. The photograph is drawn by us.
-// Art: scripts/art/d_photography_exhibition.py. Demo date: Saturday 13 November 2027.
+// Photography exhibition: a tray of developer under the red lamp. The guest rocks it, a mountain lake comes up on the paper and the white light goes on (own.js). The photographer and the gallery are invented.
+// Artwork: four silver-print landscapes, computed by scripts/art/lit/chitra.py; no photograph is used. Demo date: Saturday, 13 November 2027.
 export const config = design({
   id: 'photography-exhibition-001', name: 'Safelight', occasion: 'entertainment', for: ['photography-exhibition'], titleSuffix: 'Photography exhibition invitation',
   words: { name: 'Exhibition title', sub: 'Line below (e.g. photographs by the artist)', date: 'Date of the opening', time: 'Opening time' },
-  card: { opens: 'Hold while the print develops', style: 'Modern', palette: 'dark',
-    summary: 'A photography exhibition invitation: under a red safelight, guests press and hold while a mountain lake develops in the tray, then the lights go on.',
-    features: ['Darkroom print opening', 'Original silver landscape', 'Opening evening on a film strip', 'Countdown to the opening', 'Gallery with Google Maps', 'Guest RSVP', 'Elegant music'] },
+  card: { opens: 'Rock the tray, develop the print', style: 'Refined', palette: 'dark',
+    summary: 'A photography exhibition invitation: a sheet of paper in a tray under the red lamp. Your guest rocks the tray, a mountain lake slowly comes up, the white light goes on and the name appears.',
+    features: ['A print that develops as you rock it', 'Three prints under picture lamps', 'A box of photographic paper for your words', 'Days on a strip of film', 'Hot apple, a red tray and the old camera', 'Portraits that arrive as negatives', 'A jeep up the valley road', 'Lens apertures for your notes', 'A print signed with the guest’s name', 'A cord for the red light'] },
   fonts: ['Syncopate:wght@700', 'IBM Plex Sans:wght@400;500;600;700'],
   palette: { black: '#100809', safelight: '#FF3A24', silver: '#D9DADC', paper: '#F6F4F2', ink: '#F4EFED' },
-  look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'tiles', info: 'grid' },
-  live: true, acts: { leave: [200, 410, 2.4], rsvp: { cam: [200, 400, 400], ar: 1 } },
-  opening: { act: 'hold', holdMs: 2800, kicker: 'Safelight on', sayKick: 'An exhibition of photographs', prompt: 'Hold to develop the print', label: 'Invitation to a photography exhibition',
-    steps: [[250, 'lift'], [700, 'light']], nameAt: 1500, leaveAt: 5200 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:11:00Z',
+  opening: { kicker: 'Red light on', sayKick: 'An exhibition of photographs', prompt: 'Rock the tray, left and right', label: 'Invitation to a photography exhibition' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Lights on in', events: 'Opening evening', venue: 'The gallery', info: 'Before you come', rsvp: 'Will you be there?', closing: 'See you in the light' },
   demo: {
     cover: { partnerA: 'Slow Light', subtitle: 'Photographs of the high lakes', heading: 'Rohan Negi (demo)', message: 'Thirty silver prints, one old film camera and nine winters in the high mountains.', date: '2027-11-13', time: '17:30', city: 'Dehradun, Uttarakhand' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Please reply so we can plan the darkroom groups.', deadline: '2027-11-08', closing: ['See you in the light', 'Take your time with each frame. The mountains did.', 'The Silver Room']
   }
 });
+config.demo.gallery = { show: true, title: 'Two portraits', items: [{ photo: 'asset:rohan', caption: 'Rohan Negi, nine winters up there' }, { photo: 'asset:ira', caption: 'Ira, who holds the reflector' }] };
+config.assets = {
+  rohan: { src: '/assets/nyotly-birthday/04-adults/man-cream-shirt-d.webp', alt: 'A sample photograph of a man smiling' },
+  ira: { src: '/assets/nyotly-birthday/04-adults/woman-floral-top-c.webp', alt: 'A sample photograph of a woman smiling' }
+};
 export default config;

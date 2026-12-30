@@ -1,0 +1,37 @@
+@import url(/engine/kit.css);
+/* Safelight: darkroom black and red with silver paper; Syncopate's wide capitals like the engraving on a lens ring. */
+[data-theme="photography-exhibition-001"]{--bg:#100809;--card:#1D1112;--ink:#F4EFED;--soft:#CBBEBB;--main:#FF7D69;--main-d:#FF7D69;--on:#1A0504;--accent:#FF3A24;--title:#F6F4F2;--name:#FFFFFF;--line:#ffffff2b;--r:3px;--rb:3px;--track:-.03em;--tw:700;
+  --display:"Syncopate","Arial Black",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--name-size:clamp(2.3rem,11.4vw,3.8rem);--name-size-wide:clamp(2.6rem,4.3vw,4.6rem);--art-h:54svh}
+[data-theme="photography-exhibition-001"] :is(.cover-names,.sec-title,.closing-title,.invite-names){text-transform:uppercase}
+[data-theme="photography-exhibition-001"] .sec-title{font-size:clamp(1.35rem,6vw,2rem);line-height:1.3}
+[data-theme="photography-exhibition-001"] .closing-title{font-size:clamp(1.5rem,6.6vw,2.2rem);line-height:1.25}
+[data-theme="photography-exhibition-001"] :is(.cover-date,.evs-name,.vn-card h3,.closing-sig){font-family:var(--body);letter-spacing:0}
+[data-theme="photography-exhibition-001"] .evs-name{font-size:1.4rem}
+/* a print with its white border, pegged up */
+[data-theme="photography-exhibition-001"] .invite-card{--ink:#1B1516;--soft:#4F4546;--name:#1B1516;--main:#A81E10;background:#F6F4F2;color:#1B1516;border-radius:1px;box-shadow:0 30px 50px -20px #000,inset 0 0 0 12px #F6F4F2,inset 0 0 0 13px #cfc8c5;overflow:visible;position:relative;transform:rotate(-1deg)}
+[data-theme="photography-exhibition-001"] .invite-card::after{content:"";position:absolute;top:-16px;left:18%;right:18%;height:34px;background:linear-gradient(90deg,#E39C88 0 6px,#8a3f31 6px 12px,transparent 12px) 0 0/12px 100% no-repeat,linear-gradient(90deg,#E39C88 0 6px,#8a3f31 6px 12px,transparent 12px) 100% 0/12px 100% no-repeat}
+[data-theme="photography-exhibition-001"] .invite-names{font-size:clamp(1.5rem,7vw,2.1rem)}
+[data-theme="photography-exhibition-001"] .cd-cell{background:#7E1209;color:#fff;box-shadow:inset 0 0 0 1px #FF6A55,0 0 34px -8px #FF3A24}
+[data-theme="photography-exhibition-001"] .cd-cell b{font-size:clamp(1.3rem,6vw,2rem);letter-spacing:-.06em}
+/* programme: frames beside a strip of film */
+[data-theme="photography-exhibition-001"] .inv[data-lcards=path] .evs::before{left:0;top:0;bottom:0;width:34px;border:0;display:block!important;background:repeating-linear-gradient(#F4EFED 0 6px,transparent 6px 14px) 4px 4px/5px 100% no-repeat,repeating-linear-gradient(#F4EFED 0 6px,transparent 6px 14px) 25px 4px/5px 100% no-repeat,#2B191A}
+[data-theme="photography-exhibition-001"] .inv[data-lcards=path] .evs::after{left:11px;top:9px;width:12px;height:18px;border-radius:1px;background:#FF7D69;box-shadow:0 0 14px #FF3A24}
+[data-theme="photography-exhibition-001"] .inv[data-lcards=path] .evs-body{padding:4px 0 34px 56px}
+[data-theme="photography-exhibition-001"] .info-ico{background:none;box-shadow:inset 0 0 0 2px var(--main);color:var(--main)}
+[data-theme="photography-exhibition-001"] .rsvp-seal{background:radial-gradient(circle at 40% 32%,#FF9A85,#FF5A44 62%,#E8402B);box-shadow:0 0 0 5px #100809,0 0 0 7px #FF5A44,0 0 60px #FF3A24}
+[data-theme="photography-exhibition-001"] .rsvp-seal span{font-size:1rem}
+/* opening */
+.env.sc:has(.ph-tray){--sc-bg:#140403;--sc-accent:#FF5A44;--sc-name:#FFFFFF;--sc-ink:#FFE9E4;--sc-say:11%;--sc-size:12cqw;--sc-weight:700;--sc-pill:rgba(20,4,3,.92)}
+.env.sc:has(.ph-tray) .sc-name{text-transform:uppercase;letter-spacing:-.04em}
+.env.sc:has(.ph-tray)>.sc-plaque{top:max(120px,20svh)}
+.sc .ph-t{opacity:clamp(0,calc((var(--p) - var(--k))*2.4),1)}
+.sc .ph-sec{transform:rotate(calc(var(--p)*720deg))}.sc .ph-min{transform:rotate(calc(var(--p)*60deg))}
+.sc .ph-glow{animation:phHum 6s ease-in-out infinite}@keyframes phHum{50%{opacity:.8}}
+.sc .ph-wave{transform:translateX(calc(var(--p)*10px))}
+.sc.is-down .ph-tray{animation:phRock 1.4s ease-in-out infinite}@keyframes phRock{0%,100%{transform:rotate(0)}25%{transform:rotate(.7deg) translateY(1px)}75%{transform:rotate(-.7deg) translateY(-1px)}}
+.sc.is-down .ph-wave{animation:phWave 1.4s ease-in-out infinite}@keyframes phWave{0%,100%{transform:translateX(-8px)}50%{transform:translateX(10px)}}
+.sc.s-lift .ph-print{transform:translateY(-4px) scale(1.045);transition:transform 1s cubic-bezier(.3,.9,.3,1)}
+.sc.s-lift .ph-wave{opacity:0;transition:opacity .6s ease}
+.sc.s-light .ph-red{opacity:0;transition:opacity 1.1s ease}
+.sc.s-light .ph-glow{animation:none;opacity:.55;transition:opacity 1.1s ease}
+[data-theme="photography-exhibition-001"] .inv{--foot:url(/engine/templates/photography-exhibition-001/assets/cover.svg);--foot-r:1.2}

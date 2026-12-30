@@ -1,0 +1,48 @@
+@import url(/engine/kit.css);
+/* One Auto, All of Us: hood yellow, body green and tar black, the three colours of a Delhi auto. Lilita One is as round as the hood. */
+[data-theme="friends-reunion-001"]{--bg:#FFCE33;--card:#FFF7DC;--ink:#1B1A17;--soft:#4A3F1E;--main:#0A5A32;--main-d:#0A5A32;--on:#FFF7DC;--accent:#E4452E;--title:#1B1A17;--name:#1B1A17;--line:#B98800;--r:16px;--tw:400;--track:0;--seal:50%;
+  --display:"Lilita One","Hind",sans-serif;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/friends-reunion-001/assets/divider.svg);--dw:220px;--dh:32px;--cover-at:clamp(60px,9svh,90px);--name-size:clamp(3rem,15.5vw,5rem);--name-size-wide:clamp(4rem,6.6vw,7rem)}
+[data-theme="friends-reunion-001"] .cover-heading{text-transform:none;letter-spacing:0;font-size:1.05rem}
+[data-theme="friends-reunion-001"] .cover-names{line-height:.96}[data-theme="friends-reunion-001"] .cover-msg{color:#33290D}[data-theme="friends-reunion-001"] :is(.cover-time,.cover-city){color:#33290D}
+[data-theme="friends-reunion-001"] .k-art{object-position:50% 100%}
+/* the painted back panel */
+[data-theme="friends-reunion-001"] .sec-invite{max-width:none;background:#1B1A17}
+[data-theme="friends-reunion-001"] .sec-invite::before{display:none!important}
+[data-theme="friends-reunion-001"] .invite-card{position:relative;overflow:visible;background:linear-gradient(#138A4B,#0A5A32);background:linear-gradient(#0E6B3B,#0A5A32);box-shadow:inset 0 0 0 5px #0A5A32,inset 0 0 0 9px #FFC91F,0 0 0 6px #1B1A17;border-radius:22px 22px 34px 34px;--ink:#FFF7DC;--soft:#FFF1C4;--main:#FFDF62;--name:#FFC91F;color:#FFF7DC;padding-block:54px}
+[data-theme="friends-reunion-001"] .invite-card::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:12px;border:0;inset-inline:26px;background:radial-gradient(circle at 6px 6px,#E4452E 5px,transparent 5.6px) 0 0/24px 12px}
+[data-theme="friends-reunion-001"] .invite-names{font-size:clamp(2.4rem,11vw,3.3rem);line-height:1}
+/* the meter */
+[data-theme="friends-reunion-001"] .cd-grid{padding:20px 12px 16px;background:#1B1A17;border-radius:18px;box-shadow:0 0 0 5px #E4452E,0 0 0 9px #1B1A17,0 24px 30px -18px #6B4A00;--ink:#FFF7DC}
+[data-theme="friends-reunion-001"] .cd-cell.cd-cell{color:#FFF7DC}[data-theme="friends-reunion-001"] .cd-cell b.cd-cell b,[data-theme="friends-reunion-001"] .sec-countdown .cd-cell b{color:#FF8A5C!important;font-variant-numeric:tabular-nums}
+/* the route: tar with a broken white line */
+.inv[data-lcards=path] .evs.evs::before{left:4px;width:26px;top:0;bottom:0;border:0;background:linear-gradient(#FFF7DC 50%,transparent 0) 50% 6px/3px 24px repeat-y,#1B1A17;display:block!important}
+.inv[data-lcards=path] .evs:first-child::before{border-radius:13px 13px 0 0}.inv[data-lcards=path] .evs:last-child::before{border-radius:0 0 13px 13px}
+.inv[data-lcards=path] .evs.evs::after{left:6px;top:5px;width:22px;height:22px;background:#E4452E;box-shadow:0 0 0 3px #FFF7DC}
+.inv[data-lcards=path] .evs.evs:nth-child(3n+1)::after{background:#2F6FD0}.inv[data-lcards=path] .evs.evs:nth-child(3n+2)::after{background:#1FA45C}
+[data-theme="friends-reunion-001"] .evs-dress{background:#FFF7DC}
+[data-theme="friends-reunion-001"] .sec-info{max-width:none;background:#1B1A17;--title:#FFC91F;--line:#6B5A20}[data-theme="friends-reunion-001"] .sec-info>*{max-width:560px;margin-inline:auto}[data-theme="friends-reunion-001"] .sec-info::before{display:none!important}
+[data-theme="friends-reunion-001"] .info-item{border-radius:26px!important}
+/* the reply is the horn */
+[data-theme="friends-reunion-001"] .rsvp-seal{background:radial-gradient(circle at 38% 30%,#4A4740,#1B1A17 55%);color:#FFC91F;box-shadow:0 0 0 7px #FFCE33,0 0 0 12px #C9CDD2,0 0 0 15px #7D848C}
+[data-theme="friends-reunion-001"] .closing-sig{color:#0A5A32}
+/* opening: everything rides on --p */
+body[data-theme="friends-reunion-001"] .env.sc{--sc-bg:#1B1A17;--sc-ink:#1B1A17;--sc-accent:#FFC91F;--sc-name:#1B1A17;--sc-say:8.5%;--sc-size:15.5cqw;--sc-pill:#1B1A17;--sc-pill-ink:#FFF7DC}
+.sc[data-act] :is(.fra-world,.fra-far,.fra-dash,.fra-auto){transform-box:view-box;transform-origin:0 0}
+.sc .fra-world{transform:translateX(calc(var(--p)*-800px))}.sc .fra-far{transform:translateX(calc(var(--p)*-260px))}.sc .fra-dash{transform:translateX(calc(var(--p)*-1040px))}
+.sc .fra-w{transform:rotate(calc(var(--p)*1500deg))}
+.sc .fra-out1{opacity:calc((.3 - var(--p))*40)}.sc .fra-out2{opacity:calc((.56 - var(--p))*40)}.sc .fra-out3{opacity:calc((.82 - var(--p))*40)}
+.sc :is(.fra-in1,.fra-l1){opacity:calc((var(--p) - .3)*40)}.sc :is(.fra-in2,.fra-l2){opacity:calc((var(--p) - .56)*40)}.sc :is(.fra-in3,.fra-l3){opacity:calc((var(--p) - .82)*40)}
+.sc:not(.s-begun) .fra-hop{animation:fraIdle 1.1s ease-in-out infinite}@keyframes fraIdle{50%{transform:translateY(1.6px)}}
+.sc :is(.fra-honk,.fra-lit){opacity:0}
+.sc.s-honk .fra-hop{animation:fraHop .7s cubic-bezier(.3,0,.4,1) both}@keyframes fraHop{0%,100%{transform:none}30%{transform:translateY(-16px) rotate(-2.4deg)}60%{transform:translateY(3px) rotate(1deg)}}
+.sc.s-honk .fra-honk{animation:fraHonk 1.5s ease-out both}@keyframes fraHonk{0%,30%,60%{opacity:0;transform:scale(.6)}15%,45%{opacity:1;transform:none}100%{opacity:0}}
+.sc.s-lit .fra-lit{opacity:1;transition:opacity .6s ease}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="friends-reunion-001"] .inv:not(.inv-story) .cover-inner{padding-bottom:290px;padding-top:30px}}
+@media (max-width:899px){[data-theme="friends-reunion-001"] .cover-inner{padding-bottom:300px}}
+[data-theme="friends-reunion-001"] .rsvp-seal{margin-bottom:24px}
+[data-theme="friends-reunion-001"] .inv{--foot:url(/engine/templates/friends-reunion-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/friends-reunion-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="friends-reunion-001"] .inv{--sky:.43}
+@media (max-width:899px){body[data-theme="friends-reunion-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="friends-reunion-001"] .inv{--sky:.46}@media (max-width:899px){body[data-theme="friends-reunion-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */
