@@ -1,0 +1,35 @@
+PASS kangan-baby-001 by touch
+PASS jhoola-baby-001 by touch
+PASS jhoola-baby-001@old by touch
+PASS kantha-baby-001 by touch
+PASS kangan-baby-001@old by touch
+PASS kantha-baby-001@old by touch
+PASS khilona-baby-001 by touch
+PASS moon-cradle-baby-001 by touch
+PASS khilona-baby-001@old by touch
+PASS moon-cradle-baby-001@old by touch
+PASS mundan-001 by touch
+PASS mundan-001@old by touch
+PASS nanhe-kadam-baby-001 by touch
+PASS nanhe-kadam-baby-001@old by touch
+PASS valaikappu-001 by touch
+PASS valaikappu-001@old by touch
+PASS gender-reveal-001 by touch
+PASS gender-reveal-001@old by touch
+FIX  kangan-baby-001@mid by touch
+     · guest: wrong styles
+     · guest: the new page
+     · after the owner goes back: wrong styles
+     · after the owner goes back: the new page
+FIX  khilona-baby-001@mid by touch
+     · guest: wrong styles
+     · guest: the new page
+     · after the owner goes back: wrong styles
+     · after the owner goes back: the new page
+FIX  moon-cradle-baby-001@mid by touch
+     · guest: wrong styles
+     · guest: the new page
+     · after the owner goes back: wrong styles
+     · after the owner goes back: the new page
+PASS enchanted-christmas-001 by touch
+22 designs, 3 with notes; the stand-in database answered 6103 requests
