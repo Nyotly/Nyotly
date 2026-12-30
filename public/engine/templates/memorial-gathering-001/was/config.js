@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:22:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Memorial gathering: before dawn, one white flower and an unlit candle rest on still water. The guest holds a finger on the
 // picture, the candle takes the flame, the light comes up slowly, and the name appears under "In loving memory of".

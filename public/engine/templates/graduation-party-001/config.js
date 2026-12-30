@@ -9,7 +9,7 @@ export const config = design({
     features: ['A model that rises floor by floor', 'A house with lights to switch on', 'A blueprint that unfolds', 'Days cut out of card', 'Samosas, paper caps and biryani', 'Photos under masking tape', 'Dividers that walk the way', 'Studio tools for your notes', 'A nameplate cut for each guest', 'Caps to throw together'] },
   fonts: ['Dela Gothic One', 'Work Sans:wght@400;500;600;700'],
   palette: { coral: '#DD4A35', navy: '#1B2A52', butter: '#FFC857', cream: '#FFF6EA', mint: '#7CC6B8' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:22:00Z',
   opening: { kicker: 'Five years, one model', sayKick: 'Caps off for', prompt: 'Pull it up', label: 'Invitation: a graduation party' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

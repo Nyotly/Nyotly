@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:22:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Graduation party at home (not the ceremony): the cap waits on a stack of books at the party table. The guest pulls it up, it flies,
 // three polaroids of the road here pop up, and the cap lands on the last one. Art: scripts/art/d_graduation_party.py.
