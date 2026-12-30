@@ -23,7 +23,7 @@ M = {
  'kraft': lambda: .05 * N(1, 6, 15) + .05 * N(6, 1, 16) + .05 * N(.8, seed=17) + .06 * N(30, seed=18),
  'velvet': lambda: .10 * N(40, 24, 19) + .06 * N(3, 1, 20) + .04 * N(.8, seed=21),
  'tiles': lambda: lit(9 * np.minimum(1, np.minimum(1 - tri(x, 80), 1 - tri(y, 80)) * 5.5) ** .5 + .5 * N(14, seed=22), .5, .0) - .32 * ((np.minimum(1 - tri(x, 80), 1 - tri(y, 80)) < .055)),
- 'marble': lambda: -.42 * np.exp(-np.abs(np.sin(T * 2 * x + T * 1 * y + 1.5 * N(34, seed=23))) * 13) + .12 * N(40, seed=24) - .2 * np.exp(-np.abs(np.sin(T * 1 * x - T * 3 * y + 1.8 * N(26, seed=25))) * 22),
+ 'marble': lambda: -.5 * np.exp(-np.abs(np.sin(T * 1 * x + T * 1 * y + 1.1 * N(60, seed=23) + .25 * N(9, seed=27))) * 26) * np.clip(N(40, seed=26) * .8 + .35, 0, 1) + .1 * N(40, seed=24) - .22 * np.exp(-np.abs(np.sin(T * 1 * x - T * 2 * y + 1.2 * N(44, seed=25) + .2 * N(8, seed=28))) * 40) * np.clip(N(30, seed=29) * .8 + .2, 0, 1),
  'clay': lambda: lit(1.6 * N(10, 26, 26) - 2.6 * (N(2.2, seed=27) > 2.5) + .4 * N(1.2, seed=28), .8),
  'quilt': lambda: lit(13 * np.sqrt(np.clip((1 - tri(x + y, 120)) * (1 - tri(x - y, 120)), 0, 1)) + .5 * N(2.4, seed=29), .62),
  'knit': lambda: lit(5 * np.abs(np.sin(T * 15 * x)) ** .7 * (1.3 + np.sin(T * 24 * (y + 9 * np.abs(((x / 32) % 1) - .5) * 2))) + .6 * N(1.4, seed=30), .42),
@@ -40,9 +40,9 @@ M = {
 W = {'tiles': (.7, .6), 'quilt': (.5, .5), 'oxide': (.5, .6), 'satin': (.55, .5), 'marble': (.7, .5)}
 def soften():   # after out(): quieter surfaces, so words on them stay easy to read; velvet keeps its nap and loses its clouds
     from scipy.ndimage import gaussian_filter as G
-    for k, f in {'satin': .38, 'velvet': 1, 'marble': .9, 'kraft': .9, 'oxide': .4, 'ripple': .65, 'grass': .8, 'knit': .85, 'tiles': .8, 'clay': .8, 'plaster': .85, 'stone': .8, 'towel': .8}.items():
+    for k, f in {'satin': .38, 'velvet': 1, 'marble': .9, 'kraft': .9, 'oxide': .6, 'ripple': .65, 'grass': .8, 'knit': .85, 'tiles': .8, 'clay': .8, 'plaster': .85, 'stone': .8, 'towel': .8}.items():
         a = np.asarray(Image.open(f'{O}/{k}.webp').convert('L'), float) - 127
-        if k in ('velvet', 'marble', 'kraft'): a = a - .8 * G(a, 9, mode='wrap')
+        if k in ('velvet', 'marble', 'kraft', 'oxide'): a = a - .8 * G(a, 9, mode='wrap')
         Image.fromarray(np.clip(127 + a * f, 0, 255).round().astype('uint8')).save(f'{O}/{k}.webp', quality=82, method=6)
 if __name__ == '__main__':
     import sys

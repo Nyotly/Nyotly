@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:09:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Moon Cradle v2 (moon-cradle-baby-001) — Baby welcome. Premium pass, Dec 2026.
 // "Lori": a crescent-moon palna rocks to a lullaby as the stars hush on, then night turns to a soft dawn. Inside, a watercolour

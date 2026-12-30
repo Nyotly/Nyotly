@@ -53,8 +53,9 @@
 @media (prefers-reduced-motion:reduce){.kn *,.cb-on *{transition:none!important;animation:none!important}.kn.is-open .kn-toy,.kn.is-open .kn-rope,.kn.is-open .kn-knob{display:none}}
 @keyframes knP{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
 
-.kn-ask,.kn-ask *,.kn-kick{font-family:"Bree Serif","Tiro Devanagari Hindi",serif}
+.kn-ask,.kn-ask *,.kn-kick{font-family:"Bree Serif","Tiro Devanagari Hindi","Noto Serif Devanagari",serif}.kn .kn-ask b[lang]{font-family:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif}
 
 /* lit cards */
 /* lit edges */
 /* lit rims */
+.kn .ow-stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:url(/engine/party-kit/m/wood.webp) 0 0/240px,radial-gradient(ellipse 80% 40svh at 50% 58%,#fff,#7f7f7f 90%);background-blend-mode:hard-light;mix-blend-mode:soft-light}

@@ -25,7 +25,7 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
-look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:01:00Z', first: '2026-12-30T02:51:00Z',
+look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:09:00Z', first: '2026-12-30T02:51:00Z',
   live: true,
   opening: { type: 'own', kicker: 'Will you walk with me?', sayKick: 'You are invited to welcome', prompt: 'Left foot first', label: 'Invitation: walk the first small steps' },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2500, optIn: true },

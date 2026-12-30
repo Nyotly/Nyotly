@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:09:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Kantha (kantha-baby-001) — Baby & children celebrations. Design studio batch 4, 19 Dec 2026.
 // Concept: a grandmother's kantha. The cloth is plain until the guest runs a finger over it; the running stitches come up behind, until two fish and a lotus swim in a ring

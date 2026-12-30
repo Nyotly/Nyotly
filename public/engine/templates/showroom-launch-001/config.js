@@ -8,7 +8,7 @@ export const config = design({
     summary: 'A showroom launch invitation: one spotlight, one shape under crimson silk. Your guest takes hold and draws it off; it slides, it catches on the roof, and then the lamps come on.',
     features: ['Silk that moves with the hand', 'A horn, and colours to try', 'Letter behind a rainy windscreen', 'Days on a speedometer', 'A number plate for every hour', 'Photos in the driving mirror', 'A night drive to the door', 'Dashboard buttons for your notes', 'A plate with the guest’s name', 'A car wash, done properly'] },
   fonts: ['Tenor Sans', 'Jost:wght@400;500;600;700'], palette: ['#151012', '#A3142B', '#F3C9B8', '#DDD6D5'],
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T03:40:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:01:00Z', first: '2026-12-30T03:40:00Z',
   opening: { kicker: 'One evening, one unveiling', sayKick: 'You are invited as', prompt: 'Draw the silk to the right', label: 'Invitation: Showroom Launch' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

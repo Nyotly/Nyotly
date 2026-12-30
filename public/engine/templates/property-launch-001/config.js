@@ -9,7 +9,7 @@ export const config = design({
     features: ['A paper house that stands up', 'A sun to move round the model', 'Letter on an unrolling blueprint', 'Days on a sliding scale', 'Floor plans that draw themselves', 'Photos behind paper flaps', 'Compasses that walk the contours', 'Material samples to lift', 'A door plate with the guest’s name', 'A paper hill to plant'] },
   fonts: ['Josefin Sans:wght@300;400;600', 'Figtree:wght@400;500;600;700'],
   palette: { paper: '#F7F5F0', putty: '#DAD4C6', blueprint: '#2456A6', ink: '#1C2740', lamp: '#FFC86B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T03:40:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:01:00Z', first: '2026-12-30T03:40:00Z',
   opening: { kicker: 'You are invited to a launch', sayKick: 'Introducing', prompt: 'Draw the page down', label: 'Invitation: a property launch' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
