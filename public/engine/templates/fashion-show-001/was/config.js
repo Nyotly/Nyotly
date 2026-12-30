@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T07:47:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Fashion show: the guest pulls up and walks down the runway; each light frame switches on as they pass, up to a pleated
 // handloom gown with a draped pallu. White, black and one acid green. Art: scripts/art/d_fashion_show.py.

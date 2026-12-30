@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T07:47:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // School talent show: the guest sits at the judges' desk. Three buzzers; each press lights one lamp, one beam and one third of the
 // bulbs on the great star. When all three are on, the star glows and the acts take the stage.

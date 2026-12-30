@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T07:47:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Thank-you gathering (family and friends, not business): three brown-paper parcels on a plum check cloth. Each string is untied,
 // the paper folds away and shows a jar of marmalade, a flower card and a basket of marigolds. Art: scripts/art/d_thank_you_gathering.py.

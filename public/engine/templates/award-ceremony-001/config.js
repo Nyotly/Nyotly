@@ -9,7 +9,7 @@ export const config = design({
     features: ['A crystal that splits the light', 'Seven crystals and who they are for', 'A citation in a silver border', 'Days inside a ring of colour', 'Veena, crystal, lectern and coffee', 'Photos in silver frames', 'A city bus to the hall', 'Silver discs for your notes', 'The guest’s name cut in crystal', 'A hall that stands up'] },
   fonts: ['Marcellus', 'Figtree:wght@400;500;600;700'],
   palette: { silver: '#EFEDF6', violet: '#5B2A9D', velvet: '#35105F', steel: '#8C86A3', white: '#FFFFFF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:47:00Z',
   opening: { kicker: 'It only needs the light', sayKick: 'You are invited to', prompt: 'Turn the crystal', label: 'Invitation: award ceremony' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

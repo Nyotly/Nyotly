@@ -9,7 +9,7 @@ export const config = design({
     features: ['A loom that weaves', 'Three lengths of cloth that ripple', 'A woven label', 'Days on pattern paper with pins', 'Soda, a tailor’s form and a shuttle', 'Photos as pinned swatches', 'A cycle cart of cloth', 'Spools for your notes', 'The guest’s name woven in a tape', 'A form that changes clothes'] },
   fonts: ['League Gothic', 'Instrument Sans:wght@400;500;600;700'],
   palette: { white: '#FFFFFF', black: '#0B0B0D', acid: '#D6FF2E', grey: '#E9EAED', ink: '#0B0B0D' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:47:00Z',
   opening: { kicker: 'The loom is set', sayKick: 'First look', prompt: 'Slide the shuttle across', label: 'Invitation to a fashion show' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

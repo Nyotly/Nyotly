@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T07:47:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Award ceremony: a violet velvet cover hangs over the plinth in a silver hall. One touch draws it up on its cord, lines of light
 // meet and build a crystal trophy, and the name of the honours appears above it. Made for civic, professional and community awards.

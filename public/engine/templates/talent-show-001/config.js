@@ -9,7 +9,7 @@ export const config = design({
     features: ['A lemon that starts a juggle', 'One more lemon at every touch', 'A puppet booth for your words', 'Days on a drum', 'Hat, tabla and a voting star', 'Photos on the judges’ paddles', 'A unicycle to the stage', 'Falling stars for your notes', 'The guest’s name on a dressing-room door', 'A hat that has not finished'] },
   fonts: ['Bowlby One', 'Outfit:wght@400;500;600;700'],
   palette: { magenta: '#B5106F', pink: '#F0308F', yellow: '#FFD21F', cyan: '#12B8C6', purple: '#3E1570' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:47:00Z',
   opening: { kicker: 'Somebody has to start', sayKick: 'It is a yes for', prompt: 'Throw the lemon up', label: 'Invitation: school talent show' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
