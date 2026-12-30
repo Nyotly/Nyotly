@@ -2997,3 +2997,9 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 @media (prefers-reduced-motion:reduce){.ts-draw img+img,.tri-sec .ts-draw img+img{clip-path:none;transition:none;animation:none}}
 /* the ribbon leads to Nyota Signature, so that page does not repeat it */
 body[data-page="signature"] .hdr4-ribbon{display:none}
+
+/* the ribbon's features: each holds for 5 seconds, then rises away for the next; hover, focus or "reduce motion" keeps it still */
+.rb-go{display:inline-flex;align-items:center;gap:.4em}.rb-ft{display:inline-grid;overflow:hidden;line-height:1.5}.rb-ft>span{grid-area:1/1;opacity:0;animation:rbFt 35s linear calc(var(--i)*5s) infinite both}
+.hdr4-ribbon:is(:hover,:focus-visible) .rb-ft>span{animation-play-state:paused}
+@keyframes rbFt{0%{opacity:0;transform:translateY(90%);animation-timing-function:cubic-bezier(.2,.8,.2,1)}1.4%,13.2%{opacity:1;transform:none}13.2%{animation-timing-function:ease-in}14.28%,100%{opacity:0;transform:translateY(-90%)}}
+@media (prefers-reduced-motion:reduce){.rb-ft>span{animation:none}.rb-ft>span:first-child{opacity:1}}
