@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Studio opening: clay on a turning wheel. The guest draws it upwards and it rises under the finger; outwards and the belly widens (own.js). Whatever shape they leave is glazed in indigo
 // and filled with dried flowers. Artwork: original NYOTLY drawings, in own.js. Demo date: Sunday 7 February 2027 (any date works).

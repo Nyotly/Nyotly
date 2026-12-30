@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Office relocation: one last carton, still open, with the office cat in it. The guest runs the tape across and it is shut (own.js). Below is the unpacking.
 // Artwork: original NYOTLY drawings, in own.js. Demo date: Monday 5 April 2027.

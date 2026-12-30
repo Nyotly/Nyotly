@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Restaurant Opening: first night, hot tandoor. The guest takes the raw naan up on its cushion and slaps it on the clay wall; it puffs, and the kitchen is open (own.js).
 // The food is vegetarian so any restaurant can use the pictures. Artwork: original NYOTLY drawings, in own.js. Demo date: Friday 9 April 2027.

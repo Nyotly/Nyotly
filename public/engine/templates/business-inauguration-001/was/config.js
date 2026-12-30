@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Business inauguration: a red cloth bahi-khata lies open at its first page. The guest carries a carved block from the kumkum dish and prints shubh, swastik and labh wherever they
 // like (own.js). Below is a Sanganer block printer's workshop. Artwork: original NYOTLY drawings, in own.js.

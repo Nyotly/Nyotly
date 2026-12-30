@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Family get-together: a long wooden table seen from above on blue cement tiles. The guest pulls the table runner open; the dishes
 // come out one by one behind it, then every plate is filled, the chairs are drawn in and the dice land on the ludo board.

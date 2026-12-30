@@ -78,7 +78,7 @@ def run(ID):
             nonlocal tot
             sh = [q for e in run_ for q in flat(e, inh)]
             if not sh: return []
-            if any('fill' not in st and re.search(r'svg\b[^{},]*\{[^}]*\bfill:', css) for _, st, _ in sh): return list(run_)
+            if any('fill' not in st for _, st, _ in sh) and (ID in ('storytelling-day-001', 'trade-show-001') or re.search(r'svg\b[^{},]*\{[^}]*\bfill:', css)): return list(run_)   # its colour comes from the page
             set_ = [c for _, st, _ in sh for c in (st.get('fill', '#000'), st.get('stroke')) if c not in (None, 'none') and 'url' not in c and colour(c) is None]; over = None   # a colour that the page sets: the shape stays, and its light and shade lie on it
             if set_:
                 if len(sh) != 1 or len(run_) != 1: return list(run_)

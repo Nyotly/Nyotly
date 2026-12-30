@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Property launch: an architect's white card lies folded. The guest draws the page open and a paper house stands up out of the fold, floor by floor (own.js). No price, return, booking or
 // approval claims anywhere: the page is an invitation to see a model. Artwork: original NYOTLY drawings, in own.js. Demo date: Saturday 27 February 2027.

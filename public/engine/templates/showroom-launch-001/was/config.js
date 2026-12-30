@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Showroom Launch: one spotlight and a car under crimson silk. The guest draws the silk off; it catches on the roof, then the lamps come on (own.js). The car is an invented shape, no real
 // maker's model. Artwork: original NYOTLY drawings, in own.js. Demo date: Friday 12 March 2027.

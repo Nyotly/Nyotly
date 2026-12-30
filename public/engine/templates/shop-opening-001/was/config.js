@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Shop Opening: a bazaar shop before its first morning. The guest pushes the rolling shutter up; it is heavy, then it goes by itself, and the lit shelves are behind it (own.js).
 // Artwork: original NYOTLY drawings, in own.js. Demo date: Sunday 28 February 2027 (no muhurat is claimed; the family sets its own time).
