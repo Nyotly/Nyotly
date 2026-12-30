@@ -1,8 +1,8 @@
-dealer-meet-001
-dealer-meet-001@old
-live-music-001
-live-music-001@old
-education-workshop-001
-education-workshop-001@old
 fancy-dress-001
 fancy-dress-001@old
+film-screening-001
+film-screening-001@old
+get-together-001
+get-together-001@old
+graduation-ceremony-001
+graduation-ceremony-001@old
