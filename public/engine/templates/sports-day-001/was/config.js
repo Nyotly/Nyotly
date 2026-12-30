@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T09:26:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Sports day: the school track seen from straight above. The guest presses and holds; four children, one from each house, run up
 // their lanes with batons, leave a stripe of house colour behind them and break the ribbon together.

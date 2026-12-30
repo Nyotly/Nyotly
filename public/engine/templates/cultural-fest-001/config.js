@@ -9,7 +9,7 @@ export const config = design({
     features: ['A puppet to lift', 'A whole troupe on a small stage', 'Your words in a painted scroll border', 'Days on a dancer’s water pot', 'A printing block, a spinning skirt, an open tap and a dhol', 'Photos in mirror work', 'A horse dancer to the school gate', 'Palm fans for your notes', 'The guest’s name in printed letters', 'A drum circle to join'] },
   fonts: ['Rozha One', 'Hind:wght@400;500;600;700'],
   palette: { turmeric: '#FFC93C', indigo: '#23256B', madder: '#A31A28', pink: '#F0467E', leaf: '#157A5A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:26:00Z',
   opening: { kicker: 'He is only resting', sayKick: 'Our school celebrates', prompt: 'Lift the strings', label: 'Invitation: school cultural fest' },
   music: { mood: 'festive', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

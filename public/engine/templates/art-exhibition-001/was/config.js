@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T09:26:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Art exhibition: a canvas hangs crooked on a white gallery wall, only pencil on primer. The guest lifts it level; the bubble in
 // the spirit level finds its centre and colour spreads out from the sun, stroke by stroke. The painting is our own.

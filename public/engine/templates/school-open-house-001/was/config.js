@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T09:26:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // School admission open house: the guest slides the school gate aside; the rooms light one by one (globe, flask, music, books …),
 // the door opens and the pinwheels turn. Art: scripts/art/d_school_open_house.py. The school sets the date; the demo uses

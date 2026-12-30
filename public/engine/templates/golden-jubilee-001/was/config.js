@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T09:26:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Golden jubilee: the old wedding album. The guest pulls the page to the left: first the glassine sheet, then the sepia page turns,
 // and the same photograph lies underneath in full colour. Art: scripts/art/d_golden_jubilee.py.

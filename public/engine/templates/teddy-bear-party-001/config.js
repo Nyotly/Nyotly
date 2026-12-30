@@ -9,7 +9,7 @@ export const config = design({
     features: ['A button to put back', 'A picnic blanket seen from above', 'Your words on a patchwork quilt', 'Days knitted into a jumper', 'A name tag, a honey jar and a hospital bed', 'Photos in a bear hug', 'A red wagon following paw prints', 'Peek-a-boo bears for your notes', 'A tag for the guest’s own bear', 'A tummy to tickle'] },
   fonts: ['Chelsea Market', 'Nunito Sans:wght@400;600;700;800'],
   palette: { honey: '#FFD985', caramel: '#EBA03C', gingham: '#2F62B8', sky: '#BFE0FF', strawberry: '#E8465A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:26:00Z',
   opening: { kicker: 'Bholu has lost an eye', sayKick: 'Bring your bear to', prompt: 'Give him his button', label: 'Invitation: a teddy bear party' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

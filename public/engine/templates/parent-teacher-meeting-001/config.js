@@ -9,7 +9,7 @@ export const config = design({
     features: ['A bolt to slide', 'Five beans that want water', 'Your words in the school diary', 'Days on a protractor', 'An answer sheet with its ticks', 'Teachers with the class peeping up', 'Two parents on the way to Room 12', 'Fruit magnets on the fridge', 'A brown-paper notebook with the guest’s name', 'A lost property box'] },
   fonts: ['Bricolage Grotesque:wght@500;800', 'Atkinson Hyperlegible:wght@400;700'],
   palette: { paper: '#FAFCFF', ink: '#1D3E9E', yellow: '#FFE36B', pink: '#FFA9C0', mint: '#9FE8CB' }, coverWide: 'wide.svg',
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:26:00Z',
   opening: { kicker: 'We are inside', sayKick: 'Come and talk with us', prompt: 'Slide the bolt', label: 'Invitation: parent teacher meeting' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

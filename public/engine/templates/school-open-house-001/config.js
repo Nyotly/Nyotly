@@ -9,7 +9,7 @@ export const config = design({
     features: ['A pop-up book to open', 'A school with its front wall off', 'Your words on a cork board', 'Days on a number line with a frog', 'A tour, a desk bell and pots of paint', 'Flash cards that turn into teachers', 'A duck on a string to Gate 2', 'Wooden blocks for your notes', 'A sapling with the guest’s name', 'A wall for hand prints'] },
   fonts: ['Baloo 2:wght@600;800', 'Hanken Grotesk:wght@400;600;700'],
   palette: { sky: '#BDEBF5', sunshine: '#FFCB3D', green: '#0F6B42', pink: '#F0589B', ink: '#12402D' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:26:00Z',
   opening: { kicker: 'Once upon a morning', sayKick: 'Come in and look around', prompt: 'Open the book', label: 'Invitation: school admission open house' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

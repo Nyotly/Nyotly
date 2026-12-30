@@ -9,7 +9,7 @@ export const config = design({
     features: ['A brush to dip', 'One painting that lives through a whole day', 'Your words on the back of a canvas', 'Days laid on with a palette knife', 'A door, a row of canvases and tea', 'Photos under dust sheets', 'A ferry past the fishing nets', 'Tubes of paint for your notes', 'The guest’s portrait in one line', 'A canvas to finish together'] },
   fonts: ['Gloock', 'Hanken Grotesk:wght@400;500;600;700'],
   palette: { wall: '#FFFFFF', ultramarine: '#26357F', vermilion: '#D8372B', ochre: '#F2B33D', ink: '#1C1D26' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:26:00Z',
   opening: { kicker: 'The water is still clean', sayKick: 'An exhibition of art', prompt: 'Dip the brush', label: 'Invitation to an art exhibition' },
   music: { mood: 'calm', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
