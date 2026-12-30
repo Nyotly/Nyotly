@@ -10,7 +10,7 @@ export const config = design({
     features: ['A family photograph to squeeze into', 'Somebody always blinks', 'An inland letter that unfolds', 'A badminton rally over the days', 'Tea poured for every hour', 'An old album with tissue paper', 'A car with everybody in it', 'Suitcases to open', 'A bed on the floor with the guest’s name', 'Feet under one quilt'] },
   fonts: ['Grandstander:wght@600;700', 'Hind:wght@400;600;700'],
   palette: { forest: '#1D3B2F', brick: '#B5482E', mustard: '#EDB548', leaf: '#6FA355', linen: '#FBF0D9' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:51:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:01:00Z', first: '2026-12-30T02:51:00Z',
   opening: { kickerHi: '', kicker: 'Nobody fits in the frame', sayKick: 'Coming home', prompt: 'Push them closer', label: 'Invitation: a family reunion' },
   blessingLang: 'en',
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

@@ -1,0 +1,36 @@
+@import url(/engine/kit.css);
+/* Long Table Sunday: kitchen tiles in cobalt and butter yellow, steel plates, a printed runner; Sansita like a favourite dhaba board. */
+[data-theme="family-get-together-001"]{--bg:#FFEFB8;--card:#FFFCF2;--ink:#1B2A47;--soft:#46516A;--main:#1E4C96;--main-d:#163A78;--accent:#D9532C;--title:#1E4C96;--name:#1E4C96;--r:16px;--tw:800;--track:0;--art-h:54svh;--art-pos:50% 48%;
+  --display:"Sansita",Georgia,serif;--body:"Mulish",system-ui,sans-serif;--divider:url(/engine/templates/family-get-together-001/assets/divider.svg);--dw:200px;--dh:40px;--name-size:clamp(2.5rem,11.6vw,4.1rem);--name-size-wide:clamp(3rem,4.6vw,4.7rem);}
+/* the printed edge of the runner under the cover picture */
+.inv[data-lcover=split]:has(.k-art[src*="family-get-together"]) .sec-cover .sec-decor::after{content:"";position:absolute;left:0;right:0;top:var(--art-h);height:14px;background:repeating-linear-gradient(90deg,#1E4C96 0 14px,#FFF8E3 14px 20px,#D9532C 20px 26px,#FFF8E3 26px 32px)}
+@media (min-width:900px) and (min-aspect-ratio:1/1){.inv[data-lcover=split]:has(.k-art[src*="family-get-together"]):not(.inv-story) .sec-cover .sec-decor::after{top:0;bottom:0;left:50%;right:auto;width:14px;height:auto;background:repeating-linear-gradient(#1E4C96 0 14px,#FFF8E3 14px 20px,#D9532C 20px 26px,#FFF8E3 26px 32px)}}
+/* the note on a tiled frame */
+[data-theme="family-get-together-001"] .invite-card{border:30px solid transparent;border-radius:10px;padding:26px 16px;background:linear-gradient(var(--card),var(--card)) padding-box,url(/engine/templates/family-get-together-001/assets/tile.svg) 50% 0/30px 30px border-box;box-shadow:0 18px 34px -24px #1B2A47}
+/* countdown: four steel plates on the wooden table */
+[data-theme="family-get-together-001"] .sec-countdown{max-width:none;background:repeating-linear-gradient(90deg,rgba(70,35,10,.35) 0 2px,transparent 2px 92px),#8A4F20;--title:#FFF8E3}
+[data-theme="family-get-together-001"] .sec-countdown .eyebrow{color:#FFE9A8}
+.inv[data-lcount=round] .sec-countdown:has(.cd-grid):where([data-theme="family-get-together-001"] *) .cd-cell{background:radial-gradient(circle,#F4F7F9 56%,#A9B4BD 60%,#EDF1F4 68%);box-shadow:0 7px 12px -4px rgba(30,12,0,.6)}
+/* programme and reply on paper */
+[data-theme="family-get-together-001"] .inv .evs-list{background:var(--card);border-radius:var(--r);padding:4px 18px;border-top:0;box-shadow:inset 0 0 0 1px var(--line)}
+[data-theme="family-get-together-001"] .evs:last-child{border-bottom:0}
+[data-theme="family-get-together-001"] .sec-rsvp{max-width:none;background:#F9D775}
+[data-theme="family-get-together-001"] .rsvp-seal{box-shadow:0 0 0 7px #DDE3E8,0 0 0 9px #98A4AE,0 10px 16px 4px rgba(60,30,0,.35)}
+[data-theme="family-get-together-001"] .rsvp-hint{margin-top:20px}
+/* opening: a window slides down with the roll while the cloth inside it stays still, so the runner really unrolls */
+body[data-theme="family-get-together-001"] .env.sc{--sc-bg:#163A78;--sc-ink:#FFF8E3;--sc-accent:#F6C343;--sc-name:#FFD968;--sc-say:8.4%;--sc-size:12.4cqw;--sc-weight:800;--sc-pill:#FFF8E3;--sc-pill-ink:#163A78}
+body[data-theme="family-get-together-001"] .env.sc .sc-prompt i{background:#D9532C}
+.sc .gt-win{transform:translateY(calc(var(--p)*456px))}.sc .gt-cloth{transform:translateY(calc(var(--p)*-456px))}
+.sc .gt-roll{transform:translateY(calc(var(--p)*452px)) scaleY(calc(1 - var(--p)*.55))}
+.sc .gt-tas{opacity:0}.sc.s-laid .gt-tas{opacity:1;transition:opacity .25s}.sc.s-laid .gt-roll{opacity:0;transition:opacity .25s}
+.sc .gt-d{transform:scale(clamp(0,calc((var(--p) - var(--t))*7),1))}
+.sc .d0{--t:.2}.sc .d1{--t:.42}.sc .d2{--t:.54}.sc .d3{--t:.54}.sc .d4{--t:.74}.sc .d5{--t:.84}
+.sc .gt-food{transform:scale(0)}.sc.s-serve .gt-food{transform:none;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.sc.s-serve .f1{transition-delay:.12s}.sc.s-serve .f2{transition-delay:.24s}.sc.s-serve .f3{transition-delay:.36s}
+.sc .gt-cl{transform:translateX(-16px)}.sc .gt-cr{transform:translateX(16px)}
+.sc.s-sit .gt-ch{transform:none;transition:transform .7s cubic-bezier(.3,1.2,.5,1)}
+.sc .gt-steam{opacity:0}.sc.s-sit .gt-steam{opacity:.8;animation:gtSteam 3.4s ease-in-out infinite}
+@keyframes gtSteam{0%,100%{opacity:.35;transform:translateY(5px)}50%{opacity:.9;transform:translateY(-7px)}}
+.sc .gt-dice{opacity:0}.sc.s-dice .gt-dice{opacity:1;animation:gtDice .8s cubic-bezier(.2,.8,.3,1) both}
+@keyframes gtDice{0%{opacity:0;transform:translate(90px,-60px) scale(1.6) rotate(200deg)}30%{opacity:1}100%{opacity:1;transform:none}}
+[data-theme="family-get-together-001"] .inv{--foot:url(/engine/templates/family-get-together-001/assets/cover.svg);--foot-r:1.2}
