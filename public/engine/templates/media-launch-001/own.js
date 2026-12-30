@@ -2,7 +2,10 @@
 // countdown leader until the title comes up; stop turning and it stops. Inside, the page is that strip of film: every part is a frame between
 // two rows of sprocket holes, graded its own colour, with the running time burnt in, and the picture weaves in the gate while it moves.
 import { h } from '../../render.js';
-import { ownOpening, svg, loop, onScroll } from '../../openings/shell.js';
+import { ownOpening, svg as likha, loop, onScroll } from '../../openings/shell.js';
+import { paint } from '../../party-kit/paint.js';
+import CHITRA from './paint.js';
+const svg = paint(likha, CHITRA);
 const pad = n => String(n).padStart(2, '0'), TC = f => { const s = Math.floor(f / 24); return `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(Math.floor(f % 24))}`; };
 export const opening = args => ownOpening(args, 'ml', s => {
   const cv = h('canvas', { class: 'ml-cv' }), name = h('b', { class: 'ml-name' }), line = h('span', { class: 'ml-line' }), say = h('p', { class: 'ml-say', 'aria-hidden': 'true' }, h('span', { text: args.config.opening.sayKick || '' }), name, line), crank = h('div', { class: 'ml-crank' }), arm = h('i', { class: 'ml-arm' }, h('i', { class: 'ml-grip' }));

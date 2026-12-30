@@ -37,3 +37,4 @@
 @media (prefers-reduced-motion:reduce){.kn2 *,.tm-on *{transition:none!important;animation:none!important}}
 [data-theme="conference-001"] .inv .tm .tm-s{width:100%;max-width:900px!important}@media (min-width:900px){[data-theme="conference-001"] .inv .tm .info-list{grid-template-columns:1fr 1fr!important}}
 body[data-theme="conference-001"] .inv:not(.inv-story) .tm .tm-s.sec:is(.sec-events,.sec-gallery){max-width:900px!important}
+.tm{background:url(/engine/party-kit/m/kraft.webp) 0 0/240px,linear-gradient(#EDF2FD,#fff 420px);background-blend-mode:hard-light,normal}

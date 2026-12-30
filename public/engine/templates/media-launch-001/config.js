@@ -11,7 +11,7 @@ export const config = design({
   fonts: ['Big Shoulders Display:wght@700;800', 'Sora:wght@400;600;700'],
   palette: { black: '#0A1114', teal: '#2EC4BF', orange: '#FF8A3C', slate: '#18242A', cream: '#F4EFE6' },
   coverWide: 'wide.svg',
-  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own', head: 'left' }, own: true, since: '2026-12-25T21:59:00Z',
+  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own', head: 'left' }, own: true, since: '2026-12-30T11:20:00Z', first: '2026-12-25T21:59:00Z',
   live: true,
   opening: { kicker: 'Camera, please', sayKick: 'You are invited to', prompt: 'Turn the crank', label: 'Invitation: media launch' },
   music: { mood: 'festive' },

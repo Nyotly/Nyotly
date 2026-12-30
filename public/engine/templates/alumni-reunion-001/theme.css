@@ -32,3 +32,4 @@
 .al-kick{position:absolute;left:0;right:0;top:max(86px,16svh);margin:0;text-align:center;font:700 1.25rem/1.4 var(--body);color:#FFF1D2;text-shadow:0 1px 3px #3A1802;opacity:0}.is-open .al-kick{opacity:1;transition:opacity .8s .3s}
 .al.is-leaving .ow-stage{transform-origin:50% 0;transform:perspective(900px) rotateX(96deg);transition:transform 1.05s cubic-bezier(.6,0,.6,1)}
 @media (prefers-reduced-motion:reduce){.al *,.rg-on *{transition:none!important;animation:none!important}}
+.rg{background:url(/engine/party-kit/m/kraft.webp) 0 0/240px,#1F5F50;background-blend-mode:hard-light}

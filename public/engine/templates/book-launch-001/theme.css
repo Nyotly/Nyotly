@@ -42,3 +42,4 @@ body[data-theme="book-launch-001"] .inv:not(.inv-story) .ms .ms-s.sec:is(.sec-ev
 .tw.is-leaving .tw-sheet{transform:translateY(-110svh) rotate(5deg);transition:transform .9s cubic-bezier(.6,0,.9,.6)}.tw.is-leaving .ow-stage{opacity:0;transition:opacity .4s .55s}
 @media (prefers-reduced-motion:reduce){.msx *,.ms-on *{transition:none!important;animation:none!important}}
 [data-theme="book-launch-001"] .ms .ms-s>.ms-no{text-align:center}[data-theme="book-launch-001"] .inv .ms .cd-cell:first-child b{margin-bottom:12px}
+.tw .ow-stage{background:url(/engine/party-kit/m/wood.webp) 0 0/240px,radial-gradient(ellipse 80% 46svh at 50% 40%,rgba(255,250,232,.6),transparent),radial-gradient(ellipse 100% 80svh at 50% 46%,transparent 50%,rgba(70,40,10,.4)),#D8C08E;background-blend-mode:hard-light,normal,normal,normal}.ms{background:url(/engine/party-kit/m/wood.webp) 0 0/240px,#125C5F;background-blend-mode:hard-light}

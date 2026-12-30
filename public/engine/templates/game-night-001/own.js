@@ -2,7 +2,10 @@
 // the edges of the felt and land on a double six. Inside, a winding board of numbered squares runs down the whole page, and a red pawn hops
 // from square to square as the guest reads. Touch a square and it tells you its rule. The board is our own.
 import { h } from '../../render.js';
-import { ownOpening, svg, loop, onScroll } from '../../openings/shell.js';
+import { ownOpening, svg as likha, loop, onScroll } from '../../openings/shell.js';
+import { paint } from '../../party-kit/paint.js';
+import CHITRA from './paint.js';
+const svg = paint(likha, CHITRA);
 const PIP = { 1: [5], 2: [1, 9], 3: [1, 5, 9], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] }, face = (n, t) => h('i', { class: 'gd-f', style: `transform:${t}` }, ...PIP[n].map(p => h('b', { style: `grid-area:${Math.ceil(p / 3)}/${(p - 1) % 3 + 1}` })));
 const die = () => h('div', { class: 'gd' }, h('div', { class: 'gd-c' }, face(6, 'translateZ(var(--z))'), face(1, 'rotateY(180deg) translateZ(var(--z))'), face(2, 'rotateY(90deg) translateZ(var(--z))'), face(5, 'rotateY(-90deg) translateZ(var(--z))'), face(3, 'rotateX(90deg) translateZ(var(--z))'), face(4, 'rotateX(-90deg) translateZ(var(--z))')));
 const COL = ['#E8402F', '#FFC52E', '#2F6FE0', '#23A26D'];
