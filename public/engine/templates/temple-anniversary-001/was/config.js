@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:54:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Temple anniversary (Patotsav): the yearly remembrance of the day the murti was consecrated. The guest first sees a measured
 // drawing of the temple; pulling the rope raises the dhwaja to the top of the shikhara and the stone takes on its colour from the

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:54:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Spiritual retreat: morning mist on the young Ganga above Rishikesh. The guest holds the circle and breathes in with it; the mist
 // parts, the sun comes up behind the snow peaks, and the breath goes out again as the host's name appears.

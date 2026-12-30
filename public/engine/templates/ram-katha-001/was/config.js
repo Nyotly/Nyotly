@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:54:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Ram Katha: the storyteller's seat (vyaspeeth) with the Ramcharitmanas. One touch and the arrow leaves the bow on the crest of the
 // seat, the flower knot opens, the garlands part, and Ayodhya lights up across the Sarayu.
