@@ -1,0 +1,9 @@
+PASS dandiya-001 by touch
+PASS garba-001 by touch
+PASS dandiya-001@old by touch
+PASS durga-puja-001 by touch
+PASS garba-001@old by touch
+PASS durga-puja-001@old by touch
+PASS dussehra-001 by touch
+PASS dussehra-001@old by touch
+8 designs, 0 with notes; the stand-in database answered 2456 requests
