@@ -12,11 +12,11 @@ export const config = {
   singleName: true, slugWord: 'celebration', titleSuffix: "Baby celebration invitation",
 
   catalogue: {
-    opening: 'steps', palette: 'pastel', style: "Minimal",
+    opening: 'moment', opens: 'Walk the first steps', palette: 'pastel', style: "Minimal",
     cover: '/img/designs/nanhe-kadam',
-    summary: "Tap and tiny alta footprints walk up the page — a gentle, minimal invitation in cream, sage and alta pink for a Naamkaran, Annaprashan or first birthday.",
+    summary: 'First steps on a white cloth: your guest walks two small feet up the page, left, then right, leaving prints of alta. If the same foot goes twice, down they sit.',
     formats: ['Invitation website'],
-    features: ["Little-footsteps opening", "Alta footprint artwork", "Soft paper texture", "Countdown", "Celebration programme", "Venue with Google Maps", "Good to know", "Guest RSVP", "Background music"],
+    features: ['Two small feet to walk','Five toes with a rhyme','A letter small feet have walked round','Days at the top of the stairs','A doormat for every hour','Photos behind a curtain with toes','A push walker on its way home','Odd socks to shake out','A ribbon with the guest’s name','A walk that ends in somebody’s arms'],
     price: 499
   },
 
@@ -25,20 +25,14 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
-  look: { foot: 'wide', cover: 'full', cards: 'path', count: 'tiles', info: 'notes' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/nanhe-kadam-baby-001/assets/stage.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/nanhe-kadam-baby-001/assets/wide.svg' }] },
-  live: true, acts: { leave: [200, 490, 2.6], rsvp: { cam: [200, 600, 400], ar: 1 } },
-  opening: {
-    type: 'scene', act: 'tap', scene: '/engine/templates/nanhe-kadam-baby-001/assets/scene.svg',
-    kicker: 'Little footsteps', kickerHi: 'are on their way to you', kickerLang: 'en', sayKick: 'You are invited to welcome',
-    prompt: 'Tap to follow the footsteps', label: 'Invitation: follow the little footsteps',
-    steps: [[1900, 'fin']], nameAt: 1500, leaveAt: 5400
-  },
-  music: { mood: 'cheerful', volume: .32, fadeInMs: 2500 },
+look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  live: true,
+  opening: { type: 'own', kicker: 'Will you walk with me?', sayKick: 'You are invited to welcome', prompt: 'Left foot first', label: 'Invitation: walk the first small steps' },
+  music: { mood: 'cheerful', volume: .32, fadeInMs: 2500, optIn: true },
 
-  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
+  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: {"countdown": "Counting little steps", "events": "The celebration", "venue": "Where", "info": "Good to know", "rsvp": "RSVP"},
-  assets: {},
+  assets: { mother: { src: '/assets/nyotly-birthday/32-family-moments/family-mother-hug.webp', alt: 'A sample photograph of a mother and child' }, bless: { src: '/assets/nyotly-birthday/32-family-moments/family-mother-blessing.webp', alt: 'A sample photograph of a mother and child' } },
 
   schema: celebrationSchema({
     cover: { nameLabel: "Little one’s name (e.g. Baby Ira)", subtitleLabel: "The celebration (e.g. Naamkaran)", dateLabel: 'Date', timeLabel: 'Start time' },
@@ -135,11 +129,7 @@ export const config = {
     "groomFamily": "",
     "message": ""
   },
-  "gallery": {
-    "show": false,
-    "title": "Moments",
-    "items": []
-  },
+  "gallery": { "show": true, "title": "Hide and seek", "items": [{ "photo": "asset:mother", "caption": "Found you" }, { "photo": "asset:bless", "caption": "Found you again" }] },
   "info": {
     "show": true,
     "title": "Good to know",
