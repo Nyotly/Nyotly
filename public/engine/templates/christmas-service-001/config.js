@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Christmas service: a dark stone church on Christmas Eve. The guest lights the four Advent candles (three purple, one rose) and
-// the white Christ candle in the middle; then the star window glows and colours the floor. A church invitation, so no Santa, no gifts.
-// Art: scripts/art/d_christmas_service.py. Christmas Eve 2027 is Friday 24 December (fixed date).
+// Christmas service: a dark stone church on Christmas Eve. The guest pulls the bell rope; with each ring a part of the star
+// window takes light, until it colours the floor behind the Advent wreath (own.js). A church invitation, so no Santa, no gifts.
+// Art: scripts/art/d_christmas_service.py and puja_pieces.py. Christmas Eve 2027 is Friday 24 December (fixed date).
 export const config = design({
   id: 'christmas-service-001', name: 'Star Window', occasion: 'puja', for: ['christmas-service'], titleSuffix: 'Christmas service invitation',
   words: { name: 'Church or parish name', sub: 'Line below (e.g. invites you to the Christmas Eve service)', date: 'Service date', time: 'Doors or carols from' },
-  card: { opens: 'Light the five Advent candles', style: 'Traditional', palette: 'royal',
-    summary: 'A Christmas church service invitation: guests light the Advent wreath candle by candle, then a stained-glass star window glows and colours the stone floor.',
-    features: ['Advent wreath opening', 'Original stained-glass star window', 'Order of the evening on a hymn board', 'Countdown to the first carol', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
+  card: { opens: 'Pull the bell rope three times', style: 'Traditional', palette: 'royal',
+    summary: 'A Christmas church service invitation: your guest pulls the bell rope, and with each ring a part of the star window takes light, until its colours lie on the stone floor.',
+    features: ['A bell rope to pull', 'Star window that lights ring by ring', 'Letter in a hymn book', 'Days on the hymn board', 'A candle for each part of the evening', 'Photos behind leaded glass', 'A star that leads the way', 'Guest’s name on the pew', 'A light passed hand to hand'] },
   fonts: ['IM Fell Double Pica', 'Alegreya Sans:wght@400;700;800'],
   palette: { purple: '#4E2A8C', rose: '#A8386A', glass: '#2B62C6', star: '#F2B84B', lilac: '#F1EEF8' },
-  look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'tiles', info: 'list' },
-  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 460, 400], ar: 1 } },
-  opening: { act: 'each', eachWait: 900, kickerHi: 'O come, let us adore Him', kickerLang: 'en', kicker: 'Christmas Eve in church', sayKick: 'Keep Christmas Eve with', prompt: 'Light the five candles', label: 'Invitation: Christmas Eve service',
-    steps: [[150, 'glass'], [900, 'floor']], nameAt: 1700, bits: { n: 16, cls: 'csMotes' } },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kickerHi: 'O come, let us adore Him', kickerLang: 'en', kicker: 'Christmas Eve in church', sayKick: 'Keep Christmas Eve with', prompt: 'Pull the bell rope', label: 'Invitation: Christmas Eve service' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the first carol', events: 'Order of the evening', venue: 'The church', info: 'Before you come', rsvp: 'Shall we keep a seat?' },
   demo: {
     cover: { partnerA: 'St Thomas Parish Church', subtitle: 'invites you to our Christmas Eve service', heading: 'The Nativity of the Lord', message: 'Come in from the busy street. Sit in candlelight, sing the carols you know, and hear the story again.', date: '2027-12-24', time: '21:45', city: 'Fort Kochi, Kerala' },
@@ -25,4 +23,10 @@ export const config = design({
     rsvp: 'It helps us set out enough chairs and cut enough cake.', deadline: '2027-12-20', closing: ['Peace be with you', 'We will leave a candle burning by the door. Happy Christmas.', 'St Thomas Parish']
   }
 });
+config.demo.gallery = { show: true, title: 'Last Christmas', items: [{ photo: 'asset:photo', caption: 'After the midnight Mass' }, { photo: 'asset:kids', caption: 'Angels, second row' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  photo: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' },
+  kids: { src: `${LIB}family-siblings-hug.webp`, alt: 'A sample photograph of two children' }
+};
 export default config;

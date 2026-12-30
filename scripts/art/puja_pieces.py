@@ -506,3 +506,14 @@ GU = load('gurpurab'); at, circ, path, rect, ell, line = (GU[k] for k in 'at cir
 out('gurpurab', GU, {'gurdwara': (250, 270, 125, 262, lambda a: GU['gurdwara'](a)), 'nishan': (70, 280, 20, 272, lambda a: GU['nishan'](a, 250)), 'diya': (84, 70, 34, 56, lambda a: GU['bigdiya'](a, 44)), 'chhatri': (50, 80, 25, 74, lambda a: GU['chhatri'](a, 34))})
 XS = load('christmas_service'); at, circ, path, rect, ell, line = (XS[k] for k in 'at circ path rect ell line'.split())
 out('christmas-service', XS, {'tara': (200, 200, 100, 100, lambda a: XS['star_glass'](a, 92)), 'lancet': (90, 230, 45, 224, lambda a: XS['lancet'](a, 78, 214, 1)), 'lancet2': (90, 230, 45, 224, lambda a: XS['lancet'](a, 78, 214, 4)), 'mala': (400, 230, 200, 176, lambda a: XS['wreath'](a, 150, 38, True, False))})
+
+# Akhand Ramayan Path, Bhajan Sandhya
+AK = load('akhand_ramayan_path'); at, circ, path, rect, ell, line = (AK[k] for k in 'at circ path rect ell line'.split())
+out('akhand-ramayan-path', AK, {'kitab': (320, 250, 160, 244, lambda a: path('M-134 -56H134L144 -8H-144Z', AK['RED'], **AK['O']) + path('M-134 -56H134L136 -47H-136Z', AK['OCH'], **AK['O']) + ''.join(at(-117 + i * 26, -26, AK['lotus_flat'](7, AK['OCH'])) for i in range(10)) + rect(-148, -8, 296, 10, '#8A3D16', **AK['O']) + at(0, -50, AK['rehal'](196)) + at(0, -118, path('M-134 -4Q-66 -20 0 14Q66 -20 134 -4V-112H-134Z', '#7A1A12', **AK['O'])) + at(0, -114, AK['leafpage'](a, 126, -1, 'श्रीरामचरितमानस', 3) + AK['leafpage'](a, 126, 1, None, 4) + line('M0 7V-91', AK['INK'], 1.6))), 'jyot': (90, 150, 45, 140, lambda a: AK['jyot'](112)), 'suraj': (90, 90, 45, 45, lambda a: AK['sun_face'](24)), 'pahar': (300, 300, 150, 150, lambda a: AK['wheel'](a, 107, 141, False))})
+BH = load('bhajan_sandhya'); at, circ, path, rect, ell, line = (BH[k] for k in 'at circ path rect ell line'.split())
+def bh_town(a, hy=118, c='#46296F'):   # the lake town as one strip that repeats
+    o = rect(0, hy - 12, 400, 14, c)
+    for x, h in ((70, 96), (112, 62), (292, 70), (334, 104)): o += at(x, hy, BH['shikhara'](a, h, ('#6A4694', c), '#F29A3A'))
+    for x, w, h in ((8, 44, 40), (138, 52, 30), (186, 40, 44), (228, 46, 28), (356, 40, 46)): o += rect(x, hy - h, w, h, c) + ''.join(at(x + 9 + 12 * i, hy - h + 22, path(BH['pointed'](6, 12), '#FFCB7A', o=.9)) for i in range(int((w - 8) / 12))) + path(f'M{x+w/2-9} {hy-h}q0 -12 9 -14q9 2 9 14Z', c)
+    return o
+out('bhajan-sandhya', BH, {'ghat': (400, 120, 0, 0, bh_town), 'harmonium': (360, 280, 180, 238, lambda a: BH['harmonium'](a)), 'tabla': (190, 130, 60, 112, lambda a: at(8, 0, BH['tabla'](a, 100, True)) + at(92, 4, BH['tabla'](a, 72))), 'tanpura': (110, 260, 55, 250, lambda a: BH['tanpura'](a, 236)), 'fanous': (90, 130, 45, 8, lambda a: BH['fanous'](a, 84))})

@@ -1,8 +1,10 @@
-lakshmi-puja-001
-bhai-dooj-001
-chhath-arghya-001
-chhath-puja-001
+gurpurab-001
+gurpurab-001@old
+christmas-service-001
+christmas-service-001@old
+akhand-ramayan-path-001
+akhand-ramayan-path-001@old
+bhajan-sandhya-001
+bhajan-sandhya-001@old
 karwa-chauth-001
-karwa-chauth-001@old
 diwali-001
-diwali-001@old
