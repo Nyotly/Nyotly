@@ -9,7 +9,7 @@ export const config = design({
     features: ['A dusty leaf to wipe clean', 'A sapling to water until the birds come', 'Letter on seed paper that sprouts', 'A caterpillar that eats the days', 'Soil jar, trowel and painted stone', 'Photos a butterfly sits on', 'A snail that shows the way', 'Seed packets that open your notes', 'A name board for the guest’s own tree', 'A sparrow at home'] },
   fonts: ['Caprasimo', 'Figtree:wght@400;600;700'],
   palette: { sky: '#BFE3E6', leaf: '#5FA94E', soil: '#7A4A28', clay: '#C98B55', bird: '#D8452F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:38:00Z',
   opening: { kicker: 'It has not rained for a while', sayKick: 'Come and plant with us on', prompt: 'Wipe the leaf clean', label: 'Invitation: Environment Day' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

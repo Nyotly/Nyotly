@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:38:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Pyjama party: a tower of patterned pillows in a striped bedroom. One tap and the top pillow bursts; feathers fly and the cat behind it is caught
 // wide awake. Art: scripts/art/d_pyjama_party.py. Demo date: Friday 14 May 2027 (free choice, summer holidays).
