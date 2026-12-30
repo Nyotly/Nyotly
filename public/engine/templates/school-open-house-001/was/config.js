@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T12:08:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // School open house: a big picture book on a low table. The guest opens the cover and the school stands up out of the page (own.js). School and staff are invented.
 // Artwork: lit children, bell, duck and paint pots made by scripts/art/lit. The school sets the date; sample date Saturday 20 November 2027, for the session April 2028 to March 2029.
