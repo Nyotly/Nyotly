@@ -9,7 +9,7 @@ export const config = design({
     features: ['A grin your guest carves', 'Pumpkins on the steps and a shy ghost', 'A letter let down by a spider', 'Nights left, on a full moon', 'Sweets, a corridor of eyes and a green cake', 'Crooked portraits with a visitor behind', 'A broom that knows the lane', 'Bottles for your notes', 'A sweet bag with the guest’s name', 'Two eyes in the dark'] },
   fonts: ['Spicy Rice', 'Quicksand:wght@500;600;700'],
   palette: { midnight: '#1D0F36', violet: '#7450A8', pumpkin: '#FF9A3D', moon: '#FFE6B8', leaf: '#8FA84A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:20:00Z', first: '2026-12-30T08:11:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:38:00Z', first: '2026-12-30T08:11:00Z',
   opening: { kicker: 'It has no smile yet', sayKick: 'Come if you dare to', prompt: 'Carve along the smile', label: 'Invitation: Halloween party' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

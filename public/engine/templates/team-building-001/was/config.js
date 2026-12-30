@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:38:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Team building: a boat seen from above, six oars on flat water. The guest pulls the oars back and lifts, and each pull sends the boat up the screen to the beach with the flag (own.js). The sail on
 // the cover is a true tangram, all seven pieces. Artwork: original NYOTLY drawings, in own.js. Demo date: Saturday 20 March 2027 (after Ramzan, because the day includes a shared lunch).

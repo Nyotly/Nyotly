@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:38:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: The Enchanted Christmas (enchanted-christmas-001) — Christmas collection, Dec 2026.
 // Opening: a fir tree in the dark, dressed but not lit; the guest winds the string of lights round it, side to side (own.js). Artwork: lit pieces made by scripts/art/lit.

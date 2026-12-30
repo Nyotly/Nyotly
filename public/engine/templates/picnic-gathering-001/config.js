@@ -9,7 +9,7 @@ export const config = design({
     features: ['A mango branch to shake', 'A basket with surprises', 'Letter rolled in a tartan blanket', 'Days on a badminton racket', 'A playing card for every hour', 'Photos on a swing', 'Ants who know the way', 'Mangoes to cut for your notes', 'An enamel mug with the guest’s name', 'A cow who likes the peels'] },
   fonts: ['Grandstander:wght@700;800;900', 'Karla:wght@400;500;600;700'],
   palette: { mango: '#FFDC70', tartan: '#B3211A', meadow: '#1F5B33', cream: '#FFFBEF', navy: '#1E2F5C' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:20:00Z', first: '2026-12-30T05:23:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:38:00Z', first: '2026-12-30T05:23:00Z',
   opening: { kicker: 'They are ripe', sayKick: 'Room on the blanket at', prompt: 'Shake the branch', label: 'Invitation: a picnic' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

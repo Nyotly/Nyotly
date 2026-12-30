@@ -9,7 +9,7 @@ export const config = design({
     features: ['A velvet rope to unhook', 'Photographers on both sides', 'Your words in the golden envelope', 'Days found by searchlight', 'A gold shoe, a sealed envelope and dinner under the chandelier', 'Photos as magazine covers', 'A long black car to the garden side', 'Bow ties to straighten for your notes', 'The guest’s star on a dressing room door', 'A speech the band wants to end'] },
   fonts: ['Bodoni Moda:opsz,wght@6..96,600;6..96,700', 'Jost:wght@400;500;600;700'],
   palette: { black: '#14070B', crimson: '#B3122E', gold: '#E2B04A', champagne: '#FFF0BE', card: '#FFFDF4' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:20:00Z', first: '2026-12-30T09:44:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:38:00Z', first: '2026-12-30T09:44:00Z',
   opening: { kicker: 'For guests of the evening', sayKick: 'You are invited to', prompt: 'Unhook the rope', label: 'Invitation: awards night' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

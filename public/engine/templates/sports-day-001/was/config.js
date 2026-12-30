@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:38:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Sports day: a lemon on a spoon and ten metres to go. The guest carries it up the lane; keep it steady or it rolls off (own.js). School and staff are invented.
 // Artwork: lit spoon, lemon, field flags and torch made by scripts/art/lit/mela.py. No fixed date in the year; sample date Saturday, 27 November 2027.

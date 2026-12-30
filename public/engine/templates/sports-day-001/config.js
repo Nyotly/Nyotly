@@ -9,7 +9,7 @@ export const config = design({
     features: ['A lemon and spoon race', 'A tug of war to win', 'Your words on a march-past banner', 'Days on a running number', 'A march, hoops, a relay and a flying slipper', 'Photos as gold medals', 'The torch on its way to the ground', 'Field flags for your notes', 'A cup for the guest’s loud cheering', 'A wave in the stand'] },
   fonts: ['Big Shoulders Display:wght@800;900', 'Barlow:wght@400;500;600;700'],
   palette: { sky: '#EAF6FE', tartan: '#DA4C37', turf: '#2B8039', royal: '#1D5FC2', ink: '#13233F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:20:00Z', first: '2026-12-30T09:26:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:38:00Z', first: '2026-12-30T09:26:00Z',
   opening: { kicker: 'Do not drop it', sayKick: 'Come and cheer at', prompt: 'Carry the lemon', label: 'Invitation: School Sports Day' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:38:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Community party: two tables in a lane with a gap between them. The guest pushes one across; a cloth runs over both, the dishes land and the flags go up (own.js). The lane and its families are invented.
 // Artwork: lit houses, stools, stones and dishes made by scripts/art/lit. Demo date: Saturday, 20 November 2027 (free choice, dry season in Goa).

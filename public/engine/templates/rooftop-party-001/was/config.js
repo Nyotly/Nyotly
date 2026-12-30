@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:38:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Rooftop party: a city terrace at blue hour with the black water tank. One end of the bulb wire is loose; the guest carries it across to the far pole and the bulbs come on (own.js).
 // Artwork: original NYOTLY drawings, in own.js. Demo date: Saturday 23 January 2027 (free choice, before Ramzan).
