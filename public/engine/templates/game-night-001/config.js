@@ -9,7 +9,7 @@ export const config = design({
     features: ['Dice guests throw by hand', 'A board that winds down the page', 'A pawn that moves as you read', 'Squares with rules to discover', 'House rules section', 'Google Maps venue', 'Guest RSVP'] },
   fonts: ['Bungee', 'Lexend:wght@400;500;600;700'],
   palette: { felt: '#0F5B4A', red: '#E8402F', yellow: '#FFC52E', blue: '#2F6FE0', card: '#FFF6E2' },
-  look: { foot: 'scene', cover: 'split', cards: 'own', count: 'own', info: 'own', side: 'left' }, own: true, since: '2026-12-30T11:20:00Z', first: '2026-12-25T22:16:00Z',
+  look: { foot: 'scene', cover: 'split', cards: 'own', count: 'own', info: 'own', side: 'left' }, own: true, coverArt: 'cover-lit.webp', since: '2026-12-30T11:20:00Z', first: '2026-12-25T22:16:00Z',
   live: true,
   opening: { kicker: 'Your turn', sayKick: 'Take a seat at', prompt: 'Pick up the dice and throw', label: 'Invitation: a game night' },
   music: { mood: 'cheerful' },
