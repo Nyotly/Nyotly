@@ -1,0 +1,12 @@
+PASS diwali-001 by touch
+PASS christmas-service-001 by touch
+PASS durga-puja-001 by touch
+PASS family-get-together-001 by touch
+PASS jhoola-baby-001 by touch
+PASS valaikappu-001 by touch
+PASS annaprashan-001 by touch
+PASS akshar-baby-001 by touch
+PASS annaprashan-001@old by touch
+PASS mundan-001 by touch
+PASS mundan-001@old by touch
+11 designs, 0 with notes; the stand-in database answered 3084 requests
