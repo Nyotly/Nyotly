@@ -9,7 +9,7 @@ export const config = design({
     features: ['One last drawer to open', 'A box that is going home', 'A big card from everyone', 'Days on a tear-off calendar', 'Kettle, sand timer and bun maska', 'Photos on the old office computer', 'An autorickshaw for two bus stops', 'Mugs for your notes', 'A card your guest can sign', 'One more round of tea'] },
   fonts: ['Shantell Sans:wght@500;600;700', 'Karla:wght@400;600;700'],
   palette: { teal: '#11696D', kraft: '#E3B27A', coral: '#E8674A', aqua: '#BFE5E0', white: '#FFFFFF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T09:00:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
   opening: { kicker: 'One drawer is still full', sayKick: 'One more round of tea with', prompt: 'Pull the drawer open', label: 'Invitation to an office farewell' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
