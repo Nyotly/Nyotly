@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Concert: a giant red guitar on the edge of an arena stage. The guest drags the pick across six strings; every string it crosses
-// turns into a beam of light, then the neck fades and the full arena is behind it.
-// Art: scripts/art/d_music_concert.py. No fixed date in the year. Demo: Saturday, 20 November 2027, Shillong. Band and artists are invented.
+// Concert: a cold amp and a loose lead. The guest pushes the jack in; there is a hum, a crack, and the hill lights up red and violet (own.js). Band and venue are invented.
+// Artwork: lit amp, jack, stomp box and plectrums made by scripts/art/lit/halla.py. No fixed date in the year. Sample date Saturday, 20 November 2027, Shillong.
 export const config = design({
   id: 'music-concert-001', name: 'Six Beams', occasion: 'entertainment', for: ['music-concert'], titleSuffix: 'Concert invitation',
   words: { name: 'Concert or artist name', sub: 'Line below (e.g. the band and the tour)', date: 'Concert date', time: 'Show starts at' },
-  card: { opens: 'Strum strings into light', style: 'Modern', palette: 'dark',
-    summary: 'A concert invitation: guests drag a pick across six guitar strings, each string becomes a beam of light, and a packed arena appears behind the name.',
-    features: ['Strum-the-strings opening', 'Original guitar and arena artwork', 'Running order with set times', 'Gate, pass and parking details', 'Countdown to the first chord', 'Venue with Google Maps', 'Guest list by RSVP', 'Your own music'] },
+  card: { opens: 'Plug in the guitar lead', style: 'Modern', palette: 'dark',
+    summary: 'A concert invitation: a cold amp and a loose red lead. Your guest pushes the jack in, there is a hum and a crack, and the whole hill lights up red and violet.',
+    features: ['A lead to plug in', 'A pine forest that moves to the music', 'Your words on a tour T-shirt', 'Days on a stomp box', 'A gate, a tin roof in the rain, a microphone', 'Photos under drum skins', 'The band’s van on a hill road', 'Plectrums for your notes', 'A flight case with the guest’s name', 'A field of small lights'] },
   fonts: ['Saira Extra Condensed:wght@700;800;900', 'Saira Semi Condensed:wght@400;500;600;700'],
   palette: { black: '#09060F', violet: '#7A3CFF', red: '#FF2B3D', haze: '#2A1160', white: '#F6F2FF' },
-  look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'big', info: 'list', head: 'left' },
-  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'x', by: 215, dir: 1 }, kicker: 'Six strings. Your move.', sayKick: 'Live in concert', prompt: 'Strum to the right', label: 'Invitation: concert',
-    steps: [[80, 'ring'], [420, 'arena']], nameAt: 1300, leaveAt: 4700 },
-  music: { mood: 'festive' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'It is very quiet', sayKick: 'Live in concert', prompt: 'Plug it in', label: 'Invitation: concert' },
+  music: { mood: 'festive', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'First chord in', events: 'Running order', venue: 'The venue', info: 'Before you come', rsvp: 'Claim your spot' },
   demo: {
     cover: { partnerA: 'Electric Pines', subtitle: 'The Umiam Line, live in Shillong', heading: 'One night. Two hours. No playback.', message: 'Eleven years of songs written in the rain, played loud on one cold night.', date: '2027-11-20', time: '18:30', city: 'Shillong, Meghalaya' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Tell us how many of you are coming. We hold your places until 6 PM.', deadline: '2027-11-15', closing: ['See you at the rail', 'Rest your voice this week. You will need it on Saturday.', 'The Umiam Line']
   }
 });
+config.demo.gallery = { show: true, title: 'On stage', items: [{ photo: 'asset:banri', caption: 'Vocals and guitar, no set list' }, { photo: 'asset:wanphai', caption: 'Drums, breaks four sticks a night' }] };
+config.assets = {
+  banri: { src: '/assets/nyotly-birthday/04-adults/man-denim-shirt-c.webp', alt: 'A sample photograph of a man laughing' },
+  wanphai: { src: '/assets/nyotly-birthday/04-adults/woman-floral-top-c.webp', alt: 'A sample photograph of a woman smiling' }
+};
 export default config;

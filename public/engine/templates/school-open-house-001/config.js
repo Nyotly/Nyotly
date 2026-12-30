@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// School admission open house: the guest slides the school gate aside; the rooms light one by one (globe, flask, music, books …),
-// the door opens and the pinwheels turn. Art: scripts/art/d_school_open_house.py. The school sets the date; the demo uses
-// Saturday 20 November 2027, for the session April 2028 to March 2029.
+// School open house: a big picture book on a low table. The guest opens the cover and the school stands up out of the page (own.js). School and staff are invented.
+// Artwork: lit children, bell, duck and paint pots made by scripts/art/lit. The school sets the date; sample date Saturday 20 November 2027, for the session April 2028 to March 2029.
 export const config = design({
   id: 'school-open-house-001', name: 'The Gate Is Open', occasion: 'education', for: ['school-open-house'], titleSuffix: 'School Admission Open House invitation',
   words: { name: 'Event or school name', sub: 'Line below (e.g. Admission Open House)', date: 'Open house date', time: 'Gates open at' },
-  card: { opens: 'Slide the school gate open', style: 'Playful', palette: 'light',
-    summary: 'An admission open house invitation: parents slide the school gate aside, every classroom lights up, and the visit plan, papers and map follow.',
-    features: ['Sliding-gate opening', 'Original school building with nine lit rooms', 'Campus tour and talk timings', 'What to bring and age guide', 'Questions and answers for parents', 'Map and directions', 'Visit RSVP'] },
-  fonts: ['Bricolage Grotesque:wght@500;700;800', 'Hanken Grotesk:wght@400;600;700'],
+  card: { opens: 'Open the picture book', style: 'Playful', palette: 'light',
+    summary: 'A school admission open house invitation: a big picture book on a low table. Your guest lifts the cover, and the school stands up out of the page with its trees, windows and children.',
+    features: ['A pop-up book to open', 'A school with its front wall off', 'Your words on a cork board', 'Days on a number line with a frog', 'A tour, a desk bell and pots of paint', 'Flash cards that turn into teachers', 'A duck on a string to Gate 2', 'Wooden blocks for your notes', 'A sapling with the guest’s name', 'A wall for hand prints'] },
+  fonts: ['Baloo 2:wght@600;800', 'Hanken Grotesk:wght@400;600;700'],
   palette: { sky: '#BDEBF5', sunshine: '#FFCB3D', green: '#0F6B42', pink: '#F0589B', ink: '#12402D' },
-  look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'tiles', info: 'grid', head: 'left' },
-  live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'x', by: 190, dir: 1 }, kicker: 'Admission open house', sayKick: 'Come in and look around', prompt: 'Slide the gate open', label: 'Invitation: school admission open house',
-    steps: [[150, 'door'], [350, 'rooms'], [1200, 'play']], nameAt: 1700, leaveAt: 5200 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'Once upon a morning', sayKick: 'Come in and look around', prompt: 'Open the book', label: 'Invitation: school admission open house' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Gates open in', events: 'Plan your visit', venue: 'Find the school', info: 'Before you come', faq: 'Parents often ask', rsvp: 'Book your visit', contacts: 'Admission office' },
   demo: {
     cover: { partnerA: 'Neem Grove School', subtitle: 'Admission Open House 2028–29', heading: 'Nursery to Class 8', message: 'Walk through the classrooms, meet the teachers and let your child try the playground.', date: '2027-11-20', time: '09:30', city: 'Hyderabad, Telangana' },
@@ -26,4 +24,9 @@ export const config = design({
     rsvp: 'Tell us how many are coming, so that we can keep the tour groups small.', deadline: '2027-11-17', closing: ['See you at the gate', 'Come with your questions, and let your child wear shoes that can run.', 'Neem Grove School']
   }
 });
+config.demo.gallery = { show: true, title: 'Turn the card', items: [{ photo: 'asset:principal', caption: 'Anita ma’am, principal, knows every name' }, { photo: 'asset:games', caption: 'Bose sir, games, loudest whistle' }] };
+config.assets = {
+  principal: { src: '/assets/nyotly-birthday/04-adults/woman-pink-offshoulder-b.webp', alt: 'A sample photograph of a woman smiling' },
+  games: { src: '/assets/nyotly-birthday/04-adults/man-cream-shirt-d.webp', alt: 'A sample photograph of a man laughing' }
+};
 export default config;
