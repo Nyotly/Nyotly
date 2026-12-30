@@ -496,3 +496,13 @@ out('chhath-arghya', CA, {'vrati1': (260, 260, 80, 226, lambda a: CA['vrati'](a,
 # ── Chhath Puja ──
 CP = load('chhath_puja'); at, circ, path, rect, ell, line = (CP[k] for k in 'at circ path rect ell line'.split())
 out('chhath-puja', CP, {'ganna': (160, 470, 80, 462, lambda a: CP['cane'](a, 330, 11) + at(0, -326, CP['tuft'](a, .8))), 'thekua': (80, 70, 40, 44, lambda a: CP['thekuas'](a)), 'kela': (110, 100, 55, 60, lambda a: CP['bananas'](a, 1)), 'nariyal': (60, 80, 30, 52, lambda a: CP['nariyal'](a, 25)), 'nimbu': (60, 70, 30, 40, lambda a: CP['nimbu'](a, 25)), 'haldi': (90, 90, 45, 76, lambda a: CP['haldi'](a)), 'soop-back': (280, 160, 140, 100, lambda a: CP['soop_back'](a, 250)), 'soop-front': (280, 90, 140, 24, lambda a: CP['soop_front'](250)), 'hathi': (226, 190, 128, 180, lambda a: CP['hathi'](a, 1.2)), 'surya': (200, 200, 100, 100, lambda a: CP['surya'](a, 60)), 'machhli': (60, 40, 30, 20, lambda a: CP['fish'](a, 50))})
+
+# Karwa Chauth, Diwali, Gurpurab, Christmas service
+KC = load('karwa_chauth'); at, circ, path, rect, ell, line = (KC[k] for k in 'at circ path rect ell line'.split())
+out('karwa-chauth', KC, {'karwa': (120, 120, 58, 104, lambda a: KC['karwa'](a, 80)), 'chhanni': (232, 232, 116, 116, lambda a: KC['sieve'](a, 96)), 'chaand': (150, 150, 75, 75, lambda a: KC['moon'](a, 66)), 'thali': (210, 100, 105, 60, lambda a: KC['thali'](a, 190))})
+DW = load('diwali'); at, circ, path, rect, ell, line = (DW[k] for k in 'at circ path rect ell line'.split())
+out('diwali', DW, {'kandil': (130, 210, 65, 6, lambda a: DW['kandil'](a, 1.2)), 'faral': (200, 130, 100, 100, lambda a: DW['plate'](a, 1))})
+GU = load('gurpurab'); at, circ, path, rect, ell, line = (GU[k] for k in 'at circ path rect ell line'.split())
+out('gurpurab', GU, {'gurdwara': (250, 270, 125, 262, lambda a: GU['gurdwara'](a)), 'nishan': (70, 280, 20, 272, lambda a: GU['nishan'](a, 250)), 'diya': (84, 70, 34, 56, lambda a: GU['bigdiya'](a, 44)), 'chhatri': (50, 80, 25, 74, lambda a: GU['chhatri'](a, 34))})
+XS = load('christmas_service'); at, circ, path, rect, ell, line = (XS[k] for k in 'at circ path rect ell line'.split())
+out('christmas-service', XS, {'tara': (200, 200, 100, 100, lambda a: XS['star_glass'](a, 92)), 'lancet': (90, 230, 45, 224, lambda a: XS['lancet'](a, 78, 214, 1)), 'lancet2': (90, 230, 45, 224, lambda a: XS['lancet'](a, 78, 214, 4)), 'mala': (400, 230, 200, 176, lambda a: XS['wreath'](a, 150, 38, True, False))})
