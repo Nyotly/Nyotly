@@ -10,7 +10,7 @@ export const config = design({
     features: ['An empty chair to pull out', 'Servings nobody can refuse', 'Letter on a kitchen card', 'Days on a spinning steel plate', 'A die for every hour', 'Photos under the table glass', 'A ludo token that hops home', 'Chits from the team bowl', 'Guest’s name punched in steel', 'One last round of antakshari'] },
   fonts: ['Sansita:wght@700;800', 'Mulish:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { blue: '#1E4C96', yellow: '#F6C343', brick: '#D9532C', cream: '#FFF8E3', wood: '#B87536' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:51:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:01:00Z', first: '2026-12-30T02:51:00Z',
   opening: { kickerHi: 'आइए, साथ बैठें', kicker: 'There is a chair for you', sayKick: 'Come over for', prompt: 'Pull the empty chair out', label: 'Invitation: a family get-together' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

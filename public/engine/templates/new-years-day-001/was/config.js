@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T10:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // New Year's Day: the quiet morning after. The guest tears 31 December off the wall calendar; on 1 January the sun rises over
 // frosty hills and a path nobody has walked yet. Demo date: Saturday, 1 January 2028. Art: scripts/art/d_new_years_day.py.

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T10:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // College farewell: a hostel terrace on the last evening. The guest draws the sun down behind the water tanks; the city windows come on,
 // then the string of bulbs, over tea, a guitar and a mat. Hosted by the juniors, as is usual on campus.

@@ -1,0 +1,38 @@
+@import url(/engine/kit.css);
+/* First Curl: a retro children's barber shop in mint, tomato red and cream; Shrikhand like painted shop-window lettering. */
+[data-theme="first-haircut-001"]{--bg:#E4F4EC;--card:#FFFBF2;--ink:#173B34;--soft:#3E5F57;--main:#B9281C;--main-d:#1B5347;--accent:#F2B84B;--title:#1B5347;--name:#B9281C;--r:18px;--track:.005em;--art-h:52svh;--art-pos:50% 45%;
+  --display:"Shrikhand",Georgia,serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/first-haircut-001/assets/divider.svg);--dw:220px;--dh:38px;
+  --pole:repeating-linear-gradient(-45deg,#C9301F 0 12px,#FFFBF2 12px 24px,#2C8C78 24px 36px,#FFFBF2 36px 48px)}
+[data-theme="first-haircut-001"] .invite-blessing{font-family:var(--display)}
+/* a barber-pole edge on the cards that matter */
+[data-theme="first-haircut-001"] .invite-card{position:relative;overflow:hidden;padding-top:52px;padding-bottom:52px}
+[data-theme="first-haircut-001"] .invite-card::before,[data-theme="first-haircut-001"] .invite-card::after{content:"";position:absolute;left:0;right:0;height:16px;background:var(--pole)}
+[data-theme="first-haircut-001"] .invite-card::before{top:0}[data-theme="first-haircut-001"] .invite-card::after{bottom:0}
+.inv[data-lcover=card]:has(.k-art[src*="first-haircut"]) .cover-inner{border-top:12px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--pole) border-box}
+@media (min-width:900px) and (min-aspect-ratio:1/1){.inv[data-lcover=card]:has(.k-art[src*="first-haircut"]):not(.inv-story) .cover-inner{border:0;background:none}}
+[data-theme="first-haircut-001"] .rsvp-hint{margin-top:16px}
+/* the programme sits on shop tiles; the countdown on the red awning */
+[data-theme="first-haircut-001"] .sec-events{max-width:none;background:linear-gradient(#CFE3D8 1.5px,transparent 1.5px) 0 0/44px 28px,linear-gradient(90deg,#CFE3D8 1.5px,transparent 1.5px) 0 0/44px 28px,#FDF9EF;border-block:10px solid #C9301F}
+[data-theme="first-haircut-001"] .sec-rsvp{max-width:none;background:#C4E6D6}
+[data-theme="first-haircut-001"] .rsvp-seal{box-shadow:0 0 0 5px #FFFBF2,0 0 0 13px #2C8C78}
+/* opening */
+body[data-theme="first-haircut-001"] .env.sc{--sc-bg:#1B5347;--sc-ink:#173B34;--sc-accent:#F2B84B;--sc-name:#B9281C;--sc-say:8.6%;--sc-size:15cqw;--sc-pill:#1B5347;--sc-pill-ink:#FFFBF2}
+.sc :is(.fh-b1,.fh-b2,.fh-curl){transform-origin:0 0}
+.sc .fh-b1{transform:rotate(15deg)}.sc .fh-b2{transform:rotate(-15deg)}
+.sc:not(.s-go) .fh-b1{animation:fhA 2.6s ease-in-out infinite}.sc:not(.s-go) .fh-b2{animation:fhB 2.6s ease-in-out infinite}
+@keyframes fhA{0%,60%,100%{transform:rotate(15deg)}75%{transform:rotate(5deg)}}@keyframes fhB{0%,60%,100%{transform:rotate(-15deg)}75%{transform:rotate(-5deg)}}
+.sc .fh-sc{transition:transform .55s cubic-bezier(.4,0,.2,1)}.sc.s-near .fh-sc{transform:translate(-56px,12px)}
+.sc.s-snip :is(.fh-b1,.fh-b2){transform:none;transition:transform .16s ease-in}
+.sc.s-float .fh-sc{transform:translate(120px,-30px) rotate(24deg);transition-duration:1s}
+.sc.s-float .fh-curl{transform:translate(5px,322px) scale(.86);animation:fhFloat 1.4s cubic-bezier(.45,0,.4,1) both}
+@keyframes fhFloat{0%{transform:none}22%{transform:translate(0,-26px) rotate(-10deg)}48%{transform:translate(-10px,70px) rotate(12deg)}74%{transform:translate(8px,190px) rotate(-8deg)}100%{transform:translate(5px,322px) scale(.86)}}
+.sc .fh-open{transform-origin:50% 100%}.sc .fh-flap{transform-origin:50% 0;transform:scaleY(0)}.sc .fh-seal{transform:scale(0)}
+.sc.s-shut .fh-open{transform:scaleY(0);transition:transform .22s ease-in}.sc.s-shut .fh-flap{transform:none;transition:transform .3s .2s ease-out}
+.sc.s-party .fh-seal{transform:none;transition:transform .5s .1s cubic-bezier(.3,1.7,.5,1)}
+.sc .fh-lit{opacity:0}.sc.s-float .fh-lit{opacity:1;transition:opacity .7s ease}
+.sc .fh-balls{transform:translateY(420px)}.sc.s-float .fh-balls{transform:none;transition:transform 2s cubic-bezier(.2,.8,.3,1)}
+.sc.s-go .fh-stripe{transform:translateY(72px);transition:transform 4s linear}
+.fh-bits i{left:calc(var(--r)*100%);top:-3%;width:2.4cqw;height:1.6cqw;border-radius:2px;background:#D8392B}.fh-bits i:nth-child(3n){background:#F2B84B}.fh-bits i:nth-child(3n+1){background:#2C8C78}
+.sc.s-party .fh-bits i{animation:fhFall calc(2.2s + var(--r)*1.4s) calc(var(--q)*.6s) ease-in both}
+@keyframes fhFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:1;transform:translate(calc((var(--q) - .5)*30cqw),106cqh) rotate(calc(var(--r)*800deg))}}
+[data-theme="first-haircut-001"] .inv{--foot:url(/engine/templates/first-haircut-001/assets/cover.svg);--foot-r:1.2}

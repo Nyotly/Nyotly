@@ -9,7 +9,7 @@ export const config = design({
     features: ['A sleeping sun to wake', 'A dog who may want a walk', 'Your words in a frosted window', 'Days on an alarm clock nobody set', 'Gumboots, a pancake and a letter to next year', 'Photos as postage stamps', 'A taxi up through the pines', 'Pine cones for your notes', 'The guest’s name on a tea bag tag', 'A resolution that gets smaller'] },
   fonts: ['Red Hat Display:wght@600;800', 'Red Hat Text:wght@400;500;600;700'],
   palette: { snow: '#FFFFFF', coral: '#F2553F', dawn: '#FFD6C4', frost: '#BFE3EA', ink: '#1F3A57' }, coverWide: 'wide.svg',
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:23:00Z',
   opening: { kicker: 'It is only nine', sayKick: 'Start the year with', prompt: 'Pull the quilt off', label: 'Invitation: New Year’s Day' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
