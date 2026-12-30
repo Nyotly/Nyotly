@@ -37,19 +37,19 @@ export const config = {
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Shubh muhurat', events: 'The evening', venue: 'Where', family: 'With blessings', gallery: 'Moments', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: { bless: { src: `${LIB}32-family-moments/family-mother-blessing.webp`, alt: 'A sample photograph of a mother and child' }, elder: { src: `${LIB}06-seniors/couple-seniors-gold-d.webp`, alt: 'A sample photograph of grandparents' } },
+  assets: { bless: { src: `${LIB}32-family-moments/family-mother-blessing.webp`, alt: 'A sample photograph of a mother and child' }, elder: { src: `${LIB}06-seniors/couple-sixties-laughing-a.webp`, alt: 'A sample photograph of grandparents' } },
 
   schema: celebrationSchema({
     cover: { nameLabel: 'Puja or occasion (e.g. Varalakshmi Puja)', subtitleLabel: 'Line below (e.g. at the Iyer residence)', dateLabel: 'Puja date', timeLabel: 'Puja time' },
     defaults: { 'cover.heading': 'With the blessings of Maa Lakshmi', 'invite.blessing': '॥ ॐ श्री महालक्ष्म्यै नमः ॥', 'countdown.title': 'The puja begins in',
-      'events.title': 'The evening', 'events.layout': 'spotlight', 'events.timer': 'none', 'venue.title': 'Our home', 'family.title': 'With the blessings of',
+      'events.title': 'The day', 'events.layout': 'spotlight', 'events.timer': 'none', 'venue.title': 'Our home', 'family.title': 'With the blessings of',
       'gallery.title': 'Moments', 'info.title': 'Good to know', 'contacts.title': 'For any help', 'faq.title': 'Questions & answers', 'rsvp.title': 'Shall we keep a bag for you?', 'closing.title': 'May your home be full of light' } }),
 
   demo: {
     cover: { partnerA: 'Varalakshmi Puja', partnerB: '', subtitle: 'at the Iyer home', heading: 'With the blessings of Maa Lakshmi', message: 'Meenakshi & Raghav invite you to the puja and to vettrilai pakku in the evening', date: '2027-08-13', time: '09:00', city: 'Kumbakonam, Tamil Nadu' },
     invite: { show: true, blessing: '॥ ॐ श्री महालक्ष्म्यै नमः ॥', greeting: 'Dear family & friends', hosts: 'Meenakshi & Raghav Iyer (demo)', request: 'invite you and your family to the Varalakshmi puja at our home', message: 'Amma draws the kolam before the sun is up. Come in the evening, when the lamps are lit, and take home vettrilai pakku and a little sundal.' },
     countdown: { show: true, title: 'The puja begins in', style: 'classic' },
-    events: { show: true, title: 'The evening', layout: 'spotlight', timer: 'none', items: [
+    events: { show: true, title: 'The day', layout: 'spotlight', timer: 'none', items: [
       { name: 'The puja', date: '2027-08-13', start: '09:00', end: '10:30', venue: 'Puja room (demo)', description: 'The kalasam is dressed on Thursday night. In the morning we do the puja and tie the yellow thread.', style: 'classic', tone: 'auto', dressCode: 'Silk, if you like' },
       { name: 'Vettrilai pakku', date: '2027-08-13', start: '17:30', end: '20:00', venue: 'The thinnai and the hall (demo)', description: 'Lamps, songs, sundal and coffee. A bag of thamboolam for everyone who comes.', style: 'classic', tone: 'auto', dressCode: '' } ]},
     venue: { show: true, title: 'Our home', showMap: true, locations: [{ label: 'Home', name: 'The Iyer home (demo)', address: 'Kumbakonam, Tamil Nadu', landmark: 'Second street behind the tank (demo)', mapsUrl: '' }], parking: 'Parking along the lane (demo).', note: 'The address in this demo is illustrative.' },

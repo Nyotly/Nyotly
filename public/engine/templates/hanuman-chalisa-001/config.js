@@ -1,21 +1,19 @@
 import { design } from '../../kit.js';
-// Sundarkand & Hanuman Chalisa: the Chalisa has forty chaupais, so forty lamps stand round the gada. The guest holds a finger down
-// and they catch fire one after another. Sindoor, boondi laddoos and aak flowers are what people offer to Hanuman ji.
-// Art: scripts/art/d_hanuman_chalisa.py. Demo date: the first Bada Mangal (Tuesday of Jyeshtha) in Lucknow, 25 May 2027
+// Sundarkand & Hanuman Chalisa: Sundarkand begins with the leap across the sea, and the guest draws it (own.js); Hanuman ji himself is not drawn. The Chalisa has
+// forty chaupais, so forty lamps ring the gada on the first screen. Sindoor, boondi laddoos and aak flowers are what people offer to Hanuman ji.
+// Art: scripts/art/d_hanuman_chalisa.py, puja_pieces.py and ghat_setu_pieces.py. Demo date: the first Bada Mangal (Tuesday of Jyeshtha) in Lucknow, 25 May 2027
 // (bhaktibharat.com; Jyeshtha 2027 starts after Buddha Purnima on 20 May).
 export const config = design({
   id: 'hanuman-chalisa-001', name: 'Chalis Deep', occasion: 'puja', for: ['hanuman-chalisa'], titleSuffix: 'Sundarkand & Hanuman Chalisa invitation',
   words: { name: 'Family, group or host name', sub: 'Line below (e.g. Hanuman Chalisa path)', date: 'Date of the path', time: 'Path begins at' },
-  card: { opens: 'Hold to light forty lamps', style: 'Modern', palette: 'dark',
-    summary: 'A Sundarkand and Hanuman Chalisa invitation: guests press and hold, and forty lamps, one for each chaupai, light up around a golden gada.',
-    features: ['Press-and-hold ring of forty lamps', 'Original gada, sindoor and laddoo art', 'Path, aarti and bhandara timings', 'Countdown to the path', 'Venue with Google Maps', 'Guest RSVP', 'Devotional music'] },
+  card: { opens: 'Draw the leap across the sea', style: 'Modern', palette: 'festive',
+    summary: 'A Sundarkand and Hanuman Chalisa invitation: your guest draws one leap from the hill to the golden shore and a line of saffron fire follows. Then forty lamps, one for each chaupai.',
+    features: ['The leap the guest draws', 'Forty lamps to light', 'Letter on a temple flag', 'Days on a floating stone', 'Programme on pieces of the mountain', 'Photos under garlands of aak', 'A langur over the rooftops', 'Sharbat to pour', 'Guest’s name on the red Chalisa', 'A mala for eleven readings'] },
   fonts: ['Khand:wght@500;600;700', 'Khula:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { green: '#0E3324', sindoor: '#EE4F14', flame: '#FFB03A', brass: '#F9DE8C', cream: '#FFF1DC' },
-  look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'tiles', info: 'chips', head: 'badge' },
-  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 460, 400], ar: 1 } },
-  opening: { act: 'hold', holdMs: 2600, kickerHi: '॥ श्री हनुमते नमः ॥', kicker: 'Forty chaupais, forty lamps', sayKick: 'Sundarkand & Hanuman Chalisa with', prompt: 'Hold to light forty lamps', label: 'Invitation: Sundarkand and Hanuman Chalisa',
-    steps: [[80, 'full'], [500, 'rays']], nameAt: 1100, bits: { n: 22, cls: 'hc-sparks' } },
-  music: { mood: 'devotional' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kickerHi: '॥ श्री हनुमते नमः ॥', kicker: 'One leap across the sea', sayKick: 'Sundarkand & Hanuman Chalisa with', prompt: 'Draw the leap to the golden shore', label: 'Invitation: Sundarkand and Hanuman Chalisa' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'We begin in', events: 'The programme', venue: 'Where to come', info: 'Please note', rsvp: 'Will you be there?' },
   demo: {
     cover: { partnerA: 'The Awasthi Family', subtitle: 'invites you to Sundarkand & Hanuman Chalisa', heading: 'First Bada Mangal', message: 'One Sundarkand, eleven Hanuman Chalisas and a bhandara for the whole mohalla.', date: '2027-05-25', time: '17:30', city: 'Lucknow, Uttar Pradesh' },
@@ -26,4 +24,10 @@ export const config = design({
     rsvp: 'Tell us how many of you will sit for the path.', deadline: '2027-05-22', closing: ['Jai Bajrangbali!', 'Come hungry, sing loudly, and take a laddoo home.', 'The Awasthis']
   }
 });
+config.demo.gallery = { show: true, title: 'Last Bada Mangal', items: [{ photo: 'asset:photo', caption: 'Front row, every year' }, { photo: 'asset:kids', caption: 'Sharbat duty' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  photo: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' },
+  kids: { src: `${LIB}family-siblings-hug.webp`, alt: 'A sample photograph of two children' }
+};
 export default config;
