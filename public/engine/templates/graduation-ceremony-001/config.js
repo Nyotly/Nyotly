@@ -9,7 +9,7 @@ export const config = design({
     features: ['A tassel to turn', 'Caps to throw over the lawn', 'A degree scroll that unrolls', 'Days on the clock tower', 'Gown, degree, cap and lunch', 'Signed yearbook portraits', 'A procession up the drive', 'Book spines for your notes', 'A certificate in the guest’s name', 'A photographer who counts to three'] },
   fonts: ['Fraunces:opsz,wght@9..144,500;9..144,600', 'DM Sans:wght@400;500;600;700'],
   palette: { sky: '#EAF4FE', navy: '#16264F', royal: '#2E5FB8', tangerine: '#FF6A3D', white: '#FFFFFF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:47:00Z',
   opening: { kicker: 'Four years, one tassel', sayKick: 'You are invited to', prompt: 'Turn the tassel across', label: 'Invitation: Graduation Day' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:47:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Fancy dress: a pink costume trunk in a candy-striped tent. One tap: the lid flips back and a turban, a hero's cape, a tiger mask,
 // butterfly wings, a top hat and an astronaut's helmet jump out on springs. The page opens on the costume rail.
