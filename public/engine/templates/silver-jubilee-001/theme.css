@@ -1,7 +1,7 @@
 /* Twenty-five years — aubergine velvet, Cuttack silver, river steel, plum and a line of alta red. */
 @import url('/engine/party-kit/bits.css');
 [data-theme="silver-jubilee-001"]{--ink:#F4F6FA;--soft:#D4DAE8;--display:"Bellefair","Cormorant Garamond",serif;--body:"Mulish",system-ui,sans-serif;--ui-font:var(--body);--page-bg:#2B1A33;--card-bg:#3E2A4A}body[data-theme="silver-jubilee-001"]{background:#2B1A33}[data-theme="silver-jubilee-001"] .demo-badge{background:#DDE4EE;color:#2B1A33}
-.uka,.uko{--bt-w:400;--bt-ask:#F4F6FA;--bt-nm:#fff;--bt-say:#E4E8F2;--bt-k:166vw}
+.uka,.uko{--bt-w:400;--bt-ask:#F4F6FA;--bt-nm:#fff;--bt-say:#E4E8F2;--bt-k:138vw}
 .uko{--bt-h:820px;--bt-z:var(--bt-s)}
 .uka{--pk-display:var(--display);--pk-body:var(--body);--pk-ink:#F4F6FA;--pk-soft:#DCE0EC;--pk-title:#fff;--pk-main:#DDE4EE;--pk-on:#2B1A33;--pk-page:#2B1A33;--pk-panel:#3E2A4A;--pk-panel-ink:#F4F6FA;--pk-r:4px;--pk-br:999px;--pk-h:400 clamp(2.700rem,12.400vw,5.200rem)/1.020 var(--display);--pk-hs:0;--pk-t:400 1.050rem/1.640 var(--body);--pk-pad:98px 20px 102px;--pk-form:#F4F6FA;--pk-form-ink:#2B1A33;--pk-field:#fff;--pk-fline:#B4BED2;--pk-opt:#E2E8F2;--pk-ok:#4A3358;--pk-ok-on:#fff;--pk-focus:#FF8AA0}
 /* rub the silver */
