@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Graduation party at home (not the ceremony): the cap waits on a stack of books at the party table. The guest pulls it up, it flies,
-// three polaroids of the road here pop up, and the cap lands on the last one. Art: scripts/art/d_graduation_party.py.
-// Demo date: Saturday 10 July 2027 (after the month of Muharram, which many Muslim families keep quiet).
+// Graduation party at home (not the ceremony): a graduate's cardboard model, still flat on the table. The guest pulls it up, the storeys rise one out of the other and the cap lands on the terrace (own.js).
+// Artwork: lit pieces made by scripts/art/lit/gatta.py. Demo date: Saturday 10 July 2027 (after the month of Muharram, which many Muslim families keep quiet).
 export const config = design({
   id: 'graduation-party-001', name: 'Hats Off', occasion: 'achievements', for: ['graduation-party'], titleSuffix: 'Graduation party invitation',
   words: { name: 'Graduate’s name', sub: 'Line below (e.g. degree, or a proud line)', date: 'Party date', time: 'Party time' },
-  card: { opens: 'Pull up to throw the cap', style: 'Playful', palette: 'festive',
-    summary: 'A graduation party at home: guests pull up to throw the cap, three polaroids of the student years pop up, and the graduate’s name appears.',
-    features: ['Cap-toss opening', 'Original polaroid artwork', 'Party plan', 'Big countdown', 'Venue with Google Maps', 'Guest RSVP', 'Cheerful music'] },
-  fonts: ['Shrikhand', 'Work Sans:wght@400;500;600;700'],
+  card: { opens: 'Pull the model up', style: 'Playful', palette: 'festive',
+    summary: 'A graduation party at home: a cardboard model lies flat on the table. Your guest pulls it up, the storeys rise one out of the other, and the graduation cap lands on the terrace.',
+    features: ['A model that rises floor by floor', 'A house with lights to switch on', 'A blueprint that unfolds', 'Days cut out of card', 'Samosas, paper caps and biryani', 'Photos under masking tape', 'Dividers that walk the way', 'Studio tools for your notes', 'A nameplate cut for each guest', 'Caps to throw together'] },
+  fonts: ['Dela Gothic One', 'Work Sans:wght@400;500;600;700'],
   palette: { coral: '#DD4A35', navy: '#1B2A52', butter: '#FFC857', cream: '#FFF6EA', mint: '#7CC6B8' },
-  look: { foot: 'scene', cover: 'card', cards: 'panel', count: 'big', info: 'notes' },
-  live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 190, dir: -1 }, kicker: 'Exams over, party on', sayKick: 'Hats off to', prompt: 'Pull up to throw the cap', label: 'Invitation: a graduation party',
-    steps: [[10, 'fly'], [260, 'pop'], [900, 'land'], [1250, 'pow']], nameAt: 1500, leaveAt: 4900, bits: { n: 36, cls: 'gpBits' } },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'Five years, one model', sayKick: 'Caps off for', prompt: 'Pull it up', label: 'Invitation: a graduation party' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Days until we party', events: 'The evening', venue: 'The party house', info: 'Read this, no exam', rsvp: 'Are you in?' },
   demo: {
     cover: { partnerA: 'Zoya Contractor', subtitle: 'B.Arch, five years and 212 models later', heading: 'Graduation party', message: 'The scroll is framed, the glue is off her fingers and the terrace is ready.', date: '2027-07-10', time: '18:30', city: 'Ahmedabad, Gujarat' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Tell us how many paper caps to fold.', deadline: '2027-07-04', closing: ['Caps up at sunset', 'Thank you for cheering all the way.', 'Zoya, Ammi and Abbu']
   }
 });
+config.demo.gallery = { show: true, title: 'The jury', items: [{ photo: 'asset:rukhsana', caption: 'Rukhsana, who found the glue at midnight' }, { photo: 'asset:imran', caption: 'Imran, who paid for the cardboard' }] };
+config.assets = {
+  rukhsana: { src: '/assets/nyotly-birthday/04-adults/woman-pink-offshoulder-b.webp', alt: 'A sample photograph of a woman smiling' },
+  imran: { src: '/assets/nyotly-birthday/04-adults/man-maroon-suit-b.webp', alt: 'A sample photograph of a man smiling' }
+};
 export default config;
