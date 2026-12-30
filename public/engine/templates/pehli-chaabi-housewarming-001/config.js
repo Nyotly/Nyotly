@@ -32,7 +32,7 @@ export const config = {
 
   sectionOrder: ['cover', 'invite', 'events', 'countdown', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: {"countdown": "The door opens in", "events": "The day", "venue": "Our address", "info": "Good to know", "rsvp": "RSVP"},
-  assets: { us: { src: '/assets/nyotly-housewarming/01-keys-and-locks/scene-key-handover.webp', alt: 'A sample picture of the keys being handed over' }, three: { src: '/assets/nyotly-birthday/32-family-moments/family-three-generations.webp', alt: 'A sample photograph of three generations' }, twins: { src: '/assets/nyotly-birthday/32-family-moments/family-twins.webp', alt: 'A sample photograph of twins' } },
+  assets: { us: { src: '/assets/nyotly-housewarming/01-keys-and-locks/scene-key-handover.webp', alt: 'A sample picture of the keys being handed over' }, three: { src: '/assets/nyotly-birthday/32-family-moments/family-grandparents-blessing.webp', alt: 'A sample photograph of a family with grandparents' }, twins: { src: '/assets/nyotly-birthday/32-family-moments/family-twins.webp', alt: 'A sample photograph of twins' } },
 
   schema: celebrationSchema({
     cover: { nameLabel: "Your names or family name (e.g. Manoj & Babita)", subtitleLabel: "Line below (e.g. Our new home)", dateLabel: 'Date', timeLabel: 'Start time' },
