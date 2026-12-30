@@ -11,7 +11,7 @@ export const config = design({
     features: ['Barley that grows under water', 'Nine flowers, nine names of Maa', 'Chunri that parts over the letter', 'Hibiscus for the days', 'Cards tied with mauli', 'Nine dupattas for the day colours', 'Photos behind rolled blinds', 'Small footprints on the way', 'Nine plates to serve'] },
   fonts: ['Arima:wght@500;600;700', 'Catamaran:wght@400;500;600;700;800', 'Tiro Devanagari Hindi', 'Mukta:wght@600'],
   palette: { cream: '#FFF8EA', geru: '#9E2F1B', chunri: '#CF2030', haldi: '#F5B81F', barley: '#86B53B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T00:06:00Z',
   opening: { kickerHi: 'जय माता दी', kicker: 'The first morning of Navratri', sayKick: 'Navratri Puja with', prompt: 'Hold and water the soil', label: 'Invitation: Navratri Puja' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the ghat is placed', events: 'Morning puja, evening aarti', venue: 'Our home', info: 'Good to know', rsvp: 'Which evening will you come?' },

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T00:06:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Vishwakarma Puja: a small engineering works dressed for the puja. The guest pulls the lever; a real gear train (24, 16 and 12
 // teeth, turning at the right speeds) starts, Bengal's puja-day kites climb over the saw-tooth roof and the diyas light.
