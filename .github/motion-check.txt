@@ -1,8 +1,8 @@
-garden-party-001
-garden-party-001@old
-office-celebration-001
-office-celebration-001@old
 book-fair-001
 book-fair-001@old
 dinner-party-001
 dinner-party-001@old
+cocktail-party-001
+cocktail-party-001@old
+picnic-gathering-001
+picnic-gathering-001@old

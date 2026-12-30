@@ -1,0 +1,33 @@
+@import url(/engine/kit.css);
+/* Mango Tree Blanket: ripe mango page, red wool tartan, meadow green. Grandstander is a loose, friendly hand. */
+[data-theme="picnic-gathering-001"]{--bg:#FFDC70;--card:#FFFBEF;--ink:#1D3320;--soft:#46492A;--main:#A81D17;--main-d:#1F5B33;--accent:#A81D17;--title:#1F5B33;--name:#B3211A;--line:#1f5b3340;--r:18px;--track:-.01em;--tw:800;
+  --display:"Grandstander",cursive;--body:"Karla",system-ui,sans-serif;--divider:url(/engine/templates/picnic-gathering-001/assets/divider.svg);--dw:240px;--dh:58px;--name-size:clamp(2.7rem,12.6vw,4rem);--name-size-wide:clamp(3.6rem,5.6vw,5.8rem);--art-h:47svh;--art-pos:50% 60%;
+  --plaid:repeating-linear-gradient(0deg,transparent 0 30px,#1E2F5C 30px 32px,transparent 32px 44px),repeating-linear-gradient(90deg,transparent 0 30px,#1E2F5C 30px 32px,transparent 32px 44px),repeating-linear-gradient(0deg,#FFF4DCb8 0 20px,transparent 20px 44px),repeating-linear-gradient(90deg,#FFF4DCb8 0 20px,transparent 20px 44px),#C8281F}
+[data-theme="picnic-gathering-001"] .sec-cover{background:#25733A}[data-theme="picnic-gathering-001"] .sec-cover .scroll-cue{color:#fff}
+/* the cover words are the luggage label on the basket */
+[data-theme="picnic-gathering-001"] .cover-inner{border-radius:18px;border:2px dashed #B3211A66;outline:8px solid #FFFBEF}
+[data-theme="picnic-gathering-001"] .cover-heading{letter-spacing:0;text-transform:none;font-size:1.1rem;color:#1F5B33}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="picnic-gathering-001"] .sec-cover{background:#FFDC70}[data-theme="picnic-gathering-001"] .cover-inner{border:0;outline:0}[data-theme="picnic-gathering-001"] .sec-cover .scroll-cue{color:#A81D17}}
+/* the letter on the blanket */
+[data-theme="picnic-gathering-001"] .invite-card{background:var(--plaid);padding:26px;border-radius:4px;box-shadow:0 20px 30px -20px #5a2a08;transform:rotate(-1.2deg)}
+[data-theme="picnic-gathering-001"] .invite-in{background:#FFFBEF;border-radius:14px;padding:28px 16px}
+/* a strip of meadow for the countdown, a strip of blanket for the reply */
+[data-theme="picnic-gathering-001"] .sec-countdown{max-width:none;margin-block:36px;background:#1F5B33;--title:#FFDC70;--ink:#fff;--line:#ffffff55;-webkit-mask:radial-gradient(14px at 50% 14px,#000 98%,transparent) 50% 0/26px 28px repeat-x,linear-gradient(#000,#000) 0 14px/100% calc(100% - 14px) no-repeat;mask:radial-gradient(14px at 50% 14px,#000 98%,transparent) 50% 0/26px 28px repeat-x,linear-gradient(#000,#000) 0 14px/100% calc(100% - 14px) no-repeat}
+[data-theme="picnic-gathering-001"] .sec-countdown>*{max-width:560px;margin-inline:auto}[data-theme="picnic-gathering-001"] .inv .sec-countdown::before{display:none}
+[data-theme="picnic-gathering-001"] .inv .evs::after{background:radial-gradient(circle at 34% 34%,#FFF4B8 0 3px,transparent 4px),radial-gradient(circle at 60% 62%,#FFC22E 34%,#E8641F);border-radius:62% 48% 58% 46%;width:28px;height:25px;left:1px;box-shadow:0 0 0 4px #FFDC70}
+[data-theme="picnic-gathering-001"] .evs-dress{background:#FFFBEF}
+[data-theme="picnic-gathering-001"] .inv .info-item{border-radius:26px;padding-block:13px}[data-theme="picnic-gathering-001"] .info-ico{background:#1F5B33}
+[data-theme="picnic-gathering-001"] .sec-rsvp{max-width:none;margin-block:36px;padding:64px 34px;background:linear-gradient(#FFFBEF,#FFFBEF) 50%/min(88%,520px) calc(100% - 56px) no-repeat,var(--plaid)}[data-theme="picnic-gathering-001"] .inv .sec-rsvp::before{display:none}
+[data-theme="picnic-gathering-001"] .sec-rsvp>*{max-width:420px;margin-inline:auto}
+[data-theme="picnic-gathering-001"] .rsvp-seal{width:132px;height:118px;border-radius:62% 46% 58% 48%/58% 54% 50% 56%;color:#5A1208;background:radial-gradient(ellipse at 32% 26%,#FFF6C4 0 9%,transparent 22%),radial-gradient(circle at 60% 66%,#FFD84D 30%,#FFAE2B 62%,#F08030);box-shadow:0 16px 20px -12px #5a2a08}
+/* opening */
+body[data-theme="picnic-gathering-001"] .env.sc{--sc-bg:#1F5B33;--sc-ink:#FFFBEF;--sc-accent:#FFDC70;--sc-name:#FFE27A;--sc-say:8.6%;--sc-size:13.4cqw;--sc-weight:900;--sc-pill:#123A20;--sc-pill-ink:#fff}
+body[data-theme="picnic-gathering-001"] .sc-name{line-height:.98}
+.sc .pgUnder,.sc .pgFace{transform-origin:200px 468px}
+.sc .pgUnder{transform:scaleY(clamp(0,calc(1 - var(--p)*2),1))}.sc .pgFace{transform:scaleY(clamp(0,calc(var(--p)*2 - 1),1))}
+.sc.s-go .pgUnder{opacity:0}
+.sc:not(.s-begun) .pgUnder{animation:pgLift 3s ease-in-out infinite}@keyframes pgLift{0%,50%,100%{transform:none}70%{transform:scaleY(.9)}}
+.sc .pgIt{opacity:0;transform:translateY(-70px) scale(1.7)}.sc.s-land .pgIt{opacity:1;transform:none;transition:transform .5s cubic-bezier(.4,1.35,.5,1),opacity .2s}
+.sc.s-land .i1{transition-delay:.1s}.sc.s-land .i2{transition-delay:.2s}.sc.s-land .i3{transition-delay:.26s}.sc.s-land .i4{transition-delay:.32s}.sc.s-land .i5{transition-delay:.42s}.sc.s-land .i6{transition-delay:.5s}.sc.s-land .i7{transition-delay:.58s}.sc.s-land .i8{transition-delay:.68s}
+.sc .pgFly{opacity:0;transform:translate(90px,-60px)}.sc.s-fly .pgFly{opacity:1;transform:none;transition:transform 1.8s cubic-bezier(.3,.1,.3,1),opacity .3s}
+[data-theme="picnic-gathering-001"] .inv{--foot:url(/engine/templates/picnic-gathering-001/assets/cover.svg);--foot-r:1.2}
