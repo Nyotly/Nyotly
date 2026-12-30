@@ -1,0 +1,33 @@
+@import url(/engine/kit.css);
+/* Tilak: haldi yellow, roli red and rose, with white aipan lines on red geru. */
+[data-theme="bhai-dooj-001"]{--bg:#FFF4D2;--card:#FFFCF0;--ink:#4A1328;--soft:#74404F;--main:#A81748;--main-d:#7A1238;--accent:#F7B92C;--title:#A02B1E;--name:#A81748;--r:16px;--tw:700;--art-h:52svh;--art-pos:50% 50%;
+  --display:"Arima","Tiro Devanagari Hindi",serif;--body:"Karla",system-ui,sans-serif;--divider:url(/engine/templates/bhai-dooj-001/assets/divider.svg);--dw:220px;--dh:44px;--name-size:clamp(2.8rem,13vw,4.6rem);
+  --aipan:radial-gradient(circle 2.6px at 50% 50%,#FFF6E6 96%,transparent) 0 0/18px 18px repeat-x}
+[data-theme="bhai-dooj-001"] .sec-cover::after{content:"";position:absolute;left:0;right:0;top:calc(var(--art-h) - 2px);height:14px;background:linear-gradient(#F7B92C 0 4px,transparent 4px)}
+/* the invitation is an aipan-edged red panel, like the seat drawn for a brother */
+[data-theme="bhai-dooj-001"] .invite-card{--ink:#FFF8E6;--soft:#FFE6D3;--main:#FFD777;--name:#FFFFFF;color:#FFF8E6;background:linear-gradient(#AC3E28,#93301D);border-radius:20px;padding:50px 28px;box-shadow:inset 0 0 0 8px #A63A24,inset 0 0 0 10px #FFF6E6,inset 0 0 0 15px #A63A24,inset 0 0 0 16px rgba(255,246,230,.75)}
+[data-theme="bhai-dooj-001"] .sec-countdown{max-width:none;background:#FFD9DF;--title:#8E1740}
+[data-theme="bhai-dooj-001"] .sec-countdown .cd-grid{border-radius:999px;padding:8px 14px;box-shadow:0 0 0 4px #FFD9DF,0 0 0 7px #F7B92C}
+/* each part of the visit carries a tilak on its head */
+[data-theme="bhai-dooj-001"] .evs{position:relative;padding-top:18px;border-top:5px solid #F7B92C;border-radius:4px 4px 22px 22px;overflow:visible;margin-top:16px}
+[data-theme="bhai-dooj-001"] .evs::before{content:"";position:absolute;left:50%;top:-18px;width:14px;height:14px;margin-left:-7px;border-radius:50% 0 50% 50%;transform:rotate(-45deg);background:#CF1230;box-shadow:0 0 0 7px #FBE08C;z-index:1}
+[data-theme="bhai-dooj-001"] .evs-dress{background:#FFE3E8}
+[data-theme="bhai-dooj-001"] .info-ico{background:#2A7B3E}
+[data-theme="bhai-dooj-001"] .sec-rsvp{max-width:none;background:#FFE49A}
+[data-theme="bhai-dooj-001"] .rsvp-seal{background:radial-gradient(circle at 50% 50%,#B8123A 0 48%,#E3B03C 49% 52%,#FBE08C 53% 100%);width:150px;height:150px;box-shadow:0 0 0 5px #C98B22,0 10px 20px -8px rgba(90,36,8,.6);margin-bottom:14px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="bhai-dooj-001"] .sec-cover::after{display:none}}
+/* opening */
+body[data-theme="bhai-dooj-001"] .env.sc{--sc-bg:#8E2C1B;--sc-ink:#5E0F2C;--sc-hi:#8E1740;--sc-accent:#F7B92C;--sc-name:#8E1740;--sc-say:8.6%;--sc-size:12.5cqw;--sc-weight:700;--sc-pill:rgba(94,15,44,.94);--sc-pill-ink:#FFF8E6}
+.sc .bd-hand{transform:translate(250px,300px)}
+.sc.s-touch .bd-hand{animation:bdTouch 1.9s cubic-bezier(.4,.1,.3,1) both}
+@keyframes bdTouch{0%{transform:translate(250px,300px)}38%{transform:none}43%{transform:translate(1px,3px)}50%{transform:translate(0,-3px)}58%{transform:none}100%{transform:translate(250px,300px)}}
+.sc .bd-tilak{opacity:0;transform:scale(.2);transform-origin:50% 80%}.sc.s-tilak .bd-tilak{opacity:1;transform:none;transition:opacity .15s ease,transform .45s cubic-bezier(.3,1.3,.5,1)}
+.sc .bd-rice{opacity:0;transform:translateY(-14px)}.sc.s-rice .bd-rice{opacity:1;transform:none;transition:opacity .2s ease,transform .4s ease-in}
+.sc .bd-glow{opacity:.35}.sc.s-aarti .bd-glow{opacity:1;transition:opacity 1.2s ease}
+.sc .bd-fl{transform:scale(0);transform-origin:50% 90%}.sc.s-aarti .bd-fl{transform:none;transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.sc.s-aarti .bd-thali{animation:bdAarti 3.4s ease-in-out both}
+@keyframes bdAarti{0%,100%{transform:none}14%{transform:translate(-52px,-62px)}28%{transform:translate(-66px,-112px)}42%{transform:translate(-24px,-146px)}56%{transform:translate(38px,-140px)}70%{transform:translate(62px,-98px)}84%{transform:translate(34px,-40px)}}
+.bd-gr i{left:calc(36% + var(--r)*28%);top:38%;width:.9cqw;height:2.2cqw;border-radius:50%;background:#FFFDF2}.bd-gr i:nth-child(4n){width:2.2cqw;height:1.7cqw;background:#E4405F}
+.sc.s-rice .bd-gr i{animation:bdFall calc(1.1s + var(--q)*.9s) calc(var(--r)*.3s) cubic-bezier(.4,0,.9,.6) both}
+@keyframes bdFall{0%{opacity:0;transform:translateY(-8cqw)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*40cqw),62cqw) rotate(calc(var(--r)*500deg))}}
+[data-theme="bhai-dooj-001"] .inv{--foot:url(/engine/templates/bhai-dooj-001/assets/cover.svg);--foot-r:1.2}

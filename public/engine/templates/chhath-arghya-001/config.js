@@ -1,21 +1,19 @@
 import { design } from '../../kit.js';
-// Chhath arghya, evening and morning: the guest pulls the sun down into the river. Night comes, leaf lamps float out,
-// and the sun rises again for usha arghya while two vratis stand in the water with their soops.
-// Art: scripts/art/d_chhath_arghya.py. Chhath 2027: sandhya arghya Thu 4 Nov, usha arghya Fri 5 Nov (Drik Panchang, Prokerala).
+// Chhath arghya, evening and morning: the guest takes the sun down into the river and round below it. Night comes, leaf lamps float out,
+// and the sun rises on the other side (own.js) for usha arghya while two vratis stand in the water with their soops.
+// Art: scripts/art/d_chhath_arghya.py and puja_pieces.py. Chhath 2027: sandhya arghya Thu 4 Nov, usha arghya Fri 5 Nov (Drik Panchang, Prokerala).
 // New Delhi: sunset about 5:34 pm on 4 Nov, sunrise about 6:36 am on 5 Nov.
 export const config = design({
   id: 'chhath-arghya-001', name: 'Dhalta aur Ugta Suraj', occasion: 'festivals', for: ['chhath-arghya'], titleSuffix: 'Chhath arghya invitation',
   words: { name: 'Samiti or family name', sub: 'Line below (e.g. invites you for both arghyas)', date: 'Sandhya arghya date', time: 'Time to gather' },
-  card: { opens: 'Pull the sun into the river', style: 'Modern', palette: 'festive',
-    summary: 'A Chhath arghya invitation: guests pull the evening sun down into the river, lamps float through the night, and the morning sun rises for usha arghya.',
-    features: ['Sunset to sunrise opening', 'Original river and vrati art', 'Both arghya timings', 'Countdown to the first arghya', 'Ghat location with Google Maps', 'Guest RSVP', 'Devotional music'] },
+  card: { opens: 'Take the sun round the night', style: 'Modern', palette: 'festive',
+    summary: 'A Chhath arghya invitation: your guest takes the evening sun down into the river, round below the water while the lamps float, and up again for usha arghya.',
+    features: ['Sunset to sunrise in one pull', 'Dusk or dawn at a touch', 'Letter on a cloth banner', 'Days over their reflection', 'Each hour in its own light', 'Photos as the fog lifts', 'Bulbs that light the way', 'A badge with the guest’s name', 'Prasad tied in a cloth'] },
   fonts: ['Laila:wght@600;700', 'Anek Devanagari:wght@400;500;600;700'],
   palette: { dawn: '#FFF0E2', plum: '#7A2457', sun: '#FF9A3C', violet: '#33165A', sindoor: '#E2471B' },
-  look: { foot: 'wide', cover: 'full', cards: 'path', count: 'line', info: 'notes', side: 'right' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [200, 360, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 210, dir: 1 }, kickerHi: 'सूर्य को अर्घ्य', kicker: 'Evening and morning', sayKick: 'Give arghya with', prompt: 'Pull the sun down', label: 'Invitation: Chhath arghya',
-    steps: [[0, 'night'], [1700, 'dawn']], nameAt: 3100, leaveAt: 6400, bits: { n: 14, cls: 'ar-spark' } },
-  music: { mood: 'devotional' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kickerHi: 'सूर्य को अर्घ्य', kicker: 'Evening and morning', sayKick: 'Give arghya with', prompt: 'Take the sun down, do not let go', label: 'Invitation: Chhath arghya' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The first arghya in', events: 'Two arghyas, one night', venue: 'The ghat', info: 'At the water', rsvp: 'Will you stand with us?' },
   demo: {
     cover: { partnerA: 'Purvaiya Chhath Samiti', subtitle: 'invites you for both arghyas', heading: 'Chhath at the ghat', message: 'We thank the sun as it sets, and again as it rises.', date: '2027-11-04', time: '16:00', city: 'Noida, Uttar Pradesh' },
@@ -26,4 +24,10 @@ export const config = design({
     rsvp: 'Tell us how many are coming, and if someone in your family keeps the vrat.', deadline: '2027-10-30', closing: ['Jai Chhathi Maiya', 'Carry home a little prasad and a little of the morning.', 'Purvaiya Chhath Samiti']
   }
 });
+config.demo.gallery = { show: true, title: 'Last year at the ghat', items: [{ photo: 'asset:mother', caption: 'After the morning arghya' }, { photo: 'asset:photo', caption: 'Waiting for the first light' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  mother: { src: `${LIB}family-mother-hug.webp`, alt: 'A sample photograph of a mother and child' },
+  photo: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' }
+};
 export default config;
