@@ -9,7 +9,7 @@ export const config = design({
     features: ['A thread that turns into a ribbon', 'A ribbon that follows the finger', 'A sewing tin for your words', 'Days in running stitch', 'Tea, knot, kite and ankle bells', 'Photos wrapped in ribbon', 'A kite that flies to the hall', 'Buttons for your notes', 'The guest’s name on the ribbon', 'A piece of thread to keep'] },
   fonts: ['Gloock', 'Albert Sans:wght@400;500;600;700'],
   palette: { crimson: '#C3142F', wine: '#8F0F22', black: '#120609', cream: '#FFF3E0', rose: '#F0968F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:47:00Z',
   opening: { kicker: 'One end is loose', sayKick: 'An evening of dance', prompt: 'Bring the thread to the needle', label: 'Invitation: dance performance' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

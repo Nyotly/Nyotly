@@ -9,7 +9,7 @@ export const config = design({
     features: ['A valve that clears the water', 'Three tanks, murky to clear', 'A bolted acrylic sheet for your words', 'Days on a water meter', 'Hard hat, water columns, microphone, telescope', 'Photos in portholes', 'A water tanker to the door', 'Drops for your notes', 'A pressure gauge with the guest’s name', 'A telescope and a clearing sky'] },
   fonts: ['Familjen Grotesk:wght@500;600;700', 'Figtree:wght@400;600;700'],
   palette: { midnight: '#070F24', blue: '#17325C', mint: '#7CF0C8', mist: '#C3D2EA', pale: '#E4FFF5' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:47:00Z',
   opening: { kicker: 'It runs brown at first', sayKick: 'You are invited to', prompt: 'Turn the wheel, clockwise', label: 'Invitation: Investor Meet' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

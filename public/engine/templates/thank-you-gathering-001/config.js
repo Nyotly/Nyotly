@@ -9,7 +9,7 @@ export const config = design({
     features: ['A string bow to pull loose', 'A shelf of returned dabbas', 'A brown paper note', 'Days on a steel thali that turns', 'Sherbet, puran poli and chai', 'Photos on a garden swing', 'The dog that runs home', 'Mangoes for your notes', 'A parcel with the guest’s name', 'A blue gate to open'] },
   fonts: ['Young Serif', 'Karla:wght@400;500;600;700'],
   palette: { kraft: '#C99A66', cream: '#FBF5EA', sage: '#A9BB9A', plum: '#5B2A48', marigold: '#F08A14' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:47:00Z',
   opening: { kicker: 'This belongs to you', sayKick: 'From our home to yours', prompt: 'Pull the string down', label: 'Invitation: a thank-you gathering' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T07:47:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Trade show: an empty isometric hall with five marked plots. Each touch makes a booth pop up (technology, plants, cloth,
 // machines, food); then the flags go up and visitors walk in. Booths carry no names, so any company can use the design.

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T07:47:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Investor Meet: a night sky ruled like a star map. The guest pulls the lit point up; a line climbs from star to star, with its
 // dips, and becomes a constellation above an observatory. The picture carries the word "Illustrative" and no scale or figures,

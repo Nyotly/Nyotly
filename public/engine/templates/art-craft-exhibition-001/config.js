@@ -9,7 +9,7 @@ export const config = design({
     features: ['A paper to fold and press', 'A school wall that still drips', 'An invitation on canvas', 'Days printed with a carved block', 'Paints, a cotton bag and a pot', 'Photos in ice-cream stick frames', 'A snail with painted footprints', 'Splashes for your notes', 'The guest’s name signed on a painting', 'A jar to wash the brush in'] },
   fonts: ['Syne:wght@700;800', 'Figtree:wght@400;500;600;700'],
   palette: { white: '#FFFFFF', red: '#F0413C', blue: '#2B5BE8', yellow: '#FFC61A', green: '#17A673' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:47:00Z',
   opening: { kicker: 'Careful, it is wet', sayKick: 'Now on the wall', prompt: 'Fold it over to the left', label: 'Invitation: school art and craft exhibition' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

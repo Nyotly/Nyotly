@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T07:47:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Dance performance: a dancer drawn with one ribbon. As the guest pulls, the line runs in from the wings, becomes her leg, back and arm,
 // leaves her hand as silk, circles the stage and returns as the raised leg. A stage for contemporary, classical or folk dance.
