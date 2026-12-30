@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:26:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Gurpurab (Parkash Purab of Sri Guru Nanak Dev Ji): the guest lights five diyas on the parikrama; each one lights a part of a golden
 // gurdwara and its reflection in the sarovar, then fireworks open. No Guru is pictured. The Nishan Sahib is basanti (SGPC, 2024).

@@ -37,7 +37,7 @@ export const config = {
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Shubh muhurat', events: 'The evening', venue: 'Where', family: 'With blessings', gallery: 'Moments', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: { boat: A + 'boat-lit.svg', band: A + 'band.svg', elder: { src: `${LIB}32-family-moments/family-three-generations.webp`, alt: 'A sample photograph of three generations' }, photo: { src: `${LIB}32-family-moments/family-photo.webp`, alt: 'A sample photograph of a family' } },
+  assets: { boat: A + 'boat-lit.svg', band: A + 'band.svg', elder: { src: `${LIB}32-family-moments/family-grandparents-blessing.webp`, alt: 'A sample photograph of a family with grandparents' }, photo: { src: `${LIB}32-family-moments/family-photo.webp`, alt: 'A sample photograph of a family' } },
 
   schema: celebrationSchema({
     cover: { nameLabel: 'Puja or occasion (e.g. Ganga Puja & Deepdaan)', subtitleLabel: 'Line below (e.g. with the Mishra family)', dateLabel: 'Puja date', timeLabel: 'Puja time' },

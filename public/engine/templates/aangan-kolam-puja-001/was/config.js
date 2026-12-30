@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:26:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Aangan (aangan-kolam-puja-001) — Puja & religious ceremonies. Design studio batch 1, 19 Dec 2026.
 // Concept: the courtyard floor seen from above. A single unbroken kolam line draws itself through rice-flour dots on red

@@ -38,7 +38,7 @@ export const config = {
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Shubh muhurat', events: 'The morning', venue: 'Where', family: 'With blessings', gallery: 'Moments', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: { kund: A + 'kund.svg', band: A + 'band.svg', elder: { src: `${LIB}32-family-moments/family-grandparents-blessing.webp`, alt: 'A sample photograph of a family with grandparents' }, photo: { src: `${LIB}32-family-moments/family-three-generations.webp`, alt: 'A sample photograph of three generations' } },
+  assets: { kund: A + 'kund.svg', band: A + 'band.svg', elder: { src: `${LIB}32-family-moments/family-grandparents-blessing.webp`, alt: 'A sample photograph of a family with grandparents' }, photo: { src: `${LIB}32-family-moments/family-photo.webp`, alt: 'A sample photograph of a family' } },
 
   schema: celebrationSchema({
     cover: { nameLabel: 'Puja or occasion (e.g. Griha Shanti Havan)', subtitleLabel: 'Line below (e.g. with the Kulkarni family)', dateLabel: 'Puja date', timeLabel: 'Puja time' },
