@@ -44,3 +44,4 @@
 .gn.is-leaving .ow-stage{transform:scale(.2) rotate(-14deg);opacity:0;transition:transform 1s cubic-bezier(.5,0,.8,.4),opacity .4s .6s}
 @media (prefers-reduced-motion:reduce){.gbx *,.gb-on *{transition:none!important;animation:none!important}}
 [data-theme="game-night-001"] .inv .gb .evs-body{position:static}
+.gb{background:url(/engine/party-kit/m/felt.webp) 0 0/240px,radial-gradient(90% 1200px at 50% 600px,#17806A,transparent),#0B4F40;background-blend-mode:hard-light,normal,normal}.gn .ow-stage{background:url(/engine/party-kit/m/felt.webp) 0 0/240px,radial-gradient(ellipse 80% 50svh at 50% 48%,#1C8C72,transparent),radial-gradient(ellipse 100% 80svh at 50% 48%,transparent 50%,rgba(0,20,14,.6)),#0B4F40;background-blend-mode:hard-light,normal,normal,normal}

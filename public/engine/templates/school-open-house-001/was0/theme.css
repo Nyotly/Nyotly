@@ -1,0 +1,32 @@
+@import url(/engine/kit.css);
+/* The Gate Is Open: morning sky, sunshine yellow walls and gate green; Bricolage Grotesque like clear painted school signs. */
+[data-theme="school-open-house-001"]{--bg:#FBFDEB;--card:#FFFFFF;--ink:#12402D;--soft:#3F6151;--main:#0F6B42;--main-d:#0B4D30;--accent:#FFCB3D;--title:#0F5A3A;--name:#0F5A3A;--r:14px;--tw:800;--track:-.02em;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;--divider:url(/engine/templates/school-open-house-001/assets/divider.svg);--dw:200px;--dh:34px;--seal:18px;--art-h:54svh}
+[data-theme="school-open-house-001"] .cover-heading{justify-self:center;align-self:center;padding:5px 14px;border-radius:99px;background:#FFCB3D;color:#12402D;letter-spacing:.02em;text-transform:none;font-size:.95rem}
+[data-theme="school-open-house-001"] .invite-card{border-top:12px solid #FFCB3D}
+[data-theme="school-open-house-001"] .sec-countdown{max-width:none;background:linear-gradient(#CDEFF6,#E4F7E4)}
+[data-theme="school-open-house-001"] .sec-countdown .sec-head{border:0;text-align:center}[data-theme="school-open-house-001"] .sec-countdown .sec-title{text-align:center}
+[data-theme="school-open-house-001"] .inv .sec-countdown.sec::before{margin-left:auto;background-position:50%}
+[data-theme="school-open-house-001"] .cd-cell{background:#fff;color:#12402D;border:4px solid #0F6B42;border-radius:10px}
+[data-theme="school-open-house-001"] .cd-cell:nth-child(2){border-color:#F0589B}[data-theme="school-open-house-001"] .cd-cell:nth-child(3){border-color:#2F8FD0}[data-theme="school-open-house-001"] .cd-cell:nth-child(4){border-color:#F07A2B}
+[data-theme="school-open-house-001"] .evs:nth-child(2) .evs-body::before{background:#1B6FA8}[data-theme="school-open-house-001"] .evs:nth-child(3) .evs-body::before{background:#B32A6C}
+[data-theme="school-open-house-001"] .info-item{border-top:6px solid #FFCB3D;box-shadow:0 0 0 1px var(--line)}
+[data-theme="school-open-house-001"] .info-item:nth-child(2){border-color:#F0589B}[data-theme="school-open-house-001"] .info-item:nth-child(3){border-color:#2F8FD0}[data-theme="school-open-house-001"] .info-item:nth-child(4){border-color:#2FA866}
+[data-theme="school-open-house-001"] .info-ico{border-radius:10px}
+[data-theme="school-open-house-001"] .sec-rsvp{max-width:none;background:#FFE58F}
+[data-theme="school-open-house-001"] .sec-rsvp>*{max-width:600px;margin-left:auto;margin-right:auto}
+[data-theme="school-open-house-001"] .rsvp-seal{box-shadow:0 0 0 5px #FFE58F,0 0 0 9px #0F6B42}
+[data-theme="school-open-house-001"] .faq{background:#fff;border-radius:12px;padding-left:16px;padding-right:16px;box-shadow:inset 0 0 0 1px var(--line)}
+/* opening */
+body[data-theme="school-open-house-001"] .env.sc{--sc-bg:#CFEFE6;--sc-ink:#12402D;--sc-accent:#FFCB3D;--sc-name:#0F5A3A;--sc-say:6.4%;--sc-size:11cqw;--sc-weight:800;--sc-pill:#0F5A3A;--sc-pill-ink:#fff}
+.sc .gate{transform:translateX(calc(var(--p)*222px))}
+.sc .win{opacity:0}.sc.s-rooms .win{opacity:1;transition:opacity .45s ease calc(var(--i)*140ms)}
+.sc .dr{transition:transform .7s cubic-bezier(.4,0,.2,1)}.sc .sc-pic svg .drl{transform-origin:0 50%}.sc .sc-pic svg .drr{transform-origin:100% 50%}
+.sc.s-door .dr{transform:scaleX(.24)}
+.sc .sc-pic svg .grow{transform-origin:50% 100%}.sc .grow{transform:scale(.5)}
+.sc.s-play .grow{transform:none;transition:transform .6s cubic-bezier(.3,1.7,.5,1) calc(var(--i)*90ms)}
+.sc.s-play .spin{animation:ohSpin 3.4s linear infinite}@keyframes ohSpin{to{transform:rotate(360deg)}}
+.sc .drift{animation:ohDrift 16s ease-in-out infinite alternate}@keyframes ohDrift{to{transform:translateX(16px)}}
+.sc .bnt{transform:translateY(-6px) scaleY(.2);opacity:0}.sc .sc-pic svg .bnt{transform-origin:50% 0}
+.sc.s-play .bnt{transform:none;opacity:1;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+[data-theme="school-open-house-001"] .inv{--foot:url(/engine/templates/school-open-house-001/assets/cover.svg);--foot-r:1.2}

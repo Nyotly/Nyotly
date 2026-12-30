@@ -9,7 +9,7 @@ export const config = design({
     features: ['A carpet that lights the stalls', 'A conveyor of things made nearby', 'A packing slip for your words', 'Days on a machine counter', 'Crates, a lathe and a hard hat', 'Photos under stall awnings', 'A shuttle van to the hall', 'Enamel signs for your notes', 'A stall board with the guest’s name', 'A stamping press'] },
   fonts: ['Saira Condensed:wght@600;700;800', 'Saira:wght@400;600;700'],
   palette: { blue: '#1546D2', yellow: '#FFC91F', orange: '#FF6B3D', white: '#FFFFFF', ink: '#0A1C52' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:47:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:20:00Z', first: '2026-12-30T07:47:00Z',
   opening: { kicker: 'The hall is empty', sayKick: 'Visit us at', prompt: 'Roll the carpet up the aisle', label: 'Invitation to a trade show' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
