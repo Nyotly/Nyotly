@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:52:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // World Storytelling Day, 20 March every year: a small tent put up in the school library, zipped shut. The guest pulls the zip up; warm light comes out, and two shadows (own.js). The first story is a
 // real Panchatantra tale: the rabbit who outwits the elephant king. Artwork: original NYOTLY drawings, in own.js. Demo date: Saturday 20 March 2027.

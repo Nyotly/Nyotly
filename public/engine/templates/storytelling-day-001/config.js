@@ -9,7 +9,7 @@ export const config = design({
     features: ['A tent to unzip', 'Shadow animals to make', 'Letter that was a paper boat', 'A firefly for every night left', 'Stories told by animals', 'Photos found by torch', 'The elephant king on the path', 'Quilt patches for your notes', 'A cushion with the guest’s name', 'A story that grows by one line'] },
   fonts: ['Chelsea Market', 'Andika:wght@400;700'],
   palette: { night: '#26327C', torch: '#FFD98A', coral: '#E8574A', lagoon: '#2E9C95', violet: '#7A5BC4' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:20:00Z', first: '2026-12-30T04:21:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:52:00Z', first: '2026-12-30T04:21:00Z',
   opening: { kicker: 'Shh. Somebody is in there', sayKick: 'Come and listen at', prompt: 'Pull the zip up', label: 'Invitation: Storytelling Day' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

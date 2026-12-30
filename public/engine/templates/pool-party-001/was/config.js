@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:52:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Pool party: the pool from straight above. One touch makes a splash, rings run across the water and the floats drift in
 // (flamingo, doughnut, swim ring, melon, ball). Art: scripts/art/d_pool_party.py. Demo date: Sunday 9 May 2027 (free choice, before the monsoon).
