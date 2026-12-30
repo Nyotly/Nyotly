@@ -1,17 +1,17 @@
 import { design } from '../../kit.js';
-// Restaurant Opening: the chef's pass on the first night. One ring of the counter bell: the tandoor flares, three plates arrive and
-// the neon "open" sign comes on. The food is vegetarian (dal makhani, paneer tikka, naan) so any restaurant can use the picture.
-// Art: scripts/art/d_restaurant_opening.py. Demo date: Friday 9 April 2027.
+// Restaurant Opening: first night, hot tandoor. The guest takes the raw naan up on its cushion and slaps it on the clay wall; it puffs, and the kitchen is open (own.js).
+// The food is vegetarian so any restaurant can use the pictures. Artwork: original NYOTLY drawings, in own.js. Demo date: Friday 9 April 2027.
 export const config = design({
   id: 'restaurant-opening-001', name: 'Ring for Service', occasion: 'housewarming', for: ['restaurant-opening'], titleSuffix: 'Restaurant Opening invitation',
   words: { name: 'Restaurant or café name', sub: 'Line below the name', date: 'Opening date', time: 'First seating' },
-  card: { opens: 'Ring the bell on the pass', summary: 'Ring the counter bell: the tandoor flares, three plates slide onto the pass and the neon sign says open. Below: tasting seatings, table replies, food requests and the map.', style: 'Playful', palette: 'festive' },
+  card: { opens: 'Slap the naan on the tandoor', style: 'Playful', palette: 'festive',
+    summary: 'A restaurant opening invitation: first night, hot tandoor. Your guest takes the raw naan up and slaps it on the clay wall; it blisters and puffs, and the kitchen is open.',
+    features: ['A naan to slap on the tandoor', 'A pan to toss', 'Letter printed by the order machine', 'Days counted in cooker whistles', 'A lid to lift for every sitting', 'Photos under fridge magnets', 'A delivery scooter in the lanes', 'A spice box for your notes', 'A reserved card with the guest’s name', 'Filter coffee to pour'] },
   fonts: ['Yeseva One', 'Karla:wght@400;600;700'], palette: ['#D9412B', '#7A8436', '#FFF3DC', '#343C1A'],
-  look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'round', info: 'notes' }, coverWide: 'wide.svg',
-  live: 'wide', acts: { leave: [200, 430, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
-  opening: { act: 'tap', kicker: 'The kitchen is ready', sayKick: 'First orders at', prompt: 'Ring the bell for service', label: 'Invitation: Restaurant Opening',
-    steps: [[350, 'fire'], [800, 'plates'], [1500, 'neon']], nameAt: 1900 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'The kitchen is ready', sayKick: 'First orders at', prompt: 'Slap it on the hot wall', label: 'Invitation: Restaurant Opening' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'First plate goes out in', events: 'Seatings', venue: 'Your way to the table', info: 'Notes for the kitchen', rsvp: 'Shall we lay a place for you?' },
   demo: {
     cover: { partnerA: 'Laal Tamatar', subtitle: 'A tandoor kitchen & café', heading: 'Restaurant Opening', message: 'Eleven months of recipes, four kinds of dal and one stubborn tandoor. Come and eat with us on the first night.', date: '2027-04-09', time: '19:00', city: 'Indiranagar, Bengaluru' },
@@ -22,4 +22,9 @@ export const config = design({
     rsvp: 'We have forty places at each seating. Please tell us which one you prefer.', deadline: '2027-04-05', closing: ['Come hungry', 'After opening night we serve lunch and dinner every day except Monday.', 'The Laal Tamatar kitchen']
   }
 });
+config.demo.gallery = { show: true, title: 'On the fridge door', items: [{ photo: 'asset:meena', caption: 'Meenakshi, waiting for the dal' }, { photo: 'asset:zubin', caption: 'Zubin, who burnt the first forty' }] };
+config.assets = {
+  meena: { src: '/assets/nyotly-birthday/04-adults/woman-pink-offshoulder-b.webp', alt: 'A sample photograph of a woman smiling' },
+  zubin: { src: '/assets/nyotly-birthday/04-adults/man-cream-shirt-d.webp', alt: 'A sample photograph of a man laughing' }
+};
 export default config;

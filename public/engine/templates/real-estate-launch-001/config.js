@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Real estate project launch: the masterplan of a township seen from above at night. The guest touches the park, the lake, the club and
-// the towers; each lights up, then the lamps run along the roads and the project's name appears. The page makes no claim about price,
-// returns, approvals or possession, and says that the plan is an artist's view. Art: scripts/art/d_real_estate_launch.py. Demo date: Saturday 17 April 2027.
+// Real estate project launch: a township seen from above at night, with every lamp off. The guest runs a finger along the road and the lamps come on behind it (own.js). The page makes no claim
+// about price, returns, approvals or possession, and says that the plan is an artist's view. Artwork: original NYOTLY drawings, in own.js. Demo date: Saturday 17 April 2027.
 export const config = design({
   id: 'real-estate-launch-001', name: 'Night Masterplan', occasion: 'housewarming', for: ['real-estate-launch'], titleSuffix: 'Real estate project launch invitation',
   words: { name: 'Project or township name', sub: 'Line below (e.g. a township by the lake)', date: 'Launch date', time: 'Start time' },
-  card: { opens: 'Light the four parts', style: 'Luxury', palette: 'dark',
-    summary: 'A project launch invitation: guests light the park, lake, club and towers on a night masterplan, then the road lamps come on and your project name appears.',
-    features: ['Light-the-masterplan opening', 'Original aerial township artwork', 'Separate wide cover for laptops', 'Launch evening timings', 'Countdown to the launch', 'Venue with Google Maps', 'Guest RSVP'] },
+  card: { opens: 'Run a finger along the road', style: 'Luxury', palette: 'dark',
+    summary: 'A project launch invitation: a township from above, after sunset. Your guest runs a finger along the road and the lamps come on behind it, round the lake and past the homes.',
+    features: ['A road of lamps to light by hand', 'A car to send home', 'Letter under a street lamp', 'Days as rings on the water', 'A lamp for every hour', 'Photos on an open-air screen', 'A shuttle with its lights on', 'Park signposts for your notes', 'A letter box with the guest’s name', 'Stones to skip across the lake'] },
   fonts: ['Marcellus', 'Mulish:wght@400;500;600;700'],
   palette: { night: '#041A15', forest: '#0B3A2D', gold: '#E3BE6E', lamp: '#FFD98A', water: '#1C6673' },
-  look: { foot: 'wide', cover: 'full', cards: 'panel', count: 'round', info: 'list' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
-  opening: { act: 'each', kicker: 'A new address, by night', sayKick: 'You are invited to see', prompt: 'Light the four parts', label: 'Invitation: a real estate project launch',
-    steps: [[150, 'roads']], nameAt: 1100, leaveAt: 4500, eachWait: 700 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'A new address, by night', sayKick: 'You are invited to see', prompt: 'Follow the road', label: 'Invitation: a real estate project launch' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The lights come on in', events: 'Launch evening', venue: 'How to find us', info: 'For your visit', rsvp: 'May we save you a place?' },
   demo: {
     cover: { partnerA: 'Saptavan', subtitle: 'A township around a lake', heading: 'Project launch', message: 'Join us at dusk to walk the site, meet the planners and see the masterplan lit up.', date: '2027-04-17', time: '18:30', city: 'Hyderabad, Telangana' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Please reply so that we can arrange your shuttle and dinner.', deadline: '2027-04-10', closing: ['Until the evening', 'We look forward to walking the grounds with you.', 'The Saptavan team']
   }
 });
+config.demo.gallery = { show: true, title: 'Before the first lamp', items: [{ photo: 'asset:planner', caption: 'The planner, who walked it first' }, { photo: 'asset:garden', caption: 'The one who chose the trees' }] };
+config.assets = {
+  planner: { src: '/assets/nyotly-birthday/04-adults/man-navy-waistcoat-d.webp', alt: 'A sample photograph of a man with folded arms' },
+  garden: { src: '/assets/nyotly-birthday/04-adults/woman-maroon-saree-b.webp', alt: 'A sample photograph of a woman in a saree' }
+};
 export default config;

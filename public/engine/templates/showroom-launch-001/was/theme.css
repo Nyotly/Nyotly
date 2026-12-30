@@ -1,0 +1,29 @@
+@import url(/engine/kit.css);
+/* Under the Silk: near-black, crimson silk and warm lamp light; Tenor Sans like metal letters on a dark wall. */
+[data-theme="showroom-launch-001"]{--bg:#151012;--card:#231A1D;--ink:#F8EFEC;--soft:#CDBDB9;--main:#F3C9B8;--main-d:#E6B4A0;--on:#2A0D12;--accent:#D93650;--title:#FFF6F2;--r:3px;--track:.01em;
+  --display:"Tenor Sans",sans-serif;--body:"Jost",system-ui,sans-serif;--divider:url(/engine/templates/showroom-launch-001/assets/divider.svg);--dw:190px;--dh:36px;--seal:50%;--rb:3px;--cover-at:11svh;--art-pos:50% 100%;--name-size:clamp(2.6rem,11.6vw,4rem)}
+/* the programme and the countdown sit on silk */
+[data-theme="showroom-launch-001"] .evs-list{--main:#A3142B;--main-d:#7C0E22;--on:#fff;background-image:repeating-linear-gradient(97deg,rgba(60,4,16,.3) 0 9px,rgba(255,140,155,.07) 22px,rgba(60,4,16,.0) 38px,rgba(60,4,16,.3) 54px)!important}
+[data-theme="showroom-launch-001"] .sec-countdown{max-width:none;background:radial-gradient(60% 90% at 50% 0,#4A2A2C,transparent 72%)}
+[data-theme="showroom-launch-001"] .invite-card{border-top:3px solid #D93650;background:linear-gradient(#2E2125,#1D1518)}
+[data-theme="showroom-launch-001"] .info-item{background:none;border-bottom:2px solid #D93650}
+[data-theme="showroom-launch-001"] .rsvp-seal{background:#A3142B;color:#fff}
+@media (max-height:700px){[data-theme="showroom-launch-001"]{--cover-at:9svh}}
+/* opening */
+body[data-theme="showroom-launch-001"] .env.sc{--sc-bg:#0C090B;--sc-ink:#FBEFEA;--sc-pill:rgba(46,16,24,.92);--sc-accent:#FF8896;--sc-name:#FFF6F2;--sc-say:9%;--sc-size:11.5cqw}
+.sc :is(.ring,.nlit,.screen,.rim,.beam,.beams){opacity:0}
+.sc .silk{transform-origin:100% 100%;transform:translateX(calc(var(--p)*62%)) scaleX(calc(1 - var(--p)*.42))}
+.sc.s-off .silk{transform:translateX(125%) scaleX(.5);transition:transform .75s cubic-bezier(.4,0,.8,.6)}
+.sc .spot{animation:slBreathe 6s ease-in-out infinite}@keyframes slBreathe{50%{opacity:.78}}
+.sc.s-off .rim{opacity:1;transition:opacity .6s .3s ease}
+.sc.s-off .beam{animation:slBlink .7s .35s steps(1,end) both}
+@keyframes slBlink{0%{opacity:0}30%{opacity:1}48%{opacity:.1}66%,100%{opacity:1}}
+.sc.s-lit :is(.ring,.nlit,.screen,.beams){opacity:1;transition:opacity .8s ease}.sc.s-lit .nlit{transition-delay:.25s}.sc.s-lit .screen{transition-delay:.4s}
+.sc.s-still .beam{opacity:1}
+.sc .carm{opacity:var(--p)}
+[data-theme="showroom-launch-001"] .inv{--foot:url(/engine/templates/showroom-launch-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/showroom-launch-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="showroom-launch-001"] .inv{--sky:.34}
+@media (max-width:899px){body[data-theme="showroom-launch-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="showroom-launch-001"] .inv{--sky:0.46}
+@media (max-width:899px){body[data-theme="showroom-launch-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}

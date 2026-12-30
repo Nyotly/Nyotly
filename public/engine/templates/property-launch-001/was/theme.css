@@ -1,0 +1,27 @@
+@import url(/engine/kit.css);
+/* Contour House: white card, putty and one blueprint blue; light Josefin capitals like lettering on a drawing sheet. */
+[data-theme="property-launch-001"]{--bg:#F7F5F0;--card:#FFFFFF;--ink:#1C2740;--soft:#4B556B;--main:#2456A6;--main-d:#173B77;--accent:#A79E8B;--title:#1C2740;--r:0px;--rb:0px;--tw:300;--track:-.02em;--line:#1C274030;
+  --display:"Josefin Sans","Figtree",sans-serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/property-launch-001/assets/divider.svg);--dw:210px;--dh:36px;--seal:0px;--art-h:54svh;--name-size:clamp(2.7rem,13vw,4.4rem)}
+[data-theme="property-launch-001"] .inv{background:linear-gradient(#2456A612 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,#2456A612 1px,transparent 1px) 0 0/20px 20px,var(--bg)}
+[data-theme="property-launch-001"] .invite-card{position:relative;box-shadow:12px 12px 0 #E9E5DB,24px 24px 0 #DAD4C6}
+[data-theme="property-launch-001"] :is(.sec-countdown,.sec-info){max-width:none;background:#E9E5DB;--card:#F7F5F0;--main:#1F4C96}
+[data-theme="property-launch-001"] .sec-countdown .cd-grid{border-top:1px solid #2456A6;border-bottom:1px solid #2456A6;padding:12px 0 8px;position:relative}
+[data-theme="property-launch-001"] .evs{border-radius:0!important}
+[data-theme="property-launch-001"] .info-ico{border-radius:0}
+[data-theme="property-launch-001"] .sec-rsvp{max-width:none;background:linear-gradient(#ffffff14 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/20px 20px,#1D4688;--title:#fff;--soft:#E6EDF9;--divider:none}
+[data-theme="property-launch-001"] .sec-rsvp .rsvp-seal{background:#fff;color:#1D4688;box-shadow:0 0 0 5px #1D4688,0 0 0 6px #fff}
+[data-theme="property-launch-001"] .sec-rsvp :is(.rsvp-form,.rsvp-thanks){--title:#1C2740;--soft:#4B556B}
+/* opening */
+body[data-theme="property-launch-001"] .env.sc{--sc-bg:#DAD4C6;--sc-ink:#1C2740;--sc-accent:#FFC86B;--sc-name:#1C2740;--sc-pill:#173B77;--sc-pill-ink:#fff;--sc-say:10.5%;--sc-size:12.5cqw;--sc-weight:300}
+.sc .fl{--k:calc(var(--i) - var(--p)*9);opacity:clamp(0,(1 - var(--k))*3,1);transform:translateY(calc(max(0,var(--k))*27px))}
+.sc .ghost{opacity:calc(.62 - var(--p)*.62)}
+.sc .longshade{transform-origin:200px 580px;transform:scale(calc(.12 + var(--p)*.88))}
+.sc .dim{transform-origin:336px 586px;transform:scaleY(calc(.05 + var(--p)*.95))}
+.sc .plan{transform-origin:200px 604px;transform:scale(calc(.9 + var(--p)*.1))}
+.sc:has(.dim) .pop>g{transform-box:fill-box}
+.sc .pop{opacity:0;transform:translateY(14px)}
+.sc.s-pop .pop{opacity:1;transform:none;transition:transform .7s cubic-bezier(.2,1.5,.4,1),opacity .35s}
+.sc .lamp1{opacity:0}
+.sc.s-lamps .lamp1{opacity:1;transition:opacity .5s}
+.sc.s-lamps :is(.f2,.f3) .lamp1{transition-delay:.12s}.sc.s-lamps :is(.f4,.f5) .lamp1{transition-delay:.26s}.sc.s-lamps :is(.f6,.f7,.f8) .lamp1{transition-delay:.42s}
+[data-theme="property-launch-001"] .inv{--foot:url(/engine/templates/property-launch-001/assets/cover.svg);--foot-r:1.2}
