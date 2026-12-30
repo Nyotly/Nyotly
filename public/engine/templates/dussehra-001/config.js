@@ -11,7 +11,7 @@ export const config = design({
     features: ['A bow that really aims', 'Fire that spreads from the arrow', 'Fireworks to send up', 'Letter pinned by an arrow', 'Days on Ravan’s shield', 'Programme as mela stalls', 'Photos in a big wheel', 'Guest’s name in sparkler light', 'Ten faults to knock down'] },
   fonts: ['Yatra One', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { sand: '#FFE8D0', flame: '#B53A0C', black: '#1A0A10', sun: '#FFC24A', red: '#C4211F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T00:36:00Z',
   opening: { kickerHi: 'विजयादशमी', kicker: 'One arrow, ten heads', sayKick: 'Watch good win with', prompt: 'Pull the string down, let go', label: 'Invitation: Dussehra and Ravan Dahan' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until Ravan falls', events: 'Order of the evening', venue: 'The maidan', info: 'Before you come', rsvp: 'Shall we save you a place?' },

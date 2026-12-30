@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T00:36:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Navratri & Garba Night: the ground from above. Rings of dancers in mirror-work chaniyas stand round the garbo, the pierced clay pot with
 // a lamp inside; one touch and all three rings turn anticlockwise, the way garba is danced. No dandiya sticks here on purpose.

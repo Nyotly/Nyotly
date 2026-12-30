@@ -11,7 +11,7 @@ export const config = design({
     features: ['Sticks that strike and spark', 'A circle that turns at a touch', 'Neon round the letter', 'Days on a stack of speakers', 'The night as records', 'Photos hung from the sticks', 'Auto through the city lights', 'Guest’s name in neon', 'A game to keep the beat'] },
   fonts: ['Shrikhand', 'Hind Vadodara:wght@400;500;600;700'],
   palette: { night: '#170A38', pink: '#FF3D9A', lime: '#C6F432', cyan: '#2FD9E8', sun: '#FFC22E' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T00:36:00Z',
   opening: { kickerHi: 'દાંડિયા રાસ', kickerLang: 'gu', kicker: 'Swing it, strike it', sayKick: 'Come and play dandiya with', prompt: 'Pull the stick across', label: 'Invitation: Dandiya Night' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'First beat in', events: 'The night', venue: 'Find the plot', info: 'Before you dance', rsvp: 'Are you in the circle?' },

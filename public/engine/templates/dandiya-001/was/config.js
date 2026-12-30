@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T00:36:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Dandiya: raas is danced with two sticks (Garba is danced with the hands, round a lamp). The guest slides two ribbon-wrapped
 // dandiya together; they strike, beat rings run over the party plot, the coloured bulbs light and the circle starts to dance.
