@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Until Vishu morning', events: 'From kani to sadya', venue: 'Our house', info: 'Before you come', rsvp: 'Shall we lay a leaf for you?' },
   demo: {
     cover: { partnerA: 'The Puthenveettil Family', subtitle: 'invites you for Vishukkani and sadya', heading: 'Vishu 2027', message: 'Let the first thing you see this year be konna flowers, a lit lamp and people who are happy you came.', date: '2027-04-15', time: '05:00', city: 'Thrissur, Kerala' },
-    invite: { blessing: 'വിഷു ആശംസകൾ', greeting: 'Dear family and friends', hosts: 'Sreelatha & Unnikrishnan (demo)', request: 'invite you to spend Vishu day with', message: 'Ammamma sets the kani the night before and lets nobody peep. Come sleepy, come early, and we will lead you to it by the hand.' },
+    invite: { blessing: 'വിഷു ആശംസകൾ', greeting: 'Dear family and friends', hosts: 'Sreelatha & Unnikrishnan', request: 'invite you to spend Vishu day with', message: 'Ammamma sets the kani the night before and lets nobody peep. Come sleepy, come early, and we will lead you to it by the hand.' },
     events: [['Vishukkani', '05:00', '06:30', 'We bring you in with your eyes closed. The lamps are already lit.', 'Kasavu or anything gold'], ['Kaineettam & breakfast', '07:00', '08:30', 'The elders give everyone a coin. Then hot Vishu katta with jaggery.'], ['Vishu sadya', '12:30', '14:30', 'A full vegetarian meal on a plantain leaf, with two payasams.']],
-    venue: ['Puthenveettil house (demo)', 'Ayyanthole, Thrissur, Kerala', 'The lane beside the temple pond (demo)'],
+    venue: ['Puthenveettil house', 'Ayyanthole, Thrissur, Kerala', 'The lane beside the temple pond'],
     info: [['clock', 'Coming at five', 'Ring once. Someone will meet you at the gate.'], ['stay', 'Stay the night', 'Tell us by Monday and we will keep a room.'], ['food', 'Food', 'Everything is vegetarian.'], ['parking', 'Parking', 'Inside the compound, under the konna tree.']],
     rsvp: 'Tell us how many, and if you will come for the kani, the sadya or both.', deadline: '2027-04-12', closing: ['Happy Vishu', 'May the year be as full as the uruli.', 'Everyone at Puthenveettil']
   }

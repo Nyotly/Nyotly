@@ -133,7 +133,7 @@ export async function memberOffer(env: PayEnv, req: Request, inv: Inv, config: a
 /** POST /api/manage/checkout { mobile, memberMobile? } — create (or reuse) a Razorpay order for this invitation. */
 export async function createCheckout(env: PayEnv, inv: Inv, config: any, req?: Request, ip = 'unknown', limit?: Limiter): Promise<Response> {
   if (!paymentsOn(env)) return err(503, 'Online payment is not switched on yet.', { code: 'payments_off' });
-  if (inv.is_demo) return err(403, 'Demo invitations cannot be bought.');
+  if (inv.is_demo) return err(403, 'Sample invitations cannot be bought.');
   const mode = payMode(env);
   const b = req ? await req.json().catch(() => null) as any : null;
   let price: number, plan: number | null, up = 0;

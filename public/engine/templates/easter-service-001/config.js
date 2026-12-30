@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Until Easter morning', events: 'Easter morning', venue: 'Where we meet', info: 'Good to know', rsvp: 'Will you be with us?' },
   demo: {
     cover: { partnerA: 'Hillside Church, Coonoor', subtitle: 'invites you to the Easter sunrise service', heading: 'Christ is risen', message: 'We begin in the dark garden and sing the sun up over the tea hills.', date: '2027-03-28', time: '05:45', city: 'Coonoor, Tamil Nadu' },
-    invite: { blessing: 'Christ is risen. He\u00a0is\u00a0risen\u00a0indeed.', greeting: 'Dear friends', hosts: 'Rev. Priscilla Samuel and the congregation (demo)', request: 'invite you to celebrate the resurrection of Jesus with us', message: 'Come as you are, with family or alone. Visitors are always welcome at our church.' },
+    invite: { blessing: 'Christ is risen. He\u00a0is\u00a0risen\u00a0indeed.', greeting: 'Dear friends', hosts: 'Rev. Priscilla Samuel and the congregation', request: 'invite you to celebrate the resurrection of Jesus with us', message: 'Come as you are, with family or alone. Visitors are always welcome at our church.' },
     events: [['Sunrise service', '05:45', '06:45', 'We gather in the garden by candlelight. The sun comes over the ridge at about twenty past six.', 'Warm layers'], ['Easter breakfast', '07:00', '08:30', 'Idli, vada, Easter buns and Nilgiri tea in the church hall.'], ['Easter Holy Communion', '09:30', '11:00', 'In English and Tamil, with the choir and the children’s flower cross.']],
-    venue: ['Hillside Church garden (demo)', 'Church Hill, Coonoor, The Nilgiris, Tamil Nadu', 'Above the railway station (demo)'],
+    venue: ['Hillside Church garden', 'Church Hill, Coonoor, The Nilgiris, Tamil Nadu', 'Above the railway station'],
     info: [['dress', 'Keep warm', 'It is about 14 degrees before sunrise. Bring a shawl.'], ['gift', 'Bring a flower', 'Any garden flower, for the children’s flower cross.'], ['transport', 'Church van', 'Leaves the bus stand at quarter past five.'], ['accessible', 'Easy access', 'Chairs and a level path are on the left side.']],
     rsvp: 'Tell us who is coming so we can put out chairs and make breakfast.', deadline: '2027-03-24', closing: ['He is risen indeed', 'If you wake up late, come at half past nine. There will be tea.', 'Hillside Church']
   }

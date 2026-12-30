@@ -18,12 +18,12 @@ export const config = design({
   titles: { countdown: 'Until the day', events: 'The morning', venue: 'Our parish church', info: 'Before you come', rsvp: 'Will you pray with us?', closing: 'With love and thanks' },
   demo: {
     cover: { partnerA: 'Elena Maria', subtitle: 'will receive the Sacrament of Baptism', heading: 'With thanks to God', message: 'Please join us as our daughter is welcomed into the Church.', date: '2027-04-11', time: '11:00', city: 'Margao, Goa' },
-    invite: { greeting: 'Dear family and friends', hosts: 'Carol & Dylan Fernandes (demo)', request: 'invite you to the Baptism of their daughter', message: 'Her godparents are Melissa D’Souza and Kevin Pereira. She will wear the gown her grandmother stitched in 1991.' },
+    invite: { greeting: 'Dear family and friends', hosts: 'Carol & Dylan Fernandes', request: 'invite you to the Baptism of their daughter', message: 'Her godparents are Melissa D’Souza and Kevin Pereira. She will wear the gown her grandmother stitched in 1991.' },
     events: { show: true, title: 'The morning', layout: 'spotlight', timer: 'none', items: [
-      ev('Holy Baptism', '11:00', '11:45', 'St Anne’s Church (demo)', 'Father Agnelo welcomes Elena at the church door. After the readings come the water, the holy chrism, the white garment and the lighted candle.', 'Sunday best, light colours'),
-      ev('Family photographs', '11:45', '12:15', 'St Anne’s Church (demo)', 'By the font first, then on the church steps with everyone.'),
-      ev('Lunch at home', '12:45', '15:30', 'Fernandes home, Borda (demo)', 'Goan lunch on the verandah, and Nana’s bebinca to finish.')] },
-    venue: ['St Anne’s Church (demo)', 'Margao, Goa', 'Side entrance near the old well (demo)'],
+      ev('Holy Baptism', '11:00', '11:45', 'St Anne’s Church', 'Father Agnelo welcomes Elena at the church door. After the readings come the water, the holy chrism, the white garment and the lighted candle.', 'Sunday best, light colours'),
+      ev('Family photographs', '11:45', '12:15', 'St Anne’s Church', 'By the font first, then on the church steps with everyone.'),
+      ev('Lunch at home', '12:45', '15:30', 'Fernandes home, Borda', 'Goan lunch on the verandah, and Nana’s bebinca to finish.')] },
+    venue: ['St Anne’s Church', 'Margao, Goa', 'Side entrance near the old well'],
     info: [['clock', 'Please come by 10:50', 'The rite begins at the church door, so gather there with us first.'], ['camera', 'Photographs', 'Our photographer is at the font. Please keep phones away until the blessing.'], ['food', 'Lunch', 'Fish, meat and vegetarian dishes are labelled. Our house is five minutes away.'], ['gift', 'Gifts', 'A prayer for Elena in our guest book is all we ask.']],
     rsvp: 'Please tell us how many of you will join us for lunch.', deadline: '2027-04-04', closing: ['With love and thanks', 'Please keep Elena in your prayers. We look forward to seeing you in church.', 'Carol, Dylan & Elena']
   }

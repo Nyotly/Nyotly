@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'The rath sets out in', events: 'The day together', venue: 'Where we gather', rsvp: 'Will you walk with us?' },
   demo: {
     cover: { partnerA: 'Sakal Jain Samaj, Jaipur', subtitle: 'invites you to the Mahavir Jayanti rath yatra', heading: 'Mahavir Janma Kalyanak 2027', message: 'We celebrate the birth of Bhagwan Mahavir with bhajans, a silver rath and a meal shared by the whole samaj.', date: '2027-04-19', time: '07:30', city: 'Jaipur, Rajasthan' },
-    invite: { blessing: 'णमो अरिहंताणं', greeting: 'Jai Jinendra', hosts: 'Vimala Kothyari, Naresh Sethia & the utsav committee (demo)', request: 'invite you and your family to walk with', message: 'Come in white or kesariya. The children carry the flags, and everyone gets a turn at the rope.' },
+    invite: { blessing: 'णमो अरिहंताणं', greeting: 'Jai Jinendra', hosts: 'Vimala Kothyari, Naresh Sethia & the utsav committee', request: 'invite you and your family to walk with', message: 'Come in white or kesariya. The children carry the flags, and everyone gets a turn at the rope.' },
     events: [['Rath yatra', '07:30', '10:30', 'From the Bada Mandir through the old bazaar and back, with bhajan mandalis.', 'White or kesariya', '2027-04-19'], ['Abhishek & puja', '10:45', '12:15', 'Janma abhishek, followed by Shanti Path.', '', '2027-04-19'], ['Vatsalya bhoj', '12:30', '14:30', 'We sit and eat together, one samaj.', '', '2027-04-19'], ['Palna & bhajans', '16:30', '18:15', 'We rock the silver palna. Children present Mata Trishala’s dreams.', '', '2027-04-19']],
-    venue: ['Bada Jain Mandir (demo)', 'Johari Bazaar, Jaipur, Rajasthan', 'Opposite the old haveli gate (demo)'],
+    venue: ['Bada Jain Mandir', 'Johari Bazaar, Jaipur, Rajasthan', 'Opposite the old haveli gate'],
     info: [['food', 'Food', 'Pure Jain food, served before sunset.'], ['etiquette', 'Kindness first', 'No leather in the temple or the procession, please.'], ['weather', 'April sun', 'Water and shade at every turn of the route.'], ['gift', 'Daan', 'Grain and medicines for the jivdaya and seva drive are welcome.']],
     rsvp: 'Tell us how many will walk and how many will stay for bhoj.', deadline: '2027-04-14', closing: ['Jai Jinendra', 'Live and let live. We look forward to walking beside you.', 'Sakal Jain Samaj, Jaipur']
   }

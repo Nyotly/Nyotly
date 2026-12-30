@@ -18,9 +18,9 @@ export const config = design({
   titles: { countdown: 'The evening begins in', events: 'The evening', venue: 'Where we meet', info: 'Good to know', rsvp: 'Will you join us?' },
   demo: {
     cover: { partnerA: 'Sasmita', partnerB: 'Debashish', subtitle: 'celebrate twenty-five years of marriage', heading: 'Silver jubilee', message: 'Married in Cuttack in 2002. Still sharing one newspaper and one umbrella.', date: '2027-12-11', time: '18:30', city: 'Cuttack, Odisha' },
-    invite: { blessing: 'ରଜତ ଜୟନ୍ତୀ', greeting: 'Dear family and friends', hosts: 'Ankita & Soumya Mohanty (demo)', request: 'invite you to the silver jubilee of our parents', message: 'They will tell you not to make a fuss. Please come and help us make one.', connector: '&' },
+    invite: { blessing: 'ରଜତ ଜୟନ୍ତୀ', greeting: 'Dear family and friends', hosts: 'Ankita & Soumya Mohanty', request: 'invite you to the silver jubilee of our parents', message: 'They will tell you not to make a fuss. Please come and help us make one.', connector: '&' },
     events: [['Welcome & photographs', '18:30', '19:15', 'Their wedding album is on the first table. Find yourself in it.', 'Silver, grey or deep blue'], ['Odissi recital', '19:30', '20:10', 'Three short pieces by Bou’s own students.'], ['Garlands & dinner', '20:15', '22:30', 'They exchange garlands once more, then dinner: dahi bara, dalma, chhena poda and more.']],
-    venue: ['Mahanadi Hall (demo)', 'Ring Road, Cuttack, Odisha', 'Facing the river, near the old fort gate (demo)'],
+    venue: ['Mahanadi Hall', 'Ring Road, Cuttack, Odisha', 'Facing the river, near the old fort gate'],
     info: [['gift', 'Gifts', 'Your blessings are enough. No boxed gifts, please.'], ['food', 'Food', 'Separate vegetarian counters without onion and garlic.'], ['parking', 'Parking', 'Inside the compound, from the river side gate.'], ['accessible', 'Elders', 'A ramp and front seats are kept for grandparents.']],
     rsvp: 'Please tell us how many of you will come, so that nobody eats late.', deadline: '2027-12-01', closing: ['Come, sit with us', 'You have been part of these twenty-five years. The evening is for you too.', 'Ankita & Soumya']
   }

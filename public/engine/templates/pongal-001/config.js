@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'The pot is lit in', events: 'Two days at home', venue: 'Come to our veedu', info: 'Good to know', rsvp: 'Shall we cook for you too?' },
   demo: {
     cover: { partnerA: 'The Ponnusamy Family', subtitle: 'invites you to our Pongal', heading: 'Thai Pongal in the village', message: 'New rice, new pot, fresh sugarcane. Be here before the milk boils over.', date: '2027-01-15', time: '07:00', city: 'Karaikudi, Tamil Nadu' },
-    invite: { blessing: 'இனிய பொங்கல் நல்வாழ்த்துகள்', greeting: 'Vanakkam', hosts: 'Meenakshi & Ponnusamy (demo)', request: 'invite you, with your children, to keep Pongal with', message: 'We cook the first rice of the harvest in the front yard and offer it to the sun. Then we eat, all together.' },
+    invite: { blessing: 'இனிய பொங்கல் நல்வாழ்த்துகள்', greeting: 'Vanakkam', hosts: 'Meenakshi & Ponnusamy', request: 'invite you, with your children, to keep Pongal with', message: 'We cook the first rice of the harvest in the front yard and offer it to the sun. Then we eat, all together.' },
     events: [['Kolam', '05:30', '06:45', 'We draw the big kolam before sunrise. Extra hands are welcome.'], ['Surya Pongal', '07:00', '08:30', 'The pot goes on the fire. When it boils over, call out as loudly as you can.', 'Veshti, pavadai or saree'], ['Lunch on banana leaves', '12:30', '14:30', 'Sakkarai pongal, ven pongal, sambar, vadai and seven-vegetable kootu.'], ['Mattu Pongal', '08:00', '11:00', 'We bathe the cows, paint their horns and thank them.', '', '2027-01-16']],
-    venue: ['Ponnusamy Veedu (demo)', 'Kanadukathan Road, near Karaikudi, Tamil Nadu', 'Opposite the village oorani (demo)'],
+    venue: ['Ponnusamy Veedu', 'Kanadukathan Road, near Karaikudi, Tamil Nadu', 'Opposite the village oorani'],
     info: [['food', 'Food', 'Everything is vegetarian, cooked at home.'], ['kids', 'Children', 'Uriyadi and sugarcane for all of them.'], ['stay', 'Overnight', 'We have mats and rooms. Tell us early.'], ['transport', 'By train', 'Karaikudi Junction. We can send a car.']],
     rsvp: 'Tell us how many are coming, so that we choose the right size of pot.', deadline: '2027-01-11', closing: ['Pongalo Pongal!', 'Thai pirandhaal vazhi pirakkum. When Thai is born, a way opens.', 'The Ponnusamy Family']
   }, blessingLang: 'ta'

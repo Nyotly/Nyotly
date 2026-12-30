@@ -50,13 +50,13 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Neha & Varun', partnerB: '', subtitle: 'Our new home', heading: 'Griha Pravesh', message: 'The nameplate is up and the door is open. Come in, and leave your shoes with everyone else’s.', date: '2027-11-28', time: '09:30', city: 'Gachibowli, Hyderabad' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Neha & Varun Deshpande (demo)', request: 'invite you to the Griha Pravesh of their new home', message: 'We step in with the kalash at the muhurat, then the puja and lunch. The door stays open all day, so come when you can.' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Neha & Varun Deshpande', request: 'invite you to the Griha Pravesh of their new home', message: 'We step in with the kalash at the muhurat, then the puja and lunch. The door stays open all day, so come when you can.' },
     countdown: { show: true, title: 'Until the door opens', style: 'classic' },
     events: { show: true, title: 'The day at home', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Griha Pravesh', date: '2027-11-28', start: '09:30', end: '', venue: 'The front door (demo)', description: 'We step in with the kalash, then Ganesh ji and the Vastu puja.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
-      { name: 'Lunch', date: '2027-11-28', start: '12:30', end: '15:00', venue: 'At home (demo)', description: 'Puran poli and a long lunch on the floor, Maharashtrian style.', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Evening chai', date: '2027-11-28', start: '17:30', end: '20:00', venue: 'The balcony (demo)', description: 'For everyone who couldn’t make the morning.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Our new address', showMap: true, locations: [{ label: 'Home', name: 'Flat 704, Banyan Residency (demo)', address: 'Gachibowli, Hyderabad, Telangana', landmark: 'Next to the lake park (demo)', mapsUrl: '' }], note: 'The address in this demo is illustrative.' },
+      { name: 'Griha Pravesh', date: '2027-11-28', start: '09:30', end: '', venue: 'The front door', description: 'We step in with the kalash, then Ganesh ji and the Vastu puja.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
+      { name: 'Lunch', date: '2027-11-28', start: '12:30', end: '15:00', venue: 'At home', description: 'Puran poli and a long lunch on the floor, Maharashtrian style.', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Evening chai', date: '2027-11-28', start: '17:30', end: '20:00', venue: 'The balcony', description: 'For everyone who couldn’t make the morning.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Our new address', showMap: true, locations: [{ label: 'Home', name: 'Flat 704, Banyan Residency', address: 'Gachibowli, Hyderabad, Telangana', landmark: 'Next to the lake park', mapsUrl: '' }], note: 'The address shown here is illustrative.' },
     family: { show: false, title: 'With the blessings of', blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     gallery: { show: true, title: 'Almost straight', items: [{ photo: 'asset:us', caption: 'Hung by us, as you can tell' }, { photo: 'asset:kids', caption: 'Neighbours’ children, already regulars' }, { photo: 'asset:elders', caption: 'Baba’s blessing, Aai’s advice' }] },
     info: { show: true, title: 'Good to know', intro: 'A few things before you ring the bell.', items: [

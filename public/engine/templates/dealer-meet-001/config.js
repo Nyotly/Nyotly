@@ -15,10 +15,10 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Gates open in', events: 'The day, stop by stop', venue: 'Find the venue', info: 'Before you travel', rsvp: 'Will you be there?', closing: 'Travel safely' },
   demo: {
-    cover: { partnerA: 'Dealer Meet 2027', subtitle: 'Sahyog Pumps & Motors (demo)', heading: 'For our dealers', message: 'You have carried our pumps to farms and homes for years. Come and see what we are making next, and tell us what needs fixing.', date: '2027-07-16', time: '09:30', city: 'Rajkot, Gujarat' },
+    cover: { partnerA: 'Dealer Meet 2027', subtitle: 'Sahyog Pumps & Motors', heading: 'For our dealers', message: 'You have carried our pumps to farms and homes for years. Come and see what we are making next, and tell us what needs fixing.', date: '2027-07-16', time: '09:30', city: 'Rajkot, Gujarat' },
     invite: { greeting: 'Dear dealer partner', hosts: 'Bhavesh Kalariya & the sales team', request: 'invite you to our yearly meet at', message: 'You will see the new range working, hear the prices and schemes first, and sit with the people who answer your calls.' },
     events: [['Registration & breakfast', '09:30', '10:30', 'Collect your kit and folder at the front desk. Gathiya, jalebi and tea are ready.'], ['The new range', '10:30', '12:30', 'Three pumps running on stage, then the price list and the season’s schemes.'], ['Lunch & service desk', '12:30', '14:30', 'Bring your pending claims. The service team will sit with you one by one.'], ['Dealer awards', '14:30', '16:30', 'Thanks to our long-standing dealers, a group photograph, then tea.']],
-    venue: ['Hotel Navrang Greens (demo)', 'Kalawad Road, Rajkot, Gujarat', 'Look for the yellow gate (demo)'],
+    venue: ['Hotel Navrang Greens', 'Kalawad Road, Rajkot, Gujarat', 'Look for the yellow gate'],
     info: [['stay', 'Night stay', 'Coming from far? We have rooms for the night before. Tell us by 5 July.'], ['transport', 'Pick-up', 'Cars from the railway station and bus stand from 8:00 to 10:00.'], ['food', 'Meals', 'All meals are vegetarian. Jain food is ready if you ask.'], ['essentials', 'Please carry', 'Your dealer code and a list of open claims.']],
     rsvp: 'Tell us how many are coming from your shop.', deadline: '2027-07-05', closing: ['Travel safely', 'Call your area manager if you need help on the way. We will keep the tea hot.', 'Team Sahyog']
   }

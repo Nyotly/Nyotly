@@ -18,9 +18,9 @@ export const config = design({
   titles: { countdown: 'Doors open in', events: 'Agenda', venue: 'Venue', info: 'For delegates', rsvp: 'Confirm your seat', closing: 'See you in the hall' },
   demo: {
     cover: { partnerA: 'Common Ground 2027', subtitle: 'One day on how teams build together', heading: 'Annual conference', message: 'Twelve speakers, two halls and enough time between sessions to talk to each other.', date: '2027-04-22', time: '09:00', city: 'Hyderabad, Telangana' },
-    invite: { greeting: 'Dear colleague', hosts: 'Varnavi Systems (demo)', request: 'invites you to its annual conference for engineering and operations teams', message: 'This year’s theme is work that crosses departments. Come with one problem you would like to solve. You will meet people who have tried.' },
+    invite: { greeting: 'Dear colleague', hosts: 'Varnavi Systems', request: 'invites you to its annual conference for engineering and operations teams', message: 'This year’s theme is work that crosses departments. Come with one problem you would like to solve. You will meet people who have tried.' },
     events: [['Registration & coffee', '09:00', '09:45', 'Collect your badge at the desk in the main lobby.'], ['Opening keynote', '10:00', '10:50', 'Farhana Siddiqui on what makes a handover work. Hall A.'], ['Parallel sessions', '11:15', '13:00', 'Track 1, planning, in Hall A. Track 2, field work, in Hall B.'], ['Panel & close', '14:15', '16:30', 'Four team leads take questions from the floor, then tea.']],
-    venue: ['Deccan Convention Hall (demo)', 'Gachibowli, Hyderabad, Telangana', 'Entrance from the service road (demo)'],
+    venue: ['Deccan Convention Hall', 'Gachibowli, Hyderabad, Telangana', 'Entrance from the service road'],
     info: [['essentials', 'Your badge', 'Bring a photo ID. The badge is needed for both halls.'], ['food', 'Lunch', 'A vegetarian and a non-vegetarian buffet at 13:00.'], ['parking', 'Parking', 'Basement levels 1 and 2, free for delegates.'], ['accessible', 'Access', 'Both halls are step-free, with reserved front seats.']],
     rsvp: 'Tell us how many are coming from your team, so every seat has a badge.', deadline: '2027-04-12', closing: ['See you in the hall', 'The final agenda will stay on this page. If a session moves, you will find the new time here.', 'The Common Ground team']
   }

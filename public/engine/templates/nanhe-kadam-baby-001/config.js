@@ -53,7 +53,7 @@ look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, sin
     "show": true,
     "blessing": "॥ श्री गणेशाय नमः ॥",
     "greeting": "Dear family & friends",
-    "hosts": "Shruti & Mohit (demo)",
+    "hosts": "Shruti & Mohit",
     "request": "joyfully invite you to the naming ceremony of their daughter",
     "message": "Come and shower her with your love and blessings."
   },
@@ -73,7 +73,7 @@ look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, sin
         "date": "2027-04-11",
         "start": "11:00",
         "end": "",
-        "venue": "Our home (demo)",
+        "venue": "Our home",
         "description": "Pandit ji whispers her name into her ear for the first time.",
         "style": "classic",
         "tone": "auto",
@@ -84,7 +84,7 @@ look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, sin
         "date": "2027-04-11",
         "start": "12:00",
         "end": "",
-        "venue": "Our home (demo)",
+        "venue": "Our home",
         "description": "Grandparents, aunts and uncles meet Ira.",
         "style": "classic",
         "tone": "auto",
@@ -95,7 +95,7 @@ look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, sin
         "date": "2027-04-11",
         "start": "13:00",
         "end": "15:00",
-        "venue": "Our home (demo)",
+        "venue": "Our home",
         "description": "Lunch, laughter and many cuddles.",
         "style": "classic",
         "tone": "auto",
@@ -110,14 +110,14 @@ look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, sin
     "locations": [
       {
         "label": "Home",
-        "name": "Our home (demo)",
+        "name": "Our home",
         "address": "Arera Colony, Bhopal, Madhya Pradesh",
         "landmark": "",
         "mapsUrl": ""
       }
     ],
     "parking": "",
-    "note": "The venue in this demo is illustrative."
+    "note": "The venue shown here is illustrative."
   },
   "family": {
     "show": false,

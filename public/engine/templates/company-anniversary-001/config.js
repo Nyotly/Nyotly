@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'We celebrate in', events: 'The evening', venue: 'Where we meet', info: 'Good to know', rsvp: 'Will you be with us?', closing: 'Thank you for growing with us' },
   demo: {
     cover: { partnerA: 'Shilavan Engineering', subtitle: 'Twenty-five years, one ring at a time', heading: '25th anniversary', message: 'We began in a rented shed with two lathes. Please join us to thank the people who made the rest possible.', date: '2027-07-10', time: '17:30', city: 'Coimbatore, Tamil Nadu' },
-    invite: { greeting: 'Dear friends and colleagues', hosts: 'Meenakshi & R. Karthikeyan, founders (demo)', request: 'invite you and your family to our silver jubilee evening', message: 'Everyone who has worked here, supplied us or bought from us has a ring in this tree. We would like to say thank you in person.' },
+    invite: { greeting: 'Dear friends and colleagues', hosts: 'Meenakshi & R. Karthikeyan, founders', request: 'invite you and your family to our silver jubilee evening', message: 'Everyone who has worked here, supplied us or bought from us has a ring in this tree. We would like to say thank you in person.' },
     events: [['Factory walk', '17:30', '18:30', 'See the first lathe, the new line and the wall of old photographs.'], ['Thanks & long-service awards', '18:45', '19:45', 'We honour colleagues who have been here twenty years or more.'], ['Dinner by the lawn', '20:00', '22:00', 'Under a rain-proof roof: Kongu Nadu dishes, filter coffee and a live veena recital.']],
-    venue: ['Shilavan campus (demo)', 'Peelamedu, Coimbatore, Tamil Nadu', 'Gate 1, beside the neem trees (demo)'],
+    venue: ['Shilavan campus', 'Peelamedu, Coimbatore, Tamil Nadu', 'Gate 1, beside the neem trees'],
     info: [['transport', 'Buses', 'From Gandhipuram at 16:45, back at 22:15.'], ['kids', 'Families', 'Children are welcome. Play area by the lawn.'], ['food', 'Dinner', 'Vegetarian and non-vegetarian counters.'], ['gift', 'Gifts', 'No gifts, please. Old photographs are welcome.']],
     rsvp: 'Tell us how many of your family will come, so we can plan the buses and dinner.', deadline: '2027-07-01', closing: ['Thank you for growing with us', 'There is a sapling for every family to take home and plant.', 'The Shilavan family']
   }

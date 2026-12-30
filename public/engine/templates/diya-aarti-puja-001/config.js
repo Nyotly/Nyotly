@@ -46,13 +46,13 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Satyanarayan Katha', partnerB: '', subtitle: 'at the Jha residence', heading: 'With the blessings of the Almighty', message: 'Babita & Manoj invite you to join the puja and seek the blessings of Lord Satyanarayan', date: '2027-03-14', time: '10:00', city: 'Darbhanga, Bihar' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Babita & Manoj Jha (demo)', request: 'request the pleasure of your presence at the Satyanarayan Katha at our home', message: 'Please join us for the katha, aarti and prasad.' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Babita & Manoj Jha', request: 'request the pleasure of your presence at the Satyanarayan Katha at our home', message: 'Please join us for the katha, aarti and prasad.' },
     countdown: { show: true, title: 'The auspicious muhurat', style: 'classic' },
     events: { show: true, title: 'The programme', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Ganesh Vandana & Sankalp', date: '2027-03-14', start: '10:00', end: '', venue: 'Our home (demo)', description: 'We begin with Lord Ganesha and take the sankalp.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
-      { name: 'Satyanarayan Katha', date: '2027-03-14', start: '10:30', end: '', venue: 'Our home (demo)', description: 'The five chapters of the katha, read by Pandit ji.', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Aarti & Prasad', date: '2027-03-14', start: '12:30', end: '14:00', venue: 'Our home (demo)', description: 'Aarti together, followed by prasad and a satvik lunch.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Venue', showMap: true, locations: [{ label: 'Home', name: 'Jha Niwas (demo)', address: 'Laheriasarai, Darbhanga, Bihar', landmark: 'Near the Shyama Mandir road (demo)', mapsUrl: '' }], parking: 'Parking along the lane (demo).', note: 'The address in this demo is illustrative.' },
+      { name: 'Ganesh Vandana & Sankalp', date: '2027-03-14', start: '10:00', end: '', venue: 'Our home', description: 'We begin with Lord Ganesha and take the sankalp.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
+      { name: 'Satyanarayan Katha', date: '2027-03-14', start: '10:30', end: '', venue: 'Our home', description: 'The five chapters of the katha, read by Pandit ji.', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Aarti & Prasad', date: '2027-03-14', start: '12:30', end: '14:00', venue: 'Our home', description: 'Aarti together, followed by prasad and a satvik lunch.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Venue', showMap: true, locations: [{ label: 'Home', name: 'Jha Niwas', address: 'Laheriasarai, Darbhanga, Bihar', landmark: 'Near the Shyama Mandir road', mapsUrl: '' }], parking: 'Parking along the lane.', note: 'The address shown here is illustrative.' },
     family: { show: false, title: 'With the blessings of', blessing: '', brideTitle: 'Our elders', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     gallery: { show: true, title: 'After last year’s aarti', items: [{ photo: 'asset:elder', caption: 'Baba and Dadi, by the lamps' }, { photo: 'asset:bless', caption: 'Prasad first' }] },
     info: { show: true, title: 'Good to know', intro: 'A few details for the day.', items: [

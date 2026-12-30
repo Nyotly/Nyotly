@@ -18,9 +18,9 @@ export const config = design({
   titles: { countdown: 'Longer days begin in', events: 'The day with us', venue: 'Come home', info: 'Small things to know', rsvp: 'May we expect you?' },
   demo: {
     cover: { partnerA: 'The Phadke Family', subtitle: 'invites you for tilgul and haldi-kunku', heading: 'Tilgul ghya, god god bola', message: 'Take a til-gul, speak sweetly. The laddus are rolled and the sugad pots are full.', date: '2027-01-15', time: '10:30', city: 'Nashik, Maharashtra' },
-    invite: { blessing: 'तिळगूळ घ्या, गोड गोड बोला', greeting: 'Dear family and friends', hosts: 'Mrunal & Sanket Phadke (demo)', request: 'invite you to celebrate Sankranti at our home', message: 'This is Mrunal’s first Sankranti after the wedding, so she will wear the black Chandrakala sari and the sugar-bead jewellery her aunts have made.' },
+    invite: { blessing: 'तिळगूळ घ्या, गोड गोड बोला', greeting: 'Dear family and friends', hosts: 'Mrunal & Sanket Phadke', request: 'invite you to celebrate Sankranti at our home', message: 'This is Mrunal’s first Sankranti after the wedding, so she will wear the black Chandrakala sari and the sugar-bead jewellery her aunts have made.' },
     events: [['Sugad puja', '10:30', '11:30', 'Small clay pots filled with sugarcane, carrot, ber, green gram and wheat.'], ['Tilgul & lunch', '12:30', '14:30', 'Gulachi poli with ghee, khichdi, and bhogichi bhaji made once more.', 'Black, for this one day of the year'], ['Haldi-kunku', '17:00', '20:00', 'For all the women of the family and the lane. Every guest takes home a small vaan.']],
-    venue: ['Phadke Wada (demo)', 'Panchavati, Nashik, Maharashtra', 'Five minutes from Ramkund (demo)'],
+    venue: ['Phadke Wada', 'Panchavati, Nashik, Maharashtra', 'Five minutes from Ramkund'],
     info: [['dress', 'Wear black', 'We avoid it on most festivals. Today it keeps us warm.'], ['gift', 'Vaan', 'Please do not bring gifts. The small gift goes from us to you.'], ['food', 'Food', 'Vegetarian Maharashtrian lunch, no onion or garlic.'], ['parking', 'Parking', 'By the river road. Rickshaws reach the door.']],
     rsvp: 'Tell us how many are coming, so we can roll enough laddus.', deadline: '2027-01-12', closing: ['Tilgul ghya, god god bola', 'May your days grow longer, warmer and sweeter from here.', 'The Phadkes']
   }

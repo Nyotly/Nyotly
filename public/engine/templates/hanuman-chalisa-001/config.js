@@ -17,10 +17,10 @@ export const config = design({
   titles: { countdown: 'We begin in', events: 'The programme', venue: 'Where to come', info: 'Please note', rsvp: 'Will you be there?' },
   demo: {
     cover: { partnerA: 'The Awasthi Family', subtitle: 'invites you to Sundarkand & Hanuman Chalisa', heading: 'First Bada Mangal', message: 'One Sundarkand, eleven Hanuman Chalisas and a bhandara for the whole mohalla.', date: '2027-05-25', time: '17:30', city: 'Lucknow, Uttar Pradesh' },
-    invite: { blessing: 'जय बजरंगबली', greeting: 'Dear neighbours and friends', hosts: 'Sadhana & Vinay Awasthi (demo)', request: 'invite you to a Sundarkand Path and Hanuman Chalisa', message: 'Our family has put up a sharbat stall every Bada Mangal since 1984. This year we also read together in the evening.' },
+    invite: { blessing: 'जय बजरंगबली', greeting: 'Dear neighbours and friends', hosts: 'Sadhana & Vinay Awasthi', request: 'invite you to a Sundarkand Path and Hanuman Chalisa', message: 'Our family has put up a sharbat stall every Bada Mangal since 1984. This year we also read together in the evening.' },
     events: [['Bhandara', '11:00', '15:00', 'Puri, aloo sabzi, boondi and cold sharbat for everyone who passes by.'], ['Sundarkand Path', '17:30', '19:45', 'Sung with dholak and manjira. Gutkas are on every seat.', 'Red, orange or yellow'], ['Hanuman Chalisa, 11 times', '19:45', '21:00', 'You will know it by heart by the end.'], ['Aarti & prasad', '21:00', '21:30', 'Boondi laddoo and tulsi for each family.']],
-    venue: ['Awasthi house (demo)', 'Aliganj, Lucknow, Uttar Pradesh', 'Two lanes from the Hanuman mandir (demo)'],
-    info: [['info', 'It is hot in May', 'The hall is cooled. Water and sharbat are always out.'], ['etiquette', 'Shoes', 'Please leave them on the racks at the gate.'], ['food', 'Food', 'Vegetarian, without onion or garlic.'], ['parking', 'Parking', 'On the ground behind the school (demo).']],
+    venue: ['Awasthi house', 'Aliganj, Lucknow, Uttar Pradesh', 'Two lanes from the Hanuman mandir'],
+    info: [['info', 'It is hot in May', 'The hall is cooled. Water and sharbat are always out.'], ['etiquette', 'Shoes', 'Please leave them on the racks at the gate.'], ['food', 'Food', 'Vegetarian, without onion or garlic.'], ['parking', 'Parking', 'On the ground behind the school.']],
     rsvp: 'Tell us how many of you will sit for the path.', deadline: '2027-05-22', closing: ['Jai Bajrangbali!', 'Come hungry, sing loudly, and take a laddoo home.', 'The Awasthis']
   }
 });

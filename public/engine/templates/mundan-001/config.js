@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'His last few days of curls', events: 'By the river', venue: 'Meet us at the ghat', info: 'For your journey', rsvp: 'Will you be with us?' },
   demo: {
     cover: { partnerA: 'Rudransh', subtitle: 'Mundan sanskar', heading: 'A small head, a big day', message: 'Two years of curls, one brave little boy. Please come and bless him by the Ganga.', date: '2027-05-12', time: '08:15', city: 'Haridwar, Uttarakhand' },
-    invite: { blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family and friends', hosts: 'Pooja & Deepak Rawat (demo)', request: 'invite you to the mundan of their son', message: 'With the blessings of his dada, dadi, nana and nani, Rudransh will give his first hair to Ganga ji.' },
+    invite: { blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family and friends', hosts: 'Pooja & Deepak Rawat', request: 'invite you to the mundan of their son', message: 'With the blessings of his dada, dadi, nana and nani, Rudransh will give his first hair to Ganga ji.' },
     events: [['Puja and mundan', '08:15', '09:30', 'Ganesh puja first. His bua will hold the cloth for the curls.', 'Light cotton, yellow if you like'], ['Ganga snan and haldi', '09:30', '10:15', 'A gentle wash, then cool haldi and chandan on his head.'], ['Lunch together', '12:00', '14:00', 'Poori, aloo, kaddu, boondi raita and kheer. No onion or garlic.']],
-    venue: ['Family ghat, Kankhal (demo)', 'Kankhal, Haridwar, Uttarakhand', 'Beside the old peepal tree (demo)'],
+    venue: ['Family ghat, Kankhal', 'Kankhal, Haridwar, Uttarakhand', 'Beside the old peepal tree'],
     info: [['stay', 'Rooms', 'We have kept rooms at a dharamshala nearby for the night of 11 May.'], ['transport', 'Getting there', 'E-rickshaws run from Haridwar Junction to Kankhal. It is Ganga Saptami, so the roads will be busy. Start early.'], ['essentials', 'Please bring', 'A cap, a towel and slippers that can get wet.'], ['kids', 'Near the water', 'Hold children’s hands on the steps. The river is fast.']],
     rsvp: 'Tell us your train or car timing in the message.', deadline: '2027-05-03', closing: ['See you by the river', 'The hair will grow back. The blessings will stay.', 'The Rawat family']
   }

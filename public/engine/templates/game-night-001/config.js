@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'First roll in', events: 'Move by move', venue: 'The board is here', info: 'House rules', rsvp: 'Are you playing?' },
   demo: {
     cover: { partnerA: 'Double Six', subtitle: 'a loud and friendly game night', heading: 'Debjani and Arko deal you in', message: 'Dice, cards, one very long carrom match and people who swear they are not competitive.', date: '2027-08-07', time: '18:30', city: 'Ballygunge, Kolkata' },
-    invite: { greeting: 'Dear player', hosts: 'Debjani & Arko Sen (demo)', request: 'have saved you a chair at the table for', message: 'You do not need to know any rules. We explain everything twice and forgive the first mistake.' },
+    invite: { greeting: 'Dear player', hosts: 'Debjani & Arko Sen', request: 'have saved you a chair at the table for', message: 'You do not need to know any rules. We explain everything twice and forgive the first mistake.' },
     events: [['Warm-up round', '18:30', '19:30', 'Quick card games while people arrive, never for money. Tea and jhalmuri on the side table.'], ['The big table', '19:30', '21:00', 'Two teams, one board and a sand timer that nobody trusts.'], ['Kathi roll break', '21:00', '21:45', 'Egg, chicken and paneer rolls, fish fry and mishti doi.'], ['Carrom final', '21:45', '23:00', 'Winner takes the trophy, loser washes the cups.']],
-    venue: ['The Sen flat, second floor (demo)', 'Ballygunge Place, Kolkata, West Bengal', 'Ring the bell marked 2B (demo)'],
+    venue: ['The Sen flat, second floor', 'Ballygunge Place, Kolkata, West Bengal', 'Ring the bell marked 2B'],
     info: [['etiquette', 'Phones down', 'One basket for all phones, except for urgent calls.'], ['info', 'New here?', 'Beginners always roll first and may ask for help.'], ['gift', 'Bring a game', 'Any game you love that takes less than an hour.'], ['kids', 'Children', 'Very welcome. Their rolls come out early, at eight.']],
     rsvp: 'Tell us how many players, so the teams come out even.', deadline: '2027-08-04', closing: ['Your move', 'Come hungry, play fair and leave the arguments at the table.', 'Debjani & Arko']
   }

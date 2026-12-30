@@ -15,9 +15,9 @@ export const config = design({
   titles: { countdown: 'Opening day begins in', events: 'Opening day', venue: 'Find the shop', rsvp: 'Coming on opening day?' },
   demo: {
     cover: { partnerA: 'Bansal & Daughters', subtitle: 'Spices, dry fruit and good tea', heading: 'Shop Opening', message: 'Thirty years behind other people’s counters, and now one of our own. Come and be among our first customers.', date: '2027-02-28', time: '10:30', city: 'Jaipur, Rajasthan' },
-    invite: { blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family, neighbours and customers', hosts: 'Mahesh Bansal with Kavya & Charu (demo)', request: 'invite you to the opening of our shop', message: 'We begin with a small puja and break the coconut. Then the first bill of the day is written in our new account book.' },
+    invite: { blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family, neighbours and customers', hosts: 'Mahesh Bansal with Kavya & Charu', request: 'invite you to the opening of our shop', message: 'We begin with a small puja and break the coconut. Then the first bill of the day is written in our new account book.' },
     events: [['Puja & coconut', '10:30', '11:15', 'A short puja with family and the neighbouring shopkeepers.'], ['Shutter up, first sale', '11:15', '12:00', 'The first bill goes to our oldest neighbour, Shanti ji.'], ['Open to everyone', '12:00', '20:00', 'Taste the roasted almonds, the masala chai and the fresh garam masala.']],
-    venue: ['Bansal & Daughters (demo)', 'Shop 14, near Chandpole Bazar, Jaipur, Rajasthan', 'Yellow board, opposite the bangle shop (demo)'],
+    venue: ['Bansal & Daughters', 'Shop 14, near Chandpole Bazar, Jaipur, Rajasthan', 'Yellow board, opposite the bangle shop'],
     info: [['gift', 'Sweets for all', 'A box of besan laddoos with every visit on opening day.'], ['parking', 'Parking', 'Use the public parking and walk three minutes.'], ['clock', 'Daily hours', '10 AM to 8:30 PM. Closed on Tuesday.'], ['contact', 'Home delivery', 'Ask at the counter for our phone order list.']],
     rsvp: 'A quick yes helps us order enough laddoos.', deadline: '2027-02-25', closing: ['The kettle is on', 'Your good wishes are our best opening. Please come, even if only for chai.', 'The Bansal family']
   }

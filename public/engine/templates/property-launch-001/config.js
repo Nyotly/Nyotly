@@ -16,10 +16,10 @@ export const config = design({
   titles: { countdown: 'Until the launch', events: 'The evening', venue: 'Visit us here', info: 'Plan your visit', rsvp: 'Shall we expect you?' },
   demo: {
     cover: { partnerA: 'Contour House', subtitle: 'Terraced homes on a hillside', heading: 'Property launch', message: 'We have worked on this model for two years. Come and walk around it with the people who designed it.', date: '2027-02-27', time: '17:30', city: 'Pune, Maharashtra' },
-    invite: { greeting: 'Dear guest', hosts: 'Joglekar & Shaikh Architects (demo)', request: 'invite you to the launch of', message: 'See the model, open the drawings and ask us anything. The evening is a first look, with no obligation of any kind.' },
+    invite: { greeting: 'Dear guest', hosts: 'Joglekar & Shaikh Architects', request: 'invite you to the launch of', message: 'See the model, open the drawings and ask us anything. The evening is a first look, with no obligation of any kind.' },
     events: [['Welcome & model', '17:30', '18:15', 'Coffee, and time to look closely at the paper model.'], ['How it was drawn', '18:15', '19:00', 'The architects explain the slope, the terraces and the light.', 'Smart casual'], ['Drawings & dinner', '19:00', '21:00', 'Floor plans on the tables and a light dinner on the terrace.']],
-    venue: ['The Model Room (demo)', 'Baner Road, Pune, Maharashtra', 'Second floor, above the garden café (demo)'],
-    info: [['parking', 'Valet parking', 'Hand over your car at the main porch.'], ['accessible', 'Lift access', 'A lift opens beside the Model Room.'], ['kids', 'Children', 'A paper-building table is ready for them.'], ['info', 'About the pictures', 'Artist’s impression only. The project’s RERA number and website go here (demo).']],
+    venue: ['The Model Room', 'Baner Road, Pune, Maharashtra', 'Second floor, above the garden café'],
+    info: [['parking', 'Valet parking', 'Hand over your car at the main porch.'], ['accessible', 'Lift access', 'A lift opens beside the Model Room.'], ['kids', 'Children', 'A paper-building table is ready for them.'], ['info', 'About the pictures', 'Artist’s impression only. The project’s RERA number and website go here.']],
     rsvp: 'Please reply with the number of guests so that we can seat you.', deadline: '2027-02-22', closing: ['Come and look around', 'We would love to show you what we have made.', 'Meera Joglekar & Imran Shaikh']
   }
 });

@@ -16,14 +16,14 @@ export const config = design({
   titles: { countdown: 'The bus leaves in', events: 'Five days by the lake', venue: 'Where the bus waits', info: 'What parents ask us', rsvp: 'Is your child coming?' },
   demo: {
     cover: { partnerA: 'Camp Kingfisher', subtitle: 'Five days in Wayanad for ages 9 to 13', heading: 'Summer camp 2027', message: 'Canoes before breakfast, kites after tea, and no screens in between.', date: '2027-04-26', time: '07:00', city: 'Kozhikode to Wayanad' },
-    invite: { greeting: 'Dear parents', hosts: 'Anitha Kurian and Faisal Rahman, camp leads (demo)', request: 'invite your child to five days outdoors', message: 'Forty children, ten trained adults and one patient cook. Everyone learns to paddle, pitch a tent and cook one meal.' },
+    invite: { greeting: 'Dear parents', hosts: 'Anitha Kurian and Faisal Rahman, camp leads', request: 'invite your child to five days outdoors', message: 'Forty children, ten trained adults and one patient cook. Everyone learns to paddle, pitch a tent and cook one meal.' },
     events: { show: true, title: 'Five days by the lake', layout: 'spotlight', timer: 'none', items: [
       ['Tents up', '2027-04-26', '14:00', '17:30', 'Each group of five chooses a spot and pitches its own tent.'],
       ['First canoe morning', '2027-04-27', '06:30', '08:30', 'Life jackets on. Two children and one instructor in every canoe.'],
       ['Kite workshop', '2027-04-28', '16:00', '18:00', 'We make paper kites and fly them with cotton thread.'],
       ['Campfire & stories', '2027-04-29', '19:00', '21:00', 'Songs, roasted corn, and the results of the great cooking match.']
-    ].map(([name, date, start, end, description]) => ({ name, date, start, end, description, venue: 'Kingfisher lake camp, Wayanad (demo)', style: 'classic', tone: 'auto', dressCode: '' })) },
-    venue: ['Lakeside School, main gate (demo)', 'Chevayur, Kozhikode, Kerala', 'Bus leaves 7:15 AM Monday, back by 5 PM Friday (demo)'],
+    ].map(([name, date, start, end, description]) => ({ name, date, start, end, description, venue: 'Kingfisher lake camp, Wayanad', style: 'classic', tone: 'auto', dressCode: '' })) },
+    venue: ['Lakeside School, main gate', 'Chevayur, Kozhikode, Kerala', 'Bus leaves 7:15 AM Monday, back by 5 PM Friday'],
     info: [['medical', 'Safety', 'A nurse stays at camp. Separate tents for girls and boys. The clinic is fifteen minutes away.'], ['food', 'Food', 'Kerala meals, vegetarian or not. Tell us about allergies.'], ['essentials', 'Pack', 'Cap, sunscreen, torch, raincoat, two towels and old clothes.'], ['contact', 'News from camp', 'Photos to parents every night at nine. You can call the camp lead at any time.']],
     rsvp: 'Forty places. Reply with your child’s name and age and we will send the form.', deadline: '2027-04-10', closing: ['Pack the old shoes', 'They will come home muddy, tired and full of stories. We think that is the point.', 'The Camp Kingfisher team']
   }

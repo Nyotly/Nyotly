@@ -17,14 +17,14 @@ export const config = design({
   titles: { countdown: 'Sandhya arghya in', events: 'Four days of Chhath', venue: 'Where we gather', info: 'Please remember', rsvp: 'Will you come to the ghat?' },
   demo: {
     cover: { partnerA: 'The Sinha Family', subtitle: 'invites you to Chhath at the ghat', heading: 'Chhathi Maiya ki jai', message: 'Our mother keeps the vrat this year. Come and stand with us for the evening and the morning arghya.', date: '2027-11-04', time: '15:30', city: 'Patna, Bihar' },
-    invite: { blessing: '॥ जय छठी मइया ॥', greeting: 'Dear family & friends', hosts: 'Vrati: Smt. Usha Sinha (demo)', request: 'and her family request you to join the Chhath of', message: 'We walk to the ghat together with the daura at half past three. Thekua and prasad are shared after the morning arghya.' },
+    invite: { blessing: '॥ जय छठी मइया ॥', greeting: 'Dear family & friends', hosts: 'Vrati: Smt. Usha Sinha', request: 'and her family request you to join the Chhath of', message: 'We walk to the ghat together with the daura at half past three. Thekua and prasad are shared after the morning arghya.' },
     events: [['Nahay khay', '10:00', '12:30', 'A bath, then arwa rice, chana dal and lauki, cooked pure and simple.', '', '2027-11-02'], ['Kharna', '18:00', '20:00', 'Gur ki kheer and roti in the evening. The long fast begins after this.', '', '2027-11-03'], ['Sandhya arghya', '15:30', '18:00', 'To the setting sun, about 5:07 pm. In the evening we fill the kosi.', '', '2027-11-04'], ['Usha arghya & prasad', '04:45', '07:30', 'To the rising sun, about 6:00 am. Then the vrat is opened.', '', '2027-11-05']],
-    venue: ['Family ghat (demo)', 'Digha, Patna, Bihar', 'Meet at the Sinha home first (demo)'],
+    venue: ['Family ghat', 'Digha, Patna, Bihar', 'Meet at the Sinha home first'],
     info: [['etiquette', 'Shuddhata', 'Please do not touch the daura or soop unless the family asks you.'], ['dress', 'What to wear', 'Clean, simple clothes. It is cool before sunrise.'], ['gift', 'To bring', 'Fruit or sugarcane, if you wish. Nothing else is needed.'], ['kids', 'Children', 'Hold their hands near the water, please.']],
     rsvp: 'Tell us which days you will come, so that we keep prasad for you.', deadline: '2027-10-31', closing: ['Jai Chhathi Maiya', 'May the sun bless your home with health and light.', 'The Sinha Family']
   }
 });
-config.demo.events.items[0].venue = config.demo.events.items[1].venue = 'Sinha home (demo)';
+config.demo.events.items[0].venue = config.demo.events.items[1].venue = 'Sinha home';
 config.demo.gallery = { show: true, title: 'Last Chhath', items: [{ photo: 'asset:mother', caption: 'Thekua, all afternoon' }, { photo: 'asset:elder', caption: 'At the ghat, before sunrise' }] };
 const LIB = '/assets/nyotly-birthday/32-family-moments/';
 config.assets = {

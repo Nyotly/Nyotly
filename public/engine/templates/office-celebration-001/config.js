@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Cake in', events: 'Agenda, for once a good one', venue: 'Follow the streamers', info: 'Reply all', rsvp: 'Shall we print one for you?' },
   demo: {
     cover: { partnerA: 'Order No. 10,000', subtitle: 'went out this morning. We are having cake.', heading: 'Office celebration', message: 'Six years ago the first parcel was packed on a dining table. Close your laptop at four and come to the big desk.', date: '2027-04-16', time: '16:00', city: 'Jaipur, Rajasthan' },
-    invite: { blessing: '', greeting: 'Hello everyone', hosts: 'Mehr, Tanishq and Shweta, Gulmohar Post (demo)', request: 'invite the whole office to stop work for two hours and celebrate', message: 'Packing team, night shift and new joiners too. If your name is on the attendance sheet, there is a cupcake for you.' },
+    invite: { blessing: '', greeting: 'Hello everyone', hosts: 'Mehr, Tanishq and Shweta, Gulmohar Post', request: 'invite the whole office to stop work for two hours and celebrate', message: 'Packing team, night shift and new joiners too. If your name is on the attendance sheet, there is a cupcake for you.' },
     events: [['Laptops closed', '16:00', '16:15', 'The bell at the packing table will tell you.'], ['Cake and thank-yous', '16:15', '17:00', 'The packer of parcel number one cuts the cake.', 'One bright thing, any colour'], ['Pyaaz kachori and paper planes', '17:00', '18:00', 'Hot kachoris, masala chai and a paper plane contest down the corridor.']],
-    venue: ['Second floor, Gulmohar Post (demo)', 'Malviya Nagar, Jaipur, Rajasthan', 'Take the stairs by the notice board (demo)'],
+    venue: ['Second floor, Gulmohar Post', 'Malviya Nagar, Jaipur, Rajasthan', 'Take the stairs by the notice board'],
     info: [['food', 'Eggless cake', 'All the cakes are eggless.'], ['contact', 'Phones covered', 'Customer calls are taken in turns.'], ['kids', 'Little ones', 'Children may come from half past four.'], ['transport', 'Home on time', 'The office van leaves at 6:15.']],
     rsvp: 'We need a cupcake count by Tuesday.', deadline: '2027-04-13', closing: ['Thank you, all of you', 'Ten thousand parcels, and somebody here touched every one of them.', 'Mehr, Tanishq and Shweta']
   }

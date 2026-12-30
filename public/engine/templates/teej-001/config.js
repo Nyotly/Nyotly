@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Until the swing goes up', events: 'Two days of Teej', venue: 'Under this tree', info: 'Little notes', rsvp: 'Will you come and swing?' },
   demo: {
     cover: { partnerA: 'The Rathore Family', subtitle: 'invites you for Hariyali Teej', heading: 'Hariyali Teej 2027', message: 'The neem tree is strong, the ghewar is ordered and it will probably rain. Wear green and come anyway.', date: '2027-08-04', time: '16:00', city: 'Jaipur, Rajasthan' },
-    invite: { blessing: 'हरियाली तीज की शुभकामनाएँ', greeting: 'Dear sisters, daughters and friends', hosts: 'Madhulika Rathore & Chandrika Bua (demo)', request: 'invite you to celebrate Teej with', message: 'Our daughters are coming home for Sawan and the house is loud again. Bring yours. There is a turn on the swing for every age.' },
+    invite: { blessing: 'हरियाली तीज की शुभकामनाएँ', greeting: 'Dear sisters, daughters and friends', hosts: 'Madhulika Rathore & Chandrika Bua', request: 'invite you to celebrate Teej with', message: 'Our daughters are coming home for Sawan and the house is loud again. Bring yours. There is a turn on the swing for every age.' },
     events: [['Sinjara & mehndi', '17:00', '20:00', 'The evening before Teej. Two mehndi artists, green bangles in every size.', 'Leheriya if you have one', '2027-08-03'], ['Teej puja', '16:00', '16:45', 'We worship Teej Mata and listen to the katha together.', 'Green'], ['Jhoola & ghewar', '17:00', '19:30', 'Swings, Sawan songs with a dholak, and ghewar with rabdi.']],
-    venue: ['Rathore garden (demo)', 'Bani Park, Jaipur, Rajasthan', 'The house with the big neem tree (demo)'],
+    venue: ['Rathore garden', 'Bani Park, Jaipur, Rajasthan', 'The house with the big neem tree'],
     info: [['weather', 'If it pours', 'We move to the verandah. The swing waits.'], ['food', 'Fasting?', 'Tell us. We will keep your thali for after the puja.'], ['essentials', 'Footwear', 'The grass is wet. Leave the heels at home.'], ['kids', 'Children', 'A small swing hangs lower for them.']],
     rsvp: 'Tell us how many, and the bangle sizes if you know them.', deadline: '2027-07-31', closing: ['Happy Hariyali Teej', 'May your home stay green and your songs stay loud.', 'The Rathores']
   }

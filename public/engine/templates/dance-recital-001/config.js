@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Until the curtain', events: 'On the stage', venue: 'The auditorium', info: 'For families', rsvp: 'Shall we keep your seats?' },
   demo: {
     cover: { partnerA: 'Taal & Tarang', subtitle: 'The dance recital of Kaveri Vidyalaya', heading: 'Classes 3 to 12 · 84 dancers', message: 'Kathak, Bharatanatyam and contemporary dance, all on one evening, on International Dance Day.', date: '2027-04-29', time: '17:30', city: 'Bengaluru, Karnataka' },
-    invite: { greeting: 'Dear parents and friends', hosts: 'The dance department, Kaveri Vidyalaya (demo)', request: 'invites you to our annual dance recital', message: 'Your children have practised since January, and through the first weeks of the summer holidays. Please come and clap for every one of them.' },
+    invite: { greeting: 'Dear parents and friends', hosts: 'The dance department, Kaveri Vidyalaya', request: 'invites you to our annual dance recital', message: 'Your children have practised since January, and through the first weeks of the summer holidays. Please come and clap for every one of them.' },
     events: [['Kathak and Bharatanatyam', '17:30', '18:20', 'Alarippu, a tarana, and first steps by our youngest dancers.'], ['Contemporary and folk', '18:35', '19:25', 'A piece about the monsoon, then a Kolata with sticks.'], ['Teachers’ thank you', '19:25', '19:45', 'Flowers for the gurus and musicians, and one group photo.']],
-    venue: ['School auditorium (demo)', 'Jayanagar, Bengaluru, Karnataka', 'Use the side gate near the basketball court (demo)'],
+    venue: ['School auditorium', 'Jayanagar, Bengaluru, Karnataka', 'Use the side gate near the basketball court'],
     info: [['info', 'Dancers arrive by 3:30 PM', 'Costume and make-up are done at school. Send hair pins and safety pins.'], ['food', 'Before they dance', 'A light lunch and plenty of water, please.'], ['info', 'Photos', 'No flash during the dances. We will share our pictures with parents only.'], ['parking', 'Parking', 'On the playground, open from 4:45 PM.']],
     rsvp: 'Each family has three seats. Tell us how many you will use.', deadline: '2027-04-24', closing: ['See you in the front rows', 'Doors close at 5:25 PM so the first dancers can begin in silence.', 'Kaveri Vidyalaya dance department']
   }

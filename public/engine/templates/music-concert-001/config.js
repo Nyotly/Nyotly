@@ -17,10 +17,10 @@ export const config = design({
   music: { mood: 'festive' },
   titles: { countdown: 'First chord in', events: 'Running order', venue: 'The venue', info: 'Before you come', rsvp: 'Claim your spot' },
   demo: {
-    cover: { partnerA: 'Electric Pines', subtitle: 'The Umiam Line (demo), live in Shillong', heading: 'One night. Two hours. No playback.', message: 'Eleven years of songs written in the rain, played loud on one cold night.', date: '2027-11-20', time: '18:30', city: 'Shillong, Meghalaya' },
-    invite: { greeting: 'To everyone who sang along', hosts: 'The Umiam Line and Pinecone Live (demo)', request: 'invite you to stand in front of the speakers for', message: 'Banri Lyngdoh on vocals and guitar, Kyrmen Marbaniang on bass, Wanphai Nongrum on drums. The Laitumkhrah choir joins for the last three songs.' },
+    cover: { partnerA: 'Electric Pines', subtitle: 'The Umiam Line, live in Shillong', heading: 'One night. Two hours. No playback.', message: 'Eleven years of songs written in the rain, played loud on one cold night.', date: '2027-11-20', time: '18:30', city: 'Shillong, Meghalaya' },
+    invite: { greeting: 'To everyone who sang along', hosts: 'The Umiam Line and Pinecone Live', request: 'invite you to stand in front of the speakers for', message: 'Banri Lyngdoh on vocals and guitar, Kyrmen Marbaniang on bass, Wanphai Nongrum on drums. The Laitumkhrah choir joins for the last three songs.' },
     events: [['Gates open', '16:30', '18:15', 'Come early for momos, jadoh and the front rail.'], ['Opening act: Tin Roof', '18:30', '19:15', 'Four college friends from Jowai and their first big stage.'], ['The Umiam Line', '19:45', '21:45', 'The full set, with the new record played from first song to last.', 'Warm layers. It drops to 8°C']],
-    venue: ['Pinewood Arena Ground (demo)', 'Polo Hills, Shillong, Meghalaya', 'Gate 2 for guests with this invitation (demo)'],
+    venue: ['Pinewood Arena Ground', 'Polo Hills, Shillong, Meghalaya', 'Gate 2 for guests with this invitation'],
     info: [['info', 'Your pass', 'Show your RSVP message and a photo ID at Gate 2.'], ['essentials', 'Leave at home', 'Big bags, glass bottles, drones and umbrellas.'], ['accessible', 'Step-free view', 'A raised deck beside the sound desk. Ask any volunteer.'], ['transport', 'Going home', 'Shared cabs to Police Bazar run until 11 PM.']],
     rsvp: 'Tell us how many of you are coming. We hold your places until 6 PM.', deadline: '2027-11-15', closing: ['See you at the rail', 'Rest your voice this week. You will need it on Saturday.', 'The Umiam Line']
   }

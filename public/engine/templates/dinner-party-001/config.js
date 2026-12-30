@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'We sit down in', events: 'Tonight’s menu', venue: 'Which bell to ring', info: 'From the kitchen', rsvp: 'Shall we lay your place?' },
   demo: {
     cover: { partnerA: 'Supper at 9B', subtitle: 'one long table, ten friends', heading: 'Anju & Thomas are cooking', message: 'The stew goes on at noon. The good plates are out and we borrowed two chairs from next door.', date: '2027-04-23', time: '19:30', city: 'Panampilly Nagar, Kochi' },
-    invite: { greeting: 'Dear friend', hosts: 'Anju & Thomas Kurian (demo)', request: 'would love to have you at the table for', message: 'No occasion this time. We only want everyone in one room, eating slowly and arguing about pudding.' },
+    invite: { greeting: 'Dear friend', hosts: 'Anju & Thomas Kurian', request: 'would love to have you at the table for', message: 'No occasion this time. We only want everyone in one room, eating slowly and arguing about pudding.' },
     events: [['Something to nibble', '19:30', '20:15', 'Banana blossom cutlets, beetroot pachadi on toast, lime and ginger coolers.'], ['The big pot', '20:15', '21:45', 'Appam with meen moilee or vegetable stew, mushroom ularthiyathu, a green mango salad.'], ['Pudding, then coffee', '21:45', '23:00', 'Tender coconut pudding, roast apricots and strong black coffee.']],
-    venue: ['Flat 9B, Backwater Court (demo)', 'Panampilly Nagar, Kochi, Kerala', 'Tower 2, ninth floor (demo)'],
+    venue: ['Flat 9B, Backwater Court', 'Panampilly Nagar, Kochi, Kerala', 'Tower 2, ninth floor'],
     info: [['diet', 'What do you not eat?', 'Vegan, Jain, nuts, shellfish: write it in your reply.'], ['clock', 'We eat at 8:15', 'Appam does not like to wait.'], ['gift', 'Bring nothing', 'Or one candle, the odder the better.'], ['parking', 'Parking', 'Visitor bays 14 and 15, basement one.']],
     rsvp: 'There are ten chairs, so a clear yes or no really helps.', deadline: '2027-04-18', closing: ['Come hungry', 'Ring the bell twice. If nobody answers, we are frying something.', 'Anju & Thomas']
   }

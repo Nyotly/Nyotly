@@ -15,10 +15,10 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the caps go up', events: 'How the day goes', venue: 'On campus', info: 'Before you come', rsvp: 'Who is coming with you?' },
   demo: {
-    cover: { partnerA: 'Graduation Day', subtitle: 'Class of 2027, Aravali Crest College (demo)', heading: 'We made it', message: 'Come and watch us cross the stage, collect the scroll and throw our caps.', date: '2027-07-17', time: '10:30', city: 'Jaipur, Rajasthan' },
-    invite: { greeting: 'Dear parents, teachers and friends', hosts: 'Dr Farah Siddiqui, Principal (demo)', request: 'invites you to the', message: 'One hundred and eighty-four students receive their degrees this year. Each of them had someone waiting up at home. This day is for you too.' },
+    cover: { partnerA: 'Graduation Day', subtitle: 'Class of 2027, Aravali Crest College', heading: 'We made it', message: 'Come and watch us cross the stage, collect the scroll and throw our caps.', date: '2027-07-17', time: '10:30', city: 'Jaipur, Rajasthan' },
+    invite: { greeting: 'Dear parents, teachers and friends', hosts: 'Dr Farah Siddiqui, Principal', request: 'invites you to the', message: 'One hundred and eighty-four students receive their degrees this year. Each of them had someone waiting up at home. This day is for you too.' },
     events: [['Gowns & registration', '09:00', '10:15', 'Graduates collect gown, hood and cap at the library porch.', 'Formal or Indian wear'], ['Degrees on stage', '10:30', '12:30', 'Procession, a short address, then every name is read out.'], ['The cap toss', '12:40', '13:00', 'On the front lawn. The photographer counts to three.'], ['Lunch together', '13:00', '14:30', 'Dal baati, gatte ki sabzi and kulfi in the courtyard.']],
-    venue: ['College Auditorium & Front Lawn (demo)', 'Aravali Crest College, Jagatpura, Jaipur, Rajasthan', 'Use Gate 1, next to the clock tower (demo)'],
+    venue: ['College Auditorium & Front Lawn', 'Aravali Crest College, Jagatpura, Jaipur, Rajasthan', 'Use Gate 1, next to the clock tower'],
     info: [['clock', 'Be seated by 10:15', 'The doors close when the procession starts.'], ['info', 'Entry', 'Two guest passes for each graduate. Bring a photo ID.'], ['camera', 'Photographs', 'Please stay in your seat. Every graduate gets a stage photo.'], ['weather', 'If it rains', 'July is monsoon month. The cap toss moves to the covered courtyard.']],
     rsvp: 'Tell us the graduate’s name and how many guests will come.', deadline: '2027-07-05', closing: ['Caps up at 12:40', 'Thank you for every lift, every tiffin and every phone call.', 'The Class of 2027']
   }

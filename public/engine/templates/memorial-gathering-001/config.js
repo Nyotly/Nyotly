@@ -16,9 +16,9 @@ export const config = design({
   titles: { events: 'The morning', venue: 'Where we will gather', info: 'For those attending', family: 'The family', rsvp: 'If you are able to come', contacts: 'To reach the family' },
   demo: {
     cover: { partnerA: 'Nirupama Chakladar', subtitle: '1946 to 2027', heading: 'In loving memory', message: 'Please join us for a prayer meeting and a quiet hour of remembrance.', date: '2027-07-11', time: '10:30', city: 'Kolkata, West Bengal' },
-    invite: { blessing: '', greeting: 'Dear family and friends', hosts: 'Rohini, Partha and family (demo)', request: 'invite you to a gathering in memory of our mother', message: 'She taught mathematics for thirty-four years, kept a balcony full of jasmine, and never let anyone leave without tea. We would be grateful for your company.' },
+    invite: { blessing: '', greeting: 'Dear family and friends', hosts: 'Rohini, Partha and family', request: 'invite you to a gathering in memory of our mother', message: 'She taught mathematics for thirty-four years, kept a balcony full of jasmine, and never let anyone leave without tea. We would be grateful for your company.' },
     events: [['Silence and prayers', '10:30', '11:00', 'We begin with two minutes of silence. Each of us may pray in our own way.'], ['Songs and memories', '11:00', '12:00', 'Her favourite songs, sung by her students. Anyone who wishes to may say a few words.'], ['Tea and a simple lunch', '12:00', '13:30', 'Please stay and sit with the family. The food is vegetarian.']],
-    venue: ['Lakeside Community Hall (demo)', 'Southern Avenue, Kolkata, West Bengal', 'Ground floor, beside the library (demo)'],
+    venue: ['Lakeside Community Hall', 'Southern Avenue, Kolkata, West Bengal', 'Ground floor, beside the library'],
     info: [['dress', 'Clothing', 'White or any quiet colour.'], ['gift', 'Flowers', 'A single flower is enough. We will float them together in a bowl of water.'], ['accessible', 'Seating', 'Chairs for everyone, and a ramp at the side entrance.'], ['contact', 'If you cannot come', 'Please write a memory in your reply. We will read every one.']],
     rsvp: 'A short reply helps us arrange seating. Your thoughts are enough if you cannot travel.', deadline: '2027-07-08', closing: ['Thank you', 'Your kindness has meant a great deal to us in these weeks.', 'Rohini, Partha and family']
   }

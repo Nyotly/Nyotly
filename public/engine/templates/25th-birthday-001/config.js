@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Days on the clock', events: 'How it burns down', venue: 'Where the fire is', info: 'Before you come', rsvp: 'Coming?' },
   demo: {
     cover: { partnerA: 'Karthik', subtitle: 'is a quarter of a century old', heading: 'Twenty-five, all at once', message: 'He asked for a quiet dinner. We heard “everyone he has ever met, a dosa counter and karaoke”.', date: '2027-11-20', time: '19:00', city: 'Chennai, Tamil Nadu' },
-    invite: { greeting: 'Dear friends, old and new', hosts: 'Divya, Farhan & Preethi (demo)', request: 'his flatmates of four years, invite you to the 25th birthday of', message: 'Come if you knew him at five, fifteen or last Friday. There will be a photo from each.' },
+    invite: { greeting: 'Dear friends, old and new', hosts: 'Divya, Farhan & Preethi', request: 'his flatmates of four years, invite you to the 25th birthday of', message: 'Come if you knew him at five, fifteen or last Friday. There will be a photo from each.' },
     events: [['Doors and dosas', '19:00', '20:15', 'Podi dosa, mini idli and filter coffee from a live counter.'], ['Twenty-five photos', '20:15', '20:45', 'One from every year. He has not seen the list.'], ['Cake, then karaoke', '20:45', '23:00', 'Twenty-five candles, one breath. After that, the microphone is open.']],
-    venue: ['The Print Shed (demo)', 'Alwarpet, Chennai, Tamil Nadu', 'Behind the old press building (demo)'],
+    venue: ['The Print Shed', 'Alwarpet, Chennai, Tamil Nadu', 'Behind the old press building'],
     info: [['gift', 'Bring', 'One printed photo of you with Karthik.'], ['weather', 'Rain plan', 'It is November. The hall is fully covered.'], ['parking', 'Parking', 'Two-wheelers inside, cars on the next street.'], ['dress', 'Wear', 'Anything orange, red or loud.']],
     rsvp: 'Say yes, and tell us which year you met him.', deadline: '2027-11-14', closing: ['Bring your own spark', 'We will bring the cake, the extinguisher and the bad singing.', 'Divya, Farhan & Preethi']
   }

@@ -25,7 +25,7 @@ export function design(d) {
     invite: d.demo.invite ? { show: true, ...d.demo.invite } : off,
     countdown: { show: true, title: T.countdown, style: d.look?.timer || 'classic' },
     events: Array.isArray(ev) ? { show: true, title: T.events, layout: 'spotlight', timer: 'none', items: ev.map(([name, start, end, description, dressCode, date]) => ({ name, date: date || c.date, start, end: end || '', venue: Array.isArray(v) ? v[0] : '', description: description || '', style: 'classic', tone: 'auto', dressCode: dressCode || '' })) } : ev || off,
-    venue: Array.isArray(v) ? { show: true, title: T.venue, showMap: true, locations: [{ label: 'Venue', name: v[0], address: v[1], landmark: v[2] || '', mapsUrl: '' }], note: 'The address in this demo is illustrative.' } : v || off,
+    venue: Array.isArray(v) ? { show: true, title: T.venue, showMap: true, locations: [{ label: 'Venue', name: v[0], address: v[1], landmark: v[2] || '', mapsUrl: '' }], note: 'The address shown here is illustrative.' } : v || off,
     family: { title: T.family, blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '', ...(d.demo.family ? { show: true, ...d.demo.family } : off) },
     gallery: { show: false, title: T.gallery, items: [] },
     info: Array.isArray(info) ? { show: true, title: T.info, intro: d.demo.infoIntro || '', items: info.map(([icon, title, text]) => ({ icon, title, text })) } : info || off,

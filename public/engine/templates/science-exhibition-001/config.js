@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Doors open in', events: 'What you will see', venue: 'Find the exhibition', info: 'For families', rsvp: 'Are you curious?' },
   demo: {
     cover: { partnerA: 'Spark 2027', subtitle: 'Science Exhibition, Honge Grove School', heading: 'Sixty young scientists', message: 'Forty working models, built by Classes 5 to 10. Please touch, ask and test.', date: '2027-02-27', time: '10:00', city: 'Mysuru, Karnataka' },
-    invite: { greeting: 'Dear parents and friends', hosts: 'Shruthi Nanjundaswamy, Head of Science (demo)', request: 'invites you to the school science exhibition', message: 'We hold it on the eve of National Science Day. Each team has two minutes to explain its model to you, and they love difficult questions.' },
+    invite: { greeting: 'Dear parents and friends', hosts: 'Shruthi Nanjundaswamy, Head of Science', request: 'invites you to the school science exhibition', message: 'We hold it on the eve of National Science Day. Each team has two minutes to explain its model to you, and they love difficult questions.' },
     events: [['Exhibition opens', '10:00', '13:00', 'Robots, water filters, a small volcano and a lamp that runs on lemons.'], ['Live experiments', '11:00', '11:40', 'Three safe demonstrations on the lab stage. Children sit in front, behind the safety line.'], ['Prizes and juice', '12:30', '13:00', 'Visitors vote for the best question of the day. The winners are read out in the hall.']],
-    venue: ['Honge Grove School, Science Block (demo)', 'Kuvempunagar, Mysuru, Karnataka', 'Ground floor, behind the library (demo)'],
+    venue: ['Honge Grove School, Science Block', 'Kuvempunagar, Mysuru, Karnataka', 'Ground floor, behind the library'],
     info: [['kids', 'Little ones', 'Children under eight need an adult with them near the stalls.'], ['clock', 'Best time', 'Ten to eleven is quiet and good for long talks.'], ['camera', 'Photographs', 'Yes, please. Ask the team before you film their model.'], ['parking', 'Parking', 'Use the playground side. Scooters go near Gate 2.']],
     rsvp: 'Tell us how many are coming, so every group gets a student guide.', deadline: '2027-02-22', closing: ['Come with a question', 'If they do not know the answer, they will find out with you.', 'The Spark 2027 teams']
   }

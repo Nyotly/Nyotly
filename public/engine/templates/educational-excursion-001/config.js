@@ -17,15 +17,15 @@ export const config = design({
   music: { mood: 'cheerful' },
   titles: { countdown: 'The coach leaves in', events: 'Our day, stop by stop', venue: 'Drop-off and pick-up', info: 'What to pack and know', rsvp: 'Is your child coming?' },
   demo: {
-    cover: { partnerA: 'One Day in Jaipur', subtitle: 'Class 7, Khejri Lane School (demo)', heading: 'Educational excursion', message: 'A fort, a stone sundial and a museum. The children have read about all three. Now they will see them.', date: '2027-11-19', time: '06:15', city: 'Starting from Ajmer, Rajasthan' },
-    invite: { greeting: 'Dear parents', hosts: 'Farida Naqvi and Rohit Chundawat, Class 7 teachers (demo)', request: 'invite your child on our history and science trip', message: 'We travel by school coach with six teachers and a nurse. Each child carries a small sketchbook and three questions to answer on the way.' },
+    cover: { partnerA: 'One Day in Jaipur', subtitle: 'Class 7, Khejri Lane School', heading: 'Educational excursion', message: 'A fort, a stone sundial and a museum. The children have read about all three. Now they will see them.', date: '2027-11-19', time: '06:15', city: 'Starting from Ajmer, Rajasthan' },
+    invite: { greeting: 'Dear parents', hosts: 'Farida Naqvi and Rohit Chundawat, Class 7 teachers', request: 'invite your child on our history and science trip', message: 'We travel by school coach with six teachers and a nurse. Each child carries a small sketchbook and three questions to answer on the way.' },
     events: { show: true, title: 'Our day, stop by stop', layout: 'spotlight', timer: 'none', items: [
       ['Amber Fort', 'Amer, Jaipur', '09:15', '11:30', 'Gates, courtyards and the mirror hall. The task: sketch one gate and explain how it was defended.'],
       ['Jantar Mantar', 'Near the City Palace, Jaipur', '12:15', '13:15', 'The children read the time from the great stone sundial and check it with a watch.'],
       ['Picnic lunch', 'Ram Niwas Garden, Jaipur', '13:30', '14:15', 'Packed vegetarian lunch, fruit and water from the school kitchen.'],
       ['Albert Hall Museum', 'Ram Niwas Garden, Jaipur', '14:30', '16:00', 'Coins, carpets and pottery. Each group chooses one object to present in class.']
     ].map(([name, venue, start, end, description]) => ({ name, venue, start, end, description, date: '2027-11-19', style: 'classic', tone: 'auto', dressCode: '' })) },
-    venue: ['Khejri Lane School, Gate 1 (demo)', 'Vaishali Nagar, Ajmer, Rajasthan', 'Coach leaves 6:30 AM and is back by 7:30 PM (demo)'],
+    venue: ['Khejri Lane School, Gate 1', 'Vaishali Nagar, Ajmer, Rajasthan', 'Coach leaves 6:30 AM and is back by 7:30 PM'],
     info: [['dress', 'Uniform', 'Sports uniform, cap and shoes that are good for climbing.'], ['essentials', 'In the bag', 'Water bottle, light jacket, sketchbook, pencil and the ID card.'], ['medical', 'Allergies, medicines', 'Tell us about any allergy when you reply. Hand medicines to the class teacher in a named pouch.'], ['contact', 'On the way', 'Please keep phones at home. We message the class group at every stop, and a teacher’s number is on each ID card.']],
     rsvp: 'Your reply here is your consent for the trip. We will also send a paper slip to sign.', deadline: '2027-11-10', closing: ['Bags packed, eyes open', 'Ask them about the sundial when they come home.', 'The Class 7 teachers']
   }

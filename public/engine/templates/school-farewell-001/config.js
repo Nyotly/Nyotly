@@ -19,9 +19,9 @@ export const config = design({
   titles: { countdown: 'Until the last bell', events: 'How the evening goes', venue: 'Same old place', info: 'Read this first', rsvp: 'Put your name down' },
   demo: {
     cover: { partnerA: 'The Class of 2028', subtitle: 'Farewell by Class XI', heading: 'Lakeview School · Class XII', message: 'Wear the uniform one last time. We are bringing the pens.', date: '2028-01-22', time: '16:00', city: 'Bhopal, Madhya Pradesh' },
-    invite: { greeting: 'Dear seniors, parents and teachers', hosts: 'Class XI, Lakeview School (demo)', request: 'invite you to say goodbye, properly and loudly, to', message: 'Before study leave and the board exams begin, we want one evening together. Bring the shirt you do not mind losing. It will go home covered in ink.' },
+    invite: { greeting: 'Dear seniors, parents and teachers', hosts: 'Class XI, Lakeview School', request: 'invite you to say goodbye, properly and loudly, to', message: 'Before study leave and the board exams begin, we want one evening together. Bring the shirt you do not mind losing. It will go home covered in ink.' },
     events: [['Shirts and pens', '16:00', '16:45', 'Everyone signs everyone. Teachers are not allowed to escape.', 'White school shirt'], ['On the stage', '17:00', '18:30', 'Class XI sings, Class XII remembers, and each senior gets a title card we argued over for weeks.'], ['Dinner and one last assembly', '18:45', '20:30', 'Chaat, pasta, gulab jamun, then the school song together on the front steps.']],
-    venue: ['Lakeview School (demo)', 'Arera Colony, Bhopal, Madhya Pradesh', 'Main hall, then the front steps (demo)'],
+    venue: ['Lakeview School', 'Arera Colony, Bhopal, Madhya Pradesh', 'Main hall, then the front steps'],
     info: [['dress', 'Wear', 'White school shirt. Bring a dark top for later.'], ['gift', 'Bring', 'One photo from your first day at school.'], ['camera', 'Photos', 'Class photographs at 4:45 PM sharp, on the steps.'], ['kids', 'Going home', 'Gates close at 8:45 PM. Parents can wait in the porch.']],
     rsvp: 'Tell us if you are coming, so your title card is ready.', deadline: '2028-01-17', closing: ['Do not wash the shirt', 'Good luck for the boards. Come back and tell us everything.', 'Your juniors, Class XI']
   }

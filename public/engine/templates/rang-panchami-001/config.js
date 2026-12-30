@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'The barrel is filling', events: 'A morning in the wada', venue: 'Find our gate', info: 'Good to know', rsvp: 'Shall we fill one for you?' },
   demo: {
     cover: { partnerA: 'The Gaidhani Family', subtitle: 'invites you to play Rang Panchami', heading: 'Five days after Holi', message: 'In Nashik the real day of colours is Rang Panchami. Come to our wada and jump in with us.', date: '2027-03-27', time: '09:30', city: 'Nashik, Maharashtra' },
-    invite: { blessing: 'रंगपंचमीच्या हार्दिक शुभेच्छा', greeting: 'Dear friends', hosts: 'Ashwini & Kedar Gaidhani (demo)', request: 'invite you to a morning of water and colour with', message: 'Our city still opens its old rahads on this day. We have a smaller tank in our court, warm water, and colour made from flowers.' },
+    invite: { blessing: 'रंगपंचमीच्या हार्दिक शुभेच्छा', greeting: 'Dear friends', hosts: 'Ashwini & Kedar Gaidhani', request: 'invite you to a morning of water and colour with', message: 'Our city still opens its old rahads on this day. We have a smaller tank in our court, warm water, and colour made from flowers.' },
     events: [['Misal & chaha', '09:30', '10:15', 'Eat first. Nashik misal, pav and hot tea on the front steps.'], ['Rang Panchami', '10:15', '12:30', 'Pichkaris, the colour tank and a halgi to dance to.', 'Old white cotton'], ['Bath & lunch', '13:00', '15:00', 'Hot water for everyone, then puran poli, katachi amti and rice.']],
-    venue: ['Gaidhani Wada (demo)', 'Panchavati, Nashik, Maharashtra', 'The blue door near the old banyan (demo)'],
+    venue: ['Gaidhani Wada', 'Panchavati, Nashik, Maharashtra', 'The blue door near the old banyan'],
     info: [['info', 'New to this?', 'Rang Panchami is the fifth day after the Holi full moon. Here it is the main day to play.'], ['gift', 'Colours', 'We make them from flowers. Please bring no dyes or oil paints.'], ['kids', 'Children', 'A small tub and small pichkaris are kept apart for them.'], ['parking', 'Parking', 'By the river road. The old lanes close by ten.']],
     rsvp: 'Tell us how many pichkaris to keep ready.', deadline: '2027-03-23', closing: ['Bring a spare set of clothes', 'You will need it. We will keep the poli warm.', 'The Gaidhanis']
   }

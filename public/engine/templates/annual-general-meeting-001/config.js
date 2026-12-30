@@ -15,12 +15,12 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Time to the meeting', events: 'Order of the day', venue: 'Place of meeting', info: 'Notes for members', rsvp: 'Will you attend?', closing: 'We look forward to your presence' },
   demo: {
-    cover: { partnerA: 'Nilavara Papers Limited', subtitle: 'Eighteenth Annual General Meeting (demo)', heading: 'Invitation to members', message: 'The Board of Directors requests the pleasure of your company.', date: '2027-08-12', time: '11:00', city: 'Coimbatore, Tamil Nadu' },
-    invite: { greeting: 'Dear member', hosts: 'The Board of Directors (demo)', request: 'invites you to the annual meeting of', message: 'We will present the year’s work and accounts, answer your questions and share our plans for the mill. Tea is served from ten o’clock.' },
+    cover: { partnerA: 'Nilavara Papers Limited', subtitle: 'Eighteenth Annual General Meeting', heading: 'Invitation to members', message: 'The Board of Directors requests the pleasure of your company.', date: '2027-08-12', time: '11:00', city: 'Coimbatore, Tamil Nadu' },
+    invite: { greeting: 'Dear member', hosts: 'The Board of Directors', request: 'invites you to the annual meeting of', message: 'We will present the year’s work and accounts, answer your questions and share our plans for the mill. Tea is served from ten o’clock.' },
     events: [['Registration and tea', '10:00', '10:50', 'Please sign in at the desk in the foyer and collect your folder.'], ['The meeting', '11:00', '12:30', 'Welcome by the Chairperson, the year in review, the business of the meeting and members’ questions.'], ['Lunch with the directors', '12:45', '14:00', 'A vegetarian lunch. The directors and the mill team will be at the tables.']],
-    venue: ['Kongu Hall, Hotel Sirumalai (demo)', 'Avinashi Road, Coimbatore, Tamil Nadu', 'First floor (demo)'],
+    venue: ['Kongu Hall, Hotel Sirumalai', 'Avinashi Road, Coimbatore, Tamil Nadu', 'First floor'],
     info: [['info', 'About this page', 'This is only an invitation, not the statutory notice under the Companies Act, 2013. The notice, proxy form and annual report come to you separately.'], ['essentials', 'Please bring', 'A photo ID and your folio or client number.'], ['contact', 'Questions', 'Send them to the secretarial team before the day, so that we can answer fully.'], ['accessible', 'Easy access', 'Lift, ramp and reserved front seats. Tell us in your reply.']],
-    rsvp: 'Your reply helps us arrange seats and lunch. It does not register a vote.', deadline: '2027-08-05', closing: ['We look forward to your presence', 'Thank you for your trust through the year.', 'For the Board, Nilavara Papers (demo)']
+    rsvp: 'Your reply helps us arrange seats and lunch. It does not register a vote.', deadline: '2027-08-05', closing: ['We look forward to your presence', 'Thank you for your trust through the year.', 'For the Board, Nilavara Papers']
   }
 });
 config.demo.gallery = { show: true, title: 'From the report', items: [{ photo: 'asset:kavitha', caption: 'Kavitha, thirty years with this mill' }, { photo: 'asset:senthil', caption: 'Senthil, who can name a paper by touch' }] };

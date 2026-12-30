@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Lights up in', events: 'Run of show', venue: 'Location', info: 'Your seat', rsvp: 'Confirm your seat', closing: 'See you at the show' },
   demo: {
     cover: { partnerA: 'Selvedge', subtitle: 'Handloom, cut sharp. Autumn Winter 2027', heading: 'Studio Ekaar runway show', message: 'Twenty-four looks in handwoven cotton and silk, shown in the mill where cloth was once made.', date: '2027-08-20', time: '20:00', city: 'Ahmedabad, Gujarat' },
-    invite: { blessing: '', greeting: 'For you and one guest', hosts: 'Studio Ekaar (demo)', request: 'invites you to the first showing of', message: 'Every metre was woven by nine families of weavers in Bhujodi, Kutch. Four of them will take the last walk with us.' },
+    invite: { blessing: '', greeting: 'For you and one guest', hosts: 'Studio Ekaar', request: 'invites you to the first showing of', message: 'Every metre was woven by nine families of weavers in Bhujodi, Kutch. Four of them will take the last walk with us.' },
     events: [['Doors and welcome', '19:15', '19:50', 'Collect your seat card at the red brick gate. Chilled kokum and jeera soda at the bar.', 'Black, white or handloom'], ['The show', '20:00', '20:25', 'Twenty-four looks, one walk. We start on time and doors close at eight.'], ['Meet the weavers', '20:30', '21:30', 'See the looms, touch the cloth and place early orders.']],
-    venue: ['The Old Mill Shed (demo)', 'Asarwa, Ahmedabad, Gujarat', 'Enter from the water tower side (demo)'],
+    venue: ['The Old Mill Shed', 'Asarwa, Ahmedabad, Gujarat', 'Enter from the water tower side'],
     info: [['info', 'Seating', 'Rows A to C are reserved. Your seat number is on your card.'], ['camera', 'Photos', 'Phones are welcome. Please keep the flash off.'], ['parking', 'Arriving', 'Valet at the north gate from seven.'], ['accessible', 'Step-free', 'Ramp and front row wheelchair spaces.']],
     rsvp: 'Seats are held by name. Please confirm for you and your guest.', deadline: '2027-08-14', closing: ['See you at the show', 'Wear something you will still love in ten years.', 'Studio Ekaar']
   }

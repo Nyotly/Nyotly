@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Doors open in', events: 'The evening', venue: 'Where', info: 'Good to know', rsvp: 'Are you coming?', closing: 'See you at the wall' },
   demo: {
     cover: { partnerA: 'Gol Chaukor', subtitle: 'Furniture for small homes', heading: 'Brand launch', message: 'Round tables, square stools and a new name on the door. Come and meet the brand before it opens to everyone.', date: '2027-06-10', time: '18:00', city: 'Mumbai, Maharashtra' },
-    invite: { greeting: 'Hello neighbour', hosts: 'Zenobia Daruwala & Nikhil Sawant (demo)', request: 'invite you to the launch of their new brand', message: 'We have been building for friends since 2021. Now the workshop has a name, a mark and a first collection of nine pieces.' },
+    invite: { greeting: 'Hello neighbour', hosts: 'Zenobia Daruwala & Nikhil Sawant', request: 'invite you to the launch of their new brand', message: 'We have been building for friends since 2021. Now the workshop has a name, a mark and a first collection of nine pieces.' },
     events: [['Open house', '18:00', '18:45', 'Sit on everything. That is what it is for.'], ['The name on the wall', '19:00', '19:30', 'We put up the mark and tell you how it was drawn.'], ['Workshop tour & supper', '19:45', '21:30', 'Small groups, short tours, and vada pav from next door.']],
-    venue: ['Shed No. 4 (demo)', 'Byculla, Mumbai, Maharashtra', 'Yellow gate, inside the mill lane (demo)'],
+    venue: ['Shed No. 4', 'Byculla, Mumbai, Maharashtra', 'Yellow gate, inside the mill lane'],
     info: [['weather', 'June rain', 'The shed is covered. Umbrella stand at the gate.'], ['transport', 'By train', 'Byculla station is eight minutes on foot.'], ['camera', 'Photos', 'Take as many as you like.'], ['kids', 'Children', 'Welcome. There is a table of blocks to build with.']],
     rsvp: 'Tell us how many, and we will set out enough stools.', deadline: '2027-06-04', closing: ['See you at the wall', 'The mark goes up at seven. Come a little early and help us hold the ladder.', 'Zenobia, Nikhil & the workshop']
   }

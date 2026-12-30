@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'The door opens in', events: 'Order of the night', venue: 'Which door to knock on', info: 'House rules', rsvp: 'Shall we add your name?' },
   demo: {
     cover: { partnerA: 'Side B', subtitle: 'a private listening party for thirty', heading: 'You are on the list', message: 'Old records, new cocktails and only people we really like. Please keep this link to yourself.', date: '2027-04-03', time: '20:30', city: 'Lower Parel, Mumbai' },
-    invite: { greeting: 'Dear friend', hosts: 'Zoya & Kabir Merchant (demo)', request: 'have kept a chair for you at', message: 'Kabir has finally sorted his father’s record collection. We would like to hear it properly, loud and with company.' },
+    invite: { greeting: 'Dear friend', hosts: 'Zoya & Kabir Merchant', request: 'have kept a chair for you at', message: 'Kabir has finally sorted his father’s record collection. We would like to hear it properly, loud and with company.' },
     events: [['Doors', '20:30', '21:15', 'Give your name, leave your bag and choose a chair.', 'Black, with one red thing'], ['First side', '21:15', '22:30', 'Four records, played from start to end. Small plates come to you.'], ['Your side', '22:30', '00:30', 'Guests pick the music. The carpet is rolled up for dancing.']],
-    venue: ['The Back Room (demo)', 'Old Mill Lane, Lower Parel, Mumbai', 'Red door behind the bakery, ring once (demo)'],
+    venue: ['The Back Room', 'Old Mill Lane, Lower Parel, Mumbai', 'Red door behind the bakery, ring once'],
     info: [['etiquette', 'Please do not forward', 'The room holds thirty. If you would like to bring someone, ask us first.'], ['camera', 'Phones away', 'No photos or posts until the last record, please.'], ['food', 'Food and drinks', 'Vegetarian small plates all evening. Good drinks without alcohol too; cocktails are for guests of legal age.'], ['transport', 'Going home', 'Please do not drink and drive. We will call you a cab, and cars can stay overnight.']],
     rsvp: 'The door has a list, so please reply with your full name.', deadline: '2027-03-29', closing: ['Knock once', 'We will be listening for you. Bring one record or one song you love.', 'Zoya & Kabir']
   }

@@ -619,7 +619,7 @@ export function renderInvitation(opts) {
   const root = h('article', { class: config.layout === 'story' ? 'inv inv-story' : 'inv', 'data-template': config.id });
   blessingLang = config.blessingLang || null;
   for (const k in config.look || {}) root.dataset['l' + k] = config.look[k];   // layout choices of kit designs (kit.css)
-  if (opts.isDemo) root.append(h('p', { class: 'demo-badge', text: 'Demo invitation · sample content' }));
+  if (opts.isDemo) root.append(h('p', { class: 'demo-badge', text: 'Sample invitation' }));
   let anchored = false, css;
   const sceneOf = key => (config.scenes || []).find(sc => sc.sections?.includes(key));
   const built = new Map();

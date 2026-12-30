@@ -19,7 +19,7 @@ export const config = design({
     cover: { partnerA: 'Dutta Bari', subtitle: 'Same address, brand new kitchen', heading: 'Our home is new again', message: 'Five months, two leaks and eleven shades of yellow later, the house is ready for you.', date: '2027-10-24', time: '11:30', city: 'Kolkata, West Bengal' },
     invite: { blessing: 'স্বাগতম', greeting: 'Dear family, friends and patient neighbours', hosts: 'Sharmila, Partha and Tuli Dutta', request: 'invite you to see what became of', message: 'Dida’s almirah has stayed, and so has the mango tree. Almost everything else has a new coat of colour.' },
     events: [['The before and after tour', '11:30', '12:30', 'Tuli is the guide. Old photographs hang in each room.'], ['Lunch', '12:30', '14:30', 'Luchi, chholar dal, fish fry, pulao and nolen gur sandesh.'], ['Leave a handprint', '14:30', '15:30', 'One wall on the terrace is still empty. It is for you.', 'Not your best white shirt']],
-    venue: ['Dutta Bari (demo)', 'Lake Gardens, Kolkata, West Bengal', 'The house with the orange gate (demo)'],
+    venue: ['Dutta Bari', 'Lake Gardens, Kolkata, West Bengal', 'The house with the orange gate'],
     info: [['parking', 'Parking', 'On the main road, please. The lane is narrow.'], ['kids', 'Children', 'Paint and old shirts are ready on the terrace.'], ['food', 'Food', 'A full vegetarian lunch is served too.'], ['gift', 'Gifts', 'No gifts, please. A cutting from your plant is lovely.']],
     rsvp: 'Tell us how many are coming, so we can fry enough luchi.', deadline: '2027-10-20', closing: ['Come home again', 'Thank you for putting up with the drilling. The first cup of tea is owed to you.', 'Sharmila, Partha and Tuli']
   }, blessingLang: 'bn'

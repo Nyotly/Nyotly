@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Yellow is coming', events: 'A yellow morning', venue: 'Where to come', info: 'What to send', rsvp: 'Is your child coming?' },
   demo: {
     cover: { partnerA: 'Yellow Day', subtitle: 'at Tiny Kites Nursery School', heading: 'Playgroup to Senior KG', message: 'One colour all morning: on our clothes, in our tiffins and all over our fingers.', date: '2027-07-02', time: '09:00', city: 'Ahmedabad, Gujarat' },
-    invite: { greeting: 'Dear parents', hosts: 'The teachers of Tiny Kites Nursery (demo)', request: 'invite you and your child to our', message: 'We learn one colour each month. June was red. July is yellow, the colour of mangoes, marigolds and the school bus.' },
+    invite: { greeting: 'Dear parents', hosts: 'The teachers of Tiny Kites Nursery', request: 'invite you and your child to our', message: 'We learn one colour each month. June was red. July is yellow, the colour of mangoes, marigolds and the school bus.' },
     events: [['Find something yellow', '09:00', '09:40', 'Each child brings one yellow thing from home and tells us its name.'], ['Paint and mix', '09:45', '10:45', 'Sponge prints and sunflowers. Then we add a little red and see what happens.'], ['Yellow tiffin picnic', '10:50', '11:30', 'Parents join us on the mats for tiffin, two songs and a photo.']],
-    venue: ['Tiny Kites Nursery (demo)', 'Navrangpura, Ahmedabad, Gujarat', 'Blue gate next to the bakery (demo)'],
+    venue: ['Tiny Kites Nursery', 'Navrangpura, Ahmedabad, Gujarat', 'Blue gate next to the bakery'],
     info: [['dress', 'Clothes', 'Anything yellow, even a ribbon or socks. It may get painted.'], ['food', 'Tiffin', 'Dhokla, lemon rice, banana or mango. No nuts, please.'], ['gift', 'One yellow thing', 'Bigger than a fist, safe and named. It goes home the same day.'], ['kids', 'Next colour', 'Green Day is on Friday, 6 August.']],
     rsvp: 'One parent for each child, please. The mats fill up fast.', deadline: '2027-06-28', closing: ['See you in yellow', 'If the yellow shirt is in the wash, come anyway. We have paper crowns.', 'The Tiny Kites teachers']
   }

@@ -18,9 +18,9 @@ export const config = design({
   titles: { countdown: 'We roll in', events: 'Call sheet', venue: 'On location', info: 'Notes from the crew', rsvp: 'Are you on the list?', closing: 'And that’s a wrap' },
   demo: {
     cover: { partnerA: 'Raasta Originals', subtitle: 'A new home for short films', heading: 'Media launch', message: 'Eight young directors, eight short films, one new channel. Watch the first two with us before anyone else does.', date: '2027-11-20', time: '18:00', city: 'Mumbai, Maharashtra' },
-    invite: { greeting: 'Dear friend of the movies', hosts: 'Zoya Merchant & Kabir Lobo', request: 'invite you to the launch of', message: 'Raasta Originals (demo) will show short films from small towns, made by people who live there. The directors will be in the room.' },
+    invite: { greeting: 'Dear friend of the movies', hosts: 'Zoya Merchant & Kabir Lobo', request: 'invite you to the launch of', message: 'Raasta Originals will show short films from small towns, made by people who live there. The directors will be in the room.' },
     events: [['Gates & photo wall', '18:00', '18:45', 'Collect your pass, meet the directors and have a snack.'], ['The launch', '18:45', '19:15', 'The founders open the channel and introduce the eight films.'], ['First screening', '19:15', '20:15', 'Two short films, back to back. Phones off, please.'], ['Questions & dinner', '20:15', '22:00', 'Talk to the directors and the crew over dinner.']],
-    venue: ['Stage 5, Lakeside Studios (demo)', 'Goregaon East, Mumbai, Maharashtra', 'Use the crew gate (demo)'],
+    venue: ['Stage 5, Lakeside Studios', 'Goregaon East, Mumbai, Maharashtra', 'Use the crew gate'],
     info: [['camera', 'Photographs', 'Welcome at the photo wall. No recording during the films.'], ['contact', 'Press', 'Posters, stills and film notes are ready at the desk.'], ['dress', 'Dress', 'Smart and easy. The stage floor is bare concrete.'], ['transport', 'Getting here', 'A shuttle runs from the station every 20 minutes.']],
     rsvp: 'Seats on the stage are few. Tell us your name and your count.', deadline: '2027-11-14', closing: ['And that’s a wrap', 'Thank you for giving new voices an evening. See you on set.', 'Team Raasta']
   }

@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Lights on in', events: 'Till midnight', venue: 'Way up', info: 'Across the street', rsvp: 'On the list?' },
   demo: {
     cover: { partnerA: 'Simran', subtitle: 'is officially eighteen', heading: 'One night on the roof', message: 'Eighteen years of being told to come home early. This time home is coming to the party.', date: '2027-06-19', time: '20:30', city: 'Chandigarh' },
-    invite: { greeting: 'Dear friends and cousins', hosts: 'Harpreet & Manjit Gill (demo)', request: 'invite you to a rooftop night for the 18th birthday of', message: 'Her birthday starts at midnight, so that is when we cut the cake. Please stay for it.' },
+    invite: { greeting: 'Dear friends and cousins', hosts: 'Harpreet & Manjit Gill', request: 'invite you to a rooftop night for the 18th birthday of', message: 'Her birthday starts at midnight, so that is when we cut the cake. Please stay for it.' },
     events: [['Doors and dinner', '20:30', '22:00', 'Kulcha counter, noodles and cold mango shakes under the lights.', 'Black with one bright colour'], ['Dance floor', '22:00', '23:50', 'Half Punjabi, half everything else. Wireless headphones after ten, so the street can sleep.'], ['Midnight cake', '00:00', '00:30', 'Count down from eighteen, in your loudest whisper.', '', '2027-06-20']],
-    venue: ['The Gill family rooftop (demo)', 'Sector 35, Chandigarh', 'Lift to the top floor, then one flight up (demo)'],
+    venue: ['The Gill family rooftop', 'Sector 35, Chandigarh', 'Lift to the top floor, then one flight up'],
     info: [['transport', 'Getting home', 'Cars leave together at 12:45 AM. Ask for a seat.'], ['food', 'Food and drinks', 'Vegetarian and chicken. No alcohol.'], ['contact', 'For parents', 'Harpreet and Manjit are there all night.'], ['weather', 'If it rains', 'Same time, one floor down.']],
     rsvp: 'Add your name and one song you will dance to.', deadline: '2027-06-13', closing: ['See you under the sign', 'Come dressed to dance. Leave with a cousin you did not know you had.', 'Simran']
   }

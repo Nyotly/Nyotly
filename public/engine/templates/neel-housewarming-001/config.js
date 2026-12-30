@@ -46,13 +46,13 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Ananya & Dev', partnerB: '', subtitle: 'Our first home', heading: 'A housewarming', message: 'We have a door of our own now. Come through it, eat with us, and bless the house.', date: '2027-12-05', time: '10:30', city: 'Jaipur, Rajasthan' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Ananya & Dev Mathur (demo)', request: 'invite you to the Griha Pravesh puja and lunch at their new home', message: 'The kalash is ready, the pressure cooker is louder than the doorbell, and there is a chair with your name on it.' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Ananya & Dev Mathur', request: 'invite you to the Griha Pravesh puja and lunch at their new home', message: 'The kalash is ready, the pressure cooker is louder than the doorbell, and there is a chair with your name on it.' },
     countdown: { show: true, title: 'Until we open the door', style: 'classic' },
     events: { show: true, title: 'The day at home', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Griha Pravesh puja', date: '2027-12-05', start: '10:30', end: '', venue: 'At the front door (demo)', description: 'We step in with the kalash and begin with Ganesh ji.', style: 'classic', tone: 'auto', dressCode: 'Traditional, something blue' },
-      { name: 'Lunch at the new table', date: '2027-12-05', start: '12:30', end: '', venue: 'The dining room (demo)', description: 'Dal baati, gatte and far too many sweets.', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'House tour & chai', date: '2027-12-05', start: '15:00', end: '17:00', venue: 'The terrace (demo)', description: 'Every room, every plant, and the view at sunset.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Our new address', showMap: true, locations: [{ label: 'Home', name: 'B-14, Indigo Lane (demo)', address: 'Malviya Nagar, Jaipur, Rajasthan', landmark: 'Two doors after the neem tree (demo)', mapsUrl: '' }], note: 'The address in this demo is illustrative.' },
+      { name: 'Griha Pravesh puja', date: '2027-12-05', start: '10:30', end: '', venue: 'At the front door', description: 'We step in with the kalash and begin with Ganesh ji.', style: 'classic', tone: 'auto', dressCode: 'Traditional, something blue' },
+      { name: 'Lunch at the new table', date: '2027-12-05', start: '12:30', end: '', venue: 'The dining room', description: 'Dal baati, gatte and far too many sweets.', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'House tour & chai', date: '2027-12-05', start: '15:00', end: '17:00', venue: 'The terrace', description: 'Every room, every plant, and the view at sunset.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Our new address', showMap: true, locations: [{ label: 'Home', name: 'B-14, Indigo Lane', address: 'Malviya Nagar, Jaipur, Rajasthan', landmark: 'Two doors after the neem tree', mapsUrl: '' }], note: 'The address shown here is illustrative.' },
     family: { show: false, title: 'With the blessings of', blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     gallery: { show: true, title: 'Out to dry', items: [{ photo: 'asset:us', caption: 'Us, before the first coat of paint' }, { photo: 'asset:boy', caption: 'The inspectors of the terrace' }, { photo: 'asset:dadi', caption: 'Dadi chose the blue' }] },
     info: { show: true, title: 'Good to know', intro: 'A few things before you ring the bell.', items: [

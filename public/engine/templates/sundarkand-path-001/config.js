@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'The path begins in', events: 'Our evening of path', venue: 'Where we will read', info: 'Good to know', rsvp: 'Will you read with us?' },
   demo: {
     cover: { partnerA: 'The Tiwari Family', subtitle: 'invites you to a Sundarkand Path', heading: 'Jai Shri Ram', message: 'We are reading the Sundarkand together at home. Come and add your voice.', date: '2027-02-20', time: '17:00', city: 'Jabalpur, Madhya Pradesh' },
-    invite: { blessing: '॥ श्री रामचन्द्राय नमः ॥', greeting: 'Dear family, friends and neighbours', hosts: 'Rekha & Mahesh Tiwari (demo)', request: 'invite you to a sangeetmay Sundarkand Path', message: 'Our daughter begins her new job this month. We want to start it with Hanuman ji’s courage and your blessings.' },
+    invite: { blessing: '॥ श्री रामचन्द्राय नमः ॥', greeting: 'Dear family, friends and neighbours', hosts: 'Rekha & Mahesh Tiwari', request: 'invite you to a sangeetmay Sundarkand Path', message: 'Our daughter begins her new job this month. We want to start it with Hanuman ji’s courage and your blessings.' },
     events: [['Puja & sankalp', '17:00', '17:30', 'We offer sindoor, flowers and a lamp, and take the sankalp.', 'Traditional, easy to sit in'], ['Sundarkand Path', '17:30', '20:00', 'All the dohas and chaupais, sung with dholak and harmonium.'], ['Hanuman Chalisa & aarti', '20:00', '20:30', 'Everyone stands for the aarti.'], ['Prasad & dinner', '20:30', '22:00', 'Boondi laddoo, then a simple meal together.']],
-    venue: ['Tiwari home (demo)', 'Napier Town, Jabalpur, Madhya Pradesh', 'Opposite the children’s park (demo)'],
+    venue: ['Tiwari home', 'Napier Town, Jabalpur, Madhya Pradesh', 'Opposite the children’s park'],
     info: [['info', 'Books', 'A Sundarkand gutka is kept ready for every guest.'], ['etiquette', 'Joining late', 'Come in quietly and follow the doha being sung.'], ['food', 'Food', 'Satvik, without onion or garlic.'], ['parking', 'Parking', 'Along the park wall. Someone will guide you.']],
     rsvp: 'Tell us how many gutkas to keep for you.', deadline: '2027-02-17', closing: ['Jai Shri Ram', 'May every hard crossing in your life become a leap.', 'The Tiwaris']
   }

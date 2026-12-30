@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Noon on Ram Navami is in', events: 'The day', venue: 'Come to our home', info: 'Good to know', rsvp: 'Will you rock the cradle?' },
   demo: {
     cover: { partnerA: 'The Pathak Family', subtitle: 'invites you to Ram Navami at home', heading: 'Ram Janmotsav', message: 'Shri Ram was born when the sun stood highest. Be with us by the cradle at that minute.', date: '2027-04-15', time: '12:00', city: 'Ayodhya, Uttar Pradesh' },
-    invite: { blessing: '॥ श्री राम जय राम जय जय राम ॥', greeting: 'Dear family and friends', hosts: 'Usha & Kailash Pathak (demo)', request: 'invite you to celebrate the birth of Ram Lalla', message: 'The cradle was carved by our Baba and comes out once a year. Every guest gives it one gentle push.' },
+    invite: { blessing: '॥ श्री राम जय राम जय जय राम ॥', greeting: 'Dear family and friends', hosts: 'Usha & Kailash Pathak', request: 'invite you to celebrate the birth of Ram Lalla', message: 'The cradle was carved by our Baba and comes out once a year. Every guest gives it one gentle push.' },
     events: [['Ramcharitmanas path', '10:00', '11:45', 'We read the Balkand and reach the birth just before noon.', 'Yellow, if you like'], ['Janm aarti', '12:00', '12:45', 'Bells, conch and “Bhaye Pragat Kripala”. Then we rock the cradle.'], ['Prasad & phalahar lunch', '13:00', '15:00', 'Panjiri, panchamrit, sabudana khichdi and fruit.']],
-    venue: ['Pathak home (demo)', 'Naya Ghat Road, Ayodhya, Uttar Pradesh', 'Yellow gate near the tulsi garden (demo)'],
+    venue: ['Pathak home', 'Naya Ghat Road, Ayodhya, Uttar Pradesh', 'Yellow gate near the tulsi garden'],
     info: [['clock', 'Please be early', 'The birth is at noon. Try to be seated by half past eleven.'], ['food', 'Fasting?', 'All the food is vrat-friendly, with sendha namak.'], ['kids', 'Children', 'Come dressed as Ram, Sita or Lakshman if you wish.'], ['transport', 'Roads', 'The old town closes to cars that day. Take an e-rickshaw.']],
     rsvp: 'Tell us how many are coming, and how many are fasting.', deadline: '2027-04-12', closing: ['Jai Shri Ram', 'May your home be as bright as Ayodhya was that noon.', 'The Pathaks']
   }

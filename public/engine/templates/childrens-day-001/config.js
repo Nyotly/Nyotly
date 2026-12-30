@@ -18,9 +18,9 @@ export const config = design({
   titles: { countdown: 'Sleeps to go', events: 'The plan for the day', venue: 'Where the fun is', info: 'Before you come', rsvp: 'Who is coming to play?' },
   demo: {
     cover: { partnerA: 'Neem Tree School', subtitle: 'Children’s Day fair', heading: 'Bal Diwas · Nursery to Class 5', message: 'One morning with no bells and no homework. The teachers perform, the children clap.', date: '2027-11-14', time: '09:30', city: 'Jaipur, Rajasthan' },
-    invite: { greeting: 'Dear parents and grandparents', hosts: 'The teachers of Neem Tree School (demo)', request: 'invite you and your child to the Children’s Day fair at', message: 'Children’s Day falls on a Sunday this year, so the whole family can come. We keep it on 14 November, the birthday of Jawaharlal Nehru, whom children called Chacha Nehru.' },
+    invite: { greeting: 'Dear parents and grandparents', hosts: 'The teachers of Neem Tree School', request: 'invite you and your child to the Children’s Day fair at', message: 'Children’s Day falls on a Sunday this year, so the whole family can come. We keep it on 14 November, the birthday of Jawaharlal Nehru, whom children called Chacha Nehru.' },
     events: [['The teachers’ show', '09:30', '10:15', 'A short play, two songs and a dance the staff have practised in secret.'], ['Games on the big field', '10:15', '12:00', 'Paper plane contest, lemon and spoon, sack race and a drawing corner.', 'Sports shoes and a cap'], ['Lunch under the neem', '12:00', '13:00', 'Pav bhaji, idli, fruit and kulfi. Every child takes home a box of crayons.']],
-    venue: ['Neem Tree School (demo)', 'Malviya Nagar, Jaipur, Rajasthan', 'Green gate beside the park (demo)'],
+    venue: ['Neem Tree School', 'Malviya Nagar, Jaipur, Rajasthan', 'Green gate beside the park'],
     info: [['dress', 'Wear', 'Coloured clothes. No uniform today.'], ['gift', 'Bring', 'A water bottle and one old newspaper for planes.'], ['food', 'Food', 'All vegetarian. Tell us about any allergy.'], ['kids', 'Pick-up', 'Children leave only with a parent or guardian.']],
     rsvp: 'Tell us how many of you are coming, so there is enough kulfi.', deadline: '2027-11-10', closing: ['See you on the swings', 'Practise your best paper plane. The longest flight wins a prize.', 'Everyone at Neem Tree School']
   }

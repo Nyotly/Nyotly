@@ -55,8 +55,8 @@ export const config = {
 
   // Built-in artwork customers may use (served from ./assets/<name>.webp and <name>-800.webp).
   assets: {
-    'portrait-a': { alt: 'Illustrated portrait of the groom (demo)', w: 800, h: 1000 },
-    'portrait-b': { alt: 'Illustrated portrait of the bride (demo)', w: 800, h: 1000 },
+    'portrait-a': { alt: 'Illustrated portrait of the groom', w: 800, h: 1000 },
+    'portrait-b': { alt: 'Illustrated portrait of the bride', w: 800, h: 1000 },
     'venue-palace': { alt: 'Illustration of a palace courtyard at dusk', w: 1600, h: 1067 },
     'gallery-1': { alt: 'Marigold garlands and brass lamps', w: 1600, h: 2000 },
     'gallery-2': { alt: 'Two gold rings on burgundy velvet', w: 1600, h: 1600 },

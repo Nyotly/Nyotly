@@ -5,7 +5,7 @@ interface Extra { title: string; description: string; kind: string; alt: string;
 export const DESIGN_SEO: Record<string, Extra> = {
   'nyota-wedding-001': {
     title: 'Nyota Wedding: Indian Wedding Website with RSVP · NYOTLY',
-    description: 'A complete Indian wedding invitation website: Haldi to Reception, both families, photos, maps and RSVP, with each guest’s name. Free demo, ₹{price}.',
+    description: 'A complete Indian wedding invitation website: Haldi to Reception, both families, photos, maps and RSVP, with each guest’s name. Free preview, ₹{price}.',
     kind: 'Indian Wedding Invitation Website',
     alt: 'Nyota Wedding, an Indian wedding invitation website: bride and groom greeting guests in front of a palace under a flower toran',
     line: 'Nyota Wedding: a complete wedding website with a page each for the functions, families, gallery, venue and RSVP, and a letter to each guest by name. One card for the bride’s side, the groom’s side or both.',
@@ -27,10 +27,10 @@ export const DESIGN_SEO: Record<string, Extra> = {
 <h2>Each guest sees their own name</h2>
 <p>Add your guest list and each guest gets a personal link. On that link the RSVP page opens with a letter to them, for example “Dear Rahul Sharma,”. You can write different words for anyone you choose, and invite a guest to some functions only. Read more about <a href="/blog/personalised-guest-invitation-links">personal guest links</a> and <a href="/online-rsvp">online RSVP</a>.</p>
 <h2>How to make your wedding website</h2>
-<ol><li><a href="/preview/nyota-wedding-001">Open the free demo</a> and look through each page.</li><li>Choose bride’s side, groom’s side or both, then enter your names and wedding date.</li><li>Pay ₹{price} once, then add functions, families, photos and your message.</li><li>Publish, and share your link on WhatsApp. You can keep editing after it is live.</li></ol>`,
+<ol><li><a href="/preview/nyota-wedding-001">Open the free preview</a> and look through each page.</li><li>Choose bride’s side, groom’s side or both, then enter your names and wedding date.</li><li>Pay ₹{price} once, then add functions, families, photos and your message.</li><li>Publish, and share your link on WhatsApp. You can keep editing after it is live.</li></ol>`,
     faq: [
       ['How much does the Nyota Wedding website cost?', '₹{price} per invitation, paid once, including applicable taxes. There is no subscription. NYOTLY’s other wedding designs are listed with their own prices on the <a href="/occasions/wedding">wedding invitations page</a>.'],
-      ['Can we see it before paying?', 'Yes. The <a href="/preview/nyota-wedding-001">full demo</a> is free and needs no sign-up. Please look through it first, because digital invitations are not refundable once paid (see the <a href="/refund-policy">refund policy</a>).'],
+      ['Can we see it before paying?', 'Yes. The <a href="/preview/nyota-wedding-001">full preview</a> is free and needs no sign-up. Please look through it first, because digital invitations are not refundable once paid (see the <a href="/refund-policy">refund policy</a>).'],
       ['Can the bride’s and groom’s families have separate cards?', 'Yes. Each family can make its own card with its own functions and guest list. Two separate cards are two invitations, each paid for once. One combined card is also possible.'],
       ['Can we change details after sharing the link?', 'Yes. Edit the timings, venue, photos or wording and publish again. The link stays the same, so guests see the new details.'],
       ['Does it have music?', 'Yes. It has its own soft instrumental music in the style of bansuri, santoor and strings. Music plays only after the guest taps, and you can choose another NYOTLY track or switch it off.'],
@@ -45,5 +45,5 @@ export function extraHTML(d: Design): string {
   const x = extraOf(d); if (!x) return '';
   return `<section class="occ-seo prose dseo" aria-label="${esc(`About ${d.name}`)}">${fill(x.body, d)}
 <h2>Questions couples ask</h2>${x.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${fill(a, d)}</p>`).join('')}
-<p class="cta-row"><a class="btn btn-wine" href="${esc(d.buyUrl)}">Start with your names</a><a class="btn btn-outline" href="${esc(d.previewUrl)}">Open the free demo</a></p></section>`;
+<p class="cta-row"><a class="btn btn-wine" href="${esc(d.buyUrl)}">Start with your names</a><a class="btn btn-outline" href="${esc(d.previewUrl)}">Open the free preview</a></p></section>`;
 }

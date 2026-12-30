@@ -46,13 +46,13 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Anaya', partnerB: '', subtitle: 'Our daughter’s naming ceremony', heading: 'Naamkaran', message: 'She has a name now. Come and hear it said aloud for the first time, and bless her.', date: '2027-03-06', time: '11:00', city: 'Nagpur, Maharashtra' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Pooja & Siddharth Kulkarni (demo)', request: 'invite you to the naming ceremony of their daughter', message: 'Her grandmother will write her name in rice, Pandit ji will say it into her ear, and then we eat. Please come and give her your blessings.' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Pooja & Siddharth Kulkarni', request: 'invite you to the naming ceremony of their daughter', message: 'Her grandmother will write her name in rice, Pandit ji will say it into her ear, and then we eat. Please come and give her your blessings.' },
     countdown: { show: true, title: 'Until we say the name together', style: 'classic' },
     events: { show: true, title: 'The ceremony', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Naamkaran puja', date: '2027-03-06', start: '11:00', end: '', venue: 'At home (demo)', description: 'Ganesh puja, then the name is written in rice and whispered into her ear.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
-      { name: 'Into the cradle', date: '2027-03-06', start: '12:00', end: '', venue: 'At home (demo)', description: 'The women of the family sing as she is placed in her cradle for the first time.', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Lunch', date: '2027-03-06', start: '12:45', end: '15:00', venue: 'The terrace (demo)', description: 'Puran poli, masale bhaat and a lot of photographs.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Join us at', showMap: true, locations: [{ label: 'Home', name: 'Kulkarni Wada (demo)', address: 'Dharampeth, Nagpur, Maharashtra', landmark: 'Behind the temple on the corner (demo)', mapsUrl: '' }], note: 'The address in this demo is illustrative.' },
+      { name: 'Naamkaran puja', date: '2027-03-06', start: '11:00', end: '', venue: 'At home', description: 'Ganesh puja, then the name is written in rice and whispered into her ear.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
+      { name: 'Into the cradle', date: '2027-03-06', start: '12:00', end: '', venue: 'At home', description: 'The women of the family sing as she is placed in her cradle for the first time.', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Lunch', date: '2027-03-06', start: '12:45', end: '15:00', venue: 'The terrace', description: 'Puran poli, masale bhaat and a lot of photographs.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Join us at', showMap: true, locations: [{ label: 'Home', name: 'Kulkarni Wada', address: 'Dharampeth, Nagpur, Maharashtra', landmark: 'Behind the temple on the corner', mapsUrl: '' }], note: 'The address shown here is illustrative.' },
     family: { show: false, title: 'With the blessings of', blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     gallery: { show: true, title: 'The people who chose it', items: [{ photo: 'asset:elder', caption: 'Aaji and Ajoba, who had a list' }, { photo: 'asset:bless', caption: 'And the one who decided' }] },
     info: { show: true, title: 'Good to know', intro: 'A few things before you come.', items: [

@@ -15,10 +15,10 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Gate opens in', events: 'Set times', venue: 'Drop pin', info: 'House rules', rsvp: 'Get on the list' },
   demo: {
-    cover: { partnerA: 'First Swipe', subtitle: 'Freshers’ party, School of Design (demo)', heading: 'College freshers’ party', message: 'Your ID card finally works. Use it for something better than the library.', date: '2027-08-28', time: '18:00', city: 'Hyderabad, Telangana' },
-    invite: { greeting: 'Hello, first years', hosts: 'The second years, School of Design, Musi University (demo)', request: 'are throwing you a party called', message: 'You have found the canteen, lost your timetable and learnt four new names. Come and learn the other hundred and twenty.' },
+    cover: { partnerA: 'First Swipe', subtitle: 'Freshers’ party, School of Design', heading: 'College freshers’ party', message: 'Your ID card finally works. Use it for something better than the library.', date: '2027-08-28', time: '18:00', city: 'Hyderabad, Telangana' },
+    invite: { greeting: 'Hello, first years', hosts: 'The second years, School of Design, Musi University', request: 'are throwing you a party called', message: 'You have found the canteen, lost your timetable and learnt four new names. Come and learn the other hundred and twenty.' },
     events: [['Card swap', '18:00', '18:45', 'You get a stranger’s card at the gate. Find them, say hello, swap back.'], ['Open mic, first years only', '18:45', '20:00', 'Two minutes each, only if you want to. Sing, rap or tell us a bad joke.', 'Black, and one neon thing'], ['Lights off, sound on', '20:00', '22:00', 'Student DJs Ayaan and Srilekha, then biryani and double ka meetha.']],
-    venue: ['Student Centre, Musi University (demo)', 'Gachibowli, Hyderabad, Telangana', 'Turnstile 3, opposite the workshop (demo)'],
+    venue: ['Student Centre, Musi University', 'Gachibowli, Hyderabad, Telangana', 'Turnstile 3, opposite the workshop'],
     info: [['etiquette', 'Zero ragging', 'Nobody has to perform or prove anything. National helpline: 1800-180-5522.'], ['info', 'Entry', 'College ID only. No card yet? Bring your fee receipt.'], ['food', 'Food and drink', 'Veg and non-veg dinner. No alcohol, no smoking.'], ['transport', 'Going back', 'Hostel buses from 9:30 PM. The last one leaves at 10:30.']],
     rsvp: 'Put your name down so we can print your card for the swap.', deadline: '2027-08-24', closing: ['See you inside', 'Come alone if you like. You will not leave that way.', 'Second years, School of Design']
   }

@@ -18,9 +18,9 @@ export const config = design({
   titles: { countdown: 'Counting the days', events: 'The plan', venue: 'Where to find us', info: 'Good to know', rsvp: 'Will you join us?' },
   demo: {
     cover: { partnerA: 'An Evening at Ours', subtitle: 'with Kavya and Daniel', heading: 'You are invited', message: 'Good food, good company and a few surprises. All we need now is you.', date: '2027-12-04', time: '18:00', city: 'Bengaluru, Karnataka' },
-    invite: { blessing: '', greeting: 'Dear friends', hosts: 'Kavya & Daniel (demo)', request: 'would love your company at', message: 'Use this space to tell your guests what the day is about, who will be there and why it matters to you. A few honest lines are enough.' },
+    invite: { blessing: '', greeting: 'Dear friends', hosts: 'Kavya & Daniel', request: 'would love your company at', message: 'Use this space to tell your guests what the day is about, who will be there and why it matters to you. A few honest lines are enough.' },
     events: [['Welcome', '18:00', '18:45', 'Come in, find a corner you like and meet everyone.'], ['The main moment', '18:45', '20:00', 'Please be seated by a quarter to seven.', 'Smart and comfortable'], ['Dinner together', '20:00', '22:00', 'Long tables, warm plates and time to talk.']],
-    venue: ['The Courtyard House (demo)', 'Richmond Town, Bengaluru, Karnataka', 'Opposite the small park (demo)'],
+    venue: ['The Courtyard House', 'Richmond Town, Bengaluru, Karnataka', 'Opposite the small park'],
     info: [['parking', 'Parking', 'Inside the gate, on the left.'], ['food', 'Food', 'Vegetarian and non-vegetarian. Tell us about allergies.'], ['kids', 'Children', 'Welcome, with a quiet room upstairs.'], ['accessible', 'Access', 'Step-free from the gate to the table.']],
     rsvp: 'Please reply so that we can keep a place for you.', deadline: '2027-11-27', closing: ['See you there', 'Thank you for making time for us.', 'Kavya & Daniel']
   }

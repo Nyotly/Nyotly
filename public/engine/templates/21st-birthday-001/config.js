@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'The band starts in', events: 'Tonight’s set', venue: 'Down the street', info: 'Coat check', rsvp: 'Shall we save you a chair?' },
   demo: {
     cover: { partnerA: 'Ritika', subtitle: 'turns twenty-one', heading: 'Dress up, just this once', message: 'Dinner, a live trio and a mirror ball borrowed from her uncle’s attic.', date: '2027-08-07', time: '19:00', city: 'Kolkata, West Bengal' },
-    invite: { greeting: 'Dear friends', hosts: 'Sharmila & Debashis Sen (demo)', request: 'request the pleasure of your company at the 21st birthday of our daughter', message: 'We gave her the key to the house years ago. This one is only for show.' },
+    invite: { greeting: 'Dear friends', hosts: 'Sharmila & Debashis Sen', request: 'request the pleasure of your company at the 21st birthday of our daughter', message: 'We gave her the key to the house years ago. This one is only for show.' },
     events: [['Arrivals', '19:00', '19:45', 'Lime sharbat, coffee and photographs by the mirror.', 'Black, with something coral'], ['Dinner', '19:45', '21:15', 'Seated, five courses, from kobiraji cutlet to mango mishti doi.'], ['Trio and dancing', '21:15', '23:00', 'Piano, double bass and drums. Cake at ten.']],
-    venue: ['The Long Gallery (demo)', 'Ballygunge, Kolkata, West Bengal', 'Blue door opposite the tram depot (demo)'],
+    venue: ['The Long Gallery', 'Ballygunge, Kolkata, West Bengal', 'Blue door opposite the tram depot'],
     info: [['parking', 'Parking', 'Valet at the front door from 6:45 PM.'], ['diet', 'Dinner', 'Tell us if you eat vegetarian, vegan or Jain.'], ['gift', 'Gifts', 'Please, only a note in her memory box.'], ['transport', 'Late ride', 'We will call your cab after the last song.']],
     rsvp: 'Seats are named, so please tell us who is coming with you.', deadline: '2027-07-25', closing: ['One more song', 'Wear the shoes you never get to wear.', 'The Sen family']
   }

@@ -17,9 +17,9 @@ export const config = design({
   eyebrows: {},
   demo: {
     cover: { partnerA: 'Questions Before Answers', subtitle: 'A one-day workshop for school teachers', heading: 'Workshop and seminar', message: 'Six tables, thirty-six teachers and one idea: a good lesson starts with a good question.', date: '2027-07-17', time: '09:30', city: 'Ahmedabad, Gujarat' },
-    invite: { greeting: 'Dear teachers', hosts: 'Saral Learning Centre (demo)', request: 'invites you to a working day on', message: 'Bring one lesson that never quite works. You will take it apart with five other teachers and go home with a version you can teach on Monday.' },
+    invite: { greeting: 'Dear teachers', hosts: 'Saral Learning Centre', request: 'invites you to a working day on', message: 'Bring one lesson that never quite works. You will take it apart with five other teachers and go home with a version you can teach on Monday.' },
     events: [['Take a lesson apart', '09:30', '11:15', 'Hetal Trivedi opens the day. Each table picks one lesson and finds its real question.'], ['Build it again', '11:30', '13:00', 'Paper, scissors and sticky notes. Rebuild the lesson and test it on the next table.'], ['Seminar: what children ask', '14:00', '15:30', 'Nirav Solanki shares classroom recordings, used with consent. Open discussion and certificates after that.']],
-    venue: ['Saral Learning Centre (demo)', 'Navrangpura, Ahmedabad, Gujarat', 'Second floor, Room 4 (demo)'],
+    venue: ['Saral Learning Centre', 'Navrangpura, Ahmedabad, Gujarat', 'Second floor, Room 4'],
     info: [['essentials', 'Bring', 'One lesson plan and your class timetable.'], ['food', 'Lunch', 'Vegetarian lunch and tea are included.'], ['clock', 'Desk opens', '9:00 AM, for name cards and tea.'], ['info', 'Certificate', 'Given to all who stay the full day.']],
     rsvp: 'There are thirty-six seats. Tell us your name and how many are coming from your school.', deadline: '2027-07-10', closing: ['Come with a question', 'Leave with a better one. We will keep the pencils sharp.', 'The team at Saral']
   }

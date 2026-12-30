@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Until the doors open', events: 'Opening day', venue: 'The gallery', info: 'Visitor notes', rsvp: 'Reserve a visit' },
   demo: {
     cover: { partnerA: 'Made to Last', subtitle: 'Sixty useful things from Indian homes', heading: 'Exhibition', message: 'A tiffin carrier, a brass lota, a cane moodha. Objects so good that nobody thought to redesign them.', date: '2027-10-16', time: '11:00', city: 'New Delhi' },
-    invite: { blessing: '', greeting: 'Dear guest', hosts: 'Open Shelf Design House (demo)', request: 'invites you to its first public exhibition', message: 'Each object has been lent by a family who still uses it. Their stories are on the labels.' },
+    invite: { blessing: '', greeting: 'Dear guest', hosts: 'Open Shelf Design House', request: 'invites you to its first public exhibition', message: 'Each object has been lent by a family who still uses it. Their stories are on the labels.' },
     events: [['Preview walk', '11:00', '12:00', 'Curator Rukmini Bhargava opens the hall and walks the first group through.'], ['Meet the makers', '12:30', '14:00', 'A cane weaver, a brass worker and a steel presser, with their tools.'], ['Repair table', '15:00', '18:00', 'Bring one broken thing from home. We will try to mend it with you.']],
-    venue: ['Shed No. 4 Gallery (demo)', 'Okhla Industrial Area, New Delhi', 'Black door, orange handle (demo)'],
+    venue: ['Shed No. 4 Gallery', 'Okhla Industrial Area, New Delhi', 'Black door, orange handle'],
     info: [['clock', 'Open daily', '11 am to 7 pm until 24 October. Closed on Mondays.'], ['camera', 'Photographs', 'Welcome, without flash.'], ['accessible', 'Access', 'Step-free entrance, wheelchairs at the desk.'], ['kids', 'Children', 'There is a table of things they may touch.']],
     rsvp: 'Opening day is by reservation. Tell us how many of you will come.', deadline: '2027-10-12', closing: ['Look closely', 'You probably have one of these at home. We hope you see it differently.', 'Open Shelf Design House']
   }

@@ -17,10 +17,10 @@ export const config = design({
   music: { mood: 'cheerful' },
   titles: { countdown: 'The first name is called in', events: 'Order of the evening', venue: 'Where to come', info: 'For parents', rsvp: 'Shall we keep your seats?' },
   demo: {
-    cover: { partnerA: 'Annual Prize Distribution', subtitle: 'Neemtal Public School, Indore (demo)', heading: 'Two hundred and twelve prizes', message: 'For marks, music, matches, and for the child who never missed a day. Come and clap for all of them.', date: '2027-12-04', time: '16:30', city: 'Indore, Madhya Pradesh' },
-    invite: { greeting: 'Dear parents', hosts: 'Principal Sudha Vaidya, staff and students (demo)', request: 'invite you to our prize distribution ceremony', message: 'If this link came with a prize slip, your child is receiving an award. Families of every student are welcome, prize or no prize.' },
+    cover: { partnerA: 'Annual Prize Distribution', subtitle: 'Neemtal Public School, Indore', heading: 'Two hundred and twelve prizes', message: 'For marks, music, matches, and for the child who never missed a day. Come and clap for all of them.', date: '2027-12-04', time: '16:30', city: 'Indore, Madhya Pradesh' },
+    invite: { greeting: 'Dear parents', hosts: 'Principal Sudha Vaidya, staff and students', request: 'invite you to our prize distribution ceremony', message: 'If this link came with a prize slip, your child is receiving an award. Families of every student are welcome, prize or no prize.' },
     events: [['Welcome & school song', '16:30', '16:50', 'The junior choir sings and the chief guest is welcomed.'], ['Prizes: Nursery to Class 5', '16:50', '17:40', 'Reading, neat work, kindness and full attendance.'], ['Prizes: Classes 6 to 12', '17:40', '18:40', 'Subject toppers, arts, sports, and scholarships.'], ['The House Cup', '18:40', '19:00', 'Four houses, one cup. High tea follows on the lawn.']],
-    venue: ['Neemtal School Auditorium (demo)', 'Scheme 54, Indore, Madhya Pradesh', 'Enter from Gate 2, next to the playground'],
+    venue: ['Neemtal School Auditorium', 'Scheme 54, Indore, Madhya Pradesh', 'Enter from Gate 2, next to the playground'],
     info: [['clock', 'Prize winners', 'Report to the green room by 3:45 PM in full uniform.'], ['camera', 'Photographs', 'Stage photos go to parents only, within three days. Please stay seated.'], ['kids', 'Little ones', 'A play corner is open in Room 4 during the ceremony.'], ['parking', 'Parking', 'Use the playground. The front lane is kept free for buses.']],
     rsvp: 'Tell us how many will come, so that every family sits together.', deadline: '2027-11-29', closing: ['Bring your loudest clap', 'Every child who walks up will look for one face in the hall. Yours.', 'Neemtal Public School']
   }

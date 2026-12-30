@@ -56,7 +56,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Hey you",
-    "hosts": "Aryan & Zoya (demo)",
+    "hosts": "Aryan & Zoya",
     "request": "are throwing a New Year’s Eve party",
     "message": "Rooftop · DJ · fireworks over the sea"
   },
@@ -76,7 +76,7 @@ export const config = {
         "date": "2027-12-31",
         "start": "21:30",
         "end": "",
-        "venue": "The rooftop (demo)",
+        "venue": "The rooftop",
         "description": "DJ, sparklers and a view of the whole city.",
         "style": "classic",
         "tone": "auto",
@@ -87,7 +87,7 @@ export const config = {
         "date": "2027-12-31",
         "start": "23:58",
         "end": "",
-        "venue": "The rooftop (demo)",
+        "venue": "The rooftop",
         "description": "Ten, nine, eight…",
         "style": "classic",
         "tone": "auto",
@@ -98,7 +98,7 @@ export const config = {
         "date": "2028-01-01",
         "start": "00:00",
         "end": "02:30",
-        "venue": "The rooftop (demo)",
+        "venue": "The rooftop",
         "description": "Fireworks over the sea, then we dance.",
         "style": "classic",
         "tone": "auto",
@@ -113,14 +113,14 @@ export const config = {
     "locations": [
       {
         "label": "Party",
-        "name": "Skyline Rooftop (demo venue)",
+        "name": "Skyline Rooftop",
         "address": "Annie Besant Road, Worli, Mumbai",
         "landmark": "",
         "mapsUrl": ""
       }
     ],
     "parking": "",
-    "note": "The venue in this demo is illustrative."
+    "note": "The venue shown here is illustrative."
   },
   "family": {
     "show": false,

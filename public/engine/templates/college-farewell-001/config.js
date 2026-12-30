@@ -18,9 +18,9 @@ export const config = design({
   titles: { countdown: 'The kettle goes on in', events: 'Till someone finds the switch', venue: 'Up the stairs', info: 'Before you climb up', rsvp: 'Shall we keep you a glass?' },
   demo: {
     cover: { partnerA: 'The Final Years', subtitle: 'A farewell by the third years, Mechanical', heading: 'College farewell', message: 'Four years, one terrace, and a guitar that never stayed in tune.', date: '2028-04-22', time: '17:45', city: 'Pune, Maharashtra' },
-    invite: { greeting: 'Dear seniors', hosts: 'The third years, Karvanda Engineering College (demo)', request: 'want one more evening with', message: 'You taught us which mess to avoid, which professor to trust and how to pass Thermodynamics in two nights. Come up before you pack.' },
+    invite: { greeting: 'Dear seniors', hosts: 'The third years, Karvanda Engineering College', request: 'want one more evening with', message: 'You taught us which mess to avoid, which professor to trust and how to pass Thermodynamics in two nights. Come up before you pack.' },
     events: [['Tea at sunset', '17:45', '19:00', 'Cutting chai, bun maska and the good corner of the parapet.'], ['Open terrace', '19:00', '20:30', 'Songs, a short film from four years of phone videos, and the awards nobody wants.', 'Easy to sit on the floor in'], ['Dinner and the long goodbye', '20:30', '22:30', 'Pav bhaji, tawa pulao and kulfi. Then one song, all together.']],
-    venue: ['Hostel 5 terrace, Karvanda Engineering College (demo)', 'Shivajinagar, Pune, Maharashtra', 'Take the stairs beside the mess (demo)'],
+    venue: ['Hostel 5 terrace, Karvanda Engineering College', 'Shivajinagar, Pune, Maharashtra', 'Take the stairs beside the mess'],
     info: [['essentials', 'Bring', 'One thing you want to leave for a junior.'], ['camera', 'Photos', 'Batch photo at 6:30 PM, before the light goes.'], ['transport', 'Day scholars', 'The college bus leaves at 10:45 PM.'], ['etiquette', 'Be safe', 'Please stay off the parapet and the tank.']],
     rsvp: 'Tell us you are coming, so your award is ready and the tea does not run out.', deadline: '2028-04-17', closing: ['Leave the lights on', 'We will look after the terrace. Come back and check on it.', 'Your juniors, third year Mechanical']
   }

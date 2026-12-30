@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Left on the calendar', events: 'The last afternoon', venue: 'Same floor as always', info: 'Before you come', rsvp: 'Will you be there to wave?' },
   demo: {
     cover: { partnerA: 'Nilofar Kazi', subtitle: 'leaves us after nine years at desk 14', heading: 'Office farewell', message: 'Nilofar taught most of us the filing system and all of us how to make proper tea. Come and say thank you.', date: '2027-06-25', time: '16:30', city: 'Pune, Maharashtra' },
-    invite: { blessing: '', greeting: 'Dear colleagues, past and present', hosts: 'The accounts team, Banyan & Reed (demo)', request: 'invite you to a small farewell for', message: 'Nilofar is starting her own bookkeeping practice in July. This is her last day at the desk by the window.' },
+    invite: { blessing: '', greeting: 'Dear colleagues, past and present', hosts: 'The accounts team, Banyan & Reed', request: 'invite you to a small farewell for', message: 'Nilofar is starting her own bookkeeping practice in July. This is her last day at the desk by the window.' },
     events: [['Tea by the window', '16:30', '17:00', 'Nilofar makes the first round. After that it is our turn.'], ['Nine years, nine stories', '17:00', '18:00', 'Two minutes each. Embarrassing photographs are allowed.'], ['Bun maska and goodbyes', '18:00', '19:00', 'We walk her box down to the gate together.']],
-    venue: ['Third floor, Banyan & Reed (demo)', 'Shivajinagar, Pune, Maharashtra', 'The desk by the big window (demo)'],
+    venue: ['Third floor, Banyan & Reed', 'Shivajinagar, Pune, Maharashtra', 'The desk by the big window'],
     info: [['etiquette', 'Sign the card', 'It is with Rohan at the front desk until noon on Friday.'], ['camera', 'Old photographs', 'Send them to the team by Wednesday.'], ['gift', 'One gift from all', 'Please add to the envelope, only if you like.'], ['contact', 'Working from home', 'Reply here and we will send a video link.']],
     rsvp: 'Former colleagues are very welcome. Just tell us your name for the gate pass.', deadline: '2027-06-23', closing: ['Not far away', 'Her new office is two bus stops from here. The tea will continue.', 'Rohan, Sayali, Imtiaz and the accounts team']
   }

@@ -52,12 +52,12 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Kiaan', partnerB: '', subtitle: 'Naamkaran', heading: 'Please come and meet', message: 'He is twelve days old, sleeps through nothing and already has a name. Come and hear it said for the first time.', date: '2027-02-14', time: '11:00', city: 'Mysuru, Karnataka' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Pooja & Arvind Rao (demo)', request: 'invite you to the Naamkaran of their son', message: 'Our little one will be named in a small puja at home, with his grandparents, his aunts and a very proud older cousin. Please come and bless him.' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Pooja & Arvind Rao', request: 'invite you to the Naamkaran of their son', message: 'Our little one will be named in a small puja at home, with his grandparents, his aunts and a very proud older cousin. Please come and bless him.' },
     countdown: { show: true, title: 'Until we meet', style: 'classic' },
     events: { show: true, title: 'The day', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Naamkaran puja', date: '2027-02-14', start: '11:00', end: '', venue: 'At home (demo)', description: 'His name is whispered in his ear, then said out loud for everyone.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
-      { name: 'Lunch', date: '2027-02-14', start: '12:30', end: '14:30', venue: 'At home (demo)', description: 'Bisi bele bath, holige and a lot of payasam.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Our home (demo)', address: 'Jayalakshmipuram, Mysuru, Karnataka', landmark: 'Near the temple gate (demo)', mapsUrl: '' }], note: 'The address in this demo is illustrative.' },
+      { name: 'Naamkaran puja', date: '2027-02-14', start: '11:00', end: '', venue: 'At home', description: 'His name is whispered in his ear, then said out loud for everyone.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
+      { name: 'Lunch', date: '2027-02-14', start: '12:30', end: '14:30', venue: 'At home', description: 'Bisi bele bath, holige and a lot of payasam.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Our home', address: 'Jayalakshmipuram, Mysuru, Karnataka', landmark: 'Near the temple gate', mapsUrl: '' }], note: 'The address shown here is illustrative.' },
     family: { show: false, title: 'With the blessings of', blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     gallery: { show: true, title: 'First pictures', items: [{ photo: 'asset:baby', caption: 'Day four. Still asleep' }, { photo: 'asset:cousins', caption: 'His cousins, waiting for a turn' }] },
     info: { show: true, title: 'Good to know', intro: 'A few things for a calm, happy morning.', items: [

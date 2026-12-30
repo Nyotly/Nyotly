@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Pages still to turn', events: 'A slow first morning', venue: 'The first address of the year', info: 'What to bring', rsvp: 'Will you walk with us?' },
   demo: {
     cover: { partnerA: 'The Lyngdoh Family', subtitle: 'a walk and a brunch on 1 January', heading: 'New Year’s Day', message: 'No countdown and no loud music. Just clean air, good shoes and a big pot of tea.', date: '2028-01-01', time: '09:00', city: 'Shillong, Meghalaya' },
-    invite: { blessing: '', greeting: 'Dear friends and neighbours', hosts: 'Banri & Kyrmen Lyngdoh (demo)', request: 'invite you to spend the first morning of the year with', message: 'Sleep a little, then join us. We walk up through the pines while the path is still empty, and come home to a warm kitchen.' },
+    invite: { blessing: '', greeting: 'Dear friends and neighbours', hosts: 'Banri & Kyrmen Lyngdoh', request: 'invite you to spend the first morning of the year with', message: 'Sleep a little, then join us. We walk up through the pines while the path is still empty, and come home to a warm kitchen.' },
     events: [['Walk through the pines', '09:00', '10:30', 'About three kilometres at an easy pace, with a stop for the view.', 'Warm layers, shoes with grip'], ['Brunch by the fire', '10:45', '12:30', 'Jadoh, a vegetable stew, pancakes with honey and Khasi oranges.'], ['One line for the year', '12:30', '13:00', 'Write one thing you want to do. We post it back to you in December.']],
-    venue: ['Lyngdoh home (demo)', 'Laitumkhrah, Shillong, Meghalaya', 'White gate below the pine slope (demo)'],
+    venue: ['Lyngdoh home', 'Laitumkhrah, Shillong, Meghalaya', 'White gate below the pine slope'],
     info: [['weather', 'It will be cold', 'Bring gloves and a cap. Mornings are near 5 °C.'], ['kids', 'Children and dogs', 'Both are welcome. Children hold a hand, dogs stay on a lead.'], ['diet', 'Food', 'Tell us if you are vegetarian or have an allergy.'], ['clock', 'Not a morning person', 'Skip the walk and come at a quarter to eleven.']],
     rsvp: 'Tell us how many cups to put out.', deadline: '2027-12-29', closing: ['See you on page one', 'Come as you are, a little sleepy is fine.', 'The Lyngdohs']
   }

@@ -238,7 +238,7 @@ ${[...new Set(ds.map(d => d.price))].sort((a, b) => b - a).map(p => `## ₹${p} 
 
 ## Good to know
 - Every one of the ${ds.length} live designs can be previewed free before paying
-- Refund: invitations are digital products and are not refundable once paid (free demo and preview first); double charges and delivery failures are always refunded. See ${SITE}/refund-policy
+- Refund: invitations are digital products and are not refundable once paid (free preview first); double charges and delivery failures are always refunded. See ${SITE}/refund-policy
 - Payment: Razorpay (UPI, cards, net banking, wallets)
 - Pages: ${SITE}/pricing · ${SITE}/invitations · ${SITE}/create-your-own-invitation · ${SITE}/online-rsvp
 `;

@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Until we raise the gudi', events: 'Padwa morning', venue: 'Our wada', info: 'A few small things', rsvp: 'Shall we expect you?' },
   demo: {
     cover: { partnerA: 'The Kelkar Family', subtitle: 'invites you to raise the gudi with us', heading: 'Gudi Padwa 2027', message: 'New year, new silk, and shrikhand from curd we hung last night. Come early and hold the bamboo.', date: '2027-04-07', time: '07:00', city: 'Pune, Maharashtra' },
-    invite: { blessing: 'नववर्षाच्या शुभेच्छा', greeting: 'Dear friends and neighbours', hosts: 'Mrunal & Shreerang Kelkar (demo)', request: 'invite you to welcome the Marathi new year with', message: 'The gudi wears Aaji’s Paithani this year, the pink one from her own wedding. She will tell you about it if you ask. She will tell you even if you do not.' },
+    invite: { blessing: 'नववर्षाच्या शुभेच्छा', greeting: 'Dear friends and neighbours', hosts: 'Mrunal & Shreerang Kelkar', request: 'invite you to welcome the Marathi new year with', message: 'The gudi wears Aaji’s Paithani this year, the pink one from her own wedding. She will tell you about it if you ask. She will tell you even if you do not.' },
     events: [['Gudi puja', '07:00', '07:45', 'We raise the gudi at the gallery window and share neem with jaggery.', 'Nauvari, Paithani or kurta'], ['Shobha yatra', '08:30', '10:30', 'Walk with us behind the lezim and dhol-tasha to Laxmi Road.'], ['Padwa lunch', '12:30', '14:30', 'Shrikhand puri, batata bhaji, kakdi koshimbir and a short nap if you need it.']],
-    venue: ['Kelkar Wada (demo)', 'Sadashiv Peth, Pune, Maharashtra', 'First floor, above the book shop (demo)'],
+    venue: ['Kelkar Wada', 'Sadashiv Peth, Pune, Maharashtra', 'First floor, above the book shop'],
     info: [['etiquette', 'Shoes', 'Please leave them at the foot of the stairs.'], ['food', 'Food', 'Vegetarian. The shrikhand has kesar and velchi.'], ['transport', 'Getting here', 'Roads close for the yatra by eight. Come by rickshaw or on foot.'], ['clock', 'In the evening', 'We take the gudi down before sunset. You are welcome for that too.']],
     rsvp: 'Tell us how many puris to roll.', deadline: '2027-04-04', closing: ['Happy Gudi Padwa', 'May your gudi stand tall all year.', 'The Kelkars and Aaji']
   }

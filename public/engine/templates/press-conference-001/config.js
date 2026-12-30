@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'The briefing begins in', events: 'Order of the briefing', venue: 'Briefing room', info: 'For the media', rsvp: 'Accredit your team', closing: 'See you in the front row' },
   demo: {
     cover: { partnerA: 'The River Report', subtitle: 'What 40 riverside towns told us', heading: 'Press conference', message: 'A sample study, read out in plain numbers. The full report will be handed over at the end.', date: '2027-02-09', time: '11:00', city: 'Nashik, Maharashtra' },
-    invite: { greeting: 'To the editor and the city desk', hosts: 'Nirmal Tat Foundation (demo)', request: 'invites your reporter and photographer to the release of', message: 'Dr. Meenal Gokhale and the field team will present the findings and take questions in Marathi, Hindi and English.' },
+    invite: { greeting: 'To the editor and the city desk', hosts: 'Nirmal Tat Foundation', request: 'invites your reporter and photographer to the release of', message: 'Dr. Meenal Gokhale and the field team will present the findings and take questions in Marathi, Hindi and English.' },
     events: [['Media check-in', '10:30', '11:00', 'Collect your pass and press kit. Camera teams can set up from 10:00.'], ['The findings', '11:00', '11:30', 'A short presentation by Dr. Meenal Gokhale and two field officers.'], ['Questions', '11:30', '12:10', 'Open to all accredited media. Please say your name and publication.'], ['One-to-one interviews', '12:10', '13:00', 'Ten minutes each. Book a slot at the desk. Tea is served outside.']],
-    venue: ['Tarangini Sabhagruha (demo)', 'College Road, Nashik, Maharashtra', 'Hall 2, ground floor (demo)'],
+    venue: ['Tarangini Sabhagruha', 'College Road, Nashik, Maharashtra', 'Hall 2, ground floor'],
     info: [['camera', 'Cameras', 'A raised platform at the back, with power points.'], ['essentials', 'Audio', 'A sound feed is ready at the desk. Bring an XLR cable.'], ['contact', 'Press kit', 'Report, data tables and photographs on a link.'], ['parking', 'OB vans', 'Two bays on the east side. Call us to hold one.']],
     rsvp: 'Tell us how many are in your crew, and we will keep the passes ready.', deadline: '2027-02-07', closing: ['See you in the front row', 'Nothing in this note is for publication before 11:00 on the day. Thank you.', 'Media desk, Nirmal Tat Foundation']
   }

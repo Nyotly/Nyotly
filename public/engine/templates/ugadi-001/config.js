@@ -18,9 +18,9 @@ export const config = design({
   titles: { countdown: 'The new year starts in', events: 'Ugadi morning', venue: 'Where to come', info: 'Good to know', rsvp: 'Will you taste it with us?' },
   demo: {
     cover: { partnerA: 'The Kandukuri Family', subtitle: 'invites you to begin the year with us', heading: 'Ugadi 2027', message: 'Come for a spoon of pachadi, the new panchangam and a long lunch on banana leaves.', date: '2027-04-07', time: '08:30', city: 'Vijayawada, Andhra Pradesh' },
-    invite: { blessing: 'శ్రీ ప్లవంగ నామ సంవత్సర ఉగాది శుభాకాంక్షలు', greeting: 'Dear family and friends', hosts: 'Lalitha & Ramesh Kandukuri (demo)', request: 'invite you to celebrate Ugadi with', message: 'Our mango tree has given early this year. The leaves are for the door, the first mangoes are for the pachadi, and the rest are for you.' },
+    invite: { blessing: 'శ్రీ ప్లవంగ నామ సంవత్సర ఉగాది శుభాకాంక్షలు', greeting: 'Dear family and friends', hosts: 'Lalitha & Ramesh Kandukuri', request: 'invite you to celebrate Ugadi with', message: 'Our mango tree has given early this year. The leaves are for the door, the first mangoes are for the pachadi, and the rest are for you.' },
     events: [['Puja & pachadi', '08:30', '09:30', 'Everyone gets a spoonful before anything else.', 'Something new'], ['Panchanga sravanam', '10:30', '11:30', 'Our purohit reads what the new year holds, sign by sign.'], ['Ugadi lunch', '12:30', '14:30', 'Pulihora, mango pappu, garelu and hot bobbatlu with ghee.']],
-    venue: ['Kandukuri house (demo)', 'Moghalrajpuram, Vijayawada, Andhra Pradesh', 'Blue gate opposite the park (demo)'],
+    venue: ['Kandukuri house', 'Moghalrajpuram, Vijayawada, Andhra Pradesh', 'Blue gate opposite the park'],
     info: [['food', 'Food', 'All vegetarian. Tell us about allergies.'], ['kids', 'Children', 'Chalk and colours are ready for a muggu contest.'], ['etiquette', 'Shoes', 'Please leave them on the verandah.'], ['parking', 'Parking', 'On the park side of the road.']],
     rsvp: 'Tell us how many, so we can roll enough bobbatlu.', deadline: '2027-04-04', closing: ['Happy Ugadi', 'May the sweet and the bitter both do you good this year.', 'The Kandukuris']
   }
