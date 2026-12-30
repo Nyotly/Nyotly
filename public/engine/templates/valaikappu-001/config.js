@@ -22,7 +22,7 @@ export const config = design({
     invite: { blessing: 'வாழ்க வளமுடன்', greeting: 'Dear family and friends', hosts: 'Valliammai & Shanmugam (demo)', request: 'invite you to the valaikappu of their daughter Kayalvizhi, wife of Senthil', message: 'Please come with your blessings, your favourite lullaby and a little time to sit with her.' },
     events: [['Lamp and neem bangle', '09:00', '09:20', 'The elders light the lamp and the neem twig bangle goes on first.', 'Silk sarees and veshti'], ['Bangles and nalangu', '09:20', '10:20', 'Sandal, kungumam and rose water, then red and green glass bangles from each of you, with songs.'], ['Variety rice lunch', '12:15', '14:00', 'Sakkarai pongal, puliyodarai, lemon, coconut, tomato and curd rice, served on banana leaves.']],
     venue: ['Shanmugam home (demo)', 'K. K. Nagar, Madurai, Tamil Nadu', 'Second street behind the park (demo)'],
-    info: [['gift', 'Bangles for you too', 'Glass bangles in every size are kept near the door.'], ['dress', 'What to wear', 'Bright silk or cotton. Please avoid black.'], ['kids', 'Children', 'Very welcome. There is a cool room for babies.'], ['parking', 'Parking', 'Leave cars beside the park, two minutes away.']],
+    info: [['gift', 'Bangles for you too', 'Glass bangles in every size are kept near the door.'], ['dress', 'What to wear', 'Bright silk or cotton, something you can sit on the floor in.'], ['kids', 'Children', 'Very welcome. There is a cool room for babies.'], ['parking', 'Parking', 'Leave cars beside the park, two minutes away.']],
     rsvp: 'Add your bangle size in the message, such as 2.4 or 2.6.', deadline: '2027-02-14', closing: ['Come and make them ring', 'Your blessings will be the first music our little one knows.', 'Kayalvizhi & Senthil']
   }
 });

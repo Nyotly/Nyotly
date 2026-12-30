@@ -1,0 +1,30 @@
+@import url(/engine/kit.css);
+/* A Night of Sparkle (sparkle-nye-001): midnight over the bay. Ink violet, firework pink, gold and ice blue.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="sparkle-nye-001"]{--bg:#120A34;--card:#23165A;--ink:#FFF3EC;--soft:#D3C7EE;--main:#FFC95C;--main-d:#FFBE42;--on:#1A1040;--accent:#FF8FB6;--title:#FFD9A0;--name:#FFF1E0;--line:rgba(255,255,255,.2);--r:16px;--tw:800;--name-size:clamp(2.8rem,13vw,4.6rem);--cover-at:7svh;--dw:200px;--dh:44px;--track:-.015em;
+  --display:"Syne";--body:"DM Sans","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/sparkle-nye-001/assets/divider.svg)}
+[data-theme="sparkle-nye-001"] .cover-names{line-height:.95;background:linear-gradient(100deg,#FFE3A0,#FF9ABD 60%,#C9A6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="sparkle-nye-001"] .inv{background:radial-gradient(120% 520px at 80% 0,rgba(255,110,170,.22),transparent) 0 110svh no-repeat,linear-gradient(#120A34,#2A1560 45%,#120A34)}
+[data-theme="sparkle-nye-001"] .invite-card{background:linear-gradient(150deg,rgba(255,201,92,.2),rgba(255,143,182,.16) 50%,rgba(127,227,255,.16)),#1C1250;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 0 70px -20px #FF8FB6}
+[data-theme="sparkle-nye-001"] .cd-cell:first-child b{color:#FFC95C;text-shadow:0 0 40px rgba(255,201,92,.6)}
+[data-theme="sparkle-nye-001"] .evs:nth-child(2) .evs-body::before{background:#FF9ABD}[data-theme="sparkle-nye-001"] .evs:nth-child(3) .evs-body::before{background:#8FE3FF}
+[data-theme="sparkle-nye-001"] .rsvp-seal{background:conic-gradient(from 20deg,#FFC95C,#FF9ABD,#C9A6FF,#8FE3FF,#FFC95C);box-shadow:0 0 70px 6px rgba(255,143,182,.5)}
+/* saved invitations that use the timeline layout */
+[data-theme="sparkle-nye-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="sparkle-nye-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="sparkle-nye-001"] .ev-time small{color:var(--soft)}[data-theme="sparkle-nye-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="sparkle-nye-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="sparkle-nye-001"] .ev-mark .rose{color:var(--accent)}
+[data-theme="sparkle-nye-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="sparkle-nye-001"] .sec-cover{--sky:0.47;background-color:#120A34}
+[data-theme="sparkle-nye-001"] :is(.evs-name,.vn-card h3){font-size:1.15rem;line-height:1.2;overflow-wrap:normal;hyphens:manual}
+/* the opening waits over the same bay as the cover */
+[data-theme="sparkle-nye-001"] .env.fxm-fireworks{background:#07061E url(/engine/templates/sparkle-nye-001/assets/bay.svg) 50% 100%/cover no-repeat}[data-theme="sparkle-nye-001"] .env :is(.fx-city,.fx-stars){display:none}
+/* laptops: the words stand in the open sky, above the scene */
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="sparkle-nye-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="sparkle-nye-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}
+/* new opening */
+body[data-theme="sparkle-nye-001"] .env.sc{--sc-bg:#07061E;--sc-ink:#E6E0FF;--sc-name:#FFC95C;--sc-accent:#FFC95C;--sc-hi:#FFC95C;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:13%;--sc-size:12.5cqw}
+body[data-theme="sparkle-nye-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+body[data-theme="sparkle-nye-001"] .env.sc>.sc-plaque{flex-direction:column-reverse}
+.sc .bst{opacity:0;transform:scale(.05)}.sc.s-go .bst{opacity:1;transform:none;transition:transform 0.9s calc(0s + var(--n,0)*300ms) cubic-bezier(.1,.8,.3,1),opacity .35s calc(0s + var(--n,0)*300ms)}
+/* end opening */
+[data-theme="sparkle-nye-001"] .inv{--foot:url(/engine/templates/sparkle-nye-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/sparkle-nye-001/assets/wide.svg);--foot-wr:0.625}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="sparkle-nye-001"] .inv{--sky:.47}@media (max-width:899px){body[data-theme="sparkle-nye-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */
