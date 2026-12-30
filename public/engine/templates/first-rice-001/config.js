@@ -11,7 +11,7 @@ export const config = design({
     features: ['A para to fill with rice', 'A coconut flower to shake', 'Letter on palm leaf', 'Days inside a split coconut', 'An elephant for every hour', 'Photos a young leaf uncurls from', 'The red bus through the paddy', 'Pappadams to snap', 'A counter slip with the guest’s name', 'One grain that grows'] },
   fonts: ['Baloo Chettan 2:wght@500;600;700', 'Manjari:wght@400;700'],
   palette: { mundu: '#F6F3E4', leaf: '#1D6B3C', forest: '#0E3A25', zari: '#C9992C', ink: '#16301F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:01:00Z', first: '2026-12-30T02:51:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:09:00Z', first: '2026-12-30T02:51:00Z',
   opening: { kickerHi: 'ചോറൂണ്', kickerLang: 'ml', kicker: 'The house is full first', sayKick: 'Bless the first rice of', prompt: 'Tip the rice in', label: 'Invitation: First Rice Ceremony' },
   blessingLang: 'ml',
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

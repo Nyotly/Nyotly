@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:09:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Choroonu, the Kerala first rice. One touch lights the nilavilakku; the vilakkumadam (the lattice of tiny lamps round the shrine)
 // lights row by row, and rice arcs from the uruli on to the banana leaf.
