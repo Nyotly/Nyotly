@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Colour day: the guest spins a flat colour wheel (eight colours, one sign each). It stops on yellow, yellow floods the screen and a
-// grid of yellow things appears. The whole page is then one colour plus navy. The demo is a Yellow Day.
-// Art: scripts/art/d_colour_day.py. Demo date: Friday 2 July 2027 (a school's own date; the event has no fixed day).
+// Colour day: a white wall and one fat paint roller. The guest rolls it up and down, everything it touches turns yellow and the pale ducks wake up (own.js). The demo is a Yellow Day.
+// Artwork: lit pieces made by scripts/art/lit/rang.py. Demo date: Friday 2 July 2027 (a school's own date; the event has no fixed day).
 export const config = design({
   id: 'colour-day-001', name: 'Spin a Colour', occasion: 'education', for: ['colour-day'], titleSuffix: 'Colour Day invitation',
   words: { name: 'Event or school name', sub: 'Line below (e.g. your school’s name)', date: 'Colour Day date', time: 'Start time' },
-  card: { opens: 'Spin the colour wheel', style: 'Playful', palette: 'light',
-    summary: 'A Colour Day invitation: guests spin a bold colour wheel, it stops on yellow, and the whole page turns yellow with ducks, mangoes and a bus. Plan, what to send and RSVP.',
-    features: ['Spin-the-wheel opening', 'Original flat colour artwork', 'Plan for the morning', 'What to wear and send', 'Large day countdown', 'Map and directions', 'Parent RSVP'] },
+  card: { opens: 'Paint the wall yellow', style: 'Playful', palette: 'light',
+    summary: 'A Colour Day invitation: a white wall and one fat paint roller. Your guest rolls it up and down, everything it touches turns yellow, and the pale ducks on the wall wake up one by one.',
+    features: ['A wall to paint', 'Ducks that squeak', 'A letter with sponge prints', 'Days in a sunflower', 'Mango, paint pots and a tiffin', 'Photos in blots of paint', 'The yellow school bus', 'A sock and a banana for your notes', 'A paper crown with your child’s name', 'Paint to mix at the end'] },
   fonts: ['Unbounded:wght@600;800', 'Onest:wght@400;500;600;700'],
   palette: { yellow: '#FFD91F', amber: '#FFAE00', navy: '#1D1B4C', white: '#FFFFFF', blue: '#1F6FEB' }, coverWide: 'wide.svg',
-  look: { foot: 'wide', cover: 'full', cards: 'panel', count: 'big', info: 'grid', head: 'left' },
-  live: 'wide', acts: { leave: [200, 490, 2], rsvp: { cam: [200, 490, 370], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'x', by: 170, dir: 1 }, kicker: 'Which colour today?', sayKick: 'Come and enjoy', prompt: 'Drag to spin the wheel', label: 'Invitation: Colour Day at school',
-    steps: [[2150, 'flood'], [2550, 'grid']], nameAt: 3000, leaveAt: 6800 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T09:00:00Z',
+  opening: { kicker: 'This wall is far too white', sayKick: 'You are invited to', prompt: 'Roll it up and down', label: 'Invitation: Colour Day' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Yellow is coming', events: 'A yellow morning', venue: 'Where to come', info: 'What to send', rsvp: 'Is your child coming?' },
   demo: {
     cover: { partnerA: 'Yellow Day', subtitle: 'at Tiny Kites Nursery School', heading: 'Playgroup to Senior KG', message: 'One colour all morning: on our clothes, in our tiffins and all over our fingers.', date: '2027-07-02', time: '09:00', city: 'Ahmedabad, Gujarat' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'One parent for each child, please. The mats fill up fast.', deadline: '2027-06-28', closing: ['See you in yellow', 'If the yellow shirt is in the wash, come anyway. We have paper crowns.', 'The Tiny Kites teachers']
   }
 });
+config.demo.gallery = { show: true, title: 'Your teachers, in yellow', items: [{ photo: 'asset:hetal', caption: 'Hetal Miss, Junior KG' }, { photo: 'asset:jignesh', caption: 'Jignesh Sir, who drives the bus and sings' }] };
+config.assets = {
+  hetal: { src: '/assets/nyotly-birthday/04-adults/woman-floral-top-c.webp', alt: 'A sample photograph of a woman smiling' },
+  jignesh: { src: '/assets/nyotly-birthday/04-adults/man-cream-shirt-d.webp', alt: 'A sample photograph of a man smiling' }
+};
 export default config;

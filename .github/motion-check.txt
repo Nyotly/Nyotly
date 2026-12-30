@@ -1,8 +1,4 @@
-blood-donation-camp-001
-blood-donation-camp-001@old
-music-recital-001
-music-recital-001@old
-reading-day-001
-reading-day-001@old
-fathers-day-001
-fathers-day-001@old
+office-farewell-001
+office-farewell-001@old
+colour-day-001
+colour-day-001@old

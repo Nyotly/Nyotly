@@ -1,0 +1,29 @@
+@import url(/engine/kit.css);
+/* Last Box, Lots of Love: deep teal desk, kraft card, white paper, felt-pen doodles. */
+[data-theme="office-farewell-001"]{--bg:#E4F3F1;--card:#FFFFFF;--ink:#0C3B40;--soft:#33585B;--main:#11696D;--main-d:#0B4A50;--accent:#E8674A;--title:#0C3B40;--r:6px;--tw:700;--seal:8px;
+  --display:"Shantell Sans","Karla",sans-serif;--body:"Karla",system-ui,sans-serif;--divider:url(/engine/templates/office-farewell-001/assets/divider.svg);--dw:216px;--dh:36px;--art-h:52svh;--art-pos:50% 45%;--name-size:clamp(2.7rem,12.6vw,4.6rem);--kraft:#EBC493}
+/* the cover sits on the teal desk */
+[data-theme="office-farewell-001"] .sec-cover{background:#11696D;color:#fff}
+[data-theme="office-farewell-001"] .sec-cover :is(.cover-names,.cover-sub,.cover-date){color:#fff}[data-theme="office-farewell-001"] .sec-cover :is(.cover-heading,.scroll-cue){color:#FFD27A}
+[data-theme="office-farewell-001"] .sec-cover :is(.cover-msg,.cover-time,.cover-city,.cal-links,.cal-links a,.cal-links button){color:#DDF3F0}
+/* kraft: the note taped to the box, and the countdown band */
+[data-theme="office-farewell-001"] .invite-card{position:relative;background:var(--kraft);box-shadow:0 18px 22px -18px rgba(12,59,64,.7);overflow:visible}
+[data-theme="office-farewell-001"] .invite-card :is(.invite-request,.invite-msg){color:#4B2F10}
+[data-theme="office-farewell-001"] .invite-card::before{content:"";position:absolute;left:50%;top:-14px;bottom:auto;width:64px;height:48px;margin-left:-32px;background:rgba(255,255,255,.55)}
+[data-theme="office-farewell-001"] .invite-in{padding-top:22px}
+[data-theme="office-farewell-001"] .sec-countdown{max-width:none;background:var(--kraft)}[data-theme="office-farewell-001"] .sec-countdown::before{display:none!important}
+[data-theme="office-farewell-001"] .sec-countdown .cd-cell{--line:rgba(75,47,16,.4)}[data-theme="office-farewell-001"] .sec-countdown .cd-cell b{color:#0B4A50}
+[data-theme="office-farewell-001"] .evs{border-left:8px solid var(--kraft);text-align:left}[data-theme="office-farewell-001"] .evs-body{align-items:flex-start}[data-theme="office-farewell-001"] .evs-actions{justify-content:flex-start}
+[data-theme="office-farewell-001"] .info-item{--note:#FFFFFF}[data-theme="office-farewell-001"] .info-item:nth-child(4n+2){--note:#F6DFC1}[data-theme="office-farewell-001"] .info-item:nth-child(4n+3){--note:#CDEBE7}[data-theme="office-farewell-001"] .info-item:nth-child(4n){--note:#FBD9CF}
+[data-theme="office-farewell-001"] .sec-closing{max-width:none;background:#fff}
+/* opening */
+body[data-theme="office-farewell-001"] .env.sc{--sc-bg:#8FC7C2;--sc-ink:#0C3B40;--sc-accent:#E8674A;--sc-name:#0C3B40;--sc-say:9.5%;--sc-size:12.4cqw;--sc-weight:700;--sc-pill:#0C3B40;--sc-pill-ink:#fff}
+.sc .it{transform:translate(var(--x),0);transition:transform .75s cubic-bezier(.4,0,.3,1)}.sc .it.on{transform:none}
+.sc .it .iy,.sc .it .sh{transform:translateY(var(--y))}.sc .it.on .iy{transform:none;animation:ofHop .75s linear}
+@keyframes ofHop{0%{transform:translateY(var(--y));animation-timing-function:cubic-bezier(.2,.7,.4,1)}55%{transform:translateY(-120px);animation-timing-function:cubic-bezier(.5,0,.8,.5)}100%{transform:none}}
+.sc .it .ir{transform:rotate(var(--t));transition:transform .7s ease}.sc .it.on .ir{transform:none}.sc .it .sh{transition:opacity .2s}.sc .it.on .sh{opacity:0}
+.sc .it.i1:not(.on) .ir{animation:ofSway 5s ease-in-out infinite;transform-origin:50% 100%}@keyframes ofSway{0%,100%{transform:rotate(-4.5deg)}50%{transform:rotate(-1.5deg)}}
+.sc .mk{opacity:0;transform:scale(1.7) rotate(-14deg)}.sc.s-signed .mk{opacity:1;transform:none;transition:opacity .18s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+.sc.s-signed .k1{transition-delay:.14s}.sc.s-signed .k2{transition-delay:.28s}.sc.s-signed .k3{transition-delay:.42s}.sc.s-signed .k4{transition-delay:.56s}.sc.s-signed .k5{transition-delay:.7s}.sc.s-signed .k6{transition-delay:.84s}.sc.s-signed .k7{transition-delay:.98s}.sc.s-signed .k8{transition-delay:1.12s}
+.sc .warm{opacity:0}.sc.s-signed .warm{opacity:1;transition:opacity 1.2s ease}
+[data-theme="office-farewell-001"] .inv{--foot:url(/engine/templates/office-farewell-001/assets/cover.svg);--foot-r:1.2}
