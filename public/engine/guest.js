@@ -100,8 +100,10 @@ async function main() {
     }
   } else return fail('Invitation not found', 'Please check the link you were sent.');
 
-  if (config.studio) return studioPage({ config, content, slug, mode, guest, settings, isDemo });
+  const pdf = mode === 'live' && new URLSearchParams(location.search).has('pdf');
+  if (config.studio && !pdf) return studioPage({ config, content, slug, mode, guest, settings, isDemo });
   const from = mode === 'live' && /^(bride|groom)$/.exec(new URLSearchParams(location.search).get('from') || '')?.[0]; content = forHost(content, from);
+  if (pdf) return (await import('./pdf/guest.js')).guestPdf({ app, config, content, guest });   // the same details as a PDF, from the second link in the message
   document.body.dataset.theme = config.id;
   // only this design's opening is downloaded; it travels alongside the styles
   const type = Object.hasOwn(OPENINGS, config.opening?.type || '') ? config.opening.type : 'envelope';

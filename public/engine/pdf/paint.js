@@ -120,7 +120,7 @@ function designed(d) {
   put('', { s: 'Your date', bind: 'date', f: 'h', z: 21, c: '@2' }, 4); put('', { s: 'Your time', bind: 'time', f: 'b', z: 15, c: '@2' }, 2); put('', { s: 'Your city', bind: 'city', f: 'b', z: 15, c: '@2' }, 0);
   doc.secs[0].objs = objs; doc = applyLook(doc, LOOK[d.look] ? d.look : kit.looks[0], names); if (known.size > 90) known.clear(); known.set(key, doc); return doc;
 }
-export function coverPage(d) { const kit = kitFor(d.kit), doc = designed(d), H = doc.secs[0].h, content = { cover: { partnerA: d.a || (d.b ? '' : 'Your names'), partnerB: d.b, date: d.date, time: d.time, city: d.city } }; return { H, name: 'Cover', draw: (c, links, k) => { paper(c, doc, H, k); objects(c, doc, doc.secs[0], content, H, k); mark(c, doc, H, links, kit.quiet); } }; }
+export function coverPage(d) { const kit = kitFor(d.kit), doc = designed(d), H = doc.secs[0].h, content = { cover: { partnerA: d.a || (d.b ? '' : 'Your names'), partnerB: d.b, date: d.date, time: d.time, city: d.city } }; return { H, name: 'Cover', draw: (c, links, k) => { paper(c, doc, H, k); objects(c, doc, doc.secs[0], content, H, k); mark(c, doc, H, links, kit.quiet || !!d.web); } }; }
 
 /* blocks: measured first, then drawn one under the other */
 const lab = s => ({ s, z: 11, wt: 700, ls: .18, up: true, c: '@3', lh: 1.5 });
@@ -148,7 +148,7 @@ function peoplePage(d, kit, doc, H) {
       if (key === 'kids') { add(textItem(c, doc, lab(label), 46, W - 92, 2)); add(textItem(c, doc, { s: `“${v[key]}”`, f: 'h', z: 19, lh: 1.35, it: true, c: '@3' }, 46, W - 92, 12, 3)); continue; }
       add(textItem(c, doc, lab(label), 46, W - 92, 1)); add(textItem(c, doc, long ? { s: v[key], z: 14.5, lh: 1.5, c: '@2' } : { s: v[key], f: 'h', z: 23, lh: 1.25, c: '@2' }, 46, W - 92, 20, long ? 4 : 2)); }
     if ((!P.photo || !d.photo) && items.reduce((s, i) => s + i.h, 0) > H - 52 - top) items.shift();   // many names: the words come before the drawing
-    stackDraw(c, doc, items, top, H - 52 - top); mark(c, doc, H, links, kit.quiet); } };
+    stackDraw(c, doc, items, top, H - 52 - top); mark(c, doc, H, links, kit.quiet || !!d.web); } };
 }
 
 /** The notes, with their small drawings. */
@@ -159,7 +159,7 @@ function notesItems(c, doc, k, rows, links) {
       contain(c, pic(`${ART}${icon.replace('!', '')}.svg`), 53, y + 6, 22, 22, k, () => doc.pal[3]); words(c, doc, { ...lab(label), al: 'left' }, 92, y, w); words(c, doc, { s: val, z: 13, lh: 1.45, c: '@2', al: 'left' }, 92, y + 17, w, { max: 3 }); if (tel) links.push({ x: 40, y: y - 4, w: W - 80, h, url: `tel:+${tel}` }); } }; });
 }
 function notesPage(d, kit, doc, H) {
-  return { H, name: 'Good to know', draw: (c, links, k) => { inside(c, doc, H, k, 22); const top = 42 + heading(c, doc, 'Good to know', 42); stackDraw(c, doc, [artItem(c, doc, k, kit.fns[0]?.[1] || 'divider-4', 100, 130), { h: 14, draw: () => {} }, ...notesItems(c, doc, k, noteRows(d, kit), links)], top, H - 52 - top); mark(c, doc, H, links, kit.quiet); } };
+  return { H, name: 'Good to know', draw: (c, links, k) => { inside(c, doc, H, k, 22); const top = 42 + heading(c, doc, 'Good to know', 42); stackDraw(c, doc, [artItem(c, doc, k, kit.fns[0]?.[1] || 'divider-4', 100, 130), { h: 14, draw: () => {} }, ...notesItems(c, doc, k, noteRows(d, kit), links)], top, H - 52 - top); mark(c, doc, H, links, kit.quiet || !!d.web); } };
 }
 
 /** One day, hour by hour: a line of small drawings, and the notes below when there is room. */
@@ -175,7 +175,7 @@ function programmePage(d, kit, doc, H, withNotes) {
       const tx = 110, tw = W - tx - 40, when = [clock(d.date, f.time), f.place, f.note].filter(Boolean).join(' · '), nh1 = words(c, doc, { s: f.name, f: 'h', z: 20, lh: 1.18 }, 0, 0, tw, { dry: 1, max: 2 }), nh2 = when ? words(c, doc, { s: when, z: 12.5, lh: 1.4 }, 0, 0, tw, { dry: 1, max: 2 }) : 0, ty = cy - (nh1 + nh2) / 2;
       words(c, doc, { s: f.name, f: 'h', z: 20, lh: 1.18, c: '@2', al: 'left' }, tx, ty, tw, { max: 2 }); if (when) words(c, doc, { s: when, z: 12.5, wt: f.time ? 600 : 400, lh: 1.4, c: '@3', al: 'left' }, tx, ty + nh1, tw, { max: 2 }); });
     if (notes.length) { const y = y0 + row * fns.length + 14; contain(c, pic(`${ART}divider-1.svg`), W / 2 - 60, y, 120, 12, k, () => doc.pal[4]); let ny = y + 26; notes.forEach(n => { n.draw(ny); ny += n.h; }); }
-    mark(c, doc, H, links, kit.quiet); } };
+    mark(c, doc, H, links, kit.quiet || !!d.web); } };
 }
 
 /** Several days: each function with its own drawing in an arch. */
@@ -187,7 +187,7 @@ function functionPages(d, kit, doc, H) {
       framed(c, doc, x, y, w, h, () => contain(c, pic(`${ART}${a.replace('!', '')}.svg`), x + w * .1, y + h * .2, w * .8, h * .62, k, line ? () => doc.pal[3] : null));
       const tx = left ? x + w + 20 : 34, tw = W - 72 - w - 16, al = left ? 'left' : 'right', rows = [{ s: f.name, f: 'h', z: 23, lh: 1.16, c: '@2', mx: 2 }, { s: nice(day), z: 12.6, lh: 1.5, c: '@2', mx: 1 }, { s: clock(day, f.time), z: 14, wt: 700, lh: 1.5, c: '@3', mx: 1 }, { s: f.place, z: 12, lh: 1.4, c: '@2', mx: 2 }, { s: f.note, z: 11.5, lh: 1.4, it: true, c: '@2', mx: 2 }].map(r => ({ ...r, al, h: words(c, doc, { ...r, al }, 0, 0, tw, { dry: 1, max: r.mx }) }));
       let ty = y + (h - rows.reduce((s, r) => s + r.h, 0)) / 2; rows.forEach(r => { words(c, doc, r, tx, ty, tw, { max: r.mx }); ty += r.h; }); });
-    mark(c, doc, H, links, kit.quiet); } }); }
+    mark(c, doc, H, links, kit.quiet || !!d.web); } }); }
   return out;
 }
 
