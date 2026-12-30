@@ -1,0 +1,17 @@
+PASS annaprashan-001 by touch
+PASS family-reunion-001 by touch
+PASS annaprashan-001@old by touch
+PASS akshar-baby-001 by touch
+PASS family-reunion-001@old by touch
+PASS akshar-baby-001@old by touch
+PASS baptism-001 by touch
+PASS baptism-001@old by touch
+PASS bulbule-baby-001 by touch
+PASS bulbule-baby-001@old by touch
+PASS family-get-together-001 by touch
+PASS family-get-together-001@old by touch
+PASS first-haircut-001 by touch
+PASS first-haircut-001@old by touch
+PASS first-rice-001 by touch
+PASS first-rice-001@old by touch
+16 designs, 0 with notes; the stand-in database answered 4380 requests
