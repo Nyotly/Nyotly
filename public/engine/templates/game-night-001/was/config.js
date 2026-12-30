@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T12:39:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Game night: our own invented board on green felt (no real game). One tap rolls two dice to a double six, and the red pawn hops exactly twelve
 // squares to the star. On the page a pawn follows the programme's track. Art: scripts/art/d_game_night.py. Demo date: Saturday 7 August 2027.

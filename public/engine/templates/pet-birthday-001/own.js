@@ -1,7 +1,10 @@
 // Good Dog, Good Cat — a sitting room seen from the floor. A ball goes through the pet flap and the door bursts open; then there is a ball to throw, a chewed
 // letter, a head to scratch, a lead to follow, a jar of biscuits, a cat who pushes photographs off a shelf, prints to follow, toys that squeak and a paw to shake.
-import { party, h, svg, para, clamp, ease } from '../../party-kit/party.js';
+import { party, h, svg as likha, para, clamp, ease } from '../../party-kit/party.js';
+import { paint } from '../../party-kit/paint.js';
+import CHITRA from './paint.js';
 import { ownOpening, loop } from '../../openings/shell.js';
+const svg = paint(likha, CHITRA);
 const LIB = '/assets/nyotly-birthday/16-animals-and-characters/', PUP = LIB + 'puppy-bow.webp', CAT = LIB + 'kitten-bow.webp';
 const PRINT = (x, y, r, s = 1, c = 'currentColor') => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="${c}"><path d="M0-3C8-3 14 6 12 12S4 16 0 16-10 18-12 12-8-3 0-3z"/><ellipse cx="-13" cy="-6" rx="4.500" ry="6.500" transform="rotate(-24 -13 -6)"/><ellipse cx="-5" cy="-13" rx="4.500" ry="7"/><ellipse cx="5" cy="-13" rx="4.500" ry="7"/><ellipse cx="13" cy="-6" rx="4.500" ry="6.500" transform="rotate(24 13 -6)"/></g>`;
 const BALL = '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#D8F23C"/><path d="M12 14Q38 40 12 66M68 14Q42 40 68 66" stroke="#fff" stroke-width="6" fill="none"/><path d="M40 78A38 38 0 0 0 74 24 40 40 0 0 1 40 78z" fill="#9DBB1B" opacity=".7"/></svg>';

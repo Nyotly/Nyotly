@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T12:39:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Parent orientation: a kraft folder opens on a map; the route draws itself from April to March, one pin for each part of the
 // school year. Art: scripts/art/d_parent_orientation.py. The school sets the date; the demo uses Saturday 3 April 2027, the first

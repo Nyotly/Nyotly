@@ -10,4 +10,4 @@ for (const k of ['events', 'gallery', 'info']) if (d[k]?.items?.length) { const 
 m.opening({ config: c, music: null, names: ['A', 'B'], content: d }).catch(e => console.error(ID, 'opening', e)); await new Promise(r => setTimeout(r, 100));
 const R = new N('main'), secs = {}; R.querySelector = q => { const k = /data-section="(\w+)"/.exec(q)?.[1]; return k && !['stay', 'custom', 'menu', 'gifts', 'people', 'activities', 'roots', 'live', 'dress'].includes(k) ? (secs[k] ||= new N('section')) : new N('x'); }; R.ownerDocument = document; document.defaultView = globalThis;
 m.page(R, { config: c, content: d, image: v => v ? { src: 'a', srcset: 'a 1w' } : null, cleanups: [], still: false });
-console.log(JSON.stringify([...globalThis.LIKHA])); process.exit(0);
+(await import('node:fs')).writeFileSync(1, JSON.stringify([...globalThis.LIKHA])); process.exit(0);

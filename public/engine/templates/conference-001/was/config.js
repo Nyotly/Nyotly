@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T12:39:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Corporate conference: the LED wall behind a keynote stage is a plain grid of dots. One touch and the dots gather into a globe,
 // the hall lights come up on the audience and the conference name appears. The host company and speakers are invented.

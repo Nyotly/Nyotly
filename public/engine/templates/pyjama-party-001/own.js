@@ -1,10 +1,13 @@
 // Pillow Fight — lights out, and somebody is still awake. The guest moves a torch about the dark bedroom until it lands on the cat; then the lamp goes on and the pillows fly.
 // Below: a tower of pillows that never lasts, a letter under the quilt, the days on a two bell alarm clock, the fort, the pizza and the ghost, photographs printed on pillows,
 // a sheep that counts the way there, a toothbrush glass of stickers that glow in the dark, a sleep mask with the guest's own name, and the lamp by the bed.
-import { party, h, svg, clamp, timeOf } from '../../party-kit/party.js';
+import { party, h, svg as likha, clamp, timeOf } from '../../party-kit/party.js';
+import { paint } from '../../party-kit/paint.js';
+import CHITRA from './paint.js';
 import { again, bits, box, curve, hold, trail, words } from '../../party-kit/bits.js';
 import { loop, ownOpening } from '../../openings/shell.js';
 
+const svg = paint(likha, CHITRA);
 const par = n => Array.from({ length: n }, (_, i) => h('u', { style: `--x:${((i * 61) % 200) - 100}px;--y:${-90 - (i * 47) % 190}px;--r:${(i * 83) % 360}deg;--d:${(i % 5) * .05}s` }));
 export const opening = args => ownOpening(args, 'su', s => {
   const W = words(s, args), kam = h('i', { class: 'su-kamra' }), dh = h('i', { class: 'su-dher' }, h('i', { class: 'is-billi' }), h('i', { class: 'is-takiya t3' }), h('i', { class: 'is-takiya t2' }), h('i', { class: 'is-takiya t1' }), h('i', { class: 'is-takiya t0' }), h('i', { class: 'is-par' }, ...par(18))), lt = h('i', { class: 'su-roshan' }, kam, h('i', { class: 'su-manch' }, dh)), dk = h('i', { class: 'su-andhera' }), b = box(s); s.stage.prepend(lt, dk);
