@@ -9,7 +9,7 @@ export const config = design({
   card: { opens: 'Take the sun round the night', style: 'Modern', palette: 'festive',
     summary: 'A Chhath arghya invitation: your guest takes the evening sun down into the river, round below the water while the lamps float, and up again for usha arghya.',
     features: ['Sunset to sunrise in one pull', 'Dusk or dawn at a touch', 'Letter on a cloth banner', 'Days over their reflection', 'Each hour in its own light', 'Photos as the fog lifts', 'Bulbs that light the way', 'A badge with the guest’s name', 'Prasad tied in a cloth'] },
-  fonts: ['Laila:wght@600;700', 'Anek Devanagari:wght@400;500;600;700'],
+  fonts: ['Laila:wght@600;700', 'Anek Devanagari:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { dawn: '#FFF0E2', plum: '#7A2457', sun: '#FF9A3C', violet: '#33165A', sindoor: '#E2471B' },
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
   opening: { kickerHi: 'सूर्य को अर्घ्य', kicker: 'Evening and morning', sayKick: 'Give arghya with', prompt: 'Take the sun down, do not let go', label: 'Invitation: Chhath arghya' },

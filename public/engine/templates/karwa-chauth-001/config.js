@@ -6,14 +6,13 @@ export const config = design({
   id: 'karwa-chauth-001', name: 'Chaand Raat ki Chhat', occasion: 'festivals', for: ['karwa-chauth'], titleSuffix: 'Karwa Chauth invitation',
   words: { name: 'Family or host name', sub: 'Line below (e.g. invites you for the puja and moonrise)', date: 'Karwa Chauth date', time: 'Puja time' },
   card: { opens: 'Pour the arghya, find the moon', style: 'Luxury', palette: 'royal',
-    summary: 'Guests tip the karwa and pour the arghya into the thali; the water settles and the moon lies in it with your names. Inside, a long red chunri with a gota border, and a moon that climbs higher between its folds.',
-    features: ['Arghya poured by hand', 'The moon in the water', 'A chunri with a gota border', 'A moon that climbs down the page', 'Puja, katha and moonrise times', 'Venue with Google Maps', 'Guest RSVP', 'Romantic music'] },
+    summary: 'Guests tip the karwa and pour the arghya into the thali; the water settles and the moon lies in it with your names. Inside, they lift the chhanni to the moon and the mehndi darkens round your letter.',
+    features: ['Arghya poured by hand', 'Moon seen through the chhanni', 'Letter in darkening mehndi', 'Days on a turning moon', 'The evening on sets of bangles', 'Photos behind the mesh', 'A scooter across the city', 'Guest’s name in gota on velvet', 'The first sip of water'] },
   fonts: ['Yeseva One', 'Figtree:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { midnight: '#0B0C26', crimson: '#B3122F', wine: '#4A0C1F', silver: '#E4E6F2', moon: '#FFF6DA' },
-  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T22:16:00Z',
-  live: true,
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-25T22:16:00Z',
   opening: { kickerHi: 'शुभ करवा चौथ', kicker: 'The water is ready', sayKick: 'Moonrise with', prompt: 'Tip the karwa to the left', label: 'Invitation: Karwa Chauth puja and moonrise' },
-  music: { mood: 'romantic' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the puja', events: 'From mehndi to moonrise', venue: 'The rooftop', info: 'For the evening', rsvp: 'Will you watch the moon with us?', closing: 'See you under the moon' },
   demo: {
     cover: { partnerA: 'The Khurana Family', subtitle: 'invites you for the puja and the moonrise', heading: 'Karwa Chauth on the terrace', message: 'Come in your reds. We sit for the katha at sunset and climb up together when the moon is near.', date: '2027-10-18', time: '17:50', city: 'Rajouri Garden, New Delhi' },
@@ -24,4 +23,10 @@ export const config = design({
     rsvp: 'Tell us how many are coming, so there is a thali place and a plate for everyone.', deadline: '2027-10-14', closing: ['See you under the moon', 'May your home be full of love and good health.', 'The Khuranas']
   }
 });
+config.demo.gallery = { show: true, title: 'Last year on the terrace', items: [{ photo: 'asset:mother', caption: 'Mehndi first' }, { photo: 'asset:photo', caption: 'After the moon came' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  mother: { src: `${LIB}family-mother-hug.webp`, alt: 'A sample photograph of a mother and child' },
+  photo: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' }
+};
 export default config;
