@@ -1,0 +1,12 @@
+FIX  baptism-001@old by touch
+     · stopped: page.waitForSelector: Timeout 30000ms exceeded. ¦ Call log: ¦   - waiting for locator('.rsvp-form') to be visible ¦     64 × locator resolved to 2 elements. Proceeding with the first one: <form novalidate="" class="rsvp-form">…</form> ¦ 
+PASS first-rice-001 by touch
+PASS baptism-001 by touch
+PASS family-reunion-001 by touch
+PASS first-rice-001@old by touch
+PASS family-reunion-001@old by touch
+PASS bulbule-baby-001 by touch
+PASS first-haircut-001 by touch
+PASS gender-reveal-001 by touch
+PASS durga-puja-001 by touch
+10 designs, 1 with notes; the stand-in database answered 2725 requests
