@@ -10,7 +10,7 @@ export const config = design({
     features: ['A bus guests drive by hand', 'A diary with tabs to jump by', 'Programme with timings', 'What to bring and gate details', 'Map and directions', 'Parent RSVP'] },
   fonts: ['Zilla Slab:wght@500;600;700', 'Work Sans:wght@400;500;600;700'],
   palette: { lagoon: '#C5EBE4', teal: '#12686A', kraft: '#D9AE76', route: '#E2553D', ink: '#123F45' },
-  look: { foot: 'scene', cover: 'card', cards: 'own', count: 'own', info: 'own' }, own: true, coverArt: 'cover-lit.webp', since: '2026-12-30T11:20:00Z', first: '2026-12-25T21:59:00Z',
+  look: { foot: 'scene', cover: 'card', cards: 'own', count: 'own', info: 'own' }, own: true, lit: true, since: '2026-12-30T11:20:00Z', first: '2026-12-25T21:59:00Z',
   live: true,
   opening: { kicker: 'First day, first ride', sayKick: 'Parents, start here with', prompt: 'Drive the bus to school', label: 'Invitation: parent orientation' },
   music: { mood: 'cheerful' },
