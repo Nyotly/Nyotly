@@ -9,7 +9,7 @@ export const config = design({
     features: ['Coals to fan awake', 'Skewers to turn', 'Letter branded into a board', 'Days on the lid thermometer', 'Sauce on a plate for every hour', 'Photos behind the smoke', 'A dog who has the corn', 'Limes to squeeze for your notes', 'A flag in a bun with the guest’s name', 'One more log on the fire'] },
   fonts: ['Passion One:wght@700;900', 'Barlow:wght@400;500;600;700'],
   palette: { charcoal: '#1A1C1A', lime: '#C3E83C', ember: '#FF7A3D', paneer: '#FFDDA0', ash: '#F4F1E6' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T04:21:00Z',
   opening: { kicker: 'Something is on the fire', sayKick: 'Come hungry to', prompt: 'Wave the fan', label: 'Invitation: a barbecue party' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

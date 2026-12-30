@@ -9,7 +9,7 @@ export const config = design({
     features: ['A revolving door to push', 'A corridor of doors to knock on', 'Letter pushed out under a door', 'Days on a token machine', 'A hat for every hour', 'Passport photos in a strip', 'An auto in the lanes', 'A tick list of what to bring', 'A locker with the guest’s name', 'A handshake to finish'] },
   fonts: ['Familjen Grotesk:wght@500;600;700', 'Figtree:wght@400;600;700'],
   palette: { mint: '#D3F3E3', green: '#0B6346', navy: '#14305C', yellow: '#FFC845', coral: '#FF7A59' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T04:21:00Z',
   opening: { kicker: 'Four teams behind one door', sayKick: 'Come and meet', prompt: 'Push the door round', label: 'Invitation to a recruitment drive' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

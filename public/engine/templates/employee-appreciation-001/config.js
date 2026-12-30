@@ -9,7 +9,7 @@ export const config = design({
     features: ['An applause to start', 'A wall of thank-you notes', 'Letter in an office envelope', 'Days on a punch clock', 'A medal for every hour', 'Photos in lit frames', 'A race on an office chair', 'Rubber stamps for your notes', 'A desk plate with the guest’s name', 'A laptop to shut'] },
   fonts: ['Grandstander:wght@600;700;800', 'Nunito Sans:wght@400;600;700'],
   palette: { sunshine: '#FFD34D', teal: '#0B5B5E', white: '#FFFFFF', orange: '#F47E40', mint: '#C9F0E4' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T04:21:00Z',
   opening: { kicker: 'Somebody should start clapping', sayKick: 'This one is for you', prompt: 'Clap your hands', label: 'Invitation to an employee appreciation event' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

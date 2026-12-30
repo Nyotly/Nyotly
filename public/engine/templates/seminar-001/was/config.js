@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T04:21:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Seminar: a lectern microphone on a quiet stage. One tap switches it on; rings of sound spread and five topics settle on them.
 // Art: scripts/art/d_seminar.py. Demo date: Friday 19 March 2027 (any date works).

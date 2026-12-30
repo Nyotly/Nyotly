@@ -26,7 +26,7 @@ export const config = {
   },
 
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
-  decor: { cover: [] }, own: true, since: '2026-12-25T20:50:00Z',   // own.js: the opening and the page
+  decor: { cover: [] }, own: true, since: '2026-12-30T04:21:00Z',   // own.js: the opening and the page
   opening: { type: 'own', kicker: 'Three minutes to midnight', sayKick: 'You are invited to', prompt: 'Ease the cork up', label: 'Invitation: open the bottle at midnight' },
   music: { mood: 'elegant', volume: .35, fadeInMs: 2500, optIn: true },
 

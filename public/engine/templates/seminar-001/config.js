@@ -9,7 +9,7 @@ export const config = design({
     features: ['A city to turn down', 'A street that listens', 'Letter on a speaker’s card', 'Days on a tuning fork', 'A glass that rings for every hour', 'Photos drawn in sound', 'A tram through the rain', 'Paper cups on a string', 'A folded name card for the guest', 'A phone to put away'] },
   fonts: ['Instrument Serif', 'Instrument Sans:wght@400;600;700'],
   palette: { burgundy: '#7E1F38', wine: '#4B0E20', grey: '#ECE9E8', paper: '#FFFFFF', ink: '#2B2527' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T04:21:00Z',
   opening: { kicker: 'Too loud to think', sayKick: 'Now that it is quiet', prompt: 'Draw the noise down', label: 'Invitation to a seminar' },
   music: { mood: 'elegant', optIn: true },
   eyebrows: { events: 'From start to finish' },
