@@ -1,4 +1,6 @@
-workshop-001
-workshop-001@old
-mothers-day-001
-mothers-day-001@old
+environment-day-001
+environment-day-001@old
+product-launch-001
+product-launch-001@old
+pyjama-party-001
+pyjama-party-001@old
