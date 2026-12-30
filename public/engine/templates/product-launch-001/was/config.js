@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:38:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Product launch: a black box on a round platform shows one slit of light. The guest pulls the lid up, the beam comes out, the box
 // opens and an abstract polished orb stands on a pedestal (it is nobody's product; the launch itself keeps its secret).

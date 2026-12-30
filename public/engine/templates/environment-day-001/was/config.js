@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:38:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Environment Day: the ground cut open like a science drawing, in recycled cut paper. Press and hold to rain on a seed; roots go
 // down, a sprout comes up, and it becomes a tree with birds. Art: scripts/art/d_environment_day.py.

@@ -9,7 +9,7 @@ export const config = design({
     features: ['A torch to search the dark with', 'A tower of pillows that never lasts', 'Letter under the quilt', 'Days on a two bell alarm', 'The fort, the pizza and the ghost', 'Photos printed on pillows', 'A sheep that jumps the way there', 'Stars that glow for your notes', 'A sleep mask with the guest’s name', 'A lamp to put out'] },
   fonts: ['Cherry Bomb One', 'Quicksand:wght@500;600;700'],
   palette: { lavender: '#D9CCF8', cream: '#FFF8E7', violet: '#6B4CC2', butter: '#FFD66B', candy: '#FFA9C4', mint: '#A6E0CF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:38:00Z',
   opening: { kicker: 'Shh. Who is awake?', sayKick: 'Nobody sleeps at', prompt: 'Move the torch', label: 'Invitation: a pyjama party' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

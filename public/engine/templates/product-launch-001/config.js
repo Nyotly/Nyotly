@@ -9,7 +9,7 @@ export const config = design({
     features: ['An eclipse to end by hand', 'A sphere that gives nothing away', 'Letter under the lid of a black box', 'Days in light tubes', 'Pass, clicker and demo table', 'Photos that assemble in layers', 'Streets that light up on the way', 'Touch pads for your notes', 'A plate engraved with the guest’s name', 'A lid to lift, just a little'] },
   fonts: ['Unbounded:wght@400;600;700', 'Hanken Grotesk:wght@400;600;700'],
   palette: { black: '#0A0A0B', graphite: '#17191C', steel: '#5A6068', white: '#F5F7F0', neon: '#C8FF2E' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:38:00Z',
   opening: { kicker: 'Something is behind this', sayKick: 'You are invited to meet', prompt: 'Slide the dark away', label: 'Invitation: product launch' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
