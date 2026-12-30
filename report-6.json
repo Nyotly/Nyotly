@@ -1,0 +1,84 @@
+{
+ "brunch-party-001": [],
+ "aangan-kolam-puja-001": [],
+ "bhai-dooj-001": [],
+ "art-craft-exhibition-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "colour-day-001": [],
+ "childrens-day-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: bda-dhenki, B",
+  "text over the edge at 390: B",
+  "hard to read: Prize for the longest sw = 2.5"
+ ],
+ "dj-night-001": [],
+ "dahi-handi-001": [
+  "opening does not leave by itself in the test",
+  "axe color-contrast: .invite-names > .nm-xxl[data-nm=\"a\"] #c4145c/#ffcf33=3.94"
+ ],
+ "engagement-001": [
+  "text over the edge at 768: rsvp-seal eg-cut"
+ ],
+ "film-screening-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "graduation-party-001": [
+  "hard to read: Dear friends, cousins an = 1.6 | Rukhsana & Imran Contrac = 1.6 | are throwing a party at  = 1.6 | Zoya Contractor = 1.1 | You heard about every de = 1.6 | 1 = 2.1 | 9 = 2.1 | 1 = 2.1"
+ ],
+ "ganpati-darshan-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "havan-puja-001": [],
+ "khilona-baby-001": [
+  "hard to read: B = 1.6 | E = 1.6 | 2 = 2.4 | 5 = 2.4 | First pictures = 2.2"
+ ],
+ "investor-meet-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "mandap-wedding-001": [
+  "text over the edge at 360: B, B, B",
+  "text over the edge at 390: B, B, B",
+  "axe color-contrast: .invite-blessing #8a1d2b/#5a0a18=1.53 | .invite-greeting #4a2a22/#5a0a18=1.1 | .invite-hosts #4a2a22/#5a0a18=1.1 | .invite-request #4a2a22/#5a0a18=1.1",
+  "text over the edge at 430: B, B, B",
+  "text over the edge at 768: B, B, B",
+  "text over the edge at 1440: H3, P, wk-btn"
+ ],
+ "moon-cradle-baby-001": [],
+ "navratri-001": [],
+ "office-retirement-001": [
+  "text over the edge at 360: B",
+  "text over the edge at 390: B",
+  "text over the edge at 430: B",
+  "text over the edge at 768: B"
+ ],
+ "photography-exhibition-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: B, B",
+  "text over the edge at 390: B, B",
+  "hard to read: 318 = 2.3",
+  "text over the edge at 430: B, B"
+ ],
+ "purna-kalash-puja-001": [],
+ "recruitment-drive-001": [
+  "axe color-contrast: .wx-screen > i #ffc845/#ff7a59=1.66 | .wx-screen > b #ff9a6a/#ff7a59=1.23"
+ ],
+ "saamaan-housewarming-001": [],
+ "sparkle-nye-001": [],
+ "surprise-party-001": [],
+ "school-picnic-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "temple-dawn-wedding-001": [
+  "text over the edge at 360: BUTTON, H3, mb-when",
+  "text over the edge at 390: BUTTON, H3, mb-when",
+  "hard to read: & = 2.1",
+  "broken picture ",
+  "axe color-contrast: .mb-leaf[role=\"tab\"][type=\"button\"]:nth-child(2) #fff9e8/#6d7f3c=4.2 | .mb-leaf[role=\"tab\"][type=\"button\"]:nth-child(3) #fff9e8/#6d7f3c=4.2 | .mb-leaf[role=\"tab\"][type=\"button\"]:nth-child(4) #fff9e8/#6d7f3c=4.2 | .mb-leaf[role=\"tab\"][type=\"button\"]:nth-child(5) #fff9e8/#6d7f3c=4.2",
+  "text over the edge at 430: BUTTON, H3, mb-when",
+  "text over the edge at 768: H3, mb-when, P",
+  "text over the edge at 1440: H3, mb-when, P"
+ ],
+ "valentines-day-celebration-001": [],
+ "workshop-001": []
+}

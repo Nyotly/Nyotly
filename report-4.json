@@ -1,0 +1,101 @@
+{
+ "50th-birthday-001": [
+  "hard to read: in the side = 1.4"
+ ],
+ "brand-launch-001": [],
+ "barkat-housewarming-001": [
+  "hard to read: You = 1.9"
+ ],
+ "annual-general-meeting-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "chhath-arghya-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "diwali-001": [],
+ "college-freshers-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "cultural-fest-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: rsvp-seal kpa-akshar pk-touch",
+  "text over the edge at 390: rsvp-seal kpa-akshar pk-touch"
+ ],
+ "employee-appreciation-001": [
+  "hard to read: Out. Being thanked = 2.0",
+  "axe color-contrast: .sec-countdown > header > .wk-title.sec-title #ffffff/#f47e40=2.65"
+ ],
+ "game-night-001": [
+  "axe color-contrast: i[data-n=\"14\"] #b1c2c2/#1a5c83=3.91 | i[data-n=\"15\"] #afc9b1/#157253=3.31 | i[data-n=\"16\"] #ccbba9/#684939=4.32 | i[data-n=\"17\"] #cfcea8/#718138=2.66 | i[data-n=\"18\"] #b1c2c2/#1a5c83=3.91",
+  "text over the edge at 768: sec-title, cal-links, sec-title"
+ ],
+ "fashion-show-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: rsvp-seal fsa-patti pk-touch, B, B",
+  "text over the edge at 390: rsvp-seal fsa-patti pk-touch, B, B",
+  "text over the edge at 430: rsvp-seal fsa-patti pk-touch, B, B",
+  "text over the edge at 768: rsvp-seal fsa-patti pk-touch, B",
+  "text over the edge at 1440: rsvp-seal fsa-patti pk-touch"
+ ],
+ "golden-jubilee-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "hartalika-teej-001": [
+  "opening does not leave by itself in the test",
+  "hard to read: ॐ नमः शिवाय = 1.1 | Dear sisters, aunts and  = 1.1 | Shobha & Girish Tripathi = 1.1 | invite you to keep Harta = 1.0 | New brides, daughters ho = 1.0 | Your name = 1.5"
+ ],
+ "karwa-chauth-001": [],
+ "interfaith-wedding-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "makar-sankranti-001": [
+  "text over the edge at 360: P, P",
+  "text over the edge at 390: P, P",
+  "text over the edge at 430: P, P",
+  "text over the edge at 768: P, P"
+ ],
+ "milad-un-nabi-001": [
+  "opening does not leave by itself in the test",
+  "no play button after Skip"
+ ],
+ "office-inauguration-001": [],
+ "pehli-chaabi-housewarming-001": [
+  "hard to read: 8 = 1.9 | 9 = 2.3 | 6 = 2.4 | 7 = 2.2 | 7 = 2.1 | 8 = 2.4 | 6 = 2.2 | 0 = 1.9"
+ ],
+ "music-recital-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "product-launch-001": [],
+ "royal-burgundy-wedding-001": [
+  "text over the edge at 360: bb-when, H3, P",
+  "text over the edge at 390: bb-when, H3, P",
+  "hard to read: Created with = 2.5 | NYOTLY = 2.5",
+  "axe link-name: a[href$=\"#cover\"]",
+  "text over the edge at 430: bb-when, H3, P",
+  "text over the edge at 768: bb-when, H3, P",
+  "text over the edge at 1440: km-a, km-a, km-a"
+ ],
+ "real-estate-launch-001": [],
+ "school-foundation-day-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: rsvp-seal pga-bench pk-touch",
+  "text over the edge at 390: rsvp-seal pga-bench pk-touch"
+ ],
+ "sundarkand-path-001": [
+  "hard to read: This gutka is kept for = 1.7 | Your name = 1.0"
+ ],
+ "society-annual-function-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "uttarayan-001": [
+  "hard to read: The Parikhs of Khadia = 2.4"
+ ],
+ "wedding-functions-001": [
+  "hard to read: The Bhandaris & the Koth = 1.6 | Share on WhatsApp = 1.6 | Created with = 1.5 | NYOTLY = 1.5",
+  "text over the edge at 768: H3, P"
+ ],
+ "teen-birthday-001": [
+  "opening does not leave by itself in the test",
+  "hard to read: 02 = 2.1 | 02 = 2.1 | 02 = 2.1"
+ ]
+}

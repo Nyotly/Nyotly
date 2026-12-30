@@ -1,0 +1,109 @@
+{
+ "achievement-celebration-001": [
+  "text over the edge at 360: B, BUTTON, BUTTON",
+  "text over the edge at 390: B, BUTTON, BUTTON",
+  "text over the edge at 430: B, BUTTON, BUTTON",
+  "text over the edge at 768: BUTTON, BUTTON"
+ ],
+ "bhajan-sandhya-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "art-exhibition-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "buddha-purnima-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "christian-wedding-001": [
+  "text over the edge at 360: tb-small is-1, B, tb-small is-2",
+  "text over the edge at 390: tb-small is-1, B, tb-small is-2",
+  "hard to read: 114 = 2.4 | 114 = 1.0 | 114 = 1.1 | 114 = 1.5 | See you by the water = 1.4 | Please keep us in your p = 1.5 | Annmary & Jithin = 1.1",
+  "text over the edge at 430: tb-small is-1, B, tb-small is-2",
+  "text over the edge at 768: BUTTON"
+ ],
+ "durga-puja-001": [],
+ "community-party-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "dance-performance-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: rsvp-seal dra-naam pk-touch",
+  "text over the edge at 390: rsvp-seal dra-naam pk-touch"
+ ],
+ "environment-day-001": [
+  "hard to read: 156 = 2.2"
+ ],
+ "first-birthday-001": [
+  "hard to read: Tara = 2.4"
+ ],
+ "ganpati-sthapana-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "heirloom-wedding-001": [
+  "axe color-contrast: .hl-tab[role=\"tab\"][type=\"button\"]:nth-child(1) #ffffff/#c99a3e=2.56 | .hl-tab[role=\"tab\"][type=\"button\"]:nth-child(4) #2a1d10/#bc6e61=4.32"
+ ],
+ "grandparents-day-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: rsvp-seal daa-muffler pk-touch",
+  "text over the edge at 390: rsvp-seal daa-muffler pk-touch"
+ ],
+ "ivory-floral-wedding-001": [
+  "text over the edge at 360: BUTTON, B, BUTTON",
+  "text over the edge at 390: BUTTON, BUTTON, B",
+  "text over the edge at 430: BUTTON, B, BUTTON",
+  "text over the edge at 768: H3, P, H3",
+  "text over the edge at 1440: H3, iv-spread-k, P"
+ ],
+ "kindergarten-graduation-001": [],
+ "mothers-day-001": [
+  "hard to read: 129 = 2.3 | How the day goes = 2.3"
+ ],
+ "manor-christmas-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "neel-housewarming-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "onam-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "pushpanjali-puja-001": [],
+ "picnic-gathering-001": [
+  "hard to read: 115 = 2.5"
+ ],
+ "renovated-home-celebration-001": [
+  "hard to read: 297 = 1.8 | 297 = 1.9"
+ ],
+ "safar-birthday-001": [
+  "text over the edge at 360: B, H3, P",
+  "text over the edge at 390: B, H3, P",
+  "text over the edge at 430: B, H3, P",
+  "text over the edge at 768: B, H3, P",
+  "text over the edge at 1440: B, H3, P"
+ ],
+ "spiritual-retreat-001": [],
+ "school-reunion-001": [],
+ "swarn-sutra-wedding-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: ss-bf ss-bf-bride, ss-bf ss-bf-groom far, ss-bf ss-bf-groom far",
+  "text over the edge at 390: ss-bf ss-bf-bride, ss-bf ss-bf-groom far, ss-bf ss-bf-groom far",
+  "hard to read: & = 1.0 | Food & dining = 1.6 | Weather = 1.6 | Pleasant days and cool e = 1.2 | Gifts = 1.6 | Your presence is our pre = 1.2 | Special requests = 1.6 | Tell us about accessibil = 1.6",
+  "axe color-contrast: #ss-ev-0 > .evs-body > .evs-dress > span:nth-child(1) #9e8758/#fffdf8=3.4 | .ss-chip[type=\"button\"]:nth-child(2) > span #b08a3e/#fffdf8=3.15 | .ss-chip[type=\"button\"]:nth-child(3) > span #b08a3e/#fffdf8=3.15 | .ss-swatch:nth-child(2) > .ss-sw-ev #b07a0a/#fcf8f1=3.52 | .ss-swatch:nth-child(5) > .ss-sw-ev #c0571a/#fcf8f1=4.29",
+  "text over the edge at 430: ss-bf ss-bf-bride, ss-bf ss-bf-groom far, ss-bf ss-bf-groom far",
+  "text over the edge at 768: ss-bf ss-bf-bride, ss-bf ss-bf-groom far, ss-bf ss-bf-groom far",
+  "text over the edge at 1440: B"
+ ],
+ "velvet-stage-wedding-001": [
+  "text over the edge at 360: B, P, B",
+  "text over the edge at 390: B, P, B",
+  "hard to read: & = 2.1",
+  "text over the edge at 430: B, P, B",
+  "text over the edge at 768: B, P, B",
+  "text over the edge at 1440: demo-badge, B, P"
+ ],
+ "thank-you-gathering-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: dha-thali",
+  "hard to read: On our swing = 2.0"
+ ]
+}
