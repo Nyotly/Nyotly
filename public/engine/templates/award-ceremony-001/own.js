@@ -11,7 +11,7 @@ export const opening = args => ownOpening(args, 'sfo', s => {
   let g = 0, x0 = 0, g0 = 0, held = false, done = false, auto = false; const Y = .72, draw = () => { const a = (g - Y) * 5.2; b.style.setProperty('--w', Math.max(.16, Math.abs(Math.cos(a))).toFixed(3)); b.style.setProperty('--d', (Math.cos(a) < 0 ? -1 : 1)); b.style.setProperty('--k', Math.max(0, 1 - Math.abs(g - Y) * 3.4).toFixed(3)); b.style.setProperty('--g', g.toFixed(3)); }, mila = () => { if (done) return; done = true; g = Y; draw(); s.prompt(''); navigator.vibrate?.([14, 120, 6, 60, 6, 60, 6, 60, 6, 60, 6]); s.set('is-mila'); s.after(1300, W.show); s.after(6700, () => s.leave(1000)); }, go = () => { s.begin(); if (s.still) return mila(); auto = true; };
   draw(); if (s.still) return { auto: go };
   loop(s, dt => { if (done || !auto) return; g += dt / 1700; draw(); if (g >= Y - .02) mila(); });
-  hold(s, b, { down: (x, y) => { auto = false; held = true; x0 = x; g0 = g; }, move: (x, y) => { if (done) return; g = Math.max(0, Math.min(1, g0 + (x - x0) / 300)); draw(); if (Math.abs(g - Y) < .035) mila(); }, up: () => { held = false; if (!done) s.prompt(g > Y ? 'A little back, to the left' : 'Keep turning, to the right'); } });
+  hold(s, b, { down: (x, y) => { auto = false; held = true; x0 = x; g0 = g; }, move: (x, y) => { if (done) return; g = Math.max(0, Math.min(1, g0 + (x - x0) / 300)); draw(); if (Math.abs(g - Y) < .05) mila(); }, up: () => { held = false; if (!done) s.prompt(g > Y ? 'A little back, to the left' : 'Keep turning, to the right'); } });
   return { auto: go };
 });
 
