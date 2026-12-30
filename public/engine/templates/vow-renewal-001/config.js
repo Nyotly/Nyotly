@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Vow renewal: a shore from above. An old letter with half a heart lies on the sand beside an open bottle. One tap: the tide comes
-// in and leaves a second letter; the two edges meet, the heart is whole, and a wax seal holds them. Art: scripts/art/d_vow_renewal.py.
-// Demo date: Saturday 13 November 2027 (free choice; after the monsoon and before Advent, which begins on 28 November).
+// Vow renewal: a closed shell on wet sand. The guest lifts the lid; two rings are inside, a wave comes up to the edge and two people are saying yes again (own.js). The couple is invented.
+// Artwork: lit shell, rings, starfish, crab and boat made by scripts/art/lit/baal.py. Demo date: Saturday 13 November 2027 (free choice; after the monsoon and before Advent).
 export const config = design({
   id: 'vow-renewal-001', name: 'Second Letter', occasion: 'anniversary', for: ['vow-renewal'], titleSuffix: 'Vow renewal invitation',
   words: { name: 'First name', sub: 'Line below the names', date: 'Ceremony date', time: 'Ceremony time' },
-  card: { opens: 'Tap to bring the tide', style: 'Modern', palette: 'pastel',
-    summary: 'A vow renewal invitation: guests tap, the tide brings in a second letter, and it joins the first so that two half hearts become one.',
-    features: ['Tide opening with two love letters', 'Original seashore artwork', 'Ceremony and dinner timings', 'Countdown to sunset', 'Venue with Google Maps', 'Guest RSVP', 'Romantic music'] },
-  fonts: ['La Belle Aurore', 'Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400', 'Karla:wght@400;600;700'],
+  card: { opens: 'Lift the lid of the shell', style: 'Modern', palette: 'pastel',
+    summary: 'A vow renewal invitation: a closed shell on wet sand. Your guest lifts the lid, two gold rings are waiting inside, and a wave comes up to hear two people say yes again.',
+    features: ['A shell to open', 'Two chairs and what the tide brings', 'A letter whose heart comes together', 'Days written in the sand', 'Rings, a toast and a long table', 'Photos in driftwood', 'A crab who knows the way', 'Lifebuoys for your notes', 'A boat with the guest’s name', 'Two pairs of footprints'] },
+  fonts: ['Gilda Display', 'Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400', 'Karla:wght@400;600;700'],
   palette: { seaglass: '#DCEDE7', deep: '#17545C', sand: '#EADBBE', coral: '#B0483E', paper: '#FFFDF6' },
-  look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'line', info: 'grid' },
-  live: true, acts: { leave: [200, 500, 2.4], rsvp: { cam: [200, 530, 400], ar: 1 } },
-  opening: { act: 'tap', kicker: 'A letter, many years later', sayKick: 'Saying yes again', prompt: 'Tap to bring the tide', label: 'Invitation: a renewal of vows',
-    steps: [[20, 'tide'], [1080, 'bring'], [2250, 'join'], [2750, 'seal']], nameAt: 2700, leaveAt: 6200, bits: { n: 14, cls: 'vrGlint' } },
-  music: { mood: 'romantic' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:25:00Z',
+  opening: { kicker: 'Many years later', sayKick: 'Saying yes again', prompt: 'Lift the lid', label: 'Invitation: a renewal of vows' },
+  music: { mood: 'romantic', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until we say it again', events: 'By the water', venue: 'Our stretch of beach', info: 'For your bag', rsvp: 'Will you stand with us?' },
   demo: {
     cover: { partnerA: 'Marilyn', partnerB: 'Savio', subtitle: 'are renewing their vows', heading: 'Fifteen years, one more promise', message: 'We wrote new letters to each other. We would like to read them aloud, with you beside us.', date: '2027-11-13', time: '16:45', city: 'Benaulim, Goa' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'We are placing chairs on the sand, so please tell us how many.', deadline: '2027-11-01', closing: ['Come and hear the letters', 'You were there for the first promise, or for the years after it. Please be there for this one.', 'Marilyn & Savio']
   }
 });
+config.demo.gallery = { show: true, title: 'Our witnesses', items: [{ photo: 'asset:anita', caption: 'Anita and Paul, who carry the rings' }, { photo: 'asset:rosa', caption: 'Rosa and Denzil, who danced till two' }] };
+config.assets = {
+  anita: { src: '/assets/nyotly-birthday/05-couples/couple-young-laughing-a.webp', alt: 'A sample photograph of two people laughing' },
+  rosa: { src: '/assets/nyotly-birthday/05-couples/couple-forties-pink-saree-a.webp', alt: 'A sample photograph of two people smiling' }
+};
 export default config;
