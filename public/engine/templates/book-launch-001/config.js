@@ -11,7 +11,7 @@ export const config = design({
     features: ['A typewriter that works', 'A manuscript to read through', 'Red pencil notes that write themselves', 'Reading and signing programme', 'Notes for readers', 'Venue with Google Maps', 'Guest RSVP', 'Elegant music'] },
   fonts: ['Gloock', 'Special Elite', 'Caveat:wght@700', 'Literata:opsz,wght@7..72,400;7..72,600;7..72,700'],
   palette: { ivory: '#FBF6E9', teal: '#125C5F', ink: '#16262B', terracotta: '#C96F4A', gilt: '#E9D9AE' },
-  look: { foot: 'scene', cover: 'card', cards: 'own', count: 'own', info: 'own', head: 'left' }, own: true, lit: true, since: '2026-12-30T11:20:00Z', first: '2026-12-25T22:16:00Z',
+  look: { foot: 'scene', cover: 'card', cards: 'own', count: 'own', info: 'own', head: 'left' }, own: true, lit: true, since: '2026-12-30T12:39:00Z', first: '2026-12-25T22:16:00Z',
   live: true,
   opening: { kicker: 'The last page is still blank.', sayKick: 'Come to the launch of', prompt: 'Press any key', label: 'Invitation: book launch' },
   music: { mood: 'elegant' },
