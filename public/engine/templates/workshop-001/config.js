@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Training workshop: the guest pulls a green marker across a whiteboard; it draws a line through three steps (ask, sketch,
-// test) and ends in a tick, then sticky notes land around it. Company, trainers and venue are invented.
-// Art: scripts/art/d_workshop.py. Demo date: Saturday 8 May 2027.
+// Training workshop: one badly tangled ball of string. The guest pulls the end, hand over hand, until only a straight line is left (own.js). Company, trainers and venue are invented. Artwork: lit
+// pieces made by scripts/art/lit/shop.py. Demo date: Saturday 8 May 2027.
 export const config = design({
   id: 'workshop-001', name: 'Whiteboard', occasion: 'corporate', for: ['workshop'], titleSuffix: 'Training workshop invitation',
   words: { name: 'Workshop or company name', sub: 'What people will learn', date: 'Workshop date', time: 'Start time' },
-  card: { opens: 'Pull the marker across', style: 'Modern', palette: 'light',
-    summary: 'A training workshop invitation: guests pull a marker across a whiteboard, it draws a three-step plan, sticky notes land, and the day plan follows.',
-    features: ['Drawing marker opening', 'Hour by hour day plan', 'What to bring notes', 'Countdown to the first session', 'Venue with Google Maps', 'Seat booking by RSVP'] },
+  card: { opens: 'Untangle the string', style: 'Modern', palette: 'light',
+    summary: 'A training workshop invitation: one badly tangled ball of string. Your guest pulls the end, hand over hand, until there is nothing left but a straight, simple line.',
+    features: ['A tangle to pull straight', 'A basket for first drafts', 'Letter in a spiral pad', 'Days in pencil, with a rubber', 'A marker for every part of the plan', 'Photos that start as sketches', 'A pencil that draws the way', 'Ideas that light up your notes', 'A pencil with the guest’s name', 'A board to wipe clean'] },
   fonts: ['Bricolage Grotesque:wght@500;700;800', 'Atkinson Hyperlegible:wght@400;700'],
   palette: { board: '#FFFFFF', green: '#0C7A4C', mint: '#C7EBD5', note: '#FBE58A', graphite: '#2A3134' },
-  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes', head: 'left' },
-  live: true, acts: { leave: [200, 410, 2.4], rsvp: { cam: [200, 420, 390], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'x', by: 235, dir: 1 }, kicker: 'A hands-on workshop', sayKick: 'Save your seat for', prompt: 'Pull the marker right', label: 'Invitation: training workshop',
-    steps: [[100, 'drawn'], [350, 'notes']], nameAt: 1300 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'This looks complicated', sayKick: 'Save your seat for', prompt: 'Pull the string out', label: 'Invitation: training workshop' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Markers out in', events: 'Plan for the day', venue: 'Where we meet', info: 'Before you come', rsvp: 'Book your seat', closing: 'Bring a real problem' },
   demo: {
     cover: { partnerA: 'Clear by Design', subtitle: 'A one-day workshop on explaining ideas simply', heading: 'Training workshop', message: 'Bring one idea you find hard to explain. Leave with a drawing that does it for you.', date: '2027-05-08', time: '09:30', city: 'Pune, Maharashtra' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Please tell us your name and how many seats you need.', deadline: '2027-04-30', closing: ['Bring a real problem', 'We will email the photographs of every board to you on Monday.', 'Mrunal, Joel and the Tarang team']
   }
 });
+config.demo.gallery = { show: true, title: 'First sketch, final version', items: [{ photo: 'asset:mrunal', caption: 'Mrunal, who asks why five times' }, { photo: 'asset:joel', caption: 'Joel, who draws the bad version first' }] };
+config.assets = {
+  mrunal: { src: '/assets/nyotly-birthday/04-adults/woman-floral-top-c.webp', alt: 'A sample photograph of a woman smiling' },
+  joel: { src: '/assets/nyotly-birthday/04-adults/man-denim-shirt-c.webp', alt: 'A sample photograph of a man in a denim shirt' }
+};
 export default config;
