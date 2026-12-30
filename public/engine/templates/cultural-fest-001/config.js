@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Cultural fest: a block-printed folk poster in pieces. One touch and the mask, dance hands, dhol, palette, mike and ghungroos
-// fly in and print themselves into one picture. The mask is a generic folk-theatre mask, not a deity or one named tradition.
-// Art: scripts/art/d_cultural_fest.py. No fixed date in the year; the demo uses Saturday, 27 November 2027.
+// Cultural fest: a cloth puppet lies in a heap on the stage. The guest lifts the strings, he stands up, shakes himself and dances (own.js). Our own puppets; no deity and no one tradition's mask.
+// Artwork: lit puppets, horse dancer, printing block and dhol made by scripts/art/lit/mela.py. No fixed date in the year; sample date Saturday, 27 November 2027.
 export const config = design({
   id: 'cultural-fest-001', name: 'Block Print Poster', occasion: 'education', for: ['cultural-fest'], titleSuffix: 'Cultural fest invitation',
   words: { name: 'Fest or school name', sub: 'Line below (e.g. school name)', date: 'Fest date', time: 'Gates open' },
-  card: { opens: 'Put the poster together', style: 'Playful', palette: 'festive',
-    summary: 'A school cultural fest invitation: guests touch a poster in pieces and the mask, dance hands, dhol and mike print into one folk picture.',
-    features: ['Self-assembling poster opening', 'Original block-print artwork', 'Stage programme with timings', 'Craft and food stalls', 'Countdown to the fest', 'Venue with Google Maps', 'Family RSVP', 'Festive music'] },
+  card: { opens: 'Lift the puppet by his strings', style: 'Heritage', palette: 'festive',
+    summary: 'A school cultural fest invitation: a cloth puppet lies in a heap on the stage. Your guest lifts the strings, he stands up, shakes himself, and dances.',
+    features: ['A puppet to lift', 'A whole troupe on a small stage', 'Your words in a painted scroll border', 'Days on a dancer’s water pot', 'A printing block, a spinning skirt, an open tap and a dhol', 'Photos in mirror work', 'A horse dancer to the school gate', 'Palm fans for your notes', 'The guest’s name in printed letters', 'A drum circle to join'] },
   fonts: ['Rozha One', 'Hind:wght@400;500;600;700'],
   palette: { turmeric: '#FFC93C', indigo: '#23256B', madder: '#A31A28', pink: '#F0467E', leaf: '#157A5A' },
-  look: { foot: 'wide', cover: 'frame', cards: 'tag', count: 'tiles', info: 'notes', head: 'center' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [200, 390, 2.4], rsvp: { cam: [200, 420, 400], ar: 1 } },
-  opening: { act: 'tap', kicker: 'Something colourful is coming', sayKick: 'Our school celebrates', prompt: 'Tap to print the poster', label: 'Invitation: school cultural fest',
-    steps: [[60, 'fly'], [1500, 'beat']], nameAt: 1700, leaveAt: 5400 },
-  music: { mood: 'festive' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:26:00Z',
+  opening: { kicker: 'He is only resting', sayKick: 'Our school celebrates', prompt: 'Lift the strings', label: 'Invitation: school cultural fest' },
+  music: { mood: 'festive', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The dhol begins in', events: 'On stage and on the lawn', venue: 'Find us here', info: 'Before you come', rsvp: 'Is your family coming?' },
   demo: {
     cover: { partnerA: 'Rangdhara 2027', subtitle: 'Mango Grove School, Bhubaneswar', heading: 'The school cultural fest', message: 'Fourteen dances, one street play, and a great deal of dhol. All by our students.', date: '2027-11-27', time: '15:00', city: 'Bhubaneswar, Odisha' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Tell us how many are coming, so there is a chair for every grandparent.', deadline: '2027-11-20', closing: ['Come in your brightest', 'The children have been humming these songs for months. Now you will hear them properly.', 'Mango Grove School']
   }
 });
+config.demo.gallery = { show: true, title: 'In the green room', items: [{ photo: 'asset:ghoomar', caption: 'Class 5, Ghoomar, will not sit down' }, { photo: 'asset:natak', caption: 'Class 10, plays the tap' }] };
+config.assets = {
+  ghoomar: { src: '/assets/nyotly-birthday/02-children/girl-yellow-flower-crown-d.webp', alt: 'A sample photograph of a girl in a flower crown' },
+  natak: { src: '/assets/nyotly-birthday/02-children/boy-suspenders-laughing-a.webp', alt: 'A sample photograph of a boy laughing' }
+};
 export default config;

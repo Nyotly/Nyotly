@@ -1,0 +1,36 @@
+@import url(/engine/kit.css);
+/* The Wedding Album: green silk, burgundy leather, gold corners. Rozha One, a heavy Indian title face with Devanagari to match. */
+[data-theme="golden-jubilee-001"]{--bg:#0E3A2E;--card:#F6ECD4;--ink:#FBF3DE;--soft:#D9DEC9;--main:#F0C766;--main-d:#7C2630;--on:#1C2A14;--accent:#F0C766;--title:#F7DE94;--name:#F7DE94;--line:rgba(240,199,102,.36);--r:3px;--track:0;--art-h:55svh;--name-size:clamp(3.2rem,16vw,5.2rem);
+  --display:"Rozha One",Georgia,serif;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/golden-jubilee-001/assets/divider.svg);--dw:240px;--dh:56px;--rb:3px;
+  --gc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23FFF0B8'/%3E%3Cstop offset='.6' stop-color='%23C8922E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0H34Q19 3 15 15Q3 19 0 34Z' fill='url(%23a)'/%3E%3Cpath d='M4 4H24Q14 6 12 12Q6 14 4 24Z' fill='none' stroke='%237A5010'/%3E%3C/svg%3E")}
+[data-theme="golden-jubilee-001"] [lang="hi"]{font-family:"Rozha One",serif}
+body[data-theme="golden-jubilee-001"] :is(.music-ctl,.music-btn){color:#FFF6DE}body[data-theme="golden-jubilee-001"] .music-eq i{background:#FFF6DE}
+[data-theme="golden-jubilee-001"] .amp{color:#E89AA2!important}
+/* album pages on the silk */
+[data-theme="golden-jubilee-001"] :is(.invite-card,.vn-card,.rsvp-form,.rsvp-thanks){--ink:#2B2015;--soft:#5A4632;--main:#7C2630;--on:#FFF6DE;--title:#0E3A2E;--name:#0E3A2E;--line:rgba(60,40,20,.25);color:var(--ink);position:relative;box-shadow:0 0 0 8px #FFFDF5,0 22px 34px -10px rgba(0,12,8,.75);background:linear-gradient(90deg,#DCCBA4,#F6ECD4 12%,#F3E7CB)}
+[data-theme="golden-jubilee-001"] :is(.invite-card,.vn-card) .amp{color:#7C2630!important}
+[data-theme="golden-jubilee-001"] :is(.invite-card,.vn-card)::before,[data-theme="golden-jubilee-001"] :is(.invite-card,.vn-card)::after{content:"";position:absolute;width:34px;height:34px;background:var(--gc);inset:auto;top:-11px;left:-11px;border:0}
+[data-theme="golden-jubilee-001"] :is(.invite-card,.vn-card)::after{top:auto;left:auto;right:-11px;bottom:-11px;transform:rotate(180deg)}
+[data-theme="golden-jubilee-001"] .invite-card{transform:rotate(-1deg)}
+[data-theme="golden-jubilee-001"] .btn{color:var(--on)}[data-theme="golden-jubilee-001"] :is(.btn-line,.btn-ghost){color:var(--main)}
+/* the programme is the album board */
+.inv[data-lcards=panel] .sec-events .evs-list{--main:#7C2630;--on:#FFF3D6;background:#7C2630;border-radius:4px;box-shadow:inset 0 0 0 7px #7C2630,inset 0 0 0 8.5px #D9A53A,inset 14px 0 14px -8px #3A0D13,0 22px 34px -12px rgba(0,12,8,.75);padding:16px 8px}
+.inv[data-lcards=panel] .sec-events .evs-name{color:#F7DE94}
+[data-theme="golden-jubilee-001"] .sec-countdown{max-width:none;background:#7C2630;box-shadow:inset 0 6px 0 #7C2630,inset 0 8px 0 #D9A53A,inset 0 -6px 0 #7C2630,inset 0 -8px 0 #D9A53A;margin:20px 0;--soft:#F6ECD4}
+[data-theme="golden-jubilee-001"] .sec-countdown>*{max-width:596px;margin-inline:auto}
+[data-theme="golden-jubilee-001"] .rsvp-seal{background:radial-gradient(circle at 36% 28%,#FFF0B8,#E0B048 50%,#A87420);color:#2E1B06;box-shadow:0 0 0 5px #0E3A2E,0 0 0 7px #F0C766;outline:2px dotted #7A5010;outline-offset:-9px}
+[data-theme="golden-jubilee-001"] .info-ico{border-radius:3px}
+/* opening */
+body[data-theme="golden-jubilee-001"] .env.sc{--sc-bg:#082920;--sc-ink:#FBF3DE;--sc-accent:#F0C766;--sc-name:#F7DE94;--sc-say:7.4%;--sc-size:13.6cqw;--sc-pill:rgba(4,24,18,.92);--t:min(1,var(--p)*2.2);--l:max(0,(var(--p) - .28)/.72)}
+.sc-pic :is(.leaf,.tissue){transform-origin:0 50%}
+.sc .tissue{transform:scaleX(calc(1 - 2*var(--t))) skewY(calc(var(--t)*(1 - var(--t))*-34deg));opacity:calc(1.6 - var(--t)*1.6)}
+.sc .leaf{transform:scaleX(calc(1 - 2*var(--l))) skewY(calc(var(--l)*(1 - var(--l))*-34deg))}
+.sc .front{opacity:calc((.5 - var(--l))*1000)}
+.sc .shade{opacity:calc(1 - var(--l))}
+.sc .glint{opacity:0}.sc.s-colour .shade{opacity:0;transition:opacity .4s ease}
+.sc.s-glint .glint{opacity:1;transition:opacity .4s ease}.sc.s-glint .glint>g{animation:gjTw 1.7s ease-in-out infinite}.sc .glint>g:nth-child(2n){animation-delay:-.8s!important}@keyframes gjTw{50%{opacity:.1}}
+.sc:not(.s-begun) .tissue{animation:gjLift 4.6s ease-in-out infinite}@keyframes gjLift{0%,60%,100%{transform:none}78%{transform:scaleX(.96) skewY(-1.2deg)}}
+.gjPetals i{left:calc(var(--r)*100%);top:-4%;width:calc(2.4cqw + var(--q)*1.4cqw);height:calc(1.8cqw + var(--r)*1cqw);border-radius:70% 20% 70% 20%;background:#F0C766}.gjPetals i:nth-child(3n){background:#D4317A}.gjPetals i:nth-child(3n+1){background:#F08A14}
+.sc.s-glint .gjPetals i{animation:gjFall calc(3.2s + var(--q)*2.2s) calc(var(--r)*1.2s) ease-in both}
+@keyframes gjFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.95;transform:translate(calc((var(--q) - .5)*46cqw),108cqh) rotate(calc(var(--r)*800deg))}}
+[data-theme="golden-jubilee-001"] .inv{--foot:url(/engine/templates/golden-jubilee-001/assets/cover.svg);--foot-r:1.2}
