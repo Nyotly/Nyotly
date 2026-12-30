@@ -1,0 +1,26 @@
+from kit import *
+WD=K('#2a1206','#7a4420','#b87840','#e8b478','#fff0d8'); BR=K('#2e1a04','#9a6414','#dca03c','#ffe09a','#fffbe8'); STL=K('#141418','#5a5a60','#a8a8b4','#f0f0f6','#fff'); IV=K('#9a9486','#ece6d8','#fffdf6','#fff'); RD=K('#2a0206','#8a0e1e','#cc2234','#ff7a80','#fff'); YL=K('#6a4a00','#dca008','#fcd030','#fff0a0','#fffdf0'); BK=K('#08080a','#17171f','#2c2c38','#7a7a8c','#f0f0f8'); GR=K('#06280e','#1f6a2c','#48a04a','#b4e4a0','#f4fff0'); CR=K('#3a0a02','#b0341a','#e85c34','#ffb090','#fff'); BL=K('#0a1e3a','#1f5a94','#4a94d0','#a8d8f8','#fff'); PK=K('#7a2a4a','#e88aa8','#ffb8cc','#ffe4ec','#fff')
+def mk(W,H,w,h):
+    M=M_(f'0 0 {w} {h}',W,H); g=blank(W,H)
+    def L(p,R,c,k=1,sp=.18,st=0,gn=.0,sh=.34,d=6): m=M(p,st); drop(g,m,1,d,d,sh); over(g,lit(m,R,c,k,gn,sp=sp)); return m
+    return M,g,L
+def sui():
+    M,g,L=mk(210,1080,70,360); m=np.clip(M('<path d="M35 6Q50 8 50 34L46 120L38 330Q35 356 32 330L24 120L20 34Q20 8 35 6Z"/>')-M('<path d="M35 18Q41 20 41 36L39 72Q35 78 31 72L29 36Q29 20 35 18Z"/>'),0,1); drop(g,m,3,8,8,.4); over(g,metal(m,9,STL)); save(g,O+'sui-badi.webp',(140,720),88)
+def gaanth():   # a loose red ribbon knot
+    M,g,L=mk(900,720,300,240); L('<path d="M6 150Q60 110 118 128L128 168Q64 158 20 196Z"/>',18,RD,1,.4); L('<path d="M294 86Q240 128 184 112L174 72Q236 84 278 44Z"/>',18,RD,1,.4); L('<path d="M92 54Q150 8 206 50Q240 84 210 138Q176 196 112 184Q60 166 66 108Q70 72 92 54ZM116 84Q98 100 102 128Q110 152 140 154Q172 150 184 116Q190 86 164 74Q138 68 116 84Z" fill-rule="evenodd"/>',18,RD,1,.4); L('<path d="M58 126Q100 78 158 98Q216 118 244 86L254 124Q214 160 156 142Q108 126 78 164Z"/>',18,RD,1.1,.45); L('<path d="M136 60Q170 66 178 100Q184 140 156 176L122 168Q146 136 138 104Q134 82 112 74Z"/>',18,RD,1.1,.45); save(g,O+'gaanth.webp',(600,480),86)
+def patang():
+    M,g,L=mk(720,780,240,260); L('<path d="M120 8L228 116L120 224L12 116Z"/>',10,RD,.9,.14); L('<path d="M120 8L228 116H12Z"/>',10,YL,.9,.14); L('<path d="M120 60L170 116L120 172L70 116Z"/>',6,IV,.6,.1); L('<path d="M120 10V222M14 116Q120 40 226 116"/>',3,WD,1,.2,4); L('<path d="M120 222L92 256L120 244L148 256Z"/>',7,YL,1); save(g,O+'patang-laal.webp',(480,520),86)
+def fita():   # a wide ribbon with waves, for a name
+    W,H=1200,480; y,x=np.mgrid[0:H,0:W].astype(float); u=x/W; mid=H*.5+np.sin(u*6.6+.4)*34; hw=112+np.sin(u*9)*6; m=sm(-1.5,1.5,hw-np.abs(y-mid)); cut=np.where(u<.5,x-60-np.abs(y-mid)*-.35+40,W-60-x+np.abs(y-mid)*.35-0); m*=sm(-1.5,1.5,x-44-(112-np.abs(y-mid))*.45)*sm(-1.5,1.5,W-44-x-(112-np.abs(y-mid))*.45); s=.62+.42*np.cos(u*6.6+.4)+.10*np.sin(u*26+1); sh=np.clip(s,0,1.2); a,b,c=hexc('#7a0a18'),hexc('#cc2234'),hexc('#ff8a8c'); col=a+(b-a)*np.clip(sh*1.4,0,1)[...,None]+(c-b)*np.clip(sh*1.5-1,0,1)[...,None]*.8; col*=(.96+.04*np.sin(y*1.7))[...,None]; e=np.exp(-((hw-np.abs(y-mid)-9)/3.)**2)[...,None]; col=np.clip(col+e*.22,0,1); g=blank(W,H); drop(g,m,2,12,11,.4); over(g,np.dstack([col,m])); save(g,O+'fita.webp',(800,320),86)
+def pahiya():   # valve hand wheel
+    M,g,L=mk(900,900,300,300); ring=np.clip(M('<circle cx="150" cy="150" r="138"/>')-M('<circle cx="150" cy="150" r="106"/>'),0,1); sp=M(''.join(f'<path transform="rotate({i*72} 150 150)" d="M140 150L143 30H157L160 150Z"/>' for i in range(5))); drop(g,sp,2,10,9,.4); over(g,lit(sp,8,CR,1,sp=.3)); drop(g,ring,2,10,9,.42); over(g,lit(ring,15,CR,1.1,sp=.45)); L('<circle cx="150" cy="150" r="34"/>',14,CR,1,.4); m=M('<path d="M150 128L169 139V161L150 172L131 161V139Z"/>'); drop(g,m,1,4,4,.4); over(g,metal(m,6,STL)); save(g,O+'pahiya.webp',(600,600),86)
+def topi():
+    M,g,L=mk(720,600,240,200); L('<path d="M42 40H198L184 164H56Z"/>',30,BK,1,.4); L('<path d="M52 132H188L184 158H56Z"/>',6,RD,1,.4); L('<path d="M10 158Q120 134 230 158Q236 178 196 184Q120 196 44 184Q4 178 10 158Z"/>',10,BK,1,.45); save(g,O+'jaadu-topi.webp',(480,400),86)
+    M,g,L=mk(540,840,180,280)
+    for x,r in ((62,-8),(118,8)): L(f'<path transform="rotate({r} {x} 120)" d="M{x-17} 118Q{x-26} 20 {x} 8Q{x+26} 20 {x+17} 118Z"/>',14,IV,1); L(f'<path transform="rotate({r} {x} 120)" d="M{x-8} 108Q{x-13} 40 {x} 26Q{x+13} 40 {x+8} 108Z"/>',7,PK,1)
+    L('<path d="M90 92Q150 96 152 158Q150 210 90 214Q30 210 28 158Q30 96 90 92Z"/>',42,IV,1); L('<path d="M34 214Q90 190 146 214L156 280H24Z"/>',26,IV,1)
+    for x in (66,114): L(f'<ellipse cx="{x}" cy="148" rx="8" ry="10"/>',6,BK,1.2,.9)
+    L('<path d="M80 170H100L90 181Z"/>',5,PK,1); L('<path d="M82 188H98V206H82Z"/>',4,IV,1,.1); L('<path d="M60 222L90 236L120 222V254L90 240L60 254Z"/>',7,RD,1,.4); save(g,O+'khargosh.webp',(360,560),86)
+    M,g,L=mk(480,360,160,120); L('<path d="M12 60Q20 48 30 44Q56 14 92 18Q128 24 136 50Q144 52 150 60Q144 70 136 72Q124 100 86 104Q48 102 30 76Q18 72 12 60Z"/>',34,YL,1,.4,0,.06); save(g,O+'gola-nimbu.webp',(320,240),86)
+    M,g,L=mk(540,600,180,200); L('<path d="M52 132Q22 104 20 84Q24 70 38 78L58 96L48 34Q50 20 62 24L78 78L82 20Q90 8 100 20L102 78L118 30Q130 22 134 36L124 92Q132 118 122 140Z"/>',15,IV,1,.12); L('<path d="M50 136H126L130 164H46Z"/>',8,IV,1,.12); L('<path d="M44 160H132L140 200H36Z"/>',10,K('#1a0638','#4a1e9a','#7a44d8','#c4a4ff','#fff'),1,.3); save(g,O+'dastana.webp',(360,400),86)
+if __name__=='__main__': {k:v for k,v in globals().items() if callable(v)}[sys.argv[1]]()

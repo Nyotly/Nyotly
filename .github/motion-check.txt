@@ -8,7 +8,11 @@ award-ceremony-001
 award-ceremony-001@old
 thank-you-gathering-001
 thank-you-gathering-001@old
-teachers-day-001
-teachers-day-001@old
-grandparents-day-001
-grandparents-day-001@old
+dance-performance-001
+dance-performance-001@old
+talent-show-001
+talent-show-001@old
+trade-show-001
+trade-show-001@old
+investor-meet-001
+investor-meet-001@old
