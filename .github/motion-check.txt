@@ -1,5 +1,8 @@
-private-party-001
-private-party-001@old
-midnight-gala-nye-001
-sparkle-nye-001
-showroom-launch-001
+book-fair-001
+book-fair-001@old
+dinner-party-001
+dinner-party-001@old
+cocktail-party-001
+cocktail-party-001@old
+picnic-gathering-001
+picnic-gathering-001@old

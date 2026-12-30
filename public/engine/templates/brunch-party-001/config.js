@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Brunch: a pink kitchen window with venetian blinds. The guest pulls the cord; the slats turn one after another and the sun over the
-// city is a fried egg. Art: scripts/art/d_brunch_party.py. Demo date: Sunday 18 April 2027 (free choice, after Ram Navami on 15 April).
-// Many vegetarians in India do not eat eggs, so the menu says so clearly: besan chilla and avocado toast come from a separate pan.
+// Brunch: a pink toaster on the counter and one slice waiting. The guest pushes the lever down, the coil glows, and there is a ding (own.js). Artwork: lit pieces made by scripts/art/lit/brunch.py.
+// Demo date: Sunday 18 April 2027 (free choice, after Ram Navami on 15 April). Many vegetarians in India do not eat eggs, so the menu says clearly what is eggless and has its own pan.
 export const config = design({
   id: 'brunch-party-001', name: 'Sunny Side', occasion: 'parties', for: ['brunch-party'], titleSuffix: 'Brunch invitation', single: true,
   words: { name: 'Brunch name or host', sub: 'Line below the name', date: 'Brunch date', time: 'Doors open at' },
-  card: { opens: 'Open the kitchen blinds', style: 'Playful', palette: 'pastel',
-    summary: 'A brunch invitation: guests pull the cord, pink blinds turn open, and the sun outside the kitchen window is a big sunny-side egg.',
-    features: ['Pull-the-blinds opening', 'Original egg-sun and brunch artwork', 'The menu, course by course', 'Countdown inside the yolk', 'Home address with map', 'Eggless and vegan notes', 'Guest RSVP'] },
+  card: { opens: 'Push the toast down', style: 'Playful', palette: 'pastel',
+    summary: 'A brunch invitation: a pink toaster and one slice waiting. Your guest pushes the lever down, the coil glows, and with a ding the toast jumps up and so does the name.',
+    features: ['A toaster lever to push', 'Pancakes to stack too high', 'Letter in a checked napkin', 'Days on a wind-up timer', 'A plate for every course', 'Photos in a cup of coffee', 'An orange that rolls to the door', 'Jam jars for your notes', 'A place laid with the guest’s name', 'A coffee press to push'] },
   fonts: ['Bagel Fat One', 'DM Sans:wght@400;500;600;700'],
   palette: { pink: '#FFC7D1', yolk: '#FFB81C', white: '#FFFFFF', red: '#B4232F', ink: '#44202B' },
-  look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'big', info: 'grid' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 170, dir: 1 }, kicker: 'It is late. Wake up.', sayKick: 'Good morning from', prompt: 'Pull the blind cord', label: 'Invitation: a brunch party',
-    steps: [[60, 'open'], [400, 'sun'], [900, 'pop']], nameAt: 1500, leaveAt: 5000 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:04:00Z',
+  opening: { kicker: 'It is late. Wake up.', sayKick: 'Good morning from', prompt: 'Push the lever down', label: 'Invitation: a brunch party' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The pan gets hot in', events: 'The menu', venue: 'Which kitchen', info: 'How do you like it?', rsvp: 'Shall we set a plate?' },
   demo: {
     cover: { partnerA: 'Sunny Side Sunday', subtitle: 'a very late breakfast', heading: 'No alarms, please', message: 'Coffee from eleven. Pyjama tops are allowed.', date: '2027-04-18', time: '11:00', city: 'Bandra West, Mumbai' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Tell us how many are coming, and how you like your eggs, if at all.', deadline: '2027-04-15', closing: ['Sleep in, then come', 'We will keep the coffee hot.', 'Naina & Karan']
   }
 });
+config.demo.gallery = { show: true, title: 'At the bottom of the cup', items: [{ photo: 'asset:naina', caption: 'Naina, before coffee' }, { photo: 'asset:karan', caption: 'Karan, after four pancakes' }] };
+config.assets = {
+  naina: { src: '/assets/nyotly-birthday/04-adults/woman-pink-offshoulder-b.webp', alt: 'A sample photograph of a woman smiling' },
+  karan: { src: '/assets/nyotly-birthday/04-adults/man-denim-shirt-c.webp', alt: 'A sample photograph of a man in a denim shirt' }
+};
 export default config;

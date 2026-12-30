@@ -1,19 +1,18 @@
 import { design } from '../../kit.js';
-// Dinner party: the host's long table seen from the head chair, five odd candles, apricots and a handwritten menu. The guest lights
-// each candle and the room comes up from dark to warm. Art: scripts/art/d_dinner_party.py. Demo date: Friday 23 April 2027 (free choice).
+// Dinner party: a dark room and a box of matches. The guest draws one match along the strip, it flares, and the first candle is lit (own.js). Artwork: lit pieces made by
+// scripts/art/lit/dinner.py. Demo date: Friday 23 April 2027 (free choice).
 export const config = design({
   id: 'dinner-party-001', name: 'Five Candles', occasion: 'parties', for: ['dinner-party'], titleSuffix: 'Dinner party invitation', single: true,
   words: { name: 'Dinner name or host', sub: 'Line below the name', date: 'Dinner date', time: 'Come at' },
-  card: { opens: 'Light the five candles', style: 'Modern', palette: 'dark',
-    summary: 'A dinner party invitation: guests light five odd candles along the host’s table, the room turns warm, and a handwritten menu follows.',
-    features: ['Candle-lighting opening', 'Original long-table artwork', 'Handwritten menu page', 'Countdown to dinner', 'Flat number and map', 'RSVP with food notes', 'Background music'] },
-  fonts: ['Nanum Pen Script', 'Young Serif', 'Figtree:wght@400;500;600;700'],
+  card: { opens: 'Strike one match', style: 'Modern', palette: 'dark',
+    summary: 'A dinner party invitation: a dark room and a box of matches. Your guest strikes one along the strip, it flares, the first candle is lit and the room turns warm.',
+    features: ['A match to strike', 'Five odd candles to light', 'Letter held to the fridge by fruit', 'Days on a kitchen scale', 'A silver cover to lift for every course', 'Photos in crooked frames', 'A scooter up to the tower', 'A spice box for your notes', 'A table plan with one empty chair', 'The last of the pudding'] },
+  fonts: ['Gloock', 'Figtree:wght@400;500;600;700'],
   palette: { midnight: '#0F332D', apricot: '#F6A86F', butter: '#F3CF70', raspberry: '#B93A4E', linen: '#FFF3E0' },
-  look: { foot: 'scene', cover: 'card', cards: 'plain', count: 'line', info: 'grid' },
-  live: true, acts: { leave: [200, 420, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
-  opening: { act: 'each', kicker: 'The table is laid', sayKick: 'Come and sit down at', prompt: 'Light all five candles', label: 'Invitation: a dinner party', eachWait: 700,
-    steps: [[100, 'lit']], nameAt: 700, leaveAt: 4200 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:04:00Z',
+  opening: { kicker: 'Who has the matches?', sayKick: 'Come and sit down at', prompt: 'Strike it along the strip', label: 'Invitation: a dinner party' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'We sit down in', events: 'Tonight’s menu', venue: 'Which bell to ring', info: 'From the kitchen', rsvp: 'Shall we lay your place?' },
   demo: {
     cover: { partnerA: 'Supper at 9B', subtitle: 'one long table, ten friends', heading: 'Anju & Thomas are cooking', message: 'The stew goes on at noon. The good plates are out and we borrowed two chairs from next door.', date: '2027-04-23', time: '19:30', city: 'Panampilly Nagar, Kochi' },
@@ -24,4 +23,9 @@ export const config = design({
     rsvp: 'There are ten chairs, so a clear yes or no really helps.', deadline: '2027-04-18', closing: ['Come hungry', 'Ring the bell twice. If nobody answers, we are frying something.', 'Anju & Thomas']
   }
 });
+config.demo.gallery = { show: true, title: 'Above the sideboard', items: [{ photo: 'asset:anju', caption: 'Anju, before the frying' }, { photo: 'asset:thomas', caption: 'Thomas, who borrowed the chairs' }] };
+config.assets = {
+  anju: { src: '/assets/nyotly-birthday/04-adults/woman-magenta-saree-d.webp', alt: 'A sample photograph of a woman in a saree' },
+  thomas: { src: '/assets/nyotly-birthday/04-adults/man-maroon-suit-b.webp', alt: 'A sample photograph of a man in a suit' }
+};
 export default config;
