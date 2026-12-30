@@ -1,10 +1,13 @@
 // Clear by Design — one badly tangled ball of string. The guest pulls the end, hand over hand, until there is nothing left but a straight line.
 // Below: a wire basket for the first bad drafts, a letter under the cover of a spiral pad, the days in pencil with a rubber, a marker for every part of the plan, photographs that start as sketches,
 // a pencil that draws the way there, bulbs for the notes, a pencil stamped with the guest's own name, and a board to wipe clean.
-import { party, h, svg, clamp, timeOf } from '../../party-kit/party.js';
+import { party, h, svg as likha, clamp, timeOf } from '../../party-kit/party.js';
+import { paint } from '../../party-kit/paint.js';
+import CHITRA from './paint.js';
 import { again, bits, box, curve, hold, trail, words } from '../../party-kit/bits.js';
 import { loop, ownOpening } from '../../openings/shell.js';
 
+const svg = paint(likha, CHITRA);
 export const opening = args => ownOpening(args, 'yx', s => {
   const W = words(s, args), ball = h('i', { class: 'yx-uljhan' }), dor = h('i', { class: 'yx-dor' }), b = box(s, h('i', { class: 'yx-saaya' }), dor, ball, h('i', { class: 'yx-pencil' })); s.stage.prepend(h('i', { class: 'yx-takhta' }));
   // p: how much of the string is out (0 to 1); the ball gets smaller by what has left it, and keeps standing on the table

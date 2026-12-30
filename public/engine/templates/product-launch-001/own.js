@@ -1,10 +1,13 @@
 // First Light — an eclipse. A dark disc sits exactly over the light; the guest slides it away, first a thin ring, then one bright bead, then all of it.
 // Below: a polished sphere that turns and gives nothing away (it is nobody's product), a letter under the lid of a black box, the days in light tubes, the pass, the clicker and the glass for the evening,
 // photographs that come together out of layers, streets that light up behind you, touch pads for the notes, a plate that a laser cuts the guest's name into, and the lid, put back.
-import { party, h, svg, clamp, timeOf } from '../../party-kit/party.js';
+import { party, h, svg as likha, clamp, timeOf } from '../../party-kit/party.js';
+import { paint } from '../../party-kit/paint.js';
+import CHITRA from './paint.js';
 import { again, bits, box, curve, hold, trail, words } from '../../party-kit/bits.js';
 import { loop, ownOpening } from '../../openings/shell.js';
 
+const svg = paint(likha, CHITRA);
 export const opening = args => ownOpening(args, 'nz', s => {
   const W = words(s, args), ch = h('i', { class: 'nz-chaand' }), b = box(s, h('i', { class: 'nz-prabha' }), h('i', { class: 'nz-suraj' }), h('i', { class: 'nz-moti' }), ch); s.stage.prepend(h('i', { class: 'nz-raat' }));
   // the disc (radius 124) sits over the light (radius 120); d is how far it has moved, a the way it went
