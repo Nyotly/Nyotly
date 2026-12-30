@@ -48,6 +48,9 @@ def marsh():
 def mitten():
     W,H=630,780; M=M_('0 0 210 260',W,H); g=blank(W,H); st=lambda x,y,a,b:(y>a)&(y<b); dia=lambda x,y,a,b:(np.abs(((x-8)/26)%1-.5)*26+np.abs(y-a)<b)
     wool(M,g,W,H,3.,'<path d="M62 178V96Q62 20 114 20T166 96V178ZM66 146Q18 128 22 88Q28 66 48 82Q56 96 70 102Z"/>',((112,11,dia),(62,64.5,st),(150,152.5,st)),34); c=bunai('#fff6e4','#a8906a',W,H,7,7); m=M('<path d="M56 174H172V236Q114 246 56 236Z"/>'); drop(g,m,1,6,6,.35); q=lit(m,26,GT,.9,sp=.05)[...,:3].mean(-1); over(g,np.dstack([np.clip(c*(q[...,None]*1.25+.08),0,1),m])); save(g,O+'dastana-oon.webp',(420,520),88)
+def patti():   # a fair isle band that repeats sideways: 24 stitches of 10 units
+    W,H=720,264; y,x=np.mgrid[0:H,0:W]/3.; c=bunai('#d42a52','#5a0820',W,H); w=bunai('#fff6e4','#a8906a',W,H); n=bunai('#2a5a8a','#0c2440',W,H); X=np.floor(x/10)%12; Y=np.floor((y+np.abs((x/10)%1-.5)*11)/9)
+    t=np.abs(X-6)+np.abs(Y-4.6); c=np.where((np.abs(t-3)<.7)[...,None],w,c); c=np.where((t<1.1)[...,None],n,c); c=np.where((((Y==0)|(Y==9))&(X%2==0))[...,None],w,c); save(solid(np.clip(c*1.1,0,1)),O+'patti-oon.webp',(480,176),84)
 def pompom(): g=blank(480,480); pom(g,80,80,66,3.,('#f0486e','#5a0820')); save(g,O+'pompom.webp',(360,360),88)
 def siddu():
     M,g,L=mk(840,480,280,160); L('<ellipse cx="140" cy="104" rx="132" ry="46"/>',9,WD,.9,.2,0,.2,.35,5); BUN=K('#8a6a44','#d8bc92','#f6e8cc','#fffaf0')
@@ -58,4 +61,4 @@ def campers():
     mf=Image.open(O+'muffler.webp').convert('RGBA'); cp=im(cap)
     for i,who in enumerate(('bachcha0','bachcha1','bachcha3','bachcha2')):
         k=Image.open(O+who+'.webp').convert('RGBA'); k=k.crop(k.getbbox()); k=k.resize((int(k.width*540/k.height),540),Image.LANCZOS); b=Image.new('RGBA',(480,620),(0,0,0,0)); b.alpha_composite(k,(240-k.width//2,76)); shp(b,cp,134,34,212); shp(b,mf,150,302,180); b.save(O+f'pahadi{i}.webp',quality=88)
-if __name__=='__main__': {'deodar':deodar,'makaan':makaan,'himputla':himputla,'marsh':marsh,'mitten':mitten,'pompom':pompom,'siddu':siddu,'campers':campers}[sys.argv[1]]()
+if __name__=='__main__': {'deodar':deodar,'makaan':makaan,'himputla':himputla,'marsh':marsh,'mitten':mitten,'pompom':pompom,'patti':patti,'siddu':siddu,'campers':campers}[sys.argv[1]]()
