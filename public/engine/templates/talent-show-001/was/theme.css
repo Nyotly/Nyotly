@@ -1,0 +1,50 @@
+@import url(/engine/kit.css);
+/* Three Buzzers: show-light magenta, yellow and buzzer cyan; Bowlby One's heavy letters like a lit theatre sign. */
+[data-theme="talent-show-001"]{--bg:#FFF1F8;--card:#FFFFFF;--ink:#3A1058;--soft:#63447A;--main:#B5106F;--main-d:#7E0A54;--accent:#FFD21F;--title:#B5106F;--r:16px;--tw:400;--track:0;--name-size:clamp(2.1rem,10vw,3.4rem);--name-size-wide:clamp(2.6rem,4vw,4rem);--art-h:50svh;
+  --display:"Bowlby One","Outfit",sans-serif;--body:"Outfit",system-ui,sans-serif;--divider:url(/engine/templates/talent-show-001/assets/divider.svg);--dw:200px;--dh:40px}
+[data-theme="talent-show-001"] .sec-title{font-size:clamp(1.4rem,6vw,2rem)}
+[data-theme="talent-show-001"] :is(.sec-head .sec-title){border-radius:12px;box-shadow:0 6px 0 #7E0A54}
+@media (max-width:899px){[data-theme="talent-show-001"] .cover-inner{border-top:8px solid #FFD21F}}
+[data-theme="talent-show-001"] .invite-names{font-size:clamp(1.6rem,7vw,2.1rem)}
+[data-theme="talent-show-001"] .invite-card{border:10px solid #B5106F;box-shadow:inset 0 0 0 3px #FFD21F;background:#fff}
+[data-theme="talent-show-001"] .sec-countdown{max-width:none;background:repeating-conic-gradient(from 0deg at 50% 60%,#FFD21F 0 10deg,#FFDC4D 10deg 20deg)}
+[data-theme="talent-show-001"] .sec-countdown>*{max-width:560px;margin-left:auto;margin-right:auto}
+/* tiles are buzzers: a dome on a chrome ring */
+[data-theme="talent-show-001"] .cd-cell{border-radius:46% 46% 40% 40%/58% 58% 38% 38%;padding:20px 4px 16px;box-shadow:0 7px 0 #fff,0 11px 0 #A9B0D0,inset 0 5px 8px rgba(255,255,255,.35)}
+[data-theme="talent-show-001"] .cd-cell b{font-size:clamp(1.4rem,6.4vw,2.1rem)}
+[data-theme="talent-show-001"] .cd-cell:nth-child(2){background:#3E1570}[data-theme="talent-show-001"] .cd-cell:nth-child(3){background:#0B6B7E}[data-theme="talent-show-001"] .cd-cell:nth-child(4){background:#A83A08}
+[data-theme="talent-show-001"] .evs:nth-child(2) .evs-body::before{background:#3E1570}[data-theme="talent-show-001"] .evs:nth-child(3) .evs-body::before{background:#0B6B7E}
+[data-theme="talent-show-001"] .evs-name{font-size:clamp(1.15rem,5vw,1.45rem);color:#3A1058}
+[data-theme="talent-show-001"] :is(.vn-card h3,.venue-name){font-size:1.2rem;color:#3A1058}
+[data-theme="talent-show-001"] .info-ico{background:#FFD21F;color:#3A1058;border-radius:0;width:58px;height:58px;clip-path:polygon(50% 0,64% 29%,98% 35%,74% 60%,80% 95%,50% 79%,20% 95%,26% 60%,2% 35%,36% 29%)}
+[data-theme="talent-show-001"] .info-ico svg{width:20px;height:20px}
+[data-theme="talent-show-001"] .info-item b{color:#B5106F}
+/* reply: the fourth buzzer is yours */
+[data-theme="talent-show-001"] .sec-rsvp{max-width:none;background:linear-gradient(#5A21A0,#3E1570);--soft:#F1E4FF;color:#fff}
+[data-theme="talent-show-001"] .sec-rsvp>*{max-width:560px;margin-left:auto;margin-right:auto}
+[data-theme="talent-show-001"] .sec-rsvp .sec-title{background:#FFD21F;color:#3A1058;box-shadow:0 6px 0 #D99A00}
+[data-theme="talent-show-001"] .rsvp-seal{background:radial-gradient(circle at 38% 28%,#D9348F,#B5106F 60%);box-shadow:0 0 0 7px #fff,0 0 0 9px #A9B0D0,0 14px 0 6px #8C94B8}
+[data-theme="talent-show-001"] .rsvp-seal span{font-size:1.1rem}
+[data-theme="talent-show-001"] .rsvp-hint{margin-top:26px}
+[data-theme="talent-show-001"] :is(.rsvp-form,.rsvp-thanks){--soft:#63447A}
+[data-theme="talent-show-001"] .closing-title{font-size:clamp(1.6rem,7vw,2.3rem)}[data-theme="talent-show-001"] .closing-sig{font-size:1.1rem}
+/* opening */
+body[data-theme="talent-show-001"] .env.sc{--sc-bg:#C2147A;--sc-ink:#fff;--sc-accent:#FFD21F;--sc-name:#FFE45C;--sc-say:7%;--sc-size:10.4cqw;--sc-weight:400;--sc-pill:#fff;--sc-pill-ink:#3A1058}
+.sc .tb-dome{transition:transform .22s cubic-bezier(.3,1.6,.5,1)}.sc .sc-pic svg .tb-dome{transform-origin:50% 100%}
+.sc .on .tb-dome{transform:scaleY(.62);animation:tbPress .42s ease-out}@keyframes tbPress{0%{transform:none}40%{transform:scaleY(.4)}100%{transform:scaleY(.62)}}
+.sc .tb-b:not(.on) .tb-dome{animation:tbInvite 4.5s ease-in-out infinite}.sc .tb-b1:not(.on) .tb-dome{animation-delay:-3s}.sc .tb-b2:not(.on) .tb-dome{animation-delay:-1.5s}
+@keyframes tbInvite{0%,24%,100%{transform:none}12%{transform:scaleY(.86)}}
+.sc :is(.tb-l,.tb-bm,.tb-s,.tb-face,.tb-beams,.tb-spin,.tb-act){opacity:0}
+.sc:has(.tb-b0.on) :is(.tb-l0,.tb-bm0,.tb-s0),.sc:has(.tb-b1.on) :is(.tb-l1,.tb-bm1,.tb-s1),.sc:has(.tb-b2.on) :is(.tb-l2,.tb-bm2,.tb-s2){opacity:1;transition:opacity .3s ease .08s}
+.sc.s-star :is(.tb-face,.tb-beams,.tb-spin){opacity:1;transition:opacity .5s ease}
+.sc.s-star .tb-spin{animation:tbSpin 60s linear infinite}@keyframes tbSpin{to{transform:rotate(360deg)}}
+.sc .tb-mic{transform:none}
+.sc .tb-act{transform:translateY(26px) scale(.4)}.sc .sc-pic svg .tb-act{transform-origin:50% 100%}
+.sc.s-acts .tb-act{opacity:1;transform:none;transition:transform .7s calc(var(--i)*150ms) cubic-bezier(.3,1.7,.5,1),opacity .2s calc(var(--i)*150ms)}
+.tb-conf i{left:calc(var(--r)*100%);top:-3%;width:2.6cqw;height:1.5cqw;background:#FFD21F;border-radius:1px}.tb-conf i:nth-child(3n){background:#1FD0DC}.tb-conf i:nth-child(3n+1){background:#fff}.tb-conf i:nth-child(5n){border-radius:50%;width:2cqw;height:2cqw;background:#FF8A3D}
+.sc.s-star .tb-conf i{animation:tbFall calc(2.4s + var(--r)*1.8s) calc(var(--q)*1.6s) linear both}
+@keyframes tbFall{0%{opacity:0;transform:none}8%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*30cqw),104cqh) rotate(calc(var(--r)*1080deg))}}
+/* short phones and laptops crop the picture: lift the name */
+@media (min-aspect-ratio:9/16){body[data-theme="talent-show-001"] .env.sc{--sc-size:9cqw}}
+@media (min-aspect-ratio:9/16){body[data-theme="talent-show-001"] .env.sc>.sc-prompt{bottom:8px}}
+[data-theme="talent-show-001"] .inv{--foot:url(/engine/templates/talent-show-001/assets/cover.svg);--foot-r:1.2}
