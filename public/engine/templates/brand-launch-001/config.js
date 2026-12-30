@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Brand launch: four cut pieces (half-disc, disc, square, arc) lie on a designer's bench. Each one the guest touches snaps into its
-// place on the drawing wall; together they make an abstract mark that belongs to no company, and the wall becomes a poster.
-// Art: scripts/art/d_brand_launch.py. Brand, people and venue are invented. Demo date: Thursday 10 June 2027.
+// Brand launch: the new sign has gone up crooked. The guest turns it by hand until the bubble in the spirit level sits between the lines (own.js). The brand is invented; its mark is a round and a
+// square block. Artwork: lit pieces made by scripts/art/lit/takhta.py. Demo date: Thursday 10 June 2027.
 export const config = design({
   id: 'brand-launch-001', name: 'Four Pieces', occasion: 'corporate', for: ['brand-launch'], titleSuffix: 'Brand launch invitation',
   words: { name: 'Brand, event or company name', sub: 'Line below the name', date: 'Launch date', time: 'Doors open at' },
-  card: { opens: 'Place four shapes, make one mark', style: 'Minimal', palette: 'light',
-    summary: 'A brand launch invitation: guests place four cut shapes on a drawing wall, they become one mark, and the evening’s plan and reply form follow.',
-    features: ['Build-the-mark opening', 'Original geometric poster art', 'Programme for the evening', 'Countdown to the launch', 'Venue with Google Maps', 'Guest and press RSVP'] },
+  card: { opens: 'Straighten the new sign', style: 'Modern', palette: 'light',
+    summary: 'A brand launch invitation: the new sign has gone up crooked. Your guest turns it by hand until the bubble in the spirit level sits between the lines, and then it is straight for good.',
+    features: ['A crooked sign to straighten', 'Four blocks that build furniture', 'Letter in a flat pack box', 'Days on the end of a tape', 'Stool, screwdriver and vada pav', 'Photos that go from round to square', 'A wooden train to the door', 'Screws to tighten for your notes', 'A plank with the guest’s name burnt in', 'An umbrella for June'] },
   fonts: ['Jost:wght@400;600;700', 'Work Sans:wght@400;600;700'],
   palette: { paper: '#F6F5F0', red: '#E0301E', blue: '#1646C8', yellow: '#FFC21A', ink: '#16161A' },
-  look: { foot: 'scene', cover: 'split', cards: 'tag', count: 'tiles', info: 'grid', head: 'left' },
-  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
-  opening: { act: 'each', eachWait: 650, kicker: 'A new name is ready', sayKick: 'Say hello to', prompt: 'Place the four pieces', label: 'Invitation: brand launch',
-    steps: [[60, 'snap'], [450, 'poster']], nameAt: 1100 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'That is not straight', sayKick: 'Say hello to', prompt: 'Straighten the sign', label: 'Invitation: brand launch' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Doors open in', events: 'The evening', venue: 'Where', info: 'Good to know', rsvp: 'Are you coming?', closing: 'See you at the wall' },
   demo: {
     cover: { partnerA: 'Gol Chaukor', subtitle: 'Furniture for small homes', heading: 'Brand launch', message: 'Round tables, square stools and a new name on the door. Come and meet the brand before it opens to everyone.', date: '2027-06-10', time: '18:00', city: 'Mumbai, Maharashtra' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Tell us how many, and we will set out enough stools.', deadline: '2027-06-04', closing: ['See you at the wall', 'The mark goes up at seven. Come a little early and help us hold the ladder.', 'Zenobia, Nikhil & the workshop']
   }
 });
+config.demo.gallery = { show: true, title: 'Round, then square', items: [{ photo: 'asset:zenobia', caption: 'Zenobia, who says round' }, { photo: 'asset:nikhil', caption: 'Nikhil, who says square' }] };
+config.assets = {
+  zenobia: { src: '/assets/nyotly-birthday/04-adults/woman-lilac-dress-d.webp', alt: 'A sample photograph of a woman smiling' },
+  nikhil: { src: '/assets/nyotly-birthday/04-adults/man-denim-shirt-c.webp', alt: 'A sample photograph of a man in a denim shirt' }
+};
 export default config;
