@@ -27,4 +27,4 @@
 .hy .bt-open{width:50px;height:66px}.hy-mb{position:absolute;inset:12px 0 0;border-radius:12px;background:radial-gradient(circle at 7px 7px,#F2C23A 0 6px,transparent 7px) 0 20px/14px 14px,linear-gradient(transparent 38%,#C62A1E 38%),#D5ECE4;box-shadow:0 0 0 3px #3A1410,0 0 0 5px #fff,0 6px 8px rgba(50,0,0,.4)}.hy-mb::before{content:"";position:absolute;left:4px;right:4px;top:-13px;height:12px;border-radius:4px;background:#C62A1E;box-shadow:0 0 0 3px #3A1410}.hy .bt-list a{background:#FFF9E6;color:#3A1410;box-shadow:0 0 0 2px #3A1410}.hy .bt-list a[aria-current]{background:#C62A1E;color:#fff}
 .hy-mohar{right:8px;top:56px;width:44px;height:44px}
 
-.hy .bt-tip{background:#FFC93C;color:#3A1410}
+.hy:not(#_) .bt-tip.bt-tip{background:#FFC93C;color:#3A1410}

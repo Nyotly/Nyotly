@@ -28,3 +28,5 @@
 .uz-mimosa.sec-closing{--pk-title:#FFDC6A;--pk-ink:#fff;--pk-soft:#E6D9FA;--pk-main:#F5BE1B;--pk-on:#2B1050}.uz-naari{width:31.500%}.uz-manch .n0{left:.500%;bottom:34.500%}.uz-manch .n1{left:34.300%;bottom:36%}.uz-manch .n2{left:68%;bottom:34.500%}.uz-manch .n3{left:.500%}.uz-manch .n4{left:34.300%}.uz-manch .n5{left:68%}
 
 .zu{--bt-a:7.700vw}
+
+.zu .bt-ask b{font-size:min(7.600vw,3.400rem)}
