@@ -1,6 +1,4 @@
-deepdaan-puja-001
-deepdaan-puja-001@old
-hanuman-chalisa-001
-hanuman-chalisa-001@old
-aangan-kolam-puja-001
-gurpurab-001
+havan-puja-001
+havan-puja-001@old
+jagran-001
+jagran-001@old
