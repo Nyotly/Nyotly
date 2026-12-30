@@ -1,21 +1,18 @@
 import { design } from '../../kit.js';
-// College freshers' party: a new student's ID card on a lanyard. The guest swipes it through the campus gate; the red crosses go out,
-// the lamps turn green, and the gate slides open on a tunnel of light and music bars. Hosted by the seniors, and clearly ragging-free
-// (ragging is banned in Indian colleges under the UGC regulations of 2009).
-// Art: scripts/art/d_college_freshers.py. No fixed date in the year; most are held in August or September. Demo: Saturday, 28 August 2027.
+// College freshers' party: a dark hall and one glow stick. The guest bends it until it cracks, it lights up and the rest of the hall answers (own.js). College and people are invented.
+// Artwork: lit hands, microphone, headphones and bus made by the scripts in scripts/art/lit; light drawn in own.js and theme.css. Demo date: Saturday, 28 August 2027.
 export const config = design({
   id: 'college-freshers-001', name: 'Swipe In', occasion: 'education', for: ['college-freshers'], titleSuffix: 'College Freshers’ Party invitation',
   words: { name: 'Party name', sub: 'Line below (e.g. your department and college)', date: 'Party date', time: 'Gates open at' },
-  card: { opens: 'Swipe an ID card', style: 'Modern', palette: 'dark',
-    summary: 'A college freshers’ party invitation: guests swipe a new ID card through the campus gate, red lamps turn green, and the gate slides open on lights and music bars.',
-    features: ['Swipe-to-enter opening', 'Original ID card and light tunnel artwork', 'Set times', 'Entry and no-ragging rules', 'Countdown to gates open', 'Venue with Google Maps', 'Guest list by RSVP', 'Party music'] },
+  card: { opens: 'Crack the glow stick', style: 'Bold', palette: 'dark',
+    summary: 'A college freshers’ invitation: a dark hall and one glow stick. Your guest bends it until it cracks, it lights up, the rest of the hall answers and the name appears.',
+    features: ['A glow stick to crack', 'Raised hands that wave', 'An ID card on a lanyard', 'Days in neon tube', 'Card swap, open mic and a DJ', 'Photos outlined in light', 'A night bus to the gate', 'Wristbands for your house rules', 'A card printed with the guest’s name', 'A turnstile to push'] },
   fonts: ['Unbounded:wght@600;700;800', 'Chakra Petch:wght@400;500;600;700'],
   palette: { acid: '#C8FF00', black: '#0A0C0A', aqua: '#5BFFB0', white: '#F6F9F2', red: '#FF3B3B' },
-  look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'tiles', info: 'list', head: 'left' },
-  live: true, acts: { leave: [200, 420, 2.6], rsvp: { cam: [200, 440, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'x', by: 230, dir: 1 }, kicker: 'New here?', sayKick: 'Access granted', prompt: 'Swipe your card right', label: 'Invitation: college freshers’ party',
-    steps: [[60, 'ok'], [420, 'gate'], [800, 'beat']], nameAt: 1300, leaveAt: 4900 },
-  music: { mood: 'festive' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'The hall is dark', sayKick: 'Access granted', prompt: 'Bend it until it cracks', label: 'Invitation: college freshers’ party' },
+  music: { mood: 'festive', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Gate opens in', events: 'Set times', venue: 'Drop pin', info: 'House rules', rsvp: 'Get on the list' },
   demo: {
     cover: { partnerA: 'First Swipe', subtitle: 'Freshers’ party, School of Design (demo)', heading: 'College freshers’ party', message: 'Your ID card finally works. Use it for something better than the library.', date: '2027-08-28', time: '18:00', city: 'Hyderabad, Telangana' },
@@ -26,4 +23,9 @@ export const config = design({
     rsvp: 'Put your name down so we can print your card for the swap.', deadline: '2027-08-24', closing: ['See you inside', 'Come alone if you like. You will not leave that way.', 'Second years, School of Design']
   }
 });
+config.demo.gallery = { show: true, title: 'Who is who', items: [{ photo: 'asset:srilekha', caption: 'Srilekha, second year, decks' }, { photo: 'asset:ayaan', caption: 'Ayaan, second year, also decks' }] };
+config.assets = {
+  srilekha: { src: '/assets/nyotly-birthday/04-adults/woman-pink-offshoulder-b.webp', alt: 'A sample photograph of a woman smiling' },
+  ayaan: { src: '/assets/nyotly-birthday/04-adults/man-denim-shirt-c.webp', alt: 'A sample photograph of a man laughing' }
+};
 export default config;
