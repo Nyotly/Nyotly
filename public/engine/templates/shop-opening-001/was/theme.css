@@ -1,0 +1,29 @@
+@import url(/engine/kit.css);
+/* Shutter Up: the colours of a sign painter's tins: vermilion, chrome yellow, peacock blue on mint. Shrikhand's fat brush letters with a painted shade. */
+[data-theme="shop-opening-001"]{--bg:#E4F4ED;--card:#FFFDF3;--ink:#2B1A14;--soft:#54423A;--main:#B3221B;--main-d:#7F130D;--accent:#FFCF3A;--title:#B3221B;--name:#B3221B;--r:12px;--track:.01em;
+  --display:"Shrikhand","Hind",serif;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/shop-opening-001/assets/divider.svg);--dw:220px;--dh:38px;--seal:46% 46% 14px 14px;--art-h:52svh;--art-pos:50% 78%;--name-size:clamp(2.5rem,11.5vw,4rem)}
+[data-theme="shop-opening-001"] .cover-names{text-shadow:2px 2px 0 #FFCF3A,3.5px 3.5px 0 #14506B}
+[data-theme="shop-opening-001"] .cover-sub{color:#14506B}
+/* every heading is a small painted board */
+[data-theme="shop-opening-001"] .inv[data-lhead=badge] .sec-title{background:#FFDC55;color:#A31B14;border-radius:14px;box-shadow:inset 0 0 0 3px #FFDC55,inset 0 0 0 5px #B3221B,0 0 0 5px #14506B;padding:.36em .95em .34em}
+/* the invitation is the red cloth-bound bahi with white stitching */
+[data-theme="shop-opening-001"] .invite-card{background:#B3221B;border-radius:6px;box-shadow:0 10px 0 -3px #FBF1D8,0 14px 0 -3px #8E1811,0 34px 40px -22px rgba(60,20,10,.6)}
+[data-theme="shop-opening-001"] .invite-card::after{content:"";position:absolute;inset:11px;border:2px dashed #FFE9B8;border-radius:3px;pointer-events:none}
+[data-theme="shop-opening-001"] .invite-card :is(p,div,span,.invite-names,.invite-blessing){color:#FFF6DC}[data-theme="shop-opening-001"] .invite-card .invite-names{color:#FFDC55}
+[data-theme="shop-opening-001"] .sec-countdown{max-width:none;background:repeating-linear-gradient(90deg,#F3C9D8 0 40px,#FBE3EA 40px 80px)}
+[data-theme="shop-opening-001"] .cd-cell{background:#14506B;box-shadow:inset 0 0 0 3px #14506B,inset 0 0 0 5px #FFCF3A}[data-theme="shop-opening-001"] .cd-cell b{color:#FFDC55}
+[data-theme="shop-opening-001"] .evs{background:#FFFDF3}[data-theme="shop-opening-001"] .info-ico{background:#14506B}
+/* opening */
+body[data-theme="shop-opening-001"] .env.sc{--sc-bg:#4F9A85;--sc-ink:#4A1410;--sc-hi:#A31B14;--sc-pill:rgba(14,45,58,.9);--sc-pill-ink:#fff;--sc-accent:#FFCF3A;--sc-name:#B3221B;--sc-say:10.4%;--sc-size:9.2cqw}
+body[data-theme="shop-opening-001"] .env.sc>.sc-plaque{top:calc(20% - 56px)}
+body[data-theme="shop-opening-001"] .sc-say{left:13%;right:13%;gap:.4cqw}
+body[data-theme="shop-opening-001"] .sc-name{line-height:1.04;text-shadow:.35cqw .35cqw 0 #FFF6DC,.8cqw .8cqw 0 #14506B}
+.sc .roll{transform:translateY(calc(var(--p)*-95%))}
+.sc :is(.bulbs,.nutL,.nutR,.drops){opacity:0}
+.sc.s-bulbs .bulbs{opacity:1;transition:opacity .5s ease}.sc.s-bulbs .dim{opacity:0;transition:opacity .7s ease}
+.sc.s-nut .nut0{opacity:0}.sc.s-nut :is(.nutL,.nutR){opacity:1}
+.sc.s-nut .nutL{transform:translateX(-13px) rotate(-26deg);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}.sc.s-nut .nutR{transform:translateX(13px) rotate(26deg);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.sc.s-nut .drops{animation:soDrops .8s ease-out both}
+@keyframes soDrops{0%{opacity:0;transform:translateY(16px) scale(.4)}35%{opacity:1}100%{opacity:0;transform:translateY(-6px) scale(1.3)}}
+.sc .beam{transform-origin:50% 0;animation:soBeam 5s ease-in-out infinite}@keyframes soBeam{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+[data-theme="shop-opening-001"] .inv{--foot:url(/engine/templates/shop-opening-001/assets/cover.svg);--foot-r:1.2}

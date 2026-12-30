@@ -1,19 +1,18 @@
 import { design } from '../../kit.js';
-// Rooftop party: a city terrace at blue hour with the black water tank, a charpai and a wire of bulbs. Every bulb the guest touches lights up
-// and wakes one part of the city. Art: scripts/art/d_rooftop_party.py. Demo date: Saturday 23 January 2027 (free choice, before Ramzan).
+// Rooftop party: a city terrace at blue hour with the black water tank. One end of the bulb wire is loose; the guest carries it across to the far pole and the bulbs come on (own.js).
+// Artwork: original NYOTLY drawings, in own.js. Demo date: Saturday 23 January 2027 (free choice, before Ramzan).
 export const config = design({
   id: 'rooftop-party-001', name: 'Blue Hour', occasion: 'parties', for: ['rooftop-party'], titleSuffix: 'Rooftop party invitation', single: true,
   words: { name: 'Party name or host', sub: 'Line below the name', date: 'Party date', time: 'Start time' },
-  card: { opens: 'Light the five bulbs', style: 'Modern', palette: 'dark',
-    summary: 'A rooftop party invitation: guests touch five bulbs on a wire, each one lights a part of the city, and the terrace glows amber at blue hour.',
-    features: ['Five-bulb opening', 'Original terrace and skyline artwork', 'Evening plan from sunset', 'Countdown to blue hour', 'Building and lift directions', 'Google Maps venue', 'Guest RSVP'] },
+  card: { opens: 'Carry the bulbs across', style: 'Modern', palette: 'dark',
+    summary: 'A rooftop party invitation: a terrace at blue hour with one end of the bulb wire loose. Your guest carries it across to the far pole, hooks it on and the bulbs light up.',
+    features: ['Bulbs to hang by hand', 'Neighbours to wave to', 'Letter let down in a basket', 'Days as water in the tank', 'A charpai for every hour', 'Photos behind window shutters', 'A pigeon that knows the way', 'Cold bottles on ice for your notes', 'The guest’s name in neon', 'A speaker to turn down for the neighbours'] },
   fonts: ['Unbounded:wght@600;700;800', 'Albert Sans:wght@400;500;600;700'],
   palette: { midnight: '#12143F', indigo: '#2C318F', violet: '#5F4CB4', amber: '#FFC25C', tangerine: '#FF8A3D' },
-  look: { foot: 'wide', cover: 'full', cards: 'ticket', count: 'strip', info: 'grid', head: 'left' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [200, 320, 2.2], rsvp: { cam: [200, 500, 400], ar: 1 } },
-  opening: { act: 'each', kicker: 'The terrace is open', sayKick: 'Come upstairs for', prompt: 'Light all five bulbs', label: 'Invitation: a rooftop party',
-    steps: [[50, 'door'], [350, 'lit']], nameAt: 1000, leaveAt: 4400 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T03:40:00Z',
+  opening: { kicker: 'The terrace is open', sayKick: 'Come upstairs for', prompt: 'Hang the bulbs up', label: 'Invitation: a rooftop party' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Bulbs on in', events: 'From sunset', venue: 'Which terrace', info: 'Before you climb', rsvp: 'Are you coming up?' },
   demo: {
     cover: { partnerA: 'Blue Hour', subtitle: 'one terrace, one long evening', heading: 'Rhea and Kunal are on the roof', message: 'The sky does something good at half past six. We have the bulbs, the speaker and a charpai with your name on it.', date: '2027-01-23', time: '18:00', city: 'Bandra West, Mumbai' },
@@ -24,4 +23,9 @@ export const config = design({
     rsvp: 'Tell us how many are coming so we can borrow enough cushions.', deadline: '2027-01-19', closing: ['See you above the traffic', 'Come before half past six if you can. The best part is free and lasts twenty minutes.', 'Rhea & Kunal']
   }
 });
+config.demo.gallery = { show: true, title: 'Across the lane', items: [{ photo: 'asset:rhea', caption: 'Rhea, who carried the ice up' }, { photo: 'asset:kunal', caption: 'Kunal, who carried the speaker' }] };
+config.assets = {
+  rhea: { src: '/assets/nyotly-birthday/04-adults/woman-lilac-dress-d.webp', alt: 'A sample photograph of a woman smiling' },
+  kunal: { src: '/assets/nyotly-birthday/04-adults/man-denim-shirt-c.webp', alt: 'A sample photograph of a man in a denim shirt' }
+};
 export default config;

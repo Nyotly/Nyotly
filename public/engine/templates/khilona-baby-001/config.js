@@ -22,9 +22,9 @@ export const config = {
   catalogue: {
     opening: 'moment', opens: 'Pull the wooden elephant', palette: 'pastel', style: 'Playful',   // finder buckets; the opening stacks wooden toy rings
     cover: '/img/designs/khilona-baby',
-    summary: 'Lacquered wooden toys for a new baby: guests pull an elephant along by its string and the blocks behind it spell your baby’s name. Inside is the toy cupboard, with drawers that slide open.',
+    summary: 'Lacquered wooden toys for a new baby: guests pull an elephant along by its string and the blocks behind it spell your baby’s name. Inside, a tower to knock down, a train for the day and a drum.',
     formats: ['Invitation website'],
-    features: ['Pull-along elephant opening', 'Baby’s name in wooden blocks', 'Drawers that slide open', 'Toys that rock and jump', 'Countdown to the day', 'Ceremony programme', 'Venue with Google Maps', 'Good to know', 'Guest RSVP', 'Background music'],
+    features: ['Pull-along elephant opening', 'Baby’s name in wooden blocks', 'A ring tower to build and knock down', 'Letter framed in alphabet blocks', 'Days in a jack-in-the-box', 'A train with a wagon for every hour', 'Photos on spinning tops', 'A shape sorter for the notes', 'A drum with the guest’s name', 'Toys to tidy away'],
     price: 499   // same as the other baby designs; the owner sets the real price (admin Prices may override)
   },
 
@@ -34,16 +34,15 @@ export const config = {
     palette: { ivory: '#FFF8EE', red: '#D7263D', saffron: '#F28C1E', yellow: '#F6C21C', green: '#3E9B4F', blue: '#2F6DB5', ink: '#2E2420' }
   },
 
-  look: { foot: 'scene', cover: 'card', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/khilona-baby-001/assets/stage.svg' }] },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
   live: true,
-  own: true, since: '2026-12-25T21:35:00Z',   // own.js: the opening and the page
+  own: true, since: '2026-12-30T03:40:00Z', first: '2026-12-25T21:35:00Z',   // own.js: the opening and the page
   opening: { type: 'own', kicker: 'Somebody small has arrived', kickerHi: 'स्वागत है, नन्हे मेहमान', sayKick: 'You are invited to meet', prompt: 'Pull the string to the right', label: 'Invitation: wooden toys for a new baby' },
-  music: { mood: 'cheerful', volume: .28, fadeInMs: 2500 },
+  music: { mood: 'cheerful', volume: .28, fadeInMs: 2500, optIn: true },
 
-  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
+  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Counting the days', events: 'The day', venue: 'Where', family: 'With blessings', gallery: 'First pictures', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: { stacker: A + 'stacker.svg', band: A + 'band.svg' },
+  assets: { baby: { src: '/assets/nyotly-birthday/01-babies/newborn-bear-wrap-b.webp', alt: 'A sample photograph of a newborn baby' }, cousins: { src: '/assets/nyotly-birthday/32-family-moments/family-siblings-hug.webp', alt: 'A sample photograph of two children' } },
 
   schema: celebrationSchema({
     cover: { nameLabel: 'Baby’s name', subtitleLabel: 'Line below the name (e.g. Naamkaran)', dateLabel: 'Date', timeLabel: 'Start time' },
@@ -60,7 +59,7 @@ export const config = {
       { name: 'Lunch', date: '2027-02-14', start: '12:30', end: '14:30', venue: 'At home (demo)', description: 'Bisi bele bath, holige and a lot of payasam.', style: 'classic', tone: 'auto', dressCode: '' } ]},
     venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Our home (demo)', address: 'Jayalakshmipuram, Mysuru, Karnataka', landmark: 'Near the temple gate (demo)', mapsUrl: '' }], note: 'The address in this demo is illustrative.' },
     family: { show: false, title: 'With the blessings of', blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
-    gallery: { show: false, title: 'First pictures', items: [] },
+    gallery: { show: true, title: 'First pictures', items: [{ photo: 'asset:baby', caption: 'Day four. Still asleep' }, { photo: 'asset:cousins', caption: 'His cousins, waiting for a turn' }] },
     info: { show: true, title: 'Good to know', intro: 'A few things for a calm, happy morning.', items: [
       { icon: 'clock', title: 'Timing', text: 'Please come by 10:45; the puja is short and starts on time.' },
       { icon: 'info', title: 'For the baby', text: 'He is little: please wash your hands, and no perfume near him.' },

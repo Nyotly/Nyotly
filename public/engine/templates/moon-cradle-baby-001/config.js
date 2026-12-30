@@ -17,9 +17,9 @@ export const config = {
   catalogue: {
     opening: 'lori', palette: 'pastel', style: 'Storybook',
     cover: '/img/designs/moon-cradle',
-    summary: 'Rock a crescent-moon palna with your finger: with every swing the town grows darker and more stars come out. Then one night sky, from bedtime to dawn, for a Naamkaran, Annaprashan or baby welcome.',
+    summary: 'Rock a crescent-moon palna with your finger: with every swing the town grows darker and more stars come out. Then one long night, with a sheep for every hour and a moon that will not go to bed.',
     formats: ['Invitation website'],
-    features: ['A cradle guests really rock', 'A constellation for every part', 'A moon that grows full by the day', 'Celebration programme', 'Venue with Google Maps', 'Photo gallery', 'Guest RSVP', 'Background music'],
+    features: ['A cradle guests really rock', 'A lullaby to hum', 'Letter behind the curtains', 'A moon that grows full by the day', 'A sheep to count for every hour', 'Photos behind the clouds', 'An owl that knows the house', 'Night lamps that light the notes', 'A star with the guest’s name', 'A moon to put to bed'],
     price: 499
   },
 
@@ -29,16 +29,15 @@ export const config = {
     palette: { sky: '#DCE8F5', blush: '#F4C9CC', night: '#3A4A78', gold: '#D4AF6A', ivory: '#FFFBF5' }
   },
 
-  look: { cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/moon-cradle-baby-001/assets/stage.svg' }] },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
   live: true,
-  own: true, since: '2026-12-25T20:35:15Z',   // own.js: the opening and the page
+  own: true, since: '2026-12-30T03:40:00Z', first: '2026-12-25T20:35:15Z',   // own.js: the opening and the page
   opening: { type: 'own', kicker: 'Rock the cradle, the stars will do the rest', sayKick: 'Come and bless', prompt: 'Rock the cradle, side to side', label: 'Baby welcome invitation: rock the cradle' },
-  music: { mood: 'cheerful', volume: .3, fadeInMs: 2500 },
+  music: { mood: 'cheerful', volume: .3, fadeInMs: 2500, optIn: true },
 
-  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
+  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Counting the days', events: 'The celebration', venue: 'Where', family: 'With love', gallery: 'Little moments', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: {},
+  assets: { baby: { src: '/assets/nyotly-birthday/01-babies/newborn-bear-wrap-b.webp', alt: 'A sample photograph of a newborn baby' }, elder: { src: '/assets/nyotly-birthday/32-family-moments/family-grandparents-blessing.webp', alt: 'A sample photograph of a family with grandparents' } },
 
   schema: celebrationSchema({
     cover: { nameLabel: 'Little one’s name (e.g. Baby Aarohi)', subtitleLabel: 'The celebration (e.g. Naamkaran)', dateLabel: 'Date', timeLabel: 'Time' },
@@ -55,7 +54,7 @@ export const config = {
       { name: 'Lunch & Celebration', date: '2027-04-18', start: '13:00', end: '15:30', venue: 'Our home (demo)', description: 'Lunch, laughter and many cuddles.', style: 'classic', tone: 'auto', dressCode: 'Pastels' } ]},
     venue: { show: true, title: 'Venue', showMap: true, locations: [{ label: 'Home', name: 'Our home (demo)', address: 'Boring Road, Patna, Bihar', landmark: '', mapsUrl: '' }], parking: 'Parking in the society compound (demo).', note: 'The address in this demo is illustrative.' },
     family: { show: false, title: 'With love from', blessing: '', brideTitle: 'Grandparents', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
-    gallery: { show: false, title: 'Little moments', items: [] },
+    gallery: { show: true, title: 'While everyone whispered', items: [{ photo: 'asset:baby', caption: 'Nobody breathe' }, { photo: 'asset:elder', caption: 'Nana and Nani, first in the queue' }] },
     info: { show: true, title: 'Good to know', intro: 'A few gentle notes.', items: [
       { icon: 'clock', title: 'Timing', text: 'The puja begins at 11 am; please arrive a little early.' },
       { icon: 'gift', title: 'Gifts', text: 'Your blessings are the only gift we wish for.' } ]},
