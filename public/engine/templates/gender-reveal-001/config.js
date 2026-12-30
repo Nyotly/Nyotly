@@ -11,7 +11,7 @@ export const config = design({
     features: ['A lid that will not stay down', 'Balloons to pop for useless clues', 'Letter from the secret file', 'Days on a combination lock', 'A present for every hour', 'Photos through a keyhole', 'A runaway balloon that finds the house', 'Cups to lift', 'A ballot box with the guest’s name', 'A peekaboo at the end'] },
   fonts: ['Bagel Fat One', 'Figtree:wght@400;600;700'],
   palette: { sunshine: '#FFE88C', mint: '#BDEFD7', orange: '#F0762B', violet: '#7B5BB5', ink: '#17403D' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:51:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:01:00Z', first: '2026-12-30T02:51:00Z',
   opening: { kickerHi: '', kicker: 'It wants to get out', sayKick: 'Come and meet', prompt: 'Hold the lid down', label: 'Invitation: baby is here, boy or girl?' },
   blessingLang: 'en',
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

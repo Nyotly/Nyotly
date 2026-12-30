@@ -1,0 +1,25 @@
+@import url(/engine/kit.css);
+/* Jhoola (jhoola-baby-001): a swing dressed in flowers. Rose courtyard, bougainvillea pink, marigold and leaf.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="jhoola-baby-001"]{--bg:#FFF0EA;--card:#FFFAF6;--ink:#4A2236;--soft:#7A4C5E;--main:#B02C52;--main-d:#8E2A4C;--accent:#F39A1C;--title:#B02C52;--r:26px;--tw:600;--name-size:clamp(3.4rem,17vw,5.6rem);--art-h:54svh;--art-pos:50% 62%;--dw:220px;--dh:32px;
+  --display:"Eczar","Tiro Devanagari Hindi",serif;--body:"Nunito Sans","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/jhoola-baby-001/assets/band.svg)}
+/* the programme hangs on a flower-wound rope */
+[data-theme="jhoola-baby-001"] .inv[data-lcards=path] .evs::before{left:9px;width:14px;border:0;background:radial-gradient(circle at 50% 50%,#F39A1C 0 5.5px,transparent 6px) 0 0/14px 26px,radial-gradient(circle at 50% 50%,#fff 0 4px,#F0C9B4 4.4px 5px,transparent 5.4px) 0 13px/14px 26px}
+[data-theme="jhoola-baby-001"] .inv[data-lcards=path] .evs::after{background:radial-gradient(circle,#FFE27A 0 22%,#E0567A 24% 60%,#B02C52 62%);left:2px;width:28px;height:28px}
+[data-theme="jhoola-baby-001"] .invite-card{border-radius:200px 200px 26px 26px;padding-top:96px;background:linear-gradient(#FFFAF6,#FFE6DC);box-shadow:0 0 0 7px #FFD3C4,0 0 0 8px #D8788E}
+[data-theme="jhoola-baby-001"] .sec-countdown{max-width:none;background:linear-gradient(transparent,#FFD9CE 16% 84%,transparent)}
+[data-theme="jhoola-baby-001"] .info-item{border-bottom:4px solid #F39A1C}
+[data-theme="jhoola-baby-001"] .rsvp-seal{border-radius:46% 54% 50% 50%/54% 50% 50% 46%}
+[data-theme="jhoola-baby-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="jhoola-baby-001"] .env.sc{--sc-bg:#9C2F4C;--sc-ink:#FFF1E6;--sc-name:#FFE3B0;--sc-accent:#FFE3B0;--sc-hi:#FFE3B0;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:10%;--sc-size:17cqw}
+body[data-theme="jhoola-baby-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+.sc .fw{opacity:0;transform:scale(0)}.sc.s-go .fw{opacity:1;transform:none;transition:transform 0.5s calc(0s + var(--n,0)*34ms) cubic-bezier(.2,1.5,.4,1),opacity .35s calc(0s + var(--n,0)*34ms)}
+.sc .swg{opacity:0}.sc.s-fin .swg{opacity:1;transition:opacity 0.7s 0s ease}
+.sc .swing{transform-origin:200px 372px;transform-box:view-box}.sc.s-go .swing{animation:scSw 4.4s ease-in-out infinite}@keyframes scSw{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+.sc .flame{opacity:0}.sc.s-fin .flame{opacity:1;transition:opacity 0.5s 0s ease}
+.sc.s-fin .flame{animation:scFl 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
+.sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
+/* end opening */
+[data-theme="jhoola-baby-001"] .inv{--foot:url(/engine/templates/jhoola-baby-001/assets/cover.svg);--foot-r:1.2}

@@ -31,7 +31,7 @@ export const config = {
 
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
   live: true,
-  own: true, since: '2026-12-30T03:40:00Z', first: '2026-12-25T20:35:15Z',   // own.js: the opening and the page
+  own: true, since: '2026-12-30T10:01:00Z', first: '2026-12-25T20:35:15Z', mid: '2026-12-30T03:40:00Z',   // own.js: the opening and the page
   opening: { type: 'own', kicker: 'Rock the cradle, the stars will do the rest', sayKick: 'Come and bless', prompt: 'Rock the cradle, side to side', label: 'Baby welcome invitation: rock the cradle' },
   music: { mood: 'cheerful', volume: .3, fadeInMs: 2500, optIn: true },
 

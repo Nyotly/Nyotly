@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T10:37:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Wedding anniversary: wood inlay. Two trees that have grown round each other; while the guest holds, the rings of the slab grow
 // outwards one by one and the leaves fill in, then a heart shows in the bark. Art: scripts/art/d_wedding_anniversary.py.
