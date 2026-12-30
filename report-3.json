@@ -1,0 +1,114 @@
+{
+ "annual-function-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: ana-gadda, rsvp-seal ana-naam pk-touch",
+  "text over the edge at 390: rsvp-seal ana-naam pk-touch"
+ ],
+ "book-launch-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "baptism-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "30th-birthday-001": [
+  "opening does not leave by itself in the test",
+  "hard to read: Share on WhatsApp = 1.5"
+ ],
+ "couple-celebration-001": [
+  "text over the edge at 360: rsvp-seal hb-mat",
+  "text over the edge at 390: rsvp-seal hb-mat",
+  "hard to read: Mira = 2.2 | & = 2.0 | Kunal = 2.3 | a = 1.4 | & = 1.5 | K = 1.4 | u = 2.3 | n = 2.4",
+  "axe color-contrast: h1 > span[data-nm=\"a\"] #ffffff/#cf939b=2.53 | h1 > span[data-nm=\"b\"] #ffffff/#cf939b=2.53 | .is-living > .hb-text > .hb-when #ffd76a/#6b5bb4=4.01 | #at-4 > .wk-head > .wk-note #efeaff/#8f7fd6=2.89 | .hb-told > .hb-when #ffd76a/#8f7fd6=2.45",
+  "text over the edge at 430: rsvp-seal hb-mat"
+ ],
+ "dinner-party-001": [
+  "hard to read: One chair is empty. Touc = 2.5"
+ ],
+ "channel-partner-meet-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: gra-hub, rsvp-seal gra-pana pk-touch",
+  "text over the edge at 390: rsvp-seal gra-pana pk-touch"
+ ],
+ "college-fest-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: hga-momo"
+ ],
+ "eid-al-fitr-001": [
+  "hard to read: Eid Mubarak = 1.9 | عید مبارک = 1.9 | ईद मुबारक = 1.9 | ঈদ মোবারক = 1.9 | ஈத் முபாரக் = 1.9 | ഈദ് മുബാറക് = 1.9"
+ ],
+ "farewell-party-001": [
+  "text over the edge at 360: BUTTON, BUTTON, BUTTON",
+  "text over the edge at 390: BUTTON, BUTTON, BUTTON",
+  "text over the edge at 430: BUTTON, BUTTON"
+ ],
+ "fruit-vegetable-day-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: rsvp-seal mna-matar pk-touch",
+  "text over the edge at 390: rsvp-seal mna-matar pk-touch"
+ ],
+ "get-together-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "hanuman-jayanti-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "independence-day-001": [
+  "opening does not leave by itself in the test",
+  "hard to read: आज़ादी = 2.3"
+ ],
+ "kantha-baby-001": [],
+ "mahavir-jayanti-001": [],
+ "midnight-lanterns-birthday-001": [],
+ "music-festival-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: rsvp-seal wna-bill pk-touch",
+  "hard to read: 344 = 1.9"
+ ],
+ "patrika-wedding-001": [
+  "text over the edge at 360: pt-when, H3, P",
+  "text over the edge at 390: pt-when, H3, P",
+  "text over the edge at 430: pt-when, H3, P",
+  "text over the edge at 768: pt-when, H3, P"
+ ],
+ "office-farewell-001": [],
+ "prize-distribution-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: rsvp-seal mga-maaik pk-touch"
+ ],
+ "reading-day-001": [
+  "axe color-contrast: .is-chhua[data-part=\"event\"]:nth-child(1) > .fy-likha > b #d8452f/#fffdf6=4.28 | .is-chhua[data-part=\"event\"]:nth-child(2) > .fy-likha > b #d8452f/#fffdf6=4.28 | .is-chhua[data-part=\"event\"]:nth-child(3) > .fy-likha > b #d8452f/#fffdf6=4.28"
+ ],
+ "rooftop-party-001": [
+  "hard to read: 23 = 2.1",
+  "axe color-contrast: .is-khula:nth-child(1) > p #ffffff/#c8587a=4.09 | .is-khula:nth-child(2) > p #ffffff/#c8587a=4.09 | #at-4 > .bt-hint #ffffff/#35a0b8=3.05 | .bt-notes > button[type=\"button\"]:nth-child(2) > b #ffffff/#35a0b8=3.05 | button[type=\"button\"]:nth-child(3) > b #ffffff/#35a0b8=3.05"
+ ],
+ "school-farewell-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: B, B, rsvp-seal pha-khitab pk-touch",
+  "text over the edge at 390: B, B",
+  "text over the edge at 430: B, B"
+ ],
+ "summer-camp-001": [
+  "hard to read: Your name = 2.4"
+ ],
+ "silver-jubilee-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: uka-akhbar",
+  "text over the edge at 390: uka-akhbar",
+  "text over the edge at 430: uka-akhbar"
+ ],
+ "teej-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "ugadi-001": [
+  "text over the edge at 360: yg-jacket, B, is-tier",
+  "text over the edge at 390: yg-jacket, B",
+  "hard to read: 97 = 2.4 | days = 2.4 | Your name = 1.8",
+  "text over the edge at 430: yg-jacket, B",
+  "text over the edge at 768: yg-jacket, B",
+  "text over the edge at 1440: yg-jacket, B"
+ ],
+ "wedding-cocktail-001": [
+  "hard to read: RSVP = 1.3"
+ ]
+}

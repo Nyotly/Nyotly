@@ -1,0 +1,81 @@
+{
+ "buddhist-wedding-001": [
+  "text over the edge at 360: H3, P, wk-btn",
+  "text over the edge at 390: H3, P, wk-btn",
+  "hard to read: & = 1.9 | Siddhant = 2.1",
+  "axe color-contrast: .bd-tabs > button[type=\"button\"]:nth-child(2) > span #d5e4f0/#3f86bc=3.02 | .bd-tabs > button[type=\"button\"]:nth-child(3) > span #d5e4f0/#3f86bc=3.02 | .bd-when > time #ffe6b8/#3f86bc=3.22 | .bd-told > p:nth-child(2) #ffffff/#3f86bc=3.92 | .bd-told > div:nth-child(3) > p #ffffff/#3f86bc=3.92",
+  "text over the edge at 430: H3, P, wk-btn",
+  "text over the edge at 768: H3, bd-when, P"
+ ],
+ "bihu-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "award-ceremony-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: sfa-chakra",
+  "hard to read: Your name = 2.3"
+ ],
+ "akhand-ramayan-path-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "dussehra-001": [],
+ "dance-recital-001": [],
+ "christmas-service-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "company-anniversary-001": [
+  "hard to read: The founders = 2.4"
+ ],
+ "green-threshold-housewarming-001": [
+  "hard to read: Expected at home = 1.7"
+ ],
+ "exhibition-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: rsa-lens, B",
+  "text over the edge at 390: rsa-lens",
+  "text over the edge at 430: rsa-lens"
+ ],
+ "ganpati-visarjan-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "first-haircut-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "holi-001": [
+  "opening does not leave by itself in the test",
+  "axe color-contrast: .bt-rest #ffffff/#04917a=3.93 | .sec-countdown > .bt-hint #ffffff/#04917a=3.93 | .cal-link[target=\"_blank\"][rel=\"noopener noreferrer\"] #ffffff/#04917a=3.93 | .sec-countdown > .cal-links > .cal-link[type=\"button\"] #ffffff/#04917a=3.93"
+ ],
+ "jagran-001": [],
+ "mata-ki-chowki-001": [],
+ "lakshmi-puja-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "moti-mahal-blush-wedding-001": [
+  "hard to read: Day = 2.3 | Month = 2.3 | Year = 2.3",
+  "axe color-contrast: .kv:nth-child(1) > dt #957d7f/#fbf1ef=3.43 | .kv:nth-child(2) > dt #957d7f/#fbf1ef=3.43 | .kv:nth-child(3) > dt #957d7f/#fbf1ef=3.43"
+ ],
+ "networking-event-001": [],
+ "parent-orientation-001": [
+  "opening does not leave by itself in the test",
+  "axe color-contrast: .dy-tab[type=\"button\"]:nth-child(2) #ffffff/#c58a19=2.98"
+ ],
+ "pongal-001": [],
+ "pyjama-party-001": [],
+ "republic-day-001": [
+  "hard to read: Justice = 1.7 | Liberty = 1.7 | Equality = 1.7 | Fraternity = 1.7"
+ ],
+ "sagai-001": [],
+ "science-exhibition-001": [],
+ "sports-day-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: spa-number",
+  "hard to read: Sports Day 2027 = 1.8"
+ ],
+ "talent-show-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "thapa-haldi-wedding-001": [],
+ "vishu-001": [
+  "opening does not leave by itself in the test"
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "18th-birthday-001": [],
+ "bachelor-party-001": [
+  "hard to read: 1 = 2.0 | 6 = 2.4 | 7 = 1.2 | 2 = 1.7 | 7 = 1.8 | 8 = 1.8 | RSVP = 2.1"
+ ],
+ "alumni-reunion-001": [],
+ "blood-donation-camp-001": [],
+ "dealer-meet-001": [],
+ "business-dinner-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: bja-plate"
+ ],
+ "client-appreciation-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "convocation-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: vha-ghadi, B"
+ ],
+ "family-get-together-001": [],
+ "education-workshop-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "garden-party-001": [
+  "hard to read: 94 = 2.0 | Before you wander in = 2.5"
+ ],
+ "freshers-party-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: rsvp-seal sta-spray pk-touch",
+  "text over the edge at 390: rsvp-seal sta-spray pk-touch"
+ ],
+ "home-blessing-001": [],
+ "gurpurab-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "janmashtami-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "live-music-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "memorial-gathering-001": [],
+ "nikah-001": [
+  "hard to read: The evening of the nikah = 2.4 | Draw the sun along its p = 2.3 | 0 = 1.7 | 5 = 2.0 | 45 = 2.0 | 50 = 1.6 | 55 = 1.5 | 0 = 1.6"
+ ],
+ "movie-night-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: rsvp-seal zpa-naam pk-touch",
+  "text over the edge at 390: rsvp-seal zpa-naam pk-touch"
+ ],
+ "parents-day-001": [
+  "opening does not leave by itself in the test",
+  "axe color-contrast: .bt-tip #ffffff/#f2543d=3.43"
+ ],
+ "pothi-path-puja-001": [],
+ "retirement-party-001": [
+  "hard to read: 338 = 2.0",
+  "text over the edge at 1440: sd-write"
+ ],
+ "ram-katha-001": [],
+ "saraswati-puja-001": [],
+ "shop-opening-001": [],
+ "teachers-day-001": [
+  "opening does not leave by itself in the test",
+  "hard to read: 3 × 8 = 24 = 2.0"
+ ],
+ "theme-party-001": [],
+ "studio-celebration-001": [
+  "opening did not appear",
+  "test stopped: page.waitForSelector: Timeout 12000ms exceeded."
+ ],
+ "vow-renewal-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: vra-ret, rsvp-seal vra-naav pk-touch",
+  "text over the edge at 390: vra-ret, rsvp-seal vra-naav pk-touch"
+ ]
+}

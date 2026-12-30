@@ -1,0 +1,98 @@
+{
+ "25th-birthday-001": [
+  "hard to read: Karthik = 2.3"
+ ],
+ "book-fair-001": [
+  "hard to read: Book Street = 2.0 | This book belongs to = 1.2 | Your name = 1.9"
+ ],
+ "baisakhi-001": [],
+ "annaprashan-001": [],
+ "business-summit-001": [
+  "hard to read: 1 = 1.7 | 2 = 1.2 | 3 = 1.3 | 8 = 1.1 | 9 = 1.1 | 2 = 1.1 | 3 = 1.1 | 4 = 1.1"
+ ],
+ "costume-party-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: rsvp-seal hva-ulta pk-touch"
+ ],
+ "college-farewell-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: vla-ketli",
+  "hard to read: 03:12 = 1.7"
+ ],
+ "dehleez-housewarming-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "eid-al-adha-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "gender-reveal-001": [],
+ "fancy-dress-001": [
+  "opening does not leave by itself in the test",
+  "hard to read: Time left to stitch = 2.1"
+ ],
+ "friendship-day-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: is-jild, B, is-jild",
+  "text over the edge at 390: is-jild, B, is-jild",
+  "text over the edge at 430: is-jild, B, is-jild",
+  "text over the edge at 768: is-jild, B, is-jild"
+ ],
+ "hanuman-chalisa-001": [
+  "hard to read: राम = 1.8 | राम = 1.8"
+ ],
+ "kangan-baby-001": [],
+ "mahashivratri-001": [
+  "hard to read: Your name = 2.2"
+ ],
+ "inauguration-ceremony-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "midnight-gold-nye-001": [],
+ "office-celebration-001": [],
+ "music-concert-001": [
+  "opening does not leave by itself in the test",
+  "hard to read: 324 = 1.0"
+ ],
+ "private-party-001": [
+  "axe color-contrast: .is-chale[data-part=\"event\"]:nth-child(1) > .bz-likha > b #f0503a/#1f4a52=2.73"
+ ],
+ "patang-birthday-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: pt-shout, pk-when, H3",
+  "text over the edge at 390: pt-shout, pk-when, H3",
+  "hard to read: turns 7 = 2.1 | Seven and undefeated = 1.9 | Kites on the terrace = 2.4",
+  "text over the edge at 430: pt-shout, pk-when, H3",
+  "text over the edge at 768: pt-shout, pk-when, H3",
+  "text over the edge at 1440: pt-shout"
+ ],
+ "rang-panchami-001": [
+  "hard to read: Fished out from last yea = 2.4"
+ ],
+ "roka-001": [
+  "hard to read: RSVP = 1.3"
+ ],
+ "side-a-birthday-001": [
+  "text over the edge at 360: sa-again",
+  "text over the edge at 390: sa-again",
+  "hard to read: 60 = 1.2 | Vinod = 2.0",
+  "axe color-contrast: .invite-names > span[data-nm=\"a\"] #e2612c/#f3e4c4=2.79",
+  "text over the edge at 430: sa-again"
+ ],
+ "school-annual-day-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "teddy-bear-party-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: tba-sweater"
+ ],
+ "tulsi-puja-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "studio-wedding-001": [
+  "opening did not appear",
+  "test stopped: page.waitForSelector: Timeout 12000ms exceeded."
+ ],
+ "wedding-anniversary-001": [
+  "opening does not leave by itself in the test"
+ ]
+}

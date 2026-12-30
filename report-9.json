@@ -1,0 +1,88 @@
+{
+ "birthday-dinner-001": [
+  "text over the edge at 360: B",
+  "text over the edge at 390: B",
+  "hard to read: Move the candle = 2.1",
+  "text over the edge at 430: B",
+  "text over the edge at 768: B"
+ ],
+ "bulbule-baby-001": [],
+ "akshar-baby-001": [
+  "hard to read: अ = 1.5"
+ ],
+ "awards-night-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "church-wedding-001": [],
+ "conference-001": [],
+ "dandiya-001": [
+  "axe color-contrast: .bt-tip #ffffff/#ff3d9a=3.28 | .bt-rest #ffffff/#ff3d9a=3.28 | .sec-countdown > .bt-hint #ffffff/#ff3d9a=3.28 | .cal-link[target=\"_blank\"][rel=\"noopener noreferrer\"] #ffffff/#ff3d9a=3.28 | .sec-countdown > .cal-links > .cal-link[type=\"button\"] #ffffff/#ff3d9a=3.28"
+ ],
+ "easter-service-001": [],
+ "family-dinner-001": [
+  "hard to read: What comes when = 2.4 | 7:30 PM = 2.0"
+ ],
+ "first-rice-001": [],
+ "garba-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "gudi-padwa-001": [],
+ "holika-dahan-001": [
+  "hard to read: Y = 2.5 | O = 2.2 | U = 2.4",
+  "axe color-contrast: .pd-next #ffffff/#e8431a=4 | .wk-btn[target=\"_blank\"][rel=\"noopener noreferrer\"] #ffffff/#e8431a=4 | .pk-live #ffffff/#e8431a=4 | .btn-gold #ffffff/#e8431a=4"
+ ],
+ "media-launch-001": [],
+ "jain-wedding-001": [
+  "opening does not leave by itself in the test",
+  "hard to read: Baraat and ponkhnu = 1.0 | 12:30 PM = 1.0 | Venue = 1.7 | Bopal, Ahmedabad, Gujara = 1.8 | Beside the lake garden = 1.7 | Directions = 1.5 | Opens the nearest railwa = 1.8 | Opens the nearest airpor = 1.7",
+  "axe color-contrast: .is-venue > .ml-act > .wk-btn[target=\"_blank\"][rel=\"noopener noreferrer\"] #7f6f6a/#5c2a25=2.41 | li[data-part=\"stop\"]:nth-child(2) > .ml-act > .wk-btn[target=\"_blank\"][rel=\"noopener noreferrer\"] #7f6f6a/#5c2a25=2.41 | li[data-part=\"stop\"]:nth-child(3) > .ml-act > .wk-btn[target=\"_blank\"][rel=\"noopener noreferrer\"] #7f6f6a/#5c2a25=2.41"
+ ],
+ "little-chef-day-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: sla-jar",
+  "text over the edge at 390: sla-jar",
+  "hard to read: Two of our cooks = 2.1 | Kabir, head of cucumbers = 2.3 | Your name = 2.4",
+  "text over the edge at 430: sla-jar"
+ ],
+ "moti-mahal-ivory-wedding-001": [
+  "hard to read: RSVP = 2.5",
+  "axe color-contrast: .kv:nth-child(1) > dt #81796c/#fcf8ef=4.05 | .kv:nth-child(2) > dt #81796c/#fcf8ef=4.05 | .kv:nth-child(3) > dt #81796c/#fcf8ef=4.05"
+ ],
+ "pool-party-001": [],
+ "new-years-day-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: tza-irada",
+  "text over the edge at 390: tza-irada",
+  "hard to read: 1 hug = 1.5 | 2 cups = 1.4",
+  "text over the edge at 430: tza-irada"
+ ],
+ "parent-teacher-meeting-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: pma-chaanda"
+ ],
+ "raksha-bandhan-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "restaurant-opening-001": [],
+ "seminar-001": [
+  "axe color-contrast: .rsvp-note #4e4548/#e8a93a=4.48 | .rsvp-deadline #4e4548/#e8a93a=4.48 | .rsvp-hint #4e4548/#e8a93a=4.48"
+ ],
+ "sangeet-001": [
+  "opening does not leave by itself in the test",
+  "hard to read: & = 2.3",
+  "axe color-contrast: article:nth-child(2) > .sg-clap[type=\"button\"] > b #ffffff/#0a8e92=3.96"
+ ],
+ "storytelling-day-001": [
+  "axe color-contrast: #at-4 > .bt-hint #ffffff/#e8574a=3.56 | .bt-notes > button[type=\"button\"]:nth-child(2) > b #ffffff/#e8574a=3.56 | button[type=\"button\"]:nth-child(3) > b #ffffff/#e8574a=3.56 | .bt-notes > button[type=\"button\"]:nth-child(4) > b #ffffff/#e8574a=3.56"
+ ],
+ "tasveer-birthday-001": [
+  "hard to read: days = 1.4 | 13A = 2.2 | 15A = 1.6 | 16A = 2.0",
+  "axe color-contrast: p > b #ffffff/#fff9ee=1.04 | .ts-test > p > span #ffffff/#fff9ee=1.04 | .ts-table > .ts-sheet > .is-v4 > span #fff7e6/#9c9489=2.8 | .ts-table > .ts-sheet > .is-v0:nth-child(6) > span #fff7e6/#9c9489=2.8"
+ ],
+ "theatre-performance-001": [
+  "axe color-contrast: .wk-note #e4dcc8/#2e7a5e=3.78"
+ ],
+ "vishwakarma-puja-001": [
+  "hard to read: 3 = 1.7 | 4 = 1.9 | 5 = 1.9 | 6 = 1.9 | 7 = 1.9 | 8 = 1.9 | 9 = 1.9 | 8 = 1.9"
+ ]
+}

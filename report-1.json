@@ -1,0 +1,90 @@
+{
+ "bachelorette-party-001": [],
+ "21st-birthday-001": [
+  "hard to read: 21 = 1.0 | 21 = 1.1 | 21 = 2.3",
+  "text over the edge at 768: pk-when, H3, pk-where"
+ ],
+ "anand-karaj-001": [
+  "hard to read: Harleen Kaur = 2.3 | & = 1.9 | Gurveer Singh = 2.3 | The Sandhu and Grewal fa = 2.3",
+  "text over the edge at 768: H3, P"
+ ],
+ "board-meeting-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: bka-gol"
+ ],
+ "business-inauguration-001": [
+  "axe color-contrast: .is-hila[data-part=\"event\"]:nth-child(3) > .el-dupatta > .pk-when #ffffff/#b4640e=4.4 | .is-hila[data-part=\"event\"]:nth-child(3) > .el-dupatta > .pk-where #ffffff/#b4640e=4.4 | .is-hila[data-part=\"event\"]:nth-child(3) > .el-dupatta > div:nth-child(6) > p #ffffff/#b4640e=4.4 | .is-hila[data-part=\"event\"]:nth-child(3) > .el-dupatta > .pk-act > .wk-link[target=\"_blank\"][rel=\"noopener noreferrer\"] #ffffff/#b4640e=4.4 | .is-hila[data-part=\"event\"]:nth-child(3) > .el-dupatta > .pk-act > .cal-compact.cal-links > .cal-link[type=\"button\"] #ffffff/#b4640e=4.4"
+ ],
+ "cocktail-party-001": [
+  "hard to read: Created with = 2.4 | NYOTLY = 2.4 | Ask the sun to go down = 2.3"
+ ],
+ "corporate-party-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: rsvp-seal tla-sheet pk-touch, B",
+  "text over the edge at 390: rsvp-seal tla-sheet pk-touch, B"
+ ],
+ "deepdaan-puja-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "family-reunion-001": [
+  "hard to read: Until we are all home = 2.4 | Your place on the floor, = 2.0"
+ ],
+ "educational-excursion-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: jpa-ticket, jpa-ghar",
+  "text over the edge at 390: jpa-ghar",
+  "hard to read: What to pack and know = 2.0",
+  "text over the edge at 430: jpa-ghar"
+ ],
+ "gathbandhan-wedding-001": [
+  "text over the edge at 768: H3, P, B"
+ ],
+ "friends-reunion-001": [
+  "opening does not leave by itself in the test",
+  "hard to read: 324 = 2.2 | Your name goes on the wi = 1.8"
+ ],
+ "inaam-birthday-001": [
+  "hard to read: Myra = 2.3",
+  "axe color-contrast: #at-2 > header > .wk-title.sec-title #ffffff/#ff5d8f=2.91"
+ ],
+ "halloween-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "jhoola-baby-001": [
+  "opening does not leave by itself in the test",
+  "hard to read: Things to look forward t = 2.5"
+ ],
+ "lohri-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "midnight-gala-nye-001": [],
+ "mundan-001": [],
+ "press-conference-001": [
+  "hard to read: On air = 2.2 | 7 = 1.0 | 7 = 1.0",
+  "axe color-contrast: .ey-air #8a3a3e/#3a0a0e=2.24"
+ ],
+ "paryushan-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "ram-navami-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "nyota-wedding-001": [
+  "text over the edge at 360: B, B, B",
+  "text over the edge at 390: B, B, B",
+  "broken picture ",
+  "axe color-contrast: .rw-welcome > .rw-ph-hi[lang=\"hi\"] #a88745/#f8f3e8=3.05",
+  "test stopped: elementHandle.click: Timeout 30000ms exceeded."
+ ],
+ "ring-ceremony-001": [],
+ "save-the-date-001": [],
+ "showroom-launch-001": [],
+ "studio-opening-001": [],
+ "team-building-001": [],
+ "trade-show-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "walima-001": [
+  "hard to read: Sherbet & welcome = 1.1"
+ ]
+}

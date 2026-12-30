@@ -1,0 +1,107 @@
+{
+ "bridal-shower-001": [],
+ "bbq-party-001": [],
+ "60th-birthday-001": [],
+ "annual-sports-meet-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: rka-chhalaang",
+  "text over the edge at 390: rka-chhalaang",
+  "hard to read: 4 = 1.0",
+  "text over the edge at 430: rka-chhalaang"
+ ],
+ "chhath-puja-001": [
+  "opening does not leave by itself in the test",
+  "axe color-contrast: .bt-tip #ffffff/#e2471b=4.07 | .bt-tabs > button[type=\"button\"]:nth-child(3) #ffffff/#e2471b=4.07 | .wk-btn[target=\"_blank\"][rel=\"noopener noreferrer\"] #ffffff/#e2471b=4.07 | .pk-live #ffffff/#e2471b=4.07 | .btn-gold #ffffff/#e2471b=4.07"
+ ],
+ "diya-aarti-puja-001": [],
+ "college-reunion-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: xma-khaata",
+  "text over the edge at 390: xma-khaata",
+  "hard to read: 9 = 2.3",
+  "text over the edge at 430: xma-khaata"
+ ],
+ "custom-occasion-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "fathers-day-001": [
+  "hard to read: days = 2.4"
+ ],
+ "enchanted-christmas-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: qea-thali t0",
+  "text over the edge at 390: qea-thali t0",
+  "text over the edge at 430: qea-thali t0"
+ ],
+ "ganesh-chaturthi-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "graduation-ceremony-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "hatheli-wedding-001": [
+  "text over the edge at 768: H3, P, H3"
+ ],
+ "khidki-housewarming-001": [],
+ "international-womens-day-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: B, B, B",
+  "text over the edge at 390: B, B, B",
+  "text over the edge at 430: B, B, B",
+  "text over the edge at 768: B, B, B",
+  "text over the edge at 1440: B, B, B"
+ ],
+ "make-a-wish-birthday-001": [
+  "hard to read: Resham = 2.0 | 1 = 1.1 | 2 = 1.1 | 3 = 1.1 | Fresh from the oven = 2.4",
+  "axe color-contrast: #at-2 > header > .wk-title.sec-title #ffffff/#ff7e9c=2.4"
+ ],
+ "mithila-wedding-001": [
+  "text over the edge at 360: P, P, P",
+  "text over the edge at 390: P, P, P",
+  "hard to read: Wear: Traditional: dhoti = 1.8 | Directions = 2.4 | + Add to calendar = 1.5 | Open in Maps = 1.1 | Show the live map = 1.1 | Will you come? = 1.3 | Please let us know if yo = 1.2 | Kindly respond by Wednes = 1.2",
+  "text over the edge at 430: P, P, P",
+  "text over the edge at 768: H3, P, mw-when"
+ ],
+ "pet-birthday-001": [
+  "axe color-contrast: .wk-btn[target=\"_blank\"][rel=\"noopener noreferrer\"] #ffffff/#d9401c=4.46 | .pk-live #ffffff/#d9401c=4.46 | .btn-gold #ffffff/#d9401c=4.46"
+ ],
+ "office-relocation-001": [],
+ "nanhe-kadam-baby-001": [
+  "opening does not leave by itself in the test",
+  "axe color-contrast: .il-upar > b #ffffff/#8fa889=2.58"
+ ],
+ "property-launch-001": [],
+ "reception-001": [],
+ "royal-mirror-garden-wedding-001": [
+  "text over the edge at 360: wk-wh-item, wk-wh-item",
+  "text over the edge at 390: wk-wh-item, wk-wh-item",
+  "hard to read: Questions guests ask = 1.4 | Need a hand? = 1.4 | Will you join us? = 1.2 | Tell us who is coming, a = 1.1 | Kindly respond by Monday = 1.1 | Tap the seal to respond = 1.4 | Until the lanterns rise = 1.4 | Thank you for being part = 1.4",
+  "axe color-contrast: .sec-faq > .sec-head > .sec-title #fff1d2/#d2b0a9=1.78 | .sec-contacts > .sec-head > .sec-title #fff1d2/#d2b0a9=1.78 | #at-6 > .sec-title #ffe9be/#f3d2c4=1.19 | .rsvp-note #f6dfd6/#f3d2c4=1.1 | .rsvp-deadline #f6dfd6/#f3d2c4=1.1",
+  "text over the edge at 430: wk-wh-item, wk-wh-item",
+  "text over the edge at 768: B, B, B"
+ ],
+ "school-open-house-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: oha-ginti",
+  "hard to read: 325 = 1.8 | 323 = 1.8 | A = 1.9 | B = 1.8 | B = 1.1 | C = 1.1"
+ ],
+ "soiree-christmas-001": [
+  "opening does not leave by itself in the test",
+  "text over the edge at 360: qsa-mithai",
+  "text over the edge at 390: qsa-mithai",
+  "text over the edge at 430: qsa-mithai"
+ ],
+ "temple-anniversary-001": [],
+ "surprise-birthday-001": [
+  "opening does not leave by itself in the test",
+  "hard to read: Fix the Wi-Fi = 1.2 | Mutton biryani = 1.2 | He walked in early = 1.2 | 233 = 2.5 | You = 1.4",
+  "axe color-contrast: .hu-days > b #ffffff/#14b8a6=2.48"
+ ],
+ "valaikappu-001": [
+  "opening does not leave by itself in the test"
+ ],
+ "winter-camp-001": [
+  "opening does not leave by itself in the test",
+  "hard to read: Chail = 1.9"
+ ]
+}
