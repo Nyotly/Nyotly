@@ -16,7 +16,7 @@ export const opening = args => ownOpening(args, 'xw', s => {
   const step = () => { if (out > 3) return; men[out].classList.add('is-aaya'); navigator.vibrate?.(14); out++; if (out < 4) s.prompt(['', 'A cook. Keep pushing', 'A planner. Again', 'Stores. Once more'][out]); if (out === 4 && !done) { done = true; s.set('is-khula'); s.prompt(''); s.after(900, W.show); s.after(6300, () => s.leave(1000)); } };
   const go = () => { s.begin(); auto = true; if (s.still) for (let i = 0; i < 4; i++) step(); }; lay(); if (s.still) return { auto: go };
   loop(s, dt => { if (auto && !done) v = .2; if (!held || auto) v *= done ? .975 : .985; const d = v * dt; a += d; sum += Math.abs(d); lay(); while (out < 4 && sum > (out + 1) * 78) step(); });
-  hold(s, b, { down: () => { held = true; }, move: (x, y, dx) => { if (auto || done) return; const d = clamp(dx * .62, -26, 26); a += d; sum += Math.abs(d); v = d * .02; }, up: mv => { held = false; if (done) return; if (mv < 12) return go(); if (!v) v = .05; } });
+  hold(s, b, { down: () => { held = true; }, move: (x, y, dx) => { if (auto || done) return; const d = clamp(dx * .62, -26, 26); a += d; sum += Math.abs(d); v = d * .007; }, up: mv => { held = false; if (done) return; if (mv < 12) return go(); if (!v) v = .05; } });
   return { auto: go };
 });
 
