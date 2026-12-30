@@ -1,0 +1,39 @@
+@import url(/engine/kit.css);
+/* Paper Theatre: cut paper in teal and apricot. Fraunces is warm enough for a family and calm enough for an office. */
+[data-theme="custom-occasion-001"]{--bg:#FFF4E6;--card:#FFFDF8;--ink:#0E3337;--soft:#3F5E61;--main:#146169;--main-d:#0B4A50;--accent:#E9824A;--title:#0B4A50;--r:18px;--tw:600;--track:-.01em;
+  --display:"Fraunces",Georgia,serif;--body:"Outfit",system-ui,sans-serif;--divider:url(/engine/templates/custom-occasion-001/assets/divider.svg);--dw:180px;--dh:40px;--name-size:clamp(2.5rem,11.5vw,4rem);--name-size-wide:4.6rem}
+[data-theme="custom-occasion-001"] .cover-heading{color:#A3481A}
+/* sheets of paper: soft stacked shadows */
+[data-theme="custom-occasion-001"] :is(.invite-card,.vn-card,.info-item,.evs){box-shadow:0 2px 0 #E8D7C0,0 5px 10px -2px #0E333726,0 18px 26px -18px #0E333759}
+[data-theme="custom-occasion-001"] .invite-card{border-radius:26px;margin-top:10px;box-shadow:0 0 0 9px #FBCDA5,0 0 0 18px #F6A873,0 26px 40px -10px #0E333766}
+[data-theme="custom-occasion-001"] :is(.sec-countdown,.sec-info,.sec-closing){max-width:none;position:relative}
+[data-theme="custom-occasion-001"] .sec-countdown{margin-top:44px;background:#146169;--title:#FFF4E6}
+[data-theme="custom-occasion-001"] .sec-countdown::before{display:none!important}
+[data-theme="custom-occasion-001"] .sec-countdown::after{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:radial-gradient(circle at 20px 20px,#146169 19px,#0000 20px) 50% 0/40px 14px}
+[data-theme="custom-occasion-001"] .cd-cell{background:#FFF4E6;box-shadow:0 0 0 5px #2B838A,0 9px 12px #06282c80}
+[data-theme="custom-occasion-001"] .cd-cell:nth-child(even){background:#FBCDA5}
+[data-theme="custom-occasion-001"] .cd-cell b{color:#0B4A50!important}
+[data-theme="custom-occasion-001"] .evs{border-radius:18px}
+[data-theme="custom-occasion-001"] .evs:nth-child(2) .evs-time{background:#A3481A}
+[data-theme="custom-occasion-001"] .evs-time{box-shadow:0 4px 6px -2px #0E333780}
+[data-theme="custom-occasion-001"] .sec-info{background:#CFE6E2}[data-theme="custom-occasion-001"] .sec-info>*{max-width:600px;margin-inline:auto}
+[data-theme="custom-occasion-001"] .info-item:nth-child(4n+2) .info-ico,[data-theme="custom-occasion-001"] .info-item:nth-child(4n+3) .info-ico{background:#A3481A}
+[data-theme="custom-occasion-001"] .rsvp-seal{background:#A3481A;clip-path:polygon(50% 0,59% 9%,71% 3%,76% 15%,89% 14%,88% 27%,99% 32%,93% 44%,100% 55%,90% 62%,92% 75%,79% 77%,76% 90%,64% 86%,56% 97%,46% 89%,35% 96%,29% 85%,16% 87%,15% 74%,3% 70%,9% 58%,0 49%,9% 40%,4% 27%,17% 24%,19% 11%,32% 14%,39% 3%);width:128px;height:128px}
+[data-theme="custom-occasion-001"] .rsvp-seal::after{display:none}
+/* opening */
+body[data-theme="custom-occasion-001"] .env.sc{--sc-bg:#0B4A50;--sc-ink:#FFF4E6;--sc-accent:#F6A873;--sc-say-ink:#0E3337;--sc-name:#0B4A50;--sc-say:27.5%;--sc-size:11cqw;--sc-weight:600;--sc-pill:#E9E0D2;--sc-pill-ink:#0E3337}
+body[data-theme="custom-occasion-001"] .sc-say{left:15%;right:15%}
+.sc :is(.coSun,.coHill,.coMoon,.coStar,.coCl){transition:transform 1.1s cubic-bezier(.25,1.25,.45,1)}
+.sc .coSun{transform:translateY(240px)}.sc .coHill{transform:translateY(260px)}.sc .coMoon,.sc .coStar{transform:translateY(-260px)}.sc .coC1,.sc .coC3{transform:translateX(-230px)}.sc .coC2{transform:translateX(230px)}
+.sc:has(.coP0.on) :is(.coSun,.coHill){transform:none}.sc:has(.coP0.on) .coH2{transition-delay:.1s}.sc:has(.coP0.on) .coH3{transition-delay:.2s}.sc:has(.coP0.on) .coSun{transition-delay:.4s}
+.sc:has(.coP1.on) :is(.coMoon,.coCl){transform:none}.sc:has(.coP1.on) .coC2{transition-delay:.12s}
+.sc:has(.coP2.on) .coStar{transform:none}
+.sc .coLit{opacity:0}.sc:has(.coP0.on) .coLit{opacity:.55;transition:opacity 1s ease}.sc.s-lit .coLit.coLit{opacity:1;transition:opacity .8s ease}
+.sc .coP.on{transform:translateY(-70px) scale(.7) rotate(12deg);opacity:0;transition:transform .5s cubic-bezier(.4,0,.6,1),opacity .3s .2s}
+.sc .coP:not(.on){animation:coLift 4.2s ease-in-out infinite}.sc .coP1:not(.on){animation-delay:-1.4s}.sc .coP2:not(.on){animation-delay:-2.8s}
+@keyframes coLift{50%{transform:translateY(-4px) rotate(3deg)}}
+body[data-theme="custom-occasion-001"] .env.sc>.sc-plaque{padding:8px 18px;border-radius:6px;background:#0B4A50}
+[data-theme="custom-occasion-001"] .inv{--foot:url(/engine/templates/custom-occasion-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/custom-occasion-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="custom-occasion-001"] .inv{--rim-t:.15;--rim-b:.21}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="custom-occasion-001"] .inv{--rim-t:0.17;--rim-b:0.26}
