@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:58:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // School foundation day: the screen is an old sepia photograph of the first schoolhouse; only the brass bell on its bough is in
 // colour. As the guest pulls the rope the colour comes back and the school grows into what it is today.

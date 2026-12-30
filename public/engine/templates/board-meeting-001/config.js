@@ -9,7 +9,7 @@ export const config = design({
     features: ['A pen to uncap', 'A chair that turns by the window', 'An invitation in a string-tie envelope', 'Days inlaid in the round table', 'Coffee, papers, lunch and safety shoes', 'Portraits under picture lights', 'A car to the front door', 'Binder tabs for your notes', 'A leather folder with the guest’s name', 'Lights off at the end of the day'] },
   fonts: ['Red Hat Display:wght@500;600;700', 'Red Hat Text:wght@400;600;700'],
   palette: { charcoal: '#26282B', walnut: '#6B4129', copper: '#D98A4E', ivory: '#F3EFE8', stone: '#A9A69F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:58:00Z',
   opening: { kicker: 'The papers are ready', sayKick: 'You are invited to the', prompt: 'Draw the cap to the left', label: 'Invitation: Board Meeting' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
