@@ -1,0 +1,28 @@
+@import url(/engine/kit.css);
+/* Diya Aarti (diya-aarti-puja-001): aarti in the temple niche. Sandstone, brass, sindoor red and five flames.
+   Cover scene: scripts/art/upgrade_batch2.py. */
+[data-theme="diya-aarti-puja-001"]{--bg:#FAEBCF;--card:#FFF9EC;--ink:#3A1A10;--soft:#704A36;--main:#8E1E14;--main-d:#6A140E;--accent:#C98B22;--title:#8E1E14;--name:#8E1E14;--r:8px;--name-size:clamp(2.6rem,12vw,4.4rem);--art-h:57svh;--art-pos:50% 78%;--dw:230px;--dh:44px;--track:.01em;
+  --display:"Rozha One","Tiro Devanagari Hindi",serif;--body:"Mukta","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/diya-aarti-puja-001/assets/divider.svg)}
+[data-theme="diya-aarti-puja-001"]{--gh-ink:#FFF1CC;--gh-accent:#F2B84A;--gh-stone:#D9B67E;--gh-stone-d:#A87C42;--gh-glow:#FFB04A}
+[data-theme="diya-aarti-puja-001"] .inv[data-lcover=poster] .k-art{-webkit-mask:none;mask:none}
+[data-theme="diya-aarti-puja-001"] .sec-cover::after{content:"";position:absolute;left:0;right:0;top:var(--art-h);height:14px;background:linear-gradient(#FFF1CC,#C98B22 40%,#7A4C0E)}
+[data-theme="diya-aarti-puja-001"] .inv[data-lcover=poster] .cover-inner{padding-top:calc(var(--art-h) + 34px)}
+/* the niche */
+[data-theme="diya-aarti-puja-001"] .invite-card{border-radius:200px 200px 8px 8px;padding-top:96px;background:radial-gradient(70% 50% at 50% 30%,#B8341E,#6A1410 80%);--ink:#FFF1DC;--soft:#FBD9BC;--name:#FFE3A0;--title:#FFE3A0;--main:#FFE3A0;color:#FFF1DC;box-shadow:0 0 0 6px #C98B22,0 0 0 8px #FFF1CC,0 0 0 16px #D9B67E}
+[data-theme="diya-aarti-puja-001"] .sec-invite{padding-left:40px;padding-right:40px}
+[data-theme="diya-aarti-puja-001"] .sec-events{max-width:none;background:linear-gradient(transparent,#F2DDB4 10% 90%,transparent)}
+[data-theme="diya-aarti-puja-001"] .rsvp-seal{background:linear-gradient(105deg,#A8741A,#FCE9A2 45%,#C08A2A);color:#4A1C08}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="diya-aarti-puja-001"] .sec-cover::after{display:none}body[data-theme="diya-aarti-puja-001"] .inv[data-lcover=poster]:not(.inv-story) .cover-inner{padding-top:60px}}
+/* saved invitations that use the timeline layout */
+[data-theme="diya-aarti-puja-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="diya-aarti-puja-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="diya-aarti-puja-001"] .ev-time small{color:var(--soft)}[data-theme="diya-aarti-puja-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="diya-aarti-puja-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="diya-aarti-puja-001"] .ev-mark .rose{color:var(--accent)}
+[data-theme="diya-aarti-puja-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="diya-aarti-puja-001"] .inv{--foot:url(/engine/templates/diya-aarti-puja-001/assets/cover.svg);--foot-r:1.2}
+/* new opening */
+body[data-theme="diya-aarti-puja-001"] .env.sc{--sc-bg:#A87C42;--sc-ink:#4A1A0A;--sc-name:#7A1410;--sc-accent:#FFD27A;--sc-hi:#7A1410;--sc-pill:#5E1610;--sc-pill-ink:#FFF6E6;--sc-say:11%;--sc-size:13cqw}
+body[data-theme="diya-aarti-puja-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+.sc .bl{transform-origin:50% 0}.sc.s-go .bl{animation:scBe 1.2s calc(var(--n)*90ms) ease-in-out 3}@keyframes scBe{0%,100%{transform:none}25%{transform:rotate(1.7deg)}75%{transform:rotate(-1.7deg)}}
+.sc .halo{opacity:.25}.sc.s-lit .halo{opacity:1;transition:opacity 1s}
+.sc .flame{opacity:0}.sc.s-lit .flame{opacity:1;transition:opacity 0.5s 0s ease}
+.sc.s-lit .flame{animation:scFl 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
+/* end opening */

@@ -1,0 +1,42 @@
+@import url(/engine/kit.css);
+/* Last Clean Kurta: white page, loud bands of gulal; Modak's fat letters are knocked out of the colour. */
+[data-theme="holi-001"]{--bg:#FFFFFF;--card:#FFFFFF;--ink:#2B1752;--soft:#54447A;--main:#C90B60;--main-d:#A80756;--accent:#FFB800;--title:#C90B60;--name:#C90B60;--r:26px;--track:.015em;--name-size:clamp(2.9rem,14vw,4.6rem);
+  --display:"Modak","Baloo 2",cursive;--body:"Quicksand",system-ui,sans-serif;--divider:url(/engine/templates/holi-001/assets/divider.svg);--dw:210px;--dh:50px;--art-pos:50% 100%;--art-h:50svh;--seal:44% 56% 52% 48%/54% 46% 56% 44%}
+[data-theme="holi-001"] .inv{font-weight:500}
+[data-theme="holi-001"] :is(.sec-title,.closing-title){font-size:clamp(2.2rem,10vw,3.3rem);line-height:1.02}
+[data-theme="holi-001"] .invite-blessing{font-family:"Modak";font-size:2.4rem;line-height:1.1}
+[data-theme="holi-001"] .inv[data-lcover=card] .cover-inner{box-shadow:0 0 0 6px #fff,0 26px 60px -24px rgba(90,53,214,.55)}
+[data-theme="holi-001"] .inv .invite-card{box-shadow:-10px -10px 0 #FFB800,10px 10px 0 #06AE90,0 0 0 3px #2B1752;border-radius:18px}
+/* bands of thrown colour */
+[data-theme="holi-001"] .sec:is(.sec-countdown,.sec-info,.sec-rsvp){max-width:none;margin-top:46px;margin-bottom:46px}
+[data-theme="holi-001"] .sec-countdown{--ink:#fff;--main:#FFE45C;--title:#fff;color:#fff;background:radial-gradient(50% 70% at 12% 20%,#D0106A,transparent),radial-gradient(60% 80% at 92% 90%,#8A1C9C,transparent),#4A28BE}
+[data-theme="holi-001"] .sec-info{--ink:#2B1752;--soft:#3B2766;--title:#2B1752;background:radial-gradient(60% 50% at 90% 10%,#FFE45C,transparent),radial-gradient(60% 60% at 0 90%,#FF9A1F,transparent),#FFC21F}
+[data-theme="holi-001"] .sec-rsvp{--soft:#0B3B3A;--ink:#0B2B3A;--title:#0B2B3A;background:radial-gradient(50% 50% at 10% 12%,#8DF0D3,transparent),#4FDDBA}
+[data-theme="holi-001"] .sec:is(.sec-countdown,.sec-info,.sec-rsvp)::before{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+[data-theme="holi-001"] .info-item{--note:#fff}
+[data-theme="holi-001"] .info-item:nth-child(4n+1) .info-ico{background:#C90B60}[data-theme="holi-001"] .info-item:nth-child(4n+2) .info-ico{background:#5A35D6}[data-theme="holi-001"] .info-item:nth-child(4n+3) .info-ico{background:#04786F}[data-theme="holi-001"] .info-item:nth-child(4n) .info-ico{background:#B8430A}
+[data-theme="holi-001"] .evs{box-shadow:0 0 0 2.5px #2B1752,7px 7px 0 var(--ev,#FF6FAE)!important}
+[data-theme="holi-001"] .evs:nth-child(2){--ev:#8F7BFF}[data-theme="holi-001"] .evs:nth-child(3){--ev:#FFB800}[data-theme="holi-001"] .evs:nth-child(4){--ev:#4FE0B8}
+[data-theme="holi-001"] .evs:nth-child(2) .evs-time{background:#5A35D6!important}[data-theme="holi-001"] .evs:nth-child(3) .evs-time{background:#FFB800!important;color:#2B1752!important}
+/* opening */
+body[data-theme="holi-001"] .env.sc{--sc-bg:#DDE4F2;--sc-ink:#2B1752;--sc-hi:#C90B60;--sc-accent:#FFB800;--sc-name:#fff;--sc-say-ink:#fff;--sc-say:10.5%;--sc-size:15cqw;--sc-pill:rgba(43,23,82,.92);--sc-pill-ink:#fff}
+body[data-theme="holi-001"] .env.sc .sc-hi{font-family:"Modak",cursive;font-size:2.2rem;line-height:1.1}
+body[data-theme="holi-001"] .env.sc :is(.sc-sk,.sc-line){text-shadow:0 1px 6px rgba(120,0,70,.55)}
+.sc .cl{opacity:0;transform:translateY(30%) scale(.12)}.sc .mix{opacity:0;transform:scale(.3)}.sc .st,.sc .palm{opacity:0}
+.sc .gul:not(.on) .hp{animation:hoBob 3.6s ease-in-out infinite}.sc .b1:not(.on) .hp{animation-delay:.4s}.sc .b2:not(.on) .hp{animation-delay:.8s}.sc .b3:not(.on) .hp{animation-delay:1.2s}
+@keyframes hoBob{50%{transform:translateY(-4px)}}
+.sc .gul .hp{transform-origin:50% 100%}.sc .gul.on .hp{transform:scale(.62,.24);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+/* a throw: the bowl is touched, the cloud it owns bursts, the kurta takes the stain (the picture is drawn clouds first, bowls last) */
+.sc svg:has(.b0.on) .c0,.sc svg:has(.b1.on) .c1,.sc svg:has(.b2.on) .c2,.sc svg:has(.b3.on) .c3{opacity:1;transform:none;transition:transform .85s cubic-bezier(.08,.9,.25,1),opacity .16s ease}
+.sc svg:has(.b0.on) .t0,.sc svg:has(.b1.on) .t1,.sc svg:has(.b2.on) .t2,.sc svg:has(.b3.on) .t3{opacity:1;transition:opacity .35s .18s ease}
+.sc .kurta{transform-origin:50% 0}.sc.s-begun .kurta{animation:hoSwing 2.4s ease-out both}
+@keyframes hoSwing{0%,100%{transform:none}15%{transform:rotate(3.4deg)}38%{transform:rotate(-2.4deg)}62%{transform:rotate(1.4deg)}82%{transform:rotate(-.6deg)}}
+.sc.s-mix .mix{opacity:1;transform:none;transition:transform 1s cubic-bezier(.1,.9,.25,1),opacity .3s ease}
+.sc.s-palm .palm{opacity:.92;transition:opacity .15s ease}
+.sc.s-mix .hodust i{animation:hoFall calc(1.8s + var(--r)*2.2s) calc(var(--q)*.9s) cubic-bezier(.2,.6,.5,1) both}
+.hodust i{left:calc(var(--r)*100%);top:calc(10% + var(--q)*40%);width:calc(1cqw + var(--q)*2cqw);aspect-ratio:1;border-radius:50% 40% 55% 45%;background:#E5106F}.hodust i:nth-child(4n+1){background:#FFB800}.hodust i:nth-child(4n+2){background:#06AE90}.hodust i:nth-child(4n+3){background:#5A35D6}
+@keyframes hoFall{0%{opacity:0;transform:translateY(-10cqh) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*30cqw),46cqh)}}
+/* Modak closes up when small: small headings use the text face */
+[data-theme="holi-001"] :is(.cover-date,.evs-name,.rsvp-seal span,.closing-sig,.vn-card h3,.venue-name){font-family:var(--body);font-weight:700;letter-spacing:0}
+[data-theme="holi-001"] .invite-names{font-size:clamp(2.4rem,10.5vw,3.1rem)}
+[data-theme="holi-001"] .inv{--foot:url(/engine/templates/holi-001/assets/cover.svg);--foot-r:1.35}

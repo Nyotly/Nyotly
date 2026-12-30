@@ -1,176 +1,26 @@
-/* Pothi (pothi-path-puja-001): a path invitation as a palm-leaf manuscript. The book rests on a red puja cloth;
-   each page is a golden palm leaf with fibres running across, margins ruled in red ink, the string hole at its head
-   and its number in Devanagari numerals at its foot. Type: Yatra One (titles) · Martel (text) · Tiro Devanagari Hindi.
-   The book structure (pages turned sideways) is engine/book.css; this file only dresses it. */
-[data-theme="pothi-path-puja-001"]{
-  --cloth:#7E1E16; --cloth-d:#4E0F0A; --leaf:#E4C88A; --leaf-l:#F0DCA6; --verm:#A8361A; --verm-l:#C24A24; --saffron:#E39A2E; --ink:#2A1A10; --ink-soft:#5C4027; --teak:#5A361D;
-  --display:"Yatra One","Tiro Devanagari Hindi",Georgia,serif; --serif:var(--display); --ui-font:"Martel","Noto Sans Devanagari",Georgia,serif; --body-font:var(--ui-font);
-  --page-bg:var(--leaf); --card-bg:var(--leaf-l); --gold:var(--verm);
-  --pt-cloth:var(--cloth); --pt-cloth-d:var(--cloth-d);
-}
-body[data-theme="pothi-path-puja-001"]{background:var(--cloth-d)}
-/* the red cloth behind the pages (seen on wide screens and as a page turns) */
-[data-theme="pothi-path-puja-001"] .inv{color:var(--ink);font-family:var(--ui-font);font-size:1rem;line-height:1.7;
-  background:radial-gradient(90% 70% at 50% 40%,rgba(255,190,120,.14),transparent 70%),repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),
-    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px),radial-gradient(130% 100% at 50% 50%,var(--cloth),var(--cloth-d))}
-[data-theme="pothi-path-puja-001"] .demo-badge{background:rgba(46,10,6,.82);color:var(--leaf-l);font-family:var(--ui-font);box-shadow:0 0 0 1px rgba(232,199,122,.35)}
-[data-theme="pothi-path-puja-001"] .inv a:not([class]){color:var(--verm)}
-[data-theme="pothi-path-puja-001"] :is(.cover-arch,.orn){display:none}
-[data-theme="pothi-path-puja-001"] :is(.invite-blessing,.blessing,[lang="hi"]){font-family:"Tiro Devanagari Hindi",serif}
-
-/* ── the page: a palm leaf. Fibres across, darker at its edges, two red rules down each margin, the string hole ── */
-[data-theme="pothi-path-puja-001"] .bk-track{counter-reset:pg}
-[data-theme="pothi-path-puja-001"] .bk-page{counter-increment:pg}
-[data-theme="pothi-path-puja-001"] .bk-paper{position:relative;padding:58px 0 54px;
-  background:
-    url(/engine/templates/pothi-path-puja-001/assets/hole.svg) 50% 16px/150px 45px no-repeat,
-    linear-gradient(90deg,transparent 13px,rgba(168,54,26,.55) 13px 15px,transparent 15px 19px,rgba(168,54,26,.55) 19px 20px,transparent 20px),
-    linear-gradient(270deg,transparent 13px,rgba(168,54,26,.55) 13px 15px,transparent 15px 19px,rgba(168,54,26,.55) 19px 20px,transparent 20px),
-    radial-gradient(140% 90% at 50% 45%,transparent 55%,rgba(110,70,20,.32)),
-    url(/engine/templates/pothi-path-puja-001/assets/leaf.svg) 0 0/240px 240px,var(--leaf)}
-[data-theme="pothi-path-puja-001"] .bk-paper::after{content:counter(pg,devanagari);position:absolute;left:0;right:0;bottom:22px;text-align:center;
-  font:400 1.05rem/1 "Tiro Devanagari Hindi",serif;color:var(--verm)}
-[data-theme="pothi-path-puja-001"] .bk-paper>.sec{background:none;padding:clamp(20px,5vw,36px) clamp(30px,8vw,44px)}
-
-/* the nav: on the cloth, the colour of the leaf */
-[data-theme="pothi-path-puja-001"] .bk-nav{color:var(--leaf-l);background:linear-gradient(180deg,rgba(78,15,10,.95),#3A0B07);box-shadow:0 -1px 0 rgba(232,199,122,.16)}
-[data-theme="pothi-path-puja-001"] .bk-btn{background:rgba(232,199,122,.14);color:var(--leaf-l);font-family:var(--display)}
-[data-theme="pothi-path-puja-001"] .bk-count{font-family:var(--ui-font);letter-spacing:.18em}
-
-/* ── type ── */
-[data-theme="pothi-path-puja-001"] .sec{max-width:640px;margin:0 auto}
-[data-theme="pothi-path-puja-001"] .eyebrow{margin:0 0 6px;font-family:var(--ui-font);font-size:.7rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--verm)}
-[data-theme="pothi-path-puja-001"] .sec-title{font-family:var(--display);font-weight:400;font-size:clamp(2rem,8.4vw,3rem);line-height:1.1;color:var(--ink);text-wrap:balance}
-[data-theme="pothi-path-puja-001"] h3{font-family:var(--display);font-weight:400;color:var(--ink)}
-/* section heads: a small lotus in red ink */
-[data-theme="pothi-path-puja-001"] .sec-head::after{content:"";display:block;width:30px;height:30px;margin:12px auto 0;background:url(/engine/templates/pothi-path-puja-001/assets/lotus.svg) center/contain no-repeat}
-
-/* ── page 1, the title leaf ── */
-[data-theme="pothi-path-puja-001"] .sec-cover{padding-top:18px;padding-bottom:18px;min-height:auto;background:none}
-[data-theme="pothi-path-puja-001"] .sec-cover .cover-inner{padding:8px clamp(26px,8vw,40px);max-width:460px}
-[data-theme="pothi-path-puja-001"] .cover-content{gap:6px}
-[data-theme="pothi-path-puja-001"] .cover-content::before{content:"";order:-1;display:block;width:min(26vw,96px);aspect-ratio:1;margin:0 auto 10px;
-  background:url(/engine/templates/pothi-path-puja-001/assets/lotus.svg) center/contain no-repeat}
-[data-theme="pothi-path-puja-001"] .cover-heading{margin:0;font-family:var(--ui-font);font-size:.72rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--verm)}
-[data-theme="pothi-path-puja-001"] .cover-names{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,10.4vw,4rem);line-height:1.06;overflow-wrap:normal;word-break:normal;hyphens:none;color:var(--ink);text-wrap:balance;text-align:center}
-[data-theme="pothi-path-puja-001"] .cover-sub{margin:6px 0 0;font-family:var(--ui-font);font-style:normal;font-weight:600;font-size:clamp(1rem,4.4vw,1.2rem);color:var(--verm)}
-[data-theme="pothi-path-puja-001"] .cover-sub::after{content:"";display:block;width:min(170px,50vw);height:6px;margin:16px auto 6px;
-  background:linear-gradient(var(--verm),var(--verm)) 0 0/100% 2px no-repeat,linear-gradient(var(--verm),var(--verm)) 0 100%/100% 1px no-repeat}
-[data-theme="pothi-path-puja-001"] .cover-msg{margin:4px auto;max-width:30ch;font-size:.98rem;line-height:1.65;color:var(--ink-soft)}
-[data-theme="pothi-path-puja-001"] .cover-date{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,6vw,1.8rem);line-height:1.2;color:var(--ink)}
-[data-theme="pothi-path-puja-001"] :is(.cover-time,.cover-city){font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
-[data-theme="pothi-path-puja-001"] .sec-cover .cal-links{color:var(--verm)}
-[data-theme="pothi-path-puja-001"] .sec-cover .cal-links :is(a,button){color:inherit}
-/* the cue to turn, not to scroll */
-[data-theme="pothi-path-puja-001"] .scroll-cue{position:static;transform:none;margin:18px auto 0;font-family:var(--display);color:var(--ink-soft);font-size:0}
-[data-theme="pothi-path-puja-001"] .scroll-cue::before{content:"Turn the leaf →";font-size:1.05rem}
-[data-theme="pothi-path-puja-001"] .scroll-cue i{display:none}
-
-/* ── slips laid on the leaf: the invitation, countdown, the day, the venue, kindly note ── */
-[data-theme="pothi-path-puja-001"] :is(.invite-card,.cd-cell,.evs,.vn-card,.info-item){background:rgba(250,236,196,.62);box-shadow:inset 0 0 0 1px rgba(168,54,26,.32),0 8px 16px -14px rgba(60,30,5,.55);border-radius:3px}
-[data-theme="pothi-path-puja-001"] .invite-card{max-width:420px;padding:clamp(30px,8vw,44px) clamp(20px,6vw,32px);color:var(--ink);
-  box-shadow:inset 0 0 0 1px rgba(168,54,26,.4),inset 0 0 0 5px rgba(250,236,196,.62),inset 0 0 0 6px rgba(168,54,26,.3),0 10px 20px -16px rgba(60,30,5,.6)}
-[data-theme="pothi-path-puja-001"] .invite-blessing{font-size:1.15rem;color:var(--verm)}
-[data-theme="pothi-path-puja-001"] .invite-greeting{font-family:var(--display);font-size:1.25rem;color:var(--ink-soft)}
-[data-theme="pothi-path-puja-001"] .invite-hosts{font-weight:700}
-[data-theme="pothi-path-puja-001"] .invite-names{font-family:var(--display);font-weight:400;font-size:clamp(2rem,9vw,2.6rem);line-height:1.08;color:var(--ink);text-align:center}
-[data-theme="pothi-path-puja-001"] .invite-names::after{content:"";display:block;width:26px;height:26px;margin:12px auto 0;background:url(/engine/templates/pothi-path-puja-001/assets/lotus.svg) center/contain no-repeat}
-[data-theme="pothi-path-puja-001"] .invite-msg{font-size:.96rem;color:var(--ink-soft)}
-
-[data-theme="pothi-path-puja-001"] .cd-grid{gap:clamp(6px,2vw,12px)}
-[data-theme="pothi-path-puja-001"] .cd-cell{padding:16px 4px 12px}
-[data-theme="pothi-path-puja-001"] .cd-cell b{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,8.6vw,2.5rem);line-height:1.1;color:var(--ink)}
-[data-theme="pothi-path-puja-001"] .cd-cell span{margin-top:4px;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--verm)}
-[data-theme="pothi-path-puja-001"] .cd-done{font-family:var(--display);font-size:1.5rem}
-
-[data-theme="pothi-path-puja-001"] .evs{--tone:var(--verm);--tone-ink:var(--ink);--tone-soft:rgba(168,54,26,.07);color:var(--ink)}
-[data-theme="pothi-path-puja-001"] .evs-body{padding:22px 18px 18px}
-[data-theme="pothi-path-puja-001"] .evs-when{color:var(--verm);letter-spacing:.2em}
-[data-theme="pothi-path-puja-001"] .evs-name{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,6.6vw,1.9rem);color:var(--ink)}
-[data-theme="pothi-path-puja-001"] .evs-time{color:var(--verm);font-weight:700}
-[data-theme="pothi-path-puja-001"] :is(.evs-venue,.evs-desc){color:var(--ink-soft)}
-[data-theme="pothi-path-puja-001"] .evs-dress{background:rgba(168,54,26,.08);color:var(--ink)}
-[data-theme="pothi-path-puja-001"] .evs :is(.evs-link,.cal-compact,.cal-compact button){color:var(--verm)}
-[data-theme="pothi-path-puja-001"] .evs-list{gap:12px}
-/* the timeline: times in red ink, a red-ink rule joining small lotus marks */
-[data-theme="pothi-path-puja-001"] .ev-date{font-family:var(--ui-font);font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--verm)}
-[data-theme="pothi-path-puja-001"] .ev::before{background:rgba(168,54,26,.45)}
-[data-theme="pothi-path-puja-001"] .ev-mark .rose{display:none}
-[data-theme="pothi-path-puja-001"] .ev-mark::before{content:"";width:24px;height:24px;background:url(/engine/templates/pothi-path-puja-001/assets/lotus.svg) center/contain no-repeat}
-[data-theme="pothi-path-puja-001"] .ev-time{color:var(--verm);font-weight:700;font-size:.92rem}
-[data-theme="pothi-path-puja-001"] .ev-time small{font-weight:400;color:var(--ink-soft)}
-[data-theme="pothi-path-puja-001"] .ev-body h3{font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.2;color:var(--ink)}
-[data-theme="pothi-path-puja-001"] :is(.ev-venue,.ev-desc){color:var(--ink-soft);font-size:.92rem;line-height:1.55}
-[data-theme="pothi-path-puja-001"] .ev-venue{font-weight:600}
-[data-theme="pothi-path-puja-001"] .ev .cal-links{color:var(--verm)}
-
-[data-theme="pothi-path-puja-001"] .vn-map-box{border-radius:3px;box-shadow:0 0 0 1px rgba(168,54,26,.35)}
-[data-theme="pothi-path-puja-001"] .vn-label{font-size:.66rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--verm)}
-[data-theme="pothi-path-puja-001"] :is(.vn-card h3,.venue-name){font-family:var(--display);font-weight:400;font-size:1.6rem;color:var(--ink)}
-[data-theme="pothi-path-puja-001"] :is(.vn-card p,.venue-addr,.venue-note){color:var(--ink-soft)}
-[data-theme="pothi-path-puja-001"] .vn-tab{background:rgba(168,54,26,.08);color:var(--ink)}
-[data-theme="pothi-path-puja-001"] .vn-tab[aria-selected="true"]{background:var(--verm);color:var(--leaf-l)}
-
-[data-theme="pothi-path-puja-001"] .info-intro{color:var(--ink-soft)}
-[data-theme="pothi-path-puja-001"] .info-item{padding:18px 12px 14px}
-[data-theme="pothi-path-puja-001"] .info-ico{color:var(--verm);box-shadow:inset 0 0 0 1px rgba(168,54,26,.5)}
-[data-theme="pothi-path-puja-001"] .info-item b{font-family:var(--ui-font);font-weight:700;font-size:.96rem;color:var(--ink)}
-[data-theme="pothi-path-puja-001"] .info-item>span:not(.info-ico){font-size:.9rem;line-height:1.55;color:var(--ink-soft)}
-
-[data-theme="pothi-path-puja-001"] .btn{background:var(--verm);color:#FFF4DC;font-family:var(--ui-font);font-weight:700;letter-spacing:.02em;box-shadow:0 10px 18px -14px rgba(80,20,5,.8)}
-[data-theme="pothi-path-puja-001"] :is(.btn-line,.btn-ghost){background:transparent;color:var(--verm);box-shadow:inset 0 0 0 1px rgba(168,54,26,.6)}
-
-/* ── RSVP: a lotus seal to press; the form on a slip ── */
-[data-theme="pothi-path-puja-001"] :is(.rsvp-note,.rsvp-deadline){color:var(--ink-soft)}
-[data-theme="pothi-path-puja-001"] .rsvp-seal{width:132px;height:132px;border-radius:50%;
-  background:url(/engine/templates/pothi-path-puja-001/assets/lotus.svg) center/70% no-repeat,rgba(250,236,196,.8);box-shadow:0 0 0 1px rgba(168,54,26,.4),0 0 0 6px rgba(250,236,196,.8),0 0 0 7px rgba(168,54,26,.35),0 14px 24px -14px rgba(60,30,5,.6)}
-[data-theme="pothi-path-puja-001"] .rsvp-seal span{font-family:var(--ui-font);font-weight:700;font-size:1rem;letter-spacing:.08em;color:#FFF4DC;background:var(--verm);padding:2px 12px;border-radius:999px}
-[data-theme="pothi-path-puja-001"] .rsvp-hint{font-family:var(--display);color:var(--ink-soft)}
-[data-theme="pothi-path-puja-001"] :is(.rsvp-form,.rsvp-thanks){color:var(--ink);background:#FAEDC8;border-radius:4px;box-shadow:0 0 0 1px rgba(168,54,26,.3),0 18px 30px -20px rgba(60,30,5,.5)}
-[data-theme="pothi-path-puja-001"] .rsvp-form :is(label,legend){color:var(--ink)}
-[data-theme="pothi-path-puja-001"] .field :is(input:not([type=radio]),textarea,select){background:#FFFBF0;color:var(--ink);border:1px solid rgba(168,54,26,.35)}
-[data-theme="pothi-path-puja-001"] .field :is(input,textarea,select):focus-visible{outline:2px solid var(--verm);outline-offset:1px}
-[data-theme="pothi-path-puja-001"] .opt{background:#FFFBF0;box-shadow:inset 0 0 0 1px rgba(168,54,26,.28);color:var(--ink)}
-[data-theme="pothi-path-puja-001"] .opt input{accent-color:var(--verm)}
-[data-theme="pothi-path-puja-001"] .rsvp-thanks :is(h3,.thanks-title){font-family:var(--display);font-weight:400;font-size:1.8rem;color:var(--ink)}
-[data-theme="pothi-path-puja-001"] .btn-text{color:var(--verm)}
-
-/* ── the last leaf ── */
-[data-theme="pothi-path-puja-001"] .sec-closing::before{content:"";display:block;width:min(34vw,120px);aspect-ratio:1;margin:0 auto 14px;
-  background:url(/engine/templates/pothi-path-puja-001/assets/lotus.svg) center/contain no-repeat}
-[data-theme="pothi-path-puja-001"] .closing-title{font-family:"Tiro Devanagari Hindi",serif;font-weight:400;font-size:clamp(2rem,9vw,2.8rem);line-height:1.2;color:var(--verm);text-wrap:balance}
-[data-theme="pothi-path-puja-001"] .closing-msg{color:var(--ink-soft);max-width:30ch}
-[data-theme="pothi-path-puja-001"] .closing-sig{font-family:var(--display);font-size:1.5rem;color:var(--ink)}
-[data-theme="pothi-path-puja-001"] .closing-mono{font-family:var(--display);color:var(--verm)}
-[data-theme="pothi-path-puja-001"] .share-row .btn:not(:first-child){background:transparent;color:var(--verm);box-shadow:inset 0 0 0 1px rgba(168,54,26,.6)}
-[data-theme="pothi-path-puja-001"] :is(.share-status,.made-with){color:var(--ink-soft)}
-
-body[data-theme="pothi-path-puja-001"] .music-ctl{background:rgba(58,11,7,.92);color:var(--leaf-l);box-shadow:0 10px 26px -12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(232,199,122,.3)}
-body[data-theme="pothi-path-puja-001"] .music-btn{color:var(--leaf-l)}
-body[data-theme="pothi-path-puja-001"] .music-eq i{background:var(--saffron)}
-
-/* ── wide screens: the leaf lies on the cloth with room around it and the edges of the leaves under it ── */
-@media (min-width:700px){
-  [data-theme="pothi-path-puja-001"] .bk-page{padding:28px max(24px,calc((100% - 600px) / 2)) 12px}
-  [data-theme="pothi-path-puja-001"] .bk-paper{min-height:calc(100% - 8px);border-radius:10px;
-    box-shadow:0 30px 60px -30px rgba(0,0,0,.75),0 5px 0 -1px #D9BC7C,0 9px 0 -3px #CDAE6C,0 13px 0 -5px #BF9F5E}
-}
-@media (min-width:900px) and (min-aspect-ratio:1/1){
-  body[data-theme="pothi-path-puja-001"] .inv.inv-book .sec{max-width:560px;padding-left:48px;padding-right:48px}
-  body[data-theme="pothi-path-puja-001"] .inv.inv-book .sec-cover{min-height:0}
-}
-/* the picture: a plate pasted on the cloth cover, and again at the head of the first page */
-[data-theme="pothi-path-puja-001"] .kb-label{width:min(84vw,46svh,460px);padding:9px 9px 16px;top:47%}[data-theme="pothi-path-puja-001"] .kb-emblem{width:100%;margin-bottom:8px;border-radius:2px}
-[data-theme="pothi-path-puja-001"] .cover-content::before{display:none}[data-theme="pothi-path-puja-001"] .sec-cover{max-width:none;padding-top:0;min-height:0}[data-theme="pothi-path-puja-001"] .bk-paper:has(.sec-cover){padding-top:0}
-[data-theme="pothi-path-puja-001"] .sec-cover .sec-decor{position:static;inset:auto;height:auto}[data-theme="pothi-path-puja-001"] .bk-art{position:relative;display:block;width:100%;height:min(35svh,96vw);object-fit:cover;object-position:50% 62%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);margin-bottom:6px}
-/* new opening */
-body[data-theme="pothi-path-puja-001"] .env.sc{--sc-bg:#4E130C;--sc-ink:#FFE9C9;--sc-name:#FFD27A;--sc-accent:#FFD27A;--sc-hi:#FFD27A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:12%;--sc-size:12cqw}
-body[data-theme="pothi-path-puja-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
-.sc.s-go .bundle{opacity:0;transform:translateY(-14px) scaleX(1.15);transition:opacity .5s .2s,transform .7s}
-.sc .book{opacity:0;transform:scaleX(.1)}.sc.s-go .book{opacity:1;transform:none;transition:transform 1s calc(0.45s + var(--n,0)*0ms) cubic-bezier(.3,1.1,.4,1),opacity .35s calc(0.45s + var(--n,0)*0ms)}
-.sc .halo{opacity:0}.sc.s-go .halo{opacity:1;transition:opacity 1.4s 0.6s ease}
-.sc .flame{opacity:0}.sc.s-fin .flame{opacity:1;transition:opacity 0.5s 0s ease}
-.sc.s-fin .flame{animation:scFl 1.6s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
-.sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
-/* end opening */
+/* Pothi — palm leaf, lampblack, vermilion margin, a red cloth. */
+@import url('/engine/party-kit/bits.css');
+[data-theme="pothi-path-puja-001"]{--ink:#2A1A10;--soft:#5E4326;--display:"Yatra One",serif;--body:Martel,Georgia,serif;--ui-font:var(--body);--page-bg:#F3E4B8;--card-bg:#FFF8E2}body[data-theme="pothi-path-puja-001"]{background:#F3E4B8}[data-theme="pothi-path-puja-001"] .demo-badge{background:#E39A2E;color:#2A1A10}
+.lz,.zl{--taad:radial-gradient(circle 9px,transparent 0 5px,#7A4A1C 5.500px 7.500px,transparent 8px) 50% 50%/100% 100% no-repeat,repeating-linear-gradient(90.6deg,transparent 0 26px,rgba(140,90,30,.16) 26px 27px),linear-gradient(90deg,#D9B468,#F0D796 12% 88%,#D2AA5C);--bt-ask:#FFE9B4;--bt-nm:#FFD98A;--bt-say:#FFF3D6;--bt-k:150vw}.zl .bt-ask b{--bt-a:9.800vw}
+.lz{--pk-display:var(--display);--pk-body:var(--body);--pk-ink:#2A1A10;--pk-soft:#4E3620;--pk-title:#8E1E12;--pk-main:#8E1E12;--pk-on:#fff;--pk-page:#F3E4B8;--pk-panel:#FFF8E2;--pk-panel-ink:#2A1A10;--pk-r:3px;--pk-br:3px;--pk-h:400 clamp(2.100rem,9.600vw,4rem)/1.12 var(--display);--pk-hs:0;--pk-t:400 1.06rem/1.7 var(--body);--pk-pad:92px 20px 96px;--pk-form:#FFF8E2;--pk-form-ink:#2A1A10;--pk-field:#fff;--pk-fline:#A8763A;--pk-opt:#F3E4B8;--pk-ok:#4E6A22;--pk-ok-on:#fff;--pk-focus:#1F5E8A}
+.lz-kapda{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 34%,rgba(40,4,0,.5)),radial-gradient(circle,rgba(255,210,120,.3) 0 2px,transparent 3px) 0 0/42px 42px,radial-gradient(circle,rgba(255,210,120,.3) 0 2px,transparent 3px) 21px 21px/42px 42px,repeating-linear-gradient(88deg,rgba(0,0,0,.09) 0 2px,transparent 2px 5px),#94261A}
+.zl .bt-box,.lz-manch{container-type:size}.zl-takhti{position:absolute;left:6%;width:88%;top:28.200%;z-index:3}.zl-takhti img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 8px rgba(30,4,0,.5))}.zl-gatthar{position:absolute;left:8%;width:84%;top:35.500%;height:7.050%;perspective:1100px}.is-patta{--u:0;position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;backface-visibility:visible}.is-patta>i{position:absolute;inset:0;backface-visibility:hidden}.is-patta .is-aage{background-size:100% 800%;background-repeat:no-repeat;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1.500px 0 rgba(80,40,10,.55)}.is-patta .is-aage::after{content:"";position:absolute;inset:0;background:#2A1A10;opacity:var(--u)}.is-patta .is-peeche{background:var(--taad);transform:rotateX(180deg);box-shadow:inset 0 0 0 1px rgba(110,60,20,.5)}.zl.is-poora .zl-gatthar{animation:zlPoora 1s}@keyframes zlPoora{40%{transform:scale(1.03)}}
+.lz:not(#_) .sec-cover{background:#94261A;--pk-title:#FFD98A;--bt-cw:#FFF3D6}.lz:not(#_) .sec-cover .bt-tip{background:#E39A2E;color:#2A1A10}.lz-manch{position:absolute;left:50%;top:0;height:100svh;aspect-ratio:400/820;transform:translateX(-50%)}.is-chitra{position:absolute;left:8%;width:84%;top:32%}.is-chitra>img{display:block;width:100%;height:auto;box-shadow:0 14px 22px rgba(30,4,0,.5)}.is-khidki{position:absolute;width:21%;aspect-ratio:1;margin:-10.500% 0 0 -10.500%;perspective:400px}.is-khidki.k0{left:50%;top:50%;width:27%;margin:-13.500% 0 0 -13.500%}.is-khidki.k1{left:21%;top:24%}.is-khidki.k2{left:79%;top:24%}.is-khidki.k3{left:21%;top:76%}.is-khidki.k4{left:79%;top:76%}.is-andar,.is-dhakna{position:absolute;inset:0;border-radius:50%}.is-andar{display:grid;place-items:center;background:#8E1E12;box-shadow:inset 0 0 0 2px #2A1A10,inset 0 0 0 5px #FFD98A}.is-andar img{width:68%;height:68%;object-fit:contain}.is-dhakna{background:radial-gradient(circle,#B8401E 0 11%,transparent 12%),repeating-conic-gradient(#2A1A10 0 3deg,transparent 3deg 30deg) 50% 50%/62% 62% no-repeat,radial-gradient(circle,#E9CC86 0 60%,#2A1A10 61% 63%,#E39A2E 64% 74%,#2A1A10 75% 77%,#E9CC86 78%);box-shadow:0 0 0 2px #2A1A10;transform-origin:50% 0;transition:transform .8s cubic-bezier(.4,0,.2,1);backface-visibility:hidden}.is-khuli>.is-dhakna{transform:rotateX(150deg)}
+/* one long leaf */
+.lz:not(#_) .is-patra.pk-sec{background:#6A3A1C}.lz-patra{position:relative;max-width:540px;margin:0 auto;transform-origin:50% -60px}.is-dori{position:absolute;z-index:2;left:50%;top:-100px;bottom:-100px;width:5px;margin-left:-2.500px;background:linear-gradient(#C9301E,#C9301E) 0 0/100% 146px no-repeat,linear-gradient(#C9301E,#C9301E) 0 100%/100% 146px no-repeat}.lz:not(#_) .is-patra .invite-card{padding:96px 40px 100px;border-radius:6px;background:radial-gradient(circle,#4A2410 0 8px,#8E1E12 8.500px 11px,transparent 12px) 50% 24px/50px 50px no-repeat,radial-gradient(circle,#4A2410 0 8px,#8E1E12 8.500px 11px,transparent 12px) 50% calc(100% - 24px)/50px 50px no-repeat,linear-gradient(#8E1E12,#8E1E12) 20px 0/2px 100% no-repeat,linear-gradient(#8E1E12,#8E1E12) 25px 0/1px 100% no-repeat,linear-gradient(#8E1E12,#8E1E12) calc(100% - 20px) 0/2px 100% no-repeat,linear-gradient(#8E1E12,#8E1E12) calc(100% - 25px) 0/1px 100% no-repeat,repeating-linear-gradient(90.6deg,transparent 0 26px,rgba(140,90,30,.16) 26px 27px),linear-gradient(90deg,#D9B468,#F3DDA2 14% 86%,#D2AA5C);box-shadow:0 18px 24px rgba(20,8,0,.45)}.lz:not(#_) .is-patra .invite-names{font:400 clamp(1.900rem,8.400vw,3.200rem)/1.16 var(--display);color:#8E1E12}.is-jhoola{animation:lzJhoola 2.600s ease-in-out}@keyframes lzJhoola{from{transform:rotate(-3deg)}35%{transform:rotate(2deg)}65%{transform:rotate(-1deg)}}
+/* the board */
+.lz:not(#_) .is-aavaran.pk-sec{background:#F3E4B8}.lz-takhti{position:relative;display:block;width:min(92vw,400px);aspect-ratio:400/220;margin:10px auto 26px;padding:0;border:0;background:none;cursor:pointer}.lz-takhti>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:drop-shadow(0 14px 14px rgba(80,40,10,.4))}.is-ank{position:absolute;left:50%;top:50%;width:46%;height:74%;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:#F6E7BE;box-shadow:0 0 0 4px #2A1A10,0 0 0 9px #E39A2E,0 0 0 11px #2A1A10}.is-ank b{--n:3;font:400 calc(min(30vw,132px)*1.900/max(var(--n),2.200))/1.2 var(--display);color:#8E1E12}.is-lapet{position:absolute;top:-6px;bottom:-6px;width:9px;border-radius:4px;background:repeating-linear-gradient(150deg,#C9301E 0 5px,#8E1E12 5px 8px)}.is-lapet.l1{left:9%}.is-lapet.l2{left:13%}.is-lapet.l3{left:85%}.is-kaudi{position:absolute;left:8.500%;top:42%;width:32px;height:40px;border-radius:50%;background:linear-gradient(90deg,transparent 44%,#5A3A1C 45% 55%,transparent 56%),radial-gradient(circle at 36% 30%,#fff,#F0DDB4 60%,#C99A5C);box-shadow:0 3px 4px rgba(40,10,0,.4)}.is-lipta .is-lapet{animation:lzLapet .4s cubic-bezier(.4,0,.6,1) backwards}.is-lipta .l2{animation-delay:.3s}.is-lipta .l3{animation-delay:.6s}@keyframes lzLapet{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}.is-lipta .is-kaudi{animation:lzKaudi 1.200s ease-out}@keyframes lzKaudi{0%{transform:translate(40px,-90px) rotate(200deg)}80%{transform:translate(0,4px)}}
+/* leaves on a pin */
+.lz:not(#_) .is-pankhi.pk-sec{background:#4E6A22;--pk-title:#FFE9B4;overflow:hidden}.is-pankhi .bt-events{gap:66px}.lz:not(#_) .is-pankhi h3{color:#8E1E12}.is-lekh{position:relative;padding:44px 26px 34px 50px;border-radius:5px;background:repeating-linear-gradient(90.6deg,transparent 0 26px,rgba(140,90,30,.16) 26px 27px),linear-gradient(90deg,#D9B468,#F6E3AE 14% 86%,#D2AA5C);box-shadow:0 12px 16px rgba(20,30,0,.36)}.is-lekh>b{display:block;font:400 2.100rem/1.2 var(--display);color:#2A1A10}.is-lekh img{display:block;width:100%;aspect-ratio:4/3;margin:10px 0;object-fit:cover}.is-panna{position:absolute;inset:0;border-radius:5px;background:linear-gradient(90deg,#C9A052,#E4C880 14% 86%,#C09448);box-shadow:0 6px 10px rgba(20,30,0,.3)}.is-panna,.is-lekh{transform-origin:25px 31px}.is-khuli .p3{transform:rotate(4.600deg);transition:transform .9s cubic-bezier(.3,1.200,.5,1)}.is-khuli .p2{transform:rotate(2.300deg);transition:transform .9s cubic-bezier(.3,1.200,.5,1)}.is-pankhi .is-khuli .is-lekh{animation:lzKhulo .9s cubic-bezier(.3,1.100,.5,1)}@keyframes lzKhulo{from{transform:rotate(-24deg)}}.lz-keel{position:absolute;left:1px;top:7px;width:48px;height:48px;padding:0;border:0;background:radial-gradient(circle at 42% 38%,#FFF0B8 0 4px,#C98B22 9px,#7A4A0C 13px,transparent 14px);cursor:pointer}
+/* slats */
+.lz:not(#_) .is-patti.pk-sec{background:#F3E4B8}.is-patti .bt-photos{max-width:420px;gap:52px}.is-patti .bt-photos span{position:relative;display:block;border:12px solid #6A3A1C;border-radius:4px;box-shadow:0 0 0 3px #E39A2E,0 14px 18px rgba(80,40,10,.4);overflow:hidden}.is-jhilmil{position:absolute;inset:0;perspective:700px}.is-jhilmil i{position:absolute;left:0;right:0;top:calc(var(--k)*14.286%);height:14.500%;background:var(--taad);box-shadow:inset 0 -1.500px 0 rgba(80,40,10,.55)}.is-palti .is-jhilmil i{transform:rotateX(94deg);opacity:0;transition:transform .55s calc(.25s + var(--k)*.12s) cubic-bezier(.4,0,.6,1),opacity .1s calc(.75s + var(--k)*.12s)}.lz:not(#_) .is-patti li p{margin:18px auto 0;font:400 1.550rem/1.3 var(--display);color:#2A1A10}
+/* the tonga */
+.lz:not(#_) .is-tonga.pk-sec{background:#FFF8E2}.is-tonga .bt-way{border:3px solid #2A1A10;overflow:hidden}.lz-tonga{--s:1;position:absolute;width:82px;margin:-46px -41px;transform:scaleX(var(--s))}.lz-tonga svg{display:block;width:100%;height:auto;overflow:visible}.lz-tonga .is-pair path{animation:lzTaap .28s infinite alternate ease-in-out;transform-origin:88px 40px}.lz-tonga .is-pair path:nth-child(even){animation-direction:alternate-reverse}@keyframes lzTaap{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+/* a reader's things */
+.lz:not(#_) .is-saaman.pk-sec{background:#94261A;--pk-title:#FFD98A;--pk-soft:#FFF3D6;--pk-ink:#FFF3D6;--pk-main:#E39A2E;--pk-on:#2A1A10}.is-cheez{display:grid;place-items:center;width:128px;height:112px;border-radius:4px;background:radial-gradient(ellipse 44px 9px at 50% 90%,rgba(30,4,0,.5),transparent)}.is-cheez img{width:104px;height:100px;object-fit:contain;transition:transform .5s cubic-bezier(.3,1.500,.5,1)}[aria-pressed=true] .is-cheez img{transform:translateY(-14px) rotate(-7deg) scale(1.080)}
+/* a leaf for the name */
+.lz:not(#_) .is-naam.pk-sec{background:#F3E4B8}.lz:not(#_) .rsvp-seal.lz-patti{position:relative;display:block;width:min(94vw,440px);height:170px;margin:30px auto 34px;border-radius:0;background:none;box-shadow:none;animation:none}.is-taad{position:absolute;inset:14px 0;display:grid;place-items:center;border-radius:5px;background:radial-gradient(circle,#4A2410 0 6px,#8E1E12 6.500px 8px,transparent 9px) 0 50%/60px 60px no-repeat,radial-gradient(circle,#4A2410 0 6px,#8E1E12 6.500px 8px,transparent 9px) 100% 50%/60px 60px no-repeat,repeating-linear-gradient(90.6deg,transparent 0 26px,rgba(140,90,30,.16) 26px 27px),linear-gradient(90deg,#D9B468,#F3DDA2 14% 86%,#D2AA5C);box-shadow:0 14px 16px rgba(80,40,10,.36)}.lz-patti b{--n:9;position:relative;font:400 min(54px,calc(min(68vw,310px)*1.560/var(--n)))/1.4 var(--display);color:#7A4A1C;white-space:nowrap}.is-kalam{position:absolute;right:4px;top:-24px;width:104px;transform:rotate(16deg)}.is-kalam img{display:block;width:100%;height:auto}.is-yes .lz-patti b{color:#1A0E06;transition:color .8s 1.200s;animation:lzLikho 1.200s steps(30)}@keyframes lzLikho{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}.is-yes .is-kalam{animation:lzKalam 1.200s}@keyframes lzKalam{0%{transform:translate(-280px,52px) rotate(16deg)}20%{transform:translate(-220px,40px) rotate(20deg)}40%{transform:translate(-160px,54px) rotate(12deg)}60%{transform:translate(-100px,40px) rotate(20deg)}85%{transform:translate(-40px,54px) rotate(12deg)}}
+/* tied up again */
+.lz:not(#_) .is-baandho.sec-closing{background:#94261A;--pk-title:#FFD98A;--pk-soft:#FFF3D6;--pk-ink:#FFF3D6;--pk-main:#E39A2E;--pk-on:#2A1A10}.lz-pothi{position:relative;display:block;width:340px;height:250px;margin:0 auto;padding:0;border:0;background:none;cursor:pointer}.is-parat{position:absolute;left:20px;right:20px;top:calc(70px + var(--i)*11px);height:96px;border-radius:4px;background:var(--taad);box-shadow:0 3px 4px rgba(30,4,0,.4);transform:translateX(var(--x)) rotate(var(--r));z-index:calc(9 - var(--i));transition:transform .6s cubic-bezier(.4,0,.2,1)}.s1 .is-parat{transform:none}.is-upar{position:absolute;left:8px;right:8px;top:36px;z-index:12;opacity:0;transform:translateY(-120px) rotate(-6deg);transition:transform .6s cubic-bezier(.5,0,.7,1),opacity .2s}.is-upar img{display:block;width:100%;height:150px;object-fit:fill;filter:drop-shadow(0 6px 5px rgba(30,4,0,.5))}.s2 .is-upar{opacity:1;transform:none}.is-ghera{position:absolute;z-index:14;left:0;right:0;height:13px;border-radius:6px;background:repeating-linear-gradient(60deg,#E8501E 0 8px,#FFD24A 8px 13px);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s cubic-bezier(.4,0,.2,1)}.is-ghera.g1{top:88px}.is-ghera.g2{top:122px;transform-origin:100% 50%}.s3 .g1,.s4 .g2{transform:none}.is-phool{position:absolute;z-index:15;left:134px;top:78px;width:72px;height:66px;background:radial-gradient(ellipse 17px 25px at 26% 34%,transparent 54%,#E8501E 58% 92%,transparent 96%),radial-gradient(ellipse 17px 25px at 74% 34%,transparent 54%,#E8501E 58% 92%,transparent 96%),linear-gradient(#E8501E,#E8501E) 34% 100%/7px 34px no-repeat,linear-gradient(#E8501E,#E8501E) 66% 100%/7px 34px no-repeat,radial-gradient(circle at 50% 50%,#FFD24A 0 11px,transparent 12px);transform:scale(0)}.s5 .is-phool{transform:none;transition:transform .5s cubic-bezier(.3,1.600,.5,1)}
+.lz .bt-open{width:76px;height:62px}.lz .bt-list a{background:#FFF8E2;color:#2A1A10;box-shadow:0 0 0 2px #2A1A10}.lz .bt-list a[aria-current]{background:#E39A2E}
+.env.zl{--ow-pill:#E39A2E;--ow-ink:#2A1A10;background:#94261A}

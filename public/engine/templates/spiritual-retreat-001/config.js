@@ -10,7 +10,7 @@ export const config = design({
     features: ['A phone to put away', 'A bowl that rings over the water', 'Letter on an open page', 'Days in a circle that breathes', 'Four days on river stones', 'Photos like rings on a pond', 'A walk over the footbridge', 'Notes on room keys', 'Guest’s name on a slate', 'Stones to balance'] },
   fonts: ['Tenor Sans', 'Karla:wght@400;600;700'],
   palette: { mist: '#EEF3EF', river: '#28596B', sage: '#7FA08C', dawn: '#F1C48F', ink: '#1E3A40' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:54:00Z',
   opening: { kickerHi: '', kicker: 'It can wait four days', sayKick: 'Come and be still at', prompt: 'Slide it into the basket', label: 'Invitation: a spiritual retreat by the river' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until we meet', events: 'The four days', venue: 'By the river', info: 'Before you come', rsvp: 'Shall we keep a place for you?' },

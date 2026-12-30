@@ -10,7 +10,7 @@ export const config = design({
     features: ['A stone rubbing by the guest', 'A new dhwaja at every touch', 'Inscription in raking light', 'Days on a bronze gong', 'Programme between carved pillars', 'Photos from grey to colour', 'A cart for elders', 'Brass seva tokens to turn', 'Guest’s name on a temple slip', 'One hundred and eight dishes'] },
   fonts: ['Forum', 'Anek Latin:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { stone: '#EFAE94', paper: '#FCEBDF', saffron: '#F0701C', line: '#9A4636', deep: '#6E2219' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:54:00Z',
   opening: { kickerHi: '॥ पाटोत्सव ॥', kicker: 'There is a temple under this paper', sayKick: 'You are invited by', prompt: 'Rub the paper all over', label: 'Invitation: temple anniversary, Patotsav' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the dhwaja rises', events: 'The day of the Patotsav', venue: 'The temple', info: 'For all devotees', rsvp: 'Will you be with us?' },

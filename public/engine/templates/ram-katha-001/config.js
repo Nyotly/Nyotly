@@ -11,7 +11,7 @@ export const config = design({
     features: ['A painted scroll the guest unrolls', 'The storyteller’s seat and its pictures', 'Letter behind the pandal curtains', 'Days on a hand fan', 'Each day under the storyteller’s stick', 'Photos in a painted border', 'An arrow that finds the way', 'Notes in wrapped books', 'Guest’s name on an asan', 'Nine flags to raise'] },
   fonts: ['Vesper Libre:wght@400;500;700;900', 'Noto Sans:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { leaf: '#1F5A2E', saffron: '#E8501E', marigold: '#FFB02E', pale: '#F2F7E4', wood: '#8A4419' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:54:00Z',
   opening: { kickerHi: '॥ श्री राम कथा ॥', kicker: 'Nine pictures, nine days', sayKick: 'Listen to Ram Katha with', prompt: 'Pull the cloth along', label: 'Invitation: Shri Ram Katha' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Days to the katha', events: 'Nine days with Shri Ram', venue: 'The katha pandal', info: 'For your comfort', rsvp: 'Shall we keep your seat?' },

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:54:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Purna (purna-kalash-puja-001) — Puja / Katha, warm traditional. Design studio batch 11, 20 Dec 2026.
 // Concept: every puja begins by setting up the purna kalash. The guest does it: on saffron silk, a copper kalash stands

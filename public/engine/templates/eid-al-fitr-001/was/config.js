@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T21:35:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T09:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Eid al-Fitr: Chaand Raat on an old-city terrace in Lucknow. The guest lifts the thin new moon out of the clouds; the
 // lanterns and windows light up and the sheer khurma is ready. The crescent is drawn as it is really seen after sunset, lit from the lower right.
@@ -6,15 +6,14 @@ import { design } from '../../../kit.js';
 export const config = design({
   id: 'eid-al-fitr-001', name: 'Chaand Raat', occasion: 'puja', for: ['eid-al-fitr'], titleSuffix: 'Eid al-Fitr invitation',
   words: { name: 'Family or host name', sub: 'Line below (e.g. invites you for Eid)', date: 'Eid date', time: 'Open house from' },
-  card: { opens: 'Lift the Eid moon', style: 'Traditional', palette: 'dark',
-    summary: 'An Eid al-Fitr invitation: guests lift the new moon out of the clouds, lanterns light over the old city, and your family’s name appears in the night sky.',
-    features: ['Moon-sighting opening', 'Old-city terrace and sheer khurma artwork', 'Eid namaz and lunch timings', 'Countdown to Eid', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
+  card: { opens: 'Search the sky for the new moon', style: 'Traditional', palette: 'dark',
+    summary: 'An Eid al-Fitr invitation: guests move a telescope over the night sky, past kites and terrace lights, until they find the new moon. Inside, a chain of coloured-glass lanterns lights up one after another.',
+    features: ['A moon guests search for', 'A chain of glass lanterns', 'Star light thrown on the wall', 'Eid namaz and lunch timings', 'Countdown to Eid', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
   fonts: ['Reem Kufi:wght@500;600;700', 'Figtree:wght@400;600;700', 'Noto Nastaliq Urdu:wght@500'],
   palette: { emerald: '#0A3F36', silver: '#E3EEE9', lamp: '#F3C566', leaf: '#5FA08D', night: '#03201D' },
-  look: { foot: 'wide', cover: 'full', cards: 'tag', count: 'line', info: 'list', side: 'right' },
-  live: true, acts: { leave: [200, 290, 2.6], rsvp: { cam: [200, 560, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 210, dir: -1 }, kickerHi: 'چاند رات', kickerLang: 'ur', kicker: 'Look for the Eid moon', sayKick: 'Eid Mubarak from', prompt: 'Pull up to lift the moon', label: 'Invitation: Eid al-Fitr at home',
-    steps: [[150, 'lamps'], [800, 'win']], nameAt: 1500, bits: { n: 16, cls: 'efStars' } },
+  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own', side: 'right' }, own: true, since: '2026-12-25T21:35:00Z',
+  live: true,
+  opening: { kickerHi: 'چاند رات', kicker: 'Has anyone seen the moon?', sayKick: 'Eid Mubarak from', prompt: 'Move the telescope and find it', label: 'Invitation: Eid al-Fitr at home' },
   decor: { cover: ['cover', 'wide'].map(n => ({ cls: `k-art ef-${n}`, src: `/engine/templates/eid-al-fitr-001/assets/${n === 'cover' ? 'stage' : n}.svg` })) },
   music: { mood: 'elegant' },
   titles: { countdown: 'Eid is almost here', events: 'Our Eid day', venue: 'Our home', info: 'Before you come', rsvp: 'Will you eat with us?' },

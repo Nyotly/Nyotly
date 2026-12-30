@@ -30,7 +30,7 @@ export const config = {
     palette: { ivory: '#FFF9EE', copper: '#B4572A', kumkum: '#B8101E', saffron: '#E39A22', leaf: '#3E6B22', ink: '#2B1A10' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:54:00Z',
   live: true,
   opening: { type: 'own', kickerHi: 'शुभ पूजा', kicker: 'One long note, and we begin', sayKick: 'You are invited to', prompt: 'Hold to sound the conch', label: 'Invitation: a conch, and a kalash for the puja' },
   music: { mood: 'devotional', volume: .3, fadeInMs: 2500, optIn: true },
