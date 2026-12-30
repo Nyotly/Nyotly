@@ -1,8 +1,8 @@
 import { celebrationSchema } from '../../library/celebration.js';
 // Template: Diya Aarti (diya-aarti-puja-001) — Puja & religious ceremonies, traditional.
-// v2 (premium pass, Dec 2026): the guest rings a brass temple bell on a carved sandstone wall to enter; the cover is a
-// lit diya in a carved gokhla niche, the programme hangs like bells on a chain. v1 is kept in config-v1.js / theme-v1.css.
-// Artwork: original NYOTLY vector drawings in ./assets (ghanti, gokhla, diya, bells, lotus).
+// The guest circles the lamp three times and the temple fills with light. Below, a lamp tower is lit row by row, the letter sits in a bell,
+// and the five offerings of an aarti carry the day (own.js). The first version is kept in config-v1.js / theme-v1.css.
+// Artwork: original NYOTLY vector drawings, in own.js.
 
 export const config = {
   id: 'diya-aarti-puja-001',
@@ -16,9 +16,9 @@ export const config = {
   catalogue: {
     opening: 'aarti', palette: 'sunlit', style: 'Traditional',
     cover: '/img/designs/diya-aarti',
-    summary: 'Circle the lamp three times and the temple fills with light, then each part of the page is lit by its own diya. An invitation for Satyanarayan Katha, Ganesh or Lakshmi Puja, havan and kirtan.',
+    summary: 'Circle the lamp three times and the temple fills with light. Then light a tower of twenty-three lamps, row by row, and let each part of the puja come as an offering. For Satyanarayan Katha, Ganesh or Lakshmi Puja, havan and kirtan.',
     formats: ['Invitation website'],
-    features: ['Aarti opening you do by hand', 'A lamp pillar that lights as you read', 'Mala countdown', 'Carved niche & diya artwork', 'Puja programme', 'Countdown to the muhurat', 'Venue with Google Maps', 'Prasad & good to know', 'Guest RSVP', 'Background music'],
+    features: ['Aarti opening you do by hand', 'A lamp tower to light, row by row', 'Letter inside a great bell', 'Days on a turning aarti thali', 'The five offerings, one for each part', 'Photos in brass hand mirrors', 'A bullock cart that finds the way', 'Notes on small temple bells', 'Guest’s name on the great bell', 'Camphor that burns clean away'],
     price: 499
   },
 
@@ -28,17 +28,15 @@ export const config = {
     palette: { saffron: '#E3761B', vermilion: '#B3261E', marigold: '#F59E0B', brass: '#C8913A', ivory: '#FFF7E8' }
   },
 
-  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/diya-aarti-puja-001/assets/stage.svg' }] },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-25T20:35:15Z',
   live: true,
-  own: true, since: '2026-12-25T20:35:15Z',   // own.js: the opening and the page
   opening: { type: 'own', kickerHi: 'आमंत्रण', sayKick: 'You are invited to', prompt: 'Circle the lamp three times', label: 'Invitation: circle the lamp to begin the aarti' },
   envelope: { style: 'full-screen-four-flap', seal: '/seal.webp', prompt: 'Tap the seal to open', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },
-  music: { mood: 'devotional', volume: .35, fadeInMs: 2500 },
+  music: { mood: 'devotional', volume: .35, fadeInMs: 2500, optIn: true },
 
-  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
+  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Shubh muhurat', events: 'The programme', venue: 'Where', family: 'With blessings', gallery: 'Moments', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: {},
+  assets: { elder: { src: '/assets/nyotly-birthday/32-family-moments/family-grandparents-blessing.webp', alt: 'A sample photograph of a family with grandparents' }, bless: { src: '/assets/nyotly-birthday/32-family-moments/family-mother-blessing.webp', alt: 'A sample photograph of a mother and child' } },
 
   schema: celebrationSchema({
     cover: { nameLabel: 'Puja or occasion (e.g. Satyanarayan Katha)', subtitleLabel: 'Line below (e.g. at the Gupta residence)', dateLabel: 'Puja date', timeLabel: 'Puja time' },
@@ -56,11 +54,11 @@ export const config = {
       { name: 'Aarti & Prasad', date: '2027-03-14', start: '12:30', end: '14:00', venue: 'Our home (demo)', description: 'Aarti together, followed by prasad and a satvik lunch.', style: 'classic', tone: 'auto', dressCode: '' } ]},
     venue: { show: true, title: 'Venue', showMap: true, locations: [{ label: 'Home', name: 'Jha Niwas (demo)', address: 'Laheriasarai, Darbhanga, Bihar', landmark: 'Near the Shyama Mandir road (demo)', mapsUrl: '' }], parking: 'Parking along the lane (demo).', note: 'The address in this demo is illustrative.' },
     family: { show: false, title: 'With the blessings of', blessing: '', brideTitle: 'Our elders', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
-    gallery: { show: false, title: 'Moments', items: [] },
+    gallery: { show: true, title: 'After last year’s aarti', items: [{ photo: 'asset:elder', caption: 'Baba and Dadi, by the lamps' }, { photo: 'asset:bless', caption: 'Prasad first' }] },
     info: { show: true, title: 'Good to know', intro: 'A few details for the day.', items: [
       { icon: 'clock', title: 'Timing', text: 'Please arrive by 9:45 am for the sankalp.' },
       { icon: 'dress', title: 'Dress', text: 'Traditional wear; we will be seated on the floor.' },
-      { icon: 'food', title: 'Prasad', text: 'Satvik lunch — no onion or garlic.' } ]},
+      { icon: 'food', title: 'Prasad', text: 'Satvik lunch, with no onion or garlic.' } ]},
     contacts: { show: false, title: 'For any help', items: [] },
     faq: { show: false, title: 'Questions & answers', items: [] },
     custom: { show: false, items: [] },

@@ -1,20 +1,19 @@
 import { design } from '../../kit.js';
 // Eid al-Fitr: Chaand Raat on an old-city terrace in Lucknow. The guest lifts the thin new moon out of the clouds; the
-// lanterns and windows light up and the sheer khurma is ready. The crescent is drawn as it is really seen after sunset, lit from the lower right.
+// old city lights up and the day is laid out like a dastarkhwan (own.js). The crescent is drawn as it is really seen after sunset, lit from the lower right.
 // Art: scripts/art/d_eid_al_fitr.py. Eid al-Fitr 2027 in India: expected Wednesday 10 March 2027 (Government of India list, Drik Panchang), by moon sighting.
 export const config = design({
   id: 'eid-al-fitr-001', name: 'Chaand Raat', occasion: 'puja', for: ['eid-al-fitr'], titleSuffix: 'Eid al-Fitr invitation',
   words: { name: 'Family or host name', sub: 'Line below (e.g. invites you for Eid)', date: 'Eid date', time: 'Open house from' },
   card: { opens: 'Search the sky for the new moon', style: 'Traditional', palette: 'dark',
-    summary: 'An Eid al-Fitr invitation: guests move a telescope over the night sky, past kites and terrace lights, until they find the new moon. Inside, a chain of coloured-glass lanterns lights up one after another.',
-    features: ['A moon guests search for', 'A chain of glass lanterns', 'Star light thrown on the wall', 'Eid namaz and lunch timings', 'Countdown to Eid', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
+    summary: 'An Eid al-Fitr invitation: guests move a telescope over the night sky, past kites and terrace lights, until they find the new moon. Then the whole old city wakes, window by window.',
+    features: ['A moon guests search for', 'City windows to light', 'Letter inside a cut-paper border', 'Days in an attar bottle', 'The day served on a dastarkhwan', 'Photos in Eidi envelopes', 'Balloons that find the house', 'Notes under the shoes at the door', 'Guest’s name on a paper lantern', 'Eid greetings in six languages'] },
   fonts: ['Reem Kufi:wght@500;600;700', 'Figtree:wght@400;600;700', 'Noto Nastaliq Urdu:wght@500'],
   palette: { emerald: '#0A3F36', silver: '#E3EEE9', lamp: '#F3C566', leaf: '#5FA08D', night: '#03201D' },
-  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own', side: 'right' }, own: true, since: '2026-12-25T21:35:00Z',
-  live: true,
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-25T21:35:00Z',
   opening: { kickerHi: 'چاند رات', kicker: 'Has anyone seen the moon?', sayKick: 'Eid Mubarak from', prompt: 'Move the telescope and find it', label: 'Invitation: Eid al-Fitr at home' },
-  decor: { cover: ['cover', 'wide'].map(n => ({ cls: `k-art ef-${n}`, src: `/engine/templates/eid-al-fitr-001/assets/${n === 'cover' ? 'stage' : n}.svg` })) },
   music: { mood: 'elegant' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Eid is almost here', events: 'Our Eid day', venue: 'Our home', info: 'Before you come', rsvp: 'Will you eat with us?' },
   demo: {
     cover: { partnerA: 'The Siddiqui Family', subtitle: 'invites you to our Eid open house', heading: 'Eid Mubarak', message: 'A month of fasting ends with a full table. Come for sheer khurma, stay for lunch.', date: '2027-03-10', time: '11:00', city: 'Lucknow, Uttar Pradesh' },
@@ -25,4 +24,10 @@ export const config = design({
     rsvp: 'Tell us how many bowls to fill.', deadline: '2027-03-07', closing: ['Eid Mubarak', 'May your fasts and prayers be accepted. Our door is open from eleven.', 'The Siddiquis']
   }
 });
+config.demo.gallery = { show: true, title: 'Last Eid', items: [{ photo: 'asset:elder', caption: 'Dadi, before the children woke' }, { photo: 'asset:kids', caption: 'Eidi counted, twice' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  elder: { src: `${LIB}family-grandparents-blessing.webp`, alt: 'A sample photograph of a family with grandparents' },
+  kids: { src: `${LIB}family-siblings-hug.webp`, alt: 'A sample photograph of two children' }
+};
 export default config;
