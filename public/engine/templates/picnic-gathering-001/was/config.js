@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Picnic gathering: a wool tartan folded on a meadow. The guest pulls the corner down; the blanket opens and basket, mangoes, tiffin,
 // cards and sandwiches land on it. Art: scripts/art/d_picnic_gathering.py.

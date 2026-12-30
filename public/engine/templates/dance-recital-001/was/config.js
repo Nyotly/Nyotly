@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Dance recital: the guest pulls a ribbon tied with ghungroo bells; it winds up around a Kathak dancer into the lifted hand
 // while the stage turns from aubergine to coral. The page opens on a contemporary dancer in the same ribbon.

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Mother's Day: her rosewood dressing table. The guest pulls the drawer and the letters she kept rise out of it, with one
 // crayon drawing among them. Carnations are the flower of the day. Second Sunday of May: 9 May 2027.
