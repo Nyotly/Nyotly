@@ -20,7 +20,8 @@ NYOTLY (nyotly.com) sells interactive invitation websites for Indian celebration
   - Prices come from the design config (`catalogue.price`). A temporary site-wide override may be active in `public/engine/templates/registry.js` (`PRICE_OVERRIDE`).
   - Reels and videos never show a price, at the end or anywhere else (owner rule). End on the design name, the logo and nyotly.com.
   - New films carry a small official NYOTLY logo at the top (on an ivory tag when the scene is dark; never recolour the logo). The Nyota Wedding film stays without it (owner, Dec 2026).
-  - Film style: one hand tap at the start only, then the invitation scrolls by itself through every section; Hindi voice-over in "Voice 1" (Kokoro `hf_alpha`, speed .92, Apache licence); music from `public/engine/songs.js`.
+  - Every reel has its own idea; never repeat a style (owner, Dec 2026). Take the idea from the design itself. Already used: hand and phone with serif headlines (Nyota Wedding, Mandir Bagh), handwritten paper notes (Royal Burgundy), a talking magic mirror with lipstick captions and a velvet back (Royal Mirror Garden).
+  - Shared by all films: one tap, every section of the real invitation, no price, Hindi voice-over in "Voice 1" (Kokoro `hf_alpha`, speed .92, Apache licence; a second voice may answer it), music from `public/engine/songs.js`.
   - Say "preview" or "sample", never "demo", anywhere a visitor looks (sample phone numbers are the one exception). `tests/start.test.mjs` checks it.
 - **Originality.**
   - Artwork must be original or licensed and recorded in a licensing register.
