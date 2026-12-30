@@ -1,0 +1,32 @@
+@import url(/engine/kit.css);
+/* Papa's Shirt Pocket: washed denim, tan leather and orange topstitch; Zilla Slab like a workwear label. */
+[data-theme="fathers-day-001"]{--bg:#F6E7CF;--card:#FFF9EE;--ink:#1F2F42;--soft:#4C5866;--main:#2B4F74;--main-d:#1B344F;--accent:#D9822B;--title:#22405F;--r:10px;--tw:700;--rb:8px;--art-h:52svh;--art-pos:50% 86%;--track:-.01em;
+  --denim:repeating-linear-gradient(-45deg,#ffffff12 0 1px,transparent 1px 4px),linear-gradient(120deg,#3B658E,#2A4C6F);
+  --display:"Zilla Slab",Georgia,serif;--body:"Karla",system-ui,sans-serif;--divider:url(/engine/templates/fathers-day-001/assets/divider.svg);--dw:220px;--dh:38px;--path:dashed;--mark:radial-gradient(circle at 36% 30%,#FFF3DC,#CBA678)}
+[data-theme="fathers-day-001"] .inv .sec-head{border-bottom:0}
+/* the invitation is a leather label stitched to the page */
+[data-theme="fathers-day-001"] .invite-card{background:#E9C697;box-shadow:0 14px 24px -18px #3a1e0c;outline:2px dashed #8E5A2A;outline-offset:-12px;--soft:#4A2E14;--title:#4A2208;color:#3A1E0C}
+[data-theme="fathers-day-001"] .sec-countdown{max-width:none;background:var(--denim);--title:#FFF3DC;border-block:0;outline:2px dashed #F0A24A;outline-offset:-10px}
+[data-theme="fathers-day-001"] .sec.sec-countdown:not(.sec-cover)::before{display:none}
+[data-theme="fathers-day-001"] .sec-countdown :is(.sec-head,.sec-title){text-align:center}
+[data-theme="fathers-day-001"] .sec-countdown .cd-grid{background:#FFF9EE;max-width:440px;margin-inline:auto}[data-theme="fathers-day-001"] .sec-countdown .cd-cell{color:#22405F}
+[data-theme="fathers-day-001"] .evs::after{box-shadow:0 0 0 4px var(--bg),0 2px 5px 1px #3a1e0c66}
+/* reply: the pocket again, with a coat button for the seal */
+[data-theme="fathers-day-001"] .sec-rsvp{max-width:560px;margin-block:26px;width:calc(100% - 36px);padding-inline:26px;padding-bottom:74px;background:var(--denim);clip-path:polygon(0 0,100% 0,100% calc(100% - 56px),50% 100%,0 calc(100% - 56px));border-top:14px solid #22405F;--title:#FFF3DC;--soft:#E6EEF5}
+[data-theme="fathers-day-001"] .sec.sec-rsvp:not(.sec-cover)::before{display:none}[data-theme="fathers-day-001"] .sec-rsvp :is(.sec-head,.sec-title,.rsvp-note,.rsvp-deadline){text-align:center;margin-inline:auto}
+[data-theme="fathers-day-001"] .sec-rsvp :is(.rsvp-form,.rsvp-thanks){--soft:#4C5866;--title:#22405F}
+[data-theme="fathers-day-001"] .rsvp-seal{background:radial-gradient(circle at 36% 30%,#FFF3DC,#D9B583);color:#4A2208;box-shadow:0 0 0 6px #E9C697,0 0 0 8px #8E5A2A,0 12px 18px -6px #0c1a2a}
+/* opening */
+body[data-theme="fathers-day-001"] .env.sc{--sc-bg:#2A4C6F;--sc-ink:#FFF6E6;--sc-accent:#F0A24A;--sc-name:#FFF6E6;--sc-say:9%;--sc-size:12.5cqw;--sc-weight:700;--sc-pill:rgba(22,38,58,.9)}
+.sc .it:not(.on){animation:fdNudge 5s ease-in-out infinite}.sc .f1:not(.on){animation-delay:-1.7s}.sc .f2:not(.on){animation-delay:-3.3s}
+@keyframes fdNudge{0%,86%,100%{transform:none}92%{transform:translateY(-5px) rotate(-3deg)}}
+.sc .it.on{opacity:0;transition:transform .55s cubic-bezier(.3,.7,.3,1),opacity .16s .42s linear}
+.sc .f0.on{transform:translate(84px,-384px) rotate(-78deg)}.sc .f1.on{transform:translate(34px,-396px)}.sc .f2.on{transform:translate(-14px,-392px)}
+.sc .pit{opacity:0;transform:translateY(-86px)}.sc .pfob{opacity:0;transform:translateY(-20px) rotate(-16deg);transform-origin:50% 0}
+.sc:has(.f0.on) .p0,.sc:has(.f1.on) .p1,.sc:has(.f2.on) .p2{opacity:1;transform:none;transition:opacity .12s .42s linear,transform .5s .5s cubic-bezier(.4,1.35,.6,1)}
+.sc:has(.f2.on) .pfob{opacity:1;transform:none;transition:opacity .15s .78s linear,transform .7s .8s cubic-bezier(.3,2,.5,1)}
+.sc .note{transform:translateY(134px)}
+.sc.s-note .note{transform:none;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+.sc .hrt{opacity:0;transform:scale(.4)}.sc.s-love .hrt{opacity:1;transform:none;transition:opacity .4s ease,transform .7s cubic-bezier(.3,1.7,.5,1)}
+[data-theme="fathers-day-001"] .inv{--foot:url(/engine/templates/fathers-day-001/assets/cover.svg);--foot-r:1.2}
+[data-theme="fathers-day-001"] .sec-countdown .cd-grid .cd-cell,[data-theme="fathers-day-001"] .sec-countdown .cd-grid .cd-cell :is(b,span){color:#22405F!important}
