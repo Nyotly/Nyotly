@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:08:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Blood donation camp: a gulmohar tree with a drop-shaped crown. While the guest holds, it flowers from the bottom up; then a heart of
 // cream petals opens and the windows of the town light. No needles, no drips, no cross emblem (the Red Cross emblem is protected by law).

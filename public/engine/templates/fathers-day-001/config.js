@@ -9,7 +9,7 @@ export const config = design({
     features: ['A scooter to kick-start', 'His pocket, with a toffee in it', 'The Sunday paper as your letter', 'Days on a speedometer', 'Chai, parathas and a helmet', 'Photos from his wallet', 'A ride up the hill road', 'Tools on their nails for your notes', 'A number plate with the guest’s name', 'One last carrom shot'] },
   fonts: ['Zilla Slab:wght@500;600;700', 'Karla:wght@400;500;700'],
   palette: { sand: '#F6E7CF', denim: '#2B4F74', tan: '#C98548', stitch: '#F0A24A', brick: '#D8452F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:08:00Z',
   opening: { kicker: 'It starts for some people', sayKick: 'This Father’s Day is for', prompt: 'Kick it down', label: 'Invitation: a Father’s Day breakfast' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

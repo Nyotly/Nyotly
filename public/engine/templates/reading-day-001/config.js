@@ -9,7 +9,7 @@ export const config = design({
     features: ['Uncut pages and a paper knife', 'A tree with pages for leaves', 'A letter in a library pocket', 'Days as page numbers', 'Armchair, pop-up boat and book swap', 'Photos under a sheet of tissue', 'A red umbrella in the June rain', 'Paper boats for your notes', 'A bookplate with the guest’s name', 'An owl who wants one more chapter'] },
   fonts: ['Young Serif', 'Atkinson Hyperlegible:wght@400;700', 'Noto Serif Malayalam:wght@600', 'Tiro Devanagari Hindi'],
   palette: { forest: '#17402F', leaf: '#5FB07A', page: '#FFFFFF', ribbon: '#D8452F', sky: '#9ED8F0' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:08:00Z',
   opening: { kicker: 'Nobody has read this one', sayKick: 'Find a quiet corner at', prompt: 'Slide the knife up', label: 'Invitation: Reading Day' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
