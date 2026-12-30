@@ -9,7 +9,7 @@ export const config = design({
     features: ['A lace to tie', 'A wall of big and small hands', 'A woven paper letter', 'Days on a school bag', 'Songs, paint and lemon-and-spoon', 'Photos with washi strips', 'Two people hand in hand on the way', 'Painted hands for your notes', 'A bottle labelled with the guest’s name', 'A high five to finish'] },
   fonts: ['Grandstander:wght@600;700;800', 'Lexend:wght@400;500;600;700'],
   palette: { paper: '#FFFFFF', coral: '#F2543D', blue: '#2B62D9', yellow: '#FFB800', pink: '#E83E8C', leaf: '#23A25A' }, coverWide: 'wide.svg',
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:58:00Z',
   opening: { kicker: 'Amma, my lace is open', sayKick: 'For the hands that raise us', prompt: 'Pull the loop to tie it', label: 'Invitation: Parents’ Day at school' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

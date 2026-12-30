@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:58:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Board Meeting: the boardroom from above. One touch and the chairs roll in to the walnut table, the folders, pens and water are
 // set, and the meeting is named. Demo note: agenda papers go to directors separately; nothing here is a statutory notice.

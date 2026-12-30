@@ -1,8 +1,4 @@
-board-meeting-001
-board-meeting-001@old
-parents-day-001
-parents-day-001@old
-annual-general-meeting-001
-annual-general-meeting-001@old
-school-foundation-day-001
-school-foundation-day-001@old
+freshers-party-001
+freshers-party-001@old
+channel-partner-meet-001
+channel-partner-meet-001@old

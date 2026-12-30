@@ -9,7 +9,7 @@ export const config = design({
     features: ['A lever to press', 'Paper rolls at the mill', 'A watermark that shows in the light', 'Days inside fine engraving', 'Register, lectern and lunch', 'Pages from the report', 'A train to the city', 'Pigeonholes for your notes', 'An attendance slip with the guest’s name', 'A wax seal to press'] },
   fonts: ['Source Serif 4:opsz,wght@8..60,400;8..60,600', 'IBM Plex Sans:wght@400;600;700'],
   palette: { paper: '#FDFDFB', green: '#14503B', deep: '#0B3325', mist: '#EDF4EF', brass: '#B7923F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:58:00Z',
   opening: { kicker: 'For the attention of members', sayKick: 'You are invited to the meeting of', prompt: 'Press the lever down', label: 'Invitation: Annual General Meeting' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

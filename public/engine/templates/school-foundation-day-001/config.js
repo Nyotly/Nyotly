@@ -9,7 +9,7 @@ export const config = design({
     features: ['A photograph to put back', 'The school then and now', 'An invitation on a slate', 'Days on number plates', 'Bell, camera, globe and lunch', 'Class photos that find their colour', 'A van up the hill', 'House shields for your notes', 'The old bench with the guest’s name', 'The first bell to ring'] },
   fonts: ['Zilla Slab:wght@500;600;700', 'Karla:wght@400;500;600;700;800'],
   palette: { brick: '#A23E28', green: '#2F7A4F', sky: '#7CC5E6', sepia: '#D9C4A0', leaf: '#F1F8EE' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:58:00Z',
   opening: { kicker: 'This one fell out', sayKick: 'Come back to', prompt: 'Put the photo back in place', label: 'Invitation: school foundation day' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

@@ -1,0 +1,36 @@
+@import url(/engine/kit.css);
+/* Locker 11: a lime page, violet steel and die-cut stickers with white borders; Bungee is built like a painted sign. */
+[data-theme="freshers-party-001"]{--bg:#D6FA62;--card:#FFFFFF;--ink:#23094F;--soft:#4A3374;--main:#5A28D6;--main-d:#34108A;--accent:#FF4C9F;--title:#34108A;--name:#5A28D6;--line:#D8CCF7;--r:18px;--tw:400;--track:-.01em;--name-size:clamp(2.1rem,10.4vw,3.6rem);--name-size-wide:clamp(2.8rem,4.6vw,4.7rem);--art-h:47svh;--art-pos:70% 40%;
+  --display:"Bungee","Sora",sans-serif;--body:"Sora",system-ui,sans-serif;--divider:url(/engine/templates/freshers-party-001/assets/divider.svg);--dw:216px;--dh:52px}
+[data-theme="freshers-party-001"] .sec-title{font-size:clamp(1.7rem,7.4vw,2.5rem)}
+[data-theme="freshers-party-001"] .inv .cover-inner{box-shadow:0 0 0 6px #fff,0 0 0 8.5px #23094F,8px 14px 0 8px rgba(35,9,79,.28)!important}
+[data-theme="freshers-party-001"] .cover-sub{color:#B5125F}
+[data-theme="freshers-party-001"] .cover-date{font-size:clamp(1.05rem,4.7vw,1.5rem)}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="freshers-party-001"] .inv:not(.inv-story) .cover-inner{box-shadow:none!important}[data-theme="freshers-party-001"] .sec-cover{--soft:#3D2570}}
+/* stickers: a white die-cut border and a hard shadow */
+[data-theme="freshers-party-001"] :is(.invite-card,.evs,.vn-card,.info-item){box-shadow:0 0 0 2.5px #23094F,6px 8px 0 2px rgba(35,9,79,.24)}
+[data-theme="freshers-party-001"] .evs{border-radius:16px}
+[data-theme="freshers-party-001"] .evs-list{gap:26px}
+[data-theme="freshers-party-001"] .evs-time{border-radius:8px!important;transform:rotate(-2deg);box-shadow:0 0 0 3px #fff,0 0 0 5px #23094F}
+[data-theme="freshers-party-001"] .evs:nth-child(1) .evs-time{background:#B5125F}[data-theme="freshers-party-001"] .evs:nth-child(3) .evs-time{background:#A83F00;transform:rotate(1.6deg)}
+[data-theme="freshers-party-001"] .sec-countdown,[data-theme="freshers-party-001"] .sec-rsvp{max-width:none;background:#5A28D6;--title:#D6FA62;--soft:#EFE6FF}
+[data-theme="freshers-party-001"] .sec-countdown::before,[data-theme="freshers-party-001"] .sec-rsvp::before{display:none!important}
+[data-theme="freshers-party-001"] :is(.sec-countdown,.sec-rsvp) .eyebrow{color:#fff}
+/* the vents of a locker door over each violet part */
+[data-theme="freshers-party-001"] :is(.sec-countdown,.sec-rsvp) .sec-head::before{content:"";display:block;width:128px;height:50px;margin:0 auto 20px;background:repeating-linear-gradient(#34108A 0 8px,#8B5BFF 8px 10px,transparent 10px 20px);border-radius:3px}
+[data-theme="freshers-party-001"] .cd-grid{background:#23094F!important;box-shadow:0 0 0 4px #EFE6FF;border-radius:12px!important}
+[data-theme="freshers-party-001"] .cd-cell{color:#D6FA62!important}[data-theme="freshers-party-001"] .cd-cell+.cd-cell{border-left:3px solid #5A28D6}
+[data-theme="freshers-party-001"] .info-item:nth-child(1){background:#FFE1EE}[data-theme="freshers-party-001"] .info-item:nth-child(2){background:#D9F8FC}[data-theme="freshers-party-001"] .info-item:nth-child(3){background:#FFF0B8}[data-theme="freshers-party-001"] .info-item:nth-child(4){background:#ECE4FF}
+[data-theme="freshers-party-001"] .info-item:nth-child(odd){transform:rotate(-1.4deg)}[data-theme="freshers-party-001"] .info-item:nth-child(even){transform:rotate(1.2deg)}
+[data-theme="freshers-party-001"] .rsvp-seal{background:#D6FA62;color:#23094F;box-shadow:0 0 0 5px #fff,0 0 0 8px #23094F;clip-path:none;transform:rotate(-6deg)}
+[data-theme="freshers-party-001"] .btn-line{background:#fff}
+/* opening */
+body[data-theme="freshers-party-001"] .env.sc{--sc-bg:#B79CFF;--sc-ink:#fff;--sc-accent:#C8F53A;--sc-name:#D6FA62;--sc-say:7.6%;--sc-size:10.4cqw;--sc-weight:400;--sc-pill:#23094F;--sc-pill-ink:#fff}
+.sc .sc-pic svg .door{transform-origin:100% 50%;transform:scaleX(calc(1 - var(--p)*.87)) scaleY(calc(1 + var(--p)*.045))}
+.sc .shade{opacity:calc(var(--p)*.42)}.sc .dim{opacity:calc(.62 - var(--p)*.62)}
+.sc:not(.s-begun):not(.is-down) .sc-pic svg .door{animation:fpNudge 3.8s ease-in-out infinite}@keyframes fpNudge{0%,70%,100%{transform:none}80%{transform:scaleX(.95)}88%{transform:scaleX(.985)}}
+.sc .rays{opacity:0;transform:scale(.2)}.sc.s-spill .rays{opacity:.5;transform:rotate(16deg);transition:transform 1.8s cubic-bezier(.2,.8,.3,1),opacity .3s}
+.sc.s-boom .rays{opacity:.16;transition:transform 1.8s cubic-bezier(.2,.8,.3,1),opacity 1.1s}
+.sc .stk{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--t)) scale(.2)}
+.sc.s-spill .stk{opacity:1;transform:none;transition:transform .85s calc(var(--i)*48ms) cubic-bezier(.2,1.5,.4,1),opacity .1s calc(var(--i)*48ms)}
+[data-theme="freshers-party-001"] .inv{--foot:url(/engine/templates/freshers-party-001/assets/cover.svg);--foot-r:1.2}
