@@ -29,7 +29,7 @@ export const config = {
     palette: { rice: '#FBF8F1', kumkum: '#B3261E', haldi: '#E6B53C', brass: '#B8893A', leaf: '#557A3E', ink: '#2E211B' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:51:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:09:00Z', first: '2026-12-30T02:51:00Z',
   live: true,
   opening: { type: 'own', kickerHi: 'नामकरण', kicker: 'A name, for the first time', sayKick: 'Come and say it with us', prompt: 'Draw the ring across the rice', label: 'Invitation: a name written in rice' },
   music: { mood: 'devotional', volume: .3, fadeInMs: 2500, optIn: true },

@@ -1,9 +1,12 @@
 // Kantha — a grandmother's quilt. The cloth is plain until a finger runs over it: wherever the guest goes the stitches come up behind, blue, red, marigold, until two fish and a lotus are swimming in a ring.
 // Below: small motifs to add in the corners, a letter on a stitched handkerchief, the days on a pincushion, patches of old sarees held by safety pins, photographs in quilt pockets, a cotton reel that unrolls all the way
 // to the house, a tin of buttons for the notes, a sewn-in label with the guest's name, and a quilt to fold and put away.
-import { party, h, svg, timeOf } from '../../party-kit/party.js';
+import { party, h, svg as likha, timeOf } from '../../party-kit/party.js';
+import { paint } from '../../party-kit/paint.js';
+import CHITRA from './paint.js';
 import { again, bits, box, curve, hold, words } from '../../party-kit/bits.js';
 import { loop, ownOpening } from '../../openings/shell.js';
+const svg = paint(likha, CHITRA);
 const A = '/engine/templates/kantha-baby-001/assets/', NS = 'http://www.w3.org/2000/svg', K = 'stroke="#2A3158" stroke-width="2.800" stroke-linejoin="round" stroke-linecap="round"';
 const kapda = () => h('i', { class: 'jk-kapda', 'aria-hidden': 'true' });
 const sui = () => svg('<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M8 112L96 18Q106 8 112 12T108 28L14 116Q8 118 8 112Z" fill="#DDE5EA" stroke="#5A6478" stroke-width="2.400"/><path d="M98 24L104 18" stroke="#2A3158" stroke-width="4" stroke-linecap="round"/><path d="M101 21Q84 40 98 58T80 96" fill="none" stroke="#C2473B" stroke-width="2.600"/></svg>');

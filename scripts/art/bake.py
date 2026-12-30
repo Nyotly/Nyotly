@@ -78,16 +78,24 @@ def run(ID):
             nonlocal tot
             sh = [q for e in run_ for q in flat(e, inh)]
             if not sh: return []
-            if any('fill' not in st and re.search(r'svg\b[^{},]*\{[^}]*\bfill:', css) for _, st, _ in sh) or any(c not in (None, 'none') and 'url' not in c and colour(c) is None for _, st, _ in sh for c in (st.get('fill', '#000'), st.get('stroke'))): return list(run_)   # a colour that the page sets
+            if any('fill' not in st and re.search(r'svg\b[^{},]*\{[^}]*\bfill:', css) for _, st, _ in sh): return list(run_)
+            set_ = [c for _, st, _ in sh for c in (st.get('fill', '#000'), st.get('stroke')) if c not in (None, 'none') and 'url' not in c and colour(c) is None]; over = None   # a colour that the page sets: the shape stays, and its light and shade lie on it
+            if set_:
+                if len(sh) != 1 or len(run_) != 1: return list(run_)
+                over = copy.deepcopy(run_[0]); x, st, T = sh[0]; st = {**st}; line_ = st.get('fill') == 'none'; st['stroke' if line_ else 'fill'] = '#808080'
+                if not line_: st['stroke'] = 'none'
+                sh = [(x, st, T)]
             s = min(s0 * sc, 6); m = .6; box = [vb[0] - vb[2] * m, vb[1] - vb[3] * m, vb[2] * (1 + 2 * m), vb[3] * (1 + 2 * m)] if sc == 1 and not inh.get('_moved') else [-big * 1.3 / min(sc, 1), -big * 1.3 / min(sc, 1), big * 2.6 / min(sc, 1), big * 2.6 / min(sc, 1)]
             q = .25 * s; a = sum(ras(f'<g transform="{T}">{x}</g>'.replace('<g transform="">', '<g>') if False else (f'<g transform="{T}">' * bool(T) + f'<g fill="{"none" if st.get("fill") == "none" else "#000"}" stroke="{"none" if st.get("stroke", "none") == "none" else "#000"}" stroke-width="{st.get("stroke-width", 1)}" stroke-linecap="round" stroke-linejoin="round">{x}</g>' + '</g>' * bool(T)), box, q)[..., 3] for x, st, T in sh); ys, xs = np.where(a > .02)
             if not len(ys): return list(run_)
             b = [box[0] + (xs.min() - 1) / q, box[1] + (ys.min() - 1) / q, (xs.max() - xs.min() + 3) / q, (ys.max() - ys.min() + 3) / q]
             if '_clipbox' in inh or inh.get('_clip') or True and not inh.get('_moved') and tag(root) == 'svg' and inh.get('_inclip'): x0, y0 = max(b[0], vb[0]), max(b[1], vb[1]); b = [x0, y0, min(b[0] + b[2], vb[0] + vb[2]) - x0, min(b[1] + b[3], vb[1] + vb[3]) - y0]
             if b[2] <= 0 or b[3] <= 0: return []
-            g = bake(sh, b, s, defs, vb, rmax); im = Image.fromarray((np.clip(g, 0, 1) * 255).astype('uint8'), 'RGBA'); hx = hashlib.sha1(im.tobytes()).hexdigest()[:8]; n = f'r-{hx}.webp'
+            g = bake(sh, b, s, defs, vb, rmax)
+            if over is not None: v = g[..., :3].mean(-1) / np.maximum(1, 1) - .5; g = np.dstack([np.repeat((v > 0)[..., None] * 1., 3, -1), np.clip(np.abs(v) * 1.9, 0, .8) * g[..., 3]])
+            im = Image.fromarray((np.clip(g, 0, 1) * 255).astype('uint8'), 'RGBA'); hx = hashlib.sha1(im.tobytes()).hexdigest()[:8]; n = f'r-{hx}.webp'
             if n not in seen: im.save(f'{d}/assets/{n}', quality=84, method=5); seen[n] = os.path.getsize(f'{d}/assets/{n}'); tot += seen[n]
-            i = E.Element(f'{{{NS}}}image', {'href': f'/engine/templates/{ID}/assets/{n}', **{k: f'{v:.2f}' for k, v in zip(('x', 'y', 'width', 'height'), b)}}); return [i]
+            i = E.Element(f'{{{NS}}}image', {'href': f'/engine/templates/{ID}/assets/{n}', **{k: f'{v:.2f}' for k, v in zip(('x', 'y', 'width', 'height'), b)}}); return [i] if over is None else [over, i]
         def walk(e, inh, sc):
             st = dict(inh)
             for k in INH:
@@ -106,6 +114,7 @@ def run(ID):
                     if tag(c) == 'g' and not drawn & set(cl): walk(c, st, sc); out.append(c)
                     elif tag(c) in SH and not drawn & set(cl) and 'pathLength' not in c.attrib and 'id' not in c.attrib:
                         g = E.Element(f'{{{NS}}}g', {k: c.attrib[k] for k in ('class', 'style') if k in c.attrib}); x = copy.deepcopy(c); [x.attrib.pop(k, None) for k in ('class', 'style')]; r = picture([x], {**st, '_moved': True}, sc); g.extend(r); out.append(g if r else c)
+                    elif tag(c) in SH and drawn & set(cl) and 'pathLength' not in c.attrib and 'fill' not in c.attrib and 'fill' not in st and not any(re.search(r'\.' + k + r'\b[^{}]*\{[^}]*(?:transform|animation|stroke-dash|opacity|stroke:)', css) for k in cl): x = copy.deepcopy(c); [x.attrib.pop(k, None) for k in ('class', 'style')]; x.attrib['fill'] = 'var(--)'; r = picture([x], {**st, '_moved': True}, sc); out.append(c); out.extend(r[1:])   # filled by the stylesheet: only light and shade
                     else: out.append(c)
             flush(); [e.remove(c) for c in list(e)]; e.extend(out)
         walk(root, {'opacity': 1}, 1); P[key(src)] = E.tostring(root, encoding='unicode').replace('ns0:', '').replace(':ns0', '')
