@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:35:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Live music: a small cafe gig. The guest turns the big volume dial of a valve amp from 0 to 11; the pilot lamp, the bulbs and
 // the speakers wake up and the room gets warm.

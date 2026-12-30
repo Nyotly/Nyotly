@@ -9,7 +9,7 @@ export const config = design({
     features: ['Two latches to flip', 'A guitar that plays when touched', 'A set list taped to the floor', 'Days inside the sound hole', 'Coffee, microphone, guitar and tabla', 'Photos on torn posters', 'A bicycle in the rain', 'Plectrums for your notes', 'A table card with the guest’s name', 'A hat that goes round'] },
   fonts: ['Caprasimo', 'Karla:wght@400;500;600;700;800'],
   palette: { cream: '#FBF1E0', rust: '#B5451F', brown: '#3B1D12', amber: '#FFB454', leaf: '#5E7A5A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:35:00Z',
   opening: { kicker: 'Something is asleep in here', sayKick: 'Pull up a chair for', prompt: 'Flip the two latches', label: 'Invitation: live music' },
   music: { mood: 'romantic', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

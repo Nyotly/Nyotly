@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:35:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Dealer meet: a depot hub seen from the air. One touch lights the roads, six trucks drive in and the name lands on a road sign.
 // No map of any real place is drawn. Company, venue and people are invented. Art: scripts/art/d_dealer_meet.py. Demo date: Friday 16 July 2027.

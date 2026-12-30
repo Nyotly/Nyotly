@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:35:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Workshop and seminar for teachers or students: a cobalt cutting mat seen from above, with a mess of tools on it. The guest
 // touches the ruler, set square, pencil and lens; each slides into its drawn place, then the notes line up and an idea shows in the lens.
