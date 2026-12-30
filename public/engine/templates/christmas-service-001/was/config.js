@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:17:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Christmas service: a dark stone church on Christmas Eve. The guest lights the four Advent candles (three purple, one rose) and
 // the white Christ candle in the middle; then the star window glows and colours the floor. A church invitation, so no Santa, no gifts.

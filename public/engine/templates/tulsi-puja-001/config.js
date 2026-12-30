@@ -31,7 +31,7 @@ export const config = {
     palette: { cream: '#FFF6E8', terracotta: '#C4532E', sindoor: '#D6342A', leaf: '#2F6A30', copper: '#B5652B', sunrise: '#F9C98E', ink: '#3A2418' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:17:00Z',
   live: true,
   opening: { type: 'own', kickerHi: '॥ ॐ श्री तुलस्यै नमः ॥', kicker: 'Before the sun is up', sayKick: 'You are invited to', prompt: 'Draw up from the soil', label: 'Invitation: a puja at the tulsi at sunrise' },
   music: { mood: 'devotional', volume: .35, fadeInMs: 2500, optIn: true },

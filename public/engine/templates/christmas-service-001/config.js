@@ -10,7 +10,7 @@ export const config = design({
     features: ['A bell rope to pull', 'Star window that lights ring by ring', 'Letter in a hymn book', 'Days on the hymn board', 'A candle for each part of the evening', 'Photos behind leaded glass', 'A star that leads the way', 'Guest’s name on the pew', 'A light passed hand to hand'] },
   fonts: ['IM Fell Double Pica', 'Alegreya Sans:wght@400;700;800'],
   palette: { purple: '#4E2A8C', rose: '#A8386A', glass: '#2B62C6', star: '#F2B84B', lilac: '#F1EEF8' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:17:00Z',
   opening: { kickerHi: 'O come, let us adore Him', kickerLang: 'en', kicker: 'Christmas Eve in church', sayKick: 'Keep Christmas Eve with', prompt: 'Pull the bell rope', label: 'Invitation: Christmas Eve service' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the first carol', events: 'Order of the evening', venue: 'The church', info: 'Before you come', rsvp: 'Shall we keep a seat?' },
