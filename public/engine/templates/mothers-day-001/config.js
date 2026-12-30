@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Mother's Day: her rosewood dressing table. The guest pulls the drawer and the letters she kept rise out of it, with one
-// crayon drawing among them. Carnations are the flower of the day. Second Sunday of May: 9 May 2027.
-// Art: scripts/art/d_mothers_day.py.
+// Mother's Day: her steel cupboard and the bunch of keys she wears at her waist. The guest turns the key and the door opens on the sarees and the letters she kept (own.js). Artwork: lit pieces
+// made by scripts/art/lit/maa.py. Second Sunday of May: 9 May 2027, which is also Pochishe Boishakh.
 export const config = design({
   id: 'mothers-day-001', name: 'Every Letter She Kept', occasion: 'seasonal', for: ['mothers-day'], titleSuffix: 'Mother’s Day invitation',
   words: { name: 'Mother’s name', sub: 'Line below the name', date: 'Date of the lunch', time: 'Arrival time' },
-  card: { opens: 'Pull open her drawer', style: 'Floral', palette: 'pastel',
-    summary: 'A Mother’s Day invitation: guests pull open her dressing table drawer, the letters she kept rise up, and her name appears above the mirror.',
-    features: ['Pull-the-drawer opening', 'Original dressing table and carnations', 'Lunch programme', 'Countdown to Mother’s Day', 'Venue with Google Maps', 'Guest RSVP', 'Elegant music'] },
+  card: { opens: 'Turn the key to her cupboard', style: 'Floral', palette: 'pastel',
+    summary: 'A Mother’s Day invitation: her steel cupboard and the bunch of keys she wears at her waist. Your guest turns the key, and the door opens on the sarees and the letters she kept.',
+    features: ['A key to turn in her cupboard', 'Her sewing machine to run', 'Letter folded in three', 'Days on the pressure cooker', 'Something from her kitchen for every hour', 'Photos in her mirror', 'The way home in crayon', 'Buttons to sew on for your notes', 'A hoop with the guest’s name', 'A chair she is to sit in'] },
   fonts: ['Rufina:wght@400;700', 'Nunito Sans:wght@400;600;700'],
   palette: { peach: '#FBCDB6', cream: '#FFEFE4', rosewood: '#7C3530', carnation: '#C8485F', leaf: '#6E9163' },
-  look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'line', info: 'grid' },
-  live: true, acts: { leave: [200, 360, 2.4], rsvp: { cam: [200, 430, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 170, dir: 1 }, kicker: 'She keeps everything', sayKick: 'This Mother’s Day is for', prompt: 'Pull the drawer open', label: 'Invitation: a Mother’s Day lunch',
-    steps: [[150, 'rise'], [900, 'shine']], nameAt: 1500 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:23:00Z',
+  opening: { kicker: 'She keeps everything', sayKick: 'This Mother’s Day is for', prompt: 'Turn her key', label: 'Invitation: a Mother’s Day lunch' },
+  music: { mood: 'romantic', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until her Sunday', events: 'How the day goes', venue: 'At home, as she likes it', info: 'Small requests', rsvp: 'Will you be at her table?' },
   demo: {
     cover: { partnerA: 'Sharmila Sengupta', subtitle: 'our mother, and yours for the afternoon', heading: 'A Mother’s Day lunch for', message: 'She has cooked for every one of us. This Sunday we cook, and she sits down first.', date: '2027-05-09', time: '12:00', city: 'Kolkata, West Bengal' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Tell us how many plates to set. She will ask.', deadline: '2027-05-04', closing: ['Come hungry, bring a letter', 'She will say you should not have. Then she will keep it for ever.', 'Shreya, Tathagata & Mitali']
   }
 });
+config.demo.gallery = { show: true, title: 'In her mirror', items: [{ photo: 'asset:sharmila', caption: 'Ma, told not to smile' }, { photo: 'asset:shreya', caption: 'Shreya, who has the same smile' }] };
+config.assets = {
+  sharmila: { src: '/assets/nyotly-birthday/04-adults/woman-magenta-saree-d.webp', alt: 'A sample photograph of a woman in a saree' },
+  shreya: { src: '/assets/nyotly-birthday/04-adults/woman-lilac-dress-d.webp', alt: 'A sample photograph of a woman smiling' }
+};
 export default config;
