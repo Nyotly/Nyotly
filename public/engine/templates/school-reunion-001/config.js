@@ -9,7 +9,7 @@ export const config = design({
     features: ['A brass gong to ring', 'Your old desk, with everything still inside', 'Answer sheet marked in red', 'Days on an abacus', 'Register, flask, tiffin and top', 'Photos in the geometry box', 'The way there by bicycle', 'Four bottles of ink for your notes', 'A notebook with the guest’s own label', 'One last game of marbles'] },
   fonts: ['Londrina Solid:wght@400;900', 'Nunito Sans:wght@400;600;700;800'],
   palette: { navy: '#16305C', blue: '#2F5FA8', steel: '#C9D2DA', ribbon: '#B52A41', chalk: '#F5C945' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:46:00Z',
   opening: { kicker: 'Last period', sayKick: 'The bell has rung for', prompt: 'Swing the mallet', label: 'Invitation: school reunion' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

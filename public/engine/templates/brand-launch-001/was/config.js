@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:46:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Brand launch: four cut pieces (half-disc, disc, square, arc) lie on a designer's bench. Each one the guest touches snaps into its
 // place on the drawing wall; together they make an abstract mark that belongs to no company, and the wall becomes a poster.

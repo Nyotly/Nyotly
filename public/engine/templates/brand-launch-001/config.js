@@ -9,7 +9,7 @@ export const config = design({
     features: ['A crooked sign to straighten', 'Four blocks that build furniture', 'Letter in a flat pack box', 'Days on the end of a tape', 'Stool, screwdriver and vada pav', 'Photos that go from round to square', 'A wooden train to the door', 'Screws to tighten for your notes', 'A plank with the guest’s name burnt in', 'An umbrella for June'] },
   fonts: ['Jost:wght@400;600;700', 'Work Sans:wght@400;600;700'],
   palette: { paper: '#F6F5F0', red: '#E0301E', blue: '#1646C8', yellow: '#FFC21A', ink: '#16161A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:46:00Z',
   opening: { kicker: 'That is not straight', sayKick: 'Say hello to', prompt: 'Straighten the sign', label: 'Invitation: brand launch' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

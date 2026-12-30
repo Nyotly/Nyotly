@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:46:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Networking Event: six name badges on a white wall. Each badge the guest touches sends a coral thread to the next person; when
 // all six are linked, a blank "Hello" badge drops into the middle, for the guest, and threads run out to everyone.

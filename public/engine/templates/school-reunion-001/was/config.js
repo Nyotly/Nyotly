@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:46:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // School reunion: a steel tiffin carrier on the last bench. Every tier the guest opens floats up and lets a memory out: idli and podi,
 // marbles and a spinning top, a maths-notebook plane, ribbons and chalk. Then the brass gong rings. Uniform blue, white and steel.
