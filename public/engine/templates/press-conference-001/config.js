@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Press conference: a dark briefing room with a bank of microphones. One touch, three camera flashes go off one after another
-// and the room turns into a printed front page with the name as its headline. The channel marks are invented shapes.
-// Host, speakers and venue are invented. Art: scripts/art/d_press_conference.py. Demo date: Tuesday 9 February 2027.
+// Press conference: a briefing room seen through a long lens, out of focus. The guest turns the ring until the microphones are sharp and the flashes go off (own.js). The channel marks are
+// invented shapes; host, speakers and venue are invented. Artwork: original NYOTLY drawings, in own.js. Demo date: Tuesday 9 February 2027.
 export const config = design({
   id: 'press-conference-001', name: 'Cameras Ready', occasion: 'corporate', for: ['press-conference'], titleSuffix: 'Press conference invitation',
   words: { name: 'Headline or organisation', sub: 'Line below the headline', date: 'Conference date', time: 'Start time' },
-  card: { opens: 'Tap to fire the flashes', style: 'Modern', palette: 'light',
-    summary: 'A press conference invitation: one tap sets off the camera flashes, the dark room turns into a front page, and media see the briefing plan.',
-    features: ['Camera-flash opening', 'Briefing plan with timings', 'Countdown to the briefing', 'Accreditation and camera notes', 'Venue with Google Maps', 'Media RSVP with crew count'] },
+  card: { opens: 'Turn the lens until it is sharp', style: 'Modern', palette: 'light',
+    summary: 'A press conference invitation: the briefing room through a long lens, out of focus. Your guest turns the ring until the microphones are sharp, the flashes go, and it is front page.',
+    features: ['A lens ring to turn by hand', 'A front page in new editions', 'Letter as a stamped press release', 'Days on a studio clock', 'A microphone for every item', 'Photos on a marked contact strip', 'A broadcast van on its way', 'Crossword squares for your notes', 'A reserved chair with the guest’s name', 'A room full of raised hands'] },
   fonts: ['Anton', 'Newsreader:wght@400;600;700'],
   palette: { paper: '#F7F4EC', ink: '#141313', red: '#C20F1B', grey: '#C9C2B5', white: '#FFFFFF' },
-  look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'line', info: 'grid', head: 'left' },
-  live: true, acts: { leave: [200, 460, 2.2], rsvp: { cam: [200, 540, 400], ar: 1 } },
-  opening: { act: 'tap', kicker: 'Cameras ready', sayKick: 'Media are invited to', prompt: 'Tap to fire the flashes', label: 'Invitation: press conference',
-    steps: [[0, 'flash'], [120, 'light']], nameAt: 1500, leaveAt: 4700 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'Cameras ready', sayKick: 'Media are invited to', prompt: 'Turn the lens ring', label: 'Invitation: press conference' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The briefing begins in', events: 'Order of the briefing', venue: 'Briefing room', info: 'For the media', rsvp: 'Accredit your team', closing: 'See you in the front row' },
   demo: {
     cover: { partnerA: 'The River Report', subtitle: 'What 40 riverside towns told us', heading: 'Press conference', message: 'A sample study, read out in plain numbers. The full report will be handed over at the end.', date: '2027-02-09', time: '11:00', city: 'Nashik, Maharashtra' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Tell us how many are in your crew, and we will keep the passes ready.', deadline: '2027-02-07', closing: ['See you in the front row', 'Nothing in this note is for publication before 11:00 on the day. Thank you.', 'Media desk, Nirmal Tat Foundation']
   }
 });
+config.demo.gallery = { show: true, title: 'From the contact strip', items: [{ photo: 'asset:imran', caption: 'The spokesman, frame 14' }, { photo: 'asset:ritu', caption: 'The field officer, frame 22' }] };
+config.assets = {
+  imran: { src: '/assets/nyotly-birthday/04-adults/man-navy-suit-a.webp', alt: 'A sample photograph of a man in a suit' },
+  ritu: { src: '/assets/nyotly-birthday/04-adults/woman-lilac-dress-d.webp', alt: 'A sample photograph of a woman smiling' }
+};
 export default config;
