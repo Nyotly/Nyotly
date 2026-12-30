@@ -1,19 +1,18 @@
 import { design } from '../../kit.js';
-// Client appreciation: a gift box from above. One touch undoes the copper ribbon, the lid slides away, flowers open and the name
-// is on a letterpress card inside. Company, people and venue are invented. Art: scripts/art/d_client_appreciation.py. Demo date: Friday 3 December 2027.
+// Client appreciation: a studio's table with eight sample cards in one tidy stack. The guest fans them out; every swatch is a house they worked on together (own.js). Company, people and venue are invented.
+// Artwork: lit samples, samovar, santoor and door knobs made by scripts/art/lit/jalsa.py. Sample date: Friday, 3 December 2027.
 export const config = design({
   id: 'client-appreciation-001', name: 'Tied in Copper', occasion: 'corporate', for: ['client-appreciation'], titleSuffix: 'Client appreciation invitation',
   words: { name: 'Evening or company name', sub: 'Company or line below the name', date: 'Evening date', time: 'Guests arrive at' },
-  card: { opens: 'Tap to undo the ribbon', style: 'Luxury', palette: 'pastel',
-    summary: 'A client appreciation invitation: one tap undoes a copper ribbon, the box opens on a letterpress card and flowers, then guests see the evening plan.',
-    features: ['Gift-box and ribbon opening', 'Letterpress card with the name', 'Evening plan as tickets', 'Countdown to the evening', 'Venue with Google Maps', 'Guest RSVP with count'] },
+  card: { opens: 'Fan out the samples', style: 'Luxury', palette: 'pastel',
+    summary: 'A client appreciation invitation: eight sample cards in one tidy stack. Your guest fans them out across the table, and in between the colours is an evening of thanks.',
+    features: ['Sample cards to fan out', 'A room that changes its wall colour', 'Your words on a drawing sheet', 'Days on a brass door number', 'Kahwa, a few words, santoor and a keepsake', 'Photos on a mood board', 'A pencil walk across the town plan', 'Door knobs for your notes', 'A paint colour named after the guest', 'Cushions to plump at the end'] },
   fonts: ['Gilda Display', 'Karla:wght@400;600;700'],
   palette: { mist: '#F0F4F7', blue: '#7F9BB1', slate: '#2F4A5F', copper: '#C27A4C', cotton: '#FBF7F1' },
-  look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'line', info: 'chips', side: 'right' },
-  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
-  opening: { act: 'tap', kicker: 'A small thank you', sayKick: 'You are invited to', prompt: 'Tap to undo the ribbon', label: 'Invitation: client appreciation evening',
-    steps: [[0, 'untie'], [700, 'lift'], [1150, 'bloom']], nameAt: 1700, leaveAt: 5000 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:06:00Z',
+  opening: { kicker: 'Eight samples, one table', sayKick: 'With our thanks, come to', prompt: 'Fan out the samples', label: 'Invitation: client appreciation evening' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The table is laid in', events: 'The evening', venue: 'Where we meet', info: 'A few notes', rsvp: 'May we expect you?', closing: 'Thank you, truly' },
   demo: {
     cover: { partnerA: 'An Evening of Thanks', subtitle: 'from Marwaha & Sethi Interiors', heading: 'For our clients', message: 'You trusted us with your homes and offices. Let us cook you dinner for once, with no drawings on the table.', date: '2027-12-03', time: '19:00', city: 'Chandigarh' },
@@ -24,4 +23,9 @@ export const config = design({
     rsvp: 'Tell us how many are coming, so we can lay the table.', deadline: '2027-11-24', closing: ['Thank you, truly', 'Good work needs good clients. We have been lucky with ours.', 'Harleen, Rohan & the studio']
   }
 });
+config.demo.gallery = { show: true, title: 'From the studio', items: [{ photo: 'asset:harleen', caption: 'Harleen, who remembers every door handle' }, { photo: 'asset:rohan', caption: 'Rohan, who will not talk about drawings tonight' }] };
+config.assets = {
+  harleen: { src: '/assets/nyotly-birthday/04-adults/woman-magenta-saree-d.webp', alt: 'A sample photograph of a woman in a saree' },
+  rohan: { src: '/assets/nyotly-birthday/04-adults/man-ivory-waistcoat-b.webp', alt: 'A sample photograph of a man in a waistcoat' }
+};
 export default config;

@@ -1,19 +1,18 @@
 import { design } from '../../kit.js';
-// Costume party for grown-ups (not Halloween): a harlequin hides behind a mask on a stick in a moonlit Goan garden. The guest pulls the mask aside,
-// golden eyes open, wink, and the paper star lanterns light. Art: scripts/art/d_costume_party.py. Demo date: Saturday 11 December 2027 (two nights before the full moon).
+// Costume party in an old garden in Panjim: a full moon with a serious face. The guest sticks a moustache on it; one eyebrow goes up and everybody arrives as somebody else (own.js). People are invented.
+// Artwork: lit masks, hats, candles and puppets from scripts/art/lit; the moon and the statue are drawn in own.js. Sample date: Saturday, 11 December 2027.
 export const config = design({
   id: 'costume-party-001', name: 'Moonlit Masks', occasion: 'parties', for: ['costume-party'], titleSuffix: 'Costume party invitation', single: true,
   words: { name: 'Party name or host', sub: 'Line below the name', date: 'Party date', time: 'Start time' },
-  card: { opens: 'Pull the mask aside', style: 'Luxury', palette: 'dark',
-    summary: 'A costume party invitation: guests pull a feathered mask aside in a moonlit garden, golden eyes open and wink, and star lanterns light up.',
-    features: ['Pull-the-mask opening', 'Original mask and harlequin artwork', 'Costume notes for guests', 'Evening programme with parade', 'Countdown to the unmasking', 'Google Maps venue', 'Guest RSVP'] },
+  card: { opens: 'Give the moon a moustache', style: 'Playful', palette: 'dark',
+    summary: 'A costume party invitation: a full moon with a very serious face. Your guest sticks a moustache on it, one eyebrow goes up, and the whole garden arrives as somebody else.',
+    features: ['A moustache for the moon', 'A garden statue to dress up', 'Your words on the ace of moons', 'Days on the moon’s own face', 'Footprints, a disguised fish, a parade and masks off', 'Photos in gilt frames', 'A star lantern to the orange house', 'Painted fans for your notes', 'The guest’s name in disguise', 'A clock to push to midnight'] },
   fonts: ['Grenze Gotisch:wght@500;600;700;800', 'Figtree:wght@400;500;600;700'],
   palette: { night: '#23082F', plum: '#5C1A63', magenta: '#B52C6E', orange: '#FF8A3A', moon: '#FFDFAE' },
-  look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'line', info: 'list' }, coverWide: 'wide.svg',
-  live: 'wide', acts: { leave: [200, 385, 3], rsvp: { cam: [200, 390, 390], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'x', by: 170, dir: 1 }, kicker: 'Who is behind it?', sayKick: 'You are wanted, in disguise, at', prompt: 'Pull the mask aside', label: 'Invitation: a costume party',
-    steps: [[60, 'wake'], [500, 'lamps'], [2500, 'wink']], nameAt: 1100, leaveAt: 4700 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:06:00Z',
+  opening: { kicker: 'Far too serious', sayKick: 'You are wanted, in disguise, at', prompt: 'Stick the moustache on', label: 'Invitation: a costume party' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Masks on in', events: 'By moonlight', venue: 'Find the garden', info: 'In disguise', rsvp: 'Who are you coming as?' },
   demo: {
     cover: { partnerA: 'The Moonlit Mask', subtitle: 'a costume party for grown-ups', heading: 'Lara and Neil invite you, or somebody like you', message: 'Come as a queen, a pirate or a very serious teapot. Tell no one until midnight.', date: '2027-12-11', time: '20:00', city: 'Panjim, Goa' },
@@ -24,4 +23,9 @@ export const config = design({
     rsvp: 'Tell us how many are coming. Keep the costume a secret.', deadline: '2027-12-05', closing: ['We will not know you', 'Follow the star lanterns to the garden gate. The moon will be nearly full.', 'Lara & Neil']
   }
 });
+config.demo.gallery = { show: true, title: 'Do you know them?', items: [{ photo: 'asset:lara', caption: 'Lara, last seen as a teapot' }, { photo: 'asset:neil', caption: 'Neil, who always comes as a pirate' }] };
+config.assets = {
+  lara: { src: '/assets/nyotly-birthday/04-adults/woman-maroon-saree-b.webp', alt: 'A sample photograph of a woman in a maroon saree' },
+  neil: { src: '/assets/nyotly-birthday/04-adults/man-maroon-suit-b.webp', alt: 'A sample photograph of a man in a maroon suit' }
+};
 export default config;

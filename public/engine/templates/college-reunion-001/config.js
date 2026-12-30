@@ -1,19 +1,18 @@
 import { design } from '../../kit.js';
-// College reunion: a mixtape, wound back with a pencil the way everyone did it, then played on the canteen's tape recorder.
-// Art: scripts/art/d_college_reunion.py. No fixed date in the year. Demo: Saturday, 11 December 2027.
+// College reunion: a cassette with its tape hanging out. The guest turns the pencil in the reel until the loop is home, and the song starts where it stopped (own.js). College and people are invented.
+// Artwork: lit tapes, radio, samosas, tea and people from scripts/art/lit. No fixed day; sample date Saturday, 11 December 2027.
 export const config = design({
   id: 'college-reunion-001', name: 'Canteen Mixtape', occasion: 'parties', for: ['college-reunion'], titleSuffix: 'College reunion invitation',
   words: { name: 'Batch or group name', sub: 'Line below (e.g. commerce, canteen and cricket)', date: 'Reunion date', time: 'Starts at' },
-  card: { opens: 'Hold to rewind the tape', style: 'Modern', palette: 'festive',
-    summary: 'A college reunion invitation: guests hold to rewind a cassette with a pencil, it drops into the canteen tape recorder, and old campus photos slide out.',
-    features: ['Rewind-the-tape opening', 'Original cassette and canteen artwork', 'Side A and Side B programme', 'Travel and stay notes', 'Countdown to the reunion', 'Map and directions', 'Guest RSVP', 'Warm retro music'] },
+  card: { opens: 'Wind the tape back', style: 'Modern', palette: 'festive',
+    summary: 'A college reunion invitation: a cassette with its tape hanging out. Your guest turns a pencil in the reel until the loop is home, and the song starts where it stopped.',
+    features: ['A cassette to wind with a pencil', 'A cycle stand that falls like dominoes', 'Your words on the muster roll', 'Days on the tape counter', 'A roll call, a carved bench, samosas and the B side', 'Photos in cassette boxes', 'Three on one cycle to the main gate', 'Brass canteen tokens for your notes', 'The guest’s name on the last bench', 'A canteen account, settled at last'] },
   fonts: ['Righteous', 'Work Sans:wght@400;500;600;700'],
   palette: { cream: '#F8ECD2', rust: '#A63A16', orange: '#E88A2E', mustard: '#F2BE4A', teal: '#0F4A4E' },
-  look: { foot: 'scene', cover: 'card', cards: 'list', count: 'line', info: 'grid' },
-  live: true, acts: { leave: [200, 360, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
-  opening: { act: 'hold', holdMs: 1900, kicker: 'Side A, track one', sayKick: 'Now playing', prompt: 'Hold to rewind the tape', label: 'Invitation: college reunion',
-    steps: [[60, 'eject'], [350, 'drop'], [1150, 'play'], [1350, 'snaps']], nameAt: 2100, leaveAt: 5800 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:06:00Z',
+  opening: { kicker: 'The tape has come out', sayKick: 'Now playing', prompt: 'Turn the pencil round', label: 'Invitation: college reunion' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Press play in', events: 'The track list', venue: 'The old campus', info: 'Notes on the inlay card', rsvp: 'Shall we save you a samosa?' },
   demo: {
     cover: { partnerA: 'Batch of 1999', subtitle: 'Commerce, canteen and cricket', heading: 'College reunion', message: 'Twenty-eight years later, the canteen has agreed to open an account for us again.', date: '2027-12-11', time: '10:30', city: 'Fatehgunj, Vadodara' },
@@ -24,4 +23,9 @@ export const config = design({
     rsvp: 'Reply with your name as it was in the muster roll, and how many are coming.', deadline: '2027-11-30', closing: ['Do not press stop', 'If you are still in touch with someone from the last bench, please send this to them.', 'The canteen committee']
   }
 });
+config.demo.gallery = { show: true, title: 'Then and now', items: [{ photo: 'asset:hetal', caption: 'Hetal, side A, still talking' }, { photo: 'asset:rustom', caption: 'Rustom, side B, owes the canteen ₹24' }] };
+config.assets = {
+  hetal: { src: '/assets/nyotly-birthday/04-adults/woman-pink-offshoulder-b.webp', alt: 'A sample photograph of a woman in a pink top' },
+  rustom: { src: '/assets/nyotly-birthday/04-adults/man-cream-shirt-d.webp', alt: 'A sample photograph of a man in a cream shirt' }
+};
 export default config;
