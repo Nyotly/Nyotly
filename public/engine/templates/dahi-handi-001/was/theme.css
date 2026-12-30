@@ -1,0 +1,35 @@
+@import url(/engine/kit.css);
+/* Govinda Aala Re: a wall poster in flat yellow, magenta and cobalt, loud and simple. */
+[data-theme="dahi-handi-001"]{--bg:#FFCF33;--card:#FFFFFF;--ink:#1A1552;--soft:#3A3468;--main:#2131A4;--main-d:#1A1552;--accent:#E0186C;--title:#A50D50;--name:#A50D50;--r:10px;--tw:400;--art-h:54svh;--art-pos:50% 40%;--line:rgba(26,21,82,.3);--rb:8px;
+  --display:"Shrikhand","Hind",sans-serif;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/dahi-handi-001/assets/divider.svg);--dw:240px;--dh:54px;--name-size:clamp(2.6rem,12.4vw,4.4rem);--track:0}
+[data-theme="dahi-handi-001"] .inv[data-lhead=badge] .sec-title{background:#E0186C;background:#C2125B;color:#fff;transform:rotate(-2deg);border-radius:4px;box-shadow:6px 6px 0 #1A1552}
+[data-theme="dahi-handi-001"] .invite-card{border:4px solid #1A1552;border-radius:0;box-shadow:9px 9px 0 #00998A}
+/* big day count on rays, as on a street poster */
+[data-theme="dahi-handi-001"] .sec-countdown{max-width:none;background:repeating-conic-gradient(from 0deg at 50% 46%,#2131A4 0 9deg,#2A3DBE 9deg 18deg);--ink:#fff;color:#fff}
+[data-theme="dahi-handi-001"] .inv[data-lcount=big] .cd-cell{color:#fff}[data-theme="dahi-handi-001"] .inv[data-lcount=big] .cd-cell:first-child b{color:#FFCF33;text-shadow:5px 5px 0 #1A1552}
+[data-theme="dahi-handi-001"] .inv[data-lcards=ticket] .evs:nth-child(4n+1) .evs-body::before{background:#C2125B}[data-theme="dahi-handi-001"] .inv[data-lcards=ticket] .evs:nth-child(4n+3) .evs-body::before{background:#006F64}[data-theme="dahi-handi-001"] .inv[data-lcards=ticket] .evs:nth-child(4n+4) .evs-body::before{background:#5A1E9E}
+[data-theme="dahi-handi-001"] .evs-dress{background:#FFE99A}
+[data-theme="dahi-handi-001"] :is(.vn-card,.vn-map-box,.info-item){border:3px solid #1A1552;box-shadow:none}
+[data-theme="dahi-handi-001"] .info-item:nth-child(odd) .info-ico{background:#C2125B}[data-theme="dahi-handi-001"] .info-item:nth-child(4) .info-ico{background:#006F64}
+[data-theme="dahi-handi-001"] .sec-rsvp{max-width:none;background:#fff;clip-path:polygon(0 22px,100% 0,100% calc(100% - 22px),0 100%);padding-block:90px}
+/* the reply seal is the round belly of the pot */
+[data-theme="dahi-handi-001"] .rsvp-seal{width:158px;height:140px;border-radius:46% 46% 50% 50%/36% 36% 64% 64%;background:radial-gradient(circle at 35% 30%,#D4551F,#8E2E10);box-shadow:0 0 0 0 #fff;color:#fff;margin-top:26px;position:relative}
+[data-theme="dahi-handi-001"] .rsvp-seal::before{content:"";position:absolute;left:28%;right:28%;top:-15px;height:20px;background:#fff;border-radius:50% 50% 0 0/100% 100% 0 0;box-shadow:inset 0 0 0 6px #A23A14}
+/* opening */
+body[data-theme="dahi-handi-001"] .env.sc{--sc-bg:#1A1552;--sc-ink:#1A1552;--sc-hi:#A50D50;--sc-accent:#FFCF33;--sc-name:#A50D50;--sc-say:7.6%;--sc-size:11.6cqw;--sc-weight:400;--sc-pill:#1A1552;--sc-pill-ink:#fff}
+.sc-pic svg .dh-t{pointer-events:none}
+.sc .dh-r:not(.r0){opacity:0;transform:translateY(96px)}
+.sc-pic svg:has(.t0.on) .r1,.sc-pic svg:has(.t1.on) .r2,.sc-pic svg:has(.t2.on) .r3{opacity:1;transform:none;transition:transform .55s cubic-bezier(.3,1.35,.5,1),opacity .12s ease}
+.sc .dh-pot{transform-origin:50% 0;animation:dhSwing 4.6s ease-in-out infinite}@keyframes dhSwing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.sc .dh-neck,.sc .dh-sh{opacity:0}
+.sc .dh-spl{opacity:0;transform:scale(.1)}
+.sc.s-reach .dh-r.r3{transform:translateY(-16px);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.sc.s-break .dh-pot{opacity:0;animation:none}.sc.s-break .dh-neck{opacity:1}
+.sc.s-break .dh-spl{opacity:1;transform:none;transition:transform .5s cubic-bezier(.1,1.4,.4,1)}
+.sc.s-break .dh-sh{animation:dhShard 1.3s cubic-bezier(.2,.5,.6,1) both}
+@keyframes dhShard{0%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translate(var(--x),190px) rotate(var(--a))}}
+.sc .h0{--x:-150px;--a:-300deg}.sc .h1{--x:-96px;--a:200deg}.sc .h2{--x:-46px;--a:-160deg}.sc .h3{--x:52px;--a:190deg}.sc .h4{--x:104px;--a:-240deg}.sc .h5{--x:156px;--a:320deg}
+.dh-bits i{left:50%;top:36%;width:calc(1.4cqw + var(--r)*2.6cqw);aspect-ratio:1;border-radius:50% 50% 50% 0;background:#fff}.dh-bits i:nth-child(4n){background:#E0186C;border-radius:2px}.dh-bits i:nth-child(7n){background:#2438B8;border-radius:2px}
+.sc.s-fly .dh-bits i{animation:dhFly calc(1.5s + var(--q)*1.2s) cubic-bezier(.15,.6,.6,1) both}
+@keyframes dhFly{0%{opacity:0;transform:scale(.4)}8%{opacity:1}38%{transform:translate(calc((var(--r) - .5)*92cqw),calc(var(--q)*-26cqh))}85%{opacity:1}100%{opacity:0;transform:translate(calc((var(--r) - .5)*112cqw),calc(30cqh + var(--q)*34cqh)) rotate(calc(var(--r)*500deg))}}
+[data-theme="dahi-handi-001"] .inv{--foot:url(/engine/templates/dahi-handi-001/assets/cover.svg);--foot-r:1.2}

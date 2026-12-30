@@ -1,0 +1,43 @@
+@import url(/engine/kit.css);
+/* Under Seal: white paper, one green ink, thin rules. Source Serif for the notice, IBM Plex Sans for the particulars. */
+[data-theme="annual-general-meeting-001"]{--bg:#FDFDFB;--card:#FFFFFF;--ink:#10261D;--soft:#465A50;--main:#14503B;--main-d:#0B3325;--accent:#14503B;--title:#0B3325;--line:#BFD0C6;--r:0px;--rb:2px;--tw:400;--track:-.012em;--name-size:clamp(2rem,9.2vw,3rem);--name-size-wide:clamp(3.4rem,6vw,6.4rem);
+  --display:"Source Serif 4",Georgia,serif;--body:"IBM Plex Sans",system-ui,sans-serif;--divider:url(/engine/templates/annual-general-meeting-001/assets/divider.svg);--dw:300px;--dh:30px}
+[data-theme="annual-general-meeting-001"] :is(.eyebrow,.cover-heading){letter-spacing:.02em;text-transform:none;font-size:.95rem}
+[data-theme="annual-general-meeting-001"] .cover-sub{font-weight:400;font-size:1.05rem}
+[data-theme="annual-general-meeting-001"] .cover-date{margin-top:14px;padding-top:14px;border-top:1px solid #14503B;font-size:1.3rem}
+.inv[data-lcover=frame]:is([data-theme="annual-general-meeting-001"] *) .cover-inner{padding:86px 58px 128px}
+[data-theme="annual-general-meeting-001"] .sec:not(.sec-cover)::before{max-width:100%;width:100%;background-position:50%!important}
+[data-theme="annual-general-meeting-001"] .sec-head{border-bottom:0!important;padding-bottom:0!important}
+[data-theme="annual-general-meeting-001"] .cal-links{letter-spacing:.02em}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="annual-general-meeting-001"] .inv[data-lcover=frame] .cover-inner{max-width:900px;padding:90px 60px 150px;font-size:1.2rem}[data-theme="annual-general-meeting-001"] .cover-sub{font-size:1.4rem}[data-theme="annual-general-meeting-001"] .cover-date{font-size:1.75rem}[data-theme="annual-general-meeting-001"] .cover-msg{font-size:1.15rem}}
+/* the letter: ruled top and bottom, set to the left like a notice */
+[data-theme="annual-general-meeting-001"] .invite-card{max-width:520px;background:none;box-shadow:none;border-top:3px double #14503B;border-bottom:3px double #14503B;padding:34px 4px}
+[data-theme="annual-general-meeting-001"] .invite-in{align-items:flex-start}[data-theme="annual-general-meeting-001"] .invite-in>*{text-align:left;margin-left:0}
+[data-theme="annual-general-meeting-001"] .invite-names{font-size:clamp(1.8rem,8vw,2.5rem);text-align:left}
+[data-theme="annual-general-meeting-001"] .cd-grid{border-top:1px solid #14503B;border-bottom:1px solid #14503B;padding:14px 0;font-variant-numeric:lining-nums tabular-nums}
+/* the order of the day is numbered */
+[data-theme="annual-general-meeting-001"] .evs-list{border-top:1px solid #14503B!important;counter-reset:ag}
+[data-theme="annual-general-meeting-001"] .evs{counter-increment:ag}[data-theme="annual-general-meeting-001"] .evs-name::before{content:counter(ag) ". "}
+[data-theme="annual-general-meeting-001"] .evs-name{font-size:1.45rem}[data-theme="annual-general-meeting-001"] .evs-time{font-weight:600}
+[data-theme="annual-general-meeting-001"] .info-ico{background:none;color:#14503B;border:1px solid #14503B;border-radius:50%}
+[data-theme="annual-general-meeting-001"] .vn-card{border-top:1px solid #14503B;box-shadow:none;padding:20px 0;text-align:left;background:none}
+/* the reply: the green desk again, with the seal in brass and lacquer */
+[data-theme="annual-general-meeting-001"] .sec-rsvp{max-width:none;background:#EDF4EF}
+[data-theme="annual-general-meeting-001"] .sec-rsvp>*{max-width:560px;margin-left:auto;margin-right:auto}
+[data-theme="annual-general-meeting-001"] .rsvp-seal{background:radial-gradient(circle,transparent 58%,#0B3325 59% 61%,transparent 62%),linear-gradient(150deg,#2F7D5E,#14503B 45%,#0B3325);box-shadow:0 0 0 3px #EDF4EF,0 0 0 5px #14503B,0 10px 18px -8px #0B3325}
+/* opening */
+body[data-theme="annual-general-meeting-001"] .env.sc{--sc-bg:#0A2E21;--sc-ink:#14503B;--sc-accent:#14503B;--sc-name:#0B3325;--sc-say:14%;--sc-size:9.6cqw;--sc-weight:400;--sc-pill:#DCEAE2;--sc-pill-ink:#0B3325}
+body[data-theme="annual-general-meeting-001"] .sc-say{left:13%;right:13%}
+body[data-theme="annual-general-meeting-001"] .env.sc>.sc-plaque{margin-top:26px}
+body[data-theme="annual-general-meeting-001"] :is(.sc-sk,.sc-kick){letter-spacing:.02em;text-transform:none;font-size:.95rem}
+.sc .ag-seal{opacity:0}.sc.s-go .ag-seal{opacity:1}
+.sc .ag-press{transform:scale(calc(1.05 - var(--p)*.09));transform-origin:50% 23%}
+.sc .ag-sh{opacity:calc(1 - var(--p)*.62);transform:translate(calc((1 - var(--p))*9px),calc((1 - var(--p))*13px))}
+.sc .ag-t{opacity:calc(.28 + clamp(0,(var(--p)*37 - var(--i)),1)*.72)}
+.sc.s-lift .ag-press{transform:translateY(420px) rotate(5deg);transition:transform .95s cubic-bezier(.5,0,.3,1)}
+.sc.s-lift .ag-sh{opacity:0;transform:translateY(420px);transition:transform .95s cubic-bezier(.5,0,.3,1),opacity .7s ease}
+[data-theme="annual-general-meeting-001"] .nm-l{--nm:1em}[data-theme="annual-general-meeting-001"] .nm-xl{--nm:.98em}[data-theme="annual-general-meeting-001"] .nm-xxl{--nm:.8em}
+[data-theme="annual-general-meeting-001"] .inv{--foot:url(/engine/templates/annual-general-meeting-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/annual-general-meeting-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="annual-general-meeting-001"] .inv{--rim-t:.12;--rim-b:.17}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="annual-general-meeting-001"] .inv{--rim-t:0.15;--rim-b:0.2}

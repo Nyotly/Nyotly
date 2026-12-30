@@ -1,0 +1,40 @@
+@import url(/engine/kit.css);
+/* Pongi Varum Paal: paddy green, brick earth, turmeric; Arima has rounded strokes in both Tamil and Latin. */
+[data-theme="pongal-001"]{--bg:#F1F6DC;--card:#FFFFF6;--ink:#2F1A10;--soft:#5A4632;--main:#9A3412;--main-d:#6B1F0A;--accent:#FFC02E;--title:#7A2546;--r:18px;--tw:700;
+  --display:"Arima","Catamaran",sans-serif;--body:"Catamaran",system-ui,sans-serif;--divider:url(/engine/templates/pongal-001/assets/divider.svg);--dw:240px;--dh:50px;--kolam:url(/engine/templates/pongal-001/assets/kolam.svg);--name-size:clamp(2.5rem,11.2vw,4rem)}
+[data-theme="pongal-001"] :lang(ta){font-family:"Arima",sans-serif;font-weight:700}
+[data-theme="pongal-001"] .invite-blessing{font-family:"Arima",sans-serif;font-weight:700;font-size:1.3rem;line-height:1.5}
+/* kolam on brick earth, like the front yard */
+[data-theme="pongal-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;--title:#FFE08A;--soft:#FFEBD6;color:#FFF8E6;background:var(--kolam) 50% 50%/min(560px,150vw) no-repeat,linear-gradient(#A8401F,#7E280D);position:relative}
+[data-theme="pongal-001"] :is(.sec-countdown,.sec-rsvp){box-shadow:inset 0 0 0 100vmax rgba(140,48,18,.86)}
+[data-theme="pongal-001"] :is(.sec-countdown,.sec-rsvp)::before{display:none!important}
+[data-theme="pongal-001"] .inv[data-lcount=strip] .cd-grid{background:#FFC02E;border-radius:999px;padding:8px 14px}
+[data-theme="pongal-001"] .inv[data-lcount=strip] .cd-cell{color:#4A1608}
+/* the card between two sugarcanes */
+[data-theme="pongal-001"] .invite-card{border-radius:10px;box-shadow:none;border-inline:12px solid;border-image:repeating-linear-gradient(#7A2546 0 40px,#5E7A2A 40px 42px,#E3E59A 42px 46px,#5E7A2A 46px 48px) 12;background:#FFFFF6}
+[data-theme="pongal-001"] .inv[data-lcards=tag] .evs{border-top:4px solid #5E9A3A}
+[data-theme="pongal-001"] .inv[data-lcards=tag] .evs:nth-child(even){border-top-color:#FFC02E}
+[data-theme="pongal-001"] .inv[data-lcards=tag] .evs-time{border-radius:10px 10px 10px 2px;top:-22px}
+[data-theme="pongal-001"] .inv[data-lcards=tag] .evs:nth-child(even) .evs-time{background:#2F6B2B}
+[data-theme="pongal-001"] .inv[data-lcards=tag] .evs-list{gap:26px}
+[data-theme="pongal-001"] .info-ico{background:#FFC02E;color:#4A1608;border-radius:44% 44% 50% 50%}
+[data-theme="pongal-001"] .sec-rsvp{--main:#FFC02E;--on:#4A1608}
+[data-theme="pongal-001"] .sec-rsvp :is(.rsvp-form,.rsvp-thanks){--main:#9A3412;--on:#fff;--soft:#5A4632;--title:#7A2546;color:#2F1A10}
+/* the seal is the pot seen with its milk */
+[data-theme="pongal-001"] .rsvp-seal{border-radius:38% 38% 50% 50%/26% 26% 62% 62%;background:radial-gradient(ellipse 46% 13% at 50% 3%,#FFFBF0 98%,transparent),radial-gradient(circle at 36% 40%,#E88B4E,#B34A1F 70%);color:#fff;text-shadow:0 1px 2px #5a1c08;box-shadow:0 0 0 4px #FFF8E6,0 16px 26px -14px #2a0a04}
+[data-theme="pongal-001"] .rsvp-seal{background:radial-gradient(ellipse 46% 13% at 50% 3%,#FFFBF0 98%,transparent),radial-gradient(circle at 36% 40%,#B9501F,#8E300F 70%)}
+/* opening: --p is how far the milk has climbed */
+body[data-theme="pongal-001"] .env.sc{--sc-bg:#7E280D;--sc-ink:#4A1608;--sc-accent:#FFC02E;--sc-name:#6B1240;--sc-hi:#8E1A1A;--sc-pill:rgba(74,22,8,.92);--sc-pill-ink:#FFF8E6;--sc-say:8.6%;--sc-size:12.5cqw;--sc-weight:700}
+body[data-theme="pongal-001"] .sc-hi{font-family:"Arima",sans-serif;font-weight:700;font-size:1.4rem}
+.sc .sc-pic svg .pg-foam{transform-origin:50% 100%;transform:scale(calc(.82 + var(--p)*.18),calc(.1 + var(--p)*.9))}
+.sc .sc-pic svg .pg-fire{transform-origin:50% 100%;transform:scale(calc(.86 + var(--p)*.14),calc(.5 + var(--p)*.5))}
+.sc .pg-steam{opacity:calc(.12 + var(--p)*.7);animation:pgSteam 5s ease-in-out infinite}@keyframes pgSteam{50%{transform:translate(4px,-12px)}}
+.sc .sc-pic svg .pg-drip{transform-origin:50% 0;transform:scaleY(0);opacity:0}
+.sc.s-over .sc-pic svg .pg-drip{transform:none;opacity:1;transition:transform 1.25s cubic-bezier(.25,.7,.3,1),opacity .15s ease}
+.sc.s-over .sc-pic svg .pg-foam{animation:pgPuff .55s ease-in-out 3}@keyframes pgPuff{50%{transform:scale(1.05,1.09)}}
+.sc .pg-sun{transform:translateY(104px)}.sc.s-sun .pg-sun{transform:none;transition:transform 1.8s cubic-bezier(.2,.7,.3,1)}
+.sc .pg-rays{opacity:0;transform:scale(.7)}.sc.s-sun .pg-rays{opacity:.55;transform:none;transition:opacity 1.3s ease,transform 1.8s cubic-bezier(.2,.7,.3,1)}
+.pg-bits i{left:calc(30% + var(--r)*40%);top:calc(48% + var(--q)*4%);width:calc(1.4cqw + var(--q)*1.6cqw);aspect-ratio:1;border-radius:50%;background:#FFFDF6}
+.sc.s-over .pg-bits i{animation:pgBit calc(.9s + var(--r)*.8s) calc(var(--q)*.9s) ease-out both}
+@keyframes pgBit{0%{opacity:0;transform:none}15%{opacity:1}60%{opacity:1;transform:translate(calc((var(--r) - .5)*60cqw),-13cqh)}100%{opacity:0;transform:translate(calc((var(--r) - .5)*84cqw),6cqh)}}
+[data-theme="pongal-001"] .inv{--foot:url(/engine/templates/pongal-001/assets/cover.svg);--foot-r:1.2}

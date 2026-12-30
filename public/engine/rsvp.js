@@ -2,6 +2,8 @@ import { Motion } from '/motion/motion.js';
 // NYOTLY Invitation Engine — RSVPModule.
 import { h, longDate } from './render.js';
 import { eventInstant } from './schema.js';
+import { functionNames, guestLabel } from './library/host.js';
+import { inviteLetter } from './library/letter.js';
 
 const keyFor = slug => `nyotly-rsvp-${slug}`;
 const store = {
@@ -46,17 +48,18 @@ export function rsvpSection({ slug, mode, guest = null, settings = null }) {
     const msg = h('textarea', { id: 'rsvp-msg', name: 'message', maxlength: '500', rows: '3' }); if (reply?.message) msg.value = reply.message;
 
     // functions: guest sees only those they are invited to
-    const allFns = (ctx?.content?.events?.show !== false ? (ctx?.content?.events?.items || []) : []).filter(e => e.name).slice(0, 12).map(e => e.name);
+    const allFns = ctx?.content?.events?.show !== false ? functionNames(ctx?.content) : [];
     const myFns = guest?.functions?.length ? allFns.filter(f => guest.functions.includes(f)) : allFns;
+    const say = f => guestLabel(ctx?.content, f);
     let fnRows = null, fnSel = [];
     if (opt.perFunction && myFns.length > 1) {
       fnSel = myFns.map((f, i) => {
-        const sel = h('select', { id: `rsvp-fr-${i}`, 'aria-label': `${f}: will you attend?` }, ['yes', 'no', ...(opt.allowMaybe ? ['maybe'] : [])].map(v => h('option', { value: v, text: FLABEL[v] })));
+        const sel = h('select', { id: `rsvp-fr-${i}`, 'aria-label': `${say(f)}: will you attend?` }, ['yes', 'no', ...(opt.allowMaybe ? ['maybe'] : [])].map(v => h('option', { value: v, text: FLABEL[v] })));
         const prev = reply?.functions?.[f]; if (prev?.r) sel.value = prev.r;
         return [f, sel];
       });
       fnRows = h('fieldset', { class: 'field choice rsvp-fns' }, h('legend', { text: 'Which functions will you attend?' }),
-        fnSel.map(([f, sel]) => h('div', { class: 'rsvp-fn' }, h('label', { for: sel.id, text: f }), sel)));
+        fnSel.map(([f, sel]) => h('div', { class: 'rsvp-fn' }, h('label', { for: sel.id, text: say(f) }), sel)));
     }
     // older simple "which functions" checklist (design setting) when per-function answers are off
     const fns = !fnRows && c.askEvents ? myFns : [];
@@ -84,7 +87,7 @@ export function rsvpSection({ slug, mode, guest = null, settings = null }) {
     const [travel, travelRow] = c.askTransport ? yn('rsvp-travel', 'I would like help with transport', d0.transport) : [null, null];
     const extras = h('div', { class: 'rsvp-extras' },
       fnRows,
-      fns.length ? h('fieldset', { class: 'field choice' }, h('legend', { text: 'Which functions will you attend?' }), fns.map((f, i) => h('label', { class: 'opt opt-check' }, fnBoxes[i], h('span', { text: f })))) : null,
+      fns.length ? h('fieldset', { class: 'field choice' }, h('legend', { text: 'Which functions will you attend?' }), fns.map((f, i) => h('label', { class: 'opt opt-check' }, fnBoxes[i], h('span', { text: say(f) })))) : null,
       mealRow, qs.map(x => x[2]), dietRow, accessRow, stayRow || travelRow ? h('div', { class: 'field choice' }, stayRow, travelRow) : null);
     const details = () => {
       const d = {};
@@ -153,13 +156,15 @@ export function rsvpSection({ slug, mode, guest = null, settings = null }) {
       return box;
     }
     function done(n, a, preview, pass) {
+      form.closest('.sec-rsvp')?.setAttribute('data-answer', a); if (busy || preview) document.dispatchEvent(new CustomEvent('nyotly:replied', { detail: a }));
       thanks.replaceChildren(
         h('p', { class: 'thanks-title', text: a === 'yes' ? `Thank you, ${n}!` : a === 'maybe' ? `Thank you, ${n} — we hope you can make it.` : `Thank you for letting us know, ${n}.` }),
         h('p', { text: preview ? 'Preview only — this response was not saved.' : a === 'yes' ? 'We can’t wait to celebrate with you.' : a === 'maybe' ? 'You can update your answer any time from this link.' : 'You will be missed.' }),
-        passView(pass),
+        ...[passView(pass)].filter(Boolean),
         guest ? h('button', { type: 'button', class: 'btn-text', onclick: () => { thanks.hidden = true; form.hidden = false; status.textContent = ''; } }, 'Change my response') :
           h('button', { type: 'button', class: 'btn-text', onclick: () => { clientKey = uuid(); form.reset(); sync(); thanks.hidden = true; form.hidden = false; status.textContent = ''; name.focus(); } }, 'Respond for another guest'));
       form.hidden = true; thanks.hidden = false; thanks.focus?.({ preventScroll: true });
+      setTimeout(() => { const y = thanks.getBoundingClientRect().top; if (thanks.isConnected && !thanks.hidden && (y < 0 || y > innerHeight - 90)) thanks.scrollIntoView?.({ block: 'center' }); }, 160);   // the form was taller than the thank-you: keep it in view
       if (a === 'yes') requestAnimationFrame(() => { const r = thanks.getBoundingClientRect(); Motion.burst(r.left + r.width / 2, r.top + 30, { count: 40 }); });
     }
 
@@ -177,10 +182,13 @@ export function rsvpSection({ slug, mode, guest = null, settings = null }) {
         h('button', { type: 'button', class: 'btn-text', onclick: () => { store.del(keyFor(slug)); thanks.replaceChildren(); thanks.hidden = true; form.hidden = false; } }, 'Respond for another guest'));
     }
 
-    return h('section', { class: 'sec sec-rsvp' },
+    const sec = h('section', { class: 'sec sec-rsvp' },
       h('h2', { class: 'sec-title', text: c.title }),
+      inviteLetter({ content: ctx?.content, guest }),
       c.note ? h('p', { class: 'rsvp-note', text: c.note }) : null,
       deadline ? h('p', { class: 'rsvp-deadline', text: closed ? 'Responses are now closed.' : `Kindly respond by ${longDate(deadline)}` }) : null,
       closed ? (reply ? passView(guest.pass) : null) : [seal, h('p', { class: 'rsvp-hint', text: reply ? 'Tap the seal to see or change your response' : 'Tap the seal to respond' }), panel]);
+    sec._guest = guest;   // for a design that writes the invitation message in its own style
+    return sec;
   };
 }

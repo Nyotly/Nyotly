@@ -1,0 +1,41 @@
+@import url(/engine/kit.css);
+/* Pink Mirrorball: hot pink, wine and chrome. Shrikhand, a fat 1970s poster face drawn in India. */
+[data-theme="bachelorette-party-001"]{--bg:#FF8CBE;--card:#FFF6FA;--ink:#3A0522;--soft:#5B0A36;--main:#7A0640;--main-d:#4A0A2E;--accent:#C8D2E6;--title:#7A0640;--r:18px;--track:0;--cover-at:9svh;--name-size:clamp(4.2rem,21vw,6rem);--name-size-wide:clamp(5rem,9vw,8.5rem);
+  --display:"Shrikhand",Georgia,serif;--body:"DM Sans",system-ui,sans-serif;--divider:url(/engine/templates/bachelorette-party-001/assets/divider.svg);--dw:200px;--dh:44px;--seal:50%}
+[data-theme="bachelorette-party-001"] .cover-names{color:#FFF;text-shadow:0 2px 0 #7A0640,0 4px 0 #7A0640,2px 3px 0 #7A0640,-2px 2px 0 #7A0640,0 -1px 0 #7A0640}
+/* chrome edges */
+[data-theme="bachelorette-party-001"] :is(.invite-card,.vn-card,.rsvp-form,.rsvp-thanks,.info-item){border:3px solid transparent;box-shadow:0 16px 26px -18px #5B0A36;background:linear-gradient(#FFF6FA,#FFF6FA) padding-box,linear-gradient(160deg,#fff,#8C95B4 22%,#fff 40%,#C8D2E6 62%,#6C6B8C 80%,#fff) border-box}
+[data-theme="bachelorette-party-001"] .invite-card{border-radius:44px}
+[data-theme="bachelorette-party-001"] .evs:nth-child(even) .evs-body::before{background:#C2185F}
+[data-theme="bachelorette-party-001"] .evs-dress{background:#FFD9E9}
+/* the dance floor */
+[data-theme="bachelorette-party-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;position:relative;background:#5B0A36;--title:#FFF;--ink:#FFF;--soft:#FFD9E9;--main:#FF9CC8;--on:#3A0522;--divider:none;--dh:0}
+[data-theme="bachelorette-party-001"] .inv :is(.sec-countdown,.sec-rsvp)::before{position:absolute;left:0;top:0;width:100%;max-width:none;height:28px;margin:0;background:repeating-conic-gradient(#FFF6FA 0 25%,#D01C6E 0 50%) 50% 0/28px 28px}
+[data-theme="bachelorette-party-001"] .sec-countdown{padding-top:74px;padding-bottom:58px}[data-theme="bachelorette-party-001"] .sec-rsvp{padding-top:78px}
+[data-theme="bachelorette-party-001"] .inv .sec-countdown .cd-grid{background:linear-gradient(170deg,#fff,#AEB8D2 26%,#F4F7FC 48%,#9CA6C4 74%,#E9F0FA)}[data-theme="bachelorette-party-001"] .inv .sec-countdown .cd-cell{color:#3A0522}
+[data-theme="bachelorette-party-001"] :is(.rsvp-form,.rsvp-thanks){--ink:#3A0522;--soft:#5B0A36;--title:#7A0640;--main:#7A0640;--on:#fff}
+[data-theme="bachelorette-party-001"] .rsvp-seal{width:150px;height:138px;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -46 100 92'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23aeb8d2'/%3E%3Cstop offset='1' stop-color='%23fff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 42C-76-4-42-51 0-17C42-51 76-4 0 42Z' fill='%23A3124F' stroke='url(%23a)' stroke-width='5'/%3E%3C/svg%3E") center/100% 100% no-repeat;box-shadow:none;border-radius:0}
+/* opening */
+body[data-theme="bachelorette-party-001"] .env.sc{--sc-bg:#3A0522;--sc-ink:#FFF6FA;--sc-accent:#FF9CC8;--sc-name:#FFF;--sc-say:61%;--sc-size:23cqw;--sc-pill:rgba(58,5,34,.9)}
+body[data-theme="bachelorette-party-001"] .sc-name{line-height:1;text-shadow:0 .03em 0 #7A0640,0 .06em 0 #7A0640}
+.sc .lit{opacity:0}.sc .cord{transform:translateY(calc(var(--p)*46px))}.sc-pic .drop{transform-origin:50% 0}
+.sc:not(.is-down) .cord{transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.sc:not(.s-go) .drop{animation:bpSway 6s ease-in-out infinite}@keyframes bpSway{0%,100%{transform:rotate(-.9deg)}50%{transform:rotate(.9deg)}}
+.sc .tw{opacity:0}.sc:not(.s-go) .tw1{animation:bpTw 3.4s ease-in-out infinite}
+.sc-pic :is(.spin,.beams){transform-origin:200px 300px}
+.sc-pic .specs{opacity:0;transform:translateY(-190px) rotate(-16deg)}
+.sc.s-on .lit{opacity:1;transition:opacity .45s ease}
+.sc.s-on .cord{transform:translateY(-14px);opacity:0;transition:transform .5s ease,opacity .5s ease}
+.sc.s-on .spin{animation:bpSpin 26s linear both}@keyframes bpSpin{to{transform:rotate(150deg)}}
+.sc.s-on .tw{animation:bpTw 1.3s ease-in-out infinite}.sc.s-on .tw1{animation-delay:-.45s}.sc.s-on .tw2{animation-delay:-.9s}@keyframes bpTw{50%{opacity:1}}
+.sc.s-specs .specs{opacity:1;transform:none;transition:transform .7s cubic-bezier(.3,1.35,.5,1),opacity .2s ease}
+.bpHearts i{left:calc(var(--r)*100%);top:-6%;width:calc(3cqw + var(--q)*2cqw);aspect-ratio:1;background:#FFE6F1;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}.bpHearts i:nth-child(3n){background:#C8D2E6}
+.sc.s-specs .bpHearts i{animation:bpFall calc(3s + var(--q)*2s) calc(var(--r)*1.2s) ease-in both}
+@keyframes bpFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.8;transform:translate(calc((var(--q) - .5)*30cqw),110cqh) rotate(calc(var(--r)*540deg))}}
+body[data-theme="bachelorette-party-001"] .sc-plaque{padding:8px 18px;border-radius:99px;background:#5B0A36}body[data-theme="bachelorette-party-001"] .sc-kick{letter-spacing:.12em}
+[data-theme="bachelorette-party-001"] .inv{--foot:url(/engine/templates/bachelorette-party-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/bachelorette-party-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="bachelorette-party-001"] .inv{--sky:.4}
+@media (max-width:899px){body[data-theme="bachelorette-party-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="bachelorette-party-001"] .inv{--sky:.28}@media (max-width:899px){body[data-theme="bachelorette-party-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

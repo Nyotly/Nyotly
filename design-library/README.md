@@ -1,5 +1,7 @@
 # NYOTLY design library
 
+> **Wedding artwork: start with the master library.** Every wedding piece, old and new, is searchable in one place: `docs/WEDDING_ASSET_LIBRARY.md`. Search it before making or asking for anything new.
+
 The permanent home of all invitation artwork. Everything here is in the repository, so any future session, or any developer, can find it without re-uploading.
 
 | Theme | Originals (private) | Masters + manifest | Web delivery | Documentation |

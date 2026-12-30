@@ -1,0 +1,16 @@
+/* NYOTLY · the WhatsApp message, before it is sent */
+.nys{box-sizing:border-box;width:min(480px,calc(100vw - 24px));max-width:none;max-height:min(92dvh,820px);margin:auto;padding:0;border:0;border-radius:24px;background:#fffaf1;color:#33242a;font:500 1rem/1.5 Manrope,system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
+.nys::backdrop{background:rgba(46,8,20,.62)}.nys *{box-sizing:border-box}
+.nys-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 12px 8px 22px;background:#fffaf1}
+.nys-top h2{margin:0;font:400 1.75rem/1.1 "Instrument Serif",Georgia,serif;color:#650d25}
+.nys-x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:none;color:#650d25;font:400 1.7rem/1 Manrope,sans-serif;cursor:pointer}
+.nys-b{display:grid;gap:8px;padding:0 22px 22px}.nys-b label{margin-top:6px;font-weight:700;font-size:.92rem}.nys-b label small{font-weight:500;color:#6b5a60}
+.nys-b :is(input,textarea){width:100%;margin:0;border:1px solid #cdb88f;border-radius:14px;background:#fffefb;color:#33242a;font:500 1rem/1.5 Manrope,system-ui,"Noto Sans Devanagari",sans-serif}
+.nys-b input{min-height:48px;padding:10px 14px}.nys-b textarea{min-height:200px;height:min(46dvh,400px);padding:14px;background:#e9f6df;border-color:#b9d6a6;border-radius:4px 16px 16px 16px;font-size:.95rem;resize:vertical}
+.nys-sides{display:flex;flex-wrap:wrap;gap:6px}.nys-sides button{min-height:44px;padding:0 15px;border:1px solid #cdb88f;border-radius:99px;background:#fffefb;color:#33242a;font:600 .9rem/1 Manrope,sans-serif;cursor:pointer}.nys-sides [aria-pressed=true]{background:#650d25;border-color:#650d25;color:#fff}
+.nys-acts{position:sticky;bottom:0;display:grid;grid-template-columns:3fr 2fr;gap:10px;padding:10px 0 4px;background:#fffaf1}
+.nys-go,.nys-line{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 14px;border-radius:99px;font:700 1rem/1.15 Manrope,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.nys-go{background:#0f6b3f;color:#fff}.nys-line{border:1px solid #650d25;background:none;color:#650d25}
+.nys-say{margin:0;min-height:1.4em;font-size:.9rem;color:#1f6b45}.nys-wait{margin:10px 0 16px}
+.nys :is(a,button,input,textarea):focus-visible{outline:3px solid #b78a42;outline-offset:2px}
+@media (max-width:480px){.nys-b{padding:0 16px 16px}.nys-top{padding-left:16px}}

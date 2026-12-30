@@ -1,0 +1,30 @@
+@import url(/engine/kit.css);
+/* The Linen Menu: ivory linen, bottle green and a little brass. Gloock has the weight of a restaurant's engraved card. */
+[data-theme="business-dinner-001"]{--bg:#F7F2E4;--card:#FFFDF5;--ink:#13281F;--soft:#475A50;--main:#123D2E;--main-d:#0B2A20;--accent:#B98632;--title:#123D2E;--line:#CFC5A6;--r:2px;--rb:2px;--name-size:clamp(2.5rem,11.4vw,4rem);--name-size-wide:clamp(3rem,4.6vw,4.7rem);--art-h:52svh;--art-pos:50% 100%;
+  --display:"Gloock",Georgia,serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/business-dinner-001/assets/divider.svg);--dw:240px;--dh:34px}
+[data-theme="business-dinner-001"] :is(.eyebrow,.cover-heading){letter-spacing:.02em;text-transform:none;font-size:1rem;color:#7A5514}
+/* the invitation is the hemmed napkin */
+[data-theme="business-dinner-001"] .invite-card{background:repeating-linear-gradient(0deg,#b9ae8c1f 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,#b9ae8c1f 0 1px,transparent 1px 5px),#FFFDF5;box-shadow:inset 0 0 0 9px #FFFDF5,inset 0 0 0 10.5px #123D2E,0 22px 34px -26px #3d3517}
+/* the programme is a printed menu */
+[data-theme="business-dinner-001"] .sec-events{max-width:none;background:#123D2E;color:#F7F2E4;--ink:#F7F2E4;--soft:#D5E0D6;--title:#FFF9E8;--main:#EBC67A;--line:#3F6B58}
+[data-theme="business-dinner-001"] .sec-events::before{filter:brightness(1.9)}
+[data-theme="business-dinner-001"] .sec-events .eyebrow{color:#EBC67A}
+[data-theme="business-dinner-001"] .sec-events .evs{color:#F7F2E4}[data-theme="business-dinner-001"] .evs-list{border-top:1px solid #EBC67A!important}
+[data-theme="business-dinner-001"] .evs-dress{background:#F7F2E4;color:#13281F}
+[data-theme="business-dinner-001"] .cd-grid{border-block:1px solid #B98632;padding:12px 0}
+[data-theme="business-dinner-001"] .info-ico{background:none;color:#7A5514;box-shadow:inset 0 0 0 1.5px #B98632}
+[data-theme="business-dinner-001"] .vn-card{border-top:4px solid #123D2E}
+[data-theme="business-dinner-001"] .sec-closing{max-width:none;background:linear-gradient(#F7F2E4,#FFEFC2)}
+/* opening */
+body[data-theme="business-dinner-001"] .env.sc{--sc-bg:#0B2A20;--sc-ink:#FFF9E8;--sc-say-ink:#29453A;--sc-accent:#EBC67A;--sc-name:#123D2E;--sc-say:43%;--sc-size:9.4cqw;--sc-pill:#FFFDF5;--sc-pill-ink:#13281F}
+body[data-theme="business-dinner-001"] .sc-say{left:21%;right:21%;gap:1.8cqw}body[data-theme="business-dinner-001"] .sc-sk{letter-spacing:.02em;text-transform:none;font-size:max(12px,3.4cqw);color:#7A5514}body[data-theme="business-dinner-001"] .sc-line{font-size:max(12px,3.3cqw)}
+.sc :is(.bd-on,.bd-light,.bd-far){opacity:0}
+.sc .bd-p{transform:scaleY(0);transform-origin:50% 100%}.sc .bd-p0{transform:scaleX(.3);opacity:0}.sc .bd-sh{opacity:0}
+.sc .bd-pyr{transform-origin:50% 95%}
+.sc:not(.s-go) .bd-pyr{animation:bdBreath 4.6s ease-in-out infinite}@keyframes bdBreath{50%{transform:scale(1.02,1.012)}}
+.sc.s-go :is(.bd-on,.bd-light){opacity:1;transition:opacity .7s ease}.sc.s-go .bd-dim{opacity:0;transition:opacity 1s ease}
+.sc.s-u0 .bd-pyr{transform:scale(1.22,.5);opacity:0;transition:transform .42s cubic-bezier(.5,0,.8,.6),opacity .16s .26s linear}
+.sc.s-u0 .bd-p0{transform:none;opacity:1;transition:transform .5s .16s cubic-bezier(.2,.8,.3,1),opacity .12s .16s}.sc.s-u0 .bd-sh{opacity:1;transition:opacity .4s .2s}
+.sc.s-u1 .bd-p1,.sc.s-u2 .bd-p2{transform:none;transition:transform .5s cubic-bezier(.3,1.25,.5,1)}
+.sc.s-far .bd-far{opacity:1;transition:opacity .6s ease}.sc.s-far .bd-f1{transition-delay:.15s}.sc.s-far .bd-f2{transition-delay:.3s}.sc.s-far .bd-f3{transition-delay:.45s}
+[data-theme="business-dinner-001"] .inv{--foot:url(/engine/templates/business-dinner-001/assets/cover.svg);--foot-r:1.2}

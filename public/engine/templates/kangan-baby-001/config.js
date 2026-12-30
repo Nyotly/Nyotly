@@ -14,9 +14,9 @@ export const config = {
   catalogue: {
     opening: 'bangles', palette: 'jewel', style: "Festive",
     cover: '/img/designs/kangan',
-    summary: "Tap and the scattered glass bangles slide onto one stack, chiming and shining — a joyful Godh Bharai and baby shower invitation in rose, emerald and gold.",
+    summary: 'Guests push a rod of glass bangles aside to find the name. Inside, a kaleidoscope of broken glass, a basket from the bangle market, photos in spinning rings and a clapping game to end on.',
     formats: ['Invitation website'],
-    features: ["Stacking-bangles opening", "Glass & gold bangle artwork", "Rose satin backdrop", "Countdown", "Ceremony programme", "Venue with Google Maps", "Good to know", "Guest RSVP", "Background music"],
+    features: ['Glass bangles guests push by hand', 'A kaleidoscope to turn', 'Letter wrapped in newspaper', 'Days in a lidded basket', 'A bangle to toss for every hour', 'Photos in three spinning rings', 'A cycle rickshaw to the door', 'A bangle for every note', 'Guest’s name on her door', 'A clapping game'],
     price: 499
   },
 
@@ -25,23 +25,19 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Rozha+One&family=Poppins:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
-  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'round', info: 'chips' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/kangan-baby-001/assets/cover.svg' }] },
-  opening: {
-    type: 'scene', act: 'tap', scene: '/engine/templates/kangan-baby-001/assets/scene.svg',
-    kicker: 'Godh Bharai', kickerHi: 'a celebration of the mother-to-be', kickerLang: 'en', sayKick: 'You are invited to',
-    prompt: 'Tap to stack the bangles', label: 'Invitation: stack the bangles',
-    steps: [[1500, 'fin']], nameAt: 1900, leaveAt: 5400
-  },
-  music: { mood: 'cheerful', volume: .32, fadeInMs: 2500 },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
+  live: true,
+  own: true, since: '2026-12-30T11:23:00Z', first: '2026-12-25T21:35:00Z', mid: '2026-12-30T03:40:00Z',   // own.js: the opening and the page
+  opening: { type: 'own', sayKick: 'You are invited to', prompt: 'Push the bangles aside', label: 'Invitation: push the glass bangles aside' },
+  music: { mood: 'cheerful', volume: .32, fadeInMs: 2500, optIn: true },
 
-  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
+  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: {"countdown": "Counting the days", "events": "The celebration", "venue": "Where", "info": "Good to know", "rsvp": "RSVP"},
-  assets: {},
+  assets: { ma: { src: '/assets/nyotly-birthday/32-family-moments/family-mother-blessing.webp', alt: 'A sample photograph of a mother and child' }, girl: { src: '/assets/nyotly-birthday/32-family-moments/family-flowers-girl.webp', alt: 'A sample photograph of a girl with flowers' } },
 
   schema: celebrationSchema({
     cover: { nameLabel: "Celebration (e.g. Nandini’s Godh Bharai)", subtitleLabel: "Line below (e.g. with love from Varun & both families)", dateLabel: 'Date', timeLabel: 'Start time' },
-    defaults: {"cover.heading": "Come fill her lap with blessings", "countdown.title": "Until the Godh Bharai", "events.title": "The celebration", "events.layout": "spotlight", "events.timer": "none", "venue.title": "Rose Haveli", "info.title": "Good to know", "rsvp.title": "Will you bless her?", "closing.title": "With love and blessings", "invite.blessing": ""} }),
+    defaults: {"cover.heading": "Come fill her lap with blessings", "countdown.title": "Until the Godh Bharai", "events.title": "The celebration", "events.layout": "spotlight", "events.timer": "none", "venue.title": "Where", "info.title": "Good to know", "rsvp.title": "Will you bless her?", "closing.title": "With love and blessings", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
@@ -58,7 +54,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Dear family & friends",
-    "hosts": "Varun & both families (demo)",
+    "hosts": "Varun & both families",
     "request": "invite you to Nandini’s Godh Bharai",
     "message": "Come shower the mother-to-be with love and blessings."
   },
@@ -78,7 +74,7 @@ export const config = {
         "date": "2027-03-07",
         "start": "11:00",
         "end": "",
-        "venue": "The haveli courtyard (demo)",
+        "venue": "The haveli courtyard",
         "description": "Her lap is filled with fruit, sweets and blessings; the bangles go on, one by one.",
         "style": "classic",
         "tone": "auto",
@@ -89,8 +85,8 @@ export const config = {
         "date": "2027-03-07",
         "start": "12:30",
         "end": "",
-        "venue": "The haveli courtyard (demo)",
-        "description": "Dholak songs and baby-guessing games.",
+        "venue": "The haveli courtyard",
+        "description": "Dholak songs, and a game nobody lets her lose.",
         "style": "classic",
         "tone": "auto",
         "dressCode": ""
@@ -100,7 +96,7 @@ export const config = {
         "date": "2027-03-07",
         "start": "13:30",
         "end": "15:30",
-        "venue": "The dining hall (demo)",
+        "venue": "The dining hall",
         "description": "A festive lunch with all her favourites.",
         "style": "classic",
         "tone": "auto",
@@ -115,14 +111,14 @@ export const config = {
     "locations": [
       {
         "label": "Ceremony",
-        "name": "Rose Haveli (demo venue)",
+        "name": "Rose Haveli",
         "address": "C-Scheme, Jaipur, Rajasthan",
         "landmark": "",
         "mapsUrl": ""
       }
     ],
     "parking": "",
-    "note": "The venue in this demo is illustrative."
+    "note": "The venue shown here is illustrative."
   },
   "family": {
     "show": false,
@@ -134,11 +130,7 @@ export const config = {
     "groomFamily": "",
     "message": ""
   },
-  "gallery": {
-    "show": false,
-    "title": "Moments",
-    "items": []
-  },
+  "gallery": { "show": true, "title": "Always bangles", "items": [{ "photo": "asset:girl", "caption": "Nandini at seven, wrists already full" }, { "photo": "asset:ma", "caption": "Ma, who bought every one" }] },
   "info": {
     "show": true,
     "title": "Good to know",

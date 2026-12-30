@@ -1,0 +1,21 @@
+@import url(/engine/kit.css);
+/* Khilona (khilona-baby-001): a shelf of lacquered wooden toys. Sunny yellow, toy red, blue and green stripes.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="khilona-baby-001"]{--bg:#FFF6DC;--card:#FFFFFF;--ink:#2E2420;--soft:#62504A;--main:#B81C32;--main-d:#8E1024;--accent:#2F6DB5;--title:#24548E;--name:#B81C32;--r:22px;--name-size:clamp(3.4rem,17vw,5.6rem);--art-h:54svh;--art-pos:50% 88%;--dw:200px;--dh:38px;
+  --display:"Bree Serif","Tiro Devanagari Hindi",serif;--body:"Urbanist","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/khilona-baby-001/assets/band.svg)}
+[data-theme="khilona-baby-001"]{--stripe:linear-gradient(90deg,#D7263D 0 20%,#F28C1E 0 40%,#F6C21C 0 60%,#3E9B4F 0 80%,#2F6DB5 0)}
+[data-theme="khilona-baby-001"] .inv{font-weight:500}
+[data-theme="khilona-baby-001"] .sec-cover .cover-inner{border-top:12px solid;border-image:var(--stripe) 12;border-radius:0}
+[data-theme="khilona-baby-001"] .cd-cell:nth-child(1){background:#C41F36}[data-theme="khilona-baby-001"] .cd-cell:nth-child(2){background:#A8480A}[data-theme="khilona-baby-001"] .cd-cell:nth-child(3){background:#2C7A3C}[data-theme="khilona-baby-001"] .cd-cell:nth-child(4){background:#24548E}[data-theme="khilona-baby-001"] .cd-cell{border-radius:50px 50px 14px 14px;padding-top:22px;box-shadow:inset 0 10px 14px -8px rgba(255,255,255,.55)}
+[data-theme="khilona-baby-001"] .invite-card{border-radius:22px;box-shadow:0 0 0 8px #F2D3A0,0 0 0 10px #B8864A}
+[data-theme="khilona-baby-001"] .evs:nth-child(2) .evs-body::before{background:#2C7A3C}[data-theme="khilona-baby-001"] .evs:nth-child(3) .evs-body::before{background:#24548E}
+[data-theme="khilona-baby-001"] .sec-rsvp{max-width:none;background:linear-gradient(transparent,#FFE08A 14% 86%,transparent)}
+[data-theme="khilona-baby-001"] .rsvp-seal{box-shadow:0 0 0 9px #F28C1E,0 0 0 18px #F6C21C,0 0 0 27px #3E9B4F,0 0 0 36px #2F6DB5;margin:46px auto}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="khilona-baby-001"] .inv[data-lcover=card]:not(.inv-story) .cover-inner{border:0}}
+[data-theme="khilona-baby-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="khilona-baby-001"] .env.sc{--sc-bg:#FFC23D;--sc-ink:#6E3408;--sc-name:#B8142E;--sc-accent:#B8142E;--sc-hi:#B8142E;--sc-pill:#6E3408;--sc-pill-ink:#FFF6E6;--sc-say:13%;--sc-size:17cqw}
+body[data-theme="khilona-baby-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+.sc .rg{opacity:0;transform:translateY(-250px)}.sc .rg-r{--n:0}.sc .rg-o{--n:1}.sc .rg-y{--n:2}.sc .rg-g{--n:3}.sc .rg-b{--n:4}.sc .rg-top{--n:5}.sc.s-go .rg{opacity:1;transform:none;transition:transform .55s calc(var(--n)*210ms) cubic-bezier(.45,1.35,.5,1),opacity .15s calc(var(--n)*210ms)}
+/* end opening */
+[data-theme="khilona-baby-001"] .inv{--foot:url(/engine/templates/khilona-baby-001/assets/cover.svg);--foot-r:1.2}

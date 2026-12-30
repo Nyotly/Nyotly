@@ -1,0 +1,29 @@
+@import url(/engine/kit.css);
+/* Under the Old Paper: peach page, aubergine ink, coral, tangerine and pond blue in painted blocks. */
+[data-theme="renovated-home-celebration-001"]{--bg:#FFE9DC;--card:#FFFBF4;--ink:#4F1740;--soft:#6C3E5C;--main:#7A1F58;--main-d:#4F1740;--accent:#FF8A3D;--title:#4F1740;--r:14px;--tw:400;--track:0;--seal:22px 22px 22px 4px;
+  --display:"Chango","Albert Sans",sans-serif;--body:"Albert Sans",system-ui,sans-serif;--divider:url(/engine/templates/renovated-home-celebration-001/assets/divider.svg);--dw:210px;--dh:35px;--art-h:54svh;--name-size:clamp(2.3rem,10.4vw,4.2rem)}
+[data-theme="renovated-home-celebration-001"] .sec-title{font-size:clamp(1.4rem,6.2vw,2.1rem)}
+[data-theme="renovated-home-celebration-001"] .cover-date{font-size:clamp(1.05rem,4.7vw,1.4rem)}
+[data-theme="renovated-home-celebration-001"] :is(.evs-name,.vn-card h3,.closing-sig){font-size:1.2rem;line-height:1.3}[data-theme="renovated-home-celebration-001"] :is(.invite-names,.closing-title){font-size:clamp(1.6rem,7.4vw,2.3rem)}
+[data-theme="renovated-home-celebration-001"] [lang="bn"]{font-family:"Noto Serif Bengali","Noto Sans Bengali",serif;font-size:1.5rem}
+/* the invitation: a strip of the old paper still on its left edge */
+[data-theme="renovated-home-celebration-001"] .invite-card{position:relative;overflow:hidden;padding-left:clamp(46px,13vw,64px)}
+[data-theme="renovated-home-celebration-001"] .invite-card::before{content:"";position:absolute;inset:0 auto 0 0;width:30px;background:radial-gradient(ellipse 7px 11px at 50% 50%,#8B7240 96%,transparent) 0 0/30px 34px,radial-gradient(circle 4px at 0 0,#6F6B35 96%,transparent) 0 17px/30px 34px,#B7A067;clip-path:polygon(0 0,86% 0,100% 9%,74% 21%,96% 34%,80% 47%,100% 60%,76% 73%,94% 86%,82% 100%,0 100%)}
+[data-theme="renovated-home-celebration-001"] .sec-countdown{max-width:none;background:linear-gradient(#FFE7B0,#FFDC93)}[data-theme="renovated-home-celebration-001"] .sec-countdown::before{display:none!important}
+[data-theme="renovated-home-celebration-001"] .cd-cell{border-radius:44px 44px 8px 8px;padding-top:24px}[data-theme="renovated-home-celebration-001"] .cd-cell b{font-size:clamp(1.25rem,5.6vw,1.9rem)}
+[data-theme="renovated-home-celebration-001"] .cd-cell:nth-child(2){background:#A93419}[data-theme="renovated-home-celebration-001"] .cd-cell:nth-child(3){background:#0F6480}[data-theme="renovated-home-celebration-001"] .cd-cell:nth-child(4){background:#4F1740}
+[data-theme="renovated-home-celebration-001"] .evs-list{overflow:hidden}
+[data-theme="renovated-home-celebration-001"] .evs:nth-child(2){background:#A93419!important}[data-theme="renovated-home-celebration-001"] .evs:nth-child(3){background:#0F6480!important}
+[data-theme="renovated-home-celebration-001"] .info-item{border-radius:70px 70px 12px 12px;padding-top:26px}
+[data-theme="renovated-home-celebration-001"] .sec-closing{max-width:none;background:#FFE7B0}
+/* opening */
+body[data-theme="renovated-home-celebration-001"] .env.sc{--sc-bg:#FFE0A6;--sc-ink:#4F1740;--sc-accent:#FF8A3D;--sc-name:#4F1740;--sc-say:10.5%;--sc-size:10.6cqw;--sc-pill:#4F1740;--sc-pill-ink:#fff}
+[data-theme="renovated-home-celebration-001"] .sc-plaque{padding:7px 16px;border-radius:4px;background:#FFFBF4;rotate:-1.5deg}
+.sc .drop{--q:clamp(0,calc(var(--p)*1.4 - var(--l)),1)}.sc .p0{--l:.2}.sc .p1{--l:0}.sc .p2{--l:.4}
+.sc .drop .dwin{transform:translateY(calc(14px + var(--q)*660px))}.sc .drop .dold{transform:translateY(calc(-14px - var(--q)*660px))}.sc .drop .roll{transform:translateY(calc(18px + var(--q)*680px))}
+.sc.s-go .drop{transform:translateY(240px);opacity:0;transition:transform .6s ease-in .1s,opacity .3s ease .45s}
+.sc .oldlamp{transition:opacity .4s ease}.sc.s-go .oldlamp{opacity:0}.sc .lampn{transform:translateY(-330px)}.sc.s-lit .lampn{transform:none;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.sc.s-clear .sheet{transform:translate(-460px,90px) rotate(-8deg);transition:transform 1s cubic-bezier(.5,0,.6,1)}
+.sc.s-clear .lad{transform:translateX(-190px);transition:transform .9s cubic-bezier(.5,0,.7,1) .15s}.sc.s-clear .tins{transform:translateX(160px);transition:transform .8s cubic-bezier(.5,0,.7,1) .2s}
+.sc:not(.s-begun) .p1 .roll{animation:rhNudge 3.4s ease-in-out infinite}@keyframes rhNudge{0%,60%,100%{translate:0 0}78%{translate:0 7px}}
+[data-theme="renovated-home-celebration-001"] .inv{--foot:url(/engine/templates/renovated-home-celebration-001/assets/cover.svg);--foot-r:1.2}

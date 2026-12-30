@@ -1,0 +1,369 @@
+# mahashivratri | leave 200,420,2.4 | rsvp 200,470,400,1 | sky .46
+@ c
+0
+1 ~twinkle d=6
+3
+@ s 20 300 .8
+2 ~glow d=6 a=.35
+@ c
+4-19
+20 ~glow d=2.4 a=.25
+21 ~glow d=3 a=.25
+22 ~glow d=2.7 a=.25
+23 ~glow d=3.3 a=.25
+24
+# mandap-wedding | leave 200,600,2.8 | rsvp 200,610,400,1 | sky .5
+@ c
+0
+1 ~twinkle d=6
+2-47
+48 ~glow d=3.6 a=.2
+49 ~glow d=4.2 a=.2
+50-106
+107 ~shimmer d=6
+# manor-christmas | leave 200,450,2.6 | rsvp 200,560,400,1 | sky .56
+@ c
+0,1
+@ c 12 -14
+2 ~breathe d=9 a=.03
+@ c
+3-17,18
+19,23,27,31,35,39,43,47,51,55,59,63,67,71,75,79,83,87,91,95 ~fall d=16 y=90 x=20
+20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96 ~fall d=19 y=100 x=-24
+21,25,29,33,37,41,45,49,53,57,61,65,69,73,77,81,85,89,93,97 ~fall d=14 y=80 x=14
+22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82,86,90,94,98 ~fall d=22 y=110 x=-16
+# mata-ki-chowki | leave 200,400,2.6 | rsvp 200,420,400,1 | rim .16/.3
+@ c
+0-172
+173 ~breathe d=5 a=.04
+174 ~glow d=4 a=.4
+175-177
+178 ~glow d=2.8 a=.2
+179 ~glow d=3.3 a=.2
+180-188
+# media-launch | leave 200,240,2.4 | rsvp 200,400,400,1 | sky .4
+@ c
+0
+1 ~turn d=9 a=3 o=50%/100%
+2 ~turn d=8 a=4 o=50%/100%
+3 ~turn d=10 a=4 o=50%/100%
+4 ~turn d=7 a=3 o=50%/100%
+5 ~twinkle d=5
+6-15
+16
+17
+18 ~rock d=4 a=3 in=rise
+19-48
+# memorial-gathering | leave 160,560,2 | rsvp 200,520,400,1 | sky .38
+@ c
+0-62
+63-69
+70 ~glow d=6 a=.18
+71 ~glow d=4 a=.12
+# midnight-lanterns-birthday | leave 200,640,2.4 | rsvp 200,600,400,1 | sky .5
+@ c
+0
+1
+2 ~twinkle d=6
+3-106
+@ c -32 0
+107 ~float d=9 a=10 in=rise
+@ c 30 0
+108 ~float d=8 a=10 in=rise
+@ c -8 0
+109 ~float d=10 a=8 in=rise
+@ c 46 0
+110 ~float d=9.4 a=8 in=rise
+@ c -66 46
+111 ~float d=11 a=9 in=rise
+@ c 88 44
+112 ~float d=10.4 a=9 in=rise
+@ c
+113 ~float d=8.6 a=11 in=rise
+@ c -74 8
+114 ~float d=12 a=8 in=rise
+@ c 26 10
+115 ~float d=11.6 a=8 in=rise
+@ c
+116 ~float d=9.8 a=10 in=rise
+117-160
+# mundan | leave 200,330,2.2 | rsvp 200,470,400,1 | sky .44
+@ c
+0
+@ s 80 296 .6
+2 ~breathe d=8 a=.05 in=rise
+@ c
+2-4 ~float d=8 a=8
+5-56
+57 ~shimmer d=6
+58 ~swim d=8 a=6
+59 ~swim d=9 a=6
+60 ~swim d=7.4 a=6
+61 ~swim d=8.6 a=4
+62 ~swim d=7 a=5
+63 ~swim d=7.8 a=5
+# nanhe-kadam-baby | leave 200,490,2.6 | rsvp 200,600,400,1 | sky .47
+@ c
+0-33,35,37-58
+34 ~rock d=7 a=1.6
+36 ~rock d=8 a=1.6
+59-84
+# navratri | leave 200,540,2.6 | rsvp 200,560,400,1 | rim .1/.34
+@ c
+0-3
+4,10,16,22,28 ~turn d=6 a=10
+7,13,19,25 ~turn d=7 a=-10
+32,38,44,50,56 ~turn d=6.4 a=-10
+35,41,47,53 ~turn d=7.4 a=10
+5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27
+29-31,33,34,36,37,39,40,42,43,45,46,48,49,51,52,54,55
+57-87
+88 ~glow d=2.8 a=.2
+89 ~glow d=3.4 a=.2
+90-130
+# new-years-day | leave 200,420,2.4 | rsvp 200,470,400,1 | sky .4
+@ c
+0
+1 ~breathe d=8 a=.05 in=rise
+2-6
+7,8 ~rock d=8 a=.8
+9,10 ~rock d=9 a=.8
+11,12
+13,14 ~float d=6 a=12
+15 ~float d=7 a=12
+16,17
+# nikah | leave 200,430,2.4 | rsvp 200,540,400,1 | sky .42
+@ c
+0
+1 ~glow d=7 a=.35
+2-10
+11,12 ~shimmer d=5
+13-26
+27 ~sway d=8 a=1 o=30%/0
+28 ~sway d=9 a=1 o=70%/0
+29-61
+# parents-day | leave 200,450,2.2 | rsvp 200,500,400,1 | rim .22/.24
+@ c
+0-68
+69,71
+70 ~turn d=4 a=5 o=50%/100%
+72 ~turn d=4.6 a=-5 o=50%/100%
+73,75,77
+74 ~turn d=3.6 a=7 o=50%/100%
+76 ~turn d=3.2 a=8 o=50%/100%
+78 ~turn d=3.4 a=-8 o=50%/100%
+@ c -4 6 .94
+79 ~turn d=4.4 a=6 o=50%/100%
+@ c -4 0 .94
+80 ~turn d=4 a=-6 o=50%/100%
+@ c
+81 ~spin d=60
+82 ~float d=5 a=8
+83 ~float d=5.8 a=8
+84 ~float d=6.4 a=8
+85-89
+# patang-birthday | leave 220,560,2.4 | rsvp 210,640,400,1 | sky .47
+@ c
+0
+@ c -56 0
+1 ~drift d=18 a=8
+@ c 84 -70
+2 ~drift d=22 a=8
+@ c -112 150
+3 ~drift d=20 a=10
+@ c
+@ c 120 14
+4 ~drift d=24 a=8
+@ c
+5 ~float d=5 a=12
+6 ~float d=6 a=12
+7 ~float d=5.4 a=12
+8 ~float d=6.6 a=12
+9 ~float d=5.8 a=9
+10 ~float d=6.2 a=9
+13-119
+12,11 ~float d=6 a=8 in=rise
+120 ~rock d=3 a=1.6
+121 ~rock d=2.6 a=1.6
+122 ~rock d=3.4 a=1.8
+123-125
+126-139
+# private-party | leave 260,420,2.4 | rsvp 200,440,400,1 | sky .4
+@ c
+0,1
+2 ~spin d=24
+3 ~turn d=8 a=.8 o=90%/10%
+4 ~rock d=6 a=1.2
+5 ~rock d=7 a=1
+6 ~rock d=6.4 a=1.4
+# ram-katha | leave 200,420,2.4 | rsvp 200,430,400,1 | rim .13/.4
+@ c
+0-5
+8 ~sway d=8 a=.5
+9 ~sway d=9 a=.5
+6 ~rock d=7 a=1.2
+7 ~rock d=8 a=1.2
+10-66
+67
+68 ~glow d=2.6 a=.22
+69 ~glow d=3.2 a=.22
+# real-estate-launch | leave 200,440,2.4 | rsvp 200,440,400,1 | sky .4
+@ c
+0-8
+9 ~float d=14 a=5
+10
+# reception | leave 200,400,2.6 | rsvp 200,470,400,1 | sky .24
+@ c
+0
+1 ~glow d=5 a=.35
+2,3
+4 ~sway d=7 a=1
+5 ~twinkle d=3.4
+6 ~rock d=7 a=1.4
+7 ~rock d=8 a=1.4
+# retirement-party | leave 200,400,2.4 | rsvp 200,460,400,1 | sky .4
+@ c
+0
+1 ~breathe d=8 a=.05 in=rise
+2-4
+5-30 ~shimmer d=5
+31-35
+36 ~swim d=8 a=7
+37 ~rock d=8 a=.6
+38
+@ c -22 -4
+39 ~drift d=18 a=8
+@ c 44 -40
+40 ~drift d=22 a=8
+# ring-ceremony | leave 200,400,2.6 | rsvp 200,470,400,1 | sky .05
+@ c
+0
+1 ~turn d=14 a=4
+2 ~breathe d=7 a=.02 in=grow
+3 ~twinkle d=2.6
+4 ~twinkle d=3.3
+5
+# rooftop-party | leave 200,320,2.2 | rsvp 200,500,400,1 | sky .36
+@ c
+0
+1 ~twinkle d=6
+2
+3,5,7,9 ~sway d=4.6 a=4
+4,6,8,10 ~sway d=5.4 a=4
+11-51
+52-58 ~twinkle d=9
+59-69
+70 ~rock d=6 a=1.6
+71,72
+# sagai | leave 200,420,2.6 | rsvp 200,450,400,1 | rim .26/.12
+@ c
+0,1
+2,3
+4 ~sway d=5 a=3 in=drop
+5 ~breathe d=4 a=.03
+6-35
+36 ~sway d=7 a=2
+37-67
+68 ~sway d=8 a=2
+69
+# science-exhibition | leave 200,300,2.4 | rsvp 200,450,400,1 | sky .32
+@ c
+0,1
+2,3,4 ~sway d=6 a=4
+5,6 ~sway d=5 a=4
+7,8,9 ~sway d=5.6 a=4
+10,11,12,13 ~sway d=6.6 a=4
+14-17
+18 ~drum d=1.6 a=2
+19 ~bob d=2.4 a=5
+20 ~glow d=3 a=.25
+21
+# silver-jubilee | leave 200,440,2.4 | rsvp 200,470,400,1 | rim .14/.24
+@ c
+0-7
+8,9,10,11 ~shimmer d=5
+12-15 ~shimmer d=6
+16 ~breathe d=6 a=.025 in=grow
+17 ~breathe d=5 a=.06
+# sparkle-nye | leave 200,540,2.6 | rsvp 200,560,400,1 | sky .47
+@ c
+0
+1 ~twinkle d=6
+2,4,6,8,10,12-217
+3 ~breathe d=4 a=.08 in=grow
+5 ~breathe d=4.6 a=.08 in=grow
+7 ~breathe d=3.6 a=.1 in=grow
+9 ~breathe d=4.2 a=.1 in=grow
+11 ~breathe d=3.8 a=.1 in=grow
+218,219
+# sports-day | leave 200,400,2.4 | rsvp 200,520,400,1 | rim .18/.16
+@ c
+0-17
+18,24 ~hop d=1.1 a=5
+19,23,25 ~hop d=1.3 a=5
+@ c -6 0
+20 ~hop d=1.1 a=5
+@ c -14 0
+21 ~hop d=1.3 a=5
+@ c 14 0
+22 ~hop d=1.1 a=5
+@ c
+26-34
+35 ~sway d=4 a=6 in=drop
+36 ~sway d=5 a=6
+37 ~drum d=2 a=3
+38 ~rock d=4 a=5
+# summer-camp | leave 200,420,2.4 | rsvp 200,470,400,1 | sky .42
+@ c
+0
+1 ~breathe d=8 a=.05
+@ c -14 0
+2,3 ~float d=6 a=10
+@ c 14 0
+4,5 ~float d=7 a=10
+@ c
+6-44
+45 ~swim d=7 a=7
+46 ~rock d=6 a=2
+47
+48
+49,50
+51 ~rock d=5 a=1.6
+# teachers-day | leave 200,440,2.4 | rsvp 200,420,400,1 | rim .14/.3
+@ c
+0-24
+25-91
+92 ~turn d=6 a=6
+93 ~turn d=5 a=7
+94 ~turn d=6.6 a=6
+95 ~turn d=5.6 a=7
+96 ~turn d=4.8 a=8
+97 ~turn d=8 a=4
+98 ~turn d=7 a=5
+99 ~float d=4 a=6
+@ c 0 118
+100
+@ c 0 92
+101
+@ c
+102-108
+# vishu | leave 200,440,2.2 | rsvp 200,500,400,1 | sky .38
+@ c
+0
+1 ~glow d=5 a=.3
+2,3 ~sway d=5.4 a=3
+4,11 ~sway d=4.6 a=4
+5,6 ~sway d=5.8 a=3
+7,12 ~sway d=4.9 a=4
+8,9,10 ~sway d=4.3 a=4
+13
+# wedding-cocktail | leave 200,360,2.4 | rsvp 200,460,400,1 | rim .16/.24
+@ c
+0
+1 ~glow d=5 a=.4
+2-4
+5,6
+7-10 
+11 ~shimmer d=5
+12 ~shimmer d=6
+13-17

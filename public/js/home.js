@@ -132,8 +132,8 @@ import './wheel.js';
 
 observeReveal();
 
-/* ── Hero · the guest's journey on a phone (see site.css). Chat → tap the link → the seal parts → the page scrolls
-   to the functions → RSVP sent → back to the chat. Runs only while on screen; still frame for reduced motion. ── */
+/* ── Hero · the guest's journey on a phone (see site.css). Chat → tap the link → the bell rings and Ganesh ji appears → home
+   → celebrations → RSVP sent → back to the chat. Runs only while on screen; still frame for reduced motion. ── */
 (() => {
   const stage = document.getElementById('hp-stage'), phone = document.getElementById('hp-phone'), scr = document.getElementById('hp-scr');
   if (!stage || !phone || !scr) return;
@@ -199,20 +199,23 @@ observeReveal();
       const t = (r.top - g.top) / s, l = (r.left - g.left) / s, b = 585 - (r.bottom - g.top) / s, rr = 270 - (r.right - g.left) / s;
       await A(site, [{ clipPath: `inset(${t}px ${rr}px ${b}px ${l}px round 14px)` }, { clipPath: 'inset(0 0 0 0 round 0)' }], { duration: 650, easing: io }).finished;
       await wait(900);
-      // 3 · tap the seal: the opening screen parts like an envelope
-      caption('A grand opening');
-      await press(135, 360);
-      A(opener.children[0], [{ transform: 'none' }, { transform: 'translateX(-102%) rotateY(-30deg)' }], { duration: 1100, easing: io });
-      A(opener.children[1], [{ transform: 'none' }, { transform: 'translateX(102%) rotateY(30deg)' }], { duration: 1100, easing: io });
+      // 3 · ring the bell: Ganesh ji appears in light, then the invitation
+      caption('A blessed beginning');
+      await press(135, 84);
+      A(opener.children[1], [{ opacity: 0, filter: 'brightness(2.4)' }, { opacity: 1, filter: 'brightness(1.5)', offset: .5 }, { opacity: 1, filter: 'brightness(1)' }], { duration: 1500, easing: 'ease-out' });
+      await wait(2700);
+      A(opener, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.12)' }], { duration: 900, easing: io });
       A(page, [{ transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 1600 });
       burst();
       await wait(2400);
-      // 4 · the page scrolls to the functions
-      caption('Functions, venues, countdown');
-      A(page, [{ transform: 'translateY(0)' }, { transform: 'translateY(-585px)' }], { duration: 1600, easing: io });
+      // 4 · a tap on Events in the invitation's own menu
+      caption('Every celebration, in order');
+      await press(82, 562);
+      A(page.children[1], [{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 700 });
       await wait(2400);
       // 5 · RSVP
       caption('RSVPs come to you');
+      await press(135, 558);
       await A(rsvp, [{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 600 }).finished;
       await wait(700);
       await press(135, 520);
@@ -560,7 +563,7 @@ document.querySelectorAll('[data-tiles]').forEach(box => {
   IO(sec, v => { vis = v; if (v && !timer && !touched && !reduceMotion.matches) timer = setInterval(() => { if (vis && !document.hidden) on((cur + 1) % steps.length); }, 5200); }, { threshold: .4 });
   addEventListener('resize', mark, { passive: true });
   const copy = document.getElementById('bp-copy');
-  copy?.addEventListener('click', async () => { const url = `${location.origin}/i/amit-weds-janaki`; try { await navigator.clipboard.writeText(url); copy.textContent = 'Copied ✓ — paste it anywhere'; } catch { copy.textContent = url; } setTimeout(() => { copy.textContent = 'Copy the demo link'; }, 3000); });
+  copy?.addEventListener('click', async () => { const url = `${location.origin}/i/amit-weds-janaki`; try { await navigator.clipboard.writeText(url); copy.textContent = 'Copied ✓ — paste it anywhere'; } catch { copy.textContent = url; } setTimeout(() => { copy.textContent = 'Copy the preview link'; }, 3000); });
 })();
 
 /* 07 · The Anatomy — hovering/tapping a feature brings its screen forward */

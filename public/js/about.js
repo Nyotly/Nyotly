@@ -76,7 +76,7 @@ if (!RM && 'IntersectionObserver' in window) {
     upd();
   }
 
-  // 5 · founders: arch reveals the kohbar, names are written, the gathbandhan is tied
+  // 5 · founder: arch reveals the kohbar, her name is written, a gold thread is drawn beneath it
   once(document.querySelector('.ax-found'), el => el.classList.add('is-in'), { threshold: .3 });
 
   // 6 · the name unfolds

@@ -1,0 +1,39 @@
+@import url(/engine/kit.css);
+/* Sunny Side: pale pink, egg white and yolk, with one red. Bagel Fat One is exactly as soft as it sounds. */
+[data-theme="brunch-party-001"]{--bg:#FFE3E8;--card:#FFFFFF;--ink:#44202B;--soft:#6B4350;--main:#B4232F;--main-d:#B4232F;--accent:#FFB81C;--title:#B4232F;--name:#B4232F;--line:#b4232f38;--r:26px;--track:0;
+  --display:"Bagel Fat One",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif;--divider:url(/engine/templates/brunch-party-001/assets/divider.svg);--dw:240px;--dh:60px;--name-size:clamp(2.6rem,12.4vw,4rem);--name-size-wide:clamp(4rem,6.4vw,6.4rem);
+  --blind:repeating-linear-gradient(180deg,#FFFDF7 0,#F9BECA 15px,#EC9AAB 18px,#C9667C 19px,#FFFDF7 20px)}
+[data-theme="brunch-party-001"] .cover-heading{text-transform:none;letter-spacing:0;font-size:1.05rem}
+[data-theme="brunch-party-001"] .cover-names{line-height:.98}
+@media (max-width:480px){[data-theme="brunch-party-001"] .inv[data-lcover=frame] .cover-inner{padding:13svh 30px 17svh}[data-theme="brunch-party-001"] .cover-msg{max-width:26ch}[data-theme="brunch-party-001"] .cover-names{max-width:5.8em;margin-inline:auto}}
+/* the letter hangs in the window, blinds half up */
+[data-theme="brunch-party-001"] .invite-card{border:12px solid #FFFDF7;outline:2px solid #C9667C55;border-radius:14px;padding:112px 20px 34px;background:linear-gradient(#F5B01C,#F5B01C) 0 0/100% 10px no-repeat,var(--blind) 0 10px/100% 80px no-repeat,linear-gradient(#FFF6D8,#fff 60%);box-shadow:0 24px 34px -24px #7a2a3a}
+/* countdown: days in the yolk */
+[data-theme="brunch-party-001"] .sec-countdown{max-width:none;background:#FFFFFF;margin-block:44px 40px;border-radius:52% 48% 46% 54%/12% 14% 12% 13%}[data-theme="brunch-party-001"] .sec-countdown>*{max-width:560px;margin-inline:auto}[data-theme="brunch-party-001"] .inv .sec-countdown::before{display:none}
+[data-theme="brunch-party-001"] .inv .sec-countdown .cd-cell:first-child{width:220px;height:220px;margin:6px auto 14px;justify-content:center;border-radius:50%;background:radial-gradient(circle at 30% 24%,#FFF6CF 0 5%,transparent 9%),radial-gradient(circle at 42% 38%,#FFD84A,#FFB81C 60%,#F7A114);box-shadow:0 12px 0 -4px #F9DFA5}
+[data-theme="brunch-party-001"] .inv .sec-countdown .cd-cell:first-child b{color:#44202B;font-size:clamp(4.6rem,22vw,6.2rem)}[data-theme="brunch-party-001"] .cd-cell b{color:#B4232F}
+/* the menu */
+[data-theme="brunch-party-001"] .sec-events .evs-list{border-top:3px dotted #B4232F}[data-theme="brunch-party-001"] .inv .evs{border-bottom:3px dotted #B4232F55}
+[data-theme="brunch-party-001"] .evs-dress{background:#FFD978}
+[data-theme="brunch-party-001"] .info-ico{background:#FFB81C;color:#44202B;border-radius:54% 46% 58% 42%/48% 56% 44% 52%;box-shadow:0 0 0 7px #FFF3D6}[data-theme="brunch-party-001"] .info-item{padding-top:24px;gap:10px}
+/* reply: the egg itself on a yolk-yellow table */
+[data-theme="brunch-party-001"] .sec-rsvp{max-width:none;margin-block:36px;background:radial-gradient(circle,#FFF3D6 6px,transparent 7px) 50% 4px/40px 30px repeat-x,radial-gradient(circle,#FFF3D6 6px,transparent 7px) 50% calc(100% - 4px)/40px 30px repeat-x,#FFC93F;--main:#8E1822;--title:#8E1822;--soft:#44202B}[data-theme="brunch-party-001"] .sec-rsvp>*{max-width:560px;margin-inline:auto}[data-theme="brunch-party-001"] .inv .sec-rsvp::before{display:none}
+[data-theme="brunch-party-001"] .sec-rsvp>*{background:none}[data-theme="brunch-party-001"] .rsvp-seal{width:196px;height:164px;color:#44202B;background:radial-gradient(circle at 44% 36%,#FFF6CF 0 6px,transparent 9px),radial-gradient(circle at 50% 50%,#FFC22B 0 48px,#F5A11A 50px,transparent 51px),#fff;border-radius:58% 42% 54% 46%/48% 58% 42% 52%;box-shadow:0 12px 0 -3px #E09A1488}
+[data-theme="brunch-party-001"] :is(.rsvp-form,.rsvp-thanks){background:#fff}
+/* opening */
+body[data-theme="brunch-party-001"] .env.sc{--sc-bg:#FBB6C3;--sc-ink:#44202B;--sc-accent:#FFB81C;--sc-name:#B4232F;--sc-say:7.4%;--sc-size:13.4cqw;--sc-pill:#44202B;--sc-pill-ink:#fff}
+body[data-theme="brunch-party-001"] .sc-name{line-height:.98}
+.sc .brSl{transform:scaleY(clamp(.1,calc(1.35 - var(--p)*1.7 + (var(--i) - 15)*var(--p)*.022),1))}
+.sc.s-open .brSl{transform:translateY(calc((var(--i)*-19px) + 4px)) scaleY(.12);transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.sc .brTape{transform-origin:50% 0}.sc.s-open .brTape{transform:scaleY(.13);transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.sc .brCord{transform:translateY(calc(var(--p)*70px))}.sc:not(.s-begun) .brCord{animation:brTug 2.6s ease-in-out infinite}@keyframes brTug{0%,60%,100%{transform:none}76%{transform:translateY(12px)}}
+.sc.s-open .brCord{transform:none;transition:transform .9s cubic-bezier(.4,1.5,.5,1)}
+.sc .brSun{transform:translateY(70px) scale(.8)}.sc.s-sun .brSun{transform:none;transition:transform 1.1s cubic-bezier(.3,1.5,.5,1)}
+.sc .brBeam{opacity:calc(var(--p)*.4)}.sc.s-sun .brBeam{opacity:1;transition:opacity 1s ease}
+.sc.s-pop .brToast{animation:brPop .6s cubic-bezier(.3,1.4,.5,1)}@keyframes brPop{0%,100%{transform:none}40%{transform:translateY(-16px)}}
+.sc .brSteam{animation:brSteam 3.6s ease-in-out infinite}@keyframes brSteam{0%,100%{opacity:.25;transform:translateY(5px)}50%{opacity:.9;transform:translateY(-5px)}}
+[data-theme="brunch-party-001"] .inv{--foot:url(/engine/templates/brunch-party-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/brunch-party-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="brunch-party-001"] .inv{--rim-t:.16;--rim-b:.24}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="brunch-party-001"] .inv{--rim-t:.18;--rim-b:.25}@media (max-width:899px){body[data-theme="brunch-party-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:18fr 57fr 25fr;justify-content:stretch;align-content:stretch}body[data-theme="brunch-party-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */

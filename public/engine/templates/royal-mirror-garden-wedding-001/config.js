@@ -1,12 +1,8 @@
 import { weddingSchema } from '../../library/wedding.js';
 // Template: Royal Mirror Garden (royal-mirror-garden-wedding-001)
-// Arched peacock card — tap the lotus seal, the carved doors swing open → layered palace-garden hero (sky, drifting clouds,
-// palace wall, cypress arcade, mandap, silk drapes, swinging lanterns, reflecting pool, diyas, falling petals) with the names
-// in the sky → invitation on a scroll between two rollers → scratch-to-reveal date → couple, story, celebrations, venue,
-// gallery, good to know → RSVP under a marigold toran → closing gate whose doors open onto the thank-you seal.
+// Second edition: a day in the palace garden, from rose dawn to lantern night. own.js directs the opening and the page; the parts guests touch come
+// from the shared wedding kit (/engine/wedding-kit). The first edition stays in was/ for invitations made before this one.
 // Artwork: NYOTLY Design Library · Royal Mirror Garden (design-library/royal-mirror-garden/catalogue.json), versioned -v1.
-const L = '/library/royal-mirror-garden';
-const W = (path, small = true) => ({ src: `${L}/${path}${small ? '-800' : ''}.webp`, srcset: small ? `${L}/${path}-800.webp 800w, ${L}/${path}.webp 2000w` : null });
 
 export const config = {
   id: 'royal-mirror-garden-wedding-001',
@@ -15,13 +11,14 @@ export const config = {
   version: 1,
   timezoneOffset: '+05:30',
   layout: 'classic',
+  own: true, since: '2026-12-27T19:05:00Z',
 
   catalogue: {
     opening: 'doors', opens: 'Peacock doors swing open', palette: 'pastel', style: 'Royal',
     cover: '/img/designs/royal-mirror-garden',
-    summary: 'Break a gold lotus seal, swing open carved peacock doors and step into a pastel palace garden of lanterns, silk drapes and a reflecting pool.',
+    summary: 'Break a gold lotus seal, walk through carved peacock doors and spend a day in a palace garden: from a rose dawn to a sky full of lanterns.',
     formats: ['Invitation website'],
-    features: ['Peacock gatefold opening', 'Lotus wax seal', 'Layered palace-garden scene', 'Invitation scroll', 'Scratch-to-reveal date', 'Live countdown', 'Meet the couple', 'Our story', 'Venue & directions', 'Photo gallery', 'Guest RSVP', 'Opening palace gate', 'Background music'],
+    features: ['Walk-through palace doors', 'Lotus wax seal', 'Garden scene with depth', 'Wheel of celebrations', 'Turning cards for couple and family', 'Story book with turning pages', 'Live royal clock', 'Scratch-to-reveal date', 'What to wear guide', 'Illustrated journey map', 'Photo wall', 'Reply in an envelope', 'Lantern night finale', 'Background music'],
     price: 999
   },
 
@@ -31,106 +28,65 @@ export const config = {
     palette: { ivory: '#FBF4E8', champagne: '#E2C690', gold: '#B0843E', blush: '#E9B3B8', sage: '#8FA478', maroon: '#8C2232', ink: '#3B2B2A' }
   },
 
-  opening: {
-    type: 'gatefold',
-    inside: `${L}/opening/rmg-002-card-inside-v1-800.webp`,
-    left: `${L}/opening/rmg-003-flap-left-v1.webp`,
-    right: `${L}/opening/rmg-004-flap-right-v1.webp`,
-    seal: `${L}/opening/rmg-005-wax-seal-v1.webp`,
-    ratio: '985/1650',
-    decor: [
-      { src: `${L}/florals/rmg-010-corner-01-v1-800.webp`, cls: 'gfd-corner-tl' },
-      { src: `${L}/florals/rmg-010-corner-02-v1-800.webp`, cls: 'gfd-corner-br' },
-      { src: `${L}/opening/rmg-007-elephant-left-v1-800.webp`, cls: 'gfd-el gfd-el-l' },
-      { src: `${L}/opening/rmg-008-elephant-right-v1-800.webp`, cls: 'gfd-el gfd-el-r' }
-    ],
-    petals: [1, 2, 3, 4, 5, 6].map(n => `${L}/motion/rmg-020-petal-0${n}-v1-128.webp`),
-    prompt: 'Tap the seal to open'
-  },
+  opening: { type: 'own', prompt: 'Tap the seal to open', kicker: 'You are invited by', kickerHi: 'पधारिए' },
   envelope: { seal: '/seal.webp', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },   // unused fallback
   scratchDate: { foil: '/library/ivory-floral-wedding/textures/ivory-gold-foil-v1-800.webp' },
 
-  // artwork layers placed behind sections (positions and motion live in theme.css)
-  decor: {
-    cover: [
-      { ...W('hero/rmg-011-sky-v1'), cls: 'hz-sky', priority: true },
-      { ...W('hero/rmg-012-cloud-01-v1'), cls: 'hz-cloud hz-cloud-1' },
-      { ...W('hero/rmg-012-cloud-02-v1'), cls: 'hz-cloud hz-cloud-2' },
-      { ...W('hero/rmg-013-palace-wall-v1'), cls: 'hz-palace', priority: true },
-      { ...W('hero/rmg-014-arches-cypress-v1'), cls: 'hz-arches', priority: true },
-      { ...W('hero/rmg-015-mandap-v1'), cls: 'hz-mandap', priority: true },
-      { ...W('hero/rmg-017-reflecting-pool-v1'), cls: 'hz-pool' },
-      { ...W('hero/rmg-019-diya-01-v1'), cls: 'hz-diya hz-diya-1' },
-      { ...W('hero/rmg-019-diya-02-v1'), cls: 'hz-diya hz-diya-2' },
-      { ...W('hero/rmg-018-lantern-01-v1', false), cls: 'hz-lantern hz-lantern-1' },
-      { ...W('hero/rmg-018-lantern-03-v1', false), cls: 'hz-lantern hz-lantern-2' },
-      { ...W('hero/rmg-016-drape-left-v1', false), cls: 'hz-drape hz-drape-l' },
-      { ...W('hero/rmg-016-drape-right-v1', false), cls: 'hz-drape hz-drape-r' },
-      ...[1, 3, 5, 2, 6, 4].map((n, i) => ({ src: `${L}/motion/rmg-020-petal-0${n}-v1-128.webp`, cls: `hz-petal hz-petal-${i + 1}` }))
-    ],
-    countdown: [
-      { src: `${L}/florals/rmg-010-corner-01-v1-800.webp`, cls: 'dz-corner dz-tl' },
-      { src: `${L}/florals/rmg-010-corner-01-v1-800.webp`, cls: 'dz-corner dz-tr' }
-    ],
-    events: [
-      { src: `${L}/hero/rmg-018-lantern-02-v1.webp`, cls: 'dz-lantern dz-lantern-l' },
-      { src: `${L}/hero/rmg-018-lantern-02-v1.webp`, cls: 'dz-lantern dz-lantern-r' }
-    ],
-    rsvp: [
-      { src: `${L}/gate/rmg-048-toran-marigold-v1-800.webp`, cls: 'dz-toran' }
-    ],
-    closing: [
-      { src: `${L}/gate/rmg-050-thank-you-seal-v1.webp`, cls: 'dz-ty' },
-      { src: `${L}/gate/rmg-046-gate-door-left-v1.webp`, cls: 'dz-door dz-door-l' },
-      { src: `${L}/gate/rmg-047-gate-door-right-v1.webp`, cls: 'dz-door dz-door-r' },
-      { src: `${L}/gate/rmg-045-gate-arch-opt-d-v1.webp`, cls: 'dz-arch' },
-      { src: `${L}/opening/rmg-007-elephant-left-v1-800.webp`, cls: 'dz-el dz-el-l' },
-      { src: `${L}/opening/rmg-008-elephant-right-v1-800.webp`, cls: 'dz-el dz-el-r' }
-    ]
-  },
-
-  music: { mood: 'romantic', volume: .35, fadeInMs: 2500 },
+  music: { mood: 'romantic', optIn: true, volume: .35, fadeInMs: 2500 },
   gallery: { variant: 'grid' },
 
-  sectionOrder: ['cover', 'invite', 'countdown', 'couple', 'story', 'family', 'events', 'venue', 'stay', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
+  sectionOrder: ['cover', 'invite', 'couple', 'story', 'family', 'events', 'countdown', 'venue', 'stay', 'gallery', 'info', 'faq', 'contacts', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Save the date', couple: 'The couple', story: 'Our story', family: 'With blessings', events: 'The celebrations', venue: 'Where', stay: 'For our guests', gallery: 'Moments', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
 
-  assets: {},
+  assets: {
+    evening: { src: '/engine/templates/royal-mirror-garden-wedding-001/assets/evening.webp', alt: 'The couple by the lotus pool' },
+    swing: { src: '/engine/templates/royal-mirror-garden-wedding-001/assets/swing.webp', alt: 'The flower swing in the garden' },
+    throne: { src: '/engine/templates/royal-mirror-garden-wedding-001/assets/throne.webp', alt: 'The couple on their seat under the mandap' },
+    twirl: { src: '/engine/templates/royal-mirror-garden-wedding-001/assets/twirl.webp', alt: 'The bride in a twirl' },
+    walk: { src: '/engine/templates/royal-mirror-garden-wedding-001/assets/walk.webp', alt: 'A walk through the palace arches' },
+    courtyard: { src: '/engine/templates/royal-mirror-garden-wedding-001/assets/courtyard.webp', alt: 'The courtyard with its fountain' }
+  },
 
   schema: weddingSchema({ defaults: {
     'cover.heading': 'Together with their families', 'invite.connector': 'weds', 'countdown.title': 'The celebration begins in', 'countdown.style': 'minimal',
-    'couple.title': 'The Bride & Groom', 'story.title': 'Our Story', 'family.title': 'With the blessings of', 'events.title': 'Wedding Celebrations', 'events.layout': 'spotlight', 'events.timer': 'none',
-    'venue.title': 'Venue & Directions', 'gallery.title': 'Moments', 'info.title': 'Good to Know', 'rsvp.title': 'Kindly Respond', 'closing.title': 'With Love & Gratitude'
+    'couple.title': 'The bride and groom', 'story.title': 'Our story', 'family.title': 'With the blessings of', 'events.title': 'The celebrations', 'events.layout': 'spotlight', 'events.timer': 'none',
+    'venue.title': 'The way to the wedding', 'gallery.title': 'Moments', 'info.title': 'Good to know', 'rsvp.title': 'Will you join us?', 'closing.title': 'With love and gratitude'
   } }),
 
   demo: {
     cover: { partnerA: 'Aditi', partnerB: 'Raghav', heading: 'Together with their families', message: 'invite you to celebrate their wedding', date: '2027-02-20', time: '19:00', city: 'Udaipur, Rajasthan' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. & Shri Sharma and Smt. & Shri Verma (demo)',
-      request: 'request the pleasure of your company at the wedding of their children', connector: 'weds', message: 'In a garden of lanterns and lotus, two families become one. Your blessings would make it complete.' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family and friends', hosts: 'Smt. & Shri Sharma and Smt. & Shri Verma',
+      request: 'request the pleasure of your company at the wedding of their children', connector: 'weds', message: '' },
     countdown: { show: true, title: 'The celebration begins in', style: 'minimal' },
-    couple: { show: true, title: 'The Bride & Groom', nameA: 'Aditi', bioA: 'Architect who sketches every palace she visits (demo).', nameB: 'Raghav', bioB: 'Musician and the family’s best cook (demo).' },
-    story: { show: true, title: 'Our Story', intro: 'A chance meeting at a friend’s Sangeet turned into a lifetime of music and laughter.',
-      milestones: [{ title: 'First meeting', when: 'Winter 2022', text: 'One dance, one conversation that lasted all night.' }, { title: 'The proposal', when: 'Spring 2026', text: 'Beside a lotus pool, under the lanterns of an old haveli.' }],
-      coupleMessage: 'We can’t wait to begin this journey surrounded by the people we love.' },
-    family: { show: false, title: 'With the blessings of', brideTitle: 'The bride’s family', brideFamily: '', groomTitle: 'The groom’s family', groomFamily: '', message: '' },
-    events: { show: true, title: 'Wedding Celebrations', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Mehendi', date: '2027-02-18', start: '16:00', end: '', venue: 'Garden courtyard (demo)', description: 'Henna, music and marigolds.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Shades of green' },
-      { name: 'Haldi', date: '2027-02-19', start: '10:00', end: '', venue: 'Poolside lawn (demo)', description: 'Turmeric, laughter and yellow flowers.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Yellow' },
-      { name: 'Sangeet', date: '2027-02-19', start: '20:00', end: '', venue: 'Mirror hall (demo)', description: 'Both families on the dance floor.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Indo-western glam' },
-      { name: 'Vivah', date: '2027-02-20', start: '19:00', end: '', venue: 'Garden mandap (demo)', description: 'Pheras under the stars.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
-      { name: 'Reception', date: '2027-02-21', start: '19:30', end: '', venue: 'Palace lawns (demo)', description: 'Dinner, toasts and celebration.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Pastels & gold' } ]},
-    venue: { show: true, title: 'Venue & Directions', showMap: true, locations: [{ label: 'Wedding', name: 'Garden palace (demo venue)', address: 'Lake Pichola, Udaipur, Rajasthan', mapsUrl: '' }], parking: 'Valet parking at the main gate (demo).', note: 'The venue in this demo is illustrative.' },
-    stay: { show: false, title: 'Stay & Travel', hotels: [], shuttles: [], contacts: [] },
-    gallery: { show: false, title: 'Moments', items: [] },
-    info: { show: true, title: 'Good to Know', intro: 'A few details for a perfect celebration.', items: [
-      { icon: 'dress', title: 'Dress code', text: 'Pastels and gold for the day, jewel tones for the evening.' },
-      { icon: 'weather', title: 'Weather', text: 'Pleasant days and cool evenings (12–26 °C).' },
-      { icon: 'transport', title: 'Travel', text: 'Udaipur airport is about 25 km away; cabs will be arranged.' } ]},
-    contacts: { show: false, title: 'For any help', items: [] },
-    faq: { show: false, title: 'Questions & Answers', items: [] },
+    couple: { show: true, title: 'The bride and groom', nameA: 'Aditi', bioA: 'An architect who sketches every palace she visits.', workA: 'Architect', hobbiesA: 'Watercolours, old havelis, filter coffee', messageA: 'Come early. The garden is at its best at dusk.',
+      nameB: 'Raghav', bioB: 'A musician, and the best cook in the family.', workB: 'Composer', hobbiesB: 'Sitar, cricket, slow Sunday lunches', messageB: 'Bring your dancing shoes.' },
+    story: { show: true, title: 'Our story', intro: 'A chance meeting at a friend’s sangeet, and everything after it.',
+      milestones: [{ title: 'One dance', when: 'Winter 2022', text: 'One song, and a conversation that lasted until breakfast.', photo: '' }, { title: 'A lake at sunrise', when: 'Monsoon 2024', text: 'Our first trip together. We missed the boat and did not mind.', photo: '' }, { title: 'The question', when: 'Spring 2026', text: 'Beside a lotus pool, under the lanterns of an old haveli.', photo: '' }],
+      coupleMessage: 'We can’t wait to begin this with the people we love around us.' },
+    family: { show: true, title: 'With the blessings of', brideTitle: 'The bride’s family', brideFamily: 'Smt. Kavita & Shri Mahesh Sharma', groomTitle: 'The groom’s family', groomFamily: 'Smt. Rekha & Shri Suresh Verma', message: '',
+      members: [{ name: 'Smt. Savitri Sharma', relation: 'Grandmother of the bride', side: 'bride' }, { name: 'Shri Harish Verma', relation: 'Grandfather of the groom', side: 'groom' }, { name: 'Rohan', relation: 'Brother of the bride', side: 'bride' }, { name: 'Ananya', relation: 'Sister of the groom', side: 'groom' }] },
+    events: { show: true, title: 'The celebrations', layout: 'spotlight', timer: 'none', items: [
+      { name: 'Mehendi', date: '2027-02-18', start: '16:00', end: '', venue: 'Garden courtyard', description: 'Henna, folk songs and marigolds.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Shades of green' },
+      { name: 'Haldi', date: '2027-02-19', start: '10:00', end: '', venue: 'Poolside lawn', description: 'Turmeric, laughter and yellow flowers.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Yellow' },
+      { name: 'Sangeet', date: '2027-02-19', start: '20:00', end: '', venue: 'Mirror hall', description: 'Both families on one dance floor.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Indo-western, with some sparkle' },
+      { name: 'Baraat', date: '2027-02-20', start: '17:30', end: '', venue: 'The palace gate', description: 'Dhol, a white horse and a very happy groom.', photo: '', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Jaimala', date: '2027-02-20', start: '19:00', end: '', venue: 'Lotus pool', description: 'The garlands are exchanged at sunset.', photo: '', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Pheras', date: '2027-02-20', start: '21:00', end: '', venue: 'Garden mandap', description: 'Seven steps around the fire, under the stars.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional silks' },
+      { name: 'Vidaai', date: '2027-02-21', start: '06:30', end: '', venue: 'The palace gate', description: 'A tender goodbye at dawn.', photo: '', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Reception', date: '2027-02-21', start: '19:30', end: '', venue: 'Palace lawns', description: 'Dinner, toasts and one last dance.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Evening wear' } ]},
+    venue: { show: true, title: 'The way to the garden', showMap: true, locations: [{ label: 'The wedding', name: 'The Garden Palace', address: 'Lake Pichola, Udaipur, Rajasthan', mapsUrl: '' }], parking: 'Leave your car at the main gate.', valet: true, transport: 'Cars will meet you at the airport and the station. Tell us your arrival time in your reply.', note: '' },
+    stay: { show: true, title: 'Stay and travel', hotels: [{ name: 'Lakeside Haveli', address: 'Lake Pichola, Udaipur', rooms: 'Rooms are held for our guests from 18 to 21 February.', checkIn: '14:00' }], shuttles: [], contacts: [] },
+    gallery: { show: true, title: 'Moments', items: [{ photo: 'asset:evening', caption: 'By the lotus pool', album: 'Us' }, { photo: 'asset:swing', caption: 'The flower swing', album: 'The garden' }, { photo: 'asset:throne', caption: 'Under the mandap', album: 'Us' }, { photo: 'asset:twirl', caption: 'One twirl', album: 'Us' }, { photo: 'asset:walk', caption: 'Through the arches', album: 'Us' }, { photo: 'asset:courtyard', caption: 'The courtyard', album: 'The garden' }] },
+    info: { show: true, title: 'Good to know', intro: 'A few things that make the days easier.', items: [
+      { icon: 'weather', title: 'Cool evenings', text: 'Days are pleasant and evenings drop to about 12 °C, so bring a shawl.' },
+      { icon: 'food', title: 'Meals', text: 'Every meal is vegetarian. Tell us about allergies in your reply.' },
+      { icon: 'gift', title: 'Gifts', text: 'Your blessings are the only gift we hope for.' },
+      { icon: 'camera', title: 'Photographs', text: 'Please keep phones away during the pheras. Everywhere else, click away.' } ]},
+    contacts: { show: true, title: 'Need a hand?', items: [{ name: 'Rohan', role: 'Travel and stay', phone: '+91 98765 43210' }] },
+    faq: { show: true, title: 'Questions guests ask', items: [{ q: 'Can I bring my children?', a: 'Yes, please do. Add them to your count when you reply.' }, { q: 'When should I arrive?', a: 'The afternoon of 18 February, in time for the mehendi.' }, { q: 'Is the venue easy for elders?', a: 'Yes. There are ramps from the gate to the lawns, and a car can drive up to the mandap.' }] },
     custom: { show: false, items: [] },
-    rsvp: { show: true, title: 'Kindly Respond', note: 'Please let us know by 1 February.', deadline: '2027-02-01', allowGuestCount: true, maxGuests: 5, askEvents: true, askDiet: true },
-    closing: { show: true, title: 'With Love & Gratitude', monogram: 'A & R', message: 'Thank you for being part of our story.', coupleMessage: 'We can’t wait to celebrate with you in the garden.', signature: 'Aditi & Raghav' }
+    rsvp: { show: true, title: 'Will you join us?', note: 'Tell us who is coming, and what you love to eat.', deadline: '2027-02-01', allowGuestCount: true, maxGuests: 5, askEvents: true, askDiet: true },
+    closing: { show: true, title: 'Until the lanterns rise', monogram: 'A & R', message: 'Thank you for being part of our story.', coupleMessage: 'We can’t wait to celebrate with you in the garden.', signature: 'Aditi & Raghav' }
   }
 };
 

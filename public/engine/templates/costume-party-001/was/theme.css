@@ -1,0 +1,32 @@
+@import url(/engine/kit.css);
+/* Moonlit Masks: plum night, orange lantern paper, moon ivory. Grenze Gotisch is half old playbill, half modern. */
+[data-theme="costume-party-001"]{--bg:#23082F;--card:#3A1147;--ink:#FFF0DC;--soft:#E9CBD9;--main:#FFA35C;--main-d:#FFA35C;--on:#2A0A2E;--accent:#B52C6E;--title:#FFDFAE;--name:#FFA35C;--line:#ffc98a45;--r:14px;--tw:700;--track:0;
+  --display:"Grenze Gotisch",serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/costume-party-001/assets/divider.svg);--dw:230px;--dh:42px;--name-size:clamp(3.2rem,15vw,5rem);--name-size-wide:clamp(4.6rem,7.4vw,7rem);
+  --harl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 68'%3E%3Cpath fill='%238E2470' d='M0 0h40v68H0z'/%3E%3Cpath fill='%23FF8A3A' d='M20 0L40 34 20 68 0 34z'/%3E%3C/svg%3E")}
+[data-theme="costume-party-001"] .cover-names{line-height:.88}[data-theme="costume-party-001"] .inv[data-lcover=frame] .cover-inner{padding:15svh clamp(38px,11vw,90px) 26svh}
+[data-theme="costume-party-001"] .sec-title{font-size:clamp(2.4rem,10.5vw,3.4rem);line-height:1}[data-theme="costume-party-001"] .cover-date{font-size:clamp(1.6rem,6.8vw,2.1rem)}
+[data-theme="costume-party-001"] .invite-names{font-size:clamp(2.6rem,11vw,3.4rem);line-height:.95}
+/* an arched card with a harlequin border */
+[data-theme="costume-party-001"] .invite-card{border-radius:230px 230px 14px 14px;padding:104px 34px 50px;background:linear-gradient(#3A1147,#3A1147) padding-box,var(--harl) 50% 0/20px 34px border-box;border:16px solid transparent;box-shadow:0 0 0 3px #F5B94A,inset 0 0 0 3px #F5B94A}
+[data-theme="costume-party-001"] .sec-countdown{max-width:none;background:radial-gradient(circle at 50% 56%,#FFF6E4 0,#FFDFAE 150px,#FFC98A 189px,#ffc98a55 191px,#ffc98a00 330px),linear-gradient(#23082F,#5C1A63 50%,#23082F);min-height:560px;display:flex;flex-direction:column;justify-content:center;--dh:0px;--divider:none;--title:#7E1C4E;--ink:#3A0F3A}
+[data-theme="costume-party-001"] .sec-countdown .sec-head{margin-bottom:8px}[data-theme="costume-party-001"] .sec-countdown .sec-title{font-size:2.3rem}
+[data-theme="costume-party-001"] .sec-countdown .cd-grid{display:grid;grid-template-columns:1fr 1fr;width:230px;margin-inline:auto}[data-theme="costume-party-001"] .inv .cd-cell+.cd-cell{border-left:0}[data-theme="costume-party-001"] .inv .cd-cell b{font-size:3.4rem;line-height:.95}
+[data-theme="costume-party-001"] .inv .evs-list{border-top:2px solid #FF8A3A}[data-theme="costume-party-001"] .evs-name{font-size:clamp(1.9rem,8vw,2.4rem);line-height:1}[data-theme="costume-party-001"] .evs-dress{background:#5C1A63}
+[data-theme="costume-party-001"] .sec-info{max-width:none;background:#FF9A4A;--ink:#2A0A2E;--soft:#4A1539;--title:#4A1050;--main:#4A1050;--on:#FFDFAE;--line:#4a105045;color:var(--ink);position:relative;padding-top:74px;padding-bottom:74px}[data-theme="costume-party-001"] .sec-info>*{max-width:620px;margin-inline:auto}
+[data-theme="costume-party-001"] .sec-info::after{content:"";position:absolute;inset:0;max-width:none;pointer-events:none;background:var(--harl) 0 0/20px 34px repeat-x,var(--harl) 0 100%/20px 34px repeat-x}[data-theme="costume-party-001"] .inv .sec-info::before{display:none}
+[data-theme="costume-party-001"] .info-item b{font-size:1.1rem}
+/* the reply is a golden eye */
+[data-theme="costume-party-001"] .rsvp-seal{width:210px;height:112px;border-radius:100% 0;rotate:8deg;color:#FFE9B0;background:radial-gradient(ellipse 48px 52px,#23082F 96%,transparent),radial-gradient(ellipse at 50% 50%,#FFFDF0 30%,#FFE27A 55%,#FFA53A 80%);box-shadow:0 0 60px 6px #ffa53a80}[data-theme="costume-party-001"] .rsvp-seal span{rotate:-8deg;font-size:1.7rem}
+/* opening */
+body[data-theme="costume-party-001"] .env.sc{--sc-bg:#23082F;--sc-ink:#FFF0DC;--sc-accent:#FF8A3A;--sc-name:#FFDFAE;--sc-say:8.5%;--sc-size:15.5cqw;--sc-weight:700;--sc-pill:#23082Fe6}
+body[data-theme="costume-party-001"] .sc-name{line-height:.86;text-shadow:0 .5cqw 3cqw #23082F}body[data-theme="costume-party-001"] .sc-say{gap:2cqw}
+.sc .cpMask{transform-origin:330px 930px;transform:rotate(calc(var(--p)*47deg))}
+.sc[data-act=pull]:not(.is-down,.s-begun) .cpMask{animation:cpIdle 5s ease-in-out infinite alternate}@keyframes cpIdle{from{transform:rotate(-.6deg)}to{transform:rotate(1.6deg)}}
+.sc .cpEye{transform:scaleY(.07);transform-origin:50% 60%}.sc :is(.cpGlow,.cpLit,.cpSmile){opacity:0}
+.sc.s-wake .cpEye{transform:none;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}.sc.s-wake :is(.cpGlow,.cpSmile){opacity:1;transition:opacity .7s ease}
+.sc.s-lamps .cpLit{opacity:1;transition:opacity .7s ease}.sc.s-lamps .l1 .cpLit{transition-delay:.2s}.sc.s-lamps .l2 .cpLit{transition-delay:.4s}.sc.s-lamps .l3 .cpLit{transition-delay:.6s}
+.sc.s-wink .e2{animation:cpWink .5s ease}@keyframes cpWink{50%{transform:scaleY(.07)}}
+[data-theme="costume-party-001"] .inv{--foot:url(/engine/templates/costume-party-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/costume-party-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="costume-party-001"] .inv{--rim-t:.13;--rim-b:.16}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="costume-party-001"] .inv{--rim-t:0.13;--rim-b:0.27}

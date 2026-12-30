@@ -1,0 +1,46 @@
+@import url(/engine/kit.css);
+/* Market Basket: watermelon pink and leaf green on mint, under a striped awning; Chewy looks like a hand-cut stall sign. */
+[data-theme="fruit-vegetable-day-001"]{--bg:#EAF9E7;--card:#FFFFFF;--ink:#233A22;--soft:#47603F;--main:#1A6E35;--main-d:#14522A;--accent:#FF5C7A;--title:#1A6E35;--name:#C2264A;--r:22px;--track:.01em;--name-size:clamp(2.9rem,14vw,4.8rem);
+  --display:"Chewy",cursive;--body:"Rubik",system-ui,sans-serif;--divider:url(/engine/templates/fruit-vegetable-day-001/assets/divider.svg);--dw:236px;--dh:48px;
+  --awn:radial-gradient(circle 18px at 18px 26px,#FF5C7A 97%,transparent) 0 0/72px 46px repeat-x,radial-gradient(circle 18px at 18px 26px,#FFFFFF 97%,transparent) 36px 0/72px 46px repeat-x,linear-gradient(90deg,#FF5C7A 50%,#FFF 0) 0 0/72px 26px repeat-x}
+[data-theme="fruit-vegetable-day-001"] .scroll-cue{display:none}
+.inv[data-lcover=frame]:is([data-theme="fruit-vegetable-day-001"] *) .sec-cover{justify-content:flex-start}.inv[data-lcover=frame]:is([data-theme="fruit-vegetable-day-001"] *) .cover-inner{padding:12.5svh 52px 33svh}
+[data-theme="fruit-vegetable-day-001"] .cover-sub{color:#1A6E35;font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,6.2vw,1.9rem)}
+/* every programme card is a little stall with its own awning */
+[data-theme="fruit-vegetable-day-001"] .evs{box-shadow:inset 0 0 0 2px #CDEBCB,0 16px 26px -22px #14522A;overflow:hidden}[data-theme="fruit-vegetable-day-001"] .evs-body{padding-top:62px}
+[data-theme="fruit-vegetable-day-001"] .evs::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:var(--awn)}
+[data-theme="fruit-vegetable-day-001"] .evs:nth-child(2)::before{background:radial-gradient(circle 18px at 18px 26px,#FFA13D 97%,transparent) 0 0/72px 46px repeat-x,radial-gradient(circle 18px at 18px 26px,#FFF 97%,transparent) 36px 0/72px 46px repeat-x,linear-gradient(90deg,#FFA13D 50%,#FFF 0) 0 0/72px 26px repeat-x}
+[data-theme="fruit-vegetable-day-001"] .evs:nth-child(3)::before{background:radial-gradient(circle 18px at 18px 26px,#4DB764 97%,transparent) 0 0/72px 46px repeat-x,radial-gradient(circle 18px at 18px 26px,#FFF 97%,transparent) 36px 0/72px 46px repeat-x,linear-gradient(90deg,#4DB764 50%,#FFF 0) 0 0/72px 26px repeat-x}
+/* the invitation is a slice of watermelon: pink flesh, white and green rind */
+[data-theme="fruit-vegetable-day-001"] .invite-card{border-radius:30px 30px 50% 50%/30px 30px 130px 130px;padding-bottom:78px;margin-top:40px;width:calc(100% - 14px);background:#FFF1F3;box-shadow:inset 0 0 0 3px #FFB9C6,0 0 0 8px #FFFFFF,0 0 0 17px #2C9A4C,0 0 0 20px #1C7038}
+[data-theme="fruit-vegetable-day-001"] .invite-card :is(.invite-request,.invite-msg){color:#4A4A3E}
+[data-theme="fruit-vegetable-day-001"] .cd-cell{border-radius:14px;background:repeating-linear-gradient(90deg,transparent 0 13px,rgba(255,255,255,.1) 13px 15px),#1A6E35;box-shadow:inset 0 9px 0 #3DAA57,0 6px 0 #14522A;padding-top:22px}
+[data-theme="fruit-vegetable-day-001"] .cd-cell:nth-child(2){background:#B43A0A;box-shadow:inset 0 9px 0 #FF8420,0 6px 0 #7F2805}[data-theme="fruit-vegetable-day-001"] .cd-cell:nth-child(3){background:#C2264A;box-shadow:inset 0 9px 0 #FF5C7A,0 6px 0 #8E1733}[data-theme="fruit-vegetable-day-001"] .cd-cell:nth-child(4){background:#5A2A94;box-shadow:inset 0 9px 0 #A46BE0,0 6px 0 #3D1869}
+[data-theme="fruit-vegetable-day-001"] .info-item{border-radius:30px!important}[data-theme="fruit-vegetable-day-001"] .info-item:nth-child(2) .info-ico{background:#C2264A}[data-theme="fruit-vegetable-day-001"] .info-item:nth-child(3) .info-ico{background:#B43A0A}[data-theme="fruit-vegetable-day-001"] .info-item:nth-child(4) .info-ico{background:#5A2A94}
+[data-theme="fruit-vegetable-day-001"] .sec-rsvp{position:relative;max-width:none;background:var(--awn),#FFE1E7;padding-top:92px}[data-theme="fruit-vegetable-day-001"] .sec-rsvp::before{display:none!important}[data-theme="fruit-vegetable-day-001"] .sec-rsvp :is(.rsvp-note,.rsvp-deadline,.rsvp-hint){color:#40523A}
+/* the seal is a tomato */
+[data-theme="fruit-vegetable-day-001"] .rsvp-seal{position:relative;background:#C9281F;border-radius:48% 48% 46% 46%/52% 52% 48% 48%;box-shadow:inset 12px 14px 0 -4px rgba(255,255,255,.12);margin-top:26px;overflow:visible}
+[data-theme="fruit-vegetable-day-001"] .rsvp-seal::before{content:"";position:absolute;left:50%;top:-15px;width:66px;height:36px;translate:-50% 0;background:#1F7A3C;clip-path:polygon(50% 38%,44% 0,56% 0,56% 38%,100% 46%,68% 62%,76% 100%,50% 70%,24% 100%,32% 62%,0 46%)}
+[data-theme="fruit-vegetable-day-001"] .sec-cover .cal-links{letter-spacing:.05em;gap:2px 6px}
+/* opening */
+body[data-theme="fruit-vegetable-day-001"] .env.sc{--sc-bg:#BFE8C6;--sc-ink:#233A22;--sc-accent:#FFC021;--sc-name:#C2264A;--sc-say:9.5%;--sc-size:14cqw;--sc-pill:#14522A;--sc-pill-ink:#fff}
+.sc .fv-sun{opacity:0}.sc.s-sun .fv-sun{opacity:1;transform:rotate(11deg);transition:opacity .8s,transform 5s linear}
+.sc.s-sun :is(.fv-sh,.fv-cr){opacity:0;transform:translateY(-26px);transition:opacity .45s,transform .5s}.sc .fv-all{transform-origin:50% 100%}.sc.s-sun .fv-all{transform:scale(1.3);transition:transform .8s .1s cubic-bezier(.3,1.3,.5,1)}
+.sc .fv-o{opacity:0}.sc .fv-i.on .fv-o{opacity:1}.sc .fv-i.on .fv-c{opacity:0}
+.sc .fv-i{transform-origin:50% 80%}
+.sc .fv-i:not(.on){animation:fvNap 3.6s calc(var(--i)*-.7s) ease-in-out infinite}@keyframes fvNap{50%{transform:scale(1.025,.965)}}
+.sc .fv-i.on{transform:translate(var(--x),var(--y)) rotate(var(--t));animation:fvJump .85s both}
+@keyframes fvJump{0%{transform:none;animation-timing-function:cubic-bezier(.2,.8,.4,1)}38%{transform:translate(calc(var(--x)*.38),-62px) rotate(calc(var(--t)*-1.4)) scale(1.06);animation-timing-function:cubic-bezier(.6,0,.85,.5)}78%{transform:translate(var(--x),calc(var(--y) + 9px)) rotate(var(--t)) scale(1.05,.92);animation-timing-function:ease-out}90%{transform:translate(var(--x),calc(var(--y) - 7px)) rotate(var(--t))}100%{transform:translate(var(--x),var(--y)) rotate(var(--t))}}
+.sc .fv-b{transform-origin:50% 100%}.sc.s-hop .fv-b{animation:fvBump .5s 2 ease-in-out}@keyframes fvBump{40%{transform:scale(1.03,.95)}70%{transform:scale(.985,1.03)}}
+.fv-lf i{left:calc(var(--r)*100%);top:-3%;width:3.6cqw;height:2.4cqw;border-radius:80% 0 80% 0;background:#4DB764}.fv-lf i:nth-child(3n){background:#FF8FA3}
+.sc.s-hop .fv-lf i{animation:fvFall calc(2.8s + var(--r)*1.8s) calc(var(--q)*1.1s) ease-in both}
+@keyframes fvFall{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*46cqw),105cqh) rotate(calc(var(--r)*600deg))}}
+[data-theme="fruit-vegetable-day-001"] .inv{--foot:url(/engine/templates/fruit-vegetable-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/fruit-vegetable-day-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="fruit-vegetable-day-001"] .inv{--rim-t:.13;--rim-b:.31}
+
+@media (max-width:379px){[data-theme="fruit-vegetable-day-001"] .inv{--rim-t:.115;--rim-b:.35}[data-theme="fruit-vegetable-day-001"] .inv .cover-names{font-size:2.1rem}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="fruit-vegetable-day-001"] .inv{--rim-t:.1;--rim-b:.35}@media (max-width:899px){body[data-theme="fruit-vegetable-day-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:10fr 55fr 35fr;justify-content:stretch;align-content:stretch}body[data-theme="fruit-vegetable-day-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="fruit-vegetable-day-001"] .inv{--name-size:clamp(2rem,9vw,3rem)}}

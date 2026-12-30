@@ -1,8 +1,9 @@
-// Command Centre · Catalogue & invitations — the original catalogue admin tools, moved here unchanged in behaviour.
+// Nyota HQ · Catalogue & invitations — the original catalogue admin tools, moved here unchanged in behaviour.
 // Every write uses the admin's own signed-in session; Row Level Security allows it only for admins.
 import { $, rest, write, toast, U } from './core.js';
 import { index } from '/engine/templates/index.js';
 import { PRICE } from '/engine/prices.js';
+import { artworkLibrary } from './artwork-library.js';
 
 const slugify = s => s.normalize('NFKD').replace(/[\u0300-\u036f’']/g, '').replace(/&/g, 'and').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 let current = null;                                    // { section, sub, panel } being shown
@@ -36,6 +37,7 @@ function viewProducts(p) {
 const LIBRARIES = [['mithila-wedding', 'Mithila Wedding — Madhubani Heritage'], ['ivory-floral-wedding', 'Luxury Ivory Floral Wedding'], ['royal-mirror-garden', 'Royal Mirror Garden']];
 async function viewLibrary(p) {
   p.append($('h2', { class: 'ed-h2', text: 'Design library' }), $('p', { class: 'ed-muted', text: 'Reusable artwork for invitation designs. Designs keep their own versioned copy, so replacing artwork here never changes a published invitation. Status and replacements are managed with the development team (new versions are added as -v2).' }));
+  await artworkLibrary(p);
   for (const [key, title] of LIBRARIES) {
     let cat; try { cat = await (await fetch(`/library/${key}/catalogue.json`, { cache: 'no-store' })).json(); } catch { p.append($('p', { class: 'ed-muted', text: `${title}: could not load the catalogue.` })); continue; }
     const groups = [...new Set(cat.assets.map(a => a.category))];

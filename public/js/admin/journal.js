@@ -1,4 +1,4 @@
-// Command Centre · Journal — the editorial CMS for /blog.
+// Nyota HQ · Journal — the editorial CMS for /blog.
 // Workflow: Draft → Review → (Scheduled) → Published → Archived. Writing needs the owner/admin role (enforced by the database).
 // AI-assisted drafts cannot be published until a reviewer (a real person) is set. Nothing is published automatically except a
 // Scheduled article whose time has come — and only an editor can put an article into Scheduled.

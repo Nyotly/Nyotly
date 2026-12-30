@@ -37,7 +37,7 @@
   /* page view (+ campaign tags on the first page of a visit) */
   function pageView(virtual) {
     var u = new URLSearchParams(location.search), o = { nv: nv && !virtual, l: landing && !virtual, sw: Math.round(screen.width || innerWidth) };
-    if (landing && !virtual) { o.us = u.get('utm_source'); o.um = u.get('utm_medium'); o.uc = u.get('utm_campaign'); o.ut = u.get('utm_content'); o.uk = u.get('utm_term'); o.pc = u.has('gclid') || u.has('fbclid') && !!u.get('utm_medium'); }
+    if (landing && !virtual) { o.us = u.get('utm_source'); o.um = u.get('utm_medium'); o.uc = u.get('utm_campaign'); o.ut = u.get('utm_content'); o.uk = u.get('utm_term'); o.pc = u.has('gclid');   /* Meta adds fbclid (and Instagram utm_medium=social) to ordinary links too: its ads are known by a paid utm_medium */ }
     var m = location.pathname.match(/^\/(?:occasions|create)\/([a-z0-9-]+)/); if (m) o.o = m[1];
     var dz = location.pathname.match(/^\/invitations\/([a-z0-9-]+)$/); if (dz) o.d = dz[1];
     send('page_view', o); nv = false;

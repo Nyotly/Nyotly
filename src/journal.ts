@@ -122,7 +122,7 @@ ${rest.length ? `<aside class="jr-latest" aria-labelledby="jr-l-h"><h2 id="jr-l-
 ${sections.map(({ c, ps }, i) => `<section class="jr-sec ${layouts[i % layouts.length]}" aria-labelledby="jr-s-${esc(c.slug)}"><header class="jr-sec-h"><span class="jr-num" aria-hidden="true">${ROMAN[i] || i + 1}</span><h2 id="jr-s-${esc(c.slug)}"><a href="/blog/category/${esc(c.slug)}">${esc(c.name)}</a></h2>${c.description ? `<p>${esc(c.description)}</p>` : ''}</header>
 <div class="jr-sec-b">${leadHTML(j, ps[0])}${ps.length > 1 ? `<ol class="jr-index">${ps.slice(1, 5).map(p => rowHTML(j, p)).join('')}</ol>` : ''}</div>${ps.length > 5 ? `<p class="jr-more"><a href="/blog/category/${esc(c.slug)}">All ${esc(c.name.toLowerCase())} →</a></p>` : ''}</section>`).join('')}`;
   const html = `${masthead()}${chapterNav(j)}${body}${guidesShelf(j)}
-<section class="jr-follow"><p>New stories are shared on <a href="https://www.instagram.com/nyotly/" rel="noopener" target="_blank">Instagram</a> and <a href="https://www.youtube.com/@Nyotlyofficial" rel="noopener" target="_blank">YouTube</a>. Subscribe to the <a href="/blog/feed.xml">RSS feed</a>.</p></section>`;
+<section class="jr-follow"><p>New stories are shared on <a href="https://www.instagram.com/nyotly/" rel="noopener" target="_blank">Instagram</a>, <a href="https://www.facebook.com/TheNyotly" rel="noopener" target="_blank">Facebook</a> and <a href="https://www.youtube.com/@Nyotlyofficial" rel="noopener" target="_blank">YouTube</a>. Subscribe to the <a href="/blog/feed.xml">RSS feed</a>.</p></section>`;
   const description = 'Invitation ideas, wording in English and Hindi, etiquette, RSVP and planning help for Indian weddings, birthdays, Griha Pravesh, pujas and baby celebrations.';
   const ld = graph(ORG, WEBSITE, { '@type': 'Blog', '@id': `${SITE}/blog#blog`, name: 'NYOTLY Journal', description, url: `${SITE}/blog`, inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#org` },
     blogPost: en.slice(0, 20).map(p => ({ '@type': 'BlogPosting', '@id': `${postUrl(p)}#article`, headline: p.title, url: postUrl(p), datePublished: pubDate(p) })) }, breadcrumbs([['Home', '/'], ['Journal', '/blog']]));
@@ -143,7 +143,7 @@ ${ps.length ? `<ol class="jr-index jr-index-full">${ps.map((p, i) => rowHTML(j, 
 ${c.occasion ? `<p class="jr-cat-cta">Looking for designs? <a href="/occasions/${esc(c.occasion)}">See ${esc(c.name.toLowerCase())} designs →</a></p>` : ''}`;
   const ld = graph({ '@type': 'CollectionPage', '@id': `${canonical}#page`, name: `${c.name} · NYOTLY Journal`, description: c.description || '', url: canonical, inLanguage: 'en-IN', isPartOf: { '@id': `${SITE}/blog#blog` },
     mainEntity: { '@type': 'ItemList', itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: postUrl(p), name: p.title })) } }, breadcrumbs([['Home', '/'], ['Journal', '/blog'], [c.name, `/blog/category/${slug}`]]));
-  return { title: `${c.name}${page > 1 ? ` (page ${page})` : ''} · NYOTLY Journal`, description: (d => d.length < 110 ? `${d} Articles on ${c.name.replace('&', 'and').toLowerCase()} from the NYOTLY Journal.` : d)((c.description || '').trim()).trim(), canonical, image: OG, html, ld, robots: ps.length ? undefined : 'noindex, follow' };
+  return { title: (t => t.length <= 64 ? t : `${c.name}${page > 1 ? ` (page ${page})` : ''} · NYOTLY Journal`)(`${c.name}${page > 1 ? ` (page ${page})` : ''} · Ideas, Tips & Guides · NYOTLY Journal`), description: (d => d.length < 110 ? `${d} Articles on ${c.name.replace('&', 'and').toLowerCase()} from the NYOTLY Journal.` : d)((c.description || '').trim()).trim(), canonical, image: OG, html, ld, robots: ps.length ? undefined : 'noindex, follow' };
 }
 
 export function authorPage(j: Journal, slug: string): PageOut | null {
@@ -161,7 +161,7 @@ ${ps.length ? `<ol class="jr-index jr-index-full">${ps.map((p, i) => rowHTML(j, 
 
 const CTA: Record<string, [string, string, string]> = {
   wedding: ['Planning the wedding invitation?', 'See interactive wedding invitations with every function, maps and RSVP on one link.', '/occasions/wedding'],
-  birthday: ['Making a birthday invitation?', 'Birthday invitation websites with a free full demo of every design.', '/occasions/birthday'],
+  birthday: ['Making a birthday invitation?', 'Birthday invitation websites with a free full preview of every design.', '/occasions/birthday'],
   housewarming: ['Inviting guests to your new home?', 'Griha Pravesh invitation designs with the muhurat, address and map.', '/occasions/housewarming'],
   puja: ['Inviting family to a puja?', 'Puja and ceremony invitations with the programme, venue and RSVP.', '/occasions/puja'],
   baby: ['Celebrating a little one?', 'Invitations for baby showers, naming ceremonies and more.', '/occasions/baby'],

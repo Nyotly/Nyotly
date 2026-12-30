@@ -1,0 +1,36 @@
+@import url(/engine/kit.css);
+/* Gulmohar Heart: clean white, flame red and leaf green; a drop-shaped seal and drop markers. */
+[data-theme="blood-donation-camp-001"]{--bg:#FFFFFF;--card:#FFF8F3;--ink:#33191B;--soft:#66484A;--main:#B81927;--main-d:#8E0F1C;--accent:#F4583F;--title:#8E0F1C;--line:#F0D3C9;--r:20px;--tw:400;--track:-.005em;
+  --display:"Young Serif",Georgia,serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/blood-donation-camp-001/assets/divider.svg);--dw:216px;--dh:36px;--art-h:52svh;--seal:4px 50% 50% 50%;--name-size:clamp(2.5rem,11.4vw,4rem)}
+[data-theme="blood-donation-camp-001"] .cover-heading{color:#1F6B5B;letter-spacing:.08em}
+[data-theme="blood-donation-camp-001"] .invite-card{position:relative;border-radius:20px 110px 20px 110px;box-shadow:none;background:#FFEDE4;padding:44px 34px}
+[data-theme="blood-donation-camp-001"] :is(.sec-countdown,.sec-info){max-width:none;background:#EAF4EF}
+[data-theme="blood-donation-camp-001"] .sec-info>*{max-width:520px;margin-left:auto;margin-right:auto}
+[data-theme="blood-donation-camp-001"] :is(.sec-countdown,.sec-info) :is(.sec-title,.cd-cell b){color:#17594B}
+[data-theme="blood-donation-camp-001"] .sec-countdown .cd-cell+.cd-cell{border-color:#A9CFC1}
+[data-theme="blood-donation-camp-001"] .evs{border-radius:20px 20px 20px 56px}
+/* information: green drops, and the last line (the medical team decides) stands out */
+[data-theme="blood-donation-camp-001"] .info-ico{background:#1F6B5B;border-radius:3px 50% 50% 50%;transform:rotate(45deg)}[data-theme="blood-donation-camp-001"] .info-ico>*{transform:rotate(-45deg)}
+.inv[data-linfo=list]:is([data-theme="blood-donation-camp-001"],[data-theme="blood-donation-camp-001"] *) .info-item{border-color:#BCDACE}
+[data-theme="blood-donation-camp-001"] .inv[data-linfo=list] .info-item:last-child{margin-top:18px;padding:18px 16px;background:#fff;border:0;border-radius:18px;box-shadow:inset 0 0 0 2px #1F6B5B}
+/* the reply button is a drop: a square with one sharp corner, turned upright */
+[data-theme="blood-donation-camp-001"] .rsvp-seal{rotate:45deg;margin-top:34px}[data-theme="blood-donation-camp-001"] .rsvp-seal>*{rotate:-45deg}
+/* opening */
+body[data-theme="blood-donation-camp-001"] .env.sc{--sc-bg:#FFE1D2;--sc-ink:#5C1A20;--sc-accent:#F4583F;--sc-name:#A8121F;--sc-say:7.6%;--sc-size:11.4cqw;--sc-pill:#A8121F;--sc-pill-ink:#fff}
+.sc .bl{--g:clamp(0,calc(var(--p)*8.2 - var(--n)),1);opacity:var(--g);transform:scale(calc(.72 + .28*var(--g)));transition:opacity .25s linear,transform .25s ease-out}
+.sc .b0{--n:.2}.sc .b1{--n:1.2}.sc .b2{--n:2.2}.sc .b3{--n:3.2}.sc .b4{--n:4.2}.sc .b5{--n:5.2}.sc .b6{--n:6.2}
+.sc.s-go .bl{--g:1}
+.sc .crown{transform-origin:50% 100%;animation:ghSway 6s ease-in-out infinite}
+@keyframes ghSway{50%{transform:rotate(.7deg)}}
+.sc .hrt{opacity:0;transform:scale(.3)}.sc :is(.hglow,.win,.fallen){opacity:0}
+.sc.s-beat .crown{transform-origin:50% 60%;animation:ghBeat 1.5s ease-in-out 3 both}
+@keyframes ghBeat{0%,44%,100%{transform:none}12%{transform:scale(1.035)}22%{transform:scale(1.005)}32%{transform:scale(1.025)}}
+.sc.s-beat .hrt{opacity:1;transform:none;transition:opacity .5s ease,transform .9s cubic-bezier(.3,1.5,.5,1)}
+.sc.s-beat .hglow{opacity:1;transition:opacity 1.2s ease}
+.sc.s-homes .win{opacity:1;transition:opacity .7s ease}.sc.s-homes .w1{transition-delay:.35s}.sc.s-homes .w2{transition-delay:.7s}
+.sc.s-drift .fallen{opacity:1;transition:opacity 1.6s .8s ease}
+/* petals leave the tree sideways, towards the houses */
+.gh-petals i{left:calc(68% + var(--r)*10%);top:calc(38% + var(--q)*22%);width:3cqw;height:2.4cqw;border-radius:70% 30% 60% 40%;background:#F4704A}.gh-petals i:nth-child(3n){background:#FFB08A}
+.sc.s-drift .gh-petals i{animation:ghDrift calc(2.8s + var(--r)*1.6s) calc(var(--q)*1.6s) ease-in-out both}.gh-petals i:nth-child(odd){--s:-1;left:calc(20% + var(--r)*10%)}
+@keyframes ghDrift{0%{opacity:0;transform:none}18%{opacity:1}100%{opacity:0;transform:translate(calc(var(--s,1)*(24cqw + var(--q)*22cqw)),calc(8cqh + var(--r)*10cqh)) rotate(calc(var(--s,1)*300deg))}}
+[data-theme="blood-donation-camp-001"] .inv{--foot:url(/engine/templates/blood-donation-camp-001/assets/cover.svg);--foot-r:1.2}

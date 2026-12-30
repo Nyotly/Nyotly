@@ -1,0 +1,20 @@
+/* Small moving pictures beside the headings (parts.js). Motions come from live.css; --pt is the size of a square piece. */
+.pt{--pt:104px;--u:.8px;display:flex;justify-content:center;align-items:flex-end;gap:12px;min-height:var(--pt);max-width:100%;margin:0 auto 14px;position:relative;z-index:1;pointer-events:none}
+.pt .lv{position:relative;flex:0 1 auto;width:calc(var(--pt)*var(--k));aspect-ratio:var(--ar);opacity:0;pointer-events:auto}
+.pt.is-in .lv{opacity:1;animation:ptIn .9s calc(var(--i)*130ms) cubic-bezier(.3,1.45,.5,1) backwards;transform-origin:50% 100%}
+@keyframes ptIn{from{opacity:0;transform:translateY(26px) scale(.55)}}
+body[data-theme] .inv .sec.has-pt.has-pt::before{display:none!important}
+.pt-big>.pt{--pt:158px;margin-bottom:18px}
+/* on the invitation card: standing on its edge, or set into it like a seal */
+.pt-stand>.pt{margin-bottom:-7px}
+.pt-seal>.pt{--pt:112px;margin-bottom:-58px}.inv .pt-seal .invite-card{padding-top:78px}
+/* beside the heading */
+.pt-left .sec-head.has-pt-in,.pt-right .sec-head.has-pt-in{display:flex;align-items:center;justify-content:center;gap:16px;text-align:left}
+.pt-right .sec-head.has-pt-in{flex-direction:row-reverse;text-align:right}
+.has-pt-in>.pt{flex:none;margin:0;max-width:44%;--pt:92px}.has-pt-in>.pt-words{min-width:0;max-width:60%}
+body[data-theme] .inv .has-pt-in :is(.sec-title,.eyebrow){text-align:inherit;margin-inline:0}
+.inv[data-lhead=left] .sec-head.has-pt-in{justify-content:flex-start}.inv[data-lhead=left] .pt-right .sec-head.has-pt-in{justify-content:space-between;flex-direction:row-reverse;text-align:left}
+.inv[data-lhead=left] .has-pt:is(.pt-top,.pt-big)>.pt{justify-content:flex-start}
+@media (min-width:900px){.pt{--pt:132px;--u:1px}.pt-big>.pt{--pt:200px}.has-pt-in>.pt{--pt:122px}.pt-seal>.pt{--pt:132px;margin-bottom:-68px}.inv .pt-seal .invite-card{padding-top:90px}}
+@media (prefers-reduced-motion:reduce){.pt *{animation:none!important}.pt .lv{opacity:1;animation:none!important}}
+@media print{.pt *{animation:none!important}.pt .lv{opacity:1}}

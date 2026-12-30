@@ -42,7 +42,7 @@
 .hb-btn:hover{transform:translateY(-1px)}.hb-btn:active{transform:scale(.97)}.hb-btn:focus-visible{outline:2px solid var(--burg);outline-offset:3px}
 .hb-gold{color:#4A0919;background:linear-gradient(180deg,#F2D188,#E9BC66 55%,#DDA94E);box-shadow:inset 0 0 0 1px #D29C45,0 8px 16px -10px rgba(170,115,30,.7)}
 .hb-ghost{color:var(--burg);background:#FFFCF5;box-shadow:inset 0 0 0 1px rgba(183,138,66,.6)}
-.hb-wa{color:#fff;background:#1FA855}
+.hb-wa{color:#fff;background:#1FA855}.hb-pdf{color:var(--burg);background:#f6eedc;box-shadow:inset 0 0 0 1px #cdb88f}
 .hb-start{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:clamp(16px,3vw,24px);border-radius:22px;background:linear-gradient(160deg,#FFFDF8,#F8EEDD);box-shadow:0 0 0 1px rgba(183,138,66,.35),0 18px 34px -26px rgba(74,9,25,.45)}
 .hb-start h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.3rem,5vw,1.7rem);color:var(--burg)}
 .hb-start p{margin:6px 0 0;color:var(--muted);font-size:.9rem}

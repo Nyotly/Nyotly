@@ -1,0 +1,35 @@
+@import url(/engine/kit.css);
+/* Workshop Kites: enamel blue, steel and marigold orange; a poster face like the letters on a factory gate. */
+[data-theme="vishwakarma-puja-001"]{--bg:#EDF4F8;--card:#FFFFFF;--ink:#12304A;--soft:#3F5668;--main:#1D4C6C;--main-d:#12304A;--accent:#F08A14;--title:#A8410F;--r:6px;--rb:6px;--tw:800;--track:.015em;--name-size:clamp(3rem,14vw,5rem);
+  --display:"Big Shoulders Display",Impact,sans-serif;--body:"Barlow",system-ui,sans-serif;--divider:url(/engine/templates/vishwakarma-puja-001/assets/divider.svg);--dw:220px;--dh:40px}
+[data-theme="vishwakarma-puja-001"] :is(.sec-title,.cover-names,.closing-title,.evs-name){text-transform:uppercase}
+[data-theme="vishwakarma-puja-001"] .k-art{border-bottom:8px solid #F08A14}
+/* the invitation as a machine's name plate, held by four bolts */
+[data-theme="vishwakarma-puja-001"] .inv .invite-card{--n:radial-gradient(circle at 50% 50%,#DDE8F0 0 3px,#6E8798 3.5px 7px,transparent 7.5px);color:#fff;border:3px solid #8FA9BC;border-radius:10px;box-shadow:0 18px 30px -22px #12304A;
+  background:var(--n) 8px 8px/20px 20px no-repeat,var(--n) calc(100% - 8px) 8px/20px 20px no-repeat,var(--n) 8px calc(100% - 8px)/20px 20px no-repeat,var(--n) calc(100% - 8px) calc(100% - 8px)/20px 20px no-repeat,linear-gradient(#1D4C6C,#12304A)}
+[data-theme="vishwakarma-puja-001"] .invite-card :is(.invite-request,.invite-msg){color:#DCEAF2}
+[data-theme="vishwakarma-puja-001"] .invite-card :is(.invite-blessing,.invite-names){color:#FFC36B}
+/* hazard stripe, once, over the shop-floor notes */
+[data-theme="vishwakarma-puja-001"] .sec-info{max-width:none;background:repeating-linear-gradient(-45deg,#F08A14 0 14px,#12304A 14px 28px) top/100% 12px no-repeat,#DCE8EF}
+[data-theme="vishwakarma-puja-001"] .sec-info>*{max-width:600px;margin-left:auto;margin-right:auto}
+[data-theme="vishwakarma-puja-001"] .info-ico{border-radius:8px}
+[data-theme="vishwakarma-puja-001"] .evs-body::before{background:linear-gradient(#1D4C6C,#12304A)}
+[data-theme="vishwakarma-puja-001"] .rsvp-seal{border-radius:0;box-shadow:none;clip-path:polygon(50% 0,61% 0,64% 10%,73% 14%,82% 8%,92% 18%,86% 27%,90% 36%,100% 39%,100% 61%,90% 64%,86% 73%,92% 82%,82% 92%,73% 86%,64% 90%,61% 100%,39% 100%,36% 90%,27% 86%,18% 92%,8% 82%,14% 73%,10% 64%,0 61%,0 39%,10% 36%,14% 27%,8% 18%,18% 8%,27% 14%,36% 10%,39% 0)}
+[data-theme="vishwakarma-puja-001"] .inv[data-lhead=left] .sec-rsvp :is(.rsvp-note,.rsvp-deadline){text-align:center;margin-left:auto;margin-right:auto}
+[data-theme="vishwakarma-puja-001"] .inv[data-lhead=left] :is(.sec-rsvp,.sec-closing).sec::before{margin-left:auto;background-position:center}
+/* opening */
+body[data-theme="vishwakarma-puja-001"] .env.sc{--sc-bg:#12304A;--sc-ink:#12304A;--sc-accent:#F08A14;--sc-hi:#A8410F;--sc-name:#A8410F;--sc-say:9%;--sc-size:14cqw;--sc-weight:800;--sc-pill:rgba(18,32,48,.9);--sc-pill-ink:#fff}
+.sc:has(.lever) .sc-name{text-transform:uppercase;line-height:.98}
+.env.sc .sc-pic svg :is(g.lever,g.gear){transform-box:view-box;transform-origin:0 0}.env.sc .sc-pic svg .lamps g.flame{transform-origin:50% 100%}
+.sc .lever{transform:scaleY(calc(1 - var(--p)*1.56))}.sc .grip{transform:translateY(calc(var(--p)*200px))}
+.sc .g1{transform:rotate(calc(var(--p)*180deg))}.sc .g2{transform:rotate(calc(var(--p)*-270deg))}.sc .g3{transform:rotate(calc(var(--p)*360deg))}
+.sc.s-run .g1{animation:vkA 12s linear infinite}.sc.s-run .g2{animation:vkB 12s linear infinite}.sc.s-run .g3{animation:vkC 12s linear infinite}
+@keyframes vkA{from{transform:rotate(180deg)}to{transform:rotate(540deg)}}@keyframes vkB{from{transform:rotate(-270deg)}to{transform:rotate(-810deg)}}@keyframes vkC{from{transform:rotate(360deg)}to{transform:rotate(1080deg)}}
+.sc .kite{transform:translateY(calc((1 - var(--p))*110px))}.sc .k1{transform:translateY(calc((1 - var(--p))*130px))}.sc .k2{transform:translateY(calc((1 - var(--p))*90px))}.sc .k4,.sc .k5{transform:translateY(calc((1 - var(--p))*300px))}
+.sc.s-run .kite{transform:none;animation:vkFly 5s ease-in-out infinite}.sc.s-run .k1{animation-delay:-1.4s}.sc.s-run .k2{animation-delay:-2.6s}.sc.s-run .k3,.sc.s-run .k5{animation-delay:-3.7s}
+@keyframes vkFly{50%{transform:translate(5px,-8px)}}
+.sc .lamps .flame{transform:scale(0)}.sc.s-lamps .lamps .flame{transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.sc.s-petals .vkp i{animation:vkFall calc(2.4s + var(--r)*1.8s) calc(var(--q)*1.6s) ease-in both}
+.vkp i{left:calc(6% + var(--r)*84%);top:39%;width:3cqw;height:2.2cqw;border-radius:70% 20% 70% 20%;background:#FFC021}.vkp i:nth-child(3n){background:#F2682A}
+@keyframes vkFall{0%{opacity:0;transform:none}12%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*24cqw),46cqh) rotate(calc(var(--r)*620deg))}}
+[data-theme="vishwakarma-puja-001"] .inv{--foot:url(/engine/templates/vishwakarma-puja-001/assets/cover.svg);--foot-r:1.2}

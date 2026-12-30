@@ -1,4 +1,4 @@
-// NYOTLY Command Centre — shell, navigation and boot.
+// Nyota HQ — shell, navigation and boot.
 // Sign-in: login ID + password (see admin/auth.js; authenticator optional, off for now). Admin rights are enforced by the database.
 // Sections not collecting data yet show what will appear and in which phase — never sample numbers.
 import { $, svg, reduce, api, rest, saveSession, loadSession, fromTokens, isTwoStep, setOnExpired, session, toast, U, PK } from './admin/core.js';
@@ -70,8 +70,8 @@ function navList(onPick) {
     g.items.map(it => $('a', { class: 'cc-nav-a', href: `#${it.k}`, 'data-k': it.k, onclick: onPick }, ico(it.k), $('span', { text: it.l }), it.phase ? $('small', { class: 'cc-soon', text: `P${it.phase}` }) : null))));
 }
 function buildShell(email) {
-  const side = $('aside', { class: 'cc-side', 'aria-label': 'Command Centre' },
-    $('a', { class: 'cc-brand', href: '#overview' }, $('img', { src: '/icon-192.png', alt: '', width: '34', height: '34' }), $('span', {}, $('b', { text: 'NYOTLY' }), $('small', { text: 'Command Centre' }))),
+  const side = $('aside', { class: 'cc-side', 'aria-label': 'Nyota HQ' },
+    $('a', { class: 'cc-brand', href: '#overview' }, $('img', { src: '/icon-192.png', alt: '', width: '34', height: '34' }), $('span', {}, $('b', { text: 'NYOTLY' }), $('small', { text: 'Nyota HQ' }))),
     $('nav', { class: 'cc-nav' }, navList()),
     $('div', { class: 'cc-side-foot' }, $('p', { class: 'cc-me', text: email }), $('button', { class: 'cc-btn cc-btn-ghost cc-btn-sm', onclick: () => signOut('Signed out.') }, ico('out'), 'Sign out')));
   const top = $('header', { class: 'cc-top' },
@@ -117,7 +117,7 @@ async function route() {
   const g = NAV.find(g => g.items.includes(it));
   document.getElementById('cc-crumb').textContent = g.g || 'NYOTLY';
   const title = document.getElementById('cc-title'); title.textContent = it.l;
-  document.title = `${it.l} · NYOTLY Command Centre`;
+  document.title = `${it.l} · Nyota HQ`;
   app.querySelectorAll('.cc-nav-a').forEach(a => a.toggleAttribute('aria-current', a.dataset.k === k));
   const dk = k === 'overview' ? 'overview' : g.g === 'Audience' ? 'audience' : g.g === 'Business' ? 'business' : g.g === 'Catalogue' ? 'catalogue' : 'more';
   app.querySelectorAll('.cc-dock button').forEach(b => b.classList.toggle('is-cur', b.dataset.d === dk));

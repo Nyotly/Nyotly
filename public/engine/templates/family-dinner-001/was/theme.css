@@ -1,0 +1,46 @@
+@import url(/engine/kit.css);
+/* Oota at Eight: red-oxide floor, brass and banana leaf. Caprasimo is as round and generous as a second helping. */
+[data-theme="family-dinner-001"]{--bg:#F0F5DD;--card:#FFFDF4;--ink:#34130D;--soft:#6A4436;--main:#9A2A1B;--main-d:#5E150E;--accent:#D9A233;--title:#1F5A2A;--name:#9A2A1B;--line:#1f5a2a38;--r:18px;
+  --display:"Caprasimo",Georgia,serif;--body:"Anek Kannada","Noto Sans Kannada",system-ui,sans-serif;--divider:url(/engine/templates/family-dinner-001/assets/divider.svg);--dw:230px;--dh:42px;--name-size:clamp(3rem,14vw,4.4rem);--name-size-wide:clamp(4rem,6vw,6rem);--cover-at:9svh;
+  --brass:linear-gradient(135deg,#94600F,#F9DC84 28%,#C98E2B 52%,#FFE9A6 72%,#94600F);
+  --dots:radial-gradient(circle,#FFF3E2 2px,transparent 2.6px)}
+[data-theme="family-dinner-001"] [lang="kn"]{font-family:"Anek Kannada","Noto Sans Kannada",sans-serif;font-weight:700}
+[data-theme="family-dinner-001"] :is(.sec-cover,.sec-countdown,.sec-rsvp){--title:#FFE7A8;--name:#FFD76E;--ink:#FFF3E2;--soft:#FBE0CC;--main:#FFD76E;--on:#4A120B;color:#FFF3E2}
+[data-theme="family-dinner-001"] .cover-heading{text-transform:none;letter-spacing:.02em;font-size:1.06rem}
+[data-theme="family-dinner-001"] .cover-content{gap:4px}
+[data-theme="family-dinner-001"] .sec-cover{background:#82231A}
+/* the letter lies on a leaf cut round at one end */
+[data-theme="family-dinner-001"] .invite-card{background:repeating-linear-gradient(172deg,#ffffff24 0 1.5px,transparent 1.5px 15px),linear-gradient(90deg,#3F8D39,#2F7D34 49%,#B9DB7D 49.4% 50.6%,#2F7D34 51%,#3F8D39);border-radius:34px 34px 34px 34px/50px;padding:26px 18px;box-shadow:0 22px 34px -24px #12350f}
+[data-theme="family-dinner-001"] .invite-in{background:#FFFDF4;border-radius:22px;padding:26px 18px 28px}
+/* red floor bands with a chalk row at each edge */
+[data-theme="family-dinner-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;background:#8A2519 var(--dots) 50% 8px/16px 16px repeat-x;margin-block:34px;position:relative}
+[data-theme="family-dinner-001"] :is(.sec-countdown,.sec-rsvp)::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:16px;background:var(--dots) 50% 0/16px 16px repeat-x}
+[data-theme="family-dinner-001"] :is(.sec-countdown,.sec-rsvp)>*{max-width:560px;margin-inline:auto}[data-theme="family-dinner-001"] .inv :is(.sec-countdown,.sec-rsvp)::before{display:none}
+/* four katoris of days, hours, minutes and seconds */
+[data-theme="family-dinner-001"] .inv .sec-countdown .cd-cell{background:radial-gradient(circle,#FFFBEF 0 60%,transparent 61%),var(--brass);box-shadow:0 10px 16px -6px #3d0b06;color:#34130D}[data-theme="family-dinner-001"] .inv .sec-countdown .cd-cell b{color:#9A2A1B;font-size:clamp(1.3rem,5.8vw,1.9rem)}[data-theme="family-dinner-001"] .cd-cell span{font-size:.7rem}
+/* the courses on one brass-edged plate */
+[data-theme="family-dinner-001"] .inv .evs-list{background:#1F5A2A;--on:#FFFBEF;box-shadow:0 0 0 7px #F0F5DD,0 0 0 12px #D9A233;margin-inline:auto}
+[data-theme="family-dinner-001"] .inv .evs-list .evs-time{color:#FFD76E}[data-theme="family-dinner-001"] .inv .evs-dress{background:#FFD76E;color:#34130D}
+[data-theme="family-dinner-001"] .info-ico{background:#1F5A2A}
+[data-theme="family-dinner-001"] .rsvp-seal{width:138px;height:138px;color:#9A2A1B;background:radial-gradient(circle,#FFFBEF 0 56%,#B98024 57% 60%,transparent 61%),var(--brass);box-shadow:0 14px 22px -8px #3d0b06}
+[data-theme="family-dinner-001"] :is(.rsvp-form,.rsvp-thanks){--ink:#34130D;--soft:#6A4436;--title:#1F5A2A;--main:#9A2A1B;--on:#fff}
+/* opening */
+body[data-theme="family-dinner-001"] .env.sc{--sc-bg:#4A110C;--sc-ink:#FFF3E2;--sc-accent:#FFD76E;--sc-name:#FFD76E;--sc-say:7.6%;--sc-size:13.5cqw;--sc-pill:#34130D}
+.sc .fdK{transition:transform .6s cubic-bezier(.3,1.2,.5,1)}
+.sc .k0{transform:translate(-46px,238px)}.sc .k1{transform:translate(-4.4px,301.6px)}.sc .k2{transform:translate(0,328px)}.sc .k3{transform:translate(4.4px,301.6px)}.sc .k4{transform:translate(46px,238px)}
+.sc .fdK.on{transform:none}.sc .fdK.on .fdHop{animation:fdHop .6s ease-in-out both}
+@keyframes fdHop{0%,100%{transform:none}45%{transform:scale(1.32)}82%{transform:scale(.95)}}
+.sc:not(.s-begun) .fdHop{animation:fdNod 3.4s ease-in-out infinite}.sc .k1 .fdHop{animation-delay:.2s}.sc .k2 .fdHop{animation-delay:.4s}.sc .k3 .fdHop{animation-delay:.6s}.sc .k4 .fdHop{animation-delay:.8s}
+@keyframes fdNod{0%,24%,100%{transform:none}12%{transform:scale(1.07)}}
+.sc .fdB{opacity:0;transform:scale(1.9)}.sc.s-serve .fdB{opacity:1;transform:none;transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .2s}.sc.s-serve .b1{transition-delay:.16s}.sc.s-serve .b2{transition-delay:.3s}.sc.s-serve .b3{transition-delay:.44s}
+.sc.s-near .fdPlank{transform:translateY(270px);transition:transform .8s cubic-bezier(.5,0,.3,1)}
+.sc .fdThali,.sc .fdChalk{transform-box:view-box;transform-origin:200px 400px}.sc.s-near .fdThali{transform:translateY(68px) scale(1.1);transition:transform 1s cubic-bezier(.4,0,.2,1)}
+.sc .fdChalk{opacity:0}.sc.s-near .fdChalk{opacity:1;transition:opacity 1s ease .3s}
+.sc .fdWater{opacity:0;transform:translateY(120px)}.sc.s-near .fdWater{opacity:1;transform:none;transition:transform .8s cubic-bezier(.2,.9,.3,1) .35s,opacity .3s .35s}
+.sc .fdSt{opacity:0}.sc.s-near .fdSt{animation:fdSteam 2.8s ease-out infinite}.sc .t1{animation-delay:.7s!important}.sc .t2{animation-delay:1.3s!important}@keyframes fdSteam{0%{opacity:0;transform:translateY(16px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-26px)}}
+[data-theme="family-dinner-001"] .inv{--foot:url(/engine/templates/family-dinner-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/family-dinner-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="family-dinner-001"] .inv{--sky:.38}
+@media (max-width:899px){body[data-theme="family-dinner-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="family-dinner-001"] .inv{--sky:.4}@media (max-width:899px){body[data-theme="family-dinner-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

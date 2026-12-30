@@ -123,6 +123,17 @@ test('a host records, corrects and is limited to the people invited', async () =
   assert.equal((await call(`${G}/guests/${id(5001)}/reply`, { cookie, body: { response: 'no' } })).status, 200);
   assert.equal(db.rsvps.length, 1); assert.equal(db.rsvps[0].response, 'no'); assert.equal(db.rsvps[0].guest_count, 0); assert.equal(db.rsvps[0].function_responses, null);
 });
+test('a personal invitation message reaches only its own guest, and never the public settings', async () => {
+  const cookie = await replySetup(), guest = `${G}/guests/${id(5001)}`, inv = () => db.invitations.find(i => i.id === id(1));
+  assert.equal((await call(guest, { cookie, method: 'PATCH', body: { message: 'Rahul bhai,\nyou <b>must</b> dance!' } })).status, 200);
+  assert.equal(inv().settings.guestMsg[id(5001)], 'Rahul bhai,\nyou  b must /b  dance!');
+  const l = await (await call(`${G}/guests`, { cookie })).json(); assert.ok(l.guests.find(g => g.id === id(5001)).message.startsWith('Rahul bhai'));
+  const st = await (await call(`${G}/settings`, { cookie })).text(); assert.ok(!st.includes('Rahul bhai'));
+  assert.equal((await call(`${G}/settings`, { cookie, method: 'PUT', body: { tables: ['1'] } })).status < 300, true); assert.ok(inv().settings.guestMsg[id(5001)], 'saving other settings keeps it');
+  inv().settings.guestMsg.x = 'क'.repeat(5700); assert.equal((await call(guest, { cookie, method: 'PATCH', body: { message: 'One more' } })).status, 422); delete inv().settings.guestMsg.x;
+  assert.equal((await call(guest, { cookie, method: 'PATCH', body: { message: '' } })).status, 200); assert.equal(inv().settings.guestMsg, undefined);
+  assert.equal((await call(`${G}/guests/${id(5002)}`, { cookie, method: 'PATCH', body: { message: 'x' } })).status, 404);
+});
 test('a host cannot touch another host’s guests or replies', async () => {
   const cookie = await replySetup(); db.rsvps = [{ id: id(7001), invitation_id: id(3), guest_id: id(5002), guest_name: 'x', response: 'yes', guest_count: 1 }];
   assert.equal((await call(`${G}/guests/${id(5002)}/reply`, { cookie, body: { response: 'yes', count: 1 } })).status, 404);
@@ -178,4 +189,17 @@ test('Studio: an upgrade is captured; a stray second full payment is not', async
 test('Studio: guests can add photos only when that is part of the design', async () => {
   const seen = async (c, set = {}) => { await buySetup(c, 3); db.invitations[0].settings = set; const r = await call('/api/i/victim-wedding/photo', { body: {} }); return (await r.json()).error; };
   assert.match(await seen(page(2), { memories: { photosOpen: true } }), /not open/); assert.doesNotMatch(await seen(page(1, { gp: true })), /not open/); assert.match(await seen(page(1, { gp: true }), { memories: { photosOpen: false } }), /not open/);
+});
+
+test('a combined wedding card opens as one side’s card, and that side’s RSVP is accepted', async () => {
+  await reset(); const c = { cover: { partnerA: 'Janaki', partnerB: 'Amit', date: '2027-01-29' }, couple: { show: true }, rsvp: { show: true, allowGuestCount: true, maxGuests: 5 }, events: { show: true, items: [{ name: 'Haldi', side: 'bride', address: 'Her home' }, { name: 'Haldi', side: 'groom', address: 'His home' }, { name: 'Wedding', side: 'both' }] } };
+  db.invitation_versions[0].content = c; const get = async q => { const r = await call(`/api/i/victim-wedding${q}`); return (await r.json()).content; };
+  assert.equal((await get('')).events.items.length, 3); const b = await get('?from=bride'), g = await get('?from=groom'); assert.ok(!JSON.stringify(b).includes('His home')); assert.ok(!JSON.stringify(g).includes('Her home')); assert.equal(g.cover.partnerA, 'Amit');
+  assert.equal((await get('?from=evil')).events.items.length, 3);
+  c.cover.hostSide = 'bride'; assert.ok(!JSON.stringify(await get('')).includes('His home')); assert.ok(!JSON.stringify(await get('?from=groom')).includes('His home')); });
+
+test('the renamed design: old Rajwada links forward to Nyota Wedding, and anything saved under the old id still opens', async () => {
+  const r = await call('/preview/rajwada-wedding-001?from=groom'); assert.equal(r.status, 301); assert.equal(r.headers.get('location'), 'https://nyotly.com/preview/nyota-wedding-001?from=groom');
+  const { getTemplate, templateIds } = await import('../public/engine/templates/registry.js');
+  assert.equal(getTemplate('rajwada-wedding-001').id, 'nyota-wedding-001'); assert.ok(!templateIds.includes('rajwada-wedding-001')); assert.equal(getTemplate('constructor'), null);
 });

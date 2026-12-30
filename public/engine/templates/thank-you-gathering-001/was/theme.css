@@ -1,0 +1,35 @@
+@import url(/engine/kit.css);
+/* Brown Paper & String: kraft, sage and plum. Young Serif is sturdy and friendly, like a label on a jar. */
+[data-theme="thank-you-gathering-001"]{--bg:#FBF5EA;--card:#FFFDF8;--ink:#34202C;--soft:#614B57;--main:#5B2A48;--main-d:#3D1830;--accent:#C99A66;--title:#4A1F3A;--r:4px;--rb:8px;--track:-.005em;--art-h:50svh;--art-pos:50% 48%;
+  --display:"Young Serif",Georgia,serif;--body:"Karla",system-ui,sans-serif;--divider:url(/engine/templates/thank-you-gathering-001/assets/divider.svg);--dw:200px;--dh:38px;--name-size:clamp(2.5rem,11.5vw,4rem)}
+[data-theme="thank-you-gathering-001"] .cover-heading{text-transform:none;letter-spacing:0;font-size:1.05rem;color:#4B6343}
+[data-theme="thank-you-gathering-001"] .inv[data-lhead=left] .sec-head{border:0;padding:0}
+/* the letter lies on a sheet of kraft paper tied with string */
+[data-theme="thank-you-gathering-001"] .sec-invite{max-width:none;background:#D9E1CF}
+[data-theme="thank-you-gathering-001"] .invite-card{position:relative;overflow:visible;margin-top:26px;background:#FFFDF8;box-shadow:0 0 0 14px #CFA473,0 0 0 15px #A5753F,0 34px 34px -26px #34202C}
+[data-theme="thank-you-gathering-001"] .invite-card::before{content:"";position:absolute;inset:auto;left:-14px;right:-14px;top:-7px;height:4px;border:0;background:repeating-linear-gradient(100deg,#F4EBDD 0 6px,#CDBBA2 6px 8px);border-radius:2px}
+[data-theme="thank-you-gathering-001"] .cd-grid{border-radius:8px;box-shadow:0 0 0 5px #FBF5EA,0 0 0 7px #C99A66}
+/* programme: luggage labels with a punched hole and a string */
+[data-theme="thank-you-gathering-001"] .evs{overflow:visible;text-align:left;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%);background:#F1DDBE;box-shadow:none}
+[data-theme="thank-you-gathering-001"] .evs:nth-child(2){background:#DDE5D2}[data-theme="thank-you-gathering-001"] .evs:nth-child(3){background:#EFD6D9}
+[data-theme="thank-you-gathering-001"] .evs::after{content:"";position:absolute;right:16px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#FBF5EA;box-shadow:0 0 0 4px #A5753F}
+[data-theme="thank-you-gathering-001"] .evs-body{align-items:flex-start;padding-right:54px}[data-theme="thank-you-gathering-001"] .evs-actions{justify-content:flex-start}
+[data-theme="thank-you-gathering-001"] .evs :is(.evs-when,.evs-venue,.evs-desc){color:#4F3A45}
+[data-theme="thank-you-gathering-001"] .evs-dress{background:#FFFDF8}
+[data-theme="thank-you-gathering-001"] .sec-info{max-width:none;background:#5B2A48;--title:#FBF5EA}[data-theme="thank-you-gathering-001"] .sec-info>*{max-width:600px;margin-inline:auto}[data-theme="thank-you-gathering-001"] .sec-info::before{display:none!important}
+[data-theme="thank-you-gathering-001"] .info-item{--note:#FFF6E3}[data-theme="thank-you-gathering-001"] .info-item:nth-child(4n+2){--note:#E1EAD7}[data-theme="thank-you-gathering-001"] .info-item:nth-child(4n+3){--note:#F6DFC0}[data-theme="thank-you-gathering-001"] .info-item:nth-child(4n){--note:#F5DDE1}
+[data-theme="thank-you-gathering-001"] .info-ico{background:none;color:#5B2A48;box-shadow:inset 0 0 0 1.5px #5B2A48}
+/* opening */
+body[data-theme="thank-you-gathering-001"] .env.sc{--sc-bg:#B7C6AB;--sc-ink:#3D1830;--sc-accent:#F6B02C;--sc-name:#4A1F3A;--sc-say:15%;--sc-size:12cqw;--sc-pill:#3D1830;--sc-pill-ink:#fff}
+.sc .typV{transform-origin:50% 0;animation:typSway 9s ease-in-out infinite alternate}@keyframes typSway{from{transform:skewX(-.8deg)}to{transform:skewX(.8deg)}}
+.sc .typHalo{opacity:0}.sc.s-glow .typHalo{opacity:.9;transition:opacity 1.2s ease}
+.sc .typI{transform:scale(.9,.55);transform-origin:50% 100%;opacity:0}
+.sc .typP{pointer-events:auto}
+.sc .typB{transition:transform .5s cubic-bezier(.5,-.4,.8,.6),opacity .35s .12s}.sc .typS{transition:transform .45s ease-in,opacity .3s .15s}
+.sc .typF{transition:transform .65s .3s cubic-bezier(.4,0,.3,1),opacity .25s .62s}
+.sc .on .typB{transform:translateY(34px) rotate(-40deg) scale(.6);opacity:0}.sc .on .typS{transform:scale(1.12,.7);opacity:0}
+.sc .typL{transform-origin:0 100%}.sc .typR{transform-origin:100% 100%}
+.sc .on .typL{transform:translate(-14px,6px) scaleX(.12) skewY(8deg);opacity:0}.sc .on .typR{transform:translate(14px,6px) scaleX(.12) skewY(-8deg);opacity:0}
+.sc .typI:has(+.typP.on){transform:none;opacity:1;transition:transform .75s .42s cubic-bezier(.25,1.5,.5,1),opacity .2s .36s}
+.sc[data-act=each]:not(.s-begun) .typP1 .typB{animation:typTug 4s ease-in-out infinite}@keyframes typTug{0%,70%,100%{transform:none}80%{transform:rotate(-5deg)}90%{transform:rotate(4deg)}}
+[data-theme="thank-you-gathering-001"] .inv{--foot:url(/engine/templates/thank-you-gathering-001/assets/cover.svg);--foot-r:1.2}

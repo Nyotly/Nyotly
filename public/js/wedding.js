@@ -33,7 +33,7 @@ export function weddingHero(firstDesign) {
   const sub = hero.querySelector('#occ-sub');
   sub?.after(h('div', { class: 'wd-ctas' },
     h('a', { class: 'btn wd-btn-gold', href: '#wd-designs' }, 'See the designs'),
-    firstDesign ? h('a', { class: 'btn wd-btn-ghost', href: firstDesign.previewUrl }, 'Open a live demo') : ''));
+    firstDesign ? h('a', { class: 'btn wd-btn-ghost', href: firstDesign.previewUrl }, 'Open a live preview') : ''));
 }
 
 /* ───────── colours of the wedding week ───────── */

@@ -18,33 +18,29 @@ export const config = {
   layout: 'classic',
 
   catalogue: {
-    opening: 'moment', opens: 'The mandap is dressed', palette: 'festive', style: 'Traditional',   // finder buckets; the opening dresses a mandap
+    opening: 'moment', opens: 'Part the garlands, find the mandap', palette: 'festive', style: 'Traditional',   // finder buckets; the opening dresses a mandap
     cover: '/img/designs/mandap-wedding',
-    summary: 'The mandap dressed for your wedding night: marigold strings drop from its frieze one by one, the lanterns light, petals fall, and your names appear between the pillars.',
+    summary: 'A curtain of marigold and jasmine hangs in front of the lit mandap. Guests part it with a finger, the strands swing aside, and your names stand under the arch. Inside, every function has its own set in velvet, brass and flowers.',
     formats: ['Invitation website'],
-    features: ['Mandap-dressing opening', 'Your names in the mandap', 'Marigold, brass and night-sky artwork', 'Countdown', 'Meet the couple', 'Wedding celebrations', 'Venue with Google Maps', 'Good to know', 'Guest RSVP', 'Background music'],
+    features: ['Garland curtain guests part by hand', 'A mandap built and lit in 3D', 'Your story, told on a walk round the fire', 'A set of its own for every function', 'Rings of flowers that meet', 'Photos on a mandap guests can turn', 'Bangles in the colours of each day', 'A baraat street to the venue', 'Countdown in an urli of lamps', 'Guests throw petals when they say yes', 'Background music'],
     price: 999   // weddings ₹999 (owner, 19 Dec 2026)
   },
 
   theme: {
     stylesheet: '/engine/templates/mandap-wedding-001/theme.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Commissioner:wght@400;500;600;700&family=Allura&family=Tiro+Devanagari+Hindi&display=swap',
+    fonts: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap',
     palette: { ivory: '#FFF8EC', crimson: '#8E1530', marigold: '#F29A1D', gold: '#E9C46A', night: '#1B1F4A', ink: '#2A1A14' }
   },
 
-  look: { foot: 'wide', cover: 'full', cards: 'panel', count: 'round', info: 'grid' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/mandap-wedding-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/mandap-wedding-001/assets/wide.svg' }] },
-  opening: {
-    type: 'scene', act: 'tap', scene: '/engine/templates/mandap-wedding-001/assets/scene.svg',
-    kicker: 'The mandap is waiting', kickerHi: 'शुभ विवाह', sayKick: 'Shubh Vivah',
-    prompt: 'Tap to dress the mandap', label: 'Invitation: the wedding mandap',
-    steps: [[1300, 'lit'], [1900, 'fin']], nameAt: 2300, leaveAt: 5700
-  },
-  music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
+  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-27T22:28:00Z',
+  live: true,
+  opening: { type: 'own', kickerHi: 'शुभ विवाह', kicker: 'Someone is waiting behind the flowers', sayKick: 'The wedding of', prompt: 'Part the garlands', label: 'Invitation: the wedding mandap' },
+  music: { mood: 'festive', volume: .35, fadeInMs: 2500, optIn: true },
 
-  sectionOrder: ['cover', 'invite', 'countdown', 'couple', 'story', 'family', 'events', 'venue', 'stay', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
+  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'story', 'couple', 'gallery', 'family', 'venue', 'stay', 'info', 'contacts', 'faq', 'roots', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Counting the days', couple: 'The couple', story: 'Our story', family: 'With blessings', events: 'The celebrations', venue: 'Where', stay: 'For our guests', gallery: 'Moments', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: { mandap: A + 'mandap.svg', band: A + 'band.svg' },
+  assets: { mandap: A + 'mandap.svg', band: A + 'band.svg',
+    'photo-candle': { alt: 'The couple by candlelight', w: 1400, h: 933 }, 'photo-courtyard': { alt: 'In the courtyard', w: 1400, h: 933 }, 'photo-laughing': { alt: 'Laughing together', w: 1400, h: 933 }, 'photo-palace': { alt: 'In the old hall', w: 1400, h: 933 } },
 
   schema: weddingSchema({ defaults: {
     'cover.heading': 'Together with their families', 'invite.connector': 'weds', 'countdown.title': 'Until the pheras', 'countdown.style': 'classic',
@@ -53,27 +49,34 @@ export const config = {
   } }),
 
   demo: {
-    cover: { partnerA: 'Mehak', partnerB: 'Jaiveer', heading: 'Together with their families', message: 'invite you to their wedding', date: '2027-02-14', time: '19:30', city: 'Chandigarh', familyLine: 'With the blessings of the Bajwa and Sandhu families (demo)' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. & Shri Bajwa and Smt. & Shri Sandhu (demo)',
+    cover: { partnerA: 'Mehak', partnerB: 'Jaiveer', heading: 'Together with their families', message: 'invite you to their wedding', date: '2027-02-14', time: '19:30', city: 'Chandigarh', familyLine: 'With the blessings of the Bajwa and Sandhu families' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. & Shri Bajwa and Smt. & Shri Sandhu',
       request: 'request the pleasure of your company at the wedding of their children', connector: 'weds', message: 'The marigolds are ordered, the mandap is going up on the lawn and both families have been practising for the sangeet for a month. Please come and bless us.' },
     countdown: { show: true, title: 'Until the pheras', style: 'classic' },
-    couple: { show: true, title: 'The bride & groom', nameA: 'Mehak', bioA: 'Architect, has redrawn the mandap three times (demo).', nameB: 'Jaiveer', bioB: 'Pilot, has promised to be on time for once (demo).' },
-    story: { show: false, title: 'Our story', intro: '', milestones: [], coupleMessage: '' },
-    family: { show: false, title: 'With the blessings of', brideTitle: 'The bride’s family', brideFamily: '', groomTitle: 'The groom’s family', groomFamily: '', message: '' },
+    couple: { show: true, title: 'The bride & groom', nameA: 'Mehak', bioA: 'She has redrawn the mandap three times.', workA: 'Architect', messageA: 'Dance first. Eat later.', nameB: 'Jaiveer', bioB: 'He has promised to be on time for once.', workB: 'Pilot', messageB: 'This is your captain speaking. Please be seated by seven.' },
+    story: { show: true, title: 'Seven steps', intro: 'Walk round the fire with us.', milestones: [
+      { title: 'A delayed flight', when: 'December 2021', text: 'His announcement woke her up. She complained at the gate.', photo: '' },
+      { title: 'A formal apology', when: 'The same night', text: 'Two cups of airport chai, and a very long conversation.', photo: '' },
+      { title: 'The first drawing', when: 'Summer 2022', text: 'She drew his balcony with plants. He bought the plants.', photo: '' },
+      { title: 'Two mothers, one table', when: 'Winter 2023', text: 'They had already agreed on everything before we sat down.', photo: '' },
+      { title: 'Meet the grandparents', when: 'Lohri 2025', text: 'Dadi asked one question: does he eat properly?', photo: '' },
+      { title: 'The question', when: 'Spring 2026', text: 'Row 21, window seat, over the Himalayas.', photo: '' },
+      { title: 'And now, the fire', when: '14 February 2027', text: 'The seventh step is the one we take in front of you.', photo: '' } ], coupleMessage: 'Come and stand around the fire with us.' },
+    family: { show: true, title: 'Everybody in, please', brideTitle: 'The bride’s family', brideFamily: 'Smt. Harpreet & Shri Manjit Bajwa', groomTitle: 'The groom’s family', groomFamily: 'Smt. Simran & Shri Gurdev Sandhu', message: '', members: [{ name: 'Smt. Balbir Bajwa', relation: 'Grandmother of the bride', side: 'bride' }, { name: 'Arjan', relation: 'Brother of the bride', side: 'bride' }, { name: 'Shri Kartar Sandhu', relation: 'Grandfather of the groom', side: 'groom' }, { name: 'Navya', relation: 'Sister of the groom', side: 'groom' }] },
     events: { show: true, title: 'The celebrations', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Mehendi & sangeet', date: '2027-02-13', start: '18:00', end: '', venue: 'The farmhouse lawn (demo)', description: 'Mehendi in the afternoon light, then both families on one dance floor.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Bright & festive' },
-      { name: 'Haldi', date: '2027-02-14', start: '10:00', end: '', venue: 'At home (demo)', description: 'Close family only, and a lot of turmeric.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Yellow' },
-      { name: 'Baraat & pheras', date: '2027-02-14', start: '19:30', end: '', venue: 'The farmhouse lawn (demo)', description: 'The baraat arrives at 7:30; the pheras begin at the muhurat under the mandap.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional' } ]},
-    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Wedding', name: 'A farmhouse lawn (demo venue)', address: 'Mullanpur, near Chandigarh', mapsUrl: '' }], parking: 'Parking inside the gate; valet from 7 pm (demo).', note: 'The venue in this demo is illustrative.' },
+      { name: 'Mehendi & sangeet', date: '2027-02-13', start: '18:00', end: '', venue: 'The farmhouse lawn', description: 'Mehendi in the afternoon light, then both families on one dance floor.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Bright & festive' },
+      { name: 'Haldi', date: '2027-02-14', start: '10:00', end: '', venue: 'At home', description: 'Close family only, and a lot of turmeric.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Yellow' },
+      { name: 'Baraat & pheras', date: '2027-02-14', start: '19:30', end: '', venue: 'The farmhouse lawn', description: 'The baraat arrives at 7:30; the pheras begin at the muhurat under the mandap.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional' } ]},
+    venue: { show: true, title: 'Follow the baraat', showMap: true, locations: [{ label: 'Wedding', name: 'A farmhouse lawn', address: 'Mullanpur, near Chandigarh', mapsUrl: '' }], parking: 'Parking inside the gate; valet from 7 pm.', note: '' },
     stay: { show: false, title: 'Stay & travel', hotels: [], shuttles: [], contacts: [] },
-    gallery: { show: false, title: 'Moments', items: [] },
+    gallery: { show: true, title: 'Four sides of us', items: [{ photo: 'asset:photo-candle', caption: 'After dinner' }, { photo: 'asset:photo-courtyard', caption: 'The long way round' }, { photo: 'asset:photo-laughing', caption: 'She told the joke first' }, { photo: 'asset:photo-palace', caption: 'Nearly home' }] },
     info: { show: true, title: 'Good to know', intro: 'A few details for the two days.', items: [
       { icon: 'dress', title: 'Dress', text: 'Bright colours for the sangeet, yellow for the haldi, traditional for the wedding.' },
       { icon: 'weather', title: 'Weather', text: 'Cold February nights; heaters on the lawn, but bring a shawl.' },
       { icon: 'food', title: 'Food', text: 'Punjabi feast with a live tandoor; vegetarian and non-vegetarian counters.' },
       { icon: 'info', title: 'The mandap', text: 'The pheras take about an hour; seats around the mandap for elders.' } ]},
-    contacts: { show: false, title: 'For any help', items: [] },
-    faq: { show: false, title: 'Questions & answers', items: [] },
+    contacts: { show: true, title: 'Ask us', items: [{ name: 'Arjan', role: 'Travel and stay', phone: '+91 98765 43210' }] },
+    faq: { show: true, title: 'Questions', items: [{ q: 'Can I bring my children?', a: 'Yes, please do. Add them to your count when you reply.' }, { q: 'How long are the pheras?', a: 'About an hour. There are chairs around the mandap for elders.' }] },
     custom: { show: false, items: [] },
     rsvp: { show: true, title: 'Will you bless us?', note: 'Please let us know by 31 January.', deadline: '2027-01-31', allowGuestCount: true, maxGuests: 5, askEvents: true, askDiet: true },
     closing: { show: true, title: 'With love & gratitude', monogram: 'M & J', message: 'Thank you for being part of our story.', coupleMessage: 'We can’t wait to see you under the mandap.', signature: 'Mehak & Jaiveer' }

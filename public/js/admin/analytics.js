@@ -1,4 +1,4 @@
-// Command Centre · Traffic, Behaviour, Devices — real visitor numbers from admin_analytics (India time).
+// Nyota HQ · Traffic, Behaviour, Devices — real visitor numbers from admin_analytics (India time).
 // No sample data: an empty period says so, and says when counting started.
 import { $, svg, rpc, num, countUp } from './core.js';
 import { lineChart, barChart, barList, funnel } from './charts.js';
@@ -91,7 +91,7 @@ function emptyState(cur) {
   const since = cur.since ? new Date(cur.since).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
   return $('article', { class: 'cc-empty cc-an-empty' }, $('div', { class: 'cc-empty-ico' }, svg(I.pulse, 'cc-ico')),
     $('div', {}, $('h3', { text: since ? 'No visits in this period' : 'No visits recorded yet' }),
-      $('p', { text: since ? `Counting started on ${since}. Choose a longer period to see more.` : 'Counting starts the moment this update goes live. Visits from your own browser while you use the Command Centre are left out.' })));
+      $('p', { text: since ? `Counting started on ${since}. Choose a longer period to see more.` : 'Counting starts the moment this update goes live. Visits from your own browser while you use Nyota HQ are left out.' })));
 }
 
 /* ── screens ── */

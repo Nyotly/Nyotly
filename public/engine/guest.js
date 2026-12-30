@@ -3,6 +3,7 @@
 // /preview/<template>  → template preview with demo content (nothing is saved)
 import { loadTemplate } from './templates/setup.js';
 import { renderInvitation, longDate, h, nameSpan, namesText } from './render.js';
+import { forHost } from './library/host.js';
 import { rsvpSection } from './rsvp.js';
 import { OPENINGS } from './openings/list.js';
 import { makeBook } from './book.js';
@@ -11,6 +12,7 @@ import { createMusic, mountMusicControls } from './music.js';
 import { mountExtras } from './guest-extras.js';
 
 const app = document.getElementById('app');
+const FONT_WAIT = 2500;   // lettering comes from another company's server; a slow or blocked one must never hold the invitation back
 
 function fail(title, text) {
   app.replaceChildren(h('div', { class: 'boot' }, h('div', {},
@@ -18,9 +20,11 @@ function fail(title, text) {
     h('h1', { text: title }), h('p', { text }), h('p', {}, h('a', { href: '/' }, 'Go to NYOTLY')))));
 }
 
-function loadCss(href) {
+/** `wait`: go on after this many ms even if the file has not answered (it still applies when it arrives). */
+function loadCss(href, wait = 0) {
   if (!href) return Promise.resolve();
   return new Promise(res => {
+    if (wait) setTimeout(res, wait);
     if (document.querySelector(`link[rel="stylesheet"][href="${href}"]`)) return res();   // a rel=preload hint for the same file is not a loaded stylesheet
     const l = h('link', { rel: 'stylesheet', href }); l.onload = l.onerror = () => res(); document.head.append(l);
   });
@@ -40,7 +44,7 @@ async function studioPage({ config, content, slug = null, mode, guest = null, se
   document.body.dataset.theme = config.id;
   const [{ renderStudio, animate, fontsUrl }, { mountStudioOpening }, { cleanDoc }] = await Promise.all([import('./studio/render.js'), import('./studio/opening.js'), import('./studio/model.js')]);
   content = { ...content, studio: { ...content.studio, doc: cleanDoc(content.studio?.doc) } };
-  const doc = content.studio.doc; await Promise.all([loadCss(config.theme.stylesheet), loadCss(fontsUrl(doc, content))]);
+  const doc = content.studio.doc; await Promise.all([loadCss(config.theme.stylesheet), loadCss(fontsUrl(doc, content), FONT_WAIT)]);
   document.title = `${namesText(content.cover) || 'Invitation'} · ${config.titleSuffix || 'Invitation'}`; document.querySelector('meta[name=theme-color]')?.setAttribute('content', doc.pal[0]);
   const image = media ? ref => ref?.startsWith('media:') ? (media[ref.slice(6)] ? { src: media[ref.slice(6)], alt: '' } : null) : null : undefined;
   const view = renderStudio({ config, content, image, isDemo, shareUrl: slug ? `${location.origin}/i/${slug}` : location.href, rsvp: rsvpSection({ slug, mode, guest, settings }) });
@@ -68,6 +72,10 @@ async function main() {
     // the Heirloom seal shows the demo monogram; with a visitor's names it takes their initials instead
     if ((clean(qs.get('a')) || clean(qs.get('b'))) && config.opening?.type === 'heirloom') content = { ...content, closing: { ...content.closing, monogram: '' } };
     // try the owner's-own-song option in a preview: ?song=<YouTube link> (only designs that offer it; only real YouTube links play)
+    // the three versions of a wedding card: ?from=bride | groom shows the sample as one family would send it
+    if (/^(bride|groom)$/.test(qs.get('from') || '') && config.versions) { const from = qs.get('from'), v = config.versions[from] || {}, fam = content.family || {}, off = from === 'groom' ? 'bride' : 'groom';
+      content = { ...content, family: { ...fam, members: (fam.members || []).filter(m => m.side !== off), [`${off}Family`]: '' } };
+      for (const k of Object.keys(v)) content[k] = { ...content[k], ...v[k] }; content.cover = { ...content.cover, hostSide: from }; }
     if (qs.get('song')) content = { ...content, music: { ...content.music, enabled: true, track: 'youtube', youtube: String(qs.get('song')).slice(0, 500) } };
   } else if (parts[0] === 'i' && parts[1]) {
     slug = parts[1].toLowerCase();
@@ -75,7 +83,7 @@ async function main() {
     if (inline) {
       try {
         const data = JSON.parse(inline.textContent);
-        config = await loadTemplate(data.templateId); content = data.content; isDemo = data.isDemo; mode = 'live'; guest = data.guest || null; settings = data.settings || null;
+        config = await loadTemplate(data.templateId, { made: data.made, look: data.content?.page?.look, isDemo: data.isDemo }); content = data.content; isDemo = data.isDemo; mode = 'live'; guest = data.guest || null; settings = data.settings || null;
       } catch { /* fall back to the API */ }
     }
     let r;
@@ -86,25 +94,29 @@ async function main() {
     if (r.status === 403) return fail('This invitation is almost ready', 'The hosts are still preparing it. Please check back soon — the same link will work once it is published.');
     if (!r.ok) return fail('Something went wrong', 'Please try again in a moment.');
     const data = await r.json();
-    config = await loadTemplate(data.templateId);
+    config = await loadTemplate(data.templateId, { made: data.made, look: data.content?.page?.look, isDemo: data.isDemo });
     if (!config) return fail('Design unavailable', 'Please try again later.');
     content = data.content; isDemo = data.isDemo; mode = 'live';
     }
   } else return fail('Invitation not found', 'Please check the link you were sent.');
 
-  if (config.studio) return studioPage({ config, content, slug, mode, guest, settings, isDemo });
+  const pdf = mode === 'live' && new URLSearchParams(location.search).has('pdf');
+  if (config.studio && !pdf) return studioPage({ config, content, slug, mode, guest, settings, isDemo });
+  const from = mode === 'live' && /^(bride|groom)$/.exec(new URLSearchParams(location.search).get('from') || '')?.[0]; content = forHost(content, from);
+  if (pdf) return (await import('./pdf/guest.js')).guestPdf({ app, config, content, guest });   // the same details as a PDF, from the second link in the message
   document.body.dataset.theme = config.id;
   // only this design's opening is downloaded; it travels alongside the styles
   const type = Object.hasOwn(OPENINGS, config.opening?.type || '') ? config.opening.type : 'envelope';
-  const openingMod = import(OPENINGS[type][0]), heirloom = type === 'heirloom' ? await openingMod : null;
+  const own = config.own ? import(`/engine/templates/${config.id}/${config.dir ? `${config.dir}/` : ''}own.js`).catch(() => null) : null;   // a design that directs its own opening and page
+  const openingMod = own ? own.then(m => m || import(OPENINGS.envelope[0])) : import(OPENINGS[type][0]), heirloom = type === 'heirloom' ? await openingMod : null;
   openingMod.catch(() => {});
-  await Promise.all([loadCss(config.theme.stylesheet), loadCss(config.theme.fonts)]);
+  await Promise.all([loadCss(config.theme.stylesheet), loadCss(config.theme.fonts, FONT_WAIT), own]);
 
   const c = content.cover;
   document.title = `${namesText(c)} · ${config.titleSuffix || 'Wedding invitation'}`;
   const when = eventInstant(c.date, c.time, config.timezoneOffset);
 
-  const shareUrl = slug ? `${location.origin}/i/${slug}` : location.href;
+  const shareUrl = slug ? `${location.origin}/i/${slug}${from ? `?from=${from}` : ''}` : location.href;   // shared on as the same side's card
   const view = renderInvitation({ config, content, isDemo, shareUrl, rsvp: rsvpSection({ slug, mode, guest, settings }) });
   app.replaceChildren(view.el);
   if (config.layout === 'book') makeBook(view.el, config);   // pages turned sideways (book designs)
@@ -146,10 +158,11 @@ async function main() {
     }
   }).catch(() => {});
   // if the opening cannot load, the guest still gets the invitation
-  const opening = skipEnvelope ? null : await openingMod.then(m => m[OPENINGS[type][1]], () => null);
+  const opening = skipEnvelope ? null : await openingMod.then(m => own && m.opening || m[OPENINGS[type][1]], () => null);
   if (opening) await opening({ config, music, names: [c.partnerA, c.partnerB || ''], dateText: when ? longDate(when) : '', content, motion: () => motionMod });
   openingDone = true;
   if (namesHeld) motionMod.namesArrival(view.el);
+  if (config.acts) import('./acts.js').then(m => m.mountActs(view.el, config)).catch(() => {});
   document.dispatchEvent(new CustomEvent('nyotly:opened'));
   if (!still) mountMusicControls(music);
   // when shown inside the NYOTLY homepage demo, the page can pause the music when the visitor scrolls away

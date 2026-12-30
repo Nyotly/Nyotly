@@ -1,0 +1,36 @@
+@import url(/engine/kit.css);
+/* Tilgul: a black Chandrakala sari on white cotton, with one orange sun. Vesper Libre has the sharp cut of Marathi book type. */
+[data-theme="makar-sankranti-001"]{--bg:#FBF7EF;--card:#FFFFFF;--ink:#17121A;--soft:#544A50;--main:#A83208;--main-d:#141014;--accent:#F26A1B;--title:#17121A;--name:#17121A;--r:2px;--rb:2px;--tw:900;--track:-.005em;--art-h:52svh;--path:solid;--seal:50%;
+  --display:"Vesper Libre","Tiro Devanagari Hindi",serif;--body:"Mukta",system-ui,sans-serif;--divider:url(/engine/templates/makar-sankranti-001/assets/divider.svg);--dw:230px;--dh:32px;--name-size:clamp(2.5rem,11.4vw,4.2rem);
+  --butti:radial-gradient(circle,rgba(249,243,231,.15) 0 1.3px,transparent 1.8px);
+  --kinar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='22'%3E%3Cpath fill='%23141014' d='M0 0h40v22H0z'/%3E%3Cpath fill='%23F26A1B' d='M0 0h40v2H0zM0 18l10-12 10 12z'/%3E%3Cpath fill='%23F9F3E7' d='M20 18l10-12 10 12zM0 20.500h40v1.500H0z'/%3E%3C/svg%3E")}
+[data-theme="makar-sankranti-001"] .cover-heading{letter-spacing:.02em;text-transform:none;font-size:1.08rem}
+@media (max-aspect-ratio:1/1),(max-width:899px){[data-theme="makar-sankranti-001"] .inv[data-lcover=card] .cover-inner{position:relative;padding-top:48px;border:1px solid rgba(23,18,26,.14);border-top:0}
+[data-theme="makar-sankranti-001"] .inv[data-lcover=card] .cover-inner::before{content:"";position:absolute;inset:0 -1px auto;height:22px;background:var(--kinar) 50% 0/40px 22px}}
+/* the invitation is the black sari itself: woven dots, border at both ends */
+[data-theme="makar-sankranti-001"] .invite-card{position:relative;padding-block:64px;background:var(--butti) 0 0/26px 26px,var(--butti) 13px 13px/26px 26px,#141014;--ink:#FFFDF8;--soft:#E3D8CC;--main:#FFB56B;--name:#fff;color:#FFFDF8;--line:transparent}
+[data-theme="makar-sankranti-001"] .invite-card::before,[data-theme="makar-sankranti-001"] .invite-card::after{content:"";position:absolute;inset:0 0 auto;height:22px;border:0;opacity:1;background:var(--kinar) 50% 0/40px 22px}[data-theme="makar-sankranti-001"] .invite-card::after{inset:auto 0 0}
+/* countdown under the wheel of the year */
+[data-theme="makar-sankranti-001"] .sec-countdown{max-width:none;position:relative;margin-top:30px;padding-bottom:64px;background:var(--kinar) 50% 0/40px 22px repeat-x,var(--kinar) 50% 100%/40px 22px repeat-x,radial-gradient(ellipse 340px 190px at 50% 100%,rgba(242,106,27,.62),transparent),#141014;--ink:#fff;--title:#fff;--line:rgba(255,255,255,.3);--main:#FFB56B;color:#fff}
+[data-theme="makar-sankranti-001"] .sec-countdown:not(.sec-cover)::before{display:none}[data-theme="makar-sankranti-001"] .sec-countdown .cd-grid{max-width:520px;margin-inline:auto}
+/* programme: a thread with til-gul on it */
+[data-theme="makar-sankranti-001"] .inv[data-lcards=path] .evs::before{border-left:2px solid #17121A}
+[data-theme="makar-sankranti-001"] .inv[data-lcards=path] .evs::after{background:radial-gradient(circle at 36% 30%,#FFE9C0 0 12%,#E3A65A 30%,#B06F2C 62%,#6E3C12)}
+[data-theme="makar-sankranti-001"] .evs-dress{background:#17121A;color:#fff}
+[data-theme="makar-sankranti-001"] .info-ico{background:#17121A}
+[data-theme="makar-sankranti-001"] .rsvp-seal{background:radial-gradient(circle,#C2410C 0 58%,#A83208 100%)}
+[data-theme="makar-sankranti-001"] .closing-title{color:#A83208}
+/* opening */
+body[data-theme="makar-sankranti-001"] .env.sc{--sc-bg:#0D0A0D;--sc-ink:#FBF7EF;--sc-accent:#FF9A3C;--sc-name:#FFFFFF;--sc-hi:#FFB56B;--sc-say:8.6%;--sc-size:11.4cqw;--sc-weight:900;--sc-pill:rgba(20,16,20,.94)}
+[data-theme="makar-sankranti-001"] .sc .orbit{transform:rotate(56deg)}
+[data-theme="makar-sankranti-001"] .sc .rays{transform:scale(.72);opacity:.75}[data-theme="makar-sankranti-001"] .sc .hot,[data-theme="makar-sankranti-001"] .sc .glint{opacity:0}[data-theme="makar-sankranti-001"] .sc .daylight{opacity:.18}[data-theme="makar-sankranti-001"] .sc .glint{transform:scale(.3,1)}
+[data-theme="makar-sankranti-001"] .sc:not(.s-begun) .suraj{animation:msPulse 4s ease-in-out infinite}@keyframes msPulse{50%{transform:scale(1.07)}}
+[data-theme="makar-sankranti-001"] .sc.s-move .orbit{transform:none;transition:transform 1.35s cubic-bezier(.45,0,.2,1)}
+[data-theme="makar-sankranti-001"] .sc.s-move .daylight{opacity:1;transition:opacity 1.5s}
+[data-theme="makar-sankranti-001"] .sc.s-lit .rays{transform:rotate(45deg);opacity:1;transition:transform 1.2s cubic-bezier(.2,1.5,.4,1),opacity .4s}
+[data-theme="makar-sankranti-001"] .sc.s-lit .hot{opacity:1;transition:opacity .4s}[data-theme="makar-sankranti-001"] .sc.s-lit .glint{opacity:.9;transform:none;transition:opacity .6s,transform .9s ease-out}
+[data-theme="makar-sankranti-001"] .sc.s-share .t0{transform:translate(-34px,60px);animation:msHop0 .75s cubic-bezier(.4,0,.6,1)}
+[data-theme="makar-sankranti-001"] .sc.s-share .t1{transform:translate(0,112px);animation:msHop1 .85s .14s cubic-bezier(.4,0,.6,1) backwards}
+[data-theme="makar-sankranti-001"] .sc.s-share .t2{transform:translate(34px,60px);animation:msHop2 .75s .28s cubic-bezier(.4,0,.6,1) backwards}
+@keyframes msHop0{0%{transform:none}45%{transform:translate(-24px,-44px)}}@keyframes msHop1{0%{transform:none}40%{transform:translate(0,-44px)}}@keyframes msHop2{0%{transform:none}45%{transform:translate(24px,-44px)}}
+[data-theme="makar-sankranti-001"] .inv{--foot:url(/engine/templates/makar-sankranti-001/assets/cover.svg);--foot-r:1.2}

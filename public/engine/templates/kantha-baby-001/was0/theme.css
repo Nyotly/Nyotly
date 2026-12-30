@@ -1,0 +1,18 @@
+@import url(/engine/kit.css);
+/* Kantha (kantha-baby-001): a grandmother’s kantha quilt. Madder, indigo, ochre and leaf thread on old cotton.
+   Cover scene: scripts/art/upgrade_batch2.py. */
+[data-theme="kantha-baby-001"]{--bg:#FBF3E2;--card:#FFFDF6;--ink:#2B2F45;--soft:#565A70;--main:#A83028;--main-d:#86241E;--accent:#27548E;--title:#27548E;--name:#A83028;--r:8px;--name-size:clamp(3.6rem,18vw,6rem);--art-h:58svh;--art-pos:50% 50%;--dw:240px;--dh:30px;--track:0;--note:#F9E7C4;
+  --display:"Young Serif","Tiro Devanagari Hindi",serif;--body:"Nunito","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/kantha-baby-001/assets/divider.svg)}
+[data-theme="kantha-baby-001"]{--hand:"Caveat","Tiro Devanagari Hindi",cursive;--cotton:#FBF3E2;--kt-cotton:#FBF3E2;--kt-ink:#27548E;--kt-madder:#A83028;--kt-marigold:#D9902A}
+[data-theme="kantha-baby-001"] .inv{background:url(/engine/templates/kantha-baby-001/assets/cotton.svg) 0 0/160px 160px,var(--bg)}
+[data-theme="kantha-baby-001"] .inv[data-lcover=poster] .k-art{-webkit-mask:none;mask:none;object-fit:contain;background:#FBF3E2}
+[data-theme="kantha-baby-001"] :is(.eyebrow,.cover-heading){font:600 1.5rem/1.15 var(--hand);letter-spacing:0;text-transform:none}
+[data-theme="kantha-baby-001"] .cover-sub{color:#2F6A40}
+/* every card is a patch with a stitched hem */
+[data-theme="kantha-baby-001"] :is(.evs-body,.vn-card,.info-item,.invite-card){outline:2px dashed rgba(39,84,142,.5);outline-offset:-8px;box-shadow:0 18px 28px -24px #5A3A1A}
+[data-theme="kantha-baby-001"] .invite-card{outline-color:#C23A35;background:#F9E7C4;padding:42px 26px}
+[data-theme="kantha-baby-001"] .cd-cell{outline:2px dashed rgba(255,253,246,.8);outline-offset:-6px;border-radius:10px}[data-theme="kantha-baby-001"] .cd-cell:nth-child(2){background:#27548E}[data-theme="kantha-baby-001"] .cd-cell:nth-child(3){background:#2F6A40}[data-theme="kantha-baby-001"] .cd-cell:nth-child(4){background:#8A5410}
+[data-theme="kantha-baby-001"] .rsvp-seal{outline:2px dashed #FFF3DC;outline-offset:-9px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="kantha-baby-001"] .inv[data-lcover=poster] .k-art{object-fit:cover}}
+[data-theme="kantha-baby-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="kantha-baby-001"] .inv{--foot:url(/engine/templates/kantha-baby-001/assets/cover.svg);--foot-r:1.2}

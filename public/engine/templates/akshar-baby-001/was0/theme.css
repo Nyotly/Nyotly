@@ -1,0 +1,15 @@
+@import url(/engine/kit.css);
+/* Akshar (akshar-baby-001): the name written in rice. Kumkum-red silk, a brass plate, marigolds and a gold ring.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="akshar-baby-001"]{--bg:#FFF8EC;--card:#FFFDF7;--ink:#33201A;--soft:#6B4C40;--main:#A81C24;--main-d:#7E101A;--accent:#D9A02C;--title:#A81C24;--name:#A81C24;--r:8px;--tw:600;--name-size:clamp(3.6rem,18vw,6rem);--art-h:55svh;--art-pos:50% 46%;--dw:200px;--dh:34px;
+  --display:"Laila";--body:"Mulish","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/akshar-baby-001/assets/divider.svg)}
+[data-theme="akshar-baby-001"]{--hand:"Kalam","Laila",cursive}
+[data-theme="akshar-baby-001"] :is(.cover-names,.invite-names,.closing-sig){font-family:var(--hand);font-weight:700}[data-theme="akshar-baby-001"] .cover-names{line-height:1.02}
+[data-theme="akshar-baby-001"] .invite-blessing{font-family:"Laila",serif}
+/* the invitation is a plate of rice paper with a brass rim */
+[data-theme="akshar-baby-001"] .invite-card{border-radius:30px;background:radial-gradient(circle,#EFE3C8 0 .8px,transparent 1.2px) 0 0/9px 9px,#FFFDF7;box-shadow:0 0 0 6px #C9962E,0 0 0 8px #F6DC8A,0 0 0 14px #A87A1E,0 26px 40px -24px #5A2A08;margin-top:14px;margin-bottom:14px}
+[data-theme="akshar-baby-001"] .sec-countdown{max-width:none;background:#A81C24;--title:#FFE9B8;--main:#FFE9B8;--ink:#FFF3DC;color:#FFF3DC}
+[data-theme="akshar-baby-001"] .sec-countdown .cd-cell{background:#FFF8EC;color:#A81C24}[data-theme="akshar-baby-001"] .sec-countdown :is(.eyebrow,.sec-title){color:#FFE9B8}
+[data-theme="akshar-baby-001"] .rsvp-seal{background:radial-gradient(circle,#FFFBF0 0 58%,#C9962E 59% 63%,#F6DC8A 64% 70%,#A87A1E 71%);color:#A81C24}
+[data-theme="akshar-baby-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="akshar-baby-001"] .inv{--foot:url(/engine/templates/akshar-baby-001/assets/cover.svg);--foot-r:1.2}

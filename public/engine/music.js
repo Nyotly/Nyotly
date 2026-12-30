@@ -2,11 +2,11 @@
 // • Never autoplays: playback starts only inside the guest's tap on the seal/opening element.
 // • Gentle default volume with a fade-in; visible pause/resume and mute controls.
 // • Remembers the guest's choice; pauses when the tab is hidden; degrades gracefully if blocked.
-import { tracks, trackFiles, resolveTrack, youtubeId, allowsYouTubeSong } from './music/library.js';
+import { tracks, trackFiles, resolveTrack, youtubeId, allowsYouTubeSong } from './songs.js';
 
 const PREF = 'nyotly-music';
 const pref = {
-  get() { try { return localStorage.getItem(PREF) !== 'off'; } catch { return true; } },
+  get(optIn) { try { const v = localStorage.getItem(PREF); return optIn ? v === 'on' : v !== 'off'; } catch { return !optIn; } },   // optIn: silent until the guest asks for music
   set(on) { try { localStorage.setItem(PREF, on ? 'on' : 'off'); } catch {} }
 };
 const saveData = () => !!navigator.connection?.saveData;
@@ -25,7 +25,7 @@ export function createMusic(config, content) {
   const volume = Math.min(1, Math.max(0, config.music?.volume ?? .35));
   const fadeIn = (config.music?.fadeInMs ?? 2500) / 1000;
   const listeners = new Set();
-  let audio = null, ctx = null, gain = null, state = 'idle', wanted = pref.get(), muted = false, autoPaused = false;
+  let audio = null, ctx = null, gain = null, state = 'idle', wanted = pref.get(config.music?.optIn), muted = false, autoPaused = false;
 
   const emit = () => listeners.forEach(fn => fn(api));
   const set = s => { state = s; emit(); };

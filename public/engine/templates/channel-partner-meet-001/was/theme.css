@@ -1,0 +1,23 @@
+@import url(/engine/kit.css);
+/* In Gear: soft peach, deep indigo, friendly heavy grotesque; blocks that lock into each other. */
+[data-theme="channel-partner-meet-001"]{--bg:#FFF3EB;--card:#FFFFFF;--ink:#1B1955;--soft:#54518A;--main:#2C2A7C;--main-d:#1B1955;--accent:#EE8259;--title:#2C2A7C;--r:22px;--tw:800;--track:-.02em;--name-size:clamp(2.5rem,11.4vw,4rem);--name-size-wide:clamp(2.8rem,4.6vw,4.4rem);
+  --display:"Bricolage Grotesque",sans-serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/channel-partner-meet-001/assets/divider.svg);--dw:210px;--dh:35px;--art-h:46svh;--art-pos:50% 50%}
+[data-theme="channel-partner-meet-001"] .cover-heading{letter-spacing:0;text-transform:none;font-size:1rem;color:#A63F1B}
+/* a jigsaw tab on top of the big blocks */
+[data-theme="channel-partner-meet-001"] :is(.invite-card,.evs-list){position:relative}
+[data-theme="channel-partner-meet-001"] .evs-list::before{content:"";position:absolute;left:50%;top:-24px;width:52px;height:46px;margin-left:-26px;border-radius:50%;background:var(--main)}
+[data-theme="channel-partner-meet-001"] .evs-list{margin-top:44px;padding-top:18px!important}
+[data-theme="channel-partner-meet-001"] .invite-card{background:#FFD9C4;box-shadow:none;--soft:#3F3C74;padding-top:58px}
+[data-theme="channel-partner-meet-001"] .invite-card::before{content:"";position:absolute;inset:auto;left:50%;top:-16px;width:52px;height:46px;margin-left:-26px;border:0;border-radius:50%;background:#FFF3EB;opacity:1}
+[data-theme="channel-partner-meet-001"] .cd-cell:nth-child(even){background:#FFB797;color:#1B1955}
+[data-theme="channel-partner-meet-001"] .info-item{box-shadow:none}[data-theme="channel-partner-meet-001"] .info-item:nth-child(4n+2),[data-theme="channel-partner-meet-001"] .info-item:nth-child(4n+3){background:#E4E3FA}
+/* opening */
+body[data-theme="channel-partner-meet-001"] .env.sc{--sc-bg:#FBC6AA;--sc-ink:#1B1955;--sc-accent:#EE8259;--sc-name:#2C2A7C;--sc-say:9.5%;--sc-size:11.6cqw;--sc-weight:800;--sc-pill:#1B1955;--sc-pill-ink:#fff}
+.sc .cpL{transform:translateX(calc((var(--p) - 1)*66px))}.sc .cpR{transform:translateX(calc((1 - var(--p))*66px))}
+.sc .cpGear{transform:rotate(calc((var(--p) - 1)*var(--a)*.35))}
+.sc :is(.cpGlow,.cpSpark){opacity:0}.sc .cpSpark{transform:scale(.3)}
+.sc:not(.s-begun,.is-down) .cpL{animation:cpNudge 3.6s ease-in-out infinite}@keyframes cpNudge{50%{transform:translateX(-56px)}}
+.sc.s-lock .cpSpark{animation:cpSpark .7s ease-out both}@keyframes cpSpark{40%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+.sc.s-mesh .cpGear{transform:rotate(var(--a));transition:transform 4.6s cubic-bezier(.3,.1,.5,1)}
+.sc.s-mesh .cpGlow{opacity:1;transition:opacity .9s ease}
+[data-theme="channel-partner-meet-001"] .inv{--foot:url(/engine/templates/channel-partner-meet-001/assets/cover.svg);--foot-r:1.2}

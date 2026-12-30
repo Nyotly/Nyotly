@@ -4,6 +4,10 @@ import { Motion } from '/motion/motion.js';
 // only ever inserted with textContent, never innerHTML.
 import { toneFor } from './fields.js';
 import { eventInstant } from './schema.js';
+import { pageOrder } from './library/details.js';
+import { inviteMessage } from './library/message.js';
+import { forHost, mixedSides, sideOf, SIDE_LABEL } from './library/host.js';
+import { details } from './details.js';
 
 export function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -33,6 +37,7 @@ export function defaultImageResolver(config) {
     if (ref.startsWith('asset:')) {
       const name = ref.slice(6), a = config.assets[name];
       if (!a) return null;
+      if (a.src) return { src: a.src, alt: a.alt, w: a.w, h: a.h };   // a picture kept once, in the shared library
       return { src: `${base}${name}.webp`, srcset: `${base}${name}-800.webp 800w, ${base}${name}.webp 1600w`, alt: a.alt, w: a.w, h: a.h };
     }
     if (ref.startsWith('media:')) {
@@ -43,7 +48,7 @@ export function defaultImageResolver(config) {
   };
 }
 
-function img(res, sizes, cls, alt) {
+export function img(res, sizes, cls, alt) {
   if (!res) return null;
   const el = h('img', { class: ['img-fade', cls].filter(Boolean).join(' '), src: res.src, srcset: res.srcset || null, sizes, alt: alt ?? res.alt ?? '', width: res.w || null, height: res.h || null, loading: 'lazy', decoding: 'async' });
   const done = () => el.classList.add('is-loaded');
@@ -70,7 +75,7 @@ export function nameSpan(name, extra, who) {
 /* The language of a short line in its own script, so it gets the right letters and screen readers say it properly. */
 const SCRIPTS = [['hi', /[\u0900-\u097F]/], ['ur', /[\u0600-\u06FF]/], ['bn', /[\u0980-\u09FF]/], ['pa', /[\u0A00-\u0A7F]/], ['gu', /[\u0A80-\u0AFF]/], ['ta', /[\u0B80-\u0BFF]/], ['te', /[\u0C00-\u0C7F]/], ['kn', /[\u0C80-\u0CFF]/], ['ml', /[\u0D00-\u0D7F]/], ['he', /[\u0590-\u05FF]/]];
 let blessingLang = null;
-const scriptLang = t => blessingLang || SCRIPTS.find(([, re]) => re.test(t))?.[0] || 'en';
+export const scriptLang = t => blessingLang || SCRIPTS.find(([, re]) => re.test(t))?.[0] || 'en';
 
 /* Add to calendar: Google Calendar link + .ics file (Apple Calendar, Outlook, Android). */
 const icsDate = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
@@ -146,41 +151,62 @@ export function timer(target, style = 'classic', ctx, opts = {}) {
 }
 
 /* ───── Events: one designed card per function ───── */
+// Dress-code colour dots: read colour words in the dress code ("Shades of yellow", "Ivory and gold") and show matching swatches.
+const DRESS_COLOURS = [['yellow', '#E9C23B'], ['haldi', '#E9C23B'], ['mustard', '#C99A22'], ['marigold', '#EE9B1E'], ['orange', '#E8822E'], ['saffron', '#EE8A1F'], ['peach', '#F4BE9C'],
+  ['coral', '#EE7F6A'], ['red', '#B8242F'], ['maroon', '#741F2B'], ['wine', '#6B1E2E'], ['burgundy', '#6E1A2B'], ['pink', '#EBA0B5'], ['rose', '#D98A98'], ['blush', '#EDC3C3'], ['magenta', '#B0306A'],
+  ['fuchsia', '#C13584'], ['lavender', '#B9A6D8'], ['lilac', '#C3A6D6'], ['purple', '#6C3D8F'], ['blue', '#3C64A8'], ['navy', '#1F2E55'], ['teal', '#1E7A78'], ['turquoise', '#3AB1B0'],
+  ['mint', '#A8DCC0'], ['green', '#3E8A55'], ['emerald', '#1F7A55'], ['sage', '#A3B596'], ['olive', '#7A7B3A'], ['ivory', '#F6EEDB'], ['cream', '#F2E6C9'], ['white', '#FFFFFF'], ['beige', '#E3D2B4'],
+  ['gold', 'linear-gradient(135deg,#F6E3A1,#C9A04A 55%,#8E6A22)'], ['silver', 'linear-gradient(135deg,#F4F4F4,#B8BCC2 55%,#80858C)'], ['black', '#1E1C1C'], ['grey', '#8E8E8E'], ['gray', '#8E8E8E'],
+  ['pastel', ['#F6D6DE', '#D6E8DB', '#DCD6F0', '#F6E9C6']], ['jewel', ['#1F7A55', '#6B1E2E', '#1F2E55', '#C9A04A']], ['bright', ['#E9C23B', '#E8822E', '#C13584', '#3E8A55']]];
+function dressDots(text) {
+  const t = String(text || '').toLowerCase(), out = [];
+  for (const [word, col] of DRESS_COLOURS) if (new RegExp(`\\b${word}`).test(t)) for (const c of [].concat(col)) if (!out.includes(c) && out.length < 5) out.push(c);
+  if (!out.length) return null;
+  return h('span', { class: 'dress-dots', 'aria-hidden': 'true' }, out.map(c => h('i', { style: `background:${c}` })));
+}
+function eventIcon(name, icons) {
+  if (!icons) return null; const n = String(name || '').toLowerCase();
+  const hit = Object.keys(icons).find(k => k.split('|').some(w => n.includes(w)));
+  return hit ? h('img', { class: 'evs-icon', src: icons[hit], alt: '', width: 120, height: 120, loading: 'lazy', decoding: 'async' }) : null;
+}
+
 function eventSpotlight(c, items, ctx) {
   const cover = ctx.content.cover;
-  const timerStyle = c.timer || 'minimal';
+  const timerStyle = c.timer || 'minimal', mixed = mixedSides(items);
   return h('section', { class: 'sec sec-events sec-events-spotlight' }, secHead(c.title),
     h('div', { class: 'evs-list' }, items.map(e => {
       const style = ['classic', 'photo', 'arch', 'minimal'].includes(e.style) ? e.style : 'classic';
       const tone = toneFor(e.name, e.tone);
       const res = ctx.image(e.photo);
-      const q = encodeURIComponent([e.venue].filter(Boolean).join(', '));
-      const maps = e.mapsUrl || (e.venue ? `https://www.google.com/maps/search/?api=1&query=${q}` : null);
+      const q = encodeURIComponent([e.venue, e.address].filter(Boolean).join(', '));
+      const maps = e.mapsUrl || (e.venue || e.address ? `https://www.google.com/maps/search/?api=1&query=${q}` : null);
       const when = `${fmtDate(e.at, { weekday: 'long', day: 'numeric', month: 'long' })}`;
       const time = `${timeOf(e.at)}${e.endAt ? ' – ' + timeOf(e.endAt) : ''}`;
       const media = res ? h('div', { class: 'evs-media' }, img(res, '(min-width: 700px) 600px, 92vw', null, e.name)) : (style === 'photo' || style === 'arch' ? h('div', { class: 'evs-media evs-media-empty', 'aria-hidden': 'true' }) : null);
       return h('article', { class: `evs evs-${style} tone-${tone}${res ? ' has-photo' : ''}`, 'data-ev': e.id || null },
         media,
         h('div', { class: 'evs-body' },
+          eventIcon(e.name, ctx.config.eventIcons),
           h('p', { class: 'evs-when', text: when }),
           h('h3', { class: 'evs-name', text: e.name }),
           h('p', { class: 'evs-time' }, h('time', { datetime: e.at.toISOString(), text: time })),
-          e.venue ? h('p', { class: 'evs-venue', text: e.venue }) : null,
-          e.dressCode ? h('p', { class: 'evs-dress' }, h('span', { text: 'Dress code' }), ' ', h('b', { text: e.dressCode })) : null,
+          mixed && sideOf(e) !== 'both' ? h('p', { class: 'evs-venue evs-side', text: SIDE_LABEL[sideOf(e)] }) : null,
+          e.venue || e.address ? h('p', { class: 'evs-venue', text: [e.venue, e.address].filter(Boolean).join(', ') }) : null,
+          e.dressCode ? h('p', { class: 'evs-dress' }, h('span', { text: 'Dress code' }), ' ', h('b', { text: e.dressCode }), ctx.config.dressDots ? dressDots(e.dressCode) : null) : null,
           e.description ? h('p', { class: 'evs-desc', text: e.description }) : null,
           timerStyle !== 'none' && e.at > Date.now() ? timer(e.at, timerStyle, ctx, { short: true }) : null,
           h('div', { class: 'evs-actions' },
             maps ? h('a', { class: 'evs-link', href: maps, target: '_blank', rel: 'noopener noreferrer' }, 'Directions') : null,
-            ctx.config.calendar !== false ? calendarLinks({ title: `${e.name} · ${namesText(cover)}`, start: e.at, end: e.endAt, location: e.venue, details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }, true) : null)));
+            ctx.config.calendar !== false ? calendarLinks({ title: `${e.name} · ${namesText(cover)}`, start: e.at, end: e.endAt, location: [e.venue, e.address].filter(Boolean).join(', '), details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }, true) : null)));
     })));
 }
 
-const para = (txt, cls) => txt ? h('div', { class: cls }, String(txt).split(/\n+/).map(t => h('p', { text: t }))) : null;
+export const para = (txt, cls) => txt ? h('div', { class: cls }, String(txt).split(/\n+/).map(t => h('p', { text: t }))) : null;
 const tel = p => String(p || '').replace(/[^\d+]/g, '');
-const safeLink = u => { try { return new URL(u).protocol === 'https:' ? u : null; } catch { return null; } };
+export const safeLink = u => { try { return new URL(u).protocol === 'https:' ? u : null; } catch { return null; } };
 const kv = (label, val) => val ? h('div', { class: 'kv' }, h('dt', { text: label }), h('dd', { text: val })) : null;
 
-function secHead(title, eyebrow) {
+export function secHead(title, eyebrow) {
   return h('header', { class: 'sec-head' }, eyebrow ? h('p', { class: 'eyebrow', text: eyebrow }) : null, h('h2', { class: 'sec-title', text: title }), ornament());
 }
 
@@ -259,9 +285,10 @@ export const sections = {
           h('div', { class: 'ev-mark' }, rose()),
           h('div', { class: 'ev-body' },
             h('h3', { text: e.name }),
-            e.venue ? h('p', { class: 'ev-venue', text: e.venue }) : null,
+            mixedSides(items) && sideOf(e) !== 'both' ? h('p', { class: 'ev-venue ev-side', text: SIDE_LABEL[sideOf(e)] }) : null,
+            e.venue || e.address ? h('p', { class: 'ev-venue', text: [e.venue, e.address].filter(Boolean).join(', ') }) : null,
             e.description ? h('p', { class: 'ev-desc', text: e.description }) : null,
-            ctx.config.calendar !== false ? calendarLinks({ title: `${e.name} · ${namesText(ctx.content.cover)}`, start: e.at, end: e.endAt, location: e.venue, details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }, true) : null,
+            ctx.config.calendar !== false ? calendarLinks({ title: `${e.name} · ${namesText(ctx.content.cover)}`, start: e.at, end: e.endAt, location: [e.venue, e.address].filter(Boolean).join(', '), details: ctx.shareUrl ? `Invitation: ${ctx.shareUrl}` : '' }, true) : null,
             img(ctx.image(e.photo), '(min-width: 700px) 300px, 60vw', 'ev-photo', e.name))
         )))
       ))
@@ -297,17 +324,17 @@ export const sections = {
 
   family(c, ctx) {
     const members = (c.members || []).filter(m => m.name);
-    if (!c.brideFamily && !c.groomFamily && !c.message && !c.intro && !members.length && !c.hosts) return null;
-    const col = (t, txt) => txt ? h('div', { class: 'fam-col' }, h('h3', { text: t }), h('p', { text: txt })) : null;
-    const side = k => members.filter(m => m.side === k);
+    if (!c.brideFamily && !c.groomFamily && !c.bridePhoto && !c.groomPhoto && !c.message && !c.intro && !members.length && !c.hosts) return null;
+    const col = (t, txt, ph) => { const res = ctx.image(ph); return txt || res ? h('div', { class: 'fam-col' }, img(res, '(min-width: 700px) 260px, 86vw', 'fam-side-photo', t), h('h3', { text: t }), txt ? h('p', { text: txt }) : null) : null; };
+    const side = k => members.filter(m => m.side === k), own = l => ctx.content.cover?.hostSide === 'groom' ? l.reverse() : l;   // the family sending the card comes first
     const memberList = (title, list) => list.length ? h('div', { class: 'fam-members' }, title ? h('h3', { text: title }) : null,
       h('ul', {}, list.map(m => h('li', { class: 'fam-m' }, img(ctx.image(m.photo), '96px', 'fam-photo', m.name), h('b', { text: m.name }), m.relation ? h('span', { text: m.relation }) : null)))) : null;
     return h('section', { class: 'sec sec-family' },
       c.blessing ? h('p', { class: 'blessing', lang: scriptLang(c.blessing), text: c.blessing }) : null,
       secHead(c.title),
       para(c.intro, 'fam-intro'),
-      h('div', { class: 'fam-grid' }, col(c.brideTitle, c.brideFamily), col(c.groomTitle, c.groomFamily)),
-      memberList(c.brideTitle, side('bride')), memberList(c.groomTitle, side('groom')), memberList(null, side('both')),
+      h('div', { class: 'fam-grid' }, ...own([col(c.brideTitle, c.brideFamily, c.bridePhoto), col(c.groomTitle, c.groomFamily, c.groomPhoto)])),
+      ...own([memberList(c.brideTitle, side('bride')), memberList(c.groomTitle, side('groom'))]), memberList(null, side('both')),
       c.hosts ? h('p', { class: 'fam-hosts' }, h('span', { text: 'Hosted by ' }), h('b', { text: c.hosts })) : null,
       c.message ? h('p', { class: 'fam-msg', text: c.message }) : null);
   },
@@ -336,16 +363,28 @@ export const sections = {
     const cv = ctx.content.cover;
     const person = (k, first) => {
       const name = c['name' + k] || first;
-      const facts = [['Education', c['edu' + k]], ['Profession', c['work' + k]], ['Loves', c['hobbies' + k]], ['Speaks', c['langs' + k]]].filter(x => x[1]);
+      const facts = [['Fondly called', c['nickname' + k]], ['Education', c['edu' + k]], ['Profession', c['work' + k]], ['Loves', c['hobbies' + k]], ['Speaks', c['langs' + k]], ['Roots', c['roots' + k]], ['Journey', c['journey' + k]], ['World', c['world' + k]], ['Little secrets', c['secrets' + k]]].filter(x => x[1]);
+      const face = img(ctx.image(c['photo' + k]), '(min-width: 700px) 260px, 40vw', null, name) || h('span', { class: 'cp-initial', text: (name || '?').slice(0, 1) });
+      if (ctx.config.coupleFlip) {
+        // Tap the portrait: it turns over like a carved keepsake to show the person's own words on the back.
+        const back = h('div', { class: 'cp-back', 'aria-hidden': 'true' }, h('span', { class: 'cp-back-ini', text: (name || '?').slice(0, 1) }), h('b', { text: name }),
+          c['message' + k] ? h('q', { text: c['message' + k] }) : (c['bio' + k] ? h('span', { text: c['bio' + k] }) : null));
+        const card = h('button', { type: 'button', class: 'cp-portrait cp-flip', 'aria-pressed': 'false', 'aria-label': `Turn over ${name || 'portrait'}` }, h('span', { class: 'cp-face' }, face), back);
+        card.addEventListener('click', () => { const on = card.classList.toggle('is-flipped'); card.setAttribute('aria-pressed', String(on)); back.setAttribute('aria-hidden', String(!on)); });
+        return h('figure', { class: 'cp-person' }, card, h('figcaption', {}, h('b', { text: name }), c['bio' + k] ? h('span', { text: c['bio' + k] }) : null,
+          facts.length ? h('dl', { class: 'cp-facts' }, facts.map(([l, v]) => kv(l, v))) : null, h('small', { class: 'cp-hint', text: 'Tap the portrait to turn it' })));
+      }
       return h('figure', { class: 'cp-person' },
-        h('div', { class: 'cp-portrait' }, img(ctx.image(c['photo' + k]), '(min-width: 700px) 260px, 40vw', null, name) || h('span', { class: 'cp-initial', text: (name || '?').slice(0, 1) })),
+        h('div', { class: 'cp-portrait' }, face),
         h('figcaption', {}, h('b', { text: name }), c['bio' + k] ? h('span', { text: c['bio' + k] }) : null,
           facts.length ? h('dl', { class: 'cp-facts' }, facts.map(([l, v]) => kv(l, v))) : null,
           c['message' + k] ? h('q', { class: 'cp-msg', text: c['message' + k] }) : null));
     };
     return h('section', { class: 'sec sec-couple' }, secHead(c.title),
       h('div', { class: 'cp-pair' }, person('A', cv.partnerA), h('span', { class: 'cp-amp', 'aria-hidden': 'true', text: '&' }), person('B', cv.partnerB)),
-      c.story ? h('div', { class: 'cp-story' }, c.story.split(/\n+/).map(t => h('p', { class: 'line', text: t }))) : null);
+      c.story ? h('div', { class: 'cp-story' }, c.story.split(/\n+/).map(t => h('p', { class: 'line', text: t }))) : null,
+      (c.littleThings || []).length ? h('div', { class: 'cp-little' }, h('h3', { class: 'cp-little-t', text: 'The little things that make us, us' }),
+        h('dl', {}, c.littleThings.map(x => h('div', { class: 'cp-little-row' }, h('dt', { text: x.label }), h('dd', {}, h('span', { text: x.a || '—' }), h('span', { text: x.b || '—' })))))) : null);
   },
 
   // 3 · Our Story — first meeting, milestones (a gentle timeline), proposal, engagement
@@ -385,7 +424,7 @@ export const sections = {
     return h('section', { class: 'sec sec-stay' }, secHead(c.title), para(c.intro, 'sy-intro'),
       hotels.length ? h('div', { class: 'sy-hotels' }, hotels.map(x => h('article', { class: 'sy-hotel' },
         h('h3', { text: x.name }), x.address ? h('p', { class: 'sy-addr', text: x.address }) : null,
-        h('dl', { class: 'sy-facts' }, kv('Rooms', x.rooms), kv('Check-in', x.checkIn ? timeOf(new Date(`2000-01-01T${x.checkIn}:00`)) : ''), kv('Check-out', x.checkOut ? timeOf(new Date(`2000-01-01T${x.checkOut}:00`)) : '')),
+        h('dl', { class: 'sy-facts' }, kv('Rooms', x.rooms), kv('Check-in', x.checkIn ? timeOf(new Date(`2000-01-01T${x.checkIn}:00+05:30`)) : ''), kv('Check-out', x.checkOut ? timeOf(new Date(`2000-01-01T${x.checkOut}:00+05:30`)) : '')),
         x.note ? h('p', { class: 'sy-note', text: x.note }) : null,
         h('div', { class: 'sy-actions' },
           maps(x) ? h('a', { class: 'ct-btn', href: maps(x), target: '_blank', rel: 'noopener noreferrer' }, 'Directions') : null,
@@ -451,11 +490,11 @@ export const sections = {
 
   closing(c, ctx) {
     const url = ctx.shareUrl;
-    const text = `${namesText(ctx.content.cover)} — you're invited!`;
+    const text = inviteMessage(ctx.content, { url, occasion: ctx.config?.occasion, id: ctx.config?.id });
     const status = h('p', { class: 'share-status', 'aria-live': 'polite' });
     const share = async () => {
       try {
-        if (navigator.share) { await navigator.share({ title: text, url }); return; }
+        if (navigator.share) { await navigator.share({ title: namesText(ctx.content.cover), text }); return; }
         await navigator.clipboard.writeText(url); status.textContent = 'Link copied.';
       } catch (e) { if (e && e.name !== 'AbortError') status.textContent = url; }
     };
@@ -469,7 +508,7 @@ export const sections = {
       ornament(),
       url && c.share !== false ? h('div', { class: 'share-row' },
         h('button', { type: 'button', class: 'btn btn-gold', onclick: share }, 'Share invitation'),
-        h('a', { class: 'btn btn-line', href: `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, target: '_blank', rel: 'noopener noreferrer' }, 'Share on WhatsApp')) : null,
+        h('a', { class: 'btn btn-line', href: `https://wa.me/?text=${encodeURIComponent(text)}`, target: '_blank', rel: 'noopener noreferrer' }, 'Share on WhatsApp')) : null,
       status,
       h('a', { class: 'made-with', href: '/' }, 'Created with ', h('b', { text: 'NYOTLY' })));
   }
@@ -574,19 +613,21 @@ function buildScene(sc, config, eager) {
 }
 
 export function renderInvitation(opts) {
+  opts = { ...opts, content: forHost(opts.content) };
   const { config, content } = opts;
   const ctx = { ...opts, image: opts.image || defaultImageResolver(config), cleanups: [] };
   const root = h('article', { class: config.layout === 'story' ? 'inv inv-story' : 'inv', 'data-template': config.id });
   blessingLang = config.blessingLang || null;
   for (const k in config.look || {}) root.dataset['l' + k] = config.look[k];   // layout choices of kit designs (kit.css)
-  if (opts.isDemo) root.append(h('p', { class: 'demo-badge', text: 'Demo invitation · sample content' }));
-  let anchored = false;
+  if (opts.isDemo) root.append(h('p', { class: 'demo-badge', text: 'Sample invitation' }));
+  let anchored = false, css;
   const sceneOf = key => (config.scenes || []).find(sc => sc.sections?.includes(key));
   const built = new Map();
-  config.sectionOrder.forEach((key, idx) => {
+  pageOrder(config, content).forEach((key, idx) => {
     const c = content[key];
     if (!c || (key !== 'cover' && c.show === false)) return;
-    const el = sections[key] && sections[key](c, ctx);
+    if (details[key]) { if (c.show !== true) return; css ||= document.querySelector('link[href="/engine/details.css"]') || document.head.appendChild(h('link', { rel: 'stylesheet', href: '/engine/details.css' })); }
+    const el = details[key] ? details[key](c, ctx) : sections[key] && sections[key](c, ctx);
     if (!el) return;
     if (key !== 'cover' && !anchored) { el.id = 'after-cover'; anchored = true; }
     const eyebrow = config.eyebrows?.[key];
@@ -594,6 +635,11 @@ export function renderInvitation(opts) {
     const same = t => (t || '').toLowerCase().replace(/^the /, '').trim();   // “Where” over “Where” says nothing
     if (eyebrow && head && !head.querySelector('.eyebrow') && same(eyebrow) !== same(head.querySelector('.sec-title')?.textContent)) head.prepend(h('p', { class: 'eyebrow', text: eyebrow }));
     el.dataset.section = key;
+    const wish = config.parts?.[key], at = /left|right/.test(wish) && (c.title || '').length > 24 ? 'top' : wish;   // a small moving picture from the design's own art (parts.js)
+    if (at) {
+      const spot = h('div', { class: 'pt', 'data-sec': key, 'aria-hidden': 'true' }); el.classList.add('has-pt', `pt-${at}`);
+      if (head && (at === 'left' || at === 'right')) { const words = h('div', { class: 'pt-words' }, [...head.childNodes]); head.classList.add('has-pt-in'); head.append(spot, words); } else el.prepend(spot);
+    }
     const decor = config.decor?.[key];
     if (decor?.length) { el.classList.add('has-decor'); el.prepend(h('div', { class: 'sec-decor', 'aria-hidden': 'true' }, decor.map(d => h('img', { class: d.cls || '', src: d.src, srcset: d.srcset || null, sizes: d.srcset ? (d.sizes || '100vw') : null, alt: '', decoding: 'async', draggable: 'false', loading: key === 'cover' ? 'eager' : 'lazy', fetchpriority: key === 'cover' && d.priority ? 'high' : null })))); }
     const sc = sceneOf(key);
@@ -601,5 +647,11 @@ export function renderInvitation(opts) {
     if (!built.has(sc.id)) { const w = buildScene(sc, config, idx === 0); built.set(sc.id, w); root.append(w); }
     built.get(sc.id).querySelector('.scene-content').append(el);
   });
+  // a living cover keeps its first screen for the picture: “add to calendar” moves down to the countdown
+  if (config.live) { const cal = root.querySelector('.sec-cover .cal-links'), cd = root.querySelector('.sec-countdown'); if (cal && cd) cd.append(cal); }
+  if (config.live) import('./live.js').then(m => m.mountLive(root)).catch(() => {});   // the moving parts of the cover
+  if (config.own) root.classList.add('inv-own');   // (a page that clips instead of scrolling, so art can stay with the screen)
+  if (config.own) import(`/engine/templates/${config.id}/${config.dir ? `${config.dir}/` : ''}own.js`).then(m => m.page?.(root, { config, content, image: ctx.image, shareUrl: ctx.shareUrl, cleanups: ctx.cleanups, still: matchMedia('(prefers-reduced-motion: reduce)').matches })).catch(() => {});   // the page this design builds from the parts
+  if (config.parts) import('./parts.js').then(m => m.mountParts(root, config.id)).catch(() => {});
   return { el: root, destroy: () => ctx.cleanups.forEach(f => f()) };
 }

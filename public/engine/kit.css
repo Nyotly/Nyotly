@@ -69,6 +69,19 @@ body[data-theme]{background:var(--bg)}
   body[data-theme] .inv:not(.inv-story,[data-lcover=frame]) .scroll-cue{left:75%}
   body[data-theme] .inv[data-lside=right]:not(.inv-story,[data-lcover=frame]) .scroll-cue{left:25%}
   body[data-theme] .inv[data-lcover=frame]:not(.inv-story) .sec-cover{width:min(100%,680px)}
+  /* the side with the words carries the design's own ornament, and words a laptop's size */
+  body[data-theme] .inv:is([data-lcover=poster],[data-lcover=card],[data-lcover=split]):not(.inv-story) .cover-content{gap:10px}
+  body[data-theme] .inv:is([data-lcover=poster],[data-lcover=card],[data-lcover=split]):not(.inv-story) .cover-content::before{content:"";width:min(calc(var(--dw)*1.25),60%);height:calc(var(--dh)*1.25);margin:0 auto 14px;background:var(--divider) center/contain no-repeat}
+  body[data-theme] .inv:is([data-lcover=poster],[data-lcover=card],[data-lcover=split]):not(.inv-story) .cover-msg{font-size:1.14rem;margin:14px auto 8px}
+  body[data-theme] .inv:is([data-lcover=poster],[data-lcover=card],[data-lcover=split]):not(.inv-story) .cover-sub{font-size:1.4rem}
+  body[data-theme] .inv:is([data-lcover=poster],[data-lcover=card],[data-lcover=split]):not(.inv-story) .cover-date{font-size:clamp(1.7rem,2.4vw,2.2rem)}
+}
+/* short phones: a slightly lower picture, so that the date is on the first screen and clear of the music button */
+@media (max-width:480px) and (max-height:700px){
+  body[data-theme] .inv:is([data-lcover=poster],[data-lcover=card],[data-lcover=split]){--art-h:47svh}
+  body[data-theme] .inv:is([data-lcover=poster],[data-lcover=card],[data-lcover=split]) .cover-content{gap:4px}
+  body[data-theme] .inv:is([data-lcover=poster],[data-lcover=card],[data-lcover=split]) .cover-msg{margin:4px auto 2px;line-height:1.42}
+  body[data-theme] .inv[data-lcover=split] .cover-inner{padding-top:calc(var(--art-h) + 14px)}body[data-theme] .inv[data-lcover=card] .cover-inner{padding-top:20px}
 }
 
 /* invitation card */
@@ -213,3 +226,8 @@ body[data-theme] .inv:is([data-lcover=full],[data-lcover=frame]) .scroll-cue{dis
 /* a framed cover on a phone: --rim-t and --rim-b are the shares of the screen the frame's own art fills above and below the words */
 @media (max-width:899px){body[data-theme] .inv[data-lcover=frame] .cover-inner{padding-top:calc(var(--rim-t,.15)*100svh);padding-bottom:calc(var(--rim-b,.15)*100svh)}}
 @media (max-width:480px){[data-theme] .inv[data-lcover=frame] .cal-links:not(.cal-compact)::before{display:none}}
+
+/* the smallest phones: both calendar links stay on one line, so they never drop onto the picture */
+@media (max-width:379px){[data-theme] .inv .sec-cover .cal-links:not(.cal-compact){flex-wrap:nowrap;column-gap:16px;letter-spacing:.03em;font-size:.68rem;margin-top:8px}[data-theme] .inv .sec-cover .cal-links:not(.cal-compact)::before{display:none}[data-theme] .inv .sec-cover .cal-link{white-space:nowrap}}
+/* wide screens: a full picture melts into the page beside it; a design whose picture is a panel with its own edge sets --seam:0% */
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme] .inv[data-lcover=full]:not(.inv-story,[data-lcover=frame],:has(.k-wide,.rk-wide)) .k-art{--m:linear-gradient(var(--sd,90deg),#000 calc(100% - var(--seam,16%)),transparent);-webkit-mask:var(--m);mask:var(--m)}body[data-theme] .inv[data-lcover=full][data-lside=right]{--sd:270deg}}

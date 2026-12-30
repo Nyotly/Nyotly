@@ -18,6 +18,11 @@ NYOTLY (nyotly.com) sells interactive invitation websites for Indian celebration
   - No fake reviews, statistics, prices, products or claims.
   - Demo couple: **Amit & Janaki**.
   - Prices come from the design config (`catalogue.price`). A temporary site-wide override may be active in `public/engine/templates/registry.js` (`PRICE_OVERRIDE`).
+  - Reels and videos never show a price, at the end or anywhere else (owner rule). End on the design name, the logo and nyotly.com.
+  - New films carry a small official NYOTLY logo at the top (on an ivory tag when the scene is dark; never recolour the logo). The Nyota Wedding film stays without it (owner, Dec 2026).
+  - Every reel has its own idea; never repeat a style (owner, Dec 2026). Take the idea from the design itself. Already used: hand and phone with serif headlines (Nyota Wedding, Mandir Bagh), handwritten paper notes (Royal Burgundy), a talking magic mirror with lipstick captions and a velvet back (Royal Mirror Garden), a camera flying between lit windows with captions on awnings (Khidki), a stop-motion cat narrator and cardboard boxes (Saamaan), a claw machine with LED captions and 8-bit music (Inaam), a 1970s radio show with record sleeves and a tuning dial (Side A).
+  - Shared by all films: one tap, every section of the real invitation, no price, Hindi voice-over in "Voice 1" (Kokoro `hf_alpha`, speed .92, Apache licence; a second voice may answer it), music from `public/engine/songs.js`.
+  - Say "preview" or "sample", never "demo", anywhere a visitor looks (sample phone numbers are the one exception). `tests/start.test.mjs` checks it.
 - **Originality.**
   - Artwork must be original or licensed and recorded in a licensing register.
   - Never copy a competitor's or a living artist's design.
@@ -52,7 +57,7 @@ NYOTLY (nyotly.com) sells interactive invitation websites for Indian celebration
 ## Workflow for a new or upgraded design
 
 1. **Brief → concept.** Write one paragraph: occasion, tradition or region, mood, the single "moment" guests will remember, and the opening ritual. Ritual matters more than effect: breaking a seal, opening temple doors, untying a ribbon, unrolling a scroll, lighting a diya. Get approval when the brief is open.
-2. **Art inventory.** List every layer needed, then check the design library for reusable pieces (`design-library/README.md`, `reuse` tags) before making anything new. Follow `references/artwork.md`.
+2. **Art inventory.** For weddings, first search the master library (`docs/WEDDING_ASSET_LIBRARY.md`, `getWeddingAssets()` in `public/engine/wedding-assets/`): reuse by ID, add new approved pieces to it, never duplicate. List every layer needed, then check the design library for reusable pieces (`design-library/README.md`, `reuse` tags) before making anything new. Follow `references/artwork.md`.
 3. **Config + theme.**
    - Start from the closest existing design.
    - Reuse the occasion schema in `public/engine/library/`, so content stays portable between designs.

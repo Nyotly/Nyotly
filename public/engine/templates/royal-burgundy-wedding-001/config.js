@@ -23,109 +23,85 @@ export const config = {
   version: 1,
   timezoneOffset: '+05:30',
 
-  // How this design appears on the website catalogue.
+  layout: 'classic',
+  own: true, since: '2026-12-28T03:45:00Z',
+
   catalogue: {
-    opening: 'envelope',   // finder: envelope · doors · curtain
-    palette: 'jewel',   // finder: jewel · sunlit · midnight
-    style: 'Royal',
+    opening: 'doors', opens: 'Velvet doors open on a palace by candlelight', palette: 'jewel', style: 'Royal',
     cover: '/img/designs/royal-wedding',
-    summary: 'A deep burgundy envelope with a gold wax seal opens in golden light to reveal your wedding invitation.',
+    summary: 'Break the gold seal on a pair of velvet doors and walk through a palace by candlelight: a burgundy hall, a plum salon, a gold ballroom, and a terrace over a moonlit lake.',
     formats: ['Invitation website'],
-    features: ['Animated envelope opening', 'Live countdown', 'Multi-function schedule', 'Venue with Google Maps', 'Photo gallery', 'Guest RSVP', 'Family & blessings', 'Edit any time after purchase'],
+    features: ['Six 3D palace rooms guests walk through', 'Velvet doors and gold seal', 'Letter that rises from its envelope', 'Bride and groom who meet as guests scroll', 'Portraits lit on the wall', 'A candle to light for each celebration', 'What to wear guide', 'Photo gallery in gilt frames', 'Illustrated route map', 'Place card that writes the guest’s name', 'Countdown and scratch-to-reveal date', 'Fireworks over the lake', 'Background music'],
     price: 999 // set when pricing is approved
   },
 
   theme: {
     stylesheet: '/engine/templates/royal-burgundy-wedding-001/theme.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Mukta:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap',
-    palette: { burgundy: '#650D25', plum: '#24152F', gold: '#B78A42', goldLight: '#F2B84B', ivory: '#F7F3EE' }
+    fonts: 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap',
+    palette: { burgundy: '#5C1029', plum: '#3A1540', gold: '#C79A4E', goldLight: '#F3D798', ivory: '#FBF1DE', night: '#141536' }
   },
 
-  envelope: {
-    style: 'full-screen-four-flap',
-    render3d: true, // real-time 3D opening on capable devices (CSS version is the fallback)
-    seal: '/seal.webp',
-    prompt: 'Tap the seal to open',
-    // Milliseconds. Mobile uses mobileScale. Reduced motion skips straight to the reveal.
-    timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 },
-    mobileScale: 0.85
-  },
+  opening: { type: 'own', prompt: 'Tap the seal to open', kicker: 'You are invited by' },
+  envelope: { seal: '/seal.webp', timing: { seal: 320, glow: 450, flap: 850, card: 650, light: 600, fade: 650 }, mobileScale: .85 },   // unused fallback
 
-  // Background music (engine standard). 'mood' picks from the NYOTLY library; owners can change the track.
-  music: { mood: 'romantic', volume: .35, fadeInMs: 2500 },
+  // Background music (engine standard): silent until the guest asks for it.
+  music: { mood: 'romantic', optIn: true, volume: .35, fadeInMs: 2500 },
+  gallery: { variant: 'grid' },
 
   // Order of sections on the invitation page. Cover is always first and always shown.
-  sectionOrder: ['cover', 'invite', 'countdown', 'story', 'events', 'couple', 'roots', 'venue', 'stay', 'gallery', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
-  eventsLayout: 'spotlight', countdownStyle: 'flap',
+  sectionOrder: ['cover', 'invite', 'couple', 'story', 'family', 'events', 'gallery', 'venue', 'stay', 'info', 'faq', 'contacts', 'custom', 'roots', 'rsvp', 'countdown', 'closing'],
+  eventsLayout: 'spotlight', countdownStyle: 'minimal',
   eyebrows: { countdown: 'Save the date', events: 'The celebrations', couple: 'The couple', venue: 'Where we celebrate', gallery: 'Moments', info: 'For our guests', family: 'With love', contacts: 'Need anything?', faq: 'Good to know', rsvp: 'RSVP' },
 
   // Built-in artwork customers may use (served from ./assets/<name>.webp and <name>-800.webp).
   assets: {
-    'portrait-a': { alt: 'Illustrated portrait of the groom (demo)', w: 800, h: 1000 },
-    'portrait-b': { alt: 'Illustrated portrait of the bride (demo)', w: 800, h: 1000 },
+    'portrait-a': { alt: 'Illustrated portrait of the groom', w: 800, h: 1000 },
+    'portrait-b': { alt: 'Illustrated portrait of the bride', w: 800, h: 1000 },
     'venue-palace': { alt: 'Illustration of a palace courtyard at dusk', w: 1600, h: 1067 },
     'gallery-1': { alt: 'Marigold garlands and brass lamps', w: 1600, h: 2000 },
     'gallery-2': { alt: 'Two gold rings on burgundy velvet', w: 1600, h: 1600 },
     'gallery-3': { alt: 'Lotus pond at golden hour', w: 1600, h: 1067 },
     'gallery-4': { alt: 'Carved jharokha window with lanterns', w: 1600, h: 2000 },
     'gallery-5': { alt: 'A row of glowing diyas', w: 1600, h: 1067 },
-    'gallery-6': { alt: 'Rose petals in gold light', w: 1600, h: 1600 }
+    'gallery-6': { alt: 'Rose petals in gold light', w: 1600, h: 1600 },
+    'photo-candlelight': { alt: 'The couple by candlelight', w: 1400, h: 933 },
+    'photo-courtyard': { alt: 'A walk under falling petals', w: 1400, h: 933 },
+    'photo-laughing': { alt: 'Laughing together under the garlands', w: 1400, h: 933 },
+    'photo-palace': { alt: 'The couple in the palace hall', w: 1400, h: 933 }
   },
 
   // Content fields come from the shared Wedding library; this design only sets its default headings.
-  schema: weddingSchema({ defaults: {"cover.heading": "Together with their families", "invite.connector": "weds", "countdown.title": "The celebration begins in", "countdown.style": "flap", "events.title": "Schedule of events", "events.layout": "spotlight", "events.timer": "minimal", "venue.title": "The venue", "gallery.title": "Our moments", "couple.title": "About the bride & groom", "info.title": "Good to know", "family.title": "With the blessings of", "family.brideTitle": "Bride's family", "family.groomTitle": "Groom's family", "contacts.title": "For any help", "faq.title": "Questions & answers", "rsvp.title": "Kindly respond", "rsvp.allowGuestCount": true, "rsvp.maxGuests": 5, "closing.title": "We hope to see you there", "music.enabled": true, "music.track": "auto"} }),
+  schema: weddingSchema({ defaults: {"cover.heading": "Together with their families", "invite.connector": "weds", "countdown.title": "The celebration begins in", "countdown.style": "minimal", "events.title": "Schedule of events", "events.layout": "spotlight", "events.timer": "none", "venue.title": "The venue", "gallery.title": "Our moments", "couple.title": "About the bride & groom", "info.title": "Good to know", "family.title": "With the blessings of", "family.brideTitle": "Bride's family", "family.groomTitle": "Groom's family", "contacts.title": "For any help", "faq.title": "Questions & answers", "rsvp.title": "Kindly respond", "rsvp.allowGuestCount": true, "rsvp.maxGuests": 5, "closing.title": "We hope to see you there", "music.enabled": true, "music.track": "auto"} }),
 
   // Fictional sample. Shown in previews and the public demo; always labelled as a demo.
   demo: {
-    cover: {
-      partnerA: 'Aarav', partnerB: 'Ishita', heading: 'Together with their families',
-      message: 'With the blessings of our families, we invite you to celebrate the beginning of our forever.',
-      date: '2027-02-20', time: '17:00', city: 'Jaipur, Rajasthan'
-    },
-    countdown: { show: true, title: 'The celebration begins in', style: 'flap' },
-    events: { show: true, title: 'The celebrations', layout: 'spotlight', timer: 'minimal', items: [
-      { name: 'Mehendi', date: '2027-02-19', start: '16:00', end: '19:00', venue: 'Demo venue, Jaipur', description: 'An afternoon of henna, music and marigolds.', photo: 'asset:gallery-1', style: 'photo', tone: 'auto', dressCode: 'Shades of green', mapsUrl: '' },
-      { name: 'Sangeet', date: '2027-02-19', start: '20:00', end: '', venue: 'Demo venue, Jaipur', description: 'An evening of song and dance with both families.', photo: 'asset:gallery-5', style: 'arch', tone: 'auto', dressCode: 'Indo-western glam', mapsUrl: '' },
-      { name: 'Wedding Ceremony', date: '2027-02-20', start: '17:00', end: '', venue: 'Demo venue, Jaipur', description: 'The pheras at golden hour.', photo: 'asset:gallery-2', style: 'classic', tone: 'auto', dressCode: 'Traditional Indian', mapsUrl: '' },
-      { name: 'Reception', date: '2027-02-20', start: '20:30', end: '', venue: 'Demo venue, Jaipur', description: 'Dinner and celebration under the stars.', photo: '', style: 'minimal', tone: 'auto', dressCode: '', mapsUrl: '' }
-    ]},
-    venue: {
-      show: true, title: 'The venue', name: 'Demo Venue (fictional)',
-      address: 'Jaipur, Rajasthan — a sample location for this demo invitation.',
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jaipur%2C%20Rajasthan',
-      photo: 'asset:venue-palace', note: 'This venue is fictional. The map opens Jaipur city.'
-    },
-    gallery: { show: true, title: 'Our moments', items: [
-      { photo: 'asset:gallery-1', caption: 'Marigolds & brass' },
-      { photo: 'asset:gallery-2', caption: 'Two rings' },
-      { photo: 'asset:gallery-3', caption: 'Golden hour' },
-      { photo: 'asset:gallery-4', caption: 'Pink City windows' },
-      { photo: 'asset:gallery-5', caption: 'Diyas' },
-      { photo: 'asset:gallery-6', caption: 'Petals' }
-    ]},
-    family: {
-      show: true, blessing: '॥ श्री गणेशाय नमः ॥', title: 'With the blessings of',
-      brideTitle: "Bride's family", brideFamily: 'Mrs. & Mr. Sharma (demo)\nGrandparents, uncles, aunts and cousins',
-      groomTitle: "Groom's family", groomFamily: 'Mrs. & Mr. Mehta (demo)\nGrandparents, uncles, aunts and cousins',
-      message: 'Your presence will make our celebration complete.'
-    },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', hosts: 'Mrs. & Mr. Sharma and Mrs. & Mr. Mehta (demo)', request: 'request the pleasure of your company at the wedding celebrations of their children', connector: 'weds', message: '' },
-    couple: { show: true, title: 'About the bride & groom', photoA: 'asset:portrait-a', bioA: 'Architect from Jaipur who loves old havelis and older songs.', photoB: 'asset:portrait-b', bioB: 'Kathak dancer and chai enthusiast who never misses a sunrise.',
-      story: 'We met at a friend’s Diwali party and talked until the last diya burnt out.\nFive years, two cities and many cups of chai later, we are ready for forever.\nWe would love you to be there.' },
-    info: { show: true, title: 'Good to know', intro: 'A few details to help you enjoy every moment.', items: [
-      { icon: 'dress', title: 'Dress code', text: 'Festive Indian. Each function has its own colour — see the event cards.' },
-      { icon: 'parking', title: 'Parking', text: 'Valet parking at the main gate. Free for all guests.' },
-      { icon: 'stay', title: 'Stay', text: 'Rooms are reserved for outstation guests — ask the family.' },
-      { icon: 'weather', title: 'Weather', text: 'Pleasant days, cool evenings (12–24 °C). Carry a shawl.' } ]},
-    contacts: { show: true, title: 'For any help', items: [
-      { name: 'Rohit (demo)', role: 'Bride’s brother', phone: '+91 00000 00001', whatsapp: true },
-      { name: 'Kavya (demo)', role: 'Hospitality & travel', phone: '+91 00000 00002', whatsapp: true } ]},
-    faq: { show: true, title: 'Questions & answers', items: [
-      { q: 'Can I bring my children?', a: 'Of course — little ones are very welcome at every function.' },
-      { q: 'Is there a gift registry?', a: 'Your presence is the greatest gift. Blessings only, please.' } ]},
+    cover: { partnerA: 'Ishita', partnerB: 'Aarav', heading: 'Together with their families', message: 'invite you to an evening at the palace', date: '2027-02-20', time: '19:00', city: 'Jaipur, Rajasthan' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: '', hosts: 'Mrs. & Mr. Sharma and Mrs. & Mr. Mehta', request: 'request the pleasure of your company at the wedding celebrations of their children', connector: 'weds', message: '' },
+    couple: { show: true, title: 'The bride and groom', nameA: 'Ishita', bioA: 'A Kathak dancer who has never missed a sunrise.', workA: 'Dancer and teacher', hobbiesA: 'Rehearsals, chai, rainy afternoons', messageA: 'Wear shoes you can dance in.',
+      nameB: 'Aarav', bioB: 'An architect from Jaipur who loves old havelis and older songs.', workB: 'Architect', hobbiesB: 'Ghazals, chess, long drives', messageB: 'Save me one dance.' },
+    story: { show: true, title: 'Our story', intro: 'Five years, two cities and many cups of chai.', milestones: [
+      { title: 'The last diya', when: 'Diwali 2021', text: 'We met at a friend’s party and talked until the last diya burnt out.', photo: 'asset:photo-candlelight' },
+      { title: 'Two cities', when: 'Monsoon 2023', text: 'One moved, one stayed. We learnt every train on the timetable.', photo: 'asset:photo-courtyard' },
+      { title: 'The question', when: 'Winter 2025', text: 'It was meant to be a surprise. She had already bought the bangles.', photo: 'asset:photo-laughing' } ], coupleMessage: 'We are ready for forever, and we would love you to be there.' },
+    family: { show: true, blessing: '', title: 'With the blessings of', brideTitle: 'The bride’s family', brideFamily: 'Smt. Meena & Shri Rajesh Sharma', groomTitle: 'The groom’s family', groomFamily: 'Smt. Sunita & Shri Anil Mehta', message: '',
+      members: [{ name: 'Shri Mohan Mehta', relation: 'Grandfather of the groom', side: 'groom' }, { name: 'Smt. Kamla Sharma', relation: 'Grandmother of the bride', side: 'bride' }, { name: 'Rohit', relation: 'Brother of the bride', side: 'bride' }, { name: 'Kavya', relation: 'Sister of the groom', side: 'groom' }] },
+    events: { show: true, title: 'The celebrations', layout: 'spotlight', timer: 'none', items: [
+      { name: 'Mehendi', date: '2027-02-19', start: '16:00', end: '', venue: 'Zenana courtyard', description: 'An afternoon of henna, folk songs and marigolds.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Shades of green' },
+      { name: 'Sangeet', date: '2027-02-19', start: '20:00', end: '', venue: 'The gold ballroom', description: 'Both families, one dance floor.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Indo-western, with some sparkle' },
+      { name: 'Baraat', date: '2027-02-20', start: '17:00', end: '', venue: 'The palace gate', description: 'Dhol, a white horse and a very happy groom.', photo: '', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Pheras', date: '2027-02-20', start: '19:00', end: '', venue: 'The inner courtyard', description: 'Seven steps around the fire.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional silks' },
+      { name: 'Reception', date: '2027-02-21', start: '20:00', end: '', venue: 'The gold ballroom', description: 'Dinner, toasts and one last dance.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Evening wear' } ]},
+    gallery: { show: true, title: 'Moments', items: [{ photo: 'asset:photo-palace', caption: 'In the great hall' }, { photo: 'asset:photo-candlelight', caption: 'By candlelight' }, { photo: 'asset:photo-courtyard', caption: 'Petals in the courtyard' }, { photo: 'asset:photo-laughing', caption: 'Under the garlands' }] },
+    venue: { show: true, title: 'The way to the palace', showMap: true, locations: [{ label: 'The wedding', name: 'The Lake Palace', address: 'Amer Road, Jaipur, Rajasthan', mapsUrl: '' }], parking: 'Drive up to the main steps.', valet: true, transport: 'Cars will meet you at the airport and the station. Add your arrival time to your reply.', note: '' },
+    stay: { show: true, title: 'Stay and travel', hotels: [{ name: 'The Garden Wing', address: 'Amer Road, Jaipur', rooms: 'Rooms are held for our guests from 19 to 22 February.', checkIn: '14:00' }], shuttles: [], contacts: [] },
+    info: { show: true, title: 'Good to know', intro: '', items: [
+      { icon: 'weather', title: 'Cool evenings', text: 'It drops to about 12 °C after dark, so bring a shawl.' }, { icon: 'food', title: 'Dinner', text: 'Every meal is vegetarian. Tell us about allergies in your reply.' }, { icon: 'gift', title: 'Gifts', text: 'Your blessings are the only gift we hope for.' }, { icon: 'camera', title: 'Photographs', text: 'Please keep phones away during the pheras.' } ]},
+    faq: { show: true, title: 'Questions guests ask', items: [{ q: 'Can I bring my children?', a: 'Yes, please do. Add them to your count when you reply.' }, { q: 'Is the palace easy for elders?', a: 'Yes. There is a lift to the ballroom, and cars can drive up to the steps.' }] },
+    contacts: { show: true, title: 'For any help', items: [{ name: 'Rohit', role: 'Travel and stay', phone: '+91 98765 43210', whatsapp: true }] },
     custom: { show: false, items: [] },
-    rsvp: { show: true, title: 'Kindly respond', note: 'Please let us know if you can join us.', deadline: '2027-02-05', allowGuestCount: true, maxGuests: 5 },
-    closing: { show: true, title: 'We hope to see you there', message: 'Thank you for being part of our story.', signature: 'Aarav & Ishita' }
+    rsvp: { show: true, title: 'Will you join us?', note: 'We are writing the place cards.', deadline: '2027-02-05', allowGuestCount: true, maxGuests: 5, askEvents: true, askDiet: true },
+    countdown: { show: true, title: 'Until the doors open', style: 'minimal' },
+    closing: { show: true, title: 'See you at the palace', message: 'Thank you for being part of our story.', signature: 'Ishita & Aarav' }
   }
 };
 

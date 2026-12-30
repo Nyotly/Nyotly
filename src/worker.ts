@@ -1,10 +1,15 @@
 // NYOTLY — Cloudflare Worker (server side of the Invitation Engine).
 // Static files in /public are served by Workers Assets; this script handles
 // everything dynamic. The Supabase secret key lives only here (Worker secret).
+import { cleanStart } from './start';
+import { forHost } from '../public/engine/library/host.js';
+import { dayText, timeText } from '../public/engine/library/message.js';
 import { PORTRAIT_WEBP_B64 } from './admin-portrait';
 import { adminSummary } from './admin-summary';
 import { validateContent } from '../public/engine/schema.js';
-import { getTemplate } from '../public/engine/templates/registry.js';
+import { getTemplate, RENAMED } from '../public/engine/templates/registry.js';
+import { index as DESIGN_INDEX } from '../public/engine/templates/index.js';
+import { wantsFormer, formerDir } from '../public/engine/templates/setup.js';
 import { OPENINGS } from '../public/engine/openings/list.js';
 import { insideHTML } from './inside';
 import { LANDINGS, landingHTML, landingLD, pricingMd } from './landing';
@@ -152,6 +157,43 @@ async function adminFromRequest(env: Env, req: Request, roles: string[]): Promis
   if (aal !== 'aal2' && (cfg?.require_two_step ?? true)) return null;
   return { id: user.id };
 }
+// ───────── Nyota HQ · designs ready to publish ─────────
+// GET  /api/admin/designs          designs that exist in the code (and are not private previews) but are not yet on sale
+// POST /api/admin/designs/publish  { id } — owner only: lists the design in the catalogue and makes it purchasable.
+// Only ids from the built design index are accepted; nothing else in the database can be touched from here.
+async function adminDesigns(env: Env, req: Request, action: string | undefined, ctx: ExecutionContext): Promise<Response> {
+  const noStore = { 'Cache-Control': 'private, no-store' };
+  if (!action && req.method === 'GET') {
+    if (!(await adminFromRequest(env, req, ['owner', 'admin']))) return err(403, 'Please sign in again.');
+    const known = new Set((await allRows<any>(env, 'templates?select=id')).map(t => t.id));   // any row at all: a design taken off sale on purpose is not offered again
+    const pending = (DESIGN_INDEX as any[]).filter(d => !known.has(d.id)).map(d => ({ id: d.id, name: d.name, occasion: d.occasion, preview: `/preview/${d.id}` }));
+    return json({ pending }, 200, noStore);
+  }
+  if (action === 'publish' && req.method === 'POST') {
+    if ((req.headers.get('Origin') || '') !== new URL(req.url).origin) return err(403, 'Not allowed');
+    if (!(await rateLimit(env, 'admin-publish', clientIp(req), 30, 3600))) return err(429, 'Too many changes. Please wait a while.');
+    if (!(await adminFromRequest(env, req, ['owner']))) return err(403, 'Only the owner can publish designs.');
+    let b: any; try { b = await req.json(); } catch { return err(400, 'Invalid data.'); }
+    const d = (DESIGN_INDEX as any[]).find(x => x.id === String(b?.id || ''));
+    if (!d) return err(404, 'Design not found.');
+    const cfg = getTemplate(d.id) as any; if (!cfg) return err(404, 'Design not found.');
+    const sort = Number((await rows<any>(env, `templates?select=sort&occasion=eq.${encodeURIComponent(cfg.occasion)}&order=sort.desc&limit=1`))[0]?.sort || 0) + 1;
+    const up = await sb(env, '/rest/v1/templates?on_conflict=id', { method: 'POST', body: JSON.stringify({ id: d.id, occasion: cfg.occasion, name: cfg.name, status: 'published', product_id: 'interactive-website', sort }) }, 'resolution=merge-duplicates,return=minimal');
+    if (!up.ok) return err(500, 'Could not publish just now. Please try again.');
+    // occasion pages: the occasions the design names, else the same occasions as the first design of its kind
+    let occ: string[] = [];
+    if (Array.isArray(d.for) && d.for.length) occ = (await rows<any>(env, `occasions?select=id&slug=in.(${d.for.map((x: string) => encodeURIComponent(x)).join(',')})`)).map(o => o.id);
+    if (!occ.length) {
+      const peer = (await rows<any>(env, `templates?select=id&occasion=eq.${encodeURIComponent(cfg.occasion)}&status=eq.published&id=neq.${encodeURIComponent(d.id)}&order=sort&limit=1`))[0];
+      if (peer) occ = (await rows<any>(env, `template_occasions?select=occasion_id&template_id=eq.${encodeURIComponent(peer.id)}`)).map(o => o.occasion_id);
+    }
+    if (occ.length) await sb(env, '/rest/v1/template_occasions?on_conflict=template_id,occasion_id', { method: 'POST', body: JSON.stringify(occ.map(o => ({ template_id: d.id, occasion_id: o }))) }, 'resolution=ignore-duplicates,return=minimal');
+    await getCatalogue(env, ctx, true).catch(() => {});
+    return json({ ok: true, id: d.id, occasions: occ.length }, 200, noStore);
+  }
+  return err(405, 'Method not allowed');
+}
+
 async function adminOrderMobile(env: Env, req: Request): Promise<Response> {
   if (req.method !== 'POST') return err(405, 'Method not allowed');
   if ((req.headers.get('Origin') || '') !== new URL(req.url).origin) return err(403, 'Not allowed');
@@ -212,7 +254,7 @@ async function adminSignin(env: Env, req: Request): Promise<Response> {
 // so it cannot be guessed offline even by someone who reads that record. A correct PIN earns a 5-minute signed pass that
 // the sign-in step requires for that admin. Forgotten PIN: the email sign-in link lets the admin set a new one.
 const PIN_RE = /^\d{4}$/;
-const OWNER_DEFAULT_PIN = '0107';   // owner's choice (Dec 2026): the owner's access code, until a different one is saved from the Command Centre
+const OWNER_DEFAULT_PIN = '0107';   // owner's choice (Dec 2026): the owner's access code, until a different one is saved from Nyota HQ
 
 async function hmacHex(secret: string, msg: string): Promise<string> {
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -281,10 +323,10 @@ async function adminPortrait(env: Env, req: Request): Promise<Response> {
   return new Response(bytes, { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' } });
 }
 
-interface Invitation { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string; payment_status: string }
+interface Invitation { id: string; template_id: string; slug: string; is_demo: boolean; published_version: number; status: string; payment_status: string; created_at?: string }
 /** Renamed invitation links keep working (old slug → new slug). */
 const SLUG_REDIRECTS: Record<string, string> = { 'aarav-weds-meera': 'amit-weds-janaki' };
-const INV_COLS = 'id,template_id,slug,is_demo,published_version,status,payment_status';
+const INV_COLS = 'id,template_id,slug,is_demo,published_version,status,payment_status,created_at';
 const isLive = (inv: Invitation) => inv.payment_status !== 'unpaid';   // unpaid drafts are private to their owner
 async function loadInvitationBySlug(env: Env, slug: string): Promise<Invitation | null> {
   const r = await rows<Invitation>(env, `invitations?slug=eq.${slug}&status=eq.active&select=${INV_COLS}&limit=1`);
@@ -506,11 +548,12 @@ function openingPreloads(templateId: string): string {
     if (ok(o.scene)) imgs.push(`<link rel="preload" as="fetch" href="${o.scene}" crossorigin="anonymous">`);
     imgs.push('<link rel="preload" as="style" href="/engine/openings/scene.css"><link rel="preload" as="style" href="/engine/kit.css"><link rel="modulepreload" href="/engine/kit.js">');
   }
+  if (c.own) imgs.push('<link rel="preload" as="style" href="/engine/kit.css"><link rel="modulepreload" href="/engine/kit.js">');   // designs that direct their own opening and page
   if (o.type === 'safar') imgs.push('<link rel="preload" as="style" href="/engine/openings/safar.css">');   // the departure board is built in code; only its stylesheet
   if (c.layout === 'book') imgs.push('<link rel="preload" as="style" href="/engine/book.css">');   // book designs: the page structure
   const css = c.theme?.stylesheet ? `<link rel="preload" as="style" href="${c.theme.stylesheet}">` : '';
   // the scripts this one design needs, all at once instead of one after another
-  const js = [`/engine/templates/${c.id}/config.js`, '/engine/templates/setup.js', '/engine/render.js', '/engine/fields.js', '/engine/schema.js', '/engine/library/wedding.js', '/engine/library/celebration.js', '/engine/music/library.js', ((OPENINGS as any)[o.type] || OPENINGS.envelope)[0]]
+  const js = [`/engine/templates/${c.id}/config.js`, '/engine/templates/setup.js', '/engine/render.js', '/engine/fields.js', '/engine/schema.js', '/engine/library/wedding.js', '/engine/library/celebration.js', '/engine/library/details.js', '/engine/details.js', '/engine/songs.js', ...(c.own ? [`/engine/templates/${c.id}/own.js`, '/engine/openings/shell.js'] : []), ...(c.own ? [] : [((OPENINGS as any)[o.type] || OPENINGS.envelope)[0]])]
     .map(u => `<link rel="modulepreload" href="${u}">`).join('');
   const fonts = typeof c.theme?.fonts === 'string' && /^https:\/\/fonts\.googleapis\.com\/[^"<>\s]+$/.test(c.theme.fonts) ? `<link rel="preload" as="style" href="${c.theme.fonts.replace(/&/g, '&amp;')}">` : '';
   return js + css + fonts + imgs.join('');
@@ -543,18 +586,19 @@ async function guestPage(env: Env, req: Request, slug: string, ctx?: ExecutionCo
     try { const g = await guestFromToken(env, H_, inv, guestToken); if (g) { guestId = g.id; guest = { ...(await guestPayload(env, H_, g, settings, content)), token: guestToken }; } } catch { /* fall back to the general page */ }
   }
   logRequest(env, H_, ctx, req, inv, guestId);
-  const cover = (content.cover || {}) as Json;
+  content = forHost(content, new URL(req.url).searchParams.get('from')) as typeof content;   // one family's card: the other family's own functions never reach the page
+  const cover = (content!.cover || {}) as Json;
   const names = [cover.partnerA, cover.partnerB].filter(x => typeof x === 'string' && x.trim()).join(' & ');
   const tcfg = getTemplate(inv.template_id) as any;
   const title = `${names} · ${tcfg?.titleSuffix || 'Wedding invitation'}`;
-  const payload = JSON.stringify({ templateId: inv.template_id, isDemo: inv.is_demo, content, slug: inv.slug, settings: publicSettings(settings), guest }).replace(/</g, '\\u003c');
+  const payload = JSON.stringify({ templateId: inv.template_id, made: inv.created_at ?? null, isDemo: inv.is_demo, content, slug: inv.slug, settings: publicSettings(settings), guest }).replace(/</g, '\\u003c');
   return new HTMLRewriter()
     .on('title', { element(e) { e.setInnerContent(title); } })
     .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', title); } })
     .on('meta[property="og:image"]', { element(e) { const c = tcfg?.catalogue?.cover; if (typeof c === 'string' && /^\/img\/designs\/[a-z0-9-]+$/.test(c)) e.setAttribute('content', `${new URL(req.url).origin}${c}-og.jpg`); } })
-    .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', `You're invited to celebrate with ${names}. Tap to open your invitation.`); } })
+    .on('meta[property="og:description"]', { element(e) { e.setAttribute('content', [`You're invited to celebrate with ${names}.`, [dayText(cover.date as string), timeText(cover.time as string), cover.city].filter(Boolean).join(' · ').replace(/(.)$/, '$1.'), 'Tap to open your invitation.'].filter(Boolean).join(' ')); } })
     .on('main#app', { element(e) { e.before(`<script type="application/json" id="inv-data">${payload}</script>`, { html: true }); } })
-    .on('head', { element(e) { const h = openingPreloads(inv!.template_id); if (h) e.append(h, { html: true }); } })
+    .on('head', { element(e) { const h = wantsFormer(tcfg, { made: inv!.created_at, look: (content!.page as Json | undefined)?.look, isDemo: inv!.is_demo }) ? `<link rel="modulepreload" href="/engine/templates/${tcfg.id}/${formerDir(tcfg, { made: inv!.created_at })}/config.js"><link rel="preload" as="style" href="/engine/templates/${tcfg.id}/${formerDir(tcfg, { made: inv!.created_at })}/theme.css">` : openingPreloads(inv!.template_id); if (h) e.append(h, { html: true }); } })
     .transform(page);
 }
 
@@ -565,7 +609,7 @@ async function apiPublic(env: Env, req: Request, slug: string, action: string | 
   if (!inv || !content) return err(404, 'Invitation not found');
   if (!isLive(inv)) return err(403, 'This invitation has not been published yet.', { code: 'not_published' });
 
-  if (!action && req.method === 'GET') return json({ templateId: inv.template_id, isDemo: inv.is_demo, content });
+  if (!action && req.method === 'GET') return json({ templateId: inv.template_id, made: inv.created_at ?? null, isDemo: inv.is_demo, content: forHost(content, new URL(req.url).searchParams.get('from')) });
   const withSettings = async () => ({ ...inv, settings: studioSettings(await loadSettings(env, inv.id), content) });
   if (action === 'rsvp' && req.method === 'POST') {
     const res = await submitRsvp(env, H_, req, await withSettings(), content, ctx);
@@ -597,27 +641,6 @@ async function publicMedia(env: Env, req: Request, id: string): Promise<Response
 }
 
 // ───────── self-service creation ─────────
-
-/** A new invitation starts from the design's settings and wording only — never the demo couple's names, dates, venues or events. */
-const KEEP_TEXT = new Set(['title', 'heading', 'blessing', 'verse', 'connector', 'greeting', 'request', 'subtitle']);
-function cleanStart(config: any, a: string, b: string, date: string): Json {
-  const out: Json = {};
-  for (const sec of config.schema.sections) {
-    const demo = (config.demo?.[sec.key] || {}) as Json; const o: Json = {};
-    if (sec.toggleable) o.show = demo.show !== false;
-    for (const f of sec.fields) {
-      const d = demo[f.key];
-      if (f.type === 'list') o[f.key] = [];
-      else if (['select', 'toggle', 'number'].includes(f.type)) o[f.key] = d ?? f.default ?? (f.type === 'toggle' ? false : '');
-      else if (f.type === 'text' && KEEP_TEXT.has(f.key) && typeof d === 'string' && !/demo/i.test(d)) o[f.key] = d;
-      else if (f.default !== undefined) o[f.key] = f.default;
-    }
-    out[sec.key] = o;
-  }
-  const cover = out.cover as Json; cover.partnerA = a; cover.partnerB = b; if (date) cover.date = date;
-  if (out.closing && 'signature' in (out.closing as Json)) (out.closing as Json).signature = [a, b].filter(Boolean).join(' & ');
-  return out;
-}
 
 // POST /api/create { templateId, partnerA, partnerB, date } → a private draft invitation + its owner link.
 // Drafts are invisible to guests until paid (payment_status = 'unpaid').
@@ -673,7 +696,7 @@ async function apiManage(env: Env, req: Request, sub: string[]): Promise<Respons
     const media = await rows(env, `media?invitation_id=eq.${inv.id}&deleted_at=is.null&select=id,width,height,bytes,created_at&order=created_at.desc&limit=${MAX_MEDIA_PER_INVITATION}`);
     const dr = (await rows<any>(env, `invitations?id=eq.${inv.id}&select=draft,draft_rev,draft_saved_at&limit=1`))[0] || {};
     const q = await quote(env as any, inv, config), price = q.price || null, bought = config.studio && inv.payment_status !== 'unpaid' ? await paidPlan(env as any, inv.id) : null, special = price ? offerPrice(inv.template_id, price) : null;
-    return json({ slug: inv.slug, templateId: inv.template_id, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price, ...(config.studio ? { flatPrice: q.plan ? null : price, paidPlan: bought } : {}), memberOffer: special ? { price: special, percent: MJ.percent } : null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
+    return json({ slug: inv.slug, templateId: inv.template_id, occasion: config.occasion, made: inv.created_at ?? null, version: inv.published_version, isDemo: inv.is_demo, paymentStatus: inv.payment_status, price, ...(config.studio ? { flatPrice: q.plan ? null : price, paidPlan: bought } : {}), memberOffer: special ? { price: special, percent: MJ.percent } : null, payments: paymentsOn(env) ? payMode(env) : null, guestUrl: `${origin}/i/${inv.slug}`, content, media,
       draft: dr.draft ?? null, draftRev: dr.draft_rev ?? 0, draftSavedAt: dr.draft_saved_at ?? null });
   }
 
@@ -1007,10 +1030,11 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
       .on('head', { element(e) { e.append(graph(ORG, breadcrumbs([['Home', '/'], ['Occasions', '/occasions']])), { html: true }); } });
   }
   if (made && text) {
+    const pad = text.seo_title.replace(/ · NYOTLY$/, ' · Digital & Interactive · NYOTLY'), st = text.seo_title.length < 45 && pad.length <= 64 ? pad : text.seo_title;   // search engines want titles long enough to describe the page
     const d = text.seo_description || meta.description, img = (made as any).image || `${SITE}/img/og/${mine[0]?.id}.jpg`;
-    rw = rw.on('title', { element(e) { e.setInnerContent(text.seo_title); } })
+    rw = rw.on('title', { element(e) { e.setInnerContent(st); } })
       .on('meta[name="description"],meta[property="og:description"]', { element(e) { e.setAttribute('content', d); } })
-      .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', text.seo_title); } })
+      .on('meta[property="og:title"]', { element(e) { e.setAttribute('content', st); } })
       .on('meta[property="og:image"]', { element(e) { e.setAttribute('content', img); } })
       .on('h1#occ-h1', { element(e) { e.setInnerContent(text.h1 || text.name); } })
       .on('p#occ-sub', { element(e) { if (text.description) e.setInnerContent(text.description); } })
@@ -1026,7 +1050,7 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
       .on('h1#occ-h1', { element(e) { e.setInnerContent(content.h1); } })
       .on('body', { element(e) { e.setAttribute('data-occ', top!); } })
       .on('h1#occ-h1', { element(e) { if (top === 'wedding') e.before('<p class="wd-eyebrow"><span lang="hi">शुभ विवाह</span> · Shubh Vivah</p>', { html: true }); } })
-      .on('p#occ-sub', { element(e) { if (top === 'wedding') e.after(`<div class="wd-ctas"><a class="btn wd-btn-gold" href="#wd-designs">See the designs</a><a class="btn wd-btn-ghost" href="${mine[0].previewUrl}">Open a live demo</a></div>`, { html: true }); } })
+      .on('p#occ-sub', { element(e) { if (top === 'wedding') e.after(`<div class="wd-ctas"><a class="btn wd-btn-gold" href="#wd-designs">See the designs</a><a class="btn wd-btn-ghost" href="${mine[0].previewUrl}">Open a live preview</a></div>`, { html: true }); } })
       .on('section#occ-app', { element(e) {
         e.setInnerContent(`<section class="occ-block"><h2 class="occ-h2">Invitation designs</h2><div class="lb-grid occ-ssr">${mine.map((d, i) => cardHTML(d, i)).join('')}</div></section>`, { html: true });
         e.after(`<section class="wrap occ-seo prose">${content.body}<p class="occ-seo-links">See also: <a href="/invitations">all designs</a> · <a href="/pricing">pricing</a> · <a href="/help">how it works &amp; FAQs</a></p></section>`, { html: true }); } })
@@ -1055,6 +1079,8 @@ export default {
       url.hostname = 'nyotly.com'; url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }
+    const was = req.method === 'GET' || req.method === 'HEAD' ? Object.keys(RENAMED).find(id => url.pathname.split('/').includes(id)) : undefined;   // a design that was renamed
+    if (was) { url.pathname = url.pathname.split('/').map(p => p === was ? (RENAMED as Record<string, string>)[was] : p).join('/'); return Response.redirect(url.toString(), 301); }
     // One URL per page: no trailing slash, no .html (permanent redirects)
     if (url.pathname.length > 1 && url.pathname.endsWith('/')) { url.pathname = url.pathname.replace(/\/+$/, '') || '/'; return Response.redirect(url.toString(), 301); }
     if (/\.html$/.test(url.pathname) && !url.pathname.startsWith('/lab/')) { url.pathname = url.pathname === '/index.html' ? '/' : url.pathname.replace(/\.html$/, ''); return Response.redirect(url.toString(), 301); }
@@ -1073,6 +1099,7 @@ export default {
         if (parts[1] === 'admin' && parts[2] === 'pin' && parts.length === 3) return await adminPin(env, req);
         if (parts[1] === 'admin' && parts[2] === 'pin' && parts[3] === 'set' && parts.length === 4) return await adminPinSet(env, req);
         if (parts[1] === 'admin' && parts[2] === 'portrait' && parts.length === 3) return await adminPortrait(env, req);
+        if (parts[1] === 'admin' && parts[2] === 'designs' && parts.length <= 4) return await adminDesigns(env, req, parts[3], ctx);
         if (parts[1] === 'admin' && parts[2] === 'summary' && parts.length === 3 && req.method === 'GET') {
           if (!(await adminFromRequest(env, req, ['owner', 'admin', 'support']))) return err(403, 'Please sign in again.');
           return json(await adminSummary((path, max) => allRows(env, path, max), path => rows(env, path)), 200, { 'Cache-Control': 'private, no-store' });

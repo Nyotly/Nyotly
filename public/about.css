@@ -200,3 +200,13 @@ html:not(.ax-js) .ax-leaf-r{transform:rotateY(-72deg)}
 
 .ax-dict abbr,.ax-now,.ax-then,.ax-role,#ax-facts-h{color:#80591C}
 .abx .ax-role{color:#80591C}
+/* one founder: her name is written in and a gold thread is drawn beneath it */
+.ax-names.ax-names-one{display:flex;flex-direction:column;align-items:center;gap:6px;grid-template-columns:none}
+.ax-names-one .ax-name-a{text-align:center}
+.ax-thread{width:min(220px,60vw);height:16px;overflow:visible}
+.ax-thread path{fill:none;stroke:var(--gold,#B08A3E);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.6,.1,.3,1) 1.2s}
+.ax-thread circle{fill:var(--gold,#B08A3E);opacity:0;transition:opacity .5s 2.4s}
+.ax-found.is-in .ax-thread path{stroke-dashoffset:0}.ax-found.is-in .ax-thread circle{opacity:1}
+html:not(.ax-js) .ax-thread path{stroke-dashoffset:0}html:not(.ax-js) .ax-thread circle{opacity:1}
+@media (min-width:900px){.ax-names.ax-names-one{align-items:flex-start}.ax-names-one .ax-name-a{text-align:left}}
+@media (prefers-reduced-motion:reduce){.ax-thread path,.ax-thread circle{transition:none}}

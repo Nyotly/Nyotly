@@ -1,8 +1,8 @@
 import { celebrationSchema } from '../../library/celebration.js';
-// Template: Midnight Lanterns v2 (midnight-lanterns-birthday-001) — Birthday, cinematic. Premium pass, Dec 2026.
-// "Lanterns over the lake": light the wick, the sky lantern lifts over a lake palace at night; the invitation reads like a
-// night-sky programme — a single lit lantern on the cover, moon-phase countdown, lantern-numbered plan. v1 kept as config-v1.js.
-// Artwork: original NYOTLY vector drawings in ./assets (lantern, cake, stars & crescent).
+// Template: Midnight Lanterns (midnight-lanterns-birthday-001), one lantern's flight from the lake to the morning: hold it until it glows, let go, and the
+// page is the sky it climbs through (own.js).
+
+const LIB = '/assets/nyotly-birthday/';
 
 export const config = {
   id: 'midnight-lanterns-birthday-001',
@@ -14,33 +14,35 @@ export const config = {
   singleName: true, slugWord: 'birthday', titleSuffix: 'Birthday invitation',
 
   catalogue: {
-    opening: 'sky', palette: 'midnight', style: 'Cinematic',
+    opening: 'moment', opens: 'Hold a lantern, then let go', palette: 'midnight', style: 'Cinematic',
     cover: '/img/designs/cinematic-birthday',
-    summary: 'A night by the lake — light the wick and watch a sky lantern lift over a lit palace, then the whole sky follows.',
+    summary: 'A birthday told as the flight of one paper lantern: hold it until it glows, let it go over the lake palace, and climb with it past the moon and the stars to the morning.',
     formats: ['Invitation website'],
-    features: ['Light-the-lantern opening', 'Lake palace night artwork', 'Birthday countdown', 'Party programme', 'Venue with Google Maps', 'Photo gallery', 'Guest RSVP', 'Good to know', 'Background music'],
+    features: ['A lantern to light and release', 'Send up more lights with a touch', 'A sky that rises as you scroll', 'A portrait in the moon', 'The evening on hanging lanterns', 'Days left written in stars', 'Photographs on a lantern that turns', 'A lamp that floats to the venue', 'Notes on passing clouds', 'Your name on the last lantern'],
     price: 499
   },
 
   theme: {
     stylesheet: '/engine/templates/midnight-lanterns-birthday-001/theme.css',
-    fonts: 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap',
+    fonts: 'https://fonts.googleapis.com/css2?family=Forum&family=Mulish:wght@500..800&display=swap',
     palette: { night: '#0F1A38', navy: '#14203F', gold: '#E2B862', glow: '#FFC25A', ivory: '#FFF8EC' }
   },
 
-  look: { foot: 'wide', cover: 'full', cards: 'path', count: 'round', info: 'chips' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art k-tall', src: '/engine/templates/midnight-lanterns-birthday-001/assets/cover.svg' }, { cls: 'k-art k-wide', src: '/engine/templates/midnight-lanterns-birthday-001/assets/wide.svg' }] },
-  opening: {
-    type: 'scene', act: 'tap', scene: '/engine/templates/midnight-lanterns-birthday-001/assets/scene.svg',
-    kicker: 'One lantern · one wish', kickerHi: 'Light it for the birthday star', kickerLang: 'en', sayKick: 'Light a wish for',
-    prompt: 'Tap to light the lantern', label: 'Birthday invitation',
-    steps: [[900, 'lit']], nameAt: 2300, leaveAt: 6300
-  },
-  music: { mood: 'festive', volume: .35, fadeInMs: 2500 },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
+  own: true, since: '2026-12-28T11:14:00Z',
+  live: true,
+  opening: { type: 'own', kicker: 'Someone is about to be wished', prompt: 'Hold the lantern', label: 'Invitation: a paper lantern to light and let go' },
+  music: { mood: 'festive', optIn: true, volume: .35, fadeInMs: 2500 },
 
-  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'gallery', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
+  sectionOrder: ['cover', 'invite', 'star', 'events', 'countdown', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: { countdown: 'Save the date', events: 'The plan', venue: 'Where', gallery: 'Memories', info: 'Good to know', family: 'With love', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
-  assets: {},
+  assets: {
+    suhana: { src: `${LIB}04-adults/woman-gold-saree-laughing-a.webp`, alt: 'A sample portrait' },
+    blessing: { src: `${LIB}32-family-moments/family-mother-hug.webp`, alt: 'A mother hugging her daughter' },
+    friends: { src: `${LIB}23-birthday-moments/moment-confetti-poppers.webp`, alt: 'Friends with confetti' },
+    cake: { src: `${LIB}23-birthday-moments/moment-cake-cutting.webp`, alt: 'A cake being cut' },
+    elders: { src: `${LIB}32-family-moments/family-three-generations.webp`, alt: 'Three generations together' }
+  },
 
   schema: celebrationSchema({
     cover: { nameLabel: 'Birthday star’s name', subtitleLabel: 'Line below the name (e.g. turns 30)', dateLabel: 'Party date', timeLabel: 'Party time' },
@@ -50,14 +52,15 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Suhana', partnerB: '', subtitle: 'turns 30', heading: 'You are invited to celebrate', message: 'An evening of lanterns, music and the people she loves most.', date: '2027-04-17', time: '19:30', city: 'Udaipur, Rajasthan' },
-    invite: { show: true, greeting: 'Dear friends & family', hosts: 'Sumit & family (demo)', request: 'request the pleasure of your company at a surprise-free birthday dinner', message: 'Dress up, bring your best stories, and help us light the sky for Suhana.' },
+    invite: { show: true, greeting: 'Dear friends & family', hosts: 'Sumit & family', request: 'request the pleasure of your company at a surprise-free birthday dinner', message: 'Dress up, bring your best stories, and help us light the sky for Suhana.' },
     countdown: { show: true, title: 'The party begins in', style: 'classic' },
     events: { show: true, title: 'The evening', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Welcome drinks', date: '2027-04-17', start: '19:30', end: '', venue: 'Rooftop terrace (demo)', description: 'Mocktails, music and the lake at sunset.', style: 'classic', tone: 'auto', dressCode: 'Midnight blue & gold' },
-      { name: 'Lantern lighting & cake', date: '2027-04-17', start: '20:30', end: '', venue: 'Lakeside lawn (demo)', description: 'We release the wish lanterns and cut the cake together.', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Dinner & dance', date: '2027-04-17', start: '21:15', end: '23:30', venue: 'Rooftop terrace (demo)', description: 'Dinner under the stars, then the dance floor opens.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'The venue', showMap: true, locations: [{ label: 'Party', name: 'Lakeside terrace (demo venue)', address: 'Lake Pichola, Udaipur, Rajasthan', mapsUrl: '' }], note: 'The venue in this demo is illustrative.' },
-    gallery: { show: false, title: 'Moments', items: [] },
+      { name: 'Welcome drinks', date: '2027-04-17', start: '19:30', end: '', venue: 'Rooftop terrace', description: 'Mocktails, music and the lake at sunset.', style: 'classic', tone: 'auto', dressCode: 'Midnight blue & gold' },
+      { name: 'Lantern lighting & cake', date: '2027-04-17', start: '20:30', end: '', venue: 'Lakeside lawn', description: 'We release the wish lanterns and cut the cake together.', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Dinner & dance', date: '2027-04-17', start: '21:15', end: '23:30', venue: 'Rooftop terrace', description: 'Dinner under the stars, then the dance floor opens.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'The venue', showMap: true, locations: [{ label: 'Party', name: 'Lakeside terrace', address: 'Lake Pichola, Udaipur, Rajasthan', mapsUrl: '' }], note: 'The venue shown here is illustrative.' },
+    star: { show: true, title: 'Thirty, over the moon', photo: 'asset:suhana', line: 'She makes a wish on anything that glows.', text: '', facts: [{ k: 'First wish', v: 'A dog. Still pending.' }, { k: 'Best wish so far', v: 'That everyone would live nearby' }, { k: 'This year', v: 'She will not say' }] },
+    gallery: { show: true, title: 'By lantern light', items: [{ photo: 'asset:friends', caption: 'The ones who never went home' }, { photo: 'asset:blessing', caption: 'With Ma, the first to call' }, { photo: 'asset:cake', caption: 'Last April, one candle short' }, { photo: 'asset:elders', caption: 'Three generations of early risers' }] },
     info: { show: true, title: 'Good to know', intro: 'A few details for a perfect evening.', items: [
       { icon: 'dress', title: 'Dress code', text: 'Midnight blue, black or gold.' },
       { icon: 'parking', title: 'Parking', text: 'Valet parking at the entrance.' },

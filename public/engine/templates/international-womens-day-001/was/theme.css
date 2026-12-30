@@ -1,0 +1,35 @@
+@import url(/engine/kit.css);
+/* Mimosa & Paper: lilac paper, violet and mimosa yellow; Syne's wide capitals, cut edges instead of borders. */
+[data-theme="international-womens-day-001"]{--bg:#F7F2FF;--card:#FFFFFF;--ink:#2B1050;--soft:#584277;--main:#5A2A8F;--main-d:#3A1664;--accent:#F5BE1B;--title:#43206E;--r:4px;--rb:4px;--tw:800;--track:-.02em;--name-size:clamp(2.1rem,10.4vw,3.8rem);--name-size-wide:clamp(2.6rem,4.2vw,4.2rem);
+  --display:"Syne","Work Sans",sans-serif;--body:"Work Sans",system-ui,sans-serif;--divider:url(/engine/templates/international-womens-day-001/assets/divider.svg);--dw:220px;--dh:38px}
+[data-theme="international-womens-day-001"] .inv[data-lcover=frame] .cover-inner{padding:19svh 26px 25svh}
+[data-theme="international-womens-day-001"] .invite-card{border-radius:0;box-shadow:none;background:#FFE98F;clip-path:polygon(0 1.5%,22% 0,60% 1.2%,100% 0,99% 48%,100% 99%,58% 100%,30% 98.8%,1% 100%,.6% 52%);--soft:#4A3465}
+[data-theme="international-womens-day-001"] .cover-date{font-size:clamp(1.05rem,4.7vw,1.5rem)}
+[data-theme="international-womens-day-001"] .cover-heading{letter-spacing:.06em}
+/* stacked paper waves above and below the coloured bands */
+[data-theme="international-womens-day-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;position:relative;background:#E6D9FA;clip-path:polygon(0 22px,18% 6px,40% 20px,66% 4px,86% 18px,100% 2px,100% calc(100% - 16px),80% calc(100% - 2px),55% calc(100% - 18px),30% calc(100% - 4px),0 calc(100% - 20px));padding-bottom:84px}
+[data-theme="international-womens-day-001"] .sec-countdown{background:#5A2A8F;--title:#FFE98F;--main:#FFD43A}
+[data-theme="international-womens-day-001"] .sec.sec-countdown:not(.sec-cover)::before{display:none}
+[data-theme="international-womens-day-001"] .inv .sec-countdown .cd-cell{color:#F7F2FF}
+[data-theme="international-womens-day-001"] .inv .evs-list{border-radius:0;clip-path:polygon(0 .8%,45% 0,100% 1%,99.2% 50%,100% 99.4%,40% 100%,0 99%,.8% 46%);padding:18px 0}
+[data-theme="international-womens-day-001"] .inv .evs .evs-time{color:#FFD43A}
+[data-theme="international-womens-day-001"] .info-ico{background:#F5BE1B;color:#2B1050}
+[data-theme="international-womens-day-001"] .rsvp-seal{--seal:50%;background:#F5BE1B;color:#2B1050;box-shadow:0 0 0 7px #FFE98F,0 0 0 15px #F5BE1B55}
+/* opening */
+body[data-theme="international-womens-day-001"] .env.sc{--sc-bg:#D8C5F3;--sc-ink:#43206E;--sc-accent:#F5BE1B;--sc-name:#43206E;--sc-say:8.2%;--sc-size:10.5cqw;--sc-weight:800;--sc-pill:rgba(43,16,80,.92);--sc-pill-ink:#fff}
+.sc .lf{transform:translateX(calc(var(--p)*-76px))}.sc .rf{transform:translateX(calc(var(--p)*76px))}
+.sc .lm{transform:translateX(calc(var(--p)*-92px))}.sc .rm{transform:translateX(calc(var(--p)*90px))}
+.sc .ln{transform:translateX(calc(var(--p)*-76px))}.sc .rn{transform:translateX(calc(var(--p)*74px))}
+.sc .bloom{transform:scale(.8);transform-origin:50% 100%}
+.sc.s-bloom .bloom{transform:none;transition:transform 1.3s cubic-bezier(.2,1.5,.4,1)}
+.sc.s-bloom .pollen i{animation:iwFall calc(3s + var(--r)*2s) calc(var(--q)*1.4s) ease-out both}
+.pollen i{left:calc(20% + var(--r)*60%);top:calc(28% + var(--q)*24%);width:2.2cqw;height:2.2cqw;border-radius:50%;background:#FFD43A}
+@keyframes iwFall{0%{opacity:0;transform:scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(calc((var(--r) - .5)*70cqw),34cqh)}}
+[data-theme="international-womens-day-001"] .nm-xxl{--nm:.5em}
+[data-theme="international-womens-day-001"] .inv{--foot:url(/engine/templates/international-womens-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/international-womens-day-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="international-womens-day-001"] .inv{--rim-t:.15;--rim-b:.27}
+
+@media (max-width:379px){[data-theme="international-womens-day-001"] .inv{--rim-t:.185}[data-theme="international-womens-day-001"] .inv .cover-names{font-size:1.9rem}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="international-womens-day-001"] .inv{--rim-t:.195;--rim-b:.3}@media (max-width:899px){body[data-theme="international-womens-day-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:19.5fr 50.5fr 30fr;justify-content:stretch;align-content:stretch}body[data-theme="international-womens-day-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */

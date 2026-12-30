@@ -1,0 +1,39 @@
+@import url(/engine/kit.css);
+/* Still Water: mist, white and slate. Gilda Display is quiet; nothing moves faster than a breath. */
+[data-theme="memorial-gathering-001"]{--bg:#EDF1F4;--card:#FAFCFD;--ink:#22323E;--soft:#45596A;--main:#34495A;--main-d:#263845;--accent:#8FA6B4;--title:#263845;--r:3px;--rb:4px;--track:.015em;--seal:4px;--cover-at:15svh;
+  --display:"Gilda Display",Georgia,serif;--body:"Mulish",system-ui,sans-serif;--divider:url(/engine/templates/memorial-gathering-001/assets/divider.svg);--dw:160px;--dh:40px;--name-size:clamp(2.6rem,11.5vw,4rem)}
+[data-theme="memorial-gathering-001"] .cover-heading{text-transform:none;letter-spacing:.02em;font-size:1.05rem;font-weight:500}
+[data-theme="memorial-gathering-001"] .cover-sub{font-weight:500}
+[data-theme="memorial-gathering-001"] .cover-content{gap:8px}
+[data-theme="memorial-gathering-001"] .invite-card{background:#fff;padding-block:48px;box-shadow:0 30px 60px -44px #22323E}
+[data-theme="memorial-gathering-001"] .invite-names{margin:4px 0 6px}
+[data-theme="memorial-gathering-001"] .sec-events .evs-list{border-top:1px solid #8FA6B4}
+[data-theme="memorial-gathering-001"] .sec-venue{max-width:none;background:linear-gradient(#EDF1F4,#D9E2E8 30% 70%,#EDF1F4)}
+[data-theme="memorial-gathering-001"] .sec-venue>*{max-width:600px;margin-inline:auto}
+[data-theme="memorial-gathering-001"] .info-ico{background:none;color:var(--main);box-shadow:inset 0 0 0 1px #8FA6B4}
+[data-theme="memorial-gathering-001"] .rsvp-seal{width:176px;height:58px;box-shadow:0 0 0 5px #EDF1F4,0 0 0 6px #8FA6B4}
+[data-theme="memorial-gathering-001"] .rsvp-seal::after{display:none}
+[data-theme="memorial-gathering-001"] .rsvp-seal span{letter-spacing:.12em}
+[data-theme="memorial-gathering-001"] .btn{font-weight:600}
+[data-theme="memorial-gathering-001"] .sec-closing{max-width:none;background:linear-gradient(#EDF1F4,#CFDBE3)}
+[data-theme="memorial-gathering-001"] .sec-closing :is(.closing-msg,.made-with,.share-status){color:#3A4D5C}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="memorial-gathering-001"] .cover-msg{max-width:36ch}body[data-theme="memorial-gathering-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="memorial-gathering-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}
+/* opening: --p is the light */
+body[data-theme="memorial-gathering-001"] .env.sc{--sc-bg:#3C5061;--sc-ink:#FFFFFF;--sc-accent:#FFE3AE;--sc-say-ink:#22323E;--sc-name:#22323E;--sc-say:15%;--sc-size:12.5cqw;--sc-pill:#263845;--sc-pill-ink:#fff}
+body[data-theme="memorial-gathering-001"] .sc-kick,body[data-theme="memorial-gathering-001"] .sc-sk{text-transform:none;letter-spacing:.03em;font-size:15px;font-weight:500}
+.sc .mgDawn{opacity:var(--p)}
+.sc .mgMist{opacity:calc(.35 + var(--p)*.6);animation:mgDrift 16s ease-in-out infinite alternate}
+@keyframes mgDrift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.sc .mgFlame{transform:scale(var(--p));transform-origin:50% 100%}
+.sc .mgGlow{opacity:var(--p)}
+.sc .mgRef{opacity:calc(var(--p)*.9)}
+.sc .mgRip{transform:scale(calc(.3 + var(--p)*.5));opacity:calc(var(--p)*.5)}
+.sc.s-calm .mgRip{transform:scale(1.35);opacity:.45;transition:transform 5s cubic-bezier(.1,.6,.3,1),opacity 5s ease}
+.sc.s-calm .mgFlw{transform:translateY(-3px);transition:transform 3s ease-in-out}
+.env.sc.s-name .sc-say{transition-duration:1.6s,1.8s}
+[data-theme="memorial-gathering-001"] .inv{--foot:url(/engine/templates/memorial-gathering-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/memorial-gathering-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="memorial-gathering-001"] .inv{--sky:.42}
+@media (max-width:899px){body[data-theme="memorial-gathering-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="memorial-gathering-001"] .inv{--sky:.38}@media (max-width:899px){body[data-theme="memorial-gathering-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */

@@ -1,0 +1,32 @@
+@import url(/engine/kit.css);
+/* Dhwaja over the Shikhara: drawing paper, pink sandstone and one strong saffron; Forum's Roman-stone letters, drafting lines. */
+[data-theme="temple-anniversary-001"]{--bg:#FDF1E8;--card:#FFF9F4;--ink:#4A1A12;--soft:#71402F;--main:#7F2C20;--main-d:#5A1B12;--on:#FFF3E6;--accent:#F0701C;--title:#7F2C20;--r:3px;--rb:3px;--name-size:clamp(2.6rem,12vw,4.2rem);
+  --display:"Forum","Tiro Devanagari Hindi",serif;--body:"Anek Latin",system-ui,sans-serif;--divider:url(/engine/templates/temple-anniversary-001/assets/divider.svg);--dw:250px;--dh:46px;--line:rgba(154,70,54,.4)}
+[data-theme="temple-anniversary-001"] .inv{font-size:1.08rem}
+[data-theme="temple-anniversary-001"] .cover-heading{letter-spacing:.1em}
+/* the invitation stands in the temple doorway */
+[data-theme="temple-anniversary-001"] .inv .invite-card{position:relative;background:#FFF9F4;border-radius:50% 50% 0 0/150px 150px 0 0;padding-top:86px;box-shadow:0 0 0 1.5px #9A4636,0 14px 0 1.5px #EFAE94,inset 0 0 0 6px #FFF9F4,inset 0 0 0 7.5px rgba(154,70,54,.5)}
+/* drafting grid behind the count and the notes */
+[data-theme="temple-anniversary-001"] :is(.sec-countdown,.sec-info){max-width:none;background:linear-gradient(rgba(154,70,54,.13) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,rgba(154,70,54,.13) 1px,transparent 1px) 50% 0/20px 20px,#FBE0D0}
+[data-theme="temple-anniversary-001"] .cd-grid{max-width:430px;margin-left:auto;margin-right:auto}
+[data-theme="temple-anniversary-001"] .cd-cell{border-radius:40px 40px 2px 2px;padding-top:22px}
+[data-theme="temple-anniversary-001"] .info-item{border-top:4px solid #F0701C}
+/* the programme is one carved slab */
+[data-theme="temple-anniversary-001"] .inv[data-lcards=panel] .evs-list{background:linear-gradient(#8E3426,#6E2219);border-radius:3px;box-shadow:0 0 0 5px #FDF1E8,0 0 0 6.5px #9A4636}
+[data-theme="temple-anniversary-001"] .inv[data-lcards=panel] .evs-time{color:#FFD9A8}
+/* the reply seal is a saffron pennant's sun over stone */
+[data-theme="temple-anniversary-001"] .rsvp-seal{border-radius:50% 50% 4px 4px/60% 60% 4px 4px}
+[data-theme="temple-anniversary-001"] .sec-closing{max-width:none;background:linear-gradient(#FDF1E8,#F9CDB2)}
+/* opening */
+body[data-theme="temple-anniversary-001"] .env.sc{--sc-bg:#F3CDB6;--sc-ink:#4A1A12;--sc-accent:#F0701C;--sc-hi:#A8330F;--sc-name:#7F2C20;--sc-say:9%;--sc-size:12.5cqw;--sc-pill:rgba(74,26,18,.93);--sc-pill-ink:#FFF3E6}
+.sc .dhwaja{transform:translateY(calc((1 - var(--p))*372px))}
+.env.sc .sc-pic svg g.cloth{transform-origin:0 50%}.sc .cloth{transform:scaleX(calc(.34 + var(--p)*.66)) rotate(calc((1 - var(--p))*24deg))}
+.sc.s-fly .cloth{transform:none;animation:taWave 2.8s ease-in-out infinite}@keyframes taWave{0%,100%{transform:skewY(0) scaleX(1)}30%{transform:skewY(-3.4deg) scaleX(.965)}65%{transform:skewY(2.4deg) scaleX(.985)}}
+.sc .w3{opacity:calc(var(--p)*3.2 - .1)}.sc .w2{opacity:calc(var(--p)*3 - .8)}.sc .w1{opacity:calc(var(--p)*3 - 1.7)}.sc .w0{opacity:calc(var(--p)*1.6 - .6)}
+.sc .draft{opacity:calc(1 - var(--p)*1.1)}
+.sc .lota{opacity:0;transform:translateY(46px)}
+.sc.s-kalash .lota{opacity:1;transform:none;transition:transform .8s cubic-bezier(.2,.9,.3,1),opacity .4s ease}.sc.s-kalash .l1{transition-delay:.16s}.sc.s-kalash .l2{transition-delay:.32s}
+.sc.s-pushp .taph i{animation:taFall calc(2.6s + var(--r)*2s) calc(var(--q)*1.5s) ease-in both}
+.taph i{left:calc(var(--r)*100%);top:-4%;width:3cqw;height:2.3cqw;border-radius:70% 20% 70% 20%;background:#F0701C}.taph i:nth-child(3n){background:#FFC021}.taph i:nth-child(4n){background:#D8436E}
+@keyframes taFall{0%{opacity:0;transform:none}10%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*36cqw),92cqh) rotate(calc(var(--r)*680deg))}}
+[data-theme="temple-anniversary-001"] .inv{--foot:url(/engine/templates/temple-anniversary-001/assets/cover.svg);--foot-r:1.2}

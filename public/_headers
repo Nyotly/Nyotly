@@ -15,7 +15,11 @@
 /engine/templates/*/assets/*
   Cache-Control: public, max-age=2592000, immutable
 
-/engine/music/*
+# Songs only, never code: a code file kept for a year stops old visitors' invitations from opening
+/engine/music/*.m4a
+  Cache-Control: public, max-age=31536000, immutable
+
+/engine/music/*.webm
   Cache-Control: public, max-age=31536000, immutable
 
 # Brand fonts: file names never change content
@@ -28,6 +32,18 @@
 
 /library/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/nyotly-wedding/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  X-Robots-Tag: noindex
+
+/assets/nyotly-housewarming/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  X-Robots-Tag: noindex
+
+/assets/nyotly-birthday/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  X-Robots-Tag: noindex
 
 /logo-t.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
