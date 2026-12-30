@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Keep quiet for', events: 'The secret plan', venue: 'The hiding place', info: 'Rules of the secret', rsvp: 'Are you in on it?', closing: 'Not a word' },
   demo: {
     cover: { partnerA: 'Nikhil', subtitle: 'turns 35 and suspects nothing', heading: 'Shh, it is a surprise', message: 'He thinks he is coming over to fix our Wi-Fi. Be behind the sofa before he rings the bell.', date: '2027-08-21', time: '18:45', city: 'Versova, Mumbai' },
-    invite: { blessing: '', greeting: 'Dear partners in crime', hosts: 'Farah & Joel (demo)', request: 'need your help to surprise our favourite neighbour', message: 'Do not call him, do not hint, and please do not post anything until the lights are on.' },
+    invite: { blessing: '', greeting: 'Dear partners in crime', hosts: 'Farah & Joel', request: 'need your help to surprise our favourite neighbour', message: 'Do not call him, do not hint, and please do not post anything until the lights are on.' },
     events: [['Everyone in, phones silent', '18:45', '19:10', 'Come up by the back stairs. Pick a spot and a party hat.', 'Bright colours'], ['Lights off', '19:15', '19:30', 'He arrives at half past seven. No giggling.'], ['Surprise!', '19:30', '', 'Lights on, jump up, make a noise. Then cake.'], ['Biryani and games', '20:00', '23:00', 'Dinner, dumb charades and his school videos.']],
-    venue: ['Flat 502, Sea Breeze (demo)', 'Yari Road, Versova, Mumbai', 'Use the back gate beside the bakery (demo)'],
+    venue: ['Flat 502, Sea Breeze', 'Yari Road, Versova, Mumbai', 'Use the back gate beside the bakery'],
     info: [['parking', 'Hide your car', 'Park on the next lane. He knows all our number plates.'], ['clock', 'Running late?', 'After 7:15, wait out of sight at the back gate. Farah will message you.'], ['contact', 'Questions', 'Message Farah only. Never the building group.'], ['gift', 'Presents', 'Leave them in the bathtub. Really.']],
     rsvp: 'Reply here, not in any group he can read.', deadline: '2027-08-16', closing: ['Not a word', 'If he asks about Saturday, you are washing your hair.', 'Farah and Joel']
   }

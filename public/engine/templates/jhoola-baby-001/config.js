@@ -46,13 +46,13 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Avni', partnerB: '', subtitle: 'A little one is on the way', heading: 'Godh Bharai', message: 'Come fill her lap with blessings, sing with us, and push the swing for her.', date: '2027-02-20', time: '11:00', city: 'Nagpur, Maharashtra' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Pranav and both families (demo)', request: 'invite you to Avni’s Godh Bharai', message: 'The swing is ready, the flowers are ordered and the dholak has been found. All that is missing is you.' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Pranav and both families', request: 'invite you to Avni’s Godh Bharai', message: 'The swing is ready, the flowers are ordered and the dholak has been found. All that is missing is you.' },
     countdown: { show: true, title: 'Until the swing is dressed', style: 'classic' },
     events: { show: true, title: 'The celebration', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Godh Bharai', date: '2027-02-20', start: '11:00', end: '', venue: 'The courtyard at home (demo)', description: 'Avni on the flower swing, her lap filled with fruit, sweets and blessings.', style: 'classic', tone: 'auto', dressCode: 'Pink or green' },
-      { name: 'Songs & games', date: '2027-02-20', start: '12:15', end: '', venue: 'The courtyard at home (demo)', description: 'Dholak songs, and a game of guessing the baby’s birthday.', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Lunch', date: '2027-02-20', start: '13:30', end: '15:30', venue: 'The terrace (demo)', description: 'All of Avni’s cravings, on one table.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Join us at', showMap: true, locations: [{ label: 'Home', name: 'The Deshmukh home (demo)', address: 'Dharampeth, Nagpur, Maharashtra', landmark: 'Near the temple corner (demo)', mapsUrl: '' }], note: 'The address in this demo is illustrative.' },
+      { name: 'Godh Bharai', date: '2027-02-20', start: '11:00', end: '', venue: 'The courtyard at home', description: 'Avni on the flower swing, her lap filled with fruit, sweets and blessings.', style: 'classic', tone: 'auto', dressCode: 'Pink or green' },
+      { name: 'Songs & games', date: '2027-02-20', start: '12:15', end: '', venue: 'The courtyard at home', description: 'Dholak songs, and a game of guessing the baby’s birthday.', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Lunch', date: '2027-02-20', start: '13:30', end: '15:30', venue: 'The terrace', description: 'All of Avni’s cravings, on one table.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Join us at', showMap: true, locations: [{ label: 'Home', name: 'The Deshmukh home', address: 'Dharampeth, Nagpur, Maharashtra', landmark: 'Near the temple corner', mapsUrl: '' }], note: 'The address shown here is illustrative.' },
     family: { show: false, title: 'With the blessings of', blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     gallery: { show: true, title: 'Things to look forward to', items: [{ photo: 'asset:mother', caption: 'Didi and hers' }, { photo: 'asset:kids', caption: 'The welcoming committee' }] },
     info: { show: true, title: 'Good to know', intro: 'A few things for the day.', items: [

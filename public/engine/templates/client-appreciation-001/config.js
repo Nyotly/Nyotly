@@ -16,10 +16,10 @@ export const config = design({
   music: { mood: 'elegant' },
   titles: { countdown: 'The table is laid in', events: 'The evening', venue: 'Where we meet', info: 'A few notes', rsvp: 'May we expect you?', closing: 'Thank you, truly' },
   demo: {
-    cover: { partnerA: 'An Evening of Thanks', subtitle: 'from Marwaha & Sethi Interiors (demo)', heading: 'For our clients', message: 'You trusted us with your homes and offices. Let us cook you dinner for once, with no drawings on the table.', date: '2027-12-03', time: '19:00', city: 'Chandigarh' },
+    cover: { partnerA: 'An Evening of Thanks', subtitle: 'from Marwaha & Sethi Interiors', heading: 'For our clients', message: 'You trusted us with your homes and offices. Let us cook you dinner for once, with no drawings on the table.', date: '2027-12-03', time: '19:00', city: 'Chandigarh' },
     invite: { greeting: 'Dear client, dear friend', hosts: 'Harleen Marwaha & Rohan Sethi', request: 'would be delighted to have you at', message: 'This is not a presentation. There is good food, live santoor, and a chance to meet the other people whose homes we love.' },
     events: [['Welcome drinks', '19:00', '19:45', 'Kahwa, fresh juices and small plates on the terrace.'], ['A few words', '19:45', '20:00', 'Ten minutes, we promise. Only to say thank you.'], ['Santoor & dinner', '20:00', '22:00', 'A long table, a slow dinner and a santoor player by the window.'], ['Your keepsake', '22:00', '22:30', 'A small gift made in our workshop. Please do not leave without it.']],
-    venue: ['The Glass Courtyard (demo)', 'Sector 9, Chandigarh', 'Behind the rose garden lane (demo)'],
+    venue: ['The Glass Courtyard', 'Sector 9, Chandigarh', 'Behind the rose garden lane'],
     info: [['dress', 'Dress', 'Smart and comfortable. Carry a shawl for the terrace.'], ['diet', 'Food', 'Vegetarian and non-vegetarian. Tell us about any allergy.'], ['parking', 'Parking', 'Valet at the gate from 6:45 PM.'], ['kids', 'Family', 'Your partner and children are welcome too.']],
     rsvp: 'Tell us how many are coming, so we can lay the table.', deadline: '2027-11-24', closing: ['Thank you, truly', 'Good work needs good clients. We have been lucky with ours.', 'Harleen, Rohan & the studio']
   }

@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Eid is almost here', events: 'Our Eid day', venue: 'Our home', info: 'Before you come', rsvp: 'Will you eat with us?' },
   demo: {
     cover: { partnerA: 'The Siddiqui Family', subtitle: 'invites you to our Eid open house', heading: 'Eid Mubarak', message: 'A month of fasting ends with a full table. Come for sheer khurma, stay for lunch.', date: '2027-03-10', time: '11:00', city: 'Lucknow, Uttar Pradesh' },
-    invite: { blessing: 'عید مبارک', greeting: 'Assalamu alaikum', hosts: 'Shabana & Tariq Siddiqui (demo)', request: 'invite you and your family to share Eid with us', message: 'The day depends on the moon. If Eid is a day earlier or later, everything here moves with it and we will message you that night.' },
+    invite: { blessing: 'عید مبارک', greeting: 'Assalamu alaikum', hosts: 'Shabana & Tariq Siddiqui', request: 'invite you and your family to share Eid with us', message: 'The day depends on the moon. If Eid is a day earlier or later, everything here moves with it and we will message you that night.' },
     events: [['Eid namaz', '07:30', '09:00', 'Meet at our house. We walk to the Eidgah together, with wudu done and fitra given.', 'Your best clothes'], ['Sheer khurma & Eidi', '11:00', '13:00', 'Warm bowls all morning, and Eidi for every child.'], ['Eid lunch', '13:30', '16:00', 'Yakhni pulao, shami kebab, and paneer and dal for our vegetarian friends.']],
-    venue: ['Siddiqui house (demo)', 'Kaiserbagh, Lucknow, Uttar Pradesh', 'Behind the old library (demo)'],
+    venue: ['Siddiqui house', 'Kaiserbagh, Lucknow, Uttar Pradesh', 'Behind the old library'],
     info: [['clock', 'Moon sighting', 'We confirm the day on the evening of 9 March.'], ['food', 'Food', 'All meat is halal. Vegetarian dishes have their own table.'], ['etiquette', 'Prayer space', 'The upstairs room is kept free for namaz.'], ['parking', 'Parking', 'Use the school ground. It is a two-minute walk.']],
     rsvp: 'Tell us how many bowls to fill.', deadline: '2027-03-07', closing: ['Eid Mubarak', 'May your fasts and prayers be accepted. Our door is open from eleven.', 'The Siddiquis']
   }

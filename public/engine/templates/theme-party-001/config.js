@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'First show in', events: 'Three reels', venue: 'The picture house', info: 'How to dress', rsvp: 'House full?' },
   demo: {
     cover: { partnerA: 'Superhit Saturday', subtitle: 'a seventies Hindi film party', heading: 'Tanvi and Harsh present', message: 'Big collars, bigger glasses, and a dance floor that forgives everything. Come as somebody from 1975.', date: '2027-04-03', time: '19:30', city: 'Jaipur, Rajasthan' },
-    invite: { greeting: 'Ladies, gentlemen and villains', hosts: 'Tanvi & Harsh Mathur (demo)', request: 'have cast you in', message: 'There is no script. There is a costume trunk by the door for anyone who comes straight from work.' },
+    invite: { greeting: 'Ladies, gentlemen and villains', hosts: 'Tanvi & Harsh Mathur', request: 'have cast you in', message: 'There is no script. There is a costume trunk by the door for anyone who comes straight from work.' },
     events: [['Reel one: entry scene', '19:30', '20:30', 'Walk in slowly. There is a wind machine and somebody with a camera.', 'Bell-bottoms, polka dots, large sunglasses'], ['Reel two: dinner', '20:30', '21:45', 'Mirchi vada, pyaaz kachori, laal maas, gatte ki sabzi and cold kulfi.'], ['Reel three: song and dance', '21:45', '23:45', 'Only songs from 1970 to 1979, in the hall with the doors shut after ten. Best costume wins a very shiny trophy.']],
-    venue: ['Mathur haveli courtyard (demo)', 'C-Scheme, Jaipur, Rajasthan', 'Look for the hand-painted board (demo)'],
+    venue: ['Mathur haveli courtyard', 'C-Scheme, Jaipur, Rajasthan', 'Look for the hand-painted board'],
     info: [['dress', 'The hero', 'Wide collar, scarf at the neck, sideburns if you can.'], ['dress', 'The heroine', 'Polka dots, winged eyeliner, hair as tall as it will go.'], ['dress', 'The villain', 'White suit, gold chain and one suspicious briefcase.'], ['info', 'No costume?', 'Come anyway. The trunk by the door has moustaches.']],
     rsvp: 'Tell us how many are coming, and who they are playing.', deadline: '2027-03-29', closing: ['The end? Not before the last song', 'Come in character and leave with sore feet.', 'Tanvi & Harsh']
   }

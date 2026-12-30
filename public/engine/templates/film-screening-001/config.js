@@ -15,10 +15,10 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'First reel in', events: 'The shows', venue: 'The cinema', info: 'At the counter', rsvp: 'Shall we keep your seat?', closing: 'See you in the dark' },
   demo: {
-    cover: { partnerA: 'Monsoon Reel', subtitle: 'Four short films in one evening', heading: 'Rainlight Film Club (demo) presents', message: 'New films from four first-time directors, shown the old way, on one big screen.', date: '2027-07-17', time: '18:30', city: 'Kolkata, West Bengal' },
-    invite: { blessing: '', greeting: 'Dear film lover', hosts: 'Rainlight Film Club (demo)', request: 'invites you to', message: 'Leave the phone in your pocket, shake off your umbrella and sit with two hundred strangers who came for the same story.' },
+    cover: { partnerA: 'Monsoon Reel', subtitle: 'Four short films in one evening', heading: 'Rainlight Film Club presents', message: 'New films from four first-time directors, shown the old way, on one big screen.', date: '2027-07-17', time: '18:30', city: 'Kolkata, West Bengal' },
+    invite: { blessing: '', greeting: 'Dear film lover', hosts: 'Rainlight Film Club', request: 'invites you to', message: 'Leave the phone in your pocket, shake off your umbrella and sit with two hundred strangers who came for the same story.' },
     events: [['Doors and chai', '18:00', '18:30', 'Pick your seat, then tea and singara in the lobby.'], ['First half: two films', '18:30', '19:35', 'The Last Tram Home and Umbrella Number Nine.'], ['Interval', '19:35', '19:55', 'Fish fry, popcorn and arguments about the ending.'], ['Second half: two films', '19:55', '21:15', 'Then the four directors take your questions on stage.']],
-    venue: ['Nilima Talkies (demo)', 'Bhowanipore, Kolkata, West Bengal', 'Five minutes from the metro (demo)'],
+    venue: ['Nilima Talkies', 'Bhowanipore, Kolkata, West Bengal', 'Five minutes from the metro'],
     info: [['info', 'Languages', 'Bengali and Hindi, with English subtitles.'], ['kids', 'Age', 'Suitable for ages twelve and above.'], ['weather', 'Rain', 'Umbrella stand and dry mats at the door.'], ['parking', 'Getting here', 'Metro is easiest. Street parking is limited.']],
     rsvp: 'Tell us how many seats to hold. Entry is free with this invitation.', deadline: '2027-07-14', closing: ['See you in the dark', 'Stay for the last credit. Someone’s mother is waiting to clap.', 'Rainlight Film Club']
   }

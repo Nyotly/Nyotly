@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'The market opens in', events: 'At the market', venue: 'Find our stall', info: 'Helpful things', rsvp: 'Shall we save you a mat?' },
   demo: {
     cover: { partnerA: 'Green Gate School', subtitle: 'Fruit and Vegetable Day', heading: 'Nursery to Class 2', message: 'Our children turn into carrots, mangoes and brinjals, and run a small market.', date: '2027-09-03', time: '09:15', city: 'Coimbatore, Tamil Nadu' },
-    invite: { greeting: 'Dear parents', hosts: 'The junior school of Green Gate School (demo)', request: 'invites you to a morning market at', message: 'It is National Nutrition Week, so we will smell, count, wash and taste. Your child will also tell you why their fruit or vegetable is the best one.' },
+    invite: { greeting: 'Dear parents', hosts: 'The junior school of Green Gate School', request: 'invites you to a morning market at', message: 'It is National Nutrition Week, so we will smell, count, wash and taste. Your child will also tell you why their fruit or vegetable is the best one.' },
     events: [['Who am I?', '09:15', '10:00', 'Children come dressed as a fruit or vegetable and say two lines about it.'], ['Little market', '10:00', '10:45', 'Buy tomatoes with paper coins. Every rupee has to be counted aloud.'], ['Rainbow plate', '10:45', '11:15', 'We make a fruit chaat and a kosumalli (moong dal salad) together, and eat them.']],
-    venue: ['Green Gate School lawn (demo)', 'R. S. Puram, Coimbatore, Tamil Nadu', 'The hall next door if it rains (demo)'],
+    venue: ['Green Gate School lawn', 'R. S. Puram, Coimbatore, Tamil Nadu', 'The hall next door if it rains'],
     info: [['dress', 'Costume', 'A paper leaf cap and one plain colour is plenty.'], ['gift', 'Please send', 'One washed fruit or vegetable, named, for the basket.'], ['food', 'Allergies', 'Tell the class teacher by Tuesday, 31 August.'], ['info', 'After the market', 'What is left goes to the school kitchen and the compost pit.']],
     rsvp: 'Tell us how many are coming, so we can cut enough fruit.', deadline: '2027-08-31', closing: ['Come hungry', 'Bring a cloth bag. Our small shopkeepers do not give plastic.', 'The junior school teachers']
   }

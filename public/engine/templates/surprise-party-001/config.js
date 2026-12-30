@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Stay quiet for', events: 'The secret plan', venue: 'The meeting point', info: 'Rules of the operation', rsvp: 'Are you in?' },
   demo: {
     cover: { partnerA: 'Leena', subtitle: 'lands at five and knows nothing', heading: 'A surprise party for', message: 'Three years in Toronto, and she thinks only Basil is meeting her. We have other plans.', date: '2027-04-03', time: '18:30', city: 'Panampilly Nagar, Kochi' },
-    invite: { greeting: 'Dear accomplice', hosts: 'Basil & Reema Kurian (demo)', request: 'need your help, and your silence, to welcome home', message: 'Her flight, her route and her spare key are all taken care of. We only need the people she has missed.' },
+    invite: { greeting: 'Dear accomplice', hosts: 'Basil & Reema Kurian', request: 'need your help, and your silence, to welcome home', message: 'Her flight, her route and her spare key are all taken care of. We only need the people she has missed.' },
     events: [['Everyone in place', '18:30', '19:15', 'Use the back gate. Leave your shoes in the store room, not at the front door.'], ['She turns the key', '19:30', '', 'Basil will say he left the lights off. Wait for the second click of the lock.', 'Something she will recognise you in'], ['Dinner and three years of news', '20:00', '23:00', 'Appam and stew, meen pollichathu, a vegetarian table, and the cake we hid next door.']],
-    venue: ['Kurian house, 14 Canal Lane (demo)', 'Panampilly Nagar, Kochi, Kerala', 'Back gate opens from the park side'],
+    venue: ['Kurian house, 14 Canal Lane', 'Panampilly Nagar, Kochi, Kerala', 'Back gate opens from the park side'],
     info: [['parking', 'Hide your car', 'Park beside the playground. She knows every car we own.'], ['camera', 'No posts', 'Please share nothing until she has walked in.'], ['clock', 'Running late?', 'After 7:15, wait at the tea shop until we call.'], ['contact', 'Cover story', 'If she asks, Saturday is just a quiet dinner at home.']],
     rsvp: 'Reply here only. The family group is not safe, she still reads it.', deadline: '2027-03-28', closing: ['Not a word to Leena', 'If she calls you this week, you have not seen this page.', 'Basil & Reema']
   }

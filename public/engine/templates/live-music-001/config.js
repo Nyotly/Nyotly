@@ -15,10 +15,10 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Doors open in', events: 'Who plays when', venue: 'Find the room', info: 'House notes', rsvp: 'Save me a table' },
   demo: {
-    cover: { partnerA: 'Rain on Tin', subtitle: 'an unplugged night at Kappi House (demo)', heading: 'Forty chairs, two guitars', message: 'New songs in Malayalam and English, played close enough to hear the fingers on the strings.', date: '2027-07-16', time: '18:30', city: 'Fort Kochi, Kerala' },
-    invite: { greeting: 'Dear friends and good listeners', hosts: 'Ann Mariam Tharakan & Nikhil Varrier (demo)', request: 'are playing a small set they call', message: 'We wrote most of these songs on one verandah during last year’s monsoon. Your table is held till seven.' },
+    cover: { partnerA: 'Rain on Tin', subtitle: 'an unplugged night at Kappi House', heading: 'Forty chairs, two guitars', message: 'New songs in Malayalam and English, played close enough to hear the fingers on the strings.', date: '2027-07-16', time: '18:30', city: 'Fort Kochi, Kerala' },
+    invite: { greeting: 'Dear friends and good listeners', hosts: 'Ann Mariam Tharakan & Nikhil Varrier', request: 'are playing a small set they call', message: 'We wrote most of these songs on one verandah during last year’s monsoon. Your table is held till seven.' },
     events: [['Doors and filter coffee', '18:30', '19:00', 'Find your table and order before the first song.'], ['Open mic', '19:00', '19:40', 'Five names, one song each. Sign up at the counter.'], ['Rain on Tin', '20:00', '21:30', 'Ann on vocals and guitar, Nikhil on guitar and tabla.']],
-    venue: ['Kappi House, back room (demo)', 'Princess Street, Fort Kochi, Kerala', 'The rust-red door beside the bookshop (demo)'],
+    venue: ['Kappi House, back room', 'Princess Street, Fort Kochi, Kerala', 'The rust-red door beside the bookshop'],
     info: [['food', 'Food', 'Appam, stew and banana fritters. Veg and non-veg.'], ['gift', 'Entry', 'Free. A hat goes round for the players.'], ['etiquette', 'Quiet, please', 'Phones on silent. Talk between songs.'], ['weather', 'It will rain', 'There is a stand for wet umbrellas.']],
     rsvp: 'The room seats forty. Tell us how many chairs to keep.', deadline: '2027-07-14', closing: ['One more song?', 'Ask us after the last set. We usually say yes.', 'Ann & Nikhil']
   }

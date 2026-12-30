@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'First pour in', events: 'What we are pouring', venue: 'Find the bar', info: 'Before you sip', rsvp: 'Shall we chill a glass?' },
   demo: {
     cover: { partnerA: 'Citrus Hour', subtitle: 'cocktails, small plates and good company', heading: 'Rhea & Vikram open the bar', message: 'Come for one drink and stay for the records. The oranges are from the garden.', date: '2027-04-24', time: '18:30', city: 'Assagao, Goa' },
-    invite: { greeting: 'Hello, you', hosts: 'Rhea & Vikram Lobo (demo)', request: 'are shaking drinks and would love you at', message: 'We found our parents’ old bar trolley, polished it for two days and now it needs guests around it.' },
+    invite: { greeting: 'Hello, you', hosts: 'Rhea & Vikram Lobo', request: 'are shaking drinks and would love you at', message: 'We found our parents’ old bar trolley, polished it for two days and now it needs guests around it.' },
     events: [['Golden hour', '18:30', '19:30', 'The house sunset cooler, with or without gin. Watch the sky from the steps.', 'Prints and big collars'], ['Shake your own', '19:30', '21:00', 'Pick a citrus, pick a herb, and make a drink for someone else.'], ['Last orders', '21:00', '22:30', 'Slow records, warm snacks and one final round.']],
-    venue: ['The Lobo house (demo)', 'Assagao, Bardez, Goa', 'Teal gate after the bakery (demo)'],
+    venue: ['The Lobo house', 'Assagao, Bardez, Goa', 'Teal gate after the bakery'],
     info: [['food', 'Light bites', 'Small plates all evening, not a full dinner. Half of them are vegetarian.'], ['essentials', 'No alcohol?', 'Every drink on the list has a version without it.'], ['transport', 'Going home', 'Please do not drink and drive. We will book cabs from the gate.'], ['info', 'At the bar', 'Cocktails are only for guests of legal age.']],
     rsvp: 'Tell us how many are coming, so we have enough ice.', deadline: '2027-04-19', closing: ['See you at the bar', 'Bring your loudest shirt. We will bring the oranges.', 'Rhea & Vikram']
   }

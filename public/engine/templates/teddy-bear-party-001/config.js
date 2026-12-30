@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Hugs in', events: 'A day for bears', venue: 'Bear country', info: 'For you and your bear', rsvp: 'How many paws?' },
   demo: {
     cover: { partnerA: 'Jasleen & Bholu', subtitle: 'are having a teddy bear picnic', heading: 'One girl, one bear, one very big blanket', message: 'Please come with your favourite teddy. Old ones, patched ones and ones with one eye are the best ones.', date: '2027-11-21', time: '11:00', city: 'Chandigarh' },
-    invite: { greeting: 'Dear children and dear bears', hosts: 'Gurleen & Harpreet Bedi (demo)', request: 'invite you and your teddy to a picnic with', message: 'Bholu is five, the same as Jasleen. He was washed specially for this.' },
+    invite: { greeting: 'Dear children and dear bears', hosts: 'Gurleen & Harpreet Bedi', request: 'invite you and your teddy to a picnic with', message: 'Bholu is five, the same as Jasleen. He was washed specially for this.' },
     events: [['Bear check-in', '11:00', '11:30', 'Every teddy gets a name tag, a ribbon and a place on the blanket.', 'Something blue, something you can sit in'], ['Honey picnic', '11:30', '12:45', 'Honey sandwiches, aloo patties, strawberries and cake.'], ['Teddy hospital and march', '12:45', '14:00', 'Grown-ups sew loose buttons, children bandage sore paws, then march around the garden.']],
-    venue: ['Bedi home garden (demo)', 'Sector 8, Chandigarh', 'Follow the paw prints from the gate (demo)'],
+    venue: ['Bedi home garden', 'Sector 8, Chandigarh', 'Follow the paw prints from the gate'],
     info: [['gift', 'Bring one teddy', 'Write its name on a label so nobody goes home with the wrong bear.'], ['medical', 'Allergies', 'No nuts in our food. There is honey, so none for babies under one. Tell us about others.'], ['kids', 'Grown-ups', 'Stay for the picnic. There is a bench and hot chai.'], ['weather', 'If it is cold', 'The blanket moves indoors, bears first.']],
     rsvp: 'Tell us how many children. Every child may bring one bear.', deadline: '2027-11-17', closing: ['Bear hugs until Sunday', 'We will keep a sunny corner of the blanket for you both.', 'Jasleen, Bholu and family']
   }

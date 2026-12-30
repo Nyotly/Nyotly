@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Alarm set', events: 'The plan', venue: 'Drop a pin', info: 'Pinned', rsvp: 'You in?' },
   demo: {
     cover: { partnerA: 'Neel', subtitle: 'is turning 15', heading: 'You have been added', message: 'Pizza, one long playlist and a gaming corner nobody will leave. Mute your other chats.', date: '2027-05-22', time: '16:00', city: 'Bengaluru, Karnataka' },
-    invite: { greeting: 'Hey you', hosts: 'Radhika & Suresh Menon (demo)', request: 'are letting us take over the terrace room for the birthday of', message: 'School is out, exams are done. Come as you are and bring your best song for the queue.' },
+    invite: { greeting: 'Hey you', hosts: 'Radhika & Suresh Menon', request: 'are letting us take over the terrace room for the birthday of', message: 'School is out, exams are done. Come as you are and bring your best song for the queue.' },
     events: [['Get in, get a sticker', '16:00', '16:30', 'Drop your song into the playlist and make a name sticker.'], ['Games and pizza', '16:30', '18:30', 'Two consoles, carrom doubles and a build-your-own pizza table.'], ['Lights off, cake on', '18:30', '20:00', 'Cake, group photo, then the playlist until pick-up.']],
-    venue: ['The Menon terrace room (demo)', 'Indiranagar, Bengaluru, Karnataka', 'Third floor, lift on the left (demo)'],
+    venue: ['The Menon terrace room', 'Indiranagar, Bengaluru, Karnataka', 'Third floor, lift on the left'],
     info: [['clock', 'Pick-up', 'Parents, please collect by 8 PM.'], ['food', 'Food', 'Veg pizza and an eggless cake too. Tell us about allergies.'], ['camera', 'Photos', 'Ask before you post anyone.'], ['contact', 'Parents', 'Radhika and Suresh are home all evening.']],
     rsvp: 'Reply here so we can order enough pizza.', deadline: '2027-05-18', closing: ['See you in the chat', 'No gifts needed. A song that everyone knows is better.', 'Neel']
   }

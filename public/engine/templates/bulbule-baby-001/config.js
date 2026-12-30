@@ -47,12 +47,12 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Ishaan', partnerB: '', subtitle: 'Naamkaran', heading: 'Please come and meet', message: 'He loves his bath, hates his socks and is about to be called by his name for the first time. Come and hear it.', date: '2027-03-07', time: '10:30', city: 'Mangaluru, Karnataka' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Shreya & Rohan Shetty (demo)', request: 'invite you to the Naamkaran of their son', message: 'A short puja at home with both grandmothers in charge, then lunch on the terrace. Please come, bless him and stay for a second helping.' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Shreya & Rohan Shetty', request: 'invite you to the Naamkaran of their son', message: 'A short puja at home with both grandmothers in charge, then lunch on the terrace. Please come, bless him and stay for a second helping.' },
     countdown: { show: true, title: 'Until we meet', style: 'classic' },
     events: { show: true, title: 'The day', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Naamkaran puja', date: '2027-03-07', start: '10:30', end: '', venue: 'At home (demo)', description: 'His name is whispered in his ear first, then said out loud for everyone.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
-      { name: 'Lunch on the terrace', date: '2027-03-07', start: '12:15', end: '14:30', venue: 'At home (demo)', description: 'Neer dosa, patrode, and payasam for anyone who held the baby.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Our home (demo)', address: 'Kadri, Mangaluru, Karnataka', landmark: 'Near the park gate (demo)', mapsUrl: '' }], note: 'The address in this demo is illustrative.' },
+      { name: 'Naamkaran puja', date: '2027-03-07', start: '10:30', end: '', venue: 'At home', description: 'His name is whispered in his ear first, then said out loud for everyone.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
+      { name: 'Lunch on the terrace', date: '2027-03-07', start: '12:15', end: '14:30', venue: 'At home', description: 'Neer dosa, patrode, and payasam for anyone who held the baby.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Our home', address: 'Kadri, Mangaluru, Karnataka', landmark: 'Near the park gate', mapsUrl: '' }], note: 'The address shown here is illustrative.' },
     family: { show: false, title: 'With the blessings of', blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     gallery: { show: true, title: 'Clean, for now', items: [{ photo: 'asset:bless', caption: 'After the bath' }, { photo: 'asset:mother', caption: 'Before the next one' }] },
     info: { show: true, title: 'Good to know', intro: 'A few things for a calm, happy morning.', items: [

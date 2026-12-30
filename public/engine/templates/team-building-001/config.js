@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'We set off in', events: 'The day’s plan', venue: 'Where the boats are', info: 'Pack light', rsvp: 'Are you in the boat?' },
   demo: {
     cover: { partnerA: 'All in One Boat', subtitle: 'The design and support teams’ day out', heading: 'Team building day', message: 'No slides, no targets. One beach, six boats and a lunch we cook together.', date: '2027-03-20', time: '09:30', city: 'Alibag, Maharashtra' },
-    invite: { blessing: '', greeting: 'Hello, crew', hosts: 'Blue Kettle Software (demo)', request: 'is taking you out of the office for a day', message: 'You will be in a boat with people you do not usually work with. That is the whole idea.' },
+    invite: { blessing: '', greeting: 'Hello, crew', hosts: 'Blue Kettle Software', request: 'is taking you out of the office for a day', message: 'You will be in a boat with people you do not usually work with. That is the whole idea.' },
     events: [['Poha, chai and crews', '09:30', '10:00', 'The office bus leaves at six. Here you find out who is in your boat.'], ['Build and row', '10:00', '12:30', 'Six crews, six boats, one lap around the buoy. Guides are with every crew.', 'Clothes that can get wet'], ['Cook lunch together', '13:00', '15:00', 'Each crew makes one dish. The dishwashing is decided by the race.'], ['Beach games, then home', '15:30', '17:30', 'Lagori, a long walk or a nap under a tree. All three count.']],
-    venue: ['Casuarina Beach Camp (demo)', 'Nagaon Beach, Alibag, Maharashtra', 'Follow the orange flags from the road (demo)'],
+    venue: ['Casuarina Beach Camp', 'Nagaon Beach, Alibag, Maharashtra', 'Follow the orange flags from the road'],
     info: [['essentials', 'Bring', 'Towel, spare clothes, cap and sunscreen.'], ['medical', 'Safety', 'Life jackets for all. No need to swim.'], ['food', 'Food', 'Vegetarian and fish. Tell us your allergies.'], ['accessible', 'Not rowing?', 'We need timekeepers and a loud cheering crew.']],
     rsvp: 'Please reply in time so that we can make fair crews.', deadline: '2027-03-15', closing: ['See you on deck', 'Seven pieces look like nothing much until someone puts them together.', 'Farhan, Lisa and the outing committee']
   }

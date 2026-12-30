@@ -58,7 +58,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Ladies & gentlemen",
-    "hosts": "Rishabh & Naina (demo)",
+    "hosts": "Rishabh & Naina",
     "request": "request the pleasure of your company at the New Year’s Eve Gala",
     "message": "Black tie · Dinner · Dancing until two"
   },
@@ -78,7 +78,7 @@ export const config = {
         "date": "2027-12-31",
         "start": "20:30",
         "end": "",
-        "venue": "The grand foyer (demo)",
+        "venue": "The grand foyer",
         "description": "A welcome drink and a string quartet.",
         "style": "classic",
         "tone": "auto",
@@ -89,7 +89,7 @@ export const config = {
         "date": "2027-12-31",
         "start": "21:30",
         "end": "",
-        "venue": "The ballroom (demo)",
+        "venue": "The ballroom",
         "description": "Dinner beneath the chandeliers.",
         "style": "classic",
         "tone": "auto",
@@ -100,7 +100,7 @@ export const config = {
         "date": "2027-12-31",
         "start": "23:50",
         "end": "02:00",
-        "venue": "The ballroom (demo)",
+        "venue": "The ballroom",
         "description": "The orchestra counts us in — then the dance floor opens.",
         "style": "classic",
         "tone": "auto",
@@ -115,14 +115,14 @@ export const config = {
     "locations": [
       {
         "label": "Gala",
-        "name": "The Crystal Ballroom (demo venue)",
+        "name": "The Crystal Ballroom",
         "address": "Civil Lines, Jaipur, Rajasthan",
         "landmark": "",
         "mapsUrl": ""
       }
     ],
     "parking": "",
-    "note": "The venue in this demo is illustrative."
+    "note": "The venue shown here is illustrative."
   },
   "family": {
     "show": false,

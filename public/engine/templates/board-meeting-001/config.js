@@ -15,10 +15,10 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The meeting begins in', events: 'The day', venue: 'The boardroom', info: 'For directors', rsvp: 'Please confirm', closing: 'Your chair is ready' },
   demo: {
-    cover: { partnerA: 'Quarterly Board Meeting', subtitle: 'Tamrakar Tools Private Limited (demo)', heading: 'For directors and invitees', message: 'A working day around one table, with time to talk before and after.', date: '2027-07-22', time: '10:30', city: 'Pune, Maharashtra' },
-    invite: { greeting: 'Dear directors', hosts: 'Revati Paranjape, Chairperson (demo)', request: 'requests your presence at the', message: 'Please read the board papers before you travel. We would like to spend the hours in the room on questions, not on slides.' },
+    cover: { partnerA: 'Quarterly Board Meeting', subtitle: 'Tamrakar Tools Private Limited', heading: 'For directors and invitees', message: 'A working day around one table, with time to talk before and after.', date: '2027-07-22', time: '10:30', city: 'Pune, Maharashtra' },
+    invite: { greeting: 'Dear directors', hosts: 'Revati Paranjape, Chairperson', request: 'requests your presence at the', message: 'Please read the board papers before you travel. We would like to spend the hours in the room on questions, not on slides.' },
     events: [['Arrival and coffee', '10:00', '10:30', 'Coffee is served in the lounge beside the boardroom.'], ['Board meeting', '10:30', '13:00', 'The agenda follows the papers sent to you. We stop for ten minutes at noon.'], ['Lunch', '13:00', '14:00', 'A vegetarian lunch in the garden room.'], ['Walk through the new workshop', '14:15', '15:15', 'With the plant head. Safety shoes will be kept in your size.']],
-    venue: ['Boardroom, Tamrakar House (demo)', 'Senapati Bapat Road, Pune, Maharashtra', 'Fourth floor (demo)'],
+    venue: ['Boardroom, Tamrakar House', 'Senapati Bapat Road, Pune, Maharashtra', 'Fourth floor'],
     info: [['info', 'About this page', 'This is only an invitation, not the formal notice under the Companies Act, 2013. The notice, agenda and board papers come to you separately.'], ['contact', 'Joining by video', 'Tell us in your reply and we will send you a link.'], ['transport', 'Travel', 'A car will meet you at the station or the airport.'], ['stay', 'Overnight stay', 'Rooms are held for directors from outside Pune.']],
     rsvp: 'Tell us if you will be in the room, and about any food or travel needs.', deadline: '2027-07-15', closing: ['Your chair is ready', 'Thank you for giving us the day.', 'Office of the Chairperson']
   }

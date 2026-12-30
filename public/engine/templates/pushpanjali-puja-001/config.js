@@ -54,7 +54,7 @@ export const config = {
     "show": true,
     "blessing": "॥ श्री गणेशाय नमः ॥",
     "greeting": "Dear family & friends",
-    "hosts": "Vikas & Sunita (demo)",
+    "hosts": "Vikas & Sunita",
     "request": "humbly invite you to the Satyanarayan Katha at their home",
     "message": "Your presence is the greatest blessing."
   },
@@ -74,7 +74,7 @@ export const config = {
         "date": "2027-01-31",
         "start": "10:00",
         "end": "",
-        "venue": "The puja room (demo)",
+        "venue": "The puja room",
         "description": "The kalash is set up and the puja begins.",
         "style": "classic",
         "tone": "auto",
@@ -85,7 +85,7 @@ export const config = {
         "date": "2027-01-31",
         "start": "10:45",
         "end": "",
-        "venue": "The puja room (demo)",
+        "venue": "The puja room",
         "description": "Five chapters of the katha, read by Pandit ji.",
         "style": "classic",
         "tone": "auto",
@@ -96,7 +96,7 @@ export const config = {
         "date": "2027-01-31",
         "start": "12:30",
         "end": "14:00",
-        "venue": "The courtyard (demo)",
+        "venue": "The courtyard",
         "description": "Aarti together, then prasad and lunch.",
         "style": "classic",
         "tone": "auto",
@@ -111,14 +111,14 @@ export const config = {
     "locations": [
       {
         "label": "Home",
-        "name": "Our home (demo)",
+        "name": "Our home",
         "address": "Sigra, Varanasi, Uttar Pradesh",
         "landmark": "",
         "mapsUrl": ""
       }
     ],
     "parking": "",
-    "note": "The venue in this demo is illustrative."
+    "note": "The venue shown here is illustrative."
   },
   "family": {
     "show": false,

@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Until the tilak', events: 'What we will do', venue: 'Didi’s home', info: 'Before you come', rsvp: 'Are you coming, bhai?', closing: 'Come hungry' },
   demo: {
     cover: { partnerA: 'Vandana Didi', subtitle: 'invites her brothers for tilak and lunch', heading: 'Bhai Dooj at Didi’s home', message: 'Three brothers, one thali, and everything you used to steal from my plate.', date: '2027-10-31', time: '13:15', city: 'Prayagraj, Uttar Pradesh' },
-    invite: { blessing: 'भाई दूज की हार्दिक शुभकामनाएँ', greeting: 'Dear Manish, Rohit and Chhotu', hosts: 'Vandana & Alok Srivastava (demo)', request: 'invite you, with bhabhi and the children, for Bhai Dooj', message: 'I will not eat until the tilak is done, so please do not be late. Cousins and rakhi brothers are just as welcome.' },
+    invite: { blessing: 'भाई दूज की हार्दिक शुभकामनाएँ', greeting: 'Dear Manish, Rohit and Chhotu', hosts: 'Vandana & Alok Srivastava', request: 'invite you, with bhabhi and the children, for Bhai Dooj', message: 'I will not eat until the tilak is done, so please do not be late. Cousins and rakhi brothers are just as welcome.' },
     events: [['Tilak & aarti', '13:15', '14:15', 'Roli, rice, a dry coconut and a paan for each brother. Eldest first.', 'Kurta, if you can'], ['Lunch by Didi', '14:15', '16:00', 'Kachori, kaddu, matar paneer, boondi raita and kheer.'], ['Chai & old albums', '16:30', '18:00', 'Bring one photo from school days.']],
-    venue: ['Srivastava home (demo)', 'Civil Lines, Prayagraj, Uttar Pradesh', 'Behind the old church (demo)'],
+    venue: ['Srivastava home', 'Civil Lines, Prayagraj, Uttar Pradesh', 'Behind the old church'],
     info: [['gift', 'Gifts', 'Your time is enough. Something small for the children, if you must.'], ['transport', 'Trains', 'The city is full after Diwali. Book the return ticket early.'], ['food', 'Food', 'Vegetarian, home cooked. Less sugar for those who need it.'], ['info', 'If you are far away', 'Join by video at 1:15 PM and keep your own roli ready.']],
     rsvp: 'Tell me how many of you are coming, so I can plan the kachoris.', deadline: '2027-10-27', closing: ['Come hungry', 'May you all stay well, and may you always find time to come home.', 'Vandana Didi']
   }

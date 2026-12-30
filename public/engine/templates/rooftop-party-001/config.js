@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Bulbs on in', events: 'From sunset', venue: 'Which terrace', info: 'Before you climb', rsvp: 'Are you coming up?' },
   demo: {
     cover: { partnerA: 'Blue Hour', subtitle: 'one terrace, one long evening', heading: 'Rhea and Kunal are on the roof', message: 'The sky does something good at half past six. We have the bulbs, the speaker and a charpai with your name on it.', date: '2027-01-23', time: '18:00', city: 'Bandra West, Mumbai' },
-    invite: { greeting: 'Hello from the seventh floor', hosts: 'Rhea Fernandes & Kunal Bhatia (demo)', request: 'would like you on their terrace for', message: 'Friends, neighbours and the friend you always bring along are all welcome.' },
+    invite: { greeting: 'Hello from the seventh floor', hosts: 'Rhea Fernandes & Kunal Bhatia', request: 'would like you on their terrace for', message: 'Friends, neighbours and the friend you always bring along are all welcome.' },
     events: [['Sky watching', '18:00', '19:00', 'Cold drinks and salted peanuts by the parapet while the light goes.'], ['Bulbs on', '19:00', '20:30', 'Pav bhaji off the big tawa, paneer rolls and prawn koliwada.', 'Something you can sit on the floor in'], ['Low volume, long talk', '20:30', '23:00', 'The speaker goes down at ten for the neighbours. The chai does not.']],
-    venue: ['Terrace, Sea Breeze Building (demo)', 'Off Hill Road, Bandra West, Mumbai', 'The building with the blue gate (demo)'],
+    venue: ['Terrace, Sea Breeze Building', 'Off Hill Road, Bandra West, Mumbai', 'The building with the blue gate'],
     info: [['accessible', 'Lift', 'Up to the 7th floor, then twelve steps with a rail.'], ['weather', 'Bring a layer', 'It gets windy after eight. We have a few shawls.'], ['parking', 'Parking', 'None in the lane. An auto or a cab is easier.'], ['kids', 'Children', 'Welcome, with a grown-up near the parapet.']],
     rsvp: 'Tell us how many are coming so we can borrow enough cushions.', deadline: '2027-01-19', closing: ['See you above the traffic', 'Come before half past six if you can. The best part is free and lasts twenty minutes.', 'Rhea & Kunal']
   }

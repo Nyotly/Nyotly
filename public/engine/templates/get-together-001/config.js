@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Water goes on the stove in', events: 'No plan, but roughly', venue: 'Up the wet lane', info: 'Small things', rsvp: 'How many cups?' },
   demo: {
     cover: { partnerA: 'Rain, Chai & All of Us', subtitle: 'at Mrunal and Sahil\'s place', heading: 'A weekend get-together', message: 'No reason at all. It has been raining for a week and we have made too much batter.', date: '2027-07-17', time: '16:30', city: 'Chiplun, Maharashtra' },
-    invite: { greeting: 'Dear friends', hosts: 'Mrunal & Sahil Sawant (demo)', request: 'would like you on the verandah for', message: 'Bring an umbrella, a story and an appetite. Leave the office laptop where it is.' },
+    invite: { greeting: 'Dear friends', hosts: 'Mrunal & Sahil Sawant', request: 'would like you on the verandah for', message: 'Bring an umbrella, a story and an appetite. Leave the office laptop where it is.' },
     events: [['Chai and kanda bhaji', '16:30', '18:00', 'Ginger chai by the kettle. Onion, potato and green chilli bhaji till the batter ends.'], ['Cards, carrom, chatter', '18:00', '20:00', 'On the verandah if the wind is kind, in the hall if it is not.', 'Clothes that can get wet'], ['Something hot for dinner', '20:00', '22:00', 'Pithla bhakri, dal khichdi, and roasted corn for whoever is still here.']],
-    venue: ['Sawant house, green gate (demo)', 'Chiplun, Ratnagiri, Maharashtra', 'Second lane after the old banyan'],
+    venue: ['Sawant house, green gate', 'Chiplun, Ratnagiri, Maharashtra', 'Second lane after the old banyan'],
     info: [['parking', 'Cars', 'Leave them at the temple ground. The lane is all mud.'], ['weather', 'If it pours', 'We have towels and slippers. On a red alert, stay home. We will pick a new date.'], ['kids', 'Children', 'Paper boats with a grown-up beside them. Send spare clothes.'], ['diet', 'Food', 'All vegetarian. Tell us if you skip onion.']],
     rsvp: 'Just a number is enough, so we buy the right amount of milk.', deadline: '2027-07-15', closing: ['Wipe your feet, come in', 'The door is open from half past four.', 'Mrunal & Sahil']
   }

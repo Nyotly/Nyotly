@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'First ball in', events: 'Order of play', venue: 'The ground', info: 'Team notes', rsvp: 'Are you in the side?', closing: 'Fifty, not out' },
   demo: {
     cover: { partnerA: 'Manish', subtitle: 'fifty, not out', heading: 'A half century', message: 'Fifty years at the crease, a few dropped catches, and still asking for one more over.', date: '2027-11-20', time: '18:30', city: 'Jaipur, Rajasthan' },
-    invite: { blessing: '', greeting: 'Dear friends, family and old teammates', hosts: 'Sunita, Kavya & Dhruv Rathore (demo)', request: 'invite you to Papa’s fiftieth birthday', message: 'He would be happy with dinner and a match on television. We would rather have a lawn and all of you.' },
+    invite: { blessing: '', greeting: 'Dear friends, family and old teammates', hosts: 'Sunita, Kavya & Dhruv Rathore', request: 'invite you to Papa’s fiftieth birthday', message: 'He would be happy with dinner and a match on television. We would rather have a lawn and all of you.' },
     events: [['Warm-up', '18:30', '19:30', 'Hot kachori, chai and the photo wall of fifty years.', 'Smart, with a warm layer'], ['The opening partnership', '19:30', '20:15', 'His brother and his college captain tell two stories each.'], ['Raising the bat', '20:15', '20:45', 'We cut the cake. Bring your loudest clap.'], ['Long dinner interval', '20:45', '23:00', 'Dal baati churma, a chaat counter and songs from the eighties.']],
-    venue: ['The Pavilion Lawn (demo)', 'Civil Lines, Jaipur, Rajasthan', 'Second gate after the water tank (demo)'],
+    venue: ['The Pavilion Lawn', 'Civil Lines, Jaipur, Rajasthan', 'Second gate after the water tank'],
     info: [['weather', 'Cool evening', 'November nights drop to about 14 degrees. Bring a shawl.'], ['gift', 'No presents', 'Write him one memory instead. We are making a book.'], ['accessible', 'For our elders', 'Level path, chairs near the stage and an early plate at 7:30.'], ['parking', 'Parking', 'Valet at the main gate from six o’clock.']],
     rsvp: 'Tell us how many are coming, so the kitchen can set its field.', deadline: '2027-11-10', closing: ['Fifty, not out', 'Thank you for every run you have shared with him. See you under the lights.', 'Sunita, Kavya and Dhruv']
   }

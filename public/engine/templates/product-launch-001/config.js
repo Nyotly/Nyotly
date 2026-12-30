@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Doors open in', events: 'The evening', venue: 'Where it happens', info: 'Good to know', rsvp: 'Save your place', closing: 'Come and see it first' },
   demo: {
     cover: { partnerA: 'Ujvaren One', subtitle: 'The first public look', heading: 'Product launch', message: 'We have worked on it for three years. On 12 May you can hold it in your hands.', date: '2027-05-12', time: '18:30', city: 'Bengaluru, Karnataka' },
-    invite: { greeting: 'Hello', hosts: 'Ujvaren Labs (demo)', request: 'invites you to the launch of its first product', message: 'The unveiling is at 7:15 PM sharp. After that the demo tables open and the people who built it will answer your questions.' },
+    invite: { greeting: 'Hello', hosts: 'Ujvaren Labs', request: 'invites you to the launch of its first product', message: 'The unveiling is at 7:15 PM sharp. After that the demo tables open and the people who built it will answer your questions.' },
     events: [['Doors & welcome', '18:30', '19:10', 'Collect your pass and find a seat.'], ['The unveiling', '19:15', '19:50', 'Kavitha Hegde and the design team on stage.'], ['Hands-on demos', '20:00', '21:30', 'Six tables, ten minutes each. Snacks and coffee all evening.']],
-    venue: ['The Old Press Hall (demo)', 'Indiranagar, Bengaluru, Karnataka', 'Lift to the second floor (demo)'],
+    venue: ['The Old Press Hall', 'Indiranagar, Bengaluru, Karnataka', 'Lift to the second floor'],
     info: [['camera', 'Photography', 'Please wait for the unveiling. After that, shoot freely.'], ['contact', 'Press', 'A press kit and a quiet room for interviews are ready.'], ['transport', 'Getting here', 'The metro is a ten-minute walk. Parking is limited.']],
     rsvp: 'Seats are limited to 180. Please reply for each guest.', deadline: '2027-05-05', closing: ['Come and see it first', 'Until then, we are saying nothing more.', 'The team at Ujvaren']
   }

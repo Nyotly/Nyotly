@@ -15,10 +15,10 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Pages to turn until then', events: 'Contents', venue: 'Find the library', info: 'Margin notes', rsvp: 'Shall we keep you a seat?' },
   demo: {
-    cover: { partnerA: 'Reading Day 2027', subtitle: 'Kayal View Public School (demo)', heading: 'One school, one quiet hour', message: 'Parents, children and teachers will sit down together and read. Phones will rest in a basket at the door.', date: '2027-06-19', time: '10:00', city: 'Kochi, Kerala' },
-    invite: { blessing: '', greeting: 'Dear readers', hosts: 'Anitha Varghese, School Librarian (demo)', request: 'invites you to spend a morning with us on', message: 'National Reading Day remembers P. N. Panicker, who helped bring a library to village after village in Kerala. We remember him by reading.' },
+    cover: { partnerA: 'Reading Day 2027', subtitle: 'Kayal View Public School', heading: 'One school, one quiet hour', message: 'Parents, children and teachers will sit down together and read. Phones will rest in a basket at the door.', date: '2027-06-19', time: '10:00', city: 'Kochi, Kerala' },
+    invite: { blessing: '', greeting: 'Dear readers', hosts: 'Anitha Varghese, School Librarian', request: 'invites you to spend a morning with us on', message: 'National Reading Day remembers P. N. Panicker, who helped bring a library to village after village in Kerala. We remember him by reading.' },
     events: [['The quiet hour', '10:00', '11:00', 'Choose any book, any language, any corner. Everyone reads, even the principal.'], ['Read to me', '11:10', '11:50', 'Class 7 reads aloud to Class 1, in Malayalam and English.'], ['The book swap', '12:00', '12:45', 'Bring one book you have finished. Take one that is new to you.']],
-    venue: ['Kayal View School Library (demo)', 'Thevara, Kochi, Kerala', 'Behind the main courtyard'],
+    venue: ['Kayal View School Library', 'Thevara, Kochi, Kerala', 'Behind the main courtyard'],
     info: [['gift', 'For the swap', 'One clean children’s book, with your child’s name inside.'], ['weather', 'It may pour', 'June is June. The covered walk leads from the gate to the library.'], ['food', 'Tea break', 'Tea and banana chips outside the library, never inside.'], ['kids', 'Little ones', 'Picture books and mats are ready in the corner room.']],
     rsvp: 'Tell us how many readers to expect, and the last book you loved.', deadline: '2027-06-14', closing: ['To be continued, by you', 'Reading Month goes on until 18 July. The library card is free.', 'Anitha and the library team']
   }

@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Until Bappa is seated', events: 'The morning of the sthapana', venue: 'Follow the dhol', info: 'Before you come', rsvp: 'Will you be at the door?' },
   demo: {
     cover: { partnerA: 'The Sawant Family', subtitle: 'invites you to the Ganpati sthapana', heading: 'Ganpati Sthapana', message: 'Bappa comes home in a palkhi this year. Stand with us at the door, and stay for the first aarti.', date: '2027-09-04', time: '10:30', city: 'Thane, Maharashtra' },
-    invite: { blessing: '॥ श्री गजानन प्रसन्न ॥', greeting: 'Dear family and neighbours', hosts: 'Ashwini & Mahesh Sawant (demo)', request: 'ask you to join them as Bappa is seated at home', message: 'We welcome him at the door with aarti and lead him in. The pran pratishtha follows, and then all of us sing.' },
+    invite: { blessing: '॥ श्री गजानन प्रसन्न ॥', greeting: 'Dear family and neighbours', hosts: 'Ashwini & Mahesh Sawant', request: 'ask you to join them as Bappa is seated at home', message: 'We welcome him at the door with aarti and lead him in. The pran pratishtha follows, and then all of us sing.' },
     events: [['Bappa at the door', '10:30', '11:00', 'The palkhi comes up the lane with dhol and tasha. We do the aarti at the threshold.', 'Traditional, easy to sit in'], ['Pran pratishtha', '11:15', '12:30', 'Guruji seats Bappa. Durva, red flowers and twenty-one modaks are offered.'], ['First aarti & lunch', '12:30', '14:30', 'Sukhkarta Dukhharta together, then varan bhaat, batata bhaji and modak.']],
-    venue: ['Sawant Wada (demo)', 'Naupada, Thane West, Maharashtra', 'The blue house after the Ram temple (demo)'],
+    venue: ['Sawant Wada', 'Naupada, Thane West, Maharashtra', 'The blue house after the Ram temple'],
     info: [['clock', 'Come a little early', 'The palkhi reaches our door at half past ten.'], ['gift', 'What to bring', 'Durva, a red flower, or only yourself.'], ['food', 'Lunch', 'Pure vegetarian, cooked without onion or garlic.'], ['parking', 'Parking', 'At the school ground, two minutes on foot.']],
     rsvp: 'Tell us how many of you are coming, so there are enough modaks.', deadline: '2027-09-01', closing: ['Ganpati Bappa Morya!', 'Leave your shoes at the step and come straight in.', 'The Sawants']
   }

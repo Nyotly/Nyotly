@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Until we say it aloud', events: 'An easy afternoon', venue: 'Same place, better food', info: 'Small things', rsvp: 'Will you be there?' },
   demo: {
     cover: { partnerA: 'Thank You, Team', subtitle: 'An afternoon for all 84 of us', heading: 'Employee appreciation day', message: 'For the late dispatches, the kind phone calls and the person who always refills the printer.', date: '2027-03-05', time: '15:30', city: 'Indore, Madhya Pradesh' },
-    invite: { blessing: '', greeting: 'Dear colleagues', hosts: 'Paper Lantern Logistics (demo)', request: 'invites you to stop work early and be thanked properly', message: 'We asked everyone to write one note about someone who helped them this year. Come and read yours.' },
+    invite: { blessing: '', greeting: 'Dear colleagues', hosts: 'Paper Lantern Logistics', request: 'invites you to stop work early and be thanked properly', message: 'We asked everyone to write one note about someone who helped them this year. Come and read yours.' },
     events: [['Read the wall', '15:30', '16:15', 'Find the notes with your name on them. Take them home.'], ['Thank-yous, out loud', '16:15', '17:00', 'Short stories from each team, told by the people who were helped.'], ['Chaat and music', '17:00', '19:00', 'Live chaat counters, filter coffee and our own office band.', 'Anything comfortable']],
-    venue: ['The Terrace, Head Office (demo)', 'Vijay Nagar, Indore, Madhya Pradesh', 'Lift to the sixth floor (demo)'],
+    venue: ['The Terrace, Head Office', 'Vijay Nagar, Indore, Madhya Pradesh', 'Lift to the sixth floor'],
     info: [['kids', 'Family', 'Bring up to two people from home.'], ['clock', 'Work', 'All shifts end at three that day.'], ['food', 'Food', 'Vegetarian, a Jain counter and an iftar table at sunset.'], ['transport', 'Going home', 'Office cabs leave at 7:15.']],
     rsvp: 'Tell us who is coming with you so that there is enough chaat.', deadline: '2027-03-01', closing: ['You did this', 'It was a good year because of how you treated each other. See you on the terrace.', 'Devika Malviya and the people team']
   }

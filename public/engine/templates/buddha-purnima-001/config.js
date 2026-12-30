@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'The full moon in', events: 'From dawn to moonrise', venue: 'The vihara', rsvp: 'Will you light a lamp with us?', info: 'Before you come' },
   demo: {
     cover: { partnerA: 'Jetavan Buddha Vihara', subtitle: 'invites you to a day of vandana and lamps', heading: 'Buddha Purnima 2027', message: 'We remember the birth, the awakening and the parinibbana of the Buddha, all on one full moon.', date: '2027-05-20', time: '06:30', city: 'Nagpur, Maharashtra' },
-    invite: { blessing: 'नमो बुद्धाय', greeting: 'Namo Buddhay', hosts: 'Bhante Sumedh, Sheela & Milind Wankhede (demo)', request: 'invite you to spend the full moon day at', message: 'Come for the morning vandana, the shared kheer at noon or the lamps at night. Everyone is welcome, of any faith.' },
+    invite: { blessing: 'नमो बुद्धाय', greeting: 'Namo Buddhay', hosts: 'Bhante Sumedh, Sheela & Milind Wankhede', request: 'invite you to spend the full moon day at', message: 'Come for the morning vandana, the shared kheer at noon or the lamps at night. Everyone is welcome, of any faith.' },
     events: [['Buddha Vandana', '06:30', '08:00', 'Trisharan and Panchsheel together, then twenty minutes of silent sitting.', 'White or light colours', '2027-05-20'], ['Dhamma talk & kheer', '11:00', '13:30', 'A short talk on metta, loving kindness. After it we share kheer and a simple meal.', '', '2027-05-20'], ['Lamps on the water', '18:45', '20:30', 'We walk round the stupa and float a lamp each as the moon comes up.', '', '2027-05-20']],
-    venue: ['Jetavan Buddha Vihara (demo)', 'Kamptee Road, Nagpur, Maharashtra', 'By the lotus pond (demo)'],
+    venue: ['Jetavan Buddha Vihara', 'Kamptee Road, Nagpur, Maharashtra', 'By the lotus pond'],
     info: [['gift', 'Dana', 'Books and notebooks for the children’s library.'], ['food', 'Food', 'Vegetarian, cooked by volunteers.'], ['weather', 'May heat', 'Shaded seating, cold water and coolers all day.'], ['etiquette', 'In the hall', 'Shoes outside and phones silent, please.']],
     rsvp: 'We make one lotus lamp for every guest, so please tell us how many of you will come.', deadline: '2027-05-14', closing: ['Bhavatu Sabba Mangalam', 'May all beings be well. We will keep a lamp for you.', 'Jetavan Buddha Vihara']
   }

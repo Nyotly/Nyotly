@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'The bell rings in', events: 'The day\'s timetable', venue: 'Same gate', info: 'Diary notes', rsvp: 'Present or absent?' },
   demo: {
     cover: { partnerA: 'Section 10-B', subtitle: 'The batch of 2009, all grown up', heading: 'School reunion', message: 'Same classroom, same benches. This time you may eat in class.', date: '2027-05-23', time: '10:00', city: 'R.S. Puram, Coimbatore' },
-    invite: { greeting: 'Dear classmate', hosts: 'Kavin, Yazhini, Shabana & Prakash (demo)', request: 'have asked the watchman to open the gate for', message: 'Our class teacher, Vasantha Miss, will take attendance at ten. She remembers who used to answer for whom.' },
+    invite: { greeting: 'Dear classmate', hosts: 'Kavin, Yazhini, Shabana & Prakash', request: 'have asked the watchman to open the gate for', message: 'Our class teacher, Vasantha Miss, will take attendance at ten. She remembers who used to answer for whom.' },
     events: [['Attendance', '10:00', '10:30', 'Sit where you sat in tenth standard. Filter coffee at the back.'], ['A walk around school', '10:30', '12:00', 'The lab, the library, the neem tree, and the wall we painted.'], ['Lunch break', '12:30', '14:00', 'Bring one tiffin box to share. Meals on banana leaf for everyone as well.', 'Something in blue or white'], ['Games period', '14:30', '16:30', 'Marbles, tops, throwball and a slow cycle race. Prizes are pencils.']],
-    venue: ['Vaigarai Higher Secondary School (demo)', 'R.S. Puram, Coimbatore, Tamil Nadu', 'Enter by the small gate near the playground'],
+    venue: ['Vaigarai Higher Secondary School', 'R.S. Puram, Coimbatore, Tamil Nadu', 'Enter by the small gate near the playground'],
     info: [['camera', 'Class photo', 'Bring your copy of the 2009 photo. We will take it again at noon.'], ['kids', 'Children', 'Very welcome. The games period is really for them.'], ['stay', 'Coming from far', 'Prakash has held ten rooms nearby until 10 May.'], ['gift', 'For the library', 'One book each, please, with your name and batch inside.']],
     rsvp: 'Say present, and tell us how many tiffins are coming with you.', deadline: '2027-05-14', closing: ['Do not be late', 'Four of us are still missing from the list. If you have their numbers, please pass this on.', 'Your class leaders, 10-B']
   }

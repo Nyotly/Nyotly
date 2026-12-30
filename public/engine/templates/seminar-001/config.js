@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'The first word is in', events: 'How the day runs', venue: 'The hall', info: 'Before you come', rsvp: 'Keep a seat for me' },
   demo: {
     cover: { partnerA: 'Cities That Listen', subtitle: 'A seminar on quieter, kinder streets', heading: 'One-day seminar', message: 'Planners, doctors and shopkeepers share what they hear, and what can be done about it.', date: '2027-03-19', time: '10:00', city: 'Kolkata, West Bengal' },
-    invite: { blessing: '', greeting: 'Dear colleague', hosts: 'Alipore Urban Study Circle (demo)', request: 'invites you to a day of short talks and long questions', message: 'Each talk is twenty minutes. The same time again is kept for your questions, so bring a few.' },
+    invite: { blessing: '', greeting: 'Dear colleague', hosts: 'Alipore Urban Study Circle', request: 'invites you to a day of short talks and long questions', message: 'Each talk is twenty minutes. The same time again is kept for your questions, so bring a few.' },
     events: [['Opening talk', '10:00', '10:45', 'What a street sounds like at six in the morning. Dr. Madhumita Sanyal.'], ['Three short talks', '11:15', '13:00', 'Hospitals, markets and schools: three places, three small fixes.'], ['Open discussion', '14:00', '15:30', 'Tables of eight, one question each. Every table reports back in two minutes.'], ['Closing notes & tea', '15:45', '16:30', 'A one-page summary to take home, and time to meet the speakers.']],
-    venue: ['Gangetic Hall (demo)', 'Alipore, Kolkata, West Bengal', 'Second gate, first floor (demo)'],
+    venue: ['Gangetic Hall', 'Alipore, Kolkata, West Bengal', 'Second gate, first floor'],
     info: [['clock', 'Registration', 'The desk opens at 9:15. Please be seated by 9:50.'], ['food', 'Lunch and tea', 'Vegetarian and fish options. Tell us about allergies.'], ['accessible', 'Easy access', 'Lift, ramp and front-row wheelchair places.'], ['essentials', 'Bring', 'A notebook. Slides will be sent to you afterwards.']],
     rsvp: 'The hall has 120 seats. Please reply so that we can keep one for you.', deadline: '2027-03-12', closing: ['We are all ears', 'Come with a question. Leave with a few people to ask it with.', 'Alipore Urban Study Circle']
   }

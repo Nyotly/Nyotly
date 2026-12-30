@@ -18,9 +18,9 @@ export const config = design({
   titles: { countdown: 'The big answer in', events: 'The plan', venue: 'Find us here', info: 'Please read', rsvp: 'What is your guess?' },
   demo: {
     cover: { partnerA: 'Baby Kulkarni', subtitle: 'is here, safe and well', heading: 'Boy or girl?', message: 'Only four of us know so far. Come for cake, make your guess, and be there when we tell.', date: '2027-04-10', time: '17:00', city: 'Pune, Maharashtra' },
-    invite: { blessing: 'Born in March, revealed in April', greeting: 'Dear family and friends', hosts: 'Isha & Tejas Kulkarni (demo)', request: 'invite you to meet their newborn and hear the news in person', message: 'We kept the secret through every phone call. Please help us keep it until the lid comes off.' },
+    invite: { blessing: 'Born in March, revealed in April', greeting: 'Dear family and friends', hosts: 'Isha & Tejas Kulkarni', request: 'invite you to meet their newborn and hear the news in person', message: 'We kept the secret through every phone call. Please help us keep it until the lid comes off.' },
     events: [['Arrive and guess', '17:00', '17:30', 'Pin on a badge to show your guess: sunshine for a girl, mint for a boy.', 'Any happy colour'], ['The box opens', '17:30', '17:45', 'Both grandmothers lift the lid together. Phones ready.'], ['Cake and snacks', '17:45', '19:00', 'Eggless mango cake, vada pav, corn chaat and cold kokum.']],
-    venue: ['Kulkarni home, garden side (demo)', 'Aundh, Pune, Maharashtra', 'Behind the public library (demo)'],
+    venue: ['Kulkarni home, garden side', 'Aundh, Pune, Maharashtra', 'Behind the public library'],
     info: [['info', 'After the birth only', 'Baby is already born. In India it is against the law to find out or share the sex before birth, so we waited.'], ['medical', 'Meeting a newborn', 'Please wash your hands. No kisses yet. If you have a cold, join by video call.'], ['camera', 'Photos', 'Take many, but please do not post baby’s face.'], ['gift', 'Gifts', 'A picture book in any language would be lovely.']],
     rsvp: 'Write your guess, boy or girl, in the message.', deadline: '2027-04-06', closing: ['Keep the secret with us', 'Whatever the answer, this baby is already very loved.', 'Isha, Tejas and the little one']
   }

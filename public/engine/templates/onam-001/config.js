@@ -15,9 +15,9 @@ export const config = design({
   titles: { countdown: 'Thiruvonam is in', events: 'Our Thiruvonam day', venue: 'Veettilekku swagatham', info: 'Before you come', rsvp: 'Shall we lay a leaf for you?' },
   demo: {
     cover: { partnerA: 'The Variyath Family', subtitle: 'invites you for Onasadya', heading: 'Thiruvonam at home', message: 'Come early for the pookalam, stay for the sadya and the games.', date: '2027-09-12', time: '09:00', city: 'Thrissur, Kerala' },
-    invite: { blessing: 'ഏവർക്കും ഓണാശംസകൾ', greeting: 'Dear family & friends', hosts: 'Sreeja & Unnikrishnan (demo)', request: 'invite you to spend Thiruvonam with', message: 'It is said that Mahabali comes home to see his people today. We would like the house to be full when he does.' },
+    invite: { blessing: 'ഏവർക്കും ഓണാശംസകൾ', greeting: 'Dear family & friends', hosts: 'Sreeja & Unnikrishnan', request: 'invite you to spend Thiruvonam with', message: 'It is said that Mahabali comes home to see his people today. We would like the house to be full when he does.' },
     events: [['Pookalam', '09:00', '10:30', 'All ten rings, laid together. Bring flowers from your garden if you can.', 'Kasavu or anything festive'], ['Onasadya', '12:00', '14:30', 'Served on banana leaves in two sittings, with two payasams.'], ['Onakkalikal', '15:30', '17:30', 'Uriyadi, tug of war and Thiruvathira in the courtyard.']],
-    venue: ['Variyath Veedu (demo)', 'Punkunnam, Thrissur, Kerala', 'Behind the temple pond (demo)'],
+    venue: ['Variyath Veedu', 'Punkunnam, Thrissur, Kerala', 'Behind the temple pond'],
     info: [['food', 'The sadya', 'Fully vegetarian. We eat with our hands, spoons are there too.'], ['kids', 'Children', 'A swing is tied on the mango tree.'], ['gift', 'Gifts', 'Please bring only flowers and an appetite.'], ['parking', 'Parking', 'Along the pond road. Rajan uncle will guide you.']],
     rsvp: 'Tell us how many are eating, and which sitting you prefer.', deadline: '2027-09-08', closing: ['Onashamsakal', 'May your home have plenty all year. See you on Thiruvonam.', 'Sreeja, Unnikrishnan & family']
   }, blessingLang: 'ml'

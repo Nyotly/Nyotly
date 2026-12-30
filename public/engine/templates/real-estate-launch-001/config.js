@@ -16,10 +16,10 @@ export const config = design({
   titles: { countdown: 'The lights come on in', events: 'Launch evening', venue: 'How to find us', info: 'For your visit', rsvp: 'May we save you a place?' },
   demo: {
     cover: { partnerA: 'Saptavan', subtitle: 'A township around a lake', heading: 'Project launch', message: 'Join us at dusk to walk the site, meet the planners and see the masterplan lit up.', date: '2027-04-17', time: '18:30', city: 'Hyderabad, Telangana' },
-    invite: { greeting: 'Dear guest', hosts: 'The Saptavan team (demo)', request: 'request the pleasure of your company at the launch of', message: 'Spend an evening by the water. Look around, ask every question and take your time. There is nothing to sign.' },
+    invite: { greeting: 'Dear guest', hosts: 'The Saptavan team', request: 'request the pleasure of your company at the launch of', message: 'Spend an evening by the water. Look around, ask every question and take your time. There is nothing to sign.' },
     events: [['Arrival by the lake', '18:30', '19:15', 'A welcome drink and a short walk along the water.'], ['The masterplan', '19:15', '20:00', 'The planners explain the park, the lake, the club and the homes.', 'Evening wear'], ['Dinner under the trees', '20:00', '22:00', 'Hyderabadi and vegetarian dinner with live flute and sitar.']],
-    venue: ['Saptavan site pavilion (demo)', 'Shankarpally Road, Hyderabad, Telangana', 'Follow the lamps from the main gate (demo)'],
-    info: [['transport', 'Shuttle', 'A shuttle runs from the metro station every half hour from 5:30 PM.'], ['essentials', 'Footwear', 'The lake walk is on a gravel path, so wear flat shoes.'], ['accessible', 'Easy access', 'Carts are ready at the gate for anyone who needs one.'], ['info', 'About the pictures', 'Artist’s impression, not a site drawing. The project’s RERA number and website go here (demo).']],
+    venue: ['Saptavan site pavilion', 'Shankarpally Road, Hyderabad, Telangana', 'Follow the lamps from the main gate'],
+    info: [['transport', 'Shuttle', 'A shuttle runs from the metro station every half hour from 5:30 PM.'], ['essentials', 'Footwear', 'The lake walk is on a gravel path, so wear flat shoes.'], ['accessible', 'Easy access', 'Carts are ready at the gate for anyone who needs one.'], ['info', 'About the pictures', 'Artist’s impression, not a site drawing. The project’s RERA number and website go here.']],
     rsvp: 'Please reply so that we can arrange your shuttle and dinner.', deadline: '2027-04-10', closing: ['Until the evening', 'We look forward to walking the grounds with you.', 'The Saptavan team']
   }
 });

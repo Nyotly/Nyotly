@@ -18,9 +18,9 @@ export const config = design({
   titles: { countdown: 'Off the press in', events: 'The evening, in chapters', venue: 'The bookshop', info: 'Reader’s notes', rsvp: 'Shall we save you a copy?', closing: 'To be continued' },
   demo: {
     cover: { partnerA: 'Monsoon Arithmetic', subtitle: 'a novel by Revathi Kurup', heading: 'Chapter one begins', message: 'Three sisters, one leaking house and a summer of sums that will not add up. Come and hear the first pages.', date: '2027-06-19', time: '17:30', city: 'Kochi, Kerala' },
-    invite: { greeting: 'Dear reader', hosts: 'Kadalasu Press (demo)', request: 'invites you to the launch of', message: 'We chose 19 June with care. It is Vayanadinam, Kerala’s reading day. Revathi has worked on this book for six years and will read from it for the first time.' },
+    invite: { greeting: 'Dear reader', hosts: 'Kadalasu Press', request: 'invites you to the launch of', message: 'We chose 19 June with care. It is Vayanadinam, Kerala’s reading day. Revathi has worked on this book for six years and will read from it for the first time.' },
     events: [['Tea and first copies', '17:30', '18:00', 'Pick up a copy, find a chair and open it anywhere.'], ['The launch', '18:00', '18:20', 'The first copy is opened by Revathi’s school librarian, Leelamma teacher.'], ['Reading & conversation', '18:20', '19:15', 'Revathi reads two chapters and talks with the critic Harish Menon. Your questions are welcome.'], ['Signing', '19:15', '20:15', 'Bring your copy. Old, loved books may also come to say hello.']],
-    venue: ['The Paper Boat Bookshop (demo)', 'Fort Kochi, Kerala', 'First floor, above the tea room (demo)'],
+    venue: ['The Paper Boat Bookshop', 'Fort Kochi, Kerala', 'First floor, above the tea room'],
     info: [['gift', 'Your copy', 'Signed first editions will be at the counter.'], ['kids', 'Young readers', 'Children are welcome. There is a story corner downstairs.'], ['accessible', 'Easy access', 'A lift at the back door. Ask us and we will open it.'], ['weather', 'June rain', 'It will pour. We have an umbrella stand and hot chai.']],
     rsvp: 'The room holds eighty chairs, so please tell us if you are coming.', deadline: '2027-06-14', closing: ['To be continued', 'Thank you for reading. Every book is only half finished until somebody opens it.', 'Revathi & Kadalasu Press']
   }

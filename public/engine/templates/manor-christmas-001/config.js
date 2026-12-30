@@ -59,7 +59,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Dear friends",
-    "hosts": "Rahul & Sara (demo)",
+    "hosts": "Rahul & Sara",
     "request": "request the pleasure of your company at Christmas luncheon",
     "message": "The fires are lit and there is a place laid for you."
   },
@@ -79,7 +79,7 @@ export const config = {
         "date": "2027-12-25",
         "start": "13:00",
         "end": "",
-        "venue": "The hall (demo)",
+        "venue": "The hall",
         "description": "Coats off, glasses up, crackers on every plate.",
         "style": "classic",
         "tone": "auto",
@@ -90,7 +90,7 @@ export const config = {
         "date": "2027-12-25",
         "start": "14:00",
         "end": "",
-        "venue": "The dining room (demo)",
+        "venue": "The dining room",
         "description": "Three courses and a flaming pudding.",
         "style": "classic",
         "tone": "auto",
@@ -101,7 +101,7 @@ export const config = {
         "date": "2027-12-25",
         "start": "16:30",
         "end": "18:00",
-        "venue": "The library (demo)",
+        "venue": "The library",
         "description": "Song sheets by the fire; tea and mince pies.",
         "style": "classic",
         "tone": "auto",
@@ -116,14 +116,14 @@ export const config = {
     "locations": [
       {
         "label": "The manor",
-        "name": "Wildflower House (demo)",
+        "name": "Wildflower House",
         "address": "Chharabra, Shimla, Himachal Pradesh",
         "landmark": "",
         "mapsUrl": ""
       }
     ],
     "parking": "",
-    "note": "The venue in this demo is illustrative."
+    "note": "The venue shown here is illustrative."
   },
   "family": {
     "show": false,

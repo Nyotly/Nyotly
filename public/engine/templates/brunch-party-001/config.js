@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'The pan gets hot in', events: 'The menu', venue: 'Which kitchen', info: 'How do you like it?', rsvp: 'Shall we set a plate?' },
   demo: {
     cover: { partnerA: 'Sunny Side Sunday', subtitle: 'a very late breakfast', heading: 'No alarms, please', message: 'Coffee from eleven. Pyjama tops are allowed.', date: '2027-04-18', time: '11:00', city: 'Bandra West, Mumbai' },
-    invite: { greeting: 'Dear late risers', hosts: 'Naina D’Mello & Karan Shetty (demo)', request: 'are putting the big pan on for', message: 'We have a new table, twelve odd plates and far too many oranges. Come when you wake up and leave when you are full.' },
+    invite: { greeting: 'Dear late risers', hosts: 'Naina D’Mello & Karan Shetty', request: 'are putting the big pan on for', message: 'We have a new table, twelve odd plates and far too many oranges. Come when you wake up and leave when you are full.' },
     events: [['Juice and coffee', '11:00', '11:45', 'Oranges squeezed by hand, a pot of strong coffee, masala chai.', 'Soft clothes'], ['Hot from the pan', '11:45', '13:15', 'Besan chilla, avocado toast and pancakes. Eggs any way you like, from their own pan.'], ['Something sweet', '13:15', '14:30', 'French toast, eggless banana cake and strawberries with cream.']],
-    venue: ['Flat 5, Sea Lane House (demo)', 'Bandra West, Mumbai, Maharashtra', 'Fifth floor. The lift is slow (demo)'],
+    venue: ['Flat 5, Sea Lane House', 'Bandra West, Mumbai, Maharashtra', 'Fifth floor. The lift is slow'],
     info: [['diet', 'No eggs?', 'Half the menu is vegetarian and eggless, and has its own pan.'], ['food', 'Vegan', 'Tell us and we will keep oat milk.'], ['kids', 'Small people', 'Pancakes come first for them.'], ['parking', 'Parking', 'Hard on Sundays. Take an auto.']],
     rsvp: 'Tell us how many are coming, and how you like your eggs, if at all.', deadline: '2027-04-15', closing: ['Sleep in, then come', 'We will keep the coffee hot.', 'Naina & Karan']
   }

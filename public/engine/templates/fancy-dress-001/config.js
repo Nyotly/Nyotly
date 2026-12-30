@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Time left to stitch', events: 'Who is on when', venue: 'Find the stage', info: 'Costume rules', rsvp: 'Who will you bring?' },
   demo: {
     cover: { partnerA: 'Little Mango School', subtitle: 'Fancy dress competition', heading: 'Nursery to Class 3', message: 'This year’s theme: “When I grow up, or if I were an animal.” Every child gets a turn and a ribbon.', date: '2027-07-17', time: '10:00', city: 'Nagpur, Maharashtra' },
-    invite: { greeting: 'Dear parents', hosts: 'The class teachers of Little Mango School (demo)', request: 'invite you to our fancy dress morning at', message: 'Your child walks on, says one or two lines, and takes a bow. If they forget the lines, a wave is just as good.' },
+    invite: { greeting: 'Dear parents', hosts: 'The class teachers of Little Mango School', request: 'invite you to our fancy dress morning at', message: 'Your child walks on, says one or two lines, and takes a bow. If they forget the lines, a wave is just as good.' },
     events: [['Nursery and KG', '10:00', '10:45', 'Animals, birds, fruit and one or two rain clouds.'], ['Classes 1 to 3', '10:55', '11:55', 'Doctors, farmers, astronauts, tigers and people we admire.'], ['Costume parade', '12:00', '12:30', 'All the children walk round the hall together. Then ribbons, idli and mango ice cream.']],
-    venue: ['Little Mango School hall (demo)', 'Dharampeth, Nagpur, Maharashtra', 'Yellow building opposite the post office (demo)'],
+    venue: ['Little Mango School hall', 'Dharampeth, Nagpur, Maharashtra', 'Yellow building opposite the post office'],
     info: [['dress', 'Home-made is best', 'Paper, old dupattas and cardboard. Please do not buy or rent.'], ['weather', 'Keep it light', 'Children wear it for two hours. No heavy masks.'], ['info', 'Stay safe', 'No sharp props, no toy guns, no long trailing cloth.'], ['kids', 'Can’t change alone?', 'One parent may help backstage from 9:15 AM.']],
     rsvp: 'Tell us how many are coming, and your child’s costume in the message.', deadline: '2027-07-12', closing: ['The trunk is open', 'Dig out the old dupattas and start cutting cardboard. We cannot wait to see who walks in.', 'Your friends at Little Mango School']
   }

@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Doors open in', events: 'Welcome day', venue: 'Our new address', info: 'What changes', rsvp: 'Will you drop in?' },
   demo: {
     cover: { partnerA: 'Rao, Mistry & Pinto', subtitle: 'From Fort to Vikhroli', heading: 'We are moving', message: 'After sixteen years in Fort, we have packed the files, the lamp and the plant. Come and see where they landed.', date: '2027-04-05', time: '11:00', city: 'Vikhroli, Mumbai' },
-    invite: { greeting: 'Dear clients, neighbours & friends', hosts: 'The team at Rao, Mistry & Pinto (demo)', request: 'invite you to our first day at the new office', message: 'Same people, same phone numbers, more daylight. There will be coffee, and one of us will show you to a proper chair.' },
+    invite: { greeting: 'Dear clients, neighbours & friends', hosts: 'The team at Rao, Mistry & Pinto', request: 'invite you to our first day at the new office', message: 'Same people, same phone numbers, more daylight. There will be coffee, and one of us will show you to a proper chair.' },
     events: [['Ribbon and coffee', '11:00', '12:00', 'Our longest-serving colleague cuts the ribbon. Filter coffee follows.'], ['Office tour', '12:00', '13:00', 'Meeting rooms, the library and the balcony where the plant now lives.'], ['Lunch with the team', '13:00', '15:00', 'Parsi, Mangalorean and vegetarian dishes from our own families’ recipes.']],
-    venue: ['Rao, Mistry & Pinto, new office (demo)', 'Fourth floor, LBS Marg, Vikhroli West, Mumbai', 'Orange building beside the bus depot (demo)'],
+    venue: ['Rao, Mistry & Pinto, new office', 'Fourth floor, LBS Marg, Vikhroli West, Mumbai', 'Orange building beside the bus depot'],
     info: [['info', 'From 5 April', 'Please send all post and couriers to the new address.'], ['contact', 'Phones and email', 'Nothing changes. Our numbers and emails stay the same.'], ['transport', 'By train', 'Vikhroli station is ten minutes away on foot.'], ['parking', 'Parking', 'Visitor bays are in the basement, next to the lift.']],
     rsvp: 'Tell us if you can come and we will keep a plate for you.', deadline: '2027-03-30', closing: ['See you at the new door', 'Thank you for every visit to the old one.', 'Rao, Mistry & Pinto']
   }

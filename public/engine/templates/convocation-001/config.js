@@ -9,16 +9,16 @@ export const config = design({
     features: ['A mace that knocks three times', 'A clock tower and its pigeons', 'Your words on a hall banner', 'Days on the tower clock', 'A robe, the mace, a degree and tea', 'Portraits in stained glass', 'The procession on its way', 'Leaded roundels for your notes', 'The guest’s name on the honour board', 'A founder who waits for a cap'] },
   fonts: ['Libre Caslon Display', 'Spectral:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { black: '#1D0A11', maroon: '#A3172E', blush: '#F3B59B', silver: '#D9D3E0', ink: '#F8ECE6' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:25:00Z',
   opening: { kicker: 'Kindly rise', sayKick: 'You are invited to', prompt: 'Lift the mace and let go', label: 'Invitation to a convocation' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the procession', events: 'Order of the ceremony', venue: 'The Convocation Hall', info: 'For graduands and guests', rsvp: 'Kindly confirm your place', closing: 'The hall awaits you' },
   demo: {
-    cover: { partnerA: 'The Ninth Convocation', subtitle: 'Vindhya Crest University (demo)', heading: 'Conferment of degrees 2027', message: 'The Chancellor, the Senate and the faculty request the pleasure of your company.', date: '2027-11-13', time: '16:00', city: 'Lucknow, Uttar Pradesh' },
-    invite: { blessing: 'सत्यं वद । धर्मं चर ।', greeting: 'Speak the truth. Do what is right.', hosts: 'Prof. Nandini Raghuvanshi, Vice-Chancellor (demo)', request: 'cordially invites you to', message: 'Six hundred and twelve degrees, twenty-four doctorates and nine medals will be conferred. The convocation address is by Dr Kabir Lakhanpal, physicist (demo).' },
+    cover: { partnerA: 'The Ninth Convocation', subtitle: 'Vindhya Crest University', heading: 'Conferment of degrees 2027', message: 'The Chancellor, the Senate and the faculty request the pleasure of your company.', date: '2027-11-13', time: '16:00', city: 'Lucknow, Uttar Pradesh' },
+    invite: { blessing: 'सत्यं वद । धर्मं चर ।', greeting: 'Speak the truth. Do what is right.', hosts: 'Prof. Nandini Raghuvanshi, Vice-Chancellor', request: 'cordially invites you to', message: 'Six hundred and twelve degrees, twenty-four doctorates and nine medals will be conferred. The convocation address is by Dr Kabir Lakhanpal, physicist.' },
     events: [['Robing & seating', '14:30', '15:40', 'Graduands collect robes and sit by faculty. Guests use the east door.', 'Formal'], ['Academic procession', '16:00', '16:15', 'The Registrar leads with the mace. Everyone stands until the Chancellor is seated.'], ['Conferment & address', '16:15', '18:15', 'Doctorates, medals and degrees, then the convocation address and the pledge.'], ['High tea on the lawns', '18:30', '19:30', 'With the faculty and families, in front of the hall.']],
-    venue: ['Convocation Hall (demo)', 'Vindhya Crest University, Gomti Nagar Extension, Lucknow', 'Enter by the Clock Gate (demo)'],
+    venue: ['Convocation Hall', 'Vindhya Crest University, Gomti Nagar Extension, Lucknow', 'Enter by the Clock Gate'],
     info: [['clock', 'Be seated by 3:40 PM', 'The doors are closed during the procession.'], ['dress', 'Dress', 'Graduands: white or cream under the robe. Guests: formal or Indian wear.'], ['info', 'Entry', 'Bring this invitation and a photo ID. Two guests for each graduand.'], ['accessible', 'Easy access', 'A ramp and wheelchairs are at the east door.']],
     rsvp: 'Please confirm by the date below, so that a seat is kept in your name.', deadline: '2027-11-03', closing: ['The hall awaits you', 'We look forward to standing with you when the doors open.', 'The Registrar, Vindhya Crest University']
   }

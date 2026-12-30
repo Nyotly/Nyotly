@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Till Papa’s Sunday', events: 'The plan', venue: 'Where to park the scooter', info: 'He would remind you', rsvp: 'Are you riding with us?' },
   demo: {
     cover: { partnerA: 'Girish Rawat', subtitle: 'our Papa, on his day off', heading: 'Father’s Day breakfast for', message: 'He taught us to ride, to check the tyres twice and to be early. So please be early.', date: '2027-06-20', time: '08:30', city: 'Dehradun, Uttarakhand' },
-    invite: { blessing: '', greeting: 'Dear family and old friends', hosts: 'Naina & Kartik Rawat (demo)', request: 'invite you to a Father’s Day breakfast for', message: 'Thirty years, one scooter and a shirt pocket that always had what we needed. Come and have chai with him before he starts fixing something.' },
+    invite: { blessing: '', greeting: 'Dear family and old friends', hosts: 'Naina & Kartik Rawat', request: 'invite you to a Father’s Day breakfast for', message: 'Thirty years, one scooter and a shirt pocket that always had what we needed. Come and have chai with him before he starts fixing something.' },
     events: [['Chai on the porch', '08:30', '09:15', 'Ginger chai and the morning paper, read aloud with comments.'], ['A big breakfast', '09:15', '10:30', 'Aloo parathas, white butter, aloo ke gutke and hot jalebi.', 'His kind of dressy: a clean shirt'], ['A short scooter ride', '10:30', '11:30', 'A slow loop through the sal trees and back. Helmets for everyone.']],
-    venue: ['Rawat home (demo)', 'Rajpur Road, Dehradun, Uttarakhand', 'Blue door, opposite the bakery (demo)'],
+    venue: ['Rawat home', 'Rajpur Road, Dehradun, Uttarakhand', 'Blue door, opposite the bakery'],
     info: [['essentials', 'Wear a helmet', 'Two wheels or not, he will ask to see it.'], ['weather', 'Rain is likely', 'If it pours we skip the ride and play carrom.'], ['gift', 'No new shirts', 'He has eleven. Bring an old photo instead.'], ['food', 'Food', 'Everything is vegetarian. Tell us about allergies.']],
     rsvp: 'Tell us how many parathas to roll.', deadline: '2027-06-16', closing: ['Be on time. He will be', 'Come for the chai and stay for the same three jokes.', 'Naina & Kartik']
   }

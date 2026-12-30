@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Not long now', events: 'What we have planned', venue: 'Where to find us', info: 'Come ready', rsvp: 'Who is coming with you?' },
   demo: {
     cover: { partnerA: 'Little Mango School', subtitle: 'Parents’ Day', heading: 'Nursery to Class 2', message: 'The children have painted, practised and kept many secrets. Please come and see.', date: '2027-07-25', time: '10:00', city: 'Kochi, Kerala' },
-    invite: { greeting: 'Dear Amma, Achan and family', hosts: 'The children and teachers (demo)', request: 'invite you to spend Parents’ Day at', message: 'This is a day for whoever ties the shoelaces, packs the lunch and waits at the gate: parents, guardians, and the aunt who always comes. Come as you are, and be ready to get paint on your hands.' },
+    invite: { greeting: 'Dear Amma, Achan and family', hosts: 'The children and teachers', request: 'invite you to spend Parents’ Day at', message: 'This is a day for whoever ties the shoelaces, packs the lunch and waits at the gate: parents, guardians, and the aunt who always comes. Come as you are, and be ready to get paint on your hands.' },
     events: [['Songs from every class', '10:00', '10:45', 'Short songs in Malayalam, Hindi and English, and one surprise.'], ['The big hand-print wall', '10:45', '11:45', 'You print one hand, your child prints one beside it. We keep the wall all year.', 'Clothes that can take paint'], ['Games & snack table', '11:45', '12:30', 'Three-legged race, lemon and spoon, then upma, banana and lime juice.']],
-    venue: ['Little Mango School (demo)', 'Panampilly Nagar, Kochi, Kerala', 'Blue gate opposite the children’s park (demo)'],
+    venue: ['Little Mango School', 'Panampilly Nagar, Kochi, Kerala', 'Blue gate opposite the children’s park'],
     info: [['dress', 'Wear', 'Easy clothes. The paint is safe for skin and washes out with soap.'], ['weather', 'Rain plan', 'It is monsoon. Everything is under a roof.'], ['camera', 'Photos', 'Take many of your child. Ask before you post others.'], ['kids', 'Little ones', 'Brothers and sisters are welcome too.']],
     rsvp: 'Tell us how many hands to mix paint for.', deadline: '2027-07-21', closing: ['Thank you for holding our hands', 'We are keeping two seats and one clean wall for you.', 'The children of Little Mango School']
   }

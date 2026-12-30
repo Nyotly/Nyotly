@@ -61,7 +61,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Hello, lovely people",
-    "hosts": "Sandeep (demo)",
+    "hosts": "Sandeep",
     "request": "is throwing a surprise-not-surprise party for Resham’s 30th",
     "message": "Bring your best wishes and your dancing shoes."
   },
@@ -81,7 +81,7 @@ export const config = {
         "date": "2027-02-14",
         "start": "19:30",
         "end": "",
-        "venue": "The garden (demo)",
+        "venue": "The garden",
         "description": "Mocktails, music and a photo wall.",
         "style": "classic",
         "tone": "auto",
@@ -92,7 +92,7 @@ export const config = {
         "date": "2027-02-14",
         "start": "20:30",
         "end": "",
-        "venue": "The garden (demo)",
+        "venue": "The garden",
         "description": "Silly games, sweet speeches.",
         "style": "classic",
         "tone": "auto",
@@ -103,7 +103,7 @@ export const config = {
         "date": "2027-02-14",
         "start": "21:30",
         "end": "23:30",
-        "venue": "The garden (demo)",
+        "venue": "The garden",
         "description": "Thirty candles, one big wish, then dinner.",
         "style": "classic",
         "tone": "auto",
@@ -118,14 +118,14 @@ export const config = {
     "locations": [
       {
         "label": "Party",
-        "name": "The Frangipani Garden (demo venue)",
+        "name": "The Frangipani Garden",
         "address": "Koregaon Park, Pune, Maharashtra",
         "landmark": "",
         "mapsUrl": ""
       }
     ],
     "parking": "",
-    "note": "The venue in this demo is illustrative."
+    "note": "The venue shown here is illustrative."
   },
   "family": {
     "show": false,

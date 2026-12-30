@@ -15,10 +15,10 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Doors in', events: 'Who plays when', venue: 'Find the dance floor', info: 'At the door', rsvp: 'Get on the list', closing: 'Save your knees' },
   demo: {
-    cover: { partnerA: 'After Ten', subtitle: 'DJ night at Lower Deck (demo), Pune', heading: 'House, garage and old Bollywood', message: 'Three DJs, one good sound system and a floor with nobody standing at the edge.', date: '2027-06-12', time: '20:30', city: 'Koregaon Park, Pune' },
-    invite: { greeting: 'Hey, you', hosts: 'Rhea Kulkarni & Farhan Contractor (demo)', request: 'saved you a spot on the floor for', message: 'We turned thirty this year and we are not doing a quiet dinner. Bring one friend who dances.' },
+    cover: { partnerA: 'After Ten', subtitle: 'DJ night at Lower Deck, Pune', heading: 'House, garage and old Bollywood', message: 'Three DJs, one good sound system and a floor with nobody standing at the edge.', date: '2027-06-12', time: '20:30', city: 'Koregaon Park, Pune' },
+    invite: { greeting: 'Hey, you', hosts: 'Rhea Kulkarni & Farhan Contractor', request: 'saved you a spot on the floor for', message: 'We turned thirty this year and we are not doing a quiet dinner. Bring one friend who dances.' },
     events: [['Doors and warm-up', '20:30', '22:00', 'Easy grooves by Tanvi K. Food comes out early, so eat now.'], ['The floor opens', '22:00', '23:30', 'Garage and house from Rehaan B.', 'Something you can move in'], ['After ten', '23:30', '01:00', 'Farhan digs out the Bollywood records. Lights up at one.', '']],
-    venue: ['Lower Deck (demo)', 'Lane 7, Koregaon Park, Pune, Maharashtra', 'Blue door, one floor down (demo)'],
+    venue: ['Lower Deck', 'Lane 7, Koregaon Park, Pune, Maharashtra', 'Blue door, one floor down'],
     info: [['info', '21 and over', 'Carry a photo ID. Your name is on the list.'], ['food', 'Food and water', 'Rolls till 11. Free water at both ends of the bar.'], ['transport', 'Getting home', 'Cabs wait on the main road. Please do not drink and drive.'], ['contact', 'Need help?', 'Find anyone with a pink band.']],
     rsvp: 'The room holds 150. Reply so the door knows your name.', deadline: '2027-06-09', closing: ['Rest your knees', 'Sleep on Friday. We need you on Saturday.', 'Rhea & Farhan']
   }

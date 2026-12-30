@@ -45,7 +45,7 @@ export const fullName = (d: Design) => `${d.name} ${kindOf(d)}`;
 export const cut = (s: string, n: number) => { const t = s.replace(/\s+/g, ' ').trim(); return t.length <= n ? t : t.slice(0, n - 1).replace(/[\s,;:.–—-]+\S*$/, '') + '…'; };
 export function designMeta(d: Design) {
   const full = `${fullName(d)} · ₹${d.price} · NYOTLY`, title = full.length <= 65 ? full : `${fullName(d)} · NYOTLY`;   // the price goes first when a title is too long to show whole
-  const description = `${cut(d.summary, 122)} Free demo, ₹${d.price}.`;
+  const description = `${cut(d.summary, 122)} Free preview, ₹${d.price}.`;
   return { title, description, ...extraMeta(d), canonical: d.url, image: `${SITE}/img/og/${d.id}.jpg` };
 }
 export function designHTML(d: Design, more: Design[] = [], suits: string[] = [], inside = ''): string {
@@ -60,7 +60,7 @@ export function designHTML(d: Design, more: Design[] = [], suits: string[] = [],
     <p class="dcard-meta">Interactive Invitation Website</p>
     <p class="detail-price"><b>₹${d.price}</b> per invitation · inclusive of applicable taxes · <a href="/pricing">what’s included</a></p>
     <div class="cta-row"><a class="btn btn-wine" href="${esc(d.buyUrl)}">Buy ₹${d.price}</a><a class="btn btn-outline" href="${esc(d.previewUrl)}">Preview</a></div>
-    <div class="notice"><b>Pay once, edit any time. </b>Try the full demo free. Enter your names and date, pay ₹${d.price}, then add everything else and change it as often as you like.</div>
+    <div class="notice"><b>Pay once, edit any time. </b>Try the full preview free. Enter your names and date, pay ₹${d.price}, then add everything else and change it as often as you like.</div>
   </div>
 </div>${inside}${extraHTML(d)}${more.length ? `
 <section class="detail-more" aria-labelledby="more-h"><h2 class="occ-h2" id="more-h">${d.kind && d.for.length ? 'You may also like' : `More ${esc(d.occasionLabel.toLowerCase().replace('christmas', 'Christmas').replace('new year’s eve', 'New Year’s Eve'))} invitations`}</h2><div class="lb-grid occ-ssr">${more.map((x, i) => cardHTML(x, i + 4)).join('')}</div><p><a href="${['christmas', 'new-years-eve'].includes(d.category) ? '/' + d.category : '/occasions/' + esc(d.category)}">See all of them</a></p></section>` : ''}`;
@@ -86,7 +86,7 @@ const COMMON = (occ: string) => `<h3>Everything in one link</h3><p>Every NYOTLY 
 export const OCCASION_CONTENT: Record<string, { title: string; description: string; h1: string; body: string }> = {
   wedding: {
     title: 'Digital Wedding Invitations & Cards with RSVP · NYOTLY',
-    description: 'Create a digital wedding invitation website for your Indian wedding: Haldi to Reception on one link, with RSVP, maps and music. Free demo, ₹999.',
+    description: 'Create a digital wedding invitation website for your Indian wedding: Haldi to Reception on one link, with RSVP, maps and music. Free preview, ₹999.',
     h1: 'Digital Wedding Invitations',
     body: `<h2>A wedding invitation your guests can open, explore and reply to</h2>
 <p>A NYOTLY wedding invitation is an interactive website for your wedding: a digital wedding card and an online invitation in one link. (Weighing it up? Read <a href="/blog/digital-vs-traditional-wedding-cards">digital vs printed invitations</a>.) It opens with an animated envelope, carved temple doors or a stage curtain, then walks guests through your names, the wedding date and every function — Tilak, Haldi, Mehendi, Sangeet, Vivah, Reception or any ceremony your family follows.</p>
@@ -99,7 +99,7 @@ ${COMMON('wedding')}
   },
   birthday: {
     title: 'Online Birthday Invitations with RSVP · NYOTLY',
-    description: 'Make an online birthday invitation website with the party programme, venue map, countdown and RSVP — shared as one link. Free demo, ₹499 per invitation.',
+    description: 'Make an online birthday invitation website with the party programme, venue map, countdown and RSVP — shared as one link. Free preview, ₹499 per invitation.',
     h1: 'Digital Birthday Invitations',
     body: `<h2>A birthday invitation that feels like the party has already started</h2>
 <p>A NYOTLY birthday invitation is a small website for one celebration — a first birthday, a milestone like 30 or 60, or a surprise dinner. It opens with an animation, shows the birthday star’s name, the date and time, and the plan for the evening.</p>
@@ -112,7 +112,7 @@ ${COMMON('birthday')}
   },
   housewarming: {
     title: 'Griha Pravesh & Housewarming Invitations Online · NYOTLY',
-    description: 'Create a Griha Pravesh or housewarming invitation online with the puja muhurat, programme, new-home address on Google Maps and RSVP. Free demo, ₹499 per invitation.',
+    description: 'Create a Griha Pravesh or housewarming invitation online with the puja muhurat, programme, new-home address on Google Maps and RSVP. Free preview, ₹499 per invitation.',
     h1: 'Griha Pravesh & Housewarming Invitations',
     body: `<h2>Invite family to bless your new home</h2>
 <p>A NYOTLY housewarming invitation is an interactive website for your Griha Pravesh or housewarming. It carries the family name, the puja date and muhurat, and the programme of the day — Ganesh puja, kalash sthapana, havan, prasad and lunch.</p>
@@ -125,7 +125,7 @@ ${COMMON('housewarming')}
   },
   puja: {
     title: 'Puja Invitations Online: Katha, Havan & Kirtan · NYOTLY',
-    description: 'Create a puja invitation online for Satyanarayan Katha, Ganesh or Lakshmi Puja, havan, kirtan or jagran, with muhurat, programme, map and RSVP. Free demo, ₹499.',
+    description: 'Create a puja invitation online for Satyanarayan Katha, Ganesh or Lakshmi Puja, havan, kirtan or jagran, with muhurat, programme, map and RSVP. Free preview, ₹499.',
     h1: 'Puja & Religious Ceremony Invitations',
     body: `<h2>Invite family and friends to share in prayer</h2>
 <p>A NYOTLY puja invitation is an interactive website for one ceremony — a Satyanarayan Katha, Ganesh or Lakshmi Puja, a havan, kirtan, jagran or Mata ki Chowki. It carries the name of the puja, the hosts, the date and muhurat, and the programme from sankalp to aarti and prasad.</p>
@@ -137,7 +137,7 @@ ${COMMON('puja')}
   },
   baby: {
     title: 'Naamkaran & Baby Celebration Invitations · NYOTLY',
-    description: 'Create a naming ceremony, Naamkaran, Annaprashan or baby welcome invitation online with the programme, venue map, countdown and RSVP. Free demo, ₹499 per invitation.',
+    description: 'Create a naming ceremony, Naamkaran, Annaprashan or baby welcome invitation online with the programme, venue map, countdown and RSVP. Free preview, ₹499 per invitation.',
     h1: 'Baby & Children Celebration Invitations',
     body: `<h2>Welcome your little one with the people you love</h2>
 <p>A NYOTLY baby celebration invitation is a small website for one occasion — a Naamkaran or naming ceremony, Annaprashan, a cradle ceremony, Mundan or a baby welcome party. It shows your little one’s name, the date and time, and the plan for the day.</p>
@@ -149,7 +149,7 @@ ${COMMON('baby celebration')}
   },
   christmas: {
     title: 'Christmas Invitation Website · Christmas Party & Dinner Invitations Online · NYOTLY',
-    description: 'Create a Christmas party, Christmas Eve dinner or Christmas Day lunch invitation online, with an animated opening, venue map, countdown and RSVP. Free demo, ₹499 per invitation.',
+    description: 'Create a Christmas party, Christmas Eve dinner or Christmas Day lunch invitation online, with an animated opening, venue map, countdown and RSVP. Free preview, ₹499 per invitation.',
     h1: 'Christmas Invitations',
     body: `<h2>A Christmas invitation guests open like a present</h2>
 <p>A NYOTLY Christmas invitation is a small website for one gathering — a Christmas Eve dinner, a family lunch on Christmas Day, carols by the tree or a festive office party. Each design begins with its own small ceremony: lighting the tree, untying the ribbon on a gift, or tapping a golden bauble.</p>
@@ -161,7 +161,7 @@ ${COMMON('Christmas')}
   },
   'new-years-eve': {
     title: 'New Year’s Eve Party Invitation Website · NYE Invitations Online · NYOTLY',
-    description: 'Create a New Year’s Eve party or gala invitation online with a countdown to midnight, programme, venue map and RSVP. Free demo, ₹499 per invitation.',
+    description: 'Create a New Year’s Eve party or gala invitation online with a countdown to midnight, programme, venue map and RSVP. Free preview, ₹499 per invitation.',
     h1: 'New Year’s Eve Invitations',
     body: `<h2>An invitation that counts down to midnight</h2>
 <p>A NYOTLY New Year’s Eve invitation is a small website for your party — a black-tie gala, a rooftop party or a dinner with friends. It opens with a moment of its own: a gold clock striking twelve, a chandelier lighting up, or fireworks over the city, and then counts down the hours to the new year.</p>

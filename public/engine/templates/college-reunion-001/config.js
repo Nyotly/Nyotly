@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Press play in', events: 'The track list', venue: 'The old campus', info: 'Notes on the inlay card', rsvp: 'Shall we save you a samosa?' },
   demo: {
     cover: { partnerA: 'Batch of 1999', subtitle: 'Commerce, canteen and cricket', heading: 'College reunion', message: 'Twenty-eight years later, the canteen has agreed to open an account for us again.', date: '2027-12-11', time: '10:30', city: 'Fatehgunj, Vadodara' },
-    invite: { greeting: 'Dear batchmate', hosts: 'The canteen committee: Hetal, Rustom, Parag & Salma (demo)', request: 'are rewinding one Saturday for the', message: 'If you sat on the steps, copied the accounts journal or recorded songs off the radio, this one is for you.' },
+    invite: { greeting: 'Dear batchmate', hosts: 'The canteen committee: Hetal, Rustom, Parag & Salma', request: 'are rewinding one Saturday for the', message: 'If you sat on the steps, copied the accounts journal or recorded songs off the radio, this one is for you.' },
     events: [['Attendance on the steps', '10:30', '11:30', 'Side A. Name badges with your college photo, and tea.'], ['Campus walk', '11:30', '13:00', 'The reading room, Hall 6, the cycle stand and the banyan.'], ['Canteen lunch', '13:00', '15:00', 'Samosa, sev usal, Gujarati thali. Jain food at a separate counter.', 'One thing from the nineties'], ['Mixtape hour', '16:00', '18:30', 'Side B. Send one song each. No skipping, no matter whose it is.']],
-    venue: ['Vishwamitri Commerce College (demo)', 'Fatehgunj, Vadodara, Gujarat', 'Main gate, beside the cycle stand'],
+    venue: ['Vishwamitri Commerce College', 'Fatehgunj, Vadodara, Gujarat', 'Main gate, beside the cycle stand'],
     info: [['camera', 'Old photos', 'Scan and send by 1 December for the canteen wall.'], ['transport', 'From the station', 'A mini bus leaves at 9:45 AM from platform 1 exit.'], ['stay', 'Staying over', 'Rooms held at two hotels nearby until 25 November.'], ['kids', 'Families', 'Bring them. Someone has to hear your side of the story.']],
     rsvp: 'Reply with your name as it was in the muster roll, and how many are coming.', deadline: '2027-11-30', closing: ['Do not press stop', 'If you are still in touch with someone from the last bench, please send this to them.', 'The canteen committee']
   }

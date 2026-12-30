@@ -18,9 +18,9 @@ export const config = design({
   titles: { countdown: 'First taal in', events: 'The night', venue: 'The ground', info: 'Come ready', rsvp: 'Will you be in the circle?' },
   demo: {
     cover: { partnerA: 'The Amin Parivar', subtitle: 'invites you to a night of garba', heading: 'Navratri 2027 · third night', message: 'Aarti first, then three circles: one for beginners, one for the fast ones and one for everybody’s ba.', date: '2027-10-02', time: '20:30', city: 'Vadodara, Gujarat' },
-    invite: { blessing: 'જય અંબે', greeting: 'Dear friends and family', hosts: 'Hetal & Jignesh Amin (demo)', request: 'invite you to dance round the garbo with', message: 'The girls of our sheri painted the pot this week. It stays in the middle, lit, until the last dancer goes home.' },
+    invite: { blessing: 'જય અંબે', greeting: 'Dear friends and family', hosts: 'Hetal & Jignesh Amin', request: 'invite you to dance round the garbo with', message: 'The girls of our sheri painted the pot this week. It stays in the middle, lit, until the last dancer goes home.' },
     events: [['Aarti', '20:30', '21:00', 'We light the garbo and sing Jay Adhya Shakti together.'], ['Garba', '21:00', '23:45', 'Live dhol and singers. Be taali, tran taali, then dodhiyu.', 'Chaniya choli or kediyu'], ['Fafda jalebi', '23:45', '00:30', 'Hot from the stall by the gate, with tea.']],
-    venue: ['Amin Farm lawn (demo)', 'Old Padra Road, Vadodara, Gujarat', 'Look for the lit torans (demo)'],
+    venue: ['Amin Farm lawn', 'Old Padra Road, Vadodara, Gujarat', 'Look for the lit torans'],
     info: [['dress', 'Footwear', 'The circle is danced barefoot. There is a shoe stand by the gate.'], ['info', 'New to garba?', 'Come at eight. My sister teaches the steps for half an hour.'], ['food', 'Fasting', 'Farali snacks and fruit are kept on a separate table.'], ['parking', 'Parking', 'In the school ground across the road.']],
     rsvp: 'A count helps us draw the circles the right size.', deadline: '2027-09-28', closing: ['See you in the circle', 'Drink water, stay in your circle and clap loudly.', 'The Amin Parivar']
   }

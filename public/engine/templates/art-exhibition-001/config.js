@@ -17,10 +17,10 @@ export const config = design({
   music: { mood: 'elegant' },
   titles: { countdown: 'Until the preview', events: 'The evening', venue: 'The gallery', info: 'For visitors', rsvp: 'Will you come to the preview?', closing: 'Come and look slowly' },
   demo: {
-    cover: { partnerA: 'River Hours', subtitle: 'New paintings by Anjali Menoth (demo)', heading: 'Room Nine Gallery', message: 'Fifteen canvases made on one jetty, each at a different hour of the day.', date: '2027-11-26', time: '18:00', city: 'Mattancherry, Kochi' },
-    invite: { blessing: '', greeting: 'Dear friend of the gallery', hosts: 'Room Nine Gallery (demo)', request: 'invites you to the preview evening of', message: 'Anjali spent two years painting the same bend of the backwaters. She will walk you through the room and tell you which hour was the hardest.' },
+    cover: { partnerA: 'River Hours', subtitle: 'New paintings by Anjali Menoth', heading: 'Room Nine Gallery', message: 'Fifteen canvases made on one jetty, each at a different hour of the day.', date: '2027-11-26', time: '18:00', city: 'Mattancherry, Kochi' },
+    invite: { blessing: '', greeting: 'Dear friend of the gallery', hosts: 'Room Nine Gallery', request: 'invites you to the preview evening of', message: 'Anjali spent two years painting the same bend of the backwaters. She will walk you through the room and tell you which hour was the hardest.' },
     events: [['Doors and first look', '18:00', '18:45', 'The room is quiet and the light is good. Come early if you like space.'], ['Walk with the artist', '18:45', '19:30', 'Anjali talks through five of the paintings, from dawn to dusk.'], ['Tea on the verandah', '19:30', '20:30', 'Sulaimani chai, banana fritters and conversation.']],
-    venue: ['Room Nine Gallery (demo)', 'Mattancherry, Kochi, Kerala', 'First floor, above the spice godown (demo)'],
+    venue: ['Room Nine Gallery', 'Mattancherry, Kochi, Kerala', 'First floor, above the spice godown'],
     info: [['clock', 'On view', 'Until 19 December, 11 am to 7 pm. Closed on Mondays.'], ['camera', 'Photos', 'Welcome, without flash.'], ['kids', 'Children', 'Sketch boards and crayons are kept by the window.'], ['info', 'Buying a work', 'Ask at the desk for the price list.']],
     rsvp: 'The room holds sixty. Please tell us if you are coming.', deadline: '2027-11-22', closing: ['Come and look slowly', 'A painting takes months. Give each one a full minute.', 'Room Nine Gallery']
   }

@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Boarding begins in', events: 'Before the airport run', venue: 'Departure lounge', info: 'Baggage rules', rsvp: 'Are you on the list?' },
   demo: {
     cover: { partnerA: 'Tanvi', subtitle: 'is moving to Dublin', heading: 'Farewell party', message: 'One suitcase, twenty-three kilos, and far too many people to hug. Come early.', date: '2027-08-28', time: '17:00', city: 'Guwahati, Assam' },
-    invite: { greeting: 'Dear friends, cousins and neighbours', hosts: 'Rupam & Mitali Borgohain (demo)', request: 'invite you to spend one more evening with', message: 'Our daughter flies on Tuesday, 31 August, to begin her master’s in food science. The house is about to get very quiet. Please help us keep it loud till then.' },
+    invite: { greeting: 'Dear friends, cousins and neighbours', hosts: 'Rupam & Mitali Borgohain', request: 'invite you to spend one more evening with', message: 'Our daughter flies on Tuesday, 31 August, to begin her master’s in food science. The house is about to get very quiet. Please help us keep it loud till then.' },
     events: [['Tea and open house', '17:00', '19:00', 'Drop in when you can. Tanvi will be on the verandah.'], ['Dinner from our kitchen', '19:30', '21:00', 'Joha rice, masor tenga, aloo pitika and a vegetarian table.'], ['One line each', '21:00', '22:00', 'Write her a postcard. She opens them on the plane, not before.']],
-    venue: ['Borgohain home (demo)', 'Uzan Bazar, Guwahati, Assam', 'Near the riverside park (demo)'],
+    venue: ['Borgohain home', 'Uzan Bazar, Guwahati, Assam', 'Near the riverside park'],
     info: [['gift', 'Gifts', 'Nothing over 200 grams, please. The bag is full.'], ['food', 'Pickles', 'Only sealed jars. One each, and yes, we are counting.'], ['camera', 'Photos', 'Bring one old picture for her new wall.'], ['transport', 'Airport', 'We leave home at 6 AM on Tuesday. Waving is welcome.']],
     rsvp: 'Tell us if you are coming, and add a line of advice for her first winter.', deadline: '2027-08-24', closing: ['Not goodbye', 'She will be back for Bihu, with stories and an empty suitcase.', 'Rupam, Mitali and Tanvi']
   }

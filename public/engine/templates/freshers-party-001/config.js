@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'The lock opens in', events: 'What is on', venue: 'Find the hall', info: 'House rules', rsvp: 'Are you in?' },
   demo: {
     cover: { partnerA: 'Freshers’ Party ’27', subtitle: 'Seaface Junior College', heading: 'For the new Class 11', message: 'You have survived the first weeks. Come and meet everyone properly.', date: '2027-08-07', time: '16:30', city: 'Mumbai, Maharashtra' },
-    invite: { greeting: 'Hello, new people', hosts: 'Class 12, Seaface Junior College (demo)', request: 'invite you to an evening of music, food and new friends at', message: 'Science, Commerce, Arts: one hall, one playlist. You do not need to know anybody. By the end you will know at least ten of us.' },
+    invite: { greeting: 'Hello, new people', hosts: 'Class 12, Seaface Junior College', request: 'invite you to an evening of music, food and new friends at', message: 'Science, Commerce, Arts: one hall, one playlist. You do not need to know anybody. By the end you will know at least ten of us.' },
     events: [['Stickers and hellos', '16:30', '17:15', 'Pick a sticker, find the person wearing the same one, get a free vada pav together.'], ['The open stage', '17:15', '18:30', 'Two bands, one stand-up set and five minutes for any fresher brave enough.', 'One thing in lime or violet'], ['Dance floor', '18:30', '20:00', 'Requests at the desk. Slow songs are banned.']],
-    venue: ['Seaface Junior College (demo)', 'Dadar West, Mumbai, Maharashtra', 'Main hall, second gate (demo)'],
+    venue: ['Seaface Junior College', 'Dadar West, Mumbai, Maharashtra', 'Main hall, second gate'],
     info: [['info', 'College ID', 'Carry it. No card, no entry.'], ['kids', 'Zero ragging', 'Nobody has to do anything. Tell a teacher if it happens.'], ['food', 'Food', 'Vada pav, pani puri, cold coffee. All vegetarian.'], ['transport', 'Going home', 'We end at 8 PM. The station is five minutes away.']],
     rsvp: 'Say yes so we can cut a sticker for you.', deadline: '2027-08-04', closing: ['Your locker is waiting', 'Bring a friend from your new class, or come and find one here.', 'The Class 12 committee']
   }

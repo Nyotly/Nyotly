@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T08:25:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Little Chef Day: a mixing bowl on blue gingham. Press and hold to stir; the batter turns to chocolate, five cookies jump on to
 // the tray and each gets a tiny chef's hat. Art: scripts/art/d_little_chef_day.py.

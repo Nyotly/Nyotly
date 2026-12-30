@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Your kurta stays white for', events: 'How the day goes', venue: 'Come to this lawn', info: 'Read this first', rsvp: 'Are you in?' },
   demo: {
     cover: { partnerA: 'The Rastogi Family', subtitle: 'invites you to play Holi', heading: 'Holi 2027', message: 'Gulal, a dhol, one garden hose and more gujiya than we can eat. Bring the children and the grandparents.', date: '2027-03-22', time: '10:00', city: 'Lucknow, Uttar Pradesh' },
-    invite: { blessing: 'होली है!', greeting: 'Dear friends and neighbours', hosts: 'Kavita & Anurag Rastogi (demo)', request: 'invite you to a morning of colours with', message: 'We play on the lawn until the last bowl is empty. Then everyone washes up, sits down and eats together.' },
+    invite: { blessing: 'होली है!', greeting: 'Dear friends and neighbours', hosts: 'Kavita & Anurag Rastogi', request: 'invite you to a morning of colours with', message: 'We play on the lawn until the last bowl is empty. Then everyone washes up, sits down and eats together.' },
     events: [['Gulal & dhol', '10:00', '11:30', 'Dry colours on the lawn. Elders get a small tika first.', 'White'], ['Rain dance', '11:30', '13:00', 'Water starts now. Phones go into the box by the door.'], ['Gujiya, thandai & lunch', '13:30', '15:30', 'Puri, aloo, kanji vada, dahi bade and plenty of gujiya.']],
-    venue: ['Rastogi Bagh (demo)', 'Mahanagar, Lucknow, Uttar Pradesh', 'White gate next to the park (demo)'],
+    venue: ['Rastogi Bagh', 'Mahanagar, Lucknow, Uttar Pradesh', 'White gate next to the park'],
     info: [['dress', 'Wear', 'Old white cotton you can say goodbye to.'], ['gift', 'Colours', 'We have herbal gulal for all. Please bring no other colours.'], ['info', 'Wash and change', 'Taps, towels and two rooms. Bring a second set of clothes.'], ['kids', 'Ask first', 'Holi is for those who want to play. Please ask before you colour anyone.']],
     rsvp: 'Tell us how many are coming, so there is a gujiya for each.', deadline: '2027-03-18', closing: ['Bura na mano, Holi hai!', 'See you in white. Go home in every other colour.', 'The Rastogis']
   }

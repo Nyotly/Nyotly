@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Days until we party', events: 'The evening', venue: 'The party house', info: 'Read this, no exam', rsvp: 'Are you in?' },
   demo: {
     cover: { partnerA: 'Zoya Contractor', subtitle: 'B.Arch, five years and 212 models later', heading: 'Graduation party', message: 'The scroll is framed, the glue is off her fingers and the terrace is ready.', date: '2027-07-10', time: '18:30', city: 'Ahmedabad, Gujarat' },
-    invite: { blessing: '', greeting: 'Dear friends, cousins and neighbours', hosts: 'Rukhsana & Imran Contractor (demo)', request: 'are throwing a party at home for our graduate', message: 'You heard about every deadline. Some of you even cut cardboard at two in the morning. Come and celebrate the architect who finished.' },
+    invite: { blessing: '', greeting: 'Dear friends, cousins and neighbours', hosts: 'Rukhsana & Imran Contractor', request: 'are throwing a party at home for our graduate', message: 'You heard about every deadline. Some of you even cut cardboard at two in the morning. Come and celebrate the architect who finished.' },
     events: [['Samosas and nimbu soda', '18:30', '19:30', 'Sign the big blueprint by the door.'], ['The terrace cap toss', '19:30', '20:00', 'We throw together at sunset. Paper caps for everyone.', 'Something coral or navy'], ['Dinner and dancing', '20:00', '22:30', 'Biryani, a vegetarian table, kulfi and her college playlist.']],
-    venue: ['Contractor home (demo)', 'Navrangpura, Ahmedabad, Gujarat', 'Third floor and terrace (demo)'],
+    venue: ['Contractor home', 'Navrangpura, Ahmedabad, Gujarat', 'Third floor and terrace'],
     info: [['camera', 'Bring a photo', 'One of you with Zoya, for the polaroid wall.'], ['gift', 'Gifts', 'A book you loved is perfect.'], ['weather', 'If it rains', 'We dance in the living room.'], ['food', 'Food', 'Two separate tables, vegetarian and non-vegetarian.']],
     rsvp: 'Tell us how many paper caps to fold.', deadline: '2027-07-04', closing: ['Caps up at sunset', 'Thank you for cheering all the way.', 'Zoya, Ammi and Abbu']
   }

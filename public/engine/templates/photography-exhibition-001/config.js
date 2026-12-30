@@ -15,10 +15,10 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Lights on in', events: 'Opening evening', venue: 'The gallery', info: 'Before you come', rsvp: 'Will you be there?', closing: 'See you in the light' },
   demo: {
-    cover: { partnerA: 'Slow Light', subtitle: 'Photographs of the high lakes', heading: 'Rohan Negi (demo)', message: 'Thirty silver prints, one old film camera and nine winters in the high mountains.', date: '2027-11-13', time: '17:30', city: 'Dehradun, Uttarakhand' },
-    invite: { blessing: '', greeting: 'Dear friend', hosts: 'The Silver Room (demo)', request: 'invites you to the opening of', message: 'Every picture was printed by hand in a darkroom in Mussoorie. Rohan will be there to talk about cold fingers and long waits.' },
+    cover: { partnerA: 'Slow Light', subtitle: 'Photographs of the high lakes', heading: 'Rohan Negi', message: 'Thirty silver prints, one old film camera and nine winters in the high mountains.', date: '2027-11-13', time: '17:30', city: 'Dehradun, Uttarakhand' },
+    invite: { blessing: '', greeting: 'Dear friend', hosts: 'The Silver Room', request: 'invites you to the opening of', message: 'Every picture was printed by hand in a darkroom in Mussoorie. Rohan will be there to talk about cold fingers and long waits.' },
     events: [['Doors open', '17:30', '18:15', 'Walk through the thirty prints. Hot apple and ginger at the door.'], ['A print is made', '18:15', '19:00', 'Rohan develops one photograph in front of you, in red light.'], ['Questions and tea', '19:00', '20:00', 'Bring your own film camera if you have one.']],
-    venue: ['The Silver Room (demo)', 'Rajpur Road, Dehradun, Uttarakhand', 'Beside the old bookshop (demo)'],
+    venue: ['The Silver Room', 'Rajpur Road, Dehradun, Uttarakhand', 'Beside the old bookshop'],
     info: [['clock', 'On view', 'Until 12 December, 11 am to 7 pm, not on Mondays.'], ['camera', 'Phones', 'Photos are fine. In the darkroom, screens stay off.'], ['info', 'Darkroom', 'Twelve people at a time. Ask for a slot when you reply.'], ['weather', 'Bring a layer', 'November evenings in the valley are cold.']],
     rsvp: 'Please reply so we can plan the darkroom groups.', deadline: '2027-11-08', closing: ['See you in the light', 'Take your time with each frame. The mountains did.', 'The Silver Room']
   }

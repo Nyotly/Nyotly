@@ -51,13 +51,13 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Myra', partnerB: '', subtitle: 'turns 6', heading: 'You’re invited to', message: 'Six years old and she has never once missed a prize. Come and play games, eat cake and win something.', date: '2027-02-06', time: '16:30', city: 'Surat, Gujarat' },
-    invite: { show: true, blessing: '', greeting: 'Dear friends & family', hosts: 'Ritika & Saurabh Joshi (demo)', request: 'invite you to the sixth birthday of their daughter', message: 'There will be games with real prizes, a lot of cake and a claw machine that is not rigged. We promise.' },
+    invite: { show: true, blessing: '', greeting: 'Dear friends & family', hosts: 'Ritika & Saurabh Joshi', request: 'invite you to the sixth birthday of their daughter', message: 'There will be games with real prizes, a lot of cake and a claw machine that is not rigged. We promise.' },
     countdown: { show: true, title: 'Until the party', style: 'classic' },
     events: { show: true, title: 'Three levels', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Games & prizes', date: '2027-02-06', start: '16:30', end: '', venue: 'Fun Zone party room (demo)', description: 'Ring toss, musical chairs and a tiny claw machine. Every child goes home with a prize.', style: 'classic', tone: 'auto', dressCode: 'Bright colours' },
-      { name: 'Cake & candles', date: '2027-02-06', start: '18:00', end: '', venue: 'Fun Zone party room (demo)', description: 'Six candles, one wish and a lot of singing.', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Dinner', date: '2027-02-06', start: '18:45', end: '20:00', venue: 'Fun Zone party room (demo)', description: 'Khaman and jalebi for the grown-ups, pasta and fries for everyone else.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Party', name: 'Fun Zone party room (demo)', address: 'Vesu, Surat, Gujarat', landmark: '', mapsUrl: '' }], parking: '', note: 'The address in this demo is illustrative.' },
+      { name: 'Games & prizes', date: '2027-02-06', start: '16:30', end: '', venue: 'Fun Zone party room', description: 'Ring toss, musical chairs and a tiny claw machine. Every child goes home with a prize.', style: 'classic', tone: 'auto', dressCode: 'Bright colours' },
+      { name: 'Cake & candles', date: '2027-02-06', start: '18:00', end: '', venue: 'Fun Zone party room', description: 'Six candles, one wish and a lot of singing.', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Dinner', date: '2027-02-06', start: '18:45', end: '20:00', venue: 'Fun Zone party room', description: 'Khaman and jalebi for the grown-ups, pasta and fries for everyone else.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Party', name: 'Fun Zone party room', address: 'Vesu, Surat, Gujarat', landmark: '', mapsUrl: '' }], parking: '', note: 'The address shown here is illustrative.' },
     family: { show: false, title: '', blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     star: { show: true, title: 'Player one', photo: 'asset:myra', line: 'Myra, six and unbeaten', text: '', facts: [{ k: 'Hugging power', v: 'Off the chart' }, { k: 'Biggest prize so far', v: 'A bear called Potato' }, { k: 'Bedtime', v: 'Still loading' }] },
     gallery: { show: true, title: 'Say cheese', items: [{ photo: 'asset:booth', caption: 'The moustache is not real' }, { photo: 'asset:dance', caption: 'Dance practice, very serious' }, { photo: 'asset:bubbles', caption: 'Bubble testing department' }] },

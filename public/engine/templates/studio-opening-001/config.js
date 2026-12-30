@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'The kiln is lit in', events: 'Open day', venue: 'Find the studio', info: 'Come as you are', rsvp: 'Shall we keep you a stool?' },
   demo: {
     cover: { partnerA: 'Ghadulo Studio', subtitle: 'Pottery, dance, yoga and photography', heading: 'Studio opening', message: 'One bright room, four things to learn. Come and try the wheel, the floor and the darkroom door.', date: '2027-02-07', time: '10:00', city: 'Ahmedabad, Gujarat' },
-    invite: { blessing: '', greeting: 'Dear friends & neighbours', hosts: 'Hetal Vyas & Nirav Dholakia (demo)', request: 'invite you to the first day of their new studio', message: 'Everything is free to try on opening day. Children are welcome at the clay table with a grown-up beside them.' },
+    invite: { blessing: '', greeting: 'Dear friends & neighbours', hosts: 'Hetal Vyas & Nirav Dholakia', request: 'invite you to the first day of their new studio', message: 'Everything is free to try on opening day. Children are welcome at the clay table with a grown-up beside them.' },
     events: [['Doors & chai', '10:00', '11:00', 'We untie the ribbon, pour the chai and show you around.'], ['Try the wheel', '11:00', '13:00', 'Ten minutes each with Hetal. We fire your bowl and you collect it later.', 'Clothes that can meet clay'], ['Dance & slow yoga', '16:00', '18:00', 'A short Kathak demonstration, then half an hour of gentle stretching for everyone.']],
-    venue: ['Ghadulo Studio (demo)', 'Navrangpura, Ahmedabad, Gujarat', 'Blue door, top floor (demo)'],
+    venue: ['Ghadulo Studio', 'Navrangpura, Ahmedabad, Gujarat', 'Blue door, top floor'],
     info: [['dress', 'Wear', 'Easy cotton. Aprons are on the hook.'], ['kids', 'Children', 'The low clay table is for them.'], ['parking', 'Parking', 'Two-wheelers inside, cars on the lane.'], ['gift', 'No gifts', 'Bring a friend who likes making things.']],
     rsvp: 'Tell us how many of you are coming so that we can wedge enough clay.', deadline: '2027-02-03', closing: ['Come and make something', 'The first pots will be wobbly. We like them that way.', 'Hetal & Nirav']
   }

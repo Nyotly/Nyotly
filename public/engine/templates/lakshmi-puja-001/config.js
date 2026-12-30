@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Until the lamps are lit', events: 'The evening of the puja', venue: 'Our door is open', info: 'For your visit', rsvp: 'May we expect you?' },
   demo: {
     cover: { partnerA: 'The Sanyal Family', subtitle: 'invites you for Lakshmi Puja', heading: 'Kojagari Lakshmi Puja', message: 'The alpona is drawn, the narus are rolled and the door stays open. Come and sit with us on the full moon night.', date: '2027-10-14', time: '19:00', city: 'Kolkata, West Bengal' },
-    invite: { blessing: 'শুভ লক্ষ্মীপূজা', greeting: 'Dear relatives & neighbours', hosts: 'Ruma & Debashis Sanyal (demo)', request: 'invite you to the Lakshmi Puja at our home', message: 'My mother drew these footprints from the gate to the thakurghar every year. Now her granddaughters do it. Please step beside them, not on them.' },
+    invite: { blessing: 'শুভ লক্ষ্মীপূজা', greeting: 'Dear relatives & neighbours', hosts: 'Ruma & Debashis Sanyal', request: 'invite you to the Lakshmi Puja at our home', message: 'My mother drew these footprints from the gate to the thakurghar every year. Now her granddaughters do it. Please step beside them, not on them.' },
     events: [['Puja begins', '19:00', '20:15', 'We place the ghot and the new paddy, and read the Lakshmi panchali together.'], ['Anjali & aarti', '20:15', '20:45', 'Flowers for everyone. The conch and ululu for those who know how.'], ['Bhog', '20:45', '22:30', 'Khichuri, labra, five kinds of bhaja, chutney, payesh and coconut naru.']],
-    venue: ['Sanyal home (demo)', 'Jodhpur Park, Kolkata, West Bengal', 'The lane beside the lake (demo)'],
+    venue: ['Sanyal home', 'Jodhpur Park, Kolkata, West Bengal', 'The lane beside the lake'],
     info: [['info', 'Shoes', 'Leave them at the gate, before the alpona begins.'], ['food', 'Bhog', 'Niramish: no meat, fish, onion or garlic.'], ['gift', 'Bring', 'Only a lotus or a few flowers, if you wish.'], ['parking', 'Parking', 'Along the lake road, two minutes on foot.']],
     rsvp: 'A yes helps us cook enough khichuri.', deadline: '2027-10-11', closing: ['Come in with the light', 'May your home always have rice in the pot, a lamp at the door and people to share them with.', 'Ruma, Debashis & the girls']
   }

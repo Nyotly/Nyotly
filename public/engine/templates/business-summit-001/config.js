@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'The summit begins in', events: 'Programme', venue: 'Venue', info: 'Before you arrive', rsvp: 'Please confirm', closing: 'We look forward to the day' },
   demo: {
     cover: { partnerA: 'The Horizon Summit', subtitle: 'What will our exports look like in 2040?', heading: 'By invitation', message: 'Sixty founders, exporters and policy advisers. One question and one full day to work on it.', date: '2027-04-09', time: '09:30', city: 'Ahmedabad, Gujarat' },
-    invite: { greeting: 'Dear guest', hosts: 'Sagarkantha Trade Forum (demo)', request: 'requests the pleasure of your company at its annual summit', message: 'The morning is open to all invited guests. The afternoon round tables have twenty seats each, and we will write to you about yours.' },
+    invite: { greeting: 'Dear guest', hosts: 'Sagarkantha Trade Forum', request: 'requests the pleasure of your company at its annual summit', message: 'The morning is open to all invited guests. The afternoon round tables have twenty seats each, and we will write to you about yours.' },
     events: [['Arrival & breakfast', '09:30', '10:15', 'Hosts will meet you at the porch and take you in.'], ['Opening session', '10:30', '12:30', 'Nirali Vaghasiya chairs a panel of four exporters.'], ['Round tables', '14:00', '16:00', 'Ports, skills and finance. By invitation only.'], ['Summary & high tea', '16:15', '17:30', 'Each table shares three points on the terrace.']],
-    venue: ['Riverside Pavilion (demo)', 'Sabarmati Riverfront, Ahmedabad, Gujarat', 'Gate 2, river side (demo)'],
+    venue: ['Riverside Pavilion', 'Sabarmati Riverfront, Ahmedabad, Gujarat', 'Gate 2, river side'],
     info: [['parking', 'Cars & drivers', 'Drop at the porch. Driver seating is at Gate 3.'], ['etiquette', 'Seating', 'Name cards are placed. Please be seated by 10:25.'], ['food', 'Lunch', 'Vegetarian. Jain and Navratri fasting dishes on request.'], ['contact', 'Protocol desk', 'For staff passes, write in the reply form.']],
     rsvp: 'Please reply for yourself and any staff who will come with you.', deadline: '2027-03-30', closing: ['We look forward to the day', 'A short note with your table and seat will reach you a week before the summit.', 'The organising committee']
   }

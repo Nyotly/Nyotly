@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Nights to go', events: 'From dusk to dawn', venue: 'Where the jyot burns', info: 'For a long night', rsvp: 'Will you stay awake with us?', closing: 'See you at sunrise' },
   demo: {
     cover: { partnerA: 'The Bhalla Family', subtitle: 'invites you to a Mata ka Jagran', heading: 'Jai Mata Di', message: 'The jyot is lit at nine and we sing until the sky turns pink.', date: '2027-10-16', time: '21:00', city: 'Ludhiana, Punjab' },
-    invite: { blessing: 'जय माता दी', greeting: 'Dear family and friends', hosts: 'Neelam & Rajinder Bhalla (demo)', request: 'invite you to spend one night in Mata Rani’s name', message: 'Come for an hour or for the whole night. There is always hot chai, and always a place to sit near the jyot.' },
+    invite: { blessing: 'जय माता दी', greeting: 'Dear family and friends', hosts: 'Neelam & Rajinder Bhalla', request: 'invite you to spend one night in Mata Rani’s name', message: 'Come for an hour or for the whole night. There is always hot chai, and always a place to sit near the jyot.' },
     events: [['Jyot prachand', '21:00', '21:45', 'Ganesh vandana first, then the akhand jyot is lit.', 'Warm clothes'], ['Mata ki bhetein', '22:00', '23:55', 'The jagran mandli sings. Clap, join in, ask for your favourite.'], ['Tara Rani ki katha', '03:00', '04:00', 'The old story, told in the quietest hour.', '', '2027-10-17'], ['Aarti at first light', '05:45', '06:45', 'The last aarti, then halwa, puri and chana for all.', '', '2027-10-17']],
-    venue: ['Shamiana, Leisure Valley side (demo)', 'Sarabha Nagar, Ludhiana, Punjab', 'Look for the red gate with bulbs (demo)'],
+    venue: ['Shamiana, Leisure Valley side', 'Sarabha Nagar, Ludhiana, Punjab', 'Look for the red gate with bulbs'],
     info: [['weather', 'Dress warm', 'October nights are cool after two.'], ['food', 'Food', 'Vegetarian langar until midnight, no onion or garlic. Chai all night.'], ['stay', 'A place to rest', 'Mattresses and blankets in the side room.'], ['parking', 'Parking', 'On the school ground, with a guard all night.']],
     rsvp: 'Tell us how many of you are coming, and if you will stay till morning.', deadline: '2027-10-12', closing: ['See you at sunrise', 'Bring your voice. Mata Rani will do the rest.', 'The Bhallas']
   }

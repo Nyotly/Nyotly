@@ -17,10 +17,10 @@ export const config = design({
   music: { mood: 'festive' },
   titles: { countdown: 'The dhol begins in', events: 'On stage and on the lawn', venue: 'Find us here', info: 'Before you come', rsvp: 'Is your family coming?' },
   demo: {
-    cover: { partnerA: 'Rangdhara 2027', subtitle: 'Mango Grove School, Bhubaneswar (demo)', heading: 'The school cultural fest', message: 'Fourteen dances, one street play, and a great deal of dhol. All by our students.', date: '2027-11-27', time: '15:00', city: 'Bhubaneswar, Odisha' },
-    invite: { greeting: 'Dear parents and grandparents', hosts: 'Itishree Mohapatra, Principal, and the arts teachers (demo)', request: 'invite you to an afternoon of dance, music, theatre and craft', message: 'Each class has learnt an art form from one part of India. They have sewn, painted and rehearsed since July.' },
+    cover: { partnerA: 'Rangdhara 2027', subtitle: 'Mango Grove School, Bhubaneswar', heading: 'The school cultural fest', message: 'Fourteen dances, one street play, and a great deal of dhol. All by our students.', date: '2027-11-27', time: '15:00', city: 'Bhubaneswar, Odisha' },
+    invite: { greeting: 'Dear parents and grandparents', hosts: 'Itishree Mohapatra, Principal, and the arts teachers', request: 'invite you to an afternoon of dance, music, theatre and craft', message: 'Each class has learnt an art form from one part of India. They have sewn, painted and rehearsed since July.' },
     events: [['Craft lane opens', '15:00', '18:00', 'Pattachitra painting, clay work and block printing. Try your hand at each table.'], ['Dances of India', '16:00', '17:15', 'Odissi, Ghoomar, Bihu and Koli by Classes 3 to 9.', 'Something handloom, if you like'], ['Street play', '17:30', '18:00', 'Class 10 performs “Who Left the Tap Open?” in the courtyard.'], ['Dhol circle', '18:15', '19:00', 'The school percussion group plays. Everyone may join the last round.']],
-    venue: ['Mango Grove School (demo)', 'Patia, Bhubaneswar, Odisha', 'Main stage behind the library block'],
+    venue: ['Mango Grove School', 'Patia, Bhubaneswar, Odisha', 'Main stage behind the library block'],
     info: [['clock', 'Performers', 'Drop your child at the green room by 1:30 PM.'], ['food', 'Food stalls', 'Dahi bara, chaat, idli and lemonade, run by Class 11.'], ['camera', 'Photos', 'Please take them from your seat and not from the aisle.'], ['kids', 'Small guests', 'Little brothers and sisters get their own painting wall.']],
     rsvp: 'Tell us how many are coming, so there is a chair for every grandparent.', deadline: '2027-11-20', closing: ['Come in your brightest', 'The children have been humming these songs for months. Now you will hear them properly.', 'Mango Grove School']
   }

@@ -17,10 +17,10 @@ export const config = design({
   music: { mood: 'festive' },
   titles: { countdown: 'Doors open in', events: 'On stage', venue: 'The hall', info: 'Before you come', rsvp: 'Keep a seat for me', closing: 'See you in the front rows' },
   demo: {
-    cover: { partnerA: 'Annual Day 2027', subtitle: 'Meruvane Systems (demo)', heading: 'For our teams and their families', message: 'One evening for the year we built together. Awards, music from our own people, and a long dinner.', date: '2027-11-26', time: '17:30', city: 'Hyderabad, Telangana' },
-    invite: { greeting: 'Dear colleagues', hosts: 'The People Team, Meruvane Systems (demo)', request: 'invites you and your family to', message: 'Work stops at three on Friday. Come early, find your team’s row and cheer for the people you sit next to every day.' },
+    cover: { partnerA: 'Annual Day 2027', subtitle: 'Meruvane Systems', heading: 'For our teams and their families', message: 'One evening for the year we built together. Awards, music from our own people, and a long dinner.', date: '2027-11-26', time: '17:30', city: 'Hyderabad, Telangana' },
+    invite: { greeting: 'Dear colleagues', hosts: 'The People Team, Meruvane Systems', request: 'invites you and your family to', message: 'Work stops at three on Friday. Come early, find your team’s row and cheer for the people you sit next to every day.' },
     events: [['Tea and the photo corner', '17:30', '18:15', 'Collect your seat band and take a team photo before the hall fills.'], ['Awards of the year', '18:15', '19:30', 'Eleven awards, chosen by your colleagues. Service awards for five and ten years.', 'Smart evening wear'], ['Our own show', '19:45', '21:00', 'The office band, a short play by the support team and one dance nobody will explain yet.'], ['Dinner', '21:00', '22:30', 'Hyderabadi and pan-Indian buffet, with a children’s table.']],
-    venue: ['The Violet Hall (demo)', 'Madhapur, Hyderabad, Telangana', 'Gate 2, ground floor (demo)'],
+    venue: ['The Violet Hall', 'Madhapur, Hyderabad, Telangana', 'Gate 2, ground floor'],
     info: [['kids', 'Family', 'Two guests for each employee. Children are welcome.'], ['transport', 'Shuttles', 'Buses leave the office at 4:30 PM and return at 10:30 PM.'], ['essentials', 'Bring', 'Your employee ID for the seat band.'], ['food', 'Food', 'Vegetarian, Jain and non-vegetarian counters.']],
     rsvp: 'Tell us how many seats you need, so that every family sits together.', deadline: '2027-11-18', closing: ['See you in the front rows', 'Thank you for this year. Come and hear it said aloud.', 'Everyone at Meruvane']
   }

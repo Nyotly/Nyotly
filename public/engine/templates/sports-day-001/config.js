@@ -17,10 +17,10 @@ export const config = design({
   music: { mood: 'cheerful' },
   titles: { countdown: 'Days of practice left', events: 'Order of events', venue: 'The ground', info: 'Pack for the sun', rsvp: 'Coming to cheer?' },
   demo: {
-    cover: { partnerA: 'Sports Day 2027', subtitle: 'Saptaparni Valley School (demo)', heading: 'On your marks, parents', message: 'Four houses, one track and a lot of shouting. Come and cheer for every child.', date: '2027-11-27', time: '08:00', city: 'Dehradun, Uttarakhand' },
-    invite: { greeting: 'Dear parents', hosts: 'Coach Harpreet Gill and the sports team (demo)', request: 'invite you to our Sports Day', message: 'Every child from Nursery to Class 8 will run, jump or balance a lemon. The march past begins at eight sharp.' },
+    cover: { partnerA: 'Sports Day 2027', subtitle: 'Saptaparni Valley School', heading: 'On your marks, parents', message: 'Four houses, one track and a lot of shouting. Come and cheer for every child.', date: '2027-11-27', time: '08:00', city: 'Dehradun, Uttarakhand' },
+    invite: { greeting: 'Dear parents', hosts: 'Coach Harpreet Gill and the sports team', request: 'invite you to our Sports Day', message: 'Every child from Nursery to Class 8 will run, jump or balance a lemon. The march past begins at eight sharp.' },
     events: [['March past & oath', '08:00', '08:30', 'Children report by 7:30. The four houses march in with the school band, and the captains take the oath.', 'House T-shirt'], ['Little ones first', '08:40', '09:40', 'Nursery to Class 2: frog jump, lemon and spoon, and a sack race.'], ['Track races', '09:50', '11:20', 'Classes 3 to 8: 50 m, 100 m and the 4 × 100 m house relay.'], ['Parents’ race & medals', '11:30', '12:15', 'Wear shoes you can run in. Then we give the medals and the house trophy.']],
-    venue: ['Saptaparni Valley School Ground (demo)', 'Rajpur Road, Dehradun, Uttarakhand', 'Enter by the pavilion gate (demo)'],
+    venue: ['Saptaparni Valley School Ground', 'Rajpur Road, Dehradun, Uttarakhand', 'Enter by the pavilion gate'],
     info: [['weather', 'Sun and shade', 'Bring a cap. Tents are set up along the home straight.'], ['food', 'Water and fruit', 'Water points on both sides. Oranges and bananas for all runners.'], ['medical', 'First aid', 'A doctor and nurse will be at the red tent all morning.'], ['kids', 'Going home', 'Take your child from the class tent after the medals.']],
     rsvp: 'Tell us how many will come, and if you will run the parents’ race.', deadline: '2027-11-22', closing: ['See you at the finish line', 'Bring your loudest voice.', 'Team Saptaparni']
   }

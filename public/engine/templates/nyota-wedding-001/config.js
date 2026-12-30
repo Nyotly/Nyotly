@@ -50,8 +50,8 @@ export const config = {
       palace: '/engine/templates/nyota-wedding-001/assets/palace.webp',            // Home, behind the couple
       toran: '/engine/templates/nyota-wedding-001/assets/toran.webp', lantern: '/engine/templates/nyota-wedding-001/assets/lantern.webp', petals: '/engine/templates/nyota-wedding-001/assets/petal-set.webp',
       divider: '/engine/templates/nyota-wedding-001/assets/orn-lotus.webp',
-      bride: '/engine/templates/nyota-wedding-001/assets/bride.webp', groom: '/engine/templates/nyota-wedding-001/assets/groom.webp',                 // Our story (demo)
-      brideFamily: '/engine/templates/nyota-wedding-001/assets/bride-family.webp', groomFamily: '/engine/templates/nyota-wedding-001/assets/groom-family.webp', bothFamilies: '', // Families (demo)
+      bride: '/engine/templates/nyota-wedding-001/assets/bride.webp', groom: '/engine/templates/nyota-wedding-001/assets/groom.webp',                 // Our story
+      brideFamily: '/engine/templates/nyota-wedding-001/assets/bride-family.webp', groomFamily: '/engine/templates/nyota-wedding-001/assets/groom-family.webp', bothFamilies: '', // Families
       people: { bride: { father: '/engine/templates/nyota-wedding-001/assets/bride-father.webp', mother: '/engine/templates/nyota-wedding-001/assets/bride-mother.webp', grandfather: '/engine/templates/nyota-wedding-001/assets/bride-grandfather.webp', grandmother: '/engine/templates/nyota-wedding-001/assets/bride-grandmother.webp', brother: '/engine/templates/nyota-wedding-001/assets/bride-brother.webp', sister: '/engine/templates/nyota-wedding-001/assets/bride-sister.webp' },
         groom: { father: '/engine/templates/nyota-wedding-001/assets/groom-father.webp', mother: '/engine/templates/nyota-wedding-001/assets/groom-mother.webp', grandfather: '/engine/templates/nyota-wedding-001/assets/groom-grandfather.webp', grandmother: '/engine/templates/nyota-wedding-001/assets/groom-grandmother.webp', brother: '/engine/templates/nyota-wedding-001/assets/groom-brother.webp', sister: '/engine/templates/nyota-wedding-001/assets/groom-sister.webp' } },
       // Events, by kind of celebration

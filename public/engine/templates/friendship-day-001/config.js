@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'See you in', events: 'The plan, more or less', venue: 'Where', info: 'House rules', rsvp: 'In or out?', closing: 'Do not cancel' },
   demo: {
     cover: { partnerA: 'The Last Bench Gang', subtitle: 'is meeting again after nine years', heading: 'Friendship Day', message: 'Farah has the photos. Joel has the guitar. You only have to turn up.', date: '2027-08-01', time: '11:00', city: 'Indiranagar, Bengaluru' },
-    invite: { greeting: 'Hello, you', hosts: 'Farah, Joel, Lakshmi & Dev (demo)', request: 'are calling everyone from Section B', message: 'No speeches and no networking. Partners, children and one well-behaved dog are welcome. Wear an old band if you still have one.' },
+    invite: { greeting: 'Hello, you', hosts: 'Farah, Joel, Lakshmi & Dev', request: 'are calling everyone from Section B', message: 'No speeches and no networking. Partners, children and one well-behaved dog are welcome. Wear an old band if you still have one.' },
     events: [['Filter coffee & bands', '11:00', '12:30', 'Thread, beads and safety pins on the table. Make one, give it away.', 'Your oldest jeans'], ['Long lunch', '12:30', '15:00', 'Biryani from the old place, a veg biryani that is not an afterthought, and payasam.'], ['Photos & guitar', '15:00', '17:30', 'Everyone brings one embarrassing photo from college.']],
-    venue: ['Farah’s terrace (demo)', '12th Main, Indiranagar, Bengaluru', 'Above the bookshop (demo)'],
+    venue: ['Farah’s terrace', '12th Main, Indiranagar, Bengaluru', 'Above the bookshop'],
     info: [['camera', 'Photos', 'Bring them printed. We are making a wall.'], ['transport', 'Metro', 'Indiranagar station, then a ten minute walk.'], ['diet', 'Food', 'Veg, egg and chicken. Write your allergies in the reply.'], ['weather', 'Rain', 'It is August. The terrace has a cover.']],
     rsvp: 'Reply by Wednesday. Silence will be counted as yes, plus dishes.', deadline: '2027-07-28', closing: ['Do not cancel', 'We have moved this date four times. This one is real.', 'The Last Bench Gang']
   }

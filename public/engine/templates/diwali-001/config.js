@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Until the first diya', events: 'Diwali evening', venue: 'Follow the lanterns', info: 'Before you come', rsvp: 'Shall we light one for you?' },
   demo: {
     cover: { partnerA: 'The Phatak Family', subtitle: 'invites you home for Diwali', heading: 'Lakshmi Pujan & dinner', message: 'The kandil is up, the faral is fried and the rangoli is almost dry. Come before the lamps are lit.', date: '2027-10-29', time: '18:15', city: 'Satara, Maharashtra' },
-    invite: { blessing: 'शुभ दीपावली', greeting: 'Dear friends and neighbours', hosts: 'Medha & Shirish Phatak (demo)', request: 'invite you to spend Diwali evening at our home with', message: 'Every house in our lane hangs its own akash kandil. This year ours was made at the kitchen table by three cousins and a lot of glue.' },
+    invite: { blessing: 'शुभ दीपावली', greeting: 'Dear friends and neighbours', hosts: 'Medha & Shirish Phatak', request: 'invite you to spend Diwali evening at our home with', message: 'Every house in our lane hangs its own akash kandil. This year ours was made at the kitchen table by three cousins and a lot of glue.' },
     events: [['Lakshmi Pujan', '18:30', '19:05', 'We do the puja together before amavasya ends, and share the prasad.', 'Traditional'], ['Lamps in the lane', '19:15', '20:00', 'One diya for every guest. The children lead, house by house.'], ['Faral & dinner', '20:00', '22:30', 'Chakli, karanji, laddoos and shankarpali, then a warm vegetarian dinner.']],
-    venue: ['Phatak Wada (demo)', 'Yadogopal Peth, Satara, Maharashtra', 'The house with the orange kandil (demo)'],
+    venue: ['Phatak Wada', 'Yadogopal Peth, Satara, Maharashtra', 'The house with the orange kandil'],
     info: [['dress', 'Wear', 'Cotton or silk. Please keep long dupattas away from the diyas.'], ['kids', 'Children', 'Sparklers only, in the courtyard, with an adult.'], ['gift', 'Gifts', 'Please bring none. Take a box of faral home instead.'], ['parking', 'Parking', 'By the school gate, three minutes on foot.']],
     rsvp: 'Tell us how many diyas to keep ready for you.', deadline: '2027-10-24', closing: ['Shubh Deepavali', 'May there be light at your door and good company behind it.', 'The Phataks']
   }

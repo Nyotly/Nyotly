@@ -18,9 +18,9 @@ export const config = design({
   titles: { countdown: 'Until the next ring', events: 'An afternoon outdoors', venue: 'Under these trees', info: 'Before you come', rsvp: 'Will you sit with us?' },
   demo: {
     cover: { partnerA: 'Shalini', partnerB: 'Varun', subtitle: 'are celebrating twelve years', heading: 'Our wedding anniversary', message: 'Twelve monsoons, two cities, one very old dog. Come and spend an afternoon with us in the hills.', date: '2028-01-22', time: '15:30', city: 'Coonoor, Tamil Nadu' },
-    invite: { greeting: 'Dear family and friends', hosts: 'With our children, Ved and Tara (demo)', request: 'we invite you to the anniversary of', message: 'Many of you danced at our wedding. Some of you have joined our lives since. We would love to have you all at one long table.', connector: '&' },
+    invite: { greeting: 'Dear family and friends', hosts: 'With our children, Ved and Tara', request: 'we invite you to the anniversary of', message: 'Many of you danced at our wedding. Some of you have joined our lives since. We would love to have you all at one long table.', connector: '&' },
     events: [['Tea on the lawn', '15:30', '16:45', 'Nilgiri tea, plum cake and banana fritters. Children can hunt for pine cones.', 'Warm, easy clothes'], ['We plant a tree', '17:00', '17:30', 'A young shola tree goes in beside the gate. Everyone adds a handful of soil.'], ['Supper by the fire', '18:30', '21:30', 'Soup, stew and appam, old songs and older photos.']],
-    venue: ['Fernhollow Estate (demo)', 'Coonoor, Nilgiris, Tamil Nadu', 'Green gate past the tea factory (demo)'],
+    venue: ['Fernhollow Estate', 'Coonoor, Nilgiris, Tamil Nadu', 'Green gate past the tea factory'],
     info: [['weather', 'It gets cold', 'Evenings are near 10 degrees. Bring a shawl or a jacket.'], ['stay', 'Staying the night', 'We have held rooms nearby. Tell us in your reply and we will write to you.'], ['gift', 'No gifts, please', 'If you like, bring a sapling or a story we have forgotten.'], ['transport', 'Getting here', 'A car leaves Coonoor station at 2:45 PM.']],
     rsvp: 'We are laying one long table, so please tell us how many you are.', deadline: '2028-01-10', closing: ['Come and grow old with us', 'Thank you for the rain, the shade and the company of these years.', 'Shalini & Varun']
   }

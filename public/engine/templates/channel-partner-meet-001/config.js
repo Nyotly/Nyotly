@@ -15,10 +15,10 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'We sit down in', events: 'How the day runs', venue: 'Where we meet', info: 'Good to know', rsvp: 'Shall we expect you?', closing: 'Better together' },
   demo: {
-    cover: { partnerA: 'Partner Connect 2027', subtitle: 'Nilavu Cloud Systems (demo)', heading: 'Channel partner meet', message: 'You know the customers. We know the product. One day in the same room to plan the next year together.', date: '2027-08-19', time: '10:00', city: 'Chennai, Tamil Nadu' },
+    cover: { partnerA: 'Partner Connect 2027', subtitle: 'Nilavu Cloud Systems', heading: 'Channel partner meet', message: 'You know the customers. We know the product. One day in the same room to plan the next year together.', date: '2027-08-19', time: '10:00', city: 'Chennai, Tamil Nadu' },
     invite: { greeting: 'Dear partner', hosts: 'Revathi Subramanian & the partner team', request: 'invite you to a working day called', message: 'We will share the product plan early, listen to what slowed you down this year, and agree on what each side will do about it.' },
     events: [['Coffee & hellos', '10:00', '10:30', 'Filter coffee, name badges and a seat with your region.'], ['What is coming next', '10:30', '12:00', 'The product plan for the year, with time for hard questions.'], ['One-to-one tables', '12:00', '13:15', 'Fifteen minutes each with pricing, support and marketing.'], ['Lunch & joint plans', '13:15', '16:00', 'Lunch first. Then every region writes its plan and shares it.']],
-    venue: ['The Banyan Room (demo)', 'Old Mahabalipuram Road, Chennai, Tamil Nadu', 'Second floor, above the library (demo)'],
+    venue: ['The Banyan Room', 'Old Mahabalipuram Road, Chennai, Tamil Nadu', 'Second floor, above the library'],
     info: [['clock', 'Your slots', 'Pick your one-to-one times when you reply.'], ['essentials', 'Bring', 'Your open deals and one honest complaint.'], ['food', 'Lunch', 'South Indian meals, vegetarian and non-vegetarian.'], ['parking', 'Parking', 'Free in the basement. Show this page.']],
     rsvp: 'Tell us who is coming from your firm, so we can book the right tables.', deadline: '2027-08-09', closing: ['Better together', 'Thank you for building this with us. See you over coffee.', 'The Nilavu partner team']
   }

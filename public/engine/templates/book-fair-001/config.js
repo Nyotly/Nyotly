@@ -15,10 +15,10 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The first page turns in', events: 'Contents', venue: 'Find Book Street', info: 'Before you browse', rsvp: 'Shall we expect you?' },
   demo: {
-    cover: { partnerA: 'Book Street', subtitle: 'Book fair, Shiuli Lane School (demo)', heading: '23 to 25 April 2027', message: 'Four thousand books, a story corner and one very long table for reading. Come with a bag.', date: '2027-04-23', time: '10:00', city: 'Kolkata, West Bengal' },
-    invite: { greeting: 'Dear parents and young readers', hosts: 'Paromita Sengupta, Librarian (demo)', request: 'invites you to our school book fair', message: 'We open on World Book Day and stay open all weekend. There are books in Bangla, English and Hindi, for ages two to sixteen, and for you.' },
+    cover: { partnerA: 'Book Street', subtitle: 'Book fair, Shiuli Lane School', heading: '23 to 25 April 2027', message: 'Four thousand books, a story corner and one very long table for reading. Come with a bag.', date: '2027-04-23', time: '10:00', city: 'Kolkata, West Bengal' },
+    invite: { greeting: 'Dear parents and young readers', hosts: 'Paromita Sengupta, Librarian', request: 'invites you to our school book fair', message: 'We open on World Book Day and stay open all weekend. There are books in Bangla, English and Hindi, for ages two to sixteen, and for you.' },
     events: [['The fair opens', '10:00', '17:00', 'Twelve bookshops and publishers under shade in the school courtyard. Open all three days.'], ['Author hour', '11:30', '12:30', 'A children’s writer reads a new story and signs copies.', '', '2027-04-24'], ['Bring one, take one', '10:30', '13:00', 'Swap a book you have finished for one you have not.', '', '2027-04-25']],
-    venue: ['Shiuli Lane School, Courtyard (demo)', 'Ballygunge, Kolkata, West Bengal', 'Entry from the library side (demo)'],
+    venue: ['Shiuli Lane School, Courtyard', 'Ballygunge, Kolkata, West Bengal', 'Entry from the library side'],
     info: [['essentials', 'Bring a bag', 'We do not give plastic bags. Cloth bags are at the door.'], ['gift', 'Book coupons', 'Every child gets one coupon from the class teacher.'], ['kids', 'Story corner', 'Children under six can listen to a story every hour.'], ['food', 'Snack table', 'Jhalmuri, fruit, lemonade and drinking water. Away from the books, please.']],
     rsvp: 'Entry is free. Tell us how many are coming, so there are enough coupons and chairs.', deadline: '2027-04-19', closing: ['Save us a chapter', 'Stay as long as you like. Nobody will ask you to close the book.', 'The library team, Shiuli Lane School']
   }

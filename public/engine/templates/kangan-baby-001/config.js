@@ -54,7 +54,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Dear family & friends",
-    "hosts": "Varun & both families (demo)",
+    "hosts": "Varun & both families",
     "request": "invite you to Nandini’s Godh Bharai",
     "message": "Come shower the mother-to-be with love and blessings."
   },
@@ -74,7 +74,7 @@ export const config = {
         "date": "2027-03-07",
         "start": "11:00",
         "end": "",
-        "venue": "The haveli courtyard (demo)",
+        "venue": "The haveli courtyard",
         "description": "Her lap is filled with fruit, sweets and blessings; the bangles go on, one by one.",
         "style": "classic",
         "tone": "auto",
@@ -85,7 +85,7 @@ export const config = {
         "date": "2027-03-07",
         "start": "12:30",
         "end": "",
-        "venue": "The haveli courtyard (demo)",
+        "venue": "The haveli courtyard",
         "description": "Dholak songs, and a game nobody lets her lose.",
         "style": "classic",
         "tone": "auto",
@@ -96,7 +96,7 @@ export const config = {
         "date": "2027-03-07",
         "start": "13:30",
         "end": "15:30",
-        "venue": "The dining hall (demo)",
+        "venue": "The dining hall",
         "description": "A festive lunch with all her favourites.",
         "style": "classic",
         "tone": "auto",
@@ -111,14 +111,14 @@ export const config = {
     "locations": [
       {
         "label": "Ceremony",
-        "name": "Rose Haveli (demo venue)",
+        "name": "Rose Haveli",
         "address": "C-Scheme, Jaipur, Rajasthan",
         "landmark": "",
         "mapsUrl": ""
       }
     ],
     "parking": "",
-    "note": "The venue in this demo is illustrative."
+    "note": "The venue shown here is illustrative."
   },
   "family": {
     "show": false,

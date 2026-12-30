@@ -45,14 +45,14 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'The Sharma Family', partnerB: '', subtitle: 'Griha Pravesh', heading: 'With the blessings of Lord Ganesha', message: 'invite you to bless our new home', date: '2027-10-24', time: '09:30', city: 'Pune, Maharashtra' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Ritu & Sandeep Sharma (demo)', request: 'request your gracious presence at the Griha Pravesh puja of our new home', message: 'Your blessings will make this house a home.' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Ritu & Sandeep Sharma', request: 'request your gracious presence at the Griha Pravesh puja of our new home', message: 'Your blessings will make this house a home.' },
     countdown: { show: true, title: 'The auspicious muhurat', style: 'classic' },
     events: { show: true, title: 'The programme', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Ganesh Puja & Kalash Sthapana', date: '2027-10-24', start: '09:30', end: '', venue: 'Our new home (demo)', description: 'We begin with Lord Ganesha and place the kalash at the threshold.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
-      { name: 'Vastu Shanti Havan', date: '2027-10-24', start: '10:30', end: '', venue: 'Our new home (demo)', description: 'Havan for peace and prosperity in the home.', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Prasad & Lunch', date: '2027-10-24', start: '13:00', end: '15:00', venue: 'Our new home (demo)', description: 'A home-cooked satvik lunch with everyone.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Our new home', showMap: true, locations: [{ label: 'Home', name: 'Flat 1202, Green Meadows (demo)', address: 'Baner, Pune, Maharashtra', landmark: 'Opposite the community park (demo)', mapsUrl: '' }], parking: 'Visitor parking in basement 1 (demo).', note: 'The address in this demo is illustrative.' },
-    family: { show: true, title: 'With the blessings of', blessing: '', brideTitle: 'Our elders', brideFamily: 'Smt. & Shri Sharma (demo)\nSmt. & Shri Joshi (demo)', groomTitle: '', groomFamily: '', message: '' },
+      { name: 'Ganesh Puja & Kalash Sthapana', date: '2027-10-24', start: '09:30', end: '', venue: 'Our new home', description: 'We begin with Lord Ganesha and place the kalash at the threshold.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
+      { name: 'Vastu Shanti Havan', date: '2027-10-24', start: '10:30', end: '', venue: 'Our new home', description: 'Havan for peace and prosperity in the home.', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Prasad & Lunch', date: '2027-10-24', start: '13:00', end: '15:00', venue: 'Our new home', description: 'A home-cooked satvik lunch with everyone.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Our new home', showMap: true, locations: [{ label: 'Home', name: 'Flat 1202, Green Meadows', address: 'Baner, Pune, Maharashtra', landmark: 'Opposite the community park', mapsUrl: '' }], parking: 'Visitor parking in basement 1.', note: 'The address shown here is illustrative.' },
+    family: { show: true, title: 'With the blessings of', blessing: '', brideTitle: 'Our elders', brideFamily: 'Smt. & Shri Sharma\nSmt. & Shri Joshi', groomTitle: '', groomFamily: '', message: '' },
     gallery: { show: true, title: 'Who lives here', items: [{ photo: 'asset:us', caption: 'The clients. Changed their minds eleven times' }, { photo: 'asset:kids', caption: 'Wanted a slide in place of the stairs' }, { photo: 'asset:elders', caption: 'Got the room with the morning sun' }] },
     info: { show: true, title: 'Good to know', intro: 'A few details to help you on the day.', items: [
       { icon: 'clock', title: 'Timing', text: 'Please arrive by 9:15 am for the puja.' },

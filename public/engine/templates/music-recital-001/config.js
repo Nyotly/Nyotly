@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Until the first note', events: 'Programme', venue: 'The music room', info: 'Concert manners', rsvp: 'Will you listen with us?' },
   demo: {
     cover: { partnerA: 'Sa Re & Do Re Mi', subtitle: 'Students’ recital, Lakeside School', heading: 'Violin · tabla · piano · choir', message: 'Thirty-two young musicians play Indian and Western pieces they have worked on for months.', date: '2027-06-19', time: '17:00', city: 'Kochi, Kerala' },
-    invite: { greeting: 'Dear parents and grandparents', hosts: 'The music teachers of Lakeside School (demo)', request: 'invite you to an evening of music by our students', message: 'World Music Day is on Monday, so we are playing on the Saturday before it. For some children this is a first time on stage.' },
+    invite: { greeting: 'Dear parents and grandparents', hosts: 'The music teachers of Lakeside School', request: 'invite you to an evening of music by our students', message: 'World Music Day is on Monday, so we are playing on the Saturday before it. For some children this is a first time on stage.' },
     events: [['Young strings and piano', '17:00', '17:40', 'Short solos by Classes 3 to 6, with their teachers beside them.'], ['Tabla and vocals', '17:40', '18:15', 'A teental solo, then two songs in Raga Yaman.'], ['Tea on the verandah', '18:15', '18:35', 'Tea, lime juice, banana fritters and biscuits.'], ['Choir and orchestra', '18:35', '19:15', 'All thirty-two musicians together, and one song for you to join.']],
-    venue: ['Lakeside School music room (demo)', 'Panampilly Nagar, Kochi, Kerala', 'First floor, above the library (demo)'],
+    venue: ['Lakeside School music room', 'Panampilly Nagar, Kochi, Kerala', 'First floor, above the library'],
     info: [['info', 'Be seated early', 'Doors open at 4:30 PM. We start on time.'], ['contact', 'Phones on silent', 'Record your own child, from your seat.'], ['gift', 'When to clap', 'After each full piece, as loudly as you like.'], ['weather', 'If it rains', 'June is wet. There are umbrella stands by the stairs.']],
     rsvp: 'The room has 120 chairs. Please tell us how many are for you.', deadline: '2027-06-15', closing: ['Bring a quiet ear', 'And a loud clap for the end. Our players will be looking for your face.', 'The music teachers, Lakeside School']
   }

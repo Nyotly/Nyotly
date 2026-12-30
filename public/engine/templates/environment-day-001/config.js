@@ -15,10 +15,10 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until we start digging', events: 'From seed to shade', venue: 'Where we plant', info: 'Come prepared', rsvp: 'How many saplings?' },
   demo: {
-    cover: { partnerA: 'Environment Day', subtitle: 'Jamun Lane School (demo)', heading: '5 June, World Environment Day', message: 'Forty saplings, one bare fence and a lot of mud.', date: '2027-06-05', time: '08:30', city: 'Bengaluru, Karnataka' },
-    invite: { blessing: '', greeting: 'Dear parents and neighbours', hosts: 'Vikram Hegde and the Eco Club (demo)', request: 'invite you to plant a tree with your child on', message: 'We have chosen honge, neem and jamun, because they belong here and the birds know them. Each tree gets a family who will water it.' },
+    cover: { partnerA: 'Environment Day', subtitle: 'Jamun Lane School', heading: '5 June, World Environment Day', message: 'Forty saplings, one bare fence and a lot of mud.', date: '2027-06-05', time: '08:30', city: 'Bengaluru, Karnataka' },
+    invite: { blessing: '', greeting: 'Dear parents and neighbours', hosts: 'Vikram Hegde and the Eco Club', request: 'invite you to plant a tree with your child on', message: 'We have chosen honge, neem and jamun, because they belong here and the birds know them. Each tree gets a family who will water it.' },
     events: [['Soil first', '08:30', '09:00', 'The Eco Club shows the earth layers, the compost pit and the worms who run it.', 'Old clothes'], ['Planting', '09:00', '10:15', 'One pit and one sapling for each family. The gardeners will help.'], ['Name your tree', '10:15', '10:45', 'Children paint a name on a stone and place it at the root.'], ['Breakfast in the shade', '10:45', '11:30', 'First we all wash our hands. Then idli and chutney on areca plates, under the old rain tree.']],
-    venue: ['Jamun Lane School (demo)', 'Jayanagar, Bengaluru, Karnataka', 'East fence, behind the playground'],
+    venue: ['Jamun Lane School', 'Jayanagar, Bengaluru, Karnataka', 'East fence, behind the playground'],
     info: [['essentials', 'Your own bottle', 'We have water to refill, and no plastic cups.'], ['transport', 'Come together', 'Walk, cycle, take the metro or share a car.'], ['weather', 'If it rains', 'We plant in light rain and wait indoors if there is thunder.'], ['gift', 'Take one home', 'A paper packet of seeds for your balcony.']],
     rsvp: 'One sapling for each family. Tell us how many are coming, so we can dig enough pits.', deadline: '2027-05-31', closing: ['Come and get muddy', 'Then come back in July and see how much it has grown.', 'The Eco Club']
   }

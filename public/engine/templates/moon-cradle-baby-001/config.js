@@ -47,12 +47,12 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Baby Aarohi', partnerB: '', subtitle: 'Naamkaran · Naming ceremony', heading: 'With love and blessings', message: 'Kavya & Aditya invite you to bless their little one', date: '2027-04-18', time: '11:00', city: 'Patna, Bihar' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Kavya & Aditya (demo)', request: 'joyfully invite you to the naming ceremony of our daughter', message: 'Come and shower her with your love and blessings.' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Kavya & Aditya', request: 'joyfully invite you to the naming ceremony of our daughter', message: 'Come and shower her with your love and blessings.' },
     countdown: { show: true, title: 'The celebration begins in', style: 'classic' },
     events: { show: true, title: 'The celebration', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Naamkaran Puja', date: '2027-04-18', start: '11:00', end: '', venue: 'Our home (demo)', description: 'Pandit ji whispers her name for the very first time.', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Lunch & Celebration', date: '2027-04-18', start: '13:00', end: '15:30', venue: 'Our home (demo)', description: 'Lunch, laughter and many cuddles.', style: 'classic', tone: 'auto', dressCode: 'Pastels' } ]},
-    venue: { show: true, title: 'Venue', showMap: true, locations: [{ label: 'Home', name: 'Our home (demo)', address: 'Boring Road, Patna, Bihar', landmark: '', mapsUrl: '' }], parking: 'Parking in the society compound (demo).', note: 'The address in this demo is illustrative.' },
+      { name: 'Naamkaran Puja', date: '2027-04-18', start: '11:00', end: '', venue: 'Our home', description: 'Pandit ji whispers her name for the very first time.', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Lunch & Celebration', date: '2027-04-18', start: '13:00', end: '15:30', venue: 'Our home', description: 'Lunch, laughter and many cuddles.', style: 'classic', tone: 'auto', dressCode: 'Pastels' } ]},
+    venue: { show: true, title: 'Venue', showMap: true, locations: [{ label: 'Home', name: 'Our home', address: 'Boring Road, Patna, Bihar', landmark: '', mapsUrl: '' }], parking: 'Parking in the society compound.', note: 'The address shown here is illustrative.' },
     family: { show: false, title: 'With love from', blessing: '', brideTitle: 'Grandparents', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     gallery: { show: true, title: 'While everyone whispered', items: [{ photo: 'asset:baby', caption: 'Nobody breathe' }, { photo: 'asset:elder', caption: 'Nana and Nani, first in the queue' }] },
     info: { show: true, title: 'Good to know', intro: 'A few gentle notes.', items: [

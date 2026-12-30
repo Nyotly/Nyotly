@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'The first arghya in', events: 'Two arghyas, one night', venue: 'The ghat', info: 'At the water', rsvp: 'Will you stand with us?' },
   demo: {
     cover: { partnerA: 'Purvaiya Chhath Samiti', subtitle: 'invites you for both arghyas', heading: 'Chhath at the ghat', message: 'We thank the sun as it sets, and again as it rises.', date: '2027-11-04', time: '16:00', city: 'Noida, Uttar Pradesh' },
-    invite: { blessing: 'ॐ सूर्याय नमः', greeting: 'Dear neighbours & friends', hosts: 'Rekha Jha, Manoj Ojha & volunteers (demo)', request: 'invite your family to give arghya with the', message: 'The pond is cleaned and the steps are lit. Vrati families have the front rows. Everyone else is welcome behind them.' },
+    invite: { blessing: 'ॐ सूर्याय नमः', greeting: 'Dear neighbours & friends', hosts: 'Rekha Jha, Manoj Ojha & volunteers', request: 'invite your family to give arghya with the', message: 'The pond is cleaned and the steps are lit. Vrati families have the front rows. Everyone else is welcome behind them.' },
     events: [['Sandhya arghya', '16:00', '18:15', 'We face the setting sun together. Sunset is about 5:34 pm.'], ['Kosi and Chhath geet', '19:30', '22:00', 'Lamps under the sugarcane, and the old songs. Come and sing.'], ['Usha arghya', '05:00', '07:00', 'We wait in the dark for the first light. Sunrise is about 6:36 am.', '', '2027-11-05'], ['Prasad', '07:00', '08:30', 'Thekua, fruit and ginger, shared by the vratis.', '', '2027-11-05']],
-    venue: ['Sector pond ghat (demo)', 'Sector 71, Noida, Uttar Pradesh', 'Enter from the park gate (demo)'],
+    venue: ['Sector pond ghat', 'Sector 71, Noida, Uttar Pradesh', 'Enter from the park gate'],
     info: [['etiquette', 'For vratis', 'Please leave the front steps and their soops clear.'], ['weather', 'Morning', 'Bring a shawl. It is cold at five.'], ['kids', 'Safety', 'Children stay behind the rope. Volunteers are at the steps.'], ['parking', 'Parking', 'School ground, two minutes on foot.']],
     rsvp: 'Tell us how many are coming, and if someone in your family keeps the vrat.', deadline: '2027-10-30', closing: ['Jai Chhathi Maiya', 'Carry home a little prasad and a little of the morning.', 'Purvaiya Chhath Samiti']
   }

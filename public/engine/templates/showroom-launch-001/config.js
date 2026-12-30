@@ -15,9 +15,9 @@ export const config = design({
   titles: { countdown: 'The evening begins in', events: 'The evening', venue: 'The showroom', rsvp: 'Reserve your preview' },
   demo: {
     cover: { partnerA: 'Vrinda Motors', subtitle: 'opens its new showroom', heading: 'Showroom Launch', message: 'One evening before the doors open to the city, we would like you to see it first.', date: '2027-03-12', time: '18:30', city: 'Ahmedabad, Gujarat' },
-    invite: { blessing: '', greeting: 'Dear customers and partners', hosts: 'Hetal & Dhruv Parikh, Vrinda Motors (demo)', request: 'invite you to the launch of our new showroom', message: 'Six cars on the floor, a quiet lounge, and a service bay you can look into. Our team will give each guest unhurried time.' },
+    invite: { blessing: '', greeting: 'Dear customers and partners', hosts: 'Hetal & Dhruv Parikh, Vrinda Motors', request: 'invite you to the launch of our new showroom', message: 'Six cars on the floor, a quiet lounge, and a service bay you can look into. Our team will give each guest unhurried time.' },
     events: [['Arrival & lounge', '18:30', '19:15', 'Kesar lemonade, small plates and a first walk around the floor.', 'Smart evening wear'], ['The unveiling', '19:15', '19:45', 'The ribbon is cut and the silk comes off the centre car.'], ['Private previews', '19:45', '21:30', 'Fifteen-minute slots with one of our advisers. Choose yours in your reply.']],
-    venue: ['Vrinda Motors (demo)', 'SG Highway, Ahmedabad, Gujarat', 'Glass front with the red doors (demo)'],
+    venue: ['Vrinda Motors', 'SG Highway, Ahmedabad, Gujarat', 'Glass front with the red doors'],
     info: [['parking', 'Valet', 'Hand over your keys at the main porch.'], ['clock', 'Preview slots', 'Write the time you prefer in your reply.'], ['food', 'Dinner', 'Vegetarian and Jain counters, open until 9:30 PM.'], ['camera', 'Photographs', 'Welcome after the unveiling.']],
     rsvp: 'Tell us how many are coming and which preview time suits you.', deadline: '2027-03-06', closing: ['The spotlight is on', 'Thank you for driving with us this far. We look forward to welcoming you.', 'Team Vrinda']
   }

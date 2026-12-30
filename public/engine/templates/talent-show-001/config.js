@@ -15,10 +15,10 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Lights on in', events: 'Running order', venue: 'Find the stage', info: 'For the audience', rsvp: 'Is it a yes?' },
   demo: {
-    cover: { partnerA: 'Star Turn 2027', subtitle: 'Talent Show, Keteki Hill School (demo)', heading: 'Eighteen acts, one stage', message: 'Singers, dancers, a magician and a girl who can juggle five lemons. All from Classes 4 to 10.', date: '2027-09-18', time: '16:00', city: 'Guwahati, Assam' },
-    invite: { greeting: 'Dear families', hosts: 'Rituparna Saikia, Activities Head (demo)', request: 'invites you to the school talent show', message: 'Every act was chosen in class auditions and lasts three minutes. There are judges, but the loudest vote belongs to you.' },
+    cover: { partnerA: 'Star Turn 2027', subtitle: 'Talent Show, Keteki Hill School', heading: 'Eighteen acts, one stage', message: 'Singers, dancers, a magician and a girl who can juggle five lemons. All from Classes 4 to 10.', date: '2027-09-18', time: '16:00', city: 'Guwahati, Assam' },
+    invite: { greeting: 'Dear families', hosts: 'Rituparna Saikia, Activities Head', request: 'invites you to the school talent show', message: 'Every act was chosen in class auditions and lasts three minutes. There are judges, but the loudest vote belongs to you.' },
     events: [['Junior acts', '16:00', '16:50', 'Classes 4 to 6. Songs, a puppet story and a very serious magician.'], ['Senior acts', '17:00', '18:00', 'Classes 7 to 10. Bihu dance, beatboxing, tabla and stand-up.'], ['Your vote and results', '18:00', '18:30', 'Each family gets one yellow star to give. The judges count, then we clap for everyone.']],
-    venue: ['Keteki Hill School, Main Hall (demo)', 'Zoo Road, Guwahati, Assam', 'Enter from the basketball court (demo)'],
+    venue: ['Keteki Hill School, Main Hall', 'Zoo Road, Guwahati, Assam', 'Enter from the basketball court'],
     info: [['clock', 'Be early', 'Doors open at 3:30 PM. Latecomers sit upstairs.'], ['kids', 'Performers', 'Report to the music room by 3 PM, in costume.'], ['camera', 'Filming', 'Film your own child, please. We send the full video to parents only.'], ['food', 'Interval', 'Tea, juice and pitha for ten minutes at 4:50 PM.']],
     rsvp: 'Tell us how many seats to keep. Each family gets one voting star.', deadline: '2027-09-12', closing: ['Bring your loudest clap', 'It takes courage to stand under that star. Come and cheer for all eighteen acts.', 'The Star Turn crew']
   }

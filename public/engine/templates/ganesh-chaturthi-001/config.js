@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Bappa arrives in', events: 'Aarti & darshan', venue: 'Come home to us', rsvp: 'Will you join the aarti?' },
   demo: {
     cover: { partnerA: 'The Deshpande Family', subtitle: 'invites you for Bappa’s darshan', heading: 'Ganpati Bappa Morya', message: 'Bappa comes home on Ganesh Chaturthi. Join us for the aarti, the ukadiche modak and the happy noise.', date: '2027-09-04', time: '11:30', city: 'Pune, Maharashtra' },
-    invite: { blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Sunita & Prakash Deshpande (demo)', request: 'invite you to welcome Ganpati Bappa at our home', message: 'The sthapana is on Saturday morning. Aarti is every evening at half past seven until the visarjan on the fifth day.' },
+    invite: { blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Sunita & Prakash Deshpande', request: 'invite you to welcome Ganpati Bappa at our home', message: 'The sthapana is on Saturday morning. Aarti is every evening at half past seven until the visarjan on the fifth day.' },
     events: [['Sthapana & puja', '11:30', '13:00', 'We seat Bappa, offer twenty-one durva and sing the first aarti.', 'Traditional'], ['Naivedya & lunch', '13:15', '15:00', 'Ukadiche modak, puran poli and a full Maharashtrian lunch.'], ['Evening aarti', '19:30', '20:30', 'Bring your voice, your taal and the children.', '', '2027-09-05']],
-    venue: ['Deshpande home (demo)', 'Kothrud, Pune, Maharashtra', 'Near the city garden (demo)'],
+    venue: ['Deshpande home', 'Kothrud, Pune, Maharashtra', 'Near the city garden'],
     info: [['gift', 'Bring', 'Only flowers or durva, if you wish.'], ['info', 'Eco-friendly', 'Our murti is shaadu clay and is immersed at home.'], ['food', 'Prasad', 'Vegetarian food, no onion or garlic.'], ['parking', 'Parking', 'Along the lane behind the building.']],
     rsvp: 'Tell us how many modaks to steam for you.', deadline: '2027-09-01', closing: ['Ganpati Bappa Morya!', 'May he clear every obstacle from your path. See you at the aarti.', 'The Deshpandes']
   }
