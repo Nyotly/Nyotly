@@ -1,10 +1,13 @@
 // Six New Hellos — a blank badge and a felt pen. The guest writes on it with a finger, whatever comes out, and that is hello number one.
 // Below: six people who are their trades, a visiting card that turns over, the days on a card index, coffee, the table bell and dinner on a leaf for the evening,
 // photographs in speech bubbles, the ferry across, plugs that find their sockets for the notes, a badge with the guest's own name, and two people to introduce.
-import { party, h, svg, clamp, timeOf } from '../../party-kit/party.js';
+import { party, h, svg as likha, clamp, timeOf } from '../../party-kit/party.js';
+import { paint } from '../../party-kit/paint.js';
+import CHITRA from './paint.js';
 import { again, bits, box, curve, hold, trail, words } from '../../party-kit/bits.js';
 import { loop, ownOpening } from '../../openings/shell.js';
 
+const svg = paint(likha, CHITRA);
 export const opening = args => ownOpening(args, 'jc', s => {
   const W = words(s, args), ink = svg('<svg class="jc-syahi" viewBox="0 0 400 820"><g fill="none" stroke="#171A21" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></g></svg>'), G = ink.querySelector?.('g'), pen = h('i', { class: 'jc-kalam' }), b = box(s, h('i', { class: 'jc-fita' }), h('i', { class: 'jc-billa' }, h('span', { text: 'Hello, I am' })), ink, pen); s.stage.prepend(h('i', { class: 'jc-mez' }));
   // the badge is 352 wide and 249 high at (24, 372) of the 400 by 820 box; its paper is from y 470 to 610. bahut: how much has been written
