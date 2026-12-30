@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Children's Day: a crayon playground. The guest drags a paper plane; it flies two loops over the school, leaves a dotted trail,
-// and four more planes rise from behind a fence of crayons. Red roses are a quiet nod to Pandit Nehru, who wore one.
-// Art and flight path: scripts/art/d_childrens_day.py. Children's Day (Bal Diwas): 14 November, his birthday. In 2027 it is a Sunday.
+// Children’s Day: a playground swing seen from the seat. The guest swings their legs up three times, the school drops away and at the top there is only sky, paper planes and the name (own.js).
+// Artwork: lit children, roundabout, kulfis, crayon and tyre made by scripts/art/lit/baal.py. Children’s Day (Bal Diwas): 14 November; in 2027 a Sunday. The school is invented.
 export const config = design({
   id: 'childrens-day-001', name: 'Paper Planes', occasion: 'education', for: ['childrens-day'], titleSuffix: 'Children’s Day invitation',
   words: { name: 'Event or school name', sub: 'Line below (e.g. Children’s Day fair)', date: 'Children’s Day date', time: 'Gates open at' },
-  card: { opens: 'Throw the paper plane', style: 'Playful', palette: 'light',
-    summary: 'A Children’s Day invitation: guests throw a paper plane, it draws loops over a crayon playground, and more planes follow it into the sky.',
-    features: ['Throw-a-plane opening', 'Original crayon artwork', 'Programme with timings', 'What to bring and wear', 'Countdown to the day', 'Map and directions', 'Family RSVP'] },
+  card: { opens: 'Swing your legs up, three times', style: 'Playful', palette: 'light',
+    summary: 'A Children’s Day invitation: a playground swing, seen from the seat. Your guest swings their legs up three times, the school drops away, and at the top there is nothing but sky and paper planes.',
+    features: ['A swing to fly on', 'A roundabout with five children', 'Your words in the sandpit', 'Sleeps on a see-saw', 'Puppets, lemon and spoon, and kulfi', 'Photos in tyre swings', 'A paper plane to the green gate', 'Pinwheels for your notes', 'A crayon with the guest’s name', 'One last slide'] },
   fonts: ['Sniglet:wght@400;800', 'Mulish:wght@400;600;700;800'],
   palette: { sky: '#D9F1FE', blue: '#1660A0', red: '#E8432E', sun: '#FFD21F', grass: '#49AE4B', ink: '#23355E' }, coverWide: 'wide.svg',
-  look: { foot: 'wide', cover: 'full', cards: 'plain', count: 'big', info: 'grid' },
-  live: true, acts: { leave: [200, 470, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'x', by: 150, dir: 1 }, kicker: 'No lessons today', sayKick: 'Come and play at', prompt: 'Drag the plane to throw it', label: 'Invitation: Children’s Day at school',
-    steps: [[1500, 'more']], nameAt: 2300, leaveAt: 5800 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'No bells today', sayKick: 'Come and play at', prompt: 'Swing your legs up', label: 'Invitation: Children’s Day at school' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Sleeps to go', events: 'The plan for the day', venue: 'Where the fun is', info: 'Before you come', rsvp: 'Who is coming to play?' },
   demo: {
     cover: { partnerA: 'Neem Tree School', subtitle: 'Children’s Day fair', heading: 'Bal Diwas · Nursery to Class 5', message: 'One morning with no bells and no homework. The teachers perform, the children clap.', date: '2027-11-14', time: '09:30', city: 'Jaipur, Rajasthan' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Tell us how many of you are coming, so there is enough kulfi.', deadline: '2027-11-10', closing: ['See you on the swings', 'Practise your best paper plane. The longest flight wins a prize.', 'Everyone at Neem Tree School']
   }
 });
+config.demo.gallery = { show: true, title: 'Prize for the longest swing', items: [{ photo: 'asset:ira', caption: 'Ira, Class 2, went round eleven times' }, { photo: 'asset:vihaan', caption: 'Vihaan, Class 3, still up there' }] };
+config.assets = {
+  ira: { src: '/assets/nyotly-birthday/02-children/girl-pink-floral-b.webp', alt: 'A sample photograph of a smiling girl' },
+  vihaan: { src: '/assets/nyotly-birthday/02-children/boy-football-c.webp', alt: 'A sample photograph of a boy with a football' }
+};
 export default config;
