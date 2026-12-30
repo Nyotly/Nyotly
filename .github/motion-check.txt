@@ -1,11 +1,5 @@
 client-appreciation-001
 client-appreciation-001@old
-custom-occasion-001
-custom-occasion-001@old
-movie-night-001
-movie-night-001@old
-prize-distribution-001
-prize-distribution-001@old
 school-picnic-001
 school-picnic-001@old
 annual-sports-meet-001
@@ -14,3 +8,13 @@ corporate-party-001
 corporate-party-001@old
 music-festival-001
 music-festival-001@old
+awards-night-001
+awards-night-001@old
+costume-party-001
+costume-party-001@old
+college-reunion-001
+college-reunion-001@old
+school-farewell-001
+school-farewell-001@old
+silver-jubilee-001
+silver-jubilee-001@old

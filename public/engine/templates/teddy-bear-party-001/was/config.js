@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T09:26:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Teddy bear party: a child and the child's bear invite other children and their bears. The guest pulls the zip in the big teddy's tummy; a small
 // bear looks out and the picnic teddies come to wave. Our own bears, no known character. Art: scripts/art/d_teddy_bear_party.py. Demo date: Sunday 21 November 2027.

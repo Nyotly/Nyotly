@@ -9,7 +9,7 @@ export const config = design({
     features: ['A sequin wall to stroke', 'A big dotted screen that changes its picture', 'Your words on the only slide of the evening', 'Days on a sequin cushion', 'A photo board, a trophy, dancing chairs and dinner', 'Photos that appear dot by dot', 'The office shuttle past the towers', 'Rosettes for your notes', 'The guest’s name in the end credits', 'Two confetti cannons'] },
   fonts: ['Unbounded:wght@500;600;700', 'Be Vietnam Pro:wght@400;600;700'],
   palette: { night: '#160A33', violet: '#6A34D9', lilac: '#CDB4FF', teal: '#0FB3A3', mint: '#B4F5E8' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:26:00Z',
   opening: { kicker: 'Go on, touch it', sayKick: 'You are invited to', prompt: 'Stroke the wall', label: 'Invitation: company Annual Day' },
   music: { mood: 'festive', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

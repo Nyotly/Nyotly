@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T09:26:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Cultural fest: a block-printed folk poster in pieces. One touch and the mask, dance hands, dhol, palette, mike and ghungroos
 // fly in and print themselves into one picture. The mask is a generic folk-theatre mask, not a deity or one named tradition.
