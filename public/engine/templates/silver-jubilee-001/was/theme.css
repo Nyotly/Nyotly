@@ -1,0 +1,38 @@
+@import url(/engine/kit.css);
+/* Tarkasi Peacock: aubergine silk and drawn silver wire. Bellefair is thin and sharp, like the wire itself. */
+[data-theme="silver-jubilee-001"]{--bg:#2B1A33;--card:#38243F;--ink:#F4F6FA;--soft:#CFCBDD;--main:#DDE4EE;--main-d:#4A3358;--on:#2B1A33;--accent:#7C95BF;--title:#FFFFFF;--name:#FFFFFF;--line:rgba(200,210,230,.32);--r:2px;--track:.01em;--name-size:clamp(3rem,14.5vw,4.9rem);
+  --display:"Bellefair",Georgia,serif;--body:"Mulish",system-ui,sans-serif;--divider:url(/engine/templates/silver-jubilee-001/assets/divider.svg);--dw:240px;--dh:44px;--rb:2px}
+[data-theme="silver-jubilee-001"] [lang="or"]{font-family:"Noto Serif Oriya",var(--body)}
+body[data-theme="silver-jubilee-001"] .music-ctl{color:#F4F6FA}body[data-theme="silver-jubilee-001"] .music-btn{color:#F4F6FA}body[data-theme="silver-jubilee-001"] .music-eq i{background:#F4F6FA}
+[data-theme="silver-jubilee-001"] :is(.cover-names,.invite-names) .amp{color:#A9BBDD}
+.inv[data-lcover=frame] .cover-msg{max-width:26ch}
+@media (max-width:899px){body[data-theme="silver-jubilee-001"] .inv .cover-inner{padding:11svh 46px 17svh}}
+/* twisted wire round every panel */
+[data-theme="silver-jubilee-001"] :is(.invite-card,.vn-card,.info-item,.rsvp-form,.rsvp-thanks){box-shadow:none;border:4px double #AEB8CC;background:linear-gradient(160deg,#442D4E,#33203B)}
+[data-theme="silver-jubilee-001"] .invite-card{border-radius:50%/9%;padding-top:54px;padding-bottom:54px}
+[data-theme="silver-jubilee-001"] .info-item{border-radius:50% 50% 2px 2px/26% 26% 2px 2px;padding-top:26px}
+[data-theme="silver-jubilee-001"] .info-ico{background:radial-gradient(circle at 38% 32%,#DCE6F6,#7C95BF 60%,#4B6193);color:#1D1023;box-shadow:0 0 0 3px #2B1A33,0 0 0 5px #DDE4EE}
+[data-theme="silver-jubilee-001"] .inv .evs-list{border-top:4px double #AEB8CC}
+[data-theme="silver-jubilee-001"] .evs-dress{background:#4A3358}
+/* silk bands with the temple border of an Odia sari */
+[data-theme="silver-jubilee-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;position:relative;background:#33405F;--card:#2B1A33;--soft:#DDE4EE}
+[data-theme="silver-jubilee-001"] .sec-countdown{padding-bottom:78px}[data-theme="silver-jubilee-001"] .sec-rsvp{padding-bottom:84px}
+[data-theme="silver-jubilee-001"] .inv :is(.sec-countdown,.sec-rsvp)::before{position:relative;top:8px}
+[data-theme="silver-jubilee-001"] :is(.sec-countdown,.sec-rsvp){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 22 26'%3E%3Cpath d='M0 0L3 8H5L7 15H8.6L11 25L13.4 15H15L17 8H19L22 0Z' fill='%232B1A33'/%3E%3Cpath d='M11 4l2.6 5L11 14L8.4 9Z' fill='%23A9BBDD'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 22 26'%3E%3Cpath d='M0 26L3 18H5L7 11H8.6L11 1L13.4 11H15L17 18H19L22 26Z' fill='%232B1A33'/%3E%3Cpath d='M11 22l2.6-5L11 12L8.4 17Z' fill='%23A9BBDD'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:50% 0,50% 100%}
+[data-theme="silver-jubilee-001"] .rsvp-seal{background:radial-gradient(circle at 36% 30%,#fff,#C8D2E6 45%,#8790A6);color:#2B1A33;box-shadow:0 0 0 5px #33405F,0 0 0 7px #DDE4EE,0 0 0 11px #33405F,0 0 0 12px #DDE4EE}
+/* opening */
+body[data-theme="silver-jubilee-001"] .env.sc{--sc-bg:#1D1023;--sc-ink:#F4F6FA;--sc-accent:#DDE4EE;--sc-name:#FFF;--sc-say:9%;--sc-size:14cqw;--sc-pill:rgba(18,8,24,.9)}
+body[data-theme="silver-jubilee-001"] .sc-hi{font-family:"Noto Serif Oriya",serif;font-size:1.35rem;line-height:1.5}
+.sc-pic .fe{transform-box:view-box;transform-origin:0 0;transform:rotate(calc(var(--a)*-1deg));opacity:0}
+.sc .halo{opacity:.45}.sc .shine{opacity:0}
+.sc:not(.s-go) .ghost{animation:sjGhost 5s ease-in-out infinite}@keyframes sjGhost{50%{opacity:.75}}
+.sc.s-fan .fe{opacity:1;transform:none;transition:transform calc(.9s + var(--d)*.5s) calc(var(--d)*.25s) cubic-bezier(.25,1.15,.4,1),opacity .2s calc(var(--d)*.25s) ease}
+.sc.s-fan .halo{opacity:1;transition:opacity 1.4s ease}.sc.s-fan .ghost{opacity:0;transition:opacity .8s .6s ease}
+.sc.s-shine .shine{opacity:1;transition:opacity .5s ease}.sc.s-shine .shine>g{animation:sjTw 1.8s ease-in-out infinite}.sc .shine>g:nth-child(2n){animation-delay:-.9s!important}@keyframes sjTw{50%{opacity:.15}}
+.sjDust i{left:calc(var(--r)*100%);top:calc(28% + var(--q)*44%);width:calc(.7cqw + var(--q)*.8cqw);aspect-ratio:1;border-radius:50%;background:#F4F6FA}
+.sc.s-shine .sjDust i{animation:sjUp calc(2.6s + var(--q)*2s) calc(var(--r)*1s) ease-out both}@keyframes sjUp{0%{opacity:0;transform:none}25%{opacity:.9}100%{opacity:0;transform:translateY(-14cqh)}}
+[data-theme="silver-jubilee-001"] .inv{--foot:url(/engine/templates/silver-jubilee-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/silver-jubilee-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="silver-jubilee-001"] .inv{--rim-t:.14;--rim-b:.14}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="silver-jubilee-001"] .inv{--rim-t:.14;--rim-b:.24}@media (max-width:899px){body[data-theme="silver-jubilee-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:14fr 62fr 24fr;justify-content:stretch;align-content:stretch}body[data-theme="silver-jubilee-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */
