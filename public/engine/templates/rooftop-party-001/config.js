@@ -9,7 +9,7 @@ export const config = design({
     features: ['Bulbs to hang by hand', 'Neighbours to wave to', 'Letter let down in a basket', 'Days as water in the tank', 'A charpai for every hour', 'Photos behind window shutters', 'A pigeon that knows the way', 'Cold bottles on ice for your notes', 'The guest’s name in neon', 'A speaker to turn down for the neighbours'] },
   fonts: ['Unbounded:wght@600;700;800', 'Albert Sans:wght@400;500;600;700'],
   palette: { midnight: '#12143F', indigo: '#2C318F', violet: '#5F4CB4', amber: '#FFC25C', tangerine: '#FF8A3D' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T03:40:00Z',
   opening: { kicker: 'The terrace is open', sayKick: 'Come upstairs for', prompt: 'Hang the bulbs up', label: 'Invitation: a rooftop party' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

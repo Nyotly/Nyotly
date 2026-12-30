@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T03:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Real estate project launch: the masterplan of a township seen from above at night. The guest touches the park, the lake, the club and
 // the towers; each lights up, then the lamps run along the roads and the project's name appears. The page makes no claim about price,

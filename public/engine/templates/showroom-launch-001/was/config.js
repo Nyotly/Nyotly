@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T03:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Showroom Launch: a dark showroom with one spotlight on a car under crimson silk. The guest draws the silk away; the ring light,
 // the wall niches and the headlamps come on and the showroom's name appears. The car is an invented shape, no real maker's model.

@@ -8,7 +8,7 @@ export const config = design({
     summary: 'A restaurant opening invitation: first night, hot tandoor. Your guest takes the raw naan up and slaps it on the clay wall; it blisters and puffs, and the kitchen is open.',
     features: ['A naan to slap on the tandoor', 'A pan to toss', 'Letter printed by the order machine', 'Days counted in cooker whistles', 'A lid to lift for every sitting', 'Photos under fridge magnets', 'A delivery scooter in the lanes', 'A spice box for your notes', 'A reserved card with the guest’s name', 'Filter coffee to pour'] },
   fonts: ['Yeseva One', 'Karla:wght@400;600;700'], palette: ['#D9412B', '#7A8436', '#FFF3DC', '#343C1A'],
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T03:40:00Z',
   opening: { kicker: 'The kitchen is ready', sayKick: 'First orders at', prompt: 'Slap it on the hot wall', label: 'Invitation: Restaurant Opening' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

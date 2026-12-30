@@ -36,7 +36,7 @@ export const config = {
 
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
   live: true,
-  own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-25T21:35:00Z',   // own.js: the opening and the page
+  own: true, since: '2026-12-30T03:40:00Z', first: '2026-12-25T21:35:00Z',   // own.js: the opening and the page
   opening: { type: 'own', kicker: 'Somebody small has arrived', kickerHi: 'स्वागत है, नन्हे मेहमान', sayKick: 'You are invited to meet', prompt: 'Pull the string to the right', label: 'Invitation: wooden toys for a new baby' },
   music: { mood: 'cheerful', volume: .28, fadeInMs: 2500, optIn: true },
 
