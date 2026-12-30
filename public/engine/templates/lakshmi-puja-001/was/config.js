@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T00:56:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Lakshmi Puja: small alpona footprints lead from the doorstep over lotus leaves on a night pond. The guest lights them one by one,
 // always walking inward; at the end the great lotus opens around the puja ghot. No moon in the sky, so the same picture suits

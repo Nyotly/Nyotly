@@ -11,7 +11,7 @@ export const config = design({
     features: ['Footprints the guest prints', 'Doors that open to the ghot', 'Alpona that draws itself', 'Days over a lotus pond', 'The evening in cane baskets', 'Photos behind green louvres', 'A firefly to the door', 'Guest’s name in rice paste', 'A pot to fill with rice'] },
   fonts: ['Yeseva One', 'Alegreya Sans:wght@400;500;700', 'Tiro Bangla', 'Tiro Devanagari Hindi'],
   palette: { night: '#072A2B', leaf: '#3E8F62', rose: '#F28BAE', deeprose: '#7E1645', gold: '#EBC257' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T00:56:00Z',
   opening: { kickerHi: '॥ श्री महालक्ष्म्यै नमः ॥', kicker: 'The door is open for Maa', sayKick: 'Lakshmi Puja at home with', prompt: 'Print the small feet', label: 'Invitation: Lakshmi Puja at home' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the lamps are lit', events: 'The evening of the puja', venue: 'Our door is open', info: 'For your visit', rsvp: 'May we expect you?' },

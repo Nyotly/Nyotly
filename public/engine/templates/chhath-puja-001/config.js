@@ -11,7 +11,7 @@ export const config = design({
     features: ['Five canes to raise', 'Lamps to light round the kosi', 'Letter with painted fish', 'Days in a painted sun', 'Four days up one cane', 'Photos in bamboo soops', 'The walk with the daura', 'Guest’s name on a gamchha', 'A soop to fill'] },
   fonts: ['Yatra One', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { geru: '#6E2416', haldi: '#FFC24A', rice: '#FFEBCB', sindoor: '#E2471B', river: '#1C5A60' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T00:56:00Z',
   opening: { kickerHi: 'छठ पूजा', kicker: 'Raise the kosi with us', sayKick: 'Join the Chhath vrat of', prompt: 'Lift the first cane', label: 'Invitation: Chhath Puja' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Sandhya arghya in', events: 'Four days of Chhath', venue: 'Where we gather', info: 'Please remember', rsvp: 'Will you come to the ghat?' },

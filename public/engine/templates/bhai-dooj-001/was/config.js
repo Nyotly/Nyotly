@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T00:56:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Bhai Dooj: one touch and the sister's finger puts the roli tilak on her brother's forehead. Rice grains stay on it, the diya is lit and
 // the aarti thali goes round once. Art: scripts/art/d_bhai_dooj.py.

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T00:56:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Chhath Puja: under the sugarcane canopy of the kosi, with its clay elephant and lamp, the guest fills the bamboo soop: thekua, bananas,
 // coconut, daabh nimbu and a diya. Each one settles in the soop, then the lamps of the ghat light and the family's name appears.
