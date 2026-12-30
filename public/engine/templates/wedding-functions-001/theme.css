@@ -66,3 +66,4 @@ body[data-theme="wedding-functions-001"] .music-ctl{background:#F3ECF6;border-ra
 .pw-row{transition:opacity .5s,transform .42s cubic-bezier(.5,0,.3,1)!important}.pj-mine .pj-bay{margin-top:calc(var(--b)*-.56)!important}[data-theme="wedding-functions-001"] .pj .sec-events.pj-sec{max-width:none!important;width:100%}
 body[data-theme="wedding-functions-001"] .pj.pj.inv .sec-events.pj-sec{max-width:none!important;width:100%;margin-inline:0!important}
 @media(max-width:760px){.pj-txt{bottom:max(74px,9svh)}.pj-ev p{line-height:1.38}}
+[data-theme="wedding-functions-001"] .pj :is(.cover-date,.cover-city){color:#FFF6EC;text-shadow:0 1px 10px rgba(58,28,74,.75)}.pj-list{grid-template-columns:minmax(0,1fr)}.pj-list>div{min-width:0}.is-list .pj-ev{padding-top:14px}
