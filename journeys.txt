@@ -1,0 +1,17 @@
+PASS annual-function-001 by touch
+PASS teddy-bear-party-001 by touch
+PASS teddy-bear-party-001@old by touch
+PASS art-exhibition-001 by touch
+PASS annual-function-001@old by touch
+PASS art-exhibition-001@old by touch
+PASS cultural-fest-001 by touch
+PASS cultural-fest-001@old by touch
+PASS sports-day-001 by touch
+PASS sports-day-001@old by touch
+PASS golden-jubilee-001 by touch
+PASS golden-jubilee-001@old by touch
+PASS school-open-house-001 by touch
+PASS school-open-house-001@old by touch
+PASS parent-teacher-meeting-001 by touch
+PASS parent-teacher-meeting-001@old by touch
+16 designs, 0 with notes; the stand-in database answered 4937 requests
