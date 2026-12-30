@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Community party: a lane of painted Goan houses in true perspective. The guest pulls the rope; five strings of bunting rise from house
-// to house, windows light and the long table fills with everyone's dishes. Art: scripts/art/d_community_party.py.
-// Demo date: Saturday 20 November 2027 (free choice, dry season in Goa). Vegetarian and other dishes are kept on separate, labelled ends.
+// Community party: two tables in a lane with a gap between them. The guest pushes one across; a cloth runs over both, the dishes land and the flags go up (own.js). The lane and its families are invented.
+// Artwork: lit houses, stools, stones and dishes made by scripts/art/lit. Demo date: Saturday, 20 November 2027 (free choice, dry season in Goa).
 export const config = design({
   id: 'community-party-001', name: 'Bunting Lane', occasion: 'parties', for: ['community-party'], titleSuffix: 'Community party invitation', single: true,
   words: { name: 'Party or lane name', sub: 'Line below the name', date: 'Party date', time: 'Starts at' },
-  card: { opens: 'Raise the bunting', style: 'Playful', palette: 'festive',
-    summary: 'A community party invitation: guests pull a rope, bunting rises from house to house, windows light up and one long table fills with food.',
-    features: ['Pull-the-rope opening', 'Original lane of painted houses', 'Evening plan for all ages', 'Countdown on four front doors', 'Lane address with map', 'What each house can bring', 'RSVP by household'] },
+  card: { opens: 'Push the tables together', style: 'Playful', palette: 'festive',
+    summary: 'A community party invitation: two tables in a lane with a gap between them. Your guest pushes one across, a cloth runs over both, eleven kitchens put something down and the flags go up.',
+    features: ['Two tables to push together', 'Four houses to knock at', 'Your words under a line of flags', 'Days in a hopscotch square', 'Stools, seven stones and one long dinner', 'Photos behind blue shutters', 'A sack race to the corner house', 'Pots with lids for your notes', 'A hand-painted house tile with the guest’s name', 'A broom for the last one out'] },
   fonts: ['Bungee', 'Figtree:wght@400;500;600;700;800'],
   palette: { sun: '#FFC928', cobalt: '#2B3FA8', red: '#C22A35', green: '#1F7540', lime: '#FFFBEC' },
-  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes' },
-  live: true, acts: { leave: [200, 460, 2.6], rsvp: { cam: [200, 470, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 170, dir: 1 }, kicker: 'The whole lane is coming', sayKick: 'Shut the gate, bring a chair', prompt: 'Pull the rope down', label: 'Invitation: a community party',
-    steps: [[60, 'up'], [350, 'lit'], [600, 'food']], nameAt: 1500, leaveAt: 5000, bits: { n: 26, cls: 'cpPap' } },
-  music: { mood: 'festive' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'The whole lane is coming', sayKick: 'Bring a chair to the', prompt: 'Push the table across', label: 'Invitation: a community party' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'We close the lane in', events: 'The evening', venue: 'Which lane', info: 'House to house', rsvp: 'Is your house coming?' },
   demo: {
     cover: { partnerA: 'Lane Four Party', subtitle: 'every house, one long table', heading: 'Neighbours, come out', message: 'No cars, no speeches. Forty chairs, eleven kitchens and one very long tablecloth.', date: '2027-11-20', time: '17:00', city: 'Altinho, Panaji' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'One reply for each house is enough. Tell us how many chairs.', deadline: '2027-11-14', closing: ['See you outside', 'Just follow the flags.', 'Ninette, Suresh & Farida, for Lane Four']
   }
 });
+config.demo.gallery = { show: true, title: 'Across the lane', items: [{ photo: 'asset:ninette', caption: 'Ninette, blue house, fries everything' }, { photo: 'asset:suresh', caption: 'Suresh, yellow house, owns the speakers' }] };
+config.assets = {
+  ninette: { src: '/assets/nyotly-birthday/04-adults/woman-pink-offshoulder-b.webp', alt: 'A sample photograph of a woman smiling' },
+  suresh: { src: '/assets/nyotly-birthday/04-adults/man-maroon-suit-b.webp', alt: 'A sample photograph of a man smiling' }
+};
 export default config;
