@@ -38,9 +38,16 @@ M = {
  'grass': lambda: lit(2.2 * N(9, 1.3, 45) + 1.2 * N(4, 1.1, 46), .6),
 }
 W = {'tiles': (.7, .6), 'quilt': (.5, .5), 'oxide': (.5, .6), 'satin': (.55, .5), 'marble': (.7, .5)}
+def soften():   # after out(): quieter surfaces, so words on them stay easy to read; velvet keeps its nap and loses its clouds
+    from scipy.ndimage import gaussian_filter as G
+    for k, f in {'satin': .38, 'velvet': 1, 'marble': .9, 'kraft': .9, 'oxide': .4, 'ripple': .65, 'grass': .8, 'knit': .85, 'tiles': .8, 'clay': .8, 'plaster': .85, 'stone': .8, 'towel': .8}.items():
+        a = np.asarray(Image.open(f'{O}/{k}.webp').convert('L'), float) - 127
+        if k in ('velvet', 'marble', 'kraft'): a = a - .8 * G(a, 9, mode='wrap')
+        Image.fromarray(np.clip(127 + a * f, 0, 255).round().astype('uint8')).save(f'{O}/{k}.webp', quality=82, method=6)
 if __name__ == '__main__':
     import sys
     for k in (sys.argv[1:] or M): out(k, M[k](), *W.get(k, (.5, .5)))
+    if not sys.argv[1:]: soften()
     n = len(M); im = Image.new('RGB', (6 * 330, ((n + 5) // 6) * 330)); C = ['#B5121B', '#1F6A6E', '#F2C14E', '#C2E0E4', '#4E7A2E', '#FBF3DE']
     for i, k in enumerate(M): t = np.asarray(Image.open(f'{O}/{k}.webp').convert('RGB'), float) / 255; b = np.asarray(Image.new('RGB', (320, 320), C[i % 6]), float) / 255; v = np.where(t < .5, 2 * t * b, 1 - 2 * (1 - t) * (1 - b)); im.paste(Image.fromarray((v * 255).astype('uint8')), ((i % 6) * 330, (i // 6) * 330))
     im.save('/tmp/s/mats.jpg', quality=88)

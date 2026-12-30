@@ -34,6 +34,8 @@ const ACT = { 'soiree-christmas-001': [[200, 350], [...line([200, 350], [200, 74
   '30th-birthday-001': [[350, 250], [0, 1, 2].flatMap(() => [...line([350, 250], [345, 400], 14), ...line([345, 400], [350, 250], 10), ...Array(12).fill([350, 250])]), 18],
   'nikah-001': [[60, 260], [320, 300, 340, 380, 420, 460, 500, 540, 580].flatMap((y, i) => line(i % 2 ? [350, y] : [40, y], i % 2 ? [40, y + 30] : [350, y + 30], 14)), 16],
   'renovated-home-celebration-001': [[40, 470], line([40, 470], [385, 470], 60), 24], 'diya-aarti-puja-001': [[195, 330], circle(195, 450, 118, 3.4, 150), 18],
+  'kantha-baby-001': [[195, 481], Array.from({ length: 96 }, (_, i) => { const a = i * .42, r = 16 + i * 1.62; return [195 + Math.cos(a) * r, 481 + Math.sin(a) * r]; }), 24],
+  'nanhe-kadam-baby-001': [[100, 700], Array.from({ length: 8 }, (_, i) => ({ lift: [i % 2 ? 100 : 290, 700] })), 18],
   'moon-cradle-baby-001': [[195, 470], [0, 1, 2, 3, 4, 5].flatMap(i => line([195 + (i % 2 ? -95 : 95) * (i ? 1 : 0), 470], [195 + (i % 2 ? 95 : -95), 470], 22)), 18] };
 const sheet = (out, files, h, cols) => { execFileSync('python3', ['-c', `
 import sys
