@@ -1,0 +1,5 @@
+PASS havan-puja-001 by touch
+PASS deepdaan-puja-001 by touch
+PASS hanuman-chalisa-001 by touch
+PASS jagran-001 by touch
+4 designs, 0 with notes; the stand-in database answered 1099 requests
