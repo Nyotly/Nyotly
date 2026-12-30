@@ -9,7 +9,7 @@ export const config = design({
     features: ['A badge to write on', 'Six people who are their trades', 'A visiting card that turns over', 'Days on a card index', 'Coffee, the table bell and dinner', 'Photos in speech bubbles', 'The ferry across', 'Plugs that connect for your notes', 'A badge with the guest’s own name', 'Two people to introduce'] },
   fonts: ['Bricolage Grotesque:opsz,wght@12..96,600;12..96,700', 'DM Sans:wght@400;600;700'],
   palette: { white: '#FFFFFF', ink: '#171A21', coral: '#FF5F4C', blush: '#FFE8E3', fog: '#EEF0F3' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-30T05:46:00Z',
   opening: { kicker: 'Write something on it', sayKick: 'Come and collect', prompt: 'Write hello', label: 'Invitation: networking evening' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
