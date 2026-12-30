@@ -1,7 +1,8 @@
 import { celebrationSchema } from '../../library/celebration.js';
 // Template: The Midnight Gala (midnight-gala-nye-001) — New Year’s Eve collection, Dec 2026.
 // Opening: an orchestra waiting in a dark ballroom; the guest beats time with the baton and desk by desk it comes in, then the chandelier is lit (own.js). The keyboard at the end plays the tune of
-// Auld Lang Syne (traditional, 18th century). Artwork: original NYOTLY drawings, in own.js.
+// Auld Lang Syne (traditional, 18th century). Artwork: lit pieces made by scripts/art/lit; the gown and tuxedo are
+// from the Nyotly birthday library.
 
 export const config = {
   id: 'midnight-gala-nye-001',
@@ -17,7 +18,7 @@ export const config = {
     cover: '/img/designs/midnight-gala-nye',
     summary: "A formal New Year’s Eve gala in midnight blue and champagne: the orchestra is waiting. Your guest beats time with the baton, desk by desk they come in, and the chandelier is lit.",
     formats: ['Invitation website'],
-    features: ["An orchestra to conduct", "A couple that waltzes", "Letter behind a deco fan", "Days on a champagne tower", "A dance card for every hour", "Photos in a powder compact", "A grand piano, running late", "Cloakroom discs for your notes", "A place card with the guest’s name", "A keyboard that plays you out"],
+    features: ["An orchestra to conduct", "A gown and a tuxedo, already waltzing", "Letter behind a deco fan", "Days on a champagne tower", "A dance card for every hour", "Photos in a powder compact", "A grand piano, running late", "Cloakroom discs for your notes", "A place card with the guest’s name", "A keyboard that plays you out"],
     price: 499
   },
 

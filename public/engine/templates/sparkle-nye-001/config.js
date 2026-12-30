@@ -1,6 +1,6 @@
 import { celebrationSchema } from '../../library/celebration.js';
 // Template: A Night of Sparkle (sparkle-nye-001) — New Year’s Eve collection, Dec 2026.
-// Opening: a mirror ball at the top of a mast; the guest brings it down while it counts from ten to nought, and the sky goes up (own.js). Artwork: original NYOTLY drawings, in own.js.
+// Opening: a mirror ball at the top of a mast; the guest brings it down while it counts from ten to nought, and the sky goes up (own.js). Artwork: lit pieces made by scripts/art/lit.
 
 export const config = {
   id: 'sparkle-nye-001',
