@@ -524,3 +524,16 @@ out('hanuman-chalisa', HC, {'gada': (130, 330, 65, 176, lambda a: HC['gada'](a, 
 JG = load('jagran'); at, circ, path, rect, ell, line = (JG[k] for k in 'at circ path rect ell line'.split())
 jg_bare = lambda t: t[:t.rindex('<g', 0, t.index('translate(56'))]   # the hills alone, for the sides of a wide screen
 out('jagran', JG, {'raat-side': (400, 270, 0, 0, lambda a: jg_bare(JG['hills'](a, 250, False))), 'bhor-side': (400, 270, 0, 0, lambda a: jg_bare(JG['hills'](a, 250, True))), 'raat': (400, 270, 0, 0, lambda a: JG['hills'](a, 250, False)), 'bhor': (400, 270, 0, 0, lambda a: JG['hills'](a, 250, True)), 'jyot': (170, 118, 85, 112, lambda a: JG['jyot'](a, 170)), 'harmonium': (150, 120, 75, 108, lambda a: JG['harmonium'](a, 136)), 'dholak': (140, 104, 70, 90, lambda a: JG['dholak'](a, 116)), 'chimta': (164, 64, 14, 30, lambda a: JG['chimta'](a, 126)), 'manjira': (110, 76, 54, 52, lambda a: JG['manjira'](a, 22))})
+# Vyaspeeth
+RK = load('ram_katha'); out('ram-katha', RK, {'peeth': (400, 290, 200, 272, lambda a: RK['peeth'](a)), 'pothi': (260, 200, 130, 160, lambda a: RK['pothi'](a, 136))})
+# Dhwaja over the Shikhara: the temple in its stone colours, and the same drawing as a rubbing in red chalk
+TA = load('temple_anniversary'); TA_L = TA['LINE']
+def ta_ragad(a):
+    P0 = TA['Pen']; TA['LINE'] = '#FFF6E6'
+    class Chalk(P0):
+        def __init__(s, a, paint): s.a, s.p = a, True; s.stone = '#8E3426'; s.pale = '#A8483A'; s.mid = '#7A281C'; s.dark = '#F3DCC4'
+    TA['Pen'] = Chalk
+    try: return ''.join(TA['temple'](a, False))
+    finally: TA['Pen'] = P0; TA['LINE'] = TA_L
+def ta_mandir(a): b, h, s = TA['temple'](a, True); return s + h + b + TA['mala'](a)
+out('temple-anniversary', TA, {'mandir': (340, 480, -30, -215, ta_mandir), 'ragad': (340, 480, -30, -215, ta_ragad)})

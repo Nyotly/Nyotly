@@ -11,7 +11,7 @@ export const config = design({
     features: ['The leap the guest draws', 'Forty lamps to light', 'Letter on a temple flag', 'Days on a floating stone', 'Programme on pieces of the mountain', 'Photos under garlands of aak', 'A langur over the rooftops', 'Sharbat to pour', 'Guest’s name on the red Chalisa', 'A mala for eleven readings'] },
   fonts: ['Khand:wght@500;600;700', 'Khula:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { green: '#0E3324', sindoor: '#EE4F14', flame: '#FFB03A', brass: '#F9DE8C', cream: '#FFF1DC' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:36:00Z',
   opening: { kickerHi: '॥ श्री हनुमते नमः ॥', kicker: 'One leap across the sea', sayKick: 'Sundarkand & Hanuman Chalisa with', prompt: 'Draw the leap to the golden shore', label: 'Invitation: Sundarkand and Hanuman Chalisa' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'We begin in', events: 'The programme', venue: 'Where to come', info: 'Please note', rsvp: 'Will you be there?' },
