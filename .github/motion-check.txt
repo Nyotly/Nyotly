@@ -4,3 +4,15 @@ office-inauguration-001
 office-inauguration-001@old
 office-relocation-001
 office-relocation-001@old
+property-launch-001
+property-launch-001@old
+real-estate-launch-001
+real-estate-launch-001@old
+restaurant-opening-001
+restaurant-opening-001@old
+shop-opening-001
+shop-opening-001@old
+showroom-launch-001
+showroom-launch-001@old
+studio-opening-001
+studio-opening-001@old
