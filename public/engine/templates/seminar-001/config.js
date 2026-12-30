@@ -1,20 +1,19 @@
 import { design } from '../../kit.js';
-// Seminar: a lectern microphone on a quiet stage. One tap switches it on; rings of sound spread and five topics settle on them.
-// Art: scripts/art/d_seminar.py. Demo date: Friday 19 March 2027 (any date works).
+// Seminar on how a city sounds: the noise of the street stands as a wall of lines. The guest draws it down with one finger until a single bird is left (own.js). Artwork: original NYOTLY drawings,
+// in own.js. Demo date: Friday 19 March 2027 (any date works).
 export const config = design({
   id: 'seminar-001', name: 'First Word', occasion: 'corporate', for: ['seminar'], titleSuffix: 'Seminar invitation',
   words: { name: 'Seminar title or company name', sub: 'Subject or theme', date: 'Seminar date', time: 'Start time' },
-  card: { opens: 'Switch on the microphone', style: 'Minimal', palette: 'light',
-    summary: 'A seminar invitation: guests tap the lectern microphone, rings of sound spread across the stage and five topics settle on them before the title appears.',
-    features: ['Microphone opening', 'Session programme', 'Countdown to the first talk', 'Venue with Google Maps', 'Seat registration', 'Soft background music'] },
+  card: { opens: 'Turn the city down', style: 'Minimal', palette: 'light',
+    summary: 'A seminar invitation: horns, drills and pressure cookers, all at once. Your guest draws the noise down with one finger until a single bird is left, and in that quiet the title is spoken.',
+    features: ['A city to turn down', 'A street that listens', 'Letter on a speaker’s card', 'Days on a tuning fork', 'A glass that rings for every hour', 'Photos drawn in sound', 'A tram through the rain', 'Paper cups on a string', 'A folded name card for the guest', 'A phone to put away'] },
   fonts: ['Instrument Serif', 'Instrument Sans:wght@400;600;700'],
   palette: { burgundy: '#7E1F38', wine: '#4B0E20', grey: '#ECE9E8', paper: '#FFFFFF', ink: '#2B2527' },
-  look: { foot: 'scene', cover: 'split', cards: 'list', count: 'strip', info: 'list', head: 'left' },
-  live: true, acts: { leave: [200, 470, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
-  opening: { act: 'tap', kicker: 'The hall is ready', sayKick: 'You are invited to', prompt: 'Tap to switch on the mic', label: 'Invitation to a seminar',
-    steps: [[60, 'mic'], [250, 'rings'], [1000, 'topics']], nameAt: 1900 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'Too loud to think', sayKick: 'Now that it is quiet', prompt: 'Draw the noise down', label: 'Invitation to a seminar' },
+  music: { mood: 'elegant', optIn: true },
   eyebrows: { events: 'From start to finish' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The first word is in', events: 'How the day runs', venue: 'The hall', info: 'Before you come', rsvp: 'Keep a seat for me' },
   demo: {
     cover: { partnerA: 'Cities That Listen', subtitle: 'A seminar on quieter, kinder streets', heading: 'One-day seminar', message: 'Planners, doctors and shopkeepers share what they hear, and what can be done about it.', date: '2027-03-19', time: '10:00', city: 'Kolkata, West Bengal' },
@@ -25,4 +24,9 @@ export const config = design({
     rsvp: 'The hall has 120 seats. Please reply so that we can keep one for you.', deadline: '2027-03-12', closing: ['We are all ears', 'Come with a question. Leave with a few people to ask it with.', 'Alipore Urban Study Circle']
   }
 });
+config.demo.gallery = { show: true, title: 'Two of the speakers', items: [{ photo: 'asset:sanyal', caption: 'Dr. Sanyal, on six in the morning' }, { photo: 'asset:basu', caption: 'Mr. Basu, on one very loud market' }] };
+config.assets = {
+  sanyal: { src: '/assets/nyotly-birthday/04-adults/woman-gold-saree-laughing-a.webp', alt: 'A sample photograph of a woman in a saree' },
+  basu: { src: '/assets/nyotly-birthday/04-adults/man-ivory-waistcoat-b.webp', alt: 'A sample photograph of a man with folded arms' }
+};
 export default config;
