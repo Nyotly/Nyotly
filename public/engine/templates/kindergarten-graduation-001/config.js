@@ -9,7 +9,7 @@ export const config = design({
     features: ['A shape sorter to solve', 'A drawing that is never finished', 'Letter on four-line paper', 'A bear to tuck in for the sleeps', 'A school bag for every hour', 'Photos under crayon scribbles', 'A tricycle on its way', 'Peg puzzles for your notes', 'A coat peg with the guest’s name', 'One shoe to tie'] },
   fonts: ['Mali:wght@600;700', 'Andika:wght@400;700'],
   palette: { paper: '#FFFFFF', blue: '#1C5FB3', red: '#E8402F', yellow: '#FFC61A', green: '#35A64B', ink: '#22356B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T04:21:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:20:00Z', first: '2026-12-30T04:21:00Z',
   opening: { kicker: 'Somebody small has big news', sayKick: 'Hip hip hooray for', prompt: 'Put each block in its hole', label: 'Invitation: Kindergarten Graduation' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

@@ -33,3 +33,4 @@
 /* lit cards */
 /* lit edges */
 /* lit rims */
+.ya-mez{position:absolute;left:50%;top:77.5%;width:max(100vw,200%);height:36.6%;transform:translateX(-50%);background:url(assets/mez.webp) 50% 0/auto 100% no-repeat,url(assets/mezposh.webp) 0 0/auto 100% repeat-x}.ya-bati{left:47%;width:34%;bottom:11%;aspect-ratio:16/9;border-radius:0;background:url(assets/bati.webp) 50%/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 5px 4px rgba(70,20,0,.5))}
