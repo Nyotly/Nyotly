@@ -1,0 +1,30 @@
+@import url(/engine/kit.css);
+/* Karwa Chauth on the terrace: wine red, midnight and the silver of a new thali. */
+[data-theme="karwa-chauth-001"]{--bg:#4A0C1F;--card:#5E1529;--ink:#FFF7F3;--soft:#F3D7DA;--main:#ECEAF4;--on:#5A0D24;--main-d:#1A1540;--accent:#E9BE62;--title:#FFF3D6;--name:#FFFFFF;--r:18px;--tw:400;--line:rgba(236,234,244,.28);--art-h:58svh;
+  --display:"Yeseva One","Tiro Devanagari Hindi",serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/karwa-chauth-001/assets/divider.svg);--dw:230px;--dh:48px;--name-size:clamp(2.5rem,11.6vw,4.2rem)}
+body[data-theme="karwa-chauth-001"] .music-ctl{--on:#FFF3D6}
+[data-theme="karwa-chauth-001"] .cover-heading{color:#F6CE7C}
+/* the invitation is a moonlit night with the moon above the words */
+[data-theme="karwa-chauth-001"] .invite-card{background:radial-gradient(circle 46px at 50% 74px,#FFF6DA 0 94%,transparent 100%),radial-gradient(circle 190px at 50% 74px,rgba(247,229,180,.42),transparent),linear-gradient(#14123A,#33133F);padding-top:150px;box-shadow:inset 0 0 0 1px rgba(236,234,244,.35);--main:#F6CE7C}
+/* after sunset the page turns to midnight for the waiting */
+[data-theme="karwa-chauth-001"] .sec-countdown{max-width:none;background:linear-gradient(#4A0C1F,#17143A 34%,#17143A 70%,#4A0C1F);padding-block:90px}
+[data-theme="karwa-chauth-001"] .inv[data-lcount=round] .cd-cell{background:radial-gradient(circle at 40% 62%,#FFFFFF,#FFF6DA 60%,#E9D49C);color:#3A2036;box-shadow:0 0 26px rgba(247,229,180,.35)}
+[data-theme="karwa-chauth-001"] .inv[data-lcount=round] .cd-cell b{color:#6A0D27}
+/* the programme is a polished silver tray */
+[data-theme="karwa-chauth-001"] .inv[data-lcards=panel] .evs-list{background:linear-gradient(150deg,#FDFDFF,#D9DBE8 45%,#F1F1F8 70%,#CFD2E2);border-radius:44px;padding:14px 4px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #A9AEC6,0 20px 40px -20px rgba(0,0,0,.7)}
+[data-theme="karwa-chauth-001"] .inv[data-lcards=panel] .evs-time{color:#9E1030}
+[data-theme="karwa-chauth-001"] .evs-dress{background:#8E1230!important;color:#fff!important}
+[data-theme="karwa-chauth-001"] .info-ico{background:#E9BE62;color:#4A0C1F}
+[data-theme="karwa-chauth-001"] .rsvp-seal{width:158px;height:158px;background:radial-gradient(circle,#5A0D24 0 38%,transparent 39%),url(/engine/templates/karwa-chauth-001/assets/seal.svg) center/100% no-repeat;box-shadow:none;color:#fff}
+/* opening: the hands start low and lift with the finger */
+body[data-theme="karwa-chauth-001"] .env.sc{--sc-bg:#120B26;--sc-ink:#FFF7F3;--sc-accent:#F6CE7C;--sc-name:#FFFFFF;--sc-say:9%;--sc-size:11cqw;--sc-weight:400;--sc-pill:rgba(24,8,24,.9)}
+.sc .kc-chh{transform:translateY(calc((1 - var(--p))*215px))}
+.sc:not(.is-down,.s-begun) .kc-chh{animation:kcWait 4.6s ease-in-out infinite}@keyframes kcWait{0%,100%{transform:translateY(215px)}50%{transform:translateY(204px)}}
+.sc .kc-moon{opacity:calc(var(--p)*1.7 - .7);transform:translateY(calc((1 - var(--p))*36px))}
+.sc .kc-glow{opacity:calc(.25 + var(--p)*.75)}
+.sc .kc-c1{transform:translateX(calc(var(--p)*-190px));opacity:calc(1.35 - var(--p))}.sc .kc-c2{transform:translateX(calc(var(--p)*200px));opacity:calc(1.35 - var(--p))}
+.sc .kc-shine{opacity:0;transform:scale(.8)}.sc.s-moon .kc-shine{opacity:1;transform:none;transition:opacity .9s ease,transform 1.3s cubic-bezier(.2,.8,.3,1)}
+.sc .kc-fl{transform:scale(0);transform-origin:50% 90%}.sc.s-diya .kc-fl{transform:none;transition:transform .6s cubic-bezier(.3,1.7,.5,1)}
+.kc-sp i{left:calc(8% + var(--r)*84%);top:calc(24% + var(--q)*44%);width:1.3cqw;height:1.3cqw;border-radius:50%;background:#FFF6DA}
+.sc.s-moon .kc-sp i{animation:kcSpark calc(1.6s + var(--r)*1.4s) calc(var(--q)*1.6s) ease-out 2 both}@keyframes kcSpark{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-6cqw) scale(.3)}}
+[data-theme="karwa-chauth-001"] .inv{--foot:url(/engine/templates/karwa-chauth-001/assets/cover.svg);--foot-r:1.2}

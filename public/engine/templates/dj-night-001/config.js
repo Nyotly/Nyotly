@@ -1,21 +1,18 @@
 import { design } from '../../kit.js';
-// DJ night: the view from the DJ's booth. The guest holds the platter; the record spins up, the pads light and the city behind
-// the booth, built from equaliser bars, rises floor by floor.
-// Art: scripts/art/d_dj_night.py. No fixed date in the year. Demo: Saturday, 12 June 2027. Club and DJs are invented. The venue is indoors,
-// because loudspeakers outdoors are not allowed after 10 PM in most places in India (Noise Pollution Rules, 2000).
+// DJ night: a crate of old records on the floor of a basement. The guest flicks through the sleeves until the last one, and that one is the party (own.js). Sleeves, venue and DJs are invented.
+// Artwork: lit pieces made by scripts/art/lit/raatdj.py. Demo date: Saturday 12 June 2027.
 export const config = design({
   id: 'dj-night-001', name: 'Level City', occasion: 'entertainment', for: ['dj-night'], titleSuffix: 'DJ Night invitation',
   words: { name: 'Party or DJ name', sub: 'Line below (e.g. the club and the sound)', date: 'Party date', time: 'Doors open at' },
-  card: { opens: 'Hold to spin the record', style: 'Modern', palette: 'dark',
-    summary: 'A DJ night invitation: guests hold a turntable until the record spins, the pads light up, and a skyline made of equaliser bars rises behind the booth.',
-    features: ['Spin-the-record opening', 'Original turntable and equaliser city', 'Set times for every DJ', 'Age, ID and entry rules', 'Countdown to doors', 'Venue with Google Maps', 'Guest list by RSVP', 'A track of your own'] },
+  card: { opens: 'Flick through the records', style: 'Modern', palette: 'dark',
+    summary: 'A DJ night invitation: a crate of old records on the floor of a basement. Your guest flicks through the sleeves, one after another, until the last one, and that one is your party.',
+    features: ['A crate of records to flick through', 'A speaker to feel in your chest', 'Letter inside a record sleeve', 'Days on lights that jump', 'Rolls, headphones and a record', 'Photos under coloured lamps', 'A cab through the lanes', 'Paper bands for your notes', 'The door list with the guest’s name', 'Shoes that will not stop'] },
   fonts: ['Tilt Neon', 'Red Hat Text:wght@400;500;600;700'],
   palette: { night: '#060A1C', cyan: '#2BE4FF', magenta: '#FF3DBB', violet: '#5A1682', white: '#F1F5FF' },
-  look: { foot: 'scene', cover: 'split', cards: 'panel', count: 'strip', info: 'grid' },
-  live: true, acts: { leave: [200, 560, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
-  opening: { act: 'hold', holdMs: 1700, kicker: 'The booth is yours', sayKick: 'You are on the list for', prompt: 'Hold to spin it up', label: 'Invitation: DJ night',
-    steps: [[60, 'play'], [250, 'drop']], nameAt: 1100, leaveAt: 4800 },
-  music: { mood: 'festive' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:59:00Z',
+  opening: { kicker: 'What shall we play?', sayKick: 'Save your knees for', prompt: 'Flick through them', label: 'Invitation: a DJ night' },
+  music: { mood: 'festive', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Doors in', events: 'Who plays when', venue: 'Find the dance floor', info: 'At the door', rsvp: 'Get on the list', closing: 'Save your knees' },
   demo: {
     cover: { partnerA: 'After Ten', subtitle: 'DJ night at Lower Deck (demo), Pune', heading: 'House, garage and old Bollywood', message: 'Three DJs, one good sound system and a floor with nobody standing at the edge.', date: '2027-06-12', time: '20:30', city: 'Koregaon Park, Pune' },
@@ -26,4 +23,9 @@ export const config = design({
     rsvp: 'The room holds 150. Reply so the door knows your name.', deadline: '2027-06-09', closing: ['Rest your knees', 'Sleep on Friday. We need you on Saturday.', 'Rhea & Farhan']
   }
 });
+config.demo.gallery = { show: true, title: 'Under the lamps', items: [{ photo: 'asset:rhea', caption: 'Rhea, thirty since March' }, { photo: 'asset:farhan', caption: 'Farhan, thirty since April' }] };
+config.assets = {
+  rhea: { src: '/assets/nyotly-birthday/04-adults/woman-floral-top-c.webp', alt: 'A sample photograph of a woman smiling' },
+  farhan: { src: '/assets/nyotly-birthday/04-adults/man-navy-suit-a.webp', alt: 'A sample photograph of a man in a suit' }
+};
 export default config;

@@ -1,0 +1,23 @@
+@import url(/engine/kit.css);
+/* Sunrise Ridge: ink columns and one amber sunrise on cool mist; a quiet serif for the names. */
+[data-theme="business-summit-001"]{--bg:#F1F2F5;--card:#FFFFFF;--ink:#141B33;--soft:#4A5168;--main:#141B33;--main-d:#141B33;--accent:#F39A1F;--title:#141B33;--r:4px;--rb:4px;--seal:4px;--track:-.01em;--name-size:clamp(3rem,14vw,4.8rem);
+  --display:"Instrument Serif",Georgia,serif;--body:"Instrument Sans",system-ui,sans-serif;--divider:url(/engine/templates/business-summit-001/assets/divider.svg);--dw:130px;--dh:30px;--art-h:50svh;--art-pos:50% 70%}
+[data-theme="business-summit-001"] :is(.cover-heading,.eyebrow){color:#8F4A00;letter-spacing:.06em}
+[data-theme="business-summit-001"] .cover-date{font-size:1.75rem}
+[data-theme="business-summit-001"] .invite-card{border-radius:0;box-shadow:none;border-top:6px solid var(--accent)}
+[data-theme="business-summit-001"] .cd-grid{border-bottom:5px solid var(--accent)}
+[data-theme="business-summit-001"] .evs-list{border-bottom:6px solid var(--accent)}
+[data-theme="business-summit-001"] .evs-time{color:#FFC46B!important}
+[data-theme="business-summit-001"] .evs-name{font-size:1.9rem}
+[data-theme="business-summit-001"] .info-item{border-radius:0;box-shadow:none;border-bottom:3px solid var(--accent)}
+[data-theme="business-summit-001"] .info-ico{border-radius:0;color:#FFC46B}
+/* opening: --p raises every column, the ones near the sun first */
+body[data-theme="business-summit-001"] .env.sc{--sc-bg:#0B1126;--sc-ink:#FFF3DC;--sc-accent:#FFC24A;--sc-name:#fff;--sc-say:8.5%;--sc-size:14cqw;--sc-pill:#FFB73F;--sc-pill-ink:#141B33}
+body[data-theme="business-summit-001"] .sc-prompt i{background:#141B33}
+.sc .bar{transform-origin:50% 100%;transform:scaleY(clamp(.16,calc(.16 + (var(--p)*1.75 - var(--d)*.9)*.84),1))}
+.sc .dawn{opacity:calc(var(--p)*.8)}.sc .sunup{transform:translateY(calc((1 - var(--p))*250px))}.sc .rays{opacity:0;transform-origin:50% 100%}
+.sc .people{opacity:0;transform:translateY(8px)}
+.sc.s-dawn .dawn{opacity:1;transition:opacity .8s ease}.sc.s-dawn .rays{opacity:1;transition:opacity 1.2s ease}
+.sc.s-top .bar{transform:none}.sc.s-top .sunup{transform:none}
+.sc.s-dawn .people{opacity:1;transform:none;transition:opacity .7s .3s ease,transform .7s .3s ease}
+[data-theme="business-summit-001"] .inv{--foot:url(/engine/templates/business-summit-001/assets/cover.svg);--foot-r:1.2}

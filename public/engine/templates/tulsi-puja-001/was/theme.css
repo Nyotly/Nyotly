@@ -1,0 +1,26 @@
+@import url(/engine/kit.css);
+/* Tulsi (tulsi-puja-001): sunrise in the courtyard. Terracotta, tulsi green and sunrise peach.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="tulsi-puja-001"]{--bg:#FFF3DF;--card:#FFFCF4;--ink:#3A2418;--soft:#6B4A38;--main:#A63E1C;--main-d:#7E2C12;--accent:#2F6A30;--title:#2F6A30;--name:#A63E1C;--r:12px;--tw:600;--name-size:clamp(2.7rem,12.5vw,4.4rem);--art-h:56svh;--art-pos:50% 72%;--dw:220px;--dh:32px;
+  --display:"Rasa","Tiro Devanagari Hindi",serif;--body:"Red Hat Text","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/tulsi-puja-001/assets/band.svg)}
+[data-theme="tulsi-puja-001"] .cover-heading{letter-spacing:.06em}
+[data-theme="tulsi-puja-001"] .evs-time{background:#2F6A30!important}
+[data-theme="tulsi-puja-001"] .invite-card{border-radius:12px;background:linear-gradient(#FFFCF4,#FFF0D8);box-shadow:inset 0 0 0 2px #A63E1C,inset 0 0 0 8px #FFFCF4,inset 0 0 0 9px #2F6A30}
+/* a painted frieze of dots, like the planter's rim */
+[data-theme="tulsi-puja-001"] .sec-countdown{max-width:none;background:radial-gradient(circle,#FFF1D6 0 5px,transparent 5.6px) 0 8px/26px 26px repeat-x,radial-gradient(circle,#FFF1D6 0 5px,transparent 5.6px) 0 calc(100% - 8px)/26px 26px repeat-x,linear-gradient(#A63E1C,#A63E1C) 0 0/100% 42px no-repeat,linear-gradient(#A63E1C,#A63E1C) 0 100%/100% 42px no-repeat,#FFE3B8;padding-top:92px;padding-bottom:92px}
+[data-theme="tulsi-puja-001"] .sec-rsvp{max-width:none;background:radial-gradient(60% 50% at 50% 66%,#FFD48A,transparent)}
+[data-theme="tulsi-puja-001"] .rsvp-seal{box-shadow:0 0 0 5px #FFF3DF,0 0 0 9px #2F6A30}
+[data-theme="tulsi-puja-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="tulsi-puja-001"] .env.sc{--sc-bg:#4A3A5E;--sc-ink:#5A1E0C;--sc-name:#7A1A10;--sc-accent:#FFC46A;--sc-hi:#FFD98A;--sc-pill:rgba(40,20,40,.72);--sc-pill-ink:#FFF6E6;--sc-say:11%;--sc-size:14.5cqw}
+body[data-theme="tulsi-puja-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+body[data-theme="tulsi-puja-001"] .env.sc>.sc-plaque{color:#FFF4E0}
+.sc .sun{opacity:.4;transform:translateY(120px)}.sc.s-go .sun{opacity:1;transform:none;transition:transform 2.4s .5s cubic-bezier(.2,.7,.3,1),opacity 1.6s .5s}.sc .cool{opacity:1}.sc.s-go .cool{opacity:0;transition:opacity 1.9s .5s ease}
+.sc .lota{transform:translate(26px,-14px) rotate(56deg)}.sc.s-go .lota{transform:none;transition:transform .7s cubic-bezier(.4,0,.3,1)}.sc .water{opacity:0}.sc.s-go .water{opacity:1;transition:opacity .3s .6s}
+.sc .swg{opacity:0}.sc.s-fin .swg{opacity:1;transition:opacity 0.8s 0s ease}
+.sc .flame{opacity:0}.sc.s-fin .flame{opacity:1;transition:opacity 0.5s 0s ease}
+.sc.s-fin .flame{animation:scFl 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
+.sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
+/* end opening */
+[data-theme="tulsi-puja-001"] .inv{--foot:url(/engine/templates/tulsi-puja-001/assets/cover.svg);--foot-r:1.2}

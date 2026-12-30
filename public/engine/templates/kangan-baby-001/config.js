@@ -14,9 +14,9 @@ export const config = {
   catalogue: {
     opening: 'bangles', palette: 'jewel', style: "Festive",
     cover: '/img/designs/kangan',
-    summary: "Guests push a rod of glass bangles aside to find the name. Every part of the page is a ring of glass, lac or gold, with bells that swing as they scroll and a loose bangle that rolls between them.",
+    summary: 'Guests push a rod of glass bangles aside to find the name. Inside, a kaleidoscope of broken glass, a basket from the bangle market, photos in spinning rings and a clapping game to end on.',
     formats: ['Invitation website'],
-    features: ["Glass bangles guests push by hand", "Every part inside a ring", "Bells that swing with the scroll", "Glass & gold bangle artwork", "Countdown", "Ceremony programme", "Venue with Google Maps", "Good to know", "Guest RSVP", "Background music"],
+    features: ['Glass bangles guests push by hand', 'A kaleidoscope to turn', 'Letter wrapped in newspaper', 'Days in a lidded basket', 'A bangle to toss for every hour', 'Photos in three spinning rings', 'A cycle rickshaw to the door', 'A bangle for every note', 'Guest’s name on her door', 'A clapping game'],
     price: 499
   },
 
@@ -25,20 +25,19 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Rozha+One&family=Poppins:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
-  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
-  decor: { cover: [{ cls: 'k-art', src: '/engine/templates/kangan-baby-001/assets/stage.svg' }] },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
   live: true,
-  own: true, since: '2026-12-25T21:35:00Z',   // own.js: the opening and the page
+  own: true, since: '2026-12-30T03:40:00Z', first: '2026-12-25T21:35:00Z',   // own.js: the opening and the page
   opening: { type: 'own', sayKick: 'You are invited to', prompt: 'Push the bangles aside', label: 'Invitation: push the glass bangles aside' },
-  music: { mood: 'cheerful', volume: .32, fadeInMs: 2500 },
+  music: { mood: 'cheerful', volume: .32, fadeInMs: 2500, optIn: true },
 
-  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
+  sectionOrder: ['cover', 'invite', 'countdown', 'events', 'gallery', 'venue', 'info', 'family', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
   eyebrows: {"countdown": "Counting the days", "events": "The celebration", "venue": "Where", "info": "Good to know", "rsvp": "RSVP"},
-  assets: {},
+  assets: { ma: { src: '/assets/nyotly-birthday/32-family-moments/family-mother-blessing.webp', alt: 'A sample photograph of a mother and child' }, girl: { src: '/assets/nyotly-birthday/32-family-moments/family-flowers-girl.webp', alt: 'A sample photograph of a girl with flowers' } },
 
   schema: celebrationSchema({
     cover: { nameLabel: "Celebration (e.g. Nandini’s Godh Bharai)", subtitleLabel: "Line below (e.g. with love from Varun & both families)", dateLabel: 'Date', timeLabel: 'Start time' },
-    defaults: {"cover.heading": "Come fill her lap with blessings", "countdown.title": "Until the Godh Bharai", "events.title": "The celebration", "events.layout": "spotlight", "events.timer": "none", "venue.title": "Rose Haveli", "info.title": "Good to know", "rsvp.title": "Will you bless her?", "closing.title": "With love and blessings", "invite.blessing": ""} }),
+    defaults: {"cover.heading": "Come fill her lap with blessings", "countdown.title": "Until the Godh Bharai", "events.title": "The celebration", "events.layout": "spotlight", "events.timer": "none", "venue.title": "Where", "info.title": "Good to know", "rsvp.title": "Will you bless her?", "closing.title": "With love and blessings", "invite.blessing": ""} }),
 
   demo: {
   "cover": {
@@ -87,7 +86,7 @@ export const config = {
         "start": "12:30",
         "end": "",
         "venue": "The haveli courtyard (demo)",
-        "description": "Dholak songs and baby-guessing games.",
+        "description": "Dholak songs, and a game nobody lets her lose.",
         "style": "classic",
         "tone": "auto",
         "dressCode": ""
@@ -131,11 +130,7 @@ export const config = {
     "groomFamily": "",
     "message": ""
   },
-  "gallery": {
-    "show": false,
-    "title": "Moments",
-    "items": []
-  },
+  "gallery": { "show": true, "title": "Always bangles", "items": [{ "photo": "asset:girl", "caption": "Nandini at seven, wrists already full" }, { "photo": "asset:ma", "caption": "Ma, who bought every one" }] },
   "info": {
     "show": true,
     "title": "Good to know",

@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Office retirement: a formal, dignified send-off. The guest holds to wind a gold wristwatch; when it is wound, the olive office
-// door with its brass plate opens on a garden with a bench, a champa (frangipani) tree and a watering can.
-// Art: scripts/art/d_office_retirement.py. Demo date: Friday 30 April 2027 (last day of the month, the usual last working day at superannuation).
+// Office retirement: the last page of a ledger, every entry in. The guest draws the line under the total with a fountain pen, the second line follows, and the name is spoken (own.js). Artwork: lit
+// pieces made by scripts/art/lit/retire.py. Demo date: Friday 30 April 2027 (last day of the month, the usual last working day at superannuation).
 export const config = design({
   id: 'office-retirement-001', name: 'Time Well Kept', occasion: 'corporate', for: ['office-retirement'], titleSuffix: 'Retirement ceremony invitation',
   words: { name: 'Name of the person retiring', sub: 'Post and years of service', date: 'Date of the ceremony', time: 'Start time' },
-  card: { opens: 'Hold to wind the watch', style: 'Luxury', palette: 'dark',
-    summary: 'An office retirement invitation: guests hold to wind a gold wristwatch, then the office door opens on a garden bench under a champa tree in evening light.',
-    features: ['Gold watch opening', 'Garden at dusk cover', 'Programme for the ceremony', 'Countdown to the evening', 'Venue with Google Maps', 'RSVP for colleagues and family'] },
+  card: { opens: 'Draw the line under the total', style: 'Luxury', palette: 'dark',
+    summary: 'An office retirement invitation: the last page of a ledger, with every entry in. Your guest draws the line under the total with a fountain pen, and the name is spoken with thanks.',
+    features: ['A line to draw with a fountain pen', 'A champa tree over a bench', 'Letter in the service file', 'Days on a gold wristwatch', 'A silver tray for every item', 'Photos in an old album', 'The white office car', 'Glass paperweights for your notes', 'A brass plate with the guest’s name', 'A young champa to water'] },
   fonts: ['Marcellus', 'Mulish:wght@400;600;700'],
   palette: { olive: '#262B14', moss: '#4B5424', gold: '#E6C878', leather: '#6A3D20', ivory: '#F4EFD9' },
-  look: { foot: 'wide', cover: 'full', cards: 'path', count: 'big', info: 'list' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [200, 300, 2.4], rsvp: { cam: [200, 360, 400], ar: 1 } },
-  opening: { act: 'hold', holdMs: 2000, kicker: 'A working life, on time', sayKick: 'With gratitude to', prompt: 'Hold to wind the watch', label: 'Invitation to an office retirement ceremony',
-    steps: [[250, 'open'], [500, 'rest']], nameAt: 1700, leaveAt: 5200 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:23:00Z',
+  opening: { kicker: 'Every entry is in', sayKick: 'With gratitude to', prompt: 'Draw the last line', label: 'Invitation to an office retirement ceremony' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Days until the ceremony', events: 'Order of the evening', venue: 'Where we gather', family: 'With the family', info: 'Kindly note', rsvp: 'Will you honour us?' },
   demo: {
     cover: { partnerA: 'Vasudha Kelkar', subtitle: 'Chief Accounts Officer, retiring after 34 years', heading: 'Retirement ceremony', message: 'You are requested to join us as we thank a colleague whose word and whose figures were always right.', date: '2027-04-30', time: '16:00', city: 'Nagpur, Maharashtra' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Please reply so that we can keep a seat for you and your family.', deadline: '2027-04-24', closing: ['With respect and thanks', 'The office will open on Monday as it always does. It will feel different.', 'The Director and staff']
   }
 });
+config.demo.gallery = { show: true, title: 'From the office album', items: [{ photo: 'asset:vasudha', caption: 'Smt. Kelkar, at the annual day' }, { photo: 'asset:director', caption: 'The Director, who learnt his figures from her' }] };
+config.assets = {
+  vasudha: { src: '/assets/nyotly-birthday/04-adults/woman-maroon-saree-b.webp', alt: 'A sample photograph of a woman in a saree' },
+  director: { src: '/assets/nyotly-birthday/04-adults/man-navy-suit-a.webp', alt: 'A sample photograph of a man in a suit' }
+};
 export default config;

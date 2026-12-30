@@ -6,16 +6,14 @@ import { design } from '../../kit.js';
 export const config = design({
   id: 'mundan-001', name: 'Pehli Lat', occasion: 'baby-shower', for: ['mundan'], titleSuffix: 'Mundan ceremony invitation',
   words: { name: 'Child’s name', sub: 'Line below (e.g. mundan sanskar)', date: 'Mundan date', time: 'Muhurat time' },
-  card: { opens: 'Draw the yellow cloth aside', style: 'Traditional', palette: 'light',
-    summary: 'A mundan invitation by the Ganga: guests draw a yellow cloth off a brass thali, and the first curl floats away on a peepal leaf as the sun rises.',
-    features: ['Draw-the-cloth opening', 'Original Ganga ghat artwork', 'Hindi heading', 'Muhurat, puja and lunch timings', 'Travel notes for family', 'Countdown', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
+  card: { opens: 'Stroke the curls away', style: 'Traditional', palette: 'light',
+    summary: 'A mundan invitation by the Ganga: a very small head, seen from behind. Your guest strokes it and the curls let go one by one into a yellow cloth, until the sun is up.',
+    features: ['Curls that come away under a finger', 'Caps to try on a very small head', 'Letter tied in a yellow cloth', 'Days on a leaf in the river', 'A ghat umbrella for every hour', 'Photos through a coin telescope', 'A ropeway to the ghat', 'Monkeys who have your things', 'A sun cap with the guest’s name', 'Hair that grows back when watered'] },
   fonts: ['Yatra One', 'Hind:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { mist: '#EAF5F6', river: '#125A75', haldi: '#F2B01E', mauli: '#B8261F', ink: '#12323F' },
-  look: { foot: 'wide', cover: 'full', cards: 'ticket', count: 'tiles', info: 'list' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [200, 330, 2.2], rsvp: { cam: [200, 470, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'x', by: 200, dir: 1 }, kickerHi: 'मुंडन संस्कार', kicker: 'The first curl goes to Ganga ji', sayKick: 'Come and bless', prompt: 'Draw the cloth aside', label: 'Invitation: Mundan ceremony',
-    steps: [[80, 'open'], [700, 'dawn'], [1300, 'float']], nameAt: 2300, leaveAt: 5700 },
-  music: { mood: 'devotional' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:51:00Z',
+  opening: { kickerHi: 'मुंडन संस्कार', kicker: 'Two years of curls', sayKick: 'Come and bless', prompt: 'Stroke the curls away', label: 'Invitation: Mundan ceremony' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'His last few days of curls', events: 'By the river', venue: 'Meet us at the ghat', info: 'For your journey', rsvp: 'Will you be with us?' },
   demo: {
     cover: { partnerA: 'Rudransh', subtitle: 'Mundan sanskar', heading: 'A small head, a big day', message: 'Two years of curls, one brave little boy. Please come and bless him by the Ganga.', date: '2027-05-12', time: '08:15', city: 'Haridwar, Uttarakhand' },
@@ -26,4 +24,10 @@ export const config = design({
     rsvp: 'Tell us your train or car timing in the message.', deadline: '2027-05-03', closing: ['See you by the river', 'The hair will grow back. The blessings will stay.', 'The Rawat family']
   }
 });
+config.demo.gallery = { show: true, title: 'While there was still hair', items: [{ photo: 'asset:mother', caption: 'Ma, who is not crying' }, { photo: 'asset:elder', caption: 'Dadi, who is' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  mother: { src: `${LIB}family-mother-hug.webp`, alt: 'A sample photograph of a mother and child' },
+  elder: { src: `${LIB}family-grandparents-blessing.webp`, alt: 'A sample photograph of a family with grandparents' }
+};
 export default config;

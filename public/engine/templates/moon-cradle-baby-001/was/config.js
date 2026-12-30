@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:35:15Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T03:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Moon Cradle v2 (moon-cradle-baby-001) — Baby welcome. Premium pass, Dec 2026.
 // "Lori": a crescent-moon palna rocks to a lullaby as the stars hush on, then night turns to a soft dawn. Inside, a watercolour
@@ -18,9 +18,9 @@ export const config = {
   catalogue: {
     opening: 'lori', palette: 'pastel', style: 'Storybook',
     cover: '/img/designs/moon-cradle',
-    summary: 'Rock a crescent-moon palna to a lullaby and watch night turn to dawn — a soft storybook invitation for a Naamkaran, Annaprashan or baby welcome.',
+    summary: 'Rock a crescent-moon palna with your finger: with every swing the town grows darker and more stars come out. Then one night sky, from bedtime to dawn, for a Naamkaran, Annaprashan or baby welcome.',
     formats: ['Invitation website'],
-    features: ['Rock-the-cradle lullaby opening', 'Moon-cradle (palna) artwork', 'Celebration programme', 'Countdown', 'Venue with Google Maps', 'Photo gallery', 'Guest RSVP', 'Background music'],
+    features: ['A cradle guests really rock', 'A constellation for every part', 'A moon that grows full by the day', 'Celebration programme', 'Venue with Google Maps', 'Photo gallery', 'Guest RSVP', 'Background music'],
     price: 499
   },
 
@@ -30,15 +30,11 @@ export const config = {
     palette: { sky: '#DCE8F5', blush: '#F4C9CC', night: '#3A4A78', gold: '#D4AF6A', ivory: '#FFFBF5' }
   },
 
-  look: { foot: 'scene', cover: 'poster', cards: 'path', count: 'round', info: 'chips' },   // layout choices of the design kit (kit.css)
+  look: { cover: 'poster', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/moon-cradle-baby-001/assets/stage.svg' }] },
-  live: true, acts: { leave: [200, 540, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
-  opening: {
-    type: 'scene', act: 'tap', scene: '/engine/templates/moon-cradle-baby-001/assets/scene.svg',
-    kicker: 'Lori · a lullaby', kickerHi: 'Someone little is waiting', kickerLang: 'en', sayKick: 'Come and bless',
-    prompt: 'Tap to rock the cradle', label: 'Baby welcome invitation',
-    steps: [[1200, 'fin']], nameAt: 1700, leaveAt: 5600
-  },
+  live: true,
+  own: true, since: '2026-12-25T20:35:15Z',   // own.js: the opening and the page
+  opening: { type: 'own', kicker: 'Rock the cradle, the stars will do the rest', sayKick: 'Come and bless', prompt: 'Rock the cradle, side to side', label: 'Baby welcome invitation: rock the cradle' },
   music: { mood: 'cheerful', volume: .3, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],

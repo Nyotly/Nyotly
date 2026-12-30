@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Office farewell: a colleague's last afternoon. The guest packs the five things left on the desk into a cardboard box, and the
-// team's doodles and signatures appear on it. Different from the travel suitcase of farewell-party: this one stays at the desk.
-// Art: scripts/art/d_office_farewell.py. Demo date: Friday 25 June 2027 (free choice; a last working day).
+// Office farewell: a colleague's last afternoon. One drawer is still full; the guest pulls it open and an envelope from everybody comes up between the stapler, the mug and the cactus (own.js).
+// Artwork: lit pieces made by scripts/art/lit/vida.py. Demo date: Friday 25 June 2027 (free choice; a last working day).
 export const config = design({
   id: 'office-farewell-001', name: 'Last Box, Lots of Love', occasion: 'corporate', for: ['office-farewell'], titleSuffix: 'Office farewell invitation',
   words: { name: 'Name of the colleague', sub: 'Line below the name', date: 'Farewell date', time: 'Start time' },
-  card: { opens: 'Pack five desk things', style: 'Playful', palette: 'light',
-    summary: 'An office farewell invitation: guests pack the last five things from the desk into a cardboard box, then the whole team’s doodles and signatures appear on it.',
-    features: ['Pack the box opening', 'Signed card cover', 'Programme for the last day', 'Countdown to the farewell', 'Venue with Google Maps', 'Team RSVP'] },
+  card: { opens: 'Open the last drawer', style: 'Playful', palette: 'light',
+    summary: 'An office farewell invitation: one drawer is still full. Your guest pulls it open, and between the stapler, the good mug and the cactus there is an envelope from everybody.',
+    features: ['One last drawer to open', 'A box that is going home', 'A big card from everyone', 'Days on a tear-off calendar', 'Kettle, sand timer and bun maska', 'Photos on the old office computer', 'An autorickshaw for two bus stops', 'Mugs for your notes', 'A card your guest can sign', 'One more round of tea'] },
   fonts: ['Shantell Sans:wght@500;600;700', 'Karla:wght@400;600;700'],
   palette: { teal: '#11696D', kraft: '#E3B27A', coral: '#E8674A', aqua: '#BFE5E0', white: '#FFFFFF' },
-  look: { foot: 'scene', cover: 'poster', cards: 'plain', count: 'line', info: 'notes' },
-  live: true, acts: { leave: [200, 460, 2.4], rsvp: { cam: [200, 480, 390], ar: 1 } },
-  opening: { act: 'each', eachWait: 900, kicker: 'The desk is almost empty', sayKick: 'One more round of tea with', prompt: 'Tap to pack each thing', label: 'Invitation to an office farewell',
-    steps: [[50, 'full'], [250, 'signed']], nameAt: 1700, leaveAt: 5100 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:12:00Z',
+  opening: { kicker: 'One drawer is still full', sayKick: 'One more round of tea with', prompt: 'Pull the drawer open', label: 'Invitation to an office farewell' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Left on the calendar', events: 'The last afternoon', venue: 'Same floor as always', info: 'Before you come', rsvp: 'Will you be there to wave?' },
   demo: {
     cover: { partnerA: 'Nilofar Kazi', subtitle: 'leaves us after nine years at desk 14', heading: 'Office farewell', message: 'Nilofar taught most of us the filing system and all of us how to make proper tea. Come and say thank you.', date: '2027-06-25', time: '16:30', city: 'Pune, Maharashtra' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Former colleagues are very welcome. Just tell us your name for the gate pass.', deadline: '2027-06-23', closing: ['Not far away', 'Her new office is two bus stops from here. The tea will continue.', 'Rohan, Sayali, Imtiaz and the accounts team']
   }
 });
+config.demo.gallery = { show: true, title: 'Found on the old computer', items: [{ photo: 'asset:sayali', caption: 'Sayali, desk 13' }, { photo: 'asset:imtiaz', caption: 'Imtiaz, who still owes everybody lunch' }] };
+config.assets = {
+  sayali: { src: '/assets/nyotly-birthday/04-adults/woman-lilac-dress-d.webp', alt: 'A sample photograph of a woman smiling' },
+  imtiaz: { src: '/assets/nyotly-birthday/04-adults/man-navy-suit-a.webp', alt: 'A sample photograph of a man smiling' }
+};
 export default config;

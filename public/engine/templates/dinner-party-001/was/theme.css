@@ -1,0 +1,41 @@
+@import url(/engine/kit.css);
+/* Five Candles: midnight green, apricot linen, raspberry ink. The name and the menu are written by hand (Nanum Pen Script); Young Serif sets the rest. */
+[data-theme="dinner-party-001"]{--bg:#0F332D;--card:#FFF3E0;--ink:#FFF3E0;--soft:#D8E4D6;--main:#FFBE8C;--main-d:#FFBE8C;--on:#0B2521;--accent:#F28F56;--title:#FFE1C4;--line:#ffbe8c4d;--r:14px;--track:0;
+  --display:"Young Serif",Georgia,serif;--hand:"Nanum Pen Script",cursive;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/dinner-party-001/assets/divider.svg);--dw:220px;--dh:38px;--art-h:46svh;--art-pos:50% 100%;--name-size:clamp(4.4rem,22vw,6.4rem);--name-size-wide:clamp(6rem,10vw,9.6rem);
+  --linen:repeating-linear-gradient(90deg,#F6A86F 0 26px,#FFE3C2 26px 52px)}
+/* paper: everything the host wrote on */
+[data-theme="dinner-party-001"] :is(.cover-inner,.invite-card,.evs-list,.vn-card,.info-item,.rsvp-form,.rsvp-thanks){--ink:#0F332D;--soft:#3F5B52;--main:#A62F45;--name:#A62F45;--title:#0F332D;--on:#fff;--line:#0f332d33;color:var(--ink)}
+[data-theme="dinner-party-001"] :is(.cover-names,.invite-names){font-family:var(--hand);line-height:.8;letter-spacing:-.01em}
+[data-theme="dinner-party-001"] .invite-names{font-size:clamp(3.6rem,18vw,5rem)}
+[data-theme="dinner-party-001"] .cover-heading{text-transform:none;letter-spacing:0;font-size:1.02rem}
+[data-theme="dinner-party-001"] .cover-inner{border-radius:4px 4px 14px 14px;border-top:0}
+[data-theme="dinner-party-001"] .invite-hosts{font:400 1.4rem/1.25 var(--display)}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="dinner-party-001"] .inv:not(.inv-story) .sec-cover{background:#FFF3E0}[data-theme="dinner-party-001"] .inv:not(.inv-story) .scroll-cue{color:#A62F45}}
+/* the linen runner */
+[data-theme="dinner-party-001"] .sec-invite{max-width:none;background:var(--linen) 50% 0}[data-theme="dinner-party-001"] .sec-invite::before{display:none!important}
+[data-theme="dinner-party-001"] .invite-card{box-shadow:0 22px 34px -20px #5b2b1c}
+/* the menu: one tall sheet, dishes in the cook's hand */
+[data-theme="dinner-party-001"] .inv .evs-list{display:flex!important;flex-direction:column;gap:0!important;max-width:460px!important;margin-inline:auto;padding:26px 8px 18px;background:#FFF3E0;border-radius:4px;box-shadow:inset 0 0 0 8px #FFF3E0,inset 0 0 0 9.5px #F28F56,0 26px 44px -26px #000}
+[data-theme="dinner-party-001"] .evs{width:100%;max-width:none!important;flex:none!important;background:none;box-shadow:none}
+[data-theme="dinner-party-001"] .evs-body{padding:14px 22px 14px}
+[data-theme="dinner-party-001"] .evs-name{font-family:var(--hand);font-size:clamp(2.5rem,11.5vw,3.2rem);line-height:.95;color:#A62F45}
+[data-theme="dinner-party-001"] .evs-desc{font:400 1.12rem/1.5 var(--display);color:#0F332D}
+[data-theme="dinner-party-001"] .evs+.evs .evs-body::before{content:"";display:block;width:150px;height:26px;margin:0 auto 8px;background:var(--divider) center/contain no-repeat}
+[data-theme="dinner-party-001"] .evs-dress{background:#FFD9B5}
+[data-theme="dinner-party-001"] .sec-countdown .cd-cell b{font-family:var(--hand);font-size:clamp(3.6rem,17vw,5rem);line-height:.85;color:#FFBE8C}
+[data-theme="dinner-party-001"] .info-item:nth-child(4n+2),[data-theme="dinner-party-001"] .info-item:nth-child(4n+3){background:#FFD9B5}[data-theme="dinner-party-001"] .info-item b{font-family:var(--display);font-weight:400}
+/* reply: a plate at your place */
+[data-theme="dinner-party-001"] .sec-rsvp{max-width:none;padding-top:86px;padding-bottom:86px;background:linear-gradient(#FFF3E0,#FFF3E0) 50% 50%/min(88%,520px) calc(100% - 68px) no-repeat,var(--linen) 50% 0;--ink:#0F332D;--soft:#0F332D;--title:#0F332D;--main:#A62F45;--on:#fff}
+[data-theme="dinner-party-001"] .sec-rsvp::before{display:none!important}
+[data-theme="dinner-party-001"] .rsvp-seal{width:168px;height:168px;color:#A62F45;background:radial-gradient(circle,#FFFBEF 0 52px,#E6D8C0 53px 55px,#FFFBEF 56px);box-shadow:0 0 0 4px #2E6450,0 0 0 9px #FFFBEF,0 0 0 11px #2E6450,0 22px 26px -8px #5b2b1c80}
+[data-theme="dinner-party-001"] .rsvp-seal span{font-family:var(--hand);font-size:2.6rem}
+[data-theme="dinner-party-001"] .closing-sig{font-family:var(--hand);font-size:2.6rem;line-height:1}
+/* opening */
+body[data-theme="dinner-party-001"] .env.sc{--sc-bg:#061F1B;--sc-ink:#FFF3E0;--sc-accent:#FFBE8C;--sc-name:#FFC79A;--sc-say:6.6%;--sc-size:21cqw;--sc-pill:#0A2622}
+body[data-theme="dinner-party-001"] .sc-name{font-family:"Nanum Pen Script",cursive;line-height:.78}
+.sc .dpF{transform-origin:50% 100%;transform:scale(0)}.sc .dpC.on .dpF{transform:none;transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.sc:not(.s-begun) .c4{animation:dpNod 3s ease-in-out infinite}@keyframes dpNod{0%,70%,100%{transform:none}78%{transform:rotate(-2deg)}88%{transform:rotate(2deg)}}
+.sc .dpC{transform-origin:50% 100%}
+.sc .dpD{transition:opacity .7s ease}.sc:has(.c0.on) .d0,.sc:has(.c1.on) .d1,.sc:has(.c2.on) .d2,.sc:has(.c3.on) .d3,.sc:has(.c4.on) .d4{opacity:0}
+.sc .dpWarm{opacity:0}.sc.s-lit .dpWarm{opacity:1;transition:opacity 1.2s ease}
+[data-theme="dinner-party-001"] .inv{--foot:url(/engine/templates/dinner-party-001/assets/cover.svg);--foot-r:1.2}

@@ -1,0 +1,55 @@
+@import url(/engine/kit.css);
+/* Laal Chunariya: a red chunri with gota zigzag at every edge. Rozha One, heavy and festive like a chowki banner. */
+[data-theme="mata-ki-chowki-001"]{--bg:#8A0B34;--card:#74082B;--ink:#FFF5E6;--soft:#FBD9D3;--main:#FFD98A;--on:#4A0618;--main-d:#4A0618;--accent:#FFB84A;--title:#FFE6AE;--name:#FFE6AE;--r:10px;--tw:400;--line:rgba(255,217,138,.42);
+  --display:"Rozha One","Tiro Devanagari Hindi",serif;--body:"Martel Sans",system-ui,sans-serif;--divider:url(/engine/templates/mata-ki-chowki-001/assets/divider.svg);--dw:220px;--dh:42px;
+  --butti:radial-gradient(circle,rgba(255,220,122,.5) 0 1.6px,transparent 2.2px) 0 0/34px 34px,radial-gradient(circle,rgba(255,220,122,.32) 0 1.2px,transparent 1.8px) 17px 17px/34px 34px;
+  --gota:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M0 0h24v5L12 17 0 5z' fill='%23FFD98A'/%3E%3Cpath d='M0 5L12 17 24 5' fill='none' stroke='%23A8701A'/%3E%3Ccircle cx='12' cy='7' r='2.4' fill='%23C3143F'/%3E%3C/svg%3E")}
+body[data-theme="mata-ki-chowki-001"] .music-ctl{--on:#FFE6AE}
+[data-theme="mata-ki-chowki-001"] .inv[data-lcover=frame] .cover-inner{padding:18svh clamp(44px,12vw,56px) 16svh}
+[data-theme="mata-ki-chowki-001"] .sec-cover .scroll-cue{bottom:17.5svh}
+[data-theme="mata-ki-chowki-001"] .cal-links :is(a,button){letter-spacing:.03em}
+[data-theme="mata-ki-chowki-001"] .inv .evs-dress{color:#FFE6AE;--ink:#FFE6AE}
+[data-theme="mata-ki-chowki-001"] :is(.sec-countdown,.sec-info,.sec-rsvp){max-width:none;position:relative;background:#A50F3E;--soft:#FFE7DF}
+[data-theme="mata-ki-chowki-001"] .sec-countdown{background:var(--butti),#A50F3E}
+[data-theme="mata-ki-chowki-001"] :is(.sec-countdown,.sec-info,.sec-rsvp)::after{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:var(--gota) 50% 0/24px 20px repeat-x}
+[data-theme="mata-ki-chowki-001"] .inv .invite-card{border-radius:0;box-shadow:none;border:0;padding-block:54px;background:var(--gota) 50% 0/24px 20px repeat-x,linear-gradient(#74082B,#74082B);position:relative}
+[data-theme="mata-ki-chowki-001"] .inv .invite-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;transform:scaleY(-1);background:var(--gota) 50% 0/24px 20px repeat-x}
+[data-theme="mata-ki-chowki-001"] .invite-blessing{font-size:1.7rem}
+/* round counters are bangles */
+[data-theme="mata-ki-chowki-001"] .inv .cd-cell{box-shadow:inset 0 0 0 3px #FFD98A,inset 0 0 0 7px #C3143F,inset 0 0 0 9px #FFD98A;background:#5E0622}
+[data-theme="mata-ki-chowki-001"] .inv .evs-list{border-radius:0;padding:26px 0 14px;position:relative;box-shadow:0 0 0 5px #8A0B34,0 0 0 7px #FFD98A}
+[data-theme="mata-ki-chowki-001"] .inv .evs{--ink:#4A0618;--soft:#4A0618}
+[data-theme="mata-ki-chowki-001"] .rsvp-seal{box-shadow:0 0 0 5px #A50F3E,0 0 0 9px #C3143F,0 0 0 12px #FFD98A}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  body[data-theme="mata-ki-chowki-001"] .inv[data-lcover=frame]:not(.inv-story) .sec-cover{width:min(100%,54svh);min-width:470px;padding-inline:0}
+  body[data-theme="mata-ki-chowki-001"] .inv[data-lcover=frame]:not(.inv-story) .cover-inner{padding:20svh 52px 21svh}
+  body[data-theme="mata-ki-chowki-001"] .inv[data-lcover=frame]:not(.inv-story) .cover-names{font-size:2.8rem}
+  body[data-theme="mata-ki-chowki-001"]{background:var(--butti),#74082B}body[data-theme="mata-ki-chowki-001"] .inv{background:none}}
+/* opening */
+body[data-theme="mata-ki-chowki-001"] .env.sc{--sc-bg:#4A0618;--sc-ink:#FFF5E6;--sc-accent:#FFD98A;--sc-name:#FFE6AE;--sc-say:8.5%;--sc-size:12cqw;--sc-pill:rgba(60,4,20,.88)}
+.env.sc .worn{opacity:0;transform-origin:50% 0;transform:translateY(-46px) scale(.5,.2)}
+.env.sc .crown{opacity:0;transform:translateY(-70px) scale(.8)}
+.env.sc .lit{opacity:0}.env.sc :is(.jot,.flame){transform:scale(0);transform-origin:50% 100%}
+.env.sc .jot{transform-origin:50% 62%}
+.env.sc .offer{transition:transform 1s cubic-bezier(.3,.9,.3,1),opacity .4s ease .55s}
+.env.sc .offer:not(.on){animation:mcBob 4.6s ease-in-out infinite}.env.sc .o1:not(.on){animation-delay:-1.6s}.env.sc .o2:not(.on){animation-delay:-3s}
+@keyframes mcBob{50%{transform:translateY(-5px)}}
+.env.sc .o0.on{transform:translate(124px,-226px) scale(.6);opacity:0}
+.env.sc .o1.on{transform:translate(-64px,-122px) scale(.62)}
+.env.sc .o2.on{transform:translate(-14px,-58px) scale(.7);opacity:0}
+.env.sc .sc-pic:has(.o0.on) .worn{opacity:1;transform:none;transition:transform 1s cubic-bezier(.25,.9,.3,1) .45s,opacity .35s ease .4s}
+.env.sc .sc-pic:has(.o2.on) .jot{transform:none;transition:transform .8s cubic-bezier(.3,1.4,.5,1) .55s}
+.env.sc.s-lamps .flame{transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.env.sc.s-lit .dusk{opacity:0;transition:opacity .9s ease}.env.sc.s-lit .lit{opacity:1;transition:opacity 1s ease}
+.env.sc.s-crown .crown{opacity:1;transform:none;transition:transform 1.1s cubic-bezier(.2,.9,.3,1),opacity .5s ease}
+.env.sc.s-crown .mcPet i{animation:mcFall calc(2.6s + var(--r)*2s) calc(var(--q)*1.3s) ease-in both}
+.mcPet i{left:calc(var(--r)*100%);top:-4%;width:3.2cqw;height:2.6cqw;border-radius:70% 20% 70% 20%;background:#F0355E}.mcPet i:nth-child(3n){background:#FFC83A}.mcPet i:nth-child(4n){background:#FFE6AE;width:1.6cqw;height:1.6cqw;border-radius:50%}
+@keyframes mcFall{0%{opacity:0;transform:none}10%{opacity:1}100%{opacity:.9;transform:translate(calc((var(--q) - .5)*36cqw),108cqh) rotate(calc(var(--r)*720deg))}}
+[data-theme="mata-ki-chowki-001"] .inv{--foot:url(/engine/templates/mata-ki-chowki-001/assets/cover.svg);--foot-r:2.05}
+[data-theme="mata-ki-chowki-001"] .inv{--rim-t:.18;--rim-b:.18}
+@media (max-width:480px){body[data-theme="mata-ki-chowki-001"] .inv .cover-inner{padding-left:15vw;padding-right:15vw}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="mata-ki-chowki-001"] .inv{--rim-t:.16;--rim-b:.3}@media (max-width:899px){body[data-theme="mata-ki-chowki-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:16fr 54fr 30fr;justify-content:stretch;align-content:stretch}body[data-theme="mata-ki-chowki-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="mata-ki-chowki-001"] .inv .sec-cover .cover-inner{padding-inline:19vw!important}}

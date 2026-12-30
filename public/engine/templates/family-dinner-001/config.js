@@ -1,21 +1,18 @@
 import { design } from '../../kit.js';
-// Family dinner: a Mysuru oota on a brass thali, on a red-oxide floor. The guest taps five waiting katoris; each hops to its place,
-// then rice, happala, holige and pickle land and the thali fills the screen. Art: scripts/art/d_family_dinner.py.
-// Demo date: Saturday 12 June 2027 (free choice). Dishes are Kannada home food: sambar (huli), beans palya, kosambari, majjige huli, payasa.
-// ಊಟಕ್ಕೆ ಬನ್ನಿ (ootakke banni) = come and eat.
+// Family dinner: a brass pot of curd, a wooden churner and a rope. The guest pulls the rope to one side and then the other until the butter comes up (own.js). The dishes are Mysuru home cooking.
+// Artwork: lit pieces made by scripts/art/lit/ajji.py. Demo date: Saturday 12 June 2027.
 export const config = design({
   id: 'family-dinner-001', name: 'Oota at Eight', occasion: 'parties', for: ['family-dinner'], titleSuffix: 'Family dinner invitation', single: true,
   words: { name: 'Dinner name or family name', sub: 'Line below the name', date: 'Dinner date', time: 'Dinner time' },
-  card: { opens: 'Fill the brass thali', style: 'Playful', palette: 'festive',
-    summary: 'A family dinner invitation: guests tap five katoris onto a brass thali, the rice and holige land, and the plate is ready.',
-    features: ['Fill-the-thali opening', 'Original brass and banana-leaf artwork', 'Dinner served in courses', 'Countdown to dinner', 'Home address with map', 'Food notes and allergies', 'Guest RSVP'] },
+  card: { opens: 'Churn the butter', style: 'Traditional', palette: 'festive',
+    summary: 'A family dinner invitation: a brass pot of curd, a wooden churner and a rope. Your guest pulls the rope to one side and then the other, until the butter comes up and dinner can begin.',
+    features: ['Butter to churn with a rope', 'Ghee, as much as she decides', 'A stained page from her recipe book', 'Days round a grinding stone', 'Snacks, the brass plate and sweets', 'Photos under steel plates', 'A cat that follows the smell', 'Steel boxes for your notes', 'A plate with the guest’s name in dots', 'Dinner kept covered for the late ones'] },
   fonts: ['Caprasimo', 'Anek Kannada:wght@400;500;600;700'],
   palette: { oxide: '#8A2519', brass: '#F3C65B', leaf: '#2F7D34', rice: '#FFFBEF', ink: '#34130D' },
-  look: { foot: 'wide', cover: 'full', cards: 'panel', count: 'round', info: 'list' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [200, 400, 2.4], rsvp: { cam: [200, 400, 400], ar: 1 } },
-  opening: { act: 'each', kicker: 'Come and eat', sayKick: 'Your plate is ready', prompt: 'Tap the five katoris', label: 'Invitation: a family dinner', eachWait: 650,
-    steps: [[60, 'serve'], [900, 'near']], nameAt: 1700, leaveAt: 5200 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:59:00Z',
+  opening: { kicker: 'First, the butter', sayKick: 'You are wanted at', prompt: 'Pull the rope', label: 'Invitation: a family dinner' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The rice goes on in', events: 'What comes when', venue: 'Our kitchen', info: 'Before we cook', rsvp: 'How many plates?' },
   demo: {
     cover: { partnerA: 'Dinner at Ajji’s', subtitle: 'all of us, one Saturday night', heading: 'ಊಟಕ್ಕೆ ಬನ್ನಿ · Come and eat', message: 'Ajji is making her huli. Nobody gets away with one helping.', date: '2027-06-12', time: '19:30', city: 'Jayalakshmipuram, Mysuru' },
@@ -27,4 +24,9 @@ export const config = design({
     rsvp: 'Count the children too. Ajji cooks by the number.', deadline: '2027-06-09', closing: ['Come hungry', 'If you are late we will keep your plate covered.', 'Ajji, Suma & Raghavendra']
   }
 });
+config.demo.gallery = { show: true, title: 'Under the plates', items: [{ photo: 'asset:suma', caption: 'Suma, second in command' }, { photo: 'asset:raghavendra', caption: 'Raghavendra, official taster' }] };
+config.assets = {
+  suma: { src: '/assets/nyotly-birthday/04-adults/woman-maroon-saree-b.webp', alt: 'A sample photograph of a woman in a saree' },
+  raghavendra: { src: '/assets/nyotly-birthday/04-adults/man-ivory-waistcoat-b.webp', alt: 'A sample photograph of a man smiling' }
+};
 export default config;

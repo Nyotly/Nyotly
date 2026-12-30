@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T22:16:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:07:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Karwa Chauth: on a rooftop, the guest lifts the chhanni with both hands (mehndi, red and white chooda). The clouds part and the moon
 // sits in the mesh, then the diya in the thali is lit. Art: scripts/art/d_karwa_chauth.py.
@@ -6,15 +6,14 @@ import { design } from '../../../kit.js';
 export const config = design({
   id: 'karwa-chauth-001', name: 'Chaand Raat ki Chhat', occasion: 'festivals', for: ['karwa-chauth'], titleSuffix: 'Karwa Chauth invitation',
   words: { name: 'Family or host name', sub: 'Line below (e.g. invites you for the puja and moonrise)', date: 'Karwa Chauth date', time: 'Puja time' },
-  card: { opens: 'Lift the chhanni to the moon', style: 'Luxury', palette: 'royal',
-    summary: 'Guests lift the chhanni with their own finger. The clouds part, the moon appears in the mesh, and the diya in the thali is lit.',
-    features: ['Chhanni and moonrise opening', 'Original rooftop, karwa and thali', 'Puja, katha and moonrise times', 'Countdown to the puja', 'Venue with Google Maps', 'Guest RSVP', 'Romantic music'] },
+  card: { opens: 'Pour the arghya, find the moon', style: 'Luxury', palette: 'royal',
+    summary: 'Guests tip the karwa and pour the arghya into the thali; the water settles and the moon lies in it with your names. Inside, a long red chunri with a gota border, and a moon that climbs higher between its folds.',
+    features: ['Arghya poured by hand', 'The moon in the water', 'A chunri with a gota border', 'A moon that climbs down the page', 'Puja, katha and moonrise times', 'Venue with Google Maps', 'Guest RSVP', 'Romantic music'] },
   fonts: ['Yeseva One', 'Figtree:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { midnight: '#0B0C26', crimson: '#B3122F', wine: '#4A0C1F', silver: '#E4E6F2', moon: '#FFF6DA' },
-  look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'round', info: 'list' },
-  live: true, acts: { leave: [200, 400, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 215, dir: -1 }, kickerHi: 'शुभ करवा चौथ', kicker: 'Waiting for the moon', sayKick: 'Moonrise with', prompt: 'Lift the chhanni to the moon', label: 'Invitation: Karwa Chauth puja and moonrise',
-    steps: [[60, 'moon'], [700, 'diya']], nameAt: 1100, leaveAt: 4600, bits: { n: 20, cls: 'kc-sp' } },
+  look: { foot: 'scene', cover: 'poster', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T22:16:00Z',
+  live: true,
+  opening: { kickerHi: 'शुभ करवा चौथ', kicker: 'The water is ready', sayKick: 'Moonrise with', prompt: 'Tip the karwa to the left', label: 'Invitation: Karwa Chauth puja and moonrise' },
   music: { mood: 'romantic' },
   titles: { countdown: 'Until the puja', events: 'From mehndi to moonrise', venue: 'The rooftop', info: 'For the evening', rsvp: 'Will you watch the moon with us?', closing: 'See you under the moon' },
   demo: {
