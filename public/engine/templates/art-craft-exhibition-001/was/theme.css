@@ -1,0 +1,48 @@
+@import url(/engine/kit.css);
+/* Four Tubes of Paint: a white gallery with loud tube colours; Syne's wide, slightly odd capitals like an art-show poster. */
+[data-theme="art-craft-exhibition-001"]{--bg:#FFFFFF;--card:#FFFFFF;--ink:#1B1B2A;--soft:#505064;--main:#C2185B;--main-d:#8E0F42;--accent:#FFC61A;--title:#1B1B2A;--r:4px;--tw:800;--track:-.03em;--name-size:clamp(3rem,15vw,5.4rem);--name-size-wide:clamp(5rem,9vw,8.4rem);
+  --display:"Syne","Figtree",sans-serif;--body:"Figtree",system-ui,sans-serif;--divider:url(/engine/templates/art-craft-exhibition-001/assets/divider.svg);--dw:200px;--dh:34px;--seal:52% 48% 44% 56%/47% 56% 44% 53%}
+[data-theme="art-craft-exhibition-001"] .cover-heading{letter-spacing:.06em}
+/* the invitation hangs on the wall: a frame of four paints */
+[data-theme="art-craft-exhibition-001"] .invite-card{border:14px solid;border-color:#F0413C #2B5BE8 #FFC61A #17A673;border-radius:12px;box-shadow:0 26px 34px -26px rgba(27,27,42,.6)}
+[data-theme="art-craft-exhibition-001"] .sec-countdown{max-width:none;background:#FFC61A;--soft:#1B1B2A}
+[data-theme="art-craft-exhibition-001"] .sec-countdown.sec::before{display:none}
+.inv[data-lcount=big] .sec-countdown .cd-cell:first-child b{color:#1B1B2A;letter-spacing:-.05em}
+[data-theme="art-craft-exhibition-001"] .cd-cell span{font-size:.9rem;color:#1B1B2A}
+/* events: works on the wall, a colour field above and a small gallery label below */
+[data-theme="art-craft-exhibition-001"] .evs-list{gap:30px}
+[data-theme="art-craft-exhibition-001"] .evs{--pc:#F0413C;overflow:hidden;text-align:left;border-radius:6px;box-shadow:0 0 0 1px var(--line),0 24px 30px -26px rgba(27,27,42,.7)}
+[data-theme="art-craft-exhibition-001"] .evs:nth-child(2){--pc:#2B5BE8}[data-theme="art-craft-exhibition-001"] .evs:nth-child(3){--pc:#17A673}
+[data-theme="art-craft-exhibition-001"] .evs::before{content:"";display:block;height:84px;background:radial-gradient(circle at 82% 104%,#FFC61A 0 46px,transparent 47px),radial-gradient(ellipse 60px 26px at 22% 40%,#fff 0 98%,transparent),radial-gradient(ellipse 26px 60px at 48% 96%,#1B1B2A 0 98%,transparent),var(--pc)}
+[data-theme="art-craft-exhibition-001"] .evs:nth-child(2)::before{background:radial-gradient(circle at 20% -4%,#FF8FB4 0 50px,transparent 51px),radial-gradient(ellipse 70px 20px at 66% 74%,#FFC61A 0 98%,transparent),radial-gradient(circle at 88% 22%,#fff 0 13px,transparent 14px),var(--pc)}
+[data-theme="art-craft-exhibition-001"] .evs:nth-child(3)::before{background:radial-gradient(circle at 50% 118%,#F0413C 0 62px,transparent 63px),radial-gradient(ellipse 20px 52px at 84% 30%,#fff 0 98%,transparent),radial-gradient(ellipse 52px 18px at 14% 66%,#1B1B2A 0 98%,transparent),var(--pc)}
+[data-theme="art-craft-exhibition-001"] .evs-body{align-items:flex-start}[data-theme="art-craft-exhibition-001"] .evs-actions{justify-content:flex-start}
+[data-theme="art-craft-exhibition-001"] .info-item{--note:#FFE17A}[data-theme="art-craft-exhibition-001"] .info-item:nth-child(2){--note:#FFC4D6}[data-theme="art-craft-exhibition-001"] .info-item:nth-child(3){--note:#BDEDE0}[data-theme="art-craft-exhibition-001"] .info-item:nth-child(4){--note:#C8D6FF}
+[data-theme="art-craft-exhibition-001"] .info-item{--soft:#33334A}[data-theme="art-craft-exhibition-001"] .info-ico{background:#1B1B2A}
+[data-theme="art-craft-exhibition-001"] .sec-rsvp{max-width:none;background:#C9F0F3;--soft:#33334A}
+[data-theme="art-craft-exhibition-001"] .rsvp-seal{background:#C2185B;box-shadow:13px 9px 0 -9px #FFC61A,-12px 12px 0 -8px #2B5BE8,0 -13px 0 -7px #F0413C}
+/* opening */
+body[data-theme="art-craft-exhibition-001"] .env.sc{--sc-bg:#F1F2F7;--sc-ink:#1B1B2A;--sc-accent:#FFC61A;--sc-name:#1B1B2A;--sc-say:6.8%;--sc-size:11cqw;--sc-weight:800;--sc-pill:#1B1B2A;--sc-pill-ink:#fff}
+.sc .ac-s{transform:translateX(-112%)}
+.sc:has(.ac-t0.on) .ac-s0,.sc:has(.ac-t1.on) .ac-s1,.sc:has(.ac-t2.on) .ac-s2,.sc:has(.ac-t3.on) .ac-s3{transform:none;transition:transform .72s .34s cubic-bezier(.35,.1,.5,1)}
+.sc .ac-body{transition:transform .72s .34s linear}.sc .sc-pic svg .ac-body{transform-origin:50% 0}
+.sc .on .ac-body{transform:scale(1.03,.7)}
+.sc .ac-t.on{transform:translateY(33px)}
+.sc .ac-t:not(.on){animation:acNudge 4.8s ease-in-out infinite}.sc .ac-t1:not(.on){animation-delay:-3.6s}.sc .ac-t2:not(.on){animation-delay:-2.4s}.sc .ac-t3:not(.on){animation-delay:-1.2s}
+@keyframes acNudge{0%,30%,100%{transform:none}10%{transform:translateY(-7px)}20%{transform:none}}
+.sc .ac-t0.on{animation:acT0 1.55s both}.sc .ac-t1.on{animation:acT1 1.55s both}.sc .ac-t2.on{animation:acT2 1.55s both}.sc .ac-t3.on{animation:acT3 1.55s both}
+@keyframes acT0{0%{transform:none}22%{transform:translate(6px,-346px);animation-timing-function:linear}68%{transform:translate(268px,-346px)}100%{transform:translateY(33px)}}
+@keyframes acT1{0%{transform:none}22%{transform:translate(173px,-90px);animation-timing-function:linear}68%{transform:translate(173px,-350px)}100%{transform:translateY(33px)}}
+@keyframes acT2{0%{transform:none}22%{transform:translate(89px,-84px);animation-timing-function:linear}68%{transform:translate(-177px,-84px)}100%{transform:translateY(33px)}}
+@keyframes acT3{0%{transform:none}22%{transform:translate(-266px,-80px);animation-timing-function:linear}68%{transform:translate(-266px,-346px)}100%{transform:translateY(33px)}}
+.sc .ac-pop{transform:scale(0)}
+.sc.s-pic .ac-pop{transform:none;transition:transform .62s calc(var(--i)*75ms) cubic-bezier(.3,1.5,.5,1)}
+.sc .ac-lit{opacity:0}.sc.s-lit .ac-lit{opacity:1;transition:opacity .9s ease}
+.sc .ac-spl{transform:scale(0)}.sc.s-lit .ac-spl{transform:none;transition:transform .4s calc(var(--i)*70ms) cubic-bezier(.2,1.8,.5,1)}
+/* short phones and laptops crop the picture: lift the name */
+@media (min-aspect-ratio:9/16){body[data-theme="art-craft-exhibition-001"] .env.sc{--sc-size:9cqw}}
+@media (min-aspect-ratio:9/16){body[data-theme="art-craft-exhibition-001"] .env.sc>.sc-prompt{bottom:8px}}
+[data-theme="art-craft-exhibition-001"] .inv{--foot:url(/engine/templates/art-craft-exhibition-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/art-craft-exhibition-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="art-craft-exhibition-001"] .inv{--rim-t:.13;--rim-b:.13}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="art-craft-exhibition-001"] .inv{--rim-t:0.13;--rim-b:0.22}
