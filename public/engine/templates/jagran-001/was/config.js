@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:36:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Jagran: the whole night in one long touch. While the guest holds, the moon crosses over the Trikuta hills, the akhand jyot grows,
 // and the stars give way to dawn. No image of the Devi is drawn. Art: scripts/art/d_jagran.py.

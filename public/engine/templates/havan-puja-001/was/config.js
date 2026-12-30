@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:36:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Havan (havan-puja-001) — Puja & religious ceremonies (havan, griha shanti, navgraha shanti, yagna).
 // Design studio, 21 Dec 2026.

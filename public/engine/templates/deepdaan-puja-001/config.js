@@ -30,7 +30,7 @@ export const config = {
     palette: { river: '#13244A', deep: '#0C1834', lamp: '#F2B544', saffron: '#E2643A', lime: '#F4E8D2' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:36:00Z',
   live: true,
   opening: { type: 'own', kickerHi: 'दीपदान', kicker: 'One leaf, one lamp', sayKick: 'You are invited to', prompt: 'Fold the leaf inward', label: 'Invitation: a lamp for the river' },
   music: { mood: 'devotional', volume: .35, fadeInMs: 2500, optIn: true },

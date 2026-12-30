@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:36:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Sundarkand & Hanuman Chalisa: the Chalisa has forty chaupais, so forty lamps stand round the gada. The guest holds a finger down
 // and they catch fire one after another. Sindoor, boondi laddoos and aak flowers are what people offer to Hanuman ji.

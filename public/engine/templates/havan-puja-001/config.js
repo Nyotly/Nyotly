@@ -31,7 +31,7 @@ export const config = {
     palette: { ivory: '#FBF3E6', maroon: '#6E1F17', saffron: '#E8762B', copper: '#B8642E', gold: '#F2C14E', ink: '#3A1A12' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:36:00Z',
   live: true,
   opening: { type: 'own', kickerHi: '॥ ॐ स्वाहा ॥', kicker: 'Fire, from two pieces of wood', sayKick: 'You are invited to', prompt: 'Pull the cord left and right', label: 'Invitation: a sacred fire for a puja' },
   music: { mood: 'devotional', volume: .35, fadeInMs: 2500, optIn: true },

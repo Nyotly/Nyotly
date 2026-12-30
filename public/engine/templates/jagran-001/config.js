@@ -11,7 +11,7 @@ export const config = design({
     features: ['A flame the guest shelters', 'The hours of the night to pass', 'Letter in a gate of bulbs', 'Days in a tin lantern', 'Programme on jagran cassettes', 'Photos found by torchlight', 'A party that climbs with a flag', 'Bulbs on chains', 'Guest’s name on a farmaish slip', 'A mandli that plays together'] },
   fonts: ['Eczar:wght@500;600;700', 'Anek Latin:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { midnight: '#141044', indigo: '#2A2E80', jyot: '#FFC24A', dawn: '#D9738A', sunrise: '#FFE3A0' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:36:00Z',
   opening: { kickerHi: 'जय माता दी', kicker: 'There is a wind tonight', sayKick: 'Stay awake with', prompt: 'Hold to shelter the flame', label: 'Invitation: Mata ka Jagran' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Nights to go', events: 'From dusk to dawn', venue: 'Where the jyot burns', info: 'For a long night', rsvp: 'Will you stay awake with us?', closing: 'See you at sunrise' },
