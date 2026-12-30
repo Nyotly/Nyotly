@@ -1,5 +1,7 @@
-private-party-001
-private-party-001@old
-midnight-gala-nye-001
-sparkle-nye-001
+surprise-party-001
+surprise-party-001@old
+theme-party-001
+theme-party-001@old
 showroom-launch-001
+international-womens-day-001
+shop-opening-001
