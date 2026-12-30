@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T10:37:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Silver jubilee: a peacock brooch in Cuttack tarkasi, the silver filigree of Odisha (GI tag, March 2024). One tap and the tail
 // opens from the middle outwards, twenty-five feathers for twenty-five years. Art: scripts/art/d_silver_jubilee.py.

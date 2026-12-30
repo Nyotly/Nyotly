@@ -9,7 +9,7 @@ export const config = design({
     features: ['A plank to plane smooth', 'Two trees and four seasons', 'Your words framed in wood inlay', 'Days on a slice of trunk', 'Plum cake, a sapling and supper by the fire', 'Photos under wooden blocks', 'The blue hill train', 'Birdhouses for your notes', 'The guest’s name in letter tiles', 'Two rocking chairs to bring into step'] },
   fonts: ['Gloock', 'Nunito Sans:wght@400;600;700'],
   palette: { maple: '#F0DDBB', walnut: '#4A2817', moss: '#55632C', amber: '#C98A2E', cherry: '#8C3A1C' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:37:00Z',
   opening: { kicker: 'There is something in the wood', sayKick: 'Still growing together', prompt: 'Push the plane along', label: 'Invitation: a wedding anniversary' },
   music: { mood: 'romantic', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

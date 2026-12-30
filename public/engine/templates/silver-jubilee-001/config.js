@@ -9,7 +9,7 @@ export const config = design({
     features: ['Silver to polish by hand', 'One umbrella for two', 'Your words in a silver wire frame', 'Days on the good silver dish', 'A wedding photograph, Odissi and chhena poda', 'Photos in a locket', 'A filigree boat on the river', 'Silver spoons for your notes', 'The guest’s name in an ikat border', 'One newspaper to share'] },
   fonts: ['Bellefair', 'Mulish:wght@400;600;700', 'Noto Serif Oriya:wght@500'],
   palette: { aubergine: '#2B1A33', silver: '#DDE4EE', steel: '#7C95BF', plum: '#4A3358', white: '#F4F6FA' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:37:00Z',
   opening: { kicker: 'It has been in its box', sayKick: 'Twenty-five years of', prompt: 'Rub it with the cloth', label: 'Invitation: a silver jubilee' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
