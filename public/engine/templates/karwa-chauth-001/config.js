@@ -10,7 +10,7 @@ export const config = design({
     features: ['Arghya poured by hand', 'Moon seen through the chhanni', 'Letter in darkening mehndi', 'Days on a turning moon', 'The evening on sets of bangles', 'Photos behind the mesh', 'A scooter across the city', 'Guest’s name in gota on velvet', 'The first sip of water'] },
   fonts: ['Yeseva One', 'Figtree:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { midnight: '#0B0C26', crimson: '#B3122F', wine: '#4A0C1F', silver: '#E4E6F2', moon: '#FFF6DA' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-25T22:16:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:07:00Z', first: '2026-12-25T22:16:00Z',
   opening: { kickerHi: 'शुभ करवा चौथ', kicker: 'The water is ready', sayKick: 'Moonrise with', prompt: 'Tip the karwa to the left', label: 'Invitation: Karwa Chauth puja and moonrise' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the puja', events: 'From mehndi to moonrise', venue: 'The rooftop', info: 'For the evening', rsvp: 'Will you watch the moon with us?', closing: 'See you under the moon' },

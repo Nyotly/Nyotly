@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-28T09:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:07:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Diwali: an old Maharashtrian lane on the new-moon night. Each touch lights one house (windows, diyas, akash kandil); after the
 // fifth, the lamps round the rangoli and the far town answer. No moon is drawn: Diwali is amavasya.

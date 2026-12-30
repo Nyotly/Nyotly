@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:07:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Akhand Ramayan Path: the Ramcharitmanas read aloud for 24 hours without a break. The picture is a page of an old red and black
 // manuscript: while the guest holds, the wheel of 24 hours goes once round, its 24 flames are lit, the sun gives way to the night
