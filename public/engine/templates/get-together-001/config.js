@@ -9,7 +9,7 @@ export const config = design({
     features: ['An umbrella to open', 'A window seat with rain outside', 'Chai and hot bhaji on the sill', 'Days in a puddle to step in', 'Carrom, glasses and a big bowl', 'Photos behind a wet pane', 'Yellow boots up the lane', 'Banana leaves for your notes', 'A doormat with the guest’s name', 'One last glass of chai'] },
   fonts: ['Chewy', 'Figtree:wght@400;500;600;700'],
   palette: { forest: '#14463A', leaf: '#3F8F62', ginger: '#E07A2B', mist: '#E8F1E7', chilli: '#B5492C' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:47:00Z',
   opening: { kicker: 'It is raining outside', sayKick: 'The kettle is on', prompt: 'Push the umbrella open', label: 'Invitation: weekend get-together' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

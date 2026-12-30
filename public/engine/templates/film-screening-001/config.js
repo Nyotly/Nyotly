@@ -9,7 +9,7 @@ export const config = design({
     features: ['A film to thread', 'A popcorn tub in a lit hall', 'An invitation like a silent-film title', 'Days on a countdown leader', 'Bulb-lit boards for every show', 'Photos on a strip of film', 'A tram in the rain', 'Film cans for your notes', 'A cinema seat with the guest’s name', 'An iris that closes and opens'] },
   fonts: ['Limelight', 'Josefin Sans:wght@400;500;600;700'],
   palette: { teal: '#0A3C44', coral: '#E8604C', screen: '#FFF3E2', bulb: '#F5B84B', ink: '#1D2430' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:47:00Z',
   opening: { kicker: 'The hall is waiting', sayKick: 'Coming to the big screen', prompt: 'Thread the film', label: 'Invitation to a film screening' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:47:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Film screening: a single-screen art deco cinema on a wet monsoon street. The guest tears the ticket; the doors open, the sign and
 // the canopy bulbs come on and searchlights cross the sky. The page opens inside, on the lit screen above the seats.

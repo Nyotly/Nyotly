@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:47:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Weekend get-together: a rainy window in the Konkan. The guest holds to pour the chai; the fog on the glass clears and friends come up the
 // lane under their umbrellas. Art: scripts/art/d_get_together.py. No fixed date in the year. Demo: Saturday, 17 July 2027 (monsoon).

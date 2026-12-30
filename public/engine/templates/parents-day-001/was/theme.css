@@ -1,0 +1,41 @@
+@import url(/engine/kit.css);
+/* Big Hands, Small Hands: poster paint on white paper, one colour for each family member; Grandstander like a child's best capitals. */
+[data-theme="parents-day-001"]{--bg:#FFFFFF;--card:#FFFFFF;--ink:#2A2550;--soft:#544F78;--main:#2450BD;--main-d:#1B3C92;--accent:#FFB800;--title:#2A2550;--name:#D13A24;--r:24px;--tw:800;--track:-.02em;--name-size:clamp(2.5rem,11.4vw,4.2rem);
+  --display:"Grandstander",cursive;--body:"Lexend",system-ui,sans-serif;--divider:url(/engine/templates/parents-day-001/assets/divider.svg);--dw:214px;--dh:36px}
+[data-theme="parents-day-001"] .inv .cover-inner{padding-top:19svh!important;padding-bottom:25svh!important}
+[data-theme="parents-day-001"] .cover-sub{color:#2A2550;font-size:clamp(1.3rem,6vw,1.7rem);font-family:var(--display);font-weight:700}
+[data-theme="parents-day-001"] .scroll-cue{display:none}
+/* brush-stroke edges and paint blocks */
+[data-theme="parents-day-001"] .sec-countdown{max-width:none;background:#FFD04A;border-radius:46px 30px 52px 26px/30px 44px 24px 40px}
+[data-theme="parents-day-001"] .sec-countdown::before{display:none!important}
+[data-theme="parents-day-001"] .cd-cell{box-shadow:none!important;border-radius:52% 48% 46% 54%/50% 54% 46% 50%!important;background:#C53721!important;color:#fff!important}[data-theme="parents-day-001"] .cd-cell b{color:#fff!important}
+[data-theme="parents-day-001"] .cd-cell:nth-child(2){background:#2450BD!important}[data-theme="parents-day-001"] .cd-cell:nth-child(3){background:#17763F!important}[data-theme="parents-day-001"] .cd-cell:nth-child(4){background:#BE2269!important}
+[data-theme="parents-day-001"] .invite-card{box-shadow:inset 0 0 0 5px #F2543D;border-radius:30px 22px 34px 20px/22px 34px 20px 32px}
+[data-theme="parents-day-001"] .evs{--c:#F2543D;box-shadow:inset 0 0 0 4px var(--c);border-radius:26px 18px 30px 20px/18px 30px 20px 28px}
+[data-theme="parents-day-001"] .evs:nth-child(2){--c:#2B62D9}[data-theme="parents-day-001"] .evs:nth-child(3){--c:#23A25A}
+[data-theme="parents-day-001"] .vn-card{box-shadow:inset 0 0 0 4px #FFB800}
+[data-theme="parents-day-001"] .info-item{box-shadow:none;background:#FFE9E4}[data-theme="parents-day-001"] .info-item:nth-child(2){background:#E3ECFF}[data-theme="parents-day-001"] .info-item:nth-child(3){background:#FFF0C2}[data-theme="parents-day-001"] .info-item:nth-child(4){background:#DDF5E5}
+[data-theme="parents-day-001"] .info-item{border-radius:30px}
+[data-theme="parents-day-001"] .info-ico{background:#C53721}[data-theme="parents-day-001"] .info-item:nth-child(2) .info-ico{background:#2450BD}[data-theme="parents-day-001"] .info-item:nth-child(3) .info-ico{background:#8A5A00}[data-theme="parents-day-001"] .info-item:nth-child(4) .info-ico{background:#17763F}
+[data-theme="parents-day-001"] .rsvp-seal{background:#C53721;border-radius:48% 52% 55% 45%/54% 46% 54% 46%;box-shadow:none}
+[data-theme="parents-day-001"] .sec-rsvp{max-width:none;background:#E3ECFF;border-radius:30px 50px 28px 44px/44px 26px 40px 30px}
+[data-theme="parents-day-001"] .sec-closing{margin-top:14px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="parents-day-001"] .inv:not(.inv-story) .cover-inner{padding:70px 60px 200px!important}}
+/* opening */
+body[data-theme="parents-day-001"] .env.sc{--sc-bg:#E4EAFB;--sc-ink:#2A2550;--sc-accent:#FFB800;--sc-name:#C53721;--sc-say:7%;--sc-size:11.4cqw;--sc-weight:800;--sc-pill:#2A2550;--sc-pill-ink:#fff}
+.sc .pr{--k:clamp(0,(var(--p) - var(--a))*7,1);opacity:var(--k);transform:scale(calc(1.18 - .18*var(--k)))}
+.sc .p0{--a:.06}.sc .p1{--a:.3}.sc .p2{--a:.55}.sc .p3{--a:.78}
+.sc:not(.s-begun) .ghosts{animation:pdWait 3.6s ease-in-out infinite}@keyframes pdWait{50%{transform:scale(1.018)}}
+.sc.s-go .ghosts{opacity:0;transition:opacity .25s}
+.sc .sc-pic svg :is(.stm,.grass){transform-origin:50% 100%}.sc .stm{transform:scaleY(0)}.sc .grass{transform:scaleY(0)}
+.sc.s-grow .grass{transform:none;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.sc.s-grow .stm{transform:none;transition:transform .8s .1s cubic-bezier(.2,.8,.3,1)}
+.sc.s-grow .pr{animation:pdSway 3.4s 1s ease-in-out infinite alternate}.sc .sc-pic svg .pr{transform-origin:50% 100%}
+@keyframes pdSway{from{transform:rotate(0)}to{transform:rotate(2.2deg)}}
+.sc .fsun{opacity:0;transform:scale(.3)}.sc.s-sun .fsun{opacity:1;transform:none;transition:transform .8s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.sc .fly{animation:pdFly 5s ease-in-out infinite alternate}@keyframes pdFly{to{transform:translate(9px,-10px) rotate(7deg)}}
+[data-theme="parents-day-001"] .inv{--foot:url(/engine/templates/parents-day-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/parents-day-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="parents-day-001"] .inv{--rim-t:.22;--rim-b:.15}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="parents-day-001"] .inv{--rim-t:.22;--rim-b:.24}@media (max-width:899px){body[data-theme="parents-day-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:22fr 54fr 24fr;justify-content:stretch;align-content:stretch}body[data-theme="parents-day-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */

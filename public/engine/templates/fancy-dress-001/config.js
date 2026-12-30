@@ -9,7 +9,7 @@ export const config = design({
     features: ['Mixed-up costumes to swipe', 'Three friends who take a bow', 'An invitation on a hanger', 'Days on a prize ribbon', 'Somebody in every cardboard box', 'Paper-doll photo frames', 'A tiger that walks the way', 'Costume rules with real bits and pieces', 'A sash with the guest’s name', 'A curtain that opens again'] },
   fonts: ['Bowlby One', 'Nunito:wght@400;600;700;800'],
   palette: { pink: '#FF5FA2', violet: '#5A2FB0', yellow: '#FFC72E', aqua: '#25B7B7', red: '#E93A56' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:47:00Z',
   opening: { kicker: 'Somebody mixed them up', sayKick: 'Dress up and come to', prompt: 'Swipe until they match', label: 'Invitation: school fancy dress day' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

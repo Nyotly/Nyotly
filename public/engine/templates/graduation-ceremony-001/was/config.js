@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:47:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Graduation day: a tied scroll over the campus lawn. The guest pulls down, the ribbon falls away and the certificate unrolls;
 // the class throws its caps into the sky, the seal lands and the name is written on the certificate.
