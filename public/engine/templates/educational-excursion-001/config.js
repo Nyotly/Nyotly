@@ -9,7 +9,7 @@ export const config = design({
     features: ['A sun to carry up', 'A fort and a class climbing to it', 'A sketchbook that draws itself', 'Days on an entry ticket', 'A gate, a sundial, a tiffin and a blue vase', 'Teachers on map pins', 'The green coach to Gate 1', 'Blue pottery plates for your notes', 'A school bag with the guest’s name', 'A coach full of sleepers'] },
   fonts: ['Bitter:wght@600;700;800', 'Work Sans:wght@400;500;600;700'],
   palette: { khaki: '#CDBB78', red: '#C8332B', blue: '#1F4E9E', green: '#1E7A55', ink: '#15305F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:39:00Z',
   opening: { kicker: 'Before the sun is up', sayKick: 'Ready to go on', prompt: 'Lift the sun', label: 'Invitation: educational excursion' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T08:39:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Children's Day: a crayon playground. The guest drags a paper plane; it flies two loops over the school, leaves a dotted trail,
 // and four more planes rise from behind a fence of crayons. Red roses are a quiet nod to Pandit Nehru, who wore one.

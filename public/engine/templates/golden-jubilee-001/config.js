@@ -7,7 +7,7 @@ export const config = design({
   card: { opens: 'Push the old white car', style: 'Heritage', palette: 'festive',
     summary: 'A golden jubilee invitation: the old white car is back at the gate with a garland on its bonnet, and it will not start. Your guest gives it a push, it coughs, it starts, and the whole lane throws petals.',
     features: ['A car that needs a push', 'Fifty marigolds, ten years at a time', 'Your words on an album page', 'Days on a gold coin', 'The car, two garlands and a long lunch', 'Photos that find their colour', 'A scooter to the white gate', 'Film slides for your notes', 'A chair with the guest’s name', 'One big family photograph'] },
-  fonts: ['Rozha One', 'Hind:wght@400;600;700'],
+  fonts: ['Rozha One', 'Hind:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { green: '#0E3A2E', gold: '#F0C766', burgundy: '#7C2630', page: '#F6ECD4', rose: '#D4317A' },
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
   opening: { kicker: 'It will not start', sayKick: 'Fifty years of', prompt: 'Give it a push', label: 'Invitation: a golden jubilee' },
