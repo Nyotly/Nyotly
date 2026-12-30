@@ -15,7 +15,7 @@ export const opening = args => ownOpening(args, 'tbo', s => {
 });
 
 export function page(root, ctx) {
-  const P = party(root, ctx, 'tba'), { c, win, still } = P, B = bits(P, root, ctx), Z = P.synth(), hum = (f = 196, at = 0) => [0, .16, .3].forEach((t, k) => Z.note(f * [1, 1.26, 1.5][k], { d: .26, g: .13, type: 'triangle', at: at + t })), A = n => `background-image:url(assets/${n}.webp)`;
+  const P = party(root, ctx, 'tba'), { c, win, still } = P, B = bits(P, root, ctx), Z = P.synth(), hum = (f = 196, at = 0) => [0, .16, .3].forEach((t, k) => Z.note(f * [1, 1.26, 1.5][k], { d: .26, g: .13, type: 'triangle', at: at + t })), A = n => `background-image:url(/engine/templates/teddy-bear-party-001/assets/${n}.webp)`;
   const BH = [0, 1, 2, 3].map(i => h('i', { class: 'is-bhalu', style: `--i:${i};${A(`bhalu${i}`)}` })), ck = h('i', { class: 'tba-daawat', 'aria-hidden': 'true' }, h('i', { class: 'is-chadar' }), h('i', { class: 'is-shahad' }), h('i', { class: 'is-berry a' }), h('i', { class: 'is-berry b' }), h('i', { class: 'is-berry c' }), h('i', { class: 'is-sand' }), ...BH); let n = 0; const KE = ['Everybody move up one', 'Who took the jam sandwich?', 'Pass the honey, please', 'Nobody has eaten the crusts'], cover = B.cover('Move the bears round', [ck], () => { const k = n++ % 4; ck.style.setProperty('--t', String(n)); BH.forEach((q, i) => { q.className = `is-bhalu p${(i + n) % 4}`; again(q, 'is-kooda'); }); hum(196 + k * 26); B.buzz([8, 80, 8, 80, 8, 80, 8]); return KE[k]; }); BH.forEach((q, i) => { q.className = `is-bhalu p${i}`; });
 
   const inv = B.sec('invite', 'tba-razai-sec'); if (inv) { const card = inv.querySelector('.invite-card'); if (card) { const w = h('div', { class: 'tba-razai' }, card); P.fill(inv, w); P.seen(w, 'is-bichhi', .2); } }
