@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// School reunion: a steel tiffin carrier on the last bench. Every tier the guest opens floats up and lets a memory out: idli and podi,
-// marbles and a spinning top, a maths-notebook plane, ribbons and chalk. Then the brass gong rings. Uniform blue, white and steel.
-// Art: scripts/art/d_school_reunion.py. No fixed date in the year. Demo: Sunday, 23 May 2027 (summer holidays).
+// School reunion: the brass gong outside the staff room. The guest swings the mallet three times, the long bell, and the class comes running back (own.js). School and names are invented.
+// Artwork: lit pieces made by scripts/art/lit/school.py. No fixed date in the year. Demo: Sunday, 23 May 2027 (summer holidays).
 export const config = design({
   id: 'school-reunion-001', name: 'What Is in the Tiffin', occasion: 'parties', for: ['school-reunion'], titleSuffix: 'School reunion invitation',
   words: { name: 'Class or batch name', sub: 'Line below (e.g. the batch of 2009, all grown up)', date: 'Reunion date', time: 'Starts at' },
-  card: { opens: 'Open every tiffin box', style: 'Playful', palette: 'light',
-    summary: 'A school reunion invitation: guests open a steel tiffin box by box, and out come idlis, marbles, a paper plane and hair ribbons, until the school bell rings.',
-    features: ['Open-the-tiffin opening', 'Original school-day artwork', 'Timetable for the day', 'Notes for old students and families', 'Countdown to the bell', 'Map and directions', 'Guest RSVP', 'Cheerful school-day music'] },
+  card: { opens: 'Ring the long bell', style: 'Playful', palette: 'light',
+    summary: 'A school reunion invitation: the brass gong still hangs outside the staff room. Your guest swings the mallet three times, the long bell, and the class comes running back.',
+    features: ['A brass gong to ring', 'Your old desk, with everything still inside', 'Answer sheet marked in red', 'Days on an abacus', 'Register, flask, tiffin and top', 'Photos in the geometry box', 'The way there by bicycle', 'Four bottles of ink for your notes', 'A notebook with the guest’s own label', 'One last game of marbles'] },
   fonts: ['Londrina Solid:wght@400;900', 'Nunito Sans:wght@400;600;700;800'],
   palette: { navy: '#16305C', blue: '#2F5FA8', steel: '#C9D2DA', ribbon: '#B52A41', chalk: '#F5C945' },
-  look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'tiles', info: 'list' },
-  live: true, acts: { leave: [200, 540, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
-  opening: { act: 'each', eachWait: 900, kicker: 'Lunch break', sayKick: 'The bell has rung for', prompt: 'Open every tiffin box', label: 'Invitation: school reunion',
-    steps: [[60, 'bell'], [350, 'fly']], nameAt: 1100, leaveAt: 4800 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'Last period', sayKick: 'The bell has rung for', prompt: 'Swing the mallet', label: 'Invitation: school reunion' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The bell rings in', events: 'The day\'s timetable', venue: 'Same gate', info: 'Diary notes', rsvp: 'Present or absent?' },
   demo: {
     cover: { partnerA: 'Section 10-B', subtitle: 'The batch of 2009, all grown up', heading: 'School reunion', message: 'Same classroom, same benches. This time you may eat in class.', date: '2027-05-23', time: '10:00', city: 'R.S. Puram, Coimbatore' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Say present, and tell us how many tiffins are coming with you.', deadline: '2027-05-14', closing: ['Do not be late', 'Four of us are still missing from the list. If you have their numbers, please pass this on.', 'Your class leaders, 10-B']
   }
 });
+config.demo.gallery = { show: true, title: 'In the geometry box', items: [{ photo: 'asset:yazhini', caption: 'Yazhini, first bench. Always' }, { photo: 'asset:prakash', caption: 'Prakash, last bench. Also always' }] };
+config.assets = {
+  yazhini: { src: '/assets/nyotly-birthday/04-adults/woman-maroon-saree-b.webp', alt: 'A sample photograph of a woman in a saree' },
+  prakash: { src: '/assets/nyotly-birthday/04-adults/man-maroon-suit-b.webp', alt: 'A sample photograph of a man in a suit' }
+};
 export default config;
