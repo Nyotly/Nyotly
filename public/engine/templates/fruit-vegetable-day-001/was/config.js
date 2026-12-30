@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T08:11:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Fruit and vegetable day: a striped market stall with six sleepy fruits and vegetables in crates. The guest taps each one; it wakes
 // up, jumps and lands in the basket. The page keeps the stall: awning, pea vines and the full basket at the foot of the cover.

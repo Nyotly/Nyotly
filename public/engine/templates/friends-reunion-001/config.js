@@ -9,7 +9,7 @@ export const config = design({
     features: ['A meter flag to pull down', 'Four friends in the back window', 'Your words on a quilted seat', 'Days on the meter', 'Tea, a long lunch and a guitar', 'Photos in side mirrors', 'An auto to the green gate', 'Wheels to spin for your notes', 'The guest’s name across the windscreen', 'A back seat with room for one more'] },
   fonts: ['Lilita One', 'Hind:wght@400;500;600;700'],
   palette: { hood: '#FFC91F', green: '#0A5A32', tar: '#1B1A17', cream: '#FFF7DC', chilli: '#E4452E' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:11:00Z',
   opening: { kicker: 'Same auto, same argument', sayKick: 'Get in, it is', prompt: 'Pull the flag down', label: 'Invitation to a friends reunion' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

@@ -9,7 +9,7 @@ export const config = design({
     features: ['A kettle your guest mends', 'Five objects on a turntable', 'A museum label for your words', 'Days behind sliding stripes', 'Hand fan, cane stool, brass and a repair table', 'Photos in glass cubes', 'A handcart to the black door', 'Tags on a pegboard for your notes', 'A plinth reserved in the guest’s name', 'A lens that finds the maker’s mark'] },
   fonts: ['Syne:wght@600;700;800', 'Work Sans:wght@400;600;700'],
   palette: { black: '#121212', white: '#F6F6F4', orange: '#FF7A2E', graphite: '#262524' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:11:00Z',
   opening: { kicker: 'One thing is broken', sayKick: 'You are invited to see', prompt: 'Put the handle back', label: 'Invitation to an exhibition' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
