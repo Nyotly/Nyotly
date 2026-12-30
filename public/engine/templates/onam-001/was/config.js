@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T00:06:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Onam: one tap lays a pookalam ring by ring, from the small Atham circle to all ten, while a chundan vallam comes down the backwater
 // and the nilavilakku are lit. The page opens on a sadya, its leaf laid with the narrow end to the guest's left.

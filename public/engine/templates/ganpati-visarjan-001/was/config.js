@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T00:06:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Ganpati Visarjan: dusk at a city beach. The guest pushes Bappa's raft of lamps out to sea; gulal goes up and the sun goes down.
 // Bappa is always whole, upright and above the water. Art: scripts/art/d_ganpati_visarjan.py.

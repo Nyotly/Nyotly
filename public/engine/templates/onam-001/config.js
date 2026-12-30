@@ -9,7 +9,7 @@ export const config = design({
     features: ['Pookalam laid by finger', 'Rings that turn against each other', 'Letter on a kasavu cloth', 'Snake boat under the days', 'Banana leaves for the programme', 'Photos on the oonjal', 'A boat through the canals', 'Leaf laid with the guest’s name', 'A tug of war to win'] },
   fonts: ['Gilda Display', 'Albert Sans:wght@400;600;700', 'Noto Serif Malayalam:wght@600;700'],
   palette: { kasavu: '#FFFDF6', zari: '#C99A2E', leaf: '#0F5A43', vadamalli: '#A81E72', jamanthi: '#F08A14' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T00:06:00Z',
   opening: { kickerHi: 'ഓണാശംസകൾ', kickerLang: 'ml', kicker: 'The flowers are ready', sayKick: 'Onam at home with', prompt: 'Go round and round', label: 'Invitation: Onam' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Thiruvonam is in', events: 'Our Thiruvonam day', venue: 'Veettilekku swagatham', info: 'Before you come', rsvp: 'Shall we lay a leaf for you?' },

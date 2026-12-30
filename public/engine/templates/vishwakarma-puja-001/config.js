@@ -10,7 +10,7 @@ export const config = design({
     features: ['Gears that truly mesh', 'Whistle that sends up the kites', 'Letter as a blueprint', 'Counting wheels for the days', 'Programme on a conveyor', 'Photos let down by a crane', 'Tools on their board', 'Press that stamps the guest’s name', 'A last nut to tighten'] },
   fonts: ['Big Shoulders Display:wght@600;700;800', 'Barlow:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { steel: '#1D4C6C', sky: '#8FD0EA', orange: '#F08A14', copper: '#B4501A', paper: '#EDF4F8' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T00:06:00Z',
   opening: { kickerHi: '॥ ॐ विश्वकर्मणे नमः ॥', kicker: 'One gear is missing', sayKick: 'Vishwakarma Puja at', prompt: 'Set the gear in its place', label: 'Invitation: Vishwakarma Puja at the workshop' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the lamps are lit', events: 'Order of the day', venue: 'Find the workshop', info: 'On the shop floor', rsvp: 'Shall we count you in?' },

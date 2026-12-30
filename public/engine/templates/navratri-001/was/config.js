@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T00:06:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Navratri: ghatasthapana. One touch and the barley grows round the ghat while nine flowers open, one for each day, in the 2027
 // colour order. Art: scripts/art/d_navratri.py. Sharad Navratri 2027 (Drik Panchang, Delhi): ghatasthapana Thursday 30 September,

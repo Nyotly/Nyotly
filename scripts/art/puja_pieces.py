@@ -471,3 +471,15 @@ out('vishwakarma-puja', VK, {**{f'gear{n}': (n * 9 + 26, n * 9 + 26, n * 4.5 + 1
 # ── Navratri ──
 NV = load('navratri'); at, circ, path, rect, ell, line = (NV[k] for k in 'at circ path rect ell line'.split())
 out('navratri', NV, {**{f'din{i}': (70, 70, 35, 35, (lambda i: lambda a: NV['day'](a, i, 30, False))(i)) for i in range(9)}, 'ghat': (220, 260, 110, 250, lambda a: NV['ghat'](a, 220)), 'mitti': (300, 90, 150, 14, lambda a: NV['bed'](a, 280)), 'chunri': (400, 70, 0, 6, lambda a: NV['chunri'](a, 400, 50, 4)), 'jyot': (130, 130, 65, 108, lambda a: NV['jyot'](a, 100)), 'jau': (80, 90, 40, 82, lambda a: NV['jau'](a, 3))})
+# ── Dandiya ──
+DN = load('dandiya'); at, circ, path, rect, ell, line = (DN[k] for k in 'at circ path rect ell line'.split())
+out('dandiya', DN, {**{f'naach{i}': (90, 134, 45, 126, (lambda t: lambda a: DN['dancer'](a, *t[:3], t[3], bool(t[4])))(t)) for i, t in enumerate(DN['TEAM'][:6])}, 'danda1': (60, 400, 30, 180, lambda a: DN['stick'](a, 340, (DN['PINK'], DN['LIME'], DN['SUN']), 0)), 'danda2': (60, 400, 30, 180, lambda a: DN['stick'](a, 340, (DN['CYAN'], DN['PINK'], DN['LIME']), 0)), 'chaklo': (190, 190, 95, 95, lambda a: DN['chaklo'](a, 150)), 'aarsi': (50, 50, 25, 25, lambda a: DN['mirror'](16))})
+# ── Garba ──
+GB = load('garba'); at, circ, path, rect, ell, line = (GB[k] for k in 'at circ path rect ell line'.split())
+out('garba', GB, {**{f'ghaghra{i}': (100, 100, 50, 50, (lambda i: lambda a: GB['dancer'](a, i, 40))(i)) for i in range(7)}, 'garbo': (120, 120, 60, 60, lambda a: GB['garbo_top'](a, 50)), 'garbo-side': (160, 170, 80, 150, lambda a: GB['garbo_side'](a, 120)), 'toran': (400, 90, 0, 0, lambda a: GB['toran'](a)), 'abhla': (50, 50, 25, 25, lambda a: GB['mirror'](a, 15))})
+# ── Durga Puja ──
+DP = load('durga_puja'); at, circ, path, rect, ell, line = (DP[k] for k in 'at circ path rect ell line'.split())
+out('durga-puja', DP, {'ma': (400, 440, 200, 250, lambda a: DP['ma'](a)), 'chal': (400, 400, 200, 200, lambda a: DP['chal'](a)), 'dhak': (240, 200, 110, 120, lambda a: DP['dhak'](a, 170)), 'dhunuchi': (110, 140, 55, 130, lambda a: DP['dhunuchi'](a, 100)), 'shiuli': (40, 40, 20, 20, lambda a: DP['shiuli'](a, 17)), 'kash': (400, 220, 0, 210, lambda a: DP['field'](a, 0, 26, 170, 3)), 'megh': (300, 130, 150, 80, lambda a: DP['megh'](a, 280)), 'pakhi': (60, 50, 34, 36, lambda a: DP['nilkantha']())})
+# ── Dussehra ──
+DS = load('dussehra'); at, circ, path, rect, ell, line = (DS[k] for k in 'at circ path rect ell line'.split())
+out('dussehra', DS, {'ravan': (400, 400, 200, 390, lambda a: DS['ravana'](a)), 'putla': (110, 220, 55, 212, lambda a: DS['small_effigy'](a, '#5A2A6E')), 'log': (400, 120, 0, 90, lambda a: DS['folk'](a, 0, 400, 20, 1, '#1A0A10', '#FF9A3A', 3)), 'chakri': (150, 170, 75, 75, lambda a: DS['wheel'](a, 60, '#2A0F16')), 'aatish1': (200, 200, 100, 100, lambda a: DS['firework'](a, 90, '#FFC24A', '#FF5A3A')), 'aatish2': (200, 200, 100, 100, lambda a: DS['firework'](a, 90, '#FF8AB0', '#FFE9A0')), 'teer': (40, 190, 20, 176, lambda a: DS['arrow'](a, 160)), 'dhanush': (330, 110, 165, 86, lambda a: DS['bow'](a, 150)), 'sir': (90, 130, 45, 116, lambda a: DS['head'](a, True))})

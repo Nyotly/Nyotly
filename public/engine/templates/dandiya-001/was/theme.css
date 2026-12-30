@@ -1,0 +1,54 @@
+@import url(/engine/kit.css);
+/* Dandiya Beats: a party plot at night, stage pink and lime. Shrikhand comes from Gujarati shop signs. */
+[data-theme="dandiya-001"]{--bg:#170A38;--card:#27125A;--ink:#FFF6FF;--soft:#D9CBF5;--main:#C6F432;--on:#1C0B40;--main-d:#C6F432;--accent:#FF3D9A;--title:#FFC22E;--name:#FF86BF;--line:rgba(217,203,245,.26);--r:14px;--track:.005em;
+  --display:"Shrikhand","Hind Vadodara",cursive;--body:"Hind Vadodara",system-ui,sans-serif;--divider:url(/engine/templates/dandiya-001/assets/divider.svg);--dw:200px;--dh:62px;--name-size:clamp(2.6rem,11.6vw,4.2rem);--cover-at:11svh;--seal:16px;
+  --mir:radial-gradient(circle,#E9F6FF 0 4px,#FFC22E 4.5px 6.5px,transparent 7px)}
+[data-theme="dandiya-001"] .cover-heading{letter-spacing:.04em;text-transform:none;font-size:1rem;color:#C6F432}
+[data-theme="dandiya-001"] .cover-msg{color:#EADFFF}
+@media (max-aspect-ratio:1/1),(max-width:899px){[data-theme="dandiya-001"] .scroll-cue span{padding:4px 14px;border-radius:99px;background:#170A38}}
+[data-theme="dandiya-001"] .inv[data-lhead=badge] .sec-title{border-radius:10px;transform:rotate(-2deg);box-shadow:7px 7px 0 #B3176A}
+[data-theme="dandiya-001"] .inv[data-lhead=badge] .sec-rsvp .sec-title{transform:rotate(1.6deg)}
+[data-theme="dandiya-001"] .eyebrow{color:#FF9CCB}
+/* mirror-work braid along the top and bottom of the invitation, like a chaniya border */
+[data-theme="dandiya-001"] .invite-card{position:relative;padding-top:54px;padding-bottom:54px;background:linear-gradient(150deg,#5B1A86,#8A1C74);--line:transparent}
+[data-theme="dandiya-001"] .invite-card::before,[data-theme="dandiya-001"] .invite-card::after{content:"";position:absolute;inset:auto 0 0;height:26px;background:var(--mir) 50% 50%/26px 26px repeat-x,#C6F432;border-radius:0 0 14px 14px;opacity:1;border:0}
+[data-theme="dandiya-001"] .invite-card::before{inset:0 0 auto;border-radius:14px 14px 0 0;background:var(--mir) 50% 50%/26px 26px repeat-x,#FF3D9A}
+[data-theme="dandiya-001"] .invite-card :is(.invite-request,.invite-msg){color:#F6E9FF}[data-theme="dandiya-001"] .invite-names{color:#FFD76B}
+[data-theme="dandiya-001"] .sec-countdown{max-width:none;background:repeating-radial-gradient(circle at 50% 100%,transparent 0 46px,rgba(255,61,154,.2) 47px 50px),linear-gradient(#170A38,#3A1470 60%,#170A38)}
+[data-theme="dandiya-001"] .cd-grid{max-width:460px;margin-inline:auto;background:repeating-linear-gradient(115deg,#C6F432 0 30px,#D6F95F 30px 60px)!important}
+/* tickets: each stub its own ribbon colour */
+[data-theme="dandiya-001"] .inv .evs:nth-child(3n+2){--stub:#FF86BF}[data-theme="dandiya-001"] .inv .evs:nth-child(3n){--stub:#5CE3EF}
+[data-theme="dandiya-001"] .inv[data-lcards=ticket] .evs-body::before{background:var(--stub,#C6F432)}
+[data-theme="dandiya-001"] .evs-dress{background:#3E1F80}
+[data-theme="dandiya-001"] .info-item:nth-child(even) .info-ico{background:#FF86BF}[data-theme="dandiya-001"] .info-item{border-radius:18px!important}
+[data-theme="dandiya-001"] .sec-rsvp{max-width:none;background:linear-gradient(#170A38,#5B1A86 45%,#170A38)}[data-theme="dandiya-001"] .rsvp-seal{transform:rotate(-4deg)}
+/* opening: --p brings the two sticks together */
+body[data-theme="dandiya-001"] .env.sc{--sc-bg:#0E0526;--sc-accent:#C6F432;--sc-name:#FFD76B;--sc-hi:#FF9CCB;--sc-say:8.5%;--sc-size:11cqw;--sc-pill:rgba(14,5,38,.86)}
+[data-theme="dandiya-001"] .sc .L{transform:translateX(calc((1 - var(--p))*-64px)) rotate(calc((1 - var(--p))*-20deg))}
+[data-theme="dandiya-001"] .sc .R{transform:translateX(calc((1 - var(--p))*64px)) rotate(calc((1 - var(--p))*20deg))}
+[data-theme="dandiya-001"] .sc:not(.s-begun):not(.is-down) .L{animation:dnL 3.2s ease-in-out infinite}[data-theme="dandiya-001"] .sc:not(.s-begun):not(.is-down) .R{animation:dnR 3.2s ease-in-out infinite}
+@keyframes dnL{0%,100%{transform:translateX(-64px) rotate(-20deg)}50%{transform:translateX(-54px) rotate(-14deg)}}
+@keyframes dnR{0%,100%{transform:translateX(64px) rotate(20deg)}50%{transform:translateX(54px) rotate(14deg)}}
+[data-theme="dandiya-001"] .sc :is(.rays,.spark){opacity:0;transform:scale(.1)}[data-theme="dandiya-001"] .sc .flashglow{opacity:0;transform:scale(.4)}
+[data-theme="dandiya-001"] .sc :is(.ring,.beat){opacity:0;transform:scale(.3)}[data-theme="dandiya-001"] .sc .bulbs{opacity:0}[data-theme="dandiya-001"] .sc .beam{opacity:0}
+[data-theme="dandiya-001"] .sc.s-hit :is(.rays,.spark){opacity:1;transform:none;transition:transform .34s cubic-bezier(.2,1.6,.4,1),opacity .1s}
+[data-theme="dandiya-001"] .sc.s-hit .flashglow{opacity:1;transform:none;transition:transform .5s ease-out,opacity .2s}
+[data-theme="dandiya-001"] .sc.s-hit .ring{opacity:.85;transform:none;transition:transform .8s cubic-bezier(.1,.8,.3,1),opacity .2s}[data-theme="dandiya-001"] .sc.s-hit .r1{transition-delay:.1s}[data-theme="dandiya-001"] .sc.s-hit .r2{transition-delay:.2s}
+[data-theme="dandiya-001"] .sc.s-hit .L{animation:dnHitL .5s ease-out}[data-theme="dandiya-001"] .sc.s-hit .R{animation:dnHitR .5s ease-out}
+@keyframes dnHitL{0%{transform:none}35%{transform:translateX(-26px) rotate(-9deg)}70%,100%{transform:none}}@keyframes dnHitR{0%{transform:none}35%{transform:translateX(26px) rotate(9deg)}70%,100%{transform:none}}
+[data-theme="dandiya-001"] .sc.s-lit :is(.bulbs,.beam){opacity:1;transition:opacity .4s}
+[data-theme="dandiya-001"] .sc.s-lit .beat{opacity:.9;transform:none;transition:transform .9s cubic-bezier(.1,.8,.3,1),opacity .3s}[data-theme="dandiya-001"] .sc.s-lit .b1{transition-delay:.1s}[data-theme="dandiya-001"] .sc.s-lit .b2{transition-delay:.2s}[data-theme="dandiya-001"] .sc.s-lit .b3{transition-delay:.3s}
+/* the picture steps back so that the name can be read */
+[data-theme="dandiya-001"] .sc.s-name .r2{opacity:0;transition:opacity .4s}[data-theme="dandiya-001"] .sc.s-name .flashglow{opacity:.45;transition:opacity .6s}
+[data-theme="dandiya-001"] .sc .dn{transform-origin:50% 100%}
+[data-theme="dandiya-001"] .sc.s-dance .d0{animation:dnStep .72s ease-in-out infinite alternate}[data-theme="dandiya-001"] .sc.s-dance .d1{animation:dnStep .72s -.72s ease-in-out infinite alternate}
+@keyframes dnStep{0%{transform:rotate(-5deg)}50%{transform:translateY(-7px)}100%{transform:rotate(5deg)}}
+.dnBits i{left:50%;top:45.4%;width:1.9cqw;height:1.9cqw;border-radius:50%;background:#C6F432}.dnBits i:nth-child(3n){background:#FF3D9A;border-radius:2px}.dnBits i:nth-child(3n+1){background:#FFC22E}
+[data-theme="dandiya-001"] .sc.s-hit .dnBits i{animation:dnFly calc(1s + var(--r)*.9s) ease-out both}
+@keyframes dnFly{0%{opacity:0;transform:none}8%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--i)*12.9deg)) translate(calc(30cqw + var(--q)*36cqw)) rotate(200deg)}}
+[data-theme="dandiya-001"] .inv{--foot:url(/engine/templates/dandiya-001/assets/cover.svg);--foot-r:2.05}
+[data-theme="dandiya-001"] .inv{--sky:.42}
+@media (max-width:899px){body[data-theme="dandiya-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="dandiya-001"] .inv{--sky:0.43}
+@media (max-width:899px){body[data-theme="dandiya-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}

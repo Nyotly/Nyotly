@@ -10,7 +10,7 @@ export const config = design({
     features: ['A raft that sails into the sunset', 'Leaf lamps to send after him', 'Letter in three folds', 'Days on a setting sun', 'The walk on enamel street boards', 'Photos that float', 'A local train to the shore', 'Wrist band with the guest’s name', 'Lamps of the bay to light'] },
   fonts: ['Laila:wght@500;600;700', 'Nunito Sans:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { coral: '#E8705E', dusk: '#5A3A78', teal: '#0B5B66', sand: '#FFF1EA', gulal: '#D8286E' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T00:06:00Z',
   opening: { kickerHi: 'पुढच्या वर्षी लवकर या', kickerLang: 'mr', kicker: 'Until next year', sayKick: 'One last aarti with', prompt: 'Push the raft out to sea', label: 'Invitation: Ganpati Visarjan' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until we walk to the sea', events: 'How the evening goes', venue: 'Where we meet', info: 'For the walk', rsvp: 'Will you walk with us?' },
