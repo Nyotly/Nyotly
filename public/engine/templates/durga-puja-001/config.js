@@ -11,7 +11,7 @@ export const config = design({
     features: ['Smoke that moves with the hand', 'A dhak to beat', 'Letter on a red-bordered sari', 'Days in running lights', 'Each day under a shola arch', 'Photos in shola frames', 'A tram to the house', 'Anjali with the guest’s name', 'A dhunuchi dance'] },
   fonts: ['Tiro Bangla', 'Hind Siliguri:wght@400;500;600;700'],
   palette: { cloud: '#F6FBFE', sharat: '#1F6FA8', alta: '#B8102B', kash: '#E9E4E6', shiuli: '#F0701E' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T00:36:00Z',
   opening: { kickerHi: 'শুভ শারদীয়া', kickerLang: 'bn', kicker: 'Ma is behind the smoke', sayKick: 'Durga Puja with', prompt: 'Part the smoke', label: 'Invitation: Durga Puja' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Ma arrives in', events: 'Shashthi to Dashami', venue: 'The thakurdalan', info: 'Good to know', rsvp: 'Which day will you come?' },

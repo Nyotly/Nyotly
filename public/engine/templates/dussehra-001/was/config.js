@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T00:36:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Dussehra (Vijayadashami): the evening of Ravan Dahan. Ravan, Kumbhkaran and Meghnad stand on the maidan as paper effigies.
 // The guest draws the bow; the arrow flies to Ravan's navel (where the Ramlila says his life was kept), the effigy burns

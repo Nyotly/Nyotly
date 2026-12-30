@@ -12,7 +12,7 @@ export const config = design({
     features: ['Three claps, three rings', 'Dancers that clap in time', 'Stitched border with mirrors', 'Days shining through the garbo', 'Cards under small torans', 'Photos in round mirrors', 'Ghungroo for the notes', 'Guest’s name sewn in thread', 'A chaniya to spin'] },
   fonts: ['Kumar One', 'Hind Vadodara:wght@400;500;600;700'],
   palette: { magenta: '#7E0D55', rani: '#E3126E', mirror: '#DDEBF3', marigold: '#FFC928', peacock: '#0B7F79' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T00:36:00Z',
   opening: { kickerHi: 'જય અંબે', kickerLang: 'gu', kicker: 'The garbo is lit', sayKick: 'Garba night with', prompt: 'Clap once', label: 'Invitation: Navratri and Garba Night' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'First taal in', events: 'The night', venue: 'The ground', info: 'Come ready', rsvp: 'Will you be in the circle?' },

@@ -2992,4 +2992,8 @@ body[data-occ="wedding"] .occ-hero .occ-search{display:block;max-width:520px!imp
 .ts-draw img+img{clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.6,0,.3,1) .7s}.trp-sec.is-in .ts-draw img+img{clip-path:inset(0)}
 .ts-tx{display:grid;gap:3px;min-width:0;flex:1}.ts-tx small{color:#EBCF93;font-weight:700;font-size:.8rem}.ts-tx b{font:400 clamp(1.25rem,4.6vw,1.9rem)/1.1 var(--serif)}.ts-tx>span{font-size:.92rem;line-height:1.4;color:#CFE0D6}
 .trp-sig .trp-go{flex:none;margin:0;transform:none;background:#EBCF93;color:#3B0E1C}
-@media (prefers-reduced-motion:reduce){.ts-draw img+img{clip-path:none;transition:none}}
+/* on the Create page, under the three ways to make it yourself */
+.tri-sec .trp-sig{max-width:1040px;text-align:left}.tri-sec .ts-draw img+img{animation:ts-ink 1.8s cubic-bezier(.6,0,.3,1) .7s forwards}@keyframes ts-ink{to{clip-path:inset(0)}}
+@media (prefers-reduced-motion:reduce){.ts-draw img+img,.tri-sec .ts-draw img+img{clip-path:none;transition:none;animation:none}}
+/* the ribbon leads to Nyota Signature, so that page does not repeat it */
+body[data-page="signature"] .hdr4-ribbon{display:none}

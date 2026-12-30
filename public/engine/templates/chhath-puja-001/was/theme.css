@@ -1,0 +1,43 @@
+@import url(/engine/kit.css);
+/* Kosi aur Soop: a geru mud wall painted with rice paste, turmeric and sindoor; Yatra One's brush-cut letters. */
+[data-theme="chhath-puja-001"]{--bg:#6E2416;--card:#5A1A0E;--ink:#FFF1DA;--soft:#FBDDB8;--main:#FFC24A;--main-d:#FFC24A;--on:#3B0F08;--accent:#E9803A;--title:#FFD98A;--line:rgba(255,235,203,.36);--r:4px;
+  --display:"Yatra One","Hind",Georgia,serif;--body:"Hind",system-ui,sans-serif;--divider:url(/engine/templates/chhath-puja-001/assets/divider.svg);--dw:220px;--dh:42px;--name-size:clamp(2.5rem,11.5vw,3.7rem);--hem:url(/engine/templates/chhath-puja-001/assets/border.svg);--main-d:#FFC24A}
+[data-theme="chhath-puja-001"] .inv{background:radial-gradient(circle,rgba(255,235,203,.13) 0 1px,transparent 1.6px) 0 0/26px 26px,#6E2416}
+[data-theme="chhath-puja-001"] .inv .cover-inner{padding-top:17svh!important}
+[data-theme="chhath-puja-001"] .scroll-cue{display:none}
+[data-theme="chhath-puja-001"] .sec-title::after{content:"";display:block;width:92px;height:8px;margin:10px auto 0;background:radial-gradient(circle,#FFEBCB 0 2px,transparent 2.6px) 0 0/12px 8px}
+/* the card: rice-paste double line and painted hem */
+[data-theme="chhath-puja-001"] .invite-card{max-width:480px;border-radius:0;background:var(--hem) top/200px 20px repeat-x,var(--hem) bottom/200px 20px repeat-x,#5A1A0E;box-shadow:0 0 0 2px #FFEBCB,0 0 0 7px #6E2416,0 0 0 8.5px #FFC24A;padding-block:54px 52px}
+[data-theme="chhath-puja-001"] .invite-blessing{font-family:"Yatra One",serif;font-size:1.5rem}
+/* the river: countdown and reply */
+[data-theme="chhath-puja-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;--card:#123F49;background:var(--hem) top/200px 20px repeat-x,var(--hem) bottom/200px 20px repeat-x,radial-gradient(ellipse 13px 7px at 18px 16px,transparent 86%,rgba(255,235,203,.2) 88% 100%,transparent 101%) 0 0/36px 16px,#1C5A60;padding-top:70px;padding-bottom:76px}
+[data-theme="chhath-puja-001"] .cd-cell{box-shadow:inset 0 0 0 2px #FFC24A,0 0 0 4px #1C5A60,0 0 0 5.5px rgba(255,235,203,.7)!important}
+[data-theme="chhath-puja-001"] .inv[data-lcards=list] .evs-list{border-top:2px solid #FFEBCB}
+[data-theme="chhath-puja-001"] .inv[data-lcards=list] .evs{border-bottom:2px dotted rgba(255,235,203,.5)}
+[data-theme="chhath-puja-001"] .info-item{border-top:5px solid #E2471B;border-radius:0}
+[data-theme="chhath-puja-001"] .info-item:nth-child(2n){border-top-color:#5E8E3A}
+[data-theme="chhath-puja-001"] .rsvp-seal{background:#E2471B;background:radial-gradient(circle,#B9320F 0 60%,#A62A0C);color:#FFEBCB;box-shadow:0 0 0 5px #1C5A60,0 0 0 9px #FFC24A,0 0 0 11px #2B0D08}
+[data-theme="chhath-puja-001"] .demo-badge{color:#3B0F08}
+/* opening */
+body[data-theme="chhath-puja-001"] .env.sc{--sc-bg:#4A130A;--sc-ink:#FFF1DA;--sc-accent:#FFC24A;--sc-name:#FFD98A;--sc-pill:rgba(43,13,8,.88);--sc-say:7.4%;--sc-size:12cqw;--sc-hi:#FFC24A}
+body[data-theme="chhath-puja-001"] .sc-hi{font-family:"Yatra One",serif;font-size:1.9rem;line-height:1.2}
+.sc .sc-pic svg .ch-o{transition:transform .95s cubic-bezier(.3,.8,.25,1)}
+.sc .ch-o:not(.on){animation:chBob 5s ease-in-out infinite}.sc .ch-kela:not(.on){animation-delay:-1.2s}.sc .ch-coco:not(.on){animation-delay:-2.3s}.sc .ch-nim:not(.on){animation-delay:-3.1s}.sc .ch-diya:not(.on){animation-delay:-4s}
+@keyframes chBob{50%{transform:translateY(-5px)}}
+.sc .ch-thek.on{transform:translate(108px,-64px)}.sc .ch-kela.on{transform:translate(132px,-118px)}.sc .ch-coco.on{transform:translate(-64px,-108px)}.sc .ch-nim.on{transform:translate(-78px,-124px)}.sc .ch-diya.on{transform:translate(-114px,-56px)}
+.sc .sc-pic svg .flame{transform:scale(0);transform-origin:50% 70%}
+.sc.s-lamps .sc-pic svg .flame{transform:none;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.sc .sc-pic svg .dl{transform:scale(0);transform-origin:50% 72%}.sc .sc-pic svg .on .dl{transform:none;transition:transform .5s .7s cubic-bezier(.3,1.6,.5,1)}
+.sc .ch-lit{opacity:0}.sc.s-lit .ch-lit{opacity:1;transition:opacity 1.2s ease}
+.sc .ch-sun{animation:chTurn 90s linear infinite}@keyframes chTurn{to{transform:rotate(360deg)}}
+.sc .ch-f1{animation:chSwim 9s ease-in-out infinite}.sc .ch-f2{animation:chSwim 11s -4s ease-in-out infinite reverse}@keyframes chSwim{50%{transform:translateX(16px)}}
+.ch-lampbits i{left:calc(var(--r)*100%);top:calc(48% + var(--q)*12%);width:1.3cqw;height:1.3cqw;border-radius:50%;background:#FFD98A}
+.sc.s-lit .ch-lampbits i{animation:chRise calc(2s + var(--r)*1.8s) calc(var(--q)*1.6s) ease-out both}
+@keyframes chRise{0%{opacity:0;transform:none}20%{opacity:.95}100%{opacity:0;transform:translate(calc((var(--q) - .5)*14cqw),-26cqh) scale(.4)}}
+[data-theme="chhath-puja-001"] .inv{--foot:url(/engine/templates/chhath-puja-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/chhath-puja-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="chhath-puja-001"] .inv{--rim-t:.17;--rim-b:.21}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="chhath-puja-001"] .inv{--rim-t:.15;--rim-b:.42}@media (max-width:899px){body[data-theme="chhath-puja-001"] .inv[data-lcover=frame] .sec-cover{display:grid;grid-template-rows:15fr 43fr 42fr;justify-content:stretch;align-content:stretch}body[data-theme="chhath-puja-001"] .inv[data-lcover=frame] .sec-cover .cover-inner{grid-row:2;align-self:center;justify-self:center;width:100%;padding-block:0!important}}
+/* end round 2 */
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="chhath-puja-001"] .inv,body[data-theme="chhath-puja-001"] .inv .sec-cover{--rim-t:0.2!important;--rim-b:0.47!important}body[data-theme="chhath-puja-001"] .inv .sec-cover.sec-cover{grid-template-rows:20fr 33fr 47fr!important}body[data-theme="chhath-puja-001"] .inv{--name-size:clamp(2.1rem,10vw,3.4rem)}body[data-theme="chhath-puja-001"] .inv .sec-cover .cover-msg{max-width:25ch!important}body[data-theme="chhath-puja-001"] .inv .cover-sub{font-size:1rem;max-width:21ch;margin-inline:auto}}
