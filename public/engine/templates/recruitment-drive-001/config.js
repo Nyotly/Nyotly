@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Recruitment drive: a bright corridor with four closed doors. The guest opens each one and finds a different kind of work
-// behind it: the kitchen, the desk, the stores, the lab. Careful wording: no promise of a job, no fee, what to bring.
-// Art: scripts/art/d_recruitment_drive.py. Demo date: Saturday 20 February 2027 (free choice; no fixed observance).
+// Recruitment drive: a glass revolving door on a bright corridor. The guest pushes it round and every quarter turn somebody from a different team steps out (own.js). Careful wording: no
+// promise of a job, no fee, what to bring. Artwork: original NYOTLY drawings, in own.js. Demo date: Saturday 20 February 2027 (free choice; no fixed observance).
 export const config = design({
   id: 'recruitment-drive-001', name: 'Open Doors', occasion: 'corporate', for: ['recruitment-drive'], titleSuffix: 'Recruitment drive invitation',
   words: { name: 'Event or company name', sub: 'Line below (roles or teams)', date: 'Date of the drive', time: 'Doors open at' },
-  card: { opens: 'Open four doors', style: 'Modern', palette: 'light',
-    summary: 'A recruitment drive invitation: guests open four doors on a bright corridor and see the work behind each one, then the day plan, what to bring and how to register.',
-    features: ['Four doors opening', 'Day plan as token slips', 'What to bring list', 'Countdown to the drive', 'Venue with Google Maps', 'Registration by RSVP'] },
+  card: { opens: 'Push the revolving door', style: 'Modern', palette: 'light',
+    summary: 'A recruitment drive invitation: a tall glass revolving door. Your guest pushes it round, and at every turn somebody from a different team steps out to say good morning.',
+    features: ['A revolving door to push', 'A corridor of doors to knock on', 'Letter pushed out under a door', 'Days on a token machine', 'A hat for every hour', 'Passport photos in a strip', 'An auto in the lanes', 'A tick list of what to bring', 'A locker with the guest’s name', 'A handshake to finish'] },
   fonts: ['Familjen Grotesk:wght@500;600;700', 'Figtree:wght@400;600;700'],
   palette: { mint: '#D3F3E3', green: '#0B6346', navy: '#14305C', yellow: '#FFC845', coral: '#FF7A59' },
-  look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'strip', info: 'list', head: 'left', side: 'right' },
-  live: true, acts: { leave: [200, 470, 2.2], rsvp: { cam: [200, 470, 390], ar: 1 } },
-  opening: { act: 'each', eachWait: 750, kicker: 'Four doors, four teams', sayKick: 'Come and meet', prompt: 'Tap to open each door', label: 'Invitation to a recruitment drive',
-    steps: [[50, 'full']], nameAt: 900 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'Four teams behind one door', sayKick: 'Come and meet', prompt: 'Push the door round', label: 'Invitation to a recruitment drive' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Doors open in', events: 'How the day goes', venue: 'Where to come', info: 'Please bring', rsvp: 'Save your place', closing: 'See you there' },
   demo: {
     cover: { partnerA: 'Kopai Kitchens', subtitle: 'Cooks, planners, store staff and food testers', heading: 'Walk-in recruitment drive', message: 'We are opening a second kitchen in June and looking for 40 people to run it with us.', date: '2027-02-20', time: '09:30', city: 'Bhubaneswar, Odisha' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Register now for a shorter wait. You can also just walk in.', deadline: '2027-02-18', closing: ['Come as you are', 'Bring your questions too. We like people who ask them.', 'The people team, Kopai Kitchens']
   }
 });
+config.demo.gallery = { show: true, title: 'Two copies, blue background', items: [{ photo: 'asset:imran', caption: 'The one who reads every résumé' }, { photo: 'asset:sravani', caption: 'The one who will show you round' }] };
+config.assets = {
+  imran: { src: '/assets/nyotly-birthday/04-adults/man-navy-suit-a.webp', alt: 'A sample photograph of a man in a suit' },
+  sravani: { src: '/assets/nyotly-birthday/04-adults/woman-pink-offshoulder-b.webp', alt: 'A sample photograph of a woman smiling' }
+};
 export default config;
