@@ -9,7 +9,7 @@ export const config = design({
     features: ['A stone to skip on the lake', 'A kingfisher who fishes', 'Letter on the washing line', 'Days on a compass', 'A stitched badge for every day', 'Photos through binoculars', 'A bus round the hairpin bends', 'Painted signboards for your notes', 'A canoe with your child’s name', 'A campfire with one more song'] },
   fonts: ['Paytone One', 'Outfit:wght@400;500;600;700'],
   palette: { orange: '#FF8A2B', aqua: '#0F9FB0', sun: '#FFD23F', leaf: '#2E8B57', pink: '#E03A72' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:23:00Z',
   opening: { kicker: 'Six in the morning', sayKick: 'Good morning from', prompt: 'Flick the stone', label: 'Invitation: summer camp' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

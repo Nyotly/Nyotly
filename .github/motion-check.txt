@@ -1,10 +1,4 @@
-summer-camp-001
-summer-camp-001@old
-dance-recital-001
-dance-recital-001@old
-office-retirement-001
-office-retirement-001@old
-workshop-001
-workshop-001@old
-mothers-day-001
-mothers-day-001@old
+product-launch-001
+product-launch-001@old
+pyjama-party-001
+pyjama-party-001@old

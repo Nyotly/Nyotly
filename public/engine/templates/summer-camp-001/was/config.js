@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Summer camp: the guest wakes up inside an orange tent. One tap runs the zip up, the flaps swing away, and there is the lake with a
 // canoe, two kites and the camp's kingfisher. Setting: Wayanad (Kerala), tea hills and coconut palms.

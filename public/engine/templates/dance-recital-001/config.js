@@ -9,7 +9,7 @@ export const config = design({
     features: ['A dancer to turn', 'Ankle bells to shake', 'Letter tied with a satin ribbon', 'Days on a metronome', 'A spotlight for every item', 'Photos in a ring of jasmine', 'Footprints to the hall', 'Stage lamps for your notes', 'A costume label with the guest’s name', 'Roses to throw on the stage'] },
   fonts: ['Yeseva One', 'Figtree:wght@400;500;600;700'],
   palette: { aubergine: '#3B1238', plum: '#7A2A5E', coral: '#F2644B', peach: '#FFE1D2', bell: '#E9B244' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:23:00Z',
   opening: { kicker: 'Ta thei thei tat', sayKick: 'You are invited to', prompt: 'Draw a circle to turn', label: 'Invitation: school dance recital' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

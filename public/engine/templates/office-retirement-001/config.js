@@ -9,7 +9,7 @@ export const config = design({
     features: ['A line to draw with a fountain pen', 'A champa tree over a bench', 'Letter in the service file', 'Days on a gold wristwatch', 'A silver tray for every item', 'Photos in an old album', 'The white office car', 'Glass paperweights for your notes', 'A brass plate with the guest’s name', 'A young champa to water'] },
   fonts: ['Marcellus', 'Mulish:wght@400;600;700'],
   palette: { olive: '#262B14', moss: '#4B5424', gold: '#E6C878', leather: '#6A3D20', ivory: '#F4EFD9' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:23:00Z',
   opening: { kicker: 'Every entry is in', sayKick: 'With gratitude to', prompt: 'Draw the last line', label: 'Invitation to an office retirement ceremony' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

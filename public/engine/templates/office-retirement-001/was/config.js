@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Office retirement: a formal, dignified send-off. The guest holds to wind a gold wristwatch; when it is wound, the olive office
 // door with its brass plate opens on a garden with a bench, a champa (frangipani) tree and a watering can.

@@ -9,7 +9,7 @@ export const config = design({
     features: ['A key to turn in her cupboard', 'Her sewing machine to run', 'Letter folded in three', 'Days on the pressure cooker', 'Something from her kitchen for every hour', 'Photos in her mirror', 'The way home in crayon', 'Buttons to sew on for your notes', 'A hoop with the guest’s name', 'A chair she is to sit in'] },
   fonts: ['Rufina:wght@400;700', 'Nunito Sans:wght@400;600;700'],
   palette: { peach: '#FBCDB6', cream: '#FFEFE4', rosewood: '#7C3530', carnation: '#C8485F', leaf: '#6E9163' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:23:00Z',
   opening: { kicker: 'She keeps everything', sayKick: 'This Mother’s Day is for', prompt: 'Turn her key', label: 'Invitation: a Mother’s Day lunch' },
   music: { mood: 'romantic', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

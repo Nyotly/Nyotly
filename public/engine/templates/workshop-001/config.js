@@ -9,7 +9,7 @@ export const config = design({
     features: ['A tangle to pull straight', 'A basket for first drafts', 'Letter in a spiral pad', 'Days in pencil, with a rubber', 'A marker for every part of the plan', 'Photos that start as sketches', 'A pencil that draws the way', 'Ideas that light up your notes', 'A pencil with the guest’s name', 'A board to wipe clean'] },
   fonts: ['Bricolage Grotesque:wght@500;700;800', 'Atkinson Hyperlegible:wght@400;700'],
   palette: { board: '#FFFFFF', green: '#0C7A4C', mint: '#C7EBD5', note: '#FBE58A', graphite: '#2A3134' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:23:00Z',
   opening: { kicker: 'This looks complicated', sayKick: 'Save your seat for', prompt: 'Pull the string out', label: 'Invitation: training workshop' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
