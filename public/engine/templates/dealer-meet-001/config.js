@@ -9,7 +9,7 @@ export const config = design({
     features: ['A horn cord to pull', 'Trucks coming in from every road', 'A bill book with its blue copy', 'Days on a yellow milestone', 'Kit bag, motor, lunch and a cup', 'Photos behind the counter', 'The last stretch of road', 'Painted panels for your notes', 'A shop board with the guest’s name', 'The back of the truck'] },
   fonts: ['Barlow Condensed:wght@600;700', 'Barlow:wght@400;600;700'],
   palette: { mist: '#F1F6F3', teal: '#07565A', yellow: '#FFC629', road: '#24474B', brick: '#E8562A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:35:00Z',
   opening: { kicker: 'It is not moving yet', sayKick: 'You are invited to', prompt: 'Pull the horn cord', label: 'Invitation: a dealer meet' },
   music: { mood: 'festive', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

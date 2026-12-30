@@ -9,7 +9,7 @@ export const config = design({
     features: ['A hand to raise', 'Hands that ask a question', 'An invitation on a flipchart', 'Days in a paper fortune teller', 'Lesson pieces, scissors, tin-can phone', 'Photos under a lens', 'A pencil that walks the way', 'Jigsaw pieces for your notes', 'A pencil with the guest’s name', 'A question that turns into an answer'] },
   fonts: ['Lexend:wght@500;600;700', 'Atkinson Hyperlegible:wght@400;700'],
   palette: { cobalt: '#1D3FD2', paper: '#F4F7FF', coral: '#F9502F', yellow: '#FFC02B', mint: '#7DF0CF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:35:00Z',
   opening: { kicker: 'Yes, you at the back', sayKick: 'You are invited to', prompt: 'Put your hand up', label: 'Invitation: workshop and seminar' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
