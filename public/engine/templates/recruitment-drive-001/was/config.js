@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:52:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Recruitment drive: a glass revolving door on a bright corridor. The guest pushes it round and every quarter turn somebody from a different team steps out (own.js). Careful wording: no
 // promise of a job, no fee, what to bring. Artwork: original NYOTLY drawings, in own.js. Demo date: Saturday 20 February 2027 (free choice; no fixed observance).

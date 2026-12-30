@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:52:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Valentine's Day: one heart padlock is already on the bridge rail, its key still in it. The guest pulls the key out and throws it in the river; the lamps come on along the bridge (own.js).
 // Valentine's Day is always 14 February (a Sunday in 2027). Artwork: original NYOTLY drawings, in own.js.

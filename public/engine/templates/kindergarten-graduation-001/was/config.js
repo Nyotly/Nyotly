@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:52:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Kindergarten graduation: a wooden shape sorter and three blocks, A, B and C. The guest pushes each through its own hole; at the third the lid flies up and out comes a small cap (own.js).
 // Indian preschools hold it at the end of the school year in March; the demo uses Saturday, 13 March 2027 (after Eid al-Fitr, before Holi on 22 March). Artwork: original NYOTLY drawings, in own.js.
