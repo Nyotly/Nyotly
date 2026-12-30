@@ -1,0 +1,39 @@
+@import url(/engine/kit.css);
+/* Pathu Naal Pookalam: kasavu white with a zari border, leaf green and garden flowers; Gilda Display is slim like the gold line. */
+[data-theme="onam-001"]{--bg:#FFFDF6;--card:#FFFFFF;--ink:#17332B;--soft:#44584F;--main:#0F5A43;--main-d:#0A3F2F;--accent:#C99A2E;--title:#0A3F2F;--line:rgba(201,154,46,.55);--r:0px;--tw:400;--rb:4px;
+  --display:"Gilda Display","Noto Serif Malayalam",Georgia,serif;--body:"Albert Sans",system-ui,sans-serif;--divider:url(/engine/templates/onam-001/assets/divider.svg);--dw:270px;--dh:40px;--name-size:clamp(2.4rem,11vw,3.8rem);--art-h:49svh;--art-pos:50% 0;
+  --zari:linear-gradient(90deg,#C99A2E,#FCE28A 30%,#C99A2E 60%,#F3D27A)}
+[data-theme="onam-001"] :lang(ml){font-family:"Noto Serif Malayalam",serif;font-weight:600}
+[data-theme="onam-001"] .inv{background:repeating-linear-gradient(90deg,rgba(201,154,46,.055) 0 1px,transparent 1px 7px),repeating-linear-gradient(rgba(201,154,46,.055) 0 1px,transparent 1px 7px),#FFFDF6}
+[data-theme="onam-001"] .cover-heading{color:#A81E72}
+[data-theme="onam-001"] .inv[data-lcover=card] .cover-inner{border-top:10px solid #D9AE45;outline:1.5px solid #D9AE45;outline-offset:-19px;padding-top:32px;padding-bottom:36px}
+/* the card is a folded mundu: broad zari at the foot, a fine line above it */
+[data-theme="onam-001"] .invite-card{max-width:480px;padding-bottom:86px;box-shadow:0 26px 44px -32px #17332b;background:linear-gradient(#C99A2E,#C99A2E) 0 calc(100% - 52px)/100% 2px no-repeat,var(--zari) 0 calc(100% - 14px)/100% 30px no-repeat,#fff}
+[data-theme="onam-001"] .invite-blessing{font-size:1.22rem;color:#A81E72}
+/* countdown: the big number sits in a pookalam */
+[data-theme="onam-001"] .sec-countdown{max-width:none;background:linear-gradient(#17332B,#0E231D);border-top:10px solid #D9AE45;--title:#FCE9B0;--soft:#DDEBE2;color:#F6FBF4}
+[data-theme="onam-001"] .inv[data-lcount=big] .cd-cell{color:#F6FBF4}
+[data-theme="onam-001"] .inv[data-lcount=big] .cd-cell:first-child{width:min(300px,78vw);aspect-ratio:1;margin:4px auto 18px;justify-content:center;background:radial-gradient(circle,#FFFDF6 0 45%,transparent 45.5%),url(/engine/templates/onam-001/assets/pookalam.svg) center/contain no-repeat;color:#17332B}
+[data-theme="onam-001"] .inv[data-lcount=big] .cd-cell:first-child b{color:#A81E72;font-size:clamp(3.4rem,17vw,4.7rem)}
+[data-theme="onam-001"] .inv[data-lcount=big] .cd-cell:not(:first-child) b{color:#FCE28A}
+/* programme on a banana leaf */
+[data-theme="onam-001"] .inv[data-lcards=panel] .evs-list{border-radius:46% 54% 30px 30px/70px 90px 30px 30px;padding:46px 0 22px;background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(185,224,142,.0) 50%),repeating-linear-gradient(104deg,transparent 0 13px,rgba(201,237,166,.08) 13px 14px),linear-gradient(170deg,#1C6E45,#0F5A3C 60%,#0A4A33)}
+[data-theme="onam-001"] .inv[data-lcards=panel] .evs{background:none}
+[data-theme="onam-001"] .inv[data-lcards=panel] .evs-time{color:#FFE27A}
+[data-theme="onam-001"] .inv[data-lcards=chips] .info-item,[data-theme="onam-001"] .info-item{border-radius:999px}
+[data-theme="onam-001"] .info-item:nth-child(4n+1) .info-ico{background:#A81E72}[data-theme="onam-001"] .info-item:nth-child(4n+2) .info-ico{background:#5B2A9A}[data-theme="onam-001"] .info-item:nth-child(4n+3) .info-ico{background:#B2450C}
+[data-theme="onam-001"] .sec-rsvp{max-width:none;background:linear-gradient(#FFF3CF,#FFE9B5);border-block:8px solid #D9AE45}
+[data-theme="onam-001"] .rsvp-seal{width:148px;height:148px;background:radial-gradient(circle,#0F5A43 0 44%,transparent 44.6%),url(/engine/templates/onam-001/assets/pookalam.svg) center/contain no-repeat;box-shadow:none;border-radius:50%}
+/* opening */
+body[data-theme="onam-001"] .env.sc{--sc-bg:#0E231D;--sc-ink:#0E3B2E;--sc-accent:#F2B632;--sc-name:#0A3F2F;--sc-hi:#8E1A5E;--sc-pill:#0A3F2F;--sc-pill-ink:#FFFDF6;--sc-say:8.5%;--sc-size:12cqw}
+body[data-theme="onam-001"] .sc-hi{font-family:"Noto Serif Malayalam",serif;font-weight:700;font-size:1.55rem}
+.sc .on-r{transform:scale(0) rotate(-24deg);opacity:0}.sc .r0{transform:none;opacity:1}
+.sc.s-lay .on-r{transform:none;opacity:1;transition:transform .75s cubic-bezier(.2,1.25,.4,1),opacity .25s ease}
+.sc.s-lay .r1{transition-delay:.05s}.sc.s-lay .r2{transition-delay:.24s}.sc.s-lay .r3{transition-delay:.43s}.sc.s-lay .r4{transition-delay:.62s}.sc.s-lay .r5{transition-delay:.81s}.sc.s-lay .r6{transition-delay:1s}.sc.s-lay .r7{transition-delay:1.19s}.sc.s-lay .r8{transition-delay:1.38s}.sc.s-lay .r9{transition-delay:1.57s}
+.sc .on-boat{transform:translateX(-380px)}.sc.s-lay .on-boat{transform:none;transition:transform 4.6s cubic-bezier(.2,.5,.4,1)}
+.sc .sc-pic svg .flame{transform:scale(0);transform-origin:50% 70%}.sc.s-lamps .sc-pic svg .flame{transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.sc .on-chalk{animation:onChalk 5s ease-in-out infinite}@keyframes onChalk{50%{opacity:.55}}
+.on-petals i{left:calc(var(--r)*100%);top:-4%;width:3cqw;height:2.1cqw;border-radius:70% 20% 70% 20%;background:#FFCF2E}.on-petals i:nth-child(3n){background:#F0459A}.on-petals i:nth-child(3n+1){background:#fff}
+.sc.s-lay .on-petals i{animation:onFall calc(1.7s + var(--r)*1.4s) calc(var(--q)*1.5s) ease-in both}
+@keyframes onFall{0%{opacity:0;transform:none}12%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(calc((.5 - var(--r))*46cqw),calc(56cqh + var(--q)*22cqh)) rotate(calc(var(--q)*620deg))}}
+[data-theme="onam-001"] .inv{--foot:url(/engine/templates/onam-001/assets/cover.svg);--foot-r:1.2}

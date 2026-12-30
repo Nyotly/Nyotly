@@ -43,7 +43,7 @@ export function page(root, ctx) {
 
   // water balloons on a string
   const nf = sec('info', 'is-balloons'); if (nf && P.notes.length) { P.fill(nf, P.head(c.info.title, c.info.intro), h('p', { class: 'rp-hint', text: 'Burst one' }), h('ul', { class: 'rp-line' }, P.notes.map((q, i) => { const k = i % 5, b = h('button', { type: 'button', 'aria-expanded': String(!!still), onclick: () => { if (b.getAttribute('aria-expanded') === 'true') { li.classList.remove('is-burst'); b.setAttribute('aria-expanded', 'false'); plop(260); return; } li.classList.add('is-burst'); b.setAttribute('aria-expanded', 'true'); splash(.3); Z.hiss({ d: .05, g: .3, hz: 2600, type: 'highpass' }); buzz([14, 30, 8]); } }, pic(`b${k}`, 'is-full1'), pic(`s${k}`, 'is-blot'), h('span', { text: q.title || String(i + 1) })), li = h('li', { class: still ? 'is-burst' : '', style: `--c:${COL[k]};--i:${i}` }, b, h('div', {}, h('div', {}, para(q.text)))); return li; }))); }
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   // a bucket with the guest's name on it
   const rs = sec('rsvp', 'is-bucket'); if (rs) { const nm = h('b', { text: 'Your name' }); P.reply(rs, { hint: 'Dip a hand in', cls: 'rp-tub', art: [pic('tub'), h('i', { class: 'is-dye' }), h('i', { class: 'is-label' }, nm), h('i', { class: 'is-jump1' }, COL.map((q, i) => h('i', { style: `--c:${q};--x:${(i - 2) * 46}px;--d:${i * 60}ms` })))], yes: n => { nm.textContent = n; nm.style.setProperty('--n', String(Math.max(6, [...n].length))); splash(.3); splash(.2, .3); buzz([20, 40, 10]); } })?.seal.addEventListener('click', e => { again(e.currentTarget, 'is-dipped'); plop(340); buzz(10); }); }

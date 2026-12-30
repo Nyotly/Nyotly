@@ -47,7 +47,7 @@ export function page(root, ctx) {
 
   // bronze bowls
   const nf = sec('info', 'is-katori'); if (nf && P.notes.length) P.fill(nf, P.head(c.info.title, c.info.intro), h('p', { class: 'nv-hint', text: 'Touch a bowl and listen' }), h('ul', { class: 'nv-bowls' }, P.notes.map((q, i) => { const b = h('button', { type: 'button', 'aria-expanded': String(!!still), onclick: () => { const v = !li.classList.contains('is-sung1'); li.classList.toggle('is-sung1', v); b.setAttribute('aria-expanded', String(v)); again(b, 'is-hum'); bowl([174, 220, 261, 330][i % 4]); buzz([10, 40, 6, 40, 4]); } }, h('span', { class: 'is-bowl2', style: `--s:${[1, .92, .84, .76][i % 4]}` }, h('i'), h('i'), h('i'), pic('katori')), h('b', { text: q.title || `Note ${i + 1}` })), li = h('li', { class: still ? 'is-sung1' : '' }, b, h('div', {}, h('div', {}, para(q.text)))); return li; })));
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   // a lamp with a name
   const rs = sec('rsvp', 'is-deepa'); if (rs) { const nm = h('b', { text: 'Your name' }); P.reply(rs, { hint: 'Touch the lamp to answer', cls: 'nv-deep', art: [h('i', { class: 'is-glowr' }), h('i', { class: 'is-boat3' }, pic('deep'), h('i', { class: 'is-tag2' }, nm))], yes: n => { nm.textContent = n; nm.style.setProperty('--n', String(Math.max(6, [...n].length))); bowl(261); bowl(330, .7, .09); bowl(392, 1.4, .09); } })?.seal.addEventListener('click', () => { drip(); bowl(261, .05, .06); buzz(8); }); }

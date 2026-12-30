@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Ganpati Visarjan: dusk at a city beach. The guest pushes Bappa's raft of lamps out to sea; gulal goes up and the sun goes down.
-// Bappa is always whole, upright and above the water. Art: scripts/art/d_ganpati_visarjan.py.
+// Ganpati Visarjan: dusk at a city beach. The guest pushes Bappa's raft of lamps out to sea and the sun goes down (own.js).
+// Bappa is always whole, upright and above the water. Art: scripts/art/d_ganpati_visarjan.py and puja_pieces.py.
 // Anant Chaturdashi 2027: Tuesday 14 September (Drik Panchang, Hindutone). Sunset in Mumbai that day is about 6.40 pm.
 export const config = design({
   id: 'ganpati-visarjan-001', name: 'Pudhchya Varshi', occasion: 'puja', for: ['ganpati-visarjan'], titleSuffix: 'Ganpati Visarjan invitation',
   words: { name: 'Family or mandal name', sub: 'Line below (e.g. invites you to the farewell)', date: 'Visarjan date', time: 'Last aarti time' },
-  card: { opens: 'Send the raft out to sea', style: 'Modern', palette: 'festive',
-    summary: 'The sun is low over the sea. Guests push Bappa’s raft of lamps out from the shore, gulal fills the sky, and the visarjan invitation opens.',
-    features: ['Send-the-raft opening', 'Original sea, city and raft of lamps', 'Procession timings', 'Countdown to the last aarti', 'Venue with Google Maps', 'Guest RSVP', 'Devotional music'] },
+  card: { opens: 'Send the raft into the sunset', style: 'Modern', palette: 'dark',
+    summary: 'A Ganpati Visarjan invitation: your guest strokes the water and Bappa’s raft of lamps goes out, small and bright, as the sun goes down.',
+    features: ['A raft that sails into the sunset', 'Leaf lamps to send after him', 'Letter in three folds', 'Days on a setting sun', 'The walk on enamel street boards', 'Photos that float', 'A local train to the shore', 'Wrist band with the guest’s name', 'Lamps of the bay to light'] },
   fonts: ['Laila:wght@500;600;700', 'Nunito Sans:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { coral: '#E8705E', dusk: '#5A3A78', teal: '#0B5B66', sand: '#FFF1EA', gulal: '#D8286E' },
-  look: { foot: 'scene', cover: 'split', cards: 'list', count: 'line', info: 'notes', head: 'left', side: 'right' },
-  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 460, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 210, dir: -1 }, kickerHi: 'पुढच्या वर्षी लवकर या', kicker: 'Until next year', sayKick: 'One last aarti with', prompt: 'Push the raft out to sea', label: 'Invitation: Ganpati Visarjan',
-    steps: [[100, 'u0'], [350, 'u1'], [600, 'u2'], [850, 'u3']], nameAt: 1400, bits: { n: 26, cls: 'gvDust' } },
-  music: { mood: 'devotional' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T00:06:00Z',
+  opening: { kickerHi: 'पुढच्या वर्षी लवकर या', kickerLang: 'mr', kicker: 'Until next year', sayKick: 'One last aarti with', prompt: 'Push the raft out to sea', label: 'Invitation: Ganpati Visarjan' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until we walk to the sea', events: 'How the evening goes', venue: 'Where we meet', info: 'For the walk', rsvp: 'Will you walk with us?' },
   demo: {
     cover: { partnerA: 'The Mhatre Family', subtitle: 'invites you to walk Bappa to the sea', heading: 'Ganpati Visarjan', message: 'Ten days went too fast. Come for the last aarti, then walk with us to the shore.', date: '2027-09-14', time: '16:00', city: 'Girgaon, Mumbai' },
@@ -27,4 +25,10 @@ export const config = design({
 });
 // two of the stops are not at the house
 config.demo.events.items[1].venue = 'From our door to the shore'; config.demo.events.items[2].venue = 'Girgaon Chowpatty';
+config.demo.gallery = { show: true, title: 'Last year, before the walk', items: [{ photo: 'asset:photo', caption: 'On the step, ready to go' }, { photo: 'asset:elder', caption: 'One more blessing' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  photo: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' },
+  elder: { src: `${LIB}family-grandparents-blessing.webp`, alt: 'A sample photograph of a family with grandparents' }
+};
 export default config;

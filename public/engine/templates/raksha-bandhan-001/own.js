@@ -32,7 +32,7 @@ export function page(root, ctx) {
     return [art, (i, hand) => { stop?.(); const t = at(slot(i)); if (still || !hand) return put(t); stop = glide(win, x, t, 1200, put); for (let k = 0; k < 7; k++) clack(k % 5, k * .14); B.buzz(10); }]; });
 
   const nf = B.notes('is-mithai', 'Take a piece from the box', () => h('i', { class: 'is-khana', 'aria-hidden': 'true' }, pic('katli')), () => Z.hiss({ d: .12, g: .08, hz: 3600 }));
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   const rs = B.sec('rsvp', 'is-naam'); if (rs) { const row = h('span', { class: 'is-lar' }), set = n => { const L = [...n].slice(0, 9); row.style.setProperty('--n', String(Math.max(5, L.length))); row.replaceChildren(...L.map((q, i) => h('b', { style: `--i:${i};--c:${CC[i % 4]}`, text: q.toUpperCase() }))); }; set('NAME'); P.reply(rs, { hint: 'Touch the beads to answer', cls: 'rx-kalai', art: [h('i', { class: 'is-dhaga' }), row, h('i', { class: 'is-gaanth' })], yes: n => { set(n); [...n].slice(0, 9).forEach((_, i) => clack(i, .3 + i * .16)); } })?.seal.addEventListener('click', () => clack(3)); }
 

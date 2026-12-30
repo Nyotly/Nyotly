@@ -47,7 +47,7 @@ export function page(root, ctx) {
 
   // buns that break open
   const nf = sec('info', 'is-buns'); if (nf && P.notes.length) P.fill(nf, P.head(c.info.title, c.info.intro), h('p', { class: 'er-hint', text: 'Break one open' }), h('ul', { class: 'er-buns' }, P.notes.map((q, i) => { const b = h('button', { type: 'button', 'aria-expanded': String(!!still), onclick: () => { const v = !li.classList.contains('is-broken'); li.classList.toggle('is-broken', v); b.setAttribute('aria-expanded', String(v)); if (v) { Z.hiss({ d: .25, g: .12, hz: 1500, type: 'bandpass' }); buzz([8, 40, 14]); } } }, h('span', { class: 'is-bun' }, pic('bunl'), pic('bunr')), h('b', { text: q.title || `Note ${i + 1}` })), li = h('li', { class: still ? 'is-broken' : '' }, b, h('div', {}, h('div', {}, para(q.text)))); return li; })));
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   // the flower cross
   const rs = sec('rsvp', 'is-cross'); if (rs) { const SP = [[50, 26], [22, 33], [78, 34], [50, 52], [36, 30], [64, 31], [50, 74], [50, 12], [50, 40], [11, 32], [89, 32], [50, 64], [47, 87], [52, 19], [29, 35], [71, 29], [50, 57], [52, 46], [48, 80], [43, 34], [58, 35]], nm = h('b', { text: 'Your name' }), fl = SP.map(([x, y], i) => h('i', { class: 'is-fl', style: `left:${x}%;top:${y}%;--r:${(i * 47) % 360}deg;--s:${(.86 + (i * 7 % 5) * .08).toFixed(2)};--w:${i * 60}ms` }, i % 4 === 0 ? pic('lily') : bloom(i))); let k = 3; const show = n => fl.forEach((f, i) => f.classList.toggle('is-set1', i < n)); show(k);
