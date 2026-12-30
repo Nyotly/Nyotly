@@ -1,21 +1,18 @@
 import { design } from '../../kit.js';
-// Memorial gathering: before dawn, one white flower and an unlit candle rest on still water. The guest holds a finger on the
-// picture, the candle takes the flame, the light comes up slowly, and the name appears under "In loving memory of".
-// No religious sign, no countdown, no confetti; families add their own prayer in the text. Art: scripts/art/d_memorial_gathering.py.
-// Demo date: Sunday 11 July 2027 (no festival).
+// Memorial gathering: before dawn, one white flower. The guest lowers it to the water with one finger, the rings go out and the light comes up slowly (own.js).
+// No religious sign, no countdown, no confetti, nothing that jumps; families add their own prayer in the text. Artwork: lit pieces made by scripts/art/lit/shant.py. Demo date: Sunday 11 July 2027 (no festival).
 export const config = design({
   id: 'memorial-gathering-001', name: 'Still Water', occasion: 'personal', for: ['memorial-gathering'], titleSuffix: 'Memorial gathering',
   words: { name: 'Name of the person remembered', sub: 'Line below (e.g. years, or who they were to us)', date: 'Gathering date', time: 'Start time' },
-  card: { opens: 'Hold to light the candle', style: 'Minimal', palette: 'pastel',
-    summary: 'A quiet memorial or prayer meeting notice: guests light one candle beside a white flower on still water, and the name appears in the first light.',
-    features: ['Candle-lighting opening', 'Calm, non-religious artwork', 'Prayer and remembrance timings', 'No countdown unless you add it', 'Venue with Google Maps', 'Simple attendance reply', 'Gentle music, or silence'] },
+  card: { opens: 'Set a flower on the water', style: 'Minimal', palette: 'pastel',
+    summary: 'A quiet memorial or prayer meeting notice: your guest lowers one white flower to still water, the light comes up slowly, and the name appears.',
+    features: ['One flower, set on still water', 'Calm, non-religious artwork', 'A plain letter from the family', 'No countdown unless you add it', 'Silence, songs and tea, with timings', 'Photographs in quiet frames', 'The way to the hall', 'Notes on smooth stones', 'A card to write to the family', 'A candle to sit with'] },
   fonts: ['Gilda Display', 'Mulish:wght@400;500;600;700'],
   palette: { mist: '#EDF1F4', white: '#FFFFFF', water: '#8FA6B4', slate: '#34495A', candle: '#FFE3AE' },
-  look: { foot: 'wide', cover: 'full', cards: 'list', count: 'line', info: 'list' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [160, 560, 2], rsvp: { cam: [200, 520, 400], ar: 1 } },
-  opening: { act: 'hold', holdMs: 1900, kicker: 'With love and remembrance', sayKick: 'In loving memory of', prompt: 'Hold to light the candle', label: 'Memorial gathering notice',
-    steps: [[100, 'lit'], [500, 'calm']], nameAt: 1300, leaveAt: 5000 },
-  music: { mood: 'elegant', volume: .2, fadeInMs: 5000 },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'Before the sun is up', sayKick: 'In loving memory of', prompt: 'Lower the flower to the water', label: 'Notice of a memorial gathering' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { events: 'The morning', venue: 'Where we will gather', info: 'For those attending', family: 'The family', rsvp: 'If you are able to come', contacts: 'To reach the family' },
   demo: {
     cover: { partnerA: 'Nirupama Chakladar', subtitle: '1946 to 2027', heading: 'In loving memory', message: 'Please join us for a prayer meeting and a quiet hour of remembrance.', date: '2027-07-11', time: '10:30', city: 'Kolkata, West Bengal' },
@@ -27,4 +24,9 @@ export const config = design({
   }
 });
 config.demo.countdown.show = false;   // a memorial is not counted down to; the section can still be switched on in the editor
+config.demo.gallery = { show: true, title: 'The family', items: [{ photo: 'asset:rohini', caption: 'Rohini, her daughter' }, { photo: 'asset:partha', caption: 'Partha, her son' }] };
+config.assets = {
+  rohini: { src: '/assets/nyotly-birthday/04-adults/woman-maroon-saree-b.webp', alt: 'A sample photograph of a woman in a saree' },
+  partha: { src: '/assets/nyotly-birthday/04-adults/man-cream-shirt-d.webp', alt: 'A sample photograph of a man' }
+};
 export default config;

@@ -10,7 +10,7 @@ export const config = design({
     features: ['A soft ball to squeeze', 'A heart of glass that fills', 'A gulmohar lane with windows to light', 'A letter held by a plaster', 'Days in a single drop', 'The morning, step by step', 'Photos with a heartbeat', '“Can I donate?” cards to tick', 'A donor card with the guest’s name', 'A biscuit to dunk afterwards'] },
   fonts: ['Young Serif', 'Figtree:wght@400;500;600;700'],
   palette: { red: '#C01B2A', flame: '#F4583F', cream: '#FFF3DC', leaf: '#1F6B5B', white: '#FFFFFF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:08:00Z',
   opening: { kicker: 'Make a fist', sayKick: 'You are invited to', prompt: 'Squeeze and let go', label: 'Invitation: blood donation camp' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

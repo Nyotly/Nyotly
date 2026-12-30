@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:08:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Reading Day: a window seat between bookshelves. Pull the red bookmark ribbon down; letters in Malayalam, Hindi and English rise
 // from the open book and the bare tree outside fills with leaves that are pages. Art: scripts/art/d_reading_day.py.

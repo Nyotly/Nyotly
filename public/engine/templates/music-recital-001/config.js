@@ -9,7 +9,7 @@ export const config = design({
     features: ['Tanpura strings to strum', 'Birds that play a tune when asked', 'A letter inside a harmonium’s bellows', 'Days on real piano keys', 'Every instrument can be heard', 'Photos on a music stand', 'A bird that knows the way', 'Handbells for the concert manners', 'A chair with the guest’s name', 'A triangle for the last note'] },
   fonts: ['Libre Bodoni:ital,wght@0,500;0,600;1,500', 'Karla:wght@400;500;600;700'],
   palette: { mist: '#E9EFF5', blue: '#7E93B5', ink: '#27304A', walnut: '#6B3A20', amber: '#D07A32' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:08:00Z',
   opening: { kicker: 'Tuning first', sayKick: 'You are invited to', prompt: 'Draw a finger across the strings', label: 'Invitation: school music recital' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
