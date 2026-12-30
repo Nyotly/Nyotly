@@ -1,0 +1,29 @@
+@import url(/engine/kit.css);
+/* Deepdaan (deepdaan-puja-001): lamps on the river at dusk. Night-river blue all the way down, lamp gold and leaf.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="deepdaan-puja-001"]{--bg:#0C1834;--card:#16264C;--ink:#F7ECD8;--soft:#D3CBE0;--main:#F6C15A;--main-d:#F2B544;--on:#1A1636;--accent:#E8703A;--title:#FFE0A0;--name:#FFE3B0;--line:rgba(246,193,90,.3);--r:16px;--name-size:clamp(2.6rem,12vw,4.2rem);--cover-at:7svh;--dw:200px;--dh:34px;
+  --display:"Vidaloka","Tiro Devanagari Hindi",serif;--body:"Plus Jakarta Sans","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/deepdaan-puja-001/assets/band.svg)}
+[data-theme="deepdaan-puja-001"] .cover-heading{letter-spacing:.06em}[data-theme="deepdaan-puja-001"] .cover-content{text-shadow:0 1px 14px rgba(8,12,40,.75)}
+[data-theme="deepdaan-puja-001"] .inv{background:linear-gradient(#0C1834,#13244A 40%,#1E2A5C 72%,#0C1834)}
+/* the invitation glows like a lamp-lit card on the water */
+[data-theme="deepdaan-puja-001"] .invite-card{background:linear-gradient(#FFF3D6,#FFDFA0);--ink:#33201A;--soft:#5E4432;--main:#9A3412;--name:#8E2E10;color:#33201A;box-shadow:0 0 90px -6px rgba(246,170,70,.6)}
+[data-theme="deepdaan-puja-001"] .evs{border-radius:16px 16px 60px 60px/16px 16px 30px 30px;border-bottom:4px solid #5A8E42}
+[data-theme="deepdaan-puja-001"] .cd-cell b{text-shadow:0 0 22px rgba(246,170,70,.6)}
+[data-theme="deepdaan-puja-001"] .sec-rsvp{max-width:none;background:radial-gradient(50% 44% at 50% 66%,rgba(246,150,60,.42),transparent)}
+[data-theme="deepdaan-puja-001"] .rsvp-seal{background:radial-gradient(#FFF1C4,#F6C15A 56%,#E8703A);box-shadow:0 0 70px 10px rgba(246,170,70,.55)}
+[data-theme="deepdaan-puja-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="deepdaan-puja-001"] .sec-cover{--sky:0.50;background-color:#1B2560}
+/* laptops: the words stand in the open sky, above the scene */
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="deepdaan-puja-001"] .inv:not(.inv-story) .sec-cover{justify-content:flex-start}body[data-theme="deepdaan-puja-001"] .inv[data-lcover=full]:not(.inv-story) .cover-inner{padding-top:9svh}}
+/* new opening */
+body[data-theme="deepdaan-puja-001"] .env.sc{--sc-bg:#0A1330;--sc-ink:#FFE9C9;--sc-name:#FFD27A;--sc-accent:#FFD27A;--sc-hi:#FFD27A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:15%;--sc-size:13cqw}
+body[data-theme="deepdaan-puja-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+.sc .mine{transform:translateY(-66px)}.sc .mine :is(.flm,.gw){opacity:0}.sc.s-go .mine :is(.flm,.gw){opacity:1;transition:opacity .5s}.sc .boat{transition:transform 3.2s cubic-bezier(.2,.6,.3,1),opacity 1s}.sc .boat:not(.mine .boat){opacity:0;transform:translate(-70px,8px)}.sc.s-lit .boat:not(.mine .boat){opacity:1;transform:none;transition-delay:calc(var(--n)*55ms)}.sc.s-lit .mine{transform:translateY(-16px);transition:transform 4s ease-out}.sc.s-go .flm{animation:scFl 1.6s calc(var(--n,1)*-130ms) ease-in-out infinite;transform-origin:50% 100%}
+@keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
+/* end opening */
+[data-theme="deepdaan-puja-001"] .inv{--foot:url(/engine/templates/deepdaan-puja-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/deepdaan-puja-001/assets/wide.svg);--foot-wr:0.625}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="deepdaan-puja-001"] .inv{--sky:.47}@media (max-width:899px){body[data-theme="deepdaan-puja-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="deepdaan-puja-001"] .inv,body[data-theme="deepdaan-puja-001"] .inv .sec-cover{--sky:0.53!important}body[data-theme="deepdaan-puja-001"] .inv .sec-cover .cover-inner{padding-top:13svh!important}}
