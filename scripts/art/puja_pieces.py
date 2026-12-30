@@ -517,3 +517,6 @@ def bh_town(a, hy=118, c='#46296F'):   # the lake town as one strip that repeats
     for x, w, h in ((8, 44, 40), (138, 52, 30), (186, 40, 44), (228, 46, 28), (356, 40, 46)): o += rect(x, hy - h, w, h, c) + ''.join(at(x + 9 + 12 * i, hy - h + 22, path(BH['pointed'](6, 12), '#FFCB7A', o=.9)) for i in range(int((w - 8) / 12))) + path(f'M{x+w/2-9} {hy-h}q0 -12 9 -14q9 2 9 14Z', c)
     return o
 out('bhajan-sandhya', BH, {'ghat': (400, 120, 0, 0, bh_town), 'harmonium': (360, 280, 180, 238, lambda a: BH['harmonium'](a)), 'tabla': (190, 130, 60, 112, lambda a: at(8, 0, BH['tabla'](a, 100, True)) + at(92, 4, BH['tabla'](a, 72))), 'tanpura': (110, 260, 55, 250, lambda a: BH['tanpura'](a, 236)), 'fanous': (90, 130, 45, 8, lambda a: BH['fanous'](a, 84))})
+# Chalis Deep
+HC = load('hanuman_chalisa'); at, circ, path, rect, ell, line = (HC[k] for k in 'at circ path rect ell line'.split())
+out('hanuman-chalisa', HC, {'gada': (130, 330, 65, 176, lambda a: HC['gada'](a, 300)), 'disc': (300, 300, 150, 150, lambda a: HC['disc'](a, 146)), 'diya': (104, 106, 52, 78, lambda a: HC['diyo'](a, 44) + HC['light'](a, 44)), 'bujha': (60, 70, 30, 56, lambda a: HC['diyo'](a, 44)), 'laddu': (50, 50, 25, 25, lambda a: HC['laddu'](a, 23)), 'aak': (66, 66, 33, 33, lambda a: HC['aak'](a, 23))})
