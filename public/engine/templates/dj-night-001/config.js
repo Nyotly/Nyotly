@@ -9,7 +9,7 @@ export const config = design({
     features: ['A crate of records to flick through', 'A speaker to feel in your chest', 'Letter inside a record sleeve', 'Days on lights that jump', 'Rolls, headphones and a record', 'Photos under coloured lamps', 'A cab through the lanes', 'Paper bands for your notes', 'The door list with the guest’s name', 'Shoes that will not stop'] },
   fonts: ['Tilt Neon', 'Red Hat Text:wght@400;500;600;700'],
   palette: { night: '#060A1C', cyan: '#2BE4FF', magenta: '#FF3DBB', violet: '#5A1682', white: '#F1F5FF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:59:00Z',
   opening: { kicker: 'What shall we play?', sayKick: 'Save your knees for', prompt: 'Flick through them', label: 'Invitation: a DJ night' },
   music: { mood: 'festive', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

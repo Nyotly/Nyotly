@@ -9,7 +9,7 @@ export const config = design({
     features: ['Butter to churn with a rope', 'Ghee, as much as she decides', 'A stained page from her recipe book', 'Days round a grinding stone', 'Snacks, the brass plate and sweets', 'Photos under steel plates', 'A cat that follows the smell', 'Steel boxes for your notes', 'A plate with the guest’s name in dots', 'Dinner kept covered for the late ones'] },
   fonts: ['Caprasimo', 'Anek Kannada:wght@400;500;600;700'],
   palette: { oxide: '#8A2519', brass: '#F3C65B', leaf: '#2F7D34', rice: '#FFFBEF', ink: '#34130D' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:59:00Z',
   opening: { kicker: 'First, the butter', sayKick: 'You are wanted at', prompt: 'Pull the rope', label: 'Invitation: a family dinner' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

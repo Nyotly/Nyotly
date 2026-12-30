@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:59:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // DJ night: the view from the DJ's booth. The guest holds the platter; the record spins up, the pads light and the city behind
 // the booth, built from equaliser bars, rises floor by floor.
