@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T03:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Valentine's Day: three open heart padlocks hang on a river bridge at dusk. Each key the guest turns clicks one shut;
 // then the lamps come on along the bridge and the hosts' names appear. Valentine's Day is always 14 February (a Sunday in 2027).

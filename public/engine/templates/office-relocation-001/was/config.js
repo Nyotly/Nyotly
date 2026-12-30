@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T03:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Office relocation: the whole office (cartons, the desk lamp, the plant) sits on one trolley. The guest pulls it along the street from
 // the old grey building to the new one while a pin runs along the city map; the windows light and the doors open.

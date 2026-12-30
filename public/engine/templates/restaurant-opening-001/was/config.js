@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T03:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Restaurant Opening: the chef's pass on the first night. One ring of the counter bell: the tandoor flares, three plates arrive and
 // the neon "open" sign comes on. The food is vegetarian (dal makhani, paneer tikka, naan) so any restaurant can use the picture.

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T03:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Shop Opening: a bazaar shopfront with a hand-painted board. The guest rolls up the painted shutter, the bulbs come on, a coconut
 // is broken on the counter and the shop's name is painted on the board. The first bill goes into the red cloth-bound account book.

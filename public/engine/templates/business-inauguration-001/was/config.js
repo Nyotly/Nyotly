@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T03:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Business inauguration: a red cloth bahi-khata (the traditional account book) lies open at its first page. A carved wooden block,
 // dipped in kumkum, comes down and prints the first mark: shubh, swastik, labh. Then the lamp lights and the name appears.

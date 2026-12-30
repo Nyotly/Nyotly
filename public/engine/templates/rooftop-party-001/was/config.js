@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T03:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Rooftop party: a city terrace at blue hour with the black water tank, a charpai and a wire of bulbs. Every bulb the guest touches lights up
 // and wakes one part of the city. Art: scripts/art/d_rooftop_party.py. Demo date: Saturday 23 January 2027 (free choice, before Ramzan).

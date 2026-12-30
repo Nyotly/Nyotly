@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T03:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Office Inauguration: a glass office tower at blue hour. The guest pushes the scissors up through a cobalt satin ribbon; the ribbon
 // falls, the lobby opens and the floors light one after another. A small brass lamp stands at the side for the lamp lighting.

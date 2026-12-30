@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T03:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Press conference: a dark briefing room with a bank of microphones. One touch, three camera flashes go off one after another
 // and the room turns into a printed front page with the name as its headline. The channel marks are invented shapes.

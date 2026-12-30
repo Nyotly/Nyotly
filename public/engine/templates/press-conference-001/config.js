@@ -9,7 +9,7 @@ export const config = design({
     features: ['A lens ring to turn by hand', 'A front page in new editions', 'Letter as a stamped press release', 'Days on a studio clock', 'A microphone for every item', 'Photos on a marked contact strip', 'A broadcast van on its way', 'Crossword squares for your notes', 'A reserved chair with the guest’s name', 'A room full of raised hands'] },
   fonts: ['Anton', 'Newsreader:wght@400;600;700'],
   palette: { paper: '#F7F4EC', ink: '#141313', red: '#C20F1B', grey: '#C9C2B5', white: '#FFFFFF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T03:40:00Z',
   opening: { kicker: 'Cameras ready', sayKick: 'Media are invited to', prompt: 'Turn the lens ring', label: 'Invitation: press conference' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

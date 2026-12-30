@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T03:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Studio opening: a lump of clay waits on the potter's wheel. The guest presses and holds, and it rises into a vase;
 // then it is glazed in indigo and filled with dried flowers. The shelves also hold ghungroo, a camera and yoga mats.

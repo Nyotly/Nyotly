@@ -10,7 +10,7 @@ export const config = design({
     features: ['Kumkum block to print by hand', 'A cloth to print, flower by flower', 'Letter on a bolt that rolls out', 'Days lifted from an indigo vat', 'Printed cloth on the line for every hour', 'Photos under heavy blocks', 'A bicycle loaded with bales', 'Swatches with your notes', 'Guest’s name as the first entry', 'A red thread to tie the book'] },
   fonts: ['Anek Latin:wght@500;600;700;800', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { ledger: '#A5161D', page: '#FFFBEF', teal: '#12383A', brass: '#F0B94A', ink: '#2B1512' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T03:40:00Z',
   opening: { kickerHi: 'श्री गणेशाय नमः', kicker: 'The first page of a new business', sayKick: 'Now opening', prompt: 'Bring the block to the page', label: 'Invitation: a new business opens' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T03:40:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Property launch: an architect's white paper model stands on contour-cut layers. While the guest holds, the building rises floor by
 // floor beside a blueprint scale; the terraces, trees and visitors arrive and the lamps inside come on. No price, return, booking or
