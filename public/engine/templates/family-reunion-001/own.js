@@ -18,7 +18,7 @@ export const opening = args => ownOpening(args, 'we', s => {
   const W = words(s, args), t = tasveer(), fr = h('i', { class: 'we-frame' }, t, h('i', { class: 'we-kona' })), fl = h('i', { class: 'we-flash' }), b = box(s, fr); s.stage.prepend(baramda()); s.stage.append(fl); let p = 0, done = false, stop = null, last = 0;
   const put = v => { p = clamp(v); t.style.setProperty('--s', (1 + (1 - p) * 1.55).toFixed(3)); const n = Math.floor(p * 5); if (n !== last) { last = n; navigator.vibrate?.(6); if (n) s.prompt(['', 'Closer', 'Somebody is cut off', 'Breathe in, everyone', 'One more cousin'][n] || ''); } if (p >= .985) click(); }, click = () => { if (done) return; done = true; stop?.(); t.style.setProperty('--s', '1'); s.after(320, () => { s.set('is-khinchi'); navigator.vibrate?.([20, 40, 10]); }); s.after(1200, W.show); s.after(6500, () => s.leave(1100)); };
   put(0); const auto = () => { s.begin(); if (s.still) return click(); stop?.(); stop = glide(window, p, 1, 2200 * (1 - p) + 200, v => { if (!done) put(v); }); }; if (s.still) return { auto };
-  hold(s, b, { down: () => stop?.(), move: (x, y, dx) => { if (!done) put(p + (x > 200 ? -dx : dx) / 260 + (Math.abs(dx) > 1 ? .002 : 0)); }, up: mv => { if (done) return; if (mv < 12) auto(); else if (p < .97) s.prompt('Not everyone is in yet'); } });
+  hold(s, b, { down: () => stop?.(), move: (x, y, dx) => { if (!done) put(p + (x > 200 ? -dx : dx) / 200 + (Math.abs(dx) > 1 ? .002 : 0)); }, up: mv => { if (done) return; if (mv < 12 || p > .5) auto(); else s.prompt('Not everyone is in yet'); } });
   return { auto };
 });
 

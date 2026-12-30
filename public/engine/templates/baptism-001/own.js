@@ -15,7 +15,7 @@ const farsh = () => h('i', { class: 'bo-farsh', 'aria-hidden': 'true' });
 
 export const opening = args => ownOpening(args, 'ob', s => {
   const W = words(s, args), g = kund(), b = box(s, g); s.stage.prepend(farsh()); let n = 0, done = false, lx = -99, ly = -99;
-  const touch = (x, y) => { if (done) return; n++; chhalla(g, Math.max(14, Math.min(86, (x - 20) / 3.6)), Math.max(14, Math.min(86, (y - 300) / 3.6))); s.stage.style.setProperty('--n', n); navigator.vibrate?.(8); s.prompt(['', 'Once more', 'And once more'][n] || ''); if (n >= 3) { done = true; s.set('is-ujala'); s.after(1000, W.show); s.after(6400, () => s.leave(1200)); } };
+  const touch = (x, y) => { if (done) return; n++; chhalla(g, Math.max(14, Math.min(86, (x - 20) / 3.6)), Math.max(14, Math.min(86, (y - 300) / 3.6))); s.stage.style.setProperty('--n', n); navigator.vibrate?.(8); s.prompt(['', 'Once more', 'And once more'][n] || 'And a name'); if (n >= 3) { done = true; s.set('is-ujala'); s.after(1000, W.show); s.after(6400, () => s.leave(1200)); } };
   const auto = () => { s.begin(); if (s.still) { while (!done) touch(200, 480); return; } [[150, 440], [250, 500], [200, 470]].slice(n).forEach((q, i) => s.after(i * 760, () => touch(...q))); }; if (s.still) return { auto };
   hold(s, b, { down: (x, y) => { lx = x; ly = y; touch(x, y); }, move: (x, y) => { if (Math.hypot(x - lx, y - ly) > 90) { lx = x; ly = y; touch(x, y); } } });
   return { auto };
