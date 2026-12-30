@@ -1,0 +1,18 @@
+PASS winter-camp-001 by touch
+PASS school-annual-day-001 by touch
+PASS winter-camp-001@old by touch
+PASS society-annual-function-001 by touch
+FIX  school-annual-day-001@old by touch
+     · the approved photo does not show
+PASS society-annual-function-001@old by touch
+PASS client-appreciation-001 by touch
+PASS costume-party-001 by touch
+PASS client-appreciation-001@old by touch
+PASS costume-party-001@old by touch
+PASS college-reunion-001 by touch
+PASS college-reunion-001@old by touch
+PASS school-farewell-001 by touch
+PASS school-farewell-001@old by touch
+PASS silver-jubilee-001 by touch
+PASS silver-jubilee-001@old by touch
+16 designs, 1 with notes; the stand-in database answered 4879 requests
