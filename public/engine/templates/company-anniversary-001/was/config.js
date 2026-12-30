@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T06:22:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Company anniversary: the guest pulls a woven timeline from right to left past five milestones (first shed, first van, first machines,
 // factory, campus). At each one a slice of a tree grows a ring; at the end it puts out leaves. No year is drawn into the art, so the

@@ -9,7 +9,7 @@ export const config = design({
     features: ['One flower, set on still water', 'Calm, non-religious artwork', 'A plain letter from the family', 'No countdown unless you add it', 'Silence, songs and tea, with timings', 'Photographs in quiet frames', 'The way to the hall', 'Notes on smooth stones', 'A card to write to the family', 'A candle to sit with'] },
   fonts: ['Gilda Display', 'Mulish:wght@400;500;600;700'],
   palette: { mist: '#EDF1F4', white: '#FFFFFF', water: '#8FA6B4', slate: '#34495A', candle: '#FFE3AE' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:22:00Z',
   opening: { kicker: 'Before the sun is up', sayKick: 'In loving memory of', prompt: 'Lower the flower to the water', label: 'Notice of a memorial gathering' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

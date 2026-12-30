@@ -9,7 +9,7 @@ export const config = design({
     features: ['A trunk that grows under your finger', 'Rings with something to say', 'A letter under a pressed leaf', 'Days cut into bark', 'Lathe, wooden medal and veena', 'Photos in slices of wood', 'The company bus', 'Leaves to turn for your notes', 'A sapling with the guest’s name', 'A small plant to grow at the end'] },
   fonts: ['DM Serif Display', 'Figtree:wght@400;600;700'],
   palette: { sage: '#E9EEE6', forest: '#1F4D3A', deep: '#0F2C21', bronze: '#A8692B', linen: '#F1EBDD' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:22:00Z',
   opening: { kicker: 'How old is a tree?', sayKick: 'You are invited to celebrate', prompt: 'Draw circles with one finger', label: 'Invitation: a company anniversary' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
