@@ -8,7 +8,7 @@ export const config = design({
   card: { opens: 'Search the sky for the new moon', style: 'Traditional', palette: 'dark',
     summary: 'An Eid al-Fitr invitation: guests move a telescope over the night sky, past kites and terrace lights, until they find the new moon. Then the whole old city wakes, window by window.',
     features: ['A moon guests search for', 'City windows to light', 'Letter inside a cut-paper border', 'Days in an attar bottle', 'The day served on a dastarkhwan', 'Photos in Eidi envelopes', 'Balloons that find the house', 'Notes under the shoes at the door', 'Guest’s name on a paper lantern', 'Eid greetings in six languages'] },
-  fonts: ['Reem Kufi:wght@500;600;700', 'Figtree:wght@400;600;700', 'Noto Nastaliq Urdu:wght@500'],
+  fonts: ['Reem Kufi:wght@500;600;700', 'Figtree:wght@400;600;700', 'Noto Nastaliq Urdu:wght@500', 'Noto Sans Devanagari:wght@600', 'Noto Sans Bengali:wght@600', 'Noto Sans Tamil:wght@600', 'Noto Sans Malayalam:wght@600'],
   palette: { emerald: '#0A3F36', silver: '#E3EEE9', lamp: '#F3C566', leaf: '#5FA08D', night: '#03201D' },
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-25T21:35:00Z',
   opening: { kickerHi: 'چاند رات', kicker: 'Has anyone seen the moon?', sayKick: 'Eid Mubarak from', prompt: 'Move the telescope and find it', label: 'Invitation: Eid al-Fitr at home' },
