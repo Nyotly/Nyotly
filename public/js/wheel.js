@@ -2,6 +2,7 @@
 // celebration and shows its designs; a second tap on it, or on the centre, goes inside and turns the ring into that celebration's own occasions (Weddings → Engagement, Haldi, Sangeet …), eight at a time, and lays its real
 // designs out as cards. The wheel turns like a real one: it drifts slowly until touched, follows a finger, glides on and settles with one piece at the top. The piece at the top is always the chosen one: coloured, named in the middle, its designs below. Built from the live catalogue; the plain links in index.html work without it. Styles: .ow-* in site.css.
 import { h, reduceMotion } from './site.js';
+import { lookCard } from './cards.js';
 import { designs, inCategory } from '/engine/catalogue.js';
 
 /* round the ring: short words at the narrow top and bottom, long ones at the sides */
@@ -139,7 +140,7 @@ if (root && svg) {
     const list = cat ? [] : subsOf(picked); chips.hidden = !!cat;   // always one row, so nothing below it jumps as the wheel turns
     if (!chips.hidden && chips.dataset.c !== picked) { chips.dataset.c = picked; chips.scrollLeft = 0; chips.replaceChildren(...list.length < 2 ? [h('li', {}, h('a', { href: catHref(picked) }, `All ${NAME[picked]} designs`))] : list.map(x => h('li', {}, h('a', { href: subHref(x), 'data-k': x.slug }, nameOf(x))))); }
     chips.querySelectorAll('a').forEach(a => a.dataset.k === sub ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    row.replaceChildren(...l.slice(0, 10).map((d, i) => h('li', { style: `--i:${i}` }, h('a', { href: `/invitations/${d.id}` }, h('img', { src: `${d.cover}-400.webp`, alt: '', width: '400', height: '500', loading: 'lazy', decoding: 'async' }), h('span', { text: d.name })))));
+    row.replaceChildren(...l.slice(0, 10).map((d, i) => h('li', { style: `--i:${i}` }, lookCard(d, i + 4))));
     row.scrollLeft = 0; row.classList.remove('is-in'); if (motion && !reduceMotion.matches) { void row.offsetWidth; row.classList.add('is-in'); }
   }
   const focusBack = kb => { if (kb) svg.querySelector('a')?.focus({ preventScroll: true }); };
