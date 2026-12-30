@@ -9,7 +9,7 @@ export const config = design({
     features: ['A gear to set in place', 'A gear train that turns', 'An invitation in two halves', 'Days on a turning wheel', 'Coffee, signpost, papers and lunch', 'Photos that close like a clasp', 'Two people on one bicycle', 'Hexagon nuts for your notes', 'A spanner engraved with the guest’s name', 'A fist bump to finish'] },
   fonts: ['Bricolage Grotesque:wght@600;700;800', 'Figtree:wght@400;600;700'],
   palette: { shell: '#FFF3EB', indigo: '#2C2A7C', peach: '#FFD9C4', coral: '#EE8259', lilac: '#8E8AE6' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:18:00Z',
   opening: { kicker: 'One part is missing', sayKick: 'You are invited to', prompt: 'Slide the gear into the gap', label: 'Invitation: channel partner meet' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

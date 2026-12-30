@@ -3010,3 +3010,14 @@ body[data-page="signature"] .hdr4-ribbon{display:none}
 .hdr4-ribbon:is(:hover,:focus-visible) .rb-ft>span{animation-play-state:paused}
 @keyframes rbFt{0%{opacity:0;transform:translateY(90%);animation-timing-function:cubic-bezier(.2,.8,.2,1)}1.4%,13.2%{opacity:1;transform:none}13.2%{animation-timing-function:ease-in}14.28%,100%{opacity:0;transform:translateY(-90%)}}
 @media (prefers-reduced-motion:reduce){.rb-ft>span{animation:none}.rb-ft>span:first-child{opacity:1}}
+
+/* the way to /occasions: every occasion has its own page (home, under the wheel; Explore, under the garland) */
+.od-wrap{margin-top:26px}.od-lb{margin-top:14px;margin-bottom:12px}
+.od-door{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;max-width:640px;margin:0 auto;padding:12px 14px 12px 12px;border-radius:20px;text-decoration:none;color:#FFF7EA;background:linear-gradient(120deg,#6A1129,#4E0A1C);box-shadow:0 18px 30px -20px rgba(74,9,25,.75);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.od-pics{display:flex}.od-pics img{width:50px;height:50px;border-radius:50%;background:#FBF4E6;box-shadow:0 0 0 2px #E4C98E}.od-pics img+img{margin-left:-20px}
+.od-tx{display:grid;gap:4px}.od-tx b{font:400 clamp(1.2rem,5.2vw,1.5rem)/1.08 var(--serif)}.od-tx span{font:500 .8rem/1.4 var(--sans);color:#F0DCC4}
+.od-go{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#E4C98E;transition:transform .35s var(--ease)}.od-go svg{width:20px;height:20px;fill:none;stroke:#4E0A1C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.od-door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (hover:hover){.od-door:hover{transform:translateY(-2px)}.od-door:hover .od-go{transform:translateX(3px)}}
+@media (max-width:359px){.od-pics img{width:42px;height:42px}.od-pics img:nth-child(3){display:none}.od-door{gap:10px}}
+@media (prefers-reduced-motion:reduce){.od-door,.od-go{transition:none}}

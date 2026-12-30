@@ -9,7 +9,7 @@ export const config = design({
     features: ['A sticker to peel', 'A locker that fills up with every tap', 'An invitation torn from a notebook', 'Days on a cold can', 'Vada pav, open mic and dance floor', 'Photo booth strips', 'A skateboard that finds the hall', 'Denim patches for your rules', 'The guest’s name sprayed on a wall', 'A locker that will not shut'] },
   fonts: ['Bungee', 'Sora:wght@400;500;600;700'],
   palette: { lime: '#C8F53A', violet: '#6D38EE', pink: '#FF4C9F', cyan: '#2FD8EC', orange: '#FF7F1F', ink: '#23094F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:18:00Z',
   opening: { kicker: 'This one is yours', sayKick: 'You are on the list for', prompt: 'Peel the sticker off', label: 'Invitation: Freshers’ Party' },
   music: { mood: 'festive', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

@@ -9,7 +9,7 @@ export const config = design({
     features: ['A glow stick to crack', 'Raised hands that wave', 'An ID card on a lanyard', 'Days in neon tube', 'Card swap, open mic and a DJ', 'Photos outlined in light', 'A night bus to the gate', 'Wristbands for your house rules', 'A card printed with the guest’s name', 'A turnstile to push'] },
   fonts: ['Unbounded:wght@600;700;800', 'Chakra Petch:wght@400;500;600;700'],
   palette: { acid: '#C8FF00', black: '#0A0C0A', aqua: '#5BFFB0', white: '#F6F9F2', red: '#FF3B3B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:18:00Z',
   opening: { kicker: 'The hall is dark', sayKick: 'Access granted', prompt: 'Bend it until it cracks', label: 'Invitation: college freshers’ party' },
   music: { mood: 'festive', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
