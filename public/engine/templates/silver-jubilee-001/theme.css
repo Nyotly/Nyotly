@@ -27,3 +27,4 @@
 .uka-mb{display:block;width:56px;height:56px;background:url(assets/mor-chandi.webp) 50%/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(20,0,30,.7))}.uka .bt-list a{background:#3E2A4A;color:#F4F6FA;box-shadow:0 4px 9px rgba(20,0,30,.5)}.uka .bt-list a[aria-current]{background:#DDE4EE;color:#2B1A33}.uka:not(#_) .sec-faq.pk-sec{background:#38243F}
 
 @media (max-height:700px){.uka:not(#_) .cover-names{font-size:min(calc(var(--bt-k)/var(--n)),12vw,6svh)}}
+@media (min-width:600px){.uka:not(#_) .cover-names{font-size:min(calc(var(--bt-k)/var(--n)),6svh)}}
