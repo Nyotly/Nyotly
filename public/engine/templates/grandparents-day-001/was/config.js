@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T07:29:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Grandparents' Day: an old valve radio before a mustard knit. One touch turns the dial, songs drift out, and the family photograph
 // above it lights up. Art: scripts/art/d_grandparents_day.py.
