@@ -10,7 +10,7 @@ export const config = design({
     features: ['Tanpura strings that shiver', 'A harmonium to play', 'Letter woven in a dhurrie', 'Days on a tabla', 'The evening on manjira', 'Photos in jharokhas', 'A tune that leaves flowers', 'Guest’s name on an old radio', 'Eight bowls of water to play'] },
   fonts: ['Rozha One', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { lilac: '#F3EAF8', plum: '#5B2470', rose: '#E8709A', brass: '#F2C14E', ink: '#2F1740' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:07:00Z',
   opening: { kickerHi: 'भजन संध्या', kicker: 'An evening of song', sayKick: 'Come and sing with', prompt: 'Draw a finger across the strings', label: 'Invitation: Bhajan Sandhya' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The first bhajan in', events: 'The evening', venue: 'Where we will sing', info: 'Before you come', rsvp: 'Will you sing with us?' },

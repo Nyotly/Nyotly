@@ -1,0 +1,13 @@
+@import url(/engine/kit.css);
+/* Aangan (aangan-kolam-puja-001): the courtyard at dusk, the kolam drawn. Red-oxide floor, rice white, turmeric and lamp light.
+   Cover scene: scripts/art/upgrade_batch2.py. */
+[data-theme="aangan-kolam-puja-001"]{--bg:#6E2412;--card:#86311C;--ink:#FFF4E0;--soft:#F6D3B4;--main:#FFC766;--main-d:#F2B046;--on:#4A160A;--accent:#FFF4E0;--title:#FFE3AE;--name:#FFF4E0;--line:rgba(255,236,205,.34);--r:6px;--name-size:clamp(3rem,14.5vw,5.2rem);--art-h:57svh;--art-pos:50% 74%;--dw:230px;--dh:34px;--track:0;
+  --display:"Instrument Serif","Tiro Devanagari Hindi",serif;--body:"Figtree","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/aangan-kolam-puja-001/assets/divider.svg)}
+[data-theme="aangan-kolam-puja-001"]{--ak-rice:#FFF8EA;--ak-turmeric:#F2B84A;--ak-floor:#7A2A18;--ak-kumkum:#D8402E}
+/* the oxide floor, laid in slabs */
+[data-theme="aangan-kolam-puja-001"] .inv{background:linear-gradient(rgba(58,16,6,.4) 1px,transparent 1px) 0 0/100% 190px,radial-gradient(90% 500px at 50% 100svh,#A8502A,transparent),#6E2412}
+/* rice paper with a kolam at its head */
+[data-theme="aangan-kolam-puja-001"] .invite-card{background:url(/engine/templates/aangan-kolam-puja-001/assets/divider.svg) 50% 24px/200px 30px no-repeat,#8E3A22;padding-top:78px;--ink:#FFF4E0;--soft:#FBDDC2;--name:#FFE3AE;--title:#FFE3AE;--main:#FFC766;color:#FFF4E0;box-shadow:0 0 0 5px #6E2412,0 0 0 7px #FFF4E0}
+[data-theme="aangan-kolam-puja-001"] .rsvp-seal{background:radial-gradient(circle at 50% 62%,#FFF6C8,#FFC04A 50%,#E8762B);color:#4A160A;box-shadow:0 0 56px 8px rgba(255,180,80,.55)}
+[data-theme="aangan-kolam-puja-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="aangan-kolam-puja-001"] .inv{--foot:url(/engine/templates/aangan-kolam-puja-001/assets/cover.svg);--foot-r:1.2}

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-28T09:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:07:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Karwa Chauth: on a rooftop, the guest lifts the chhanni with both hands (mehndi, red and white chooda). The clouds part and the moon
 // sits in the mesh, then the diya in the thali is lit. Art: scripts/art/d_karwa_chauth.py.

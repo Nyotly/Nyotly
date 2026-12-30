@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T01:07:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Bhajan Sandhya: a lakeside veranda at dusk. The guest plays sa, re, ga, ma, pa on the harmonium; the last three notes follow by
 // themselves. Every note rises and becomes a flower on the garland, then the lanterns brighten and the name appears.

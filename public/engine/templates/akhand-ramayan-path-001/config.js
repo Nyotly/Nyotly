@@ -12,7 +12,7 @@ export const config = design({
     features: ['A chaupai the guest reads', 'Seven kands to turn', 'Letter on a manuscript page', 'Days in the wheel of 24 hours', 'Programme on loose leaves', 'Photos in painted frames', 'A lantern through the dark lanes', 'Guest’s hour in the register', 'Tulsi for the book'] },
   fonts: ['Eczar:wght@500;600;700', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { straw: '#EED9A6', vermilion: '#A8261A', ink: '#1E1410', ochre: '#D98B22', night: '#22305E' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:07:00Z',
   opening: { kickerHi: '॥ श्री गणेशाय नमः ॥', kicker: 'One day, one night, one book', sayKick: 'Akhand Ramayan Path', prompt: 'Run your finger under the line', label: 'Invitation: Akhand Ramayan Path' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the first doha', events: 'From noon to noon', venue: 'Where we read', info: 'Kindly note', rsvp: 'Will you read with us?' },

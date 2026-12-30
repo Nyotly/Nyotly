@@ -10,7 +10,7 @@ export const config = design({
     features: ['A flame guests carry by hand', 'A lane lit house by house', 'Letter on a sparkler-box label', 'Days in a spinning chakri', 'The evening in matchboxes', 'Photos in paper kandils', 'A rocket that finds the house', 'Guest’s name on the door', 'A last diya to keep'] },
   fonts: ['Gloock', 'Figtree:wght@400;500;600;700', 'Tiro Devanagari Marathi'],
   palette: { night: '#1B0F3A', violet: '#4A2468', amber: '#FFC23D', kandil: '#FF7A3D', rose: '#F2549B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-25T21:35:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:07:00Z', first: '2026-12-25T21:35:00Z',
   opening: { kickerHi: 'शुभ दीपावली', kicker: 'One flame is enough to start', sayKick: 'Diwali at home with', prompt: 'Carry the flame to the first diya', label: 'Invitation: Diwali at home' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the first diya', events: 'Diwali evening', venue: 'Follow the lanterns', info: 'Before you come', rsvp: 'Shall we light one for you?' },
