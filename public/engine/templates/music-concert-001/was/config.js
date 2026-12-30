@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T08:39:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Concert: a giant red guitar on the edge of an arena stage. The guest drags the pick across six strings; every string it crosses
 // turns into a beam of light, then the neck fades and the full arena is behind it.

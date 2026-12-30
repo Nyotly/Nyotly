@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T08:39:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // College fest: a wall of pasted posters at night. The top one is a teaser with zipped lips; the guest drags it down, it tears off
 // and the two-colour riso print underneath shows what is on: music, theatre, photography and gaming.

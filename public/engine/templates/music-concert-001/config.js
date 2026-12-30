@@ -9,7 +9,7 @@ export const config = design({
     features: ['A lead to plug in', 'A pine forest that moves to the music', 'Your words on a tour T-shirt', 'Days on a stomp box', 'A gate, a tin roof in the rain, a microphone', 'Photos under drum skins', 'The band’s van on a hill road', 'Plectrums for your notes', 'A flight case with the guest’s name', 'A field of small lights'] },
   fonts: ['Saira Extra Condensed:wght@700;800;900', 'Saira Semi Condensed:wght@400;500;600;700'],
   palette: { black: '#09060F', violet: '#7A3CFF', red: '#FF2B3D', haze: '#2A1160', white: '#F6F2FF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:39:00Z',
   opening: { kicker: 'It is very quiet', sayKick: 'Live in concert', prompt: 'Plug it in', label: 'Invitation: concert' },
   music: { mood: 'festive', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

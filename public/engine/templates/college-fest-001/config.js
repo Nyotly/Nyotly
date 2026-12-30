@@ -9,7 +9,7 @@ export const config = design({
     features: ['A can to shake', 'A megaphone with plenty to say', 'A poster with tear-off tabs', 'Days on a basket of momos', 'Drums, masks, a gamepad and a crowd', 'Photos printed in two inks', 'A skateboard to Gate 2', 'Tin badges for your notes', 'A wristband with the guest’s name', 'A group chat that finally replies'] },
   fonts: ['Dela Gothic One', 'Hanken Grotesk:wght@400;500;600;700;800'],
   palette: { pink: '#FF3D8B', blue: '#2A1FC4', yellow: '#FFE600', night: '#171046', white: '#FFFFFF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:39:00Z',
   opening: { kicker: 'Shh. Not yet.', sayKick: 'Now showing', prompt: 'Shake the can', label: 'Invitation: college fest' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

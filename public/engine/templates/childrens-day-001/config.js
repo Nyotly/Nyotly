@@ -9,7 +9,7 @@ export const config = design({
     features: ['A swing to fly on', 'A roundabout with five children', 'Your words in the sandpit', 'Sleeps on a see-saw', 'Puppets, lemon and spoon, and kulfi', 'Photos in tyre swings', 'A paper plane to the green gate', 'Pinwheels for your notes', 'A crayon with the guest’s name', 'One last slide'] },
   fonts: ['Sniglet:wght@400;800', 'Mulish:wght@400;600;700;800'],
   palette: { sky: '#D9F1FE', blue: '#1660A0', red: '#E8432E', sun: '#FFD21F', grass: '#49AE4B', ink: '#23355E' }, coverWide: 'wide.svg',
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:39:00Z',
   opening: { kicker: 'No bells today', sayKick: 'Come and play at', prompt: 'Swing your legs up', label: 'Invitation: Children’s Day at school' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
