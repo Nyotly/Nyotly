@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:04:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Cocktail party: a seventies home bar in tangerine and teal. The guest shakes the steel shaker, it tips a sunset-coloured drink
 // into the glass and a striped sun comes up behind it. Art: scripts/art/d_cocktail_party.py. Demo date: Saturday 24 April 2027 (free choice, clear of Ramzan, Maha Shivaratri and Chaitra Navratri; sunset in Goa is about 6:45 PM).

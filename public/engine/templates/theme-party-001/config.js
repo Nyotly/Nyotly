@@ -9,7 +9,7 @@ export const config = design({
     features: ['A clapperboard to snap', 'A hero, a heroine and a villain', 'Letter typed as a script', 'Days on a film leader', 'A reel for every part of the evening', 'Photos tinted by hand', 'A two-tone car on its way', 'Briefcases with a disguise inside', 'A dressing room with the guest’s name', 'A projector that will not stop'] },
   fonts: ['Chango', 'Familjen Grotesk:wght@400;500;600;700'],
   palette: { orange: '#FF7A1A', mango: '#FFB52E', purple: '#4B148F', lime: '#C6F032', pink: '#FF4F8B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:04:00Z',
   opening: { kicker: 'Quiet on the set', sayKick: 'First day, first show', prompt: 'Lift it, then let go', label: 'Invitation: a seventies film party' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

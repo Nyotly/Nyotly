@@ -9,7 +9,7 @@ export const config = design({
     features: ['An orange to squeeze by hand', 'Four drinks to try', 'Letter behind a bead curtain', 'Days in a lava lamp', 'A loud shirt for every hour', 'Photos on an old television', 'A van down the palm road', 'Coasters to turn for your notes', 'A tall glass with the guest’s name', 'A sun that goes down when asked'] },
   fonts: ['Caprasimo', 'Outfit:wght@400;500;600;700'],
   palette: { teal: '#0E5C62', tangerine: '#F0702A', mustard: '#F9A72B', rust: '#C8401F', cream: '#FFF1D6' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:04:00Z',
   opening: { kicker: 'Fresh, or nothing', sayKick: 'You are invited to', prompt: 'Twist the orange', label: 'Invitation: a cocktail party' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

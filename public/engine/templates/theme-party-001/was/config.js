@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:04:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Theme party: a hand-painted 1970s Hindi film poster with an invented star. One tap tears it down the middle; behind it are rays, a film camera
 // and platform boots. No real film, actor or song. Art: scripts/art/d_theme_party.py. Demo date: Saturday 3 April 2027 (free choice).

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:04:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Surprise party: a secret dossier on a teal desk. The guest turns over four clues, red string joins them, the map tears open and the
 // front door is waiting under a balloon arch. Deliberately not a birthday, so it suits a homecoming, a new job or a farewell.

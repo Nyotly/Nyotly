@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:04:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Office celebration: the most ordinary machine in the office prints the party. One tap, the sheet comes up with the name on it,
 // streamers follow, and the desk drawer slides open on four cupcakes. For any reason to stop work for an hour.

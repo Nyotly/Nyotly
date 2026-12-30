@@ -9,7 +9,7 @@ export const config = design({
     features: ['A toaster lever to push', 'Pancakes to stack too high', 'Letter in a checked napkin', 'Days on a wind-up timer', 'A plate for every course', 'Photos in a cup of coffee', 'An orange that rolls to the door', 'Jam jars for your notes', 'A place laid with the guest’s name', 'A coffee press to push'] },
   fonts: ['Bagel Fat One', 'DM Sans:wght@400;500;600;700'],
   palette: { pink: '#FFC7D1', yolk: '#FFB81C', white: '#FFFFFF', red: '#B4232F', ink: '#44202B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:04:00Z',
   opening: { kicker: 'It is late. Wake up.', sayKick: 'Good morning from', prompt: 'Push the lever down', label: 'Invitation: a brunch party' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

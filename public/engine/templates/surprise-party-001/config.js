@@ -9,7 +9,7 @@ export const config = design({
     features: ['Friends to push behind a sofa', 'A doorbell with the wrong people', 'Letter with the secrets inked out', 'Days on a combination lock', 'A walkie-talkie for every step of the plan', 'Photos in disguise', 'A present that tiptoes to the house', 'Potted plants with eyes', 'A pass with the guest’s name', 'A light switch, and who is there in the dark'] },
   fonts: ['Rammetto One', 'IBM Plex Sans:wght@400;500;600;700'],
   palette: { manila: '#F2DDB0', red: '#C2272D', teal: '#0F6466', deep: '#0B4A4C', yolk: '#FFD069' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:04:00Z',
   opening: { kicker: 'Quick, hide', sayKick: 'Not a word to', prompt: 'Push them down', label: 'Invitation: a surprise party' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

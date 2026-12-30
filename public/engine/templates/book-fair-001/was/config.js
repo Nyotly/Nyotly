@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:04:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // School book fair: a full teal bookshelf. One tap slides a brick-red book off the shelf; it opens on the table and a paper
 // pop-up town stands up from its pages. The first screen of the page is Book Street, where the houses are books.

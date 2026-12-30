@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:04:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Garden party: a white iron gate under a wisteria arch in a hill-town garden. The guest pulls the gate; the haze clears, the wisteria
 // opens and butterflies come out over the lawn and the lemonade. Art: scripts/art/d_garden_party.py.

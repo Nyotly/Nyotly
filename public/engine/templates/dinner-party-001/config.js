@@ -9,7 +9,7 @@ export const config = design({
     features: ['A match to strike', 'Five odd candles to light', 'Letter held to the fridge by fruit', 'Days on a kitchen scale', 'A silver cover to lift for every course', 'Photos in crooked frames', 'A scooter up to the tower', 'A spice box for your notes', 'A table plan with one empty chair', 'The last of the pudding'] },
   fonts: ['Gloock', 'Figtree:wght@400;500;600;700'],
   palette: { midnight: '#0F332D', apricot: '#F6A86F', butter: '#F3CF70', raspberry: '#B93A4E', linen: '#FFF3E0' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:04:00Z',
   opening: { kicker: 'Who has the matches?', sayKick: 'Come and sit down at', prompt: 'Strike it along the strip', label: 'Invitation: a dinner party' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
