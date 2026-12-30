@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:04:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Brunch: a pink kitchen window with venetian blinds. The guest pulls the cord; the slats turn one after another and the sun over the
 // city is a fried egg. Art: scripts/art/d_brunch_party.py. Demo date: Sunday 18 April 2027 (free choice, after Ram Navami on 15 April).

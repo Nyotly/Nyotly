@@ -9,7 +9,7 @@ export const config = design({
     features: ['A library ladder to roll', 'A cat asleep on the books', 'Letter in a library card pocket', 'Days with a date stamp', 'A book that opens for every item', 'Photos on dust jackets', 'A yellow taxi past the bridge', 'Bookmarks to pull for your notes', 'A bookplate with the guest’s name', 'A reading lamp with a chain'] },
   fonts: ['Young Serif', 'Mulish:wght@400;600;700;800'],
   palette: { teal: '#12807C', brick: '#C4512D', paper: '#FFFDF6', mustard: '#F4B73B', ink: '#0C3B40' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:04:00Z',
   opening: { kicker: 'School book fair', sayKick: 'Open a book, find', prompt: 'Roll the ladder along', label: 'Invitation: school book fair' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

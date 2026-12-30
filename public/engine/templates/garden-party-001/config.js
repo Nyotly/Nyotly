@@ -10,7 +10,7 @@ export const config = design({
     features: ['A jug of lemonade to pour', 'A border that flowers as you touch it', 'Letter under a straw hat', 'Days on a dandelion clock', 'A pot that grows for every hour', 'Photos behind two leaves', 'A bee that knows the way', 'Croquet balls for your notes', 'A deck chair with the guest’s name', 'Ice cubes to drop'] },
   fonts: ['Rozha One', 'Alegreya Sans:wght@400;500;700;800'],
   palette: { leaf: '#2C6B41', lilac: '#BF9BEB', violet: '#5E3A9E', petal: '#FBF8FF', lemon: '#FFD84D' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:04:00Z',
   opening: { kicker: 'Nothing to hurry for', sayKick: 'Come and sit outside for', prompt: 'Tip the jug and pour', label: 'Invitation: a garden party' },
   music: { mood: 'romantic', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

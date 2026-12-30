@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:04:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Dinner party: the host's long table seen from the head chair, five odd candles, apricots and a handwritten menu. The guest lights
 // each candle and the room comes up from dark to warm. Art: scripts/art/d_dinner_party.py. Demo date: Friday 23 April 2027 (free choice).

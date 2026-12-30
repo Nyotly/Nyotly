@@ -9,7 +9,7 @@ export const config = design({
     features: ['Bubble wrap to pop', 'Parcels full of cake', 'Letter in a string-tied envelope', 'Days on sticky notes', 'A scanner for every item', 'Photos on the notice board', 'A paper plane down the corridor', 'Large keys for your notes', 'A punch card with the guest’s name', 'A laptop to close'] },
   fonts: ['Lilita One', 'Outfit:wght@400;500;600;700'],
   palette: { sky: '#BFE6FB', peach: '#FFC7A3', plum: '#5B2A86', coral: '#FF6F59', mint: '#4CC9A7' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:04:00Z',
   opening: { kicker: 'Handle with care', sayKick: 'Now open', prompt: 'Pop every bubble', label: 'Invitation to an office celebration' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

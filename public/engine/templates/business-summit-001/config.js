@@ -9,7 +9,7 @@ export const config = design({
     features: ['A container to lower on to a ship', 'A brass engine telegraph', 'Letter stamped like a bill of lading', 'Days on a brass counter', 'A stack of containers for the day', 'Photos behind container doors', 'A ship on the river', 'Crates to open for your notes', 'The guest’s name on a container', 'A ship’s bell'] },
   fonts: ['Instrument Serif', 'Instrument Sans:wght@400;600;700'],
   palette: { ink: '#141B33', amber: '#F39A1F', dawn: '#FFE0A8', mist: '#F1F2F5', slate: '#49506A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T05:04:00Z',
   opening: { kicker: 'One space left on deck', sayKick: 'You are invited to', prompt: 'Lower it into place', label: 'Invitation: business summit' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
