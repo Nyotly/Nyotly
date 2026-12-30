@@ -479,7 +479,17 @@ GB = load('garba'); at, circ, path, rect, ell, line = (GB[k] for k in 'at circ p
 out('garba', GB, {**{f'ghaghra{i}': (100, 100, 50, 50, (lambda i: lambda a: GB['dancer'](a, i, 40))(i)) for i in range(7)}, 'garbo': (120, 120, 60, 60, lambda a: GB['garbo_top'](a, 50)), 'garbo-side': (160, 170, 80, 150, lambda a: GB['garbo_side'](a, 120)), 'toran': (400, 90, 0, 0, lambda a: GB['toran'](a)), 'abhla': (50, 50, 25, 25, lambda a: GB['mirror'](a, 15))})
 # ── Durga Puja ──
 DP = load('durga_puja'); at, circ, path, rect, ell, line = (DP[k] for k in 'at circ path rect ell line'.split())
-out('durga-puja', DP, {'ma': (400, 440, 200, 250, lambda a: DP['ma'](a)), 'chal': (400, 400, 200, 200, lambda a: DP['chal'](a)), 'dhak': (240, 200, 110, 120, lambda a: DP['dhak'](a, 170)), 'dhunuchi': (110, 140, 55, 130, lambda a: DP['dhunuchi'](a, 100)), 'shiuli': (40, 40, 20, 20, lambda a: DP['shiuli'](a, 17)), 'kash': (400, 220, 0, 210, lambda a: DP['field'](a, 0, 26, 170, 3)), 'megh': (300, 130, 150, 80, lambda a: DP['megh'](a, 280)), 'pakhi': (60, 50, 34, 36, lambda a: DP['nilkantha']())})
+def kash_soft(a, h=150, bend=12, seed=1):   # kash in flower: a thin stem and one long soft plume that nods over; no hairs, so it stays soft when it is small
+    b = bend; L = DP['line']; P = DP['path']
+    return L(f'M0 0Q{b*.1} {-h*.4} {b*.8} {-h*.6}', '#8FA562', 2) + P(f'M{b*.7:.1f} {-h*.5:.1f}C{b*.7-13:.1f} {-h*.66:.1f} {b*1.3-9:.1f} {-h*.9:.1f} {b*3.4:.1f} {-h:.1f}C{b*2.8+5:.1f} {-h*.8:.1f} {b*1.6+8:.1f} {-h*.62:.1f} {b*.7:.1f} {-h*.5:.1f}Z', '#FFFFFF') + P(f'M{b*.7:.1f} {-h*.5:.1f}C{b*1.1:.1f} {-h*.68:.1f} {b*1.8:.1f} {-h*.86:.1f} {b*3.4:.1f} {-h:.1f}C{b*2.8+5:.1f} {-h*.8:.1f} {b*1.6+8:.1f} {-h*.62:.1f} {b*.7:.1f} {-h*.5:.1f}Z', '#E6DDEA')
+def field_soft(a, y, n, h, seed, x0=0, x1=400):   # all nod the same way, tall ones behind, short ones in front, with grass between
+    r = DP['random'].Random(seed); A = DP['at']; syms = [a.sym(kash_soft(a, 150, b, 5 + i)) for i, b in enumerate((8, 12, 16))]; o = ''.join(DP['line'](f'M{x:.0f} {y+6}q{r.uniform(-5,9):.0f} {-h*.3:.0f} {r.uniform(-8,18):.0f} {-h*r.uniform(.35,.6):.0f}', r.choice(('#7F9A55', '#9DB56C', '#5F7F49')), 2.2) for x in [x0 + (x1 - x0) * j / (n * 2) for j in range(n * 2)])
+    for row, k, m in ((0, 1, 7), (1, .76, 8), (2, .54, 6)):
+        for i in range(m): o += A(x0 + (x1 - x0) * (i + .4 + row * .25) / m + r.uniform(-9, 9), y + 4, syms[(i * 2 + row) % 3], s=round(h / 150 * k * r.uniform(.84, 1.12), 2))
+    return o
+DP['field'] = field_soft
+DP['kash'] = kash_soft
+out('durga-puja', DP, {'ma': (400, 440, 200, 250, lambda a: DP['ma'](a)), 'chal': (400, 400, 200, 200, lambda a: DP['chal'](a)), 'dhak': (240, 200, 110, 120, lambda a: DP['dhak'](a, 170)), 'dhunuchi': (110, 140, 55, 130, lambda a: DP['dhunuchi'](a, 100)), 'shiuli': (40, 40, 20, 20, lambda a: DP['shiuli'](a, 17)), 'kash': (400, 220, 0, 210, lambda a: DP['field'](a, 0, 26, 170, 3)), 'megh': (300, 156, 150, 94, lambda a: DP['megh'](a, 280)), 'pakhi': (60, 50, 34, 36, lambda a: DP['nilkantha']())})
 # ── Dussehra ──
 DS = load('dussehra'); at, circ, path, rect, ell, line = (DS[k] for k in 'at circ path rect ell line'.split())
 out('dussehra', DS, {'ravan': (400, 400, 200, 390, lambda a: DS['ravana'](a)), 'putla': (110, 220, 55, 212, lambda a: DS['small_effigy'](a, '#5A2A6E')), 'log': (400, 120, 0, 90, lambda a: DS['folk'](a, 0, 400, 20, 1, '#1A0A10', '#FF9A3A', 3)), 'chakri': (150, 170, 75, 75, lambda a: DS['wheel'](a, 60, '#2A0F16')), 'aatish1': (200, 200, 100, 100, lambda a: DS['firework'](a, 90, '#FFC24A', '#FF5A3A')), 'aatish2': (200, 200, 100, 100, lambda a: DS['firework'](a, 90, '#FF8AB0', '#FFE9A0')), 'teer': (40, 190, 20, 176, lambda a: DS['arrow'](a, 160)), 'dhanush': (330, 110, 165, 86, lambda a: DS['bow'](a, 150)), 'sir': (90, 130, 45, 116, lambda a: DS['head'](a, True))})
@@ -505,7 +515,7 @@ out('diwali', DW, {'kandil': (130, 210, 65, 6, lambda a: DW['kandil'](a, 1.2)), 
 GU = load('gurpurab'); at, circ, path, rect, ell, line = (GU[k] for k in 'at circ path rect ell line'.split())
 out('gurpurab', GU, {'gurdwara': (250, 270, 125, 262, lambda a: GU['gurdwara'](a)), 'nishan': (70, 280, 20, 272, lambda a: GU['nishan'](a, 250)), 'diya': (84, 70, 34, 56, lambda a: GU['bigdiya'](a, 44)), 'chhatri': (50, 80, 25, 74, lambda a: GU['chhatri'](a, 34))})
 XS = load('christmas_service'); at, circ, path, rect, ell, line = (XS[k] for k in 'at circ path rect ell line'.split())
-out('christmas-service', XS, {'tara': (200, 200, 100, 100, lambda a: XS['star_glass'](a, 92)), 'lancet': (90, 230, 45, 224, lambda a: XS['lancet'](a, 78, 214, 1)), 'lancet2': (90, 230, 45, 224, lambda a: XS['lancet'](a, 78, 214, 4)), 'mala': (400, 230, 200, 176, lambda a: XS['wreath'](a, 150, 38, True, False))})
+out('christmas-service', XS, {'tara': (200, 200, 100, 100, lambda a: XS['star_glass'](a, 92)), 'lancet': (90, 230, 45, 224, lambda a: XS['lancet'](a, 78, 214, 1)), 'lancet2': (90, 230, 45, 224, lambda a: XS['lancet'](a, 78, 214, 4)), 'mala': (400, 280, 200, 176, lambda a: XS['wreath'](a, 150, 38, True, False))})
 
 # Akhand Ramayan Path, Bhajan Sandhya
 AK = load('akhand_ramayan_path'); at, circ, path, rect, ell, line = (AK[k] for k in 'at circ path rect ell line'.split())

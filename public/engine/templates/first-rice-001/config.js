@@ -6,17 +6,15 @@ import { design } from '../../kit.js';
 export const config = design({
   id: 'first-rice-001', name: 'Choroonu Lamp', occasion: 'baby-shower', for: ['first-rice'], titleSuffix: 'First Rice Ceremony invitation',
   words: { name: 'Baby’s name', sub: 'Line below (e.g. choroonu, first rice)', date: 'Ceremony date', time: 'Muhurtham time' },
-  card: { opens: 'Light the lamp, rice pours', style: 'Traditional', palette: 'royal',
-    summary: 'A Kerala choroonu invitation: guests light the nilavilakku, a wall of small temple lamps glows row by row, and rice falls on to a banana leaf.',
-    features: ['Lamp-lighting opening', 'Original uruli, leaf and temple lamp artwork', 'Malayalam heading', 'Temple reporting time and dress', 'Countdown', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
+  card: { opens: 'Tip the rice into the para', style: 'Traditional', palette: 'royal',
+    summary: 'A Kerala choroonu invitation: a brass-bound para stands empty. Your guest tips the winnowing fan, rice runs down until it heaps over the rim, and the coconut flower opens on top.',
+    features: ['A para to fill with rice', 'A coconut flower to shake', 'Letter on palm leaf', 'Days inside a split coconut', 'An elephant for every hour', 'Photos a young leaf uncurls from', 'The red bus through the paddy', 'Pappadams to snap', 'A counter slip with the guest’s name', 'One grain that grows'] },
   fonts: ['Baloo Chettan 2:wght@500;600;700', 'Manjari:wght@400;700'],
   palette: { mundu: '#F6F3E4', leaf: '#1D6B3C', forest: '#0E3A25', zari: '#C9992C', ink: '#16301F' },
-  look: { foot: 'scene', cover: 'split', cards: 'path', count: 'strip', info: 'grid', head: 'left', side: 'right' },
-  live: true, acts: { leave: [200, 640, 2.4], rsvp: { cam: [200, 640, 400], ar: 1 } },
-  opening: { act: 'tap', kickerHi: 'ചോറൂണ്', kickerLang: 'ml', kicker: 'The first taste of rice', sayKick: 'Bless the first rice of', prompt: 'Light the lamp', label: 'Invitation: First Rice Ceremony',
-    steps: [[60, 'lamp'], [650, 'wall'], [1300, 'rice']], nameAt: 2100, leaveAt: 5400 },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:51:00Z',
+  opening: { kickerHi: 'ചോറൂണ്', kickerLang: 'ml', kicker: 'The house is full first', sayKick: 'Bless the first rice of', prompt: 'Tip the rice in', label: 'Invitation: First Rice Ceremony' },
   blessingLang: 'ml',
-  music: { mood: 'devotional' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The first bite in', events: 'The morning', venue: 'Temple and lunch', info: 'Please note', rsvp: 'Will you come and bless her?' },
   demo: {
     cover: { partnerA: 'Nila', subtitle: 'Choroonu · first rice ceremony', heading: 'Rice, ghee and a doubtful face', message: 'Our little girl has watched us eat for months. Now it is her turn.', date: '2027-05-08', time: '08:30', city: 'Thrissur, Kerala' },
@@ -27,4 +25,10 @@ export const config = design({
     rsvp: 'Tell us how many leaves to lay for the sadya.', deadline: '2027-05-02', closing: ['Come with your blessings', 'One grain at a time, she will grow.', 'Athira, Vishnu & Nila']
   }
 });
+config.demo.gallery = { show: true, title: 'Before the first bite', items: [{ photo: 'asset:mother', caption: 'Amma and me' }, { photo: 'asset:elder', caption: 'Whose lap? They are still deciding' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  mother: { src: `${LIB}family-mother-hug.webp`, alt: 'A sample photograph of a mother and child' },
+  elder: { src: `${LIB}family-grandparents-blessing.webp`, alt: 'A sample photograph of a family with grandparents' }
+};
 export default config;
