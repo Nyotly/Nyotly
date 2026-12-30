@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Jhoola (jhoola-baby-001) — Godh Bharai / baby shower, warm traditional. Design studio batch 14, 20 Dec 2026.
 // Concept: godh bharai means filling the lap. A red chunri lies open on a flower swing and the guest tosses the fruit up into it, one by one,

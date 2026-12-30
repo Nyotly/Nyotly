@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Khilona (khilona-baby-001) — Baby welcome (Naamkaran, Annaprashan, first birthday), bright and handmade.
 // Design studio, 21 Dec 2026.

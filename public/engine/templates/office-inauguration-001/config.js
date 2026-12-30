@@ -8,7 +8,7 @@ export const config = design({
     summary: 'An office inauguration invitation: a dark glass tower at dusk. Your guest takes the lift up and every floor it passes switches on, with people already at work.',
     features: ['A lift that lights the floors', 'Windows with people in them', 'Letter behind sliding doors', 'Days on the lift display', 'Door signs to book for every hour', 'Photos from under a scanner', 'A metro on its line', 'Notes on a glass board', 'A visitor pass with the guest’s name', 'A switch panel for the last one out'] },
   fonts: ['Sora:wght@400;600;700', 'IBM Plex Sans:wght@400;600;700'], palette: ['#1B2438', '#2356E6', '#F4F6FA', '#FFD58A'],
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:01:00Z', first: '2026-12-30T03:40:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:23:00Z', first: '2026-12-30T03:40:00Z',
   opening: { kicker: 'A new address for our work', sayKick: 'Inauguration of the new office of', prompt: 'Take the lift up', label: 'Invitation: Office Inauguration' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

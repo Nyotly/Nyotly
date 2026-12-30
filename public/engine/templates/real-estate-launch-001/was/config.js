@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Real estate project launch: a township seen from above at night, with every lamp off. The guest runs a finger along the road and the lamps come on behind it (own.js). The page makes no claim
 // about price, returns, approvals or possession, and says that the plan is an artist's view. Artwork: original NYOTLY drawings, in own.js. Demo date: Saturday 17 April 2027.

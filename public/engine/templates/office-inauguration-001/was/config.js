@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T10:01:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:23:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Office Inauguration: a glass office tower at blue hour. The guest takes the lift up the front of it and every floor it passes switches on (own.js). Below is a day in the office.
 // Artwork: original NYOTLY drawings, in own.js. Demo date: Thursday 28 January 2027.
