@@ -2,5 +2,7 @@ garden-party-001
 garden-party-001@old
 office-celebration-001
 office-celebration-001@old
-brunch-party-001
-brunch-party-001@old
+book-fair-001
+book-fair-001@old
+dinner-party-001
+dinner-party-001@old
