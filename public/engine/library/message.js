@@ -43,11 +43,18 @@ export function messageParts(content) {
     rsvp: { show: r.show !== false, deadline: r.deadline, invite: r.invite }, closing: { signature: on(content?.closing) ? content?.closing?.signature : '' } };
 }
 
+/** The same invitation as a PDF: the guest's link with ?pdf. It carries the design the host picked in the PDF maker on this device, if any. */
+export function pdfOf(url) {
+  const m = /^https?:\/\/[^/]+\/i\/([a-z0-9-]+)[^#]*$/i.exec(url || ''); if (!m) return ''; let look = '';
+  try { look = JSON.parse(localStorage.getItem(`ny_pdf_i:${m[1].toLowerCase()}`))?.d?.look || ''; } catch { /* no design picked here */ }
+  return `${url}${url.includes('?') ? '&' : '?'}pdf${/^[a-z0-9-]+$/.test(look) ? `=${look}` : ''}`;
+}
+
 /**
  * The full message. guest: { name, family, greeting, message, functions } makes it personal. side: 'bride' | 'groom' for one family's guests.
  * url: the link; it comes before any other address so WhatsApp shows the invitation's own picture.
  */
-export function inviteMessage(content, { url = '', occasion = '', id = '', guest = null, side = '' } = {}) {
+export function inviteMessage(content, { url = '', occasion = '', id = '', guest = null, side = '', pdf = true } = {}) {
   const c0 = messageParts(content), all = functionNames(forHost(c0, side)), c = forHost(c0, side), quiet = /^memorial-/.test(id), [open, what, wish] = sayFor(occasion, id), names = bare(coverNames(c)), out = [], put = (...l) => { const t = l.filter(Boolean).join('\n'); if (t) out.push(t); };
   const own = clean(guest?.message) || clean(c.invite.message) || clean(c.cover.message) || clean(c.rsvp.invite);
   put(clean(c.invite.blessing));
@@ -67,6 +74,7 @@ export function inviteMessage(content, { url = '', occasion = '', id = '', guest
   else if (oneSpot || !named.some(e => clean(e.venue))) put(place.length && `*Place:* ${place.join(', ')}`);
   if (lines.length > 1 || (!whole && lines.length)) put(mine && !whole ? '*You are invited to*' : oneDay ? '*Programme*' : '*Our celebrations*', ...lines.slice(0, 8), lines.length > 8 && '• and more in the invitation');
   if (url) put(guest?.name ? 'Your personal invitation, with all the details:' : 'Open our invitation, with all the details:', url);
+  if (pdf && pdfOf(url)) put('PDF invitation:', pdfOf(url));
   const by = at(c.rsvp.deadline); if (url && c.rsvp.show) put(`Kindly reply in the invitation${by ? ` by *${fmt(by, { day: 'numeric', month: 'long', year: 'numeric' })}*` : ', so we can welcome you well'}.`);
   put(wish);
   const sign = flat(c.invite.hosts) || clean(c.closing.signature) || names; put(sign && (quiet || SAY[occasion] === SAY.corporate ? 'With regards,' : 'With love,'), sign && `*${bare(sign)}*`);

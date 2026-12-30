@@ -10,7 +10,7 @@ export const config = design({
     features: ['A tilak the guest draws', 'Aarti taken round by hand', 'Letter on inland paper', 'Days on her height marks', 'Programme on school slates', 'Photos in an old album', 'A bicycle to Didi’s home', 'Guest’s name engraved on steel', 'Laddoos to steal'] },
   fonts: ['Arima:wght@500;600;700', 'Karla:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { rose: '#EE8FA6', haldi: '#F7B92C', geru: '#A63A24', roli: '#CF1230', rice: '#FFFBEA' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T00:56:00Z',
   opening: { kickerHi: 'शुभ भाई दूज', kicker: 'A tilak, and a full plate', sayKick: 'Bhai Dooj with', prompt: 'Carry the tilak to his forehead', label: 'Invitation: Bhai Dooj tilak and lunch' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the tilak', events: 'What we will do', venue: 'Didi’s home', info: 'Before you come', rsvp: 'Are you coming, bhai?', closing: 'Come hungry' },

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T00:56:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Chhath arghya, evening and morning: the guest pulls the sun down into the river. Night comes, leaf lamps float out,
 // and the sun rises again for usha arghya while two vratis stand in the water with their soops.
