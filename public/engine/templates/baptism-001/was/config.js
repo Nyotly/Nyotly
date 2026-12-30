@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T02:51:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Baptism, Roman Catholic, in Goa. One touch lifts the silver shell; it tips, the water runs into the font and rings out, and the
 // baptismal candle is lit. Wording follows the Catholic Order of Baptism of Children: reception at the door, the Word, water,

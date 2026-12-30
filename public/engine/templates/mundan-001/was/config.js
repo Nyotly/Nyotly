@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T02:51:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Mundan (chudakarana) at a Ganga ghat. The guest draws a haldi-yellow cloth off a brass thali; the first curl, tied with mauli on a
 // peepal leaf, floats out on the river, the sun comes up and the temple bell swings.

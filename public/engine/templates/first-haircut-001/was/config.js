@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T02:51:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // First haircut: a retro children's barber shop. Teddy goes first. One tap, the scissors close, and the ribboned curl drifts down
 // into its keepsake envelope while the mirror lights up. A secular family party, not a mundan. Art: scripts/art/d_first_haircut.py.
