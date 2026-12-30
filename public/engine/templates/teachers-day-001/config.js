@@ -9,7 +9,7 @@ export const config = design({
     features: ['A classroom chart to pull down', 'Chalk drawings with every tap', 'A soft board with a paper frill', 'Days marked in red ink', 'Coffee, a front-row chair and lunch', 'Photos on brown paper notebooks', 'A sailing boat down the lane', 'A flower for each note', 'The guest’s name on a chair', 'A duster that wipes the board'] },
   fonts: ['Patua One', 'Cabin:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { board: '#22654C', chalk: '#F7F5EC', yellow: '#FFE07A', pink: '#FF9DB9', mint: '#EFF9F2', wood: '#CE8D49' }, coverWide: 'wide.svg',
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:29:00Z',
   opening: { kicker: 'One last chart', sayKick: 'With thanks from', prompt: 'Pull the chart down', label: 'Invitation: Teachers’ Day at school' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

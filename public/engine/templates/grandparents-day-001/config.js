@@ -9,7 +9,7 @@ export const config = design({
     features: ['A radio dial to tune', 'Two chairs that rock', 'A note with a crochet edge', 'Days knitted into a sweater', 'Songs, story chairs and tea', 'Photos that clear through spectacles', 'An old white car up the hill', 'Toffees for your notes', 'The guest’s name on a muffler', 'A top to spin'] },
   fonts: ['Caprasimo', 'Albert Sans:wght@400;500;600;700'],
   palette: { mustard: '#F6C34E', berry: '#8C1D40', teal: '#17727A', cream: '#FFF6E0', walnut: '#A65A2A' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:29:00Z',
   opening: { kicker: 'A song you know', sayKick: 'Dada, Dadi, Nana, Nani, come to', prompt: 'Slide the needle to the red dot', label: 'Invitation: Grandparents’ Day at school' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

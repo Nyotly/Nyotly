@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T07:29:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Teachers' Day: a green chalkboard with a morning's lesson on it. One tap: the duster wipes the sums away, the chalk lifts from the
 // ledge and draws five flowers growing out of an open book. Art and drawing order: scripts/art/d_teachers_day.py.

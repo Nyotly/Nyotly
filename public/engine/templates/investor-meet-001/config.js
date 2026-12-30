@@ -1,21 +1,18 @@
 import { design } from '../../kit.js';
-// Investor Meet: a night sky ruled like a star map. The guest pulls the lit point up; a line climbs from star to star, with its
-// dips, and becomes a constellation above an observatory. The picture carries the word "Illustrative" and no scale or figures,
-// and the demo promises nothing about returns.
-// Art: scripts/art/d_investor_meet.py. No fixed date in the year; the demo uses Thursday, 16 September 2027.
+// Investor meet: a water company opens a valve. The guest turns the hand wheel, brown water in the sight glass runs clear, the light comes up through it and the name appears (own.js).
+// It shows no money, no returns and no scale. The company and its people are invented. Artwork: lit wheel, hard hat, microphone and telescope made by scripts/art/lit/kala.py. Demo date: Thursday, 16 September 2027.
 export const config = design({
   id: 'investor-meet-001', name: 'The Long View', occasion: 'corporate', for: ['investor-meet'], titleSuffix: 'Investor Meet invitation',
   words: { name: 'Event or company name', sub: 'Line below (e.g. company and occasion)', date: 'Date of the meet', time: 'Starts at' },
-  card: { opens: 'Pull a star up the chart', style: 'Luxury', palette: 'dark',
-    summary: 'An Investor Meet invitation: guests pull a point of light upward, a line climbs from star to star, and it settles as a constellation over an observatory.',
-    features: ['Pull-the-star opening', 'Original observatory artwork', 'Evening programme with timings', 'Notes on entry, questions and recording', 'Countdown to the meet', 'Venue with Google Maps', 'Seat booking by RSVP', 'Quiet background music'] },
+  card: { opens: 'Turn the valve open', style: 'Luxury', palette: 'light',
+    summary: 'An investor meet invitation: a red hand wheel and a round window full of brown water. Your guest turns the wheel, the water runs clear, rises through the page and brings up the name.',
+    features: ['A valve that clears the water', 'Three tanks, murky to clear', 'A bolted acrylic sheet for your words', 'Days on a water meter', 'Hard hat, water columns, microphone, telescope', 'Photos in portholes', 'A water tanker to the door', 'Drops for your notes', 'A pressure gauge with the guest’s name', 'A telescope and a clearing sky'] },
   fonts: ['Familjen Grotesk:wght@500;600;700', 'Figtree:wght@400;600;700'],
   palette: { midnight: '#070F24', blue: '#17325C', mint: '#7CF0C8', mist: '#C3D2EA', pale: '#E4FFF5' },
-  look: { foot: 'wide', cover: 'full', cards: 'path', count: 'big', info: 'grid', head: 'left' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [200, 440, 2.2], rsvp: { cam: [200, 440, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 230, dir: -1 }, kicker: 'Look a little further', sayKick: 'You are invited to', prompt: 'Pull the bright star up', label: 'Invitation: Investor Meet',
-    steps: [[150, 'kin']], nameAt: 1000, leaveAt: 4400 },
-  music: { mood: 'elegant', volume: .25 },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'It runs brown at first', sayKick: 'You are invited to', prompt: 'Turn the wheel, clockwise', label: 'Invitation: Investor Meet' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until we meet', events: 'The evening', venue: 'Where we meet', info: 'Before you come', rsvp: 'Reserve your seat', closing: 'Bring your hardest question' },
   demo: {
     cover: { partnerA: 'The Long View', subtitle: 'Investor Meet, Dhruvani Water (demo)', heading: 'By invitation', message: 'An evening with the founders: what we built, what went wrong, and what we plan next.', date: '2027-09-16', time: '17:00', city: 'Bengaluru, Karnataka' },
@@ -26,4 +23,9 @@ export const config = design({
     rsvp: 'Seats are limited. Tell us your name and if a colleague is coming with you.', deadline: '2027-09-09', closing: ['Bring your hardest question', 'We would rather hear it over dinner than guess it later.', 'Savita, Imran and the team']
   }
 });
+config.demo.gallery = { show: true, title: 'Who you will meet', items: [{ photo: 'asset:savita', caption: 'Savita Hegde, who drew the first filter' }, { photo: 'asset:imran', caption: 'Imran Qureshi, who answers the hard ones' }] };
+config.assets = {
+  savita: { src: '/assets/nyotly-birthday/04-adults/woman-magenta-saree-d.webp', alt: 'A sample photograph of a woman smiling' },
+  imran: { src: '/assets/nyotly-birthday/04-adults/man-navy-suit-a.webp', alt: 'A sample photograph of a man in a suit' }
+};
 export default config;
