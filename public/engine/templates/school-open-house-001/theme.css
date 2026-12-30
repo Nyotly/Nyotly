@@ -25,3 +25,5 @@
 /* hand prints */
 .oha:not(#_) .oha-haath-sec.sec-closing{background:#F4FFF8;padding-bottom:0}.oha-haath{position:relative;display:block;width:min(100vw,440px);height:390px;margin:0 auto;padding:0;border:0;background:linear-gradient(transparent 93%,#0F6B42 93%),linear-gradient(rgba(18,64,45,.12) 0 3px,transparent 3px) 0 0/100% 48px,linear-gradient(90deg,rgba(18,64,45,.12) 0 3px,transparent 3px) 0 0/96px 96px,#fff;cursor:pointer;overflow:hidden}.oha-haath .is-haath{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*3.300px);width:88px;height:106px;background:50%/contain no-repeat;rotate:var(--r);opacity:0}.oha-haath .is-haath.is-laga{opacity:1}.oha-haath .is-naya{animation:ohaChhap .34s cubic-bezier(.5,0,.5,1.300)}
 .oha-mb{display:block;width:62px;height:58px;background:url(assets/batakh.webp) 50%/contain no-repeat;filter:drop-shadow(0 4px 4px rgba(20,80,50,.35))}.oha .bt-list a{background:#fff;color:#12402D;box-shadow:0 4px 9px rgba(20,80,50,.25)}.oha .bt-list a[aria-current]{background:#0F6B42;color:#fff}
+/* the opening is laid out in pixels: shrink it whole on a short phone */
+.oho{--bt-h:820px;--bt-z:var(--bt-s)}
