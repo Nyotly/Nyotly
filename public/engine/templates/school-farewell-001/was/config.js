@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T10:06:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // School farewell: on the last day the class signs each other's white shirts. The guest touches four felt pens; each one flies up and
 // signs the shirt, then the rest of the class signs too. All signatures are invented scribbles, no real names. No fixed date:

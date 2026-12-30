@@ -9,7 +9,7 @@ export const config = design({
     features: ['A shirt to write on', 'A blackboard to wipe', 'Your words on the last page of a notebook', 'Days on the hall pass', 'Shirts and pens, title cards and the front steps', 'Photos inside a locker', 'The school bus, the long way round', 'Folded chits for your notes', 'A title card for the guest', 'One last bell to ring'] },
   fonts: ['Passion One:wght@400;700', 'Karla:wght@400;500;600;700;800', 'Permanent Marker'],
   palette: { cotton: '#FFFFFF', blue: '#1E56D6', red: '#E22B3C', green: '#0C9A57', violet: '#8A35C8', wall: '#2288A8' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:06:00Z',
   opening: { kicker: 'Last day of school', sayKick: 'One evening for', prompt: 'Write on the shirt', label: 'Invitation: Class XII farewell' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

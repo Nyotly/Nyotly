@@ -9,7 +9,7 @@ export const config = design({
     features: ['A moustache for the moon', 'A garden statue to dress up', 'Your words on the ace of moons', 'Days on the moon’s own face', 'Footprints, a disguised fish, a parade and masks off', 'Photos in gilt frames', 'A star lantern to the orange house', 'Painted fans for your notes', 'The guest’s name in disguise', 'A clock to push to midnight'] },
   fonts: ['Grenze Gotisch:wght@500;600;700;800', 'Figtree:wght@400;500;600;700'],
   palette: { night: '#23082F', plum: '#5C1A63', magenta: '#B52C6E', orange: '#FF8A3A', moon: '#FFDFAE' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:06:00Z',
   opening: { kicker: 'Far too serious', sayKick: 'You are wanted, in disguise, at', prompt: 'Stick the moustache on', label: 'Invitation: a costume party' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

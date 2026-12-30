@@ -9,7 +9,7 @@ export const config = design({
     features: ['Sample cards to fan out', 'A room that changes its wall colour', 'Your words on a drawing sheet', 'Days on a brass door number', 'Kahwa, a few words, santoor and a keepsake', 'Photos on a mood board', 'A pencil walk across the town plan', 'Door knobs for your notes', 'A paint colour named after the guest', 'Cushions to plump at the end'] },
   fonts: ['Gilda Display', 'Karla:wght@400;600;700'],
   palette: { mist: '#F0F4F7', blue: '#7F9BB1', slate: '#2F4A5F', copper: '#C27A4C', cotton: '#FBF7F1' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:06:00Z',
   opening: { kicker: 'Eight samples, one table', sayKick: 'With our thanks, come to', prompt: 'Fan out the samples', label: 'Invitation: client appreciation evening' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

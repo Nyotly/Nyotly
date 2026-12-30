@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T10:06:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Client appreciation: a gift box from above. One touch undoes the copper ribbon, the lid slides away, flowers open and the name
 // is on a letterpress card inside. Company, people and venue are invented. Art: scripts/art/d_client_appreciation.py. Demo date: Friday 3 December 2027.

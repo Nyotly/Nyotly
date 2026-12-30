@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T10:06:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Costume party for grown-ups (not Halloween): a harlequin hides behind a mask on a stick in a moonlit Goan garden. The guest pulls the mask aside,
 // golden eyes open, wink, and the paper star lanterns light. Art: scripts/art/d_costume_party.py. Demo date: Saturday 11 December 2027 (two nights before the full moon).

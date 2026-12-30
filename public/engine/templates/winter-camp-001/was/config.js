@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T10:06:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Winter camp: two cranberry mittens hold a misted snow globe. One tap shakes it: snow swirls, the mist clears, and a camp in the
 // Himachal hills appears, with a stone-and-timber house, deodars and a bonfire. Then the snow falls outside the globe too.

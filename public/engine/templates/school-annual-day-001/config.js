@@ -9,7 +9,7 @@ export const config = design({
     features: ['A cardboard cloud to shake', 'Children dressed as the weather', 'Your words on the back of a painted hill', 'Days in a borrowed bucket', 'A costume rail, a choir, a thunder sheet and tea', 'Photos with a face through the board', 'A frog on his way to the gate', 'Raindrops on threads for your notes', 'A line for the guest on the cast list', 'A curtain that will not stay down'] },
   fonts: ['Lilita One', 'Nunito:wght@400;600;700;800'],
   palette: { sky: '#E6F5FD', cobalt: '#1E4FA8', tomato: '#C92A24', sun: '#FFC52E', ink: '#14264D' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:06:00Z',
   opening: { kicker: 'The clouds are cardboard', sayKick: 'Please take your seats for', prompt: 'Shake the cloud side to side', label: 'Invitation: School Annual Day' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
