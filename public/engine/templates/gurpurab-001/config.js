@@ -10,7 +10,7 @@ export const config = design({
     features: ['Diyas lit along the parikrama', 'A gurdwara that glows in the water', 'Letter in inlaid marble', 'Days on a langar phulka', 'Four arches for the programme', 'Photos in beaten gold', 'A bus for the sangat', 'Guest’s name on a marble tile', 'A pangat to serve'] },
   fonts: ['Vesper Libre:wght@700', 'Mukta Mahee:wght@400;600;700', 'Noto Serif Gurmukhi:wght@500;600'],
   palette: { midnight: '#17265E', basanti: '#F7B916', gold: '#D9920C', marble: '#FFF8E3', dusk: '#7A5A8E' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:26:00Z',
   opening: { kickerHi: 'ਗੁਰਪੁਰਬ', kickerLang: 'pa', kicker: 'Sri Guru Nanak Dev Ji', sayKick: 'Celebrate Gurpurab with', prompt: 'Walk the light along the water', label: 'Invitation: Gurpurab' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Gurpurab in', events: 'Three days of seva', venue: 'Gurdwara Sahib', info: 'For the sangat', rsvp: 'Will you join the sangat?' },

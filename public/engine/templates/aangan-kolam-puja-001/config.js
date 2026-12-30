@@ -30,7 +30,7 @@ export const config = {
     palette: { geru: '#7A2E1F', earth: '#5E2214', rice: '#F6EEDD', turmeric: '#F0B743', kumkum: '#D2453A', clay: '#B9592F' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:26:00Z',
   live: true,
   opening: { type: 'own', kickerHi: 'வரவேற்கிறோம்', kickerLang: 'ta', kicker: 'Something lies under the leaves', sayKick: 'You are invited to', prompt: 'Push the leaves aside', label: 'Invitation: a kolam under the leaves' },
   music: { mood: 'devotional', volume: .35, fadeInMs: 2500, optIn: true },
