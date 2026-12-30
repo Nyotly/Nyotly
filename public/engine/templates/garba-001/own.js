@@ -9,7 +9,7 @@ const RG = [[6, 25], [10, 40.5], [15, 56]], gher = () => h('i', { class: 'gq-ghe
 
 export const opening = args => ownOpening(args, 'qg', s => {
   const W = words(s, args), G = gher(), wave = h('i', { class: 'qg-tarang' }), b = box(s, G, wave); s.stage.prepend(h('i', { class: 'gq-chowk', 'aria-hidden': 'true' })); let n = 0, busy = false, done = false;
-  const clap = (x = 200, y = 480) => { if (done || busy) return; n++; busy = true; s.after(420, () => { busy = false; }); wave.style.left = `${x / 4}%`; wave.style.top = `${y / 8.2}%`; again(wave, 'is-taali'); s.set(`is-t${n}`); navigator.vibrate?.(n === 3 ? [16, 60, 16, 60, 30] : 18); s.prompt(['And two', 'And three', 'Garba!'][n - 1]); if (n === 3) { done = true; s.after(1700, W.show); s.after(6400, () => s.leave(1100)); } };
+  const clap = (x = 200, y = 520) => { if (done || busy) return; n++; busy = true; s.after(420, () => { busy = false; }); wave.style.left = `${x / 4}%`; wave.style.top = `${y / 8.2}%`; again(wave, 'is-taali'); s.set(`is-t${n}`); navigator.vibrate?.(n === 3 ? [16, 60, 16, 60, 30] : 18); s.prompt(['And two', 'And three', 'Garba!'][n - 1]); if (n === 3) { done = true; s.after(1700, W.show); s.after(6400, () => s.leave(1100)); } };
   const all = () => { s.begin(); if (s.still) { s.set('is-t1'); s.set('is-t2'); n = 2; busy = false; clap(); return; } clap(); if (!done) s.after(760, all); };
   if (s.still) return { auto: all };
   hold(s, b, { down: (x, y) => clap(x, y), up: () => {} }); return { auto: all };

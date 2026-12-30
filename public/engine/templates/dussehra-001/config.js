@@ -9,7 +9,7 @@ export const config = design({
   card: { opens: 'Aim the arrow and let go', style: 'Traditional', palette: 'dark',
     summary: 'A Dussehra invitation: your guest pulls the bow, aims and lets go. Where the arrow strikes, the paper Ravan catches fire, and fireworks go up over the crowd.',
     features: ['A bow that really aims', 'Fire that spreads from the arrow', 'Fireworks to send up', 'Letter pinned by an arrow', 'Days on Ravan’s shield', 'Programme as mela stalls', 'Photos in a big wheel', 'Guest’s name in sparkler light', 'Ten faults to knock down'] },
-  fonts: ['Yatra One', 'Hind:wght@400;500;600;700'],
+  fonts: ['Yatra One', 'Hind:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { sand: '#FFE8D0', flame: '#B53A0C', black: '#1A0A10', sun: '#FFC24A', red: '#C4211F' },
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
   opening: { kickerHi: 'विजयादशमी', kicker: 'One arrow, ten heads', sayKick: 'Watch good win with', prompt: 'Pull the string down, let go', label: 'Invitation: Dussehra and Ravan Dahan' },
