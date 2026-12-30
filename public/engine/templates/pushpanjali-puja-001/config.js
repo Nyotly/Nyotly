@@ -26,7 +26,7 @@ export const config = {
     fonts: 'https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap'
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-28T09:00:00Z', first: '2026-12-25T21:08:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:12:00Z', first: '2026-12-25T21:08:00Z',
   live: true,
   opening: { type: 'own', kickerHi: '॥ श्री गणेशाय नमः ॥', sayKick: 'You are invited to', prompt: 'Draw the needle through the flowers', label: 'Invitation: thread a garland for the kalash' },
   music: { mood: 'devotional', volume: .32, fadeInMs: 2500, optIn: true },

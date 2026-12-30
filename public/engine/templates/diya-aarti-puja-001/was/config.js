@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-28T09:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T02:12:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Diya Aarti (diya-aarti-puja-001) — Puja & religious ceremonies, traditional.
 // v2 (premium pass, Dec 2026): the guest rings a brass temple bell on a carved sandstone wall to enter; the cover is a
