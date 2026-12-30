@@ -1,6 +1,6 @@
 import { celebrationSchema } from '../../library/celebration.js';
 // Template: Midnight in Gold (midnight-gold-nye-001) — New Year’s Eve collection, Dec 2026.
-// Opening: a cold bottle on black; the guest eases the cork up with a thumb until it goes (own.js). Artwork: original NYOTLY drawings, in own.js. The bottle carries no maker's name.
+// Opening: a cold bottle on black; the guest eases the cork up with a thumb until it goes (own.js). Artwork: lit pieces made by scripts/art/lit. The bottle carries no maker's name.
 
 export const config = {
   id: 'midnight-gold-nye-001',

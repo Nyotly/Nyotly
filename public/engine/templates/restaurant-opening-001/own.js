@@ -10,11 +10,11 @@ const tandoor = () => { const e = h('i', { class: 'ip-tandoor' }, h('i', { class
 
 export const opening = args => ownOpening(args, 'pi', s => {
   const W = words(s, args), td = tandoor(), pakka = h('i', { class: 'pi-pakka' }, svg(NAAN(1))), kaccha = h('i', { class: 'pi-kaccha' }, h('i', { class: 'pi-gaddi' }), svg(NAAN(0))), b = box(s, td, pakka, kaccha);
-  let x = 200, y = 716, tx = x, ty = y, done = false; const lay = () => { kaccha.style.left = `${x / 4}%`; kaccha.style.top = `${y / 8.2}%`; kaccha.style.setProperty('--k', String((1 - clamp((716 - y) / 300, 0, 1) * .3).toFixed(3))); };
+  let x = 200, y = 652, tx = x, ty = y, done = false; const lay = () => { kaccha.style.left = `${x / 4}%`; kaccha.style.top = `${y / 8.2}%`; kaccha.style.setProperty('--k', String((1 - clamp((652 - y) / 236, 0, 1) * .3).toFixed(3))); };
   const slap = () => { if (done) return; done = true; [tx, ty] = [200, 486]; s.after(260, () => { s.set('is-chipka'); navigator.vibrate?.([34, 60, 8]); s.prompt('Listen'); s.after(120, () => { [tx, ty] = [200, 1010]; }); }); s.after(1500, () => { s.set('is-phoola'); s.prompt(''); }); s.after(2100, W.show); s.after(7300, () => s.leave(1000)); };
   const go = () => { s.begin(); if (s.still) { s.set('is-chipka'); s.set('is-phoola'); } slap(); }; lay(); if (s.still) return { auto: go };
   loop(s, dt => { const k = Math.min(1, dt / 75); x += (tx - x) * k; y += (ty - y) * k; lay(); });
-  hold(s, b, { move: (X, Y) => { if (done) return; [tx, ty] = [clamp(X, 60, 340), clamp(Y - 20, 430, 740)]; if (Y < 560 && Math.abs(X - 200) < 120) slap(); }, up: mv => { if (done) return; if (mv < 12) return go(); [tx, ty] = [200, 716]; s.prompt('Up, and slap it on the wall'); } });
+  hold(s, b, { move: (X, Y) => { if (done) return; [tx, ty] = [clamp(X, 60, 340), clamp(Y - 20, 430, 700)]; if (Y < 560 && Math.abs(X - 200) < 120) slap(); }, up: mv => { if (done) return; if (mv < 12) return go(); [tx, ty] = [200, 652]; s.prompt('Up, and slap it on the wall'); } });
   return { auto: go };
 });
 
