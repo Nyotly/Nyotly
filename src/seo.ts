@@ -74,11 +74,11 @@ export function designLD(d: Design) {
 }
 
 /* ───────── design card (Explore grid, occasion pages) ───────── */
-const OPENS: Record<string, string> = { envelope: 'Opens like an envelope', doors: 'Temple doors open', curtain: 'A curtain rises', glitter: 'Glitter reveal', flaps: 'Folded card opens', gatefold: 'Gatefold opens', tree: 'Light the tree', ribbon: 'Untie the ribbon', bauble: 'Tap the bauble', clock: 'The clock strikes twelve', chandelier: 'Light the chandelier', fireworks: 'Fireworks over the city', wish: 'Blow out the candles', key: 'Turn the first key', petals: 'An offering of petals', bangles: 'Bangles stack and shine', steps: 'Little footsteps walk in', ghanti: 'Ring the temple bell', blueprint: 'The new home is drawn', sky: 'Light the sky lantern', lori: 'Rock the moon cradle' };
+// Keep the markup the same as lookCard() in public/js/cards.js.
 export function cardHTML(d: Design, i = 0): string {
-  const line = d.opens || OPENS[d.opening || ''], open = line ? `<p class="lc-open">${esc(line)}</p>` : '';
-  return `<article class="lc" data-id="${esc(d.id)}" style="--i:${i % 2}"><div class="lc-card"><div class="lc-face"><span class="lc-frame dcard-screen lc-screen"><img src="${esc(d.phone)}-400.webp" alt="${esc(`${d.name} — ${d.tag} invitation design`)}" width="400" height="866" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"></span><a class="lc-pv" href="${esc(d.previewUrl)}" aria-label="Live preview of ${esc(d.name)}"><span aria-hidden="true" class="lc-eye"></span>Live preview</a></div><span class="lc-back" aria-hidden="true"><b>N</b></span></div>
-<div class="lc-body"><h3><a class="lc-link" href="/invitations/${esc(d.id)}">${esc(d.name)}</a></h3><p class="lc-meta">${esc(d.tag)} · ${esc(d.style)}</p>${open}<p class="lc-row"><b class="lc-price">₹${d.price}</b><span class="lc-go" aria-hidden="true">→</span></p></div></article>`;
+  return `<article class="lc" data-id="${esc(d.id)}" data-c="${esc(d.category)}" style="--i:${i % 2}"><div class="lc-stage"><span class="lc-ph"><span class="lc-frame dcard-screen lc-screen"><img src="${esc(d.phone)}-400.webp" alt="${esc(`${d.name} — ${d.tag} invitation design`)}" width="400" height="866" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async"></span></span></div>
+<div class="lc-body"><h3><a class="lc-link" href="/invitations/${esc(d.id)}">${esc(d.name)}</a></h3><p class="lc-meta">${esc(d.tag)} · ${esc(d.style)}</p><p class="lc-desc">${esc(d.summary || d.opens || '')}</p></div>
+<div class="lc-do"><a class="lc-pv" href="${esc(d.previewUrl)}" aria-label="Live preview of ${esc(d.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Live preview</a><a class="lc-buy" href="${esc(d.buyUrl)}" aria-label="Buy ${esc(d.name)} for ₹${d.price}">Buy <b>₹${d.price}</b></a></div></article>`;
 }
 
 /* ───────── occasion landing pages: original content for categories that have live designs ───────── */
