@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T10:06:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // College reunion: a mixtape, wound back with a pencil the way everyone did it, then played on the canteen's tape recorder.
 // Art: scripts/art/d_college_reunion.py. No fixed date in the year. Demo: Saturday, 11 December 2027.

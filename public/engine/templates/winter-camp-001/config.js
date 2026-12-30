@@ -9,7 +9,7 @@ export const config = design({
     features: ['A marshmallow to toast', 'Snowballs to throw at the camp house', 'Your words framed in knitting', 'Days on a snowman’s belly', 'Soup, animal tracks, a pom-pom and a circle dance', 'Photos in snow globes', 'An auto to the bus point', 'Mittens for your notes', 'The child’s name on a woven tape', 'A glove looking for its owner'] },
   fonts: ['Sansita:wght@700;800', 'Nunito Sans:wght@400;600;700;800'],
   palette: { frost: '#D5EAF8', cranberry: '#A8183C', navy: '#1D3F63', deodar: '#2F6E6A', ember: '#FFB347' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:06:00Z',
   opening: { kicker: 'Hold it still', sayKick: 'It is time for', prompt: 'Hold it over the fire', label: 'Invitation: winter camp' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

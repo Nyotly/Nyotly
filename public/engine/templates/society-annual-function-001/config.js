@@ -9,7 +9,7 @@ export const config = design({
     features: ['A basket to let down', 'Four doorbells to ring', 'Your words on a notice in the lift', 'Days on the water tank', 'A tall lamp, a quiz, a garland and pav bhaji', 'Photos through the peephole', 'A dog on his evening round', 'Switches for your notes', 'The guest’s name engraved on a steel plate', 'A lift with one neighbour too many'] },
   fonts: ['Bagel Fat One', 'Hind:wght@400;500;600;700'],
   palette: { night: '#123A86', sky: '#EAF2FF', bulb: '#FFC21F', coral: '#E4603A', white: '#FFFFFF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:06:00Z',
   opening: { kicker: 'Is everybody home?', sayKick: 'The whole building invites you to', prompt: 'Let the rope down', label: 'Invitation: society annual function' },
   music: { mood: 'festive', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

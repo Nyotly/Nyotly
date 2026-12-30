@@ -9,7 +9,7 @@ export const config = design({
     features: ['A cassette to wind with a pencil', 'A cycle stand that falls like dominoes', 'Your words on the muster roll', 'Days on the tape counter', 'A roll call, a carved bench, samosas and the B side', 'Photos in cassette boxes', 'Three on one cycle to the main gate', 'Brass canteen tokens for your notes', 'The guest’s name on the last bench', 'A canteen account, settled at last'] },
   fonts: ['Righteous', 'Work Sans:wght@400;500;600;700'],
   palette: { cream: '#F8ECD2', rust: '#A63A16', orange: '#E88A2E', mustard: '#F2BE4A', teal: '#0F4A4E' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:06:00Z',
   opening: { kicker: 'The tape has come out', sayKick: 'Now playing', prompt: 'Turn the pencil round', label: 'Invitation: college reunion' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

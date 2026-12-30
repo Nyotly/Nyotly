@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T10:06:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // School annual day: a theatre made of cut paper. The guest pulls the rope, the curtain goes up, the children's cardboard set
 // drops and pops into place, five paper children in costume take the stage and the lights come on.

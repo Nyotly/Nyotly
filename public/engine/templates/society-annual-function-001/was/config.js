@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T10:06:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Society annual function: an apartment block at night with its lights off. The guest switches on five balconies, each with its own
 // little life (plants, a lantern, a cycle, washing, a guitar); then the whole block and the courtyard stage light up.
