@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Live music: a small cafe gig. The guest turns the big volume dial of a valve amp from 0 to 11; the pilot lamp, the bulbs and
-// the speakers wake up and the room gets warm.
-// Art: scripts/art/d_live_music.py. No fixed date in the year. Demo: Friday, 16 July 2027 (monsoon in Kochi). Cafe and musicians are invented.
+// Live music: a guitar case with two latches. The guest flips them, the lid swings back and the guitar lies there on red velvet (own.js). Cafe and musicians are invented.
+// Artwork: lit pieces made by scripts/art/lit/gaana.py. No fixed date in the year. Demo: Friday, 16 July 2027 (monsoon in Kochi).
 export const config = design({
   id: 'live-music-001', name: 'Up to Eleven', occasion: 'entertainment', for: ['live-music'], titleSuffix: 'Live Music invitation',
   words: { name: 'Gig or band name', sub: 'Line below (e.g. who is playing and where)', date: 'Gig date', time: 'Doors open at' },
-  card: { opens: 'Turn the amp to eleven', style: 'Modern', palette: 'festive',
-    summary: 'A live music invitation: guests turn the dial of an old valve amp from 0 to 11, the speakers hum, bulbs warm a brick café wall and the gig’s name appears.',
-    features: ['Turn-the-dial opening', 'Original café stage artwork', 'Set times for each act', 'Table, food and open mic details', 'Countdown to doors', 'Venue with Google Maps', 'Table count by RSVP', 'Your own recording as music'] },
+  card: { opens: 'Flip the latches', style: 'Modern', palette: 'festive',
+    summary: 'A live music invitation: a guitar case with two latches. Your guest flips them, the lid swings back, and the guitar lies there on red velvet with the name of the night above it.',
+    features: ['Two latches to flip', 'A guitar that plays when touched', 'A set list taped to the floor', 'Days inside the sound hole', 'Coffee, microphone, guitar and tabla', 'Photos on torn posters', 'A bicycle in the rain', 'Plectrums for your notes', 'A table card with the guest’s name', 'A hat that goes round'] },
   fonts: ['Caprasimo', 'Karla:wght@400;500;600;700;800'],
   palette: { cream: '#FBF1E0', rust: '#B5451F', brown: '#3B1D12', amber: '#FFB454', leaf: '#5E7A5A' },
-  look: { foot: 'scene', cover: 'card', cards: 'ticket', count: 'tiles', info: 'notes' },
-  live: true, acts: { leave: [200, 480, 2.4], rsvp: { cam: [200, 480, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 200, dir: -1 }, kicker: 'It is a little quiet in here', sayKick: 'Pull up a chair for', prompt: 'Drag up to turn it up', label: 'Invitation: live music evening',
-    steps: [[60, 'loud'], [380, 'bulbs']], nameAt: 1400, leaveAt: 4800 },
-  music: { mood: 'romantic' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:35:00Z',
+  opening: { kicker: 'Something is asleep in here', sayKick: 'Pull up a chair for', prompt: 'Flip the two latches', label: 'Invitation: live music' },
+  music: { mood: 'romantic', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Doors open in', events: 'Who plays when', venue: 'Find the room', info: 'House notes', rsvp: 'Save me a table' },
   demo: {
     cover: { partnerA: 'Rain on Tin', subtitle: 'an unplugged night at Kappi House (demo)', heading: 'Forty chairs, two guitars', message: 'New songs in Malayalam and English, played close enough to hear the fingers on the strings.', date: '2027-07-16', time: '18:30', city: 'Fort Kochi, Kerala' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'The room seats forty. Tell us how many chairs to keep.', deadline: '2027-07-14', closing: ['One more song?', 'Ask us after the last set. We usually say yes.', 'Ann & Nikhil']
   }
 });
+config.demo.gallery = { show: true, title: 'On the wall', items: [{ photo: 'asset:ann', caption: 'Ann, vocals and the good guitar' }, { photo: 'asset:nikhil', caption: 'Nikhil, guitar, tabla, bad jokes' }] };
+config.assets = {
+  ann: { src: '/assets/nyotly-birthday/04-adults/woman-floral-top-c.webp', alt: 'A sample photograph of a woman smiling' },
+  nikhil: { src: '/assets/nyotly-birthday/04-adults/man-denim-shirt-c.webp', alt: 'A sample photograph of a man laughing' }
+};
 export default config;

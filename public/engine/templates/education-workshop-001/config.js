@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Workshop and seminar for teachers or students: a cobalt cutting mat seen from above, with a mess of tools on it. The guest
-// touches the ruler, set square, pencil and lens; each slides into its drawn place, then the notes line up and an idea shows in the lens.
-// Art: scripts/art/d_education_workshop.py. No fixed date in the year; the demo uses Saturday, 17 July 2027.
+// Workshop: a paper hand. The guest pushes it up, as in class, and everybody else's goes up too (own.js). Centre and people are invented.
+// Artwork: lit cut-paper pieces made by scripts/art/lit/sawaal.py. No fixed date in the year; demo date Saturday, 17 July 2027.
 export const config = design({
   id: 'education-workshop-001', name: 'Everything in Its Place', occasion: 'education', for: ['education-workshop'], titleSuffix: 'Workshop and Seminar invitation',
   words: { name: 'Workshop or seminar title', sub: 'Line below (e.g. who it is for)', date: 'Workshop date', time: 'Starts at' },
-  card: { opens: 'Tidy four tools on a desk', style: 'Modern', palette: 'light',
-    summary: 'A workshop and seminar invitation: guests touch a ruler, set square, pencil and lens, each slides into its place on a blue grid, and an idea lights up in the lens.',
-    features: ['Tidy-the-desk opening', 'Original drawing-board artwork', 'Session plan with timings', 'What to bring and who it is for', 'Countdown to the day', 'Venue with Google Maps', 'Seat booking by RSVP'] },
+  card: { opens: 'Put your hand up', style: 'Modern', palette: 'light',
+    summary: 'A workshop invitation: a paper hand waits at the bottom of the screen. Your guest pushes it up, everybody else’s goes up too, and the name of the workshop appears.',
+    features: ['A hand to raise', 'Hands that ask a question', 'An invitation on a flipchart', 'Days in a paper fortune teller', 'Lesson pieces, scissors, tin-can phone', 'Photos under a lens', 'A pencil that walks the way', 'Jigsaw pieces for your notes', 'A pencil with the guest’s name', 'A question that turns into an answer'] },
   fonts: ['Lexend:wght@500;600;700', 'Atkinson Hyperlegible:wght@400;700'],
   palette: { cobalt: '#1D3FD2', paper: '#F4F7FF', coral: '#F9502F', yellow: '#FFC02B', mint: '#7DF0CF' },
-  look: { foot: 'scene', cover: 'split', cards: 'list', count: 'strip', info: 'grid', head: 'left', side: 'right' },
-  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 470, 400], ar: 1 } },
-  opening: { act: 'each', eachWait: 900, kicker: 'A desk full of ideas', sayKick: 'You are invited to', prompt: 'Put the four tools in place', label: 'Invitation: workshop and seminar',
-    steps: [[80, 'grid'], [650, 'idea']], nameAt: 1300, leaveAt: 4700 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T06:35:00Z',
+  opening: { kicker: 'Yes, you at the back', sayKick: 'You are invited to', prompt: 'Put your hand up', label: 'Invitation: workshop and seminar' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Pencils ready in', events: 'Plan of the day', venue: 'The room', info: 'Before you come', rsvp: 'Save me a seat' },
   eyebrows: {},
   demo: {
@@ -26,4 +24,9 @@ export const config = design({
     rsvp: 'There are thirty-six seats. Tell us your name and how many are coming from your school.', deadline: '2027-07-10', closing: ['Come with a question', 'Leave with a better one. We will keep the pencils sharp.', 'The team at Saral']
   }
 });
+config.demo.gallery = { show: true, title: 'Who is asking', items: [{ photo: 'asset:hetal', caption: 'Hetal, who answers with a question' }, { photo: 'asset:nirav', caption: 'Nirav, who writes the good ones down' }] };
+config.assets = {
+  hetal: { src: '/assets/nyotly-birthday/04-adults/woman-maroon-saree-b.webp', alt: 'A sample photograph of a woman smiling' },
+  nirav: { src: '/assets/nyotly-birthday/04-adults/man-ivory-waistcoat-b.webp', alt: 'A sample photograph of a man smiling' }
+};
 export default config;
