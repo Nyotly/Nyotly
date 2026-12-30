@@ -18,6 +18,7 @@ NYOTLY (nyotly.com) sells interactive invitation websites for Indian celebration
   - No fake reviews, statistics, prices, products or claims.
   - Demo couple: **Amit & Janaki**.
   - Prices come from the design config (`catalogue.price`). A temporary site-wide override may be active in `public/engine/templates/registry.js` (`PRICE_OVERRIDE`).
+  - Reels and videos never show a price, at the end or anywhere else (owner rule). End on the design name, the logo and nyotly.com.
 - **Originality.**
   - Artwork must be original or licensed and recorded in a licensing register.
   - Never copy a competitor's or a living artist's design.
