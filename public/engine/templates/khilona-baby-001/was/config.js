@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T21:35:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-28T09:00:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Khilona (khilona-baby-001) — Baby welcome (Naamkaran, Annaprashan, first birthday), bright and handmade.
 // Design studio, 21 Dec 2026.
@@ -21,11 +21,11 @@ export const config = {
   singleName: true, slugWord: 'naamkaran', titleSuffix: 'Naamkaran invitation',
 
   catalogue: {
-    opening: 'moment', opens: 'Stack the wooden rings', palette: 'pastel', style: 'Playful',   // finder buckets; the opening stacks wooden toy rings
+    opening: 'moment', opens: 'Pull the wooden elephant', palette: 'pastel', style: 'Playful',   // finder buckets; the opening stacks wooden toy rings
     cover: '/img/designs/khilona-baby',
-    summary: 'Lacquered wooden toys for a new baby: tap and the stacking rings hop onto the peg one by one, then a painted board swings down with your baby’s name.',
+    summary: 'Lacquered wooden toys for a new baby: guests pull an elephant along by its string and the blocks behind it spell your baby’s name. Inside is the toy cupboard, with drawers that slide open.',
     formats: ['Invitation website'],
-    features: ['Stacking-toy opening', 'Baby’s name on a painted board', 'Handmade wooden-toy artwork', 'Countdown to the day', 'Ceremony programme', 'Venue with Google Maps', 'Good to know', 'Guest RSVP', 'Background music'],
+    features: ['Pull-along elephant opening', 'Baby’s name in wooden blocks', 'Drawers that slide open', 'Toys that rock and jump', 'Countdown to the day', 'Ceremony programme', 'Venue with Google Maps', 'Good to know', 'Guest RSVP', 'Background music'],
     price: 499   // same as the other baby designs; the owner sets the real price (admin Prices may override)
   },
 
@@ -35,15 +35,11 @@ export const config = {
     palette: { ivory: '#FFF8EE', red: '#D7263D', saffron: '#F28C1E', yellow: '#F6C21C', green: '#3E9B4F', blue: '#2F6DB5', ink: '#2E2420' }
   },
 
-  look: { foot: 'scene', cover: 'card', cards: 'ticket', count: 'tiles', info: 'chips' },   // layout choices of the design kit (kit.css)
+  look: { foot: 'scene', cover: 'card', cards: 'own', count: 'own', info: 'own' },   // layout choices of the design kit (kit.css)
   decor: { cover: [{ cls: 'k-art', src: '/engine/templates/khilona-baby-001/assets/stage.svg' }] },
-  live: true, acts: { leave: [200, 500, 2.4], rsvp: { cam: [200, 500, 400], ar: 1 } },
-  opening: {
-    type: 'scene', act: 'tap', scene: '/engine/templates/khilona-baby-001/assets/scene.svg',
-    kicker: 'A little one to welcome', kickerHi: 'स्वागत है, नन्हे मेहमान', sayKick: 'You are invited to meet',
-    prompt: 'Tap to stack the rings', label: 'Invitation: wooden toys for a new baby',
-    steps: [], nameAt: 1700, leaveAt: 5100
-  },
+  live: true,
+  own: true, since: '2026-12-25T21:35:00Z',   // own.js: the opening and the page
+  opening: { type: 'own', kicker: 'Somebody small has arrived', kickerHi: 'स्वागत है, नन्हे मेहमान', sayKick: 'You are invited to meet', prompt: 'Pull the string to the right', label: 'Invitation: wooden toys for a new baby' },
   music: { mood: 'cheerful', volume: .28, fadeInMs: 2500 },
 
   sectionOrder: ['cover', 'invite', 'countdown', 'events', 'venue', 'family', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],

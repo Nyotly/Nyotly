@@ -164,6 +164,7 @@ export function rsvpSection({ slug, mode, guest = null, settings = null }) {
         guest ? h('button', { type: 'button', class: 'btn-text', onclick: () => { thanks.hidden = true; form.hidden = false; status.textContent = ''; } }, 'Change my response') :
           h('button', { type: 'button', class: 'btn-text', onclick: () => { clientKey = uuid(); form.reset(); sync(); thanks.hidden = true; form.hidden = false; status.textContent = ''; name.focus(); } }, 'Respond for another guest'));
       form.hidden = true; thanks.hidden = false; thanks.focus?.({ preventScroll: true });
+      setTimeout(() => { const y = thanks.getBoundingClientRect().top; if (thanks.isConnected && !thanks.hidden && (y < 0 || y > innerHeight - 90)) thanks.scrollIntoView?.({ block: 'center' }); }, 160);   // the form was taller than the thank-you: keep it in view
       if (a === 'yes') requestAnimationFrame(() => { const r = thanks.getBoundingClientRect(); Motion.burst(r.left + r.width / 2, r.top + 30, { count: 40 }); });
     }
 
