@@ -1,0 +1,29 @@
+@import url(/engine/kit.css);
+/* Havan (havan-puja-001): the fire at first light. Ember red and brick on warm sand, copper and saffron.
+   Cover scene: scripts/art/upgrade_batch1.py. */
+[data-theme="havan-puja-001"]{--bg:#FCEFDC;--card:#FFF9EE;--ink:#3A1A12;--soft:#70463A;--main:#8E2416;--main-d:#6E1F17;--accent:#E8762B;--title:#8E2416;--r:6px;--name-size:clamp(2.6rem,12vw,4.2rem);--art-h:56svh;--art-pos:50% 74%;--dw:220px;--dh:34px;--track:0;
+  --display:"Gotu","Tiro Devanagari Hindi",serif;--body:"Hanken Grotesk","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/havan-puja-001/assets/band.svg)}
+[data-theme="havan-puja-001"] .cover-heading{letter-spacing:.06em}
+[data-theme="havan-puja-001"] .sec-cover{--bg:#7A2A14}[data-theme="havan-puja-001"] .inv[data-lcover=poster] .k-art{-webkit-mask:none;mask:none}
+[data-theme="havan-puja-001"] .sec-cover::after{content:"";position:absolute;left:0;right:0;top:var(--art-h);height:16px;background:repeating-linear-gradient(90deg,#C8623A 0 34px,#6E2612 34px 36px)}
+[data-theme="havan-puja-001"] .inv[data-lcover=poster] .cover-inner{padding-top:calc(var(--art-h) + 38px)}
+[data-theme="havan-puja-001"] .invite-card{border:0;border-top:12px solid #C8623A;border-bottom:12px solid #C8623A;border-radius:0;box-shadow:0 22px 36px -30px #3A1A12}
+/* the countdown and the reply sit by the embers */
+[data-theme="havan-puja-001"] :is(.sec-countdown,.sec-rsvp){max-width:none;background:radial-gradient(80% 70% at 50% 100%,#E8762B,#8E2416 60%,#4A120C);--title:#FFE3B0;--ink:#FFF1DC;--soft:#FFDDBB;--main:#FFD9A0;--on:#4A120C;color:#FFF1DC}
+[data-theme="havan-puja-001"] .sec-countdown .cd-grid{background:rgba(58,14,8,.72)}[data-theme="havan-puja-001"] .sec-countdown .cd-cell{color:#FFE3B0}
+[data-theme="havan-puja-001"] :is(.rsvp-form,.rsvp-thanks){--ink:#3A1A12;--soft:#70463A;--main:#8E2416;--on:#fff;--title:#8E2416;color:#3A1A12}
+[data-theme="havan-puja-001"] .rsvp-seal{background:radial-gradient(circle at 50% 70%,#FFF1B8,#FFB02E 44%,#E8501E);color:#4A120C;box-shadow:0 0 50px 8px rgba(255,190,80,.6)}
+@media (min-width:900px) and (min-aspect-ratio:1/1){[data-theme="havan-puja-001"] .sec-cover::after{display:none}body[data-theme="havan-puja-001"] .inv[data-lcover=poster]:not(.inv-story) .cover-inner{padding-top:60px}}
+[data-theme="havan-puja-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+/* new opening */
+body[data-theme="havan-puja-001"] .env.sc{--sc-bg:#170609;--sc-ink:#FFE3B0;--sc-name:#FFC24A;--sc-accent:#FFC24A;--sc-hi:#FFC24A;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:9%;--sc-size:13cqw}
+body[data-theme="havan-puja-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+.sc .fire{opacity:0;transform:scaleY(0);transform-origin:50% 100%}.sc.s-go .fire{opacity:1;transform:none;transition:transform 1s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,1.5,.4,1),opacity .35s calc(0s + var(--n,0)*0ms)}
+.sc.s-fin .fire{animation:scFl 1.3s ease-in-out infinite;transform-origin:50% 100%}
+.sc .halo{opacity:0}.sc.s-go .halo{opacity:1;transition:opacity 1.2s 0s ease}
+.sc .flame{opacity:0}.sc.s-fin .flame{opacity:1;transition:opacity 0.5s 0s ease}
+.sc.s-fin .flame{animation:scFl 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes scFl{0%,100%{transform:none}30%{transform:scale(.94,1.05)}65%{transform:scale(1.04,.95)}}
+.sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
+/* end opening */
+[data-theme="havan-puja-001"] .inv{--foot:url(/engine/templates/havan-puja-001/assets/cover.svg);--foot-r:1.2}

@@ -1,0 +1,29 @@
+@import url(/engine/kit.css);
+/* Chalis Deep: deep temple green, wet sindoor orange and lamp light. Khand is tall and strong, like letters on an akhada wall. */
+[data-theme="hanuman-chalisa-001"]{--bg:#0E3324;--card:#154430;--ink:#FFF1DC;--soft:#CFE0CC;--main:#FF9A5C;--on:#2A0D04;--main-d:#FFC46B;--accent:#FFB03A;--title:#FFC46B;--r:8px;--tw:700;--track:.005em;--line:rgba(255,196,107,.3);
+  --display:"Khand",sans-serif;--body:"Khula",system-ui,sans-serif;--divider:url(/engine/templates/hanuman-chalisa-001/assets/divider.svg);--dw:236px;--dh:37px;--name-size:clamp(3.2rem,15vw,5.4rem);--art-h:54svh;--art-pos:50% 40%}
+[data-theme="hanuman-chalisa-001"] .cover-names{line-height:.95;text-transform:uppercase}
+[data-theme="hanuman-chalisa-001"] .sec-title{text-transform:uppercase}[data-theme="hanuman-chalisa-001"] .evs-name{font-size:clamp(1.7rem,7.4vw,2.1rem);line-height:1.05}
+[data-theme="hanuman-chalisa-001"] .inv[data-lhead=badge] .sec-title{background:#C93A0B;color:#fff;border-radius:4px;padding:.16em .6em .08em;box-shadow:0 0 0 2px var(--bg),0 0 0 4px #FFB03A}
+[data-theme="hanuman-chalisa-001"] .cd-cell{background:radial-gradient(circle at 50% 120%,#7A2406,#1B5239 70%);color:#FFF1DC;box-shadow:inset 0 0 0 1px rgba(255,176,58,.5)}[data-theme="hanuman-chalisa-001"] .cd-cell b{color:#FFC46B;font-size:clamp(2.4rem,11vw,3.4rem);line-height:1}
+/* a row of small lamps along the top of each coloured band */
+[data-theme="hanuman-chalisa-001"] .sec-events{max-width:none;background:radial-gradient(circle at 50% 7px,#FFE9A0 0 2.5px,#FF8A2A 3px 4.5px,rgba(255,138,42,.28) 5px 9px,transparent 10px) 50% 6px/30px 20px repeat-x,#0A271B}
+[data-theme="hanuman-chalisa-001"] .inv[data-lcards=ticket] .evs-body::before{background:linear-gradient(#FFB05A,#FF8440)}[data-theme="hanuman-chalisa-001"] .inv[data-lcards=ticket] .evs-time{color:#2A0D04}
+[data-theme="hanuman-chalisa-001"] .inv[data-lcards=ticket] .evs-body::after{border-color:#0A271B}
+[data-theme="hanuman-chalisa-001"] .sec-closing{max-width:none;background:linear-gradient(#0E3324,#8E2606 85%)}[data-theme="hanuman-chalisa-001"] .sec-closing :is(.closing-msg,.made-with,.share-status){color:#FFF1DC}
+[data-theme="hanuman-chalisa-001"] .rsvp-seal{background:radial-gradient(circle,#FF8A3A,#EE5A1E 70%);--main:#EE5A1E}[data-theme="hanuman-chalisa-001"] .rsvp-seal span{font-size:1.7rem;color:#2A0D04}
+/* opening: each flame has its own moment --t on the way from 0 to 1 */
+body[data-theme="hanuman-chalisa-001"] .env.sc{--sc-bg:#071C13;--sc-accent:#FFB03A;--sc-name:#FFC46B;--sc-say:8.6%;--sc-size:14cqw;--sc-weight:700;--sc-hi:#FFC46B;--sc-pill:rgba(4,20,13,.82)}
+body[data-theme="hanuman-chalisa-001"] .sc-name{line-height:.98;text-transform:uppercase}body[data-theme="hanuman-chalisa-001"] .sc-sk{letter-spacing:.1em}
+[data-theme="hanuman-chalisa-001"] .sc .fl{opacity:clamp(0,calc((var(--p) - var(--t))*30),1)}
+[data-theme="hanuman-chalisa-001"] .sc[data-act=hold] .halo{opacity:calc(.25 + var(--p)*.6)}[data-theme="hanuman-chalisa-001"] .sc[data-act=hold] .rays{opacity:0;transform:scale(.7) rotate(-9deg)}
+[data-theme="hanuman-chalisa-001"] .sc[data-act=hold] .disc{transform:scale(calc(.94 + var(--p)*.06))}[data-theme="hanuman-chalisa-001"] .sc.is-down .gada{animation:hcHum .5s ease-in-out infinite}
+@keyframes hcHum{50%{transform:scale(1.012)}}
+[data-theme="hanuman-chalisa-001"] .sc .jh{transform-origin:0 50%!important;animation:hcFlag 3.4s ease-in-out infinite}@keyframes hcFlag{50%{transform:skewY(5deg) scaleX(.94)}}
+[data-theme="hanuman-chalisa-001"] .sc.s-full .fl{opacity:1}[data-theme="hanuman-chalisa-001"] .sc.s-full .halo{opacity:1;transition:opacity .8s}
+[data-theme="hanuman-chalisa-001"] .sc.s-full .gada{animation:hcRise 1s cubic-bezier(.3,1.5,.5,1) both}@keyframes hcRise{0%{transform:none}45%{transform:scale(1.09)}100%{transform:none}}
+[data-theme="hanuman-chalisa-001"] .sc.s-rays .rays{opacity:1;transform:none;transition:opacity .9s ease,transform 1.8s cubic-bezier(.2,.8,.3,1)}
+[data-theme="hanuman-chalisa-001"] .sc.s-rays .hc-sparks i{animation:hcSpark calc(2s + var(--r)*2s) calc(var(--q)*1.4s) ease-out both}
+.hc-sparks i{left:calc(12% + var(--r)*76%);top:calc(40% + var(--q)*30%);width:1.3cqw;height:1.3cqw;border-radius:50%;background:#FFD98A}.hc-sparks i:nth-child(3n){background:#FF8A2A;width:1.8cqw;height:1.8cqw}
+@keyframes hcSpark{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translate(calc((var(--q) - .5)*26cqw),-38cqh) scale(.4)}}
+[data-theme="hanuman-chalisa-001"] .inv{--foot:url(/engine/templates/hanuman-chalisa-001/assets/cover.svg);--foot-r:1.2}
