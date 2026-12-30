@@ -2,7 +2,10 @@
 // of the invitation appear on the sheet, the carriage steps along, and at the end the sheet is pulled out. Inside, the page is the manuscript
 // itself: typed leaves, clipped and stacked, and as each one arrives an editor's red pencil goes over it.
 import { h } from '../../render.js';
-import { ownOpening, svg, loop, onScroll } from '../../openings/shell.js';
+import { ownOpening, svg as likha, loop, onScroll } from '../../openings/shell.js';
+import { paint } from '../../party-kit/paint.js';
+import CHITRA from './paint.js';
+const svg = paint(likha, CHITRA);
 const ROWS = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
 export const opening = args => ownOpening(args, 'tw', s => {
   const text = h('div', { class: 'tw-text', 'aria-hidden': 'true' }), sheet = h('div', { class: 'tw-sheet' }, text), car = h('div', { class: 'tw-car' }, sheet, h('i', { class: 'tw-roll' }), h('i', { class: 'tw-knob' }), h('i', { class: 'tw-knob is-r' })), arms = h('div', { class: 'tw-arms' }), keys = h('div', { class: 'tw-keys', 'aria-hidden': 'true' }), K = {};

@@ -1,6 +1,7 @@
 // NYOTLY Invitation Engine — living covers. A cover picture is two files: stage.svg (what stands still, an ordinary picture) and
 // live.svg (the few parts that move). Each moving part becomes a small picture of its own on top, so a phone only has to slide,
 // turn or fade it and never redraws the scene. Which parts move, and how, is each design's own direction: scripts/art/round2/*.txt.
+// stage-lit.webp and live-lit.svg are the same two, painted with light by scripts/art/bake_cover.py (`lit: true` in a design's config).
 // A touch on a part makes it answer. Out of sight everything stops; guests who ask for less motion see the finished, still picture.
 import { h } from './render.js';
 const files = {}, NS = 'http://www.w3.org/2000/svg';
@@ -9,7 +10,7 @@ const calm = f => document.querySelector('.env') ? (window.requestIdleCallback |
 const read = src => files[src] ||= fetch(src).then(r => r.ok ? r.text() : Promise.reject()).then(t => new DOMParser().parseFromString(t, 'image/svg+xml').documentElement);
 
 function mount(img, sec) {
-  const src = img.getAttribute('src'), pic = src.replace(/stage(-wide)?\.svg$/, 'live$1.svg');
+  const src = img.getAttribute('src'), pic = src.replace(/stage(-wide)?(-lit\.webp|\.svg)$/, (_, w = '', e) => `live${w}${e === '.svg' ? '' : '-lit'}.svg`);
   return read(pic).then(doc => {
     const [, , W, H] = doc.getAttribute('viewBox').split(' ').map(Number), fill = doc.getAttribute('preserveAspectRatio') === 'none';
     const box = h('div', { class: img.className + ' k-live', 'aria-hidden': 'true' }), st = h('div', { class: 'lv-stage' + (fill ? ' lv-fill' : ''), style: `--ar:${W / H}` });
@@ -25,12 +26,12 @@ function mount(img, sec) {
     const parts = [...doc.children].map((g, i) => [g, i]).filter(([g]) => g.nodeName === 'g'), next = ok => { const p = parts.shift(); if (!p) return ok(box); add(...p); calm(() => next(ok)); };
     new IntersectionObserver(es => box.classList.toggle('is-away', !es[0].isIntersecting)).observe(sec);
     return new Promise(next);
-  }).catch(() => { img.src = src.replace('stage', src.includes('-wide') ? 'wide' : 'cover').replace('wide-wide', 'wide'); });
+  }).catch(() => { img.src = src.replace('-lit.webp', '.svg').replace('stage', src.includes('-wide') ? 'wide' : 'cover').replace('wide-wide', 'wide'); });
 }
 
 export function mountLive(root) {
   const sec = root.querySelector('.sec-cover'); if (!sec) return; css('/engine/live.css');
-  const imgs = [...sec.querySelectorAll('.k-art')].filter(i => /\/stage(-wide)?\.svg$/.test(i.getAttribute('src') || '')), shown = i => getComputedStyle(i).display !== 'none', done = new Set();
+  const imgs = [...sec.querySelectorAll('.k-art')].filter(i => /\/stage(-wide)?(-lit\.webp|\.svg)$/.test(i.getAttribute('src') || '')), shown = i => getComputedStyle(i).display !== 'none', done = new Set();
   const go = () => root.classList.add('lv-go'), fit = () => Promise.all(imgs.filter(i => !done.has(i) && shown(i)).map(i => { done.add(i); return mount(i, sec); }));
   const start = () => { if (!root.isConnected) return requestAnimationFrame(start); if (document.readyState !== 'complete') return addEventListener('load', start, { once: true }); fit().then(() => { if (!document.querySelector('.env')) return go(); ['nyotly:leaving', 'nyotly:opened'].forEach(e => document.addEventListener(e, go, { once: true })); }); };
   start(); addEventListener('resize', () => fit(), { passive: true });
