@@ -479,12 +479,19 @@ GB = load('garba'); at, circ, path, rect, ell, line = (GB[k] for k in 'at circ p
 out('garba', GB, {**{f'ghaghra{i}': (100, 100, 50, 50, (lambda i: lambda a: GB['dancer'](a, i, 40))(i)) for i in range(7)}, 'garbo': (120, 120, 60, 60, lambda a: GB['garbo_top'](a, 50)), 'garbo-side': (160, 170, 80, 150, lambda a: GB['garbo_side'](a, 120)), 'toran': (400, 90, 0, 0, lambda a: GB['toran'](a)), 'abhla': (50, 50, 25, 25, lambda a: GB['mirror'](a, 15))})
 # ── Durga Puja ──
 DP = load('durga_puja'); at, circ, path, rect, ell, line = (DP[k] for k in 'at circ path rect ell line'.split())
-def kash_soft(a, h=150, bend=12, seed=1):   # kash in flower: a long soft plume, its hairs lying along the stem
-    r = DP['random'].Random(seed); L = DP['line']; o = L(f'M0 0Q{bend*.2} {-h*.5} {bend} {-h*.72}', '#8FA562', 1.8)
-    for i in range(46):
-        t = i / 45; x = bend * (.9 + t * 1.6); y = -h * (.5 + .46 * t); l = (30 - 19 * t) * h / 150
-        for s in (-1, 1): q = r.uniform(.5, 1.1) * (1 - t * .55); o += L(f'M{x:.1f} {y:.1f}q{s*l*.1*q+bend*.06:.1f} {-l*.6:.1f} {s*l*.34*q+bend*.2:.1f} {-l*r.uniform(.9,1.15):.1f}', ('#FFFFFF', '#F4F1F4', '#FFFFFF', '#E6E1E8')[(i + s) % 4], 1.5, o=.9)
+def kash_soft(a, h=150, bend=12, seed=1):   # kash in flower: one long soft plume on a thin stem, nodding to one side
+    r = DP['random'].Random(seed); L = DP['line']; P = DP['path']; b = bend; o = L(f'M0 0Q{b*.2} {-h*.4} {b*.8} {-h*.55}', '#8FA562', 1.8)
+    o += P(f'M{b*.7:.1f} {-h*.46:.1f}Q{b*.3-13:.1f} {-h*.7:.1f} {b*1.9:.1f} {-h*1.02:.1f}Q{b*2.6+4:.1f} {-h*.72:.1f} {b*1.1+3:.1f} {-h*.46:.1f}Z', '#F6F2F6', o=.92)
+    for i in range(26):
+        t = i / 25; x = b * (.8 + t * 1.05); y = -h * (.48 + .5 * t); w = (13 * (1 - t) + 2)
+        for s in (-1, 1): q = r.uniform(.6, 1.15); o += L(f'M{x:.1f} {y:.1f}q{s*w*.7*q:.1f} {-6*q:.1f} {s*w*q+b*.25:.1f} {-19*q:.1f}', ('#FFFFFF', '#FBF8FB', '#E4DCE6')[(i + s) % 3], 1.3, o=.85)
     return o
+def field_soft(a, y, n, h, seed, x0=0, x1=400):   # all nod the same way, tall ones behind, short ones in front
+    r = DP['random'].Random(seed); A = DP['at']; syms = [a.sym(kash_soft(a, 150, b, 5 + i)) for i, b in enumerate((9, 14, 19))]; o = ''.join(DP['line'](f'M{x:.0f} {y+6}q{r.uniform(-5,9):.0f} {-h*.3:.0f} {r.uniform(-8,18):.0f} {-h*r.uniform(.4,.6):.0f}', r.choice(('#7F9A55', '#9DB56C', '#5F7F49')), 2.2) for x in [x0 + (x1 - x0) * j / (n * 2) for j in range(n * 2)])
+    for row, k in ((0, 1), (1, .74), (2, .52)):
+        for i in range(n // 2): o += A(x0 + (x1 - x0) * (i + .5 + row * .33) / (n // 2) + r.uniform(-5, 5), y + 4, syms[(i + row) % 3], s=round(h / 150 * k * r.uniform(.9, 1.1), 2))
+    return o
+DP['field'] = field_soft
 DP['kash'] = kash_soft
 out('durga-puja', DP, {'ma': (400, 440, 200, 250, lambda a: DP['ma'](a)), 'chal': (400, 400, 200, 200, lambda a: DP['chal'](a)), 'dhak': (240, 200, 110, 120, lambda a: DP['dhak'](a, 170)), 'dhunuchi': (110, 140, 55, 130, lambda a: DP['dhunuchi'](a, 100)), 'shiuli': (40, 40, 20, 20, lambda a: DP['shiuli'](a, 17)), 'kash': (400, 220, 0, 210, lambda a: DP['field'](a, 0, 26, 170, 3)), 'megh': (300, 156, 150, 94, lambda a: DP['megh'](a, 280)), 'pakhi': (60, 50, 34, 36, lambda a: DP['nilkantha']())})
 # ── Dussehra ──
