@@ -1,8 +1,8 @@
-onam-001
-onam-001@old
-ganpati-visarjan-001
-ganpati-visarjan-001@old
-vishwakarma-puja-001
-vishwakarma-puja-001@old
-navratri-001
-navratri-001@old
+dandiya-001
+dandiya-001@old
+garba-001
+garba-001@old
+durga-puja-001
+durga-puja-001@old
+dussehra-001
+dussehra-001@old
