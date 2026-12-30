@@ -61,3 +61,5 @@
 @keyframes mnFl{50%{translate:0 -10px}}
 @keyframes mnWi{0%{opacity:0;transform:scale(.2)}18%{opacity:1;transform:none}100%{opacity:0;transform:translate(-120px,94px) scale(.5)}}
 @keyframes mnCl{to{translate:14px 0}}
+
+@media (min-aspect-ratio:3/4){.env.mn,.iw:not(#_) .sec-cover{background:linear-gradient(#1E2A5E,#4A5A9E 50svh,#B9A6D8 80svh,#FFD9CF 100svh)}.mn-pic,.iw-drishya{left:50%;right:auto;width:58svh;transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}.iw-raat{background:none}}
