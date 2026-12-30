@@ -1,0 +1,9 @@
+PASS lakshmi-puja-001 by touch
+PASS bhai-dooj-001 by touch
+PASS chhath-arghya-001 by touch
+PASS karwa-chauth-001 by touch
+PASS chhath-puja-001 by touch
+PASS karwa-chauth-001@old by touch
+PASS diwali-001 by touch
+PASS diwali-001@old by touch
+8 designs, 0 with notes; the stand-in database answered 2166 requests
