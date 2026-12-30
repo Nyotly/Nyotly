@@ -1,0 +1,21 @@
+@import url(/engine/kit.css);
+/* On the Wheel: indigo glaze and fired clay; round, hand-thrown shapes. */
+[data-theme="studio-opening-001"]{--bg:#EEF0F9;--card:#FFFFFF;--ink:#1D2456;--soft:#4B5179;--main:#2B3578;--main-d:#1D2456;--accent:#D98258;--title:#9A4526;--name:#2B3578;--r:26px;--tw:400;
+  --display:"Young Serif",Georgia,serif;--body:"Karla",system-ui,sans-serif;--divider:url(/engine/templates/studio-opening-001/assets/divider.svg);--dw:210px;--dh:35px;--art-h:52svh;--name-size:clamp(2.5rem,11vw,4rem)}
+[data-theme="studio-opening-001"] .cover-heading{color:#9A4526}
+[data-theme="studio-opening-001"] .sec-countdown,[data-theme="studio-opening-001"] .sec-info{max-width:none;background:#F6E3D6}
+[data-theme="studio-opening-001"] .cd-cell{box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 7px #D98258!important}
+/* each card is dipped in glaze: a wavy indigo edge over the clay foot */
+[data-theme="studio-opening-001"] .evs{padding-top:26px}
+[data-theme="studio-opening-001"] .evs::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:radial-gradient(30px 15px at 50% 0,#2B3578 97%,transparent) 0 14px/60px 16px repeat-x,linear-gradient(#2B3578 15px,transparent 0)}
+[data-theme="studio-opening-001"] .invite-card{border-bottom:14px solid #D98258}
+/* opening */
+body[data-theme="studio-opening-001"] .env.sc{--sc-bg:#1D2456;--sc-ink:#FFF3EA;--sc-accent:#F2A97F;--sc-name:#FFFFFF;--sc-say:9%;--sc-size:10.6cqw;--sc-pill:rgba(20,26,69,.9)}
+.sc .cr{transform-origin:50% 50%;transform:translateY(calc(var(--d)*(1 - var(--p))*1px)) scaleX(calc(1 + var(--w)*(1 - var(--p))))}
+.sc .spin{animation:soSpin 9s linear infinite}@keyframes soSpin{to{transform:rotate(360deg)}}
+.sc .clay{transition:opacity .01s 1s}
+.sc .glaze{opacity:0}.sc .stems{opacity:0;transform:translateY(150px)}
+.sc.s-glaze .glaze{opacity:1;transition:opacity .9s ease}
+.sc.s-glaze .clay{opacity:0}
+.sc.s-stems .stems{opacity:1;transform:none;transition:transform 1s cubic-bezier(.2,1.1,.4,1),opacity .2s ease}
+[data-theme="studio-opening-001"] .inv{--foot:url(/engine/templates/studio-opening-001/assets/cover.svg);--foot-r:1.2}

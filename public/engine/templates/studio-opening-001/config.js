@@ -9,7 +9,7 @@ export const config = design({
     features: ['Clay that takes the guest’s shape', 'Rings to paint on the pot', 'Letter pressed in a clay slab', 'Days behind the kiln door', 'An apron for every hour', 'Photos that develop in the dark', 'A clay snail on its way', 'Tiles to dip in glaze', 'A cup with the guest’s name', 'A shelf of first attempts'] },
   fonts: ['Young Serif', 'Karla:wght@400;600;700'],
   palette: { indigo: '#2B3578', clay: '#D98258', terracotta: '#9A4526', mist: '#EEF0F9', sand: '#F6E3D6' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T03:40:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:01:00Z', first: '2026-12-30T03:40:00Z',
   opening: { kicker: 'A new studio is taking shape', sayKick: 'Come to the opening of', prompt: 'Draw the clay upwards', label: 'Invitation to a studio opening' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

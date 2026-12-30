@@ -8,7 +8,7 @@ export const config = design({
     summary: 'A shop opening invitation: a painted shutter on its first morning. Your guest pushes it up; it is heavy, it rattles, then it goes by itself and the shelves behind it are lit.',
     features: ['A shutter with real weight', 'Jars to open', 'Letter on the painter’s board', 'Days rung up on the till', 'A paper bag for every hour', 'Photos in sweet jars', 'A delivery cycle', 'Price tags for your notes', 'Bill no. 1 in the guest’s name', 'A door board to turn'] },
   fonts: ['Shrikhand', 'Hind:wght@400;600;700', 'Tiro Devanagari Hindi'], palette: ['#C62A1E', '#FFCF3A', '#14506B', '#7CC5AE'],
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T03:40:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:01:00Z', first: '2026-12-30T03:40:00Z',
   opening: { kickerHi: 'शुभ लाभ', kicker: 'A new shop in the bazaar', sayKick: 'Now open for you', prompt: 'Push the shutter up', label: 'Invitation: Shop Opening' },
   music: { mood: 'festive', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
