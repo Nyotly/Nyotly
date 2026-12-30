@@ -1,4 +1,8 @@
 onam-001
+onam-001@old
 ganpati-visarjan-001
+ganpati-visarjan-001@old
 vishwakarma-puja-001
+vishwakarma-puja-001@old
 navratri-001
+navratri-001@old
