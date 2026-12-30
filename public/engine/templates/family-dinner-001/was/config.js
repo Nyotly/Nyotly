@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T05:59:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Family dinner: a Mysuru oota on a brass thali, on a red-oxide floor. The guest taps five waiting katoris; each hops to its place,
 // then rice, happala, holige and pickle land and the thali fills the screen. Art: scripts/art/d_family_dinner.py.
