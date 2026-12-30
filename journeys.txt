@@ -1,0 +1,11 @@
+PASS gurpurab-001 by touch
+PASS christmas-service-001 by touch
+PASS gurpurab-001@old by touch
+PASS akhand-ramayan-path-001 by touch
+PASS christmas-service-001@old by touch
+PASS akhand-ramayan-path-001@old by touch
+PASS bhajan-sandhya-001 by touch
+PASS karwa-chauth-001 by touch
+PASS bhajan-sandhya-001@old by touch
+PASS diwali-001 by touch
+10 designs, 0 with notes; the stand-in database answered 2942 requests
