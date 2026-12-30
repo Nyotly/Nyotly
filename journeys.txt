@@ -1,0 +1,9 @@
+PASS spiritual-retreat-001 by touch
+PASS ram-katha-001 by touch
+PASS ram-katha-001@old by touch
+PASS temple-anniversary-001 by touch
+PASS spiritual-retreat-001@old by touch
+PASS temple-anniversary-001@old by touch
+PASS purna-kalash-puja-001 by touch
+PASS purna-kalash-puja-001@old by touch
+8 designs, 0 with notes; the stand-in database answered 2456 requests
