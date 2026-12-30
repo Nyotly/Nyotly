@@ -1,0 +1,30 @@
+@import url(/engine/kit.css);
+/* A B Cap: white drawing paper and wax crayons. Mali is modelled on a child's neat handwriting; Andika was drawn for new readers. */
+[data-theme="kindergarten-graduation-001"]{--bg:#fff;--card:#fff;--ink:#22356B;--soft:#46557F;--main:#1C5FB3;--main-d:#1A4688;--accent:#FFC61A;--title:#22356B;--name:#CF2E1E;--r:20px;--tw:700;--track:-.01em;
+  --display:"Mali","Baloo 2",cursive;--body:"Andika",system-ui,sans-serif;--divider:url(/engine/templates/kindergarten-graduation-001/assets/divider.svg);--dw:240px;--dh:44px;--art-h:54svh;--name-size:clamp(2.5rem,11.4vw,3.9rem);--line:#C9D6EC;--seal:22px}
+[data-theme="kindergarten-graduation-001"] .cover-heading{letter-spacing:.02em;text-transform:none;font-size:1.05rem}
+/* crayon outlines: uneven corners, nothing quite square */
+[data-theme="kindergarten-graduation-001"] :is(.invite-card,.vn-card,.info-item,.evs){border-radius:26px 18px 30px 16px/18px 28px 17px 26px;box-shadow:none;border:3px solid var(--cr,#2D7DD8)}
+[data-theme="kindergarten-graduation-001"] .invite-card{--cr:#E8402F;outline:2px solid #F9B3AA;outline-offset:3px}
+[data-theme="kindergarten-graduation-001"] :is(.sec-countdown,.sec-info){max-width:none;background:repeating-linear-gradient(-58deg,rgba(255,255,255,.55) 0 2px,transparent 2px 9px),#DDF0FD}
+[data-theme="kindergarten-graduation-001"] .sec-info{background:repeating-linear-gradient(-58deg,rgba(255,255,255,.55) 0 2px,transparent 2px 9px),#E2F6E0}
+[data-theme="kindergarten-graduation-001"] .inv[data-lcount=round] .cd-cell{box-shadow:inset 0 0 0 4px var(--cc,#E8402F);border-radius:48% 52% 50% 50%/52% 48% 52% 48%}
+[data-theme="kindergarten-graduation-001"] .cd-cell:nth-child(2){--cc:#FF8A1F}[data-theme="kindergarten-graduation-001"] .cd-cell:nth-child(3){--cc:#35A64B}[data-theme="kindergarten-graduation-001"] .cd-cell:nth-child(4){--cc:#8A55CC}
+/* the time of each part sits on a little block colour */
+[data-theme="kindergarten-graduation-001"] .evs{--cr:#E8402F;--tb:#C22B1C}[data-theme="kindergarten-graduation-001"] .evs:nth-child(2){--cr:#2D7DD8;--tb:#1C5FB3}[data-theme="kindergarten-graduation-001"] .evs:nth-child(3){--cr:#35A64B;--tb:#1F7A35}[data-theme="kindergarten-graduation-001"] .evs:nth-child(4){--cr:#8A55CC;--tb:#6D3BB0}
+[data-theme="kindergarten-graduation-001"] .inv[data-lcards=tag] .evs-time{border-radius:9px;background:var(--tb);transform:rotate(-1.6deg);top:-19px}
+[data-theme="kindergarten-graduation-001"] .info-item:nth-child(1){--cr:#FF8A1F}[data-theme="kindergarten-graduation-001"] .info-item:nth-child(3){--cr:#F56FA1}[data-theme="kindergarten-graduation-001"] .info-item:nth-child(4){--cr:#35A64B}
+[data-theme="kindergarten-graduation-001"] .rsvp-seal{box-shadow:0 0 0 6px #EFC892,0 0 0 8px #C08A50,0 12px 16px 2px rgba(34,53,107,.28);background:#C22B1C}
+/* opening: blocks wait on the table (moved from their place in the finished stack) */
+body[data-theme="kindergarten-graduation-001"] .env.sc{--sc-bg:#86D2B2;--sc-ink:#22356B;--sc-accent:#FFC61A;--sc-name:#CF2E1E;--sc-say:7.6%;--sc-size:10.4cqw;--sc-weight:700;--sc-pill:#1A2C5E;--sc-pill-ink:#fff}
+[data-theme="kindergarten-graduation-001"] .sc .blk{transition:transform .7s cubic-bezier(.3,1.25,.5,1)}
+[data-theme="kindergarten-graduation-001"] .sc .b0{transform:translate(-92px,64px) rotate(-11deg)}[data-theme="kindergarten-graduation-001"] .sc .b1{transform:translate(-46px,68px) rotate(5deg)}[data-theme="kindergarten-graduation-001"] .sc .b2{transform:translate(122px,138px) rotate(12deg)}
+[data-theme="kindergarten-graduation-001"] .sc .b0.on{transform:translate(-50px,0)}[data-theme="kindergarten-graduation-001"] .sc .b1.on{transform:translate(-42px,0)}[data-theme="kindergarten-graduation-001"] .sc .b2.on{transform:translate(88px,76px)}
+[data-theme="kindergarten-graduation-001"] .sc:not(.s-begun) .b1{animation:kgNod 3.6s ease-in-out infinite}@keyframes kgNod{0%,70%,100%{transform:translate(-46px,68px) rotate(5deg)}85%{transform:translate(-46px,58px) rotate(-3deg)}}
+[data-theme="kindergarten-graduation-001"] .sc .mat{opacity:0}[data-theme="kindergarten-graduation-001"] .sc.s-stack .mat{opacity:1;transition:opacity .3s .3s}
+[data-theme="kindergarten-graduation-001"] .sc.s-stack .blk:is(.b0,.b1){transform:none;transition:transform .45s ease-in-out}[data-theme="kindergarten-graduation-001"] .sc.s-stack .blk.b2{transform:none;animation:kgHop .75s cubic-bezier(.4,0,.4,1) both}
+@keyframes kgHop{0%{transform:translate(88px,76px)}55%{transform:translate(26px,-64px) rotate(-10deg)}85%{transform:translate(0,4px)}100%{transform:none}}
+[data-theme="kindergarten-graduation-001"] .sc .kcap{transform:translate(30px,-560px) rotate(40deg)}[data-theme="kindergarten-graduation-001"] .sc.s-kcap .kcap{transform:none;transition:transform .85s cubic-bezier(.35,1.25,.5,1)}
+[data-theme="kindergarten-graduation-001"] .sc .dip{transform:translateX(330px) rotate(200deg)}[data-theme="kindergarten-graduation-001"] .sc.s-kcap .dip{transform:none;transition:transform 1s cubic-bezier(.2,.8,.3,1)}
+[data-theme="kindergarten-graduation-001"] .sc .st{transform:scale(0) rotate(-60deg)}[data-theme="kindergarten-graduation-001"] .sc.s-stars .st{transform:none;transition:transform .5s cubic-bezier(.3,1.7,.5,1)}[data-theme="kindergarten-graduation-001"] .sc.s-stars .s1{transition-delay:.12s}[data-theme="kindergarten-graduation-001"] .sc.s-stars .s2{transition-delay:.24s}[data-theme="kindergarten-graduation-001"] .sc.s-stars .s3{transition-delay:.36s}[data-theme="kindergarten-graduation-001"] .sc.s-stars .s4{transition-delay:.48s}[data-theme="kindergarten-graduation-001"] .sc.s-stars .s5{transition-delay:.6s}
+[data-theme="kindergarten-graduation-001"] .inv{--foot:url(/engine/templates/kindergarten-graduation-001/assets/cover.svg);--foot-r:1.2}

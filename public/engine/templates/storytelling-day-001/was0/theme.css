@@ -1,0 +1,41 @@
+@import url(/engine/kit.css);
+/* Torchlight Tales: a moonlit pale blue page, night-blue panels, torch yellow; quilt stitches hold it together. */
+[data-theme="storytelling-day-001"]{--bg:#E6ECFF;--card:#FFFFFF;--ink:#1D2358;--soft:#444B80;--main:#2C3A8C;--main-d:#1D2358;--accent:#F2A63B;--title:#26307A;--r:18px;
+  --display:"Chelsea Market","Andika",cursive;--body:"Andika",system-ui,sans-serif;--divider:url(/engine/templates/storytelling-day-001/assets/divider.svg);--dw:220px;--dh:46px;--name-size:clamp(2.4rem,11vw,3.7rem);--art-h:50svh;--seal:50% 50% 14px 14px;
+  --quilt:conic-gradient(from 0deg at 50% 50%,#2E9C95 25%,#7A5BC4 0 50%,#F2A63B 0 75%,#E8574A 0) 0 0/44px 44px}
+[data-theme="storytelling-day-001"] :is(.cover-names,.sec-title,.closing-title){line-height:1.16}
+[data-theme="storytelling-day-001"] .inv[data-lcover=card] .cover-inner{border-top:12px solid #F2A63B;outline:2px dashed #C6CEF2;outline-offset:-20px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){body[data-theme="storytelling-day-001"] .inv[data-lcover=card] .cover-inner{border:0;outline:0}}
+/* the invitation: words on the lit sheet, a quilt all round */
+[data-theme="storytelling-day-001"] .sec-invite{max-width:none;background:var(--quilt)}[data-theme="storytelling-day-001"] .sec-invite::before{display:none!important}
+[data-theme="storytelling-day-001"] .sec-invite{padding-bottom:clamp(50px,11vw,76px)}
+[data-theme="storytelling-day-001"] .invite-card{background:radial-gradient(circle at 50% 55%,#FFFBEA,#FFE7AE);box-shadow:0 0 0 8px #fff,0 26px 40px -20px #1D2358;border-radius:14px}
+[data-theme="storytelling-day-001"] .invite-card :is(.invite-msg,.invite-request){color:#3E3A66}
+/* countdown: four moons in the night */
+[data-theme="storytelling-day-001"] .sec-countdown{max-width:none;background:radial-gradient(circle,#fff 1px,transparent 1.6px) 0 0/58px 46px,radial-gradient(circle,#FFE08A 1.3px,transparent 2px) 21px 17px/83px 71px,linear-gradient(#1D2766,#3646A0);--title:#FFE9A8;--main:#FFE9A8}
+[data-theme="storytelling-day-001"] .sec-countdown::before{display:none!important}
+[data-theme="storytelling-day-001"] .inv[data-lcount=round] .cd-cell{background:radial-gradient(circle at 36% 30%,#FFFDF0 50%,#F0DFA4);box-shadow:0 0 26px rgba(191,210,255,.55)}[data-theme="storytelling-day-001"] .inv[data-lcount=round] .cd-cell b{color:#26307A}
+[data-theme="storytelling-day-001"] .inv[data-lcards=panel] .evs-list{background:linear-gradient(#26307A,#3A3F9A);box-shadow:0 0 0 6px #fff,0 0 0 8px #2C3A8C}
+[data-theme="storytelling-day-001"] .inv[data-lcards=panel] .evs-name{color:#FFE29A}[data-theme="storytelling-day-001"] .inv[data-lcards=panel] .evs+.evs{border-top:2px dashed rgba(255,255,255,.4)}
+[data-theme="storytelling-day-001"] .info-ico{border-radius:12px}[data-theme="storytelling-day-001"] .info-item:nth-child(2) .info-ico{background:#B53A30}[data-theme="storytelling-day-001"] .info-item:nth-child(3) .info-ico{background:#1F6F6A}[data-theme="storytelling-day-001"] .info-item:nth-child(4) .info-ico{background:#6546B4}
+[data-theme="storytelling-day-001"] .sec-rsvp{max-width:none;background:#FFE7AE;--soft:#4A4468}[data-theme="storytelling-day-001"] .sec-rsvp .rsvp-seal{--bg:#FFE7AE;--accent:#2C3A8C}
+/* opening */
+body[data-theme="storytelling-day-001"] .env.sc{--sc-bg:#141B4C;--sc-ink:#fff;--sc-accent:#FFD98A;--sc-name:#FFE29A;--sc-say:9.5%;--sc-size:11cqw;--sc-pill:#FFE29A;--sc-pill-ink:#1D2358}
+body[data-theme="storytelling-day-001"] .sc-prompt i{background:#C2453C}
+[data-theme="storytelling-day-001"] .sc-kick{letter-spacing:.04em;text-transform:none;font-size:1.05rem;font-weight:700}
+.sc .lit,.sc .beam,.sc .spill,.sc .bulb,.sc .rim{opacity:0}
+.sc.s-lit :is(.lit,.beam,.spill,.bulb,.rim){opacity:1;animation:stOn .5s steps(1,end) both}
+@keyframes stOn{0%{opacity:0}14%{opacity:.8}30%{opacity:.1}48%{opacity:.7}60%{opacity:.35}100%{opacity:1}}
+.sc .an{opacity:0}.sc.s-lit .an{opacity:.88}
+.sc .whale{transform:translateX(300px)}.sc .ele{transform:translateX(230px)}.sc .rab{transform:translateX(-160px)}.sc .st{transform:scale(0)}
+.sc.s-walk .whale{transform:none;animation:stSwim 3.1s cubic-bezier(.3,.4,.4,1) both}
+.sc.s-walk .ele{transform:none;animation:stWalk 2.7s linear both;transform-origin:50% 100%}
+.sc.s-walk .rab{transform:none;animation:stHop 2s .3s linear both;transform-origin:50% 100%}
+.sc.s-walk .st{transform:none;transition:transform .6s 1.5s cubic-bezier(.3,1.6,.5,1)}.sc.s-walk .s1{transition-delay:1.7s}.sc.s-walk .s2{transition-delay:1.9s}.sc.s-walk .s3{transition-delay:2.1s}
+@keyframes stSwim{0%{transform:translateX(300px) rotate(-5deg)}50%{transform:translate(90px,-10px) rotate(5deg)}80%{transform:translate(10px,6px) rotate(-3deg)}100%{transform:none}}
+@keyframes stWalk{0%{transform:translateX(230px) rotate(2deg)}20%{transform:translateX(184px) rotate(-2deg)}40%{transform:translateX(138px) rotate(2deg)}60%{transform:translateX(92px) rotate(-2deg)}80%{transform:translateX(46px) rotate(2deg)}100%{transform:none}}
+@keyframes stHop{0%{transform:translateX(-160px)}17%{transform:translate(-133px,-34px) rotate(-6deg)}33%{transform:translate(-107px,0)}50%{transform:translate(-80px,-34px) rotate(-6deg)}67%{transform:translate(-53px,0)}83%{transform:translate(-26px,-34px) rotate(-6deg)}100%{transform:none}}
+.stSpark i{left:calc(12% + var(--r)*76%);top:calc(34% + var(--q)*40%);width:1.1cqw;height:1.1cqw;border-radius:50%;background:#FFF3C9}
+.sc.s-walk .stSpark i{animation:stDust calc(2.4s + var(--q)*2s) calc(var(--r)*1.4s) ease-in-out both}
+@keyframes stDust{0%{opacity:0}40%{opacity:.9}100%{opacity:0;transform:translateY(-16cqh)}}
+[data-theme="storytelling-day-001"] .inv{--foot:url(/engine/templates/storytelling-day-001/assets/cover.svg);--foot-r:1.2}

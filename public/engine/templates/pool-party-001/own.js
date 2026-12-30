@@ -2,7 +2,10 @@
 // into real water that heaves, rings and settles; then the camera goes under with it. Inside, the guest keeps sinking: the page is the wall
 // of the pool, with its depth painted on the tiles, the light thinning out, and the floor (and somebody's goggles) at the very bottom.
 import { h } from '../../render.js';
-import { ownOpening, svg, loop, onScroll } from '../../openings/shell.js';
+import { ownOpening, svg as likha, loop, onScroll } from '../../openings/shell.js';
+import { paint } from '../../party-kit/paint.js';
+import CHITRA from './paint.js';
+const svg = paint(likha, CHITRA);
 const BIRD = '<svg viewBox="0 0 220 210" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path d="M150 132C196 122 204 78 176 58c-10-7-8-22 4-26" fill="none" stroke="#C93A64" stroke-width="31"/><path d="M150 132C196 122 204 78 176 58c-10-7-8-22 4-26" fill="none" stroke="#FF7F9C" stroke-width="25"/><circle cx="180" cy="30" r="21" fill="#FF7F9C" stroke="#C93A64" stroke-width="3"/><path d="M196 21c17 0 21 12 14 27-4-8-10-10-20-9Z" fill="#FFF7EC" stroke="#C93A64" stroke-width="3"/><path d="M212 33c1 6 0 11-3 16-2-4-5-7-9-8Z" fill="#2B1230"/><circle cx="185" cy="25" r="5.5" fill="#2B1230"/><circle cx="187" cy="23" r="1.8" fill="#fff"/><rect x="8" y="116" width="196" height="74" rx="37" fill="#FF7F9C" stroke="#C93A64" stroke-width="3"/><path d="M18 163c30 20 146 20 178-2-4 17-18 27-34 27H46c-14 0-25-9-28-25Z" fill="#E04A74" opacity=".6"/><path d="M34 130c30-9 80-10 108-4" fill="none" stroke="#FFD3DC" stroke-width="9"/><path d="M42 168C30 128 74 112 112 130c-4 24-34 42-70 38Z" fill="#FFA6BA" stroke="#C93A64" stroke-width="3"/><path d="M58 158c8-14 22-20 40-21M52 146c6-8 14-12 26-14" fill="none" stroke="#E04A74" stroke-width="4"/><path d="M10 138C-4 130-2 112 8 106c4 12 12 18 22 22Z" fill="#FF7F9C" stroke="#C93A64" stroke-width="3"/></g></svg>';
 
 export const opening = args => ownOpening(args, 'pp', s => {
