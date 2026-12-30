@@ -3,7 +3,7 @@ import { h } from '../render.js';
 import { LOOK } from '../studio/looks.js';
 import { KIT, KITS, kitFor, NOTE, shift } from './kits.js';
 import { coverPage, forget, pagesOf, paint, phoneOf, W } from './paint.js';
-import { makePdf } from './file.js';
+import { buildPdf } from './build.js';
 import { authOf, detailsOf, DRAFT, HAND, keyOf } from './go.js';
 import { fromContent, fromVideo, refresh } from './from.js';
 import { inviteMessage } from '../library/message.js';
@@ -90,16 +90,14 @@ function tab(i) { now = i; const n = TABS.length; bar.replaceChildren(...TABS.ma
 const go = h('button', { type: 'button', class: 'pm-go', onclick: make }, h('b', { text: 'Make my free PDF' })), done = h('dialog', { class: 'pm-done', 'aria-labelledby': 'pm-dt' }); let last;
 /** The WhatsApp message that goes with the PDF: greeting, names, date, time, place, functions and wish, from what is on the pages. */
 const words = () => inviteMessage({ cover: { partnerA: d.a, partnerB: d.b, date: d.date, time: d.time, city: d.city, subtitle: (d.src ? d.line : K.sub(d)).split('\n').join(' · ') }, invite: { blessing: /[^\u0000-\u024F\u2000-\u206F]/.test(d.top) ? d.top : '', message: d.msg, hosts: d.sign.replace(/^(with [\w ]+|love),\s*/i, '') }, venue: { name: d.place, address: d.address },
-  events: { items: d.fns.filter(f => f.name && (d.src || f.time || f.place)).map(f => ({ name: f.name, date: f.date || shift(d.date, f.off), start: f.time, venue: f.place })) }, rsvp: { show: !!(d.web && d.rsvp) } }, { url: d.web || '', occasion: K.id === 'nikah' ? 'nikah' : { 'griha-pravesh': 'housewarming', naamkaran: 'baby-shower', mundan: 'baby-shower', 'godh-bharai': 'baby-shower', 'ganesh-chaturthi': 'puja', opening: 'corporate' }[K.id] || K.id, id: K.quiet ? 'memorial-' : K.id === 'nikah' ? 'nikah' : '' });
+  events: { items: d.fns.filter(f => f.name && (d.src || f.time || f.place)).map(f => ({ name: f.name, date: f.date || shift(d.date, f.off), start: f.time, venue: f.place })) }, rsvp: { show: !!(d.web && d.rsvp) } }, { url: d.web || '', pdf: false, occasion: K.id === 'nikah' ? 'nikah' : { 'griha-pravesh': 'housewarming', naamkaran: 'baby-shower', mundan: 'baby-shower', 'godh-bharai': 'baby-shower', 'ganesh-chaturthi': 'puja', opening: 'corporate' }[K.id] || K.id, id: K.quiet ? 'memorial-' : K.id === 'nikah' ? 'nikah' : '' });
 async function make() {
   if (!d.a.trim()) { tab(0); const i = form.querySelector('input'); i.focus(); i.closest('.pm-f').append(h('small', { class: 'pm-bad', role: 'alert', text: 'Please add the name first.' })); return; }
   go.disabled = true; go.firstChild.textContent = 'Making your PDF…';
   try {
-    const list = pagesOf(d), out = [], cv = document.createElement('canvas');
-    for (const p of list) { const links = await paint(cv, p, W * 4), b = await new Promise(r => cv.toBlob(r, 'image/jpeg', .9)); if (!b) throw Error('no picture'); out.push({ jpg: new Uint8Array(await b.arrayBuffer()), w: cv.width, h: cv.height, W, H: p.H, links }); } cv.width = cv.height = 0;
-    const names = [d.a, d.b].map(x => x.trim()).filter(Boolean).join(' & '), file = new File([makePdf(out, { title: `${names} · ${K.n}` })], `${names.replace(/&/g, 'and').replace(/[\\/:*?"<>|.\s]+/g, '-')}-invitation.pdf`, { type: 'application/pdf' }); if (last) URL.revokeObjectURL(last); last = URL.createObjectURL(file); window.nyTrack?.('create_click', { w: 'pdf-created' });   /* counted (no names or details) for the Command Centre's PDF total */
+    const { file, list, names } = await buildPdf(d); if (last) URL.revokeObjectURL(last); last = URL.createObjectURL(file); window.nyTrack?.('create_click', { w: 'pdf-created' });   /* counted (no names or details) for the Command Centre's PDF total */
     const share = navigator.canShare?.({ files: [file] }), pic = h('canvas', { class: 'pm-mini', 'aria-hidden': 'true' }); paint(pic, list[0], 300);
-    done.replaceChildren(h('button', { type: 'button', class: 'pm-x', 'aria-label': 'Close', onclick: () => done.close() }, '×'), pic, h('h2', { id: 'pm-dt', text: 'Your invitation is ready' }), h('p', {}, `${out.length} pages · ${(file.size / 1048576).toFixed(1)} MB · free`),
+    done.replaceChildren(h('button', { type: 'button', class: 'pm-x', 'aria-label': 'Close', onclick: () => done.close() }, '×'), pic, h('h2', { id: 'pm-dt', text: 'Your invitation is ready' }), h('p', {}, `${list.length} pages · ${(file.size / 1048576).toFixed(1)} MB · free`),
       share ? h('button', { type: 'button', class: 'pm-go', onclick: () => navigator.share({ files: [file], title: `${names} · ${K.n}` }).catch(() => {}) }, h('b', { text: 'Share on WhatsApp' })) : '', h('a', { class: share ? 'pm-line' : 'pm-go', href: last, download: file.name }, h('b', { text: 'Save the PDF' })),
       h('button', { type: 'button', class: 'pm-text pm-words', onclick: async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(words()); b.textContent = 'Message copied. Paste it with the PDF.'; } catch { b.textContent = 'This phone did not allow copying.'; } } }, 'Copy a message to send with it'),
       K.quiet || (d.src && !d.src.video) ? '' : h('p', { class: 'pm-more' }, 'Want replies counted, music, and changes after sharing? ', h('a', { href: `/invitations?occasion=${K.occ}` }, K.occ === 'wedding' ? 'See invitation websites, ₹999' : 'See invitation websites, from ₹299'))); done.showModal();

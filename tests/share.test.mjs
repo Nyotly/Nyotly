@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { inviteMessage, messageParts, waHref } from '../public/engine/library/message.js';
+import { inviteMessage, messageParts, pdfOf, waHref } from '../public/engine/library/message.js';
 import { clockOf, cut, fromContent, fromVideo, kindOf, refresh } from '../public/engine/pdf/from.js';
 import { KIT } from '../public/engine/pdf/kits.js'; import { LOOK } from '../public/engine/studio/looks.js';
 import { index } from '../public/engine/templates/index.js';
@@ -10,7 +10,7 @@ const M = (c, o) => inviteMessage(c, { url: 'https://nyotly.com/i/x', occasion: 
 
 test('the WhatsApp message carries names, date, time, place, functions, link, reply-by and a wish', () => {
   const m = M(C); for (const x of ['Dear family and friends,', '*Janaki & Amit*', '*Date:* Friday, 29 January 2027', '*Time:* 7:30 PM', '*Place:* Lotus Garden, Vaishali Nagar, Jaipur', 'https://nyotly.com/i/x', '15 January 2027', 'blessings', 'With love,']) assert.ok(m.includes(x), x);
-  assert.equal(m.match(/https?:/g).length, 1, 'one link, so WhatsApp shows the invitation’s picture'); assert.ok(![...m].some(c => c.codePointAt(0) > 0xffff)); assert.ok(waHref(m).startsWith('https://wa.me/?text='));
+  assert.deepEqual(m.match(/https?:\S+/g), ['https://nyotly.com/i/x', 'https://nyotly.com/i/x?pdf'], 'the website first, so WhatsApp shows its picture; then the PDF'); assert.equal(pdfOf('https://nyotly.com/i/x?from=groom'), 'https://nyotly.com/i/x?from=groom&pdf'); assert.equal(pdfOf('https://nyotly.com/preview/x'), ''); assert.ok(!M(C, { pdf: false }).includes('?pdf')); assert.ok(![...m].some(c => c.codePointAt(0) > 0xffff)); assert.ok(waHref(m).startsWith('https://wa.me/?text='));
   assert.ok(!/undefined|null|NaN/.test(M({ cover: {} })) && !M({ cover: {} }).includes('*Date'));
 });
 test('a personal message uses the guest’s name and only their functions; one family’s message never names the other side’s', () => {
@@ -38,4 +38,8 @@ test('video details fill the PDF; an unclear time stays empty', () => {
 test('a change on the website reaches the PDF; words changed in the PDF stay', () => {
   const was = { kit: 'wedding', a: 'A', time: '19:00', notes: { food: 'Veg' }, look: 'rajwada' }, mine = { ...was, look: 'mithila', notes: { food: 'Veg and Jain' } }, now = { ...was, time: '20:00', notes: { food: 'Veg', park: 'Gate 2' } };
   assert.deepEqual(refresh(mine, was, now), { ...now, look: 'mithila', notes: { food: 'Veg and Jain', park: 'Gate 2' } }); assert.equal(refresh(null, null, now), now); assert.equal(cut('One sentence here. Another one that is long', 25), 'One sentence here.');
+});
+test('a paying customer’s PDF is not labelled as a free one, and the message keeps a guest’s own link for both', async () => {
+  const src = await (await import('node:fs/promises')).readFile(new URL('../public/engine/pdf/paint.js', import.meta.url), 'utf8'); assert.ok(!/mark\([^)]*kit\.quiet\)/.test(src));
+  assert.equal(pdfOf('https://nyotly.com/i/x/AbCdEfGhIjKlMnOpQrStUv'), 'https://nyotly.com/i/x/AbCdEfGhIjKlMnOpQrStUv?pdf');
 });
