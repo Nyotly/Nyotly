@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T04:21:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Kindergarten graduation: three wooden letter blocks lie in front of a child's crayon drawing. The guest touches each one, they
 // line up, C hops on top of A and B, and a small graduation cap lands on the stack.

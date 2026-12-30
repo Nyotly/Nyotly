@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T04:21:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Theatre performance: the guest sits in the stalls. A touch is the third bell: house lights fall, brass footlights rise around
 // the prompter's box, and the masks of comedy and tragedy lift into the light. The page is set like a printed playbill.

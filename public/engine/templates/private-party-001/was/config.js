@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T04:21:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Private party: a padded oxblood door with a brass slot. The guest slides the slot open, the doorman takes a look, raises his
 // eyebrows and opens the door on a small listening room. Art: scripts/art/d_private_party.py. Demo date: Saturday 3 April 2027 (free choice, after Ramzan).

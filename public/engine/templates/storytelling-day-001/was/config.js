@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T04:21:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Storytelling Day: a blanket tent at night. One tap switches the torch on; the sheet glows and a whale, an elephant and a rabbit
 // cross it as shadows. Art: scripts/art/d_storytelling_day.py. Demo date: Saturday 20 March 2027, World Storytelling Day

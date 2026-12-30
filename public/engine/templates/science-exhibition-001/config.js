@@ -9,7 +9,7 @@ export const config = design({
     features: ['A dynamo to turn by hand', 'A volcano in four colours', 'Letter in invisible ink', 'Days as an element', 'A beaker for every hour', 'Photos split by a prism', 'A robot on its line', 'Litmus strips for your notes', 'A display board with the guest’s name', 'A lamp that runs on lemons'] },
   fonts: ['Unbounded:wght@600;700;800', 'Sora:wght@400;500;600;700'],
   palette: { navy: '#17307A', cyan: '#35E0F2', magenta: '#FF5FB8', yellow: '#FFD93B', mint: '#6BEF8F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T04:21:00Z',
   opening: { kicker: 'Science exhibition', sayKick: 'Bright ideas at', prompt: 'Turn the handle', label: 'Invitation: school science exhibition' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

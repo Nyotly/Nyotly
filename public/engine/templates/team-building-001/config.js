@@ -9,7 +9,7 @@ export const config = design({
     features: ['Oars to pull', 'A crew that leans when told', 'A sail made of seven pieces', 'Letter in a bottle', 'Days in a life ring', 'Signal flags for every hour', 'Photos behind portholes', 'A crab who walks sideways', 'Knots to pull tight', 'A life jacket with the guest’s name'] },
   fonts: ['Lilita One', 'Lexend:wght@400;600;700'],
   palette: { sea: '#0F6E9B', orange: '#F26A1B', sun: '#FFC765', coral: '#F7595F', foam: '#E8F6F8' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T04:21:00Z',
   opening: { kicker: 'Everybody has an oar', sayKick: 'Come aboard for', prompt: 'Pull the oars back', label: 'Invitation to a team building day' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

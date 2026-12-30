@@ -26,7 +26,7 @@ export const config = {
   },
 
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
-  decor: { cover: [] }, own: true, since: '2026-12-25T20:50:00Z',   // own.js: the opening and the page
+  decor: { cover: [] }, own: true, since: '2026-12-30T04:21:00Z',   // own.js: the opening and the page
   opening: { type: 'own', kicker: 'Ten, nine, eight', sayKick: 'You are invited to', prompt: 'Bring the ball down', label: 'Invitation: bring in the new year' },
   music: { mood: 'festive', volume: .35, fadeInMs: 2500, optIn: true },
 

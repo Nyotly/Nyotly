@@ -9,7 +9,7 @@ export const config = design({
     features: ['Three lights to bring up', 'Scenery to change', 'Letter slit open with a knife', 'Days on a dressing-room mirror', 'A costume for every hour', 'Photos behind small curtains', 'A postman on his cycle', 'A props table for your notes', 'A ticket with the guest’s name', 'Roses at the curtain call'] },
   fonts: ['Abril Fatface', 'Alegreya Sans:wght@400;500;700;800'],
   palette: { green: '#0F4334', crimson: '#B3213A', ivory: '#F8F1E2', brass: '#C9A45C', ink: '#14241E' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T04:21:00Z',
   opening: { kicker: 'The house is dark', sayKick: 'Coming to this stage', prompt: 'Push the lights up', label: 'Invitation to a play' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

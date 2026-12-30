@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T04:21:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Barbecue: a lime-green kettle grill in a night garden. The guest pulls the lid up; it tips back on its hinge, the coals catch and the
 // paneer skewers and corn are ready. Art: scripts/art/d_bbq_party.py.

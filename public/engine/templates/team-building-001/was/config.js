@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T04:21:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Team building: the seven tangram pieces float on the sea. Touched one by one they slide together into a sailing boat,
 // and the crew climbs in with their oars. The boat is a true tangram: all seven pieces, nothing left over.

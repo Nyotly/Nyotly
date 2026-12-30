@@ -9,7 +9,7 @@ export const config = design({
     features: ['Scissors to guide by hand', 'Six women, six kinds of work', 'Letter from a typewriter', 'Days cross-stitched in a hoop', 'A book for every hour', 'Photos behind a paper-cut', 'A city bus and its driver', 'Seed packets for your notes', 'A bookplate with the guest’s name', 'A branch of mimosa'] },
   fonts: ['Syne:wght@600;700;800', 'Work Sans:wght@400;500;600;700'],
   palette: { lilac: '#E6D9FA', violet: '#5A2A8F', aubergine: '#2B1050', mimosa: '#F5BE1B', leaf: '#5E8773' }, coverWide: 'wide.svg',
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T04:21:00Z',
   opening: { kicker: 'International Women’s Day', sayKick: 'You are invited by', prompt: 'Cut along the line', label: 'Invitation: International Women’s Day' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

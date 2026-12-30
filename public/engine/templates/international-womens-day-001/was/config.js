@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T04:21:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // International Women's Day, 8 March (a Monday in 2027): six cut-paper women, each different, slide apart and a mimosa blooms
 // between them. Mimosa is the flower of the day in Italy and beyond; violet has long been one of its colours. The page is about

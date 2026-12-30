@@ -9,7 +9,7 @@ export const config = design({
     features: ['A needle to lower by hand', 'A crate of sleeves to flip through', 'Letter in an inner sleeve', 'Days in the red on a VU meter', 'A cassette for every hour', 'Photos in gatefold sleeves', 'A friend with a record under one arm', 'Coasters to turn for your notes', 'The guest’s name on the door list', 'A record with a side B'] },
   fonts: ['Bodoni Moda:ital,opsz,wght@1,6..96,600;1,6..96,700', 'Instrument Sans:wght@400;500;600;700'],
   palette: { black: '#17060A', oxblood: '#7A1526', ember: '#F0503A', peach: '#FFB27A', brass: '#D9A45B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T04:21:00Z',
   opening: { kicker: 'Guests by name only', sayKick: 'You are on the list for', prompt: 'Bring the arm across', label: 'Invitation: a private party' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
