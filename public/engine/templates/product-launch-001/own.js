@@ -11,8 +11,8 @@ export const opening = args => ownOpening(args, 'nz', s => {
   let x = 0, y = 0, gx = 0, gy = 0, auto = false, done = false, told = 0; const lay = () => { const d = Math.hypot(x, y); ch.style.transform = `translate(${(x / 248 * 100).toFixed(2)}%,${(y / 248 * 100).toFixed(2)}%)`; b.style.setProperty('--d', clamp(d / 200, 0, 1).toFixed(3)); b.style.setProperty('--m', (d > 3 ? clamp(1 - Math.abs(d - 13) / 13, 0, 1) : 0).toFixed(3)); if (d > 1) b.style.setProperty('--a', `${(Math.atan2(-y, -x) * 180 / Math.PI).toFixed(1)}deg`); };
   const ujala = () => { if (done) return; done = true; s.prompt(''); navigator.vibrate?.([8, 40, 60]); s.set('is-ujala'); s.after(700, W.show); s.after(6200, () => s.leave(1000)); }, go = () => { s.begin(); if (s.still) { x = 330; lay(); return ujala(); } auto = true; };
   lay(); if (s.still) return { auto: go };
-  loop(s, dt => { if (done) { x += (x < 0 ? -1 : 1) * dt * .3; if (Math.abs(x) < 640) lay(); return; } if (auto) { gx += dt * .1; gy -= dt * .03; } x += (gx - x) * Math.min(1, dt / 80); y += (gy - y) * Math.min(1, dt / 80); const d = Math.hypot(x, y); if (d > 10 && told < 1) { told = 1; navigator.vibrate?.(14); s.prompt('First light'); } if (d > 60 && told < 2) { told = 2; s.prompt('All the way off'); } lay(); if (d > 172) ujala(); });
-  hold(s, b, { down: () => { auto = false; }, move: (px, py, dx, dy) => { if (!done) { gx += dx * .9; gy += dy * .9; } }, up: mv => { if (!done && mv < 12) go(); } });
+  loop(s, dt => { if (done) { x += (x < 0 ? -1 : 1) * dt * .3; if (Math.abs(x) < 640) lay(); return; } if (auto) { gx += dt * .1; gy -= dt * .03; } x += (gx - x) * Math.min(1, dt / 80); y += (gy - y) * Math.min(1, dt / 80); const d = Math.hypot(x, y); if (d > 10 && told < 1) { told = 1; navigator.vibrate?.(14); s.prompt('First light'); } if (d > 60 && told < 2) { told = 2; s.prompt('All the way off'); } lay(); if (d > 150) ujala(); });
+  hold(s, b, { down: () => { auto = false; }, move: (px, py, dx, dy) => { if (!done) { gx += dx * 1.1; gy += dy * 1.1; } }, up: mv => { if (!done && mv < 12) go(); } });
   return { auto: go };
 });
 
