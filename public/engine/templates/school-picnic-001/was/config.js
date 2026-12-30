@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T09:44:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // School picnic: the guest drives the yellow school bus out of town. The school slides away, mustard fields and date palms arrive,
 // then a checked cloth unfolds on the grass and lunch appears. Set in winter Bengal, where December and January are picnic season

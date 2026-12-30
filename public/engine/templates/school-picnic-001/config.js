@@ -11,7 +11,7 @@ export const config = design({
     features: ['A bus window to slide open', 'Ducks to call on the pond', 'Your words on the consent slip', 'Days on the bus board', 'A bus, a buried treasure, luchi and the way home', 'Photos in the window seats', 'A village road to the farm', 'Clay sap pots for your notes', 'The guest’s name on a misty window', 'One last ball to hit'] },
   fonts: ['Titan One', 'Rubik:wght@400;500;600;700'],
   palette: { bus: '#FDBB16', leaf: '#4FA23A', red: '#C92A1E', sky: '#6CCBF3', page: '#F4FBE6', ink: '#1F3A1C' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:44:00Z',
   opening: { kicker: 'This one always sticks', sayKick: 'All aboard for the', prompt: 'Slide the window open', label: 'Invitation: school picnic' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

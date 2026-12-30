@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T09:44:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Awards Night: the winner's envelope waits on a plinth above the red carpet. The guest draws the card out, the searchlights
 // swing open, cameras flash, and the evening's name is what the card says.

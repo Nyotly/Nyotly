@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T09:44:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Movie night: a bedsheet on a clothesline, a projector on a stool, mats in the courtyard. One tap: beam, 3-2-1 leader, title on the sheet.
 // The film shown is our own picture (a boat, a lantern, a large moon); no real film, studio or character appears.

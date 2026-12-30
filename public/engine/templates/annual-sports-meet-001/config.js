@@ -9,7 +9,7 @@ export const config = design({
     features: ['A start to hold and release', 'Floodlights to switch on', 'A runner lapping your words', 'Days on the stopwatch', 'House flags, hurdles, shot put and a relay change', 'Photos at the photo finish', 'A warm-up run to Gate 2', 'Water bottles for your notes', 'The guest’s name in lane four', 'A high jump bar to raise'] },
   fonts: ['Teko:wght@500;600', 'Archivo:wght@400;600;700'],
   palette: { ink: '#0E1430', night: '#26347A', flame: '#FF7A1A', track: '#C2480F', light: '#FFF1CF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:44:00Z',
   opening: { kicker: 'Quiet, please', sayKick: 'Take your seats for the', prompt: 'Hold, then let go', label: 'Invitation: Annual Sports Meet' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T09:44:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Annual Sports Meet: athletics for older students under floodlights. One tap and the torch lights the cauldron; the stadium lights
 // up ring by ring. Our own torch and stadium, no Olympic symbols. Art: scripts/art/d_annual_sports_meet.py.

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T09:44:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Prize distribution: a dim school stage with three awards (studies, house cup, rolling shield for sports). Each touch drops a
 // spotlight on one award; when all three shine, the house lights come up over the stage.

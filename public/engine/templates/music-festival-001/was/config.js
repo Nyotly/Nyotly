@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T09:44:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Music festival: a sunset poster of a festival in an orange orchard near Nagpur (the Orange City; the winter crop is picked from about
 // November to January). The guest touches three stages; each one lights up, then the ferris wheel starts to turn.
