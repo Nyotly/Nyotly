@@ -1,0 +1,7 @@
+PASS deepdaan-puja-001 by touch
+PASS hanuman-chalisa-001 by touch
+PASS deepdaan-puja-001@old by touch
+PASS aangan-kolam-puja-001 by touch
+PASS gurpurab-001 by touch
+PASS hanuman-chalisa-001@old by touch
+6 designs, 0 with notes; the stand-in database answered 1776 requests
