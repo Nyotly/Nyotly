@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Doors open in', events: 'How the day goes', venue: 'Where to come', info: 'Please bring', rsvp: 'Save your place', closing: 'See you there' },
   demo: {
     cover: { partnerA: 'Kopai Kitchens', subtitle: 'Cooks, planners, store staff and food testers', heading: 'Walk-in recruitment drive', message: 'We are opening a second kitchen in June and looking for 40 people to run it with us.', date: '2027-02-20', time: '09:30', city: 'Bhubaneswar, Odisha' },
-    invite: { blessing: '', greeting: 'Dear applicant', hosts: 'The people team, Kopai Kitchens (demo)', request: 'invites you to a day of short, friendly interviews at', message: 'Freshers are welcome. You will meet the person you would work with, see the kitchen and get an answer by email within ten days.' },
+    invite: { blessing: '', greeting: 'Dear applicant', hosts: 'The people team, Kopai Kitchens', request: 'invites you to a day of short, friendly interviews at', message: 'Freshers are welcome. You will meet the person you would work with, see the kitchen and get an answer by email within ten days.' },
     events: [['Register', '09:30', '14:00', 'Collect a token at the front desk. Tea is on the left.'], ['See the kitchen', '10:00', '15:00', 'A short walk with the head cook, every half hour.', 'Closed shoes, please'], ['Meet your team', '10:30', '16:00', 'One conversation of about 20 minutes, in Odia, Hindi or English.']],
-    venue: ['Kopai Kitchens, Unit 1 (demo)', 'Mancheswar Industrial Estate, Bhubaneswar, Odisha', 'Green gate, next to the water tank (demo)'],
+    venue: ['Kopai Kitchens, Unit 1', 'Mancheswar Industrial Estate, Bhubaneswar, Odisha', 'Green gate, next to the water tank'],
     info: [['essentials', 'Your papers', 'Two copies of your résumé and one photo ID.'], ['clock', 'About two hours', 'Come at any time before two o’clock.'], ['accessible', 'Step-free entry', 'Tell us if you need help on the day.'], ['info', 'No fee, ever', 'We never ask for money. Attending does not guarantee a job.']],
     rsvp: 'Register now for a shorter wait. You can also just walk in.', deadline: '2027-02-18', closing: ['Come as you are', 'Bring your questions too. We like people who ask them.', 'The people team, Kopai Kitchens']
   }

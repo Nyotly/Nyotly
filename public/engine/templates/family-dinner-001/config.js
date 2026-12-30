@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'The rice goes on in', events: 'What comes when', venue: 'Our kitchen', info: 'Before we cook', rsvp: 'How many plates?' },
   demo: {
     cover: { partnerA: 'Dinner at Ajji’s', subtitle: 'all of us, one Saturday night', heading: 'ಊಟಕ್ಕೆ ಬನ್ನಿ · Come and eat', message: 'Ajji is making her huli. Nobody gets away with one helping.', date: '2027-06-12', time: '19:30', city: 'Jayalakshmipuram, Mysuru' },
-    invite: { blessing: 'ಊಟಕ್ಕೆ ಬನ್ನಿ', greeting: 'Dear all of you', hosts: 'Ajji, Suma & Raghavendra Bhat (demo)', request: 'want everyone at the same table for', message: 'It has been four months since we all ate together. Come early, sit on the floor or at the table, and let us serve you twice.' },
+    invite: { blessing: 'ಊಟಕ್ಕೆ ಬನ್ನಿ', greeting: 'Dear all of you', hosts: 'Ajji, Suma & Raghavendra Bhat', request: 'want everyone at the same table for', message: 'It has been four months since we all ate together. Come early, sit on the floor or at the table, and let us serve you twice.' },
     events: [['Something hot first', '19:30', '20:00', 'Maddur vade, coconut chutney and lemon sherbet in the verandah.', 'Come in home clothes'], ['Oota on the brass plates', '20:00', '21:30', 'Kosambari, palya, huli, majjige huli, hot rice and as much ghee as Ajji decides.'], ['Holige, then stories', '21:30', '22:30', 'Holige with warm milk, filter coffee, and the old photo albums.']],
-    venue: ['Bhat home, Ajji’s kitchen (demo)', 'Jayalakshmipuram, Mysuru, Karnataka', 'Green gate, brass bell. Ring it twice (demo)'],
+    venue: ['Bhat home, Ajji’s kitchen', 'Jayalakshmipuram, Mysuru, Karnataka', 'Green gate, brass bell. Ring it twice'],
     blessingLang: 'kn',
     info: [['food', 'All vegetarian', 'Tell us if you want no onion or garlic, or if someone cannot eat nuts.'], ['kids', 'Little ones', 'Curd rice will be ready by half past seven.'], ['accessible', 'Sitting', 'Mats on the floor, and chairs for every knee that asks.'], ['gift', 'Please bring', 'Only empty steel boxes. There will be extra.']],
     rsvp: 'Count the children too. Ajji cooks by the number.', deadline: '2027-06-09', closing: ['Come hungry', 'If you are late we will keep your plate covered.', 'Ajji, Suma & Raghavendra']

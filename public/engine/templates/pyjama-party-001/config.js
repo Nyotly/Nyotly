@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Lights out in', events: 'One long night', venue: 'Where the pillows are', info: 'Pack your bag', rsvp: 'Are you staying over?', closing: 'Good night, sort of' },
   demo: {
     cover: { partnerA: 'Anvi’s Sleepover', subtitle: 'pyjamas, popcorn and a pillow fort', heading: 'Holidays have started', message: 'Come in your favourite pyjamas. We have eleven pillows, one tent and a cat who does not know yet.', date: '2027-05-14', time: '18:30', city: 'Kothrud, Pune' },
-    invite: { greeting: 'Hello, night owls', hosts: 'Ketaki & Sameer Joglekar, and Anvi (demo)', request: 'would love to have you stay for', message: 'For Anvi’s friends from Class 4. Parents, please come up for chai when you drop them.' },
+    invite: { greeting: 'Hello, night owls', hosts: 'Ketaki & Sameer Joglekar, and Anvi', request: 'would love to have you stay for', message: 'For Anvi’s friends from Class 4. Parents, please come up for chai when you drop them.' },
     events: [['Build the fort', '18:30', '20:00', 'Every pillow and bedsheet in the house, plus two chairs we may need back.', 'Pyjamas from the start'], ['Dinner on the floor', '20:00', '21:00', 'Mini pizzas, sweetcorn, fruit and one very large bowl of popcorn.'], ['Film, stories, lights out', '21:00', '22:30', 'One film, one ghost story that is not scary, then whispering only. Both parents are at home all night.'], ['Pancakes and pick-up', '08:30', '10:00', 'Breakfast for everybody. Collect by ten, and tell us who is coming to the door.', '', '2027-05-15']],
-    venue: ['Joglekar home, Flat 402 (demo)', 'Kothrud, Pune, Maharashtra', 'Third lane after the bakery (demo)'],
+    venue: ['Joglekar home, Flat 402', 'Kothrud, Pune, Maharashtra', 'Third lane after the bakery'],
     info: [['essentials', 'Bring', 'Toothbrush, water bottle and a light blanket.'], ['kids', 'One soft toy', 'It gets its own place in the fort.'], ['medical', 'Tell us', 'Allergies, medicines and anything that helps at bedtime.'], ['contact', 'Homesick?', 'We will call you at any hour. No problem at all.']],
     rsvp: 'Tell us if your child is staying the night or only until dinner.', deadline: '2027-05-10', closing: ['Good night, sort of', 'Breakfast is at half past eight. Nobody will be fully awake.', 'Anvi, Ketaki & Sameer']
   }

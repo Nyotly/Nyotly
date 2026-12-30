@@ -18,9 +18,9 @@ export const config = design({
   titles: { countdown: 'The lamp comes on in', events: 'Show times', venue: 'Where the screen is', info: 'House rules', rsvp: 'Keep a cushion for you?' },
   demo: {
     cover: { partnerA: 'Bedsheet Cinema', subtitle: 'Two films, one very large bedsheet', heading: 'Movie night', message: 'Mats in front, chairs at the back, popcorn in every hand.', date: '2027-12-04', time: '18:00', city: 'Himayatnagar, Hyderabad' },
-    invite: { greeting: 'Dear neighbours and friends', hosts: 'Sameer, Pallavi & little Zoya (demo)', request: 'have washed the big bedsheet for', message: 'The projector is borrowed, the speakers are ours and the ending is a secret. Come early for a good mat.' },
+    invite: { greeting: 'Dear neighbours and friends', hosts: 'Sameer, Pallavi & little Zoya', request: 'have washed the big bedsheet for', message: 'The projector is borrowed, the speakers are ours and the ending is a secret. Come early for a good mat.' },
     events: [['Popcorn and a seat', '18:00', '18:45', 'Butter, masala or caramel. Irani chai is on the side table.'], ['First show', '18:45', '20:30', 'An animated film for the children. Grown-ups may laugh too.'], ['Interval', '20:30', '21:15', 'Mirchi bajji, veg and chicken rolls, double ka meetha.'], ['Late show', '21:15', '23:30', 'An old black and white comedy, with subtitles, so the sound can go low after ten.', 'Socks and a shawl']],
-    venue: ['Sri Nilaya courtyard (demo)', 'Street 9, Himayatnagar, Hyderabad', 'Blue gate, past the tailor\'s shop'],
+    venue: ['Sri Nilaya courtyard', 'Street 9, Himayatnagar, Hyderabad', 'Blue gate, past the tailor\'s shop'],
     info: [['weather', 'It gets cold', 'December nights are chilly. Bring a blanket to share.'], ['etiquette', 'Phones', 'On silent, face down. No light during the show.'], ['kids', 'Small viewers', 'A quiet room with mattresses is ready upstairs.'], ['parking', 'Vehicles', 'Two-wheelers inside, cars on the main road please.']],
     rsvp: 'Tell us how many are coming. We are counting cushions and corn.', deadline: '2027-12-01', closing: ['Lights off at 6:45', 'If you know someone who always guesses the ending, bring them anyway.', 'Sameer, Pallavi & Zoya']
   }

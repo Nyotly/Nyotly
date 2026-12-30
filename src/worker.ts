@@ -1,6 +1,7 @@
 // NYOTLY — Cloudflare Worker (server side of the Invitation Engine).
 // Static files in /public are served by Workers Assets; this script handles
 // everything dynamic. The Supabase secret key lives only here (Worker secret).
+import { cleanStart } from './start';
 import { forHost } from '../public/engine/library/host.js';
 import { dayText, timeText } from '../public/engine/library/message.js';
 import { PORTRAIT_WEBP_B64 } from './admin-portrait';
@@ -641,27 +642,6 @@ async function publicMedia(env: Env, req: Request, id: string): Promise<Response
 
 // ───────── self-service creation ─────────
 
-/** A new invitation starts from the design's settings and wording only — never the demo couple's names, dates, venues or events. */
-const KEEP_TEXT = new Set(['title', 'heading', 'blessing', 'verse', 'connector', 'greeting', 'request', 'subtitle']);
-function cleanStart(config: any, a: string, b: string, date: string): Json {
-  const out: Json = {};
-  for (const sec of config.schema.sections) {
-    const demo = (config.demo?.[sec.key] || {}) as Json; const o: Json = {};
-    if (sec.toggleable) o.show = sec.optional ? demo.show === true : demo.show !== false;
-    for (const f of sec.fields) {
-      const d = demo[f.key];
-      if (f.type === 'list' || f.type === 'keys') o[f.key] = [];
-      else if (['select', 'toggle', 'number'].includes(f.type)) o[f.key] = d ?? f.default ?? (f.type === 'toggle' ? false : '');
-      else if (f.type === 'text' && KEEP_TEXT.has(f.key) && typeof d === 'string' && !/demo/i.test(d)) o[f.key] = d;
-      else if (f.default !== undefined) o[f.key] = f.default;
-    }
-    out[sec.key] = o;
-  }
-  const cover = out.cover as Json; cover.partnerA = a; cover.partnerB = b; if (date) cover.date = date;
-  if (out.closing && 'signature' in (out.closing as Json)) (out.closing as Json).signature = [a, b].filter(Boolean).join(' & ');
-  return out;
-}
-
 // POST /api/create { templateId, partnerA, partnerB, date } → a private draft invitation + its owner link.
 // Drafts are invisible to guests until paid (payment_status = 'unpaid').
 const slugPart = (x: string) => x.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 20);
@@ -1070,7 +1050,7 @@ async function occasionsPage(env: Env, req: Request, ctx: ExecutionContext, part
       .on('h1#occ-h1', { element(e) { e.setInnerContent(content.h1); } })
       .on('body', { element(e) { e.setAttribute('data-occ', top!); } })
       .on('h1#occ-h1', { element(e) { if (top === 'wedding') e.before('<p class="wd-eyebrow"><span lang="hi">शुभ विवाह</span> · Shubh Vivah</p>', { html: true }); } })
-      .on('p#occ-sub', { element(e) { if (top === 'wedding') e.after(`<div class="wd-ctas"><a class="btn wd-btn-gold" href="#wd-designs">See the designs</a><a class="btn wd-btn-ghost" href="${mine[0].previewUrl}">Open a live demo</a></div>`, { html: true }); } })
+      .on('p#occ-sub', { element(e) { if (top === 'wedding') e.after(`<div class="wd-ctas"><a class="btn wd-btn-gold" href="#wd-designs">See the designs</a><a class="btn wd-btn-ghost" href="${mine[0].previewUrl}">Open a live preview</a></div>`, { html: true }); } })
       .on('section#occ-app', { element(e) {
         e.setInnerContent(`<section class="occ-block"><h2 class="occ-h2">Invitation designs</h2><div class="lb-grid occ-ssr">${mine.map((d, i) => cardHTML(d, i)).join('')}</div></section>`, { html: true });
         e.after(`<section class="wrap occ-seo prose">${content.body}<p class="occ-seo-links">See also: <a href="/invitations">all designs</a> · <a href="/pricing">pricing</a> · <a href="/help">how it works &amp; FAQs</a></p></section>`, { html: true }); } })

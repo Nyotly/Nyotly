@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Lunch is in', events: 'A slow afternoon', venue: 'Come home', info: 'Little notes', rsvp: 'Can you come?' },
   demo: {
     cover: { partnerA: 'Thank You, All of You', subtitle: 'from Lata, Vinod and little Tara', heading: 'A lunch to say thanks', message: 'You sat with us in hospital, fed our dog and sent dinner for weeks. Now it is our turn to cook.', date: '2027-08-21', time: '12:30', city: 'Nashik, Maharashtra' },
-    invite: { blessing: '', greeting: 'Dear neighbours, cousins and friends', hosts: 'Lata & Vinod Kulkarni (demo)', request: 'are cooking lunch for you, and we call it', message: 'Lata is well again, and we counted forty-one people who helped us get here. This lunch is for every one of you. There are no speeches, only food and a very full heart.' },
+    invite: { blessing: '', greeting: 'Dear neighbours, cousins and friends', hosts: 'Lata & Vinod Kulkarni', request: 'are cooking lunch for you, and we call it', message: 'Lata is well again, and we counted forty-one people who helped us get here. This lunch is for every one of you. There are no speeches, only food and a very full heart.' },
     events: [['Welcome and kokum sherbet', '12:30', '13:15', 'Find your name on a parcel by the door. It is yours to take home.'], ['Lunch under the mango tree', '13:15', '15:00', 'Puran poli, katachi amti, masale bhaat and mattha.', 'Cotton and easy'], ['Chai, songs and stories', '15:00', '17:00', 'Vinod has promised to sing only two songs.']],
-    venue: ['Kulkarni home (demo)', 'Gangapur Road, Nashik, Maharashtra', 'The house with the blue gate (demo)'],
+    venue: ['Kulkarni home', 'Gangapur Road, Nashik, Maharashtra', 'The house with the blue gate'],
     info: [['gift', 'No gifts, please', 'You have already given us plenty.'], ['food', 'Food', 'A vegetarian lunch. Tell us about allergies.'], ['kids', 'Children', 'A swing, a hose pipe and no rules.'], ['weather', 'If it rains', 'We move to the veranda and carry on.']],
     rsvp: 'Tell us how many are coming, so there is a parcel for each of you.', deadline: '2027-08-14', closing: ['With all our hearts', 'We could not have managed without you. Come hungry.', 'Lata, Vinod and Tara']
   }

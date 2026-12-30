@@ -563,7 +563,7 @@ document.querySelectorAll('[data-tiles]').forEach(box => {
   IO(sec, v => { vis = v; if (v && !timer && !touched && !reduceMotion.matches) timer = setInterval(() => { if (vis && !document.hidden) on((cur + 1) % steps.length); }, 5200); }, { threshold: .4 });
   addEventListener('resize', mark, { passive: true });
   const copy = document.getElementById('bp-copy');
-  copy?.addEventListener('click', async () => { const url = `${location.origin}/i/amit-weds-janaki`; try { await navigator.clipboard.writeText(url); copy.textContent = 'Copied ✓ — paste it anywhere'; } catch { copy.textContent = url; } setTimeout(() => { copy.textContent = 'Copy the demo link'; }, 3000); });
+  copy?.addEventListener('click', async () => { const url = `${location.origin}/i/amit-weds-janaki`; try { await navigator.clipboard.writeText(url); copy.textContent = 'Copied ✓ — paste it anywhere'; } catch { copy.textContent = url; } setTimeout(() => { copy.textContent = 'Copy the preview link'; }, 3000); });
 })();
 
 /* 07 · The Anatomy — hovering/tapping a feature brings its screen forward */

@@ -40,8 +40,8 @@ export const config = {
   eyebrows: { couple: 'वर · वधू', story: 'Our journey', roots: 'मिथिला', family: 'आशीर्वाद', countdown: 'शुभ मुहूर्त', events: 'The celebrations', venue: 'Where we celebrate', stay: 'For our guests', gallery: 'Moments', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
 
   assets: {
-    'bride': { alt: 'Mithila illustration of the bride (demo)', w: 614, h: 768 },
-    'groom': { alt: 'Mithila illustration of the groom (demo)', w: 672, h: 840 },
+    'bride': { alt: 'Mithila illustration of the bride', w: 614, h: 768 },
+    'groom': { alt: 'Mithila illustration of the groom', w: 672, h: 840 },
     'couple': { alt: 'Bride and groom together, Mithila painting', w: 659, h: 824 },
     'kohbar': { alt: 'The couple at the sacred fire under bamboo, sun and moon', w: 764, h: 764 },
     'mandap': { alt: 'Mithila wedding mandap with the sacred fire', w: 781, h: 838 },

@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'The gate opens in', events: 'Along the path', venue: 'The garden', info: 'Before you wander in', rsvp: 'Will you come and sit outside?' },
   demo: {
     cover: { partnerA: 'Lemonade on the Lawn', subtitle: 'a garden party with Daphi and Banri', heading: 'The wisteria is out', message: 'It flowers for two weeks and it seems a pity to look at it alone.', date: '2027-04-04', time: '14:00', city: 'Laitumkhrah, Shillong' },
-    invite: { greeting: 'Dear friends and neighbours', hosts: 'Daphi Lyngdoh & Banri Nongrum (demo)', request: 'invite you into the garden for', message: 'There will be chairs in the shade, a long jug of lemonade and nothing at all to hurry for.' },
+    invite: { greeting: 'Dear friends and neighbours', hosts: 'Daphi Lyngdoh & Banri Nongrum', request: 'invite you into the garden for', message: 'There will be chairs in the shade, a long jug of lemonade and nothing at all to hurry for.' },
     events: [['Lemonade under the arch', '14:00', '15:00', 'Pick a glass, pick a straw hat, find your chair.', 'Florals, linen, flat shoes'], ['Croquet and cuttings', '15:00', '16:15', 'A slow game on the lawn. Banri will pot a cutting for everyone to take home.'], ['Tea and cake', '16:15', '17:30', 'Lemon cake, cucumber sandwiches, warm pukhlein and a big pot of sha (tea).']],
-    venue: ['The Lyngdoh garden (demo)', 'Laitumkhrah, Shillong, Meghalaya', 'White gate past the old post box (demo)'],
+    venue: ['The Lyngdoh garden', 'Laitumkhrah, Shillong, Meghalaya', 'White gate past the old post box'],
     info: [['dress', 'Shoes', 'The lawn is soft. Heels will sink.'], ['weather', 'If it showers', 'We carry the cake to the verandah.'], ['kids', 'Children', 'A treasure hunt starts at three.'], ['medical', 'Bees and pollen', 'Tell us of allergies. We will seat you indoors.']],
     rsvp: 'Tell us how many chairs to carry out.', deadline: '2027-03-30', closing: ['Mind the daisies', 'Come through the white gate and follow the sound of ice in glasses.', 'Daphi & Banri']
   }

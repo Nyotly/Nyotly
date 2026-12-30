@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Markers out in', events: 'Plan for the day', venue: 'Where we meet', info: 'Before you come', rsvp: 'Book your seat', closing: 'Bring a real problem' },
   demo: {
     cover: { partnerA: 'Clear by Design', subtitle: 'A one-day workshop on explaining ideas simply', heading: 'Training workshop', message: 'Bring one idea you find hard to explain. Leave with a drawing that does it for you.', date: '2027-05-08', time: '09:30', city: 'Pune, Maharashtra' },
-    invite: { greeting: 'Hello team leads', hosts: 'Tarang Learning Studio (demo)', request: 'invites you to a small, practical workshop', message: 'There are twenty-four seats and very few slides. You will work in groups of four, on paper and at the board. No drawing skill is needed.' },
+    invite: { greeting: 'Hello team leads', hosts: 'Tarang Learning Studio', request: 'invites you to a small, practical workshop', message: 'There are twenty-four seats and very few slides. You will work in groups of four, on paper and at the board. No drawing skill is needed.' },
     events: [['Ask: find the real question', '09:30', '11:00', 'Mrunal Kelkar helps each group turn a long brief into one clear question.'], ['Sketch: draw three versions', '11:20', '13:00', 'Quick drawings on paper. The first one is allowed to be bad.'], ['Test: explain it to a stranger', '14:00', '15:45', 'Joel D’Mello leads. Another group reads your drawing back to you.'], ['Your plan for Monday', '16:00', '16:45', 'Write down one change for your own team, then tea.']],
-    venue: ['Tarang Studio, Floor 2 (demo)', 'Baner Road, Baner, Pune, Maharashtra', 'Above the stationery shop (demo)'],
+    venue: ['Tarang Studio, Floor 2', 'Baner Road, Baner, Pune, Maharashtra', 'Above the stationery shop'],
     info: [['essentials', 'Bring', 'One real brief from work. We supply paper and markers.'], ['dress', 'Wear', 'Something comfortable. We stand up a lot.'], ['food', 'Lunch & tea', 'Vegetarian lunch. Tell us about any allergy.'], ['accessible', 'Access', 'There is a lift, and seats for those who need them.']],
     rsvp: 'Please tell us your name and how many seats you need.', deadline: '2027-04-30', closing: ['Bring a real problem', 'We will email the photographs of every board to you on Monday.', 'Mrunal, Joel and the Tarang team']
   }

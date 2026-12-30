@@ -17,10 +17,10 @@ export const config = design({
   music: { mood: 'elegant' },
   titles: { countdown: 'The red carpet opens in', events: 'Running order', venue: 'The hall', info: 'Before the evening', rsvp: 'Shall we save your seat?', closing: 'See you on the carpet' },
   demo: {
-    cover: { partnerA: 'The Lantern Awards', subtitle: 'by Northwell Foods (demo)', heading: 'And the evening goes to', message: 'One night for the people whose work made the year. Dress up, sit close to the stage and cheer loudly.', date: '2027-12-11', time: '18:00', city: 'Mumbai, Maharashtra' },
-    invite: { greeting: 'Dear nominees, colleagues and guests', hosts: 'The Board of Northwell Foods (demo)', request: 'requests your company at', message: 'Fourteen awards will be given, all of them voted for by our own teams. The names stay sealed until the night.' },
+    cover: { partnerA: 'The Lantern Awards', subtitle: 'by Northwell Foods', heading: 'And the evening goes to', message: 'One night for the people whose work made the year. Dress up, sit close to the stage and cheer loudly.', date: '2027-12-11', time: '18:00', city: 'Mumbai, Maharashtra' },
+    invite: { greeting: 'Dear nominees, colleagues and guests', hosts: 'The Board of Northwell Foods', request: 'requests your company at', message: 'Fourteen awards will be given, all of them voted for by our own teams. The names stay sealed until the night.' },
     events: [['Red carpet', '18:00', '19:00', 'Photographs, sparkling grape juice and time to find your friends.', 'Black tie or festive Indian'], ['The awards', '19:00', '20:45', 'Fourteen envelopes, one live band and very short speeches.'], ['Gala dinner', '20:45', '22:30', 'Sit-down dinner with the winners. Dancing after dessert.']],
-    venue: ['The Marigold Ballroom (demo)', 'Lower Parel, Mumbai, Maharashtra', 'Entrance from the garden side (demo)'],
+    venue: ['The Marigold Ballroom', 'Lower Parel, Mumbai, Maharashtra', 'Entrance from the garden side'],
     info: [['clock', 'Doors', 'Please be seated by 6:50 PM. The hall doors close for the opening act.'], ['camera', 'Photographs', 'Your red carpet picture is sent to you the next day.'], ['food', 'Dinner', 'Vegetarian, Jain and non-vegetarian menus.'], ['parking', 'Arrivals', 'Valet at the porch from 5:30 PM.']],
     rsvp: 'Please reply by the date below so that your name is on a seat.', deadline: '2027-12-01', closing: ['See you on the carpet', 'Whatever the cards say, thank you for the year you gave us.', 'Northwell Foods']
   }

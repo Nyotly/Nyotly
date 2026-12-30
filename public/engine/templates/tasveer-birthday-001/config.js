@@ -52,12 +52,12 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Mira', partnerB: '', subtitle: 'turns 30', heading: 'Smile, you’re invited to', message: 'Thirty years, a hundred thousand photos, and still no good one of her. Come help us fix that.', date: '2027-03-06', time: '19:00', city: 'Dehradun, Uttarakhand' },
-    invite: { show: true, blessing: '', greeting: 'Dear friends', hosts: 'Kavya & Siddharth, her oldest friends (demo)', request: 'invite you to celebrate Mira’s thirtieth birthday', message: 'A long dinner, a photo booth with silly props, and a cake that someone will definitely take too many pictures of.' },
+    invite: { show: true, blessing: '', greeting: 'Dear friends', hosts: 'Kavya & Siddharth, her oldest friends', request: 'invite you to celebrate Mira’s thirtieth birthday', message: 'A long dinner, a photo booth with silly props, and a cake that someone will definitely take too many pictures of.' },
     countdown: { show: true, title: 'Until the party', style: 'classic' },
     events: { show: true, title: 'The party', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Drinks & photo booth', date: '2027-03-06', start: '19:00', end: '', venue: 'The garden café (demo)', description: 'Props, an instant camera on every table and a wall for the prints.', style: 'classic', tone: 'auto', dressCode: 'Something bright' },
-      { name: 'Dinner & cake', date: '2027-03-06', start: '20:30', end: '23:00', venue: 'The garden café (demo)', description: 'A long table under the lights, then thirty candles.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Party', name: 'A garden café (demo)', address: 'Rajpur Road, Dehradun, Uttarakhand', landmark: '', mapsUrl: '' }], parking: '', note: 'The address in this demo is illustrative.' },
+      { name: 'Drinks & photo booth', date: '2027-03-06', start: '19:00', end: '', venue: 'The garden café', description: 'Props, an instant camera on every table and a wall for the prints.', style: 'classic', tone: 'auto', dressCode: 'Something bright' },
+      { name: 'Dinner & cake', date: '2027-03-06', start: '20:30', end: '23:00', venue: 'The garden café', description: 'A long table under the lights, then thirty candles.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Party', name: 'A garden café', address: 'Rajpur Road, Dehradun, Uttarakhand', landmark: '', mapsUrl: '' }], parking: '', note: 'The address shown here is illustrative.' },
     family: { show: false, title: '', blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     star: { show: true, title: 'One good one', photo: 'asset:mira', line: 'Proof that it can be done.', text: '', facts: [{ k: 'Photographs taken', v: 'About a hundred thousand' }, { k: 'Eyes open in', v: 'Nearly half' }, { k: 'Best side', v: 'Still being discussed' }] },
     gallery: { show: true, title: 'The contact sheet', items: [{ photo: 'asset:selfie', caption: 'Everyone looked at the wrong phone' }, { photo: 'asset:poppers', caption: 'Taken one second too early' }, { photo: 'asset:candle', caption: 'Thirty is a lot of candles' }, { photo: 'asset:twins', caption: 'Mira and her brother, before the argument' }] },

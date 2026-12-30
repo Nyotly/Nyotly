@@ -47,14 +47,14 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Shri Satyanarayan Katha', partnerB: '', subtitle: 'at the home of the Shah family', heading: 'With the blessings of the Lord', message: 'We are setting up the kalash for our first katha in the new flat. Come for the katha, the aarti and the prasad.', date: '2027-02-21', time: '10:00', city: 'Ahmedabad, Gujarat' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. Hetal & Shri Nirav Shah (demo)',
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Smt. Hetal & Shri Nirav Shah',
       request: 'humbly invite you to a Shri Satyanarayan Katha at their home', message: 'Dadi will tie the mauli, Pandit ji will tell all five chapters, and there will be sheera for everyone. Please come and take the prasad with us.' },
     countdown: { show: true, title: 'Until the kalash is set', style: 'classic' },
     events: { show: true, title: 'The order of the puja', layout: 'timeline', timer: 'none', items: [
-      { name: 'Kalash sthapana & Ganesh puja', date: '2027-02-21', start: '10:00', end: '', venue: 'The puja room (demo)', description: 'The kalash is set up and the family takes the sankalp.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
-      { name: 'Satyanarayan Katha', date: '2027-02-21', start: '10:45', end: '', venue: 'The living room (demo)', description: 'All five chapters of the katha, told by Pandit ji.', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Aarti, prasad & lunch', date: '2027-02-21', start: '12:30', end: '14:30', venue: 'The living room (demo)', description: 'The aarti, then sheera and panchamrit, then a Gujarati thali.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Our home (demo)', address: 'Satellite, Ahmedabad, Gujarat', landmark: '', mapsUrl: '' }], parking: '', note: 'The address in this demo is illustrative.' },
+      { name: 'Kalash sthapana & Ganesh puja', date: '2027-02-21', start: '10:00', end: '', venue: 'The puja room', description: 'The kalash is set up and the family takes the sankalp.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
+      { name: 'Satyanarayan Katha', date: '2027-02-21', start: '10:45', end: '', venue: 'The living room', description: 'All five chapters of the katha, told by Pandit ji.', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Aarti, prasad & lunch', date: '2027-02-21', start: '12:30', end: '14:30', venue: 'The living room', description: 'The aarti, then sheera and panchamrit, then a Gujarati thali.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Our home', address: 'Satellite, Ahmedabad, Gujarat', landmark: '', mapsUrl: '' }], parking: '', note: 'The address shown here is illustrative.' },
     family: { show: false, title: '', blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     gallery: { show: true, title: 'From our last katha', items: [{ photo: 'asset:elder', caption: 'Dadi, who ties the mauli' }, { photo: 'asset:kids', caption: 'In charge of the sheera' }] },
     info: { show: true, title: 'Kindly note', intro: 'A few gentle notes for the morning.', items: [

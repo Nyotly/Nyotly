@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Until we walk to the sea', events: 'How the evening goes', venue: 'Where we meet', info: 'For the walk', rsvp: 'Will you walk with us?' },
   demo: {
     cover: { partnerA: 'The Mhatre Family', subtitle: 'invites you to walk Bappa to the sea', heading: 'Ganpati Visarjan', message: 'Ten days went too fast. Come for the last aarti, then walk with us to the shore.', date: '2027-09-14', time: '16:00', city: 'Girgaon, Mumbai' },
-    invite: { blessing: '॥ गणपती बाप्पा मोरया ॥', greeting: 'Dear friends of our house', hosts: 'Kavita & Nitin Mhatre (demo)', request: 'ask you to come and say goodbye to Bappa', message: 'We do the uttar puja at home, tie a little dahi-poha for his journey, and leave with the drums at five.' },
+    invite: { blessing: '॥ गणपती बाप्पा मोरया ॥', greeting: 'Dear friends of our house', hosts: 'Kavita & Nitin Mhatre', request: 'ask you to come and say goodbye to Bappa', message: 'We do the uttar puja at home, tie a little dahi-poha for his journey, and leave with the drums at five.' },
     events: [['Uttar puja & last aarti', '16:00', '16:45', 'At home. Bappa’s favourite modak for everyone.', 'Easy to wash'], ['The walk', '17:00', '18:15', 'Down our lane with lezim and dhol, slowly, the way he likes it.'], ['Visarjan', '18:15', '19:00', 'Aarti on the sand, and then the water, near sunset.'], ['Pithla-bhakri at home', '20:00', '21:30', 'Come back with us. The house is too quiet that night.']],
-    venue: ['Mhatre house (demo)', 'Khadilkar Road, Girgaon, Mumbai', 'Third lane from the station (demo)'],
+    venue: ['Mhatre house', 'Khadilkar Road, Girgaon, Mumbai', 'Third lane from the station'],
     info: [['essentials', 'Travel light', 'Slippers that can get wet, and no bags.'], ['kids', 'Children', 'Hold their hands. Please write your number on a wrist band.'], ['info', 'Kind to the sea', 'Our murti is shaadu clay. Flowers go to the nirmalya bin.'], ['transport', 'Getting here', 'Roads close by three. Take the train to Charni Road.']],
     rsvp: 'Tell us if you will join at home or on the way.', deadline: '2027-09-12', closing: ['Pudhchya varshi lavkar ya!', 'Come back early next year, Bappa. And you, come this year.', 'The Mhatres']
   }

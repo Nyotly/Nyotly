@@ -15,14 +15,14 @@ export const config = design({
   titles: { countdown: 'Baisakhi is in', events: 'The day on the farm', venue: 'Come to the village', info: 'Before you come', rsvp: 'Shall we expect you?' },
   demo: {
     cover: { partnerA: 'The Dhaliwal Family', subtitle: 'invites you to our Baisakhi mela', heading: 'Baisakhi on the farm', message: 'The wheat has turned gold. Come and spend the day with us: dhol, bhangra, gidda and lunch under the trees.', date: '2027-04-14', time: '10:30', city: 'Kila Raipur, Punjab' },
-    invite: { blessing: 'ਵਿਸਾਖੀ ਦੀਆਂ ਲੱਖ ਲੱਖ ਵਧਾਈਆਂ', greeting: 'Sat Sri Akal ji', hosts: 'Gurmeet Kaur & Jagtar Singh Dhaliwal (demo)', request: 'invite you and your family to celebrate Baisakhi with', message: 'We begin with ardas, in thanks for the harvest and in memory of the day the Khalsa was founded at Anandpur Sahib in 1699.' },
+    invite: { blessing: 'ਵਿਸਾਖੀ ਦੀਆਂ ਲੱਖ ਲੱਖ ਵਧਾਈਆਂ', greeting: 'Sat Sri Akal ji', hosts: 'Gurmeet Kaur & Jagtar Singh Dhaliwal', request: 'invite you and your family to celebrate Baisakhi with', message: 'We begin with ardas, in thanks for the harvest and in memory of the day the Khalsa was founded at Anandpur Sahib in 1699.' },
     events: [['Ardas at the gurdwara', '08:00', '09:30', 'Kirtan and ardas at the village gurdwara, for those who can come early.', 'Head covered'], ['Bhangra & gidda', '10:30', '13:00', 'Two dhols, the village bhangra team and an open circle for everyone.', 'Bright Punjabi wear'], ['Harvest lunch', '13:00', '15:00', 'Kadhi chawal, chole, fresh rotis from the tandoor, lassi and jalebi.']],
-    venue: ['Dhaliwal Farm (demo)', 'Kila Raipur, Ludhiana, Punjab', 'After the village sports ground (demo)'],
+    venue: ['Dhaliwal Farm', 'Kila Raipur, Ludhiana, Punjab', 'After the village sports ground'],
     info: [['weather', 'Sun', 'April is warm by noon. Bring a cap, a dupatta or a turban.'], ['dress', 'Shoes', 'Flat shoes are best. The path runs beside the field.'], ['kids', 'Children', 'Tractor rides and a tug of war at half past eleven.'], ['parking', 'Parking', 'Park at the tubewell. A trolley will bring you in.']],
     rsvp: 'Tell us how many of you are coming, so there is enough lassi.', deadline: '2027-04-10', closing: ['Baisakhi diyan lakh lakh vadhaiyan', 'May your home be as full as our fields. See you on the farm.', 'The Dhaliwals']
   }
 });
-config.demo.events.items[0].venue = 'Village gurdwara (demo)';
+config.demo.events.items[0].venue = 'Village gurdwara';
 config.demo.gallery = { show: true, title: 'Last year at the mela', items: [{ photo: 'asset:family', caption: 'All of us, before lunch' }, { photo: 'asset:friends', caption: 'Home from Ludhiana for the day' }, { photo: 'asset:kids', caption: 'After the tractor ride' }] };
 const LIB = '/assets/nyotly-birthday/32-family-moments/';
 config.assets = {

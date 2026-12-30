@@ -59,7 +59,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Darling friends",
-    "hosts": "Kunal & Tanya (demo)",
+    "hosts": "Kunal & Tanya",
     "request": "invite you to a Christmas soirée",
     "message": "Champagne, dinner and dancing — dress in emerald and gold."
   },
@@ -79,7 +79,7 @@ export const config = {
         "date": "2027-12-26",
         "start": "20:00",
         "end": "",
-        "venue": "The terrace (demo)",
+        "venue": "The terrace",
         "description": "Bubbles, canapés and a string quartet.",
         "style": "classic",
         "tone": "auto",
@@ -90,7 +90,7 @@ export const config = {
         "date": "2027-12-26",
         "start": "21:00",
         "end": "",
-        "venue": "The salon (demo)",
+        "venue": "The salon",
         "description": "A long table under a canopy of ornaments.",
         "style": "classic",
         "tone": "auto",
@@ -101,7 +101,7 @@ export const config = {
         "date": "2027-12-26",
         "start": "22:30",
         "end": "01:00",
-        "venue": "The salon (demo)",
+        "venue": "The salon",
         "description": "The band plays until one.",
         "style": "classic",
         "tone": "auto",
@@ -116,14 +116,14 @@ export const config = {
     "locations": [
       {
         "label": "Party",
-        "name": "The Emerald Room (demo venue)",
+        "name": "The Emerald Room",
         "address": "Bandstand, Bandra West, Mumbai",
         "landmark": "",
         "mapsUrl": ""
       }
     ],
     "parking": "",
-    "note": "The venue in this demo is illustrative."
+    "note": "The venue shown here is illustrative."
   },
   "family": {
     "show": false,

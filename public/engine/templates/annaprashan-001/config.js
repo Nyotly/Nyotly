@@ -18,9 +18,9 @@ export const config = design({
   titles: { countdown: 'First payesh in', events: 'The day', venue: 'Our home', info: 'Good to know', rsvp: 'Will you eat with us?' },
   demo: {
     cover: { partnerA: 'Arko', subtitle: 'Annaprashan · mukhe bhaat', heading: 'His first rice', message: 'Six months old, two teeth, and very ready for payesh.', date: '2027-04-18', time: '10:15', city: 'Chandannagar, West Bengal' },
-    invite: { blessing: 'শুভ অন্নপ্রাশন', greeting: 'Dear family and friends', hosts: 'Moumita & Sayantan Dutta (demo)', request: 'invite you to the annaprashan of their son', message: 'His mama will feed him the first spoon of payesh. Then we all wait to see what he picks from the tray.' },
+    invite: { blessing: 'শুভ অন্নপ্রাশন', greeting: 'Dear family and friends', hosts: 'Moumita & Sayantan Dutta', request: 'invite you to the annaprashan of their son', message: 'His mama will feed him the first spoon of payesh. Then we all wait to see what he picks from the tray.' },
     events: [['Puja and first payesh', '10:15', '11:15', 'Arko wears his little topor. Mama feeds him first, then the grandparents.', 'Saree, dhuti or panjabi'], ['The tray game', '11:30', '12:00', 'Book, pen, soil or silver coin: guess what he will reach for. Mama stays beside him.'], ['Dupurer bhoj', '12:30', '15:00', 'Luchi, shukto, bhetki paturi, kosha mangsho, chutney and mishti doi. A full vegetarian meal too.']],
-    venue: ['Dutta Bari (demo)', 'Bagbazar, Chandannagar, West Bengal', 'Near the riverside Strand (demo)'],
+    venue: ['Dutta Bari', 'Bagbazar, Chandannagar, West Bengal', 'Near the riverside Strand'],
     info: [['gift', 'Blessings', 'Dhan and durba are kept ready for the elders to bless him.'], ['camera', 'Photos', 'Please keep the flash off while he eats.'], ['transport', 'By train', 'Chandannagar station is ten minutes away by toto.'], ['kids', 'Little guests', 'A shaded play corner is open all day.']],
     rsvp: 'Tell us how many of you will join the bhoj.', deadline: '2027-04-12', closing: ['Come hungry', 'One small spoon for him, a full plate for you.', 'The Dutta family']
   }

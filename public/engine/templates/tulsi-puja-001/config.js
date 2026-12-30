@@ -48,12 +48,12 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Tulsi Puja', partnerB: '', subtitle: 'at the Trivedi home', heading: 'With the blessings of Tulsi Maa', message: 'Hema & Pranav invite you to a sunrise puja at the tulsi that has grown in our courtyard for twenty years.', date: '2027-01-29', time: '07:15', city: 'Vadodara, Gujarat' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Hema & Pranav Trivedi (demo)', request: 'invite you to a tulsi puja at our home', message: 'We offer water to the tulsi as the sun comes up, light the diya and sing a few bhajans together in the courtyard. Please come early and stay for a warm breakfast.' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Hema & Pranav Trivedi', request: 'invite you to a tulsi puja at our home', message: 'We offer water to the tulsi as the sun comes up, light the diya and sing a few bhajans together in the courtyard. Please come early and stay for a warm breakfast.' },
     countdown: { show: true, title: 'The puja begins in', style: 'classic' },
     events: { show: true, title: 'The morning', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Tulsi puja and aarti', date: '2027-01-29', start: '07:15', end: '08:15', venue: 'Courtyard, at home (demo)', description: 'Water for the tulsi at sunrise, the diya, the aarti and bhajans.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
-      { name: 'Prasad and breakfast', date: '2027-01-29', start: '08:30', end: '10:00', venue: 'At home (demo)', description: 'Sukhdi, khaman and masala chai, served on the terrace.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'The Trivedi home (demo)', address: 'Alkapuri, Vadodara, Gujarat', landmark: 'Lane behind the garden (demo)', mapsUrl: '' }], note: 'The address in this demo is illustrative.' },
+      { name: 'Tulsi puja and aarti', date: '2027-01-29', start: '07:15', end: '08:15', venue: 'Courtyard, at home', description: 'Water for the tulsi at sunrise, the diya, the aarti and bhajans.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
+      { name: 'Prasad and breakfast', date: '2027-01-29', start: '08:30', end: '10:00', venue: 'At home', description: 'Sukhdi, khaman and masala chai, served on the terrace.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'The Trivedi home', address: 'Alkapuri, Vadodara, Gujarat', landmark: 'Lane behind the garden', mapsUrl: '' }], note: 'The address shown here is illustrative.' },
     family: { show: false, title: 'With the blessings of', blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     gallery: { show: true, title: 'Twenty years of leaves', items: [{ photo: 'asset:elder', caption: 'Ba, who planted her' }, { photo: 'asset:flowers', caption: 'Flowers for the puja' }] },
     info: { show: true, title: 'Good to know', intro: 'A few things for a peaceful morning.', items: [

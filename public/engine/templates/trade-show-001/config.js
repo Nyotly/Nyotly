@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Hall opens in', events: 'What is on in the hall', venue: 'Getting to the hall', info: 'Plan your visit', rsvp: 'Register to visit' },
   demo: {
     cover: { partnerA: 'Made Nearby Expo', subtitle: '140 small manufacturers under one roof', heading: 'Trade show 2027', message: 'Meet the people who make the parts, the cloth, the jars and the machines you buy.', date: '2027-09-09', time: '10:00', city: 'Coimbatore, Tamil Nadu' },
-    invite: { blessing: '', greeting: 'Dear buyer', hosts: 'Kongu Small Makers’ Forum (demo)', request: 'invites you to three days of samples, prices and plain talk', message: 'Entry is free for registered trade visitors. Find us at stall C 12, near the coffee counter.' },
+    invite: { blessing: '', greeting: 'Dear buyer', hosts: 'Kongu Small Makers’ Forum', request: 'invites you to three days of samples, prices and plain talk', message: 'Entry is free for registered trade visitors. Find us at stall C 12, near the coffee counter.' },
     events: [['Buyers’ morning', '10:00', '13:00', 'Quiet hours for registered buyers, with samples ready at every stall.'], ['Live machine floor', '11:00', '17:00', 'See the looms, the packing line and the small robot arm at work.', '', '2027-09-10'], ['Open day', '10:00', '16:00', 'Students and first-time makers are welcome. The forum helps you find a mentor.', '', '2027-09-11']],
-    venue: ['Hall B, Trade Grounds (demo)', 'Avinashi Road, Coimbatore, Tamil Nadu', 'Gate 3, beside the bus bay (demo)'],
+    venue: ['Hall B, Trade Grounds', 'Avinashi Road, Coimbatore, Tamil Nadu', 'Gate 3, beside the bus bay'],
     info: [['essentials', 'Entry pass', 'Show your reply on your phone at Gate 3.'], ['transport', 'Shuttle', 'Every 20 minutes from the railway station.'], ['parking', 'Parking', 'Free in lot P2 for visitors.'], ['food', 'Food court', 'Meals, tiffin and good filter coffee.']],
     rsvp: 'Tell us how many are coming from your company. Your pass will be ready at the gate.', deadline: '2027-09-06', closing: ['See you at the stall', 'Bring your questions and a big bag for the samples.', 'Kongu Small Makers’ Forum']
   }

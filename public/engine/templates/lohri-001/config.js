@@ -19,9 +19,9 @@ export const config = design({
   titles: { countdown: 'We light the fire in', events: 'Round the fire', venue: 'The farm', info: 'For a cold night', rsvp: 'Will you dance with us?' },
   demo: {
     cover: { partnerA: 'The Sandhu Family', subtitle: 'invites you to baby Meher’s first Lohri', heading: 'Sunder mundriye, ho!', message: 'Come with warm shawls and loud voices. We bring the fire, the dhol and the makki di roti.', date: '2027-01-14', time: '18:30', city: 'Ludhiana, Punjab' },
-    invite: { blessing: 'ਲੋਹੜੀ ਦੀਆਂ ਵਧਾਈਆਂ', greeting: 'Dear family, friends and neighbours', hosts: 'Harleen & Gurtej Sandhu (demo)', request: 'invite you to a Lohri night at the farm', message: 'Our daughter was born in August, and this is her first Lohri. Please come and bless her by the fire.' },
+    invite: { blessing: 'ਲੋਹੜੀ ਦੀਆਂ ਵਧਾਈਆਂ', greeting: 'Dear family, friends and neighbours', hosts: 'Harleen & Gurtej Sandhu', request: 'invite you to a Lohri night at the farm', message: 'Our daughter was born in August, and this is her first Lohri. Please come and bless her by the fire.' },
     events: [['Lighting the fire', '18:30', '19:15', 'Dadi ji lights it. We offer til, rewri, moongphali and popcorn, and go round together.'], ['Songs, gidda & bhangra', '19:15', '21:00', 'Sunder mundriye for the children, then the dhol for everyone.', 'Phulkari, bright suits, warm shoes'], ['Dinner', '21:00', '23:00', 'Sarson da saag, makki di roti, gur and rau di kheer.']],
-    venue: ['Sandhu Farm (demo)', 'Pakhowal Road, Ludhiana, Punjab', 'Turn at the tube well with the lights (demo)'],
+    venue: ['Sandhu Farm', 'Pakhowal Road, Ludhiana, Punjab', 'Turn at the tube well with the lights'],
     info: [['weather', 'Dress warm', 'It drops to about 6 degrees. Shawls are kept by the manjis.'], ['info', 'Near the fire', 'Tie up dupattas, and stay three big steps back. Children throw with a grown-up beside them.'], ['transport', 'Fog', 'Start early. We will send someone to the main road.'], ['stay', 'Stay over', 'Beds and razais are ready if the fog is thick.']],
     rsvp: 'Tell us how many are coming, so we can roast enough moongphali.', deadline: '2027-01-11', closing: ['Lohri diyan vadhaiyan', 'May your home stay warm and your fields stay full.', 'The Sandhus']
   }

@@ -18,14 +18,14 @@ export const config = design({
   titles: { countdown: 'Days until the hills', events: 'Four days up there', venue: 'Where we meet', info: 'Keeping them warm', rsvp: 'Is your child coming?' },
   demo: {
     cover: { partnerA: 'Deodar Winter Camp', subtitle: 'Four days in Chail for ages 10 to 14', heading: 'Winter camp 2027', message: 'Cold noses, hot soup, a bonfire every night, and snow if the sky agrees.', date: '2027-12-27', time: '06:30', city: 'Chandigarh to Chail' },
-    invite: { greeting: 'Dear parents', hosts: 'Tenzin Negi and Harpreet Gill, camp leads (demo)', request: 'invite your child to four winter days in the hills', message: 'Thirty children stay in a warm stone house among the deodars. Eight adults are with them day and night.' },
+    invite: { greeting: 'Dear parents', hosts: 'Tenzin Negi and Harpreet Gill, camp leads', request: 'invite your child to four winter days in the hills', message: 'Thirty children stay in a warm stone house among the deodars. Eight adults are with them day and night.' },
     events: { show: true, title: 'Four days up there', layout: 'spotlight', timer: 'none', items: [
       ['First bonfire', '2027-12-27', '18:30', '20:30', 'Tomato soup, rajma chawal, and a round of names and songs.'],
       ['Deodar forest walk', '2027-12-28', '10:00', '13:00', 'Bird calls, animal tracks, and tea from a flask at the top.'],
       ['Wool workshop', '2027-12-29', '15:00', '17:00', 'Everyone knits a small square and makes one pom-pom.'],
       ['Nati night', '2027-12-29', '18:30', '20:30', 'A Himachali folk dance in one big circle, then hot siddu with ghee.']
-    ].map(([name, date, start, end, description]) => ({ name, date, start, end, description, venue: 'Deodar Camp House, Chail (demo)', style: 'classic', tone: 'auto', dressCode: '' })) },
-    venue: ['Bus point, Sector 17 (demo)', 'Chandigarh', 'Bus leaves 6:45 AM Monday, back by 6 PM Thursday (demo)'],
+    ].map(([name, date, start, end, description]) => ({ name, date, start, end, description, venue: 'Deodar Camp House, Chail', style: 'classic', tone: 'auto', dressCode: '' })) },
+    venue: ['Bus point, Sector 17', 'Chandigarh', 'Bus leaves 6:45 AM Monday, back by 6 PM Thursday'],
     info: [['dress', 'Layers', 'Two sweaters, one thick jacket, thermals, cap and gloves.'], ['essentials', 'Feet', 'Four pairs of woollen socks and shoes that keep water out.'], ['medical', 'Health', 'A nurse stays with us. Please send medicines in a named pouch.'], ['stay', 'Rooms', 'Heated dormitories, separate for girls and boys, with quilts.']],
     rsvp: 'Thirty places. Reply with your child’s name and age and we will send the form.', deadline: '2027-12-05', closing: ['We will send them back rosy', 'With one pom-pom, a new song, and possibly somebody else’s left glove.', 'The Deodar Camp team']
   }

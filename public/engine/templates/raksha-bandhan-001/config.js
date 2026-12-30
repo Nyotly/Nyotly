@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Rakhi is in', events: 'The day, in order', venue: 'Come over', info: 'Small notes', rsvp: 'Coming home for Rakhi?', closing: 'Keep your wrists free' },
   demo: {
     cover: { partnerA: 'The Saxena Cousins', subtitle: 'invite you for Rakhi, lunch and old fights', heading: 'Raksha Bandhan 2027', message: 'All eleven cousins under one roof, for the first time in four years.', date: '2027-08-17', time: '10:00', city: 'Bhopal, Madhya Pradesh' },
-    invite: { blessing: 'रक्षा बंधन की हार्दिक शुभकामनाएँ', greeting: 'Dear brothers, sisters and everyone in between', hosts: 'Nandini, Kabir & Tara Saxena (demo)', request: 'invite you to our Rakhi morning', message: 'Sisters tie rakhis to brothers, to sisters and to our two bhabhis. If you live far away, we will call you before the first thread.' },
+    invite: { blessing: 'रक्षा बंधन की हार्दिक शुभकामनाएँ', greeting: 'Dear brothers, sisters and everyone in between', hosts: 'Nandini, Kabir & Tara Saxena', request: 'invite you to our Rakhi morning', message: 'Sisters tie rakhis to brothers, to sisters and to our two bhabhis. If you live far away, we will call you before the first thread.' },
     events: [['Rakhi & tilak', '10:00', '11:45', 'Tilak, a diya, a rakhi and one kaju katli each. The muhurat is all morning.', 'Something bright'], ['Lunch', '12:30', '14:30', 'Puri, aloo sabzi, dahi vada and Nani’s seviyan.'], ['Antakshari & photos', '15:00', '17:00', 'Brothers against sisters. The losing team makes the chai.']],
-    venue: ['Saxena house (demo)', 'Arera Colony, Bhopal, Madhya Pradesh', 'Blue gate, beside the park (demo)'],
+    venue: ['Saxena house', 'Arera Colony, Bhopal, Madhya Pradesh', 'Blue gate, beside the park'],
     info: [['gift', 'Rakhis', 'We keep a bowl of extra rakhis for anyone who forgets.'], ['info', 'Gifts', 'A small fixed budget: ₹500 or less, please.'], ['food', 'Food', 'Vegetarian lunch. Tell us about nut allergies.'], ['kids', 'Children', 'There is a table with beads and thread to make a rakhi.']],
     rsvp: 'Tell us how many are coming, and how many rakhis to keep ready.', deadline: '2027-08-12', closing: ['Keep your wrists free', 'Some of us have not met since the last wedding. Please come.', 'Nandini, Kabir & Tara']
   }

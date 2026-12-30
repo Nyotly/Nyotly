@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Lights come on in', events: 'Darshan passes', venue: 'Find the pandal', info: 'For an easy darshan', rsvp: 'When are you coming?', closing: 'Ganpati Bappa Morya!' },
   demo: {
     cover: { partnerA: 'Vatsalya Nagar Mitra Mandal', subtitle: 'invites you for Ganpati darshan', heading: 'Sarvajanik Ganeshotsav', message: 'Our children built Bappa a palace.', date: '2027-09-04', time: '19:00', city: 'Dadar, Mumbai' },
-    invite: { blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear neighbours, old and new', hosts: 'Rohan Kadam, for the committee (demo)', request: 'invites you and your family for darshan', message: 'Our lane has kept this festival since 1974. The pandal is open every day until the visarjan on 14 September.' },
+    invite: { blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear neighbours, old and new', hosts: 'Rohan Kadam, for the committee', request: 'invites you and your family for darshan', message: 'Our lane has kept this festival since 1974. The pandal is open every day until the visarjan on 14 September.' },
     events: [['Lights and first aarti', '19:00', '20:00', 'The bell rings, the bulbs come on and we sing together.'], ['Darshan every day', '07:00', '22:00', 'Aarti at 8 in the morning and 7.30 in the evening.', '', '2027-09-05'], ['Children’s evening', '17:30', '19:30', 'Drawing, a small play and modak for every child.', '', '2027-09-11'], ['Visarjan procession', '15:00', '20:00', 'We walk with Bappa to the sea, with dhol and lezim.', '', '2027-09-14']],
-    venue: ['Mandal ground (demo)', 'Vatsalya Nagar, Dadar West, Mumbai', 'Behind the vegetable market (demo)'],
+    venue: ['Mandal ground', 'Vatsalya Nagar, Dadar West, Mumbai', 'Behind the vegetable market'],
     info: [['clock', 'Shortest queue', 'Before ten in the morning.'], ['accessible', 'Easy access', 'A side gate for wheelchairs and elders.'], ['transport', 'By train', 'Seven minutes on foot from Dadar.'], ['food', 'Prasad', 'Modak and sheera, all vegetarian.']],
     rsvp: 'Tell us your evening and how many you are. Our volunteers will look out for you.', deadline: '2027-09-03', closing: ['Ganpati Bappa Morya!', 'Come once for the lights, and once in the quiet morning.', 'Vatsalya Nagar Mitra Mandal']
   }

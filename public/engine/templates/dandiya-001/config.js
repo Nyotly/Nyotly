@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'First beat in', events: 'The night', venue: 'Find the plot', info: 'Before you dance', rsvp: 'Are you in the circle?' },
   demo: {
     cover: { partnerA: 'Nupur & Jigar Trivedi', subtitle: 'invite you to a night of dandiya raas', heading: 'Navratri 2027 · third night', message: 'Two sticks, one big circle and a live dhol. Come dressed up and stay till the last taal.', date: '2027-10-02', time: '19:30', city: 'Vadodara, Gujarat' },
-    invite: { blessing: 'જય માતાજી', greeting: 'Dear friends and neighbours', hosts: 'Nupur & Jigar Trivedi (demo)', request: 'are booking one whole circle for the people they love', message: 'Bring your partner, your cousins or only yourself. In raas you change partners all night, so nobody stands alone.' },
+    invite: { blessing: 'જય માતાજી', greeting: 'Dear friends and neighbours', hosts: 'Nupur & Jigar Trivedi', request: 'are booking one whole circle for the people they love', message: 'Bring your partner, your cousins or only yourself. In raas you change partners all night, so nobody stands alone.' },
     events: [['Mataji’s aarti', '19:30', '20:00', 'We begin together with the aarti and prasad.', 'Chaniya choli, kediyu or anything bright'], ['Learn the steps', '20:00', '20:45', 'A short, slow class for first-timers and children.'], ['Dandiya raas', '21:00', '23:45', 'Live dhol and singers. The best-dressed pair wins a silver-tipped set of sticks.']],
-    venue: ['Navrang Party Plot (demo)', 'Gotri Road, Vadodara, Gujarat', 'Enter from the side lane (demo)'],
+    venue: ['Navrang Party Plot', 'Gotri Road, Vadodara, Gujarat', 'Enter from the side lane'],
     info: [['gift', 'Sticks', 'We have extra pairs at the gate. Your own are welcome.'], ['dress', 'Shoes', 'Flat shoes or bare feet. The ground is swept and carpeted.'], ['food', 'Food', 'Fafda, dabeli and fasting food with sabudana.'], ['parking', 'Parking', 'Open ground behind the plot, free till midnight.']],
     rsvp: 'Tell us how many pairs of sticks to keep ready.', deadline: '2027-09-28', closing: ['See you in the circle', 'Rest your feet this week. You will need them on Saturday.', 'Nupur & Jigar']
   }

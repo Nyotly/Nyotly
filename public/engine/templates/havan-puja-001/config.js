@@ -48,13 +48,13 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Navgraha Shanti Havan', partnerB: '', subtitle: 'with the Kulkarni family', heading: 'With the blessings of Agni Dev', message: 'Meena & Shrikant invite you to a havan at home for peace and good health in the new year.', date: '2027-01-24', time: '07:30', city: 'Nashik, Maharashtra' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Meena & Shrikant Kulkarni (demo)', request: 'invite you to a Navgraha Shanti havan at our home', message: 'Panditji lights the fire at sunrise. We offer ahutis for each of the nine grahas, then sit down together for prasad and a simple lunch.' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Meena & Shrikant Kulkarni', request: 'invite you to a Navgraha Shanti havan at our home', message: 'Panditji lights the fire at sunrise. We offer ahutis for each of the nine grahas, then sit down together for prasad and a simple lunch.' },
     countdown: { show: true, title: 'The fire is lit in', style: 'classic' },
     events: { show: true, title: 'The morning', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Ganesh puja & sankalp', date: '2027-01-24', start: '07:30', end: '', venue: 'The courtyard (demo)', description: 'We begin with Ganesh ji and the family’s sankalp.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
-      { name: 'Havan', date: '2027-01-24', start: '08:15', end: '', venue: 'The courtyard (demo)', description: 'Ahutis for the nine grahas; everyone is welcome to offer samagri.', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Purnahuti, aarti & prasad', date: '2027-01-24', start: '10:45', end: '12:30', venue: 'The courtyard (demo)', description: 'The final offering, aarti, then prasad and lunch.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Kulkarni Wada (demo)', address: 'Gangapur Road, Nashik, Maharashtra', landmark: 'Opposite the old banyan tree (demo)', mapsUrl: '' }], note: 'The address in this demo is illustrative.' },
+      { name: 'Ganesh puja & sankalp', date: '2027-01-24', start: '07:30', end: '', venue: 'The courtyard', description: 'We begin with Ganesh ji and the family’s sankalp.', style: 'classic', tone: 'auto', dressCode: 'Traditional' },
+      { name: 'Havan', date: '2027-01-24', start: '08:15', end: '', venue: 'The courtyard', description: 'Ahutis for the nine grahas; everyone is welcome to offer samagri.', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Purnahuti, aarti & prasad', date: '2027-01-24', start: '10:45', end: '12:30', venue: 'The courtyard', description: 'The final offering, aarti, then prasad and lunch.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Kulkarni Wada', address: 'Gangapur Road, Nashik, Maharashtra', landmark: 'Opposite the old banyan tree', mapsUrl: '' }], note: 'The address shown here is illustrative.' },
     family: { show: false, title: 'With the blessings of', blessing: '', brideTitle: 'Our elders', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     gallery: { show: true, title: 'Round the fire last year', items: [{ photo: 'asset:elder', caption: 'Blessings, before the sankalp' }, { photo: 'asset:photo', caption: 'After the purnahuti' }] },
     info: { show: true, title: 'Good to know', intro: 'A few details for the morning.', items: [

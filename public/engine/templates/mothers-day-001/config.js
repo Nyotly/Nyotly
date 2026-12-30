@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Until her Sunday', events: 'How the day goes', venue: 'At home, as she likes it', info: 'Small requests', rsvp: 'Will you be at her table?' },
   demo: {
     cover: { partnerA: 'Sharmila Sengupta', subtitle: 'our mother, and yours for the afternoon', heading: 'A Mother’s Day lunch for', message: 'She has cooked for every one of us. This Sunday we cook, and she sits down first.', date: '2027-05-09', time: '12:00', city: 'Kolkata, West Bengal' },
-    invite: { blessing: '', greeting: 'Dear aunts, cousins and neighbours', hosts: 'Shreya, Tathagata & Mitali (demo)', request: 'invite you to a Mother’s Day lunch for', message: 'We found our old school letters in her drawer, all of them. Please bring one for her to keep: a page, a card or two lines.' },
+    invite: { blessing: '', greeting: 'Dear aunts, cousins and neighbours', hosts: 'Shreya, Tathagata & Mitali', request: 'invite you to a Mother’s Day lunch for', message: 'We found our old school letters in her drawer, all of them. Please bring one for her to keep: a page, a card or two lines.' },
     events: [['Tea & her favourite chair', '12:00', '13:00', 'Darjeeling tea, nimki and a garland of stories.', 'Soft cottons, it will be warm'], ['Lunch, cooked by us', '13:00', '14:30', 'Shukto, dal, kosha mangsho and mishti doi. We are practising.'], ['Letters & old songs', '14:30', '16:00', 'We read a few letters aloud. It is Pochishe Boishakh too, so she picks the Tagore songs.']],
-    venue: ['Sengupta home (demo)', 'Jodhpur Park, Kolkata, West Bengal', 'Second floor, green gate (demo)'],
+    venue: ['Sengupta home', 'Jodhpur Park, Kolkata, West Bengal', 'Second floor, green gate'],
     info: [['gift', 'Bring a letter', 'No presents, please. Your handwriting is enough.'], ['kids', 'Little ones', 'Crayons and paper are on the balcony.'], ['food', 'Food', 'A vegetarian lunch is ready as well.'], ['accessible', 'Lift', 'The lift works, and we will meet you at the gate.']],
     rsvp: 'Tell us how many plates to set. She will ask.', deadline: '2027-05-04', closing: ['Come hungry, bring a letter', 'She will say you should not have. Then she will keep it for ever.', 'Shreya, Tathagata & Mitali']
   }

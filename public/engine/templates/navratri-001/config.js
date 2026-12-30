@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Until the ghat is placed', events: 'Morning puja, evening aarti', venue: 'Our home', info: 'Good to know', rsvp: 'Which evening will you come?' },
   demo: {
     cover: { partnerA: 'The Khandelwal Family', subtitle: 'invites you to nine days of puja', heading: 'Navratri Puja 2027', message: 'We sow the barley, place the ghat and light the akhand jyot. Come any evening, or every evening.', date: '2027-09-30', time: '08:30', city: 'Jaipur, Rajasthan' },
-    invite: { blessing: '॥ श्री दुर्गायै नमः ॥', greeting: 'Dear family and friends', hosts: 'Usha & Mahesh Khandelwal (demo)', request: 'invite you to welcome Maa into our home with', message: 'The children have already chosen the pot and painted it. By Ashtami the barley will be as tall as their hands.' },
+    invite: { blessing: '॥ श्री दुर्गायै नमः ॥', greeting: 'Dear family and friends', hosts: 'Usha & Mahesh Khandelwal', request: 'invite you to welcome Maa into our home with', message: 'The children have already chosen the pot and painted it. By Ashtami the barley will be as tall as their hands.' },
     events: [['Ghatasthapana', '08:30', '10:00', 'Soil, barley, the ghat and the first aarti of nine days.', 'Yellow'], ['Evening aarti', '19:00', '20:00', 'Every evening until Navami. Bhajans, then prasad.'], ['Havan & kanya pujan', '09:30', '12:30', 'Durga Ashtami. We wash the little girls’ feet, tie a mauli and serve puri, chana and halwa.', 'Pink', '2027-10-07']],
-    venue: ['Khandelwal home (demo)', 'Bani Park, Jaipur, Rajasthan', 'Opposite the children’s park (demo)'],
+    venue: ['Khandelwal home', 'Bani Park, Jaipur, Rajasthan', 'Opposite the children’s park'],
     info: [['food', 'Vrat food', 'Sabudana, kuttu and fruit every evening. No onion or garlic.'], ['gift', 'Bring', 'Red flowers or a coconut, if you wish.'], ['kids', 'Little girls', 'Tell us their names for kanya pujan on Ashtami.'], ['etiquette', 'Akhand jyot', 'The lamp burns all nine days. Please keep children a step away.']],
     rsvp: 'Tell us the evening in your message, and how many of you.', deadline: '2027-09-27', closing: ['Jai Mata Di', 'May these nine days bring strength and light to your home.', 'The Khandelwals']
   }

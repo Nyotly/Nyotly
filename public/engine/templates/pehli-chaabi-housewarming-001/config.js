@@ -53,7 +53,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Dear family & friends",
-    "hosts": "Manoj & Babita (demo)",
+    "hosts": "Manoj & Babita",
     "request": "invite you to the Griha Pravesh of their new home",
     "message": "Your blessings will make these walls a home."
   },
@@ -73,7 +73,7 @@ export const config = {
         "date": "2027-11-21",
         "start": "09:30",
         "end": "",
-        "venue": "Our new home (demo)",
+        "venue": "Our new home",
         "description": "The kalash crosses the threshold; Pandit ji leads the puja.",
         "style": "classic",
         "tone": "auto",
@@ -84,7 +84,7 @@ export const config = {
         "date": "2027-11-21",
         "start": "11:00",
         "end": "",
-        "venue": "The courtyard (demo)",
+        "venue": "The courtyard",
         "description": "Blessings for the house and everyone in it.",
         "style": "classic",
         "tone": "auto",
@@ -95,7 +95,7 @@ export const config = {
         "date": "2027-11-21",
         "start": "12:30",
         "end": "15:00",
-        "venue": "The terrace (demo)",
+        "venue": "The terrace",
         "description": "Home-cooked lunch and the first chai from the new kitchen.",
         "style": "classic",
         "tone": "auto",
@@ -110,14 +110,14 @@ export const config = {
     "locations": [
       {
         "label": "Home",
-        "name": "Our new home (demo)",
+        "name": "Our new home",
         "address": "Vijay Nagar, Indore, Madhya Pradesh",
         "landmark": "",
         "mapsUrl": ""
       }
     ],
     "parking": "",
-    "note": "The venue in this demo is illustrative."
+    "note": "The venue shown here is illustrative."
   },
   "family": {
     "show": false,

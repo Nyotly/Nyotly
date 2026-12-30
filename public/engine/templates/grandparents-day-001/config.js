@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'We are counting', events: 'Songs, stories & tea', venue: 'The way to school', info: 'For your comfort', rsvp: 'Shall we save your chair?' },
   demo: {
     cover: { partnerA: 'Deodar Valley School', subtitle: 'Grandparents’ Day', heading: 'A morning with our elders', message: 'We have learnt your favourite songs. Come and tell us where we go wrong.', date: '2027-09-12', time: '10:30', city: 'Dehradun, Uttarakhand' },
-    invite: { greeting: 'Dear Dada, Dadi, Nana and Nani', hosts: 'The children of Classes 1 to 5 (demo)', request: 'invite you to Grandparents’ Day at', message: 'You know the best stories, the oldest jokes and how to mend almost anything. For one morning, please be our teachers. We will carry your bag and find your spectacles.' },
+    invite: { greeting: 'Dear Dada, Dadi, Nana and Nani', hosts: 'The children of Classes 1 to 5', request: 'invite you to Grandparents’ Day at', message: 'You know the best stories, the oldest jokes and how to mend almost anything. For one morning, please be our teachers. We will carry your bag and find your spectacles.' },
     events: [['Old songs, young voices', '10:30', '11:10', 'The junior choir sings film songs from the 1950s and 60s. Please sing along.'], ['Story chairs', '11:15', '12:00', 'Sit with a small group and tell us about your own school days.'], ['Tea & carrom', '12:00', '13:00', 'Ginger tea, less sweet if you like, with dhokla, fruit and biscuits.']],
-    venue: ['Deodar Valley School (demo)', 'Rajpur Road, Dehradun, Uttarakhand', 'Car drop is right at the hall door (demo)'],
+    venue: ['Deodar Valley School', 'Rajpur Road, Dehradun, Uttarakhand', 'Car drop is right at the hall door'],
     info: [['accessible', 'No stairs', 'Hall and washrooms are on the ground floor. Wheelchairs at the gate.'], ['medical', 'Nurse on duty', 'Beside the stage, all morning.'], ['camera', 'Bring a photo', 'One from your school days, for our wall.'], ['transport', 'Need a lift?', 'Tell us, and the school van will come for you.']],
     rsvp: 'Reply here, or ask your grandchild to do it for you. Every guest gets a chair with a cushion.', deadline: '2027-09-08', closing: ['We will be at the gate', 'Come early, stay for tea, and bring that story we like.', 'Your grandchildren']
   }

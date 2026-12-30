@@ -15,12 +15,12 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Lights out in', events: 'Tonight’s stories', venue: 'Where the tent is', info: 'Bring with you', rsvp: 'Save us a cushion?' },
   demo: {
-    cover: { partnerA: 'Storytelling Day', subtitle: 'Moonflower Lane School (demo)', heading: 'An evening of torches and tales', message: 'We are putting up a blanket tent in the library. Parents and grandparents sit on the floor too.', date: '2027-03-20', time: '17:30', city: 'Pune, Maharashtra' },
-    invite: { blessing: '', greeting: 'Dear families', hosts: 'Meher Wadia, Librarian (demo)', request: 'and the children of Classes 1 to 4 invite you to', message: 'On World Storytelling Day we close the books, switch off the lights and tell stories aloud, the way our grandparents did.' },
+    cover: { partnerA: 'Storytelling Day', subtitle: 'Moonflower Lane School', heading: 'An evening of torches and tales', message: 'We are putting up a blanket tent in the library. Parents and grandparents sit on the floor too.', date: '2027-03-20', time: '17:30', city: 'Pune, Maharashtra' },
+    invite: { blessing: '', greeting: 'Dear families', hosts: 'Meher Wadia, Librarian', request: 'and the children of Classes 1 to 4 invite you to', message: 'On World Storytelling Day we close the books, switch off the lights and tell stories aloud, the way our grandparents did.' },
     events: [['The rabbit and the elephant king', '17:30', '18:00', 'A Panchatantra tale in shadow play, told in English and Marathi.'],
       ['Grandparents’ corner', '18:00', '18:40', 'Three grandparents tell a story from their own childhood.', 'Pyjamas are welcome'],
       ['The whale who lost her song', '18:50', '19:20', 'A new story written and voiced by Class 4.']],
-    venue: ['Moonflower Lane School Library (demo)', 'Aundh, Pune, Maharashtra', 'First floor, above the art room'],
+    venue: ['Moonflower Lane School Library', 'Aundh, Pune, Maharashtra', 'First floor, above the art room'],
     info: [['essentials', 'A cushion', 'We sit on the floor. Chairs are kept for grandparents.'], ['kids', 'A small torch', 'With your child’s name on it, please.'], ['food', 'Warm milk and biscuits', 'Served at 6:40, with a no-milk choice.'], ['camera', 'No flash, please', 'It scares the shadows away.']],
     rsvp: 'Tell us how many listeners will come, and if a grandparent has a story to tell.', deadline: '2027-03-16', closing: ['And then what happened?', 'Come on the twentieth and find out.', 'Meher and the storytellers']
   }

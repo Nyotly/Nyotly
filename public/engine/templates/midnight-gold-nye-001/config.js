@@ -56,7 +56,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Dear friends",
-    "hosts": "Neil & Aisha (demo)",
+    "hosts": "Neil & Aisha",
     "request": "invite you to see in the new year",
     "message": "Black tie and gold bubbles — the last night of the year, together."
   },
@@ -76,7 +76,7 @@ export const config = {
         "date": "2027-12-31",
         "start": "21:00",
         "end": "",
-        "venue": "The bar (demo)",
+        "venue": "The bar",
         "description": "Gold martinis and a jazz trio.",
         "style": "classic",
         "tone": "auto",
@@ -87,7 +87,7 @@ export const config = {
         "date": "2027-12-31",
         "start": "22:00",
         "end": "",
-        "venue": "The dining room (demo)",
+        "venue": "The dining room",
         "description": "A five-course dinner.",
         "style": "classic",
         "tone": "auto",
@@ -98,7 +98,7 @@ export const config = {
         "date": "2027-12-31",
         "start": "23:55",
         "end": "01:30",
-        "venue": "The rooftop (demo)",
+        "venue": "The rooftop",
         "description": "Champagne in hand, ten-nine-eight… and dancing till late.",
         "style": "classic",
         "tone": "auto",
@@ -113,14 +113,14 @@ export const config = {
     "locations": [
       {
         "label": "Party",
-        "name": "The Gilded Room (demo venue)",
+        "name": "The Gilded Room",
         "address": "Golf Course Road, Gurugram, Haryana",
         "landmark": "",
         "mapsUrl": ""
       }
     ],
     "parking": "",
-    "note": "The venue in this demo is illustrative."
+    "note": "The venue shown here is illustrative."
   },
   "family": {
     "show": false,

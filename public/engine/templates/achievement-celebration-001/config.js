@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Days to the summit lunch', events: 'The easy part', venue: 'Base camp', info: 'Pack light', rsvp: 'Are you climbing with us?' },
   demo: {
     cover: { partnerA: 'Kavita Negi', subtitle: 'finished her first marathon at 46', heading: 'Achievement celebration', message: 'Forty-two kilometres, two old knees and one stubborn woman. Come and eat with her.', date: '2027-11-20', time: '11:00', city: 'Shimla, Himachal Pradesh' },
-    invite: { greeting: 'Dear friends and family', hosts: 'Rajeev, Tanya & Kabir Negi (demo)', request: 'invite you to celebrate', message: 'Three years ago she could not run to the bus stop. She trained at five every morning, stopped for a bad ankle, and started again. If you ever held a water bottle or minded the shop for her, this lunch is for you too.' },
+    invite: { greeting: 'Dear friends and family', hosts: 'Rajeev, Tanya & Kabir Negi', request: 'invite you to celebrate', message: 'Three years ago she could not run to the bus stop. She trained at five every morning, stopped for a bad ankle, and started again. If you ever held a water bottle or minded the shop for her, this lunch is for you too.' },
     events: [['One slow kilometre', '11:00', '11:45', 'An easy walk together through the deodars. Running is not allowed.', 'Walking shoes'], ['Lunch in the garden', '12:30', '14:30', 'Chana madra, siddu with ghee, rice and warm meetha.'], ['Thank you, one by one', '14:30', '15:30', 'Kavita has a list of names and a few words for each.']],
-    venue: ['Deodar House (demo)', 'Mashobra, Shimla, Himachal Pradesh', 'Five minutes above the bus stop (demo)'],
+    venue: ['Deodar House', 'Mashobra, Shimla, Himachal Pradesh', 'Five minutes above the bus stop'],
     info: [['weather', 'Cold after three', 'Bring a warm layer, even if the sun is out.'], ['accessible', 'Not walking?', 'Come straight for lunch at 12:30. The garden is level.'], ['gift', 'No gifts', 'Bring a story from the training days.'], ['parking', 'Parking', 'Small cars only. Please share a ride.']],
     rsvp: 'Tell us how many plates, and whether you will walk the kilometre.', deadline: '2027-11-14', closing: ['See you at the top', 'Nobody gets up a hill alone. Thank you for every push.', 'Kavita, Rajeev, Tanya and Kabir']
   }

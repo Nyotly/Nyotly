@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'First skewer in', events: 'On the grill', venue: 'Follow the smoke', info: 'Tongs and rules', rsvp: 'How hungry are you?' },
   demo: {
     cover: { partnerA: 'Smoke and Lime', subtitle: 'a backyard barbecue with the Gills', heading: 'The coals go on at six', message: 'Paneer is in the marinade, the bhutta is on the counter and the chairs do not match.', date: '2027-03-20', time: '18:00', city: 'Sector 8, Chandigarh' },
-    invite: { greeting: 'Dear hungry people', hosts: 'Harleen & Jobanjeet Gill (demo)', request: 'are lighting the big green grill for', message: 'One last cool evening before the heat arrives. Come in old jeans, stand near the fire and eat with your hands.' },
+    invite: { greeting: 'Dear hungry people', hosts: 'Harleen & Jobanjeet Gill', request: 'are lighting the big green grill for', message: 'One last cool evening before the heat arrives. Come in old jeans, stand near the fire and eat with your hands.' },
     events: [['Coals and coolers', '18:00', '19:00', 'Kanji, shikanji and masala peanuts while the fire settles.', 'Cotton, nothing precious'], ['Skewers, first round', '19:00', '20:30', 'Paneer tikka, soya chaap, mushrooms and bhutta with lime and masala.'], ['Second round and sweet', '20:30', '22:00', 'Hot kulchas off the grill, grilled pineapple and kulfi.']],
-    venue: ['The Gill backyard (demo)', 'Sector 8, Chandigarh', 'Side gate on the garden lane (demo)'],
+    venue: ['The Gill backyard', 'Sector 8, Chandigarh', 'Side gate on the garden lane'],
     info: [['food', 'Vegetarian first', 'The green grill is only vegetarian. Chicken has its own grill and tongs.'], ['medical', 'Allergies', 'Marinades have curd and mustard. Tell us before.'], ['kids', 'Children', 'The fire has a rope around it. Badminton is on the lawn.'], ['weather', 'Evening air', 'It cools down after nine. Bring one layer.']],
     rsvp: 'Tell us how many are coming. We plan five skewers each.', deadline: '2027-03-17', closing: ['Bring your appetite', 'We have the charcoal, the limes and too much chutney.', 'Harleen & Jobanjeet']
   }

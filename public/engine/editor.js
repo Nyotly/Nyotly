@@ -720,7 +720,7 @@ async function main() {
   app.replaceChildren(...[
     h('header', { class: 'ed-top' },
       h('div', { class: 'ed-brand' }, h('img', { src: '/icon-192.png', alt: '', width: '36', height: '36' }),
-        h('div', {}, h('p', { class: 'ed-kicker', text: d.isDemo ? `Demo invitation · ${config.name}` : S.paid ? `${config.name} · design locked` : `${config.name} · draft (only you can see it)` }), h('h1', { text: coverNames(base) }))),
+        h('div', {}, h('p', { class: 'ed-kicker', text: d.isDemo ? `Sample invitation · ${config.name}` : S.paid ? `${config.name} · design locked` : `${config.name} · draft (only you can see it)` }), h('h1', { text: coverNames(base) }))),
       h('div', { class: 'ed-actions' }, S.statusEl,
         h('button', { type: 'button', class: 'ed-btn ed-btn-quiet', onclick: openPreview }, 'Preview'),
         S.paid ? h('button', { type: 'button', class: 'ed-btn ed-btn-quiet ed-hide-sm', onclick: () => copy(S.guestUrl, 'Guest link copied.') }, 'Copy guest link')

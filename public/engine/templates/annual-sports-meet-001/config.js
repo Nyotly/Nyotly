@@ -17,10 +17,10 @@ export const config = design({
   music: { mood: 'festive' },
   titles: { countdown: 'To the starting gun', events: 'Order of events', venue: 'The ground', info: 'For spectators', rsvp: 'Shall we hold your seats?' },
   demo: {
-    cover: { partnerA: 'Annual Sports Meet 2027', subtitle: 'Sabar Ridge Senior School (demo)', heading: 'Athletics, Classes 8 to 12', message: 'Two evenings of track and field, 214 athletes, and one relay that nobody wants to miss.', date: '2027-12-10', time: '16:30', city: 'Ahmedabad, Gujarat' },
-    invite: { blessing: '', greeting: 'Dear parents and alumni', hosts: 'Coach Imran Shaikh and the student sports council (demo)', request: 'invite you to the stands for the', message: 'Our athletes have trained since July, most mornings before class. They run faster when somebody they know is shouting.' },
+    cover: { partnerA: 'Annual Sports Meet 2027', subtitle: 'Sabar Ridge Senior School', heading: 'Athletics, Classes 8 to 12', message: 'Two evenings of track and field, 214 athletes, and one relay that nobody wants to miss.', date: '2027-12-10', time: '16:30', city: 'Ahmedabad, Gujarat' },
+    invite: { blessing: '', greeting: 'Dear parents and alumni', hosts: 'Coach Imran Shaikh and the student sports council', request: 'invite you to the stands for the', message: 'Our athletes have trained since July, most mornings before class. They run faster when somebody they know is shouting.' },
     events: [['March past and torch', '16:30', '17:15', 'Four houses march in. Last year’s champion lights the cauldron.'], ['Sprints and jumps', '17:30', '20:00', '100 m, 200 m, hurdles, long jump and high jump: heats and finals.'], ['Middle distance and throws', '16:30', '18:45', '800 m, 1500 m, shot put and discus.', '', '2027-12-11'], ['4 × 400 m relay and medals', '19:00', '20:15', 'The house relay, then the medals and the trophy.', '', '2027-12-11']],
-    venue: ['Sabar Ridge Athletics Ground (demo)', 'Bopal, Ahmedabad, Gujarat', 'Spectators enter by Gate 2'],
+    venue: ['Sabar Ridge Athletics Ground', 'Bopal, Ahmedabad, Gujarat', 'Spectators enter by Gate 2'],
     info: [['clock', 'Seats', 'Stands open at 4 PM. The first two rows are for elders and anyone who cannot climb steps.'], ['weather', 'Cool after sunset', 'Bring a light jacket for the evening.'], ['medical', 'First aid', 'A doctor and an ambulance stay beside the finish line.'], ['parking', 'Parking', 'In the back field. The school lane is kept clear for buses.']],
     rsvp: 'Tell us how many seats you need and on which evening.', deadline: '2027-12-04', closing: ['On your marks', 'We will keep the lights on for you.', 'The Student Sports Council']
   }

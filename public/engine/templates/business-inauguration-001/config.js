@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'We open in', events: 'The opening day', venue: 'Our address', info: 'Before you come', rsvp: 'Will you be there?' },
   demo: {
     cover: { partnerA: 'Khandelwal & Daughters', subtitle: 'Block prints and home linen', heading: 'Business inauguration', message: 'Our father kept his accounts in a red book. On Akshaya Tritiya we open a new one, in our own names.', date: '2027-05-09', time: '07:30', city: 'Jaipur, Rajasthan' },
-    invite: { blessing: '॥ शुभ लाभ ॥', greeting: 'Dear friends & well-wishers', hosts: 'Ritu & Kavya Khandelwal (demo)', request: 'request your presence at the opening of our business', message: 'Come for the puja, stay for breakfast and see the workshop. Your good wishes are the first entry we want in the book.' },
+    invite: { blessing: '॥ शुभ लाभ ॥', greeting: 'Dear friends & well-wishers', hosts: 'Ritu & Kavya Khandelwal', request: 'request your presence at the opening of our business', message: 'Come for the puja, stay for breakfast and see the workshop. Your good wishes are the first entry we want in the book.' },
     events: [['Ganesh and Lakshmi puja', '07:30', '08:30', 'Our family priest leads the puja and we mark the first page of the ledger.', 'Traditional or smart'], ['Breakfast together', '08:30', '09:30', 'Pyaaz kachori, poha, jalebi and chai in the courtyard.'], ['Doors open', '09:30', '12:00', 'See the printing tables, meet the printers and try a block yourself.']],
-    venue: ['Khandelwal & Daughters (demo)', 'Sanganer, Jaipur, Rajasthan', 'Lane beside the old dye yard (demo)'],
+    venue: ['Khandelwal & Daughters', 'Sanganer, Jaipur, Rajasthan', 'Lane beside the old dye yard'],
     info: [['parking', 'Parking', 'Leave the car at the lane’s end. A helper will guide you.'], ['gift', 'Gifts', 'Your blessings are enough. Please bring no gifts.'], ['accessible', 'Step-free entry', 'The workshop and courtyard are on the ground floor.'], ['contact', 'Trade visitors', 'Tell us in your reply and we will set aside time to talk.']],
     rsvp: 'Please reply so that we can plan breakfast and seating.', deadline: '2027-05-02', closing: ['Be part of our first page', 'Thank you for the trust that brought us here.', 'Ritu & Kavya']
   }

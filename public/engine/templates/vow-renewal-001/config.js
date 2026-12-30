@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'Until we say it again', events: 'By the water', venue: 'Our stretch of beach', info: 'For your bag', rsvp: 'Will you stand with us?' },
   demo: {
     cover: { partnerA: 'Marilyn', partnerB: 'Savio', subtitle: 'are renewing their vows', heading: 'Fifteen years, one more promise', message: 'We wrote new letters to each other. We would like to read them aloud, with you beside us.', date: '2027-11-13', time: '16:45', city: 'Benaulim, Goa' },
-    invite: { greeting: 'Dear friends and family', hosts: 'Marilyn & Savio Fernandes (demo)', request: 'With grateful hearts, we invite you to the renewal of vows of', message: 'The first time we were nervous and twenty-six. This time we know exactly what we are promising.', connector: '&' },
+    invite: { greeting: 'Dear friends and family', hosts: 'Marilyn & Savio Fernandes', request: 'With grateful hearts, we invite you to the renewal of vows of', message: 'The first time we were nervous and twenty-six. This time we know exactly what we are promising.', connector: '&' },
     events: [['The vows', '16:45', '17:30', 'Two letters, one short blessing and the sea behind us.', 'Linen, bare feet welcome'], ['Sunset toast', '17:45', '18:45', 'Kokum and lime coolers, and a glass for the grown-ups.'], ['Dinner in the garden', '19:00', '22:30', 'Goan fish curry, vegetable caldin, bebinca and a slow dance.']],
-    venue: ['Casa Fernandes (demo)', 'Benaulim Beach Road, Benaulim, Goa', 'Blue gate where the lane meets the sand (demo)'],
+    venue: ['Casa Fernandes', 'Benaulim Beach Road, Benaulim, Goa', 'Blue gate where the lane meets the sand'],
     info: [['dress', 'Shoes', 'We stand on the sand. Leave heels at home.'], ['weather', 'Evening breeze', 'Bring a light shawl for after sunset.'], ['gift', 'A letter', 'No gifts. Write us two lines about your year.'], ['transport', 'Getting there', 'A shuttle leaves Madgaon station at 3:30 PM.']],
     rsvp: 'We are placing chairs on the sand, so please tell us how many.', deadline: '2027-11-01', closing: ['Come and hear the letters', 'You were there for the first promise, or for the years after it. Please be there for this one.', 'Marilyn & Savio']
   }

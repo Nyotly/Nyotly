@@ -46,13 +46,13 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Mishti', partnerB: '', subtitle: 'Annaprashan · her first rice', heading: 'With love and blessings', message: 'Six months old, and ready for her first spoonful of payesh. Come and bless her.', date: '2027-05-16', time: '11:00', city: 'Kolkata, West Bengal' },
-    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Tara & Kabir Sen (demo)', request: 'invite you to the Annaprashan of their daughter', message: 'Her thakuma has finished the kantha, the payesh is on the stove, and Mishti has two teeth ready for the occasion.' },
+    invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'Tara & Kabir Sen', request: 'invite you to the Annaprashan of their daughter', message: 'Her thakuma has finished the kantha, the payesh is on the stove, and Mishti has two teeth ready for the occasion.' },
     countdown: { show: true, title: 'Until the first spoonful', style: 'classic' },
     events: { show: true, title: 'The day', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Annaprashan puja', date: '2027-05-16', start: '11:00', end: '', venue: 'Our home (demo)', description: 'A small puja with the family priest; Mishti sits on her mamu’s lap.', style: 'classic', tone: 'auto', dressCode: 'Traditional, soft colours' },
-      { name: 'Mukhe Bhaat, the first rice', date: '2027-05-16', start: '12:00', end: '', venue: 'Our home (demo)', description: 'Her first taste of payesh, and the little tray of things she might pick for her future.', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Lunch', date: '2027-05-16', start: '12:45', end: '15:30', venue: 'The terrace (demo)', description: 'Bhaat, dal, five kinds of bhaja, fish and mishti doi.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Sen Bari (demo)', address: 'Jodhpur Park, Kolkata, West Bengal', landmark: 'Near the lake (demo)', mapsUrl: '' }], parking: 'Parking on the lane outside (demo).', note: 'The address in this demo is illustrative.' },
+      { name: 'Annaprashan puja', date: '2027-05-16', start: '11:00', end: '', venue: 'Our home', description: 'A small puja with the family priest; Mishti sits on her mamu’s lap.', style: 'classic', tone: 'auto', dressCode: 'Traditional, soft colours' },
+      { name: 'Mukhe Bhaat, the first rice', date: '2027-05-16', start: '12:00', end: '', venue: 'Our home', description: 'Her first taste of payesh, and the little tray of things she might pick for her future.', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Lunch', date: '2027-05-16', start: '12:45', end: '15:30', venue: 'The terrace', description: 'Bhaat, dal, five kinds of bhaja, fish and mishti doi.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Sen Bari', address: 'Jodhpur Park, Kolkata, West Bengal', landmark: 'Near the lake', mapsUrl: '' }], parking: 'Parking on the lane outside.', note: 'The address shown here is illustrative.' },
     family: { show: false, title: 'With love from', blessing: '', brideTitle: 'Grandparents', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     gallery: { show: true, title: 'Kept in the pockets', items: [{ photo: 'asset:elder', caption: 'The hands that stitched it' }, { photo: 'asset:mother', caption: 'Mine was the blue one' }] },
     info: { show: true, title: 'Good to know', intro: 'A few gentle notes for the day.', items: [

@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'First hello in', events: 'How the evening runs', venue: 'Find the room', info: 'Good to know', rsvp: 'Put me on the list', closing: 'Your badge is waiting' },
   demo: {
     cover: { partnerA: 'Six New Hellos', subtitle: 'An evening for small business owners', heading: 'Networking evening', message: 'Come alone and leave with six people you can call. Short chats, long tables, good filter coffee.', date: '2027-06-10', time: '18:00', city: 'Kochi, Kerala' },
-    invite: { greeting: 'Hello', hosts: 'Backwater Business Circle (demo)', request: 'invites you to', message: 'We seat you with people from other trades: a printer, a baker, a software team, a boat builder. Nobody has to give a speech.' },
+    invite: { greeting: 'Hello', hosts: 'Backwater Business Circle', request: 'invites you to', message: 'We seat you with people from other trades: a printer, a baker, a software team, a boat builder. Nobody has to give a speech.' },
     events: [['Badges and coffee', '18:00', '18:30', 'Write your name and one thing you can help with.'], ['Six short tables', '18:30', '19:45', 'Ten minutes at each table, with a bell in between.'], ['Open floor and dinner', '19:45', '21:30', 'Find the people you wanted more time with.']],
-    venue: ['The Rope Works (demo)', 'Fort Kochi, Kochi, Kerala', 'Blue gate beside the ferry road (demo)'],
+    venue: ['The Rope Works', 'Fort Kochi, Kochi, Kerala', 'Blue gate beside the ferry road'],
     info: [['essentials', 'Bring', 'Business cards, or a QR code on your phone.'], ['food', 'Food', 'Kerala snacks and dinner. Tell us what you do not eat.'], ['dress', 'Dress', 'Come as you go to work.'], ['parking', 'Parking', 'Park at the ferry ground, two minutes on foot.']],
     rsvp: 'Tell us your name and your trade, so that we can seat you well.', deadline: '2027-06-05', closing: ['Your badge is waiting', 'It is blank for now. Bring your name.', 'Annamma, Faisal and the Circle team']
   }

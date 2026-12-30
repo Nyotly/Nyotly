@@ -51,8 +51,8 @@ export function motiConfig({ id, name, variant, palette, summary }) {
     sectionOrder: ['cover', 'invite', 'countdown', 'couple', 'story', 'family', 'events', 'venue', 'stay', 'gallery', 'info', 'contacts', 'faq', 'custom', 'rsvp', 'closing'],
     eyebrows: { countdown: 'Save the date', couple: 'The couple', story: 'Our story', family: 'With blessings', events: 'The celebrations', venue: 'Where', stay: 'For our guests', gallery: 'Moments', info: 'Good to know', contacts: 'Need anything?', faq: 'Questions', rsvp: 'RSVP' },
     assets: {
-      'cameo-bride': { alt: 'Carved pearl cameo of a bride (demo portrait)', w: 1600, h: 2000 },
-      'cameo-groom': { alt: 'Carved pearl cameo of a groom (demo portrait)', w: 1600, h: 2000 },
+      'cameo-bride': { alt: 'Carved pearl cameo of a bride', w: 1600, h: 2000 },
+      'cameo-groom': { alt: 'Carved pearl cameo of a groom', w: 1600, h: 2000 },
       'tile-pond': { alt: 'Carved pearl panel: lotus pond under the moon', w: 1600, h: 1200 },
       'tile-rings': { alt: 'Carved pearl panel: two rings and a pearl string', w: 1600, h: 1200 },
       'tile-mandap': { alt: 'Carved pearl panel: mandap with a toran and diyas', w: 1600, h: 1200 },
@@ -64,30 +64,30 @@ export function motiConfig({ id, name, variant, palette, summary }) {
       'venue.title': 'Venue & Directions', 'gallery.title': 'Moments', 'info.title': 'Good to Know', 'rsvp.title': 'Kindly Respond', 'closing.title': 'With Love & Gratitude'
     } }),
     demo: {
-      cover: { partnerA: 'Amit', partnerB: 'Janaki', heading: 'Together with their families', message: 'invite you to celebrate their wedding', date: '2027-02-19', time: '19:00', city: 'Udaipur, Rajasthan', familyLine: 'With the blessings of both families (demo)' },
-      invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'The families of the bride and groom (demo)',
+      cover: { partnerA: 'Amit', partnerB: 'Janaki', heading: 'Together with their families', message: 'invite you to celebrate their wedding', date: '2027-02-19', time: '19:00', city: 'Udaipur, Rajasthan', familyLine: 'With the blessings of both families' },
+      invite: { show: true, blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear family & friends', hosts: 'The families of the bride and groom',
         request: 'request the pleasure of your company at the wedding of their children', connector: 'weds', message: 'Like pearls on one thread, two families come together. We would love you there.' },
       countdown: { show: true, title: 'Until we say “yes”', style: 'classic' },
-      couple: { show: true, title: 'The Bride & Groom', photoA: 'asset:cameo-groom', nameA: 'Amit', bioA: 'Plans every trip down to the last chai stop (demo).', messageA: 'I knew on our first walk by the lake (demo).',
-        photoB: 'asset:cameo-bride', nameB: 'Janaki', bioB: 'Has a song for every moment (demo).', messageB: 'He laughed at all my terrible jokes (demo).' },
-      story: { show: true, title: 'Our Story', intro: 'A slow walk by a lake, and two families who already felt like one (demo).',
-        firstMet: 'We met at a friend’s wedding in Udaipur and talked until the last song (demo).',
+      couple: { show: true, title: 'The Bride & Groom', photoA: 'asset:cameo-groom', nameA: 'Amit', bioA: 'Plans every trip down to the last chai stop.', messageA: 'I knew on our first walk by the lake.',
+        photoB: 'asset:cameo-bride', nameB: 'Janaki', bioB: 'Has a song for every moment.', messageB: 'He laughed at all my terrible jokes.' },
+      story: { show: true, title: 'Our Story', intro: 'A slow walk by a lake, and two families who already felt like one.',
+        firstMet: 'We met at a friend’s wedding in Udaipur and talked until the last song.',
         milestones: [
-          { title: 'The first walk', when: 'Winter 2023', text: 'A long walk round the lake at sunset (demo).', photo: 'asset:tile-pond' },
-          { title: 'The families meet', when: 'Spring 2025', text: 'Tea, laughter and far too many sweets (demo).', photo: 'asset:tile-jaali' },
-          { title: 'The ring', when: 'Diwali 2025', text: 'A quiet question under the lamps (demo).', photo: 'asset:tile-rings' }
+          { title: 'The first walk', when: 'Winter 2023', text: 'A long walk round the lake at sunset.', photo: 'asset:tile-pond' },
+          { title: 'The families meet', when: 'Spring 2025', text: 'Tea, laughter and far too many sweets.', photo: 'asset:tile-jaali' },
+          { title: 'The ring', when: 'Diwali 2025', text: 'A quiet question under the lamps.', photo: 'asset:tile-rings' }
         ], coupleMessage: 'Two pearls, one thread. Come and celebrate with us.' },
-      family: { show: true, title: 'With the blessings of', brideTitle: 'The bride’s family', brideFamily: 'Smt. & Shri Sharma (demo)\nGrandparents: Smt. & Shri Sharma (demo)', groomTitle: 'The groom’s family', groomFamily: 'Smt. & Shri Verma (demo)\nGrandparents: Smt. & Shri Verma (demo)', message: 'With love and blessings from both families.' },
+      family: { show: true, title: 'With the blessings of', brideTitle: 'The bride’s family', brideFamily: 'Smt. & Shri Sharma\nGrandparents: Smt. & Shri Sharma', groomTitle: 'The groom’s family', groomFamily: 'Smt. & Shri Verma\nGrandparents: Smt. & Shri Verma', message: 'With love and blessings from both families.' },
       events: { show: true, title: 'The Celebrations', layout: 'spotlight', timer: 'none', items: [
-        { name: 'Haldi', date: '2027-02-17', start: '10:00', end: '', venue: 'Courtyard of the haveli (demo)', description: 'Turmeric, marigolds and a lot of laughter.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Shades of yellow' },
-        { name: 'Mehendi', date: '2027-02-17', start: '16:00', end: '', venue: 'Lakeside lawn (demo)', description: 'Henna, folk songs and sunset by the water.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Greens and pastels' },
-        { name: 'Sangeet', date: '2027-02-18', start: '19:30', end: '', venue: 'The pearl hall (demo)', description: 'Two families, one dance floor.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Glamorous evening wear' },
-        { name: 'Pheras', date: '2027-02-19', start: '19:00', end: '', venue: 'Mandap by the lake (demo)', description: 'Seven promises under the stars.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional Indian' },
-        { name: 'Reception', date: '2027-02-20', start: '20:00', end: '', venue: 'Palace terrace (demo)', description: 'Dinner, toasts and celebration.', photo: '', style: 'classic', tone: 'auto', dressCode: variant === 'blush' ? 'Blush, ivory and rose gold' : 'Ivory and gold' } ]},
-      venue: { show: true, title: 'Venue & Directions', showMap: true, locations: [{ label: 'Wedding', name: 'Lakeside palace (demo venue)', address: 'Lake Pichola, Udaipur, Rajasthan', mapsUrl: '' }], parking: 'Valet parking at the main gate (demo).', note: 'The venue in this demo is illustrative.' },
-      stay: { show: true, title: 'Stay & Travel', intro: 'Rooms are held for our guests (demo).', hotels: [
-          { name: 'Lakeside palace guest wing (demo)', address: 'Lake Pichola, Udaipur', rooms: 'Rooms held for wedding guests', checkIn: '14:00', checkOut: '12:00', note: 'Mention the wedding when you book (demo).' } ],
-        shuttles: [{ route: 'Udaipur airport → venue (demo)', times: 'Every hour, 17–19 Feb' }], contacts: [] },
+        { name: 'Haldi', date: '2027-02-17', start: '10:00', end: '', venue: 'Courtyard of the haveli', description: 'Turmeric, marigolds and a lot of laughter.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Shades of yellow' },
+        { name: 'Mehendi', date: '2027-02-17', start: '16:00', end: '', venue: 'Lakeside lawn', description: 'Henna, folk songs and sunset by the water.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Greens and pastels' },
+        { name: 'Sangeet', date: '2027-02-18', start: '19:30', end: '', venue: 'The pearl hall', description: 'Two families, one dance floor.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Glamorous evening wear' },
+        { name: 'Pheras', date: '2027-02-19', start: '19:00', end: '', venue: 'Mandap by the lake', description: 'Seven promises under the stars.', photo: '', style: 'classic', tone: 'auto', dressCode: 'Traditional Indian' },
+        { name: 'Reception', date: '2027-02-20', start: '20:00', end: '', venue: 'Palace terrace', description: 'Dinner, toasts and celebration.', photo: '', style: 'classic', tone: 'auto', dressCode: variant === 'blush' ? 'Blush, ivory and rose gold' : 'Ivory and gold' } ]},
+      venue: { show: true, title: 'Venue & Directions', showMap: true, locations: [{ label: 'Wedding', name: 'Lakeside palace', address: 'Lake Pichola, Udaipur, Rajasthan', mapsUrl: '' }], parking: 'Valet parking at the main gate.', note: 'The venue shown here is illustrative.' },
+      stay: { show: true, title: 'Stay & Travel', intro: 'Rooms are held for our guests.', hotels: [
+          { name: 'Lakeside palace guest wing', address: 'Lake Pichola, Udaipur', rooms: 'Rooms held for wedding guests', checkIn: '14:00', checkOut: '12:00', note: 'Mention the wedding when you book.' } ],
+        shuttles: [{ route: 'Udaipur airport → venue', times: 'Every hour, 17–19 Feb' }], contacts: [] },
       gallery: { show: true, title: 'Moments', items: [
         { photo: 'asset:tile-pond', caption: 'Lotus pond' }, { photo: 'asset:tile-rings', caption: 'Two rings' }, { photo: 'asset:tile-mandap', caption: 'The mandap' }, { photo: 'asset:tile-jaali', caption: 'Jaali window' } ]},
       info: { show: true, title: 'Good to Know', intro: 'A few details for a perfect celebration.', items: [
@@ -95,9 +95,9 @@ export function motiConfig({ id, name, variant, palette, summary }) {
         { icon: 'weather', title: 'Weather', text: 'Pleasant days and cool evenings (12–26 °C).' } ]},
       contacts: { show: false, title: 'For any help', items: [] },
       faq: { show: true, title: 'Questions & Answers', items: [
-        { q: 'Can I bring children?', a: 'Of course. Little ones are very welcome (demo).' },
+        { q: 'Can I bring children?', a: 'Of course. Little ones are very welcome.' },
         { q: 'What should I wear?', a: 'Each celebration has its own colours, shown as little dots under The Celebrations.' },
-        { q: 'Is there parking?', a: 'Yes, valet parking at the main gate (demo).' } ]},
+        { q: 'Is there parking?', a: 'Yes, valet parking at the main gate.' } ]},
       custom: { show: false, items: [] },
       rsvp: { show: true, title: 'Kindly Respond', note: 'Please let us know by 1 February.', deadline: '2027-02-01', allowGuestCount: true, maxGuests: 5, askEvents: true, askDiet: true },
       closing: { show: true, title: 'With Love & Gratitude', monogram: 'A & J', message: 'Thank you for being part of our story.', coupleMessage: 'We can’t wait to celebrate with you.', signature: 'Amit & Janaki' }

@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'We close the lane in', events: 'The evening', venue: 'Which lane', info: 'House to house', rsvp: 'Is your house coming?' },
   demo: {
     cover: { partnerA: 'Lane Four Party', subtitle: 'every house, one long table', heading: 'Neighbours, come out', message: 'No cars, no speeches. Forty chairs, eleven kitchens and one very long tablecloth.', date: '2027-11-20', time: '17:00', city: 'Altinho, Panaji' },
-    invite: { greeting: 'Dear neighbours, old and new', hosts: 'The Lane Four families (demo)', request: 'are pulling their tables together for the', message: 'If you moved in last week, this is the easiest way to learn all our names. If you have lived here forty years, please bring the stories.' },
+    invite: { greeting: 'Dear neighbours, old and new', hosts: 'The Lane Four families', request: 'are pulling their tables together for the', message: 'If you moved in last week, this is the easiest way to learn all our names. If you have lived here forty years, please bring the stories.' },
     events: [['Tables out, bunting up', '17:00', '18:00', 'Bring one chair per person. Children are in charge of the bunting.'], ['Games in the lane', '18:00', '19:30', 'Lagori, a sack race, and carrom under the street lamp.', 'Shoes you can run in'], ['One long dinner', '19:30', '21:30', 'Every house brings one dish. Vegetarian dishes have their own end of the table.'], ['Music, then sweeping', '21:30', '22:00', 'Two guitars and a dholak. We finish at ten and clean up together.']],
-    venue: ['Lane Four (demo)', 'Altinho, Panaji, Goa', 'Start at the blue house on the corner (demo)'],
+    venue: ['Lane Four', 'Altinho, Panaji, Goa', 'Start at the blue house on the corner'],
     info: [['food', 'One dish', 'Enough for eight. Write what is in it on a card.'], ['parking', 'Cars', 'Please move them by four. The school ground is open.'], ['weather', 'If it rains', 'We shift to the hall next to the bakery.'], ['essentials', 'Less rubbish', 'Bring your own plate and glass.']],
     rsvp: 'One reply for each house is enough. Tell us how many chairs.', deadline: '2027-11-14', closing: ['See you outside', 'Just follow the flags.', 'Ninette, Suresh & Farida, for Lane Four']
   }

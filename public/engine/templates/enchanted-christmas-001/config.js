@@ -59,7 +59,7 @@ export const config = {
     "show": true,
     "blessing": "",
     "greeting": "Dear friends & family",
-    "hosts": "Daniel & Jessica (demo)",
+    "hosts": "Daniel & Jessica",
     "request": "would love you to join them on Christmas Eve",
     "message": "Come in from the cold — there is a seat for you by the fire."
   },
@@ -79,7 +79,7 @@ export const config = {
         "date": "2027-12-24",
         "start": "19:00",
         "end": "",
-        "venue": "The drawing room (demo)",
+        "venue": "The drawing room",
         "description": "Mulled cider, carols and the lighting of the last candles.",
         "style": "classic",
         "tone": "auto",
@@ -90,7 +90,7 @@ export const config = {
         "date": "2027-12-24",
         "start": "20:30",
         "end": "",
-        "venue": "The long table (demo)",
+        "venue": "The long table",
         "description": "Roast, plum cake and stories from every year.",
         "style": "classic",
         "tone": "auto",
@@ -101,7 +101,7 @@ export const config = {
         "date": "2027-12-24",
         "start": "23:45",
         "end": "00:30",
-        "venue": "By the fire (demo)",
+        "venue": "By the fire",
         "description": "We open one present each as the clock strikes twelve.",
         "style": "classic",
         "tone": "auto",
@@ -116,14 +116,14 @@ export const config = {
     "locations": [
       {
         "label": "Home",
-        "name": "Pinecrest Cottage (demo)",
+        "name": "Pinecrest Cottage",
         "address": "Landour, Mussoorie, Uttarakhand",
         "landmark": "",
         "mapsUrl": ""
       }
     ],
     "parking": "",
-    "note": "The venue in this demo is illustrative."
+    "note": "The venue shown here is illustrative."
   },
   "family": {
     "show": false,

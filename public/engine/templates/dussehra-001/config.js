@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Until Ravan falls', events: 'Order of the evening', venue: 'The maidan', info: 'Before you come', rsvp: 'Shall we save you a place?' },
   demo: {
     cover: { partnerA: 'Gomti Vihar Residents', subtitle: 'invite you to Ravan Dahan on the maidan', heading: 'Vijayadashami 2027', message: 'Our own Ramlila, a forty-foot Ravan made by the colony’s children, and one very loud minute after sunset.', date: '2027-10-09', time: '17:00', city: 'Lucknow, Uttar Pradesh' },
-    invite: { blessing: '॥ जय श्री राम ॥', greeting: 'Dear families of the colony', hosts: 'The Ramlila Committee, Gomti Vihar (demo)', request: 'invite you to celebrate the victory of Shri Ram', message: 'For three weeks our children have cut, pasted and painted ten heads. Come and clap for them before the arrow flies.' },
+    invite: { blessing: '॥ जय श्री राम ॥', greeting: 'Dear families of the colony', hosts: 'The Ramlila Committee, Gomti Vihar', request: 'invite you to celebrate the victory of Shri Ram', message: 'For three weeks our children have cut, pasted and painted ten heads. Come and clap for them before the arrow flies.' },
     events: [['The fair opens', '17:00', '18:00', 'Swings, chaat, bows and gadas for the little ones.'], ['Last scene of the Ramlila', '18:00', '19:00', 'Ram and Ravan meet. Our actors are your neighbours.', 'Anything festive, cotton is best'], ['Ravan Dahan', '19:00', '19:30', 'The arrow, the fire and ten minutes of fireworks.'], ['Aarti & prasad', '19:30', '20:30', 'Ram ji’s aarti, then hot jalebi and kachori.']],
-    venue: ['Gomti Vihar Maidan (demo)', 'Gomti Nagar, Lucknow, Uttar Pradesh', 'Gate 2, beside the water tank (demo)'],
+    venue: ['Gomti Vihar Maidan', 'Gomti Nagar, Lucknow, Uttar Pradesh', 'Gate 2, beside the water tank'],
     info: [['info', 'Stand safe', 'Please stay behind the rope. The effigy falls to the north.'], ['etiquette', 'Little ones', 'It gets loud. Carry cotton for small ears.'], ['weather', 'Clean air', 'We use green crackers only, for ten minutes.'], ['parking', 'Parking', 'School ground, two minutes on foot.']],
     rsvp: 'Tell us how many are coming, so there is jalebi for all.', deadline: '2027-10-06', closing: ['Happy Dussehra', 'May the good in your home win every day, not only today.', 'Gomti Vihar Residents']
   }

@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'The first bhajan in', events: 'The evening', venue: 'Where we will sing', info: 'Before you come', rsvp: 'Will you sing with us?' },
   demo: {
     cover: { partnerA: 'The Purohit Family', subtitle: 'invites you to a Bhajan Sandhya', heading: 'An evening of bhajans', message: 'Songs of Meera, Kabir and Surdas on our terrace by the lake. Listen, clap or sing along.', date: '2027-11-20', time: '18:30', city: 'Udaipur, Rajasthan' },
-    invite: { blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear friends of music', hosts: 'Kamla & Girdhari Purohit (demo)', request: 'invite you to an evening of bhajans at our home', message: 'Dadi has sung with this harmonium for forty years. This time the whole lane is singing with her.' },
+    invite: { blessing: '॥ श्री गणेशाय नमः ॥', greeting: 'Dear friends of music', hosts: 'Kamla & Girdhari Purohit', request: 'invite you to an evening of bhajans at our home', message: 'Dadi has sung with this harmonium for forty years. This time the whole lane is singing with her.' },
     events: [['Lamp lighting & Ganesh vandana', '18:30', '19:00', 'We light the lamp together and begin with a prayer to Ganesh ji.', 'Light traditional wear'], ['Bhajans of Meera & Kabir', '19:00', '20:45', 'Harmonium, tabla, tanpura and manjira. Song sheets are on every mat.'], ['Your bhajan', '20:45', '21:15', 'The mat is open. Sing one bhajan you love.'], ['Aarti & prasadi', '21:15', '22:00', 'Aarti, then a simple dinner on the terrace.']],
-    venue: ['Purohit Haveli (demo)', 'Old City, Udaipur, Rajasthan', 'Lane beside the lake steps (demo)'],
+    venue: ['Purohit Haveli', 'Old City, Udaipur, Rajasthan', 'Lane beside the lake steps'],
     info: [['etiquette', 'Seating', 'We sit on floor mats. Chairs are kept for elders.'], ['info', 'Shoes', 'Please leave them at the rack by the gate.'], ['food', 'Dinner', 'Vegetarian, without onion or garlic.'], ['gift', 'Want to sing?', 'Tell us your bhajan and your scale.']],
     rsvp: 'Tell us how many mats to spread, and who will sing.', deadline: '2027-11-16', closing: ['See you at sandhya', 'Come a little early. The lake is lovely when the lamps are lit.', 'The Purohits']
   }

@@ -17,9 +17,9 @@ export const config = design({
   titles: { countdown: 'Going to press in', events: 'The evening’s programme', venue: 'On location', info: 'Small notices', rsvp: 'Letters to the editor', closing: 'Stop press' },
   demo: {
     cover: { partnerA: 'Tanvi', subtitle: 'turns 30', heading: 'The Daily Birthday', message: 'After ten years of late trains, good friends and one brave haircut, she is throwing a party.', date: '2027-07-17', time: '19:30', city: 'Indiranagar, Bengaluru' },
-    invite: { blessing: '', greeting: 'From our own correspondents', hosts: 'Rohan & Mitali Kulkarni (demo)', request: 'invite you to our sister’s thirtieth birthday', message: 'Sources close to the family confirm chaat, a long playlist and a chocolate cake. Tanvi has asked for no speeches. We have planned three.' },
+    invite: { blessing: '', greeting: 'From our own correspondents', hosts: 'Rohan & Mitali Kulkarni', request: 'invite you to our sister’s thirtieth birthday', message: 'Sources close to the family confirm chaat, a long playlist and a chocolate cake. Tanvi has asked for no speeches. We have planned three.' },
     events: [['Doors open', '19:30', '20:30', 'Pani puri at the live counter and a drink of your choice.', 'Black, white, a little red'], ['Three short speeches', '20:30', '21:00', 'One school friend, one flatmate and Aai. Two minutes each.'], ['Cake, then the dance floor', '21:00', '23:30', 'Songs from 1997 to now. Dinner stays open until eleven.']],
-    venue: ['The Terrace Room (demo)', '12th Main, Indiranagar, Bengaluru', 'Third floor, take the lift beside the bookshop (demo)'],
+    venue: ['The Terrace Room', '12th Main, Indiranagar, Bengaluru', 'Third floor, take the lift beside the bookshop'],
     info: [['dress', 'What to wear', 'Newspaper colours: black, white and one red thing.'], ['camera', 'One old photo', 'Bring a print from her twenties for the photo wall.'], ['kids', 'Children and partners', 'Both are welcome. There is a quiet room for little ones.'], ['transport', 'Getting there', 'The metro is a ten-minute walk. Parking on the lane is limited.']],
     rsvp: 'Write back so that we can count chairs and plates.', deadline: '2027-07-10', closing: ['Hold the front page', 'The story is better with you in it. See you on Saturday.', 'Rohan, Mitali and Aai']
   }

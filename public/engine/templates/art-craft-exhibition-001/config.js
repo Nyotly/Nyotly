@@ -15,10 +15,10 @@ export const config = design({
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The paint dries in', events: 'In the gallery', venue: 'Where it hangs', info: 'Small notes', rsvp: 'Coming to look?' },
   demo: {
-    cover: { partnerA: 'Wet Paint', subtitle: 'Gulmohar Bay School (demo)', heading: 'Art and craft exhibition', message: 'Two hundred pictures, pots and paper birds made by children from Nursery to Class 8.', date: '2027-08-21', time: '10:00', city: 'Panaji, Goa' },
-    invite: { greeting: 'Dear families', hosts: 'Lourdes Pinto, art teacher, and 214 artists (demo)', request: 'invite you to our art and craft exhibition', message: 'Every child in school has one work on the wall. Ask your child to be your guide. They know the story behind each colour.' },
+    cover: { partnerA: 'Wet Paint', subtitle: 'Gulmohar Bay School', heading: 'Art and craft exhibition', message: 'Two hundred pictures, pots and paper birds made by children from Nursery to Class 8.', date: '2027-08-21', time: '10:00', city: 'Panaji, Goa' },
+    invite: { greeting: 'Dear families', hosts: 'Lourdes Pinto, art teacher, and 214 artists', request: 'invite you to our art and craft exhibition', message: 'Every child in school has one work on the wall. Ask your child to be your guide. They know the story behind each colour.' },
     events: [['Gallery opens', '10:00', '13:00', 'Paintings, clay, block prints and a paper garden you can walk through.'], ['Make one with us', '11:00', '12:15', 'Parents and children print a cotton bag together. All colours are provided.', 'Old clothes'], ['Craft table', '10:30', '13:00', 'Cards, pots and bookmarks by the children. The money buys paints for the art room.']],
-    venue: ['Gulmohar Bay School, Art Block (demo)', 'Miramar, Panaji, Goa', 'First floor, follow the painted footprints (demo)'],
+    venue: ['Gulmohar Bay School, Art Block', 'Miramar, Panaji, Goa', 'First floor, follow the painted footprints'],
     info: [['etiquette', 'Look, don’t lean', 'Some of the paint really is wet.'], ['kids', 'Find your artist', 'Works are hung by class. Lists are at the door.'], ['camera', 'Photographs', 'Yes, but without flash, please.'], ['gift', 'Take it home', 'Each child carries their work home after 1 PM.']],
     rsvp: 'Tell us how many are coming, so we can cut enough cotton bags.', deadline: '2027-08-16', closing: ['Mind the wet paint', 'And please ask them about it. That is their favourite part.', 'The art room, Gulmohar Bay School']
   }

@@ -16,9 +16,9 @@ export const config = design({
   titles: { countdown: 'We pack the basket in', events: 'On the blanket', venue: 'Under which tree', info: 'In your bag', rsvp: 'Shall we pack for you?' },
   demo: {
     cover: { partnerA: 'Mango Tree Picnic', subtitle: 'one blanket, all our friends', heading: 'Sunday, before it gets hot', message: 'The Alphonsos are ripe, the grass is dry and the sea is a short walk away.', date: '2027-04-25', time: '07:30', city: 'Nagaon, Alibaug' },
-    invite: { greeting: 'Dear sleepyheads', hosts: 'Mugdha & Kedar Sathe (demo)', request: 'want you out of bed early for the', message: 'Two crates of mangoes, four badminton rackets and no plan after eleven. We will be home before the sun gets serious.' },
+    invite: { greeting: 'Dear sleepyheads', hosts: 'Mugdha & Kedar Sathe', request: 'want you out of bed early for the', message: 'Two crates of mangoes, four badminton rackets and no plan after eleven. We will be home before the sun gets serious.' },
     events: [['Tea on the grass', '07:30', '08:15', 'Ginger tea from the flask, and a warm bun maska for the drivers.', 'Hat, cotton, easy sandals'], ['Badminton, badly', '08:15', '09:30', 'Doubles, no umpire. Cards on the blanket for everyone else.'], ['The basket opens', '09:30', '11:00', 'Batata vada, chutney sandwiches, dadpe pohe and as many mangoes as you can eat. All vegetarian.']],
-    venue: ['Sathe orchard (demo)', 'Nagaon, Alibaug, Maharashtra', 'Third mango tree from the well (demo)'],
+    venue: ['Sathe orchard', 'Nagaon, Alibaug, Maharashtra', 'Third mango tree from the well'],
     info: [['essentials', 'Bring', 'A water bottle, a hat and a small towel. Mangoes drip.'], ['weather', 'Heat', 'There is shade all morning. We pack up by eleven.'], ['kids', 'Children', 'The well is covered. A swing hangs on the second tree.'], ['transport', 'Getting here', 'From Mumbai, come on Saturday. The jetty is an hour from here.']],
     rsvp: 'Tell us how many are coming, and if anyone cannot eat nuts.', deadline: '2027-04-21', closing: ['Leave only footprints', 'We carry every wrapper home. The peels go to the cow next door.', 'Mugdha & Kedar']
   }

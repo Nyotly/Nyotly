@@ -50,13 +50,13 @@ export const config = {
 
   demo: {
     cover: { partnerA: 'Vihaan', partnerB: '', subtitle: 'turns 7', heading: 'Come fly kites with', message: 'Seven years old and already the best kite flyer on the street. Come up to the terrace and try to cut his kite.', date: '2028-01-15', time: '16:00', city: 'Ahmedabad, Gujarat' },
-    invite: { show: true, blessing: '', greeting: 'Dear friends & family', hosts: 'Neha & Karan Patel (demo)', request: 'invite you to the seventh birthday of their son', message: 'Bring your own kite if you have a lucky one. We will have plenty of kites, manja and sunscreen for everyone.' },
+    invite: { show: true, blessing: '', greeting: 'Dear friends & family', hosts: 'Neha & Karan Patel', request: 'invite you to the seventh birthday of their son', message: 'Bring your own kite if you have a lucky one. We will have plenty of kites, manja and sunscreen for everyone.' },
     countdown: { show: true, title: 'Until the kites go up', style: 'classic' },
     events: { show: true, title: 'The party', layout: 'spotlight', timer: 'none', items: [
-      { name: 'Kites on the terrace', date: '2028-01-15', start: '16:00', end: '', venue: 'Our terrace (demo)', description: 'Kites, charkhis and a lot of shouting. Grown-ups hold the charkhi.', style: 'classic', tone: 'auto', dressCode: 'Caps and sunglasses' },
-      { name: 'Cake & magic show', date: '2028-01-15', start: '17:45', end: '', venue: 'Our terrace (demo)', description: 'Candles at sunset, then a magician with a very small rabbit.', style: 'classic', tone: 'auto', dressCode: '' },
-      { name: 'Dinner', date: '2028-01-15', start: '19:00', end: '20:30', venue: 'Downstairs (demo)', description: 'Undhiyu and puri for the grown-ups, pizza for everyone else.', style: 'classic', tone: 'auto', dressCode: '' } ]},
-    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Our home (demo)', address: 'Navrangpura, Ahmedabad, Gujarat', landmark: '', mapsUrl: '' }], parking: '', note: 'The address in this demo is illustrative.' },
+      { name: 'Kites on the terrace', date: '2028-01-15', start: '16:00', end: '', venue: 'Our terrace', description: 'Kites, charkhis and a lot of shouting. Grown-ups hold the charkhi.', style: 'classic', tone: 'auto', dressCode: 'Caps and sunglasses' },
+      { name: 'Cake & magic show', date: '2028-01-15', start: '17:45', end: '', venue: 'Our terrace', description: 'Candles at sunset, then a magician with a very small rabbit.', style: 'classic', tone: 'auto', dressCode: '' },
+      { name: 'Dinner', date: '2028-01-15', start: '19:00', end: '20:30', venue: 'Downstairs', description: 'Undhiyu and puri for the grown-ups, pizza for everyone else.', style: 'classic', tone: 'auto', dressCode: '' } ]},
+    venue: { show: true, title: 'Where', showMap: true, locations: [{ label: 'Home', name: 'Our home', address: 'Navrangpura, Ahmedabad, Gujarat', landmark: '', mapsUrl: '' }], parking: '', note: 'The address shown here is illustrative.' },
     family: { show: false, title: '', blessing: '', brideTitle: '', brideFamily: '', groomTitle: '', groomFamily: '', message: '' },
     star: { show: true, title: 'Seven and undefeated', photo: 'asset:champ', line: 'Vihaan, king of the terrace', text: '', facts: [{ k: 'Kites cut last January', v: 'Eleven, and one clothesline' }, { k: 'Lucky colour', v: 'Pink. Do not argue' }, { k: 'Trains on', v: 'Til chikki' }] },
     gallery: { show: true, title: 'In the kite shop', items: [{ photo: 'asset:hug', caption: 'His charkhi holder and best friend' }, { photo: 'asset:cake', caption: 'Turning six, minus one tooth' }, { photo: 'asset:gift', caption: 'It was a kite. It is always a kite' }] },
