@@ -1,23 +1,20 @@
 import { design } from '../../kit.js';
-// School picnic: the guest drives the yellow school bus out of town. The school slides away, mustard fields and date palms arrive,
-// then a checked cloth unfolds on the grass and lunch appears. Set in winter Bengal, where December and January are picnic season
-// and clay pots on date palms collect the sap for nolen gur. No fixed date. Demo: Saturday 4 December 2027.
-// Art: scripts/art/d_school_picnic.py.
+// School picnic in winter Bengal: a bus window white with breath. The guest slides it open and the mustard fields come in (own.js). Date palms carry clay pots of sap for nolen gur. School and people are invented.
+// Artwork: lit date palm, bus, ducks and children made by scripts/art/lit. No fixed date in the year; sample date Saturday, 4 December 2027.
 // the bus stops are at the school gate, the rest at the farm
 const stop = ([name, start, end, description, dressCode], i) => ({ name, date: '2027-12-04', start, end, venue: i % 3 ? 'Khejurtala Farm Garden' : 'School gate', description, style: 'classic', tone: 'auto', dressCode: dressCode || '' });
 export const config = design({
   id: 'school-picnic-001', name: 'The Picnic Bus', occasion: 'education', for: ['school-picnic'], titleSuffix: 'School picnic invitation',
   words: { name: 'Class or school name', sub: 'Line below (e.g. where the bus goes)', date: 'Picnic date', time: 'Bus leaves at' },
-  card: { opens: 'Drive the bus to the picnic', style: 'Playful', palette: 'light',
-    summary: 'A school picnic invitation: guests drag a yellow school bus out of town to the fields, a checked cloth unfolds and lunch is laid on the grass.',
-    features: ['Drive-the-bus opening', 'Original countryside artwork', 'Bus and lunch timings', 'Packing list for parents', 'Countdown on wheels', 'Map and directions', 'Reply and headcount'] },
+  card: { opens: 'Slide the bus window open', style: 'Playful', palette: 'light',
+    summary: 'A school picnic invitation: a bus window that always sticks. Your guest slides it open, the wind and the mustard fields rush in, and the class is off for the day.',
+    features: ['A bus window to slide open', 'Ducks to call on the pond', 'Your words on the consent slip', 'Days on the bus board', 'A bus, a buried treasure, luchi and the way home', 'Photos in the window seats', 'A village road to the farm', 'Clay sap pots for your notes', 'The guest’s name on a misty window', 'One last ball to hit'] },
   fonts: ['Titan One', 'Rubik:wght@400;500;600;700'],
   palette: { bus: '#FDBB16', leaf: '#4FA23A', red: '#C92A1E', sky: '#6CCBF3', page: '#F4FBE6', ink: '#1F3A1C' },
-  look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'round', info: 'list' },
-  live: true, acts: { leave: [200, 540, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'x', by: 210, dir: 1 }, kicker: 'Seat belts on', sayKick: 'All aboard with', prompt: 'Drag the bus to the picnic', label: 'Invitation: school picnic',
-    steps: [[250, 'cloth'], [900, 'lunch']], nameAt: 1700, leaveAt: 5200, bits: { n: 14, cls: 'spleaf' } },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:44:00Z',
+  opening: { kicker: 'This one always sticks', sayKick: 'All aboard for the', prompt: 'Slide the window open', label: 'Invitation: school picnic' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The bus leaves in', events: 'The day, stop by stop', venue: 'Where we are going', info: 'Pack this bag', rsvp: 'Save a seat' },
   demo: {
     cover: { partnerA: 'Class 5 Winter Picnic', subtitle: 'Shimul Lane School', heading: 'One bus, one day, no homework', message: 'We are off to the fields for the day. Please read the timings and save your child’s seat.', date: '2027-12-04', time: '08:00', city: 'Kolkata to Baruipur' },
@@ -28,4 +25,9 @@ export const config = design({
     rsvp: 'Reply by Monday so that we can fix the seats and the lunch.', deadline: '2027-11-29', closing: ['Window seats go fast', 'Send the reply, sign the slip, and pack a cap.', 'Your Class 5 teachers']
   }
 });
+config.demo.gallery = { show: true, title: 'Window seats', items: [{ photo: 'asset:left', caption: 'Neel, who has packed for a week' }, { photo: 'asset:right', caption: 'Mithi, on her third banana' }] };
+config.assets = {
+  left: { src: '/assets/nyotly-birthday/02-children/boy-explorer-d.webp', alt: 'A sample photograph of a boy dressed to explore' },
+  right: { src: '/assets/nyotly-birthday/02-children/girl-sunflower-c.webp', alt: 'A sample photograph of a girl with a sunflower' }
+};
 export default config;

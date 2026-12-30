@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Music festival: a sunset poster of a festival in an orange orchard near Nagpur (the Orange City; the winter crop is picked from about
-// November to January). The guest touches three stages; each one lights up, then the ferris wheel starts to turn.
-// Art: scripts/art/d_music_festival.py. No fixed date in the year. Demo: Friday 10 to Sunday 12 December 2027. Festival and artists are invented.
+// Music festival in an orange orchard near Nagpur: one enormous orange. The guest pulls the peel down in a long curl; inside is a sun, and a stage with everybody on it (own.js). Bands and people are invented.
+// Artwork: lit orange, players, tanpura and basket from scripts/art/lit. No fixed day; sample dates 10 to 12 December 2027.
 export const config = design({
   id: 'music-festival-001', name: 'Orange Orchard', occasion: 'entertainment', for: ['music-festival'], titleSuffix: 'Music Festival invitation',
   words: { name: 'Festival name', sub: 'Line below (e.g. days, stages and place)', date: 'First day', time: 'Gates open at' },
-  card: { opens: 'Light up three stages', style: 'Playful', palette: 'festive',
-    summary: 'A music festival invitation: guests touch three stages in an orange orchard, each one lights up with its crowd, and the ferris wheel starts turning at sunset.',
-    features: ['Light-the-stages opening', 'Original orchard poster, phone and laptop', 'Day-wise line-up', 'Camping, shuttle and entry notes', 'Countdown to gates', 'Venue with Google Maps', 'Guest count by RSVP', 'Festival music'] },
+  card: { opens: 'Peel the orange', style: 'Playful', palette: 'festive',
+    summary: 'A music festival invitation: one enormous orange. Your guest pulls the peel down in one long curl, and inside there is a sun, and a stage with everybody already playing.',
+    features: ['An orange to peel', 'A big wheel to turn', 'Your words on a fruit crate', 'Days on the giant orange', 'A brass band, a stage and a morning raga', 'Photos in the tent doors', 'A tractor to the orchard', 'Marmalade jars for your notes', 'The guest’s name at the top of the bill', 'Fruit to pick on the way home'] },
   fonts: ['Bagel Fat One', 'Hanken Grotesk:wght@400;500;600;700;800'],
   palette: { orange: '#FF7A1F', pink: '#FF4F8B', green: '#1F7A4D', plum: '#4A0D33', pith: '#FFF0D2' },
-  look: { foot: 'wide', cover: 'full', cards: 'tag', count: 'round', info: 'chips' }, coverWide: 'wide.svg',
-  live: 'wide', acts: { leave: [200, 352, 2.6], rsvp: { cam: [200, 430, 400], ar: 1 } },
-  opening: { act: 'each', kicker: 'The stages are waiting', sayKick: 'A festival of music', prompt: 'Touch the three stages', label: 'Invitation: music festival',
-    steps: [[80, 'wheel'], [300, 'sun']], nameAt: 1100, leaveAt: 4800 },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:44:00Z',
+  opening: { kicker: 'In one piece, please', sayKick: 'A festival of music', prompt: 'Pull the peel down', label: 'Invitation: music festival' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Gates open in', events: 'Who plays when', venue: 'Find the festival', info: 'Before you pack', rsvp: 'Are you coming?' },
   demo: {
     cover: { partnerA: 'Santra Fields', subtitle: 'Three days in an orange orchard', heading: 'A small music festival', message: 'Folk at breakfast, bands at sunset and brass after dark.', date: '2027-12-10', time: '15:00', city: 'Near Nagpur, Maharashtra' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Tell us how many of you are coming and which days.', deadline: '2027-11-30', closing: ['See you under the trees', 'Leave some room in your bag. Everyone goes home with oranges.', 'The Santra Fields crew']
   }
 });
+config.demo.gallery = { show: true, title: 'Two of the tents', items: [{ photo: 'asset:mitali', caption: 'Mitali Raut, folk songs before breakfast' }, { photo: 'asset:kabir', caption: 'Kabir of Kaapi Republic, looking for his drumstick' }] };
+config.assets = {
+  mitali: { src: '/assets/nyotly-birthday/04-adults/woman-floral-top-c.webp', alt: 'A sample photograph of a woman in a floral top' },
+  kabir: { src: '/assets/nyotly-birthday/04-adults/man-denim-shirt-c.webp', alt: 'A sample photograph of a man in a denim shirt' }
+};
 export default config;
