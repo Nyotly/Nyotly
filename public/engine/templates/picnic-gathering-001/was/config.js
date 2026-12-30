@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:38:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Picnic gathering: a branch heavy with ripe mangoes and an empty basket under it. The guest shakes the branch and they come down (own.js). Artwork: lit pieces made by
 // scripts/art/lit/picnic.py. Demo date: Sunday 25 April 2027 (free choice): late April is mango season on the Konkan coast; the picnic is early because of the heat.

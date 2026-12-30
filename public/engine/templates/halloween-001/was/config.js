@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:38:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Halloween: a pumpkin with a grin chalked on it. The guest carves along the line, the face lights up and somebody is home in the old bungalow (own.js). The hosts and the house are invented; everything is funny-scary, never nasty.
 // Artwork: lit pumpkin, bottles, broom and cake made by scripts/art/lit/kartik.py. Demo date: Sunday, 31 October 2027.

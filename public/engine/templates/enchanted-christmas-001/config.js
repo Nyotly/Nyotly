@@ -26,7 +26,7 @@ export const config = {
   },
 
   look: { cover: 'full', cards: 'own', count: 'own', info: 'own' },
-  decor: { cover: [] }, own: true, since: '2026-12-30T11:20:00Z', first: '2026-12-30T10:23:00Z',   // own.js: the opening and the page
+  decor: { cover: [] }, own: true, since: '2026-12-30T11:38:00Z', first: '2026-12-30T10:23:00Z',   // own.js: the opening and the page
   opening: { type: 'own', kicker: 'Dressed, but not lit', sayKick: 'You are invited to', prompt: 'Wind the lights round the tree', label: 'Invitation: light the Christmas tree' },
   music: { mood: 'festive', volume: .35, fadeInMs: 2500, optIn: true },
 

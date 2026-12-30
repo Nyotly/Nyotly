@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:38:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Fruit and Vegetable Day: a tuft of leaves in the soil. The guest pulls, a carrot comes out and its neighbours follow (own.js). School and children are invented.
 // Artwork: lit vegetables and cut fruit made by scripts/art/lit/kapda.py. Demo date: Friday, 3 September 2027.

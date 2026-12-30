@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:38:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Graduation party at home (not the ceremony): a graduate's cardboard model, still flat on the table. The guest pulls it up, the storeys rise one out of the other and the cap lands on the terrace (own.js).
 // Artwork: lit pieces made by scripts/art/lit/gatta.py. Demo date: Saturday 10 July 2027 (after the month of Muharram, which many Muslim families keep quiet).

@@ -9,7 +9,7 @@ export const config = design({
     features: ['A key to throw in the river', 'Locks to hang on the rail', 'Letter folded into a heart', 'Days in a box of chocolates', 'An umbrella for every hour', 'Photos in a locket', 'A rowing boat to the door', 'Sugar hearts for your notes', 'A lock with the guest’s name', 'One coconut, two straws'] },
   fonts: ['Gloock', 'Figtree:wght@400;500;600;700'],
   palette: { blush: '#FBE4E3', raspberry: '#A3123F', plum: '#3E1240', lamp: '#FFC98A', rose: '#E86A86' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T03:40:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:20:00Z', first: '2026-12-30T03:40:00Z',
   opening: { kicker: 'One lock, one key, one river', sayKick: 'Be our Valentines', prompt: 'Pull the key out', label: 'Invitation: a Valentine’s Day evening' },
   music: { mood: 'romantic', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

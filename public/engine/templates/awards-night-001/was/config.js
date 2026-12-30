@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T11:38:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Awards night: a velvet rope between the guest and the evening. They unhook it, the carpet unrolls and the flashbulbs go (own.js). Company and people are invented.
 // Artwork: lit lantern award, chandelier, musicians and spotlight from scripts/art/lit. No fixed day; sample date Saturday, 11 December 2027.
