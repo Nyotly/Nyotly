@@ -1,6 +1,4 @@
-networking-event-001
-networking-event-001@old
-brand-launch-001
-brand-launch-001@old
-school-reunion-001
-school-reunion-001@old
+blood-donation-camp-001
+blood-donation-camp-001@old
+music-recital-001
+music-recital-001@old
