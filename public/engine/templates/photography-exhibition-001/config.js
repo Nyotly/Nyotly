@@ -9,7 +9,7 @@ export const config = design({
     features: ['A print that develops as you rock it', 'Three prints under picture lamps', 'A box of photographic paper for your words', 'Days on a strip of film', 'Hot apple, a red tray and the old camera', 'Portraits that arrive as negatives', 'A jeep up the valley road', 'Lens apertures for your notes', 'A print signed with the guest’s name', 'A cord for the red light'] },
   fonts: ['Syncopate:wght@700', 'IBM Plex Sans:wght@400;500;600;700'],
   palette: { black: '#100809', safelight: '#FF3A24', silver: '#D9DADC', paper: '#F6F4F2', ink: '#F4EFED' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:11:00Z',
   opening: { kicker: 'Red light on', sayKick: 'An exhibition of photographs', prompt: 'Rock the tray, left and right', label: 'Invitation to a photography exhibition' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

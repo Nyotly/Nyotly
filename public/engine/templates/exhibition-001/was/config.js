@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T08:11:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Exhibition (company, design or product exhibition): black and white striped partitions stand in front of a dark hall.
 // The guest pulls them aside and the lights fall on everyday objects in glass cubes: a tiffin carrier, a brass lota,

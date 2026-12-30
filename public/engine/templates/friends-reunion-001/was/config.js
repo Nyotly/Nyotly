@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T08:11:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Friends reunion: one Delhi auto (green body, yellow hood) picks up three friends and all their luggage. The guest pulls it along the road.
 // Art: scripts/art/d_friends_reunion.py. No fixed date in the year. Demo: Saturday, 20 November 2027.

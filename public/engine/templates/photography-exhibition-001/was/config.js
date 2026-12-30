@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T08:11:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Photography exhibition: a darkroom bench under the red safelight. While the guest holds, the timer runs and a print comes up in
 // the tray, darkest tones first, as it does in real developer; then the white light goes on. The photograph is drawn by us.

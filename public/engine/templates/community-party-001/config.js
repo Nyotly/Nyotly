@@ -9,7 +9,7 @@ export const config = design({
     features: ['Two tables to push together', 'Four houses to knock at', 'Your words under a line of flags', 'Days in a hopscotch square', 'Stools, seven stones and one long dinner', 'Photos behind blue shutters', 'A sack race to the corner house', 'Pots with lids for your notes', 'A hand-painted house tile with the guest’s name', 'A broom for the last one out'] },
   fonts: ['Bungee', 'Figtree:wght@400;500;600;700;800'],
   palette: { sun: '#FFC928', cobalt: '#2B3FA8', red: '#C22A35', green: '#1F7540', lime: '#FFFBEC' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:11:00Z',
   opening: { kicker: 'The whole lane is coming', sayKick: 'Bring a chair to the', prompt: 'Push the table across', label: 'Invitation: a community party' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

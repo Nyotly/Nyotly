@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T08:11:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Community party: a lane of painted Goan houses in true perspective. The guest pulls the rope; five strings of bunting rise from house
 // to house, windows light and the long table fills with everyone's dishes. Art: scripts/art/d_community_party.py.
