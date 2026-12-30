@@ -1,17 +1,17 @@
 import { design } from '../../kit.js';
-// Office Inauguration: a glass office tower at blue hour. The guest pushes the scissors up through a cobalt satin ribbon; the ribbon
-// falls, the lobby opens and the floors light one after another. A small brass lamp stands at the side for the lamp lighting.
-// Art: scripts/art/d_office_inauguration.py. Demo date: Thursday 28 January 2027.
+// Office Inauguration: a glass office tower at blue hour. The guest takes the lift up the front of it and every floor it passes switches on (own.js). Below is a day in the office.
+// Artwork: original NYOTLY drawings, in own.js. Demo date: Thursday 28 January 2027.
 export const config = design({
   id: 'office-inauguration-001', name: 'First Lights On', occasion: 'housewarming', for: ['office-inauguration'], titleSuffix: 'Office Inauguration invitation',
   words: { name: 'Company name', sub: 'Line below the name', date: 'Inauguration date', time: 'Ribbon cutting time' },
-  card: { opens: 'Cut the cobalt satin ribbon', summary: 'Push the scissors through a satin ribbon and an office tower lights up floor by floor. Below: the ribbon cutting, the tour, visitor pass details, map and RSVP.', style: 'Modern', palette: 'dark' },
+  card: { opens: 'Take the lift up', style: 'Modern', palette: 'dark',
+    summary: 'An office inauguration invitation: a dark glass tower at dusk. Your guest takes the lift up and every floor it passes switches on, with people already at work.',
+    features: ['A lift that lights the floors', 'Windows with people in them', 'Letter behind sliding doors', 'Days on the lift display', 'Door signs to book for every hour', 'Photos from under a scanner', 'A metro on its line', 'Notes on a glass board', 'A visitor pass with the guest’s name', 'A switch panel for the last one out'] },
   fonts: ['Sora:wght@400;600;700', 'IBM Plex Sans:wght@400;600;700'], palette: ['#1B2438', '#2356E6', '#F4F6FA', '#FFD58A'],
-  look: { foot: 'scene', cover: 'split', cards: 'list', count: 'strip', info: 'grid', head: 'left' },
-  live: true, acts: { leave: [200, 600, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'y', by: 130, dir: -1 }, kicker: 'A new address for our work', sayKick: 'Inauguration of the new office of', prompt: 'Push the scissors up to cut', label: 'Invitation: Office Inauguration',
-    steps: [[60, 'cut'], [500, 'lit']], nameAt: 1700, leaveAt: 5000 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'A new address for our work', sayKick: 'Inauguration of the new office of', prompt: 'Take the lift up', label: 'Invitation: Office Inauguration' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Doors open in', events: 'Order of the evening', venue: 'Finding us', info: 'Before you arrive', rsvp: 'May we expect you?' },
   demo: {
     cover: { partnerA: 'Tarkash Analytics', subtitle: 'Our new address in Hyderabad', heading: 'Office Inauguration', message: 'Nine years, two borrowed rooms and one very small meeting table. We have finally moved, and we would like to show you around.', date: '2027-01-28', time: '16:30', city: 'Hyderabad, Telangana' },
@@ -22,4 +22,9 @@ export const config = design({
     rsvp: 'Please reply so that we can print your visitor pass.', deadline: '2027-01-22', closing: ['See you on the seventh floor', 'Thank you for the trust that brought us here.', 'The Tarkash team']
   }
 });
+config.demo.gallery = { show: true, title: 'Found on the photocopier', items: [{ photo: 'asset:imran', caption: 'Imran, who found the building' }, { photo: 'asset:sravani', caption: 'Sravani, who found the money' }] };
+config.assets = {
+  imran: { src: '/assets/nyotly-birthday/04-adults/man-navy-suit-a.webp', alt: 'A sample photograph of a man in a suit' },
+  sravani: { src: '/assets/nyotly-birthday/04-adults/woman-lilac-dress-d.webp', alt: 'A sample photograph of a woman smiling' }
+};
 export default config;
