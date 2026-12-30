@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-30T11:20:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T12:08:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Trade show: an empty hall and a roll of red carpet. The guest rolls it up the aisle, a pair of stalls lights up at every step and the name is on the banner at the far end (own.js). The forum and its makers are invented.
 // Artwork: lit goods, lathe, hard hat and van made by scripts/art/lit. Demo dates: Thursday 9 to Saturday 11 September 2027.
