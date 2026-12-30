@@ -1,3 +1,13 @@
+fashion-show-001
+fashion-show-001@old
+art-craft-exhibition-001
+art-craft-exhibition-001@old
+fruit-vegetable-day-001
+fruit-vegetable-day-001@old
+award-ceremony-001
+award-ceremony-001@old
+thank-you-gathering-001
+thank-you-gathering-001@old
 dance-performance-001
 dance-performance-001@old
 talent-show-001
