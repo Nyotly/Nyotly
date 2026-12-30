@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Mata ki Chowki: the darbar at home. The guest offers a chunri, the shringar and the flame; the kalash that stands for the Devi is
-// dressed, the jyot rises and her mukut shines. No face or figure is drawn. Art: scripts/art/d_mata_ki_chowki.py.
+// Mata ki Chowki: the darbar at home. A wish is tied as a knot in a chunri and untied when it comes true;
+// the guest unties it and the chunris part (own.js). Kalash, chunri and mukut stand for the Devi. No face or figure is drawn. Art: scripts/art/d_mata_ki_chowki.py and puja_pieces.py.
 // A chowki can be held on any chosen day. Demo date: Saturday 10 April 2027, inside Chaitra Navratri (7 to 15 April 2027; Drik Panchang, Prokerala, Hindutone).
 export const config = design({
   id: 'mata-ki-chowki-001', name: 'Laal Chunariya', occasion: 'puja', for: ['mata-ki-chowki'], titleSuffix: 'Mata ki Chowki invitation',
   words: { name: 'Family or host name', sub: 'Line below (e.g. invites you to Mata ki Chowki)', date: 'Chowki date', time: 'Jyot time' },
-  card: { opens: 'Offer chunri, shringar and jyot', style: 'Traditional', palette: 'royal',
-    summary: 'Mata’s darbar in red and gota gold. Guests offer a chunri, the shringar and the flame, the jyot rises, and the family’s invitation appears.',
-    features: ['Three-offerings opening', 'Original darbar, chunri and mukut', 'Jyot, bhents and prasad timings', 'Countdown to the chowki', 'Venue with Google Maps', 'Guest RSVP', 'Devotional music'] },
+  card: { opens: 'Untie the knot of a wish', style: 'Traditional', palette: 'royal',
+    summary: 'A Mata ki Chowki invitation: a wish was tied in a red chunri and it came true. Your guest pulls the loose end, the knot gives way, and the darbar opens.',
+    features: ['A knot of thanks to untie', 'A chamar to wave at the darbar', 'Letter under a veil', 'Days inside a coconut', 'The evening on covered thalis', 'Photos with a gold-edged ribbon', 'A pinwheel that finds the way', 'Notes in little boxes of colour', 'Guest’s name tied to the grille', 'Her lion at the door'] },
   fonts: ['Rozha One', 'Martel Sans:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { chunri: '#C3143F', rani: '#8A0B34', gota: '#FFD98A', sindoor: '#E4305F', deep: '#4A0618' },
-  look: { foot: 'scene', cover: 'frame', cards: 'panel', count: 'round', info: 'list' },
-  live: true, acts: { leave: [200, 400, 2.6], rsvp: { cam: [200, 420, 400], ar: 1 } },
-  opening: { act: 'each', kickerHi: 'जय माता दी', kicker: 'The darbar is ready', sayKick: 'Mata ki Chowki with', prompt: 'Make the three offerings', label: 'Invitation: Mata ki Chowki',
-    steps: [[150, 'lamps'], [500, 'lit'], [800, 'crown']], nameAt: 2000, leaveAt: 5200, bits: { n: 24, cls: 'mcPet' } },
-  music: { mood: 'devotional' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kickerHi: 'जय माता दी', kicker: 'A wish came true', sayKick: 'Mata ki Chowki with', prompt: 'Pull the loose end down', label: 'Invitation: Mata ki Chowki' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the jyot is lit', events: 'The evening', venue: 'Come to the darbar', info: 'Good to know', rsvp: 'Will you sit with us?' },
   demo: {
     cover: { partnerA: 'The Chadha Family', subtitle: 'invites you to Mata ki Chowki', heading: 'Jai Mata Di', message: 'It is the fourth evening of Chaitra Navratri. Come and sing with us.', date: '2027-04-10', time: '18:30', city: 'Rajouri Garden, New Delhi' },
@@ -25,4 +23,10 @@ export const config = design({
     rsvp: 'Tell us how many of you will come, and how many are fasting.', deadline: '2027-04-07', closing: ['Jai Mata Di', 'Come as you are, and take the prasad home.', 'The Chadhas']
   }
 });
+config.demo.gallery = { show: true, title: 'At her door', items: [{ photo: 'asset:elder', caption: 'Nani, before the first bhent' }, { photo: 'asset:mother', caption: 'Asleep by the aarti' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  elder: { src: `${LIB}family-grandparents-blessing.webp`, alt: 'A sample photograph of a family with grandparents' },
+  mother: { src: `${LIB}family-mother-hug.webp`, alt: 'A sample photograph of a mother and child' }
+};
 export default config;

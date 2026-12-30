@@ -537,3 +537,7 @@ def ta_ragad(a):
     finally: TA['Pen'] = P0; TA['LINE'] = TA_L
 def ta_mandir(a): b, h, s = TA['temple'](a, True); return s + h + b + TA['mala'](a)
 out('temple-anniversary', TA, {'mandir': (340, 480, -30, -215, ta_mandir), 'ragad': (340, 480, -30, -215, ta_ragad)})
+# Laal Chunariya: the darbar on its own (kalash, chunri and mukut), one lamp, the bell and the crown
+MK = load('mata_ki_chowki')
+def mk_darbar(a): at = MK['at']; return at(200, 566, MK['throne'](a)) + at(200, 556, MK['kalash'](a, 176, mark='swastik')) + at(200, 552, MK['worn'](a, 178)) + at(200, 374, MK['mukut'](a, 74)) + at(200, 566, MK['chowki'](a)) + at(200, 562, MK['charan'](a, .74)) + MK['garland'](a, 118, 556, 282, 556, 9, 20, lambda i: MK['marigold'](a, 5.2) if i % 3 else at(0, 0, MK['hibiscus'](a, 6)))
+out('mata-ki-chowki', MK, {'darbar': (340, 436, -30, -198, mk_darbar), 'deep': (220, 236, 110, 170, lambda a: MK['jyot'](a, 100)), 'ghanti': (90, 100, 45, 10, lambda a: MK['bell'](a, 78)), 'mukut': (136, 146, 68, 138, lambda a: MK['mukut'](a, 112))})

@@ -4,7 +4,7 @@
 import { party, h, svg, clamp, timeOf } from '../../party-kit/party.js';
 import { again, bits, box, curve, glide, hold, trail, words } from '../../party-kit/bits.js';
 import { ownOpening } from '../../openings/shell.js';
-const A = '/engine/templates/spiritual-retreat-001/assets/', pahad = () => h('i', { class: 'sl-pahad', 'aria-hidden': 'true' }, ...[1, 0, 1].map(m => h('img', { src: `${A}cover.svg`, alt: '', draggable: 'false', class: m ? 'is-ulta' : '', decoding: m ? 'async' : 'sync' }))), dhundh = () => h('i', { class: 'ls-dhundh', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'));
+const A = '/engine/templates/spiritual-retreat-001/assets/', pahad = () => h('i', { class: 'sl-pahad', 'aria-hidden': 'true' }, ...[-2, -1, 0, 1, 2].map(n => h('img', { src: `${A}cover.svg`, alt: '', draggable: 'false', style: `--n:${n};--f:${n % 2 ? -1 : 1}`, decoding: n ? 'async' : 'sync' }))), dhundh = () => h('i', { class: 'ls-dhundh', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'));
 const NOTE = [['Work', '14 new messages'], ['Bank', 'Your statement is ready'], ['Group chat', 'Are you coming or not?'], ['News', 'Seven things you missed']];
 
 export const opening = args => ownOpening(args, 'ls', s => {
