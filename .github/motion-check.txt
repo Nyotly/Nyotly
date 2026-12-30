@@ -1,6 +1,4 @@
-dj-night-001
-dj-night-001@old
-family-dinner-001
-family-dinner-001@old
-networking-event-001
-networking-event-001@old
+blood-donation-camp-001
+blood-donation-camp-001@old
+music-recital-001
+music-recital-001@old

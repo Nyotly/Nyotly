@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Music recital: a violin lies on a grand sheet of music on a walnut desk. One touch draws the bow across the strings and the
-// notes, which are small birds, fly up and settle on the staff. The page opens on the same birds, with a violin and a tabla pair.
-// Art: scripts/art/d_music_recital.py. Demo date: Saturday 19 June 2027, two days before World Music Day (21 June, fixed).
+// Music recital: a tanpura is tuned before the concert. The guest draws one finger across its four strings; every plucked note flies off as a small bird and all of them come down on the staff (own.js).
+// Artwork: lit pieces made by scripts/art/lit/sangeet.py. Tunes in the page are out of copyright. Demo date: Saturday 19 June 2027, two days before World Music Day (21 June, fixed).
 export const config = design({
   id: 'music-recital-001', name: 'Notes Take Wing', occasion: 'education', for: ['music-recital'], titleSuffix: 'Music recital invitation',
   words: { name: 'Event or school name', sub: 'Line below (e.g. students’ music recital)', date: 'Recital date', time: 'Start time' },
-  card: { opens: 'Draw the bow', style: 'Modern', palette: 'light',
-    summary: 'A music recital invitation: guests tap, the bow crosses a violin, and the notes fly up to the staff like birds. Programme, concert manners, map and RSVP follow.',
-    features: ['Violin and bow opening', 'Original birds-on-the-staff artwork', 'Concert programme with timings', 'Concert manners for guests', 'Countdown to the first note', 'Map and directions', 'Seat RSVP'] },
+  card: { opens: 'Strum the tanpura', style: 'Modern', palette: 'light',
+    summary: 'A music recital invitation: your guest draws a finger across the four strings of a tanpura. Every note flies off as a small bird, and in the end they all come down on the staff.',
+    features: ['Tanpura strings to strum', 'Birds that play a tune when asked', 'A letter inside a harmonium’s bellows', 'Days on real piano keys', 'Every instrument can be heard', 'Photos on a music stand', 'A bird that knows the way', 'Handbells for the concert manners', 'A chair with the guest’s name', 'A triangle for the last note'] },
   fonts: ['Libre Bodoni:ital,wght@0,500;0,600;1,500', 'Karla:wght@400;500;600;700'],
   palette: { mist: '#E9EFF5', blue: '#7E93B5', ink: '#27304A', walnut: '#6B3A20', amber: '#D07A32' },
-  look: { foot: 'scene', cover: 'poster', cards: 'list', count: 'strip', info: 'grid', head: 'left' },
-  live: true, acts: { leave: [200, 460, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
-  opening: { act: 'tap', kicker: 'A new piece, for you', sayKick: 'You are invited to', prompt: 'Tap to draw the bow', label: 'Invitation: school music recital',
-    steps: [[60, 'play'], [650, 'fly'], [3000, 'hop']], nameAt: 2700, leaveAt: 6300 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'Tuning first', sayKick: 'You are invited to', prompt: 'Draw a finger across the strings', label: 'Invitation: school music recital' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the first note', events: 'Programme', venue: 'The music room', info: 'Concert manners', rsvp: 'Will you listen with us?' },
   demo: {
     cover: { partnerA: 'Sa Re & Do Re Mi', subtitle: 'Students’ recital, Lakeside School', heading: 'Violin · tabla · piano · choir', message: 'Thirty-two young musicians play Indian and Western pieces they have worked on for months.', date: '2027-06-19', time: '17:00', city: 'Kochi, Kerala' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'The room has 120 chairs. Please tell us how many are for you.', deadline: '2027-06-15', closing: ['Bring a quiet ear', 'And a loud clap for the end. Our players will be looking for your face.', 'The music teachers, Lakeside School']
   }
 });
+config.demo.gallery = { show: true, title: 'Who is playing', items: [{ photo: 'asset:lakshmi', caption: 'Lakshmi Miss, violin' }, { photo: 'asset:thomas', caption: 'Thomas Sir, who counts everyone in' }] };
+config.assets = {
+  lakshmi: { src: '/assets/nyotly-birthday/04-adults/woman-gold-lace-b.webp', alt: 'A sample photograph of a woman smiling' },
+  thomas: { src: '/assets/nyotly-birthday/04-adults/man-navy-waistcoat-d.webp', alt: 'A sample photograph of a man smiling' }
+};
 export default config;
