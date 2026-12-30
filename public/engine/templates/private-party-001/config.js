@@ -1,19 +1,18 @@
 import { design } from '../../kit.js';
-// Private party: a padded oxblood door with a brass slot. The guest slides the slot open, the doorman takes a look, raises his
-// eyebrows and opens the door on a small listening room. Art: scripts/art/d_private_party.py. Demo date: Saturday 3 April 2027 (free choice, after Ramzan).
+// Private listening party: a turntable on oxblood leather, a record going round in silence. The guest brings the arm across and lets it down; it crackles, and the evening has a name (own.js).
+// Artwork: lit pieces made by scripts/art/lit/private.py. Demo date: Saturday 3 April 2027 (free choice, after Ramzan).
 export const config = design({
   id: 'private-party-001', name: 'On the List', occasion: 'parties', for: ['private-party'], titleSuffix: 'Private party invitation', single: true,
   words: { name: 'Party name or host', sub: 'Line below the name', date: 'Party date', time: 'Doors open at' },
-  card: { opens: 'Slide the brass door slot', style: 'Luxury', palette: 'dark',
-    summary: 'A private party invitation: guests slide a brass slot, the doorman looks out, and the padded door opens on a red listening room.',
-    features: ['Door-slot opening', 'Original vinyl and lounge artwork', 'Order of the night', 'Countdown to the door', 'Entrance and map', 'RSVP by name', 'Background music'] },
+  card: { opens: 'Lower the needle', style: 'Luxury', palette: 'dark',
+    summary: 'A private party invitation for a listening night: a record already going round, in silence. Your guest brings the arm across, lowers the needle, and after the first crackle the evening begins.',
+    features: ['A needle to lower by hand', 'A crate of sleeves to flip through', 'Letter in an inner sleeve', 'Days in the red on a VU meter', 'A cassette for every hour', 'Photos in gatefold sleeves', 'A friend with a record under one arm', 'Coasters to turn for your notes', 'The guest’s name on the door list', 'A record with a side B'] },
   fonts: ['Bodoni Moda:ital,opsz,wght@1,6..96,600;1,6..96,700', 'Instrument Sans:wght@400;500;600;700'],
   palette: { black: '#17060A', oxblood: '#7A1526', ember: '#F0503A', peach: '#FFB27A', brass: '#D9A45B' },
-  look: { foot: 'wide', cover: 'full', cards: 'list', count: 'big', info: 'list', head: 'left', side: 'left' }, coverWide: 'wide.svg',
-  live: true, acts: { leave: [260, 420, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'x', by: 150, dir: 1 }, kicker: 'Guests by name only', sayKick: 'You are on the list for', prompt: 'Slide the slot open', label: 'Invitation: a private party',
-    steps: [[150, 'look'], [1150, 'open'], [1700, 'play']], nameAt: 2000, leaveAt: 5400 },
-  music: { mood: 'elegant' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'Guests by name only', sayKick: 'You are on the list for', prompt: 'Bring the arm across', label: 'Invitation: a private party' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The door opens in', events: 'Order of the night', venue: 'Which door to knock on', info: 'House rules', rsvp: 'Shall we add your name?' },
   demo: {
     cover: { partnerA: 'Side B', subtitle: 'a private listening party for thirty', heading: 'You are on the list', message: 'Old records, new cocktails and only people we really like. Please keep this link to yourself.', date: '2027-04-03', time: '20:30', city: 'Lower Parel, Mumbai' },
@@ -24,4 +23,9 @@ export const config = design({
     rsvp: 'The door has a list, so please reply with your full name.', deadline: '2027-03-29', closing: ['Knock once', 'We will be listening for you. Bring one record or one song you love.', 'Zoya & Kabir']
   }
 });
+config.demo.gallery = { show: true, title: 'Gatefold', items: [{ photo: 'asset:zoya', caption: 'Zoya, who chose the first side' }, { photo: 'asset:kabir', caption: 'Kabir, who alphabetised everything' }] };
+config.assets = {
+  zoya: { src: '/assets/nyotly-birthday/04-adults/woman-gold-lace-b.webp', alt: 'A sample photograph of a woman smiling' },
+  kabir: { src: '/assets/nyotly-birthday/04-adults/man-navy-waistcoat-d.webp', alt: 'A sample photograph of a man smiling' }
+};
 export default config;

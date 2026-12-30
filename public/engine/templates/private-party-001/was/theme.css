@@ -1,0 +1,46 @@
+@import url(/engine/kit.css);
+/* On the List: black, oxblood and one ember red. Bodoni Moda in heavy italic, like the cover of a jazz record. */
+[data-theme="private-party-001"]{--bg:#17060A;--card:#260B12;--ink:#FFF1E8;--soft:#E9C3B4;--main:#FF9A6B;--main-d:#FFB27A;--on:#22070C;--accent:#D9A45B;--title:#FFE3D2;--name:#FFE3D2;--line:#ff9a6b4d;--r:4px;--rb:4px;--tw:700;--track:-.015em;
+  --display:"Bodoni Moda","Bodoni MT",Georgia,serif;--body:"Instrument Sans",system-ui,sans-serif;--divider:url(/engine/templates/private-party-001/assets/divider.svg);--dw:200px;--dh:34px;--cover-at:10svh;--art-pos:50% 100%;--name-size:clamp(4.2rem,23vw,6.6rem);--name-size-wide:clamp(5rem,10vw,9.5rem);font-optical-sizing:auto}
+[data-theme="private-party-001"] :is(.cover-names,.sec-title,.evs-name,.invite-names,.invite-hosts,.closing-title,.closing-sig,.cover-date,.vn-card h3,.info-item b,.rsvp-seal span,.cd-cell b){font-family:var(--display);font-style:italic;font-weight:700}
+[data-theme="private-party-001"] .cover-names{line-height:.92}
+[data-theme="private-party-001"] .cover-heading{letter-spacing:.02em;text-transform:none;font-size:1rem}
+/* the host's words: a padded leather card with brass studs */
+[data-theme="private-party-001"] .invite-card{border:9px solid #7A1526;border-radius:10px;background:#260B12;box-shadow:0 0 0 2px #D9A45B,inset 0 0 0 1.5px #D9A45B,0 30px 60px -30px #000}
+[data-theme="private-party-001"] .invite-hosts{font-size:1.5rem;line-height:1.2}
+[data-theme="private-party-001"] .invite-names{font-size:clamp(3rem,15vw,4.4rem);line-height:1}
+/* one ember-red room in the middle of the page */
+[data-theme="private-party-001"] .sec-countdown{max-width:none;background:#F0503A;--ink:#22070C;--soft:#22070C;--main:#22070C;--title:#22070C;--divider:none;--dh:0px;--line:#22070c66}
+[data-theme="private-party-001"] .sec-countdown>*{max-width:600px;margin-inline:auto}
+[data-theme="private-party-001"] .sec-countdown .cd-cell:first-child b{font-size:clamp(7rem,40vw,12rem);line-height:.86;letter-spacing:-.04em}
+[data-theme="private-party-001"] .evs-name{font-size:clamp(1.8rem,8vw,2.4rem);line-height:1.05}
+[data-theme="private-party-001"] .evs-list{border-top-color:#FF9A6B!important}
+[data-theme="private-party-001"] .evs-dress{background:#7A1526;color:#FFF1E8}
+[data-theme="private-party-001"] .info-ico{background:#7A1526;color:#FFD9BF;border-radius:8px}[data-theme="private-party-001"] .info-item b{font-size:1.3rem}
+/* reply: the brass slot of the door */
+[data-theme="private-party-001"] .sec-rsvp{max-width:none;background:radial-gradient(circle at 50% 60%,#7A1526,#3E0812 75%)}[data-theme="private-party-001"] .sec-rsvp>*{max-width:600px;margin-inline:auto}
+[data-theme="private-party-001"] .rsvp-seal{width:210px;height:84px;border-radius:8px;color:#3A1E08;background:linear-gradient(158deg,#F6D59A,#D9A45B 45%,#B27C3A 75%,#E3B670);box-shadow:0 0 0 5px #160406,0 0 0 7px #D9A45B,0 18px 30px -12px #000}
+/* opening */
+body[data-theme="private-party-001"] .env.sc{--sc-bg:#0B0304;--sc-ink:#FFF1E8;--sc-accent:#FF9A6B;--sc-name:#FFE9DC;--sc-say:12%;--sc-size:24cqw;--sc-weight:700;--sc-pill:#17060A}
+body[data-theme="private-party-001"] .sc-name{font-style:italic;line-height:.95;letter-spacing:-.02em}
+body[data-theme="private-party-001"] .env.sc>.sc-plaque{padding:9px 20px 8px;border-radius:4px;color:#3A1E08;background:linear-gradient(158deg,#F6D59A,#D9A45B 55%,#C08A45);box-shadow:0 3px 8px #0008}body[data-theme="private-party-001"] .sc-kick{letter-spacing:.08em}
+.sc .ppSpill{opacity:calc(var(--p)*.8)}
+.sc .ppShut{transform:translateX(calc(var(--p)*206px))}.sc:not(.is-down) .ppShut{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.sc:not(.s-go) .ppLeak{animation:ppBeat 1.5s ease-in-out infinite}@keyframes ppBeat{0%,100%{opacity:.35}45%{opacity:1}}
+.sc .ppLid{transform-origin:50% 0;transform:scaleY(.06)}.sc .ppLook{transform:translateX(-9px)}
+.sc.s-look .ppLook{transform:none;transition:transform .3s .15s cubic-bezier(.3,1.4,.5,1)}
+.sc.s-look .ppLid{animation:ppBlink .26s .55s ease-in-out both}@keyframes ppBlink{0%,100%{transform:scaleY(.06)}50%{transform:scaleY(1)}}
+.sc.s-look .ppBrow{transform:translateY(-7px);transition:transform .25s .72s cubic-bezier(.3,1.6,.5,1)}
+.sc .ppDoor{transform-origin:14px 410px}
+.sc.s-open .ppDoor{transform:scaleX(.06) skewY(-4deg);opacity:0;transition:transform .95s cubic-bezier(.6,0,.25,1),opacity .2s .85s linear}
+.sc.s-open .ppDark{opacity:0;transition:opacity .7s .1s ease}.sc.s-open .ppLeak{opacity:0}
+.sc .ppSun{transform:scale(.82)}.sc.s-play .ppSun{transform:none;transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.sc.s-play .ppSpin{animation:ppTurn 3.2s linear infinite}@keyframes ppTurn{to{transform:rotate(360deg)}}
+[data-theme="private-party-001"] .inv{--foot:url(/engine/templates/private-party-001/assets/cover.svg);--foot-r:2.05;--foot-wide:url(/engine/templates/private-party-001/assets/wide.svg);--foot-wr:0.625}
+[data-theme="private-party-001"] .inv{--sky:.44}
+@media (max-width:899px){body[data-theme="private-party-001"] .inv .cover-inner{padding-bottom:14px}}
+/* round 2: the living cover (scripts/art/round2) */
+[data-theme="private-party-001"] .inv{--sky:.4}@media (max-width:899px){body[data-theme="private-party-001"] .inv[data-lcover=full] .sec-cover .cover-inner{padding-bottom:14px!important}}
+/* end round 2 */
+/* clear of the words on phones, also when the art moves */
+@media (max-width:899px){body[data-theme="private-party-001"] .inv,body[data-theme="private-party-001"] .inv .sec-cover{--sky:0.44!important}}
