@@ -10,7 +10,7 @@ export const config = design({
   fonts: ['Cinzel:wght@500;600', 'Alegreya Sans:wght@400;500;700'],
   palette: { marble: '#FBF9F7', maroon: '#7A1730', brass: '#C08A2A', vein: '#CFC7C0', ink: '#2E1218' },
   coverWide: 'wide.svg',
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:25:00Z',
   opening: { kicker: 'With the blessings of the city', sayKick: 'You are invited to the opening of', prompt: 'Draw the cord down', label: 'Invitation to an inauguration ceremony' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

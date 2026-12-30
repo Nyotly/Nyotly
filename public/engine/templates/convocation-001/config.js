@@ -9,7 +9,7 @@ export const config = design({
     features: ['A mace that knocks three times', 'A clock tower and its pigeons', 'Your words on a hall banner', 'Days on the tower clock', 'A robe, the mace, a degree and tea', 'Portraits in stained glass', 'The procession on its way', 'Leaded roundels for your notes', 'The guest’s name on the honour board', 'A founder who waits for a cap'] },
   fonts: ['Libre Caslon Display', 'Spectral:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { black: '#1D0A11', maroon: '#A3172E', blush: '#F3B59B', silver: '#D9D3E0', ink: '#F8ECE6' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:25:00Z',
   opening: { kicker: 'Kindly rise', sayKick: 'You are invited to', prompt: 'Lift the mace and let go', label: 'Invitation to a convocation' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

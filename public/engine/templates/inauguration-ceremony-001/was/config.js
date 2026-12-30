@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T08:25:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Inauguration ceremony: a five-wick brass samai on marble steps. The guest holds, the wicks light one by one,
 // the maroon ribbon falls and the doors open. Civic and institutional, no deity shown.

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T08:25:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Vow renewal: a shore from above. An old letter with half a heart lies on the sand beside an open bottle. One tap: the tide comes
 // in and leaves a second letter; the two edges meet, the heart is whole, and a wax seal holds them. Art: scripts/art/d_vow_renewal.py.

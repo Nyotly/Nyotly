@@ -9,7 +9,7 @@ export const config = design({
     features: ['A shell to open', 'Two chairs and what the tide brings', 'A letter whose heart comes together', 'Days written in the sand', 'Rings, a toast and a long table', 'Photos in driftwood', 'A crab who knows the way', 'Lifebuoys for your notes', 'A boat with the guest’s name', 'Two pairs of footprints'] },
   fonts: ['Gilda Display', 'Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400', 'Karla:wght@400;600;700'],
   palette: { seaglass: '#DCEDE7', deep: '#17545C', sand: '#EADBBE', coral: '#B0483E', paper: '#FFFDF6' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:25:00Z',
   opening: { kicker: 'Many years later', sayKick: 'Saying yes again', prompt: 'Lift the lid', label: 'Invitation: a renewal of vows' },
   music: { mood: 'romantic', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

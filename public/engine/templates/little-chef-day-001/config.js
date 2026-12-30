@@ -9,7 +9,7 @@ export const config = design({
     features: ['Dough your guest rolls out', 'Four biscuits with chef hats', 'An apron with your words on it', 'Days on a kitchen timer', 'Soap bubbles, a big bowl and the tasting table', 'Photos on plates, with hats on', 'A biscuit that runs to school', 'Cookie cutters for your notes', 'The guest’s name in icing', 'A jar whose lid will not stay on'] },
   fonts: ['Titan One', 'Nunito Sans:wght@400;600;700'],
   palette: { butter: '#FFE98F', gingham: '#2F6FC4', tomato: '#E4502E', leaf: '#3AA66B', navy: '#12305E' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:25:00Z',
   opening: { kicker: 'Something needs rolling', sayKick: 'Aprons on for', prompt: 'Roll it up and down', label: 'Invitation: Little Chef Day' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

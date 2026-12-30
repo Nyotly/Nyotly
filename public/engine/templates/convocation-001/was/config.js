@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T08:25:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Convocation: the university hall at dusk. The guest touches the scene, the ceremonial mace knocks three times on the stone, the
 // windows light, the doors open and the academic procession walks up the carpet.

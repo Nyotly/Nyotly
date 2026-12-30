@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T08:25:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Business Dinner: a brass lamp on a linen-covered table in a bottle-green dining room. One touch lights the room and the
 // standing napkin opens, fold by fold, into the menu; the evening is announced on the linen itself.

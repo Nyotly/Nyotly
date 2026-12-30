@@ -9,7 +9,7 @@ export const config = design({
     features: ['A silver dome to lift', 'A waiter with four courses', 'Your words in a leather menu', 'Days on a charger plate', 'Glasses, a spoon on crystal, dinner and coffee', 'Portraits in napkin pockets', 'The waiter on his way to the room', 'Folded napkins for your notes', 'A place card with the guest’s name', 'A box of chocolates'] },
   fonts: ['Gloock', 'Figtree:wght@400;600;700'],
   palette: { bottle: '#123D2E', ivory: '#F7F2E4', brass: '#C99A45', linen: '#FFFDF5', ink: '#13281F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:25:00Z',
   opening: { kicker: 'Your table is ready', sayKick: 'You are invited to', prompt: 'Lift the dome', label: 'Invitation: business dinner' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
