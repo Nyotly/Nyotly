@@ -53,7 +53,7 @@ export function page(root, ctx) {
 
   // the loudspeaker on the ground
   const nf = sec('info', 'is-tannoy'); if (nf && P.notes.length) { const told = h('div', { class: 'rq-said', 'aria-live': 'polite' }), horn = h('div', { class: 'rq-horn', 'aria-hidden': 'true' }, pic('tannoy'), h('i'), h('i'), h('i')), B = P.notes.map((q, i) => h('button', { type: 'button', 'aria-pressed': 'false', onclick: () => pick(i, true) }, q.title || `Notice ${i + 1}`)), pick = (i, go) => { B.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j))); P.fill(told, h('h3', { text: P.notes[i].title || '' }), para(P.notes[i].text)); if (go) { again(horn, 'is-on'); again(told, 'is-new'); Z.note(659, { d: .35, g: .1, type: 'triangle' }); Z.note(523, { d: .55, g: .1, type: 'triangle', at: .3 }); Z.hiss({ d: .1, g: .06, hz: 1200, type: 'bandpass', at: .7 }); buzz(7); } }; P.fill(nf, P.head(c.info.title, c.info.intro), h('div', { class: 'rq-air2' }, horn, told), h('div', { class: 'rq-buttons' }, B)); pick(0); }
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   // a chair in the front row, with the guest's name on it
   const rs = sec('rsvp', 'is-row'); if (rs) { const nm = h('b', { text: 'Reserved' }); P.reply(rs, { hint: 'Touch the empty chair', cls: 'rq-chairs', art: [h('i', { class: 'is-side' }, pic('chair')), h('i', { class: 'is-mine' }, pic('chairs'), nm), h('i', { class: 'is-side' }, pic('chair'))], yes: n => { nm.textContent = n; nm.style.setProperty('--n', String(Math.max(6, [...n].length))); again(nm, 'is-sewn'); brassy(392, .1); brassy(523, .45, .9); } })?.seal.addEventListener('click', () => { Z.note(150, { d: .12, g: .22, type: 'sine', to: 90 }); buzz(10); }); }

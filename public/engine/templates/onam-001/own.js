@@ -1,0 +1,62 @@
+// Pathu Naal Pookalam — ten days of flowers. The guest's finger goes round and round on the courtyard floor and the pookalam grows from its first small circle to its tenth ring, laid by four hands at once.
+// Below: rings that turn against each other, a kasavu cloth that unrolls, a snake boat under the days, banana leaves for the programme, photographs on the oonjal, a boat on the canals, small bowls of the
+// sadya for the notes, a leaf laid with the guest's name, and a tug of war.
+import { party, h, svg, clamp, timeOf } from '../../party-kit/party.js';
+import { again, bits, box, curve, glide, hold, pics, trail, words } from '../../party-kit/bits.js';
+import { ownOpening } from '../../openings/shell.js';
+const pic = pics('onam-001');
+const leaf = (l, w, c) => `<path d="M0 0C${-w} ${-l * .3} ${-w} ${-l * .75} 0 ${-l}C${w} ${-l * .75} ${w} ${-l * .3} 0 0Z" fill="${c}"/>`, puff = (r, a, b) => `<circle r="${r}" fill="${a}"/><circle r="${r * .8}" fill="none" stroke="${b}" stroke-width="${r * .34}" stroke-dasharray="${r * .32} ${r * .2}"/><circle r="${r * .34}" fill="${b}"/>`, star = (n, r, l, w, c, m) => Array.from({ length: n }, (_, i) => `<g transform="rotate(${i * 360 / n})">${leaf(l, w, c)}</g>`).join('') + `<circle r="${r}" fill="${m}"/>`;
+// from the middle outwards: [inner edge, outer edge, floor colour, [[how many, distance, flower], …]]
+const RINGS = [
+  [0, 18, '#8E1A66', [[8, 11, puff(6, '#C2348F', '#F08CC8')]]],
+  [18, 35, '#A81E16', [[16, 23, star(4, 1.4, 6, 2.6, '#FF4A38', '#FFC24A')], [20, 31, star(4, 1.4, 6, 2.6, '#FF4A38', '#FFC24A')]]],
+  [35, 50, '#2F7A3E', [[24, 42.5, star(5, 1.6, 8, 2.9, '#FFFFFF', '#F2D35A')]]],
+  [50, 65, '#B94A12', [[32, 51, leaf(15, 4.4, '#FF9A2E')], [32, 51, leaf(10, 2.4, '#FFC777')]]],
+  [65, 84, '#4C2290', [[16, 64, leaf(21, 7, '#8E5AD6')], [16, 64, leaf(14, 3.4, '#C3A4F0')]]],
+  [84, 100, '#C98A06', [[36, 92, puff(7.4, '#FFE04A', '#E9A90C')]]],
+  [100, 117, '#A8155E', [[40, 101, leaf(17, 5, '#F0459A')], [40, 101, leaf(10, 2.4, '#FFA0CC')]]],
+  [117, 135, '#1F5C2C', [[44, 118, leaf(18, 4.6, '#5FAE4A')], [44, 118, leaf(15, 1, '#BFE08A')]]],
+  [135, 151, '#C9D3BC', [[52, 136, leaf(16, 5, '#FFFFFF')], [52, 136, leaf(9, 1.6, '#E3D27A')]]],
+  [151, 168, '#B4500C', [[44, 159.5, puff(9, '#FFA21F', '#D9650A')]]]
+];
+const pookalam = cls => svg(`<svg class="on-pook ${cls}" viewBox="-172 -172 344 344" aria-hidden="true">${RINGS.map(([, r1, f, L], i) => `<g class="is-r r${i}" data-n="${L[0][0]}"><circle class="is-tala" r="${r1}" fill="${f}"/>${L.map(([n, d, x], j) => Array.from({ length: n }, (_, k) => { const a = (k + (j && L[0][0] !== n ? .5 : 0)) * 360 / n; return `<g transform="rotate(${a.toFixed(2)}) translate(0 ${-d})"><g class="is-p" data-a="${(a % 90).toFixed(1)}">${x}</g></g>`; }).join('')).join('')}</g>`).reverse().join('')}</svg>`);
+
+export const opening = args => ownOpening(args, 'ao', s => {
+  const W = words(s, args), art = pookalam('is-khaali'), b = box(s, svg(`<svg class="ao-chalk" viewBox="-172 -172 344 344">${RINGS.map(r => `<circle r="${r[1]}"/>`).join('')}</svg>`), art); s.stage.prepend(h('i', { class: 'on-muttam', 'aria-hidden': 'true' })); s.stage.append(pic('vilakku', 'on-vilakku'), pic('vilakku', 'on-vilakku is-v2'));
+  const G = RINGS.map((_, i) => { const g = art.querySelector(`.r${i}`); return { g, p: [...g.querySelectorAll('.is-p')].map(e => [e, +e.dataset.a || 0]) }; }); let p = 0, done = false, stop = null, ring = -1, a0 = 0, ang = 0; const CX = 200, CY = 492;
+  const put = () => { const k = Math.min(9, Math.floor(p * 10)), f = p * 10 - k; while (ring < k) { if (ring >= 0) G[ring].p.forEach(q => q[0].classList.add('is-laid')); ring++; a0 = ((ang % 90) + 90) % 90; G[ring].g.classList.add('is-shuru'); navigator.vibrate?.(6); } G[ring].p.forEach(([e, a]) => { if (((a - a0) % 90 + 90) % 90 <= f * 92) e.classList.add('is-laid'); }); if (!done) s.prompt(p > .82 ? 'The tenth ring' : p > .5 ? 'Keep going round' : p > .1 ? `Day ${ring + 1} of ten` : 'Go round and round'); if (p >= .999) finish(); };
+  const finish = () => { if (done) return; done = true; G.forEach(q => { q.g.classList.add('is-shuru'); q.p.forEach(e => e[0].classList.add('is-laid')); }); navigator.vibrate?.([12, 60, 28]); s.set('is-poora'); s.after(1100, W.show); s.after(5700, () => s.leave(1100)); }, run = to => { stop?.(); if (s.still) { p = 1; ring = 9; finish(); return; } stop = glide(window, p, to, Math.max(500, (to - p) * 4200), v => { if (!done) { ang += 4; p = v; put(); } }); };
+  if (s.still) return { auto: () => { s.begin(); run(1); } };
+  const turn = (X, Y) => Math.atan2(Y - CY, X - CX) * 57.3 + 90; let last = null;
+  hold(s, b, { down: (X, Y) => { stop?.(); ang = last = turn(X, Y); if (!done) put(); }, move: (X, Y) => { const t = turn(X, Y); let d = t - last; d -= Math.round(d / 360) * 360; last = t; if (done) return; ang += d; p = Math.min(1, p + Math.min(30, Math.abs(d)) / 760); put(); }, up: mv => { if (!done && mv < 12) run(Math.min(1, p + .3)); } });
+  return { auto: () => { s.begin(); run(1); } };
+});
+
+export function page(root, ctx) {
+  const P = party(root, ctx, 'on'), { c, win, still, cleanups } = P, B = bits(P, root, ctx), Z = P.synth(), chenda = (f = 170, at = 0, g = .16) => { Z.note(f, { d: .16, g, type: 'triangle', to: f * .6, at }); Z.hiss({ d: .05, g: g * .5, hz: 2400, type: 'bandpass', at }); }, mani = (at = 0) => { Z.note(1245, { d: 1.3, g: .05, type: 'sine', at }); Z.note(2490, { d: .7, g: .02, type: 'sine', at }); };
+  const pk = pookalam('is-bhara'), cover = B.cover('Turn the flowers', [h('i', { class: 'on-muttam', 'aria-hidden': 'true' }), pic('vilakku', 'on-vilakku'), pic('vilakku', 'on-vilakku is-v2'), pk], n => { RINGS.forEach((r, i) => { pk.querySelector(`.r${i}`).style.transform = `rotate(${(i % 2 ? -1 : 1) * n * (i % 3 + 1) * 45}deg)`; }); [0, .2, .4, .5, .6].forEach((t, i) => chenda(i % 2 ? 150 : 210, t)); B.buzz([6, 60, 6]); return ['Happy Onam', 'Atham to Thiruvonam', 'Ten days, ten rings', 'Once more'][(n - 1) % 4]; });
+
+  const inv = B.sec('invite', 'is-kasavu'); if (inv) { const card = inv.querySelector('.invite-card'); if (card) { const w = h('div', { class: 'on-kasavu' }, h('div', { class: 'is-tuni' }, card), h('i', { class: 'is-churul', 'aria-hidden': 'true' })); P.fill(inv, w); P.seen(w, 'is-khula', .12); } }
+
+  const num = h('b'), boat = h('button', { type: 'button', class: 'on-kayal', 'aria-label': 'Row the snake boat', onclick: () => { again(boat, 'is-thuzha'); for (let i = 0; i < 10; i++) { chenda(i % 2 ? 130 : 190, i * .17, .12); Z.hiss({ d: .1, g: .05, hz: 900, type: 'bandpass', at: i * .17 + .05 }); } B.buzz([10, 160, 10, 160, 10, 160, 10]); } }, num, h('i', { class: 'is-vallam' }, pic('vallam')), h('i', { class: 'is-ola' }), h('i', { class: 'is-ola is-o2' }));
+  B.count('is-vallamkali', d => { num.textContent = d; num.style.setProperty('--n', String(Math.max(2, String(d).length))); }, boat, { hint: 'Row with us', today: 'Thiruvonam is here' });
+
+  const BOWL = ['parippu', 'payasam', 'sambar', 'pappadam'], ev = B.events('is-ila', (e, i) => [h('i', { class: 'is-kari', 'aria-hidden': 'true' }, [0, 1, 2].map(k => pic(BOWL[(i + k) % 4]))), h('b', { class: 'is-samayam', text: timeOf(e.at) }), h('h3', { text: e.name }), B.own(e), P.facts(e), P.act(e)], 'is-virichu');
+
+  const gl = B.photos('is-oonjal', (q, i, img) => [h('span', {}, h('i', { class: 'is-kayar', 'aria-hidden': 'true' }), h('i', { class: 'is-kayar is-k2', 'aria-hidden': 'true' }), img, h('i', { class: 'is-palaka', 'aria-hidden': 'true' })), q.caption ? h('p', { text: q.caption }) : null], 'is-aadi');
+
+  const vn = B.way('is-kanal', 'Veedu', W => { const H = [200, 214], R = [curve([40, 56], [70, 160], [150, 60], H), curve([360, 56], [340, 170], [240, 70], H), curve([44, 270], [90, 210], [150, 300], H), curve([356, 270], [320, 200], [260, 300], H), curve([200, 34], [150, 90], [250, 130], H)], bt = h('i', { class: 'on-thoni' }, pic('vallam')), T = trail(win, still, W, R, (x, y, m) => { bt.style.left = `${x / 4}%`; bt.style.top = `${y / 3.1}%`; bt.style.setProperty('--m', m); }, 8);
+    const palm = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0C4 -20 2 -36 10 -52" fill="none" stroke="#7A5226" stroke-width="5" stroke-linecap="round"/>${[-160, -120, -75, -30, 10].map(a => `<path transform="translate(10 -52) rotate(${a})" d="M0 0Q14 -12 32 0Q14 -3 0 0Z" fill="#1F7A45"/>`).join('')}</g>`;
+    return [[svg(`<svg viewBox="0 0 400 310" aria-hidden="true"><rect width="400" height="310" rx="20" fill="#9CCB63"/><g fill="none" stroke="#1E8F8A" stroke-width="42" stroke-linecap="round" stroke-linejoin="round">${T.used.map(i => `<path d="${T.d(i)}"/>`).join('')}</g><g fill="none" stroke="#8FE0D4" stroke-width="2.5" stroke-dasharray="10 16" stroke-linecap="round">${T.used.map(i => `<path d="${T.d(i)}"/>`).join('')}</g><circle cx="200" cy="214" r="46" fill="#9CCB63"/><path d="M164 236V210H236V236Z" fill="#FFFDF6"/><path d="M152 212L172 184H228L248 212Z" fill="#B4431C"/><rect x="190" y="216" width="20" height="20" fill="#7A3A16"/>${[[96, 118, .9], [300, 130, 1], [106, 276, .8], [290, 290, .9], [262, 60, .7], [140, 62, .75]].map(q => palm(...q)).join('')}</svg>`), bt], (i, me) => { T.go(i, me); if (me && !still) for (let q = 0; q < 6; q++) Z.hiss({ d: .14, g: .05, hz: 700, type: 'bandpass', at: q * .3 }); }]; });
+
+  const nf = B.notes('is-sadya', 'Taste one', (q, i) => h('i', { class: 'is-patra', 'aria-hidden': 'true' }, pic(BOWL[i % 4])), () => mani());
+  P.rest();
+
+  const rs = B.sec('rsvp', 'is-ilayidu'); if (rs) { const nm = h('b', { text: 'Your name' }), set = n => { nm.textContent = n; nm.style.setProperty('--n', String(Math.max(6, [...n].length))); }; set('Your name'); const S = [['pappadam', 9, 30], ['parippu', 26, 17], ['sambar', 44, 12], ['payasam', 62, 13], ['parippu', 79, 20], ['sambar', 13, 74], ['payasam', 82, 74]]; P.reply(rs, { hint: 'Touch the leaf to answer', cls: 'on-ela', art: [h('i', { class: 'is-ela' }), nm, ...S.map(([k, x, y], i) => pic(k, 'is-vibhavam', { style: `left:${x}%;top:${y}%;--w:${i * 130}ms` }))], yes: n => { set(n); S.forEach((_, i) => Z.note(420 + i * 40, { d: .12, g: .08, type: 'sine', at: i * .13 })); mani(1.1); } }); }
+
+  const cl = B.last('is-vadamvali', 'Tug of war. Keep pulling', say => { let v = 0, on = false, id = 0; const man = (x, m, a, k) => `<g transform="translate(${x} 132) scale(${m} 1)"><g class="is-aal" style="--i:${k}"><path d="M-26 0L-8 -36L10 -2" fill="none" stroke="#6B3A20" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-18 -18L-10 -46L10 -44L8 -14Z" fill="#FFFDF4"/><path d="M-14 -19L9 -15" stroke="#C99A2E" stroke-width="3"/><path d="M-10 -44L-26 -76L-8 -84L8 -46Z" fill="${a}"/><circle cx="-24" cy="-92" r="10.5" fill="#6B3A20"/><path d="M-34 -94Q-32 -106 -20 -103Q-12 -100 -14 -92Z" fill="#20120C"/><path d="M-14 -76L22 -62M-18 -72L8 -60" stroke="#6B3A20" stroke-width="6.5" stroke-linecap="round"/></g></g>`;
+    const art = svg(`<svg viewBox="0 0 400 180" aria-hidden="true"><path d="M0 134H400V180H0Z" fill="#8A4A22"/><path d="M200 134V172" stroke="#FFFDF6" stroke-width="4" stroke-dasharray="7 6"/><g class="is-kayaru"><path d="M10 71H390" stroke="#E9C27A" stroke-width="6" stroke-linecap="round"/><path d="M10 71H390" stroke="#8A5A22" stroke-width="6" stroke-dasharray="2 9"/><path d="M200 71V96L212 88L200 82" fill="#D42B3A" stroke="#D42B3A" stroke-width="3"/>${[0, 1, 2].map(k => man(132 - k * 44, 1, '#F0459A', k)).join('')}${[0, 1, 2].map(k => man(268 + k * 44, -1, '#2F7A3E', k + 3)).join('')}</g></svg>`), K = art.querySelector('.is-kayaru'), put = () => { K.style.transform = `translateX(${(-v * 52).toFixed(1)}px)`; };
+    const end = w => { on = false; win.clearInterval(id); say(w); v = 0; win.setTimeout(put, 1500); }, b2 = h('button', { type: 'button', class: 'on-vadam', 'aria-label': 'Pull the rope', onclick: () => { if (!on) { on = true; v = 0; say('Pull, pull, pull'); if (!still) { id = win.setInterval(() => { v -= .045; put(); if (v <= -1) end('They win this one. Pull faster'); }, 130); cleanups.push(() => win.clearInterval(id)); } } v += still ? .34 : .2; put(); again(b2, 'is-vali'); chenda(140 + v * 60); B.buzz(10); if (v >= 1) { end('You win. Payasam first'); mani(); mani(.3); } } }, art); return b2; });
+
+  B.menu([['home', 'Pookalam', cover], ['events', 'The day', ev], ['photos', 'Photos', gl], ['travel', 'The way', vn], ['info', 'Good to know', nf], ['reply', 'Reply', rs]], pic('kutta'), () => mani());
+}

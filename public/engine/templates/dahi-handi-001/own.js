@@ -33,7 +33,7 @@ export function page(root, ctx) {
     return [[svg(`<svg viewBox="0 0 400 270" aria-hidden="true">${W.stops.map((_, i) => `<g transform="translate(${at(i)} 40)"><path d="M0 0V26" stroke="#6B3414" stroke-width="3"/><circle r="17" fill="${i === W.at ? '#E0186C' : '#2438B8'}"/><circle r="7" fill="#fff"/></g>`).join('')}${Array.from({ length: 12 }, (_, i) => hand(18 + i * 33, i)).join('')}</svg>`), pot], (i, me) => { stop?.(); const t = at(i), a = x, hops = Math.max(1, Math.round(Math.abs(t - a) / 46)); if (still || !me || t === a) return put(t); stop = glide(win, 0, 1, 260 * hops, v => put(a + (t - a) * v, Math.abs(Math.sin(v * hops * Math.PI)))); for (let q = 0; q <= hops; q++) dhol(q * .26, .16); }]; });
 
   const nf = B.notes('is-topi', 'Lift a helmet', () => h('i', { class: 'is-sir', 'aria-hidden': 'true' }, h('i'), pic('topi')), () => { Z.note(520, { d: .08, g: .1, type: 'square', cut: 1500 }); });
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   const rs = B.sec('rsvp', 'is-cup'); if (rs) { const nm = h('b', { text: 'Your name' }), set = n => { nm.textContent = n; nm.style.setProperty('--n', String(Math.max(6, [...n].length))); }; set('Your name'); P.reply(rs, { hint: 'Touch the trophy to answer', cls: 'gv-cup', art: [h('i', { class: 'is-chamak' }), pic('cup'), h('i', { class: 'is-patti3' }, nm)], yes: n => { set(n); beat(); seeti(1.1); } })?.seal.addEventListener('click', () => zanj()); }
 

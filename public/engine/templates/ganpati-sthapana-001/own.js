@@ -38,7 +38,7 @@ export function page(root, ctx) {
     return [[svg(`<svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="146" fill="#0A5F62"/>${[118, 88, 58].map((r, i) => `<circle cx="150" cy="150" r="${r}" fill="${['#12807A', '#17A398', '#5CC8BB'][i]}"/>`).join('')}${W.stops.map((_, i) => i === W.at ? '' : `<circle cx="${at(i)[0].toFixed(0)}" cy="${at(i)[1].toFixed(0)}" r="10" fill="#F2A71B" stroke="#fff" stroke-width="3"/>`).join('')}</svg>`), g, pic('dhol', 'is-beech'), me], (i, hand) => { const [x, y] = at(i); me.style.left = `${x / 3}%`; me.style.top = `${y / 3}%`; me.classList.toggle('is-ghar4', i === W.at); if (hand) { again(g, 'is-goonja'); const v = i === W.at ? .3 : .09; [0, .5, .75, 1.25].forEach(t => dhol(t, v)); if (i === W.at) [.25, .62, 1].forEach(tasha); B.buzz(i === W.at ? 24 : 6); } }]; });
 
   const nf = B.notes('is-ghanti', 'Ring a bell', () => h('i', { class: 'is-ghanti1', 'aria-hidden': 'true' }, pic('ghanti')), (b, i) => ghanti(0, 1180 + i * 220));
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   const rs = B.sec('rsvp', 'is-aam'); if (rs) { const row = h('span', { class: 'is-toran3' }), set = n => { const L = [...n].slice(0, 9); row.style.setProperty('--n', String(Math.max(5, L.length))); row.replaceChildren(...L.map((q, i) => h('i', { style: `--i:${i}` }, h('b', { text: q.toUpperCase() })))); }; set('NAME'); P.reply(rs, { hint: 'Touch the leaves to answer', cls: 'wd-toran', art: [h('i', { class: 'is-dori3' }), row], yes: n => { set(n); [...n].slice(0, 9).forEach((_, i) => Z.note(700 + i * 50, { d: .12, g: .08, type: 'triangle', at: .15 + i * .14 })); chaal(); } })?.seal.addEventListener('click', () => ghanti()); }
 

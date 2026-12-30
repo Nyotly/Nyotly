@@ -34,7 +34,7 @@ export function page(root, ctx) {
     return [[svg('<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" rx="22" fill="#0F5763"/><g fill="none" stroke="#F6B92B" stroke-width="3" opacity=".75"><circle cx="200" cy="178" r="62"/><circle cx="200" cy="178" r="74" stroke-dasharray="2 9" stroke-linecap="round" stroke-width="6"/></g></svg>'), W.stops.map((_, i) => h('i', { class: i === W.at ? 'is-ghar3' : 'is-thikana', style: `left:${at(i)[0] / 4}%;top:${at(i)[1] / 3}%` }, pic(i === W.at ? 'makhan' : 'pankh'))), feet], (i, hand) => { go(i); if (hand) for (let q = 0; q < 9; q++) Z.note(700 + q % 2 * 120, { d: .05, g: .08, type: 'triangle', at: q * .17 }); }]; });
 
   const nf = B.notes('is-chheenka', 'Tip a pot', () => h('i', { class: 'is-latka', 'aria-hidden': 'true' }, pic('makhan'), h('i')), () => { Z.note(240, { d: .3, g: .14, type: 'triangle', to: 150 }); });
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   const rs = B.sec('rsvp', 'is-likhai'); if (rs) { const nm = h('b', { text: 'Your name' }), set = n => { nm.textContent = n; nm.style.setProperty('--n', String(Math.max(7, [...n].length))); }; set('Your name'); P.reply(rs, { hint: 'Touch the leaf to answer', cls: 'jn-patta', art: [pic('patta'), nm, pic('pankh', 'is-kalam')], yes: n => { set(n); [0, 2, 3, 4, 5].forEach((q, i) => bansuri(q, .4 + i * .3)); } })?.seal.addEventListener('click', () => bansuri(2)); }
 

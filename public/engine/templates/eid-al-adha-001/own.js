@@ -43,7 +43,7 @@ export function page(root, ctx) {
 
   // attar
   const nf = sec('info', 'is-attar'); if (nf && P.notes.length) P.fill(nf, P.head(c.info.title, c.info.intro), h('p', { class: 'ej-hint', text: 'Lift a stopper' }), h('ul', { class: 'ej-attar' }, P.notes.map((q, i) => { const b = h('button', { type: 'button', 'aria-expanded': String(!!still), onclick: () => { const v = !li.classList.contains('is-lifted'); li.classList.toggle('is-lifted', v); b.setAttribute('aria-expanded', String(v)); Z.note(v ? 1800 : 1400, { d: .5, g: .06, type: 'sine' }); Z.note(v ? 2700 : 2100, { d: .3, g: .03, type: 'sine' }); if (v) Z.hiss({ d: .7, g: .04, hz: 3200, at: .1 }); buzz(6); } }, h('span', { class: 'is-shishi' }, h('i', { class: 'is-smell' }, h('i'), h('i'), h('i')), pic(`dat${i % 4}`, 'is-dat'), pic(`itr${i % 4}`)), h('b', { text: q.title || `Note ${i + 1}` })), li = h('li', { class: still ? 'is-lifted' : '' }, b, h('div', {}, h('div', {}, para(q.text)))); return li; })));
-  P.rest(root.querySelector('[data-section="custom"]'));
+  P.rest();
 
   // the tile with a name
   const rs = sec('rsvp', 'is-naam1'); if (rs) { const nm = h('b', { text: 'Your name' }), tile = h('i', { class: 'is-tile1' }, nm); P.reply(rs, { hint: 'One tile is missing. Set it', cls: 'ej-tiles', art: [h('i', { class: 'is-grid1' }), h('i', { class: 'is-slot' }), tile], yes: n => { nm.textContent = n; nm.style.setProperty('--n', String(Math.max(6, [...n].length))); again(tile, 'is-set2'); clack(.6); qanun([294, 370, 440, 587], .17, .8); win.setTimeout(() => buzz([20, 40, 10]), 600); } })?.seal.addEventListener('click', () => { again(tile, 'is-set2'); clack(.6); buzz(8); }); }
