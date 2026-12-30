@@ -11,7 +11,7 @@ export const config = design({
     features: ['Curls that come away under a finger', 'Caps to try on a very small head', 'Letter tied in a yellow cloth', 'Days on a leaf in the river', 'A ghat umbrella for every hour', 'Photos through a coin telescope', 'A ropeway to the ghat', 'Monkeys who have your things', 'A sun cap with the guest’s name', 'Hair that grows back when watered'] },
   fonts: ['Yatra One', 'Hind:wght@400;600;700', 'Tiro Devanagari Hindi'],
   palette: { mist: '#EAF5F6', river: '#125A75', haldi: '#F2B01E', mauli: '#B8261F', ink: '#12323F' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:51:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:01:00Z', first: '2026-12-30T02:51:00Z',
   opening: { kickerHi: 'मुंडन संस्कार', kicker: 'Two years of curls', sayKick: 'Come and bless', prompt: 'Stroke the curls away', label: 'Invitation: Mundan ceremony' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'His last few days of curls', events: 'By the river', venue: 'Meet us at the ghat', info: 'For your journey', rsvp: 'Will you be with us?' },
