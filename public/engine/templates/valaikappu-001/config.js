@@ -6,17 +6,16 @@ import { design } from '../../kit.js';
 export const config = design({
   id: 'valaikappu-001', name: 'Valaiyosai', occasion: 'baby-shower', for: ['valaikappu'], titleSuffix: 'Valaikappu invitation',
   words: { name: 'Mother-to-be', sub: 'Line below (e.g. seventh month valaikappu)', date: 'Valaikappu date', time: 'Muhurtham time' },
-  card: { opens: 'Slide on five bangle sets', style: 'Traditional', palette: 'festive',
-    summary: 'A Tamil Valaikappu invitation: guests lift neem and glass bangles from a brass tray on to a stand, they chime with rings of light, and the mother-to-be’s name appears.',
-    features: ['Five-set bangle opening', 'Original Kanjivaram and brass artwork', 'Tamil heading', 'Muhurtham and lunch timings', 'Countdown', 'Venue with Google Maps', 'Guest RSVP', 'Background music'] },
+  card: { opens: 'Shake the bangles down', style: 'Traditional', palette: 'festive',
+    summary: 'A Tamil Valaikappu invitation: the baby can hear now. Your guest shakes one raised arm, glass bangles slide down it one by one, and the sound fills the room.',
+    features: ['Bangles that slide and ring', 'More to slip on, up to the elbow', 'Letter on a silk border', 'Days inside a spinning bangle', 'Rose water for every hour', 'Photos in lidded bangle boxes', 'A bangle seller who finds the house', 'Six kinds of rice to taste', 'A box with the guest’s name on it', 'A hand laid where the baby kicks'] },
   fonts: ['Arima:wght@500;600;700', 'Catamaran:wght@400;600;700'],
   palette: { mango: '#FFE79E', arakku: '#A3122B', green: '#0F6B41', brass: '#C98B22', ink: '#3B0D14' },
-  look: { foot: 'scene', cover: 'poster', cards: 'panel', count: 'round', info: 'chips' },
-  live: true, acts: { leave: [200, 560, 2.4], rsvp: { cam: [200, 560, 400], ar: 1 } },
-  opening: { act: 'each', eachWait: 1000, kickerHi: 'வளைகாப்பு', kickerLang: 'ta', kicker: 'Bangles for the mother-to-be', sayKick: 'Come and bless', prompt: 'Slide on the bangles', label: 'Invitation: Valaikappu',
-    steps: [[60, 'ring'], [500, 'lit']], nameAt: 1400, bits: { n: 20, cls: 'vkfall' } },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kickerHi: 'வளைகாப்பு', kickerLang: 'ta', kicker: 'The baby is listening', sayKick: 'Come and bless', prompt: 'Shake the bangles down', label: 'Invitation: Valaikappu' },
   blessingLang: 'ta',
-  music: { mood: 'festive' },
+  music: { mood: 'festive', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The bangles ring in', events: 'The morning', venue: 'Come to my parents’ home', info: 'Before you come', rsvp: 'Shall we keep bangles for you?' },
   demo: {
     cover: { partnerA: 'Kayalvizhi', subtitle: 'Seventh month valaikappu', heading: 'Bangles, songs and blessings', message: 'Our baby can hear us now. Come and fill the room with the sound of glass bangles.', date: '2027-02-19', time: '09:00', city: 'Madurai, Tamil Nadu' },
@@ -27,4 +26,10 @@ export const config = design({
     rsvp: 'Add your bangle size in the message, such as 2.4 or 2.6.', deadline: '2027-02-14', closing: ['Come and make them ring', 'Your blessings will be the first music our little one knows.', 'Kayalvizhi & Senthil']
   }
 });
+config.demo.gallery = { show: true, title: 'From my mother’s album', items: [{ photo: 'asset:mother', caption: 'Amma and me' }, { photo: 'asset:flowers', caption: 'My first silk pavadai' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  mother: { src: `${LIB}family-mother-hug.webp`, alt: 'A sample photograph of a mother and child' },
+  flowers: { src: `${LIB}family-flowers-girl.webp`, alt: 'A sample photograph of a child with flowers' }
+};
 export default config;
