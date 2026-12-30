@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Dance recital: the guest pulls a ribbon tied with ghungroo bells; it winds up around a Kathak dancer into the lifted hand
-// while the stage turns from aubergine to coral. The page opens on a contemporary dancer in the same ribbon.
-// Art and ribbon path: scripts/art/d_dance_recital.py. Demo date: International Dance Day, 29 April (fixed date; a Thursday in 2027).
+// Dance recital: a dancer seen from above, standing still. The guest draws circles round them, the skirt opens like a flower and the stage lights come up (own.js). Artwork: lit pieces made by
+// scripts/art/lit/dance.py. Demo date: International Dance Day, 29 April (fixed date; a Thursday in 2027).
 export const config = design({
   id: 'dance-recital-001', name: 'Ribbon and Ghungroo', occasion: 'education', for: ['dance-recital'], titleSuffix: 'Dance recital invitation',
   words: { name: 'Event or school name', sub: 'Line below (e.g. annual dance recital)', date: 'Recital date', time: 'Curtain time' },
-  card: { opens: 'Pull the ribbon across', style: 'Modern', palette: 'festive',
-    summary: 'A dance recital invitation: guests pull a ribbon and it winds around a Kathak dancer while the dark stage turns coral. Then the programme, venue and RSVP.',
-    features: ['Pull-the-ribbon opening', 'Original dancer and ghungroo artwork', 'Programme as stage tickets', 'Notes for parents of performers', 'Countdown to curtain time', 'Map and directions', 'Seat RSVP'] },
+  card: { opens: 'Turn the dancer', style: 'Modern', palette: 'festive',
+    summary: 'A dance recital invitation: a dancer seen from above, standing still. Your guest draws a circle round them and round again, and the skirt opens like a flower.',
+    features: ['A dancer to turn', 'Ankle bells to shake', 'Letter tied with a satin ribbon', 'Days on a metronome', 'A spotlight for every item', 'Photos in a ring of jasmine', 'Footprints to the hall', 'Stage lamps for your notes', 'A costume label with the guest’s name', 'Roses to throw on the stage'] },
   fonts: ['Yeseva One', 'Figtree:wght@400;500;600;700'],
   palette: { aubergine: '#3B1238', plum: '#7A2A5E', coral: '#F2644B', peach: '#FFE1D2', bell: '#E9B244' },
-  look: { foot: 'scene', cover: 'split', cards: 'ticket', count: 'line', info: 'list' },
-  live: true, acts: { leave: [200, 460, 2.4], rsvp: { cam: [200, 520, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'x', by: 210, dir: 1 }, kicker: 'The stage is waiting', sayKick: 'You are invited to', prompt: 'Pull the ribbon to the right', label: 'Invitation: school dance recital',
-    steps: [[250, 'bow']], nameAt: 1100, leaveAt: 4700, bits: { n: 16, cls: 'dr-pet' } },
-  music: { mood: 'festive' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  opening: { kicker: 'Ta thei thei tat', sayKick: 'You are invited to', prompt: 'Draw a circle to turn', label: 'Invitation: school dance recital' },
+  music: { mood: 'elegant', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the curtain', events: 'On the stage', venue: 'The auditorium', info: 'For families', rsvp: 'Shall we keep your seats?' },
   demo: {
     cover: { partnerA: 'Taal & Tarang', subtitle: 'The dance recital of Kaveri Vidyalaya', heading: 'Classes 3 to 12 · 84 dancers', message: 'Kathak, Bharatanatyam and contemporary dance, all on one evening, on International Dance Day.', date: '2027-04-29', time: '17:30', city: 'Bengaluru, Karnataka' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Each family has three seats. Tell us how many you will use.', deadline: '2027-04-24', closing: ['See you in the front rows', 'Doors close at 5:25 PM so the first dancers can begin in silence.', 'Kaveri Vidyalaya dance department']
   }
 });
+config.demo.gallery = { show: true, title: 'Before the curtain', items: [{ photo: 'asset:guru', caption: 'Guru Meenakshi, who counts out loud' }, { photo: 'asset:tabla', caption: 'Our tabla master, for once not playing' }] };
+config.assets = {
+  guru: { src: '/assets/nyotly-birthday/04-adults/woman-magenta-saree-d.webp', alt: 'A sample photograph of a woman in a saree' },
+  tabla: { src: '/assets/nyotly-birthday/04-adults/man-ivory-waistcoat-b.webp', alt: 'A sample photograph of a man with folded arms' }
+};
 export default config;
