@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T07:18:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Channel partner meet: two puzzle halves, each with its own gears. Pulled together they lock, the gears mesh and turn, and the name appears.
 // Company, venue and people are invented. Art: scripts/art/d_channel_partner_meet.py. Demo date: Thursday 19 August 2027.

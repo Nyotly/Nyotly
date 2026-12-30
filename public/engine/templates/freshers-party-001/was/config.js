@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T07:18:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Freshers' Party for a junior college or a new Class 11: a corridor of violet lockers. The guest pulls number 11 open; lime light
 // falls out and a pile of vinyl stickers bursts over the corridor. No fixed date: new Class 11 batches usually settle in by August.

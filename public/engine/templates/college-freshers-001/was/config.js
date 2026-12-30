@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T07:18:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // College freshers' party: a new student's ID card on a lanyard. The guest swipes it through the campus gate; the red crosses go out,
 // the lamps turn green, and the gate slides open on a tunnel of light and music bars. Hosted by the seniors, and clearly ragging-free
