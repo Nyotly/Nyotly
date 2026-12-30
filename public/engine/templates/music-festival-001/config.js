@@ -9,7 +9,7 @@ export const config = design({
     features: ['An orange to peel', 'A big wheel to turn', 'Your words on a fruit crate', 'Days on the giant orange', 'A brass band, a stage and a morning raga', 'Photos in the tent doors', 'A tractor to the orchard', 'Marmalade jars for your notes', 'The guest’s name at the top of the bill', 'Fruit to pick on the way home'] },
   fonts: ['Bagel Fat One', 'Hanken Grotesk:wght@400;500;600;700;800'],
   palette: { orange: '#FF7A1F', pink: '#FF4F8B', green: '#1F7A4D', plum: '#4A0D33', pith: '#FFF0D2' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:44:00Z',
   opening: { kicker: 'In one piece, please', sayKick: 'A festival of music', prompt: 'Pull the peel down', label: 'Invitation: music festival' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

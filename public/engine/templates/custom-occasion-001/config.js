@@ -9,7 +9,7 @@ export const config = design({
     features: ['A paper lantern to open', 'Suits any event, big or small', 'Lanterns over your own table', 'Your words in cut paper', 'Days on a pleated fan', 'A door, a curtain and a dinner by candle', 'Photos unfolded from paper', 'A balloon to your place', 'A key tag with the guest’s name', 'A lantern to let go at the end'] },
   fonts: ['Fraunces:opsz,wght@9..144,500;9..144,600', 'Outfit:wght@400;500;600;700'],
   palette: { teal: '#146169', apricot: '#F6A873', orange: '#E9824A', cream: '#FFF4E6', mist: '#B4D9D5' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:44:00Z',
   opening: { kicker: 'It is folded flat', sayKick: 'You are invited to', prompt: 'Pull the tassel down', label: 'Invitation' },
   music: { mood: 'elegant', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

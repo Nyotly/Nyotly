@@ -9,7 +9,7 @@ export const config = design({
     features: ['A bedsheet to peg back up', 'A silent film with captions', 'Your words on a title card', 'Days on the film countdown', 'Popcorn, hand shadows and an interval plate', 'Photos in a ring of bulbs', 'A scooter through the dark lanes', 'Folding cinema seats for your notes', 'The guest’s name in the titles', 'Neighbours’ windows to switch off'] },
   fonts: ['Limelight', 'Karla:wght@400;500;600;700;800'],
   palette: { night: '#0B2C33', sheet: '#FFF3DA', amber: '#FFC45A', popcorn: '#D9402F', teal: '#1B5E64' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:44:00Z',
   opening: { kicker: 'One corner is loose', sayKick: 'Now showing', prompt: 'Peg the corner up', label: 'Invitation: movie night' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

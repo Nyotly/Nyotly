@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T09:44:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Corporate Party: the office after six. The guest pulls an ID lanyard as if it were a light cord; the tube light goes up, a
 // mirror ball comes down, the filing drawers turn into speakers and the spreadsheet becomes an equaliser.

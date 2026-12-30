@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T09:44:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Custom occasion: a blank paper theatre that becomes whatever you need. The guest lifts out a paper sun, moon and star; hills rise,
 // clouds slide in, stars come down on threads, and the name appears on the stage. All headings are neutral and editable.

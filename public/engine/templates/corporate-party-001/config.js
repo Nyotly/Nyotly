@@ -9,7 +9,7 @@ export const config = design({
     features: ['A laptop to shut', 'Filing drawers with the wrong things inside', 'Your words out of the old printer', 'Days on a punched time card', 'Chaat, a chair relay and a radio on the copier', 'Photos on the copier glass', 'A cab to the rooftop', 'Coffee mugs for your notes', 'The guest’s own row in the spreadsheet', 'A to-do list to throw in the bin'] },
   fonts: ['Bricolage Grotesque:wght@600;800', 'Hanken Grotesk:wght@400;600;700'],
   palette: { cobalt: '#2453E6', night: '#0B1450', orange: '#FF7A1A', paper: '#F3F6FF', white: '#FFFFFF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:44:00Z',
   opening: { kicker: 'It can wait', sayKick: 'Log off and come to', prompt: 'Pull the lid down', label: 'Invitation: office party' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

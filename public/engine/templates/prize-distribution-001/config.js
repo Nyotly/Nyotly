@@ -9,7 +9,7 @@ export const config = design({
     features: ['A medal to put round a neck', 'Winners’ steps to call up', 'Your words on a certificate', 'Days on the rolling shield', 'A choir, wrapped books, full marks and a house cup', 'Photos on tomorrow’s front page', 'A bicycle for two to Gate 2', 'Hand bells for your notes', 'The guest’s name read out on stage', 'A meter for the clapping'] },
   fonts: ['DM Serif Display', 'Figtree:wght@400;500;600;700;800'],
   palette: { royal: '#1F3FBF', night: '#14286F', gold: '#F3BE3E', red: '#D8273F', mist: '#F3F7FF' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T09:44:00Z',
   opening: { kicker: 'Somebody is waiting', sayKick: 'Please come and clap at the', prompt: 'Put the medal on', label: 'Invitation: prize distribution ceremony' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
