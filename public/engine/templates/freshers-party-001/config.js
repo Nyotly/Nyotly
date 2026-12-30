@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Freshers' Party for a junior college or a new Class 11: a corridor of violet lockers. The guest pulls number 11 open; lime light
-// falls out and a pile of vinyl stickers bursts over the corridor. No fixed date: new Class 11 batches usually settle in by August.
-// Demo: Saturday 7 August 2027. Art: scripts/art/d_freshers_party.py.
+// Freshers' party: a locker door and one sticker still on its backing. The guest peels it off, it slaps onto the door and everybody else's follow (own.js). College and people are invented.
+// Artwork: original stickers drawn in own.js; lit vada pav and can made by scripts/art/lit/garari.py, with the owner's painted disco ball and skateboard. Demo date: Saturday, 7 August 2027.
 export const config = design({
   id: 'freshers-party-001', name: 'Locker 11', occasion: 'education', for: ['freshers-party'], titleSuffix: 'Freshers’ Party invitation',
   words: { name: 'Party, school or college name', sub: 'Line below (e.g. your college)', date: 'Party date', time: 'Doors open at' },
-  card: { opens: 'Pull the locker open', style: 'Playful', palette: 'festive',
-    summary: 'A Freshers’ Party invitation: guests pull open a violet school locker, lime light falls out and a pile of stickers bursts across the corridor.',
-    features: ['Pull-open locker', 'Fourteen original stickers', 'Programme with timings', 'Dress code and house rules', 'Countdown like a lock dial', 'Map and directions', 'Guest RSVP'] },
+  card: { opens: 'Peel the sticker', style: 'Playful', palette: 'festive',
+    summary: 'A freshers’ party invitation: a sticker waits on its backing in front of a locker. Your guest peels it off, it slaps onto the door, the others follow and the name appears.',
+    features: ['A sticker to peel', 'A locker that fills up with every tap', 'An invitation torn from a notebook', 'Days on a cold can', 'Vada pav, open mic and dance floor', 'Photo booth strips', 'A skateboard that finds the hall', 'Denim patches for your rules', 'The guest’s name sprayed on a wall', 'A locker that will not shut'] },
   fonts: ['Bungee', 'Sora:wght@400;500;600;700'],
   palette: { lime: '#C8F53A', violet: '#6D38EE', pink: '#FF4C9F', cyan: '#2FD8EC', orange: '#FF7F1F', ink: '#23094F' },
-  look: { foot: 'scene', cover: 'card', cards: 'tag', count: 'strip', info: 'grid' },
-  live: true, acts: { leave: [200, 500, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
-  opening: { act: 'pull', pull: { axis: 'x', by: 170, dir: 1 }, kicker: 'New here? Good.', sayKick: 'You are on the list for', prompt: 'Pull the locker open', label: 'Invitation: Freshers’ Party',
-    steps: [[60, 'spill'], [500, 'boom']], nameAt: 1300, leaveAt: 4800 },
-  music: { mood: 'festive' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:18:00Z',
+  opening: { kicker: 'This one is yours', sayKick: 'You are on the list for', prompt: 'Peel the sticker off', label: 'Invitation: Freshers’ Party' },
+  music: { mood: 'festive', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The lock opens in', events: 'What is on', venue: 'Find the hall', info: 'House rules', rsvp: 'Are you in?' },
   demo: {
     cover: { partnerA: 'Freshers’ Party ’27', subtitle: 'Seaface Junior College', heading: 'For the new Class 11', message: 'You have survived the first weeks. Come and meet everyone properly.', date: '2027-08-07', time: '16:30', city: 'Mumbai, Maharashtra' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Say yes so we can cut a sticker for you.', deadline: '2027-08-04', closing: ['Your locker is waiting', 'Bring a friend from your new class, or come and find one here.', 'The Class 12 committee']
   }
 });
+config.demo.gallery = { show: true, title: 'From the booth', items: [{ photo: 'asset:ira', caption: 'Ira, playlist, no slow songs' }, { photo: 'asset:zubin', caption: 'Zubin, five minutes of stand-up, maybe six' }] };
+config.assets = {
+  ira: { src: '/assets/nyotly-birthday/04-adults/woman-pink-offshoulder-b.webp', alt: 'A sample photograph of a woman smiling' },
+  zubin: { src: '/assets/nyotly-birthday/04-adults/man-denim-shirt-c.webp', alt: 'A sample photograph of a man laughing' }
+};
 export default config;

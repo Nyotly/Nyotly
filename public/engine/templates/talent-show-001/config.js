@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// School talent show: the guest sits at the judges' desk. Three buzzers; each press lights one lamp, one beam and one third of the
-// bulbs on the great star. When all three are on, the star glows and the acts take the stage.
-// Art: scripts/art/d_talent_show.py. No fixed date in the year; the demo uses Saturday, 18 September 2027.
+// Talent show: a lemon in a white glove. The guest throws it up, four more join in, and one of them comes down as a star (own.js). The school and its children are invented.
+// Artwork: lit lemon, glove, hat, rabbit and star made by scripts/art/lit/kala.py. Demo date: Saturday, 18 September 2027.
 export const config = design({
   id: 'talent-show-001', name: 'Three Buzzers', occasion: 'education', for: ['talent-show'], titleSuffix: 'Talent Show invitation',
   words: { name: 'Show or school name', sub: 'Line below (e.g. your school’s name)', date: 'Show date', time: 'Show time' },
-  card: { opens: 'Press three buzzers, light the star', style: 'Playful', palette: 'festive',
-    summary: 'A talent show invitation: guests sit at the judges’ desk and press three buzzers. Each one lights a lamp and part of a giant star over the stage.',
-    features: ['Three-buzzer opening', 'Original star stage and props', 'Running order and results', 'Notes for the audience', 'Countdown to the show', 'Venue with Google Maps', 'Guest RSVP', 'Cheerful music'] },
+  card: { opens: 'Throw the lemon up', style: 'Playful', palette: 'festive',
+    summary: 'A talent show invitation: a lemon in a white glove. Your guest throws it up, four more join in, they go round and round, and one comes down as a star with the name of the show.',
+    features: ['A lemon that starts a juggle', 'One more lemon at every touch', 'A puppet booth for your words', 'Days on a drum', 'Hat, tabla and a voting star', 'Photos on the judges’ paddles', 'A unicycle to the stage', 'Falling stars for your notes', 'The guest’s name on a dressing-room door', 'A hat that has not finished'] },
   fonts: ['Bowlby One', 'Outfit:wght@400;500;600;700'],
   palette: { magenta: '#B5106F', pink: '#F0308F', yellow: '#FFD21F', cyan: '#12B8C6', purple: '#3E1570' },
-  look: { foot: 'scene', cover: 'card', cards: 'ticket', count: 'tiles', info: 'grid', head: 'badge' },
-  live: true, acts: { leave: [200, 460, 2.4], rsvp: { cam: [200, 540, 400], ar: 1 } },
-  opening: { act: 'each', eachWait: 650, kicker: 'You are the judge', sayKick: 'It is a yes for', prompt: 'Press all three buzzers', label: 'Invitation: school talent show',
-    steps: [[60, 'star'], [500, 'acts']], nameAt: 1100, leaveAt: 4500, bits: { n: 30, cls: 'tb-conf' } },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:47:00Z',
+  opening: { kicker: 'Somebody has to start', sayKick: 'It is a yes for', prompt: 'Throw the lemon up', label: 'Invitation: school talent show' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Lights on in', events: 'Running order', venue: 'Find the stage', info: 'For the audience', rsvp: 'Is it a yes?' },
   demo: {
     cover: { partnerA: 'Star Turn 2027', subtitle: 'Talent Show, Keteki Hill School (demo)', heading: 'Eighteen acts, one stage', message: 'Singers, dancers, a magician and a girl who can juggle five lemons. All from Classes 4 to 10.', date: '2027-09-18', time: '16:00', city: 'Guwahati, Assam' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Tell us how many seats to keep. Each family gets one voting star.', deadline: '2027-09-12', closing: ['Bring your loudest clap', 'It takes courage to stand under that star. Come and cheer for all eighteen acts.', 'The Star Turn crew']
   }
 });
+config.demo.gallery = { show: true, title: 'Marks out of ten', items: [{ photo: 'asset:mrinmoy', caption: 'Mrinmoy, three chords and a hat' }, { photo: 'asset:jonaki', caption: 'Jonaki, real magic, she says' }] };
+config.assets = {
+  mrinmoy: { src: '/assets/nyotly-birthday/02-children/boy-guitar-c.webp', alt: 'A sample photograph of a boy with a guitar' },
+  jonaki: { src: '/assets/nyotly-birthday/02-children/girl-fairy-wand-d.webp', alt: 'A sample photograph of a girl with a wand' }
+};
 export default config;

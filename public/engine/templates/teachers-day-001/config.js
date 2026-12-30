@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Teachers' Day: a green chalkboard with a morning's lesson on it. One tap: the duster wipes the sums away, the chalk lifts from the
-// ledge and draws five flowers growing out of an open book. Art and drawing order: scripts/art/d_teachers_day.py.
-// Teachers' Day in India: 5 September, birthday of Dr Sarvepalli Radhakrishnan. In 2027 it is a Sunday.
+// Teachers' Day: a roller chart above the blackboard. The guest pulls it down until it catches; it is a flower, labelled the way Class 11 sees a teacher (own.js). School and people are invented.
+// Artwork: lit chair and apple made by scripts/art/lit/guru.py, chart and chalk drawn in own.js, with the owner's painted globe. Demo date: Sunday, 5 September 2027.
 export const config = design({
   id: 'teachers-day-001', name: 'Chalk Garden', occasion: 'education', for: ['teachers-day'], titleSuffix: 'Teachers’ Day invitation',
   words: { name: 'Class or school name', sub: 'Line below (e.g. invites its teachers)', date: 'Teachers’ Day date', time: 'Starts at' },
-  card: { opens: 'Tap to clear the board', style: 'Playful', palette: 'light',
-    summary: 'A Teachers’ Day invitation: guests tap, a duster wipes the lesson off the chalkboard, and the chalk draws thank-you flowers growing from a book.',
-    features: ['Chalkboard opening that draws itself', 'Original chalk artwork', 'Programme laid out like a timetable', 'Notes for guests', 'Countdown to the day', 'Map and directions', 'Guest RSVP'] },
-  fonts: ['Cabin Sketch:wght@400;700', 'Cabin:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
+  card: { opens: 'Pull the chart down', style: 'Playful', palette: 'light',
+    summary: 'A Teachers’ Day invitation: a roller chart waits above the blackboard. Your guest pulls it down until it catches and finds a flower labelled patience, red ink and early mornings.',
+    features: ['A classroom chart to pull down', 'Chalk drawings with every tap', 'A soft board with a paper frill', 'Days marked in red ink', 'Coffee, a front-row chair and lunch', 'Photos on brown paper notebooks', 'A sailing boat down the lane', 'A flower for each note', 'The guest’s name on a chair', 'A duster that wipes the board'] },
+  fonts: ['Patua One', 'Cabin:wght@400;500;600;700', 'Tiro Devanagari Hindi'],
   palette: { board: '#22654C', chalk: '#F7F5EC', yellow: '#FFE07A', pink: '#FF9DB9', mint: '#EFF9F2', wood: '#CE8D49' }, coverWide: 'wide.svg',
-  look: { foot: 'wide', cover: 'frame', cards: 'list', count: 'line', info: 'notes', head: 'left' },
-  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 420, 400], ar: 1 } },
-  opening: { act: 'tap', kicker: 'One lesson is left', sayKick: 'With thanks from', prompt: 'Tap to wipe the board', label: 'Invitation: Teachers’ Day at school',
-    steps: [[1500, 'thx']], nameAt: 3000, leaveAt: 7000, bits: { n: 16, cls: 'cdust' } },
-  music: { mood: 'cheerful' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T07:29:00Z',
+  opening: { kicker: 'One last chart', sayKick: 'With thanks from', prompt: 'Pull the chart down', label: 'Invitation: Teachers’ Day at school' },
+  music: { mood: 'cheerful', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'The bell rings in', events: 'Today’s timetable', venue: 'Which room', info: 'Notes for our teachers', rsvp: 'Shall we mark you present?' },
   demo: {
     cover: { partnerA: 'Class 11, Boat Lane School', subtitle: 'invites its teachers for Teachers’ Day', heading: 'Thank you, teachers', message: 'You have stood at the board all year. For one morning, please take our seats.', date: '2027-09-05', time: '10:00', city: 'Visakhapatnam' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'Please reply so we can put your name on a chair.', deadline: '2027-09-01', closing: ['Class dismissed, with love', 'Everything we know how to do, somebody here showed us first.', 'Class 11']
   }
 });
+config.demo.gallery = { show: true, title: 'The ones who stayed late', items: [{ photo: 'asset:meera', caption: 'Lakshmi ma’am, never raised her voice' }, { photo: 'asset:rao', caption: 'Rao sir, one more example' }] };
+config.assets = {
+  meera: { src: '/assets/nyotly-birthday/04-adults/woman-magenta-saree-d.webp', alt: 'A sample photograph of a woman smiling' },
+  rao: { src: '/assets/nyotly-birthday/04-adults/man-maroon-suit-b.webp', alt: 'A sample photograph of a man smiling' }
+};
 export default config;

@@ -1,0 +1,39 @@
+@import url(/engine/kit.css);
+/* One Ribbon: crimson stage, black wings and cream silk; Gloock is a heavy theatre-bill serif with fine hairlines. */
+[data-theme="dance-performance-001"]{--bg:#8F0F22;--card:#FFF3E0;--ink:#FFF3E0;--soft:#FBD9CF;--main:#FFF3E0;--main-d:#FFF3E0;--on:#7A0B1B;--accent:#F0968F;--title:#FFF3E0;--name:#FFF3E0;--line:rgba(255,243,224,.38);--r:0px;--rb:0px;--track:-.02em;--name-size:clamp(4.6rem,23vw,7.4rem);--name-size-wide:clamp(6rem,11vw,11rem);--art-h:52svh;--art-pos:50% 45%;
+  --display:"Gloock",Georgia,serif;--body:"Albert Sans",system-ui,sans-serif;--divider:url(/engine/templates/dance-performance-001/assets/divider.svg);--dw:240px;--dh:34px;--seal:50%}
+[data-theme="dance-performance-001"] .cover-names{line-height:1.12}
+[data-theme="dance-performance-001"] :is(.eyebrow,.cover-heading){text-transform:none;letter-spacing:0;font-size:1.05rem}
+[data-theme="dance-performance-001"] :is(.sec-title,.closing-title){font-size:clamp(2.6rem,11.6vw,4rem);line-height:1}
+/* cream paper panels carry their own dark ink */
+[data-theme="dance-performance-001"] :is(.invite-card,.vn-card,.rsvp-form,.rsvp-thanks){--ink:#26070D;--soft:#5E2A30;--main:#A50F27;--main-d:#A50F27;--on:#FFF3E0;--title:#26070D;--name:#A50F27;--line:#D9B9A8;color:#26070D}
+[data-theme="dance-performance-001"] .invite-card{max-width:500px;border-radius:0 120px 0 120px;box-shadow:none;padding-top:54px;padding-bottom:54px}
+[data-theme="dance-performance-001"] .invite-names{font-size:clamp(3.4rem,16vw,5rem);line-height:1.12}
+[data-theme="dance-performance-001"] .sec-countdown{max-width:none;background:#120609;--line:#6E2B35}
+[data-theme="dance-performance-001"] .sec-countdown>*{max-width:560px;margin-left:auto;margin-right:auto}
+/* the order of the evening hangs on the ribbon itself: it turns over at each piece */
+.inv[data-lcards=path] .evs.evs::before{left:9px;top:0;bottom:0;width:14px;border:0;background:#FFF3E0;clip-path:polygon(44% 0,56% 0,100% 22%,86% 40%,56% 50%,100% 72%,88% 88%,56% 100%,44% 100%,0 78%,12% 60%,44% 50%,0 28%,14% 12%)}
+.inv[data-lcards=path] .evs.evs:nth-child(even)::before{background:#F0968F}
+.inv[data-lcards=path] .evs.evs:last-child::before{display:block}
+.inv[data-lcards=path] .evs.evs::after{display:none}
+[data-theme="dance-performance-001"] .evs-name{font-size:clamp(1.9rem,8.4vw,2.6rem);line-height:1.04}
+[data-theme="dance-performance-001"] .evs-time{color:#FFC9B8}
+[data-theme="dance-performance-001"] .sec-info{max-width:none;background:#120609;--line:#5A232C}
+[data-theme="dance-performance-001"] .sec-info>*{max-width:560px;margin-left:auto;margin-right:auto}
+[data-theme="dance-performance-001"] .info-ico{border-radius:50%;background:#C3142F;color:#fff}
+[data-theme="dance-performance-001"] .sec-rsvp{max-width:none;background:#8F0F22}
+[data-theme="dance-performance-001"] .sec-rsvp>*{max-width:560px;margin-left:auto;margin-right:auto}
+[data-theme="dance-performance-001"] .rsvp-seal{width:150px;height:150px;background:#120609;color:#FFF3E0;margin-top:44px;box-shadow:0 0 0 20px #D92A42,0 0 0 40px #B01129}[data-theme="dance-performance-001"] .rsvp-seal span{font-size:1.6rem}
+[data-theme="dance-performance-001"] .rsvp-hint{color:#fff;margin-top:54px}
+/* opening */
+body[data-theme="dance-performance-001"] .env.sc{--sc-bg:#120609;--sc-ink:#FFF3E0;--sc-accent:#FF6B78;--sc-name:#FFF3E0;--sc-say:7%;--sc-size:20cqw;--sc-pill:#FFF3E0;--sc-pill-ink:#26070D}
+body[data-theme="dance-performance-001"] .sc-name{line-height:1.12}
+@media (min-aspect-ratio:3/4){body[data-theme="dance-performance-001"] .env.sc>.sc-plaque{top:18px}}
+.sc .dp-r{opacity:calc(var(--p)*78 - var(--i) + 9)}
+.sc .dp-spot{opacity:calc(.12 + var(--p)*.6)}.sc .dp-pool{opacity:calc(.18 + var(--p)*.4)}.sc .dp-shade{opacity:0}
+.sc:not(.s-begun,.is-down) .dp-pool{animation:dpBreathe 4.6s ease-in-out infinite}@keyframes dpBreathe{50%{opacity:.5}}
+.sc.s-drawn .dp-shade{opacity:1;transition:opacity .7s ease}
+.sc.s-lit :is(.dp-spot,.dp-pool){opacity:1;transition:opacity .9s ease}
+.sc.s-lit .dp-dancer{animation:dpSway 3.6s ease-in-out both}
+.sc .sc-pic svg .dp-dancer{transform-origin:51% 88%}@keyframes dpSway{0%,100%{transform:none}35%{transform:rotate(-1.6deg)}70%{transform:rotate(1.1deg)}}
+[data-theme="dance-performance-001"] .inv{--foot:url(/engine/templates/dance-performance-001/assets/cover.svg);--foot-r:1.2}
