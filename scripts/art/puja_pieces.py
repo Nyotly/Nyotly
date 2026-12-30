@@ -520,3 +520,7 @@ out('bhajan-sandhya', BH, {'ghat': (400, 120, 0, 0, bh_town), 'harmonium': (360,
 # Chalis Deep
 HC = load('hanuman_chalisa'); at, circ, path, rect, ell, line = (HC[k] for k in 'at circ path rect ell line'.split())
 out('hanuman-chalisa', HC, {'gada': (130, 330, 65, 176, lambda a: HC['gada'](a, 300)), 'disc': (300, 300, 150, 150, lambda a: HC['disc'](a, 146)), 'diya': (104, 106, 52, 78, lambda a: HC['diyo'](a, 44) + HC['light'](a, 44)), 'bujha': (60, 70, 30, 56, lambda a: HC['diyo'](a, 44)), 'laddu': (50, 50, 25, 25, lambda a: HC['laddu'](a, 23)), 'aak': (66, 66, 33, 33, lambda a: HC['aak'](a, 23))})
+# Jaagti Raat
+JG = load('jagran'); at, circ, path, rect, ell, line = (JG[k] for k in 'at circ path rect ell line'.split())
+jg_bare = lambda t: t[:t.rindex('<g', 0, t.index('translate(56'))]   # the hills alone, for the sides of a wide screen
+out('jagran', JG, {'raat-side': (400, 270, 0, 0, lambda a: jg_bare(JG['hills'](a, 250, False))), 'bhor-side': (400, 270, 0, 0, lambda a: jg_bare(JG['hills'](a, 250, True))), 'raat': (400, 270, 0, 0, lambda a: JG['hills'](a, 250, False)), 'bhor': (400, 270, 0, 0, lambda a: JG['hills'](a, 250, True)), 'jyot': (170, 118, 85, 112, lambda a: JG['jyot'](a, 170)), 'harmonium': (150, 120, 75, 108, lambda a: JG['harmonium'](a, 136)), 'dholak': (140, 104, 70, 90, lambda a: JG['dholak'](a, 116)), 'chimta': (164, 64, 14, 30, lambda a: JG['chimta'](a, 126)), 'manjira': (110, 76, 54, 52, lambda a: JG['manjira'](a, 22))})

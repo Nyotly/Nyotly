@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Gurpurab (Parkash Purab of Sri Guru Nanak Dev Ji): the guest lights five diyas on the parikrama; each one lights a part of a golden
-// gurdwara and its reflection in the sarovar, then fireworks open. No Guru is pictured. The Nishan Sahib is basanti (SGPC, 2024).
-// Art: scripts/art/d_gurpurab.py. 2027: Sunday 14 November, Kartik Purnima (Drik Panchang, Prokerala). 558th Parkash Purab (1469).
+// Gurpurab (Parkash Purab of Sri Guru Nanak Dev Ji): the guest lights the diyas along the parikrama with a finger; each one brightens a golden
+// gurdwara and its reflection in the sarovar (own.js). No Guru is pictured. The Nishan Sahib is basanti (SGPC, 2024).
+// Art: scripts/art/d_gurpurab.py and puja_pieces.py. 2027: Sunday 14 November, Kartik Purnima (Drik Panchang, Prokerala). 558th Parkash Purab (1469).
 export const config = design({
   id: 'gurpurab-001', name: 'Sarovar Deepmala', occasion: 'puja', for: ['gurpurab'], titleSuffix: 'Gurpurab invitation',
   words: { name: 'Gurdwara, sangat or family name', sub: 'Line below (e.g. invites the whole sangat)', date: 'Gurpurab date', time: 'Bhog or kirtan time' },
-  card: { opens: 'Light five diyas by the sarovar', style: 'Luxury', palette: 'royal',
-    summary: 'A Gurpurab invitation: guests light five diyas by the sarovar, a golden gurdwara glows part by part, fireworks open, and your sangat invites them.',
-    features: ['Five-diya deepmala opening', 'Original golden gurdwara and Nishan Sahib', 'Akhand Path, nagar kirtan and langar timings', 'Countdown to Gurpurab', 'Gurdwara Sahib with Google Maps', 'Guest RSVP', 'Devotional music'] },
+  card: { opens: 'Walk the light round the sarovar', style: 'Luxury', palette: 'royal',
+    summary: 'A Gurpurab invitation: your guest walks a finger along the edge of the sarovar, every diya it passes takes light, and the golden gurdwara brightens in the water.',
+    features: ['Diyas lit along the parikrama', 'A gurdwara that glows in the water', 'Letter in inlaid marble', 'Days on a langar phulka', 'Four arches for the programme', 'Photos in beaten gold', 'A bus for the sangat', 'Guest’s name on a marble tile', 'A pangat to serve'] },
   fonts: ['Vesper Libre:wght@700', 'Mukta Mahee:wght@400;600;700', 'Noto Serif Gurmukhi:wght@500;600'],
   palette: { midnight: '#17265E', basanti: '#F7B916', gold: '#D9920C', marble: '#FFF8E3', dusk: '#7A5A8E' },
-  look: { foot: 'scene', cover: 'poster', cards: 'tag', count: 'tiles', info: 'notes' },
-  live: true, acts: { leave: [200, 440, 2.4], rsvp: { cam: [200, 440, 400], ar: 1 } },
-  opening: { act: 'each', kickerHi: 'ਗੁਰਪੁਰਬ', kickerLang: 'pa', kicker: 'Sri Guru Nanak Dev Ji', sayKick: 'Celebrate Gurpurab with', prompt: 'Light the five diyas', label: 'Invitation: Gurpurab',
-    steps: [[50, 'lit'], [350, 'sky']], nameAt: 1700, bits: { n: 20, cls: 'gp-sparks' } },
-  music: { mood: 'devotional' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T01:26:00Z',
+  opening: { kickerHi: 'ਗੁਰਪੁਰਬ', kickerLang: 'pa', kicker: 'Sri Guru Nanak Dev Ji', sayKick: 'Celebrate Gurpurab with', prompt: 'Walk the light along the water', label: 'Invitation: Gurpurab' },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Gurpurab in', events: 'Three days of seva', venue: 'Gurdwara Sahib', info: 'For the sangat', rsvp: 'Will you join the sangat?' },
   demo: {
     cover: { partnerA: 'Gurdwara Singh Sabha, Mohali', subtitle: 'invites the whole sangat', heading: '558th Parkash Purab', message: 'Join us for Akhand Path, kirtan and Guru ka Langar on the Gurpurab of Sri Guru Nanak Dev Ji.', date: '2027-11-14', time: '09:30', city: 'Mohali, Punjab' },
@@ -25,4 +23,10 @@ export const config = design({
     rsvp: 'Tell us how many are coming, and if you would like to help in the langar.', deadline: '2027-11-10', closing: ['Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh', 'Gurpurab diyan lakh lakh vadhaiyan to you and your family.', 'The sewadars']
   }
 });
+config.demo.gallery = { show: true, title: 'Last Gurpurab', items: [{ photo: 'asset:elder', caption: 'After the bhog' }, { photo: 'asset:photo', caption: 'Seva, all morning' }] };
+const LIB = '/assets/nyotly-birthday/32-family-moments/';
+config.assets = {
+  elder: { src: `${LIB}family-grandparents-blessing.webp`, alt: 'A sample photograph of a family with grandparents' },
+  photo: { src: `${LIB}family-photo.webp`, alt: 'A sample photograph of a family' }
+};
 export default config;
