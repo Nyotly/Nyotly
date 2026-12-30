@@ -11,7 +11,7 @@ export const config = design({
     features: ['Bangles that slide and ring', 'More to slip on, up to the elbow', 'Letter on a silk border', 'Days inside a spinning bangle', 'Rose water for every hour', 'Photos in lidded bangle boxes', 'A bangle seller who finds the house', 'Six kinds of rice to taste', 'A box with the guest’s name on it', 'A hand laid where the baby kicks'] },
   fonts: ['Arima:wght@500;600;700', 'Catamaran:wght@400;600;700'],
   palette: { mango: '#FFE79E', arakku: '#A3122B', green: '#0F6B41', brass: '#C98B22', ink: '#3B0D14' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:51:00Z',
   opening: { kickerHi: 'வளைகாப்பு', kickerLang: 'ta', kicker: 'The baby is listening', sayKick: 'Come and bless', prompt: 'Shake the bangles down', label: 'Invitation: Valaikappu' },
   blessingLang: 'ta',
   music: { mood: 'festive', optIn: true },

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T02:51:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Annaprashan as a Bengali mukhe bhaat. The red oxide floor of an old Bengal house: the guest touches the four things of the tray
 // game (book, pen, soil, silver coin) and a white alpona blooms under each; then the silver spoon lifts the first payesh.

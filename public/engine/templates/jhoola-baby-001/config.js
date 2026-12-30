@@ -29,7 +29,7 @@ export const config = {
     palette: { blush: '#FBF0EC', rose: '#C2405A', marigold: '#F39A1C', leaf: '#4E8A3E', ink: '#4A2236' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:51:00Z',
   live: true,
   opening: { type: 'own', kickerHi: 'गोद भराई', kicker: 'Her lap is empty', sayKick: 'Godh Bharai of', prompt: 'Toss the fruit up', label: 'Invitation: fruit to toss into the lap of the mother-to-be' },
   music: { mood: 'cheerful', volume: .32, fadeInMs: 2500, optIn: true },

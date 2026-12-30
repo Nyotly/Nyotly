@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T02:51:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Akshar (akshar-baby-001) — Baby / Naamkaran, warm traditional. Design studio batch 9, 19 Dec 2026.
 // Concept: at a Naamkaran the baby's name is often written for the first time in rice on a brass thali, traced with a

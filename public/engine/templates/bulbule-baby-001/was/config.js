@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T02:51:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { celebrationSchema } from '../../../library/celebration.js';
 // Template: Bulbule (bulbule-baby-001) — Baby welcome (Naamkaran, baby shower, first bath, first birthday), soft and playful.
 // Design studio, 21 Dec 2026.

@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T02:51:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Gender reveal for India: a party AFTER the birth. Finding out or telling the sex of an unborn baby is illegal under the
 // PCPNDT Act 1994, so every text says the baby is already here, and neither the picture nor the colours give the answer away.

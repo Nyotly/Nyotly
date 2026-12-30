@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T02:51:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Valaikappu, the Tamil bangle ceremony: the neem twig bangle goes on first, then set after set of red and green glass bangles
 // leaves the brass thattu and slides on to the stand; they ring together and the mother-to-be's name appears.

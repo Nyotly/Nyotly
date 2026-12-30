@@ -12,7 +12,7 @@ export const config = design({
     features: ['Still water to touch', 'Window light that moves on it', 'Letter on the lace gown', 'Days on a hymn board', 'Church doors for every hour', 'Photos behind oyster-shell shutters', 'A dove that finds the church', 'Blue Goan tiles to turn', 'A guest book that writes the name', 'Nana’s bebinca, layer by layer'] },
   fonts: ['Libre Caslon Display', 'Mulish:wght@400;600;700'],
   palette: { mist: '#F4FAFB', water: '#9AD3E6', deep: '#1E5B75', silver: '#9FB3BF', gold: '#C9A24B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:51:00Z',
   opening: { kickerHi: '', kicker: 'Three touches of water', sayKick: 'The Baptism of', prompt: 'Touch the water', label: 'Invitation: a baptism' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Until the day', events: 'The morning', venue: 'Our parish church', info: 'Before you come', rsvp: 'Will you pray with us?', closing: 'With love and thanks' },

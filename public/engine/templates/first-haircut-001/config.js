@@ -10,7 +10,7 @@ export const config = design({
     features: ['A barber chair to pump up', 'Six haircuts for one teddy', 'Letter between two barber poles', 'Days on a queue ticket', 'Slips the scissors cut free', 'Photos in a mirror with bulbs', 'A curl that rolls home', 'Lollipops to unwrap', 'A keepsake envelope to sign', 'A floor to sweep'] },
   fonts: ['Shrikhand', 'Figtree:wght@400;600;700'],
   palette: { mint: '#BFE5D3', red: '#B9281C', cream: '#FFF5E3', green: '#1B5347', honey: '#F2B84B' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:51:00Z',
   opening: { kickerHi: '', kicker: 'Teddy goes first', sayKick: 'A little trim for', prompt: 'Pump the lever down', label: 'Invitation: a first haircut party' },
   eyebrows: { events: 'Your ticket' },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

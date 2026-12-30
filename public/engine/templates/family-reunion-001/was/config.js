@@ -1,4 +1,4 @@
-// The look this design had until 2026-12-25T20:50:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
+// The look this design had until 2026-12-30T02:51:00Z. Invitations made before then open with it (templates/setup.js). Do not edit.
 import { design } from '../../../kit.js';
 // Family reunion: a patchwork tree with five little houses, one for each branch of the family. The guest lights every window;
 // then one string of lights joins the houses and the door in the trunk opens. The cover is the finished family quilt.

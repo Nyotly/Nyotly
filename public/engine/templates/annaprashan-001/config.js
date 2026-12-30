@@ -11,7 +11,7 @@ export const config = design({
     features: ['A first spoon the guest gives', 'The tray game, played again and again', 'Letter with a border that draws itself', 'Days in a silver bowl to stir', 'A rohu to tickle for every hour', 'Photos inside pith flowers', 'A cat that knows the way', 'Sandesh under wooden moulds', 'Mishti doi with the guest’s name', 'One more spoon, and one more'] },
   fonts: ['Atma:wght@400;500;600;700', 'Hind Siliguri:wght@400;600;700'],
   palette: { alta: '#B5121B', shola: '#FBFAF8', silver: '#C6CCD5', slate: '#4C525C', ink: '#2A1416' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:51:00Z',
   opening: { kickerHi: 'মুখে ভাত', kickerLang: 'bn', kicker: 'Very hungry, and very ready', sayKick: 'Come and bless', prompt: 'Bring the spoon up', label: 'Invitation: Annaprashan' },
   blessingLang: 'bn',
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
