@@ -9,7 +9,7 @@ export const config = design({
     features: ['A paper plane to fly', 'A terrace with too many switches', 'Your words on a drawing sheet', 'Days on the mess kettle', 'Bun maska, a guitar and kulfi', 'Photos on a phone at three per cent', 'A pair of chappals up the stairs', 'Room locks for your notes', 'The guest’s name taped on a glass', 'Lights that will not go off'] },
   fonts: ['Shrikhand', 'Rubik:wght@400;500;600;700'],
   palette: { night: '#1A1740', peach: '#FFB48A', bulb: '#FFE29A', rose: '#C2405A', teal: '#2B9E95' },
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T20:50:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:23:00Z',
   opening: { kicker: 'Four years of notes', sayKick: 'This one is for', prompt: 'Pull it back, then let go', label: 'Invitation: college farewell' },
   music: { mood: 'romantic', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
