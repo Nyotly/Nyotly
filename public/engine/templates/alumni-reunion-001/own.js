@@ -3,7 +3,10 @@
 // leaves stands the class: grey until it is reached, then it comes back in colour, face by face. Touch a face and it answers the roll call.
 // The guest's own scratches wait on the desk at the end.
 import { h } from '../../render.js';
-import { ownOpening, svg, loop, onScroll } from '../../openings/shell.js';
+import { ownOpening, svg as likha, loop, onScroll } from '../../openings/shell.js';
+import { paint } from '../../party-kit/paint.js';
+import CHITRA from './paint.js';
+const svg = paint(likha, CHITRA);
 const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647; let MINE = [];
 // planks, knots, ink and forty years of other people's marks
 const desk = (c, W, H, seed = 5) => { const r = rnd(seed); c.fillStyle = '#A4642F'; c.fillRect(0, 0, W, H); const n = Math.max(3, Math.round(W / 190)), w = W / n; for (let k = 0; k < n; k++) { c.fillStyle = ['#A96A33', '#9C5C29', '#B0713A'][k % 3]; c.fillRect(k * w, 0, w - 2, H); for (let i = 0; i < 26; i++) { const x = k * w + r() * w, a = r() * 14 - 7; c.strokeStyle = `rgba(74,34,10,${.08 + r() * .16})`; c.lineWidth = .8 + r() * 2.4; c.beginPath(); c.moveTo(x, -5); c.bezierCurveTo(x + a, H * .3, x - a, H * .6, x + a * .5, H + 5); c.stroke(); } c.fillStyle = 'rgba(50,20,5,.5)'; c.fillRect((k + 1) * w - 2, 0, 2, H); } for (let i = 0; i < 4; i++) { const x = r() * W, y = r() * H; for (let q = 5; q > 0; q--) { c.strokeStyle = 'rgba(66,28,8,.28)'; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, q * 4, q * 8, .1, 0, 6.3); c.stroke(); } } for (let i = 0; i < 9; i++) { c.fillStyle = `rgba(20,24,70,${.14 + r() * .3})`; c.beginPath(); c.arc(r() * W, r() * H, 1 + r() ** 3 * 13, 0, 6.3); c.fill(); } };

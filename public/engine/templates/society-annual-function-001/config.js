@@ -1,20 +1,18 @@
 import { design } from '../../kit.js';
-// Society annual function: an apartment block at night with its lights off. The guest switches on five balconies, each with its own
-// little life (plants, a lantern, a cycle, washing, a guitar); then the whole block and the courtyard stage light up.
-// Art: scripts/art/d_society_annual_function.py. No fixed date; the demo uses Saturday, 18 December 2027.
+// Society annual function: a basket on a rope. The guest lets it down floor by floor; every flat it passes switches on and puts something in (own.js). Society and people are invented.
+// Artwork: lit balconies, water tank, tall lamp and pav bhaji made by scripts/art/lit/colony.py. No fixed date; sample date Saturday, 18 December 2027.
 export const config = design({
   id: 'society-annual-function-001', name: 'Lights in Every Flat', occasion: 'parties', for: ['society-annual-function'], titleSuffix: 'Society annual function invitation',
   words: { name: 'Name of the function or society', sub: 'Line below (e.g. your society’s name)', date: 'Function date', time: 'Function starts at' },
-  card: { opens: 'Light up five balconies', style: 'Playful', palette: 'festive',
-    summary: 'A housing society invitation: guests switch on five balconies, each with its own little life, then the whole block and the courtyard stage light up.',
-    features: ['Light-the-balconies opening', 'Original apartment block artwork', 'Stage programme as tickets', 'Countdown to the evening', 'Notes for residents', 'Venue with Google Maps', 'Resident RSVP', 'Festive music'] },
+  card: { opens: 'Let the basket down', style: 'Playful', palette: 'dark',
+    summary: 'A housing society invitation: a basket on a rope, the way vegetables have always come up. Your guest lets it down floor by floor, and every flat it passes switches on and puts something in.',
+    features: ['A basket to let down', 'Four doorbells to ring', 'Your words on a notice in the lift', 'Days on the water tank', 'A tall lamp, a quiz, a garland and pav bhaji', 'Photos through the peephole', 'A dog on his evening round', 'Switches for your notes', 'The guest’s name engraved on a steel plate', 'A lift with one neighbour too many'] },
   fonts: ['Bagel Fat One', 'Hind:wght@400;500;600;700'],
   palette: { night: '#123A86', sky: '#EAF2FF', bulb: '#FFC21F', coral: '#E4603A', white: '#FFFFFF' },
-  look: { foot: 'scene', cover: 'poster', cards: 'ticket', count: 'round', info: 'chips' },
-  live: true, acts: { leave: [200, 600, 2.4], rsvp: { cam: [200, 600, 400], ar: 1 } },
-  opening: { act: 'each', kicker: 'Is everybody home?', sayKick: 'The whole building invites you to', prompt: 'Switch on five balconies', label: 'Invitation: society annual function',
-    steps: [[100, 'all'], [850, 'stage'], [1200, 'party']], nameAt: 1700, leaveAt: 5000, bits: { n: 30, cls: 'sf-conf' } },
-  music: { mood: 'festive' },
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T10:06:00Z',
+  opening: { kicker: 'Is everybody home?', sayKick: 'The whole building invites you to', prompt: 'Let the rope down', label: 'Invitation: society annual function' },
+  music: { mood: 'festive', optIn: true },
+  order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],
   titles: { countdown: 'Stage lights in', events: 'Tonight in the courtyard', venue: 'Come downstairs', info: 'For all residents', rsvp: 'How many from your flat?', closing: 'See you downstairs' },
   demo: {
     cover: { partnerA: 'Courtyard Night', subtitle: 'Annual function of Nilgiri Court', heading: 'A, B and C wing, all floors', message: 'One stage, ninety-six flats and a great deal of hidden talent. Take the lift down and bring your own cushion.', date: '2027-12-18', time: '18:00', city: 'Thane, Maharashtra' },
@@ -25,4 +23,9 @@ export const config = design({
     rsvp: 'One reply from each flat is enough. It helps us count the dinner plates.', deadline: '2027-12-12', closing: ['See you downstairs', 'We share a gate, a lift and a water tank. One evening a year, we share a stage too.', 'Your committee']
   }
 });
+config.demo.gallery = { show: true, title: 'Look who is at the door', items: [{ photo: 'asset:mehta', caption: 'Mrs Mehta, B 304. She has the keys' }, { photo: 'asset:fernandes', caption: 'Mr Fernandes, A 101. Final round, quiz' }] };
+config.assets = {
+  mehta: { src: '/assets/nyotly-birthday/04-adults/woman-magenta-saree-d.webp', alt: 'A sample photograph of a woman in a magenta saree' },
+  fernandes: { src: '/assets/nyotly-birthday/04-adults/man-cream-shirt-d.webp', alt: 'A sample photograph of a man in a cream shirt' }
+};
 export default config;

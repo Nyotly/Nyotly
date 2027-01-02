@@ -45,7 +45,7 @@ export function design(d) {
     theme: { stylesheet: `/engine/templates/${d.id}/theme.css`, fonts: `https://fonts.googleapis.com/css2?${d.fonts.map(f => 'family=' + f.replace(/ /g, '+')).join('&')}&display=swap`, palette: d.palette },
     look: { cover: 'poster', cards: 'plain', head: 'center', count: 'tiles', info: 'grid', ...d.look },
     opening: d.own ? { type: 'own', ...d.opening } : { ...SCENE, ...d.opening, scene: art(d.opening.scene || 'scene.svg') },
-    decor: { cover: [{ cls: `k-art${d.coverWide ? ' k-tall' : ''}`, src: art(d.live ? 'stage.svg' : d.coverArt || 'cover.svg') }, ...(d.coverWide ? [{ cls: 'k-art k-wide', src: art(d.live === 'wide' ? 'stage-wide.svg' : d.coverWide) }] : [])], ...d.decor },
+    decor: { cover: [{ cls: `k-art${d.coverWide ? ' k-tall' : ''}`, src: art(d.live ? d.lit ? 'stage-lit.webp' : 'stage.svg' : d.coverArt || 'cover.svg') }, ...(d.coverWide ? [{ cls: 'k-art k-wide', src: art(d.live === 'wide' ? d.lit ? 'stage-wide-lit.webp' : 'stage-wide.svg' : d.coverWide) }] : [])], ...d.decor },
     blessingLang: d.blessingLang,
     music: { mood: 'festive', volume: .35, fadeInMs: 2500, ...d.music },
     sectionOrder: d.order || ORDER,

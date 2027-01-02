@@ -1,0 +1,39 @@
+@import url(/engine/kit.css);
+/* The Picnic Bus: gingham, meadow green and school-bus yellow; Titan One is as round and solid as the bus. */
+[data-theme="school-picnic-001"]{--bg:#F4FBE6;--card:#FFFFFF;--ink:#1F3A1C;--soft:#44603C;--main:#2B6E2A;--main-d:#1D4F1E;--accent:#FDBB16;--title:#1F4F20;--name:#C2261B;--line:#CBE0B4;--r:20px;--tw:400;--track:.005em;--name-size:clamp(2.4rem,11vw,4rem);--art-h:52svh;--art-pos:50% 60%;
+  --gingham:linear-gradient(90deg,rgba(227,59,46,.5) 50%,transparent 50%) 0 0/28px 28px,linear-gradient(rgba(227,59,46,.5) 50%,transparent 50%) 0 0/28px 28px,#fff;
+  --display:"Titan One",sans-serif;--body:"Rubik",system-ui,sans-serif;--divider:url(/engine/templates/school-picnic-001/assets/divider.svg);--dw:240px;--dh:50px}
+[data-theme="school-picnic-001"] .cover-sub{color:var(--main)}
+/* checked cloth: a border on the letter and the programme */
+[data-theme="school-picnic-001"] .invite-card{border:14px solid transparent;border-radius:14px;background:linear-gradient(#fff,#fff) padding-box,repeating-conic-gradient(#EE8A82 0 25%,#fff 0 50%) border-box 0 0/28px 28px;box-shadow:0 20px 30px -26px #1F3A1C}
+[data-theme="school-picnic-001"] .evs-list{position:relative;overflow:hidden;background:#24602A!important;padding:34px 0 14px!important}
+[data-theme="school-picnic-001"] .evs-list::before{content:"";position:absolute;left:0;right:0;top:0;height:28px;background:var(--gingham)}
+[data-theme="school-picnic-001"] .evs-time{color:#FFD84A!important}
+[data-theme="school-picnic-001"] .evs-body{padding:20px 20px 12px}
+[data-theme="school-picnic-001"] .evs-dress{background:#FFF3C2!important;color:#1F3A1C!important}
+@media (min-width:900px){[data-theme="school-picnic-001"] .evs-list>.evs:first-child{margin-top:8px}}
+/* the side of the bus, on four wheels */
+[data-theme="school-picnic-001"] .sec-countdown{max-width:none;background:linear-gradient(#2A2C33,#2A2C33) 0 34px/100% 7px no-repeat,linear-gradient(#2A2C33,#2A2C33) 0 50px/100% 3px no-repeat,linear-gradient(#FFD03A,#FDBB16);padding-top:88px!important;--title:#23262E}
+[data-theme="school-picnic-001"] .sec-countdown::before,[data-theme="school-picnic-001"] .sec-rsvp::before{display:none!important}
+[data-theme="school-picnic-001"] .sec-countdown .eyebrow{color:#23262E}
+[data-theme="school-picnic-001"] .cd-cell{background:radial-gradient(circle,#F4F7FA 0 56%,#A9B4BF 57% 61%,#23262E 62%)!important;box-shadow:0 6px 0 -1px rgba(90,60,0,.3)!important}
+[data-theme="school-picnic-001"] .cd-cell b{color:#23262E!important;font-size:clamp(1.05rem,4.9vw,1.7rem)!important}[data-theme="school-picnic-001"] .cd-cell span{color:#23262E;font-size:.62rem}
+[data-theme="school-picnic-001"] .info-ico{background:#C2261B;border-radius:12px}
+[data-theme="school-picnic-001"] .vn-card{border-top:10px solid #FDBB16}
+[data-theme="school-picnic-001"] .sec-rsvp{max-width:none;background:#CDEFFB}
+[data-theme="school-picnic-001"] .sec-rsvp :is(.rsvp-note,.rsvp-deadline){color:#2D4A34}
+[data-theme="school-picnic-001"] .rsvp-seal{background:#C2261B;box-shadow:0 0 0 5px #fff,0 0 0 9px #C2261B}
+/* opening: the country moves past while the bus drives */
+body[data-theme="school-picnic-001"] .env.sc{--sc-bg:#BFE8F7;--sc-ink:#16361A;--sc-accent:#FDBB16;--sc-name:#B32016;--sc-say:8%;--sc-size:10.6cqw;--sc-weight:400;--sc-pill:#1D4F1E;--sc-pill-ink:#fff}
+.sc .mid{transform:translateX(calc((1 - var(--p))*300px))}.sc .far{transform:translateX(calc((1 - var(--p))*60px))}
+.sc .dash{transform:translateX(calc((1 - var(--p))*380px))}.sc .near{transform:translateX(calc((1 - var(--p))*330px))}
+.sc .bus{transform:translateX(calc(var(--p)*172px))}.sc .wh{transform:rotate(calc(var(--p)*980deg))}
+.sc .puff{opacity:0}.sc:not(.s-begun):not(.is-down) .puff{animation:spPuff 1.5s ease-out infinite}@keyframes spPuff{0%{opacity:.8;transform:translate(10px,2px) scale(.4)}100%{opacity:0;transform:translate(-10px,-10px) scale(1.4)}}
+.sc .sc-pic svg .cl{transform-origin:100% 50%;transform:scaleX(0)}.sc .sc-pic svg .cr{transform-origin:0% 50%;transform:scaleX(0)}.sc .csh{opacity:0}
+.sc.s-cloth .sc-pic svg .cl{transform:none;transition:transform .55s cubic-bezier(.2,.9,.3,1.1)}.sc.s-cloth .sc-pic svg .cr{transform:none;transition:transform .55s .16s cubic-bezier(.2,.9,.3,1.1)}.sc.s-cloth .csh{opacity:1;transition:opacity .4s .5s}
+.sc .fold{transition:opacity .2s,transform .3s}.sc.s-cloth .fold{opacity:0;transform:translateY(-10px)}
+.sc .sc-pic svg .it{transform-origin:50% 100%;transform:scale(0)}.sc.s-lunch .sc-pic svg .it{transform:none;transition:transform .5s calc(var(--i)*85ms) cubic-bezier(.3,1.7,.5,1)}
+.sc .cloudA{animation:spCloud 14s ease-in-out infinite alternate}.sc .cloudB{animation:spCloud 11s ease-in-out infinite alternate-reverse}@keyframes spCloud{to{transform:translateX(22px)}}
+.spleaf i{left:calc(50% + var(--r)*56%);top:calc(28% + var(--q)*16%);width:2.6cqw;height:1.3cqw;border-radius:100% 0;background:#86B82F}.spleaf i:nth-child(3n){background:#F5C518}
+.sc.s-cloth .spleaf i{animation:spFall calc(2.4s + var(--r)*1.6s) calc(var(--q)*1.2s) ease-in both}@keyframes spFall{0%{opacity:0}12%{opacity:1}85%{opacity:.9}100%{opacity:0;transform:translate(-42cqw,46cqh) rotate(520deg)}}
+[data-theme="school-picnic-001"] .inv{--foot:url(/engine/templates/school-picnic-001/assets/cover.svg);--foot-r:1.2}

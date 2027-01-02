@@ -26,3 +26,7 @@
 .rla-mb{display:block;width:56px;height:56px;margin:0 0 0 2px;background:url(assets/chakri.webp) 50%/contain no-repeat;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}.rla .bt-list a{background:#fff;color:#1D2430;box-shadow:0 4px 9px rgba(0,20,26,.35)}.rla .bt-list a[aria-current]{background:#B83A28;color:#fff}
 .rlo.is-chalu .bt-ask{opacity:0;transition:opacity .2s}
 .rla-hall .is-parda{height:97svh}
+/* the same parts, painted */
+.rla-raah-sec .is-barish g{animation:rlaGire .8s var(--d) infinite linear}
+/* the same parts, painted */
+.is-jale g{animation:rlaJale .9s var(--d) infinite steps(1)}

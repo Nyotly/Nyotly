@@ -30,7 +30,7 @@ export const config = {
     palette: { milk: '#F3FAFC', aqua: '#8FD3E8', pink: '#F7B6C8', butter: '#FFE08A', lilac: '#CDB8F0', rose: '#B03A66', ink: '#2D3A5A' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:51:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:09:00Z', first: '2026-12-30T02:51:00Z',
   live: true,
   opening: { type: 'own', kickerHi: 'नन्हा मेहमान', kicker: 'Nobody wants to get out', sayKick: 'Say hello to', prompt: 'Push the duck under', label: 'Invitation: bath time for a new baby' },
   music: { mood: 'cheerful', volume: .28, fadeInMs: 2500, optIn: true },

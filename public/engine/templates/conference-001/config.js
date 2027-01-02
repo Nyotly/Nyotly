@@ -11,7 +11,7 @@ export const config = design({
   fonts: ['Schibsted Grotesk:wght@500;700;800', 'IBM Plex Sans:wght@400;600;700'],
   palette: { white: '#FFFFFF', electric: '#0B3BE8', navy: '#061234', mist: '#EDF2FD', cyan: '#5BE0FF' },
   coverWide: 'wide.svg',
-  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own', head: 'left' }, own: true, since: '2026-12-25T21:59:00Z',
+  look: { foot: 'wide', cover: 'full', cards: 'own', count: 'own', info: 'own', head: 'left' }, own: true, lit: true, since: '2026-12-30T12:39:00Z', first: '2026-12-25T21:59:00Z',
   live: 'wide',
   opening: { kicker: 'Delegate', sayKick: 'You are invited to', prompt: 'Hold your badge to the reader', label: 'Invitation: corporate conference' },
   music: { mood: 'elegant' },

@@ -9,7 +9,7 @@ export const config = design({
     features: ['A carrot to pull out', 'A crate of vegetables that talk', 'An invitation on a paper bag', 'Days on a weighing scale', 'A costume, a market and a rainbow bowl', 'Photos as fruit stickers', 'A tractor to the lawn', 'Cut fruit for your notes', 'The guest’s name in a pea pod', 'A basket to fill'] },
   fonts: ['Chewy', 'Rubik:wght@400;500;600;700'],
   palette: { melon: '#FF5C7A', leaf: '#1F7A3C', mint: '#EAF9E7', carrot: '#FF8420', straw: '#F3D37C' }, coverWide: 'wide.svg',
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T08:11:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:38:00Z', first: '2026-12-30T08:11:00Z',
   opening: { kicker: 'Something is stuck', sayKick: 'Fresh fun today at', prompt: 'Pull it up', label: 'Invitation: Fruit and Vegetable Day at school' },
   music: { mood: 'cheerful', optIn: true },
   order: ['cover', 'invite', 'countdown', 'events', 'custom', 'gallery', 'venue', 'info', 'family', 'stay', 'contacts', 'faq', 'rsvp', 'closing'],

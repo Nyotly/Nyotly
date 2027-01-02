@@ -1,0 +1,22 @@
+@import url(/engine/kit.css);
+/* The Golden Christmas Soirée (soiree-christmas-001): a champagne tower on emerald velvet. Gold leaf, pearl and fir.
+   Cover scene: scripts/art/upgrade_batch2.py. */
+[data-theme="soiree-christmas-001"]{--bg:#0B2B24;--card:#123A31;--ink:#F8F1DD;--soft:#CFE0D3;--main:#F0CE7A;--main-d:#DDB65A;--on:#0B2B24;--accent:#C9603A;--title:#F7DFA0;--name:#FFF1C9;--line:rgba(240,206,122,.34);--r:3px;--name-size:clamp(2.8rem,13vw,4.8rem);--art-h:57svh;--art-pos:50% 60%;--dw:220px;--dh:44px;--track:.02em;
+  --display:"Italiana","Tiro Devanagari Hindi",serif;--body:"Outfit","Noto Sans Devanagari",system-ui,sans-serif;--divider:url(/engine/templates/soiree-christmas-001/assets/divider.svg)}
+[data-theme="soiree-christmas-001"] .invite-card{background:linear-gradient(160deg,#FFF9E6,#F6E3B4);--ink:#1B3A30;--soft:#4C6257;--name:#7A5210;--title:#7A5210;--main:#7A5210;color:#1B3A30;border-radius:200px 200px 3px 3px;padding-top:88px;box-shadow:0 0 0 1px #F0CE7A,0 0 0 8px #0B2B24,0 0 0 9px #C99A3A}
+[data-theme="soiree-christmas-001"] .cd-cell{border-radius:40px 40px 3px 3px;padding-top:24px;background:linear-gradient(#FFF1C0,#E2B04A)}
+[data-theme="soiree-christmas-001"] .evs-list{background:linear-gradient(160deg,#1A5446,#0F3A30)!important;box-shadow:inset 0 0 0 1px #C99A3A}[data-theme="soiree-christmas-001"] .evs-name{color:#F7DFA0!important}
+[data-theme="soiree-christmas-001"] .rsvp-seal{background:radial-gradient(circle at 34% 28%,#fff 0 5%,transparent 12%),radial-gradient(circle at 36% 30%,#FFF6D0,#E8B23A 52%,#8A5A12);color:#2A1A04}
+/* saved invitations that use the timeline layout */
+[data-theme="soiree-christmas-001"] .ev-date{font-weight:700;color:var(--main)}[data-theme="soiree-christmas-001"] .ev-time{font-weight:700;color:var(--ink)}[data-theme="soiree-christmas-001"] .ev-time small{color:var(--soft)}[data-theme="soiree-christmas-001"] .ev-body h3{font-size:1.4rem;color:var(--title,var(--ink))}[data-theme="soiree-christmas-001"] :is(.ev-venue,.ev-desc){color:var(--soft)}[data-theme="soiree-christmas-001"] .ev-mark .rose{color:var(--accent)}
+[data-theme="soiree-christmas-001"] .cal-links:not(.cal-compact){letter-spacing:.06em}
+[data-theme="soiree-christmas-001"] .inv{--foot:url(/engine/templates/soiree-christmas-001/assets/cover.svg);--foot-r:1.2}
+/* new opening */
+body[data-theme="soiree-christmas-001"] .env.sc{--sc-bg:#06211B;--sc-ink:#FFF6E0;--sc-name:#FCE9A2;--sc-accent:#FCE9A2;--sc-hi:#FCE9A2;--sc-pill:rgba(20,10,8,.66);--sc-pill-ink:#FFF6E6;--sc-say:13%;--sc-size:13cqw}
+body[data-theme="soiree-christmas-001"] .sc-hi{font-family:var(--display);font-size:1.45rem;line-height:1.25;text-wrap:balance}
+.sc .bub{transform-origin:50% 0;animation:scSw 4.6s ease-in-out infinite}@keyframes scSw{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}.sc.s-go .bub{animation:none;transform:translateY(-820px);transition:transform 1.1s cubic-bezier(.6,-.2,.5,1)}
+.sc .cup{opacity:0;transform:translateY(-40px)}.sc.s-go .cup{opacity:1;transform:none;transition:transform 0.5s calc(0.6s + var(--n,0)*150ms) cubic-bezier(.2,1.5,.4,1),opacity .35s calc(0.6s + var(--n,0)*150ms)}
+.sc .petals{opacity:0;transform:translateY(-70px)}.sc.s-fin .petals{opacity:1;transform:none;transition:transform 1.7s calc(0s + var(--n,0)*0ms) cubic-bezier(.2,.7,.3,1),opacity .35s calc(0s + var(--n,0)*0ms)}
+/* end opening */
+body[data-theme="soiree-christmas-001"] .evs-list,body[data-theme="soiree-christmas-001"] .evs-list .evs{--on:#F8F1DD;--ink:#F8F1DD;--soft:#CFE0D3;color:#F8F1DD}body[data-theme="soiree-christmas-001"] .evs-list .evs :is(.evs-when,.evs-time,.evs-venue,.evs-desc,.evs-link,.cal-link){color:#F8F1DD!important}
+body[data-theme="soiree-christmas-001"] .evs-list .evs .evs-dress{background:#F0CE7A;color:#0B2B24}body[data-theme="soiree-christmas-001"] .evs-list .evs .evs-dress :is(span,b){color:#0B2B24!important}

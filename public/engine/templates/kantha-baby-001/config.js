@@ -29,7 +29,7 @@ export const config = {
     palette: { cotton: '#F7EFE2', indigo: '#2F3E73', madder: '#C2473B', marigold: '#E2A23B', leaf: '#5E8A5A', blush: '#E7A9A0' }
   },
 
-  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T02:51:00Z',
+  look: { cover: 'full', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-30T11:09:00Z', first: '2026-12-30T02:51:00Z',
   live: true,
   opening: { type: 'own', kickerHi: 'शुभ आगमन', kicker: 'Thread by thread, for you', sayKick: 'With love for', prompt: 'Run a finger over the cloth', label: 'Invitation: a quilt that is stitched by hand' },
   music: { mood: 'cheerful', volume: .3, fadeInMs: 2500, optIn: true },

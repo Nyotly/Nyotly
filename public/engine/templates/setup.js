@@ -28,8 +28,8 @@ export function wantsFormer(config, inv) {
   if (inv.look === 'new' || inv.look === 'was') return inv.look === 'was';
   return !(Date.parse(inv.made) >= Date.parse(config.since));
 }
-/** Which kept look: a design rebuilt twice also keeps its first one (was0/), for invitations made before config.first. */
-export const formerDir = (config, inv) => config.first && !(Date.parse(inv?.made) >= Date.parse(config.first)) ? 'was0' : 'was';
+/** Which kept look: a design rebuilt twice also keeps its first one (was0/), for invitations made before config.first; one rebuilt three times also the look in between (was1/), for those made before config.mid. */
+export const formerDir = (config, inv) => { const before = d => d && !(Date.parse(inv?.made) >= Date.parse(d)); return before(config.first) ? 'was0' : before(config.mid) ? 'was1' : 'was'; };
 const FORMER = new Map();
 async function former(config, dir) {
   const base = `/engine/templates/${config.id}/${dir}`;

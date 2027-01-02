@@ -11,7 +11,7 @@ export const config = design({
     features: ['A desk guests can scratch', 'Faces that return in colour', 'A roll call that answers', 'Programme of the day', 'Notes for people coming from far', 'Countdown to the reunion', 'Venue with Google Maps', 'RSVP with family count'] },
   fonts: ['Zilla Slab:wght@600;700', 'Cabin:wght@400;500;600;700'],
   palette: { mint: '#9BDAC7', film: '#3A1C0E', negative: '#C9763C', green: '#1F5F50', paper: '#F1FBF7' },
-  look: { cover: 'card', cards: 'own', count: 'own', info: 'own' }, own: true, since: '2026-12-25T21:59:00Z',
+  look: { cover: 'card', cards: 'own', count: 'own', info: 'own' }, own: true, lit: true, since: '2026-12-30T12:39:00Z', first: '2026-12-25T21:59:00Z',
   live: true,
   opening: { kicker: 'Last bench, window side', sayKick: 'Back at the same desk', prompt: 'Scratch your name into it', label: 'Invitation: alumni reunion' },
   music: { mood: 'romantic' },

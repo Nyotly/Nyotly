@@ -41,3 +41,6 @@
 @media (prefers-reduced-motion:reduce){.pp *,.pl-on *{transition:none!important;animation:none!important}.pp .ow-stage{background:linear-gradient(#35CBD6,#075E80)}.pp-bird,.pp-sun{display:none}.pp:not(.is-open) .pp-ask{color:#063449}}
 [data-theme="pool-party-001"] .inv .sec-cover{overflow:hidden}
 [data-theme="pool-party-001"] .pl .cd-cell:first-child :is(b,span){display:block}[data-theme="pool-party-001"] .pl .cd-cell:first-child span{margin-top:14px}[data-theme="pool-party-001"] .pl .sec-countdown .cal-links{display:flex;flex-wrap:wrap;gap:6px 18px}@media (max-width:899px){[data-theme="pool-party-001"] .pl .sec-closing>.pl-floor{height:220px}}
+.pp .ow-stage{background:url(assets/baghiche-shaam.webp) 50% 100%/cover no-repeat,#F58A6A}.pp.is-under .ow-stage{background:linear-gradient(#35CBD6,#075E80)}
+@media (prefers-reduced-motion:reduce){.pp .ow-stage{background:linear-gradient(#35CBD6,#075E80)}}
+.pp .pp-sun{display:none}

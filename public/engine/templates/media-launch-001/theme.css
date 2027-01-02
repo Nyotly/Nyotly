@@ -48,3 +48,4 @@
 /* the drifting dust stays off the words of the cover */
 [data-theme="media-launch-001"] .lv svg[data-m="twinkle"]{display:none}
 [data-theme="media-launch-001"] .lv svg[viewBox^="-2 29"] circle[fill^="url"]{display:none}
+.fs{background:url(/engine/party-kit/m/plaster.webp) 0 0/240px,#0C1012;background-blend-mode:hard-light}
